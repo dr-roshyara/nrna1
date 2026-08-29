@@ -118,3 +118,70 @@ So the current link set is recoverable; **the link set as it stood at T is not.*
 No ruling entered · Wave 1 untouched · Session-2 findings not routed · Wave 2 not opened · second corpus sealed · nothing implemented · no law modified.
 
 **Next Track-A tests, unrun:** the 18-case adversarial suite (`S1-F036`-J) · the representability test (`S1-F027`).
+
+---
+
+# 9 · DECIDING LOOKUP — is transition time retained outside the core model?
+*(run 2026-08-29 · bounded architecture lookup · brainstorming excluded: the question is where the **architecture** retains it)*
+
+**Question put:** given v1.1 and the surrounding KnowledgeOS architecture, where is the time at which a **state transition** becomes effective/recorded retained — event envelopes · Port Contracts · Evidence/History structures · persistence or event-store specifications · infrastructure metadata?
+
+## 9.1 · Primary evidence — there is no surrounding structure to hold it
+
+`04-KnowledgeOS-Event-and-Integration-Architecture.md`, §6 *What is NOT decided here*:
+
+> *"**No event-driven runtime, no event sourcing, no broker/Kafka, no outbox infrastructure**, and no Assurance Context are adopted by this document. The existing request–response execution model remains the current state. All event-driven claims are **architectural hypotheses requiring human Architecture/Governance review**."*
+
+And on the one log-shaped record that does exist:
+
+> `[DOMAIN][ESTABLISHED]` *"The durable **authority record is an append-only transition log** … This is a **log-shaped record**, but KnowledgeOS has **no event-driven runtime yet** — the log is written **synchronously by the executing component**, not consumed as an event stream."*
+
+**There is no event envelope, no event store, and no outbox in the adopted architecture.** The candidate homes for transition time do not exist.
+
+## 9.2 · Corroborating evidence — and it is *measured*, not specified
+
+`KOS-AIP-GOV-STATE-DURABILITY-MIGRATION-PLAN.md` reports of the platform's live transition log:
+
+> *"⚠️ **Only 2 of 216 transitions carry any time field**, so an ordering test **cannot rest on timestamps**."* (§893)
+> *"the boundary becomes **content-defined, not timestamp-defined** — which matters because only **2 of 216** transitions carry any time field."* (§222)
+
+An engineering plan had to **redesign an ordering test to be content-defined** because the timestamps were not there. That is not an architectural opinion; it is a measurement of an operating record, and a consequence someone had to engineer around.
+
+⚠ **Scoping, stated because the distinction is the whole point.** That log is the **AIP governance authority/lifecycle** record. It is **not** a `KnowledgeAggregate`'s epistemic-state transition log — those do not exist, because KnowledgeOS is not implemented. So §9.2 does **not** measure the Kernel. It establishes that **in the one comparable operational record this platform has, transition time is absent in practice at 214 of 216** — corroboration that the omission is systemic rather than an oversight in one table. **It must not be read as a measurement of KnowledgeOS.**
+
+## 9.3 · Semantic check — would a timestamp have sufficed anyway?
+
+The lookup was instructed not to accept *"a timestamp exists"* as a pass. The question *"what did we know at 13:47?"* is a **transaction-time** query — *when did the system record this* — which is a different role from **valid time**, *when was the claim true in the world*.
+
+⟦L⟧ v1.1's `TemporalValidity` (l. 214) is **valid-from · valid-until · superseded-by** — **valid time, and bound to the claim.** `KnowledgeCreated`'s *"timestamped"* (l. 266) is transaction time, for **one** event only.
+
+**So even where the model does retain time, only one of the two temporal roles is served, and only at creation.** A bitemporal capability — the minimum for arbitrary point-in-time reconstruction — is not present in the core model and has no home in the surrounding architecture.
+
+## 9.4 · Result of the lookup
+
+> ## **NOT FOUND.**
+> Transition/effective time is **not retained anywhere in the adopted KnowledgeOS architecture**. The core model specifies it for one event; the surrounding architecture provides no structure that could hold it; and the platform's one comparable operational log carries it on **2 of 216** transitions.
+
+⚠ **NOT FOUND ≠ prohibited.** Doc 04 says *"no event-driven runtime **yet**"* and marks event-driven claims as **hypotheses requiring human review**. The absence is a **current-state** fact, not a constitutional bar. A future event envelope could carry transition time without touching Kernel extent — that would be a **C** change (surrounding architecture), not **A**.
+
+## 9.5 · Effect on Test 1
+
+**The verdict stays PARTIAL, 1 of 5. What hardens is the status of the four failures.**
+
+| Sub-question | Before the lookup | After |
+|---|---|---|
+| Q1 existence at T | ✅ PASS | ✅ PASS — unchanged |
+| Q2 state at T | ⚠️ not specified in the core model | ⛔ **not representable in the current architecture** |
+| Q3 evidence at T | ⚠️ not specified | ⛔ **not representable** |
+| Q4 justification at T | ⚠️ not specified | ⛔ **not representable** |
+| Q5 authority valid at T | ⚠️ not specified | ⛔ **not representable** |
+
+**§5's caveat is now discharged, and only that one.** *"The missing information may legitimately live outside the Kernel"* was the reason Test 1 could not be read as an architectural gap. **It was looked for and it is not there.** The finding is therefore no longer *"the model does not say it"* but:
+
+> **The current KnowledgeOS architecture cannot establish the state of a knowledge commitment at an arbitrary historical time from the information it specifies retaining.**
+
+⚠ **What is still not established.** This remains a **representation** gap, not a demonstrated **capability failure** — there is no running KnowledgeOS to fail. And it **still does not license `IMPLEMENT`**: whether the gap should be closed, where, and by whom is an architectural decision, and the classification (**C**, surrounding architecture) says it need not touch Kernel extent.
+
+## 9.6 · Boundaries
+
+**Not routed.** This result is **not** entered against `C-18`, `C-3`, `C-10` or any other adjudication item. Whether it becomes decision evidence, and for which item, is the HPA/ARB's determination. No ruling modified · Wave 1 untouched · Wave 2 not opened · second corpus sealed · nothing implemented.
