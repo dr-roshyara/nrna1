@@ -844,3 +844,60 @@ Nothing implemented · Constitution **not modified** · v1.1 not modified · no 
 - **Governed evidence:** Boundary Definition + HPA ruling + r5 (`20260823-1306`) · Capability Mapping (`20260823-2103`) · Independent Critique (`20260823-2154`) incl. §25 · Scope ADR (`20260823-2229`) · Adjudication Pack + Referent Map (`20260823-2249`) · **Adjudication Workbook (`20260823-2334`)** · P5 acceptance (`20260822-2327`) · AH confirmation (`20260822-2346`).
 - **Brainstorming cited as evidence only, never authority:** `103255` · `104148` · `104251` · `105200` · `kernel/110248` · `kernel/110950` · `kernel/111647` · `kernel/113410` · `kernel/123619` · `kernel/123630` · `20260822-161933`. **No observation was promoted to law; the corpus's own meta-rule (*convergence is not authority*) was applied.**
 - **Status:** 📋 **DECISION SUPPORT ONLY · PROPOSED · NON-AUTHORITATIVE · HPA DECISION REQUIRED.** 6 items · 22 options · 5 cross-item interactions found · **STOPPED after Wave 1.** The Kernel is not built.
+
+---
+
+## 7.7 · ARCHITECTURAL-EFFECT CLASSIFICATION — all 19 Wave-1 options
+*(added 2026-08-29 · decision support · **no ruling; no option preferred; nothing assessed as met or unmet**)*
+
+**Why this is here.** The analysis states each option's *consequence* and *change class* (AMENDMENT / MAPPING / BOUNDARY / NONE). It does not state, per option, **what layer of the architecture the option acts on**. The workbook asserts at item level that *"none of the six Wave 1 items can change the extent."* This sheet tests that assertion **per option**, which is the finer claim, and records nothing else.
+
+**The classification** — HPA-supplied, applied here as an instrument:
+
+| | Layer |
+|---|---|
+| **A** | **Kernel extent** — which aggregates, which gate |
+| **B** | **Kernel contents** — members, states, events, invariants, port obligations |
+| **C** | **surrounding architecture / law** — outside the boundary but architecturally governed |
+| **D** | **implementation guidance / ruling of record** — changes no artifact |
+| **E** | **constitutional** — acts above A–D, on the Constitution itself |
+
+### The sheet
+
+| Item | Option | Effect | Note |
+|---|---|---|---|
+| **Wisdom** | W-1 status quo confirmed | **D** | a ruling of record; nothing changes |
+| | W-2 separate V.3 amendment act | **E** | acts on the Constitution. ⚠ Its *downstream* could reach **B** (a concept in the core) or **A** (a further context) — but the V.3 act is the gate, and nothing reaches those layers without it |
+| | W-3 Wisdom as a Projection-context `DerivedView` | **C** | Projection is outside the core by §6.2; the core is untouched |
+| **C-15** | R-1 eighth state `WITHDRAWN` + event | **B** | state vocabulary + event set. **No new aggregate, no new gate** |
+| | R-2 event only, `History` + existing-state transition | **B** | event set only |
+| | R-3 express as `BeliefRevised`, record in `JustificationPath`/`History` | **D** | uses existing constructs. **→ C** if the mapping is recorded as a rule in law rather than left as guidance |
+| | R-4 reject — retraction is not a domain concept | **D** | ruling of record |
+| **C-17** | I-1 add a state (e.g. `INCOHERENT`) | **B** | state vocabulary |
+| | I-2 port obligation; determination crosses as port vocabulary | **C** | Port Contract / ACL. **Explicitly never becomes a member** — the option's own wording keeps it out of B |
+| | I-3 reject; record the limitation | **D** | ruling of record |
+| | I-4 treat as a justification-path defect → `REJECTED` via the existing gate | **D** | existing gate, existing state |
+| **C-18** | V-1 new member `GoverningLaw` | **B** | a thirteenth member |
+| | V-2 `EvidenceLink` on the OQ-2 precedent | **B** | changes what an existing member carries |
+| | V-3 `History` entry per transition | **B** | changes what an existing member carries |
+| | V-4 infrastructure metadata, outside | **C** | outside the boundary by placement |
+| | V-5 out of scope | **D** | ruling of record |
+| **C-14** | N-1 deferral stands | **D** | confirms an existing disposition |
+| | N-2 record a §15 row | **E** | §15 is the non-collapse register; **F-CM-1a was this same question and was classified A/constitutional** |
+| | N-3 rule ⟨C-5⟩ suffices | **D** | a reading of existing law |
+
+### 7.7.1 · What the sheet shows
+
+**1 · No option in Wave 1 is A.** Nineteen options, and **not one moves a gate or an aggregate**. The workbook's item-level assertion holds at option level, which is the stronger form. ⚠ The nearest approach is **W-2**, and only *through* a constitutional act that is itself the gate — the V.3 amendment would have to be granted before anything could reach extent.
+
+**2 · Wave 1's option space is majority `D`.** Eight of nineteen change no artifact at all; a further three are `C`. **Five are `B`; two are `E`.** So the wave is predominantly about **recording what is already true**, which is consistent with its altitude-A classification and with the workbook's *"Wave 1 can be ruled with zero risk to the boundary's extent."*
+
+**3 · The `B` options concentrate in two items.** All five contents-changing options sit in **C-15** (R-1, R-2) and **C-18** (V-1, V-2, V-3), plus **C-17** (I-1). ⚠ Read with **§7.5**: C-15 R-1 and C-17 I-1 both act on the **same object** — §9's closed set of seven — and §7.5 records that their combined effect is structural, not additive.
+
+**4 · Two options carry their own containment.** **I-2** states that the determination *"crosses as port vocabulary and never becomes a member"* — the option is drafted to stay in `C`. **V-4** places the binding outside by construction. Neither can drift into `B` without being re-drafted.
+
+**5 · One classification is contestable and is flagged rather than settled.** **R-3** is `D` as written (guidance using existing constructs) but becomes `C` if the mapping is recorded as a rule in law. **The difference is whether the HPA states the mapping or leaves it to realization** — which is the same distinction §6 identifies as the crux of C-14. Recorded; **not resolved**.
+
+### 7.7.2 · What this sheet does not do
+
+It does **not** assess whether any sufficiency burden is met (§7.4 leaves that blank and it stays blank), does **not** prefer an option, and does **not** import Session-2 review findings. Session-2 questions adjacent to `C-3`, `C-10`, `C-11` and `C-18` remain **adjacent evidence only, unrouted**, pending an explicit decision by the adjudication authority.
