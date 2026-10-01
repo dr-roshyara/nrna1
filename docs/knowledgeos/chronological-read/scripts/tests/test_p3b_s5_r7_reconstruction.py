@@ -275,6 +275,22 @@ class B4PointerUnionS3(unittest.TestCase):
     def test_non_layer_a_records_unchanged(self):
         self.assertEqual(C.s3_violations([{"x": PH}], "lab", "R", "B"), [])
 
+    def test_review_2a_format_characters_do_not_hide_a_phrase(self):
+        for t in ("see​register", "see‍the register", "regis­ter id", "rs​id", "cf.⁠register"):
+            self.assertTrue([x for x in self.s3({"working_label": "lab", "note": t}) if PTR in x], repr(t))
+
+    def test_review_1_anchoring_undetermined_pointer_hits_are_separated(self):
+        und = C.s3_anchoring_undetermined(self.o(), "lab", "B-R7", "B", {TLQ}, {TLQ})
+        self.assertTrue([x for x in und if PTR in x])
+        self.assertEqual(self.s3(self.o(), anchored={0: {TLQ}}), [])
+        self.assertEqual(C.s3_anchoring_undetermined(self.o(), "lab", "B-R7", "B", {TLQ}, set()), [])
+        o2 = self.o(note=PH)                                # definite outside the six locations: F, never U
+        self.assertEqual(C.s3_anchoring_undetermined(o2, "lab", "B-R7", "B", {TLQ}, {TLQ}), [])
+        self.assertTrue([x for x in self.s3(o2, anchored={0: {TLQ}}) if PTR in x])
+        o3 = self.o("B#3")                                  # register ids stay definite on the full text
+        self.assertEqual(C.s3_anchoring_undetermined(o3, "lab", "B-R7", "B", {TLQ}, {TLQ}), [])
+        self.assertTrue([x for x in self.s3(o3, anchored={0: {TLQ}}) if RID in x])
+
 
 class FirstEqualsBirths(unittest.TestCase):
     def test_first_kind_derived_from_births(self):

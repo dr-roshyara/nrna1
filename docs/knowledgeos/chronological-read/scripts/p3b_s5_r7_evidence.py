@@ -319,6 +319,12 @@ def anchored_quote_paths(obj, contents, reads, reading_runs):
             and any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs)}
 
 
+def location_paths(obj):
+    """B4 review finding 1: every anchored-location path holding a string quote — the set whose anchoring is OPEN when
+    the witness is undetermined (W = U)."""
+    return {path for path, sid, q, _ in quote_locations(obj) if isinstance(sid, str) and isinstance(q, str)}
+
+
 def quote_violations(obj, contents, reads, reading_runs):
     """Object-level QUOTE locations must be anchored on bytes witnessed by a reading run of the label."""
     F, lab = [], obj.get("working_label")

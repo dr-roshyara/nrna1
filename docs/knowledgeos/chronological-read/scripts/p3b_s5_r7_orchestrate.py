@@ -573,7 +573,10 @@ def empty_object(batch, label, entry, slice_obj, analysis_date, model_id, tool_s
 
 
 def self_check_violations(obj, batch, reg):
-    """The pre-write self-check (R7): Σ, typing and META of the Universe, the EMPTY rule and S3 of Reconstruction."""
+    """The pre-write self-check (R7): Σ, typing and META of the Universe, the EMPTY rule and S3 of Reconstruction.
+    EMPTY objects only (the tool-built empty_object(), no quote fields): S3 runs without anchored-quote paths, so on an
+    agent object it would over-refuse quotes that legitimately carry a pointer phrase (G1.5 row 11; B4 review 5). Do not
+    apply it to agent objects without passing E.anchored_quote_paths."""
     lab = obj.get("working_label")
     return (U.validation_violations(obj) + U.typing_violations(reg, obj) + U.meta_violations(reg, obj)
             + C.empty_violations(obj, U.claims(reg, obj))

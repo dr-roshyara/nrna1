@@ -223,6 +223,8 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     claim_matches = {}                                # H1(c): {label: {claim id: [run, source, fact_id]}} for audit
     derived_pos = {}                                  # v2.9 D-5: {label: C.derived_positions(...)} for audit
     anchored_quotes = {}                              # v2.9 rows 11 / 11b: {label: anchored-quote paths of the object}
+    anchoring_open = {}                               # B4 review 1: {label: paths whose anchoring is open (W = U)}
+    RU = []                                           # B4 review 1: anchoring-dependent R hits under W = U (value U)
     all_logs = []
     for run in owners:
         all_logs += _jl(logical(root, f"{LEDGER}/{run}/READ-LOG.jsonl")) or []
@@ -244,10 +246,16 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         rows = set(L["row_sources"])
         claims = U.claims(reg, obj)
         final_records = [obj] + reg_by.get(lab, []) + gap_by.get(lab, [])
-        aq = E.anchored_quote_paths(obj, contents, reads, reading)       # v2.9 G1.5 rows 11 / 11b (G-LOG-0111)
+        if w_undetermined:                       # B4 review 1: W = U, anchoring cannot be evaluated — the six
+            aq = E.location_paths(obj)           # locations are stripped for the definite (F) tests and their
+            anchoring_open[lab] = set(aq)        # anchoring-dependent hits go to the undetermined channel (U)
+        else:
+            aq = E.anchored_quote_paths(obj, contents, reads, reading)   # v2.9 G1.5 rows 11 / 11b (G-LOG-0111)
+            anchoring_open[lab] = set()
         anchored_quotes[lab] = aq                                        # G-12 (row 11b) strips only these
         FR += C.s3_violations(final_records, lab, final or f"{batch}-R7", batch, quarantine_hits, None, layer_a={0},
                               anchored={0: aq})
+        RU += C.s3_anchoring_undetermined(obj, lab, final or f"{batch}-R7", batch, aq, anchoring_open[lab])
         FR += C.edge_and_s2_violations(obj, rows)
         FR += C.summary_violations(obj, files_meta) + C.lifecycle_violations(obj, files_meta)
         derived_pos[lab] = C.derived_positions(obj, files_meta)          # v2.9 D-5 / row 22: verifier-derived, reported
@@ -286,9 +294,10 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     if w_undetermined:
         # Evidence is derived from the witness: without it, E cannot be evaluated (U), never F from absent reads
         FE = []
-    preds = {"U": _value(FU), "W": _value(FW, w_undetermined), "E": _value(FE, w_undetermined), "R": _value(FR)}
+    preds = {"U": _value(FU), "W": _value(FW, w_undetermined), "E": _value(FE, w_undetermined), "R": _value(FR, bool(RU))}
     if w_undetermined:
         FW.append("R7-W UNVERIFIABLE-WITNESS: the transcript archive is absent (W = U; E = U)")
     return {"verdict": compose(preds), "predicates": preds, "failures": {"U": FU, "W": FW, "E": FE, "R": FR},
             "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided,
-            "claim_matches": claim_matches, "derived_positions": derived_pos, "anchored_quotes": anchored_quotes}
+            "claim_matches": claim_matches, "derived_positions": derived_pos, "anchored_quotes": anchored_quotes,
+            "anchoring_open": anchoring_open, "undetermined": RU}

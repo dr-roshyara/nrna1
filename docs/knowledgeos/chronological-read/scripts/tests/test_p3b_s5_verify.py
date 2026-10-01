@@ -1166,6 +1166,46 @@ class B4G12Rows10And11b(unittest.TestCase):
         o = self.o(note="n", absences={"formal": {"supplied_by": {"quote": self.PH}}})
         self.assertNotIn(self.PH, json.dumps(v.strip_quotes(o)))
 
+    def test_review_2a_format_characters_do_not_hide_a_phrase(self):
+        for t in ("see​register", "see‍the register", "regis­ter id"):
+            self.assertTrue(self.has(self.g12(self.o(note=t), {self.TLQ}), self.PTR), repr(t))
+
+    def test_review_1_undetermined_anchoring_is_never_a_failure(self):
+        und = []
+        F = v.g12_layer_a_r7(self.o(), "lab", "B-R7", "B", [], {self.TLQ}, self.C, undetermined={self.TLQ}, und_out=und)
+        self.assertEqual(F, [])
+        self.assertTrue(self.has(und, self.PTR))
+        und = []
+        F = v.g12_layer_a_r7(self.o(self.ST), "lab", "B-R7", "B", [self.ST], {self.TLQ}, self.C,
+                             undetermined={self.TLQ}, und_out=und)
+        self.assertEqual(F, [])
+        self.assertTrue(self.has(und, self.STM))
+        und = []                                            # definite (outside the six locations): F, never U
+        F = v.g12_layer_a_r7(self.o(note=self.PH), "lab", "B-R7", "B", [], {self.TLQ}, self.C,
+                             undetermined={self.TLQ}, und_out=und)
+        self.assertTrue(self.has(F, self.PTR))
+        self.assertFalse(self.has(und, self.PTR))
+        und = []                                            # register ids: definite on the full text
+        F = v.g12_layer_a_r7(self.o("B#3"), "lab", "B-R7", "B", [], {self.TLQ}, self.C, undetermined={self.TLQ},
+                             und_out=und)
+        self.assertTrue(self.has(F, self.RID))
+        self.assertEqual(und, [])
+
+    def test_review_6_fid_test_uses_the_anchored_strip_at_r7(self):
+        FID_NEEDLE = "G-01 lab: F-id "
+        o = self.o("F0007 cited", status_basis={"x": {"quote": "F0008"}})
+        F = v.fid_layer_a_r7(o, "lab", {self.TLQ}, self.C)
+        self.assertEqual(len(F), 1, F)
+        self.assertTrue(F[0].startswith(FID_NEEDLE) and "F0008" in F[0] and "outside an anchored quote" in F[0])
+        self.assertEqual(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", {self.TLQ}, self.C), [])
+        self.assertEqual(len(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", set(), self.C)), 1)
+        self.assertEqual(len(v.fid_layer_a_r7(self.o("x", note="F0009"), "lab", {self.TLQ}, self.C)), 1)
+        und = []
+        self.assertEqual(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", {self.TLQ}, self.C, undetermined={self.TLQ},
+                                          und_out=und), [])
+        self.assertEqual(len(und), 1)
+        self.assertIsNone(v.FID.search(json.dumps(v.strip_quotes(o))))           # revisions <= 6: unchanged
+
 
 if __name__ == "__main__":
     unittest.main()

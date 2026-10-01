@@ -224,29 +224,53 @@ def strip_quotes(x):
     return x
 
 
-def g12_layer_a_r7(o, lab, run, batch, statements, anchored, C):
+def g12_layer_a_r7(o, lab, run, batch, statements, anchored, C, undetermined=frozenset(), und_out=None):
     """G-12 layer A at contract revision 7 — v2.9 G1.5 rows 10 (CODE-WINS) and 11b (CONTRACT-WINS), G-LOG-0111.
     C is the R7 Reconstruction module: its ONE pointer list (POINTER ∪ POINTER7, case-insensitive, whitespace-
     normalized) and both register-id forms `[<run>:]<B>:<n>` / `<B>#<n>` on the FULL text, as S3. Only the values at
     the anchored-quote paths `anchored` (E.anchored_quote_paths, computed once in the R7 verifier) are stripped for the
     pointer and the >= 40-character register-statement tests; every other `quote` key stays scanned. `statements` are
-    whitespace-normalized. The research_time key ban is kept."""
+    whitespace-normalized. The research_time key ban is kept.
+    B4 review 1: `undetermined` = the paths whose anchoring is open (W = U; `anchored` then holds them, optimistic).
+    A pointer / statement hit that appears only when those paths are scanned is appended to `und_out`, never to F."""
     F = []
     m = C.rsid_r7(run, batch).search(C.pointer_text(o))
     if m:
         F.append(f"G-12 {lab}: register id in layer A (full text, row 10) ({m.group(0)!r})")
-    kept = C.strip_paths(o, set(anchored or ()))
-    m = C.POINTER_R7.search(C.pointer_text(kept))
-    if m:
-        F.append(f"G-12 {lab}: pointer phrase in layer A outside an anchored quote ({m.group(0)!r}; rows 10/11b)")
     if "research_time" in keys_of(o):
         F.append(f"G-12 {lab}: research_time in a layer-A record")
-    nq = [" ".join(s.split()) for s in strings(kept)]
-    for st in statements:
-        if any(st in s for s in nq):
-            F.append(f"G-12 {lab}: register statement text in a layer-A field outside an anchored quote (row 11b)")
-            break
+
+    def dependent(strip):                        # {test: message} of the anchoring-dependent tests
+        out, kept = {}, C.strip_paths(o, strip)
+        m = C.pointer_hit(kept)
+        if m:
+            out["pointer"] = (f"G-12 {lab}: pointer phrase in layer A outside an anchored quote ({m.group(0)!r}; "
+                              f"rows 10/11b)")
+        nq = [" ".join(s.split()) for s in strings(kept)]
+        if any(st in s for st in statements for s in nq):
+            out["statement"] = f"G-12 {lab}: register statement text in a layer-A field outside an anchored quote (row 11b)"
+        return out
+    aset, uset = set(anchored or ()), set(undetermined or ())
+    definite = dependent(aset)
+    F += list(definite.values())
+    if uset and und_out is not None:
+        und_out += [msg for k, msg in dependent(aset - uset).items() if k not in definite]
     return F
+
+
+def fid_layer_a_r7(o, lab, anchored, C, undetermined=frozenset(), und_out=None):
+    """G-01 F-ids at contract revision 7 (B4 review finding 6): searched on the object with only the anchored quotes
+    stripped (the same set as g12_layer_a_r7), so an F-id under any other `quote` key fails. Revisions <= 6 keep
+    strip_quotes. Under W = U an F-id that appears only in an anchoring-open quote goes to `und_out`, never to F."""
+    aset, uset = set(anchored or ()), set(undetermined or ())
+    m = FID.search(json.dumps(C.strip_paths(o, aset), ensure_ascii=False))
+    if m:
+        return [f"G-01 {lab}: F-id {m.group(0)} outside an anchored quote (row 11b)"]
+    if uset and und_out is not None:
+        m = FID.search(json.dumps(C.strip_paths(o, aset - uset), ensure_ascii=False))
+        if m:
+            und_out.append(f"G-01 {lab}: F-id {m.group(0)} outside an anchored quote (row 11b)")
+    return []
 
 
 def strings(x):
@@ -504,7 +528,7 @@ def verify(batch, root=None, run=None):
     reg = [r for r in reg if "__parse_error__" not in r]
     gap = [g for g in gap if "__parse_error__" not in g]
     rlog = [e for e in readlog if "__parse_error__" not in e]
-    r7res, r7c = None, None
+    r7res, r7c, r7_und = None, None, []           # r7_und: B4 review 1, anchoring-dependent hits under W = U
     if rev7 and not run.endswith("-R7"):         # mismatch already recorded as an R7 failure; probe no path
         r6_fail, r6_cov, blog = [], {}, []
         foreign = list(rlog)
@@ -701,8 +725,10 @@ def verify(batch, root=None, run=None):
         if rev7:                                 # B4: G1.5 rows 10 / 11b (G-LOG-0111); revisions ≤ 6 below, unchanged
             if r7c is None:
                 r7c = _load("p3b_s5_r7_reconstruction", "p3b_s5_r7_reconstruction.py")
-            F += g12_layer_a_r7(o, lab, run, batch, statements,
-                                ((r7res or {}).get("anchored_quotes") or {}).get(lab) or set(), r7c)
+            aq7 = ((r7res or {}).get("anchored_quotes") or {}).get(lab) or set()
+            open7 = ((r7res or {}).get("anchoring_open") or {}).get(lab) or set()     # B4 review 1 (W = U)
+            F += g12_layer_a_r7(o, lab, run, batch, statements, aq7, r7c, undetermined=open7, und_out=r7_und)
+            F += fid_layer_a_r7(o, lab, aq7, r7c, undetermined=open7, und_out=r7_und)  # B4 review 6
         else:
             rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
             m = rsid.search(txt) or POINTER.search(ptxt)
@@ -715,9 +741,9 @@ def verify(batch, root=None, run=None):
                 if any(st in s for s in nq):
                     F.append(f"G-12 {lab}: register statement text in a layer-A field")
                     break
-        mf = FID.search(ptxt)
-        if mf:
-            F.append(f"G-01 {lab}: F-id {mf.group(0)} outside a quote")
+            mf = FID.search(ptxt)
+            if mf:
+                F.append(f"G-01 {lab}: F-id {mf.group(0)} outside a quote")
         # ------------------------------------------------ semantic_status
         mech = sl.get("semantic_status_mechanical") or {}
         ss, rule, note = o.get("semantic_status"), o.get("semantic_status_rule"), o.get("semantic_status_note")
@@ -1184,6 +1210,13 @@ def verify(batch, root=None, run=None):
                 by_pred[k] = r7res["failures"][k] + by_pred[k]
                 if by_pred[k] and not (k == "W" and preds[k] == "U" and all("UNVERIFIABLE-WITNESS" in y for y in by_pred[k])):
                     preds[k] = "F"
+            # B4 review 1: anchoring-dependent layer-A hits under W = U (S3 from verify_r7; G-12 / G-01 here) are
+            # undetermined — a note and a U value of the owning predicate, never F
+            for x in (r7res.get("undetermined") or []) + r7_und:
+                N.append("UNDETERMINED (no witness): " + x)
+                p = "U" if x.split(" ", 1)[0] == "G-01" else "R"
+                if preds[p] == "T":
+                    preds[p] = "U"
         verdict = r7v.compose(preds) if r7res is not None else "BATCH-FAIL"
         F = [x for k in ("U", "W", "E", "R") for x in by_pred[k]]
     # ---------------------------------------------------------------- report

@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import re
+import unicodedata
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -183,20 +184,31 @@ def _pointer_norm(text):
     return re.sub(r"\s*:\s*", ":", t)
 
 
-def _ws_values(x):
+def _ws_values(x, cf_space=False):
     """Every string value whitespace-normalized, so a newline or tab inside a value cannot split a phrase (keys are
-    kept as they are: normalizing them could merge two keys and drop a value from the scan)."""
+    kept as they are: normalizing them could merge two keys and drop a value from the scan). cf_space: Unicode format
+    (Cf) characters become a space first (B4 review 2a; _range_norm would delete them)."""
     if isinstance(x, dict):
-        return {k: _ws_values(v) for k, v in x.items()}
+        return {k: _ws_values(v, cf_space) for k, v in x.items()}
     if isinstance(x, list):
-        return [_ws_values(v) for v in x]
-    return " ".join(x.split()) if isinstance(x, str) else x
+        return [_ws_values(v, cf_space) for v in x]
+    if isinstance(x, str):
+        if cf_space:
+            x = "".join(" " if unicodedata.category(ch) == "Cf" else ch for ch in x)
+        return " ".join(x.split())
+    return x
 
 
-def pointer_text(x):
+def pointer_text(x, cf_space=False):
     """Row 10: the text the one pointer list and the register-id forms are matched on (Unicode-, whitespace- and
     colon-normalized; whitespace inside a string value is normalized before JSON escaping)."""
-    return _pointer_norm(json.dumps(_ws_values(x), ensure_ascii=False))
+    return _pointer_norm(json.dumps(_ws_values(x, cf_space), ensure_ascii=False))
+
+
+def pointer_hit(x):
+    """The one pointer list on x (row 10). B4 review 2a: matched with Cf characters deleted (soft hyphen inside a word)
+    AND with Cf characters as a space (zero-width joiner between words); either match is a hit."""
+    return POINTER_R7.search(pointer_text(x)) or POINTER_R7.search(pointer_text(x, cf_space=True))
 
 
 def rsid_r7(run, batch):
@@ -233,14 +245,28 @@ def s3_violations(records, label, run, batch, quarantine_hits=None, sets=None, l
             full = {k: v for k, v in r.items() if k not in ("run_id", "batch_id")}
             if rsid.search(pointer_text(full)):
                 out.append(f"R7-R S3 {label}: record {i}: register id in layer A (full text, row 10)")
-            if POINTER_R7.search(pointer_text(strip_paths(full, set((anchored or {}).get(i) or ())))):
-                out.append(f"R7-R S3 {label}: record {i}: pointer phrase in layer A outside an anchored quote "
-                           f"(rows 10/11)")
+            if pointer_hit(strip_paths(full, set((anchored or {}).get(i) or ()))):
+                out.append(_s3_pointer_msg(label, i))
         if quarantine_hits is not None:
             nl, nf = quarantine_hits(txt, label, sets)
             if nl or nf:
                 out.append(f"R7-R S3 {label}: record {i}: quarantine hit")
     return out
+
+
+def _s3_pointer_msg(label, i):
+    return f"R7-R S3 {label}: record {i}: pointer phrase in layer A outside an anchored quote (rows 10/11)"
+
+
+def s3_anchoring_undetermined(record, label, run, batch, anchored, open_paths, i=0):
+    """B4 review finding 1: when anchoring cannot be evaluated (W = U), `anchored` holds every anchored-location path
+    (optimistic) and `open_paths` those whose anchoring is open. A pointer hit that appears ONLY when the open paths
+    are scanned is anchoring-dependent: returned here (for the undetermined channel), never an S3 failure. A hit that
+    s3_violations already reports with `anchored` is definite (F) and is not repeated."""
+    full = {k: v for k, v in record.items() if k not in ("run_id", "batch_id")}
+    if not open_paths or pointer_hit(strip_paths(full, set(anchored))):
+        return []
+    return [_s3_pointer_msg(label, i)] if pointer_hit(strip_paths(full, set(anchored) - set(open_paths))) else []
 
 
 def empty_violations(obj, claims):

@@ -950,7 +950,7 @@ class B4LayerAPointers(R7):
     def st_phrase(self):
         if B4LayerAPointers.STATE is None:
             s = obj(base(), SGL_LAB)["timeline"][0]["source_id"]
-            unit = f"synthetic {s} {FX.marker(s)} {self.PH}; ref {FX.OB}#3\n"
+            unit = f"synthetic {s} {FX.marker(s)} {self.PH}; ref {FX.OB}#3; cites F0007\n"
             raw = (unit * (3000 // len(unit) + 1)).encode("utf-8")
 
             def mut(ctx, plan):
@@ -993,6 +993,56 @@ class B4LayerAPointers(R7):
         body = self.fails(m, "R", "register id in layer A (full text", st=st)
         self.assertTrue(self.tagged(body, "G-12 ", "register id in layer A (full text"))
         self.assertTrue(self.tagged(body, "R7-R S3 ", "register id in layer A (full text"))
+
+    # B4 review fixes: finding 1 (W = U: anchoring cannot be evaluated) and finding 6 (G-01 F-ids at R7)
+    def no_archive(self, x):
+        x["no_archive"] = True
+
+    def undetermined(self, st, mutate):
+        body = FX.verify(st, mutate)
+        self.assertEqual(body["result"], "BATCH-UNDETERMINED", [x[:160] for x in body["failures"][:8]])
+        return body
+
+    def test_review_1_no_archive_anchored_location_phrase_is_undetermined(self):
+        st, s = self.st_phrase()
+        body = self.undetermined(st, self.no_archive)
+        self.assertFalse([x for x in body["failures"] if self.PTR in x])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): G-12 ") and self.PTR in n])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): R7-R S3 ") and self.PTR in n])
+        self.assertEqual(body["predicates"]["R"], "U")
+
+    def test_review_1_no_archive_phrase_outside_the_six_locations_still_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            self.no_archive(x)
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": self.PH})
+        body = FX.verify(st, m)
+        self.assertEqual(body["result"], "BATCH-FAIL")
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_review_6_fid_in_an_anchored_quote_passes_and_is_undetermined_without_witness(self):
+        st, s = self.st_phrase()
+        q = lambda x: obj(x, SGL_LAB)["timeline"][0]["states"].update(quote="cites F0007")
+        self.passes(st=st, mutate=q)
+        body = self.undetermined(st, lambda x: (q(x), self.no_archive(x)))
+        self.assertFalse([x for x in body["failures"] if x.startswith("G-01 ")])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): G-01 ")])
+
+    def test_review_6_fid_under_a_non_anchored_quote_key_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": "cites F0007"})
+        body = FX.verify(st, m)
+        self.assertEqual(body["result"], "BATCH-FAIL")
+        self.assertTrue(self.tagged(body, "G-01 ", "outside an anchored quote"))
 
 
 if __name__ == "__main__":
