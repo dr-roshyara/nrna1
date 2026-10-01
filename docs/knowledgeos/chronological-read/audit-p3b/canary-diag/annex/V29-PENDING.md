@@ -15,3 +15,14 @@ Items the v2.9 addendum text must contain, collected during engineering. Each na
 | P-9 | Cause-mapping entries: the R7-E `[PARSE]` family (malformed JSON line, not UTF-8, record/fact not an object, non-scalar source_id/fact_id, facts or pair_evidence_checks not a list, malformed pair check) = retirable agent failures; R7-U `stage2_dispositions[*].hit_key` untyped = a non-copied anchor carrying an S-id (own cause, distinct from a genuinely untyped location); the tool-artifact refusal (`MalformedToolArtifact`) = class S, non-retirable | H3HKP-REVIEW §3 |
 | P-10 | Document: [PARSE] failures sit in the E predicate, which is cleared to U when the transcript archive is absent (W = U, E = U by design); and "record i" counts parsed records, not file lines | H3HKP-REVIEW finding 6 |
 | P-11 | Docstring nit: r7_evidence module text still says "agent READ-LOG"; the READ-LOG is reader-written (tool artifact) | H3HKP-REVIEW §2 |
+
+## Resolution of the v2.9 draft's OPEN items (orchestrator, 2026-10-01)
+
+| OPEN | Resolution |
+|---|---|
+| 1, 2 | filled at the merge (group C): the v2.9 sha, the adopting G-LOG and the pinned v2.8 verifier commit |
+| 3 | decided by package v4.1 H1 (G-LOG-0110): `later_*` lists are candidates, filtered by verifier-derived precedence; T74's expected result changes accordingly (group B2) |
+| 4, 5, 7, 10, 11 | engineering details, fixed by the implementing group and listed in v2.9 before G3 |
+| 6 | row 4 (adopted) is enforced: a SYNTHESIS run's permitted writes exclude file-reading-records.jsonl (a residual write is W8) — group B5 |
+| 8 | PROPOSED class S for the W5 assembly-binding string (post-assembly tampering or orchestrator defect); binding only through the human's G3 approval of the v2.9 text |
+| 9 | PROPOSED class A2 for the [PARSE] family (the existing "R7-E except W6" row); binding only through G3 |
