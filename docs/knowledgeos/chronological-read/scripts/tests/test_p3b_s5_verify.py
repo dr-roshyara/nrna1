@@ -944,6 +944,31 @@ class MalformedToolArtifactRefusal(unittest.TestCase):
             with self.assertRaises(r7v.MalformedToolArtifact):
                 r7v._jl(q)
             self.assertTrue(issubclass(r7v.MalformedToolArtifact, OSError))
+            w = os.path.join(d, "WITNESS-DIGESTS.json")                    # H3HKP-REVIEW 5: wrong shape → refusal
+            open(w, "w").write("[1, 2]")
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(w)
+            b = os.path.join(d, "R7-PLAN.json")                            # non-UTF-8 → refusal
+            open(b, "wb").write(b'{"a": "\xff\xfe"}')
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(b)
+            g = os.path.join(d, "file-reading-records.jsonl")              # agent file: non-UTF-8 → [PARSE]
+            open(g, "wb").write(b'{"source_id": "S1"}\n\xff\xfe\n')
+            F = []
+            out = r7v._jl_agent(g, F, "R7-E R1: file-reading-records.jsonl")
+            self.assertTrue([f for f in F if "[PARSE]" in f])
+            self.assertIsInstance(out, list)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_read_jsonl_non_object_lines_are_parse_errors(self):
+        d = tempfile.mkdtemp(prefix="objs-")
+        try:
+            p = os.path.join(d, "objects.jsonl")
+            open(p, "w").write('{"working_label": "a"}\n7\n"text"\n[1]\n')
+            out = v.read_jsonl(p)
+            self.assertEqual(sum(1 for r in out if "__parse_error__" in r), 3)
+            self.assertTrue(all(isinstance(r, dict) for r in out))
         finally:
             shutil.rmtree(d, ignore_errors=True)
 

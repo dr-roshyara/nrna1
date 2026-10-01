@@ -119,6 +119,28 @@ class MalformedAgentRecords(unittest.TestCase):
         F, _ = self.check(["not an object", {"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": []}])
         self.assertTrue([f for f in F if "[PARSE]" in f and "record" in f])
 
+    def test_non_string_fact_kind(self):
+        F, _ = self.check([{"source_id": "S1", "reading_state": "WHOLE-FILE",
+                            "facts": [{"fact_id": "F1", "kind": ["TIMELINE"], "quote": "alpha beta gamma"}]}])
+        self.assertTrue([f for f in F if "kind" in f])
+
+    def test_malformed_pair_evidence_checks(self):
+        for bad in ("a string", [1, 2], 7, [{"pair_id": ["RP1"], "supports": "YES", "quote": "q"}],
+                    [{"pair_id": "RP1", "supports": "YES", "quote": ["q"]}]):
+            with self.subTest(bad=bad):
+                recs = [{"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": [], "pair_evidence_checks": bad}]
+                F, _ = self.check(recs)
+                self.assertTrue([f for f in F if "[PARSE]" in f and "pair" in f], F)
+                for r in E._well_formed_records(recs):
+                    for ck in r.get("pair_evidence_checks") or []:
+                        self.assertIsInstance(ck, dict)
+                        self.assertIsInstance(ck.get("pair_id"), str)
+
+    def test_quote_violations_with_non_object_states(self):
+        for st in (5, [1], "x"):
+            obj = {"working_label": "lab", "timeline": [{"source_id": "S1", "states": st}]}
+            self.assertIsInstance(E.quote_violations(obj, {"S1": RAW}, [], {"R1"}), list)
+
     def test_facts_not_a_list(self):
         F, _ = self.check([{"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": {"F1": {}}}])
         self.assertTrue([f for f in F if "[PARSE]" in f])

@@ -12,3 +12,6 @@ Items the v2.9 addendum text must contain, collected during engineering. Each na
 | P-6 | Document: `states[sid]` is per source, last reading run wins (inherited, unchanged) | H1C-REVIEW §1 |
 | P-7 | State that the R6 claim-evidence and S3-LINT paths remain R6-only (p3b_s5_r6*.py untouched) | H1C-REVIEW §4 |
 | P-8 | Pre-existing: an unhashable `fact_id` (list/dict) raises in `facts_index`; covered by H3 parse robustness (row 68) | H1C-REVIEW §3 |
+| P-9 | Cause-mapping entries: the R7-E `[PARSE]` family (malformed JSON line, not UTF-8, record/fact not an object, non-scalar source_id/fact_id, facts or pair_evidence_checks not a list, malformed pair check) = retirable agent failures; R7-U `stage2_dispositions[*].hit_key` untyped = a non-copied anchor carrying an S-id (own cause, distinct from a genuinely untyped location); the tool-artifact refusal (`MalformedToolArtifact`) = class S, non-retirable | H3HKP-REVIEW §3 |
+| P-10 | Document: [PARSE] failures sit in the E predicate, which is cleared to U when the transcript archive is absent (W = U, E = U by design); and "record i" counts parsed records, not file lines | H3HKP-REVIEW finding 6 |
+| P-11 | Docstring nit: r7_evidence module text still says "agent READ-LOG"; the READ-LOG is reader-written (tool artifact) | H3HKP-REVIEW §2 |

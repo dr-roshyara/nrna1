@@ -309,7 +309,8 @@ def typing_violations(reg, obj, stage1_keys=frozenset()):
     F = []
     for p, raw, v, el, parent in discover(obj):
         if (p == "stage2_dispositions[*].hit_key" and isinstance(v, str) and isinstance(parent, dict)
-                and parent.get("hit_kind") == "ledger" and (parent.get("source_id"), v) in stage1_keys):
+                and parent.get("hit_kind") == "ledger" and isinstance(parent.get("source_id"), str)
+                and (parent.get("source_id"), v) in stage1_keys):
             continue
         row, _ = type_of(reg, obj, raw)
         if row is None:

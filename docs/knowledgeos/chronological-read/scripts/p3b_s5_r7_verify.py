@@ -58,37 +58,56 @@ class MalformedToolArtifact(OSError):
     (main catches OSError) — never a retirable BATCH-FAIL and never a raw exception."""
 
 
+def _tool_refusal(path, why):
+    return MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({why})")
+
+
 def _jl(path):
+    """A TOOL-written JSONL artifact: every line a JSON object, UTF-8; anything else is a refusal (class S)."""
     if not path or not os.path.isfile(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        try:
-            return [json.loads(x) for x in f if x.strip()]
-        except json.JSONDecodeError as e:
-            raise MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({e.msg})") from None
+    try:
+        with open(path, encoding="utf-8") as f:
+            out = [json.loads(x) for x in f if x.strip()]
+    except json.JSONDecodeError as e:
+        raise _tool_refusal(path, e.msg) from None
+    except UnicodeDecodeError:
+        raise _tool_refusal(path, "not UTF-8") from None
+    if any(not isinstance(x, dict) for x in out):
+        raise _tool_refusal(path, "a line is not a JSON object")
+    return out
 
 
 def _js(path):
+    """A TOOL-written JSON artifact: a JSON object, UTF-8; anything else is a refusal (class S)."""
     if not path or not os.path.isfile(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        try:
-            return json.load(f)
-        except json.JSONDecodeError as e:
-            raise MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({e.msg})") from None
+    try:
+        with open(path, encoding="utf-8") as f:
+            out = json.load(f)
+    except json.JSONDecodeError as e:
+        raise _tool_refusal(path, e.msg) from None
+    except UnicodeDecodeError:
+        raise _tool_refusal(path, "not UTF-8") from None
+    if not isinstance(out, dict):
+        raise _tool_refusal(path, "not a JSON object")
+    return out
 
 
 def _jl_agent(path, F, tag):
-    """H3: an AGENT-authored JSONL file; a line that does not parse is a coded failure (F), never an exception."""
+    """H3: an AGENT-authored JSONL file; a line that does not parse (JSON or UTF-8) is a coded failure (F), never an
+    exception. Non-object lines are returned and reported by E.record_violations."""
     if not path or not os.path.isfile(path):
         return None
     out = []
-    with open(path, encoding="utf-8") as f:
-        for n, x in enumerate(f, 1):
-            if not x.strip():
+    with open(path, "rb") as f:
+        for n, raw in enumerate(f, 1):
+            if not raw.strip():
                 continue
             try:
-                out.append(json.loads(x))
+                out.append(json.loads(raw.decode("utf-8")))
+            except UnicodeDecodeError:
+                F.append(f"{tag} line {n}: not UTF-8 [PARSE]")
             except json.JSONDecodeError:
                 F.append(f"{tag} line {n}: malformed JSON [PARSE]")
     return out

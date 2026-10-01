@@ -114,9 +114,22 @@ def _hashable(v):
         return False
 
 
+def _good_pair_check(ck):
+    return isinstance(ck, dict) and isinstance(ck.get("pair_id"), str) and isinstance(ck.get("quote", ""), (str, type(None)))
+
+
 def _well_formed_records(recs):
-    """H3 parse robustness (G-LOG-0110): only object records with a hashable source_id."""
-    return [x for x in recs or [] if isinstance(x, dict) and _hashable(x.get("source_id"))]
+    """H3 parse robustness (G-LOG-0110): only object records with a hashable source_id; their pair_evidence_checks
+    reduced to well-formed entries (a shallow copy; record_violations reports the dropped ones as [PARSE])."""
+    out = []
+    for x in recs or []:
+        if not (isinstance(x, dict) and _hashable(x.get("source_id"))):
+            continue
+        pc = x.get("pair_evidence_checks")
+        if pc is not None:
+            x = dict(x, pair_evidence_checks=[ck for ck in pc if _good_pair_check(ck)] if isinstance(pc, list) else [])
+        out.append(x)
+    return out
 
 
 def _well_formed_facts(x):
@@ -157,6 +170,13 @@ def record_violations(run, permitted, recs, cov, contents, reads):
                     F.append(f"R7-E {run} {x.get('source_id')}: fact {j} is not a JSON object [PARSE]")
                 elif not _hashable(f.get("fact_id")):
                     F.append(f"R7-E {run} {x.get('source_id')}: fact {j} has a non-scalar fact_id [PARSE]")
+            pc = x.get("pair_evidence_checks")
+            if pc is not None and not isinstance(pc, list):
+                F.append(f"R7-E {run} {x.get('source_id')}: pair_evidence_checks is not a list [PARSE]")
+            for j, ck in enumerate(pc if isinstance(pc, list) else []):
+                if not _good_pair_check(ck):
+                    F.append(f"R7-E {run} {x.get('source_id')}: pair check {j} is malformed (object with a string "
+                             f"pair_id and quote required) [PARSE]")
     recs = _well_formed_records(recs)
     seen = collections.Counter(x.get("source_id") for x in recs)
     if set(seen) != set(permitted) or any(n != 1 for n in seen.values()):
@@ -178,7 +198,7 @@ def record_violations(run, permitted, recs, cov, contents, reads):
         iv = witnessed_intervals(reads, run, sid)
         for f in facts:
             k = f.get("kind")
-            if k not in FACT_KINDS:
+            if not isinstance(k, str) or k not in FACT_KINDS:
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: kind {k!r} outside the closed fact kinds")
                 continue
             if any(not f.get(fld) for fld in FACT_KINDS[k]):
@@ -232,7 +252,7 @@ def quote_violations(obj, contents, reads, reading_runs):
     F, lab = [], obj.get("working_label")
     qs = []
     for p in obj.get("timeline") or []:
-        if isinstance(p, dict) and (p.get("states") or {}).get("quote"):
+        if isinstance(p, dict) and isinstance(p.get("states"), dict) and p["states"].get("quote"):
             qs.append((p.get("source_id"), p["states"]["quote"], "timeline"))
     for dim, a in (obj.get("absences") or {}).items():
         sb = (a or {}).get("supplied_by") if isinstance(a, dict) else None

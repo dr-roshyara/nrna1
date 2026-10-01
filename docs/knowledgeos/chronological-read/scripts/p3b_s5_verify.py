@@ -224,15 +224,27 @@ def keys_of(x):
 
 
 def read_jsonl(path):
+    """Every returned item is a dict; a line that is not UTF-8, not JSON, or not a JSON object becomes a
+    `__parse_error__` record (reported as SCHEMA parse), never an exception (H3 parse robustness, G-LOG-0110)."""
     out = []
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for n, line in enumerate(f, 1):
-                if line.strip():
-                    try:
-                        out.append(json.loads(line))
-                    except json.JSONDecodeError as e:
-                        out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: {e.msg}", "__raw__": line})
+        with open(path, "rb") as f:
+            for n, raw in enumerate(f, 1):
+                if not raw.strip():
+                    continue
+                try:
+                    line = raw.decode("utf-8")
+                    x = json.loads(line)
+                except UnicodeDecodeError:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8", "__raw__": ""})
+                    continue
+                except json.JSONDecodeError as e:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: {e.msg}", "__raw__": line})
+                    continue
+                if not isinstance(x, dict):
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not a JSON object", "__raw__": line})
+                    continue
+                out.append(x)
     return out
 
 

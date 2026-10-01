@@ -175,6 +175,10 @@ class HitKeyCopyExemption(unittest.TestCase):
         o = obj(stage2_dispositions=[self.disp()])
         self.assertTrue([x for x in U.typing_violations(REG, o) if "hit_key" in x])
 
+    def test_list_valued_source_id_does_not_crash(self):
+        """H3HKP-REVIEW finding 1 (regression of the exemption): an unhashable source_id is simply not exempt."""
+        self.assertTrue(self.untyped(self.disp(sid=["S0001"])))
+
     def test_other_locations_still_typed(self):
         d = dict(self.disp(), method="WHOLE-FILE S0042")          # `method` has no registry row (reason is META)
         o = obj(stage2_dispositions=[d])
