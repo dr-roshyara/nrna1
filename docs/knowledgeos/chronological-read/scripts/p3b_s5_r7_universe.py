@@ -468,6 +468,11 @@ def _b3_object_violations(obj, tl):
     return F + _common_formats(obj, obj=True)
 
 
+def _member(v, allowed):
+    """Membership that never raises on an agent-written unhashable value (B3-REVIEW finding 1; H3 coded failures)."""
+    return isinstance(v, str) and v in allowed
+
+
 def register_violations(r, run, batch):
     """v2.9 B3 (G-LOG-0111): register-record rows 7a (supporting_evidence[*], historical_anchor[*] closed), 31b, 32a-e,
     34. The record's top level stays open (row 7b); the forbidden status keys are checked by p3b_s5_verify (G-09)."""
@@ -481,12 +486,12 @@ def register_violations(r, run, batch):
         for j, t in enumerate(tps):
             if not (isinstance(t, str) and (t in SEED_TOPICS or PROPOSED_TOPIC.fullmatch(t))):
                 F.append(f"topics[{j}] is neither a rev3 §13.3 seed topic nor PROPOSED:<NAME> (row 32a)")
-    if "claim_type" in r and r["claim_type"] not in CLAIM_TYPES:
+    if "claim_type" in r and not _member(r["claim_type"], CLAIM_TYPES):
         F.append("claim_type outside the closed rev3 §13.9b enum (row 32b)")
-    if "external_correspondence" in r and r["external_correspondence"] not in EXTERNAL_CORRESPONDENCE:
+    if "external_correspondence" in r and not _member(r["external_correspondence"], EXTERNAL_CORRESPONDENCE):
         F.append("external_correspondence outside the rev3 §13.12 enum (row 32b)")
     kind = r.get("kind")
-    if kind in EXECUTION_IMPACT and r.get("execution_impact") not in EXECUTION_IMPACT[kind]:
+    if _member(kind, EXECUTION_IMPACT) and not _member(r.get("execution_impact"), EXECUTION_IMPACT[kind]):
         F.append(f"{kind} without an execution_impact in its per-kind enum (row 32c)")
     for j, ev in enumerate(_as_list(r.get("supporting_evidence"))):
         if not isinstance(ev, dict):

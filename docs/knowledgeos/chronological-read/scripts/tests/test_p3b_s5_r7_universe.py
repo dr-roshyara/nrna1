@@ -442,6 +442,12 @@ class B3Register(unittest.TestCase):
 
     def test_valid_record_and_open_top_level(self):
         self.assertEqual(self.f(reg_rec()), [])
+
+    def test_non_string_kind_is_no_exception(self):
+        """B3-REVIEW finding 1: an agent-written non-string `kind` must never raise (H3: coded failure only)."""
+        for k in (["x"], {}, 7):
+            with self.subTest(kind=k):
+                self.assertIsInstance(self.f(reg_rec(kind=k)), list)
         self.assertEqual(self.f(reg_rec(free_content_key="x")), [])            # row 7b: top level open
 
     def test_31b_epistemic_class(self):
