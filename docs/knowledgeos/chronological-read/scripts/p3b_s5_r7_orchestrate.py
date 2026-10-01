@@ -123,7 +123,7 @@ def record_ids_block(run, batch, index):
     return [f"RECORD IDS (R7 addendum §2.6): in every object, register and P1-gap record you write, run_id is {asm};",
             f"  rs_id is {asm}:{batch}:<n> and gap_id is {asm}:{batch}:G<n>, n = {lo + 1} … {lo + 999} "
             f"(n = {lo} + k for your k-th record of that kind, in file order).",
-            f"  Your ledger directory, every reader call, the READ-LOG and every claim-evidence ref use YOUR run id {run}."]
+            f"  Your ledger directory, every reader call and the READ-LOG use YOUR run id {run}."]
 
 
 # ------------------------------------------------------------------ EG-3: hub required view lines (v2.8 §5.9a)

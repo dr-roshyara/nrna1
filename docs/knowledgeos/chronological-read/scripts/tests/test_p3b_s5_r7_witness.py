@@ -32,11 +32,13 @@ CONTENTS = {"S0101": ("synthetic S0101 line\n" * 150).encode(), "S0201": ("synth
 L01, U1, U2, SYN = f"{BATCH}-R7-L01", f"{BATCH}-R7-L02U01", f"{BATCH}-R7-L02U02", f"{BATCH}-R7-L02S"
 
 
-def outputs(with_lint=False):
+def outputs(with_lint=False, with_claim_evidence=False):
     rec = lambda s: json.dumps({"source_id": s, "reading_state": "WHOLE-FILE", "ack_tokens": [], "facts": []}) + "\n"
-    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": "", "claim-evidence.json": "{}"}
+    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": ""}
     if with_lint:                     # H1(b): S3-LINT.json is no longer a permitted write
         fin["S3-LINT.json"] = "{}"
+    if with_claim_evidence:           # H1(c): claim-evidence.json is no longer a permitted write
+        fin["claim-evidence.json"] = "{}"
     o = {L01: {f"{U.LEDGER}/{L01}/file-reading-records.jsonl": rec("S0101")},
          U1: {f"{U.LEDGER}/{U1}/file-reading-records.jsonl": rec("S0201")},
          U2: {f"{U.LEDGER}/{U2}/file-reading-records.jsonl": rec("S0202")}, SYN: {}}
@@ -114,6 +116,12 @@ class Negative(Case):
         """H1(b) (G-LOG-0110): S3-LINT.json is not a permitted write; the verifier runs S3 itself."""
         self.assertNotIn(f"{U.LEDGER}/{L01}/S3-LINT.json", U.permitted_writes(L01, "SINGLE"))
         res, _ = self.run_case(outs=outputs(with_lint=True))
+        self.fails(res, "W8")
+
+    def test_H1c_claim_evidence_write_is_w8(self):
+        """H1(c) (G-LOG-0110): claim-evidence.json is not a permitted write; the verifier searches the facts itself."""
+        self.assertNotIn(f"{U.LEDGER}/{L01}/claim-evidence.json", U.permitted_writes(L01, "SINGLE"))
+        res, _ = self.run_case(outs=outputs(with_claim_evidence=True))
         self.fails(res, "W8")
 
     # H1(b) review M3: the W5 assembly binding's other negative paths

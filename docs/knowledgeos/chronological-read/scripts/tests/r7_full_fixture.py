@@ -219,8 +219,8 @@ def run_outputs(st):
                 files[f"{U.LEDGER}/{run}/objects.jsonl"] = json.dumps(o, sort_keys=True, ensure_ascii=False) + "\n"
                 files[f"{U.LEDGER}/{run}/register.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in reg)
                 files[f"{U.LEDGER}/{run}/p1-gap.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in gap)
-                files[f"{U.LEDGER}/{run}/claim-evidence.json"] = json.dumps(st["claims"].get(run, {}), sort_keys=True)
-                # H1(b): no S3-LINT.json (not an agent write; the verifier runs S3 itself)
+                # H1(b)/(c): no S3-LINT.json and no claim-evidence.json (not agent writes; the verifier runs S3 and
+                # searches the facts itself). st["claims"] stays as the fixture's own record of the intended support.
             out[run] = files
     return out
 

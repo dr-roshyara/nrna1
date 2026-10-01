@@ -643,12 +643,23 @@ class Evidence(R7):
             o["timeline_summary"]["current_lifecycle"] = "SUPERSEDED (fixture)"
         self.fails(m, "E", "claim lifecycle:")
 
-    def test_T17_claim_evidence_repointed(self):
+    def test_T17_fact_on_unwitnessed_bytes_cannot_satisfy_a_claim(self):
+        """T17 re-expressed for H1(c) (no agent claim map): a fact whose quote is not on a page witnessed by its owning
+        run cannot satisfy a claim; the verifier's own search reports UNANCHORED."""
         def m(st):
             sgl = runs(st)[3]
-            for cid in st["claims"][sgl]:
-                st["claims"][sgl][cid] = [{"run": sgl, "source_id": "S0000", "fact_id": "F999"}]
-        self.fails(m, "E", "has no valid evidence path")
+            for rec in st["records"][sgl]:
+                for f in rec.get("facts") or []:
+                    f["quote"] = "a sentence that occurs on no witnessed page"
+        body = self.fails(m, "E", "has no valid evidence path")
+        self.assertTrue(any("UNANCHORED" in x for x in body["failures"]))
+
+    def test_H1c_claim_matches_reported_for_audit(self):
+        body = self.passes()
+        self.assertTrue(body["claim_matches"])
+        for lab, ms in body["claim_matches"].items():
+            for cid, (run, sid, fid) in ms.items():
+                self.assertTrue(run and sid and fid is not None, (lab, cid))
 
     def test_T29_quote_on_unwitnessed_pages(self):
         def m(st):

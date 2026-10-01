@@ -1117,6 +1117,7 @@ def verify(batch, root=None, run=None):
             "reading_bytes": cost, "manifest_output_sha256": mhdr.get("output_sha256")}
     if rev7:
         body["predicates"] = preds
+        body["claim_matches"] = (r7res or {}).get("claim_matches") or {}     # H1(c): the verifier's match, for audit
     return body, inputs
 
 

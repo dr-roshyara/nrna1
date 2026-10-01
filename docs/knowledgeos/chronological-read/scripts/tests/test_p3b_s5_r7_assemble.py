@@ -460,17 +460,17 @@ class RecordIdentity(unittest.TestCase):
         self.assertEqual(body["result"], "BATCH-FAIL")
         self.assertTrue(failures(body, "repeated"))
 
-    def test_T114_claim_ref_run_is_the_assembly_id_fails(self):
-        def m(st):
-            renumber_a(st)
-            run, cm = next((r, c) for r, c in sorted(st["claims"].items()) if c)
-            for refs in cm.values():
-                for ref in refs:
-                    ref["run"] = R7
-                break
-        body = FX.verify(STATE, m)
-        self.assertEqual(body["result"], "BATCH-FAIL")
-        self.assertTrue(failures(body, "R7-E"))
+    def test_T114_claim_support_is_a_reading_run_never_the_assembly_id(self):
+        """T114 re-expressed for H1(c): the agent writes no claim refs any more, so a ref naming the assembly id cannot
+        occur. The property it protected — claim support comes from a fact-owning READING run, never from the record
+        run_id `<B>-R7` — now holds for the verifier's own matches."""
+        body = FX.verify(STATE, renumber_a)
+        matches = body.get("claim_matches") or {}
+        self.assertTrue(matches)
+        runs_ = {run for ms in matches.values() for run, _, _ in ms.values()}
+        self.assertNotIn(R7, runs_)
+        owners = U.run_owner(STATE["plan"])
+        self.assertTrue(all(owners[r][1] in ("UNIT", "SINGLE") for r in runs_), runs_)
 
     def test_T115_out_of_range_n_passes_the_verifier_alone(self):
         """B's probe (probe_overflow_novacuous): a non-colliding out-of-range n is invisible to the verifier, so the

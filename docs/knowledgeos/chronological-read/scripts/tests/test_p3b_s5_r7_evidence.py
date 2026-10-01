@@ -101,20 +101,72 @@ class AckTokensDerivedNotAttested(unittest.TestCase):
 
 
 class Claims(unittest.TestCase):
-    def test_claim_resolution_and_whole_file(self):
-        w = reads("R1", "S1", range(1, len(PAGES) + 1))
-        cov = E.coverage(w)
-        rec = {"source_id": "S1", "reading_state": "WHOLE-FILE",
-               "facts": [{"fact_id": "F1", "kind": "TIMELINE", "change_candidate": "CONTRADICTS", "quote": "alpha beta gamma"}]}
-        claim = {"id": "timeline:S1", "kind": "TIMELINE", "source": "S1", "fields": {}, "whole": True}
+    """H1(c) (G-LOG-0110, package v4.1): no agent-authored claim map. The verifier searches the label's reading-run
+    facts for a qualifying fact itself; a failing claim carries a code (precedence RUN-NOT-READING > NO-FACT-OF-KIND >
+    FIELD-MISMATCH > UNANCHORED > NOT-WHOLE, i.e. the evaluation order; across candidates the highest-precedence code is
+    reported) and the number of candidates examined; the minimal qualifying (run, source, fact_id) under the
+    canonical-JSON order is recorded for audit."""
+
+    W_ALL = reads("R1", "S1", range(1, len(PAGES) + 1))
+    CLAIM = {"id": "timeline:S1", "kind": "TIMELINE", "source": "S1", "fields": {}, "whole": True}
+
+    def run_claims(self, facts, claim=None, reading_state="WHOLE-FILE", w=None, matches=None):
+        w = self.W_ALL if w is None else w
+        rec = {"source_id": "S1", "reading_state": reading_state, "facts": facts}
         idx = E.facts_index({"R1": [rec]}, {"S1": RAW}, w)
-        ok = E.claim_violations([claim], {"timeline:S1": [{"run": "R1", "source_id": "S1", "fact_id": "F1"}]}, idx,
-                                {"S1": "WHOLE-FILE"}, cov, {"R1"}, "lab")
-        self.assertEqual(ok, [])
-        self.assertTrue(E.claim_violations([claim], {}, idx, {"S1": "WHOLE-FILE"}, cov, {"R1"}, "lab"))
-        partial = E.coverage(w[:-1])
-        self.assertTrue(E.claim_violations([claim], {"timeline:S1": [{"run": "R1", "source_id": "S1", "fact_id": "F1"}]},
-                                           idx, {"S1": "READ-PARTIAL"}, partial, {"R1"}, "lab"))
+        return E.claim_violations([claim or self.CLAIM], idx, {"S1": reading_state}, E.coverage(w), {"R1"}, "lab",
+                                  matches=matches)
+
+    @staticmethod
+    def fact(fid="F1", quote="alpha beta gamma", **kw):
+        return dict({"fact_id": fid, "kind": "TIMELINE", "change_candidate": "CONTRADICTS", "quote": quote}, **kw)
+
+    def test_claim_resolves_by_search_and_records_the_match(self):
+        m = {}
+        self.assertEqual(self.run_claims([self.fact()], matches=m), [])
+        self.assertEqual(m, {"timeline:S1": ["R1", "S1", "F1"]})
+
+    def test_no_fact_of_kind(self):
+        F = self.run_claims([dict(self.fact(), kind="BIRTH", birth_kind="term")])
+        self.assertEqual(len(F), 1)
+        self.assertIn("NO-FACT-OF-KIND", F[0])
+        self.assertIn("candidates=0", F[0])
+
+    def test_field_mismatch(self):
+        claim = dict(self.CLAIM, id="birth:term:S1", kind="BIRTH", fields={"birth_kind": "term"})
+        F = self.run_claims([self.fact(kind="BIRTH", birth_kind="concept")], claim=claim)
+        self.assertIn("FIELD-MISMATCH", F[0])
+        self.assertIn("candidates=1", F[0])
+
+    def test_unanchored(self):
+        F = self.run_claims([self.fact(quote="fabricated sentence not in the source")])
+        self.assertIn("UNANCHORED", F[0])
+
+    def test_not_whole(self):
+        F = self.run_claims([self.fact()], reading_state="READ-PARTIAL", w=self.W_ALL[:-1])
+        self.assertIn("NOT-WHOLE", F[0])
+
+    def test_precedence_across_candidates(self):
+        claim = dict(self.CLAIM, id="birth:term:S1", kind="BIRTH", fields={"birth_kind": "term"})
+        F = self.run_claims([self.fact("F1", kind="BIRTH", birth_kind="concept"),
+                             self.fact("F2", kind="BIRTH", birth_kind="term", quote="not in the source at all")], claim=claim)
+        self.assertIn("FIELD-MISMATCH", F[0])                 # FIELD-MISMATCH > UNANCHORED
+        self.assertIn("candidates=2", F[0])
+
+    def test_deterministic_minimal_match(self):
+        m = {}
+        self.assertEqual(self.run_claims([self.fact("F2"), self.fact("F10")], matches=m), [])
+        self.assertEqual(m["timeline:S1"], ["R1", "S1", "F10"])          # canonical JSON order: "F10" < "F2"
+
+    def test_non_string_fact_id_is_ordered(self):
+        m = {}
+        self.assertEqual(self.run_claims([self.fact(7), self.fact("F1")], matches=m), [])
+        self.assertIn(m["timeline:S1"][2], (7, "F1"))
+
+    def test_claim_resolution_and_whole_file(self):
+        self.assertEqual(self.run_claims([self.fact()]), [])
+        self.assertTrue(self.run_claims([]))
+        self.assertTrue(self.run_claims([self.fact()], reading_state="READ-PARTIAL", w=self.W_ALL[:-1]))
 
     def test_T96_input_read_is_never_evidence(self):
         rec = {"source_id": "S1", "reading_state": "WHOLE-FILE",

@@ -152,6 +152,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     cov = E.coverage(reads)
     cov_by_label = {}
     binary_decided = {}                               # v2.6-DC3: conforming decided binaries per label (G-04 coverage)
+    claim_matches = {}                                # H1(c): {label: {claim id: [run, source, fact_id]}} for audit
     all_logs = []
     for run in owners:
         all_logs += _jl(logical(root, f"{LEDGER}/{run}/READ-LOG.jsonl")) or []
@@ -190,8 +191,8 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         cov_by_label[lab] = {s: {"complete": v["complete"], "have": v["have"], "n": v["n"], "bad": 0}
                              for (r, s), v in cov.items() if r in reading}
         idx = E.facts_index(records_by_run, contents, reads)
-        claim_map = _js(logical(root, f"{LEDGER}/{final}/claim-evidence.json")) or {}
-        FE += E.claim_violations(claims, claim_map, idx, states, cov, reading, lab)
+        FE += E.claim_violations(claims, idx, states, cov, reading, lab,                # H1(c): verifier-side search
+                                 matches=claim_matches.setdefault(lab, {}))
         FE += E.quote_violations(obj, contents, reads, reading)
         s2f = set() if slices[lab].get("hub") else set(slices[lab].get("stage2_files") or [])     # AF-1 (G-LOG-0101)
         bdF, b_ok, b_fh = E.binary_decision_violations(obj, L.get("binary_decisions") or {}, states, reads, reading, claims,
@@ -209,4 +210,5 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     if w_undetermined:
         FW.append("R7-W UNVERIFIABLE-WITNESS: the transcript archive is absent (W = U; E = U)")
     return {"verdict": compose(preds), "predicates": preds, "failures": {"U": FU, "W": FW, "E": FE, "R": FR},
-            "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided}
+            "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided,
+            "claim_matches": claim_matches}

@@ -152,26 +152,40 @@ def record_violations(run, permitted, recs, cov, contents, reads):
     return F
 
 
-def claim_violations(claims, claim_map, idx, states, cov, reading_runs, label):
-    """Every enumerated claim resolves to ≥1 valid ref: a fact of the right kind and fields, in a reading run of the
-    label, anchored on that run's witnessed bytes, whole-file where required."""
+CLAIM_CODES = ("RUN-NOT-READING", "NO-FACT-OF-KIND", "FIELD-MISMATCH", "UNANCHORED", "NOT-WHOLE")   # precedence order
+
+
+def claim_violations(claims, idx, states, cov, reading_runs, label, matches=None):
+    """H1(c) (G-LOG-0110): every enumerated claim resolves to ≥1 qualifying fact, found by the verifier itself (no
+    agent-authored claim map): a fact of the claim's kind at the claim's source, in a reading run of the label, with the
+    claim's fields, anchored on that run's witnessed bytes, whole-file where required. A failing claim reports the
+    highest-precedence code over its candidates (CLAIM_CODES order = the evaluation order) and the number of candidates
+    (facts of the claim's kind at its source) examined. The minimal qualifying (run, source, fact_id) under the
+    canonical-JSON order is written to `matches[claim id]` for audit."""
     F = []
     for cl in claims:
-        refs = (claim_map or {}).get(cl["id"]) or []
-        good = False
-        for ref in refs:
-            run, sid, fid = ref.get("run"), ref.get("source_id"), ref.get("fact_id")
-            f = idx.get((run, sid, fid))
-            if run not in reading_runs or f is None or sid != cl["source"] or f.get("kind") != cl["kind"]:
-                continue
-            if any(f.get(k) != v for k, v in cl["fields"].items()) or not f.get("_anchored"):
-                continue
-            if cl["whole"] and not (states.get(sid) == "WHOLE-FILE" and (cov.get((run, sid)) or {}).get("complete")):
-                continue
-            good = True
-            break
-        if not good:
-            F.append(f"R7-E {label}: claim {cl['id']} has no valid evidence path (claim → fact → record → witnessed bytes)")
+        sid = cl["source"]
+        cands = sorted(((r, s, fid) for (r, s, fid), f in idx.items()
+                        if r in reading_runs and s == sid and f.get("kind") == cl["kind"]), key=lambda k: U.canon(list(k)))
+        best, codes = None, set()
+        for run, s, fid in cands:
+            f = idx[(run, s, fid)]
+            if any(f.get(k) != v for k, v in cl["fields"].items()):
+                codes.add("FIELD-MISMATCH")
+            elif not f.get("_anchored"):
+                codes.add("UNANCHORED")
+            elif cl["whole"] and not (states.get(sid) == "WHOLE-FILE" and (cov.get((run, sid)) or {}).get("complete")):
+                codes.add("NOT-WHOLE")
+            else:
+                best = [run, s, fid]
+                break
+        if best is not None:
+            if matches is not None:
+                matches[cl["id"]] = best
+            continue
+        code = next(c for c in CLAIM_CODES if c in codes) if codes else "NO-FACT-OF-KIND"
+        F.append(f"R7-E {label}: claim {cl['id']} has no valid evidence path (claim → fact → record → witnessed bytes) "
+                 f"[{code}; candidates={len(cands)}]")
     return F
 
 
