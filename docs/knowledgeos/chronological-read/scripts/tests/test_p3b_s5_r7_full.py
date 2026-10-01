@@ -772,12 +772,47 @@ class Reconstruction(R7):
         self.passes(st=st)
 
     def test_T45_T74_lateness_without_established_precedence(self):
+        """B2 / D-5 (V29-PENDING OPEN 3, A-47): later_* are candidates; an entry without verifier-derived ESTABLISHED
+        precedence is filtered and reported (derived_positions), the batch passes."""
+        got = {}
+
         def m(st):
             o = obj(st, SGL_LAB)
             p = next(x for x in o["timeline"] if x["change_vs_previous"] == "EXTENDS")
             p["date_applies_to_file"] = "NOT-CONFIRMED"
             o["timeline_summary"]["later_refinement"] = [p["source_id"]]
-        self.fails(m, "R", "without ESTABLISHED precedence")
+            got["sid"] = p["source_id"]
+        body = self.passes(mutate=m)
+        dp = body["derived_positions"][SGL_LAB]
+        self.assertEqual(dp["later_filtered"]["later_refinement"], [got["sid"]])
+        self.assertEqual(dp["timeline"][got["sid"]], "UNDATED")
+
+    def test_D5_derived_positions_reported_on_the_positive_control(self):
+        body = self.passes()
+        self.assertTrue(body["derived_positions"])
+        for lab, dp in body["derived_positions"].items():
+            self.assertEqual(set(dp), {"timeline", "superseded_by_sources", "later_filtered"}, lab)
+
+    def test_D6_agent_edge_class_ignored(self):
+        def m(st):
+            for o in st["ctx"]["objs"]:
+                for e in o.get("dependency_edges") or []:
+                    e.pop("edge_class", None)
+        self.passes(mutate=m)
+
+    def test_row19_rejected_by_non_retracts_member_not_whole(self):
+        """B2 / row 19: the direct check fires for a rejected_by member whose point is NOT RETRACTS (no claim says
+        whole) when its source is not WHOLE-FILE."""
+        def m(st):
+            o = obj(st, SGL_LAB)
+            s = o["timeline"][1]["source_id"]
+            o["timeline_summary"]["rejected_by"] = [s]
+            sgl = runs(st)[3]
+            for r in st["records"][sgl]:
+                if r["source_id"] == s:
+                    r["reading_state"] = "READ-PARTIAL"
+            o["escalations"].append({"field": "reading", "reason": "CONTRACT-DEVIATION", "detail": f"{s} read partially"})
+        self.fails(m, "E", "lacks WHOLE-FILE with complete witnessed coverage (row 19")
 
     def test_T46_T47_T48_contradiction_target(self):
         other = obj(contra(), REV_LAB)["timeline"][0]["source_id"]                     # a point of ANOTHER object

@@ -201,6 +201,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     cov_by_label = {}
     binary_decided = {}                               # v2.6-DC3: conforming decided binaries per label (G-04 coverage)
     claim_matches = {}                                # H1(c): {label: {claim id: [run, source, fact_id]}} for audit
+    derived_pos = {}                                  # v2.9 D-5: {label: C.derived_positions(...)} for audit
     all_logs = []
     for run in owners:
         all_logs += _jl(logical(root, f"{LEDGER}/{run}/READ-LOG.jsonl")) or []
@@ -225,6 +226,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         FR += C.s3_violations(final_records, lab, final or f"{batch}-R7", batch, quarantine_hits, None, layer_a={0})
         FR += C.edge_and_s2_violations(obj, rows)
         FR += C.summary_violations(obj, files_meta) + C.lifecycle_violations(obj, files_meta)
+        derived_pos[lab] = C.derived_positions(obj, files_meta)          # v2.9 D-5 / row 22: verifier-derived, reported
         if L["path"] == "EMPTY":
             FR += C.empty_violations(obj, claims)
             continue
@@ -250,6 +252,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         binary_decided[lab] = sorted(b_ok)
         FE += E.reading_rule_violations(obj, states, claims, frozenset(b_fh))
         FE += E.census_violations(obj, states, cov, idx, reading, frozenset(b_fh))
+        FE += E.rejected_by_violations(obj, states, cov, reading)                  # v2.9 G1.5 row 19: direct check
         all_recs = [x for rs in records_by_run.values() for x in rs]
         FR += C.s1_violations(slices[lab].get("p3a_pairs") or [], lab, set(L["files"]), all_recs, contents, obj, reg_by.get(lab, []))
     if w_undetermined:
@@ -260,4 +263,4 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         FW.append("R7-W UNVERIFIABLE-WITNESS: the transcript archive is absent (W = U; E = U)")
     return {"verdict": compose(preds), "predicates": preds, "failures": {"U": FU, "W": FW, "E": FE, "R": FR},
             "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided,
-            "claim_matches": claim_matches}
+            "claim_matches": claim_matches, "derived_positions": derived_pos}

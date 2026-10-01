@@ -910,6 +910,21 @@ class ClaimMatchesReport(unittest.TestCase):
         self.assertEqual(list(out["lab"]), ["stage2:WITHHELD"])
 
 
+class DerivedPositionsReport(unittest.TestCase):
+    """B2 / D-5: the verifier-derived positions (timeline points, superseded_by_sources) and the filtered later_*
+    candidates are report data; labels, S-ids and values pass the report sanitizer, as claim_matches does."""
+
+    def test_every_element_is_sanitized(self):
+        san = lambda s: s.replace("S9999", "S####(withheld)").replace("secret", "WITHHELD")
+        dp = {"secret-lab": {"timeline": {"S9999": "2024-01-01", "S0001": "UNDATED"},
+                             "superseded_by_sources": {"S9999": "UNDATED"},
+                             "later_filtered": {"later_support": ["S9999"], "later_refinement": []}}}
+        self.assertEqual(v.report_derived_positions(dp, san),
+                         {"WITHHELD-lab": {"timeline": {"S####(withheld)": "2024-01-01", "S0001": "UNDATED"},
+                                           "superseded_by_sources": {"S####(withheld)": "UNDATED"},
+                                           "later_filtered": {"later_support": ["S####(withheld)"], "later_refinement": []}}})
+
+
 class ProductionSealCheck(unittest.TestCase):
     """H3 seal asymmetry: the production SEAL callable honours a label's allowed hold-out mentions only when a label is
     passed (the witness passes it solely for permitted-Write content); hold-out label names stay strict."""

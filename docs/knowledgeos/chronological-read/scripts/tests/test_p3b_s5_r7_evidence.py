@@ -261,5 +261,28 @@ class DecidedBinaryRowSource(unittest.TestCase):
         self.assertTrue(any("cited" in x for x in F))
 
 
+class RejectedByWholeFile(unittest.TestCase):
+    """B2 / G1.5 row 19 (INV R-2): a DIRECT check, independent of the point's class and of claim enumeration: each
+    rejected_by member's source has reading state WHOLE-FILE and complete witnessed coverage in a reading run."""
+
+    def o(self, *rb):
+        return {"working_label": "lab", "timeline_summary": {"rejected_by": list(rb)}}
+
+    def cov(self, complete):
+        return {("R1", "S0002"): {"complete": complete, "have": {1}, "n": 1}}
+
+    def test_whole_and_complete_passes(self):
+        self.assertEqual(E.rejected_by_violations(self.o("S0002"), {"S0002": "WHOLE-FILE"}, self.cov(True), {"R1"}), [])
+        self.assertEqual(E.rejected_by_violations(self.o(), {}, {}, {"R1"}), [])
+
+    def test_not_whole_or_incomplete_or_foreign_run_fails(self):
+        msg = ["R7-E lab: rejected_by member S0002 lacks WHOLE-FILE with complete witnessed coverage (row 19, INV R-2)"]
+        for states, cov, reading in (({"S0002": "READ-PARTIAL"}, self.cov(True), {"R1"}),
+                                     ({"S0002": "WHOLE-FILE"}, self.cov(False), {"R1"}),
+                                     ({"S0002": "WHOLE-FILE"}, self.cov(True), {"R2"}),
+                                     ({}, {}, {"R1"})):
+            self.assertEqual(E.rejected_by_violations(self.o("S0002"), states, cov, reading), msg, (states, reading))
+
+
 if __name__ == "__main__":
     unittest.main()

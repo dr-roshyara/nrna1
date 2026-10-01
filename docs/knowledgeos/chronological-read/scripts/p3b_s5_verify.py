@@ -1169,6 +1169,7 @@ def verify(batch, root=None, run=None):
         body["predicates"] = preds
         body["test_plan_sha256"] = dict(sorted((san(k), h) for k, h in plan_sha.items()))     # H1: verifier-derived
         body["claim_matches"] = report_claim_matches((r7res or {}).get("claim_matches") or {}, san)   # H1(c), audit
+        body["derived_positions"] = report_derived_positions((r7res or {}).get("derived_positions") or {}, san)  # D-5
     return body, inputs
 
 
@@ -1177,6 +1178,17 @@ def report_claim_matches(matches, san):
     embed source text, so every element passes the report sanitizer (as failure strings do) and is stringified."""
     return {san(str(lab)): {san(str(cid)): [san(str(x)) for x in m] for cid, m in ms.items()}
             for lab, ms in matches.items()}
+
+
+def report_derived_positions(dp, san):
+    """v2.9 D-5 / row 22: the verifier-derived positions and filtered later_* candidates as report data (R7 only).
+    Labels, S-ids and values pass the report sanitizer and are stringified, as for claim_matches."""
+    return {san(str(lab)): {"timeline": {san(str(s)): san(str(v)) for s, v in (d.get("timeline") or {}).items()},
+                            "superseded_by_sources": {san(str(s)): san(str(v))
+                                                      for s, v in (d.get("superseded_by_sources") or {}).items()},
+                            "later_filtered": {f: [san(str(s)) for s in xs]
+                                               for f, xs in (d.get("later_filtered") or {}).items()}}
+            for lab, d in dp.items()}
 
 
 def hub_rec_eq(v, rec):

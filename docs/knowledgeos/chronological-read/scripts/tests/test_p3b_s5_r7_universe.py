@@ -26,7 +26,9 @@ def obj(**kw):
                       {"source_id": "S0002", "change_vs_previous": "CONTRADICTS", "states": {"epistemic_class": "SOURCE", "quote": "q"}}],
          "timeline_summary": {"first_lexical": "ESTABLISHED-LEXICAL-BIRTH[S0001]", "later_support": [], "later_refinement": [],
                               "contradicted_by": [{"source_id": "S0002", "contradicts": "S0001"}], "rejected_by": [],
-                              "current_lifecycle": "SOURCE-CLAIMED-ACTIVE"},
+                              "current_lifecycle": "SOURCE-CLAIMED-ACTIVE",           # B2 row 17: all ten keys
+                              "first_conceptual": None, "first_formal": None, "first_operational": None,
+                              "first_governance": None},
          "births": {"lexical": "ESTABLISHED-LEXICAL-BIRTH[S0001]", "conceptual": "NOT-EVIDENCED-IN-CAPTURE",
                     "formal": "NOT-EVIDENCED-IN-CAPTURE", "operational": "NOT-EVIDENCED-IN-CAPTURE", "governance": "NOT-EVIDENCED-IN-CAPTURE"},
          "absences": {"d1": {"resolution": "FOUND", "supplied_by": {"source_id": "S0001", "anchor": "L1", "quote": "q"}},
@@ -97,6 +99,36 @@ class DiscoveryValidationTyping(unittest.TestCase):
         o = obj()
         o["timeline_summary"]["contradicted_by"].append({"source_id": "S0002", "contradicts": "S0001"})
         self.assertTrue(any("duplicate relation" in x for x in U.validation_violations(o)))
+
+    def test_B2_row14_states_quote_and_step_by_class(self):
+        """B2 / G1.5 row 14: SOURCE ⇒ non-empty quote; INFERENCE ⇒ non-empty step (not mutually exclusive)."""
+        for st, ok in (({"epistemic_class": "SOURCE", "quote": "q"}, True),
+                       ({"epistemic_class": "SOURCE", "quote": "q", "step": "s"}, True),
+                       ({"epistemic_class": "INFERENCE", "step": "s"}, True),
+                       ({"epistemic_class": "INFERENCE", "step": "s", "quote": "q"}, True),
+                       ({"epistemic_class": "SOURCE"}, False), ({"epistemic_class": "SOURCE", "quote": ""}, False),
+                       ({"epistemic_class": "SOURCE", "quote": 7}, False),
+                       ({"epistemic_class": "INFERENCE", "quote": "q"}, False),
+                       ({"epistemic_class": "INFERENCE", "step": "  "}, False)):
+            o = obj()
+            o["timeline"][1]["states"] = st
+            got = [x for x in U.validation_violations(o) if "row 14" in x]
+            want = [] if ok else [f"R7-U lab-a: timeline[1].states: {st['epistemic_class']} without a non-empty "
+                                  f"{'quote' if st['epistemic_class'] == 'SOURCE' else 'step'} (row 14)"]
+            self.assertEqual(got, want, st)
+
+    def test_B2_row17_timeline_summary_exactly_ten_keys(self):
+        o = obj()
+        del o["timeline_summary"]["first_formal"], o["timeline_summary"]["rejected_by"]
+        self.assertIn("R7-U lab-a: timeline_summary: missing keys ['first_formal', 'rejected_by'] (exactly the ten keys, "
+                      "row 17)", U.validation_violations(o))
+        self.assertEqual(len(U.TL_SUMMARY_KEYS), 10)
+
+    def test_B2_row22_superseded_position_optional(self):
+        for e, ok in (({"source_id": "S0002"}, True), ({"source_id": "S0002", "position": "anything"}, True),
+                      ({"position": "UNDATED"}, False), ({"source_id": "S0002", "x": 1}, False)):
+            o = obj(superseded_by_sources=[e])
+            self.assertEqual(not any("superseded_by_sources[0]" in x for x in U.validation_violations(o)), ok, e)
 
     def test_found_absence_discriminated_by_value(self):
         o = obj()

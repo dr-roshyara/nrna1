@@ -244,6 +244,12 @@ def validation_violations(obj):
                 F.append(f"timeline[{i}] without {k} (required)")
             elif p[k] not in CLASSES:
                 F.append(f"timeline[{i}].{k} {p[k]!r} outside the closed enum")
+        st_ = p.get("states")                     # v2.9 G1.5 row 14: class ⇒ key (not mutually exclusive)
+        if isinstance(st_, dict):
+            for cls_, key in (("SOURCE", "quote"), ("INFERENCE", "step")):
+                v = st_.get(key)
+                if st_.get("epistemic_class") == cls_ and not (isinstance(v, str) and v.strip()):
+                    F.append(f"timeline[{i}].states: {cls_} without a non-empty {key} (row 14)")
         s = p.get("source_id")
         if s in seen:
             F.append(f"timeline: duplicate point for {s} (cardinality 1 per source)")
@@ -255,6 +261,9 @@ def validation_violations(obj):
         else:
             if set(ts_) - TL_SUMMARY_KEYS:
                 F.append(f"timeline_summary: unknown keys {sorted(set(ts_) - TL_SUMMARY_KEYS)}")
+            if TL_SUMMARY_KEYS - set(ts_):                                  # v2.9 G1.5 row 17: exactly the ten keys
+                F.append(f"timeline_summary: missing keys {sorted(TL_SUMMARY_KEYS - set(ts_))} (exactly the ten keys, "
+                         f"row 17)")
             for fld in ("later_support", "later_refinement", "rejected_by"):
                 v = ts_.get(fld, [])
                 if not isinstance(v, list) or any(not (isinstance(x, str) and SID.fullmatch(x)) for x in v):
@@ -275,9 +284,11 @@ def validation_violations(obj):
                 pairs.append((e.get("source_id"), e.get("contradicts")))
             if len(pairs) != len(set(pairs)):
                 F.append("timeline_summary.contradicted_by: duplicate relation")
-    for j, e in enumerate(obj.get("superseded_by_sources") or []):
-        if not isinstance(e, dict) or set(e) != {"source_id", "position"} or not SID.fullmatch(str(e.get("source_id"))):
-            F.append(f"superseded_by_sources[{j}] must be exactly {{source_id: S-id, position}}")
+    for j, e in enumerate(obj.get("superseded_by_sources") or []):     # v2.9 D-5 / row 22: position verifier-derived;
+        if not isinstance(e, dict) or "source_id" not in e or not set(e) <= {"source_id", "position"} \
+                or not SID.fullmatch(str(e.get("source_id"))):             # not required, ignored if present
+            F.append(f"superseded_by_sources[{j}] must be {{source_id: S-id}} (an agent position is optional and "
+                     f"ignored, D-5)")
     srcs = [e.get("source_id") for e in obj.get("superseded_by_sources") or [] if isinstance(e, dict)]
     if len(srcs) != len(set(srcs)):
         F.append("superseded_by_sources: duplicate source")

@@ -338,6 +338,19 @@ def census_violations(obj, states, cov, idx, reading_runs, decided_false_hit=fro
     return F
 
 
+def rejected_by_violations(obj, states, cov, reading_runs):
+    """v2.9 G1.5 row 19 (INV R-2; registry `whole = yes`): a DIRECT check, independent of the point's class and of
+    claim enumeration — each timeline_summary.rejected_by member's source has reading state WHOLE-FILE and complete
+    witnessed coverage in a reading run of the label."""
+    F, lab = [], obj.get("working_label")
+    ts_ = obj.get("timeline_summary") if isinstance(obj.get("timeline_summary"), dict) else {}
+    rb = ts_.get("rejected_by") if isinstance(ts_.get("rejected_by"), list) else []
+    for s in dict.fromkeys(x for x in rb if isinstance(x, str)):
+        if not (states.get(s) == "WHOLE-FILE" and any((cov.get((r, s)) or {}).get("complete") for r in reading_runs)):
+            F.append(f"R7-E {lab}: rejected_by member {s} lacks WHOLE-FILE with complete witnessed coverage (row 19, INV R-2)")
+    return F
+
+
 # ---------------------------------------------------------------- W6: READ-LOG reconciliation
 def readlog_violations(witness_reads, readlog_entries, witness_refusals):
     w = collections.Counter((e["run"], e["source_id"], e["page"], e["page_sha256"]) for e in witness_reads
