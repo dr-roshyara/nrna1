@@ -163,6 +163,61 @@ class Negative(Case):
         res, _ = self.run_case(outs=o, holdout=self.seal)
         self.fails(res, "SEAL")
 
+    # H3SEAL-REVIEW fixes: reading records stay strict (S3 does not lint them); edge cases stay strict
+    def test_H3_allowed_mention_in_reading_records_is_a_seal_stop(self):
+        rel = "file-reading-records.jsonl"
+        o = outputs()
+        o[L01][f"{U.LEDGER}/{L01}/{rel}"] = o[L01][f"{U.LEDGER}/{L01}/{rel}"].rstrip("\n")[:-1] + ', "x": "S9998"}\n'
+        res, _ = self.run_case(outs=o, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    @staticmethod
+    def _with_obj_write(fn):
+        """hook: append a call built from the run's own objects.jsonl Write (gives the absolute permitted path)."""
+        def hook(cs):
+            w = next(c for c in cs if c["name"] == "Write" and c["input"]["file_path"].endswith("/objects.jsonl"))
+            return cs[:1] + [fn(w["input"]["file_path"])] + cs[1:]
+        return hook
+
+    def test_H3_extra_input_key_on_a_permitted_write_is_strict(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": "ok", "old_string": "S9998"}))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_edit_tools_on_a_permitted_path_are_strict(self):
+        for tool in ("Edit", "MultiEdit"):
+            h = self._with_obj_write(lambda p, t=tool: hf.other(t, {"file_path": p, "new_string": "S9998"}))
+            res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+            self.fails(res, "SEAL")
+
+    def test_H3_escaping_dotdot_path_is_strict(self):
+        h = self._with_obj_write(lambda p: hf.write(os.path.join(os.path.dirname(p), "..", "..", "x", "objects.jsonl"), "S9998"))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_string_content_with_holdout_is_a_seal_stop(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": ["S9999"]}))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_string_content_fails_cleanly(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": ["plain"]}))
+        res, _ = self.run_case(hooks={L01: h})
+        self.fails(res, "W8 Write with non-string content")
+
+    def test_H3_unknown_owner_is_strict(self):
+        import types
+        root = tempfile.mkdtemp(prefix="w-unknown-")
+        try:
+            path = os.path.join(root, U.LEDGER, "OB9030-R7-L99", "file-reading-records.jsonl")
+            call = types.SimpleNamespace(name="Write", input={"file_path": path, "content": "S9998"}, index=1, t_call=1.0,
+                                         t_result=2.0, text="", persisted_path=None)
+            F = []
+            W._classify([call], "OB9030-R7-L99", BATCH, {}, {}, None, root, {}, root, self.seal, set(), "a0", F)
+            self.assertTrue(any("SEAL" in f for f in F), F)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
     def test_H3_allowed_token_in_a_non_permitted_write_is_a_seal_stop(self):
         res, _ = self.run_case(hooks={L01: lambda cs: cs[:1] + [hf.write("/tmp/elsewhere.json", "S9998")] + cs[1:]},
                                holdout=self.seal)

@@ -47,6 +47,9 @@ TRL = re.compile(r"^=== END (S\d{4}) page (\d+)/(\d+) (ACK-[0-9a-f]{12}) ===$")
 CATN = re.compile(r"^\s*(\d+)\t(.*)$")
 
 
+SEAL_LABEL_FILES = ("objects.jsonl", "register.jsonl", "p1-gap.jsonl")   # H3: label-aware SEAL only for these
+
+
 def _hit(check, text, label=None):
     """A SEAL / corpus check: a callable (production: count-only common helpers, so this module never holds the
     hold-out lists — H-19 guard) or a set of tokens (synthetic tests). `label` (H3, G-LOG-0110) is passed only for the
@@ -268,8 +271,11 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
         tag = f"R7-W {run} call {c.index} ({c.name})"
         # H3 seal asymmetry (G-LOG-0110): label-aware ONLY for the content of a Write to a permitted path of a run with a
         # known owner; the path and every other input stay strict (label=None). Hold-out label names stay strict.
-        pw = (c.name == "Write" and lab is not None and isinstance(c.input, dict)
-              and _rel(c.input.get("file_path"), root) in permitted_w)
+        # H3SEAL-REVIEW 1: only the record files S3 lints with the same label (object, register, P1-gap) are relaxed;
+        # file-reading-records.jsonl stays strict (no layer-A quarantine check reads it). Non-string content is strict.
+        wrel = _rel(c.input.get("file_path"), root) if c.name == "Write" and isinstance(c.input, dict) else None
+        pw = (wrel in permitted_w and lab is not None and isinstance(c.input.get("content"), str)
+              and os.path.basename(wrel) in SEAL_LABEL_FILES)
         if pw:
             rest = json.dumps({k: v for k, v in c.input.items() if k != "content"}, ensure_ascii=False)
             sealed = _hit(holdout, rest) or _hit(holdout, str(c.input.get("content") or ""), label=lab)
@@ -332,7 +338,11 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
         elif c.name == "Write":
             effectful = True
             rel = _rel(c.input.get("file_path"), root)
-            if rel in permitted_w:
+            if not isinstance(c.input.get("content"), str):            # H3SEAL-REVIEW 3: fail cleanly, never crash
+                F.append(f"{tag}: W8 Write with non-string content")
+                ev.append({"kind": "unauthorized", "agent_id": aid, "run": run, "tool": "Write",
+                           "command_sha256": _sha(tin.encode()), "t_call": c.t_call, "t_result": c.t_result})
+            elif rel in permitted_w:
                 content = c.input.get("content") or ""
                 last_write[rel] = content
                 ev.append({"kind": "write", "agent_id": aid, "run": run, "path": rel,

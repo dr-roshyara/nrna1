@@ -922,6 +922,7 @@ class ProductionSealCheck(unittest.TestCase):
             self.assertTrue(seal("mentions S9991", "other-label"))                # not allowed for another label
             self.assertTrue(seal("mentions S9990", "disc-label-x"))               # never allowed
             self.assertTrue(seal("zz-fake-holdout-alpha", "disc-label-x"))        # label names strict everywhere
+            self.assertTrue(seal("see S9990-S9991", "disc-label-x"))             # a range over a non-allowed id
 
 
 if __name__ == "__main__":
