@@ -220,8 +220,7 @@ def run_outputs(st):
                 files[f"{U.LEDGER}/{run}/register.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in reg)
                 files[f"{U.LEDGER}/{run}/p1-gap.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in gap)
                 files[f"{U.LEDGER}/{run}/claim-evidence.json"] = json.dumps(st["claims"].get(run, {}), sort_keys=True)
-                files[f"{U.LEDGER}/{run}/S3-LINT.json"] = json.dumps(
-                    st.get("lint_override", {}).get(run) or {"result": "PASS", "records_sha256": U.sha(U.canon([o] + reg + gap))})
+                # H1(b): no S3-LINT.json (not an agent write; the verifier runs S3 itself)
             out[run] = files
     return out
 

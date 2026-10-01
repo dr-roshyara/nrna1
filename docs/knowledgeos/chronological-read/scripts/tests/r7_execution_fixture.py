@@ -114,9 +114,16 @@ def build(root, archive, batch, plan, contents, slice_root, run_outputs, hooks=N
         t += 3
         e = run_agent(run, lab, role, t)
         t = e + 2
-    items.append(hf.main_marker(f": S5-ORCH ASSEMBLED batch={batch}; ls", "ok", t))
+    # H1(b): like the real tool, the ASSEMBLED and FINAL-VALIDATED markers print `<sha256>  <relpath>` of the batch
+    # assembly files (created empty here when a test has no assembly of its own; the full fixture overrides "out").
+    arels = [f"{U.LEDGER}/{batch}-R7/{n}" for n in U.ASSEMBLY_FILES]
+    for rel in arels:
+        if not os.path.isfile(os.path.join(root, rel)):
+            put(root, rel, "")
+    aprinted = "".join(f"{U.fsha(os.path.join(root, rel))}  {rel}\n" for rel in arels)
+    items.append(hf.main_marker(f": S5-ORCH ASSEMBLED batch={batch}; ls", aprinted, t))
     t += 2
-    items.append(hf.main_marker(f": S5-ORCH FINAL-VALIDATED batch={batch}; true", "ok", t))
+    items.append(hf.main_marker(f": S5-ORCH FINAL-VALIDATED batch={batch}; true", aprinted, t))
     if "main" in hooks:
         items = hooks["main"](items)
     items.sort(key=lambda it: it["t"])

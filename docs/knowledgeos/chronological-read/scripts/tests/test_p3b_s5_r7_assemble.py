@@ -730,7 +730,10 @@ class Witnessing(unittest.TestCase):
 
 
 class Order(unittest.TestCase):
-    def test_T_05_a_permuted_register_block_fails_the_s3_lint_binding(self):
+    def test_T_05_a_permuted_register_block_fails_the_assembly_binding(self):
+        """H1(b) (G-LOG-0110): the agent-attested S3-LINT binding is gone. The assembled batch is bound instead by the
+        witness (W5): its assembly files must equal the hashes printed at the ASSEMBLED and FINAL-VALIDATED markers.
+        A post-assembly permutation therefore still fails, now as a tool-derived W5 failure."""
         lab = label_with("reg", min_n=2)
 
         def post(root, adir, info, out):
@@ -741,7 +744,11 @@ class Order(unittest.TestCase):
             put_lines(root, rel, ls)
         body, _ = materialize(post=post)
         self.assertEqual(body["result"], "BATCH-FAIL")
-        self.assertTrue(failures(body, "R7-R S3"))
+        self.assertTrue([f for f in failures(body, "R7-W W5") if "register.jsonl" in f and "printed" in f])
+
+    def test_T_05_unmodified_assembly_passes_the_binding(self):
+        body, _ = materialize()
+        self.assertFalse([f for f in failures(body, "R7-W W5") if "printed" in f])
 
 
 class ResidualEG5c(unittest.TestCase):

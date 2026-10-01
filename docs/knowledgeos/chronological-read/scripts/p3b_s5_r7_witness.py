@@ -233,7 +233,7 @@ def witness(batch, plan, main_path, sub_dir, tr_dir, reader_abs, commit, manifes
         if run not in dispatched:
             F.append(f"R7-W W1 {run}: planned run was never dispatched")
     records += orch
-    stages = _stages(plan, disp, disp_order, agent_info, orch, root, F)
+    stages = _stages(plan, disp, disp_order, agent_info, orch, root, F, batch)
     for s in declared_stages or []:
         got = (stages.get(s.get("label")) or {}).get(s.get("stage"))
         want = got.get("t_result") if isinstance(got, dict) else got
@@ -393,7 +393,7 @@ def _reader_event(c, m, run, batch, lab, role, perm, contents, aid, tag, F):
                 content_sha256=hc, ack=t.group(4), invocation_id=inv, verified=ok)
 
 
-def _stages(plan, disp, disp_order, agent_info, orch, root, F):
+def _stages(plan, disp, disp_order, agent_info, orch, root, F, batch):
     """W5 / §7: stages derived from harness times; the ordering rules; printed record hashes = current files."""
     out = {}
     ends = [o for o in orch if o["marker"] == "ASSEMBLED"]
@@ -438,8 +438,17 @@ def _stages(plan, disp, disp_order, agent_info, orch, root, F):
         out[lab] = st
     if assembled is None or final_v is None:
         F.append("R7-W W5 batch: ASSEMBLED and FINAL-VALIDATED markers are required")
-    elif _t(assembled["t_result"]) > _t(final_v["t_call"]):
-        F.append("R7-W W5 batch: final validation before assembly completed")
+    else:
+        if _t(assembled["t_result"]) > _t(final_v["t_call"]):
+            F.append("R7-W W5 batch: final validation before assembly completed")
+        # H1(b) (G-LOG-0110): the assembled batch is bound by the witness, not by an agent-attested lint hash. Each
+        # assembly file equals the hash printed at the ASSEMBLED marker and at the FINAL-VALIDATED marker (the same
+        # rule freeze-final applies before freezing, v2.8 §2.7 / H-2), checked against the files at verify time.
+        pa, pf = assembled.get("printed_record_hashes") or {}, final_v.get("printed_record_hashes") or {}
+        for name in U.ASSEMBLY_FILES:
+            rel = f"{U.LEDGER}/{batch}-R7/{name}"
+            if pa.get(rel) is None or pa.get(rel) != pf.get(rel) or pa.get(rel) != _fsha(os.path.join(root, rel)):
+                F.append(f"R7-W W5 batch: {rel} ≠ the hash printed at the ASSEMBLED and FINAL-VALIDATED markers")
     return out
 
 

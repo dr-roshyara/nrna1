@@ -485,7 +485,7 @@ EMPTY_LOAD = "EMPTY-REQUIRED-SET hub label: stage 2 not performed"
 EMPTY_ROW34_NOTE = "slice semantic_status_mechanical (rows 3/4)"
 CHECKLIST_VACUOUS = "VACUOUS-OVER-EMPTY-REQUIRED-SET"
 NOT_EVIDENCED = "NOT-EVIDENCED-IN-CAPTURE"
-ASSEMBLY_FILES = ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl")
+ASSEMBLY_FILES = U.ASSEMBLY_FILES
 DATE_RX = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 

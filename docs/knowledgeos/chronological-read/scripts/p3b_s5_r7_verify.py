@@ -202,9 +202,6 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         FE += E.census_violations(obj, states, cov, idx, reading, frozenset(b_fh))
         all_recs = [x for rs in records_by_run.values() for x in rs]
         FR += C.s1_violations(slices[lab].get("p3a_pairs") or [], lab, set(L["files"]), all_recs, contents, obj, reg_by.get(lab, []))
-        lint = _js(logical(root, f"{LEDGER}/{final}/S3-LINT.json")) or {}
-        if lint.get("result") != "PASS" or lint.get("records_sha256") != U.sha(U.canon(final_records)):
-            FR.append(f"R7-R S3 {lab}: pre-submit lint report missing, not PASS, or not bound to the submitted records")
     if w_undetermined:
         # Evidence is derived from the witness: without it, E cannot be evaluated (U), never F from absent reads
         FE = []

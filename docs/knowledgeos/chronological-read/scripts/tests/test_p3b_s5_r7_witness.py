@@ -32,9 +32,11 @@ CONTENTS = {"S0101": ("synthetic S0101 line\n" * 150).encode(), "S0201": ("synth
 L01, U1, U2, SYN = f"{BATCH}-R7-L01", f"{BATCH}-R7-L02U01", f"{BATCH}-R7-L02U02", f"{BATCH}-R7-L02S"
 
 
-def outputs():
+def outputs(with_lint=False):
     rec = lambda s: json.dumps({"source_id": s, "reading_state": "WHOLE-FILE", "ack_tokens": [], "facts": []}) + "\n"
-    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": "", "claim-evidence.json": "{}", "S3-LINT.json": "{}"}
+    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": "", "claim-evidence.json": "{}"}
+    if with_lint:                     # H1(b): S3-LINT.json is no longer a permitted write
+        fin["S3-LINT.json"] = "{}"
     o = {L01: {f"{U.LEDGER}/{L01}/file-reading-records.jsonl": rec("S0101")},
          U1: {f"{U.LEDGER}/{U1}/file-reading-records.jsonl": rec("S0201")},
          U2: {f"{U.LEDGER}/{U2}/file-reading-records.jsonl": rec("S0202")}, SYN: {}}
@@ -44,7 +46,7 @@ def outputs():
 
 
 class Case(unittest.TestCase):
-    def run_case(self, hooks=None, mutate_fs=None, persisted=None):
+    def run_case(self, hooks=None, mutate_fs=None, persisted=None, outs=None):
         root = tempfile.mkdtemp(prefix="w-root-")
         arch = tempfile.mkdtemp(prefix="w-arch-")
         try:
@@ -53,7 +55,7 @@ class Case(unittest.TestCase):
             xf.put(root, f"{SR}/{BATCH}.R7-PLAN.json", U.canon(PLAN))
             for lab in PLAN["labels"]:
                 xf.put(root, f"{SR}/{BATCH}/{lab}.json", json.dumps({"working_label": lab, "note": "synthetic slice"}))
-            info = xf.build(root, arch, BATCH, PLAN, CONTENTS, SR, outputs(), hooks=hooks)
+            info = xf.build(root, arch, BATCH, PLAN, CONTENTS, SR, outs if outs is not None else outputs(), hooks=hooks)
             if mutate_fs:
                 mutate_fs(root, arch, info)
             res = W.witness(BATCH, PLAN, info["main"], os.path.join(arch, "subagents"), os.path.join(arch, "tool-results"),
@@ -107,6 +109,12 @@ class Negative(Case):
                             (hf.read("/repo/app/Models/User.php", "x"), "W8")):
             res, _ = self.run_case(hooks={U1: lambda cs, b=bad: cs[:1] + [b] + cs[1:]})
             self.fails(res, needle)
+
+    def test_H1b_s3_lint_write_is_w8(self):
+        """H1(b) (G-LOG-0110): S3-LINT.json is not a permitted write; the verifier runs S3 itself."""
+        self.assertNotIn(f"{U.LEDGER}/{L01}/S3-LINT.json", U.permitted_writes(L01, "SINGLE"))
+        res, _ = self.run_case(outs=outputs(with_lint=True))
+        self.fails(res, "W8")
 
     def test_T53_T88_holdout_is_seal_stop(self):
         res, _ = self.run_case(hooks={U1: lambda cs: cs[:1] + [hf.read("/x/holdout-label.json", "x")] + cs[1:]})

@@ -52,8 +52,9 @@ SLICE_VIEW_CHUNK = 1000                             # characters of a string per
 SLICE_VIEW_MAX_LINE = 8000                          # worst case: 6-character escapes of a full chunk + the path
 _VIEW_ESC = {" ": "\\u2028", " ": "\\u2029", "\u0085": "\\u0085"}   # line separators json.dumps leaves raw
 UNIT_WRITES = ("file-reading-records.jsonl",)
-FINAL_WRITES = ("file-reading-records.jsonl", "objects.jsonl", "register.jsonl", "p1-gap.jsonl", "claim-evidence.json",
-                "S3-LINT.json")
+# H1(b) (G-LOG-0110): S3-LINT.json is no longer an agent write (the verifier runs S3 itself; a residual Write is W8)
+FINAL_WRITES = ("file-reading-records.jsonl", "objects.jsonl", "register.jsonl", "p1-gap.jsonl", "claim-evidence.json")
+ASSEMBLY_FILES = ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl")   # the batch assembly (v2.8 §2.7)
 LEDGER = "ledger-p3b-r2"
 TL_SUMMARY_KEYS = {f"first_{k}" for k in KINDS} | {"later_support", "later_refinement", "contradicted_by", "rejected_by",
                                                    "current_lifecycle"}
