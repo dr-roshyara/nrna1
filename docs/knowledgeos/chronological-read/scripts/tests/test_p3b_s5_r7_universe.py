@@ -140,6 +140,49 @@ class DiscoveryValidationTyping(unittest.TestCase):
         self.assertTrue(whole["timeline:S0002"])
 
 
+class HitKeyCopyExemption(unittest.TestCase):
+    """H3 must-copy anchor typing (G-LOG-0110, package v4.1 H3; inventory row 23): a stage-2 disposition's `hit_key` is
+    exempt from typing iff (source_id, hit_key) byte-equals a ledger hit of the SAME label's slice (G-04 key equality);
+    otherwise an S-id there stays untyped R7-U. Every other location is typed as before."""
+
+    SLICE = {"search_records": [{"record": "LABEL-HITS", "label": "lab-a", "terms": ["t"],
+                                 "raw_hits": {}, "ledger_hits": {"S0001": [["anchor citing S0042 here", 0]]}},
+                                {"record": "LABEL-HITS", "label": "lab-b", "terms": ["t"],
+                                 "raw_hits": {}, "ledger_hits": {"S0001": [["other anchor S0043", 0]]}}]}
+
+    def disp(self, sid="S0001", key="anchor citing S0042 here", kind="ledger"):
+        return {"source_id": sid, "hit_kind": kind, "hit_key": key, "term_index": 0, "method": "WHOLE-FILE",
+                "by_dimension": {"d1": "FOUND"}, "reason": "r"}
+
+    def untyped(self, d, slice_=None):
+        o = obj(stage2_dispositions=[d])
+        keys = U.stage1_ledger_keys(self.SLICE if slice_ is None else slice_, "lab-a")
+        return [x for x in U.typing_violations(REG, o, stage1_keys=keys) if "hit_key" in x]
+
+    def test_copied_anchor_is_exempt(self):
+        self.assertEqual(self.untyped(self.disp()), [])
+
+    def test_non_copied_anchor_with_sid_stays_r7u(self):
+        self.assertTrue(self.untyped(self.disp(key="invented anchor S0042")))
+
+    def test_anchor_of_another_source_stays_r7u(self):
+        self.assertTrue(self.untyped(self.disp(sid="S0002")))
+
+    def test_anchor_of_another_label_stays_r7u(self):
+        self.assertTrue(self.untyped(self.disp(key="other anchor S0043")))
+
+    def test_without_slice_keys_nothing_is_exempt(self):
+        o = obj(stage2_dispositions=[self.disp()])
+        self.assertTrue([x for x in U.typing_violations(REG, o) if "hit_key" in x])
+
+    def test_other_locations_still_typed(self):
+        d = dict(self.disp(), method="WHOLE-FILE S0042")          # `method` has no registry row (reason is META)
+        o = obj(stage2_dispositions=[d])
+        F = U.typing_violations(REG, o, stage1_keys=U.stage1_ledger_keys(self.SLICE, "lab-a"))
+        self.assertFalse([x for x in F if "hit_key" in x])
+        self.assertTrue([x for x in F if "stage2_dispositions[*].method" in x])
+
+
 class PlanNamespaceBinding(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(prefix="u-")

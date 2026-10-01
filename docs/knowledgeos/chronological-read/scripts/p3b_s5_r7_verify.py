@@ -117,7 +117,8 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
             FU += U.slice_view_violations(st_, vt_, f"{batch}/{lab}")
     by_obj = {o.get("working_label"): o for o in objs}
     for o in objs:
-        FU += U.validation_violations(o) + U.typing_violations(reg, o) + U.meta_violations(reg, o)
+        s1k = U.stage1_ledger_keys(slices.get(o.get("working_label")) or {}, o.get("working_label"))   # H3 (row 23)
+        FU += U.validation_violations(o) + U.typing_violations(reg, o, stage1_keys=s1k) + U.meta_violations(reg, o)
     # ------------------------------------------------------------ Witness
     arch = os.path.join(archive_root or mhdr.get("r7_archive") or DEFAULT_ARCHIVE, batch)
     main_path, sub_dir, tr_dir = os.path.join(arch, "main.jsonl"), os.path.join(arch, "subagents"), os.path.join(arch, "tool-results")

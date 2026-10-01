@@ -288,11 +288,29 @@ def validation_violations(obj):
     return [f"R7-U {lab}: {x}" for x in F]
 
 
-def typing_violations(reg, obj):
-    """A-closure: every discovered location must be typed by exactly one registry row."""
+def stage1_ledger_keys(slice_obj, label):
+    """H3 (G-LOG-0110): {(source_id, anchor)} of the label's stage-1 LEDGER hits in its slice (the keys G-04 makes the
+    agent copy exactly). Only string anchors (raw hit keys are integer offsets and carry no S-id)."""
+    out = set()
+    for r in (slice_obj or {}).get("search_records") or []:
+        if r.get("record") == "LABEL-HITS" and r.get("label") == label:
+            for sid, hits in (r.get("ledger_hits") or {}).items():
+                for h in hits or []:
+                    if isinstance(h, (list, tuple)) and h and isinstance(h[0], str):
+                        out.add((sid, h[0]))
+    return frozenset(out)
+
+
+def typing_violations(reg, obj, stage1_keys=frozenset()):
+    """A-closure: every discovered location must be typed by exactly one registry row. H3 (G-LOG-0110): a stage-2
+    disposition's `hit_key` is exempt iff (its source_id, the hit_key) byte-equals a stage-1 ledger key of the label's
+    own slice (`stage1_keys`, see stage1_ledger_keys); a non-copied hit_key carrying an S-id stays untyped R7-U."""
     lab = obj.get("working_label")
     F = []
     for p, raw, v, el, parent in discover(obj):
+        if (p == "stage2_dispositions[*].hit_key" and isinstance(v, str) and isinstance(parent, dict)
+                and parent.get("hit_kind") == "ledger" and (parent.get("source_id"), v) in stage1_keys):
+            continue
         row, _ = type_of(reg, obj, raw)
         if row is None:
             F.append(f"R7-U {lab}: untyped S-id-bearing location {p!r} (default-deny)")
