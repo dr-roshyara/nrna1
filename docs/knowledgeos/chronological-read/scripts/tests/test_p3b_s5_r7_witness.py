@@ -116,6 +116,31 @@ class Negative(Case):
         res, _ = self.run_case(outs=outputs(with_lint=True))
         self.fails(res, "W8")
 
+    # H1(b) review M3: the W5 assembly binding's other negative paths
+    @staticmethod
+    def _marker_out(name, fn):
+        def hook(items):
+            for it in items:
+                if it.get("kind") == "marker" and it["command"].startswith(f": S5-ORCH {name} batch={BATCH};"):
+                    it["out"] = fn(it["out"])
+            return items
+        return {"main": hook}
+
+    def test_H1b_final_validated_hash_differs_from_assembled(self):
+        fv = lambda out: out.replace(out[:64], "0" * 64, 1)              # first printed hash altered at FINAL-VALIDATED
+        res, _ = self.run_case(hooks=self._marker_out("FINAL-VALIDATED", fv))
+        self.fails(res, "printed at the ASSEMBLED and FINAL-VALIDATED")
+
+    def test_H1b_assembly_file_not_printed_at_assembled(self):
+        drop = lambda out: "".join(l for l in out.splitlines(True) if "register.jsonl" not in l)
+        res, _ = self.run_case(hooks=self._marker_out("ASSEMBLED", drop))
+        self.fails(res, "register.jsonl ≠ the hash printed")
+
+    def test_H1b_assembly_file_missing_at_verify_time(self):
+        gone = lambda root, arch, info: os.remove(os.path.join(root, U.LEDGER, f"{BATCH}-R7", "p1-gap-capture.jsonl"))
+        res, _ = self.run_case(mutate_fs=gone)
+        self.fails(res, "p1-gap-capture.jsonl ≠ the hash printed")
+
     def test_T53_T88_holdout_is_seal_stop(self):
         res, _ = self.run_case(hooks={U1: lambda cs: cs[:1] + [hf.read("/x/holdout-label.json", "x")] + cs[1:]})
         self.fails(res, "SEAL")
