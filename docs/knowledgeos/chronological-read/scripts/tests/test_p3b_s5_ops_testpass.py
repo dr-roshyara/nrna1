@@ -177,8 +177,19 @@ class R7DerivedTestPlan(unittest.TestCase):
         del bad["statement"]
         with self.assertRaises(c.S5Error):
             tp.build_frame([bad])
-        with self.assertRaises(c.S5Error):                       # no test plan is derivable for a non-profile kind
-            tp.build_frame([r7_rec(1, kind="OBSERVATION")])
+
+    def test_r7_frame_skips_kinds_outside_the_test_plan_kinds(self):
+        """B2 review item 1 (fixed in B3): at R7 the frame holds only verify.TEST_PLAN_KINDS (HYPOTHESIS /
+        STRUCTURE-CANDIDATE), consistent with the verifier (no plan, no hash for any other kind); revisions <= 6 keep
+        every TEST-DEFINED record."""
+        self.assertEqual(self.v.TEST_PLAN_KINDS, ("HYPOTHESIS", "STRUCTURE-CANDIDATE"))
+        recs = [r7_rec(0), r7_rec(1, kind="OBSERVATION"), r7_rec(2, kind="STRUCTURE-CANDIDATE"),
+                r7_rec(3, kind="SUGGESTION-METHOD")]
+        fr = tp.build_frame(recs)
+        self.assertEqual([r["rs_id"] for r in fr["rows"]], [recs[0]["rs_id"], recs[2]["rs_id"]])
+        self.assertFalse(tp.in_frame(recs[1]))
+        old = dict(recs[1], run_id="OB9001-R2", rs_id="OB9001-R2:OB9001:1", test_plan_sha256="a" * 64)
+        self.assertTrue(tp.in_frame(old))                          # revisions <= 6: no kind gate (unchanged)
 
     def test_r7_manifest_records_the_derived_hash(self):
         d = T.tmpdir("manifest-r7")

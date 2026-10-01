@@ -55,13 +55,22 @@ class EscalationRequired(c.S5Error):
 
 # ---------------------------------------------------------------- (a) frame
 def in_frame(rec):
+    """B3 (B2 review item 1, G-LOG-0111): at R7 only verify.TEST_PLAN_KINDS (HYPOTHESIS / STRUCTURE-CANDIDATE) enter
+    the frame, consistent with the verifier (no test plan, no hash for any other kind). Revisions <= 6: unchanged."""
     return (rec.get("lifecycle_stage") == "TEST-DEFINED" and rec.get("scale") != "CORPUS"
-            and not ops.is_comparison(rec) and not ops.is_reanalysis(rec) and bool(rec.get("rs_id")))
+            and not ops.is_comparison(rec) and not ops.is_reanalysis(rec) and bool(rec.get("rs_id"))
+            and (not is_r7(rec) or rec.get("kind") in _verify().TEST_PLAN_KINDS))
 
 
 def is_r7(rec):
     """An R7 register record: assembled run id `<B>-R7` (R7 §2.6)."""
     return bool(R7_RUN.fullmatch(str(rec.get("run_id") or "")))
+
+
+def _verify():
+    if _VERIFY[0] is None:
+        _VERIFY[0] = ops.load_script("p3b_s5_verify")
+    return _VERIFY[0]
 
 
 def plan_sha(rec):
@@ -70,9 +79,7 @@ def plan_sha(rec):
     agent-written value is never read. Revisions <= 6: the record's own field, unchanged."""
     if not is_r7(rec):
         return rec.get("test_plan_sha256")
-    if _VERIFY[0] is None:
-        _VERIFY[0] = ops.load_script("p3b_s5_verify")
-    return _VERIFY[0].test_plan_check(rec.get("rs_id"), rec)[1]
+    return _verify().test_plan_check(rec.get("rs_id"), rec)[1]
 
 
 def build_frame(records):

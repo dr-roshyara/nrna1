@@ -23,6 +23,12 @@ READING_STATES = r5.READING_STATES
 FACT_KINDS = {"TIMELINE": ("change_candidate",), "BIRTH": ("birth_kind",), "ABSENCE": ("dimension", "finding"),
               "DEPENDENCY": ("target_label",), "CONTRADICTION": ("contradicts_source",), "TWO-CONCEPT": ("concepts",),
               "LIFECYCLE": ("lifecycle",), "CENSUS": ("dimension",), "OMQ14": ("type",)}
+# v2.9 G1.5 rows 7a / 31c (CONTRACT-WINS, G-LOG-0111): the closed FRR element key sets and the fact enums
+RECORD_KEYS = frozenset({"source_id", "reading_state", "facts", "pair_evidence_checks"})
+FACT_BASE_KEYS = frozenset({"fact_id", "kind", "quote"})
+PAIR_CHECK_KEYS = frozenset({"pair_id", "supports", "quote"})
+FINDINGS = U.r6.FINDINGS                            # DEFINES / MENTIONS / NONE (R7 addendum §3.3 ABSENCE; R6 P)
+BIRTH_KINDS = tuple(U.KINDS)                        # the five lower-case `births` keys
 WS = frozenset("\t\n\r ")
 
 
@@ -82,8 +88,10 @@ def _nws(raw):
 
 
 def anchored(quote, raw, intervals):
-    """∃ i: bytes[i:i+|q|] = q ∧ [i, i+|q|) ⊆ witnessed intervals — or the same under N-WS via its offset map."""
-    if not quote or raw is None or not intervals:
+    """∃ i: bytes[i:i+|q|] = q ∧ [i, i+|q|) ⊆ witnessed intervals — or the same under N-WS via its offset map.
+    B3 (B2 review item 3, G-LOG-0111): a non-string or empty / whitespace-only quote is never anchored (False, never an
+    exception)."""
+    if not isinstance(quote, str) or not quote.strip() or raw is None or not intervals:
         return False
     q = quote.encode("utf-8")
     i = raw.find(q)
@@ -191,6 +199,9 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             F.append(f"R7-E {run} {sid}: WHOLE-FILE without complete witnessed coverage in the owning run")
         # H1(a) (G-LOG-0110): no agent-attested ack tokens. ACK = f(page_sha) is checked on the reader trailer (W3);
         # WHOLE-FILE rests on the witnessed coverage above.
+        if set(x) - RECORD_KEYS:                                       # v2.9 G1.5 row 7a: closed record
+            F.append(f"R7-E {run} {sid}: file-reading record: {len(set(x) - RECORD_KEYS)} unknown key(s) in a closed "
+                     f"element (row 7a)")
         facts = _well_formed_facts(x)
         ids = collections.Counter(f.get("fact_id") for f in facts)
         if any(n > 1 for n in ids.values()) or None in ids:
@@ -201,10 +212,27 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             if not isinstance(k, str) or k not in FACT_KINDS:
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: kind {k!r} outside the closed fact kinds")
                 continue
+            extra = set(f) - FACT_BASE_KEYS - set(FACT_KINDS[k])           # row 7a: {fact_id, kind, quote} ∪ kind fields
+            if extra:
+                F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: {len(extra)} unknown key(s) in a closed element "
+                         f"of kind {k} (row 7a)")
             if any(not f.get(fld) for fld in FACT_KINDS[k]):
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: missing field(s)")
+            elif k == "ABSENCE" and f.get("finding") not in FINDINGS:        # row 31c
+                F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: finding outside {{DEFINES, MENTIONS, NONE}} "
+                         f"(row 31c)")
+            elif k == "BIRTH" and f.get("birth_kind") not in BIRTH_KINDS:    # row 31c
+                F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: birth_kind outside the five lower-case kinds "
+                         f"(row 31c)")
             if not anchored(f.get("quote"), contents.get(sid), iv):
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: quote not anchored on a page witnessed by the owning run")
+        for j, ck in enumerate(x.get("pair_evidence_checks") or []):        # well-formed checks only (see above)
+            if set(ck) - PAIR_CHECK_KEYS:                                    # row 7a: closed pair check
+                F.append(f"R7-E {run} {sid}: pair check {j}: {len(set(ck) - PAIR_CHECK_KEYS)} unknown key(s) in a "
+                         f"closed element (row 7a)")
+            if ck.get("supports") in ("YES", "NO") and not anchored(ck.get("quote"), contents.get(sid), iv):   # row 37
+                F.append(f"R7-E {run} {sid}: pair check {j} {ck['supports']} quote not anchored on a page witnessed by "
+                         f"the owning run (row 37)")
     return F
 
 

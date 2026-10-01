@@ -445,7 +445,7 @@ class DC3DecidedBinary(R7):
         st["readlog_mut"] = lambda run, rows: [x for x in rows if x["source_ids"] != [s]] if run == sgl else rows
         for r in st["records"][sgl]:
             if r["source_id"] == s:
-                r.update(reading_state="NOT-CONSUMED", ack_tokens=[], facts=[])
+                r.update(reading_state="NOT-CONSUMED", facts=[])          # no ack_tokens: closed record (B3 row 7a)
         o = obj(st, SGL_LAB)
         for d in o.get("stage2_dispositions") or []:
             if d.get("source_id") == s:
@@ -784,21 +784,28 @@ class Reconstruction(R7):
             got["sid"] = p["source_id"]
         body = self.passes(mutate=m)
         dp = body["derived_positions"][SGL_LAB]
-        self.assertEqual(dp["later_filtered"]["later_refinement"], [got["sid"]])
+        self.assertEqual(dp["later_dropped"]["later_refinement"], [got["sid"]])
         self.assertEqual(dp["timeline"][got["sid"]], "UNDATED")
 
     def test_D5_derived_positions_reported_on_the_positive_control(self):
         body = self.passes()
         self.assertTrue(body["derived_positions"])
         for lab, dp in body["derived_positions"].items():
-            self.assertEqual(set(dp), {"timeline", "superseded_by_sources", "later_filtered"}, lab)
+            self.assertEqual(set(dp), {"timeline", "superseded_by_sources", "later_dropped"}, lab)
 
-    def test_D6_agent_edge_class_ignored(self):
+    def test_D6_agent_edge_class_absent_passes_stray_one_fails_row_7a(self):
+        """D-6 + B3 row 7a (G-LOG-0111): the agent writes no edge_class (the positive control carries none); a stray
+        edge_class is an unknown key of the closed dependency_edges[*] element → R7-U."""
         def m(st):
             for o in st["ctx"]["objs"]:
                 for e in o.get("dependency_edges") or []:
                     e.pop("edge_class", None)
         self.passes(mutate=m)
+
+        def bad(st):
+            e = next(e for o in st["ctx"]["objs"] for e in o.get("dependency_edges") or [])
+            e["edge_class"] = "R1-STRUCTURAL"
+        self.fails(bad, "U", "unknown key(s) in a closed element (row 7a)")
 
     def test_row19_rejected_by_non_retracts_member_not_whole(self):
         """B2 / row 19: the direct check fires for a rejected_by member whose point is NOT RETRACTS (no claim says
@@ -872,6 +879,64 @@ class Reconstruction(R7):
                         f["quote"] = f["quote"].upper()
         body = self.fails(m, "E", "quote not anchored", st=st)
         self.assertEqual(body["predicates"]["R"], "T")
+
+
+class B3Wiring(R7):
+    """B3 (G-LOG-0111): the new CONTRACT-WINS checks reach the production verifier's R7 path."""
+
+    def test_row34_and_31a_object_checks_fail_U(self):
+        self.fails(lambda st: obj(st, SGL_LAB).update(analysis_date="1 Oct 2026"), "U", "analysis_date is not YYYY-MM-DD")
+        self.fails(lambda st: obj(st, SGL_LAB).update(track_composition={"TRACK-Z": 1}), "U", "(row 31d)")
+
+    def test_register_checks_fail_U(self):
+        def m(st):
+            for r in st["ctx"]["reg"]:
+                r["research_time"] = "yesterday"
+        self.assertTrue(base()["ctx"]["reg"])
+        self.fails(m, "U", "research_time is not an ISO-8601 datetime (row 34)")
+
+    def annex_e(self, o):
+        import p3b_s5_r7_orchestrate as O
+        o["author_role"] = O.EMPTY_AUTHOR_ROLE
+        o["generation_parameters"] = {"producer": O.EMPTY_PRODUCER, "producer_sha256": "0" * 64,
+                                      "rule": O.EMPTY_OBJECT_V1, "mode": O.EMPTY_MODE}
+
+    def test_row34_annex_e_role_on_the_empty_label_passes(self):
+        self.passes(mutate=lambda st: self.annex_e(obj(st, FX.EMPTY_LAB)))
+
+    def test_row34_annex_e_role_on_a_non_empty_label_fails_U(self):
+        self.fails(lambda st: self.annex_e(obj(st, SGL_LAB)), "U",
+                   "the Annex E EMPTY-object author_role on a label whose plan path is not EMPTY (row 34)")
+
+    def test_row8_frr_duplicate_key_fails_E_parse(self):
+        def m(st):
+            sgl = runs(st)[3]
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write('{"source_id": "S0001", "source_id": "S0002"}\n')
+        self.fails(m, "E", "duplicate key [PARSE]")
+
+    def test_row7a_frr_record_closed_fails_E(self):
+        def m(st):
+            sgl = runs(st)[3]
+            st["records"][sgl][0]["ack_tokens"] = ["ACK-000000000000"]
+        self.fails(m, "E", "file-reading record: 1 unknown key(s) in a closed element (row 7a)")
+
+    def test_row37_pair_check_quote_not_witnessed_fails_E(self):
+        def m(st):
+            for recs in st["records"].values():
+                for r in recs:
+                    for ck in r.get("pair_evidence_checks") or []:
+                        ck["quote"] = "a sentence that no witnessed page carries"
+        self.assertTrue(any(ck for recs in base()["records"].values() for r in recs for ck in r["pair_evidence_checks"]))
+        self.fails(m, "E", "quote not anchored on a page witnessed by the owning run (row 37)")
+
+    def test_row8_assembly_duplicate_key_is_a_schema_parse_error(self):
+        def m(st):
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, FX.R7, "register.jsonl"), "a",
+                                                       encoding="utf-8").write('{"rs_id": "x", "rs_id": "y"}\n')
+        body = FX.verify(base(), m)
+        self.assertTrue(any(x.startswith("SCHEMA parse register.jsonl:") and x.endswith(": duplicate key")
+                            for x in body["failures"]))
 
 
 if __name__ == "__main__":

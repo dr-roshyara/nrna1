@@ -8,6 +8,7 @@ manifests I(run), the permitted write paths and the agent tool-capability gramma
 Depends on no other R7 context. Pure functions; file bytes are read only for hashing declared inputs. No ML.
 Failure strings are tagged "R7-U".
 """
+import datetime
 import hashlib
 import importlib.util
 import json
@@ -296,7 +297,227 @@ def validation_violations(obj):
         for j, e in enumerate((obj.get("semantic_evidence") or {}).get(key) or []):
             if not isinstance(e, dict) or not SID.fullmatch(str(e.get("source_id"))) or not e.get("quote"):
                 F.append(f"semantic_evidence.{key}[{j}] needs source_id (S-id) and quote")
+    F += _b3_object_violations(obj, tl)
     return [f"R7-U {lab}: {x}" for x in F]
+
+
+# ------------------------------------------------------------------ v2.9 B3 (G-LOG-0111): G1.5 CONTRACT-WINS rows
+# Row 7a: the element key sets the annex states (closed: an unknown key fails, with or without an S-id). The register
+# record top level stays open (row 7b); superseded_by_sources is not in row 7a's list and keeps {source_id, position}
+# (B2: position optional and ignored). Missing-key rules are unchanged (row 7a closes the unknown-key side only).
+STATES_KEYS = frozenset({"epistemic_class", "quote", "step"})
+EDGE_KEYS = frozenset({"target_label", "kind", "source_id", "quote"})                   # no agent edge_class (D-6)
+D45_KEYS = frozenset({"source_id", "quote"})
+CENSUS_KEYS = frozenset({"dimension", "source_id", "anchor", "quote", "stage1_terms"})
+SUPPLIED_BY_KEYS = frozenset({"source_id", "anchor", "quote"})
+STATUS_BASIS_KEYS = frozenset({"sources", "rule_or_reasoning", "epistemic_class", "what_says_this",
+                               "what_would_make_this_wrong", "anti_projection"})
+SUPPORTING_EVIDENCE_KEYS = frozenset({"source_id", "anchor", "quote", "evidence_kind"})
+HISTORICAL_ANCHOR_KEYS = frozenset({"source_id", "historical_position", "date_basis"})
+# Row 30a: the status_basis text fields
+STATUS_BASIS_TEXT = ("rule_or_reasoning", "what_says_this", "what_would_make_this_wrong")
+# Row 31a (rev3 §11.1 "VERIFIED — only for mechanical fields"): SOURCE / INFERENCE; VERIFIED only on the entries of the
+# slice-copied mechanical fields (G1.5 row 24a), semantic_status only under the copied rows ROW-0/3/4
+STATUS_BASIS_CLASSES = ("SOURCE", "INFERENCE")
+VERIFIED_FIELDS = ("tier", "pair_breakdown", "hub")
+VERIFIED_SEMANTIC_RULES = ("ROW-0", "ROW-3", "ROW-4")
+# Row 31d (rev3 §14.5): the four track tags
+TRACK_TAGS = frozenset({"TRACK-A-PHASE-MEASURE", "TRACK-A-VERIFICATION-CLUSTER-UNCONFIRMED", "TRACK-B-GAP-DISCOVERY",
+                        "UNCLASSIFIED"})
+# Row 31b (rev3 §11 layer table B and C; §11.1): the six layer-B/C classes of a register record
+REG_EPISTEMIC = ("RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "EXTERNAL-THEORY-COMPARISON", "RESEARCH-SUGGESTION",
+                 "HYPOTHESIS", "THEORY-CANDIDATE")
+# Row 32a (rev3 §13.3): the seed topics, or PROPOSED:<NAME> ("Extensibility")
+SEED_TOPICS = ("CONTRADICTION", "AMBIGUITY", "HIDDEN-DISTINCTION", "POSSIBLE-DUPLICATE", "TERMINOLOGY-INSTABILITY",
+               "TYPE-DRIFT", "INVARIANT-CANDIDATE", "TRANSITION-RULE-CANDIDATE", "MATHEMATICAL-STRUCTURE",
+               "MEASUREMENT-PROBLEM", "COUNTEREXAMPLE", "ONTOLOGY-GAP", "UNRESOLVED-RELATIONSHIP", "IMPORTANT-ABSENCE",
+               "HINDSIGHT-RISK", "CROSS-TRACK", "VERDICT-EVIDENCE-CONFLICT")
+PROPOSED_TOPIC = re.compile(r"PROPOSED:\S+")
+# Row 32b: claim_type (rev3 §13.9b, closed) and external_correspondence (rev3 §13.12 item 5)
+CLAIM_TYPES = ("EMPIRICAL-GENERALIZATION", "HISTORICAL", "DEFINITIONAL", "STRUCTURAL", "EXPLANATORY")
+EXTERNAL_CORRESPONDENCE = ("CORRESPONDS", "CORRESPONDS-PARTIALLY", "DOES-NOT-CORRESPOND", "NOT-DETERMINED")
+# Row 32c: execution_impact per kind (rev3 §13.7 item 9; §13.8 "Fields")
+EXECUTION_IMPACT = {"SUGGESTION-RESEARCH": ("NONE", "DEFER-TO-P4+", "AFFECTS-METHOD"),
+                    "SUGGESTION-METHOD": ("NONE", "DEFER-TO-P4+", "AFFECTS-METHOD"),
+                    "METHODOLOGICAL-DEFICIENCY": ("NONE", "AFFECTS-CURRENT-BATCH", "AFFECTS-METHOD")}
+AUTHOR_ROLE = "AI-AGENT"                                                                # row 34 (rev3 schema E)
+_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_DATETIME_HEAD = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T")
+
+
+def _seg(k):
+    return str(k).replace(".", "·")[:60]
+
+
+def _text(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _is_date(v):
+    """Row 34: `YYYY-MM-DD`, full match, a real calendar date."""
+    if not (isinstance(v, str) and _DATE.fullmatch(v)):
+        return False
+    try:
+        datetime.date.fromisoformat(v)
+        return True
+    except ValueError:
+        return False
+
+
+def _is_datetime(v):
+    """Row 34: an ISO-8601 datetime (a date, `T`, a time; as parsed by datetime.fromisoformat)."""
+    if not (isinstance(v, str) and _DATETIME_HEAD.match(v)):
+        return False
+    try:
+        datetime.datetime.fromisoformat(v)
+        return True
+    except ValueError:
+        return False
+
+
+_ANNEX_E = [None]
+
+
+def annex_e_constants():
+    """(EMPTY_AUTHOR_ROLE, EMPTY_OBJECT_V1, EMPTY_MODE) of the orchestrator's Annex E EMPTY object (EMPTY-OBJECT v1),
+    imported from p3b_s5_r7_orchestrate (loaded lazily on first use; never duplicated here)."""
+    if _ANNEX_E[0] is None:
+        s = importlib.util.spec_from_file_location("p3b_s5_r7_orchestrate", os.path.join(_HERE, "p3b_s5_r7_orchestrate.py"))
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        _ANNEX_E[0] = (m.EMPTY_AUTHOR_ROLE, m.EMPTY_OBJECT_V1, m.EMPTY_MODE)
+    return _ANNEX_E[0]
+
+
+def is_annex_e_object(o):
+    """The Annex E EMPTY object's own marks: its author_role, and generation_parameters naming rule EMPTY-OBJECT v1
+    with mode DETERMINISTIC-NO-MODEL-CALL. Row 34 governs agent-authored records; this is the one tool-authored
+    object. Whether its label is EMPTY is checked by the verifier, which knows the plan."""
+    role, rule, mode = annex_e_constants()
+    gp = o.get("generation_parameters")
+    return o.get("author_role") == role and isinstance(gp, dict) and gp.get("rule") == rule and gp.get("mode") == mode
+
+
+def _common_formats(rec, obj=False):
+    """Row 34 for OBJ and REG: author_role exactly AI-AGENT (an object may instead be the Annex E EMPTY object);
+    generation_parameters a string or an object."""
+    F = []
+    if "author_role" in rec and rec["author_role"] != AUTHOR_ROLE and not (obj and is_annex_e_object(rec)):
+        F.append("author_role is not AI-AGENT (row 34)")
+    if "generation_parameters" in rec and not isinstance(rec["generation_parameters"], (str, dict)):
+        F.append("generation_parameters is neither a string nor an object (row 34)")
+    return F
+
+
+def _closed(F, where, el, keys):
+    if isinstance(el, dict) and set(el) - keys:
+        F.append(f"{where}: {len(set(el) - keys)} unknown key(s) in a closed element (row 7a)")
+
+
+def _as_list(x):
+    return x if isinstance(x, list) else []
+
+
+def _b3_object_violations(obj, tl):
+    """Object rows 7a, 30a, 31a, 31d, 34 and B2 review item 3 (edge quote type). Unprefixed strings."""
+    F = []
+    for i, p in enumerate(tl or []):
+        if isinstance(p, dict):
+            _closed(F, f"timeline[{i}].states", p.get("states"), STATES_KEYS)
+    for j, e in enumerate(_as_list(obj.get("dependency_edges"))):
+        _closed(F, f"dependency_edges[{j}]", e, EDGE_KEYS)
+        if isinstance(e, dict) and "quote" in e and not isinstance(e["quote"], str):
+            F.append(f"dependency_edges[{j}].quote is not a string (B2 review 3)")
+    sev = obj.get("semantic_evidence") if isinstance(obj.get("semantic_evidence"), dict) else {}
+    for key in ("d4", "d5"):
+        for j, e in enumerate(_as_list(sev.get(key))):
+            _closed(F, f"semantic_evidence.{key}[{j}]", e, D45_KEYS)
+    for j, e in enumerate(_as_list(obj.get("census_reading_disagreements"))):
+        _closed(F, f"census_reading_disagreements[{j}]", e, CENSUS_KEYS)
+    ab = obj.get("absences") if isinstance(obj.get("absences"), dict) else {}
+    for dim, a in ab.items():
+        if isinstance(a, dict):
+            _closed(F, f"absences.{_seg(dim)}.supplied_by", a.get("supplied_by"), SUPPLIED_BY_KEYS)
+    sb_ = obj.get("status_basis") if isinstance(obj.get("status_basis"), dict) else {}
+    for fld, sb in sb_.items():
+        if not isinstance(sb, dict):
+            continue
+        w = f"status_basis.{_seg(fld)}"
+        _closed(F, w, sb, STATUS_BASIS_KEYS)
+        for k in STATUS_BASIS_TEXT:
+            if k in sb and not isinstance(sb[k], str):
+                F.append(f"{w}.{k} is not a string (row 30a)")
+        cls = sb.get("epistemic_class")
+        verified_ok = cls == "VERIFIED" and (fld in VERIFIED_FIELDS or (
+            fld == "semantic_status" and obj.get("semantic_status_rule") in VERIFIED_SEMANTIC_RULES))
+        if not (isinstance(cls, str) and cls in STATUS_BASIS_CLASSES) and not verified_ok:
+            F.append(f"{w}.epistemic_class is not SOURCE or INFERENCE, nor VERIFIED on a slice-copied mechanical field "
+                     f"(row 31a)")
+    if "track_composition" in obj:
+        tc = obj["track_composition"]
+        if not isinstance(tc, dict):
+            F.append("track_composition is not an object (row 31d)")
+        else:
+            if set(tc) - TRACK_TAGS:
+                F.append(f"track_composition: {len(set(tc) - TRACK_TAGS)} key(s) outside the four rev3 §14.5 track tags "
+                         f"(row 31d)")
+            if any(not (isinstance(v, int) and not isinstance(v, bool) and v >= 0) for v in tc.values()):
+                F.append("track_composition: a count is not a non-negative integer (row 31d)")
+    if "analysis_date" in obj and not _is_date(obj["analysis_date"]):
+        F.append("analysis_date is not YYYY-MM-DD (row 34)")
+    return F + _common_formats(obj, obj=True)
+
+
+def register_violations(r, run, batch):
+    """v2.9 B3 (G-LOG-0111): register-record rows 7a (supporting_evidence[*], historical_anchor[*] closed), 31b, 32a-e,
+    34. The record's top level stays open (row 7b); the forbidden status keys are checked by p3b_s5_verify (G-09)."""
+    F = []
+    if r.get("epistemic_class") not in REG_EPISTEMIC:
+        F.append("epistemic_class is not one of the six layer-B/C classes (row 31b)")
+    tps = r.get("topics")
+    if not isinstance(tps, list):
+        F.append("topics is not a list (row 32a)")
+    else:
+        for j, t in enumerate(tps):
+            if not (isinstance(t, str) and (t in SEED_TOPICS or PROPOSED_TOPIC.fullmatch(t))):
+                F.append(f"topics[{j}] is neither a rev3 §13.3 seed topic nor PROPOSED:<NAME> (row 32a)")
+    if "claim_type" in r and r["claim_type"] not in CLAIM_TYPES:
+        F.append("claim_type outside the closed rev3 §13.9b enum (row 32b)")
+    if "external_correspondence" in r and r["external_correspondence"] not in EXTERNAL_CORRESPONDENCE:
+        F.append("external_correspondence outside the rev3 §13.12 enum (row 32b)")
+    kind = r.get("kind")
+    if kind in EXECUTION_IMPACT and r.get("execution_impact") not in EXECUTION_IMPACT[kind]:
+        F.append(f"{kind} without an execution_impact in its per-kind enum (row 32c)")
+    for j, ev in enumerate(_as_list(r.get("supporting_evidence"))):
+        if not isinstance(ev, dict):
+            continue                                    # a non-object entry is failed by G-05 (p3b_s5_verify)
+        _closed(F, f"supporting_evidence[{j}]", ev, SUPPORTING_EVIDENCE_KEYS)
+        if not (_text(ev.get("source_id")) and (_text(ev.get("anchor")) or _text(ev.get("quote")))):
+            F.append(f"supporting_evidence[{j}] needs a source_id and an anchor or a quote (row 32d)")
+    for j, ha in enumerate(_as_list(r.get("historical_anchor"))):
+        _closed(F, f"historical_anchor[{j}]", ha, HISTORICAL_ANCHOR_KEYS)
+    if "derived_from_records" in r:
+        dfr = r["derived_from_records"]
+        rsid = re.compile(re.escape(run) + ":" + re.escape(batch) + r":[0-9]+")
+        if not isinstance(dfr, list):
+            F.append("derived_from_records is not a list (row 32e)")
+        else:
+            for j, x in enumerate(dfr):
+                if not (isinstance(x, str) and rsid.fullmatch(x)):
+                    F.append(f"derived_from_records[{j}] does not match the batch rs_id grammar <B>-R7:<B>:<n> (row 32e)")
+    if "research_time" in r and not _is_datetime(r["research_time"]):
+        F.append("research_time is not an ISO-8601 datetime (row 34)")
+    F += _common_formats(r)
+    lab, rid = r.get("working_label"), str(r.get("rs_id"))[:40]
+    return [f"R7-U {lab}: register {rid}: {x}" for x in F]
+
+
+def gap_violations(g):
+    """v2.9 B3 (G-LOG-0111) row 34: a P1-gap record's generation_parameters is a string or an object."""
+    if "generation_parameters" in g and not isinstance(g["generation_parameters"], (str, dict)):
+        return [f"R7-U {g.get('working_label')}: P1-gap {str(g.get('gap_id'))[:40]}: generation_parameters is neither "
+                f"a string nor an object (row 34)"]
+    return []
 
 
 def stage1_ledger_keys(slice_obj, label):

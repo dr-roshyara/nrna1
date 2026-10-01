@@ -252,9 +252,25 @@ def keys_of(x):
     return out
 
 
-def read_jsonl(path):
+class DuplicateKey(ValueError):
+    pass
+
+
+def no_dup_hook(pairs):
+    """json object_pairs_hook: a key that occurs twice in one JSON object raises (no last-wins; G1.5 row 8)."""
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise DuplicateKey(k)
+        out[k] = v
+    return out
+
+
+def read_jsonl(path, no_dup=False):
     """Every returned item is a dict; a line that is not UTF-8, not JSON, or not a JSON object becomes a
-    `__parse_error__` record (reported as SCHEMA parse), never an exception (H3 parse robustness, G-LOG-0110)."""
+    `__parse_error__` record (reported as SCHEMA parse), never an exception (H3 parse robustness, G-LOG-0110).
+    `no_dup` (R7 only; B3, G1.5 row 8, G-LOG-0111): a duplicate key in any object of a line is a parse error too;
+    revisions <= 6 keep json.loads (last-wins), unchanged."""
     out = []
     if os.path.exists(path):
         with open(path, "rb") as f:
@@ -263,7 +279,10 @@ def read_jsonl(path):
                     continue
                 try:
                     line = raw.decode("utf-8")
-                    x = json.loads(line)
+                    x = json.loads(line, object_pairs_hook=no_dup_hook) if no_dup else json.loads(line)
+                except DuplicateKey:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: duplicate key", "__raw__": line})
+                    continue
                 except UnicodeDecodeError:
                     out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8",      # text stays scannable
                                 "__raw__": raw.decode("utf-8", "replace")})
@@ -451,7 +470,8 @@ def verify(batch, root=None, run=None):
             inputs.append(p)
         elif n != "READ-LOG.jsonl" and n != "p1-gap-capture.jsonl" and n != "register.jsonl":
             F.append(f"G-02 {n} missing")
-    objs, reg, gap = (read_jsonl(paths[n]) for n in ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl"))
+    objs, reg, gap = (read_jsonl(paths[n], no_dup=rev7)                  # B3 row 8: no-duplicate-keys at R7 only
+                      for n in ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl"))
     readlog = read_jsonl(paths["READ-LOG.jsonl"])
     F += ["SCHEMA parse " + r["__parse_error__"] for r in objs + reg + gap + readlog if "__parse_error__" in r]
     unparsed = [r["__raw__"] for r in objs + reg + gap + readlog if "__raw__" in r]
@@ -1010,7 +1030,8 @@ def verify(batch, root=None, run=None):
             m2 = [k for k in PROFILE if k not in r]
             if m2:
                 F.append(f"G-09 {rid}: missing {m2}")
-        if kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD", "METHODOLOGICAL-DEFICIENCY") and "execution_impact" not in r:
+        if kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD", "METHODOLOGICAL-DEFICIENCY") and "execution_impact" not in r \
+                and not rev7:                                       # R7: a failure (B3 row 32c, U.register_violations)
             N.append(f"{rid}: {kind} without execution_impact (G-09; field not in contract section E, reported only)")
         if rev7:                                                    # H1 (G-LOG-0111, G1.5 D-7): derived, not attested
             tp_fail, tp_sha = test_plan_check(rid, r)
@@ -1186,8 +1207,8 @@ def report_derived_positions(dp, san):
     return {san(str(lab)): {"timeline": {san(str(s)): san(str(v)) for s, v in (d.get("timeline") or {}).items()},
                             "superseded_by_sources": {san(str(s)): san(str(v))
                                                       for s, v in (d.get("superseded_by_sources") or {}).items()},
-                            "later_filtered": {f: [san(str(s)) for s in xs]
-                                               for f, xs in (d.get("later_filtered") or {}).items()}}
+                            "later_dropped": {f: [san(str(s)) for s in xs]          # B2 review 2: the DROPPED set
+                                              for f, xs in (d.get("later_dropped") or {}).items()}}
             for lab, d in dp.items()}
 
 

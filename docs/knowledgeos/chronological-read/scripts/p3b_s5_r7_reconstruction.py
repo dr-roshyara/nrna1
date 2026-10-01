@@ -94,7 +94,7 @@ def summary_violations(obj, meta):
             F.append(f"later_refinement entry {s} is {pts[s].get('change_vs_previous')} "
                      f"(FD-1′b: EXTENDS, NARROWS, CHANGES-*)")
     # lateness (FD-1′c): v2.9 D-5 (G-LOG-0110 H1; V29-PENDING OPEN 3) — the later_* lists are CANDIDATES; an entry
-    # without verifier-derived ESTABLISHED precedence is filtered out and reported (later_filtered), never a failure
+    # without verifier-derived ESTABLISHED precedence is filtered out and reported (later_dropped), never a failure
     for e in cb:
         s, t = e.get("source_id"), e.get("contradicts")
         if s not in pts or t not in pts:
@@ -110,10 +110,11 @@ def summary_violations(obj, meta):
     return [f"R7-R {lab}: {x}" for x in F]
 
 
-def later_filtered(obj, meta):
+def later_dropped(obj, meta):
     """D-5: the later_* candidates (timeline points of this object) WITHOUT verifier-derived ESTABLISHED precedence over
-    the object's earliest dated point. They are dropped from the effective lists and reported; a non-point entry is
-    failed by summary_violations, not filtered."""
+    the object's earliest dated point. They are dropped from the effective lists and reported (report key
+    `later_dropped`, B2 review item 2: the persisted agent lists are candidates; effective = candidates − dropped); a
+    non-point entry is failed by summary_violations, not filtered."""
     pts = {p.get("source_id"): p for p in obj.get("timeline") or [] if isinstance(p, dict)}
     ts_ = obj.get("timeline_summary") if isinstance(obj.get("timeline_summary"), dict) else {}
     dated = sorted((d, s) for s, p in pts.items() for d in [dated_position(s, p, meta)] if d)
@@ -134,7 +135,7 @@ def derived_positions(obj, meta):
     sbs = [e for e in obj.get("superseded_by_sources") or [] if isinstance(e, dict) and isinstance(e.get("source_id"), str)]
     return {"timeline": {p["source_id"]: dated_position(p["source_id"], p, meta) or "UNDATED" for p in pts},
             "superseded_by_sources": {e["source_id"]: file_position(e["source_id"], meta) for e in sbs},
-            "later_filtered": later_filtered(obj, meta)}
+            "later_dropped": later_dropped(obj, meta)}
 
 
 def contradiction_precedence(obj, meta):
@@ -207,8 +208,10 @@ def empty_violations(obj, claims):
 
 
 def derived_edge_class(e):
-    """v2.9 D-6 (G-LOG-0110 H1 "edge_class"): R2-EVIDENCED iff the edge has a quote and a source_id; else R1-STRUCTURAL."""
-    return "R2-EVIDENCED" if e.get("quote") and e.get("source_id") else "R1-STRUCTURAL"
+    """v2.9 D-6 (G-LOG-0110 H1 "edge_class"): R2-EVIDENCED iff the edge has a quote and a source_id; else R1-STRUCTURAL.
+    B3 (B2 review item 3): the quote must be a non-empty, non-blank string and the source_id a string."""
+    q, s = e.get("quote"), e.get("source_id")
+    return "R2-EVIDENCED" if isinstance(q, str) and q.strip() and isinstance(s, str) and s else "R1-STRUCTURAL"
 
 
 def edge_class_violations(obj, row_sources):

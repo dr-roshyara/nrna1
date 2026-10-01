@@ -98,7 +98,7 @@ def sanitize(o, L):
                                  current_lifecycle="ACTIVE (baseline fixture)")
     o["superseded_by_sources"] = []
     for ed in o.get("dependency_edges") or []:
-        ed["edge_class"] = "R1-STRUCTURAL"
+        ed.pop("edge_class", None)                       # B3 row 7a / D-6: no agent edge_class (closed element)
         ed["source_id"] = sorted(rows)[0]
         ed["quote"] = marker(ed["source_id"])
     o["census_reading_disagreements"] = [dict(x, quote=marker(x["source_id"])) for x in o.get("census_reading_disagreements") or []
@@ -174,8 +174,8 @@ def base(pre_obj_mut=None, overrides=None):
         o = next(x for x in ctx["objs"] if x["working_label"] == lab)
         reading = [r for r, d in L["runs"].items() if d["role"] in ("UNIT", "SINGLE")]
         owner_of = {s: r for r in reading for s in L["runs"][r]["files"]}
-        recs = {r: {s: {"source_id": s, "reading_state": "WHOLE-FILE", "ack_tokens": toks(s), "facts": [],
-                        "pair_evidence_checks": []} for s in L["runs"][r]["files"]} for r in reading}
+        recs = {r: {s: {"source_id": s, "reading_state": "WHOLE-FILE", "facts": [],          # B3 row 7a: closed
+                        "pair_evidence_checks": []} for s in L["runs"][r]["files"]} for r in reading}    # (no ack_tokens)
         cmap, n = {}, 0
         for cl in U.claims(REG, o):
             s = cl["source"]

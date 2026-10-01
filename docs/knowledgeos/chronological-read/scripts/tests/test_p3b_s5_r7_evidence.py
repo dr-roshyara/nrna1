@@ -284,5 +284,96 @@ class RejectedByWholeFile(unittest.TestCase):
             self.assertEqual(E.rejected_by_violations(self.o("S0002"), states, cov, reading), msg, (states, reading))
 
 
+class B3AnchoredQuoteType(unittest.TestCase):
+    """B2 review item 3 (fixed in B3, G-LOG-0111): a non-string or empty / whitespace-only quote is NOT anchored;
+    anchored() returns False and never raises; every caller turns it into a clean failure."""
+    W = reads("R1", "S1", [1])
+
+    def test_non_string_and_blank_quotes_are_not_anchored(self):
+        iv = E.witnessed_intervals(self.W, "R1", "S1")
+        for q in (None, "", " ", "  \n\t ", 5, 1.5, ["alpha"], {"q": "alpha"}, b"alpha", True):
+            self.assertFalse(E.anchored(q, RAW, iv), repr(q))
+        self.assertTrue(E.anchored("alpha", RAW, iv))
+
+    def test_callers_fail_cleanly(self):
+        obj = {"working_label": "lab", "dependency_edges": [{"source_id": "S1", "quote": 5}],
+               "timeline": [{"source_id": "S1", "states": {"quote": ["x"]}}], "census_reading_disagreements":
+               [{"source_id": "S1", "quote": "   "}]}
+        F = E.quote_violations(obj, {"S1": RAW}, self.W, {"R1"})
+        self.assertEqual(len([x for x in F if "is not anchored on witnessed bytes" in x]), 3, F)
+        rec = {"source_id": "S1", "reading_state": "READ-PARTIAL",
+               "facts": [{"fact_id": "F1", "kind": "TIMELINE", "change_candidate": "c", "quote": 7}]}
+        F = E.record_violations("R1", {"S1"}, [rec], E.coverage(self.W), {"S1": RAW}, self.W)
+        self.assertTrue([x for x in F if "quote not anchored" in x], F)
+        idx = E.facts_index({"R1": [rec]}, {"S1": RAW}, self.W)
+        self.assertFalse(idx[("R1", "S1", "F1")]["_anchored"])
+
+
+class B3FileReadingRecords(unittest.TestCase):
+    """B3 / G1.5 rows 7a (FRR record, fact, pair check closed), 31c (finding, birth_kind enums), 37 (pair-check quotes
+    anchored on pages witnessed by the owning run) — CONTRACT-WINS, G-LOG-0111."""
+    W1 = reads("R1", "S1", [1])
+
+    def check(self, rec, w=None):
+        w = self.W1 if w is None else w
+        return E.record_violations("R1", {"S1"}, [rec], E.coverage(w), {"S1": RAW}, w)
+
+    def rec(self, facts=(), checks=(), **kw):
+        return dict({"source_id": "S1", "reading_state": "READ-PARTIAL", "facts": list(facts),
+                     "pair_evidence_checks": list(checks)}, **kw)
+
+    def tagged(self, F, tag):
+        return [x for x in F if tag in x]
+
+    def test_valid_record_has_no_b3_failure(self):
+        F = self.check(self.rec(
+            facts=[{"fact_id": "F1", "kind": "ABSENCE", "dimension": "d", "finding": "MENTIONS", "quote": "alpha"},
+                   {"fact_id": "F2", "kind": "BIRTH", "birth_kind": "formal", "quote": "alpha"}],
+            checks=[{"pair_id": "RP1", "supports": "YES", "quote": "beta gamma"},
+                    {"pair_id": "RP2", "supports": "NOT-DETERMINABLE"}]))
+        self.assertEqual([x for x in F if "(row " in x], [])
+
+    def test_7a_record_fact_and_pair_check_are_closed(self):
+        F = self.check(self.rec(ack_tokens=["ACK-1"]))
+        self.assertEqual(self.tagged(F, "(row 7a)"),
+                         ["R7-E R1 S1: file-reading record: 1 unknown key(s) in a closed element (row 7a)"])
+        F = self.check(self.rec(facts=[{"fact_id": "F1", "kind": "TIMELINE", "change_candidate": "c", "quote": "alpha",
+                                        "birth_kind": "formal", "offset": 3}]))
+        self.assertEqual(self.tagged(F, "(row 7a)"),
+                         ["R7-E R1 S1 fact 'F1': 2 unknown key(s) in a closed element of kind TIMELINE (row 7a)"])
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "YES", "quote": "alpha", "basis": "b"}]))
+        self.assertEqual(self.tagged(F, "(row 7a)"),
+                         ["R7-E R1 S1: pair check 0: 1 unknown key(s) in a closed element (row 7a)"])
+
+    def test_31c_finding_and_birth_kind_enums(self):
+        for fd, ok in (("DEFINES", True), ("MENTIONS", True), ("NONE", True), ("defines", False), ("ABSENT", False)):
+            F = self.check(self.rec(facts=[{"fact_id": "F1", "kind": "ABSENCE", "dimension": "d", "finding": fd,
+                                            "quote": "alpha"}]))
+            self.assertEqual(not self.tagged(F, "finding outside {DEFINES, MENTIONS, NONE} (row 31c)"), ok, fd)
+        for bk, ok in (("lexical", True), ("conceptual", True), ("formal", True), ("operational", True),
+                       ("governance", True), ("FORMAL", False), ("structural", False), (["formal"], False)):
+            F = self.check(self.rec(facts=[{"fact_id": "F1", "kind": "BIRTH", "birth_kind": bk, "quote": "alpha"}]))
+            self.assertEqual(not self.tagged(F, "birth_kind outside the five lower-case kinds (row 31c)"), ok, bk)
+
+    def test_37_pair_check_quote_anchored_on_the_owning_runs_witnessed_pages(self):
+        tail = "tail marker here"                                   # in the file, but on the last (unwitnessed) page
+        msg = "R7-E R1 S1: pair check 0 YES quote not anchored on a page witnessed by the owning run (row 37)"
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "YES", "quote": tail}]))
+        self.assertEqual(self.tagged(F, "(row 37)"), [msg])
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "NO", "quote": tail}]))
+        self.assertEqual(self.tagged(F, "(row 37)"), [msg.replace(" YES ", " NO ")])
+        other = reads("R2", "S1", [len(PAGES)])                     # witnessed, but by another run
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "YES", "quote": tail}]), w=self.W1 + other)
+        self.assertEqual(self.tagged(F, "(row 37)"), [msg])
+        mine = reads("R1", "S1", [1, len(PAGES)])
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "YES", "quote": tail}]), w=mine)
+        self.assertEqual(self.tagged(F, "(row 37)"), [])
+        for ck in ({"pair_id": "RP1", "supports": "NOT-DETERMINABLE"}, {"pair_id": "RP1", "supports": "NOT-DETERMINABLE",
+                                                                        "quote": tail}):
+            self.assertEqual(self.tagged(self.check(self.rec(checks=[ck])), "(row 37)"), [], ck)
+        F = self.check(self.rec(checks=[{"pair_id": "RP1", "supports": "YES"}]))      # YES without a quote
+        self.assertEqual(self.tagged(F, "(row 37)"), [msg])
+
+
 if __name__ == "__main__":
     unittest.main()

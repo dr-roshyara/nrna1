@@ -82,20 +82,20 @@ class SummaryRelations(unittest.TestCase):
         ESTABLISHED precedence is filtered out (reported), not a failure."""
         ok = obj([pt("S0001", "FIRST"), pt("S0002", "EXTENDS")], later_refinement=["S0002"])
         self.assertEqual(C.summary_violations(ok, META), [])
-        self.assertEqual(C.later_filtered(ok, META), {"later_support": [], "later_refinement": []})
+        self.assertEqual(C.later_dropped(ok, META), {"later_support": [], "later_refinement": []})
         cand = obj([pt("S0001", "FIRST"), pt("S0003", "EXTENDS")], later_refinement=["S0003"])
         self.assertEqual(C.summary_violations(cand, META), [])                     # filtered, not failed
-        self.assertEqual(C.later_filtered(cand, META), {"later_support": [], "later_refinement": ["S0003"]})
+        self.assertEqual(C.later_dropped(cand, META), {"later_support": [], "later_refinement": ["S0003"]})
         unconf = obj([pt("S0001", "FIRST"), pt("S0002", "RESTATES", "NOT-CONFIRMED")], later_support=["S0002"])
         self.assertEqual(C.summary_violations(unconf, META), [])
-        self.assertEqual(C.later_filtered(unconf, META), {"later_support": ["S0002"], "later_refinement": []})
+        self.assertEqual(C.later_dropped(unconf, META), {"later_support": ["S0002"], "later_refinement": []})
 
     def test_D5_filtering_keeps_membership_and_class_checks(self):
         o = obj([pt("S0001", "FIRST"), pt("S0003", "EXTENDS")], later_support=["S0003"])
         self.assertTrue(any("FD-1′b" in x for x in C.summary_violations(o, META)))  # class rule still FAILS
         o = obj([pt("S0001", "FIRST")], later_refinement=["S0009"])
         self.assertTrue(any("not a timeline point" in x for x in C.summary_violations(o, META)))
-        self.assertEqual(C.later_filtered(o, META)["later_refinement"], [])          # a non-point is failed, not filtered
+        self.assertEqual(C.later_dropped(o, META)["later_refinement"], [])           # a non-point is failed, not filtered
 
     def test_D5_derived_positions_report(self):
         o = obj([pt("S0001", "FIRST"), pt("S0002", "EXTENDS", "NOT-CONFIRMED"), pt("S0003", "EXTENDS")],
@@ -104,7 +104,7 @@ class SummaryRelations(unittest.TestCase):
         self.assertEqual(C.derived_positions(o, META),
                          {"timeline": {"S0001": "2024-01-01", "S0002": "UNDATED", "S0003": "UNDATED"},
                           "superseded_by_sources": {"S0002": "2024-06-01", "S0003": "UNDATED"},
-                          "later_filtered": {"later_support": [], "later_refinement": ["S0003"]}})
+                          "later_dropped": {"later_support": [], "later_refinement": ["S0003"]}})
 
     def test_FD1b_extends_belongs_to_later_refinement_not_support(self):
         o = obj([pt("S0001", "FIRST"), pt("S0002", "EXTENDS")], later_support=["S0002"])
@@ -158,6 +158,12 @@ class EdgeClassDerived(unittest.TestCase):
         self.assertEqual(C.derived_edge_class({"source_id": "S0002", "quote": "q"}), "R2-EVIDENCED")
         for e in ({"source_id": "S0002"}, {"quote": "q"}, {"source_id": "S0002", "quote": ""}, {}):
             self.assertEqual(C.derived_edge_class(e), "R1-STRUCTURAL", e)
+
+    def test_b3_r2_needs_a_non_empty_string_quote(self):
+        """B2 review item 3 (fixed in B3): a non-string or whitespace-only quote cannot make an edge R2."""
+        for q in (" ", "\n\t ", 5, ["q"], {"q": 1}, True):
+            self.assertEqual(C.derived_edge_class({"source_id": "S0002", "quote": q}), "R1-STRUCTURAL", repr(q))
+        self.assertEqual(C.derived_edge_class({"source_id": 7, "quote": "q"}), "R1-STRUCTURAL")
 
     def test_agent_edge_class_absent_or_wrong_is_ignored(self):
         for ec in (None, "R1-STRUCTURAL", "BOGUS"):

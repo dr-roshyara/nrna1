@@ -918,11 +918,11 @@ class DerivedPositionsReport(unittest.TestCase):
         san = lambda s: s.replace("S9999", "S####(withheld)").replace("secret", "WITHHELD")
         dp = {"secret-lab": {"timeline": {"S9999": "2024-01-01", "S0001": "UNDATED"},
                              "superseded_by_sources": {"S9999": "UNDATED"},
-                             "later_filtered": {"later_support": ["S9999"], "later_refinement": []}}}
+                             "later_dropped": {"later_support": ["S9999"], "later_refinement": []}}}
         self.assertEqual(v.report_derived_positions(dp, san),
                          {"WITHHELD-lab": {"timeline": {"S####(withheld)": "2024-01-01", "S0001": "UNDATED"},
                                            "superseded_by_sources": {"S####(withheld)": "UNDATED"},
-                                           "later_filtered": {"later_support": ["S####(withheld)"], "later_refinement": []}}})
+                                           "later_dropped": {"later_support": ["S####(withheld)"], "later_refinement": []}}})
 
 
 class ProductionSealCheck(unittest.TestCase):
@@ -990,6 +990,44 @@ class MalformedToolArtifactRefusal(unittest.TestCase):
             self.assertIn("S9990", bad[0]["__raw__"])
         finally:
             shutil.rmtree(d, ignore_errors=True)
+
+
+class DuplicateKeysRow8(unittest.TestCase):
+    """B3 / G1.5 row 8 (CONTRACT-WINS, G-LOG-0111): no key may occur twice in one JSON object (no last-wins). In an
+    agent file-reading-records.jsonl a duplicate is an R7-E [PARSE] failure; in the object, register and P1-gap files
+    read by the verifier at R7 it is a SCHEMA parse error. Revisions <= 6 keep the historical reader (last-wins)."""
+    DUP = '{"source_id": "S1", "facts": [{"fact_id": "F1", "fact_id": "F2"}]}\n'
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="dupkey-")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def r7v(self):
+        sp = importlib.util.spec_from_file_location("r7v_dup", os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "p3b_s5_r7_verify.py"))
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        return m
+
+    def test_frr_duplicate_key_is_a_parse_failure_and_the_line_is_dropped(self):
+        g = os.path.join(self.d, "file-reading-records.jsonl")
+        open(g, "w").write('{"source_id": "S2", "facts": []}\n' + self.DUP + '{"source_id": "S1", "source_id": "S3"}\n')
+        F = []
+        out = self.r7v()._jl_agent(g, F, "R7-E R1: file-reading-records.jsonl")
+        self.assertEqual(F, ["R7-E R1: file-reading-records.jsonl line 2: duplicate key [PARSE]",
+                             "R7-E R1: file-reading-records.jsonl line 3: duplicate key [PARSE]"])
+        self.assertEqual(out, [{"source_id": "S2", "facts": []}])
+
+    def test_read_jsonl_duplicate_key_only_when_asked(self):
+        p = os.path.join(self.d, "objects.jsonl")
+        open(p, "w").write('{"working_label": "a"}\n{"working_label": "a", "working_label": "b"}\n')
+        out = v.read_jsonl(p, no_dup=True)
+        self.assertEqual(out[0], {"working_label": "a"})
+        self.assertEqual(out[1]["__parse_error__"], "objects.jsonl:2: duplicate key")
+        hist = v.read_jsonl(p)                                       # revisions <= 6: unchanged (last-wins)
+        self.assertEqual(hist[1], {"working_label": "b"})
 
 
 class TestPlanDerived(unittest.TestCase):

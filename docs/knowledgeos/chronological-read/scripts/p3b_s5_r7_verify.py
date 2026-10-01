@@ -94,9 +94,23 @@ def _js(path):
     return out
 
 
+class _DuplicateKey(ValueError):
+    pass
+
+
+def _no_dup(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise _DuplicateKey(k)
+        out[k] = v
+    return out
+
+
 def _jl_agent(path, F, tag):
     """H3: an AGENT-authored JSONL file; a line that does not parse (JSON or UTF-8) is a coded failure (F), never an
-    exception. Non-object lines are returned and reported by E.record_violations."""
+    exception. Non-object lines are returned and reported by E.record_violations. B3 (G1.5 row 8, G-LOG-0111): a key
+    that occurs twice in any object of a line is a [PARSE] failure too (no last-wins); the line is dropped."""
     if not path or not os.path.isfile(path):
         return None
     out = []
@@ -105,7 +119,9 @@ def _jl_agent(path, F, tag):
             if not raw.strip():
                 continue
             try:
-                out.append(json.loads(raw.decode("utf-8")))
+                out.append(json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dup))
+            except _DuplicateKey:
+                F.append(f"{tag} line {n}: duplicate key [PARSE]")
             except UnicodeDecodeError:
                 F.append(f"{tag} line {n}: not UTF-8 [PARSE]")
             except json.JSONDecodeError:
@@ -166,6 +182,10 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
     for o in objs:
         s1k = U.stage1_ledger_keys(slices.get(o.get("working_label")) or {}, o.get("working_label"))   # H3 (row 23)
         FU += U.validation_violations(o) + U.typing_violations(reg, o, stage1_keys=s1k) + U.meta_violations(reg, o)
+    for r in reg_records:                              # B3 (G-LOG-0111): G1.5 rows 7a, 31b, 32a-e, 34 (register)
+        FU += U.register_violations(r, f"{batch}-R7", batch)
+    for g in gap_records:                              # B3: G1.5 row 34 (P1-gap generation_parameters)
+        FU += U.gap_violations(g)
     # ------------------------------------------------------------ Witness
     arch = os.path.join(archive_root or mhdr.get("r7_archive") or DEFAULT_ARCHIVE, batch)
     main_path, sub_dir, tr_dir = os.path.join(arch, "main.jsonl"), os.path.join(arch, "subagents"), os.path.join(arch, "tool-results")
@@ -227,6 +247,10 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         FR += C.edge_and_s2_violations(obj, rows)
         FR += C.summary_violations(obj, files_meta) + C.lifecycle_violations(obj, files_meta)
         derived_pos[lab] = C.derived_positions(obj, files_meta)          # v2.9 D-5 / row 22: verifier-derived, reported
+        if L["path"] != "EMPTY" and obj.get("author_role") != U.AUTHOR_ROLE \
+                and obj.get("author_role") == U.annex_e_constants()[0]:   # B3 row 34: the Annex E role is tool-only
+            FU.append(f"R7-U {lab}: the Annex E EMPTY-object author_role on a label whose plan path is not EMPTY "
+                      f"(row 34)")
         if L["path"] == "EMPTY":
             FR += C.empty_violations(obj, claims)
             continue

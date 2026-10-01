@@ -296,6 +296,221 @@ class InputManifest(unittest.TestCase):
         self.assertEqual(len(m["entries"]), 4)                  # reported, never removed
 
 
+SB_OK = {"sources": ["S0001"], "rule_or_reasoning": "r", "epistemic_class": "SOURCE", "what_says_this": "w",
+         "what_would_make_this_wrong": "x", "anti_projection": "a"}
+
+
+def b3(o):
+    """The B3 (G-LOG-0111) failures of an object: the rows' distinctive tags only."""
+    return [x for x in U.validation_violations(o) if "(row 7a)" in x or "(row 30a)" in x or "(row 31a)" in x
+            or "(row 31d)" in x or "(row 34)" in x or "B2 review 3" in x]
+
+
+class B3ObjectClosures(unittest.TestCase):
+    """B3 / G1.5 row 7a (CONTRACT-WINS, G-LOG-0111): every element whose key set the annex states is closed — an
+    unknown key fails with or without an S-id. superseded_by_sources is not in row 7a's list and keeps
+    {source_id, position} (position allowed and ignored, B2)."""
+
+    def test_valid_object_has_no_b3_failure(self):
+        o = obj(dependency_edges=[{"target_label": "t", "kind": "USAGE", "source_id": "S0001", "quote": "q"}],
+                semantic_evidence={"d4": [{"source_id": "S0001", "quote": "q"}], "d5": []},
+                census_reading_disagreements=[{"dimension": "d1", "source_id": "S0001", "anchor": "§1", "quote": "q",
+                                               "stage1_terms": ["t"]}],
+                status_basis={"births.lexical": dict(SB_OK)}, track_composition={"UNCLASSIFIED": 2},
+                analysis_date="2026-10-01", author_role="AI-AGENT", generation_parameters={"t": 0})
+        o["timeline"][0]["states"]["step"] = "s"
+        self.assertEqual(b3(o), [])
+
+    def test_each_closed_element_rejects_an_unknown_key(self):
+        cases = {
+            "dependency_edges[0]": lambda o: o.update(dependency_edges=[
+                {"target_label": "t", "kind": "USAGE", "source_id": "S0001", "quote": "q", "edge_class": "R2-EVIDENCED"}]),
+            "semantic_evidence.d5[0]": lambda o: o.update(semantic_evidence={"d4": [], "d5": [
+                {"source_id": "S0001", "quote": "q", "note": "x"}]}),
+            "census_reading_disagreements[0]": lambda o: o.update(census_reading_disagreements=[
+                {"dimension": "d1", "source_id": "S0001", "anchor": "§1", "quote": "q", "stage1_terms": [], "extra": 1}]),
+            "absences.d1.supplied_by": lambda o: o["absences"]["d1"]["supplied_by"].update(page=3),
+            "timeline[0].states": lambda o: o["timeline"][0]["states"].update(note="n"),
+            "status_basis.births·lexical": lambda o: o.update(status_basis={"births.lexical": dict(SB_OK, extra="e")}),
+        }
+        for where, mut in cases.items():
+            o = obj()
+            mut(o)
+            got = b3(o)
+            self.assertEqual(len(got), 1, where)
+            self.assertIn(f"{where}: 1 unknown key(s) in a closed element (row 7a)", got[0], where)
+
+    def test_superseded_position_still_allowed(self):
+        o = obj(superseded_by_sources=[{"source_id": "S0002", "position": "UNDATED"}])
+        self.assertEqual(b3(o), [])
+
+    def test_edge_quote_must_be_a_string(self):
+        for q in (5, ["q"], {"q": 1}):
+            o = obj(dependency_edges=[{"target_label": "t", "kind": "USAGE", "source_id": "S0001", "quote": q}])
+            self.assertTrue(any("dependency_edges[0].quote is not a string (B2 review 3)" in x for x in b3(o)), q)
+
+
+class B3ObjectDomains(unittest.TestCase):
+    """B3 / G1.5 rows 30a, 31a, 31d, 34 (CONTRACT-WINS, G-LOG-0111)."""
+
+    def test_30a_status_basis_text_fields_are_strings(self):
+        for k in ("rule_or_reasoning", "what_says_this", "what_would_make_this_wrong"):
+            for bad in (["S0001"], {"a": 1}, 7, None):
+                o = obj(status_basis={"births.lexical": dict(SB_OK, **{k: bad})})
+                self.assertEqual([x for x in b3(o) if "(row 30a)" in x],
+                                 [f"R7-U lab-a: status_basis.births·lexical.{k} is not a string (row 30a)"], (k, bad))
+
+    def test_31a_status_basis_epistemic_class(self):
+        def fails(fld, cls, rule="ROW-1"):
+            o = obj(status_basis={fld: dict(SB_OK, epistemic_class=cls)}, semantic_status_rule=rule)
+            return bool([x for x in b3(o) if "(row 31a)" in x])
+        self.assertFalse(fails("births.lexical", "SOURCE"))
+        self.assertFalse(fails("births.lexical", "INFERENCE"))
+        for bad in ("VERIFIED", "DOMAIN-INTERPRETATION", "HYPOTHESIS", "GOVERNANCE", None, ["SOURCE"]):
+            self.assertTrue(fails("births.lexical", bad), bad)
+        for fld in ("tier", "pair_breakdown", "hub"):
+            self.assertFalse(fails(fld, "VERIFIED"), fld)
+        for rule in ("ROW-0", "ROW-3", "ROW-4"):
+            self.assertFalse(fails("semantic_status", "VERIFIED", rule), rule)
+        for rule in ("ROW-1", "ROW-2"):
+            self.assertTrue(fails("semantic_status", "VERIFIED", rule), rule)
+
+    def test_31d_track_composition(self):
+        for tc, ok in (({}, True), ({"TRACK-A-PHASE-MEASURE": 1, "TRACK-A-VERIFICATION-CLUSTER-UNCONFIRMED": 0,
+                                     "TRACK-B-GAP-DISCOVERY": 3, "UNCLASSIFIED": 2}, True),
+                       ({"TRACK-C": 1}, False), ({"UNCLASSIFIED": -1}, False), ({"UNCLASSIFIED": 1.5}, False),
+                       ({"UNCLASSIFIED": True}, False), ({"UNCLASSIFIED": "2"}, False), (["UNCLASSIFIED"], False)):
+            o = obj(track_composition=tc)
+            self.assertEqual(not [x for x in b3(o) if "(row 31d)" in x], ok, tc)
+
+    def test_34_object_formats(self):
+        for kw, ok in (({"analysis_date": "2026-10-01"}, True), ({"analysis_date": "2026-10-1"}, False),
+                       ({"analysis_date": "2026-13-01"}, False), ({"analysis_date": "2026-10-01T00:00:00Z"}, False),
+                       ({"analysis_date": 20261001}, False),
+                       ({"author_role": "AI-AGENT"}, True), ({"author_role": "HUMAN"}, False),
+                       ({"generation_parameters": "default"}, True), ({"generation_parameters": {}}, True),
+                       ({"generation_parameters": None}, False), ({"generation_parameters": [1]}, False),
+                       ({"generation_parameters": 0}, False)):
+            o = obj(**kw)
+            self.assertEqual(not [x for x in b3(o) if "(row 34)" in x], ok, kw)
+
+
+class B3AnnexEEmptyObject(unittest.TestCase):
+    """B3 fix (orchestrator instruction): row 34 governs AGENT-authored records. The Annex E EMPTY object (orchestrator
+    EMPTY_AUTHOR_ROLE, generation_parameters rule EMPTY-OBJECT v1 / mode DETERMINISTIC-NO-MODEL-CALL) passes every B3
+    rule; that role without that rule and mode fails. The constants are imported from the orchestrator."""
+
+    @classmethod
+    def setUpClass(cls):
+        import p3b_s5_r7_orchestrate as O
+        cls.O = O
+
+    def gp(self, **kw):
+        return dict({"producer": self.O.EMPTY_PRODUCER, "producer_sha256": "0" * 64, "rule": self.O.EMPTY_OBJECT_V1,
+                     "mode": self.O.EMPTY_MODE}, **kw)
+
+    def test_annex_e_object_passes_every_b3_rule(self):
+        o = obj(author_role=self.O.EMPTY_AUTHOR_ROLE, generation_parameters=self.gp(), status_basis={},
+                track_composition={}, analysis_date="2026-10-01")
+        self.assertEqual(b3(o), [])
+
+    def test_annex_e_role_without_the_annex_e_rule_fails(self):
+        for gp in (self.gp(rule="OTHER"), self.gp(mode="MODEL-CALL"), "default", {}):
+            o = obj(author_role=self.O.EMPTY_AUTHOR_ROLE, generation_parameters=gp)
+            self.assertTrue([x for x in b3(o) if "author_role is not AI-AGENT (row 34)" in x], gp)
+
+
+def reg_rec(**kw):
+    r = {"rs_id": "OB9001-R7:OB9001:1001", "working_label": "lab-a", "kind": "OBSERVATION", "topics": ["AMBIGUITY"],
+         "epistemic_class": "RESEARCH-OBSERVATION", "supporting_evidence": [{"source_id": "S0001", "quote": "q",
+                                                                            "evidence_kind": "CORPUS"}],
+         "historical_anchor": [{"source_id": "S0001", "historical_position": "p", "date_basis": "d"}],
+         "research_time": "2026-10-01T12:00:00Z", "derived_from_records": [], "author_role": "AI-AGENT",
+         "generation_parameters": "default"}
+    r.update(kw)
+    return r
+
+
+class B3Register(unittest.TestCase):
+    """B3 / G1.5 rows 7a (REG elements), 31b, 32a-e, 34 (CONTRACT-WINS, G-LOG-0111); the register top level stays
+    open (row 7b)."""
+    RUN = "OB9001-R7"
+
+    def f(self, r, tag=None):
+        F = U.register_violations(r, self.RUN, "OB9001")
+        return [x for x in F if tag is None or tag in x]
+
+    def test_valid_record_and_open_top_level(self):
+        self.assertEqual(self.f(reg_rec()), [])
+        self.assertEqual(self.f(reg_rec(free_content_key="x")), [])            # row 7b: top level open
+
+    def test_31b_epistemic_class(self):
+        for cls in ("RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "EXTERNAL-THEORY-COMPARISON", "RESEARCH-SUGGESTION",
+                    "HYPOTHESIS", "THEORY-CANDIDATE"):
+            self.assertEqual(self.f(reg_rec(epistemic_class=cls), "(row 31b)"), [], cls)
+        for cls in ("SOURCE", "INFERENCE", "VERIFIED", "GOVERNANCE", None):
+            self.assertTrue(self.f(reg_rec(epistemic_class=cls), "(row 31b)"), cls)
+
+    def test_32a_topics(self):
+        self.assertEqual(self.f(reg_rec(topics=["CONTRADICTION", "VERDICT-EVIDENCE-CONFLICT", "PROPOSED:STATE-MACHINE"]),
+                                "(row 32a)"), [])
+        for bad in (["contradiction"], ["NEW-TOPIC"], ["PROPOSED:"], [7], "AMBIGUITY"):
+            self.assertTrue(self.f(reg_rec(topics=bad), "(row 32a)"), bad)
+
+    def test_32b_claim_type_and_external_correspondence(self):
+        for v in ("EMPIRICAL-GENERALIZATION", "HISTORICAL", "DEFINITIONAL", "STRUCTURAL", "EXPLANATORY"):
+            self.assertEqual(self.f(reg_rec(claim_type=v), "(row 32b)"), [], v)
+        self.assertTrue(self.f(reg_rec(claim_type="CAUSAL"), "(row 32b)"))
+        for v in ("CORRESPONDS", "CORRESPONDS-PARTIALLY", "DOES-NOT-CORRESPOND", "NOT-DETERMINED"):
+            self.assertEqual(self.f(reg_rec(external_correspondence=v), "(row 32b)"), [], v)
+        self.assertTrue(self.f(reg_rec(external_correspondence="MAYBE"), "(row 32b)"))
+
+    def test_32c_execution_impact(self):
+        for kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD"):
+            for v in ("NONE", "DEFER-TO-P4+", "AFFECTS-METHOD"):
+                self.assertEqual(self.f(reg_rec(kind=kind, execution_impact=v), "(row 32c)"), [], (kind, v))
+            for v in ("AFFECTS-CURRENT-BATCH", None):
+                self.assertTrue(self.f(reg_rec(kind=kind, execution_impact=v), "(row 32c)"), (kind, v))
+            self.assertTrue(self.f(reg_rec(kind=kind), "(row 32c)"), kind)                  # required
+        k = "METHODOLOGICAL-DEFICIENCY"
+        for v in ("NONE", "AFFECTS-CURRENT-BATCH", "AFFECTS-METHOD"):
+            self.assertEqual(self.f(reg_rec(kind=k, execution_impact=v), "(row 32c)"), [], v)
+        self.assertTrue(self.f(reg_rec(kind=k, execution_impact="DEFER-TO-P4+"), "(row 32c)"))
+        self.assertTrue(self.f(reg_rec(kind=k), "(row 32c)"))
+        self.assertEqual(self.f(reg_rec(kind="OBSERVATION"), "(row 32c)"), [])               # other kinds: not required
+
+    def test_32d_supporting_evidence_and_7a_closures(self):
+        for ev, ok in (({"source_id": "S0001", "anchor": "§2", "evidence_kind": "CORPUS"}, True),
+                       ({"source_id": "S0001", "quote": "q", "anchor": "§2", "evidence_kind": "CORPUS"}, True),
+                       ({"source_id": "S0001", "evidence_kind": "CORPUS"}, False),
+                       ({"quote": "q", "evidence_kind": "CORPUS"}, False),
+                       ({"source_id": "S0001", "quote": "", "evidence_kind": "CORPUS"}, False)):
+            self.assertEqual(not self.f(reg_rec(supporting_evidence=[ev]), "(row 32d)"), ok, ev)
+        ev = {"source_id": "S0001", "quote": "q", "evidence_kind": "CORPUS", "page": 2}
+        self.assertTrue(self.f(reg_rec(supporting_evidence=[ev]), "supporting_evidence[0]: 1 unknown key(s) in a closed "
+                                                                  "element (row 7a)"))
+        ha = {"source_id": "S0001", "historical_position": "p", "date_basis": "d", "order": 1}
+        self.assertTrue(self.f(reg_rec(historical_anchor=[ha]), "historical_anchor[0]: 1 unknown key(s) in a closed "
+                                                                "element (row 7a)"))
+
+    def test_32e_derived_from_records(self):
+        self.assertEqual(self.f(reg_rec(derived_from_records=["OB9001-R7:OB9001:1002"]), "(row 32e)"), [])
+        for bad in (["OB9001:1002"], ["OB9002-R7:OB9002:1002"], ["OB9001-R7:OB9001:G1002"], [5], "OB9001-R7:OB9001:1"):
+            self.assertTrue(self.f(reg_rec(derived_from_records=bad), "(row 32e)"), bad)
+
+    def test_34_register_formats(self):
+        for kw, ok in (({"research_time": "2026-10-01T12:00:00Z"}, True), ({"research_time": "2026-10-01T12:00:00+00:00"}, True),
+                       ({"research_time": "2026-10-01"}, False), ({"research_time": "yesterday"}, False),
+                       ({"research_time": 1727780000}, False),
+                       ({"author_role": "HUMAN"}, False), ({"generation_parameters": None}, False)):
+            self.assertEqual(not self.f(reg_rec(**kw), "(row 34)"), ok, kw)
+
+    def test_gap_generation_parameters(self):
+        g = {"gap_id": "OB9001-R7:OB9001:G1001", "working_label": "lab-a", "generation_parameters": "default"}
+        self.assertEqual(U.gap_violations(g), [])
+        self.assertTrue([x for x in U.gap_violations(dict(g, generation_parameters=[1])) if "(row 34)" in x])
+
+
 class MetaSubset(unittest.TestCase):
     def test_status_basis_sources_must_be_cited(self):
         o = obj(status_basis={"births.lexical": {"sources": ["S0001"], "what_says_this": "birth [S0001]"}})
