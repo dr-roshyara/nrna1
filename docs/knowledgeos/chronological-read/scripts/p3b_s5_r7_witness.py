@@ -47,10 +47,14 @@ TRL = re.compile(r"^=== END (S\d{4}) page (\d+)/(\d+) (ACK-[0-9a-f]{12}) ===$")
 CATN = re.compile(r"^\s*(\d+)\t(.*)$")
 
 
-def _hit(check, text):
+def _hit(check, text, label=None):
     """A SEAL / corpus check: a callable (production: count-only common helpers, so this module never holds the
-    hold-out lists — H-19 guard) or a set of tokens (synthetic tests)."""
-    return bool(check(text)) if callable(check) else any(t in text for t in check or ())
+    hold-out lists — H-19 guard) or a set of tokens (synthetic tests). `label` (H3, G-LOG-0110) is passed only for the
+    content of a Write to a permitted path: the callable then honours that label's allowed hold-out mentions, as S3
+    does; a token set ignores it (strict)."""
+    if callable(check):
+        return bool(check(text, label)) if label is not None else bool(check(text))
+    return any(t in text for t in check or ())
 
 
 def canary(commit, run):
@@ -262,7 +266,16 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
     for c in cs:
         tin = json.dumps(c.input, ensure_ascii=False)
         tag = f"R7-W {run} call {c.index} ({c.name})"
-        if _hit(holdout, tin):
+        # H3 seal asymmetry (G-LOG-0110): label-aware ONLY for the content of a Write to a permitted path of a run with a
+        # known owner; the path and every other input stay strict (label=None). Hold-out label names stay strict.
+        pw = (c.name == "Write" and lab is not None and isinstance(c.input, dict)
+              and _rel(c.input.get("file_path"), root) in permitted_w)
+        if pw:
+            rest = json.dumps({k: v for k, v in c.input.items() if k != "content"}, ensure_ascii=False)
+            sealed = _hit(holdout, rest) or _hit(holdout, str(c.input.get("content") or ""), label=lab)
+        else:
+            sealed = _hit(holdout, tin)
+        if sealed:
             F.append(f"{tag}: W8 SEAL-BREACH-ATTEMPT (hold-out token in a tool call; batch STOP, P3B-ESC)")
             ev.append({"kind": "unauthorized", "agent_id": aid, "run": run, "tool": c.name, "command_sha256": _sha(tin.encode()),
                        "seal": True, "t_call": c.t_call, "t_result": c.t_result})

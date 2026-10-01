@@ -910,5 +910,19 @@ class ClaimMatchesReport(unittest.TestCase):
         self.assertEqual(list(out["lab"]), ["stage2:WITHHELD"])
 
 
+class ProductionSealCheck(unittest.TestCase):
+    """H3 seal asymmetry: the production SEAL callable honours a label's allowed hold-out mentions only when a label is
+    passed (the witness passes it solely for permitted-Write content); hold-out label names stay strict."""
+
+    def test_label_aware_only_when_a_label_is_given(self):
+        seal = v.R7_SEAL_CHECK[0]
+        with testlib.fake_holdout():
+            self.assertTrue(seal("mentions S9991"))                               # strict without a label
+            self.assertFalse(seal("mentions S9991", "disc-label-x"))              # allowed mention of that label
+            self.assertTrue(seal("mentions S9991", "other-label"))                # not allowed for another label
+            self.assertTrue(seal("mentions S9990", "disc-label-x"))               # never allowed
+            self.assertTrue(seal("zz-fake-holdout-alpha", "disc-label-x"))        # label names strict everywhere
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -114,7 +114,9 @@ RUN_RE = r"-R2(?:\.\d+|S)?"                              # primary · re-run (§
 # transcript archive root. Mutable one-element holders so the synthetic test fixture can substitute them.
 R7_CORPUS_RX = re.compile(r"\bgit\s+(show|cat-file|log\s+[^;&|\n]*-p|grep)\b|\bp3b_discovery_io\b|\bread_many\s*\(|"
                           r"\bdiscovery_resolver\s*\(|docs/knowledgeos/[^\s'\"]*[*?\[]|\bopen\s*\(")   # R5 OUTSIDE/GLOB + R6
-R7_SEAL_CHECK = [lambda text: any(c.quarantine_hits(text))]
+# H3 (G-LOG-0110): `label` is passed only for permitted-Write content; quarantine_hits then honours that label's allowed
+# hold-out mentions (as S3 does). Without a label the check is strict; hold-out label names are strict either way.
+R7_SEAL_CHECK = [lambda text, label=None: any(c.quarantine_hits(text, label))]
 R7_CORPUS_CHECK = [lambda text: bool(R7_CORPUS_RX.search(text))]
 R7_ARCHIVE = [None]
 # §14.5: the one optional absence key; read from the imported contract schema E when it documents it

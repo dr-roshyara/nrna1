@@ -48,7 +48,7 @@ def outputs(with_lint=False, with_claim_evidence=False):
 
 
 class Case(unittest.TestCase):
-    def run_case(self, hooks=None, mutate_fs=None, persisted=None, outs=None):
+    def run_case(self, hooks=None, mutate_fs=None, persisted=None, outs=None, holdout=None):
         root = tempfile.mkdtemp(prefix="w-root-")
         arch = tempfile.mkdtemp(prefix="w-arch-")
         try:
@@ -61,7 +61,8 @@ class Case(unittest.TestCase):
             if mutate_fs:
                 mutate_fs(root, arch, info)
             res = W.witness(BATCH, PLAN, info["main"], os.path.join(arch, "subagents"), os.path.join(arch, "tool-results"),
-                            xf.READER_ABS, xf.COMMIT, info["manifests"], root, CONTENTS, holdout_tokens={"S9999", "holdout-label"},
+                            xf.READER_ABS, xf.COMMIT, info["manifests"], root, CONTENTS,
+                            holdout_tokens=holdout if holdout is not None else {"S9999", "holdout-label"},
                             corpus_tokens={"/corpus/"})
             return res, info
         finally:
@@ -123,6 +124,49 @@ class Negative(Case):
         self.assertNotIn(f"{U.LEDGER}/{L01}/claim-evidence.json", U.permitted_writes(L01, "SINGLE"))
         res, _ = self.run_case(outs=outputs(with_claim_evidence=True))
         self.fails(res, "W8")
+
+    # H3 seal asymmetry (G-LOG-0110, package v4.1 H3): SEAL is label-aware ONLY for the content of a Write to a
+    # permitted path, as S3 is; every other tool input (Bash, Read, the Write path) and an unknown owner stay strict;
+    # hold-out label names stay strict everywhere. S9998 is an allowed mention for lab-single only.
+    @staticmethod
+    def seal(text, label=None):
+        if "holdout-label" in text:
+            return True
+        ids = {"S9998", "S9999"} & set(re.findall(r"S\d{4}", text))
+        return bool(ids - ({"S9998"} if label == "lab-single" else set()))
+
+    def outs_with(self, run, rel_name, content):
+        o = outputs()
+        o[run][f"{U.LEDGER}/{run}/{rel_name}"] = content
+        return o
+
+    def test_H3_allowed_mention_in_a_permitted_write_is_no_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "mentions S9998"}\n'), holdout=self.seal)
+        self.assertFalse([f for f in res["failures"] if "SEAL" in f], res["failures"][:5])
+
+    def test_H3_same_token_in_a_reader_command_is_a_seal_stop(self):
+        res, _ = self.run_case(hooks={L01: lambda cs: cs[:1] + [hf.bash("echo S9998", "x")] + cs[1:]}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_allowed_holdout_sid_in_a_write_is_a_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "S9999"}\n'), holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_holdout_label_name_in_a_write_is_a_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "holdout-label"}\n'), holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_allowed_mention_of_another_label_is_a_seal_stop(self):
+        rel = "file-reading-records.jsonl"
+        o = outputs()
+        o[U1][f"{U.LEDGER}/{U1}/{rel}"] = o[U1][f"{U.LEDGER}/{U1}/{rel}"].rstrip("\n")[:-1] + ', "x": "S9998"}\n'
+        res, _ = self.run_case(outs=o, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_allowed_token_in_a_non_permitted_write_is_a_seal_stop(self):
+        res, _ = self.run_case(hooks={L01: lambda cs: cs[:1] + [hf.write("/tmp/elsewhere.json", "S9998")] + cs[1:]},
+                               holdout=self.seal)
+        self.fails(res, "SEAL")
 
     # H1(b) review M3: the W5 assembly binding's other negative paths
     @staticmethod
