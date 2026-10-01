@@ -10,7 +10,6 @@ object. Depends on Witness and Universe (read-only). Failure strings are tagged 
 quote SUPPORT the claim?) is outside this context and remains a human-review boundary.
 """
 import collections
-import hashlib
 import importlib.util
 import os
 
@@ -135,10 +134,8 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             F.append(f"R7-E {run} {sid}: reading_state {st!r} off-scale")
         if st == "WHOLE-FILE" and not (c and c["complete"]):
             F.append(f"R7-E {run} {sid}: WHOLE-FILE without complete witnessed coverage in the owning run")
-        if st == "WHOLE-FILE" and c and c["complete"] and contents.get(sid) is not None:
-            exp = [r5.ack_token(hashlib.sha256(contents[sid][a:e]).hexdigest()) for a, e in r5.byte_pages(contents[sid])]
-            if sorted(x.get("ack_tokens") or []) != sorted(exp):
-                F.append(f"R7-E {run} {sid}: acknowledgement tokens ≠ the witnessed page tokens (consistency check)")
+        # H1(a) (G-LOG-0110): no agent-attested ack tokens. ACK = f(page_sha) is checked on the reader trailer (W3);
+        # WHOLE-FILE rests on the witnessed coverage above.
         ids = collections.Counter(f.get("fact_id") for f in x.get("facts") or [])
         if any(n > 1 for n in ids.values()) or None in ids:
             F.append(f"R7-E {run} {sid}: missing or duplicate fact_id")

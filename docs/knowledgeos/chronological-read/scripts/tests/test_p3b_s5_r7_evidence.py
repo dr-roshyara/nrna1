@@ -77,6 +77,29 @@ class Reconciliation(unittest.TestCase):
         self.assertTrue(E.readlog_violations(w, log + [{"run_id": "R1", "refused": True, "source_ids": ["S1"]}], 0))  # refusal residue
 
 
+class AckTokensDerivedNotAttested(unittest.TestCase):
+    """H1(a) (G-LOG-0110, package v4.1): the acknowledgement token is a function of the witnessed page sha (R7 W3:
+    a consistency check only, never evidence) and is checked on the reader trailer. The agent no longer attests it, so
+    an absent or wrong `ack_tokens` field on a WHOLE-FILE record with complete witnessed coverage is not an R7-E failure."""
+
+    def check(self, **extra):
+        w = reads("R1", "S1", range(1, len(PAGES) + 1))
+        rec = dict({"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": []}, **extra)
+        return E.record_violations("R1", {"S1"}, [rec], E.coverage(w), {"S1": RAW}, w)
+
+    def test_absent_ack_field_is_not_a_failure(self):
+        self.assertFalse([f for f in self.check() if "acknowledgement" in f])
+
+    def test_wrong_ack_tokens_are_ignored(self):
+        self.assertFalse([f for f in self.check(ack_tokens=["ACK-000000000000"]) if "acknowledgement" in f])
+
+    def test_whole_file_still_needs_complete_witnessed_coverage(self):
+        w = reads("R1", "S1", range(1, len(PAGES)))
+        rec = {"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": []}
+        F = E.record_violations("R1", {"S1"}, [rec], E.coverage(w), {"S1": RAW}, w)
+        self.assertTrue([f for f in F if "WHOLE-FILE without complete witnessed coverage" in f])
+
+
 class Claims(unittest.TestCase):
     def test_claim_resolution_and_whole_file(self):
         w = reads("R1", "S1", range(1, len(PAGES) + 1))
