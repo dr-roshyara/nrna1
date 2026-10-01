@@ -1117,8 +1117,15 @@ def verify(batch, root=None, run=None):
             "reading_bytes": cost, "manifest_output_sha256": mhdr.get("output_sha256")}
     if rev7:
         body["predicates"] = preds
-        body["claim_matches"] = (r7res or {}).get("claim_matches") or {}     # H1(c): the verifier's match, for audit
+        body["claim_matches"] = report_claim_matches((r7res or {}).get("claim_matches") or {}, san)   # H1(c), audit
     return body, inputs
+
+
+def report_claim_matches(matches, san):
+    """H1(c): the verifier's claim matches as report data. fact_id is agent-authored free text and stage-2 claim ids
+    embed source text, so every element passes the report sanitizer (as failure strings do) and is stringified."""
+    return {san(str(lab)): {san(str(cid)): [san(str(x)) for x in m] for cid, m in ms.items()}
+            for lab, ms in matches.items()}
 
 
 def hub_rec_eq(v, rec):

@@ -895,5 +895,20 @@ class SchemaV4NotConsumed(unittest.TestCase):
         self.assertTrue(any("NOT-CONSUMED-ESCALATED" in x for x in self.run_case(4, named=False)))
 
 
+class ClaimMatchesReport(unittest.TestCase):
+    """H1(c) review (H1C-REVIEW finding 5): claim_matches carries agent-authored fact_id text into the report, so every
+    element passes the report sanitizer, as failure strings do."""
+
+    def test_every_element_is_sanitized_and_stringified(self):
+        san = lambda s: s.replace("S9999", "S####(withheld)")
+        out = v.report_claim_matches({"lab": {"timeline:S0001": ["R1", "S0001", "F-S9999"], "x": ["R1", "S0002", 7]}}, san)
+        self.assertEqual(out, {"lab": {"timeline:S0001": ["R1", "S0001", "F-S####(withheld)"], "x": ["R1", "S0002", "7"]}})
+
+    def test_claim_ids_are_sanitized(self):
+        san = lambda s: s.replace("secret", "WITHHELD")
+        out = v.report_claim_matches({"lab": {"stage2:secret": ["R1", "S0001", "F1"]}}, san)
+        self.assertEqual(list(out["lab"]), ["stage2:WITHHELD"])
+
+
 if __name__ == "__main__":
     unittest.main()

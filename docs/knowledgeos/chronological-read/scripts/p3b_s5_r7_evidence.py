@@ -152,7 +152,9 @@ def record_violations(run, permitted, recs, cov, contents, reads):
     return F
 
 
-CLAIM_CODES = ("RUN-NOT-READING", "NO-FACT-OF-KIND", "FIELD-MISMATCH", "UNANCHORED", "NOT-WHOLE")   # precedence order
+# Precedence order. RUN-NOT-READING is kept for the frozen precedence text but is unreachable in the search form: only
+# reading-run facts are indexed and searched (H1C-REVIEW finding 2).
+CLAIM_CODES = ("RUN-NOT-READING", "NO-FACT-OF-KIND", "FIELD-MISMATCH", "UNANCHORED", "NOT-WHOLE")
 
 
 def claim_violations(claims, idx, states, cov, reading_runs, label, matches=None):

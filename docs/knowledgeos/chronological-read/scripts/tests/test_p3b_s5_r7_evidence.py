@@ -161,7 +161,16 @@ class Claims(unittest.TestCase):
     def test_non_string_fact_id_is_ordered(self):
         m = {}
         self.assertEqual(self.run_claims([self.fact(7), self.fact("F1")], matches=m), [])
-        self.assertIn(m["timeline:S1"][2], (7, "F1"))
+        self.assertEqual(m["timeline:S1"][2], "F1")        # canonical JSON: ..."F1"] (0x22) sorts before ...7] (0x37)
+
+    def test_fact_at_another_source_is_not_a_candidate(self):
+        """H1C-REVIEW finding 6: a fact recorded under a different source cannot support the claim's source."""
+        w = reads("R1", "S2", range(1, len(PAGES) + 1))
+        rec = {"source_id": "S2", "reading_state": "WHOLE-FILE", "facts": [self.fact()]}
+        idx = E.facts_index({"R1": [rec]}, {"S2": RAW}, w)
+        F = E.claim_violations([self.CLAIM], idx, {"S2": "WHOLE-FILE"}, E.coverage(w), {"R1"}, "lab")
+        self.assertIn("NO-FACT-OF-KIND", F[0])
+        self.assertIn("candidates=0", F[0])
 
     def test_claim_resolution_and_whole_file(self):
         self.assertEqual(self.run_claims([self.fact()]), [])
