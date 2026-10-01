@@ -925,5 +925,28 @@ class ProductionSealCheck(unittest.TestCase):
             self.assertTrue(seal("see S9990-S9991", "disc-label-x"))             # a range over a non-allowed id
 
 
+class MalformedToolArtifactRefusal(unittest.TestCase):
+    """H3 parse robustness: a corrupt TOOL artifact is a refusal (OSError subclass caught by main), not a BATCH-FAIL."""
+
+    def test_tool_loaders_raise_the_refusal(self):
+        sp = importlib.util.spec_from_file_location("r7v_h3", os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "p3b_s5_r7_verify.py"))
+        r7v = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(r7v)
+        d = tempfile.mkdtemp(prefix="tool-art-")
+        try:
+            p = os.path.join(d, "INPUT-MANIFESTS.json")
+            open(p, "w").write("{broken")
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(p)
+            q = os.path.join(d, "READ-LOG.jsonl")
+            open(q, "w").write('{"a": 1}\n{broken\n')
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._jl(q)
+            self.assertTrue(issubclass(r7v.MalformedToolArtifact, OSError))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

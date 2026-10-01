@@ -100,6 +100,30 @@ class AckTokensDerivedNotAttested(unittest.TestCase):
         self.assertTrue([f for f in F if "WHOLE-FILE without complete witnessed coverage" in f])
 
 
+class MalformedAgentRecords(unittest.TestCase):
+    """H3 parse robustness (G-LOG-0110, package v4.1 H3, inventory row 68 / P-8): malformed agent-authored content is a
+    coded R7-E failure, never an exception."""
+
+    def check(self, recs):
+        w = reads("R1", "S1", range(1, len(PAGES) + 1))
+        idx = E.facts_index({"R1": [r for r in recs if isinstance(r, dict)]}, {"S1": RAW}, w)
+        return E.record_violations("R1", {"S1"}, recs, E.coverage(w), {"S1": RAW}, w), idx
+
+    def test_non_object_fact_and_unhashable_fact_id(self):
+        F, idx = self.check([{"source_id": "S1", "reading_state": "WHOLE-FILE",
+                              "facts": ["not an object", {"fact_id": ["F1"], "kind": "TIMELINE", "quote": "alpha beta gamma"}]}])
+        self.assertTrue([f for f in F if "[PARSE]" in f and "fact" in f])
+        self.assertEqual(idx, {})
+
+    def test_non_object_record(self):
+        F, _ = self.check(["not an object", {"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": []}])
+        self.assertTrue([f for f in F if "[PARSE]" in f and "record" in f])
+
+    def test_facts_not_a_list(self):
+        F, _ = self.check([{"source_id": "S1", "reading_state": "WHOLE-FILE", "facts": {"F1": {}}}])
+        self.assertTrue([f for f in F if "[PARSE]" in f])
+
+
 class Claims(unittest.TestCase):
     """H1(c) (G-LOG-0110, package v4.1): no agent-authored claim map. The verifier searches the label's reading-run
     facts for a qualifying fact itself; a failing claim carries a code (precedence RUN-NOT-READING > NO-FACT-OF-KIND >

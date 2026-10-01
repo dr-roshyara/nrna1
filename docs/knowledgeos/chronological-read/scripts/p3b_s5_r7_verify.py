@@ -52,18 +52,46 @@ def _value(fails, undetermined=False):
     return "F" if fails else ("U" if undetermined else "T")
 
 
+class MalformedToolArtifact(OSError):
+    """H3 parse robustness (G-LOG-0110): a tool artifact (plan, INPUT-MANIFESTS, R7-PROVENANCE, WITNESS-DIGESTS,
+    READ-LOG) that does not parse is an integrity refusal (class S), surfaced through the verifier's refusal path
+    (main catches OSError) — never a retirable BATCH-FAIL and never a raw exception."""
+
+
 def _jl(path):
     if not path or not os.path.isfile(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return [json.loads(x) for x in f if x.strip()]
+        try:
+            return [json.loads(x) for x in f if x.strip()]
+        except json.JSONDecodeError as e:
+            raise MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({e.msg})") from None
 
 
 def _js(path):
     if not path or not os.path.isfile(path):
         return None
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        try:
+            return json.load(f)
+        except json.JSONDecodeError as e:
+            raise MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({e.msg})") from None
+
+
+def _jl_agent(path, F, tag):
+    """H3: an AGENT-authored JSONL file; a line that does not parse is a coded failure (F), never an exception."""
+    if not path or not os.path.isfile(path):
+        return None
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for n, x in enumerate(f, 1):
+            if not x.strip():
+                continue
+            try:
+                out.append(json.loads(x))
+            except json.JSONDecodeError:
+                F.append(f"{tag} line {n}: malformed JSON [PARSE]")
+    return out
 
 
 def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_records, resolver_factory, files_meta,
@@ -183,10 +211,11 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
             continue
         records_by_run, states = {}, {}
         for run in sorted(reading):
-            recs = _jl(logical(root, f"{LEDGER}/{run}/file-reading-records.jsonl")) or []
-            records_by_run[run] = recs
+            recs = _jl_agent(logical(root, f"{LEDGER}/{run}/file-reading-records.jsonl"), FE,       # H3: agent file
+                             f"R7-E {run}: file-reading-records.jsonl") or []
             FE += E.record_violations(run, set(L["runs"][run]["files"]), recs, cov, contents, reads)
-            for x in recs:
+            records_by_run[run] = E._well_formed_records(recs)          # downstream (facts, S1) sees objects only
+            for x in records_by_run[run]:
                 if x.get("source_id") in set(L["runs"][run]["files"]):
                     states[x["source_id"]] = x.get("reading_state")
         cov_by_label[lab] = {s: {"complete": v["complete"], "have": v["have"], "n": v["n"], "bad": 0}

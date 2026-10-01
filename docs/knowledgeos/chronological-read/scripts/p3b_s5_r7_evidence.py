@@ -106,14 +106,35 @@ def anchored(quote, raw, intervals):
 
 
 # ---------------------------------------------------------------- records and facts
+def _hashable(v):
+    try:
+        hash(v)
+        return True
+    except TypeError:
+        return False
+
+
+def _well_formed_records(recs):
+    """H3 parse robustness (G-LOG-0110): only object records with a hashable source_id."""
+    return [x for x in recs or [] if isinstance(x, dict) and _hashable(x.get("source_id"))]
+
+
+def _well_formed_facts(x):
+    facts = x.get("facts")
+    if not isinstance(facts, list):
+        return []
+    return [f for f in facts if isinstance(f, dict) and _hashable(f.get("fact_id"))]
+
+
 def facts_index(records_by_run, contents, reads):
-    """{(run, sid, fact_id): fact + {_anchored}}; anchoring uses only this run's witnessed reader pages."""
+    """{(run, sid, fact_id): fact + {_anchored}}; anchoring uses only this run's witnessed reader pages. Malformed
+    records or facts are skipped here (record_violations reports them as [PARSE])."""
     idx = {}
     for run, recs in records_by_run.items():
-        for r in recs:
+        for r in _well_formed_records(recs):
             sid = r.get("source_id")
             iv = witnessed_intervals(reads, run, sid)
-            for f in r.get("facts") or []:
+            for f in _well_formed_facts(r):
                 g = dict(f)
                 g["_anchored"] = anchored(f.get("quote"), contents.get(sid), iv)
                 g["source_id"] = sid
@@ -123,6 +144,20 @@ def facts_index(records_by_run, contents, reads):
 
 def record_violations(run, permitted, recs, cov, contents, reads):
     F = []
+    for i, x in enumerate(recs or []):                         # H3 parse robustness: coded failures, never exceptions
+        if not isinstance(x, dict):
+            F.append(f"R7-E {run}: file-reading record {i} is not a JSON object [PARSE]")
+        elif not _hashable(x.get("source_id")):
+            F.append(f"R7-E {run}: file-reading record {i} has a non-scalar source_id [PARSE]")
+        else:
+            if x.get("facts") is not None and not isinstance(x.get("facts"), list):
+                F.append(f"R7-E {run} {x.get('source_id')}: facts is not a list [PARSE]")
+            for j, f in enumerate(x.get("facts") if isinstance(x.get("facts"), list) else []):
+                if not isinstance(f, dict):
+                    F.append(f"R7-E {run} {x.get('source_id')}: fact {j} is not a JSON object [PARSE]")
+                elif not _hashable(f.get("fact_id")):
+                    F.append(f"R7-E {run} {x.get('source_id')}: fact {j} has a non-scalar fact_id [PARSE]")
+    recs = _well_formed_records(recs)
     seen = collections.Counter(x.get("source_id") for x in recs)
     if set(seen) != set(permitted) or any(n != 1 for n in seen.values()):
         F.append(f"R7-E {run}: file-reading records ≠ exactly one per permitted file")
@@ -136,11 +171,12 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             F.append(f"R7-E {run} {sid}: WHOLE-FILE without complete witnessed coverage in the owning run")
         # H1(a) (G-LOG-0110): no agent-attested ack tokens. ACK = f(page_sha) is checked on the reader trailer (W3);
         # WHOLE-FILE rests on the witnessed coverage above.
-        ids = collections.Counter(f.get("fact_id") for f in x.get("facts") or [])
+        facts = _well_formed_facts(x)
+        ids = collections.Counter(f.get("fact_id") for f in facts)
         if any(n > 1 for n in ids.values()) or None in ids:
             F.append(f"R7-E {run} {sid}: missing or duplicate fact_id")
         iv = witnessed_intervals(reads, run, sid)
-        for f in x.get("facts") or []:
+        for f in facts:
             k = f.get("kind")
             if k not in FACT_KINDS:
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: kind {k!r} outside the closed fact kinds")

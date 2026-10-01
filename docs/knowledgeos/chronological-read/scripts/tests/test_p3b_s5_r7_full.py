@@ -643,6 +643,22 @@ class Evidence(R7):
             o["timeline_summary"]["current_lifecycle"] = "SUPERSEDED (fixture)"
         self.fails(m, "E", "claim lifecycle:")
 
+    def test_H3_malformed_reading_records_fail_cleanly(self):
+        """H3 parse robustness: a malformed line in an agent's file-reading-records.jsonl is a coded R7-E failure."""
+        def m(st):
+            sgl = runs(st)[3]
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write("{not json\n")
+        self.fails(m, "E", "[PARSE]")
+
+    def test_H3_non_object_reading_record_fails_cleanly(self):
+        """H3: a JSON line that parses but is not an object reaches S1/facts only after filtering (no exception)."""
+        def m(st):
+            sgl = runs(st)[3]
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write('["not", "an", "object"]\n')
+        self.fails(m, "E", "[PARSE]")
+
     def test_T17_fact_on_unwitnessed_bytes_cannot_satisfy_a_claim(self):
         """T17 re-expressed for H1(c) (no agent claim map): a fact whose quote is not on a page witnessed by its owning
         run cannot satisfy a claim; the verifier's own search reports UNANCHORED."""
