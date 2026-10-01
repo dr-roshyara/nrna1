@@ -139,5 +139,14 @@ class FirstEqualsBirths(unittest.TestCase):
         self.assertTrue(any("first_lexical" in x for x in C.summary_violations(o, META)))
 
 
+class S2RowSourcesR7(unittest.TestCase):
+    def test_r7_s2_uses_birth_cited(self):
+        """B1 review finding 7 (G1.5 row 23): the R7 path runs S2 over birth_cited(), not every token."""
+        o = {"working_label": "lab", "births": {"lexical": "MOVED[S0001, 'was S0009']",
+                                                 "formal": "ESCALATED[G-08: sole basis S0006 is UNKNOWN]"}}
+        self.assertEqual(C.edge_and_s2_violations(o, {"S0001"}),
+                         ["R7-R S2: births.formal cites S0006, not a row source of the label"])
+
+
 if __name__ == "__main__":
     unittest.main()

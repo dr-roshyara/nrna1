@@ -109,6 +109,11 @@ PROFILE = ("falsification_condition", "validation_question", "competing_hypothes
 TEST_PLAN = ("statement", "claim_type", "competing_hypotheses", "contradicting_evidence", "falsification_condition",
              "temporal_scope")
 TEST_PLAN_OPTIONAL = ("discriminating_evidence", "counterexample_search")
+# The plan belongs to the rev3 HYPOTHESIS / STRUCTURE-CANDIDATE profile only (schema E "profile (HYPOTHESIS /
+# STRUCTURE-CANDIDATE)" … "test_plan_sha256 (if TEST-DEFINED)"; §13.6 table; §13.10 "every HYPOTHESIS,
+# STRUCTURE-CANDIDATE and THEORY-CANDIDATE" — THEORY-CANDIDATE is an epistemic class of these kinds). rev3 names no
+# field for the structural "X as a mechanical definition" (§13.10a), so none is added to the hashed set.
+TEST_PLAN_KINDS = ("HYPOTHESIS", "STRUCTURE-CANDIDATE")
 EPISTEMIC = {"SOURCE", "INFERENCE", "RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "RESEARCH-SUGGESTION",
              "HYPOTHESIS", "THEORY-CANDIDATE", "EXTERNAL-THEORY-COMPARISON", "VERIFIED", "GOVERNANCE"}  # §11.1
 LAYER_BC_CLASSES = {"RESEARCH-OBSERVATION", "RESEARCH-SUGGESTION", "HYPOTHESIS", "THEORY-CANDIDATE"}
@@ -201,9 +206,9 @@ def test_plan_sha256(r):
 
 
 def test_plan_check(rid, r):
-    """G-09 at TEST-DEFINED: the test-plan fields must be present; returns (failures, derived test_plan_sha256 | None).
-    An agent-written test_plan_sha256 is neither required nor compared (G-LOG-0111)."""
-    if r.get("lifecycle_stage") != "TEST-DEFINED":
+    """G-09 at TEST-DEFINED (TEST_PLAN_KINDS): the test-plan fields must be present; returns (failures, derived
+    test_plan_sha256 | None). An agent-written test_plan_sha256 is neither required nor compared (G-LOG-0111)."""
+    if r.get("lifecycle_stage") != "TEST-DEFINED" or r.get("kind") not in TEST_PLAN_KINDS:
         return [], None
     miss = [k for k in TEST_PLAN if k not in r]
     if miss:

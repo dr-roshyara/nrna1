@@ -1023,6 +1023,16 @@ class TestPlanDerived(unittest.TestCase):
         self.assertIn("statement", F[0])
         self.assertIn("temporal_scope", F[0])
 
+    def test_plan_scope_is_the_rev3_profile_kinds(self):
+        """Review finding 1: rev3 puts the test plan in the HYPOTHESIS / STRUCTURE-CANDIDATE profile (schema E
+        "profile (HYPOTHESIS / STRUCTURE-CANDIDATE)", §13.6 table, §13.10 'every HYPOTHESIS, STRUCTURE-CANDIDATE and
+        THEORY-CANDIDATE'); another kind at TEST-DEFINED carries no plan and is not failed for lacking one."""
+        sc = self.rec(kind="STRUCTURE-CANDIDATE")
+        del sc["statement"]
+        self.assertEqual(len(v.test_plan_check(self.RID, sc)[0]), 1)
+        self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "kind": "OBSERVATION",
+                                                      "lifecycle_stage": "TEST-DEFINED"}), ([], None))
+
     def test_below_test_defined_has_no_plan(self):
         self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "lifecycle_stage": "HYPOTHESIS-STATED"}), ([], None))
 

@@ -186,4 +186,4 @@ def empty_violations(obj, claims):
 def edge_and_s2_violations(obj, rows):
     lab = obj.get("working_label")
     return [f"R7-R {lab}: {x}" for x in r5.edge_class_violations(obj, rows)] + \
-           [x if x.startswith("R7") else f"R7-R {x}" for x in r5.s2_violations(obj, rows)]
+           [x if x.startswith("R7") else f"R7-R {x}" for x in r5.s2_violations(obj, rows, rev=U.REVISION)]   # row 23

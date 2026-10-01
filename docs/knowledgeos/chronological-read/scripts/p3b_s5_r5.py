@@ -296,9 +296,10 @@ def extraction_permitted(decision_record, member_classes):
 WHOLE_ONLY = ("FOUND", "GENUINELY-UNDEFINED-AFTER-CENSUS")
 
 
-def reading_state_violations(obj, states):
+def reading_state_violations(obj, states, rev=None):
     """Item 10, one-directional: only WHOLE-FILE supports FOUND / GENUINELY-UNDEFINED-AFTER-CENSUS / births / change
-    points. states: {sid: reading_state}. Returns a list of violations."""
+    points. states: {sid: reading_state}. Returns a list of violations. Births: birth_sids(v, rev) — birth_cited()
+    under revision 7 (G-LOG-0111, G1.5 row 23 / D-11), every S-id token before (unchanged)."""
     out = []
     for sid, st in states.items():
         if st not in READING_STATES:
@@ -320,7 +321,7 @@ def reading_state_violations(obj, states):
                 any(st != "WHOLE-FILE" for st in states.values()):
             out.append(f"absences.{dim}: GENUINELY-UNDEFINED-AFTER-CENSUS with an incomplete census")
     for kind, v in (obj.get("births") or {}).items():
-        for s in SID.findall(str(v)):
+        for s in birth_sids(v, rev):
             if s not in whole:
                 out.append(f"births.{kind}: cites non-WHOLE-FILE source {s}")
     for p in obj.get("timeline") or []:
@@ -463,11 +464,17 @@ def birth_cited(v):
     return [s for s in (birth_basis(v), g8.group(1) if g8 else None) if s]
 
 
-def s2_violations(obj, row_sources):
+def birth_sids(v, rev=None):
+    """The S-ids of a birth value that S2 and the whole-file rule check: revision >= 7 birth_cited() (G-LOG-0111);
+    earlier revisions (rev None or < 7) every S-id token, exactly as before."""
+    return birth_cited(v) if isinstance(rev, int) and rev >= 7 else SID.findall(str(v))
+
+
+def s2_violations(obj, row_sources, rev=None):
     """S2: births cite only row sources of the label (mechanical enforcement of §11.2); applies to every path.
-    Scope: birth_cited() of each value (G-LOG-0111; G1.5 row 23), not every S-id token."""
+    Scope: birth_sids(v, rev) — birth_cited() under revision 7 (G1.5 row 23), every S-id token before."""
     return [f"S2: births.{k} cites {s}, not a row source of the label"
-            for k, v in (obj.get("births") or {}).items() for s in birth_cited(v) if s not in row_sources]
+            for k, v in (obj.get("births") or {}).items() for s in birth_sids(v, rev) if s not in row_sources]
 
 
 def s3_lint(records, label, run, batch, quarantine_hits=None, sets=None):
