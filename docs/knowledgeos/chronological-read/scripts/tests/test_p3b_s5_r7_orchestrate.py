@@ -26,6 +26,7 @@ U, OB, R7 = FX.U, FX.OB, FX.R7
 ADR = f"{U.LEDGER}/{R7}"
 FREEZES = ("INPUT-MANIFESTS.json", "WITNESS.jsonl", "WITNESS-DIGESTS.json", "WITNESS-UNIT.jsonl", "WITNESS-UNIT-DIGESTS.json")
 STATE = FX.base()
+MID = O.V.MODEL_IDS[-1]                              # B5 (G15 row 6): the served model id the orchestrator passes in
 
 
 def _rd(root, rel):
@@ -76,7 +77,7 @@ def replay(root, arch, emit):
         os.remove(os.path.join(root, ADR, n))
     for l in views:
         os.remove(os.path.join(root, FX.prep.SLICE_ROOT, OB, f"{l}.view.txt"))
-    prep = O.prepare(OB, root=root, emit=emit, cwd=dispatch_cwd(root))
+    prep = O.prepare(OB, root=root, emit=emit, cwd=dispatch_cwd(root), model_id=MID)
     after_prepare = json.loads(_rd(root, f"{ADR}/INPUT-MANIFESTS.json"))
     for lab in decomposed(STATE["plan"]):
         O.freeze_units(OB, lab, root=root, archive_root=arch, resolver_factory=FX.Fake)
@@ -144,6 +145,12 @@ class Replay(unittest.TestCase):
             self.assertIsNone(re.search(r"addendum v2\.\d", p), run)
             self.assertIn("the R7 addendum listed below as ADDENDUM", p)
 
+    def test_B5_prepare_threads_the_served_model_id_into_the_final_prompts(self):
+        """G15 row 6 (EXPOSE): prepare passes its served model id to every SINGLE / SYNTHESIS prompt; UNIT has none."""
+        for run, (lab, role, _) in U.run_owner(STATE["plan"]).items():
+            got = [l for l in self.r["prep"]["prompts"][run].split("\n") if l.startswith("model_id:")]
+            self.assertEqual(got, [f"model_id: {MID}"] if role in ("SINGLE", "SYNTHESIS") else [], role)
+
 
 class Decisions(unittest.TestCase):
     def test_decided_files_are_withheld_from_the_reader_list(self):
@@ -153,7 +160,7 @@ class Decisions(unittest.TestCase):
         plan = json.loads(json.dumps(STATE["plan"]))
         plan["labels"][lab]["binary_decisions"] = {s: {"decision": "FALSE-HIT"}}
         m = {"entries": [{"category": "SLICE-VIEW", "path": f"x/{lab}.view.txt"}]}
-        p = O.render_prompt(run, OB, plan, m, xf.READER_ABS, xf.COMMIT, "/root")
+        p = O.render_prompt(run, OB, plan, m, xf.READER_ABS, xf.COMMIT, "/root", model_id=MID)
         self.assertIn("Do NOT call the reader on", p)
         self.assertIn(f"{s}: FALSE-HIT", p)
         listed = p.split("Your files are exactly:", 1)[1].split("\n", 1)[0]
@@ -179,7 +186,7 @@ class Refusals(unittest.TestCase):
         def fn(root, arch, info):
             p = os.path.join(root, FX.prep.SLICE_ROOT, f"{OB}.R7-PLAN.json")
             open(p, "ab").write(b" ")
-            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root))
+            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root), model_id=MID)
         self.assertIn("frozen plan", self._refused(fn))
 
     def test_a_differing_view_is_refused_never_overwritten(self):
@@ -191,7 +198,7 @@ class Refusals(unittest.TestCase):
             open(p, "a", encoding="utf-8").write("x")
             seen["before"] = open(p, "rb").read()
             try:
-                O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root))
+                O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root), model_id=MID)
             finally:
                 seen["after"] = open(p, "rb").read()
         self.assertIn("SLICE-VIEW", self._refused(fn))
@@ -203,15 +210,32 @@ class Refusals(unittest.TestCase):
             m = json.load(open(p))
             m.pop(next(r for r in sorted(m) if m[r]["role"] != "SYNTHESIS"))     # a reading run's frozen I(run) lost
             open(p, "w").write(json.dumps(m, sort_keys=True))
-            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root))
+            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), cwd=dispatch_cwd(root), model_id=MID)
         self.assertIn("INPUT-MANIFESTS", self._refused(fn))
 
     def test_state_not_prepared_is_refused(self):
         def fn(root, arch, info):
             sp = os.path.join(tempfile.mkdtemp(), "P3B-STATE.json")
             json.dump({"batches": {OB: {"state": "DISPATCHED", "run_id": R7}}}, open(sp, "w"))
-            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), state_path=sp, cwd=dispatch_cwd(root))
+            O.prepare(OB, root=root, emit=tempfile.mkdtemp(), state_path=sp, cwd=dispatch_cwd(root), model_id=MID)
         self.assertIn("PREPARED", self._refused(fn))
+
+    def test_B5_prepare_without_a_served_model_id_is_refused_nothing_written(self):
+        """G15 row 6: a final prompt without the served id is unsatisfiable (R10), so prepare refuses before writing."""
+        def fn(root, arch, info):
+            os.remove(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+            emit = tempfile.mkdtemp()
+            out = []
+            for bad in (None, "some-other-model"):
+                try:
+                    O.prepare(OB, root=root, emit=emit, cwd=dispatch_cwd(root), model_id=bad)
+                    out.append(None)
+                except O.Refused as e:
+                    out.append(str(e))
+            return out, os.listdir(emit), os.path.isfile(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+        why, emitted, manifest = run_in_fixture(fn)[1]
+        self.assertTrue(all(w and "model id" in w for w in why), why)
+        self.assertEqual((emitted, manifest), ([], False))
 
     def test_freeze_units_refuses_a_non_decomposed_label(self):
         lab = next(l for l, L in STATE["plan"]["labels"].items() if L["path"] != "DECOMPOSED")
@@ -261,7 +285,7 @@ class DispatchRoot(unittest.TestCase):
                 mutate(root)
             emit = tempfile.mkdtemp(prefix="r7orch-emit-")
             try:
-                O.prepare(OB, root=root, emit=emit, cwd=cwd_of(root))
+                O.prepare(OB, root=root, emit=emit, cwd=cwd_of(root), model_id=MID)
                 why = None
             except O.Refused as e:
                 why = str(e)
@@ -419,13 +443,20 @@ class DispatchCwdCLI(unittest.TestCase):
         self.assertEqual(r["out"], "")
 
     def test_prepare_with_another_repository_is_refused(self):
-        r = self._cli(lambda root: ["--dispatch-cwd", other_repo()])
+        r = self._cli(lambda root: ["--dispatch-cwd", other_repo(), "--model-id", MID])
         self.assertEqual(r["rc"], 2)
         self.assertIn("dispatch working directory", r["err"])
         self.assertEqual(r["written"], [])
 
-    def test_prepare_from_inside_the_repository_is_accepted_and_prints_the_dispatch_root(self):
+    def test_B5_prepare_without_model_id_is_refused(self):
         r = self._cli(lambda root: ["--dispatch-cwd", os.path.join(dispatch_cwd(root), "docs")])
+        self.assertEqual(r["rc"], 2)
+        self.assertIn("--model-id", r["err"])
+        self.assertEqual(r["written"], [])
+        self.assertEqual(r["out"], "")
+
+    def test_prepare_from_inside_the_repository_is_accepted_and_prints_the_dispatch_root(self):
+        r = self._cli(lambda root: ["--dispatch-cwd", os.path.join(dispatch_cwd(root), "docs"), "--model-id", MID])
         self.assertEqual(r["rc"], 0, "prepare refused")
         self.assertIn(OB, r["written"])
         line = [l for l in r["out"].split("\n") if l.startswith(f"S5-ORCH prepare {OB}: ")]
@@ -453,7 +484,8 @@ class LineCounts(unittest.TestCase):
             self.m["entries"].append({"category": cat, "path": rel, "sha256": U.sha(body)})
 
     def render(self, run=None, m=None):
-        return O.render_prompt(run or self.run, OB, STATE["plan"], m or self.m, xf.READER_ABS, xf.COMMIT, self.root)
+        return O.render_prompt(run or self.run, OB, STATE["plan"], m or self.m, xf.READER_ABS, xf.COMMIT, self.root,
+                               model_id=MID)
 
     def test_harness_line_count_is_the_harness_rule(self):
         # verified against the harness Read on synthetic files (past-EOF notice "The file has N lines"; the full read

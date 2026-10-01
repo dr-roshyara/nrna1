@@ -125,6 +125,24 @@ class Negative(Case):
         res, _ = self.run_case(outs=outputs(with_claim_evidence=True))
         self.fails(res, "W8")
 
+    def test_B5_row4_synthesis_file_reading_records_write_is_w8(self):
+        """G15 row 4 (adopted) / OPEN-6 (G-LOG-0111): a SYNTHESIS run writes no file-reading records; a residual
+        Write of file-reading-records.jsonl is W8."""
+        frr = f"{U.LEDGER}/{SYN}/file-reading-records.jsonl"
+        self.assertNotIn(frr, U.permitted_writes(SYN, "SYNTHESIS"))
+        o = outputs()
+        o[SYN][frr] = json.dumps({"source_id": "S0201", "reading_state": "WHOLE-FILE", "ack_tokens": [], "facts": []}) + "\n"
+        res, _ = self.run_case(outs=o)
+        self.fails(res, "W8")
+
+    def test_B5_row4_single_and_unit_file_reading_records_stay_permitted(self):
+        self.assertIn(f"{U.LEDGER}/{L01}/file-reading-records.jsonl", U.permitted_writes(L01, "SINGLE"))
+        self.assertIn(f"{U.LEDGER}/{U1}/file-reading-records.jsonl", U.permitted_writes(U1, "UNIT"))
+        self.assertEqual(U.permitted_writes(SYN, "SYNTHESIS"),
+                         {f"{U.LEDGER}/{SYN}/{n}" for n in ("objects.jsonl", "register.jsonl", "p1-gap.jsonl")})
+        res, _ = self.run_case()                          # the positive fixture's SINGLE run writes its records
+        self.assertEqual(res["value"], "T", res["failures"][:5])
+
     # H3 seal asymmetry (G-LOG-0110, package v4.1 H3): SEAL is label-aware ONLY for the content of a Write to a
     # permitted path, as S3 is; every other tool input (Bash, Read, the Write path) and an unknown owner stay strict;
     # hold-out label names stay strict everywhere. S9998 is an allowed mention for lab-single only.

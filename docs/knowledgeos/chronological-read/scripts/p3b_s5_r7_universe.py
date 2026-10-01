@@ -56,6 +56,9 @@ UNIT_WRITES = ("file-reading-records.jsonl",)
 # H1(b)/(c) (G-LOG-0110): S3-LINT.json and claim-evidence.json are no longer agent writes (the verifier runs S3 and
 # searches the facts itself; a residual Write is W8)
 FINAL_WRITES = ("file-reading-records.jsonl", "objects.jsonl", "register.jsonl", "p1-gap.jsonl")
+# G15 row 4 (adopted) / OPEN-6 (G-LOG-0111, B5): a SYNTHESIS run reads no source file, so it writes no file-reading
+# records (the verifier loads them from reading runs only); a residual Write of file-reading-records.jsonl is W8
+SYNTHESIS_WRITES = tuple(n for n in FINAL_WRITES if n != "file-reading-records.jsonl")
 ASSEMBLY_FILES = ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl")   # the batch assembly (v2.8 §2.7)
 LEDGER = "ledger-p3b-r2"
 TL_SUMMARY_KEYS = {f"first_{k}" for k in KINDS} | {"later_support", "later_refinement", "contradicted_by", "rejected_by",
@@ -953,7 +956,7 @@ def input_manifest_violations(m, plan, batch, slice_root):
 
 
 def permitted_writes(run, role):
-    names = FINAL_WRITES if role in ("SINGLE", "SYNTHESIS") else UNIT_WRITES
+    names = {"SINGLE": FINAL_WRITES, "SYNTHESIS": SYNTHESIS_WRITES}.get(role, UNIT_WRITES)
     return {f"{LEDGER}/{run}/{n}" for n in names}
 
 

@@ -6,9 +6,10 @@ U.slice_view, W.witness, W.witness_bytes, W.digests, p3b_s5_verify). It DISPATCH
 session's Agent call, with the prompt this tool renders. It reads no corpus content except the integrity bytes the
 witness needs (the same quarantine-aware resolver read the verifier performs), and it prints counts only.
 
-  prepare B --emit DIR --dispatch-cwd DIR [--state P3B-STATE.json]  views + I(run) of the reading runs + one dispatch
-                                                 prompt per run; --dispatch-cwd (REQUIRED) = the session's primary
-                                                 working directory, which the dispatched agents inherit (F-5)
+  prepare B --emit DIR --dispatch-cwd DIR --model-id ID [--state P3B-STATE.json]  views + I(run) of the reading runs +
+                                                 one dispatch prompt per run; --dispatch-cwd (REQUIRED) = the session's
+                                                 primary working directory, which the dispatched agents inherit (F-5);
+                                                 --model-id (REQUIRED) = the served model id (G15 row 6, PL-1)
   archive B --session SESSION.jsonl [--archive DIR]  harness transcripts → <archive>/<B>/ (append-only refresh)
   freeze-units B L [--archive DIR]               the label's SYNTHESIS I(run) + the unit-validation witness freeze
   assemble B --date YYYY-MM-DD --model-id ID [--check]  the assembly <B>-R7 + the EMPTY objects (v2.8 §2.7, EG-5)
@@ -205,6 +206,14 @@ def _hub_view_lines(slice_text):
 STOP_PAGING = ("Stop paging at the stated line count; a Read past it displays no content; if a Read reports that the file "
                "is shorter than the offset, stop paging that file.")
 LINE_COUNT_AT_DISPATCH = "(line count at dispatch)"
+# B5 (G-LOG-0111): the v2.9 draft Part 3 prompt pointer lines, exact text. PL-1 (`model_id: <served id>`) is rendered
+# from the served id passed in; PL-1/PL-2 only for SINGLE and SYNTHESIS (the runs that write object, register and
+# P1-gap records, which carry model_id); PL-5 only for SINGLE; PL-3, PL-4 and PL-6 for every role.
+PL_MODEL_ID_RULE = "model_id rule: R7 addendum §3.5, row OBJ, REG, GAP · model_id."
+PL_FILE_EDITS = "File edits: R7 addendum §3.5, row CALLS · (file edits)."
+PL_READ_RANGE = "Read range: R7 addendum §3.5, row CALLS · (Read)."
+PL_READS_AFTER_WRITE = "Reader calls after writing (SINGLE): R7 addendum §3.5, row CALLS · (reads after the last Write)."
+PL_SCHEMA = "Agent-output schema: R7 addendum §3.5 (the annex between the R7-ANNEX markers)."
 
 
 def harness_line_count(data):
@@ -227,11 +236,14 @@ def _input_line(root, e):
     return f"  {e['category']}  {ap}  ({harness_line_count(data)} lines)"
 
 
-def render_prompt(run, batch, plan, manifest, reader_abs, commit, root, slice_text=None):
+def render_prompt(run, batch, plan, manifest, reader_abs, commit, root, slice_text=None, model_id=None):
     """The dispatch prompt (package §2, v2.7): the binding line first, pointers to the inputs, the execution grammar.
     It restates no contract rule and contains no source content. `slice_text` (the run's frozen slice) is needed only
-    for a hub run (v2.8 §5.9a); without it, or for a non-hub slice, the prompt is unchanged."""
+    for a hub run (v2.8 §5.9a); without it, or for a non-hub slice, the prompt is unchanged. `model_id` is the
+    orchestrator's served model id (G15 row 6, EXPOSE): required for SINGLE / SYNTHESIS, unused for UNIT."""
     lab, role, files = U.run_owner(plan)[run]
+    if role in ("SINGLE", "SYNTHESIS") and model_id not in V.MODEL_IDS:
+        raise Refused("R10: a SINGLE / SYNTHESIS prompt needs the served model id of the model rule (G15 row 6)")
     decided = {s: _decision(d) for s, d in sorted((plan["labels"][lab].get("binary_decisions") or {}).items())}
     L = [f"S5-RUN-BINDING run={run} batch={batch} label={lab} canary={W.canary(commit, run)}", "",
          f"You are one S5 {role} run under contract revision 7 (the R7 addendum listed below as ADDENDUM). You are a measurement instrument:",
@@ -256,6 +268,8 @@ def render_prompt(run, batch, plan, manifest, reader_abs, commit, root, slice_te
     L += [f"  {os.path.join(root, w)}" for w in sorted(U.permitted_writes(run, role))]
     if role in ("SINGLE", "SYNTHESIS"):                  # v2.8 §2.6: the concrete record-identity values (EG-5b)
         L += record_ids_block(run, batch, plan["labels"][lab]["index"])
+        L += [f"model_id: {model_id}", PL_MODEL_ID_RULE]                   # PL-1, PL-2 (G15 row 6)
+    L += [PL_FILE_EDITS, PL_READ_RANGE] + ([PL_READS_AFTER_WRITE] if role == "SINGLE" else []) + [PL_SCHEMA]   # H5
     L += ["NO other tool calls: no ls, find, cat, grep, mkdir, cd, pip, no other Bash, no web. Every other call FAILS the run (W8).",
           f"Follow the rev3 contract and the R7 addendum for the {role} role; this prompt restates no rule.", "",
           f"When finished, call {U.HANDBACK_TOOL} with a one-line summary (counts only). Do not paste source content.", ""]
@@ -330,10 +344,12 @@ def dispatch_root_check(batch, root=CR, cwd=None):
     return True, None
 
 
-def prepare(batch, root=CR, emit=None, state_path=None, cwd=None):
+def prepare(batch, root=CR, emit=None, state_path=None, cwd=None, model_id=None):
     root = os.path.abspath(root)
     if not emit or _under(emit, CR) or _under(emit, root):
         raise Refused("--emit must be a directory outside the repository")
+    if model_id not in V.MODEL_IDS:                            # B5 / G15 row 6: rendered into the final prompts (PL-1)
+        raise Refused("R10 --model-id is not a served model id of the model rule; nothing written")
     ok, why = dispatch_root_check(batch, root, cwd)            # F-1/F-5: before anything is read into or written
     if not ok:
         raise Refused(f"{batch}: dispatch working directory check failed: {why}")
@@ -366,7 +382,7 @@ def prepare(batch, root=CR, emit=None, state_path=None, cwd=None):
     for run in sorted(ctx["owners"]):
         m = ms.get(run) or U.input_manifest(root, batch, ctx["slice_root"], ctx["plan"], run)
         prompts[run] = render_prompt(run, batch, ctx["plan"], m, mh.get("r7_reader_abs"), mh.get("r7_activation_commit"), root,
-                                     slice_text=ctx["slices"].get(ctx["owners"][run][0]))
+                                     slice_text=ctx["slices"].get(ctx["owners"][run][0]), model_id=model_id)
     for run, text in prompts.items():
         pp = os.path.join(emit, batch, f"{run}.prompt.txt")
         if os.path.isfile(pp) and _read(pp) != text.encode("utf-8"):
@@ -1427,11 +1443,16 @@ def main(argv=None):
         print("REFUSED: prepare requires --dispatch-cwd DIR (the session's primary working directory, which the "
               "dispatched agents inherit); nothing written", file=sys.stderr)
         return 2
+    if cmd == "prepare" and not opts.get("model-id"):           # B5 / G15 row 6: the served id the final prompts carry
+        print("REFUSED: prepare requires --model-id ID (the served model id; SINGLE / SYNTHESIS prompts carry it); "
+              "nothing written", file=sys.stderr)
+        return 2
     try:
         c.verify_frozen()
         c.assert_sealed()
         if cmd == "prepare":
-            r = prepare(batch, root, opts.get("emit"), opts.get("state"), cwd=opts["dispatch-cwd"])
+            r = prepare(batch, root, opts.get("emit"), opts.get("state"), cwd=opts["dispatch-cwd"],
+                        model_id=opts["model-id"])
             r = {k: (len(v) if k == "prompts" else v) for k, v in r.items()}
         elif cmd == "archive":
             r = archive(batch, opts.get("session") or "", opts.get("archive"))
