@@ -26,3 +26,6 @@ Items the v2.9 addendum text must contain, collected during engineering. Each na
 | 6 | row 4 (adopted) is enforced: a SYNTHESIS run's permitted writes exclude file-reading-records.jsonl (a residual write is W8) — group B5 |
 | 8 | PROPOSED class S for the W5 assembly-binding string (post-assembly tampering or orchestrator defect); binding only through the human's G3 approval of the v2.9 text |
 | 9 | PROPOSED class A2 for the [PARSE] family (the existing "R7-E except W6" row); binding only through G3 |
+
+| P-12 | Annex must NAME the field for rev3 §13.10a's structural "X as a mechanical definition" (rev3 names none, :1034, :1047-1052) and add it to the verifier's optional hashed test-plan fields | B1-REVIEW finding 1; B1 fix (d) |
+| P-13 | Annex/"Changed" text: the agent-facing schema string `p3b_s5_prepare.py:152` (= rev3:319) still lists `test_plan_sha256 (if TEST-DEFINED)`; under v2.9 the field is verifier-derived and no longer an agent field (scope: HYPOTHESIS and STRUCTURE-CANDIDATE only, rev3 :319, :901, :954). The code string is not edited because it may feed frozen slices | B1-REVIEW finding 3 |
