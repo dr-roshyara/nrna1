@@ -236,7 +236,8 @@ def read_jsonl(path):
                     line = raw.decode("utf-8")
                     x = json.loads(line)
                 except UnicodeDecodeError:
-                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8", "__raw__": ""})
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8",      # text stays scannable
+                                "__raw__": raw.decode("utf-8", "replace")})
                     continue
                 except json.JSONDecodeError as e:
                     out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: {e.msg}", "__raw__": line})

@@ -969,6 +969,10 @@ class MalformedToolArtifactRefusal(unittest.TestCase):
             out = v.read_jsonl(p)
             self.assertEqual(sum(1 for r in out if "__parse_error__" in r), 3)
             self.assertTrue(all(isinstance(r, dict) for r in out))
+            q = os.path.join(d, "register.jsonl")                    # H3HKP-RECHECK: undecodable text stays scannable
+            open(q, "wb").write(b'{"x": "S9990 \xff"}\n')
+            bad = v.read_jsonl(q)
+            self.assertIn("S9990", bad[0]["__raw__"])
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
