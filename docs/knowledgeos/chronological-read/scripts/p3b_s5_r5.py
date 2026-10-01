@@ -449,10 +449,25 @@ def s1_violations(need, records, obj, register):
     return out
 
 
+def birth_basis(v):
+    """The S-id a birth value rests on: ESTABLISHED, MOVED (first bracket argument) and BIRTH-UNRESOLVED-MTIME-ONLY.
+    Single source for the verifier (G-04/G-08/D-23), the R7 BIRTH claims and S2 (G-LOG-0111, G1.5 D-11 / row 23)."""
+    m = re.match(r"(?:ESTABLISHED-[A-Z]+-BIRTH|MOVED|BIRTH-UNRESOLVED-MTIME-ONLY)\[(S\d{4})", v if isinstance(v, str) else "")
+    return m.group(1) if m else None
+
+
+def birth_cited(v):
+    """The S-ids a birth value CITES (G1.5 row 23, CONTRACT-WINS): its birth_basis() plus the sole basis an
+    ESCALATED[G-08] value names. S-ids in a MOVED quote or a TIMESTAMP-ANOMALY reason are not citations (INV-LEX)."""
+    g8 = re.fullmatch(r"ESCALATED\[G-08: sole basis (S\d{4}) is \S+\]", v if isinstance(v, str) else "")
+    return [s for s in (birth_basis(v), g8.group(1) if g8 else None) if s]
+
+
 def s2_violations(obj, row_sources):
-    """S2: births cite only row sources of the label (mechanical enforcement of §11.2); applies to every path."""
+    """S2: births cite only row sources of the label (mechanical enforcement of §11.2); applies to every path.
+    Scope: birth_cited() of each value (G-LOG-0111; G1.5 row 23), not every S-id token."""
     return [f"S2: births.{k} cites {s}, not a row source of the label"
-            for k, v in (obj.get("births") or {}).items() for s in SID.findall(str(v)) if s not in row_sources]
+            for k, v in (obj.get("births") or {}).items() for s in birth_cited(v) if s not in row_sources]
 
 
 def s3_lint(records, label, run, batch, quarantine_hits=None, sets=None):

@@ -273,6 +273,33 @@ class MetaSubset(unittest.TestCase):
         self.assertTrue(any("S0007" in x for x in F) and any("S0008" in x for x in F))
 
 
+class BirthClaimEnumeration(unittest.TestCase):
+    """B1 (G-LOG-0111; G1.5 table D-11, package v4.1 §3 H3 'Birth-claim enumeration (18)'): BIRTH claims are enumerated
+    only from birth_basis() of each births value; an S-id in a MOVED quote or an ESCALATED reason is not a claim."""
+    def births(self, **kw):
+        b = dict(obj()["births"])
+        b.update(kw)
+        return b
+
+    def birth(self, o):
+        return {c["id"]: c["whole"] for c in U.claims(REG, o) if c["kind"] == "BIRTH"}
+
+    def test_moved_quote_and_escalated_reason_create_no_birth_claim(self):
+        o = obj(births=self.births(lexical="MOVED[S0001, 'renamed from S0002 in S0003']",
+                                   conceptual="ESCALATED[TIMESTAMP-ANOMALY: S0004 predates S0005]",
+                                   formal="ESCALATED[G-08: sole basis S0006 is SECONDARY-SYNTHESIS]"))
+        self.assertEqual(self.birth(o), {"birth:lexical:S0001": True})
+
+    def test_every_basis_form_still_creates_its_claim(self):
+        o = obj(births=self.births(conceptual="ESTABLISHED-CONCEPTUAL-BIRTH[S0002]", formal="MOVED[S0001, 'q S0002']",
+                                   operational="BIRTH-UNRESOLVED-MTIME-ONLY[S0002]"))
+        self.assertEqual(self.birth(o), {"birth:lexical:S0001": True, "birth:conceptual:S0002": True,
+                                         "birth:formal:S0001": True, "birth:operational:S0002": False})
+        self.assertEqual(U.r5.birth_basis("MOVED[S0001, 'q S0002']"), "S0001")
+        self.assertIsNone(U.r5.birth_basis("ESCALATED[G-08: sole basis S0006 is UNKNOWN]"))
+        self.assertIsNone(U.r5.birth_basis(None))
+
+
 BIN = b"\x00\x01binary\x00" * 10
 TXT = b"plain text file\n" * 10
 

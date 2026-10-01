@@ -295,6 +295,21 @@ class Safeguards(unittest.TestCase):
                           "operational": "NOT-EVIDENCED-IN-CAPTURE"}}
         self.assertEqual(r5.s2_violations(obj, {"S0001"}), ["S2: births.lexical cites S0009, not a row source of the label"])
 
+    def test_s2_scope_is_the_birth_basis_plus_the_g08_named_id(self):
+        """B1 (G-LOG-0111; G1.5 table row 23, CONTRACT-WINS): S2 checks the birth_basis() S-id (the same as the BIRTH
+        claims, D-11) plus the id an ESCALATED[G-08] value names; S-ids in a MOVED quote or a TIMESTAMP-ANOMALY reason
+        are not citations."""
+        obj = {"births": {"lexical": "MOVED[S0001, 'was S0009 in S0008']",
+                          "conceptual": "ESCALATED[TIMESTAMP-ANOMALY: S0007 predates S0001]",
+                          "formal": "ESCALATED[G-08: sole basis S0006 is UNKNOWN]",
+                          "operational": "ESTABLISHED-OPERATIONAL-BIRTH[S0005]", "governance": "NOT-EVIDENCED-IN-CAPTURE"}}
+        self.assertEqual(r5.s2_violations(obj, {"S0001"}), ["S2: births.formal cites S0006, not a row source of the label",
+                                                           "S2: births.operational cites S0005, not a row source of the label"])
+        self.assertEqual(r5.s2_violations(obj, {"S0001", "S0005", "S0006"}), [])
+        obj["births"]["lexical"] = "MOVED[S0009, 'from S0001']"
+        self.assertEqual(r5.s2_violations(obj, {"S0001", "S0005", "S0006"}),
+                         ["S2: births.lexical cites S0009, not a row source of the label"])
+
     def test_s3_lint(self):
         obj = {"working_label": "lab", "timeline": [], "note": "see the register record"}
         reg = [{"statement": "sources (S0001 to S0005) disagree"}, {"statement": "Step 253–254 only"}]

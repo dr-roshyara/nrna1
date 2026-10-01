@@ -37,9 +37,11 @@ Checks (any FAIL fails the batch; the tag prefixes each failure line):
   D-23       (G-08, OMQ-07 mapping (2)) when the object's earliest evidence has d23_track A: no birth, FOUND, edge,
              status or CONTESTED rests solely on a d23_track-B source (FOUND allowed only with relative_timing
              LATER-THAN-FIRST-APPEARANCE, §14.5).
-  G-09       no STATUS; register lifecycle ≤ TEST-DEFINED; HYPOTHESIS / STRUCTURE-CANDIDATE profile at TEST-DEFINED
-             with test_plan_sha256; GAP has a §13.4 gap_status; SUGGESTION / DEFICIENCY execution_impact; null field ⇒
-             SCHEMA-LIMITATION escalation + SCHEMA-LIMITATION record (G-LOG-0023 b); checklist_examined 1..23.
+  G-09       no STATUS; register lifecycle ≤ TEST-DEFINED; HYPOTHESIS / STRUCTURE-CANDIDATE profile at TEST-DEFINED;
+             R7: a TEST-DEFINED record carries the §13.10a test-plan fields, whose test_plan_sha256 the verifier
+             derives (report key test_plan_sha256; an agent-written value is ignored, G-LOG-0111); revisions ≤ 6:
+             TEST-DEFINED with a sha256 test_plan_sha256; GAP has a §13.4
+             gap_status; SUGGESTION / DEFICIENCY execution_impact; null field ⇒ SCHEMA-LIMITATION escalation + SCHEMA-LIMITATION record (G-LOG-0023 b); checklist_examined 1..23.
   G-11       record_status PROPOSED.
   G-12       no register id, pointer, research_time or register statement text in layer-A fields; no research
              epistemic class in status_basis; PROPOSED:* topics defined.
@@ -85,6 +87,7 @@ import p3b_s5_quarantine_scan as qs  # noqa: E402  (count-only hold-out helpers;
 c = ops.load_common()
 prep = _load("p3b_s5_prepare", "p3b_s5_prepare.py")
 reader = _load("p3b_read_source", "p3b_read_source.py")      # page definition shared with the reader (single source)
+r5 = _load("p3b_s5_r5", "p3b_s5_r5.py")                      # birth_basis shared with S2 and the R7 claims (single source)
 CR, canon, sha256_bytes, s3 = c.CR, c.canon, c.sha256_bytes, c.s3
 E, SCHEMA = prep.ENUMS, prep.SCHEMA
 TIER_Z_NOTE = prep.TIER_Z_NOTE
@@ -99,6 +102,13 @@ REG_KINDS = {"OBSERVATION": "B", "GAP": "B", "SUGGESTION-RESEARCH": "C", "SUGGES
              "STRUCTURE-CANDIDATE": "C", "SCHEMA-LIMITATION": "B", "METHODOLOGICAL-DEFICIENCY": "B"}   # §13.2
 PROFILE = ("falsification_condition", "validation_question", "competing_hypotheses", "contradicting_evidence",
            "temporal_scope", "claim_type", "evidence_level")                                          # §13.6
+# H1 (G-LOG-0111; G1.5 D-7): the §13.10a test plan as carried by the §13.6 record — statement, claim_type, competing
+# hypotheses, the B search record (population / method / search terms / termination bound), temporal_scope and the
+# falsification condition (the STATUS decision rule) are required at TEST-DEFINED; the §13.10 C/D plans are hashed
+# when present. The verifier hashes them itself; an agent-written test_plan_sha256 is ignored (not required).
+TEST_PLAN = ("statement", "claim_type", "competing_hypotheses", "contradicting_evidence", "falsification_condition",
+             "temporal_scope")
+TEST_PLAN_OPTIONAL = ("discriminating_evidence", "counterexample_search")
 EPISTEMIC = {"SOURCE", "INFERENCE", "RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "RESEARCH-SUGGESTION",
              "HYPOTHESIS", "THEORY-CANDIDATE", "EXTERNAL-THEORY-COMPARISON", "VERIFIED", "GOVERNANCE"}  # §11.1
 LAYER_BC_CLASSES = {"RESEARCH-OBSERVATION", "RESEARCH-SUGGESTION", "HYPOTHESIS", "THEORY-CANDIDATE"}
@@ -181,10 +191,24 @@ def page_coverage(entries):
     return out
 
 
-def birth_basis(v):
-    """The S-id a birth value rests on: ESTABLISHED, MOVED (first bracket argument) and BIRTH-UNRESOLVED-MTIME-ONLY."""
-    m = re.match(r"(?:ESTABLISHED-[A-Z]+-BIRTH|MOVED|BIRTH-UNRESOLVED-MTIME-ONLY)\[(S\d{4})", v if isinstance(v, str) else "")
-    return m.group(1) if m else None
+birth_basis = r5.birth_basis      # ESTABLISHED, MOVED (first bracket argument), BIRTH-UNRESOLVED-MTIME-ONLY (G1.5 D-11)
+
+
+def test_plan_sha256(r):
+    """H1 (G1.5 D-7): sha256 of the canonical JSON of the record's §13.10a test-plan fields (TEST_PLAN, plus
+    TEST_PLAN_OPTIONAL when present). Disclosed: a post-run hash attests consistency, not pre-registration order."""
+    return sha256_bytes(canon({k: r[k] for k in TEST_PLAN + TEST_PLAN_OPTIONAL if k in r}).encode("utf-8"))
+
+
+def test_plan_check(rid, r):
+    """G-09 at TEST-DEFINED: the test-plan fields must be present; returns (failures, derived test_plan_sha256 | None).
+    An agent-written test_plan_sha256 is neither required nor compared (G-LOG-0111)."""
+    if r.get("lifecycle_stage") != "TEST-DEFINED":
+        return [], None
+    miss = [k for k in TEST_PLAN if k not in r]
+    if miss:
+        return [f"G-09 {rid}: TEST-DEFINED without the §13.10a test-plan fields {miss}"], None
+    return [], test_plan_sha256(r)
 
 
 def strip_quotes(x):
@@ -937,6 +961,7 @@ def verify(batch, root=None, run=None):
     reg_core = [k for k in SCHEMA["register_record"] if not k.startswith("profile") and k not in ("gap_status", "proposed_topic_definitions")]
     seen_ids = collections.Counter()
     kinds = collections.Counter()
+    plan_sha = {}                        # rs_id -> the verifier's test_plan_sha256 (TEST-DEFINED records; report data)
     for r in reg:
         rid = r.get("rs_id")
         seen_ids[rid] += 1
@@ -982,8 +1007,13 @@ def verify(batch, root=None, run=None):
                 F.append(f"G-09 {rid}: missing {m2}")
         if kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD", "METHODOLOGICAL-DEFICIENCY") and "execution_impact" not in r:
             N.append(f"{rid}: {kind} without execution_impact (G-09; field not in contract section E, reported only)")
-        if r.get("lifecycle_stage") == "TEST-DEFINED" and not (isinstance(r.get("test_plan_sha256"), str) and HEX64.fullmatch(r["test_plan_sha256"])):
-            F.append(f"G-09 {rid}: TEST-DEFINED without a sha256 test_plan_sha256")
+        if rev7:                                                    # H1 (G-LOG-0111, G1.5 D-7): derived, not attested
+            tp_fail, tp_sha = test_plan_check(rid, r)
+            F += tp_fail
+            if tp_sha:
+                plan_sha[str(rid)] = tp_sha
+        elif r.get("lifecycle_stage") == "TEST-DEFINED" and not (isinstance(r.get("test_plan_sha256"), str) and HEX64.fullmatch(r["test_plan_sha256"])):
+            F.append(f"G-09 {rid}: TEST-DEFINED without a sha256 test_plan_sha256")      # revisions ≤ 6 unchanged
         defs = r.get("proposed_topic_definitions") or {}
         for tp in r.get("topics") or []:
             if isinstance(tp, str) and tp.startswith("PROPOSED:") and not (isinstance(defs, dict) and defs.get(tp)):
@@ -1132,6 +1162,7 @@ def verify(batch, root=None, run=None):
             "reading_bytes": cost, "manifest_output_sha256": mhdr.get("output_sha256")}
     if rev7:
         body["predicates"] = preds
+        body["test_plan_sha256"] = dict(sorted((san(k), h) for k, h in plan_sha.items()))     # H1: verifier-derived
         body["claim_matches"] = report_claim_matches((r7res or {}).get("claim_matches") or {}, san)   # H1(c), audit
     return body, inputs
 

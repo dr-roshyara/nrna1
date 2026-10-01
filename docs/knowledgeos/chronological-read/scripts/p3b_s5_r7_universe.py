@@ -358,8 +358,9 @@ def claims(reg, obj):
         if s:
             out.append({"id": f"timeline:{s}", "kind": "TIMELINE", "source": s, "fields": {},
                         "whole": p.get("change_vs_previous") not in WHOLE_NOT_REQUIRED})
-    for k, v in (obj.get("births") or {}).items():
-        for s in SID.findall(str(v)):
+    for k, v in (obj.get("births") or {}).items():                     # only the birth basis is a claim (G-LOG-0111,
+        s = r5.birth_basis(v)                                            # G1.5 D-11): no MOVED-quote / ESCALATED-reason id
+        if s:
             out.append({"id": f"birth:{k}:{s}", "kind": "BIRTH", "source": s, "fields": {"birth_kind": k},
                         "whole": not str(v).startswith("BIRTH-UNRESOLVED-")})
     for e in ((obj.get("timeline_summary") or {}).get("contradicted_by") or []):

@@ -977,5 +977,55 @@ class MalformedToolArtifactRefusal(unittest.TestCase):
             shutil.rmtree(d, ignore_errors=True)
 
 
+class TestPlanDerived(unittest.TestCase):
+    """B1 (G-LOG-0111; G1.5 table D-7, package v4.1 §3 H1 row 74): the verifier hashes the canonical JSON of the §13.10a
+    test-plan fields already in the register record. `test_plan_sha256` is no longer an agent-required field: an
+    agent-written value is ignored (neither required nor compared). Synthetic records only."""
+    RID = "OB9001-R7:OB9001:1001"
+
+    def rec(self, **kw):
+        r = {"rs_id": self.RID, "kind": "HYPOTHESIS", "lifecycle_stage": "TEST-DEFINED", "statement": "synthetic claim X",
+             "claim_type": "STRUCTURAL", "competing_hypotheses": ["synthetic rival Y"],
+             "contradicting_evidence": [{"population": "P", "method": "LEXICAL", "search_terms": ["t"], "termination_bound": 3}],
+             "falsification_condition": "one counterexample in P", "temporal_scope": "ACROSS-TIME",
+             "research_time": "2026-10-01T00:00:00Z"}
+        r.update(kw)
+        return r
+
+    def test_test_defined_record_without_the_field_passes_g09(self):
+        F, h = v.test_plan_check(self.RID, self.rec())
+        self.assertEqual(F, [])
+        self.assertRegex(h, r"^[0-9a-f]{64}$")
+
+    def test_agent_written_value_is_ignored(self):
+        _, want = v.test_plan_check(self.RID, self.rec())
+        for agent in ("not-a-hash", "0" * 64, want):
+            F, h = v.test_plan_check(self.RID, self.rec(test_plan_sha256=agent))
+            self.assertEqual((F, h), ([], want), agent)
+
+    def test_computed_hash_is_deterministic_and_covers_only_the_plan(self):
+        r = self.rec()
+        h = v.test_plan_sha256(r)
+        self.assertEqual(h, v.test_plan_sha256(dict(reversed(list(r.items())))))          # key order is irrelevant
+        plan = {k: r[k] for k in v.TEST_PLAN + v.TEST_PLAN_OPTIONAL if k in r}
+        self.assertEqual(h, hashlib.sha256(c.canon(plan).encode("utf-8")).hexdigest())
+        self.assertEqual(h, v.test_plan_sha256(self.rec(research_time="2027-01-01T00:00:00Z")))   # not a plan field
+        self.assertNotEqual(h, v.test_plan_sha256(self.rec(statement="synthetic claim Z")))
+        self.assertNotEqual(h, v.test_plan_sha256(self.rec(counterexample_search={"population": "P", "method": "LEXICAL"})))
+
+    def test_record_missing_the_test_plan_fields_still_fails(self):
+        r = self.rec()
+        del r["statement"], r["temporal_scope"]
+        F, h = v.test_plan_check(self.RID, r)
+        self.assertIsNone(h)
+        self.assertEqual(len(F), 1)
+        self.assertTrue(F[0].startswith(f"G-09 {self.RID}: TEST-DEFINED without the §13.10a test-plan fields"), F)
+        self.assertIn("statement", F[0])
+        self.assertIn("temporal_scope", F[0])
+
+    def test_below_test_defined_has_no_plan(self):
+        self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "lifecycle_stage": "HYPOTHESIS-STATED"}), ([], None))
+
+
 if __name__ == "__main__":
     unittest.main()
