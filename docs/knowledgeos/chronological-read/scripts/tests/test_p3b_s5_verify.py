@@ -1090,5 +1090,82 @@ class TestPlanDerived(unittest.TestCase):
         self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "lifecycle_stage": "HYPOTHESIS-STATED"}), ([], None))
 
 
+class B4G12Rows10And11b(unittest.TestCase):
+    """B4 / G1.5 rows 10 (CODE-WINS) and 11b (CONTRACT-WINS), G-LOG-0111: at R7 G-12 loads the ONE pointer list of
+    Reconstruction (POINTER ∪ POINTER7, case-insensitive, whitespace-normalized), searches both rsid forms on the full
+    text, keeps the research_time ban and the >= 40-character statement rule, and strips ONLY anchored quotes."""
+    PH = "see the register entry"
+    TLQ = ("timeline", 0, "states", "quote")
+    ST = "a register statement of the batch that is long enough to count"
+    PTR = "G-12 lab: pointer phrase in layer A outside an anchored quote"
+    RID = "G-12 lab: register id in layer A (full text"
+    STM = "G-12 lab: register statement text in a layer-A field outside an anchored quote"
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import p3b_s5_r7_reconstruction as C
+        cls.C = C
+
+    def o(self, q=None, **extra):
+        return dict({"working_label": "lab", "timeline": [{"source_id": "S0001", "states": {"epistemic_class": "SOURCE",
+                                                                                            "quote": q or self.PH}}]},
+                    **extra)
+
+    def g12(self, o, anchored=frozenset(), statements=()):
+        return v.g12_layer_a_r7(o, "lab", "B-R7", "B", [" ".join(s.split()) for s in statements], anchored, self.C)
+
+    def has(self, F, needle):
+        return [x for x in F if x.startswith(needle)]
+
+    def test_union_equals_both_old_lists(self):
+        phrases = ("see register", "see the register", "research register", "research-register", "register record",
+                   "register id", "register entry", "rs_id", "rs-id", "rs id", "rsid", "cf register", "cf. register",
+                   "cf the register", "cf. the register", "register OBSERVATION", "register GAP",
+                   "register SUGGESTION-RESEARCH", "register METHODOLOGICAL-DEFICIENCY", "Register Hypothesis",
+                   "registered", "the register", "registry id", "see registers", "cf. registry")
+        for p in phrases:
+            self.assertEqual(bool(self.C.POINTER_R7.search(p)), bool(v.POINTER.search(p) or self.C.POINTER7.search(p)), p)
+
+    def test_anchored_quote_with_a_pointer_phrase_passes(self):
+        self.assertEqual(self.g12(self.o(), {self.TLQ}), [])
+
+    def test_the_same_phrase_unanchored_fails(self):
+        self.assertTrue(self.has(self.g12(self.o()), self.PTR))
+
+    def test_a_quote_key_at_a_non_anchored_location_fails(self):
+        o = self.o(absences={"formal": {"resolution": "ESCALATED", "supplied_by": {"source_id": "S0001", "quote": self.PH}}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}), self.PTR))
+        o = self.o(status_basis={"x": {"quote": self.PH}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}), self.PTR))
+
+    def test_any_other_field_fails(self):
+        self.assertTrue(self.has(self.g12(self.o(note=self.PH), {self.TLQ}), self.PTR))
+
+    def test_union_and_whitespace_normalization(self):
+        for t in ("cf. register", "rs-id 4", "research-register", "see\nthe   register", "register\tOBSERVATION"):
+            self.assertTrue(self.has(self.g12(self.o(note=t), {self.TLQ}), self.PTR), repr(t))
+
+    def test_rsid_both_forms_on_the_full_text_even_in_an_anchored_quote(self):
+        for q in ("B:3", "B#3", "B-R7:B:4"):
+            self.assertTrue(self.has(self.g12(self.o(q), {self.TLQ}), self.RID), q)
+            self.assertTrue(self.has(self.g12(self.o(note=q), {self.TLQ}), self.RID), q)
+
+    def test_research_time_ban_kept(self):
+        self.assertEqual(self.has(self.g12(self.o(research_time="2026"), {self.TLQ}), "G-12 lab: research_time"),
+                         ["G-12 lab: research_time in a layer-A record"])
+
+    def test_register_statement_rule_restricted_to_anchored_quotes(self):
+        self.assertEqual(self.g12(self.o(self.ST), {self.TLQ}, [self.ST]), [])
+        self.assertTrue(self.has(self.g12(self.o(self.ST), set(), [self.ST]), self.STM))
+        o = self.o("x", absences={"formal": {"resolution": "ESCALATED", "supplied_by": {"quote": self.ST}}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}, [self.ST]), self.STM))
+        self.assertTrue(self.has(self.g12(self.o("x", note=f"  {self.ST}  "), {self.TLQ}, [self.ST]), self.STM))
+
+    def test_strip_quotes_unchanged_for_earlier_revisions(self):
+        o = self.o(note="n", absences={"formal": {"supplied_by": {"quote": self.PH}}})
+        self.assertNotIn(self.PH, json.dumps(v.strip_quotes(o)))
+
+
 if __name__ == "__main__":
     unittest.main()

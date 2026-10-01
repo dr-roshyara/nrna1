@@ -212,6 +212,70 @@ class S3(unittest.TestCase):
             self.assertTrue(C.s3_violations([{"working_label": "lab", "note": t}], "lab", "R", "B", layer_a={0}), t)
 
 
+# B4 / G1.5 rows 10 (CODE-WINS) and 11 (CONTRACT-WINS, restricted), G-LOG-0111
+G12_PHRASES = ("see register", "see the register", "research register", "register record", "register id",
+               "register entry", "rs_id", "register OBSERVATION", "register GAP", "register HYPOTHESIS",
+               "register STRUCTURE-CANDIDATE", "register SCHEMA-LIMITATION", "register METHODOLOGICAL-DEFICIENCY",
+               "register SUGGESTION-METHOD")
+S3_PHRASES = ("research-register", "rs-id", "rs id", "rsid", "cf register", "cf. register", "cf the register",
+              "cf. the register")
+PH = "see the register entry"
+TLQ = ("timeline", 0, "states", "quote")
+PTR = "pointer phrase in layer A outside an anchored quote"
+RID = "register id in layer A (full text, row 10)"
+
+
+class B4PointerUnionS3(unittest.TestCase):
+    def o(self, q=PH, **extra):
+        return dict({"working_label": "lab", "timeline": [{"source_id": "S0001", "states": {"epistemic_class": "SOURCE",
+                                                                                            "quote": q}}]}, **extra)
+
+    def s3(self, rec, anchored=None):
+        return C.s3_violations([rec], "lab", "B-R7", "B", layer_a={0}, anchored=anchored)
+
+    def test_one_list_covers_both_old_lists_case_insensitive(self):
+        for p in G12_PHRASES + S3_PHRASES:
+            for t in (p, p.upper(), p.lower()):
+                self.assertTrue(C.POINTER_R7.search(t), t)
+        for t in ("registered", "the register", "registry id", "cf. registry", "see registers"):
+            self.assertIsNone(C.POINTER_R7.search(t), t)
+
+    def test_S3_now_carries_the_G12_register_kind_phrases(self):
+        for p in G12_PHRASES:
+            self.assertTrue([x for x in self.s3({"working_label": "lab", "note": f"x {p} 3"}) if PTR in x], p)
+
+    def test_whitespace_normalized_inside_a_string(self):
+        for t in ("see\nthe register", "see \t the\n register", "register\nOBSERVATION", "cf.\nregister"):
+            self.assertTrue([x for x in self.s3({"working_label": "lab", "note": t}) if PTR in x], repr(t))
+
+    def test_anchored_quote_with_a_pointer_phrase_passes(self):
+        self.assertEqual(self.s3(self.o(), anchored={0: {TLQ}}), [])
+
+    def test_the_same_quote_unanchored_fails(self):
+        for a in (None, {}, {0: set()}, {1: {TLQ}}):
+            self.assertTrue([x for x in self.s3(self.o(), anchored=a) if PTR in x], a)
+
+    def test_a_quote_key_at_a_non_anchored_location_fails(self):
+        o = self.o(absences={"formal": {"resolution": "ESCALATED", "supplied_by": {"source_id": "S0001", "quote": PH}}})
+        self.assertTrue([x for x in self.s3(o, anchored={0: {TLQ}}) if PTR in x])
+        o = self.o(dependency_edges=[{"source_id": "S0001", "quote": PH}])
+        self.assertTrue([x for x in self.s3(o, anchored={0: {TLQ}}) if PTR in x])
+
+    def test_any_other_field_fails(self):
+        self.assertTrue([x for x in self.s3(self.o(note=PH), anchored={0: {TLQ}}) if PTR in x])
+
+    def test_rsid_ranges_quarantine_on_the_full_text_even_in_an_anchored_quote(self):
+        for q in ("B:3", "B#3", "B-R7:B:4", "B : 5"):
+            self.assertTrue([x for x in self.s3(self.o(q), anchored={0: {TLQ}}) if RID in x], q)
+        self.assertTrue([x for x in self.s3(self.o("S0001-S0009"), anchored={0: {TLQ}}) if "S-id range" in x])
+        qh = lambda txt, label, sets: (1, 0) if PH in txt else (0, 0)
+        F = C.s3_violations([self.o()], "lab", "B-R7", "B", qh, None, layer_a={0}, anchored={0: {TLQ}})
+        self.assertTrue([x for x in F if "quarantine hit" in x])
+
+    def test_non_layer_a_records_unchanged(self):
+        self.assertEqual(C.s3_violations([{"x": PH}], "lab", "R", "B"), [])
+
+
 class FirstEqualsBirths(unittest.TestCase):
     def test_first_kind_derived_from_births(self):
         o = obj([pt("S0001", "FIRST")], first_lexical="S0001")

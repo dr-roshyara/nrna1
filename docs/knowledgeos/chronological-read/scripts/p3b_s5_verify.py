@@ -224,6 +224,31 @@ def strip_quotes(x):
     return x
 
 
+def g12_layer_a_r7(o, lab, run, batch, statements, anchored, C):
+    """G-12 layer A at contract revision 7 — v2.9 G1.5 rows 10 (CODE-WINS) and 11b (CONTRACT-WINS), G-LOG-0111.
+    C is the R7 Reconstruction module: its ONE pointer list (POINTER ∪ POINTER7, case-insensitive, whitespace-
+    normalized) and both register-id forms `[<run>:]<B>:<n>` / `<B>#<n>` on the FULL text, as S3. Only the values at
+    the anchored-quote paths `anchored` (E.anchored_quote_paths, computed once in the R7 verifier) are stripped for the
+    pointer and the >= 40-character register-statement tests; every other `quote` key stays scanned. `statements` are
+    whitespace-normalized. The research_time key ban is kept."""
+    F = []
+    m = C.rsid_r7(run, batch).search(C.pointer_text(o))
+    if m:
+        F.append(f"G-12 {lab}: register id in layer A (full text, row 10) ({m.group(0)!r})")
+    kept = C.strip_paths(o, set(anchored or ()))
+    m = C.POINTER_R7.search(C.pointer_text(kept))
+    if m:
+        F.append(f"G-12 {lab}: pointer phrase in layer A outside an anchored quote ({m.group(0)!r}; rows 10/11b)")
+    if "research_time" in keys_of(o):
+        F.append(f"G-12 {lab}: research_time in a layer-A record")
+    nq = [" ".join(s.split()) for s in strings(kept)]
+    for st in statements:
+        if any(st in s for s in nq):
+            F.append(f"G-12 {lab}: register statement text in a layer-A field outside an anchored quote (row 11b)")
+            break
+    return F
+
+
 def strings(x):
     if isinstance(x, dict):
         for v in x.values():
@@ -479,7 +504,7 @@ def verify(batch, root=None, run=None):
     reg = [r for r in reg if "__parse_error__" not in r]
     gap = [g for g in gap if "__parse_error__" not in g]
     rlog = [e for e in readlog if "__parse_error__" not in e]
-    r7res = None
+    r7res, r7c = None, None
     if rev7 and not run.endswith("-R7"):         # mismatch already recorded as an R7 failure; probe no path
         r6_fail, r6_cov, blog = [], {}, []
         foreign = list(rlog)
@@ -487,6 +512,7 @@ def verify(batch, root=None, run=None):
         _r7s = importlib.util.spec_from_file_location("p3b_s5_r7_verify", os.path.join(_HERE, "p3b_s5_r7_verify.py"))
         r7v = importlib.util.module_from_spec(_r7s)
         _r7s.loader.exec_module(r7v)
+        r7c = r7v.C                              # B4 (rows 10 / 11b): G-12 loads Reconstruction's one pointer list
         r7res = r7v.verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg, gap, c.dio.discovery_resolver, files,
                               logical, c.quarantine_hits, R7_SEAL_CHECK[0], R7_CORPUS_CHECK[0], R7_ARCHIVE[0],
                               mhdr.get("slice_root", SLICE_ROOT))
@@ -672,17 +698,23 @@ def verify(batch, root=None, run=None):
                 F.append(f"G-12 {lab}: status_basis.{fld} rests on layer-B/C class {sb.get('epistemic_class')}")
         # ------------------------------------------------ G-12
         txt, ptxt = json.dumps(o, ensure_ascii=False), json.dumps(strip_quotes(o), ensure_ascii=False)
-        rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
-        m = rsid.search(txt) or POINTER.search(ptxt)
-        if m:
-            F.append(f"G-12 {lab}: register id or pointer in layer A ({m.group(0)!r})")
-        if "research_time" in keys_of(o):
-            F.append(f"G-12 {lab}: research_time in a layer-A record")
-        nq = [" ".join(s.split()) for s in strings(strip_quotes(o))]
-        for st in statements:
-            if any(st in s for s in nq):
-                F.append(f"G-12 {lab}: register statement text in a layer-A field")
-                break
+        if rev7:                                 # B4: G1.5 rows 10 / 11b (G-LOG-0111); revisions ≤ 6 below, unchanged
+            if r7c is None:
+                r7c = _load("p3b_s5_r7_reconstruction", "p3b_s5_r7_reconstruction.py")
+            F += g12_layer_a_r7(o, lab, run, batch, statements,
+                                ((r7res or {}).get("anchored_quotes") or {}).get(lab) or set(), r7c)
+        else:
+            rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
+            m = rsid.search(txt) or POINTER.search(ptxt)
+            if m:
+                F.append(f"G-12 {lab}: register id or pointer in layer A ({m.group(0)!r})")
+            if "research_time" in keys_of(o):
+                F.append(f"G-12 {lab}: research_time in a layer-A record")
+            nq = [" ".join(s.split()) for s in strings(strip_quotes(o))]
+            for st in statements:
+                if any(st in s for s in nq):
+                    F.append(f"G-12 {lab}: register statement text in a layer-A field")
+                    break
         mf = FID.search(ptxt)
         if mf:
             F.append(f"G-01 {lab}: F-id {mf.group(0)} outside a quote")

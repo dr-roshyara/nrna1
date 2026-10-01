@@ -939,5 +939,61 @@ class B3Wiring(R7):
                             for x in body["failures"]))
 
 
+class B4LayerAPointers(R7):
+    """B4 / G1.5 rows 10, 11, 11b (G-LOG-0111) through the production verifier: a pointer phrase that the source itself
+    carries may be quoted at an anchored quote location (S3 and G-12 skip that value only); the same phrase anywhere
+    else, or in a quote the verifier does not anchor, fails both; register ids fail on the full text."""
+    PH = "see the register entry"
+    PTR = "pointer phrase in layer A outside an anchored quote"
+    STATE = None
+
+    def st_phrase(self):
+        if B4LayerAPointers.STATE is None:
+            s = obj(base(), SGL_LAB)["timeline"][0]["source_id"]
+            unit = f"synthetic {s} {FX.marker(s)} {self.PH}; ref {FX.OB}#3\n"
+            raw = (unit * (3000 // len(unit) + 1)).encode("utf-8")
+
+            def mut(ctx, plan):
+                o = next(x for x in ctx["objs"] if x["working_label"] == SGL_LAB)
+                o["timeline"][0]["states"]["quote"] = self.PH
+            B4LayerAPointers.STATE = (FX.base(pre_obj_mut=mut, overrides={s: raw}), s)
+        return B4LayerAPointers.STATE
+
+    def tagged(self, body, tag, needle):
+        return [x for x in body["failures"] if x.startswith(tag) and needle in x]
+
+    def test_anchored_quote_carrying_a_pointer_phrase_passes(self):
+        st, s = self.st_phrase()
+        self.assertEqual(obj(st, SGL_LAB)["timeline"][0]["states"]["quote"], self.PH)
+        self.passes(st=st)
+
+    def test_the_same_phrase_unanchored_fails_G12_and_S3(self):
+        def m(st):
+            obj(st, SGL_LAB)["timeline"][0]["states"]["quote"] = self.PH      # default bytes: not in the source
+        body = self.fails(m, "R", self.PTR)
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_the_phrase_under_a_non_anchored_quote_key_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": self.PH})
+        self.assertTrue(obj(st, SGL_LAB)["absences"])
+        body = self.fails(m, "R", self.PTR, st=st)
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_register_id_hash_form_in_an_anchored_quote_fails_on_the_full_text(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            obj(x, SGL_LAB)["timeline"][0]["states"]["quote"] = f"ref {FX.OB}#3"
+        body = self.fails(m, "R", "register id in layer A (full text", st=st)
+        self.assertTrue(self.tagged(body, "G-12 ", "register id in layer A (full text"))
+        self.assertTrue(self.tagged(body, "R7-R S3 ", "register id in layer A (full text"))
+
+
 if __name__ == "__main__":
     unittest.main()

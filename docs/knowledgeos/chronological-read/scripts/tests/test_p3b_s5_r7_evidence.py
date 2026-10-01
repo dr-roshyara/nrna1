@@ -375,5 +375,48 @@ class B3FileReadingRecords(unittest.TestCase):
         self.assertEqual(self.tagged(F, "(row 37)"), [msg])
 
 
+class B4AnchoredQuotePaths(unittest.TestCase):
+    """B4 / G1.5 rows 11, 11b (CONTRACT-WINS, G-LOG-0111): the paths of the six anchored quote locations whose quote
+    E's anchoring accepts (bytes witnessed by a reading run of the label). Only these are exempt from the layer-A
+    pointer-phrase and register-statement tests."""
+    W = reads("R1", "S1", [1])
+    Q = "alpha beta gamma"
+    SIX = {("timeline", 0, "states", "quote"), ("absences", "lexical", "supplied_by", "quote"),
+           ("dependency_edges", 0, "quote"), ("semantic_evidence", "d4", 0, "quote"),
+           ("semantic_evidence", "d5", 0, "quote"), ("census_reading_disagreements", 0, "quote")}
+
+    def six(self, q):
+        return {"working_label": "lab",
+                "timeline": [{"source_id": "S1", "states": {"epistemic_class": "SOURCE", "quote": q}}],
+                "absences": {"lexical": {"resolution": "FOUND", "supplied_by": {"source_id": "S1", "quote": q}},
+                             "formal": {"resolution": "ESCALATED", "supplied_by": {"source_id": "S1", "quote": q}}},
+                "dependency_edges": [{"source_id": "S1", "quote": q}],
+                "semantic_evidence": {"d4": [{"source_id": "S1", "quote": q}], "d5": [{"source_id": "S1", "quote": q}]},
+                "census_reading_disagreements": [{"source_id": "S1", "quote": q}],
+                "status_basis": {"x": {"source_id": "S1", "quote": q}}}
+
+    def test_the_six_locations_only_and_not_a_non_found_supplied_by(self):
+        self.assertEqual(E.anchored_quote_paths(self.six(self.Q), {"S1": RAW}, self.W, {"R1"}), self.SIX)
+
+    def test_an_unanchored_quote_is_not_exempt(self):
+        self.assertEqual(E.anchored_quote_paths(self.six("not in the source bytes"), {"S1": RAW}, self.W, {"R1"}), set())
+
+    def test_unwitnessed_page_or_a_non_reading_run_is_not_exempt(self):
+        self.assertEqual(E.anchored_quote_paths(self.six(self.Q), {"S1": RAW}, reads("R1", "S1", [2]), {"R1"}), set())
+        self.assertEqual(E.anchored_quote_paths(self.six(self.Q), {"S1": RAW}, reads("R2", "S1", [1]), {"R1"}), set())
+        self.assertEqual(E.anchored_quote_paths(self.six(self.Q), {}, self.W, {"R1"}), set())
+
+    def test_malformed_shapes_never_raise(self):
+        for o in ({"timeline": {"a": 1}, "absences": [1], "semantic_evidence": "x", "dependency_edges": 5},
+                  {"timeline": [{"states": 5}], "absences": {"lexical": "FOUND"}, "semantic_evidence": {"d4": 3}},
+                  {"census_reading_disagreements": [None, "q"], "absences": None}):
+            self.assertEqual(E.anchored_quote_paths(o, {"S1": RAW}, self.W, {"R1"}), set())
+
+    def test_quote_violations_unchanged_by_the_shared_enumeration(self):
+        self.assertEqual(E.quote_violations(self.six(self.Q), {"S1": RAW}, self.W, {"R1"}), [])
+        F = E.quote_violations(self.six("not in the source bytes"), {"S1": RAW}, self.W, {"R1"})
+        self.assertEqual(len(F), 6, F)
+
+
 if __name__ == "__main__":
     unittest.main()

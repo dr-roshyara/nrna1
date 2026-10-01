@@ -33,6 +33,13 @@ SUPPORT_CLASSES = {"RESTATES"}                                                  
 REFINEMENT_CLASSES = {"EXTENDS", "NARROWS", "CHANGES-DEFINITION", "CHANGES-TYPE", "CHANGES-TERM"}
 POINTER7 = re.compile(r"\bsee (the )?register\b|\bresearch[- ]register\b|\bregister (record|id|entry)\b|\brs[-_ ]?id\b|"
                       r"\bcf\.? (the )?register\b", re.IGNORECASE)
+# v2.9 G1.5 row 10 (CODE-WINS, G-LOG-0111): ONE layer-A pointer phrase list = the G-12 POINTER (p3b_s5_verify) ∪
+# POINTER7, case-insensitive, matched on whitespace-normalized text (pointer_text). G-12 and S3 both load THIS list at
+# R7; the revision ≤ 6 G-12 keeps POINTER.
+POINTER_R7 = re.compile(r"\bsee (the )?register\b|\bresearch[- ]register\b|\bregister (record|id|entry)\b|"
+                        r"\brs[-_ ]?id\b|\bcf\.? (the )?register\b|"
+                        r"\bregister (OBSERVATION|GAP|HYPOTHESIS|STRUCTURE-CANDIDATE|SCHEMA-LIMITATION|"
+                        r"METHODOLOGICAL-DEFICIENCY|SUGGESTION-\w+)\b", re.IGNORECASE)
 
 
 # ---------------------------------------------------------------- A.10 dated positions and precedence
@@ -176,20 +183,59 @@ def _pointer_norm(text):
     return re.sub(r"\s*:\s*", ":", t)
 
 
-def s3_violations(records, label, run, batch, quarantine_hits=None, sets=None, layer_a=()):
+def _ws_values(x):
+    """Every string value whitespace-normalized, so a newline or tab inside a value cannot split a phrase (keys are
+    kept as they are: normalizing them could merge two keys and drop a value from the scan)."""
+    if isinstance(x, dict):
+        return {k: _ws_values(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_ws_values(v) for v in x]
+    return " ".join(x.split()) if isinstance(x, str) else x
+
+
+def pointer_text(x):
+    """Row 10: the text the one pointer list and the register-id forms are matched on (Unicode-, whitespace- and
+    colon-normalized; whitespace inside a string value is normalized before JSON escaping)."""
+    return _pointer_norm(json.dumps(_ws_values(x), ensure_ascii=False))
+
+
+def rsid_r7(run, batch):
+    """Row 10: both register-id forms, `[<run>:]<B>:<n>` and `<B>#<n>` (searched on the FULL text by G-12 and S3)."""
+    return re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b|\b" + re.escape(batch) + r"#\d+\b")
+
+
+def strip_paths(x, paths, at=()):
+    """A copy of x with the value at each path in `paths` blanked (None); rows 11 / 11b pass the anchored-quote paths
+    of E.anchored_quote_paths. Every other value, other `quote` keys included, is kept."""
+    if at in paths:
+        return None
+    if isinstance(x, dict):
+        return {k: strip_paths(v, paths, at + (k,)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [strip_paths(v, paths, at + (i,)) for i, v in enumerate(x)]
+    return x
+
+
+def s3_violations(records, label, run, batch, quarantine_hits=None, sets=None, layer_a=(), anchored=None):
     """S3 on object + register + P1-gap: canonical SID_RANGE/SID_BETWEEN (after the canonical normalization), and
-    layer-A pointers / register ids matched after Unicode and whitespace normalization."""
+    layer-A pointers / register ids matched after Unicode and whitespace normalization. v2.9 G1.5 rows 10 / 11
+    (G-LOG-0111): the pointer test uses the ONE list POINTER_R7 and ignores only the values at the anchored-quote paths
+    `anchored[i]` of record i (E.anchored_quote_paths; none when not given); S-id ranges, quarantine and register ids
+    stay on the full text."""
     out = []
-    rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b|\b" + re.escape(batch) + r"#\d+\b")
+    rsid = rsid_r7(run, batch)
     for i, r in enumerate(records):
         txt = json.dumps(r, ensure_ascii=False)
         n = c._range_norm(txt)
         if c.SID_RANGE.search(n) or c.SID_BETWEEN.search(n):
             out.append(f"R7-R S3 {label}: record {i}: S-id range")
         if i in layer_a:
-            body = _pointer_norm(json.dumps({k: v for k, v in r.items() if k not in ("run_id", "batch_id")}, ensure_ascii=False))
-            if POINTER7.search(body) or rsid.search(body):
-                out.append(f"R7-R S3 {label}: record {i}: register id or pointer in layer A")
+            full = {k: v for k, v in r.items() if k not in ("run_id", "batch_id")}
+            if rsid.search(pointer_text(full)):
+                out.append(f"R7-R S3 {label}: record {i}: register id in layer A (full text, row 10)")
+            if POINTER_R7.search(pointer_text(strip_paths(full, set((anchored or {}).get(i) or ())))):
+                out.append(f"R7-R S3 {label}: record {i}: pointer phrase in layer A outside an anchored quote "
+                           f"(rows 10/11)")
         if quarantine_hits is not None:
             nl, nf = quarantine_hits(txt, label, sets)
             if nl or nf:

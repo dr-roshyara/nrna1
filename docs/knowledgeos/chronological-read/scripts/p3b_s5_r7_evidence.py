@@ -275,27 +275,54 @@ def claim_violations(claims, idx, states, cov, reading_runs, label, matches=None
     return F
 
 
+def _seq(v):
+    return v if isinstance(v, list) else []
+
+
+def _map(v):
+    return v if isinstance(v, dict) else {}
+
+
+def quote_locations(obj):
+    """The six object-level QUOTE locations, in order: [(path, source_id, quote, where)]. One enumeration for the
+    anchoring check (quote_violations) and the anchored-quote exemption (anchored_quote_paths; G1.5 rows 11, 11b).
+    Malformed shapes yield nothing (never an exception)."""
+    qs = []
+    for i, p in enumerate(_seq(obj.get("timeline"))):
+        if isinstance(p, dict) and isinstance(p.get("states"), dict) and p["states"].get("quote"):
+            qs.append((("timeline", i, "states", "quote"), p.get("source_id"), p["states"]["quote"], "timeline"))
+    for dim, a in _map(obj.get("absences")).items():
+        sb = a.get("supplied_by") if isinstance(a, dict) else None
+        if isinstance(sb, dict) and sb.get("quote") and a.get("resolution") == "FOUND":
+            qs.append((("absences", dim, "supplied_by", "quote"), sb.get("source_id"), sb["quote"], f"absences.{dim}"))
+    for i, e in enumerate(_seq(obj.get("dependency_edges"))):
+        if isinstance(e, dict) and e.get("quote"):
+            qs.append((("dependency_edges", i, "quote"), e.get("source_id"), e["quote"], "dependency_edges"))
+    for key in ("d4", "d5"):
+        for i, e in enumerate(_seq(_map(obj.get("semantic_evidence")).get(key))):
+            if isinstance(e, dict):
+                qs.append((("semantic_evidence", key, i, "quote"), e.get("source_id"), e.get("quote"),
+                           f"semantic_evidence.{key}"))
+    for i, e in enumerate(_seq(obj.get("census_reading_disagreements"))):
+        if isinstance(e, dict) and e.get("quote"):
+            qs.append((("census_reading_disagreements", i, "quote"), e.get("source_id"), e["quote"],
+                       "census_reading_disagreements"))
+    return qs
+
+
+def anchored_quote_paths(obj, contents, reads, reading_runs):
+    """v2.9 G1.5 rows 11 / 11b (CONTRACT-WINS, G-LOG-0111): the paths of the values at the six anchored quote locations
+    whose quote this context's anchoring ACCEPTS (bytes witnessed by a reading run of the label, as quote_violations).
+    Only these values are exempt from the layer-A pointer-phrase and register-statement tests (S3, G-12)."""
+    return {path for path, sid, q, _ in quote_locations(obj)
+            if isinstance(sid, str) and isinstance(q, str)
+            and any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs)}
+
+
 def quote_violations(obj, contents, reads, reading_runs):
     """Object-level QUOTE locations must be anchored on bytes witnessed by a reading run of the label."""
     F, lab = [], obj.get("working_label")
-    qs = []
-    for p in obj.get("timeline") or []:
-        if isinstance(p, dict) and isinstance(p.get("states"), dict) and p["states"].get("quote"):
-            qs.append((p.get("source_id"), p["states"]["quote"], "timeline"))
-    for dim, a in (obj.get("absences") or {}).items():
-        sb = (a or {}).get("supplied_by") if isinstance(a, dict) else None
-        if isinstance(sb, dict) and sb.get("quote") and a.get("resolution") == "FOUND":
-            qs.append((sb.get("source_id"), sb["quote"], f"absences.{dim}"))
-    for e in obj.get("dependency_edges") or []:
-        if isinstance(e, dict) and e.get("quote"):
-            qs.append((e.get("source_id"), e["quote"], "dependency_edges"))
-    for key in ("d4", "d5"):
-        for e in (obj.get("semantic_evidence") or {}).get(key) or []:
-            if isinstance(e, dict):
-                qs.append((e.get("source_id"), e.get("quote"), f"semantic_evidence.{key}"))
-    for e in obj.get("census_reading_disagreements") or []:
-        if isinstance(e, dict) and e.get("quote"):
-            qs.append((e.get("source_id"), e["quote"], "census_reading_disagreements"))
+    qs = [(sid, q, where) for _, sid, q, where in quote_locations(obj)]
     for sid, q, where in qs:
         if not any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs):
             F.append(f"R7-E {lab}: {where} quote for {sid} is not anchored on witnessed bytes")
