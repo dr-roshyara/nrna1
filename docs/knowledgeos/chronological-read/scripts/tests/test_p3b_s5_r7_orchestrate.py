@@ -237,6 +237,34 @@ class Refusals(unittest.TestCase):
         self.assertTrue(all(w and "model id" in w for w in why), why)
         self.assertEqual((emitted, manifest), ([], False))
 
+    def test_P23_prepare_refuses_an_addendum_without_the_annex_nothing_written(self):
+        """V29-PENDING P-23 (G-LOG-0110/0111; B5-REVIEW MINOR-2): the B5 prompt pointer lines refer to the §3.5 annex, so
+        prepare refuses unless the frozen addendum carries the §3.5 heading and both R7-ANNEX markers. Each of the three
+        removed in turn: refused before anything is written."""
+        def fn(root, arch, info):
+            ap = os.path.join(root, U.ADDENDUM_PATH)
+            orig = open(ap, "rb").read()
+            os.remove(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+            out = []
+            for needle in (O.ANNEX_HEADING, O.ANNEX_BEGIN, O.ANNEX_END):
+                cut = b"\n".join(l for l in orig.split(b"\n") if not l.startswith(needle.encode("utf-8")))
+                open(ap, "wb").write(cut)
+                emit = tempfile.mkdtemp()
+                try:
+                    O.prepare(OB, root=root, emit=emit, cwd=dispatch_cwd(root), model_id=MID)
+                    out.append((None, os.listdir(emit)))
+                except O.Refused as e:
+                    out.append((str(e), os.listdir(emit)))
+            open(ap, "wb").write(orig)
+            return out, os.path.isfile(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+        got, manifest = run_in_fixture(fn)[1]
+        self.assertEqual([(bool(w) and "P-23" in w, e) for w, e in got], [(True, [])] * 3, [w for w, _ in got])
+        self.assertFalse(manifest)
+
+    def test_P23_the_bound_addendum_carries_the_annex(self):
+        """The repository's frozen addendum (the one ADDENDUM_SHA256 binds) passes the P-23 guard."""
+        self.assertIsNone(O.annex_guard(O.CR))
+
     def test_freeze_units_refuses_a_non_decomposed_label(self):
         lab = next(l for l, L in STATE["plan"]["labels"].items() if L["path"] != "DECOMPOSED")
         self._refused(lambda root, arch, info: O.freeze_units(OB, lab, root=root, archive_root=arch,

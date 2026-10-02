@@ -42,7 +42,9 @@ def obj(**kw):
 class Contract(unittest.TestCase):
     def test_frozen_contract_loads_without_violation(self):
         self.assertEqual(CF, [])
-        self.assertEqual(len(REG), 39)                     # v2.3: 35 + the four v2.4 META rows (G-LOG-0089)
+        # v2.3: 35 + the four v2.4 META rows (G-LOG-0089) = 39; v2.9 (C1, G-LOG-0110/0111): − the DERIVED row
+        # superseded_by_sources[*].position (A-23) + the five v2.9 META rows (A-24) = 43
+        self.assertEqual(len(REG), 43)
         self.assertEqual(len(CONS), 8)
 
     def test_modified_contract_bytes_are_detected(self):

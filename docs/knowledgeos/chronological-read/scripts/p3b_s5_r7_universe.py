@@ -23,7 +23,9 @@ r5 = r6.r5
 
 REVISION = 7
 ADDENDUM_PATH = "prompts/20260926_2400_p3b-agent-contract-r7-addendum.md"
-ADDENDUM_SHA256 = "7b68cbc914b9af9edce100b116864aee2f137cd511f2c816a532ec52eebd6d79"      # v2.8.1 (status text only, G-LOG-0108)
+ADDENDUM_SHA256 = "a4dc34a52ad98dcce40a1e799ba06e284e62d61a7740d90320e21d99aeb575ea"      # v2.9 DRAFT for G3 (C1 merge,
+# G-LOG-0110/0111; engineering branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+# (v2.8.1, status text only, G-LOG-0108: 7b68cbc914b9af9edce100b116864aee2f137cd511f2c816a532ec52eebd6d79)
 # (v2.8, G-LOG-0106: 4d4dac6b5684a6ca60384d6654d50d798273e39ac487e5966329ac8926f0cb87)
 # (v2.7 SLICE-VIEW, G-LOG-0104: 9523c712efd8c0e67d701b7e0003b85bf3f683e457d2b15aa2d6e1a3b854b367)
 # (v2.6 + AF-1: 4916932802ca9acf68cee404aea6c0a7a725f2874df275386c64a3f7ac155e6e)

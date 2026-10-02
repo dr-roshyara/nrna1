@@ -42,6 +42,13 @@ CR = FX.CR
 V23_SHA, V23_COMMIT = "cdbf53cbe531cc92dc5decc9b29496188b9b6e7ffc0e2ec875bc5d4dc4a6f211", "05569322d"
 V24_ROWS = [("absences.<dim>.reason", "—", "META", "—"), ("stage2_dispositions[*].reason", "—", "META", "—"),
             ("timeline[*].historical_position", "—", "META", "—"), ("escalations[*].field", "—", "META", U.SELF_REF_RULE)]
+# v2.9 (C1, G-LOG-0110/0111; addendum A-23, A-24): the frozen registry drops the DERIVED row
+# superseded_by_sources[*].position and appends five META rows after the four v2.4 rows
+V29_DROPPED = "superseded_by_sources[*].position"
+V29_ROWS = [("timeline[*].states.step", "—", "META", "—"), ("timeline[*].date_basis", "—", "META", "—"),
+            ("absences.<dim>.supplied_by.anchor", "resolution = FOUND", "META", "—"),
+            ("census_reading_disagreements[*].anchor", "—", "META", "—"),
+            ("census_reading_disagreements[*].stage1_terms[*]", "—", "META", "—")]
 NEW_PATHS = ("absences.", "stage2_dispositions[*].reason", "timeline[*].historical_position", "escalations[*].field")
 SGL = "relation-8-tuple-vs-triple-reduction"
 
@@ -156,18 +163,23 @@ def unknown_sid():
 class Contract(unittest.TestCase):
     def test_v24_loads_and_carries_the_four_rows(self):
         self.assertEqual(V24_F, [])
-        tail = [(r["path"], r["discriminator"], r["type"], r["kind_or_rule"]) for r in V24_REG[-4:]]
-        self.assertEqual(tail, V24_ROWS)
+        rows = [(r["path"], r["discriminator"], r["type"], r["kind_or_rule"]) for r in V24_REG]
+        self.assertEqual(rows[-9:-5], V24_ROWS)                          # v2.9 appends its five rows after them
+        self.assertEqual(rows[-5:], V29_ROWS)
         self.assertTrue(all(r["_disc"] for r in V24_REG))
 
     @need_v23
     def test_v24_only_appends_to_v23(self):
+        """v2.4 appended four rows to v2.3; v2.9 (A-23, A-24) removes the one DERIVED position row and appends five
+        META rows. Nothing else of the v2.3 registry changes."""
         strip = lambda rs: [{k: v for k, v in r.items() if not k.startswith("_")} for r in rs]
-        self.assertEqual(len(V24_REG), len(V23_REG) + 4)
-        self.assertEqual(strip(V24_REG[:len(V23_REG)]), strip(V23_REG))
+        v23_kept = [r for r in V23_REG if r["path"] != V29_DROPPED]
+        self.assertEqual(len(V23_REG) - len(v23_kept), 1)
+        self.assertEqual(len(V24_REG), len(v23_kept) + 4 + 5)
+        self.assertEqual(strip(V24_REG[:len(v23_kept)]), strip(v23_kept))
 
     def test_no_evidentiary_or_derived_type_is_added(self):
-        self.assertEqual({r["type"] for r in V24_REG[-4:]}, {"META"})
+        self.assertEqual({r["type"] for r in V24_REG[-9:]}, {"META"})
         self.assertEqual(U.consumer_violations(V24_REG, CONS), [])      # F2: no consumer may read a META path
 
     def test_new_rows_are_unambiguous_on_the_positive_control(self):

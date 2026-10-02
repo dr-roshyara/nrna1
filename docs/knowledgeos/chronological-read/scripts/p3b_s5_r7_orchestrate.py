@@ -214,6 +214,27 @@ PL_FILE_EDITS = "File edits: R7 addendum §3.5, row CALLS · (file edits)."
 PL_READ_RANGE = "Read range: R7 addendum §3.5, row CALLS · (Read)."
 PL_READS_AFTER_WRITE = "Reader calls after writing (SINGLE): R7 addendum §3.5, row CALLS · (reads after the last Write)."
 PL_SCHEMA = "Agent-output schema: R7 addendum §3.5 (the annex between the R7-ANNEX markers)."
+# P-23 (group C1, G-LOG-0110/0111; B5-REVIEW MINOR-2): the pointer lines above refer to the §3.5 annex, so prepare
+# refuses unless the frozen addendum carries the §3.5 heading and both annex markers (each as a line of its own).
+ANNEX_HEADING = "### 3.5 R7 agent-output annex"
+ANNEX_BEGIN = "<!-- R7-ANNEX:BEGIN -->"
+ANNEX_END = "<!-- R7-ANNEX:END -->"
+
+
+def annex_guard(root):
+    """P-23: None iff the addendum at `root` has a line starting with the §3.5 heading and the two marker lines, in the
+    order heading < BEGIN < END, each marker exactly once; else the reason (paths and marker names only)."""
+    p = os.path.join(root, U.ADDENDUM_PATH)
+    if not os.path.isfile(p):
+        return f"P-23 the R7 addendum {U.ADDENDUM_PATH} is absent"
+    lines = _read(p).decode("utf-8", "replace").split("\n")
+    head = [i for i, l in enumerate(lines) if l.startswith(ANNEX_HEADING)]
+    beg = [i for i, l in enumerate(lines) if l.strip() == ANNEX_BEGIN]
+    end = [i for i, l in enumerate(lines) if l.strip() == ANNEX_END]
+    if len(head) != 1 or len(beg) != 1 or len(end) != 1 or not head[0] < beg[0] < end[0]:
+        return (f"P-23 the frozen R7 addendum lacks the §3.5 agent-output annex (heading {len(head)}, "
+                f"{ANNEX_BEGIN} {len(beg)}, {ANNEX_END} {len(end)}); prompts that point to §3.5 are not prepared")
+    return None
 
 
 def harness_line_count(data):
@@ -350,6 +371,9 @@ def prepare(batch, root=CR, emit=None, state_path=None, cwd=None, model_id=None)
         raise Refused("--emit must be a directory outside the repository")
     if model_id not in V.MODEL_IDS:                            # B5 / G15 row 6: rendered into the final prompts (PL-1)
         raise Refused("R10 --model-id is not a served model id of the model rule; nothing written")
+    why = annex_guard(root)                                    # P-23: the pointer lines need the §3.5 annex
+    if why:
+        raise Refused(f"{why}; nothing written")
     ok, why = dispatch_root_check(batch, root, cwd)            # F-1/F-5: before anything is read into or written
     if not ok:
         raise Refused(f"{batch}: dispatch working directory check failed: {why}")
