@@ -211,8 +211,7 @@ ALLOW_ENUMS = {
     "slice metadata values (tool-written)": {"EXPLICIT", "MTIME"},
     "verifier-derived edge class (D-6; agents write no edge_class)": {"R1-STRUCTURAL", "R2-EVIDENCED"},
     "witness markers and orchestrator lines": {"S5-RUN-BINDING", "UNITS-VALIDATED"},
-    "verdicts and verifier-internal tags": {"BATCH-PASS", "STATISTICS-VALID", "UNVERIFIABLE-WITNESS", "AMBIGUOUS"},
-}
+    "verdicts and verifier-internal tags": {"BATCH-PASS", "STATISTICS-VALID", "UNVERIFIABLE-WITNESS", "AMBIGUOUS"},}
 ALLOW_LOWER_CMPS = {
     "module guard and type names": {"__main__", "str"},
     "parse-error sentinels (verifier-internal)": {"__parse_error__", "__raw__"},
@@ -325,6 +324,7 @@ CONTENTS = {S1: ("# Heading one\n" + Q + "\n").encode(), S2: ("# Heading two\n" 
 READS = [{"kind": "read", "verified": True, "run": READ_RUN, "source_id": s, "page": 1, "n_pages": 1,
           "byte_start": 0, "byte_end": len(CONTENTS[s])} for s in sorted(CONTENTS)]
 PAIR_ID = "RP001"
+DIMS = frozenset({"dim-a"})          # the label's DIMENSIONs (the slice DIMENSION search records; C3, GAP · dimension)
 
 
 def first(art, key):
@@ -448,7 +448,7 @@ def unit_failures(w):
     for r in regs:
         F += U.register_violations(r, RUN7, B)
     for g in gaps:
-        F += U.gap_violations(g)
+        F += U.gap_violations(g, DIMS)
     cov = E.coverage(READS)
     F += E.record_violations(READ_RUN, set(CONTENTS), recs, cov, CONTENTS, READS)
     good = E._well_formed_records(recs)
@@ -588,6 +588,18 @@ UNIT = {
     "REG · execution_impact": (at(("reg", 0, "execution_impact"))("AFFECTS-CURRENT-BATCH"), r"\(row 32c\)"),
     "REG · (VERDICT-EVIDENCE-CONFLICT record)": (at(("frr", S1, "pair_evidence_checks", 0, "supports"))("NO"),
                                                  r"NO without a VERDICT-EVIDENCE-CONFLICT register record"),
+    # C3 (G-LOG-0110/0111): four of the five rows C2 reported UNCOVERED with no code check (REG · (record top level)
+    # is STOPPED, see UNCOVERED)
+    "REG · historical_anchor[*].historical_position, historical_anchor[*].date_basis":
+        (at(("reg", 0, "historical_anchor", 0, "date_basis"))(" "),
+         r"historical_anchor\[0\]\.date_basis is not a non-empty string \(row 13a\)"),
+    "OBJ · census_reading_disagreements[*].anchor": (at(("obj", "census_reading_disagreements", 0, "anchor"))(DEL),
+                                                     r"census_reading_disagreements\[0\]\.anchor is not a non-empty "
+                                                     r"string \(row 13b\)"),
+    "GAP · source_id": (at(("gap", 0, "source_id"))("not-an-s-id"), r"P1-gap .*: source_id is not an S-id "
+                                                                    r"\(§3\.5 GAP · source_id\)"),
+    "GAP · dimension": (at(("gap", 0, "dimension"))("no-such-dimension"),
+                        r"P1-gap .*: dimension is neither null nor a DIMENSION of the label \(§3\.5 GAP · dimension\)"),
     "FRR · (record)": (at(("frr", S3, "notes"))("x"), r"file-reading record: 1 unknown key"),
     "FRR · source_id": (at(("frr", S3, "source_id"))([S3]), r"non-scalar source_id \[PARSE\]"),
     "FRR · reading_state": (at(("frr", S3, "reading_state"))(OUT), r"reading_state .* off-scale"),
@@ -688,27 +700,27 @@ XREF = {
     "CALLS · (SEAL)": [("test_p3b_s5_r7_witness", "test_H3_non_allowed_holdout_sid_in_a_write_is_a_seal_stop"),
                        ("test_p3b_s5_r7_witness", "test_H3_allowed_mention_in_a_permitted_write_is_no_seal_stop")],
     "CALLS · (handback)": [("test_p3b_s5_r7_properties", "test_T94_every_tool_call_maps_to_exactly_one_class_or_a_violation")],
+    # C3: the two rows C2 reported UNCOVERED for want of a mutation test
+    "CALLS · (reads after the last Write)": [("test_p3b_s5_r7_witness",
+                                              "test_C3_single_reader_call_after_the_last_write_is_w5")],
+    "RUN-MANIFEST · (file)": [("test_p3b_s5_r7_witness", "test_C3_run_manifest_write_is_w8")],
 }
 
 # rows with impl / agree status that state no checkable predicate (reason each)
 EXEMPT_NO_PREDICATE = {
     "ALL · (supersession of rev3 and R5/R6)": "scope and precedence statement of the annex itself; no record predicate",
-    "OBJ · census_reading_disagreements[*].stage1_terms": "the row says 'not checked' (registry META)",
-}
-# stated rules without a mutation test or without a code check: REPORTED FINDINGS (C2), not exempt
+}   # C3: OBJ · census_reading_disagreements[*].stage1_terms now states status doc in its source column
+# stated rules without a mutation test or without a code check: REPORTED FINDINGS, not exempt. C2 reported seven
+# (REG · (record top level); REG · historical_anchor[*] strings; OBJ · census_reading_disagreements[*].anchor;
+# GAP · source_id; GAP · dimension; CALLS · (reads after the last Write); RUN-MANIFEST · (file)); C3 enforced four of
+# the five without a code check (UNIT probes above) and added the two missing mutation tests (XREF above). One remains,
+# STOPPED by C3 as ambiguous (escalated, not enforced):
 UNCOVERED = {
-    "REG · (record top level)": "no code check: a further register key carrying an S-id is not typed (typing runs on "
-                                "objects only); the row states R7-U",
-    "REG · historical_anchor[*].historical_position, historical_anchor[*].date_basis":
-        "no code check: the 'free non-empty strings' requirement is not checked (closure only)",
-    "OBJ · census_reading_disagreements[*].anchor": "no code check: 'not checked beyond presence', but presence is "
-                                                    "not checked either (closure only); the row also states no status",
-    "GAP · source_id": "no format check: a non-S-id P1-gap source_id is not failed (G-01 / AUDIT see S-ids only)",
-    "GAP · dimension": "no code check: 'a DIMENSION of the label, or null' is not checked",
-    "CALLS · (reads after the last Write)": "code check exists (W5 'reads completed after the object was produced') "
-                                            "but no mutation test exercises it",
-    "RUN-MANIFEST · (file)": "covered only by the generic W8 closure (permitted_writes); no Write-of-RUN-MANIFEST "
-                             "mutation test",
+    "REG · (record top level)": "STOPPED (C3): the row makes a further S-id-bearing register key R7-U while naming the "
+                                "rev3 §13.4 content keys free; §13.4 requires a GAP record to state where the gap is "
+                                "visible (S-ids), and the valid full-fixture batch carries such a key on its GAP "
+                                "records, which literal enforcement fails. The row defers: 'Re-decided once the "
+                                "content keys are named'",
 }
 
 
@@ -735,7 +747,8 @@ class AnnexToCode(unittest.TestCase):
     def test_exempt_doc_and_pending_rows(self):
         ex = {r["address"]: ("doc: descriptive, not checked" if r["status"] == "doc" else "PENDING: not enforced yet")
               for r in ROWS if r["status"] in ("doc", "PENDING")}
-        self.assertEqual(len(ex), 13)
+        self.assertEqual(len(ex), 14)                    # C3: + OBJ · census_reading_disagreements[*].stage1_terms
+        self.assertFalse([r["address"] for r in ROWS if r["status"] is None])        # C3: every row states a status
 
     def test_unit_positive_control_generated_from_the_annex(self):
         self.assertEqual(len(unit_failures(world())), 0)
@@ -760,28 +773,70 @@ class AnnexToCode(unittest.TestCase):
                 with self.subTest(row=addr, test=meth):
                     self.assertEqual(len(_resolve(mod, meth)), 1, f"{addr}: {mod}.{meth}")
 
-    def test_uncovered_findings_are_real(self):
-        """Each 'no code check' finding is substantiated: the violating record passes every record-level check."""
-        muts = {
-            "REG · (record top level)": at(("reg", 0, "free_note"))(f"see {S1}"),
-            "REG · historical_anchor[*].historical_position, historical_anchor[*].date_basis":
-                at(("reg", 0, "historical_anchor", 0, "historical_position"))(""),
-            "OBJ · census_reading_disagreements[*].anchor": at(("obj", "census_reading_disagreements", 0, "anchor"))(""),
-            "GAP · source_id": at(("gap", 0, "source_id"))("not-an-s-id"),
-            "GAP · dimension": at(("gap", 0, "dimension"))("no-such-dimension"),
-        }
-        for addr, mut in muts.items():
-            with self.subTest(row=addr):
-                self.assertIn(addr, UNCOVERED)
-                w = world()
-                mut(w)
-                self.assertEqual(len(unit_failures(w)), 0, addr)
+    def test_only_the_stopped_row_remains_uncovered(self):
+        self.assertEqual(set(UNCOVERED), {"REG · (record top level)"})
 
-    def test_line_format_nan_is_accepted_finding(self):
-        """FINDING (reported, not fixed): ALL · (line format) forbids NaN / Infinity, but both agent-file readers
-        accept them (json.loads default)."""
-        self.assertEqual(parse_failures(b'{"a": NaN}'), [])
+    def test_stopped_row_is_not_enforced(self):
+        """REG · (record top level) is STOPPED (ambiguous; escalated): a further S-id-bearing key still passes."""
+        w = world()
+        at(("reg", 0, "free_note"))(f"see {S1}")(w)
+        self.assertEqual(unit_failures(w), [])
+
+    def test_c3_rows_variants_fail_coded_and_never_raise(self):
+        """C3: further violations of the four rows (agent-authored values of any JSON type) are coded failures."""
+        cases = {
+            "row 13a": [at(("reg", 0, "historical_anchor", 0, "historical_position"))(""),
+                        at(("reg", 0, "historical_anchor", 0, "historical_position"))(5),
+                        at(("reg", 0, "historical_anchor", 0, "date_basis"))(DEL),
+                        at(("reg", 0, "historical_anchor", 0, "date_basis"))(None)],
+            "row 13b": [at(("obj", "census_reading_disagreements", 0, "anchor"))(""),
+                        at(("obj", "census_reading_disagreements", 0, "anchor"))(None),
+                        at(("obj", "census_reading_disagreements", 0, "anchor"))(["§1"])],
+            "GAP · source_id": [at(("gap", 0, "source_id"))(None), at(("gap", 0, "source_id"))([S1]),
+                                at(("gap", 0, "source_id"))(f"{S1} "), at(("gap", 0, "source_id"))(DEL)],
+            "GAP · dimension": [at(("gap", 0, "dimension"))(["dim-a"]), at(("gap", 0, "dimension"))({"d": 1}),
+                                at(("gap", 0, "dimension"))(3), at(("gap", 0, "dimension"))(DEL)],
+        }
+        for needle, muts in cases.items():
+            for i, mut in enumerate(muts):
+                with self.subTest(rule=needle, case=i):
+                    w = world()
+                    mut(w)
+                    self.assertTrue(any(needle in x for x in unit_failures(w)), (needle, i))
+
+    def test_c3_rows_admit_what_the_annex_admits(self):
+        """A P1-gap dimension that is a DIMENSION of the label, or null, passes; without a known slice only the type
+        is checked; a non-empty historical_anchor / census anchor string passes."""
+        for mut in (at(("gap", 0, "dimension"))("dim-a"), at(("gap", 0, "dimension"))(None),
+                    at(("reg", 0, "historical_anchor", 0, "date_basis"))("x"),
+                    at(("obj", "census_reading_disagreements", 0, "anchor"))("§2")):
+            w = world()
+            mut(w)
+            self.assertEqual(unit_failures(w), [])
+        g = gap_from_annex()
+        self.assertEqual(U.gap_violations(dict(g, dimension="any-text")), [])            # dims unknown: type only
+        self.assertTrue(U.gap_violations(dict(g, dimension=["any-text"])))
+        self.assertTrue(U.gap_violations(dict(g, dimension="any-text"), frozenset()))    # no DIMENSION: null only
+
+    def test_line_format_nan_and_infinity_are_parse_failures(self):
+        """ALL · (line format): no NaN or Infinity. Both agent-file readers at R7 fail them with a coded [PARSE] /
+        SCHEMA parse string (json parse_constant), never an exception; revisions <= 6 keep json.loads unchanged."""
         self.assertIn("no NaN or Infinity", row("ALL", "(line format)")["domain"])
+        for raw in (b'{"a": NaN}', b'{"a": Infinity}', b'{"a": [-Infinity]}', b'{"a": {"b": NaN}}'):
+            with self.subTest(raw=raw):
+                F = parse_failures(raw)
+                self.assertTrue(any(re.search(r"line 1: NaN or Infinity \[PARSE\]", x) for x in F), F)
+                self.assertTrue(any(re.search(r"SCHEMA parse .*:1: NaN or Infinity", x) for x in F), F)
+        d = tempfile.mkdtemp(prefix="c3nan-")
+        p = os.path.join(d, "f.jsonl")
+        try:
+            with open(p, "wb") as f:
+                f.write(b'{"a": NaN}\n')
+            self.assertEqual(len(V.read_jsonl(p)), 1)
+            self.assertNotIn("__parse_error__", V.read_jsonl(p)[0])
+        finally:
+            os.remove(p)
+            os.rmdir(d)
 
     def test_run_manifest_is_no_permitted_write(self):
         for role in ("UNIT", "SINGLE", "SYNTHESIS"):

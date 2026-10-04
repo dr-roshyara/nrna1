@@ -135,6 +135,30 @@ class Negative(Case):
         res, _ = self.run_case(outs=o)
         self.fails(res, "W8")
 
+    def test_C3_single_reader_call_after_the_last_write_is_w5(self):
+        """§3.5 CALLS · (reads after the last Write) (D-13; C3): in a SINGLE run no reader call completes after the
+        last Write of any permitted file of the run (W5). Mutation: the run's last reader call moved after its
+        Writes (before the handback)."""
+        def late_read(cs):
+            i = max(j for j, c in enumerate(cs) if c["name"] == "Bash")
+            moved = cs[:i] + cs[i + 1:]
+            return moved[:-1] + [cs[i]] + moved[-1:]
+        res, _ = self.run_case()
+        self.assertFalse([x for x in res["failures"] if "reads completed after the object was produced" in x])
+        res, _ = self.run_case(hooks={L01: late_read})
+        self.fails(res, "R7-W W5 lab-single: reads completed after the object was produced")
+
+    def test_C3_run_manifest_write_is_w8(self):
+        """§3.5 RUN-MANIFEST · (file) (C3): RUN-MANIFEST.json is not written by the agent under R7; a Write is W8."""
+        for run, role in ((L01, "SINGLE"), (U1, "UNIT"), (SYN, "SYNTHESIS")):
+            self.assertFalse([p for p in U.permitted_writes(run, role) if p.endswith("RUN-MANIFEST.json")], role)
+        for run in (L01, SYN):
+            o = outputs()
+            o[run][f"{U.LEDGER}/{run}/RUN-MANIFEST.json"] = "{}"
+            res, _ = self.run_case(outs=o)
+            self.fails(res, "W8 Write outside the run's permitted paths")
+            self.assertTrue([x for x in res["failures"] if x.startswith(f"R7-W {run} ") and "W8 Write outside" in x], run)
+
     def test_B5_row4_single_and_unit_file_reading_records_stay_permitted(self):
         self.assertIn(f"{U.LEDGER}/{L01}/file-reading-records.jsonl", U.permitted_writes(L01, "SINGLE"))
         self.assertIn(f"{U.LEDGER}/{U1}/file-reading-records.jsonl", U.permitted_writes(U1, "UNIT"))

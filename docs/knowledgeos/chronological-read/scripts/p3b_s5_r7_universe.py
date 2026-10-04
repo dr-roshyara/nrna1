@@ -23,8 +23,9 @@ r5 = r6.r5
 
 REVISION = 7
 ADDENDUM_PATH = "prompts/20260926_2400_p3b-agent-contract-r7-addendum.md"
-ADDENDUM_SHA256 = "a4dc34a52ad98dcce40a1e799ba06e284e62d61a7740d90320e21d99aeb575ea"      # v2.9 DRAFT for G3 (C1 merge,
-# G-LOG-0110/0111; engineering branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+ADDENDUM_SHA256 = "f5e678b01464611d7c9a0d850e695e7ce1e133b8a1d4942e8ab1b4a329c156ad"      # v2.9 DRAFT for G3 (C3 annex
+# status text, G-LOG-0110/0111; engineering branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+# (v2.9 DRAFT, C1 merge: a4dc34a52ad98dcce40a1e799ba06e284e62d61a7740d90320e21d99aeb575ea)
 # (v2.8.1, status text only, G-LOG-0108: 7b68cbc914b9af9edce100b116864aee2f137cd511f2c816a532ec52eebd6d79)
 # (v2.8, G-LOG-0106: 4d4dac6b5684a6ca60384d6654d50d798273e39ac487e5966329ac8926f0cb87)
 # (v2.7 SLICE-VIEW, G-LOG-0104: 9523c712efd8c0e67d701b7e0003b85bf3f683e457d2b15aa2d6e1a3b854b367)
@@ -589,6 +590,8 @@ def _b3_object_violations(obj, tl):
             _closed(F, f"semantic_evidence.{key}[{j}]", e, D45_KEYS)
     for j, e in enumerate(_as_list(obj.get("census_reading_disagreements"))):
         _closed(F, f"census_reading_disagreements[{j}]", e, CENSUS_KEYS)
+        if isinstance(e, dict) and not _text(e.get("anchor")):     # C3: §3.5 OBJ · …anchor, required (presence only)
+            F.append(f"census_reading_disagreements[{j}].anchor is not a non-empty string (row 13b)")
     ab = obj.get("absences") if isinstance(obj.get("absences"), dict) else {}
     for dim, a in ab.items():
         if isinstance(a, dict):
@@ -656,6 +659,10 @@ def register_violations(r, run, batch):
             F.append(f"supporting_evidence[{j}] needs a source_id and an anchor or a quote (row 32d)")
     for j, ha in enumerate(_as_list(r.get("historical_anchor"))):
         _closed(F, f"historical_anchor[{j}]", ha, HISTORICAL_ANCHOR_KEYS)
+        if isinstance(ha, dict):                        # C3: §3.5 REG · historical_anchor[*] free non-empty strings
+            for k in ("historical_position", "date_basis"):
+                if not _text(ha.get(k)):
+                    F.append(f"historical_anchor[{j}].{k} is not a non-empty string (row 13a)")
     if "derived_from_records" in r:
         dfr = r["derived_from_records"]
         rsid = re.compile(re.escape(run) + ":" + re.escape(batch) + r":[0-9]+")
@@ -672,12 +679,29 @@ def register_violations(r, run, batch):
     return [f"R7-U {lab}: register {rid}: {x}" for x in F]
 
 
-def gap_violations(g):
-    """v2.9 B3 (G-LOG-0111) row 34: a P1-gap record's generation_parameters is a string or an object."""
+def slice_dimensions(slice_obj):
+    """C3: the label's DIMENSIONs — the `dimension` of the DIMENSION search records of the label's own slice (as G-04
+    reads them, p3b_s5_verify); None when the slice is unknown."""
+    if not isinstance(slice_obj, dict):
+        return None
+    return frozenset(r.get("dimension") for r in slice_obj.get("search_records") or []
+                     if isinstance(r, dict) and r.get("record") == "DIMENSION" and isinstance(r.get("dimension"), str))
+
+
+def gap_violations(g, dims=None):
+    """v2.9 B3 (G-LOG-0111) row 34: a P1-gap record's generation_parameters is a string or an object. C3
+    (G-LOG-0110/0111): §3.5 GAP · source_id is an S-id `S####`; GAP · dimension is a DIMENSION of the label
+    (`dims`, see slice_dimensions), or null — with `dims` None (slice unknown) only its type is checked."""
+    F = []
     if "generation_parameters" in g and not isinstance(g["generation_parameters"], (str, dict)):
-        return [f"R7-U {g.get('working_label')}: P1-gap {str(g.get('gap_id'))[:40]}: generation_parameters is neither "
-                f"a string nor an object (row 34)"]
-    return []
+        F.append("generation_parameters is neither a string nor an object (row 34)")
+    s = g.get("source_id")
+    if not (isinstance(s, str) and SID.fullmatch(s)):
+        F.append("source_id is not an S-id (§3.5 GAP · source_id)")
+    d = g.get("dimension", ...)
+    if not (d is None or (isinstance(d, str) and (dims is None or d in dims))):
+        F.append("dimension is neither null nor a DIMENSION of the label (§3.5 GAP · dimension)")
+    return [f"R7-U {g.get('working_label')}: P1-gap {str(g.get('gap_id'))[:40]}: {x}" for x in F]
 
 
 def stage1_ledger_keys(slice_obj, label):

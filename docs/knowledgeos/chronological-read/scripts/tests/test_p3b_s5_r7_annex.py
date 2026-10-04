@@ -67,11 +67,11 @@ class Loader(unittest.TestCase):
         self.assertEqual(stated, dict(got))
 
     def test_rows_without_a_status_token(self):
-        # ANNEX DEFECT (reported by C2, not fixed: the addendum text is frozen): two rows state no code status in their
-        # source column although §3.5 says each row's status is there; the stated count "agree 130" includes them.
-        self.assertEqual(sorted(r["address"] for r in ROWS if r["status"] is None),
-                         ["OBJ · census_reading_disagreements[*].anchor",
-                          "OBJ · census_reading_disagreements[*].stage1_terms"])
+        # ANNEX DEFECT reported by C2 (two census rows stated no code status) — fixed by C3: anchor is `impl (C3)`,
+        # stage1_terms is `doc`; every row now states a status, and the stated counts are mechanical.
+        self.assertEqual(sorted(r["address"] for r in ROWS if r["status"] is None), [])
+        self.assertEqual(row("OBJ", "census_reading_disagreements[*].anchor")["status"], "impl")
+        self.assertEqual(row("OBJ", "census_reading_disagreements[*].stage1_terms")["status"], "doc")
 
     def test_pending_rows_are_the_six_the_addendum_names(self):
         self.assertEqual(sorted(r["address"] for r in ROWS if r["status"] == "PENDING"),

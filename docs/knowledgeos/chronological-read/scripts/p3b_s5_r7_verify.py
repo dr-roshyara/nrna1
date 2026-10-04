@@ -107,10 +107,21 @@ def _no_dup(pairs):
     return out
 
 
+class _NonFinite(ValueError):
+    pass
+
+
+def _no_nonfinite(name):
+    """json parse_constant: NaN, Infinity and -Infinity are not JSON values of an agent line (C3; §3.5 ALL ·
+    (line format))."""
+    raise _NonFinite(name)
+
+
 def _jl_agent(path, F, tag):
     """H3: an AGENT-authored JSONL file; a line that does not parse (JSON or UTF-8) is a coded failure (F), never an
     exception. Non-object lines are returned and reported by E.record_violations. B3 (G1.5 row 8, G-LOG-0111): a key
-    that occurs twice in any object of a line is a [PARSE] failure too (no last-wins); the line is dropped."""
+    that occurs twice in any object of a line is a [PARSE] failure too (no last-wins); the line is dropped. C3
+    (G-LOG-0110/0111; §3.5 ALL · (line format)): NaN / Infinity / -Infinity is a [PARSE] failure; the line is dropped."""
     if not path or not os.path.isfile(path):
         return None
     out = []
@@ -119,9 +130,11 @@ def _jl_agent(path, F, tag):
             if not raw.strip():
                 continue
             try:
-                out.append(json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dup))
+                out.append(json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dup, parse_constant=_no_nonfinite))
             except _DuplicateKey:
                 F.append(f"{tag} line {n}: duplicate key [PARSE]")
+            except _NonFinite:
+                F.append(f"{tag} line {n}: NaN or Infinity [PARSE]")
             except UnicodeDecodeError:
                 F.append(f"{tag} line {n}: not UTF-8 [PARSE]")
             except json.JSONDecodeError:
@@ -184,8 +197,9 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         FU += U.validation_violations(o) + U.typing_violations(reg, o, stage1_keys=s1k) + U.meta_violations(reg, o)
     for r in reg_records:                              # B3 (G-LOG-0111): G1.5 rows 7a, 31b, 32a-e, 34 (register)
         FU += U.register_violations(r, f"{batch}-R7", batch)
-    for g in gap_records:                              # B3: G1.5 row 34 (P1-gap generation_parameters)
-        FU += U.gap_violations(g)
+    for g in gap_records:                              # B3: G1.5 row 34 (P1-gap generation_parameters); C3: §3.5
+        glab = g.get("working_label")                  # GAP · source_id, GAP · dimension (the label's slice DIMENSIONs)
+        FU += U.gap_violations(g, U.slice_dimensions(slices.get(glab) if isinstance(glab, str) else None))
     # ------------------------------------------------------------ Witness
     arch = os.path.join(archive_root or mhdr.get("r7_archive") or DEFAULT_ARCHIVE, batch)
     main_path, sub_dir, tr_dir = os.path.join(arch, "main.jsonl"), os.path.join(arch, "subagents"), os.path.join(arch, "tool-results")

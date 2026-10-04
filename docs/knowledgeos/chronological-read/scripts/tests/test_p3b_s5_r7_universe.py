@@ -514,7 +514,8 @@ class B3Register(unittest.TestCase):
             self.assertEqual(not self.f(reg_rec(**kw), "(row 34)"), ok, kw)
 
     def test_gap_generation_parameters(self):
-        g = {"gap_id": "OB9001-R7:OB9001:G1001", "working_label": "lab-a", "generation_parameters": "default"}
+        g = {"gap_id": "OB9001-R7:OB9001:G1001", "working_label": "lab-a", "generation_parameters": "default",
+             "source_id": "S0001", "dimension": None}     # C3: GAP · source_id and GAP · dimension are required
         self.assertEqual(U.gap_violations(g), [])
         self.assertTrue([x for x in U.gap_violations(dict(g, generation_parameters=[1])) if "(row 34)" in x])
 

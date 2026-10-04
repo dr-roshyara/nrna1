@@ -315,11 +315,21 @@ def no_dup_hook(pairs):
     return out
 
 
+class NonFinite(ValueError):
+    pass
+
+
+def no_nonfinite_hook(name):
+    """json parse_constant: NaN, Infinity and -Infinity raise (R7 only; C3, §3.5 ALL · (line format))."""
+    raise NonFinite(name)
+
+
 def read_jsonl(path, no_dup=False):
     """Every returned item is a dict; a line that is not UTF-8, not JSON, or not a JSON object becomes a
     `__parse_error__` record (reported as SCHEMA parse), never an exception (H3 parse robustness, G-LOG-0110).
     `no_dup` (R7 only; B3, G1.5 row 8, G-LOG-0111): a duplicate key in any object of a line is a parse error too;
-    revisions <= 6 keep json.loads (last-wins), unchanged."""
+    and (C3, G-LOG-0110/0111; §3.5 ALL · (line format)) so is NaN / Infinity / -Infinity; revisions <= 6 keep
+    json.loads (last-wins, non-finite constants accepted), unchanged."""
     out = []
     if os.path.exists(path):
         with open(path, "rb") as f:
@@ -328,9 +338,13 @@ def read_jsonl(path, no_dup=False):
                     continue
                 try:
                     line = raw.decode("utf-8")
-                    x = json.loads(line, object_pairs_hook=no_dup_hook) if no_dup else json.loads(line)
+                    x = json.loads(line, object_pairs_hook=no_dup_hook, parse_constant=no_nonfinite_hook) if no_dup \
+                        else json.loads(line)
                 except DuplicateKey:
                     out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: duplicate key", "__raw__": line})
+                    continue
+                except NonFinite:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: NaN or Infinity", "__raw__": line})
                     continue
                 except UnicodeDecodeError:
                     out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8",      # text stays scannable
