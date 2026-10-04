@@ -62,7 +62,7 @@ class Loader(unittest.TestCase):
                       re.finditer(r"([A-Z][A-Z, -]*?) (\d+)(?= ·|\. By code)", line.split("By artifact:")[1]))
         self.assertEqual(by_art, dict(collections.Counter(r["artifact"] for r in ROWS)))
         stated = dict((k, int(n)) for n, k in [(m.group(2), m.group(1)) for m in
-                                               re.finditer(r"(PENDING|impl|doc|agree) (\d+)", line)])
+                                               re.finditer(r"(PENDING|impl|doc|agree|partial) (\d+)", line)])
         got = collections.Counter(r["status"] or "agree" for r in ROWS)     # see test_rows_without_a_status_token
         self.assertEqual(stated, dict(got))
 
@@ -70,8 +70,18 @@ class Loader(unittest.TestCase):
         # ANNEX DEFECT reported by C2 (two census rows stated no code status) — fixed by C3: anchor is `impl (C3)`,
         # stage1_terms is `doc`; every row now states a status, and the stated counts are mechanical.
         self.assertEqual(sorted(r["address"] for r in ROWS if r["status"] is None), [])
-        self.assertEqual(row("OBJ", "census_reading_disagreements[*].anchor")["status"], "impl")
+        # C4: its "heading or §-anchor" / "never a line number" clauses are not checked (marked), so the row is partial
+        self.assertEqual(row("OBJ", "census_reading_disagreements[*].anchor")["status"], "partial")
         self.assertEqual(row("OBJ", "census_reading_disagreements[*].stage1_terms")["status"], "doc")
+
+    def test_c4_partial_status_token(self):
+        """C4 (G-LOG-0110/0111; C-REVIEW MATERIAL-1): a row whose enforced clauses keep their status while other clauses
+        are marked unenforced states the status `partial` (legend); READ-PARTIAL is a value, never the token."""
+        self.assertEqual(U._annex_status("AD:1; agree; partial (C4: the unenforced clauses are marked)"), "partial")
+        self.assertEqual(U._annex_status("AD:1; impl B3 `00d4e163a`; partial (C4)"), "partial")
+        self.assertEqual(U._annex_status("READ-PARTIAL is a state; agree"), "agree")
+        self.assertEqual(U._annex_status("AD:1; PENDING: x"), "PENDING")
+        self.assertIn("- `partial` (C4", TEXT.split(U.ANNEX_BEGIN)[0].split("**Code status**")[1])
 
     def test_pending_rows_are_the_six_the_addendum_names(self):
         self.assertEqual(sorted(r["address"] for r in ROWS if r["status"] == "PENDING"),

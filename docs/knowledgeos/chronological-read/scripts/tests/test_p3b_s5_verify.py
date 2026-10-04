@@ -620,6 +620,28 @@ class HubNegative(Base):
             x["hub_record"] = dict(x["hub_record"], threshold=1)
         self.assertTag(self.run_v(self.build(h)["ob"]), "HUB", "hub_record")
 
+    def test_C4_hub_load_under_another_field_is_no_load(self):
+        """C4 clause probe (§3.5 OBJ · escalations[*].field, "hub LOAD: `absences.<dimension>`"): a LOAD entry whose
+        field is not `absences.<dimension>` does not count for the dimension."""
+        def h(ctx):
+            next(x for x in ctx["objs"][0]["escalations"] if x["reason"] == "LOAD")["field"] = "type_status"
+        self.assertTag(self.run_v(self.build(h)["ob"]), "HUB", "without a LOAD escalation")
+
+    def test_C4_hub_record_as_its_json_string_passes_another_type_fails(self):
+        """C4 clause probe (§3.5 OBJ · escalations[*].hub_record, "as an object or as its JSON string"): the JSON
+        string of the slice hub_record is accepted; a value of another JSON type is not."""
+        def as_str(ctx):
+            for x in ctx["objs"][0]["escalations"]:
+                if x["reason"] == "LOAD":
+                    x["hub_record"] = json.dumps(x["hub_record"])
+        body = self.run_v(self.build(as_str)["ob"])
+        self.assertFalse([f for f in body["failures"] if f.startswith("HUB") and "hub_record" in f], body["failures"][:8])
+
+        def as_list(ctx):
+            x = next(x for x in ctx["objs"][0]["escalations"] if x["reason"] == "LOAD")
+            x["hub_record"] = [x["hub_record"]]
+        self.assertTag(self.run_v(self.build(as_list)["ob"]), "HUB", "hub_record")
+
     def test_found_on_hub_dimension(self):
         def h(ctx):
             o = ctx["objs"][0]

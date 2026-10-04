@@ -265,6 +265,42 @@ class Refusals(unittest.TestCase):
         """The repository's frozen addendum (the one ADDENDUM_SHA256 binds) passes the P-23 guard."""
         self.assertIsNone(O.annex_guard(O.CR))
 
+    def test_C4_P23_guard_refuses_an_addendum_whose_sha256_is_not_the_bound_one(self):
+        """C4 (G-LOG-0110/0111; C-REVIEW MINOR-4): the P-23 guard also requires the addendum bytes to hash to
+        U.ADDENDUM_SHA256 — heading and markers intact but one byte appended: refused (P-23, sha named)."""
+        d = tempfile.mkdtemp(prefix="c4p23-")
+        try:
+            ap = os.path.join(d, U.ADDENDUM_PATH)
+            os.makedirs(os.path.dirname(ap))
+            orig = open(os.path.join(O.CR, U.ADDENDUM_PATH), "rb").read()
+            open(ap, "wb").write(orig)
+            self.assertIsNone(O.annex_guard(d))
+            open(ap, "wb").write(orig + b"\n")
+            why = O.annex_guard(d)
+            self.assertTrue(why and "P-23" in why and "sha256" in why, why)
+        finally:
+            import shutil
+            shutil.rmtree(d)
+
+    def test_C4_P23_prepare_refuses_a_modified_addendum_nothing_written(self):
+        """C4: prepare refuses (before anything is written) when the addendum differs from the bound sha256."""
+        def fn(root, arch, info):
+            ap = os.path.join(root, U.ADDENDUM_PATH)
+            orig = open(ap, "rb").read()
+            os.remove(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+            open(ap, "wb").write(orig + b"\n")
+            emit = tempfile.mkdtemp()
+            try:
+                O.prepare(OB, root=root, emit=emit, cwd=dispatch_cwd(root), model_id=MID)
+                out = (None, os.listdir(emit))
+            except O.Refused as e:
+                out = (str(e), os.listdir(emit))
+            open(ap, "wb").write(orig)
+            return out, os.path.isfile(os.path.join(root, ADR, "INPUT-MANIFESTS.json"))
+        (why, emitted), manifest = run_in_fixture(fn)[1]
+        self.assertTrue(why and "P-23" in why and "sha256" in why, why)
+        self.assertEqual((emitted, manifest), ([], False))
+
     def test_freeze_units_refuses_a_non_decomposed_label(self):
         lab = next(l for l, L in STATE["plan"]["labels"].items() if L["path"] != "DECOMPOSED")
         self._refused(lambda root, arch, info: O.freeze_units(OB, lab, root=root, archive_root=arch,

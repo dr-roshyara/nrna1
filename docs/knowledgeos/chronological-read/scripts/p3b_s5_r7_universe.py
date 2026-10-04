@@ -23,9 +23,10 @@ r5 = r6.r5
 
 REVISION = 7
 ADDENDUM_PATH = "prompts/20260926_2400_p3b-agent-contract-r7-addendum.md"
-ADDENDUM_SHA256 = "89cba847a5639c54afb97db8611fad8eba33d8abf2f7ed7bc5b711f7eba404b3"      # v2.9 DRAFT for G3 (C3 fix:
-# REG top-level row aligned to adopted G15 rows 29/7b; DR-23 status; G-LOG-0110/0111; engineering branch
-# s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+ADDENDUM_SHA256 = "f84c87c63217e99df1cd70e0a312048508f685b5ce0facad4c67740ad0776200"      # v2.9 DRAFT for G3 (C4:
+# clause-level annex audit, `partial` rows and markers, OPEN-11 status, §13 T45/T74; G-LOG-0110/0111; engineering
+# branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+# (v2.9 DRAFT, C3 fix, 88042d202: 89cba847a5639c54afb97db8611fad8eba33d8abf2f7ed7bc5b711f7eba404b3)
 # (v2.9 DRAFT, C3 annex status text, 73d263f7b: f5e678b01464611d7c9a0d850e695e7ce1e133b8a1d4942e8ab1b4a329c156ad)
 # (v2.9 DRAFT, C1 merge: a4dc34a52ad98dcce40a1e799ba06e284e62d61a7740d90320e21d99aeb575ea)
 # (v2.8.1, status text only, G-LOG-0108: 7b68cbc914b9af9edce100b116864aee2f137cd511f2c816a532ec52eebd6d79)
@@ -123,9 +124,12 @@ _ANNEX_CELL = re.compile(r"(?<!\\)\|")
 
 
 def _annex_status(source):
-    """The row's code status from its `source` column (§3.5 "Code status"): PENDING, doc, impl, agree, or None."""
+    """The row's code status from its `source` column (§3.5 "Code status"): PENDING, partial (C4), doc, impl, agree, or
+    None. Metadata only: no verifier predicate reads it."""
     if re.search(r"\bPENDING\b", source):
         return "PENDING"
+    if re.search(r"(?:^|;\s*)partial\b", source):
+        return "partial"
     if re.search(r"(?:^|;\s*)doc\s*$", source):
         return "doc"
     if re.search(r"\bimpl\b", source):

@@ -17,6 +17,9 @@ agent-output annex (R7 addendum §3.5, the table between the R7-ANNEX markers; t
     - CROSS-REFERENCED to an existing mutation test of the suite that exercises exactly that rule (resolved by name);
     - EXEMPT with a reason (doc and PENDING rows; rows that state no checkable predicate);
     - or listed as UNCOVERED (a stated rule with no mutation test or no code check: reported findings).
+A row-level probe exercises ONE clause of a row (C-REVIEW MATERIAL-1). The CLAUSE level — every clause of every impl,
+agree and partial row, one probe per checked clause, a marker on every unchecked clause — is the companion
+test_p3b_s5_r7_annex_clauses (C4), which reuses this module's helpers.
 No corpus, no repository write (temp dirs only). Failure messages carry row addresses and code literals only.
   cd scripts/tests && PYTHONPATH=.:.. python3 -m unittest test_p3b_s5_r7_annex_reachability
 """
@@ -735,7 +738,7 @@ class AnnexToCode(unittest.TestCase):
             self.assertEqual(sorted(s - set(BY_ADDR)), [], name)                  # every address is an annex row
         seen = collections.Counter(a for s in maps.values() for a in s)
         self.assertEqual(sorted(a for a, n in seen.items() if n > 1), [])
-        need = {r["address"] for r in ROWS if r["status"] in ("impl", "agree", None)}
+        need = {r["address"] for r in ROWS if r["status"] in ("impl", "agree", "partial", None)}   # C4: + partial
         self.assertEqual(sorted(need - set(seen)), [])
         self.assertEqual(sorted(a for a in seen if BY_ADDR[a]["status"] in ("doc", "PENDING")), [])
 

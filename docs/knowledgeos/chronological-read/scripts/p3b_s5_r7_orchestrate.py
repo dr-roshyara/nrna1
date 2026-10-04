@@ -223,17 +223,22 @@ ANNEX_END = "<!-- R7-ANNEX:END -->"
 
 def annex_guard(root):
     """P-23: None iff the addendum at `root` has a line starting with the §3.5 heading and the two marker lines, in the
-    order heading < BEGIN < END, each marker exactly once; else the reason (paths and marker names only)."""
+    order heading < BEGIN < END, each marker exactly once, and its bytes hash to U.ADDENDUM_SHA256 (C4); else the reason
+    (paths and marker names only)."""
     p = os.path.join(root, U.ADDENDUM_PATH)
     if not os.path.isfile(p):
         return f"P-23 the R7 addendum {U.ADDENDUM_PATH} is absent"
-    lines = _read(p).decode("utf-8", "replace").split("\n")
+    data = _read(p)
+    lines = data.decode("utf-8", "replace").split("\n")
     head = [i for i, l in enumerate(lines) if l.startswith(ANNEX_HEADING)]
     beg = [i for i, l in enumerate(lines) if l.strip() == ANNEX_BEGIN]
     end = [i for i, l in enumerate(lines) if l.strip() == ANNEX_END]
     if len(head) != 1 or len(beg) != 1 or len(end) != 1 or not head[0] < beg[0] < end[0]:
         return (f"P-23 the frozen R7 addendum lacks the §3.5 agent-output annex (heading {len(head)}, "
                 f"{ANNEX_BEGIN} {len(beg)}, {ANNEX_END} {len(end)}); prompts that point to §3.5 are not prepared")
+    if U.sha(data) != U.ADDENDUM_SHA256:                       # C4 (C-REVIEW MINOR-4): only the bound addendum
+        return (f"P-23 the R7 addendum {U.ADDENDUM_PATH} differs from the bound sha256 (ADDENDUM_SHA256); "
+                f"prompts that point to §3.5 are not prepared")
     return None
 
 
