@@ -644,8 +644,7 @@ PARSE = {
 
 # address → [(test module, test method)] of existing mutation tests that exercise exactly that rule
 XREF = {
-    "ALL · (S-id citation)": [("test_p3b_s5_r7_inv_lex", "test_T99_unknown_sid_still_fails_closed"),
-                              ("test_p3b_s5_r7_inv_lex", "test_T100_holdout_mention_still_breaches_the_seal")],
+    # C4 re-check MINOR-D: ALL · (S-id citation) moved to FULL (T99/T100 sit in a class skipped without git history)
     "ALL · (INV-LEX mentions)": [("test_p3b_s5_r7_inv_lex", "test_T98_meta_mention_changes_nothing_but_typing"),
                                  ("test_p3b_s5_r7_inv_lex", "test_mutation_unknown_sid_creates_no_claim")],
     "OBJ · (EMPTY object)": [("test_p3b_s5_r7_full", "test_row34_annex_e_role_on_a_non_empty_label_fails_U"),
@@ -723,9 +722,12 @@ UNCOVERED = {}
 
 
 def _resolve(mod, meth):
+    """The test ids named meth in module mod that RUN here: a test skipped by a class- or method-level unittest.skip /
+    skipIf / skipUnless decision does not resolve (C4 re-check MINOR-D: a skipped test is no coverage)."""
     m = importlib.import_module(mod)
     return [f"{mod}.{n}.{meth}" for n, c in vars(m).items()
-            if isinstance(c, type) and issubclass(c, unittest.TestCase) and meth in vars(c)]
+            if isinstance(c, type) and issubclass(c, unittest.TestCase) and meth in vars(c)
+            and not getattr(c, "__unittest_skip__", False) and not getattr(vars(c)[meth], "__unittest_skip__", False)]
 
 
 class AnnexToCode(unittest.TestCase):
@@ -770,6 +772,33 @@ class AnnexToCode(unittest.TestCase):
             for mod, meth in refs:
                 with self.subTest(row=addr, test=meth):
                     self.assertEqual(len(_resolve(mod, meth)), 1, f"{addr}: {mod}.{meth}")
+
+    def test_c4_a_skipped_test_never_counts_as_a_cross_reference(self):
+        """C4 re-check MINOR-D: a cross-referenced test that is skipped in this environment (class- or method-level
+        unittest.skip / skipIf / skipUnless) does not resolve, so it never counts as coverage."""
+        import types
+        m = types.ModuleType("c4_skip_probe_module")
+
+        class Live(unittest.TestCase):
+            def test_live(self):
+                pass
+
+            @unittest.skip("method skipped")
+            def test_method_skipped(self):
+                pass
+
+        @unittest.skipIf(True, "class skipped")
+        class Dead(unittest.TestCase):
+            def test_in_skipped_class(self):
+                pass
+        m.Live, m.Dead = Live, Dead
+        sys.modules[m.__name__] = m
+        try:
+            self.assertEqual(_resolve(m.__name__, "test_live"), [f"{m.__name__}.Live.test_live"])
+            self.assertEqual(_resolve(m.__name__, "test_method_skipped"), [])
+            self.assertEqual(_resolve(m.__name__, "test_in_skipped_class"), [])
+        finally:
+            del sys.modules[m.__name__]
 
     def test_no_uncovered_row_remains(self):
         self.assertEqual(UNCOVERED, {})
@@ -899,6 +928,9 @@ def _first_s2(o, kind=None):
 
 
 FULL = {
+    # C4 re-check MINOR-D: a non-skippable probe (an S-id outside the slice, 02-FILES and the reads: AUDIT)
+    "ALL · (S-id citation)": (_o()(lambda o, st: o["timeline"][0].update(date_basis="dated by S0000")),
+                              r"^AUDIT cited S-ids"),
     "OBJ, REG, GAP · run_id": (_o()(lambda o, st: o.update(run_id=f"{o['batch_id']}-R7-L01S")), r"G-07 .*provenance ids"),
     "OBJ, REG, GAP · batch_id": (_o()(lambda o, st: o.update(batch_id="OB0000")), r"G-07 .*provenance ids"),
     "OBJ, REG, GAP · contract_sha256": (_o()(lambda o, st: o.update(contract_sha256="0" * 64)), r"G-07 .*provenance ids"),

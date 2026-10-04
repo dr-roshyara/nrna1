@@ -23,9 +23,10 @@ r5 = r6.r5
 
 REVISION = 7
 ADDENDUM_PATH = "prompts/20260926_2400_p3b-agent-contract-r7-addendum.md"
-ADDENDUM_SHA256 = "f84c87c63217e99df1cd70e0a312048508f685b5ce0facad4c67740ad0776200"      # v2.9 DRAFT for G3 (C4:
-# clause-level annex audit, `partial` rows and markers, OPEN-11 status, §13 T45/T74; G-LOG-0110/0111; engineering
-# branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+ADDENDUM_SHA256 = "7eba03857e07bdfee67ddb73848202e3bc97e652f21e22987a324c21250b6ffa"      # v2.9 DRAFT for G3 (C4
+# re-check minors: FIREWALL-LIMITED source wording, line-number anchors PENDING, §11.2 presence PENDING / adequacy
+# audit; G-LOG-0110/0111; engineering branch s-series/s5-r7-v29-repair only; production stays on v2.8.1 until G3)
+# (v2.9 DRAFT, C4 clause audit, 69cd31aae: f84c87c63217e99df1cd70e0a312048508f685b5ce0facad4c67740ad0776200)
 # (v2.9 DRAFT, C3 fix, 88042d202: 89cba847a5639c54afb97db8611fad8eba33d8abf2f7ed7bc5b711f7eba404b3)
 # (v2.9 DRAFT, C3 annex status text, 73d263f7b: f5e678b01464611d7c9a0d850e695e7ce1e133b8a1d4942e8ab1b4a329c156ad)
 # (v2.9 DRAFT, C1 merge: a4dc34a52ad98dcce40a1e799ba06e284e62d61a7740d90320e21d99aeb575ea)

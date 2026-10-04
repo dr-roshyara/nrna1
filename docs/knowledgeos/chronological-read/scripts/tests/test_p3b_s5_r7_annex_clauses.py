@@ -11,8 +11,11 @@ its domain/format or rule cell), each with a verdict:
   audit       — semantic / judgement, not a verifier predicate → the cell carries MARK_AUDIT right after the clause;
   pending     — mechanically checkable but not built → the cell carries MARK_PENDING right after the clause;
   descriptive — a definition, pointer, typing or scope statement (no predicate on the agent's output).
-SPLITS: an enforced clause whose text cannot be cut further but whose checked part is narrower than the text; the cell
-carries the marker plus a qualifier naming the unchecked part. Evidence file:line refers to scripts/ at 88042d202.
+SPLITS: a clause whose text cannot be cut further but which has a second part with another verdict (an enforced clause
+whose checked part is narrower than the text; or, C4 re-check MINOR-C, a PENDING presence part with an audit-criterion
+adequacy part); the cell carries, after the clause's own mark if any, the second part's marker plus a qualifier naming
+it. QUALIFIERS: the qualifier after an unenforced clause's own mark. Evidence file:line refers to scripts/ at
+88042d202.
 The table audit-p3b/canary-diag/annex/ANNEX-CLAUSE-AUDIT.md is generated from CLAUSES (no S-id, no label name).
 No corpus, no repository write (temp dirs only).
   cd scripts/tests && PYTHONPATH=.:.. python3 -m unittest test_p3b_s5_r7_annex_clauses
@@ -226,9 +229,10 @@ CLAUSES_A = {
          "row"),
         ("rev3's G-01 rule is unchanged; only its quote exemption is narrowed", "descriptive",
          "change-history statement (P-19)", None),
-        ("No file marked FIREWALL-LIMITED in the slice may be cited as evidence", "enforced",
-         "p3b_s5_verify.py:437, 1154-1173 — NOTE: the code reads the FIREWALL-LIMITED mark from the 02-FILES discovery "
-         "rows (files_meta status), not from the slice; no slice field carries it",
+        ("No file marked FIREWALL-LIMITED in the 02-FILES discovery rows (their `status`, as `files_meta` reads them) "
+         "may be cited as evidence", "enforced",
+         "p3b_s5_verify.py:437, 1154-1173 (the mark is read from the 02-FILES discovery rows via files_meta; C4 "
+         "re-check MINOR-A corrected the cell, which said 'in the slice')",
          ("full", _ca_firewall, r"^G-01 FIREWALL-LIMITED file used as evidence")),
     ],
     "ALL · (layer separation)": [
@@ -701,22 +705,24 @@ CLAUSES_B = {
         ("{CLOSED, INCOMPLETE, UNTYPED, null}", "enforced", "p3b_s5_verify.py:670-673 (G-05); FULL row probe", "row"),
         ("null only with an escalation for it", "enforced", "p3b_s5_verify.py:670-673 (SCHEMA-LIMITATION escalation)",
          ("full", _o()(lambda o, st: o.update(type_status=None)), r"G-05 .*type_status=None \(null without")),
-        ("CLOSED needs a cited row with a complete type signature", "audit",
-         "no CLOSED check in the verifier path (grep); rev3 §11.2 minimum evidence, the audit criterion of "
-         "OBJ · (§11.2 minimum evidence); probe: type_status CLOSED on an object with no status_basis passes the "
-         "production verifier (BATCH-PASS)", None),
+        ("CLOSED needs a cited row with a complete type signature", "pending",
+         "presence part (C4 re-check MINOR-C): no CLOSED check in the verifier path (grep); probe: type_status CLOSED "
+         "on an object with no status_basis entry passes the production verifier (BATCH-PASS). The adequacy part is "
+         "the SPLITS entry (audit criterion, rev3 §11.2 minimum evidence)", None),
     ],
     "OBJ · mathematical_status": [
         ("{CONSISTENT, INCONSISTENT, UNDER-SPECIFIED, UNDECIDABLE-FROM-CORPUS, NOT-APPLICABLE, null}", "enforced",
          "p3b_s5_verify.py:670-673 (G-05); FULL row probe", "row"),
         ("null only with an escalation", "enforced", "p3b_s5_verify.py:670-673 (SCHEMA-LIMITATION escalation)",
          ("full", _o()(lambda o, st: o.update(mathematical_status=None)), r"G-05 .*mathematical_status=None \(null without")),
-        ("NOT-APPLICABLE only with a reason", "audit",
-         "no NOT-APPLICABLE check (grep finds only the prepare ENUM); rev3 §11.2 minimum evidence (audit criterion); "
-         "probe: NOT-APPLICABLE with no status_basis entry passes the production verifier (BATCH-PASS)", None),
-        ("INCONSISTENT needs two quoted statements", "audit",
-         "no INCONSISTENT check (grep finds only the prepare ENUM); rev3 §11.2 minimum evidence (audit criterion); "
-         "probe: INCONSISTENT with no status_basis entry passes the production verifier (BATCH-PASS)", None),
+        ("NOT-APPLICABLE only with a reason", "pending",
+         "presence part (C4 re-check MINOR-C): no NOT-APPLICABLE check (grep finds only the prepare ENUM); probe: "
+         "NOT-APPLICABLE with no status_basis entry passes the production verifier (BATCH-PASS). The adequacy part is "
+         "the SPLITS entry (audit criterion)", None),
+        ("INCONSISTENT needs two quoted statements", "pending",
+         "presence part (C4 re-check MINOR-C): no INCONSISTENT check (grep finds only the prepare ENUM); probe: "
+         "INCONSISTENT with no status_basis entry passes the production verifier (BATCH-PASS). The adequacy part is "
+         "the SPLITS entry (audit criterion)", None),
     ],
 }
 
@@ -1488,9 +1494,9 @@ CLAUSES_D = {
          "REG · supporting_evidence[*] either-or clause, not this one)", None),
         ("naming a heading or §-anchor", "audit",
          "no code; whether a free string names a heading is a judgement; probe D-se-anchor-line-number passes", None),
-        ("never a line number", "audit",
-         "no code; a numeric heading and a line number are not separable without the source; probe "
-         "D-se-anchor-line-number passes", None),
+        ("never a line number", "pending",
+         "no code (grep: no line-number pattern); a line-number pattern on the anchor string is mechanical, as for "
+         "the census and supplied_by anchors (C4 re-check MINOR-B); probe D-se-anchor-line-number passes", None),
         ("not checked beyond presence", "descriptive", "disclosure of the check scope", None),
     ],
     "REG · historical_anchor[*]": [
@@ -1624,9 +1630,9 @@ CLAUSES_D = {
          "non-empty check on P1-gap values; probes D-gap-anchor-empty and D-gap-anchor-non-string pass", None),
         ("naming a heading or §-anchor", "audit",
          "no code; whether a free string names a heading is a judgement; probe D-gap-anchor-line-number passes", None),
-        ("never a line number", "audit",
-         "no code; a numeric heading and a line number are not separable without the source; probe "
-         "D-gap-anchor-line-number passes", None),
+        ("never a line number", "pending",
+         "no code (grep: no line-number pattern); a line-number pattern on the anchor string is mechanical, as for "
+         "the census and supplied_by anchors (C4 re-check MINOR-B); probe D-gap-anchor-line-number passes", None),
         ("not checked beyond presence", "descriptive", "disclosure of the check scope", None),
     ],
     "GAP · quote, what_p1_missed": [
@@ -2317,6 +2323,17 @@ SPLITS = {
     ("OBJ · escalations[*]", "hub: one LOAD entry per hit-bearing absence dimension"):
         ("pending", "at most one per dimension; at least one is checked",
          "p3b_s5_verify.py:922-926 tests existence per dimension; a second LOAD for the same dimension is not failed"),
+    # C4 re-check MINOR-C: the clause's mechanical PRESENCE part is PENDING (the clause verdict, with its qualifier);
+    # its ADEQUACY part stays an audit criterion (second mark, after the first)
+    ("OBJ · type_status", "CLOSED needs a cited row with a complete type signature"):
+        ("audit", "adequacy: that the cited row gives a complete type signature",
+         "rev3 §11.2 minimum evidence (OBJ · (§11.2 minimum evidence)); judging a type signature complete is semantic"),
+    ("OBJ · mathematical_status", "NOT-APPLICABLE only with a reason"):
+        ("audit", "adequacy of the reason", "rev3 §11.2 minimum evidence; whether a reason justifies NOT-APPLICABLE is "
+                                            "semantic"),
+    ("OBJ · mathematical_status", "INCONSISTENT needs two quoted statements"):
+        ("audit", "adequacy: that the two statements are verbatim and contradict each other",
+         "rev3 §11.2 minimum evidence; contradiction between statements is semantic"),
 }
 # qualifiers written after the marker of an unenforced clause (where only part of the clause's scope is unchecked)
 QUALIFIERS = {
@@ -2326,6 +2343,12 @@ QUALIFIERS = {
         "the ROW-3 and ROW-4 note; the ROW-0 note is checked",
     ("CALLS · (Read)", "Hub runs display every line of R(run)"):
         "an orchestrator report (RI-1b, §5.9a); it changes no verdict",
+    ("OBJ · type_status", "CLOSED needs a cited row with a complete type signature"):
+        "presence: a `status_basis.type_status` entry with non-empty `sources`",
+    ("OBJ · mathematical_status", "NOT-APPLICABLE only with a reason"):
+        "presence: a `status_basis.mathematical_status` entry with a non-empty `rule_or_reasoning`",
+    ("OBJ · mathematical_status", "INCONSISTENT needs two quoted statements"):
+        "presence: at least two quoted statements (two `sources` of `status_basis.mathematical_status`)",
 }
 
 
@@ -2339,15 +2362,16 @@ def _clause_cells(addr):
 
 
 def expected_mark(addr, text, verdict):
-    """The exact text the cell must carry right after an unenforced clause (or a split enforced clause); None if
-    none."""
-    if (addr, text) in SPLITS:
-        v, q, _ = SPLITS[(addr, text)]
-        return f" {MARKS[v]} ({q})"
+    """The exact text the cell must carry right after an unenforced clause (its mark and qualifier) and/or a split
+    clause (the mark and qualifier of its second, unchecked part); None if none."""
+    out = ""
     if verdict in MARKS:
         q = QUALIFIERS.get((addr, text))
-        return f" {MARKS[verdict]}" + (f" ({q})" if q else "")
-    return None
+        out += f" {MARKS[verdict]}" + (f" ({q})" if q else "")
+    if (addr, text) in SPLITS:
+        v, q, _ = SPLITS[(addr, text)]
+        out += f" {MARKS[v]} ({q})"
+    return out or None
 
 
 def _clause_probes(kind):
@@ -2356,7 +2380,8 @@ def _clause_probes(kind):
 
 
 def clause_counts():
-    """{verdict: n} over all audited clauses; a split clause counts once as enforced and once as its unchecked part."""
+    """{verdict: n} over all audited clauses; a split clause counts once for its own verdict and once for its second,
+    unchecked part."""
     n = collections.Counter(v for cl in CLAUSES.values() for _, v, _, _ in cl)
     for (_, _), (v, _, _) in SPLITS.items():
         n[v] += 1
@@ -2385,8 +2410,10 @@ class ClauseAudit(unittest.TestCase):
                     self.assertTrue(text.strip() and evidence.strip())
                     self.assertEqual(probe is None, verdict != "enforced")
         for (addr, text), (v, q, ev) in SPLITS.items():
-            self.assertIn((text, "enforced"), [(t, x) for t, x, _, _ in CLAUSES[addr]], addr)
+            verdicts = [x for t, x, _, _ in CLAUSES[addr] if t == text]
+            self.assertEqual(len(verdicts), 1, addr)
             self.assertIn(v, MARKS)
+            self.assertNotEqual(v, verdicts[0], addr)        # a second part has another verdict than the clause
             self.assertTrue(q.strip() and ev.strip())
         for (addr, text) in QUALIFIERS:
             self.assertIn(text, [t for t, x, _, _ in CLAUSES[addr] if x in MARKS], addr)
@@ -2424,7 +2451,7 @@ class ClauseAudit(unittest.TestCase):
             cells = r["domain"] + " " + r["rule"]
             n = sum(cells.count(m) for m in MARKS.values())
             cl = CLAUSES.get(r["address"], [])
-            k = sum(1 for t, v, _, _ in cl if v in MARKS or (r["address"], t) in SPLITS)
+            k = sum((v in MARKS) + ((r["address"], t) in SPLITS) for t, v, _, _ in cl)   # a clause may carry two marks
             with self.subTest(row=r["address"]):
                 self.assertEqual(n, k)
                 if r["status"] in ("impl", "agree", "partial"):
