@@ -83,6 +83,7 @@ def _load(name, fname):
 sys.path.insert(0, _HERE)
 import p3b_s5_ops_lib as ops  # noqa: E402  (shared common instance: the scanner and the test fixtures use the same one)
 import p3b_s5_quarantine_scan as qs  # noqa: E402  (count-only hold-out helpers; this module never touches the lists)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (R7 report `evaluated`: per-check evaluated-item counters, G-LOG-0110 H4)
 
 c = ops.load_common()
 prep = _load("p3b_s5_prepare", "p3b_s5_prepare.py")
@@ -433,6 +434,7 @@ def verify(batch, root=None, run=None):
     if not re.fullmatch(re.escape(batch) + RUN_RE, run) and run not in (f"{batch}-R5", f"{batch}-R6", f"{batch}-R7"):
         raise Refused(f"bad run id {run!r} for {batch}")                                  # R5 withdrawn; R6 superseded
     san = Sanitizer()
+    ev_tok = EVC.begin()                      # R7 `evaluated` (G-LOG-0110 H4): counts only, never a verdict input
     files = c.files_meta()                    # discovery rows only (the common module applies the filter)
     firewall = {s for s, f in files.items() if f.get("status") == "FIREWALL-LIMITED"}
     hub_list = c.hubs()
@@ -535,6 +537,8 @@ def verify(batch, root=None, run=None):
             F.append(f"G-02 {n} missing")
     objs, reg, gap = (read_jsonl(paths[n], no_dup=rev7)                  # B3 row 8: no-duplicate-keys at R7 only
                       for n in ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl"))
+    if rev7:
+        EVC.add("V.output_lines_parsed", len(objs) + len(reg) + len(gap))
     readlog = read_jsonl(paths["READ-LOG.jsonl"])
     F += ["SCHEMA parse " + r["__parse_error__"] for r in objs + reg + gap + readlog if "__parse_error__" in r]
     unparsed = [r["__raw__"] for r in objs + reg + gap + readlog if "__raw__" in r]
@@ -615,6 +619,8 @@ def verify(batch, root=None, run=None):
         tracks = sl.get("source_tracks") or {}
         prov = lambda s: (meta.get(s) or {}).get("provenance") or "UNKNOWN"
         hub = sl.get("hub") is True
+        if hub:
+            EVC.add("V.hub_labels")
         # ------------------------------------------------ SCHEMA (exact keys + shapes)
         keys = set(o)
         miss = [k for k in obj_keys if k not in keys]
@@ -741,7 +747,9 @@ def verify(batch, root=None, run=None):
                 r7c = _load("p3b_s5_r7_reconstruction", "p3b_s5_r7_reconstruction.py")
             aq7 = ((r7res or {}).get("anchored_quotes") or {}).get(lab) or set()
             open7 = ((r7res or {}).get("anchoring_open") or {}).get(lab) or set()     # B4 review 1 (W = U)
+            EVC.add("V.g12_objects")
             F += g12_layer_a_r7(o, lab, run, batch, statements, aq7, r7c, undetermined=open7, und_out=r7_und)
+            EVC.add("V.g01_fid_objects")
             F += fid_layer_a_r7(o, lab, aq7, r7c, undetermined=open7, und_out=r7_und)  # B4 review 6
         else:
             rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
@@ -1109,6 +1117,7 @@ def verify(batch, root=None, run=None):
             tp_fail, tp_sha = test_plan_check(rid, r)
             F += tp_fail
             if tp_sha:
+                EVC.add("V.test_plans_hashed")
                 plan_sha[str(rid)] = tp_sha
         elif r.get("lifecycle_stage") == "TEST-DEFINED" and not (isinstance(r.get("test_plan_sha256"), str) and HEX64.fullmatch(r["test_plan_sha256"])):
             F.append(f"G-09 {rid}: TEST-DEFINED without a sha256 test_plan_sha256")      # revisions ≤ 6 unchanged
@@ -1210,6 +1219,7 @@ def verify(batch, root=None, run=None):
         for x in F:
             t = x.split(" ", 1)[0]
             if no_witness and t in ("G-04", "READ-COVERAGE", "AUDIT"):
+                EVC.add("V.u_channel_notes")
                 N.append("UNDETERMINED (no witness): " + x)          # read-dependent gate without its input → U, never F
                 continue
             p = "U" if t in ("SLICES", "SCHEMA", "G-01", "G-02", "G-07", "R7-U") else \
@@ -1227,6 +1237,7 @@ def verify(batch, root=None, run=None):
             # B4 review 1: anchoring-dependent layer-A hits under W = U (S3 from verify_r7; G-12 / G-01 here) are
             # undetermined — a note and a U value of the owning predicate, never F
             for x in (r7res.get("undetermined") or []) + r7_und:
+                EVC.add("V.u_channel_notes")
                 N.append("UNDETERMINED (no witness): " + x)
                 p = "U" if x.split(" ", 1)[0] == "G-01" else "R"
                 if preds[p] == "T":
@@ -1270,6 +1281,9 @@ def verify(batch, root=None, run=None):
         body["test_plan_sha256"] = dict(sorted((san(k), h) for k, h in plan_sha.items()))     # H1: verifier-derived
         body["claim_matches"] = report_claim_matches((r7res or {}).get("claim_matches") or {}, san)   # H1(c), audit
         body["derived_positions"] = report_derived_positions((r7res or {}).get("derived_positions") or {}, san)  # D-5
+    evaluated = EVC.report(EVC.end(ev_tok))           # G-LOG-0110 H4: check ids and counts only (sorted, sanitized)
+    if rev7:
+        body["evaluated"] = evaluated
     return body, inputs
 
 

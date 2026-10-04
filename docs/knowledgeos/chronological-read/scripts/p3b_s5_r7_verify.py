@@ -12,9 +12,13 @@ Theory object. Called by p3b_s5_verify.verify for contract revision 7.
 import importlib.util
 import json
 import os
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 CR = os.path.dirname(_HERE)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 
 def _load(name):
@@ -129,6 +133,7 @@ def _jl_agent(path, F, tag):
         for n, raw in enumerate(f, 1):
             if not raw.strip():
                 continue
+            EVC.add("E.agent_lines_parsed")
             try:
                 out.append(json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dup, parse_constant=_no_nonfinite))
             except _DuplicateKey:
@@ -180,6 +185,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
                 [(e.get("category"), e.get("path")) for e in m.get("entries") or []]:
             FU.append(f"R7-U inputs {run}: the frozen input manifest ≠ the Universe derivation of I(run)")
         for e in m.get("entries") or []:
+            EVC.add("U.input_manifest_entries")
             p = os.path.join(root, e.get("path") or "")
             if not os.path.isfile(p):          # RC-03 (G-LOG-0092): an absent file is a failed check, never a skipped one
                 FU.append(f"R7-U inputs {run}: {e.get('path')} missing at verification (frozen-integrity failure)")
@@ -190,6 +196,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         st_ = open(sp, encoding="utf-8").read().rstrip("\n") if os.path.isfile(sp) else None
         vt_ = open(vp, encoding="utf-8").read() if os.path.isfile(vp) else None
         if st_ is not None:
+            EVC.add("U.slice_views")
             FU += U.slice_view_violations(st_, vt_, f"{batch}/{lab}")
     by_obj = {o.get("working_label"): o for o in objs}
     for o in objs:
@@ -219,6 +226,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         adir = os.path.join(ldir, f"{batch}-R7")
         cw = open(os.path.join(adir, "WITNESS.jsonl"), "rb").read() if os.path.isfile(os.path.join(adir, "WITNESS.jsonl")) else None
         cd = _js(os.path.join(adir, "WITNESS-DIGESTS.json"))
+        EVC.add("W.w7_freeze_comparisons", 2)
         if cw != wb:
             FW.append("R7-W W7: the committed WITNESS.jsonl ≠ the witness re-derived from the archive")
         if cd != dg:
@@ -229,6 +237,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
             if ub is None or ud is None:
                 FW.append("R7-W W7: the unit-validation witness freeze is missing")
             else:
+                EVC.add("W.w7_freeze_comparisons")
                 FW += W.monotonicity_violations(ub, wb, ud, dg)
     # ------------------------------------------------------------ Evidence + Reconstruction (per label)
     cov = E.coverage(reads)

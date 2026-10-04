@@ -15,9 +15,13 @@ import importlib.util
 import json
 import os
 import re
+import sys
 import unicodedata
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 
 def _load(name):
@@ -63,6 +67,7 @@ def file_position(sid, meta):
 
 def precedence(t, s, points, meta):
     """ESTABLISHED iff both points have A.10 dated positions and date(t) < date(s), strictly; otherwise NOT-ESTABLISHED."""
+    EVC.add("R.precedence")
     a, b = dated_position(t, points.get(t), meta), dated_position(s, points.get(s), meta)
     return "ESTABLISHED" if a and b and a < b else "NOT-ESTABLISHED"
 
@@ -104,6 +109,7 @@ def summary_violations(obj, meta):
     # lateness (FD-1′c): v2.9 D-5 (G-LOG-0110 H1; V29-PENDING OPEN 3) — the later_* lists are CANDIDATES; an entry
     # without verifier-derived ESTABLISHED precedence is filtered out and reported (later_dropped), never a failure
     for e in cb:
+        EVC.add("R.contradicted_by_relations")
         s, t = e.get("source_id"), e.get("contradicts")
         if s not in pts or t not in pts:
             F.append(f"contradicted_by {s} → {t}: a member is not a timeline point of this object")
@@ -112,6 +118,7 @@ def summary_violations(obj, meta):
     if obj.get("semantic_status") == "CONTESTED" and obj.get("semantic_status_rule") == "ROW-1" and cb:
         d4 = {x.get("source_id") for x in (obj.get("semantic_evidence") or {}).get("d4") or [] if isinstance(x, dict)}
         for s in dict.fromkeys(e.get("source_id") for e in cb):          # G1.5 row 20 (INV R-3): EVERY relation
+            EVC.add("R.row20_d4")
             if s not in d4:
                 F.append(f"CONTESTED (ROW-1, D4): contradicted_by source {s} has no semantic_evidence.d4 entry "
                          f"(every relation, INV R-3)")
@@ -130,8 +137,10 @@ def later_dropped(obj, meta):
     out = {}
     for fld in ("later_support", "later_refinement"):
         v = ts_.get(fld) if isinstance(ts_.get(fld), list) else []
-        out[fld] = [s for s in v if isinstance(s, str) and s in pts
-                    and (first is None or precedence(first, s, pts, meta) != "ESTABLISHED")]
+        cands = [s for s in v if isinstance(s, str) and s in pts]
+        EVC.add("R.later_candidates", len(cands))
+        out[fld] = [s for s in cands if first is None or precedence(first, s, pts, meta) != "ESTABLISHED"]
+        EVC.add("R.later_dropped", len(out[fld]))
     return out
 
 
@@ -141,6 +150,8 @@ def derived_positions(obj, meta):
     later_* candidates."""
     pts = [p for p in obj.get("timeline") or [] if isinstance(p, dict) and isinstance(p.get("source_id"), str)]
     sbs = [e for e in obj.get("superseded_by_sources") or [] if isinstance(e, dict) and isinstance(e.get("source_id"), str)]
+    EVC.add("R.positions.timeline", len(pts))
+    EVC.add("R.positions.superseded", len(sbs))
     return {"timeline": {p["source_id"]: dated_position(p["source_id"], p, meta) or "UNDATED" for p in pts},
             "superseded_by_sources": {e["source_id"]: file_position(e["source_id"], meta) for e in sbs},
             "later_dropped": later_dropped(obj, meta)}
@@ -156,6 +167,7 @@ def contradiction_precedence(obj, meta):
 def lifecycle_violations(obj, meta):
     lab = obj.get("working_label")
     F = []
+    EVC.add("R.lifecycle_objects")
     life = str((obj.get("timeline_summary") or {}).get("current_lifecycle") or "")
     sbs = [e for e in obj.get("superseded_by_sources") or [] if isinstance(e, dict)]
     if ("SUPERSEDED" in life) != bool(sbs):
@@ -168,6 +180,7 @@ def lifecycle_violations(obj, meta):
 # ---------------------------------------------------------------- S1, S3, EMPTY
 def s1_violations(pairs, label, files, records, contents, obj, register):
     F = []
+    EVC.add_pair_checks(records)
     seen = {}
     for r in records:
         for ck in r.get("pair_evidence_checks") or []:
@@ -237,11 +250,13 @@ def s3_violations(records, label, run, batch, quarantine_hits=None, sets=None, l
     out = []
     rsid = rsid_r7(run, batch)
     for i, r in enumerate(records):
+        EVC.add("R.s3_records")
         txt = json.dumps(r, ensure_ascii=False)
         n = c._range_norm(txt)
         if c.SID_RANGE.search(n) or c.SID_BETWEEN.search(n):
             out.append(f"R7-R S3 {label}: record {i}: S-id range")
         if i in layer_a:
+            EVC.add("R.s3_layer_a_records")
             full = {k: v for k, v in r.items() if k not in ("run_id", "batch_id")}
             if rsid.search(pointer_text(full)):
                 out.append(f"R7-R S3 {label}: record {i}: register id in layer A (full text, row 10)")
@@ -270,6 +285,7 @@ def s3_anchoring_undetermined(record, label, run, batch, anchored, open_paths, i
 
 
 def empty_violations(obj, claims):
+    EVC.add("R.empty_objects")
     F = [x.replace("R6 S", "R7-R") for x in r6.empty_violations_v6(obj)]
     if claims:
         F.append(f"R7-R {obj.get('working_label')}: EMPTY label carries {len(claims)} source-requiring claim(s)")
@@ -293,7 +309,9 @@ def edge_class_violations(obj, row_sources):
     out = []
     for e in obj.get("dependency_edges") or []:
         s = e.get("source_id") if isinstance(e, dict) else None
-        if isinstance(e, dict) and derived_edge_class(e) == "R1-STRUCTURAL" and not (isinstance(s, str) and s in row_sources):
+        cls = derived_edge_class(e) if isinstance(e, dict) else None
+        EVC.add_edge_class(cls)
+        if isinstance(e, dict) and cls == "R1-STRUCTURAL" and not (isinstance(s, str) and s in row_sources):
             out.append(f"edge to {str(e.get('target_label'))[:40]}: derived R1-STRUCTURAL (no quote with a source_id) "
                        f"not grounded in a row source [D-6]")
     return out
@@ -301,5 +319,7 @@ def edge_class_violations(obj, row_sources):
 
 def edge_and_s2_violations(obj, rows):
     lab = obj.get("working_label")
-    return [f"R7-R {lab}: {x}" for x in edge_class_violations(obj, rows)] + \
-           [x if x.startswith("R7") else f"R7-R {x}" for x in r5.s2_violations(obj, rows, rev=U.REVISION)]   # row 23
+    ec = [f"R7-R {lab}: {x}" for x in edge_class_violations(obj, rows)]
+    s2 = [x if x.startswith("R7") else f"R7-R {x}" for x in r5.s2_violations(obj, rows, rev=U.REVISION)]   # row 23
+    EVC.add("R.s2_birth_citations", sum(len(r5.birth_sids(v, U.REVISION)) for v in (obj.get("births") or {}).values()))
+    return ec + s2

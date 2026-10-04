@@ -14,12 +14,16 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _s = importlib.util.spec_from_file_location("p3b_s5_r6", os.path.join(_HERE, "p3b_s5_r6.py"))
 r6 = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(r6)
 r5 = r6.r5
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 REVISION = 7
 ADDENDUM_PATH = "prompts/20260926_2400_p3b-agent-contract-r7-addendum.md"
@@ -390,6 +394,7 @@ def validation_violations(obj):
     enums, cardinality and the uniqueness keys K (a duplicate FAILS whether or not it agrees; no last-wins)."""
     lab = obj.get("working_label")
     F = []
+    EVC.add("U.validation_objects")
     tl = obj.get("timeline")
     if tl is not None and not isinstance(tl, list):
         F.append("timeline is not a list")
@@ -656,6 +661,7 @@ def register_violations(r, run, batch):
     if "external_correspondence" in r and not _member(r["external_correspondence"], EXTERNAL_CORRESPONDENCE):
         F.append("external_correspondence outside the rev3 §13.12 enum (row 32b)")
     kind = r.get("kind")
+    EVC.add(EVC.register_id(kind))
     if _member(kind, EXECUTION_IMPACT) and not _member(r.get("execution_impact"), EXECUTION_IMPACT[kind]):
         F.append(f"{kind} without an execution_impact in its per-kind enum (row 32c)")
     for j, ev in enumerate(_as_list(r.get("supporting_evidence"))):
@@ -700,6 +706,7 @@ def gap_violations(g, dims=None):
     (G-LOG-0110/0111): §3.5 GAP · source_id is an S-id `S####`; GAP · dimension is a DIMENSION of the label
     (`dims`, see slice_dimensions), or null — with `dims` None (slice unknown) only its type is checked."""
     F = []
+    EVC.add("U.p1_gap_records")
     if "generation_parameters" in g and not isinstance(g["generation_parameters"], (str, dict)):
         F.append("generation_parameters is neither a string nor an object (row 34)")
     s = g.get("source_id")
@@ -731,9 +738,11 @@ def typing_violations(reg, obj, stage1_keys=frozenset()):
     lab = obj.get("working_label")
     F = []
     for p, raw, v, el, parent in discover(obj):
+        EVC.add("U.typing_locations")
         if (p == "stage2_dispositions[*].hit_key" and isinstance(v, str) and isinstance(parent, dict)
                 and parent.get("hit_kind") == "ledger" and isinstance(parent.get("source_id"), str)
                 and (parent.get("source_id"), v) in stage1_keys):
+            EVC.add("U.typing_hit_key_exemptions")
             continue
         row, _ = type_of(reg, obj, raw)
         if row is None:
@@ -760,6 +769,7 @@ def meta_violations(reg, obj):
         row, _ = type_of(reg, obj, raw)
         if not (isinstance(row, dict) and row["type"] == "META"):
             continue
+        EVC.add("U.meta_locations")
         if row["kind_or_rule"] == "⊆ verified cited sources":
             extra = set(SID.findall(str(v))) - cited
             if extra:
@@ -849,6 +859,7 @@ def binary_decisions(raw, want_sha, want_authority):
         F.append("R7-U binary decisions: the bound artifact contains no decision")
     out, full = {}, {}
     for r in recs:
+        EVC.add("U.binary_decision_records")
         r = r if isinstance(r, dict) else {}
         s, d, h = r.get("source_id"), r.get("decision"), r.get("content_sha256")
         why = ("not an S-id" if not (isinstance(s, str) and SID.fullmatch(s)) else "duplicate" if s in out
@@ -869,6 +880,7 @@ def binary_decision_integrity(records, contents, required):
     with the recorded content sha256; a required binary WITHOUT a decision is a missing decision. Decisions for files
     outside this batch are ignored here (other batches)."""
     F = []
+    EVC.add("U.binary_integrity_files", len(set(required)))
     for s in sorted(set(records) & set(required)):
         b = contents.get(s)
         if b is None:

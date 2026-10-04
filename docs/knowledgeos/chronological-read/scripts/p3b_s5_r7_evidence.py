@@ -12,12 +12,16 @@ quote SUPPORT the claim?) is outside this context and remains a human-review bou
 import collections
 import importlib.util
 import os
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _s = importlib.util.spec_from_file_location("p3b_s5_r7_universe", os.path.join(_HERE, "p3b_s5_r7_universe.py"))
 U = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(U)
 r5 = U.r5
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 READING_STATES = r5.READING_STATES
 # C2 (G-LOG-0110/0111; H2 step 6): the fact kinds with their fields and the closed FRR element key sets are LOADED
@@ -192,6 +196,7 @@ def record_violations(run, permitted, recs, cov, contents, reads):
     if set(seen) != set(permitted) or any(n != 1 for n in seen.values()):
         F.append(f"R7-E {run}: file-reading records ≠ exactly one per permitted file")
     for x in recs:
+        EVC.add("E.reading_records")
         sid = x.get("source_id")
         c = cov.get((run, sid))
         st = x.get("reading_state")
@@ -210,6 +215,7 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             F.append(f"R7-E {run} {sid}: missing or duplicate fact_id")
         iv = witnessed_intervals(reads, run, sid)
         for f in facts:
+            EVC.add("E.facts")
             k = f.get("kind")
             if not isinstance(k, str) or k not in FACT_KINDS:
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: kind {k!r} outside the closed fact kinds")
@@ -226,15 +232,18 @@ def record_violations(run, permitted, recs, cov, contents, reads):
             elif k == "BIRTH" and f.get("birth_kind") not in BIRTH_KINDS:    # row 31c
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: birth_kind outside the five lower-case kinds "
                          f"(row 31c)")
+            EVC.add("E.anchor.fact")
             if not anchored(f.get("quote"), contents.get(sid), iv):
                 F.append(f"R7-E {run} {sid} fact {f.get('fact_id')!r}: quote not anchored on a page witnessed by the owning run")
         for j, ck in enumerate(x.get("pair_evidence_checks") or []):        # well-formed checks only (see above)
             if set(ck) - PAIR_CHECK_KEYS:                                    # row 7a: closed pair check
                 F.append(f"R7-E {run} {sid}: pair check {j}: {len(set(ck) - PAIR_CHECK_KEYS)} unknown key(s) in a "
                          f"closed element (row 7a)")
-            if ck.get("supports") in ("YES", "NO") and not anchored(ck.get("quote"), contents.get(sid), iv):   # row 37
-                F.append(f"R7-E {run} {sid}: pair check {j} {ck['supports']} quote not anchored on a page witnessed by "
-                         f"the owning run (row 37)")
+            if ck.get("supports") in ("YES", "NO"):                                                       # row 37
+                EVC.add("E.anchor.pair_check")
+                if not anchored(ck.get("quote"), contents.get(sid), iv):
+                    F.append(f"R7-E {run} {sid}: pair check {j} {ck['supports']} quote not anchored on a page witnessed "
+                             f"by the owning run (row 37)")
     return F
 
 
@@ -252,6 +261,7 @@ def claim_violations(claims, idx, states, cov, reading_runs, label, matches=None
     canonical-JSON order is written to `matches[claim id]` for audit."""
     F = []
     for cl in claims:
+        EVC.add_claim(cl["id"])
         sid = cl["source"]
         cands = sorted(((r, s, fid) for (r, s, fid), f in idx.items()
                         if r in reading_runs and s == sid and f.get("kind") == cl["kind"]), key=lambda k: U.canon(list(k)))
@@ -316,15 +326,20 @@ def anchored_quote_paths(obj, contents, reads, reading_runs):
     """v2.9 G1.5 rows 11 / 11b (CONTRACT-WINS, G-LOG-0111): the paths of the values at the six anchored quote locations
     whose quote this context's anchoring ACCEPTS (bytes witnessed by a reading run of the label, as quote_violations).
     Only these values are exempt from the layer-A pointer-phrase and register-statement tests (S3, G-12)."""
-    return {path for path, sid, q, _ in quote_locations(obj)
-            if isinstance(sid, str) and isinstance(q, str)
-            and any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs)}
+    locs = [(path, sid, q) for path, sid, q, _ in quote_locations(obj) if isinstance(sid, str) and isinstance(q, str)]
+    EVC.add("E.layer_a_quote_locations", len(locs))
+    out = {path for path, sid, q in locs
+           if any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs)}
+    EVC.add("E.layer_a_quotes_anchored", len(out))
+    return out
 
 
 def location_paths(obj):
     """B4 review finding 1: every anchored-location path holding a string quote — the set whose anchoring is OPEN when
     the witness is undetermined (W = U)."""
-    return {path for path, sid, q, _ in quote_locations(obj) if isinstance(sid, str) and isinstance(q, str)}
+    out = {path for path, sid, q, _ in quote_locations(obj) if isinstance(sid, str) and isinstance(q, str)}
+    EVC.add("E.layer_a_quotes_open", len(out))
+    return out
 
 
 def quote_violations(obj, contents, reads, reading_runs):
@@ -332,6 +347,7 @@ def quote_violations(obj, contents, reads, reading_runs):
     F, lab = [], obj.get("working_label")
     qs = [(sid, q, where) for _, sid, q, where in quote_locations(obj)]
     for sid, q, where in qs:
+        EVC.add("E.anchor.object_quote")
         if not any(anchored(q, contents.get(sid), witnessed_intervals(reads, r, sid)) for r in reading_runs):
             F.append(f"R7-E {lab}: {where} quote for {sid} is not anchored on witnessed bytes")
     return F
@@ -342,6 +358,7 @@ def reading_rule_violations(obj, states, claims, decided_false_hit=frozenset()):
     escalation naming it (carried over from R6). v2.6-DC3: a CONFORMING file decided FALSE-HIT needs none (its decision
     record is the justification)."""
     lab = obj.get("working_label")
+    EVC.add("E.reading_states", len(states))
     F = [f"R7-E {lab}: {c['id']} requires whole-file evidence but {c['source']} is {states.get(c['source'])}"
          for c in claims if c["whole"] and states.get(c["source"]) not in (None, "WHOLE-FILE")]
     cd = {m for e in obj.get("escalations") or [] if isinstance(e, dict) and e.get("reason") == "CONTRACT-DEVIATION"
@@ -361,6 +378,7 @@ def binary_decision_violations(obj, decided, states, reads, reading_runs, claims
           for m in U.SID.findall(str(e.get("detail") or ""))}
     cited = {c["source"] for c in claims}
     for s, dec in sorted(decided.items()):
+        EVC.add("E.binary_decisions")
         bad = []
         if any(r.get("source_id") == s and r.get("run") in reading_runs for r in reads):
             bad.append("read although decided")
@@ -392,6 +410,7 @@ def census_violations(obj, states, cov, idx, reading_runs, decided_false_hit=fro
     F, lab = [], obj.get("working_label")
     for dim, a in (obj.get("absences") or {}).items():
         if isinstance(a, dict) and str(a.get("resolution")).startswith("GENUINELY-UNDEFINED"):
+            EVC.add("E.census_absences")
             incomplete = [s for s, st in states.items() if st != "WHOLE-FILE" and s not in decided_false_hit]
             if incomplete:
                 F.append(f"R7-E {lab}: absences.{dim} GENUINELY-UNDEFINED with an incomplete census ({len(incomplete)} file(s))")
@@ -409,6 +428,7 @@ def rejected_by_violations(obj, states, cov, reading_runs):
     ts_ = obj.get("timeline_summary") if isinstance(obj.get("timeline_summary"), dict) else {}
     rb = ts_.get("rejected_by") if isinstance(ts_.get("rejected_by"), list) else []
     for s in dict.fromkeys(x for x in rb if isinstance(x, str)):
+        EVC.add("E.rejected_by")
         if not (states.get(s) == "WHOLE-FILE" and any((cov.get((r, s)) or {}).get("complete") for r in reading_runs)):
             F.append(f"R7-E {lab}: rejected_by member {s} lacks WHOLE-FILE with complete witnessed coverage (row 19, INV R-2)")
     return F
@@ -421,6 +441,8 @@ def readlog_violations(witness_reads, readlog_entries, witness_refusals):
     lg = collections.Counter((x.get("run_id"), (x.get("source_ids") or [None])[0], (x.get("page") or {}).get("page"),
                               (x.get("page") or {}).get("page_sha256"))
                              for x in readlog_entries if not x.get("refused") and isinstance(x.get("page"), dict))
+    EVC.add("E.w6_witnessed_reads", sum(w.values()))
+    EVC.add("E.w6_readlog_entries", len(readlog_entries))
     F = [f"R7-E W6: witnessed read missing from READ-LOG: {k[0]} {k[1]} p{k[2]}" for k in sorted((w - lg).keys(), key=str)]
     F += [f"R7-E W6: READ-LOG read with no witnessed call: {k[0]} {k[1]} p{k[2]}" for k in sorted((lg - w).keys(), key=str)]
     lref = sum(1 for x in readlog_entries if x.get("refused"))

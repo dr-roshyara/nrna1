@@ -198,7 +198,7 @@ ALLOW_KEYS = {
         "read_set", "have", "n", "complete", "bad", "failures", "predicates", "claim_matches", "derived_positions",
         "anchored_quotes", "anchoring_open", "undetermined", "coverage_by_label", "binary_decided", "dispositions",
         "scanner_calls", "file_reads_1_7", "predicted_file_reads", "predicted", "stage1_bytes", "stage2_bytes",
-        "pointer", "U", "W", "R6", "R7", "root", "key", "artifact", "__parse_error__",
+        "pointer", "U", "W", "R6", "R7", "root", "key", "artifact", "__parse_error__", "evaluated",
         "__raw__", "READ-LOG.jsonl", "reader_calls", "stage2b_occurrences"},
     "prepare ENUMS / SCHEMA table names (revision-shared tables; their values are equality-tested against the annex "
     "in test_p3b_s5_r7_annex.KeptConstants)": {

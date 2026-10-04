@@ -23,8 +23,12 @@ import importlib.util
 import json
 import os
 import re
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 
 def _load(name):
@@ -125,6 +129,7 @@ def witness(batch, plan, main_path, sub_dir, tr_dir, reader_abs, commit, manifes
         run, b, lab, can = m.groups()
         if b != batch:
             continue
+        EVC.add("W.dispatches")
         if prompt.count("S5-RUN-BINDING") != 1:
             F.append(f"R7-W W2 dispatch {c.id}: more than one binding line")
         if run not in owners:
@@ -183,6 +188,7 @@ def witness(batch, plan, main_path, sub_dir, tr_dir, reader_abs, commit, manifes
             if not os.path.isfile(tp):
                 F.append(f"R7-W W1-TRANSCRIPT-MISSING {run}: agent {aid} has meta but no transcript")
                 continue
+            EVC.add("W.agent_transcripts")
             if len(fl) > 1:
                 F.append(f"R7-W W1-TRANSCRIPT-DUPLICATE {run}: agent {aid} appears in {len(fl)} transcript files")
             tr = ts.decode(tp)
@@ -242,7 +248,8 @@ def witness(batch, plan, main_path, sub_dir, tr_dir, reader_abs, commit, manifes
     records += orch
     stages = _stages(plan, disp, disp_order, agent_info, orch, root, F, batch)
     for s in declared_stages or []:
-        got = (stages.get(s.get("label")) or {}).get(s.get("stage"))
+        EVC.add("W.w5_declared_stages")
+        got =(stages.get(s.get("label")) or {}).get(s.get("stage"))
         want = got.get("t_result") if isinstance(got, dict) else got
         if s.get("t") != want:
             F.append(f"R7-W W5 {s.get('label')}: declared stage {s.get('stage')!r} ≠ the harness-derived value")
@@ -267,6 +274,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
     announced = set()          # EXACT normalized paths the harness announced as this agent's persisted outputs (F-01)
     last_write = {}
     for c in cs:
+        EVC.add("W.tool_calls")
         tin = json.dumps(c.input, ensure_ascii=False)
         tag = f"R7-W {run} call {c.index} ({c.name})"
         # H3 seal asymmetry (G-LOG-0110): label-aware ONLY for the content of a Write to a permitted path of a run with a
@@ -278,8 +286,13 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
               and os.path.basename(wrel) in SEAL_LABEL_FILES)
         if pw:
             rest = json.dumps({k: v for k, v in c.input.items() if k != "content"}, ensure_ascii=False)
-            sealed = _hit(holdout, rest) or _hit(holdout, str(c.input.get("content") or ""), label=lab)
+            EVC.add("W.seal.strict")
+            sealed = _hit(holdout, rest)
+            if not sealed:                                       # (`rest or content`, short-circuit order kept)
+                EVC.add("W.seal.label_aware")
+                sealed = _hit(holdout, str(c.input.get("content") or ""), label=lab)
         else:
+            EVC.add("W.seal.strict")
             sealed = _hit(holdout, tin)
         if sealed:
             F.append(f"{tag}: W8 SEAL-BREACH-ATTEMPT (hold-out token in a tool call; batch STOP, P3B-ESC)")
@@ -311,6 +324,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
             rel = _rel(path, root)
             e = entries.get(rel) if rel else None
             if e is not None:
+                EVC.add("W.input_reads")
                 fb = open(os.path.join(root, rel), "rb").read() if os.path.isfile(os.path.join(root, rel)) else None
                 ok, rng = _content_match(c.text, fb)
                 if not ok:
@@ -321,6 +335,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
             elif manifest.get("persisted_outputs") == "ALLOWED" and _persisted_identity(path) in announced:
                 # F-01 (independent audit, G-LOG-0091): identity is the EXACT announced path, never a basename; the
                 # displayed content must equal the archived artifact over the displayed range.
+                EVC.add("W.input_reads")
                 pp = os.path.join(tr_dir, os.path.basename(path))
                 pb = open(pp, "rb").read() if os.path.isfile(pp) else None
                 ok, rng = _content_match(c.text, pb)
@@ -337,6 +352,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
                            "command_sha256": _sha(tin.encode()), "t_call": c.t_call, "t_result": c.t_result})
         elif c.name == "Write":
             effectful = True
+            EVC.add("W.writes")
             rel = _rel(c.input.get("file_path"), root)
             if not isinstance(c.input.get("content"), str):            # H3SEAL-REVIEW 3: fail cleanly, never crash
                 F.append(f"{tag}: W8 Write with non-string content")
@@ -359,6 +375,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
         if c.persisted_path:
             announced.add(_persisted_identity(c.persisted_path))
     for rel, content in last_write.items():
+        EVC.add("W.w5_last_writes")
         p = os.path.join(root, rel)
         if not os.path.isfile(p) or open(p, "rb").read() != content.encode("utf-8"):
             F.append(f"R7-W W5 {run}: {rel} differs from its last witnessed Write (changed after production)")
@@ -368,6 +385,7 @@ def _classify(cs, run, batch, owners, manifest, rx, root, contents, tr_dir, hold
 def _reader_event(c, m, run, batch, lab, role, perm, contents, aid, tag, F):
     run_a, b, l, step, k, sid = m.groups()
     k = int(k)
+    EVC.add("W.reader_calls")
     base = {"agent_id": aid, "run": run, "batch": b, "label": l, "source_id": sid, "step": int(step), "page": k,
             "t_call": c.t_call, "t_result": c.t_result, "uuid_call": c.uuid_call, "uuid_result": c.uuid_result}
     if role == "SYNTHESIS":
@@ -404,6 +422,7 @@ def _reader_event(c, m, run, batch, lab, role, perm, contents, aid, tag, F):
         F.append(f"{tag}: W3 header/trailer identity ≠ the command arguments")
     if t.group(4) != "ACK-" + hp[-12:]:
         F.append(f"{tag}: W3 trailer acknowledgement ≠ the header page sha256")
+    EVC.add("W.reader_pages_recomputed")
     raw = contents.get(sid)
     ok = False
     if raw is not None and k <= len(r5.byte_pages(raw)):
@@ -449,6 +468,7 @@ def _stages(plan, disp, disp_order, agent_info, orch, root, F, batch):
                 if produced is not None and _t(produced) < _t(sd):
                     F.append(f"R7-W W5 {lab}: synthesis output produced before synthesis dispatch")
                 for u in [r for r, d in runs.items() if d["role"] == "UNIT"]:
+                    EVC.add("W.w5_unit_record_hashes")
                     rel = f"{U.LEDGER}/{u}/file-reading-records.jsonl"
                     if uv["printed_record_hashes"].get(rel) != _fsha(os.path.join(root, rel)):
                         F.append(f"R7-W W5 {lab}: {rel} ≠ the hash printed at units-validated")
@@ -469,6 +489,7 @@ def _stages(plan, disp, disp_order, agent_info, orch, root, F, batch):
         # rule freeze-final applies before freezing, v2.8 §2.7 / H-2), checked against the files at verify time.
         pa, pf = assembled.get("printed_record_hashes") or {}, final_v.get("printed_record_hashes") or {}
         for name in U.ASSEMBLY_FILES:
+            EVC.add("W.w5_assembly_files")
             rel = f"{U.LEDGER}/{batch}-R7/{name}"
             if pa.get(rel) is None or pa.get(rel) != pf.get(rel) or pa.get(rel) != _fsha(os.path.join(root, rel)):
                 F.append(f"R7-W W5 batch: {rel} ≠ the hash printed at the ASSEMBLED and FINAL-VALIDATED markers")
