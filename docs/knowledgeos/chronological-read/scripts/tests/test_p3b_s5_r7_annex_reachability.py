@@ -588,8 +588,8 @@ UNIT = {
     "REG · execution_impact": (at(("reg", 0, "execution_impact"))("AFFECTS-CURRENT-BATCH"), r"\(row 32c\)"),
     "REG · (VERDICT-EVIDENCE-CONFLICT record)": (at(("frr", S1, "pair_evidence_checks", 0, "supports"))("NO"),
                                                  r"NO without a VERDICT-EVIDENCE-CONFLICT register record"),
-    # C3 (G-LOG-0110/0111): four of the five rows C2 reported UNCOVERED with no code check (REG · (record top level)
-    # is STOPPED, see UNCOVERED)
+    # C3 (G-LOG-0110/0111): four of the five rows C2 reported UNCOVERED with no code check (REG · (record top level),
+    # aligned to the adopted G15 rows 29 / 7b, is probed in FULL)
     "REG · historical_anchor[*].historical_position, historical_anchor[*].date_basis":
         (at(("reg", 0, "historical_anchor", 0, "date_basis"))(" "),
          r"historical_anchor\[0\]\.date_basis is not a non-empty string \(row 13a\)"),
@@ -713,15 +713,10 @@ EXEMPT_NO_PREDICATE = {
 # stated rules without a mutation test or without a code check: REPORTED FINDINGS, not exempt. C2 reported seven
 # (REG · (record top level); REG · historical_anchor[*] strings; OBJ · census_reading_disagreements[*].anchor;
 # GAP · source_id; GAP · dimension; CALLS · (reads after the last Write); RUN-MANIFEST · (file)); C3 enforced four of
-# the five without a code check (UNIT probes above) and added the two missing mutation tests (XREF above). One remains,
-# STOPPED by C3 as ambiguous (escalated, not enforced):
-UNCOVERED = {
-    "REG · (record top level)": "STOPPED (C3): the row makes a further S-id-bearing register key R7-U while naming the "
-                                "rev3 §13.4 content keys free; §13.4 requires a GAP record to state where the gap is "
-                                "visible (S-ids), and the valid full-fixture batch carries such a key on its GAP "
-                                "records, which literal enforcement fails. The row defers: 'Re-decided once the "
-                                "content keys are named'",
-}
+# the five without a code check (UNIT probes above) and added the two missing mutation tests (XREF above). The fifth,
+# REG · (record top level), was aligned to the adopted G15 rows 29 / 7b (open; S-id-bearing extra keys free; status
+# keys forbidden) and is probed in FULL (a `status` key fails; an S-id-bearing extra key passes). None remains.
+UNCOVERED = {}
 
 
 def _resolve(mod, meth):
@@ -773,14 +768,18 @@ class AnnexToCode(unittest.TestCase):
                 with self.subTest(row=addr, test=meth):
                     self.assertEqual(len(_resolve(mod, meth)), 1, f"{addr}: {mod}.{meth}")
 
-    def test_only_the_stopped_row_remains_uncovered(self):
-        self.assertEqual(set(UNCOVERED), {"REG · (record top level)"})
+    def test_no_uncovered_row_remains(self):
+        self.assertEqual(UNCOVERED, {})
 
-    def test_stopped_row_is_not_enforced(self):
-        """REG · (record top level) is STOPPED (ambiguous; escalated): a further S-id-bearing key still passes."""
-        w = world()
-        at(("reg", 0, "free_note"))(f"see {S1}")(w)
-        self.assertEqual(unit_failures(w), [])
+    def test_register_top_level_is_open_for_s_id_bearing_keys(self):
+        """REG · (record top level), adopted G15 rows 29 / 7b: additional keys are free, S-id-bearing ones included
+        (e.g. the rev3 §13.4 'where the gap becomes visible' content)."""
+        self.assertIn("including S-id-bearing ones", row("REG", "(record top level)")["rule"])
+        self.assertNotIn("R7-U", row("REG", "(record top level)")["rule"])
+        for v in (f"visible at {S1}", {"where": [S1, S2]}, [S1]):
+            w = world()
+            at(("reg", 0, "free_note"))(v)(w)
+            self.assertEqual(unit_failures(w), [])
 
     def test_c3_rows_variants_fail_coded_and_never_raise(self):
         """C3: further violations of the four rows (agent-authored values of any JSON type) are coded failures."""
@@ -967,6 +966,7 @@ FULL = {
     "OBJ · proposed_by": (_o()(lambda o, st: o.update(proposed_by="HUMAN")), r"G-05 .*proposed_by="),
     "OBJ · evidence_presentation": (_o()(lambda o, st: o.update(evidence_presentation=OUT)), r"G-05 .*evidence_presentation="),
     "OBJ · record_status": (_o()(lambda o, st: o.update(record_status="ACCEPTED")), r"G-11 .*record_status"),
+    "REG · (record top level)": (_o()(lambda o, st: _reg_of(st, o).update(status="SUPPORTED")), r"G-09 .*STATUS field"),
     "REG · rs_id": (_o()(lambda o, st: _reg_of(st, o).update(rs_id="x:1")), r"G-07 .*rs_id not"),
     "REG · working_label": (_o()(lambda o, st: _reg_of(st, o).update(working_label="lab-not-assigned")),
                             r"G-02 .*working_label not assigned"),
@@ -1033,6 +1033,14 @@ class FullProbes(unittest.TestCase):
             self.assertIn(r["lifecycle_stage"], braced("REG", "lifecycle_stage"))
         for g in self.BASE["ctx"]["gap"]:
             self.assertIn(g["found_via"], braced("GAP", "found_via"))
+
+    def test_register_extra_s_id_bearing_key_passes_the_production_verifier(self):
+        """REG · (record top level) (adopted G15 rows 29 / 7b): an additional register key carrying an S-id cited by
+        the label's object is free — the production verifier still passes the batch."""
+        def mut(st):
+            o = _pick(st, RICH)
+            _reg_of(st, o).update(visibility_note=f"the gap becomes visible at {o['timeline'][0]['source_id']}")
+        self.assertEqual(self.FX.verify(self.BASE, mutate=mut)["result"], "BATCH-PASS")
 
     def test_mutations(self):
         for addr, (mut, rx) in FULL.items():
