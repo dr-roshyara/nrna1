@@ -246,13 +246,16 @@ def verify(base, mutate=None, keep=None):
 
 
 # ====================================================================================================== cause classes
-CLASS_ORDER = ("S", "D", "H", "X", "A1", "A2")
+CLASS_ORDER = ("S", "D", "H", "X", "A1", "A2", "U")    # U last: `R7-W UNVERIFIABLE-WITNESS` decides only ALONE
 EMPTY_LABELS = (L5,)
 
 
 def cause_class(s):
     """The frozen mechanical mapping (EG6-SPEC-A-v2 §3) as extended by addendum §2.8b; first matching row in precedence
-    order S > D > H > X > A1 > A2; an unknown string → D (fail closed)."""
+    order S > D > H > X > A1 > A2; `R7-W UNVERIFIABLE-WITNESS` → U (alone: batch_class); an unknown string → D (fail
+    closed). R3 review B1: the A1 W2 row needs the `W2` code before the run; the A1 call row covers only the W3/W4/W8
+    strings under `R7-W <run> call …` (W1/W2 call strings are unregistered → D); the A2 R7-U row is `R7-U <label>: …`.
+    Every R7 failure-string template is checked against the mapping by test_p3b_s5_r7_rehearsal_brief."""
     if s.startswith("QUARANTINE") or "SEAL" in s or s.startswith(("R7-W W7", "R7-E W6", "REFUSED: tool artifact")) \
             or (s.startswith("R7-W W5 batch:") and "the hash printed at the ASSEMBLED and FINAL-VALIDATED" in s):
         return "S"
@@ -265,13 +268,15 @@ def cause_class(s):
             or s.startswith(("R7-W W2 dispatch", "R7-W W5 batch:", "R7-U inputs", "R7-U slice view")):
         return "X"
     if re.match(r"R7-W (W1-ZERO-TOOL|W1-DECLINED|W1-NOTIFICATION-MULTIPLE)", s) \
-            or re.match(r"R7-W \S+: \d+ dispatches with tool effects", s) or re.match(r"R7-W \S+ call \d+ \(", s) \
-            or re.match(r"R7-W W5 (?!batch:)\S+: ", s):
+            or re.match(r"R7-W W2 \S+: \d+ dispatches with tool effects", s) \
+            or re.match(r"R7-W \S+ call \d+ \([^)]*\): W[348] ", s) or re.match(r"R7-W W5 (?!batch:)\S+: ", s):
         return "A1"
-    if s.startswith(("R7-U ", "R7-E ", "R7-R ", "HUB ")) or s.split(" ", 1)[0] in (
+    if re.match(r"R7-U \S+: ", s) or s.startswith(("R7-E ", "R7-R ", "HUB ")) or s.split(" ", 1)[0] in (
             "G-01", "G-02", "G-04", "G-05", "G-07", "G-08", "G-09", "G-11", "G-12", "SCHEMA", "SEMANTIC", "F1", "F3",
             "D-23", "READ-COVERAGE", "AUDIT"):
         return "A2"
+    if s.startswith("R7-W UNVERIFIABLE-WITNESS"):
+        return "U"
     return "D"
 
 

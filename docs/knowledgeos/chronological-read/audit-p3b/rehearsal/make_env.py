@@ -6,7 +6,8 @@ isolation; §3a constraints; P-22/P-23/P-24).
 
 Builds a THROW-AWAY rehearsal environment for the SYNTHETIC batch OB9100 (R2a generator, rehearsal_batch.py) under
 <target-dir>, and writes NOTHING outside it. Refused (exit 2, nothing written) when the target is inside the production
-checkout, inside the repository that holds this tool (the engineering worktree), or already exists.
+checkout, inside the repository that holds this tool (the engineering worktree), inside the directory that holds the
+production checkout (PERSONAL_ROOT; R3 review M2), or already exists.
 
 Layout (all inside <target-dir>):
   ENV.json                       the environment record: commits, layout, tool hashes, seam lines (paths/hashes only)
@@ -61,6 +62,8 @@ SEAM_REPLACEMENT = ("    resolver = dio.SealedContentResolver(*json.load(open(os
 SEAM_COUNT = 2                                      # main() (unpaged) and main_paged()
 GIT_ID = ["-c", "user.name=rehearsal-harness", "-c", "user.email=rehearsal@invalid", "-c", "commit.gpgsign=false"]
 WT_TOP = guard.toplevel(HERE)                       # the repository that holds this tool (the engineering worktree)
+# R3 review M2: the directory that holds the production checkout (and the worktree); the environment lives outside it
+PERSONAL_ROOT = os.path.dirname(guard.PRODUCTION)
 
 
 class Refused(Exception):
@@ -103,6 +106,8 @@ def refusal(target):
         return "the target is inside the production checkout"
     if WT_TOP and _inside(rt, WT_TOP):
         return "the target is inside the engineering worktree that holds this tool"
+    if _inside(rt, PERSONAL_ROOT):
+        return "the target is inside the directory that holds the production checkout (place it outside, R3 M2)"
     return None
 
 

@@ -158,6 +158,24 @@ class MakeEnv(unittest.TestCase):
         self.assertEqual(os.listdir(fake), [])
         self.assertIsNone(ME.refusal(os.path.join(fake + "-sibling-not-created", "env")))
 
+    def test_refuses_a_target_inside_the_directory_that_holds_the_production_checkout(self):
+        """R3 review M2: the environment lives outside the parent of the production checkout (and of the worktree).
+        Pure path logic against a stand-in parent directory; the real directories are never touched."""
+        self.assertEqual(ME.PERSONAL_ROOT, os.path.dirname(ME.guard.PRODUCTION))
+        fake = tempfile.mkdtemp(prefix="r3-fakepersonal-")
+        ENVS.append(fake)
+        saved = ME.PERSONAL_ROOT
+        ME.PERSONAL_ROOT = fake
+        try:
+            self.assertIn("directory that holds the production checkout",
+                          ME.refusal(os.path.join(fake, "s5-rehearsal", "env")))
+            with self.assertRaises(ME.Refused):
+                ME.build(os.path.join(fake, "env"), head())
+            self.assertIsNone(ME.refusal(os.path.join(fake + "-outside-not-created", "env")))
+        finally:
+            ME.PERSONAL_ROOT = saved
+        self.assertEqual(os.listdir(fake), [])
+
 
 # ====================================================================================================== item 2: seam parity
 class SeamParity(unittest.TestCase):

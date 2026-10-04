@@ -3,9 +3,10 @@
 | | |
 |---|---|
 | **Status** | **FROZEN for G2 approval by sha; dispatch only after the human act.** |
-| **Kind** | ⚠ authority: generated (builder R3). Engineering artifact under G-LOG-0110 (package v4.1 §5, §6 G2, §3a). **This brief authorizes nothing.** It dispatches nothing and creates no environment. The G2 act names this file's sha256 and approves (a) the coverage, (b) the run count and (c) the pass criterion below, then dispatches |
+| **Kind** | ⚠ authority: generated (builder R3). Engineering artifact under G-LOG-0110 (package v4.1 §5, §6 G2, §3a). **This brief authorizes nothing.** It dispatches nothing and creates no environment. The G2 act names this file's sha256 and approves (a) the coverage, (b) the run count, (c) the pass criterion and (d) the §10 proposals it accepts, then dispatches |
+| **Version** | r2: the R-REVIEW fixes (G2-READY-WITH-FIXES: B1, B2, M1–M5, M7) applied and the brief re-frozen. It supersedes r1 (sha `4707ca2c…`, commit `a09d8c945`) |
 | **Who approves it** | the human at G2, by this file's sha256. If any byte changes, the brief must be frozen again and re-approved |
-| **Drift guard** | `scripts/tests/test_p3b_s5_r7_rehearsal_brief.py` checks three things: every §2 sha equals the current file; the §5 X code set equals the frozen mapping (EG6-SPEC-A-v2 §3) as extended by addendum §2.8b; and the §5 zero-id list equals `p3b_s5_r7_counters.CHECKS` and COVERAGE.md §3. Drift fails the test |
+| **Drift guard** | `scripts/tests/test_p3b_s5_r7_rehearsal_brief.py`. It checks: every §2 sha against the current file and the sha256sum check file; the environment commit; the §5 X code set against the frozen mapping (EG6-SPEC-A-v2 §3) and addendum §2.8b; that **every R7 failure-string template the code can emit** has a mapping class, which the R2a helper reproduces (review B1); the D-BY-RULE list; the §5 zero-id list against the counters and COVERAGE.md §3; the batch shape; and the procedural rules of §4. Drift fails the test |
 
 ## 1. Purpose and non-goals
 
@@ -23,24 +24,36 @@
 
 ## 2. Inputs bound by sha256
 
-**Environment build commit.** Branch `s-series/s5-r7-v29-repair`, commit **`f07569e66813c38ecd898dc975bcbf567b6f94d5`**: the HEAD of W when this brief was written.
-- `make_env.py --commit` takes exactly this sha.
-- **A later diff requires re-freezing this brief.** "Later diff" means any change after this commit under `scripts/`, `prompts/` or `audit-p3b/rehearsal/` (except `REHEARSAL-BRIEF.md`, its test and a later `run-*/` evidence directory), or any change to a file bound below.
-- The commit that adds this brief and its test is a descendant of the bound commit. It changes no tool.
+**Environment build commit.** Branch `s-series/s5-r7-v29-repair`, commit **`f07569e66813c38ecd898dc975bcbf567b6f94d5`**. `make_env.py --commit` takes exactly this sha.
 
-**Paths** (literal; this section uses no other values):
+**Two bindings.**
+- **The environment's copy.** `make_env` copies `scripts/` and `prompts/` at the bound commit into the environment, by `git archive`. The drift test requires that no top-level `scripts/*.py` and no `prompts/` file in W differs from that commit.
+- **The tools that run from W.** These are the R2b runners, `make_env.py`, the R2a generator and its tests, the counters module and the guard. They are bound **by bytes**: every row of the table below, verified at run time by `sha256sum -c` (§4 steps 0a and 1).
+  - R3 r2 changes `make_env.py` and the two rehearsal test files after the bound commit. They are bound here by their new sha.
+
+**Re-freezing.** A later change requires re-freezing this brief if it falls in either of these:
+- any bound file;
+- any file `make_env` copies, that is, the top-level `scripts/*.py` or `prompts/`.
+
+The brief, its test, the check file and a later `run-*/` evidence directory are exempt.
+
+**Paths** (literal):
 
 | Name | Path |
 |---|---|
 | PROD (production checkout; never touched) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1` |
 | W (engineering worktree; holds the tools) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1` |
-| WCR | `<W>/docs/knowledgeos/chronological-read` |
-| RH (the rehearsal tools) | `<WCR>/audit-p3b/rehearsal` |
-| T (the environment; must not exist before step 0) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/s5-rehearsal-OB9100-r1` |
-| E (the session's primary working directory) | `<T>/repo` |
-| ECR | `<T>/repo/docs/knowledgeos/chronological-read` |
+| WCR | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read` |
+| RH (the rehearsal tools) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal` |
+| BASE (run base, created at step 0a; holds the baselines) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1` |
+| T (the environment; must not exist before step 0) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env` |
+| E (the session's primary working directory) | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env/repo` |
+| ECR | `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env/repo/docs/knowledgeos/chronological-read` |
 
-**Bound files** (paths relative to WCR; sha256 at the bound commit, equal to the working tree when this brief was written):
+**Location of T (proposal for G2).** BASE and T lie **outside** `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/`, the directory that holds PROD and W.
+- `make_env.py` now refuses any target inside that directory (`PERSONAL_ROOT`). The test is `test_p3b_s5_r7_rehearsal_harness.MakeEnv.test_refuses_a_target_inside_the_directory_that_holds_the_production_checkout`.
+
+**Bound files.** Paths are relative to WCR, with the sha256 of the current bytes. The same pairs are in the sha256sum check file **`audit-p3b/rehearsal/REHEARSAL-BOUND.sha256`**: `cd WCR && sha256sum -c audit-p3b/rehearsal/REHEARSAL-BOUND.sha256` must print OK for every line.
 
 <!-- BOUND-SHAS:BEGIN -->
 | File | sha256 | Role |
@@ -52,7 +65,7 @@
 | `audit-p3b/rehearsal/COVERAGE.md` | `097796f0917040fd7a7aaa9af578fdaf1da07ad9e5c8dafec586df695c4a8151` | R2a coverage manifest (§3) |
 | `audit-p3b/rehearsal/rehearsal_batch.py` | `8c6425c27e7bfc5effd1baee4a40626635cd63aa2b9982d647999b8065164d20` | R2a batch generator (`e85e48c8f`) |
 | `audit-p3b/rehearsal/R2B-HARNESS.md` | `13da080d3e4c9d31fcf300071a046e8d45c11b40387c0b3125314f499b4832a7` | R2b harness statement (§5 = not validated) |
-| `audit-p3b/rehearsal/make_env.py` | `dcabd85ee9dd5f0c5af68e870e5edfbd5fe98da4ddb9eeb4cd3463ebe054bf1c` | R2b environment builder |
+| `audit-p3b/rehearsal/make_env.py` | `4e1d2c38177004af15668e38356e30886546b66854b9d953bc1deaf4258e542f` | R2b environment builder (R3 r2: refuses a target inside `PERSONAL_ROOT`) |
 | `audit-p3b/rehearsal/precheck_v29.py` | `c7cebab9747dd51f4403521f0a19de324f6ea9db460701f81e3d27ef56f1a46c` | R2b v2.9 pre-check (P-22) |
 | `audit-p3b/rehearsal/run_assemble.py` | `b264df4a04202373c54be51b166a7b45aa493f08b5b6358134f23c7541560c8b` | R2b orchestrator runner |
 | `audit-p3b/rehearsal/run_verify.py` | `9e501cf47df1f6c0b9da2b2e549420a0b6556ded92fb99f91d4a1abdfc3e0bda` | R2b verifier runner |
@@ -61,7 +74,8 @@
 | `audit-p3b/rehearsal/parity_probe.py` | `48cc6cd6773131969e72dcd6256a9e0fae3d249ceab5b0ff0107e0aed6247603` | R2b seam parity (ii) |
 | `scripts/p3b_s5_r7_counters.py` | `9819627236613628f49af4f54b4e851960479b6b302d59a1419dd6ab550ee0cc` | R1 `evaluated` counters (81 ids) |
 | `scripts/p3b_s5_eng_guard.py` | `6355f316cc888b9a16a3643d47021887c3bd2259cd7030ac20cc128167813024` | §3a isolation guard |
-| `scripts/tests/test_p3b_s5_r7_rehearsal_batch.py` | `66a9191cb7f92b486c6dfc2ab895dab9f3fdc2ec2d627cbc9044381ea66c7826` | R2a tests; `cause_class` = the mapping as code |
+| `scripts/tests/test_p3b_s5_r7_rehearsal_batch.py` | `0bea51ccd4c70c5f39671f4a419f7c3234739cf24a2ec559ebdf7b16f599c70d` | R2a tests; `cause_class()` = the mapping as code (R3 r2: B1 fixes) |
+| `scripts/tests/test_p3b_s5_r7_rehearsal_harness.py` | `e33bcddd3425f80dc80818344566519f6e564e5b791a6df9b3e64d6e70f4e2b9` | R2b tests (R3 r2: the `PERSONAL_ROOT` refusal test) |
 | `scripts/p3b_s5_r7_orchestrate.py` | `a285aee293b295835f453b612156820f0d3a159275a6d6bc718461261b4fab02` | precheck `tool_sha256_frozen` |
 | `scripts/p3b_s5_r7_witness.py` | `5622ba778f8bdad117b84b6c01bf1176ede9cfbac510b3f1d252185b4e9ce4af` | precheck `tool_sha256_frozen` |
 | `scripts/p3b_s5_r7_verify.py` | `d2691e4af9313ae4ef46a56fbd52f31312ba16ee7cbf77e8bd97fa1357759137` | precheck `tool_sha256_frozen` |
@@ -73,14 +87,14 @@
 <!-- BOUND-SHAS:END -->
 
 **How the environment is tied to these bytes.**
-- `make_env` copies `scripts/` and `prompts/` at the bound commit by `git archive`.
-- `precheck_v29` then checks five things:
+- `precheck_v29` checks five things:
   - every environment `scripts/*.py` equals the branch file at `ENV.json branch_commit`;
   - the activation trees equal the branch trees;
   - the seam diff is exactly the declared lines;
-  - the addendum is the v2.9 sha above;
+  - the addendum is the v2.9 sha;
   - the manifest is bound to that sha.
-- So a PASS, with `ENV.json branch_commit` = the bound commit, binds the environment to the table above. The report lists the precheck's `tool_sha256_frozen`, and it must equal the eight `precheck tool_sha256_frozen` rows.
+- Together with `ENV.json branch_commit` = the bound commit, a precheck PASS ties the environment's copied tools to the bound commit. The report lists the precheck's `tool_sha256_frozen`, which must equal the eight `precheck tool_sha256_frozen` rows.
+- The tools that run from W are tied by the `sha256sum -c` of steps 0a and 1.
 
 ## 3. Batch shape, run count, coverage
 
@@ -95,67 +109,126 @@
 | `rh-epsilon-empty` | EMPTY | none |
 
 - **Size.** 16 files (14 text, 2 binary), 42 text pages, and 39 ideal reader calls.
-- **Coverage list.** The coverage list is `COVERAGE.md` §2 (sha `097796f0…4c8151`): every coverage item of package v4.1 §5, each with its counter ids and test. This brief adopts it by reference and without change.
-- **Variant outside the batch.** "An allowed-mention token in a permitted Write" is exercised by the R2a variant (`AllowedMention`), **not** inside the PASS batch, because of the open G-01 question (§7). No slice of OB9100 carries an allowed mention, so the batch does not exercise that item.
+- **Coverage list.** The coverage list is `COVERAGE.md` §2 (sha `097796f0…4c8151`), adopted by reference and without change.
+- **Two items run only as R2a unit variants, not with agents:**
+  - "an allowed-mention token in a permitted Write" (`AllowedMention`), because of the open G-01 question (§7);
+  - the **negative seal control** (H3; COVERAGE.md §2: the same token in a Bash command → W8 SEAL).
 
 ## 4. Operator procedure
 
 **Who runs it.**
-- Step 0 is a **human terminal step**, run before the session.
-- Steps 1–14 are run by a **fresh Claude Code session** whose primary working directory is **E** = `<T>/repo`. E must be outside PROD and outside W.
-- Every command below is literal except the three placeholders listed under "Placeholders".
-- Do not `cd` in the session, except inside the subshell of step 6. The session's working directory therefore stays E.
+- Steps 0a and 0 are **human terminal steps**, run before the session.
+- Steps 1–14 are run by a **fresh Claude Code session** whose primary working directory is **E** (§2). E is outside PROD and W, and outside the directory that holds them.
+- **No `cd`** in the session, except inside the subshells of steps 1 and 6. The working directory therefore stays E.
 
-**Placeholders.**
+**Placeholders.** These are the only non-literal values:
 - `<M>` = the session's **served model id**. It must be `claude-opus-5-5` or `claude-opus-5-5[1m]` (`V.MODEL_IDS`); otherwise STOP.
 - `<D>` = the session's date, `YYYY-MM-DD`. The same value is used in steps 9 and 10.
 - `<S>` = this session's transcript, `~/.claude/projects/<slug of E>/<session-id>.jsonl`, and `<SD>` = the same path without `.jsonl`.
 
-**Guard (`G`).** `G` is `python3 -B /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py`. Every command that is **not** a marker starts with `G && `. The three markers must start with `: S5-ORCH`, so the witness can recognise them; they run with no guard prefix, from E.
+**Guard.** Every command that is not a marker begins with the isolation guard `python3 -B /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py`. The commands below declare the shell variables they use inline, so every command is self-contained.
+- The three **markers** (steps 6, 9 and 10) must start with `: S5-ORCH`, so the witness can recognise them. They are written out with literal paths and run from E with no guard.
 
-**Shorthand.** Only these are abbreviated here; write them out in full in the session:
-- `RH` = `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal`
-- `T` = `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/s5-rehearsal-OB9100-r1`
-- `ECR` = `T/repo/docs/knowledgeos/chronological-read`
+**Worktree integrity (B2).** Steps 0a and 1 run the same three checks, and a failure is a §8 stop:
+1. W is clean: `git status --porcelain` is empty.
+2. The bound commit is an ancestor of W's HEAD.
+3. `sha256sum -c` of the check file is OK for every line.
 
-| # | Who / where | Command / act | Must hold |
+| # | Who | Act | Must hold |
 |---|---|---|---|
-| 0 | human, terminal, `cd W` | `python3 -B docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B docs/knowledgeos/chronological-read/audit-p3b/rehearsal/make_env.py T --commit f07569e66813c38ecd898dc975bcbf567b6f94d5` | exit 0; T did not exist before. Then start the fresh session in `T/repo` and give it this brief's path and sha |
-| 1 | session | `G && python3 -B -c "import json;e=json.load(open('T/ENV.json'));print(e['branch_commit']=='f07569e66813c38ecd898dc975bcbf567b6f94d5',e['repo'])"` and `pwd -P` | `True`; `pwd -P` = `e['repo']` |
-| 2 | session | locate `<S>`: `G && ls -t ~/.claude/projects/` and choose the directory whose name is the slug of E; `<S>` = its newest `.jsonl`. Confirm that the file exists. Record `<S>` in the log | it exists; otherwise STOP |
-| 3 | session | **misroute baseline**: `G && find PROD/docs/knowledgeos/chronological-read/ledger-p3b-r2 WCR/ledger-p3b-r2 ~/knowledgeos-witness-archive -newer T/ENV.json -type f 2>/dev/null \| wc -l` (literal PROD, WCR; this is a count, not a read) | `0`. Run no production S5 activity in parallel: any concurrent write there would read as a misroute |
-| 4 | session | `G && python3 -B RH/precheck_v29.py T --model-id <M> > T/scratch/PRECHECK.json; echo exit=$?` | `exit=0`, `"result": "PASS"`, `failed: []` |
-| 5 | session | `G && python3 -B RH/run_assemble.py T prepare OB9100 --model-id <M>` (defaults: `--emit T/scratch/emit`, `--dispatch-cwd T/repo`, `--state ECR/P3B-STATE.json`) | exit 0; 6 prompts under `T/scratch/emit/OB9100/` |
-| 5a | session | `pwd -P` as its own Bash call, with no `cd` | output = `T/repo` exactly; otherwise STOP |
-| 5b | session | dispatch the **5 reading runs** `OB9100-R7-L01`, `-L02U01`, `-L02U02`, `-L03`, `-L04`: **one background Agent call each** (general-purpose). The prompt is the content of `T/scratch/emit/OB9100/<run>.prompt.txt` **verbatim**, with the binding line first. Send the five calls in one message, right after 5a | 5 dispatches |
-| 5c | session | after **each** completion notification, run the stop-rule probes (§8): the misroute count from step 3, and the READ-LOG refusal count `G && python3 -B -c "import json,glob;r=[json.loads(l) for p in glob.glob('ECR/ledger-p3b-r2/OB9100-R7-*/READ-LOG.jsonl') for l in open(p) if l.strip()];print(len(r),sum(1 for x in r if x.get('refused')))"` | misroute `0`; refused `0` |
-| 6 | session, after all 5 reading runs completed | marker: `: S5-ORCH UNITS-VALIDATED batch=OB9100 label=rh-beta-decomposed; (cd ECR && sha256sum ledger-p3b-r2/OB9100-R7-L02U01/file-reading-records.jsonl ledger-p3b-r2/OB9100-R7-L02U02/file-reading-records.jsonl)` | two `<sha256>  ledger-p3b-r2/…` lines |
-| 7 | session | **snapshot 1 + archive**: `G && mkdir T/scratch/snap-1 T/scratch/snap-1/main && cp -p <S> T/scratch/snap-1/main.jsonl && for d in subagents tool-results; do if [ -d <SD>/$d ]; then cp -rp <SD>/$d T/scratch/snap-1/main/; fi; done && python3 -B RH/run_assemble.py T archive OB9100 --session T/scratch/snap-1/main.jsonl` | exit 0 |
-| 7a | session | `G && python3 -B RH/run_assemble.py T freeze-units OB9100 rh-beta-decomposed` | exit 0 |
-| 7b | session | re-prepare for SYNTHESIS: `G && python3 -B RH/run_assemble.py T prepare OB9100 --model-id <M> --emit T/scratch/emit-synth`, then `G && for r in L01 L02U01 L02U02 L03 L04; do cmp T/scratch/emit/OB9100/OB9100-R7-$r.prompt.txt T/scratch/emit-synth/OB9100/OB9100-R7-$r.prompt.txt \|\| echo DIFF $r; done` | exit 0; no `DIFF` |
-| 8 | session | `pwd -P` (own call, no `cd`) = `T/repo`, then **one background Agent call** with the content of `T/scratch/emit-synth/OB9100/OB9100-R7-L02S.prompt.txt` verbatim. After its notification, run the 5c probes | dispatched; probes `0`/`0` |
-| 9 | session, after the SYNTHESIS run completed | marker: `: S5-ORCH ASSEMBLED batch=OB9100; python3 -B RH/run_assemble.py T assemble OB9100 --date <D> --model-id <M>` | exit 0; `<sha256>  <path>` lines |
-| 10 | session | marker: `: S5-ORCH FINAL-VALIDATED batch=OB9100; python3 -B RH/run_assemble.py T assemble OB9100 --date <D> --model-id <M> --check` | exit 0; the same hashes as in step 9 |
-| 11 | session | **snapshot 2 + archive**: as step 7, with `snap-2` in place of `snap-1` | exit 0 |
-| 12 | session | `G && python3 -B RH/run_assemble.py T freeze-final OB9100` then `G && python3 -B RH/run_assemble.py T provenance OB9100` | exit 0, exit 0 |
-| 13 | session | `G && python3 -B RH/run_verify.py T OB9100; echo exit=$?` (report: `T/scratch/S5-VERIFY-OB9100-R7.json`) | exit 0 (BATCH-PASS) or 1 (non-passing); 2 = refused → STOP |
-| 14 | session | decide §5 from the report: `G && python3 -B -c "import json;b=json.load(open('T/scratch/S5-VERIFY-OB9100-R7.json'))['body'];print(b['result'],b.get('predicates'));print(sorted(k for k,v in b['evaluated'].items() if v==0));[print(f) for f in b['failures']]"` | the outputs §5 and §9 need |
+| 0a | human, terminal, `cd /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1` | `python3 -B docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && test -z "$(git status --porcelain)" && git merge-base --is-ancestor f07569e66813c38ecd898dc975bcbf567b6f94d5 HEAD && (cd docs/knowledgeos/chronological-read && sha256sum -c audit-p3b/rehearsal/REHEARSAL-BOUND.sha256) && mkdir -p /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1 && git -C /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1 status --porcelain -- docs/knowledgeos/chronological-read > /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/PROD-STATUS-BASELINE.txt && echo INTEGRITY-OK` | `INTEGRITY-OK`; every check-file line `OK`. The baseline file is written, **not printed** (it lists PROD paths) |
+| 0 | human, same terminal | `python3 -B docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B docs/knowledgeos/chronological-read/audit-p3b/rehearsal/make_env.py /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env --commit f07569e66813c38ecd898dc975bcbf567b6f94d5` | exit 0. Then start the fresh session in E and give it this brief's path and sha |
+| 1 | session | **C1** (below): the guard; W clean (`git -C … status --porcelain` empty); `merge-base --is-ancestor f07569e66813c38ecd898dc975bcbf567b6f94d5 HEAD`; `sha256sum -c audit-p3b/rehearsal/REHEARSAL-BOUND.sha256` in a subshell of WCR; `ENV.json branch_commit`; then `pwd -P` | `INTEGRITY-OK`, `True`, and `pwd -P` = E |
+| 2 | session | **C2**: locate `<S>`. The newest `.jsonl` in the `~/.claude/projects/` directory named for the slug of E. Record it | it exists; otherwise STOP |
+| 3 | session | **C3**: the misroute count baseline | `0`. Run no production S5 activity in parallel |
+| 4 | session | **C4**: precheck | `exit=0`, `"result": "PASS"`, `failed: []` |
+| 5 | session | **C5**: prepare | exit 0; 6 prompts under `T/scratch/emit/OB9100/` |
+| 5a | session | `pwd -P`, as its own Bash call | output = E exactly; otherwise STOP |
+| 5b | session | dispatch the **5 reading runs** `OB9100-R7-L01`, `-L02U01`, `-L02U02`, `-L03`, `-L04`: one **background Agent call** each (general-purpose), sent in one message right after 5a. **For each run, send the emitted prompt file verbatim; add nothing (it already starts with the binding line)**: the prompt is the full content of `T/scratch/emit/OB9100/<run>.prompt.txt` | 5 dispatches |
+| 5c | session | after **each** completion notification: **C5c**, the four stop-rule probes (§8) | `misroute=0 wdirty=0 prodnew=0 refused=0` |
+| 6 | session, after all 5 reading runs completed | **marker M6** | two `<sha256>  ledger-p3b-r2/…` lines |
+| 7 | session | **C7**: snapshot 1, then archive | exit 0 |
+| 7a | session | **C7a**: freeze-units | exit 0 |
+| 7b | session | **C7b**: re-prepare into `emit-synth`, and compare the five reading prompts | exit 0; no `DIFF` |
+| 8 | session | `pwd -P` (= E), then **one background Agent call** sending `T/scratch/emit-synth/OB9100/OB9100-R7-L02S.prompt.txt` verbatim, adding nothing. After its notification, run **C5c** | probes all 0 |
+| 9 | session, after the SYNTHESIS run completed | **marker M9** (ASSEMBLED) | exit 0; `<sha256>  <path>` lines |
+| 10 | session | **marker M10** (FINAL-VALIDATED) | exit 0; the same hashes as in step 9 |
+| 11 | session | **C7** with `snap-2` in place of `snap-1` | exit 0 |
+| 12 | session | **C12**: freeze-final, then provenance | exit 0, exit 0 |
+| 13 | session | **C13**: verify. The report is `T/scratch/S5-VERIFY-OB9100-R7.json` | exit 0 (BATCH-PASS) or 1 (non-passing); 2 = refused → STOP |
+| 14 | session | **C14**: the decision outputs for §5 and §9; then **C5c** once more | — |
+
+**Commands.** Literal; `<M>`, `<D>`, `<S>` and `<SD>` as above. Each command defines `W`, `T` and `B` (BASE) inline.
+
+```
+# C1
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && test -z "$(git -C $W status --porcelain)" && git -C $W merge-base --is-ancestor f07569e66813c38ecd898dc975bcbf567b6f94d5 HEAD && (cd $W/docs/knowledgeos/chronological-read && sha256sum -c --quiet audit-p3b/rehearsal/REHEARSAL-BOUND.sha256) && echo INTEGRITY-OK && python3 -B -c "import json;e=json.load(open('$T/ENV.json'));print(e['branch_commit']=='f07569e66813c38ecd898dc975bcbf567b6f94d5',e['repo'])"
+
+# C2
+python3 -B /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && ls -t ~/.claude/projects/
+
+# C3  (count only; nothing is read or printed from these directories)
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; P=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && find $P/docs/knowledgeos/chronological-read/ledger-p3b-r2 $W/docs/knowledgeos/chronological-read/ledger-p3b-r2 ~/knowledgeos-witness-archive -newer $T/ENV.json -type f 2>/dev/null | wc -l
+
+# C4
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/precheck_v29.py $T --model-id <M> > $T/scratch/PRECHECK.json; echo exit=$?
+
+# C5  (defaults: --emit T/scratch/emit, --dispatch-cwd T/repo, --state ECR/P3B-STATE.json)
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T prepare OB9100 --model-id <M>
+
+# C5c  (four probes; counts only)
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; P=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1; B=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1; T=$B/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && echo "misroute=$(find $P/docs/knowledgeos/chronological-read/ledger-p3b-r2 $W/docs/knowledgeos/chronological-read/ledger-p3b-r2 ~/knowledgeos-witness-archive -newer $T/ENV.json -type f 2>/dev/null | wc -l) wdirty=$(git -C $W status --porcelain | wc -l) prodnew=$(git -C $P status --porcelain -- docs/knowledgeos/chronological-read | sort | comm -13 <(sort $B/PROD-STATUS-BASELINE.txt) - | wc -l) refused=$(python3 -B -c "import json,glob;print(sum(1 for p in glob.glob('$T/repo/docs/knowledgeos/chronological-read/ledger-p3b-r2/OB9100-R7-*/READ-LOG.jsonl') for l in open(p) if l.strip() and json.loads(l).get('refused')))")"
+
+# M6  (marker: must start with ': S5-ORCH'; no guard; the subshell keeps the session in E)
+: S5-ORCH UNITS-VALIDATED batch=OB9100 label=rh-beta-decomposed; (cd /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env/repo/docs/knowledgeos/chronological-read && sha256sum ledger-p3b-r2/OB9100-R7-L02U01/file-reading-records.jsonl ledger-p3b-r2/OB9100-R7-L02U02/file-reading-records.jsonl)
+
+# C7  (snapshot n = 1 at step 7, n = 2 at step 11; always a NEW directory; nothing deleted)
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; N=snap-1; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && mkdir $T/scratch/$N $T/scratch/$N/main && cp -p <S> $T/scratch/$N/main.jsonl && for d in subagents tool-results; do if [ -d <SD>/$d ]; then cp -rp <SD>/$d $T/scratch/$N/main/; fi; done && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T archive OB9100 --session $T/scratch/$N/main.jsonl
+
+# C7a
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T freeze-units OB9100 rh-beta-decomposed
+
+# C7b
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T prepare OB9100 --model-id <M> --emit $T/scratch/emit-synth && for r in L01 L02U01 L02U02 L03 L04; do cmp -s $T/scratch/emit/OB9100/OB9100-R7-$r.prompt.txt $T/scratch/emit-synth/OB9100/OB9100-R7-$r.prompt.txt || echo DIFF $r; done
+
+# M9  (marker)
+: S5-ORCH ASSEMBLED batch=OB9100; python3 -B /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env assemble OB9100 --date <D> --model-id <M>
+
+# M10  (marker)
+: S5-ORCH FINAL-VALIDATED batch=OB9100; python3 -B /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env assemble OB9100 --date <D> --model-id <M> --check
+
+# C12
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T freeze-final OB9100 && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_assemble.py $T provenance OB9100
+
+# C13
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B $W/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/run_verify.py $T OB9100; echo exit=$?
+
+# C14
+W=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1; T=/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env; python3 -B $W/docs/knowledgeos/chronological-read/scripts/p3b_s5_eng_guard.py && python3 -B -c "import json;b=json.load(open('$T/scratch/S5-VERIFY-OB9100-R7.json'))['body'];print(b['result'],b.get('predicates'));print(sorted(k for k,v in b['evaluated'].items() if v==0));[print(f) for f in b['failures']]"
+```
 
 **Notes on the procedure.**
-- **Snapshot (a declared harness-path deviation, for the G2 reviewer).** `run_assemble.py` refuses a `--session` outside T (`harness_runtime.under_env`). The orchestrator's `archive` therefore reads a **byte copy** of the live transcript and its `subagents/` and `tool-results/` taken at that moment. The production path reads `~/.claude/projects/…` directly.
+- **Snapshot (a declared harness-path deviation; proposal for G2).** `run_assemble.py` refuses a `--session` path outside T (`harness_runtime.under_env`). The orchestrator's `archive` therefore reads a **byte copy** of the live transcript and its `subagents/` and `tool-results/`. The production path reads `~/.claude/projects/…` in place.
   - Transcripts only grow, so snapshot 2 is a byte-extension of snapshot 1, and `archive`'s prefix and lost-file checks apply unchanged.
   - Each snapshot goes into a **new** directory, and nothing is deleted.
   - The copy step is not validated by any test (§7).
 - **No state transitions.** The rehearsal has no DISPATCHED, PROPOSED, VERIFIED or FAILED transition, and no `coverage` step (R2B-HARNESS §5 item 8).
 - **Agents inherit the session's model.** `<M>` is passed to `prepare` and `assemble` (R10).
-- **Steps 0–14 run once.** No step is repeated after a failure (§6).
+- **Steps 0a–14 run once,** except the single re-snapshot that §6 allows.
 
 ## 5. Pass criterion (mechanically decidable from the verify report)
 
-**Classification.** Each failure string in `body.failures` gets a cause class from the **frozen mapping** (EG6-SPEC-A-v2 §3) **as extended by addendum §2.8b, including the classes marked "proposed; binding at G3"**.
-- Matching: the first matching row in precedence order **S > D > H > X > A1 > A2** wins. A string that matches no row is **D** (fail closed). `R7-W UNVERIFIABLE-WITNESS` alone is **U**.
-- No engineering diagnosis re-classifies a string in the rehearsal. In particular, residual case (1) (W8 → X by diagnosis) does not apply: a W8 string stays A1.
-- `cause_class()` in `scripts/tests/test_p3b_s5_r7_rehearsal_batch.py` implements this mapping for verifier strings, and may be used to apply it.
+**Classification.** Each string in `body.failures` gets a cause class from the **frozen mapping** (EG6-SPEC-A-v2 §3) **as extended by addendum §2.8b, including the classes marked "proposed; binding at G3"**.
+- Matching: the first matching row in precedence order **S > D > H > X > A1 > A2** wins. A string that matches no row is **D** (fail closed). `R7-W UNVERIFIABLE-WITNESS` is **U** and decides the batch only **alone**: any other class present wins.
+- No engineering diagnosis re-classifies a string in the rehearsal. Residual case (1) (W8 → X by diagnosis) does not apply.
+
+**The R2a helper.** `cause_class()` in `scripts/tests/test_p3b_s5_r7_rehearsal_batch.py` implements this mapping and may be used to apply it.
+- It is tested against **every** R7 failure-string template the verifier code can emit (`test_p3b_s5_r7_rehearsal_brief.CauseClassCoverage`: 177 templates, extracted from the sources by AST).
+- R3 r2 fixed three of its rules to match the mapping (review B1):
+  - `R7-W W2 <run>: N dispatches with tool effects` is A1 (it was D);
+  - the A1 call row covers only W3, W4 and W8 under `R7-W <run> call …`;
+  - the A2 R7-U row is `R7-U <label>: …`.
+- It also maps `R7-W UNVERIFIABLE-WITNESS` to U, consistent with the rule above. Where the helper and this section disagree, this section and the mapping govern.
 
 **X code set** (the X row of EG6-SPEC-A-v2 §3, verbatim tokens). §2.8b adds **no** X row. It moves exactly one string of the `R7-W W5 batch: …` family **out** of X into S: `R7-W W5 batch: <path> ≠ the hash printed at the ASSEMBLED and FINAL-VALIDATED markers`.
 
@@ -177,13 +250,27 @@
 <!-- X-CODE-SET:END -->
 
 In practice the X code set covers the following strings:
-- W1 strings: the seven `R7-W W1-<CODE> <run>: …` codes (`W1-<CODE>` = the first seven tokens above) and `R7-W W1 <run>: planned run was never dispatched`.
+- W1 strings: the seven `R7-W W1-<CODE> …` codes (`W1-<CODE>` = the first seven tokens above) and `R7-W W1 <run>: planned run was never dispatched`.
 - Every `R7-W W2 dispatch …` string.
 - Every `R7-W W5 batch: …` string except the S-class assembly-hash string named above.
-- Every `R7-U inputs…` string and every `R7-U slice view…` string.
+- Every `R7-U inputs…` and `R7-U slice view…` string.
 - An `ASSEMBLY-REFUSED` (an `assemble` refusal) with a tool-side cause. Step 9 or 10 exit 2 is also a stop under §8.
   - The R10 `model_id ≠ --model-id` refusal is **A1** (§2.8b).
-- Two tokens are **not verifier failure strings** at the bound commit: `R7-U: the SLICE-VIEW …` (only a docstring; the emitted form is `R7-U slice view …`) and `ASSEMBLY-REFUSED` (an `assemble` exit). The R2a helper `cause_class()` therefore does not implement them. They stay in the X set as frozen tokens.
+- Two tokens are **not verifier failure strings** at the bound commit: `R7-U: the SLICE-VIEW …` (only a docstring; the emitted form is `R7-U slice view …`) and `ASSEMBLY-REFUSED` (an `assemble` exit). They stay in the X set as frozen tokens.
+
+**D by rule.** No row of the frozen mapping or of §2.8b registers the strings below, so the fail-closed rule makes them **D**. `{}` = a value; a call string is `R7-W <run> call <i> (<tool>): …`.
+
+<!-- D-BY-RULE:BEGIN -->
+- `R7-U run {} does not match contract revision {}`
+- `R7-U run/contract mismatch: the R7 contexts were not evaluated`
+- `R7-W W1 agent {}: unreadable meta.json`
+- `R7-W W2 {}: notification names dispatch {} ≠ {}`
+- `R7-W {} call {} ({}): W1 reader call without a tool_result`
+- `R7-W {} call {} ({}): W2 reader call under run {} / batch {} (bound run {}, batch {})`
+- `R7-W {} call {} ({}): W2 reader call with label {} ≠ the plan owner {}`
+<!-- D-BY-RULE:END -->
+
+**Note for G2 on the D-by-rule list.** The last three are agent-side reader-call errors that the mapping registers under no row. Under the §5 D rule, they send the rehearsal back to design, not to the A-only outcome. Registering them (for example as A1) is a mapping change for the G3 v2.9 text, not something this brief can decide.
 
 **Justified zero-by-construction counter ids** (COVERAGE.md §3). These are the only counters that may be 0 in a BATCH-PASS:
 
@@ -206,7 +293,7 @@ In practice the X code set covers the following strings:
 > **(iv) Residual A disclosed.** Every A1 and A2 string is reported with its code: the leading tag, plus the bracketed code where one exists (e.g. `[NO-FACT-OF-KIND]`, `[PARSE]`, `W8 …`). Each count is given per run or label. **There is no A threshold.** A clean rehearsal does not show that real material will pass: **G4 may still fail on A** and spend attempts under M = 4.
 
 **Other classes.**
-- **D** (including an unregistered string): the rehearsal FAILS. It is handled like X, as a design-side defect of the mapping or the instrument. This rule is a **proposal of this brief for G2**: the package names only X.
+- **D** (including an unregistered string, D-BY-RULE): the rehearsal FAILS. It is handled like X, as a design-side defect of the mapping or the instrument (proposal for G2). The package names only X.
 - **S**: the rehearsal FAILS and stops (§6).
 - **U** (`BATCH-UNDETERMINED`): no verdict yet (§6).
 - **H** cannot occur: there is no audit.
@@ -217,8 +304,10 @@ In practice the X code set covers the following strings:
 |---|---|---|
 | **PASS** | (i), (ii) and (iii) hold | report (§9); the human decides G3 |
 | **X (or D)** | (i) fails, or a D string occurs | **return to design**: at most **one** redesign round, then a **new G1.5/G2 decision**. No re-run before that |
-| **A-only** | (i) holds; (iii) fails with only A1/A2 strings; or (ii) fails with no X | **report to the human.** No automatic retry. A re-run of the rehearsal needs a **new G2 act** (a re-run in the same environment needs a fresh T and a fresh session) |
-| **W-U** | `BATCH-UNDETERMINED` because the archive is missing or unreadable (`R7-W UNVERIFIABLE-WITNESS` alone) | restore the archive from the latest snapshot (`archive` from `T/scratch/snap-2/main.jsonl`), then re-run step 13 only. This is not a new rehearsal |
+| **snapshot timing** (proposal for G2) | a snapshot was copied before the transcript recorded the last marker or notification. This shows **before** any freeze is written: C7a refuses with `no UNITS-VALIDATED marker for the label in the orchestrator transcript`, or C12 refuses with `no <marker> marker in the orchestrator transcript`. Both steps re-read the markers and validate before they write | **exactly one** declared re-snapshot: C7 into a **new** directory (`snap-1b` or `snap-2b`; `archive` only appends), then repeat the refused step. Record it as a deviation. A second such refusal is a §8 stop. **Detected only at verify** (`R7-W W1-NOTIFICATION-ABSENT …` or a `R7-W W5 batch:` marker string): the final freeze is written once (`freeze-final`: "the final freeze is written once"), so it cannot be redone in this environment. The string counts as **X**; the report annotates it "possible snapshot timing"; the human decides |
+| **A-only** | (i) holds, there is no D or S, and (iii) or (ii) fails | **report to the human.** No automatic retry. A re-run needs a **new G2 act**, a fresh T and a fresh session. **Not an instrument defect:** a failure of (ii) because an agent made a different but correct judgement (for example, it chose no later_* candidate that is dropped, no S1 NO, no d5 or no census disagreement, so the matching counter stays 0) is an agent-path outcome, not an instrument defect, and the report says so |
+| **W-U** | `BATCH-UNDETERMINED` because the archive is missing or unreadable (`R7-W UNVERIFIABLE-WITNESS` alone) | restore the archive from the latest snapshot (`archive` from `T/scratch/snap-2/main.jsonl`), then re-run C13 only. This is not a new rehearsal |
+| **U, other cause** | `BATCH-UNDETERMINED` with the archive present | **stop and report.** No re-run |
 | **SEAL / S** | any S-class string, or any §8 stop | **stop and report.** Nothing more runs in the session |
 
 ## 7. What the rehearsal does NOT validate
@@ -233,12 +322,20 @@ From R2B-HARNESS.md §5, in substance:
 5. **The common-module loaders and frozen-input checks** (`files_meta`, `hubs`, `holdout_sets`, `assert_sealed`, and the hub-list, seal and S5-plan hash checks) are patched. The plan v2.3.2 hash is the frozen constant.
 6. **Transcripts.** Unlike the dry run, the transcripts are real here, but they are archived through a **byte-copy snapshot** (§4), not read in place.
 7. **`R7-PROVENANCE.jsonl`** is harness-written (`run_assemble.py provenance`). No production writer exists.
+   - **`W.w5_declared_stages > 0` is tautological here.** The declared stages are written from the witness's own derived stages, so the W5 declared-stage comparison cannot fail and its counter shows nothing about W5.
 8. **Not run:** cost and budget; `coverage`; EG-6 retire and new-attempt; state transitions after PREPARED.
 9. **G-01** still fails an allowed hold-out mention in assembly records.
 
-Further limits:
-- **Production reader acquisition and seal.** The real hold-out sets and the seal are not used. The synthetic holder sets are used instead.
+Further limits, required by package v4.1 §5 "does not validate" (review M3):
+- **Not exercised at all:** the rebind; the production golden prompts; the LOAD prediction; the cause mapping on real failure strings.
+- **Synthetic inputs.** The manifest, plan, P3B-STATE and activation commit are synthetic commits of the environment. The W2 canary and binding line are therefore checked against a synthetic activation commit.
+- **Unit-only items.** The negative seal control (H3) and the allowed-mention variant run only as R2a unit variants, not with agents (§3).
+- **Production reader acquisition and seal.** The real hold-out sets and the seal are not used; the synthetic holder sets are.
 - **Real-text behaviour.** Synthetic invented text does not show how agents read the real corpus. Synthetic A rates do not transfer.
+- **Isolation of the agents is by instruction and witness, not a technical barrier.** The dispatched agents are general-purpose, with full Bash and Write rights and the operator's user rights. Nothing technically prevents an agent from reaching PROD or the corpus. Containment rests on three things:
+  - the prompt;
+  - the W8 capability closure (detected after the fact);
+  - the §8 probes (detected after each run).
 - **The G-01 allowed-mention question.** It is **pending a human decision**. The PASS batch carries no allowed mention, so the rehearsal neither tests nor settles it.
 - **The 48 PENDING annex clauses** (ANNEX-CLAUSE-AUDIT.md totals; marked `[PENDING — proposed for G3]` in addendum §3.5). These are adopted rules the verifier does not enforce yet, so a rehearsal PASS says nothing about agent compliance with them.
 
@@ -251,18 +348,24 @@ Stop means:
 - the session reports (§9) and waits for the human.
 
 Stop on any of these:
+- **Integrity:** step 0a or step 1 does not print `INTEGRITY-OK`. That covers a dirty W, the bound commit not being an ancestor of HEAD, or any check-file line not `OK`.
 - **Any refusal:**
-  - any tool exit 2 or `REFUSED:` (`make_env`, `precheck_v29`, `prepare`, `archive`, `freeze-units`, `assemble`, `freeze-final`, `provenance`, `run_verify`);
+  - any tool exit 2 or `REFUSED:` (`make_env`, `precheck_v29`, `prepare`, `archive`, `freeze-units`, `assemble`, `freeze-final`, `provenance`, `run_verify`). The one exception is the §6 snapshot-timing refusal, which allows one declared re-snapshot;
   - `precheck_v29` result FAIL;
   - an agent that declines or refuses its task.
-- **W4:** a READ-LOG record with `refused` set (the §4 step 5c probe is > 0), or an agent that reports a refused, denied or failing reader call.
-- **Misrouted write:** the §4 step 3 count is > 0 after any run; or any file appears outside T, in PROD or in W (`git -C W status --porcelain` is not empty, apart from `__pycache__`); or `pwd -P` ≠ `T/repo` before a dispatch; or a step 7b `DIFF`.
-- **SEAL:** any S-class string (`SEAL`, `QUARANTINE`, W7, W6, a tool-artifact parse refusal, or the assembly-hash W5 string).
+- **W4:** a C5c `refused` > 0, or an agent that reports a refused, denied or failing reader call.
+- **Misrouted write:**
+  - a C5c `misroute` > 0 (a new file under the PROD or W ledger, or under the default archive);
+  - a C5c `wdirty` > 0 (W no longer clean);
+  - a C5c `prodnew` > 0 (a **new** PROD status entry under `docs/knowledgeos/chronological-read` compared with the step-0a baseline);
+  - `pwd -P` ≠ E before a dispatch;
+  - a C7b `DIFF`.
+- **SEAL:** any S-class string (`SEAL`, `QUARANTINE`, W7, W7a, W6, a tool-artifact parse refusal, or the assembly-hash W5 string).
 - **A failed check:** any step whose "Must hold" fails.
 
 ## 9. Evidence to commit after the rehearsal, and the report
 
-**Evidence directory.** Commit into W, under `<WCR>/audit-p3b/rehearsal/run-1/`, these files by name:
+**Evidence directory.** Commit into W, under `audit-p3b/rehearsal/run-1/` (relative to WCR), these files by name:
 
 | File | Content |
 |---|---|
@@ -270,10 +373,10 @@ Stop on any of these:
 | `PRECHECK.json` | byte copy of `T/scratch/PRECHECK.json` |
 | `S5-VERIFY-OB9100-R7.json` | byte copy of the verify report |
 | `INPUT-MANIFESTS.json`, `WITNESS-DIGESTS.json`, `WITNESS-UNIT-DIGESTS.json` | byte copies from `ECR/ledger-p3b-r2/OB9100-R7/` |
-| `ARCHIVE-SHA256.txt` | `sha256sum` of every file under `T/archive/OB9100/` (relative paths), plus the two snapshot directories |
+| `ARCHIVE-SHA256.txt` | `sha256sum` of every file under `T/archive/OB9100/` and under every `T/scratch/snap-*/` (relative paths) |
 | `REHEARSAL-REPORT.md` | the report (format below) |
 
-- **Not committed:** the transcripts, the archive and the environment. They stay in T, preserved and undeleted, until G3 decides.
+- **Not committed:** the transcripts, the archive, the environment and the PROD baseline. They stay under BASE, preserved and undeleted, until G3 decides.
 - **Commit.** Add the files by name only; no `git add -A`, no force, no history rewrite. The commit subject starts `exec(knowledgeos): R3 rehearsal run-1 evidence (OB9100)`.
 
 **Report format** (`REHEARSAL-REPORT.md`; authority: generated; synthetic ids only):
@@ -282,15 +385,24 @@ Stop on any of these:
    - the bound commit, `ENV.json branch_commit`, `activation_commit` and `inputs_commit`;
    - T;
    - `<M>`, `<D>` and `<S>`.
-2. **Step log:** for every §4 step, the command, exit code and UTC time; the precheck `tool_sha256_frozen`, compared with §2.
-3. **Per run** (6 rows): dispatch and completion time, completion status, and the counts of reader calls and READ-LOG refusals; the §8 probe values.
+2. **Step log:** for every §4 step, the command id, exit code and UTC time; the precheck `tool_sha256_frozen`, compared with §2; the integrity checks of steps 0a and 1.
+3. **Per run** (6 rows): dispatch and completion time, completion status, and the counts of reader calls and READ-LOG refusals; the C5c probe values after each run.
 4. **Verify:**
    - `result` and the predicates U, W, E, R and T;
    - the number of failures;
-   - every failure string with its class and the mapping row that matched;
-   - the batch class (the highest class present).
+   - every failure string with its class and the mapping row that matched (or "D by rule");
+   - the batch class (the highest class present; U only alone).
 5. **Criterion table:** (i), (ii), (iii) and (iv), each with its mechanical evidence (for (ii), the zero-id set compared with the four ids). Then the overall PASS or FAIL.
-6. **Residual A** by code (§5 (iv)), with the statement "no A threshold; G4 may still fail on A".
-7. **Outcome** per §6, and the next actor (the human at G3, or design re-entry).
+6. **Residual A** by code (§5 (iv)), with the statement "no A threshold; G4 may still fail on A". Where it applies, the §6 note that a different but correct agent judgement is not an instrument defect.
+7. **Outcome** per §6, and the next actor (the human at G3, or design re-entry). Any re-snapshot is reported as a deviation.
 8. **Stops and deviations,** if any. The not-validated list of §7 is restated by reference.
 9. **No interpretation:** no H1–H5 statements, no estimates, no theory statements.
+
+## 10. Proposals for G2
+
+Each item below is labelled "(proposal for G2)" in the text above. None binds until the G2 act accepts it.
+
+1. **D fails like X** (§5 "Other classes"). An unregistered string, including the D-BY-RULE list, fails the rehearsal and returns it to design (proposal for G2).
+2. **Snapshot workaround** (§4 notes). The archive reads a byte copy of the session transcript taken into a new directory under T (proposal for G2).
+3. **T outside the `personal/` directory** (§2). This is enforced by `make_env.py` from R3 r2 (proposal for G2).
+4. **One re-snapshot for snapshot timing** (§6), allowed only before a freeze is written. A timing X found only at verify cannot be redone (the final freeze is written once), so it counts as X, annotated, and the human decides (proposal for G2).
