@@ -643,9 +643,10 @@ class S1NoPath(unittest.TestCase):
 class AllowedMention(unittest.TestCase):
     """The allowed hold-out mention S9098 of rh-alpha-single (synthetic) in the slice and in the label's permitted
     object Write. W8 SEAL is label-aware for that Write and S3 honours the mention (no SEAL, no S3 quarantine hit) —
-    but the batch cannot PASS: G-01 (the S-id is not a 02-FILES discovery row: files_meta drops hold-out files) and the
-    slice-directory QUARANTINE scan of the SLICE-VIEW (scanned with no label context) both fail. A finding, recorded
-    (COVERAGE.md §4); not decided here (G1.5 / §3a item 5)."""
+    but the batch cannot PASS: G-01 (the S-id is not a 02-FILES discovery row: files_meta drops hold-out files). A
+    finding, recorded (COVERAGE.md §4); not decided here (G1.5 / §3a item 5). The second R2a effect — the slice-directory
+    QUARANTINE scan of the SLICE-VIEW with no label context — is FIXED by R2b item 4 (the view gets its label's context;
+    test_p3b_s5_r7_view_quarantine)."""
 
     @staticmethod
     def in_slice(st):
@@ -659,12 +660,12 @@ class AllowedMention(unittest.TestCase):
         self.in_slice(st)
         st["objects"][L1]["timeline"][1]["historical_position"] = "after the S9001 draft (compare S9098)"
 
-    def test_allowed_mention_in_the_slice_alone_fails_the_view_scan(self):
-        """No agent output carries the mention: the SLICE-VIEW, scanned without its label, fails QUARANTINE (class S)."""
+    def test_allowed_mention_in_the_slice_alone_passes_the_view_scan(self):
+        """No agent output carries the mention: since R2b item 4 the SLICE-VIEW is scanned with its label's context, as
+        the slice itself, so the allowed mention no longer fails QUARANTINE (R2a: it failed, class S)."""
         b = verify(state(), self.in_slice)
-        self.assertEqual(b["result"], "BATCH-FAIL")
-        self.assertEqual(sorted({x.split(" ", 1)[0] for x in b["failures"]}), ["QUARANTINE"], b["failures"])
-        self.assertEqual(batch_class(b["failures"]), "S")
+        self.assertEqual(b["failures"], [], b["failures"][:6])
+        self.assertEqual(b["result"], "BATCH-PASS")
 
     def test_allowed_mention_in_a_permitted_write(self):
         b = verify(state(), self.mutate)
@@ -673,8 +674,7 @@ class AllowedMention(unittest.TestCase):
         self.assertFalse([x for x in b["failures"] if "quarantine hit" in x], b["failures"][:6])
         self.assertGreater(b["evaluated"]["W.seal.label_aware"], 0)
         tags = sorted({x.split(" ", 1)[0] for x in b["failures"]})
-        self.assertEqual(tags, ["G-01", "QUARANTINE"], b["failures"])
-        self.assertTrue(any(x.startswith("QUARANTINE 1 materialized slice-directory file(s)") for x in b["failures"]))
+        self.assertEqual(tags, ["G-01"], b["failures"])           # R2b item 4: no slice-directory QUARANTINE any more
 
     def test_the_same_mention_in_a_reader_command_is_a_seal_stop(self):
         def m(st):

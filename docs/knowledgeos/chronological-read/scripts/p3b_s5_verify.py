@@ -55,7 +55,8 @@ Checks (any FAIL fails the batch; the tag prefixes each failure line):
   SEMANTIC   Tier Z: null, ROW-0, the exact H-11a note; Tier U: ROW-1..ROW-4 (ROW-0 only when the slice's mechanical
              rule is ROW-0); ROW-3/ROW-4 = slice semantic_status_mechanical; ROW-1/ROW-2 need d4/d5 evidence.
   AUDIT      cited S-ids only from the slice or non-refused reads of this batch.
-  QUARANTINE outputs and every file of the materialized slice directory scanned with c.quarantine_hits; non-refused
+  QUARANTINE outputs and every file of the materialized slice directory scanned with c.quarantine_hits (<label>.json
+             and, revision 7, <label>.view.txt with that label's context, R2b; every other file without); non-refused
              reads counted with the scanner's count_holdout_sids; a slice with family_md_status "QUARANTINED
              (addendum §6)" must carry an empty family_md. Counts only; any hit fails (→ P3B-ESC). This module never
              obtains the hold-out lists itself (H-19 guard): report strings are sanitized through the same helpers.
@@ -511,7 +512,9 @@ def verify(batch, root=None, run=None):
         if not os.path.isfile(fp):
             continue
         stem = fname[:-5] if fname.endswith(".json") else None
-        nl, nf = c.quarantine_hits(read_text(fp), stem if stem in labels else None)
+        if rev7 and fname.endswith(".view.txt"):       # R2b (G-LOG-0110, R2a finding): the SLICE-VIEW of <label> gets
+            stem = fname[:-len(".view.txt")]           # the label context of <label>.json (allowed mentions as S3 / W8;
+        nl, nf = c.quarantine_hits(read_text(fp), stem if stem in labels else None)    # label names stay strict)
         sq_l, sq_f, sq_n = sq_l + nl, sq_f + nf, sq_n + (1 if nl or nf else 0)
     if sq_l or sq_f:
         F.append(f"QUARANTINE {sq_n} materialized slice-directory file(s) carry {sq_l} hold-out label name(s) and {sq_f} "

@@ -112,6 +112,10 @@ S1-NO path: without the VERDICT-EVIDENCE-CONFLICT register record → `R7-R S1 <
 - `QUARANTINE 1 materialized slice-directory file(s) …` — the slice-directory scan passes the label context only for `<label>.json`; the SLICE-VIEW `<label>.view.txt` (v2.7) is scanned with no label, so the allowed mention in the slice is counted against it. This second effect does not depend on any agent output: any batch whose slice carries an allowed mention fails the slice-directory QUARANTINE scan (class S) — shown with the mention in the slice alone (`AllowedMention.test_allowed_mention_in_the_slice_alone_fails_the_view_scan`: the only failure tag is QUARANTINE).
 The coverage item "an allowed-mention token in a permitted Write" is therefore exercised as a variant (`AllowedMention`), not inside the PASS batch.
 
+**R2b update (G-LOG-0110, item 4).** The second effect is FIXED: for contract revision 7 the slice-directory scan gives `<label>.view.txt` the label context of `<label>.json` (`p3b_s5_verify.verify`; tests `test_p3b_s5_r7_view_quarantine`). The mention in the slice alone now reaches BATCH-PASS (`AllowedMention.test_allowed_mention_in_the_slice_alone_passes_the_view_scan`); the permitted-Write variant fails with `G-01` only. G-01 is unchanged (a human decision).
+
 ## 5. Use by R2b
 
 `build_state()` gives the whole state as data; `materialize_inputs(root, st, reader_abs=…, commit=…)` writes the pre-dispatch inputs (contract texts copied byte-identically, slices, SLICE-VIEWs, plan, BINARY-DECISIONS, manifest) under an isolated root; `run_outputs(st)` gives the ideal Writes per run and `st["reads"]` the ideal reader calls (the reference against which the rehearsal agents' outputs can be compared). The synthetic `files_meta`, `hubs`, hold-out sets and resolver contents must be served by the harness seam in place of the common module's (the tests do this in `world()`).
+
+R2b built this: `R2B-HARNESS.md` (isolated environment, resolver seam, runners, v2.9 pre-check, end-to-end dry run reaching BATCH-PASS with the counters of this batch's ideal run).
