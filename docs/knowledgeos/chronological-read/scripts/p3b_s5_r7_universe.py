@@ -63,8 +63,7 @@ FINAL_WRITES = ("file-reading-records.jsonl", "objects.jsonl", "register.jsonl",
 SYNTHESIS_WRITES = tuple(n for n in FINAL_WRITES if n != "file-reading-records.jsonl")
 ASSEMBLY_FILES = ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl")   # the batch assembly (v2.8 §2.7)
 LEDGER = "ledger-p3b-r2"
-TL_SUMMARY_KEYS = {f"first_{k}" for k in KINDS} | {"later_support", "later_refinement", "contradicted_by", "rejected_by",
-                                                   "current_lifecycle"}
+# TL_SUMMARY_KEYS (row 17) is loaded from the §3.5 annex below (C2)
 
 
 def sha(b):
@@ -101,12 +100,163 @@ def load_contract(addendum_bytes):
         r["_disc"] = DISCRIMINATORS.get(r["discriminator"])
         if r["_disc"] is None:
             F.append(f"R7-U contract: registry discriminator without an implemented predicate: {r['discriminator']!r}")
+    F += _annex_rows(text)[1]                       # C2: a malformed §3.5 annex is a contract violation too
     return reg, cons, F
 
 
 def load_frozen_contract(cr_root):
     with open(os.path.join(cr_root, ADDENDUM_PATH), "rb") as f:
         return load_contract(f.read())
+
+
+# ------------------------------------------------------------------ the §3.5 agent-output annex (v2.9; C2, H2 step 6)
+# The annex is a machine-read table between markers inside the frozen addendum, so ADDENDUM_SHA256 binds it. It is
+# loaded like the REGISTRY; the contract stays the sole authority (the annex is never generated from this code).
+ANNEX_BEGIN, ANNEX_END = "<!-- R7-ANNEX:BEGIN -->", "<!-- R7-ANNEX:END -->"
+ANNEX_COLUMNS = ("artifact", "key", "type", "required", "domain/format", "rule", "source")
+ANNEX_ARTIFACTS = ("ALL", "OBJ", "REG", "GAP", "FRR", "CALLS", "CLAIM", "CODE", "TOOL", "CE", "LINT", "RUN-MANIFEST",
+                   "READ-LOG")                      # the addendum's "Artifact codes" table (equality-tested)
+_ANNEX_CELL = re.compile(r"(?<!\\)\|")
+
+
+def _annex_status(source):
+    """The row's code status from its `source` column (§3.5 "Code status"): PENDING, doc, impl, agree, or None."""
+    if re.search(r"\bPENDING\b", source):
+        return "PENDING"
+    if re.search(r"(?:^|;\s*)doc\s*$", source):
+        return "doc"
+    if re.search(r"\bimpl\b", source):
+        return "impl"
+    if re.search(r"\bagree\b", source):
+        return "agree"
+    return None
+
+
+def _annex_rows(text):
+    """-> (rows, violations) of the table between the annex markers; never raises on a malformed table."""
+    if text.count(ANNEX_BEGIN) != 1 or text.count(ANNEX_END) != 1 or text.index(ANNEX_BEGIN) > text.index(ANNEX_END):
+        return [], ["R7-U contract: the R7 agent-output annex markers are missing or not exactly one pair (§3.5)"]
+    body = text.split(ANNEX_BEGIN)[1].split(ANNEX_END)[0]
+    lines = [l.strip() for l in body.strip().splitlines() if l.strip()]
+    cells = [[c.strip().replace("\\|", "|") for c in _ANNEX_CELL.split(l)[1:-1]] for l in lines]
+    F = []
+    if not lines or tuple(cells[0]) != ANNEX_COLUMNS or len(lines) < 2 or not re.fullmatch(r"\|(---\|)+", lines[1]):
+        return [], [f"R7-U contract: the annex header is not {' | '.join(ANNEX_COLUMNS)} with its rule line (§3.5)"]
+    rows, seen = [], set()
+    for n, c in enumerate(cells[2:], 1):
+        if len(c) != len(ANNEX_COLUMNS):
+            F.append(f"R7-U contract: annex row {n} has {len(c)} cells, not {len(ANNEX_COLUMNS)}")
+            continue
+        art, key, typ, req, dom, rule, src = c
+        codes = tuple(a.strip() for a in art.split(","))
+        bad = [a for a in codes if a not in ANNEX_ARTIFACTS]
+        if bad:
+            F.append(f"R7-U contract: annex row {n}: unknown artifact code {bad[0]!r}")
+        for a in codes:
+            if (a, key) in seen:
+                F.append(f"R7-U contract: annex: duplicate row address {a} · {key}")
+            seen.add((a, key))
+        rows.append({"artifact": art, "artifacts": codes, "key": key, "type": typ, "required": req, "domain": dom,
+                     "rule": rule, "source": src, "status": _annex_status(src), "address": f"{art} · {key}"})
+    if not rows:
+        F.append("R7-U contract: the annex has no row (§3.5)")
+    return rows, F
+
+
+def load_annex(addendum_bytes):
+    """-> (annex rows, violations). The rows are taken from the frozen addendum only (sha-checked, as load_contract)."""
+    F = []
+    if sha(addendum_bytes) != ADDENDUM_SHA256:
+        F.append("R7-U contract: the R7 addendum bytes differ from the frozen sha256 (G-LOG-0088)")
+    try:
+        text = addendum_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        return [], F + ["R7-U contract: the R7 addendum is not UTF-8"]
+    rows, G = _annex_rows(text)
+    return rows, F + G
+
+
+def load_frozen_annex(cr_root):
+    with open(os.path.join(cr_root, ADDENDUM_PATH), "rb") as f:
+        return load_annex(f.read())
+
+
+def _annex_cell(rows, art, key, col="domain"):
+    hits = [r for r in rows if r["artifact"] == art and r["key"] == key]
+    if len(hits) != 1:
+        raise ValueError(f"annex row {art} · {key}: {len(hits)} rows, exactly one required")
+    return hits[0][col]
+
+
+def _annex_set(rows, art, key):
+    """The items of the first {...} of the row's domain/format cell (backticks and the optional mark `?` dropped)."""
+    m = re.search(r"\{([^{}]*)\}", _annex_cell(rows, art, key))
+    if not m:
+        raise ValueError(f"annex row {art} · {key}: no {{...}} set in domain/format")
+    return tuple(x.strip().strip("`").rstrip("?") for x in m.group(1).split(","))
+
+
+# name -> the annex row (artifact, key) whose domain/format set the verifier loads at runtime (C2, task 2)
+ANNEX_BOUND = {
+    "STATES_KEYS": ("OBJ", "timeline[*].states"),
+    "EDGE_KEYS": ("OBJ", "dependency_edges[*]"),
+    "D45_KEYS": ("OBJ", "semantic_evidence.d4[*], semantic_evidence.d5[*]"),
+    "CENSUS_KEYS": ("OBJ", "census_reading_disagreements[*]"),
+    "SUPPLIED_BY_KEYS": ("OBJ", "absences.<dim>.supplied_by"),
+    "STATUS_BASIS_KEYS": ("OBJ", "status_basis.<field>"),
+    "SUPPORTING_EVIDENCE_KEYS": ("REG", "supporting_evidence[*]"),
+    "HISTORICAL_ANCHOR_KEYS": ("REG", "historical_anchor[*]"),
+    "TRACK_TAGS": ("OBJ", "track_composition"),
+    "REG_EPISTEMIC": ("REG", "epistemic_class"),
+    "SEED_TOPICS": ("REG", "topics"),
+    "CLAIM_TYPES": ("REG", "claim_type"),
+    "EXTERNAL_CORRESPONDENCE": ("REG", "external_correspondence"),
+    "TL_SUMMARY_KEYS": ("OBJ", "timeline_summary"),
+    "RECORD_KEYS": ("FRR", "(record)"),
+    "FACT_BASE_KEYS": ("FRR", "facts[*]"),
+    "PAIR_CHECK_KEYS": ("FRR", "pair_evidence_checks[*]"),
+    "FACT_KINDS": ("FRR", "facts[*].kind"),         # with FRR · facts[*].<kind field> for each kind's fields
+}
+_ANNEX_FROZENSETS = ("STATES_KEYS", "EDGE_KEYS", "D45_KEYS", "CENSUS_KEYS", "SUPPLIED_BY_KEYS", "STATUS_BASIS_KEYS",
+                     "SUPPORTING_EVIDENCE_KEYS", "HISTORICAL_ANCHOR_KEYS", "TRACK_TAGS", "RECORD_KEYS", "FACT_BASE_KEYS",
+                     "PAIR_CHECK_KEYS")
+
+
+def annex_values(rows):
+    """{name: value} of the ANNEX_BOUND closed sets, derived from the annex rows. A missing or unparsable row raises
+    ValueError (never a silent default)."""
+    out = {}
+    for name, (art, key) in ANNEX_BOUND.items():
+        if name == "FACT_KINDS":
+            continue
+        items = _annex_set(rows, art, key)
+        out[name] = frozenset(items) if name in _ANNEX_FROZENSETS else set(items) if name == "TL_SUMMARY_KEYS" \
+            else items
+    fields = {}
+    for part in _annex_cell(rows, "FRR", "facts[*].<kind field>").split(";"):
+        part = part.strip()
+        fields[part.split(" ", 1)[0]] = tuple(re.findall(r"`([^`]+)`", part))
+    kinds = _annex_set(rows, *ANNEX_BOUND["FACT_KINDS"])
+    if set(kinds) != set(fields) or any(not v for v in fields.values()):
+        raise ValueError("annex FRR · facts[*].<kind field> does not name the fields of exactly the fact kinds")
+    out["FACT_KINDS"] = {k: fields[k] for k in kinds}
+    return out
+
+
+def _frozen_annex_values():
+    """Import-time load of the annex next to these scripts. A malformed annex refuses (OSError, class S); the sha
+    binding itself is enforced where it always was — load_contract reports a differing addendum as R7-U contract."""
+    rows, F = load_frozen_annex(os.path.dirname(_HERE))
+    F = [x for x in F if "differ from the frozen sha256" not in x]
+    try:
+        if F:
+            raise ValueError("; ".join(F))
+        return annex_values(rows)
+    except ValueError as e:
+        raise OSError(f"REFUSED: the R7 agent-output annex does not load ({e})") from None
+
+
+ANNEX_VALUES = _frozen_annex_values()
 
 
 def _path_rx(p):
@@ -310,15 +460,19 @@ def validation_violations(obj):
 # Row 7a: the element key sets the annex states (closed: an unknown key fails, with or without an S-id). The register
 # record top level stays open (row 7b); superseded_by_sources is not in row 7a's list and keeps {source_id, position}
 # (B2: position optional and ignored). Missing-key rules are unchanged (row 7a closes the unknown-key side only).
-STATES_KEYS = frozenset({"epistemic_class", "quote", "step"})
-EDGE_KEYS = frozenset({"target_label", "kind", "source_id", "quote"})                   # no agent edge_class (D-6)
-D45_KEYS = frozenset({"source_id", "quote"})
-CENSUS_KEYS = frozenset({"dimension", "source_id", "anchor", "quote", "stage1_terms"})
-SUPPLIED_BY_KEYS = frozenset({"source_id", "anchor", "quote"})
-STATUS_BASIS_KEYS = frozenset({"sources", "rule_or_reasoning", "epistemic_class", "what_says_this",
-                               "what_would_make_this_wrong", "anti_projection"})
-SUPPORTING_EVIDENCE_KEYS = frozenset({"source_id", "anchor", "quote", "evidence_kind"})
-HISTORICAL_ANCHOR_KEYS = frozenset({"source_id", "historical_position", "date_basis"})
+# C2 (G-LOG-0110/0111; H2 step 6): the closed key and value sets below are LOADED from the §3.5 annex (ANNEX_BOUND
+# names each one's row); constants the annex states only in prose stay here and are equality-tested against it
+# (tests/test_p3b_s5_r7_annex.py: STATUS_BASIS_CLASSES, VERIFIED_FIELDS, VERIFIED_SEMANTIC_RULES, EXECUTION_IMPACT,
+# AUTHOR_ROLE, PROPOSED_TOPIC, CLASSES, KINDS, the write sets).
+STATES_KEYS = ANNEX_VALUES["STATES_KEYS"]
+EDGE_KEYS = ANNEX_VALUES["EDGE_KEYS"]                                                     # no agent edge_class (D-6)
+D45_KEYS = ANNEX_VALUES["D45_KEYS"]
+CENSUS_KEYS = ANNEX_VALUES["CENSUS_KEYS"]
+SUPPLIED_BY_KEYS = ANNEX_VALUES["SUPPLIED_BY_KEYS"]
+STATUS_BASIS_KEYS = ANNEX_VALUES["STATUS_BASIS_KEYS"]
+SUPPORTING_EVIDENCE_KEYS = ANNEX_VALUES["SUPPORTING_EVIDENCE_KEYS"]
+HISTORICAL_ANCHOR_KEYS = ANNEX_VALUES["HISTORICAL_ANCHOR_KEYS"]
+TL_SUMMARY_KEYS = ANNEX_VALUES["TL_SUMMARY_KEYS"]                                         # row 17: exactly ten keys
 # Row 30a: the status_basis text fields
 STATUS_BASIS_TEXT = ("rule_or_reasoning", "what_says_this", "what_would_make_this_wrong")
 # Row 31a (rev3 §11.1 "VERIFIED — only for mechanical fields"): SOURCE / INFERENCE; VERIFIED only on the entries of the
@@ -326,21 +480,17 @@ STATUS_BASIS_TEXT = ("rule_or_reasoning", "what_says_this", "what_would_make_thi
 STATUS_BASIS_CLASSES = ("SOURCE", "INFERENCE")
 VERIFIED_FIELDS = ("tier", "pair_breakdown", "hub")
 VERIFIED_SEMANTIC_RULES = ("ROW-0", "ROW-3", "ROW-4")
-# Row 31d (rev3 §14.5): the four track tags
-TRACK_TAGS = frozenset({"TRACK-A-PHASE-MEASURE", "TRACK-A-VERIFICATION-CLUSTER-UNCONFIRMED", "TRACK-B-GAP-DISCOVERY",
-                        "UNCLASSIFIED"})
-# Row 31b (rev3 §11 layer table B and C; §11.1): the six layer-B/C classes of a register record
-REG_EPISTEMIC = ("RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "EXTERNAL-THEORY-COMPARISON", "RESEARCH-SUGGESTION",
-                 "HYPOTHESIS", "THEORY-CANDIDATE")
-# Row 32a (rev3 §13.3): the seed topics, or PROPOSED:<NAME> ("Extensibility")
-SEED_TOPICS = ("CONTRADICTION", "AMBIGUITY", "HIDDEN-DISTINCTION", "POSSIBLE-DUPLICATE", "TERMINOLOGY-INSTABILITY",
-               "TYPE-DRIFT", "INVARIANT-CANDIDATE", "TRANSITION-RULE-CANDIDATE", "MATHEMATICAL-STRUCTURE",
-               "MEASUREMENT-PROBLEM", "COUNTEREXAMPLE", "ONTOLOGY-GAP", "UNRESOLVED-RELATIONSHIP", "IMPORTANT-ABSENCE",
-               "HINDSIGHT-RISK", "CROSS-TRACK", "VERDICT-EVIDENCE-CONFLICT")
+# Row 31d (rev3 §14.5): the four track tags (annex OBJ · track_composition)
+TRACK_TAGS = ANNEX_VALUES["TRACK_TAGS"]
+# Row 31b (rev3 §11 layer table B and C; §11.1): the six layer-B/C classes of a register record (annex REG ·
+# epistemic_class)
+REG_EPISTEMIC = ANNEX_VALUES["REG_EPISTEMIC"]
+# Row 32a (rev3 §13.3): the seed topics (annex REG · topics), or PROPOSED:<NAME> ("Extensibility"; kept, prose)
+SEED_TOPICS = ANNEX_VALUES["SEED_TOPICS"]
 PROPOSED_TOPIC = re.compile(r"PROPOSED:\S+")
-# Row 32b: claim_type (rev3 §13.9b, closed) and external_correspondence (rev3 §13.12 item 5)
-CLAIM_TYPES = ("EMPIRICAL-GENERALIZATION", "HISTORICAL", "DEFINITIONAL", "STRUCTURAL", "EXPLANATORY")
-EXTERNAL_CORRESPONDENCE = ("CORRESPONDS", "CORRESPONDS-PARTIALLY", "DOES-NOT-CORRESPOND", "NOT-DETERMINED")
+# Row 32b: claim_type (rev3 §13.9b, closed) and external_correspondence (rev3 §13.12 item 5), from the annex
+CLAIM_TYPES = ANNEX_VALUES["CLAIM_TYPES"]
+EXTERNAL_CORRESPONDENCE = ANNEX_VALUES["EXTERNAL_CORRESPONDENCE"]
 # Row 32c: execution_impact per kind (rev3 §13.7 item 9; §13.8 "Fields")
 EXECUTION_IMPACT = {"SUGGESTION-RESEARCH": ("NONE", "DEFER-TO-P4+", "AFFECTS-METHOD"),
                     "SUGGESTION-METHOD": ("NONE", "DEFER-TO-P4+", "AFFECTS-METHOD"),

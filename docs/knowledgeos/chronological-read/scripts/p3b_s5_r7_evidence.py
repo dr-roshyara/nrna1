@@ -20,13 +20,15 @@ _s.loader.exec_module(U)
 r5 = U.r5
 
 READING_STATES = r5.READING_STATES
-FACT_KINDS = {"TIMELINE": ("change_candidate",), "BIRTH": ("birth_kind",), "ABSENCE": ("dimension", "finding"),
-              "DEPENDENCY": ("target_label",), "CONTRADICTION": ("contradicts_source",), "TWO-CONCEPT": ("concepts",),
-              "LIFECYCLE": ("lifecycle",), "CENSUS": ("dimension",), "OMQ14": ("type",)}
+# C2 (G-LOG-0110/0111; H2 step 6): the fact kinds with their fields and the closed FRR element key sets are LOADED
+# from the R7 addendum §3.5 annex (U.ANNEX_BOUND names the rows: FRR · facts[*].kind with FRR · facts[*].<kind field>,
+# FRR · (record), FRR · facts[*], FRR · pair_evidence_checks[*]).
+FACT_KINDS = U.ANNEX_VALUES["FACT_KINDS"]
 # v2.9 G1.5 rows 7a / 31c (CONTRACT-WINS, G-LOG-0111): the closed FRR element key sets and the fact enums
-RECORD_KEYS = frozenset({"source_id", "reading_state", "facts", "pair_evidence_checks"})
-FACT_BASE_KEYS = frozenset({"fact_id", "kind", "quote"})
-PAIR_CHECK_KEYS = frozenset({"pair_id", "supports", "quote"})
+RECORD_KEYS = U.ANNEX_VALUES["RECORD_KEYS"]
+FACT_BASE_KEYS = U.ANNEX_VALUES["FACT_BASE_KEYS"]
+PAIR_CHECK_KEYS = U.ANNEX_VALUES["PAIR_CHECK_KEYS"]
+# kept (shared with R6 / the `births` keys), equality-tested against FRR · facts[*].finding / .birth_kind (C2)
 FINDINGS = U.r6.FINDINGS                            # DEFINES / MENTIONS / NONE (R7 addendum §3.3 ABSENCE; R6 P)
 BIRTH_KINDS = tuple(U.KINDS)                        # the five lower-case `births` keys
 WS = frozenset("\t\n\r ")
