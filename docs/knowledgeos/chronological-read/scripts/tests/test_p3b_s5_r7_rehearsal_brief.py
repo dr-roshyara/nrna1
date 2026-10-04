@@ -545,6 +545,13 @@ class Procedure(unittest.TestCase):
         self.assertIn("**Worktree integrity (B2).**", t)
         self.assertIn("- **Integrity:** step 0a or step 1 does not print `INTEGRITY-OK`", t)
 
+    def test_every_git_status_uses_no_optional_locks(self):
+        """Re-check N1: a `git status` of PROD or W must not refresh the index (no write to that .git)."""
+        uses = re.findall(r"git((?: [^ |;)`]+)*?) status --porcelain", brief())
+        self.assertGreaterEqual(len(uses), 6)
+        for u in uses:
+            self.assertTrue(u.startswith(" --no-optional-locks"), u)
+
     def test_prompts_are_sent_verbatim_with_nothing_added(self):
         self.assertIn("send the emitted prompt file verbatim; add nothing (it already starts with the binding line)",
                       brief())
