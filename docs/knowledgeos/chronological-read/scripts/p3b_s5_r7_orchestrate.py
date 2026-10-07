@@ -758,13 +758,14 @@ def assemble(batch, root=CR, analysis_date=None, model_id=None, check=False, arc
             inputs[_rel(root, p)] = None
             idrx = re.compile(re.escape(f"{batch}-R7:{batch}:{pre}") + r"(\d+)")
             for i, r in enumerate(recs, 1):
-                # R3′ (brief r4 R2; run-1 evaluation): one rule, three distinguishable diagnostics. The first token stays
-                # `R3′`, so the frozen A1 row (EG6-SPEC-A-v2 §3, agent-record cause R3′) is unchanged.
-                if "working_label" not in r:
-                    raise Refused(f"R3′ [MISSING] {_rel(root, p)}: record {i} has no working_label key")
-                if not isinstance(r["working_label"], str) or not r["working_label"]:
-                    raise Refused(f"R3′ [MALFORMED] {_rel(root, p)}: record {i} working_label is not a non-empty string")
-                if r["working_label"] != lab:
+                # R3′ (brief r4 R2; run-1 evaluation): the gate is the unchanged predicate; only the diagnostic carries a
+                # sub-code. The first token stays `R3′`, so the frozen A1 row (EG6-SPEC-A-v2 §3) still names it.
+                wl = r.get("working_label")
+                if wl != lab:
+                    if "working_label" not in r:
+                        raise Refused(f"R3′ [MISSING] {_rel(root, p)}: record {i} has no working_label key")
+                    if not isinstance(wl, str) or not wl:
+                        raise Refused(f"R3′ [MALFORMED] {_rel(root, p)}: record {i} working_label is not a non-empty string")
                     raise Refused(f"R3′ [MISMATCH] {_rel(root, p)}: record {i} names a label other than its run's plan owner")
                 m = idrx.fullmatch(r.get(fld)) if isinstance(r.get(fld), str) else None
                 if not m or not 1000 * L + 1 <= int(m.group(1)) <= 1000 * L + 999:

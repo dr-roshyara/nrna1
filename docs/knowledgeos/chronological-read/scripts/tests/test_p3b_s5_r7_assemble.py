@@ -1053,6 +1053,8 @@ class Refusals(unittest.TestCase):
             for sub, mut in (("[MISSING]", lambda r: {k: v for k, v in r.items() if k != "working_label"}),
                              ("[MALFORMED]", lambda r: dict(r, working_label=None)),
                              ("[MALFORMED]", lambda r: dict(r, working_label="")),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=7)),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=[lab])),     # right value, wrong type
                              ("[MISMATCH]", lambda r: dict(r, working_label=EMPTY))):
                 root = work()
                 ls = lines_of(root, rel)
