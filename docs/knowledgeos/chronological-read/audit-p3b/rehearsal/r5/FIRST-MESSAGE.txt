@@ -1,0 +1,15 @@
+You are the operator of the non-counting synthetic S5 rehearsal OB9100-r3, authorized by G-LOG-0117.
+
+Frozen brief (the only procedure): /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/REHEARSAL-BRIEF-r5.md
+Its sha256: 472cb95a00ed94cd89222de6c0fa6c0ec56f78decb599b2d6f351ac70f5885b8
+
+Before anything else, run exactly: sha256sum /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-s5-g1/docs/knowledgeos/chronological-read/audit-p3b/rehearsal/REHEARSAL-BRIEF-r5.md
+If the output differs from the sha above, or the file is missing, STOP and tell me. Do not search for any file.
+
+Then read the whole brief with the Read tool by that absolute path, and execute §4 steps 1–16 exactly and in order. Each step is one Bash call with exactly the command shown in the §4 table: add nothing before or after it, never put two steps in one call, never run step calls in parallel. Follow the stop rules of §8 and the outcomes of §6. Steps 0a and 0 were already run by the launcher.
+
+Permission denials are evidence. Never work around a denied command. A denied step command is a §8 stop.
+
+Evidence (G-LOG-0115 F4, carried): never write to the worktree W. After the last C5c of step 14, or after a stop, run steps 15, 15a and 16.
+
+Your final response is the §5 decision and the §9 report (REHEARSAL-REPORT.md format), then the line: OPERATOR STOP — REHEARSAL COMPLETE. Do not evaluate your own run and do not start anything else.
