@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""R3 (G-LOG-0110: package v4.1 §5, §6 G2): drift guard for the FROZEN rehearsal brief, from r4
-audit-p3b/rehearsal/REHEARSAL-BRIEF-r4.md (r3, REHEARSAL-BRIEF.md, is the byte-unchanged record of the FAILED run-1),
+"""R3 (G-LOG-0110: package v4.1 §5, §6 G2): drift guard for the FROZEN rehearsal brief, from r5
+audit-p3b/rehearsal/REHEARSAL-BRIEF-r5.md (r3, REHEARSAL-BRIEF.md, and r4, REHEARSAL-BRIEF-r4.md, are the byte-unchanged
+records of the FAILED run-1 and run-2),
 and the cause-class coverage of every R7 failure string (review B1).
 
 The brief is approved at G2 by its sha256. These tests break when anything the brief binds drifts:
@@ -40,8 +41,14 @@ import precheck_v29 as PC                           # noqa: E402
 import rehearsal_batch as RB                        # noqa: E402
 import test_p3b_s5_r7_rehearsal_batch as R2A        # noqa: E402
 
-BRIEF_REL = "audit-p3b/rehearsal/REHEARSAL-BRIEF-r4.md"
-CHECKFILE_REL = "audit-p3b/rehearsal/REHEARSAL-BOUND-r4.sha256"
+BRIEF_REL = "audit-p3b/rehearsal/REHEARSAL-BRIEF-r5.md"
+CHECKFILE_REL = "audit-p3b/rehearsal/REHEARSAL-BOUND-r5.sha256"
+# r4 (approved at G-LOG-0115; the record of run-2): never modified
+R4_BRIEF_REL, R4_BRIEF_SHA = ("audit-p3b/rehearsal/REHEARSAL-BRIEF-r4.md",
+                              "1113065030087eb7c53e54455d3cc57cde0532a8e411a92ef058be3351e338da")
+R5 = os.path.join(REH, "r5")
+# bound by the G2 act, not by the brief (the first message names the brief's own sha)
+FIRST_MESSAGE_REL = "audit-p3b/rehearsal/r5/FIRST-MESSAGE.txt"
 # r3 (approved at G-LOG-0112; the record of run-1): never modified
 R3_BRIEF_REL, R3_BRIEF_SHA = ("audit-p3b/rehearsal/REHEARSAL-BRIEF.md",
                               "c2c9adced18b225092efc44122211a4684f67181c6f107a3c005fbbca1001993")
@@ -432,7 +439,7 @@ class BoundCommit(unittest.TestCase):
         changed = {p for p in (out + unt).split("\n") if p.strip() and "__pycache__" not in p}
         copied = sorted(p for p in changed if p.startswith("prompts/") or re.fullmatch(r"scripts/[^/]+\.py", p))
         self.assertEqual(copied, [], "a file make_env copies differs from the bound commit: re-freeze the brief")
-        allowed = {BRIEF_REL, TEST_REL, CHECKFILE_REL} | set(bound_shas())
+        allowed = {BRIEF_REL, TEST_REL, CHECKFILE_REL, FIRST_MESSAGE_REL} | set(bound_shas())
         drift = sorted(p for p in changed if p not in allowed and not p.startswith("audit-p3b/rehearsal/run-"))
         self.assertEqual(drift, [], "a tool path differs from the bound commit and is not bound by bytes")
 
@@ -540,12 +547,13 @@ class Procedure(unittest.TestCase):
 
     def test_step_0a_and_step_1_verify_the_worktree_bytes(self):
         t = brief()
-        for step in ("| 0a |", "| 1 |"):
-            row = next(l for l in t.split("\n") if l.startswith(step))
+        c1 = _read(os.path.join(R5, "steps", "C1.sh"))      # r5: step 1 is `bash r5/steps/C1.sh`
+        for step, text in (("| 0a |", next(l for l in t.split("\n") if l.startswith("| 0a |"))), ("C1.sh", c1)):
             with self.subTest(step=step):
-                self.assertIn("status --porcelain", row)
-                self.assertIn("--is-ancestor", row)
-                self.assertIn(f"sha256sum -c {CHECKFILE_REL}", row)
+                self.assertIn("status --porcelain", text)
+                self.assertIn("--is-ancestor", text)
+                self.assertIn(f"sha256sum -c", text)
+                self.assertIn(os.path.basename(CHECKFILE_REL), text)
         self.assertIn("**Worktree integrity (B2).**", t)
         self.assertIn("- **Integrity:** step 0a or step 1 does not print `INTEGRITY-OK`", t)
 
@@ -600,10 +608,9 @@ class RepairR4(unittest.TestCase):
         """R4 / obs. 5: the probes count files under PROD/.git (W's worktree metadata) written after ENV.json."""
         t = brief()
         probe = "gitnew=$(find $P/.git -newer $T/ENV.json -type f 2>/dev/null | wc -l)"
-        for cid in ("# C3", "# C5c"):
-            cmd = t.split(cid, 1)[1].split("\n", 2)[1]
+        for cid in ("C3", "C5c"):                         # r5: the commands live in the bound step scripts
             with self.subTest(cmd=cid):
-                self.assertIn(probe, cmd)
+                self.assertIn(probe, _read(os.path.join(R5, "steps", cid + ".sh")))
         self.assertIn("`misroute=0 gitnew=0 wdirty=0 prodnew=0 refused=0`", t)
         self.assertIn("- a C3 or C5c `gitnew` > 0", t)
         self.assertIn("**do not prove complete isolation**", t)
@@ -613,13 +620,124 @@ class RepairR4(unittest.TestCase):
         t = brief()
         self.assertIn("It never searches for the brief.", t)
         self.assertIn("- **Hand-off (r4 N1):**", t)
-        self.assertIn("runs no `git` command on PROD or W except the literal commands of this brief", t)
+        self.assertIn("The session runs no `git` command and no filesystem search", t)   # r5 wording (deny list)
 
     def test_new_run_identity_and_evidence_namespace(self):
         t = brief()
         self.assertNotIn("s5-rehearsal/OB9100-r1/env", t)
-        self.assertIn("/roshyara/s5-rehearsal/OB9100-r2/env", t)
-        self.assertIn("`audit-p3b/rehearsal/run-2/`", t)
+        self.assertNotIn("s5-rehearsal/OB9100-r2/env", t)
+        self.assertIn("/roshyara/s5-rehearsal/OB9100-r3/env", t)
+        self.assertIn("audit-p3b/rehearsal/run-3/", t)
+
+
+class RepairR5(unittest.TestCase):
+    """The r5 operational repair after the FAILED run-2 (evaluation causes 1 and 2; deviations (a), (c), (d), (e))."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, R5)
+        import gen_steps
+        import r5_tools
+        cls.G, cls.T5 = gen_steps, r5_tools
+        cls.settings = __import__("json").loads(_read(os.path.join(R5, "OPERATOR-SETTINGS.json")))
+
+    def test_r3_and_r4_briefs_are_byte_unchanged(self):
+        self.assertEqual(_sha(os.path.join(CR, R3_BRIEF_REL)), R3_BRIEF_SHA)
+        self.assertEqual(_sha(os.path.join(CR, R4_BRIEF_REL)), R4_BRIEF_SHA)
+
+    def test_step_scripts_and_settings_regenerate_byte_for_byte(self):
+        r = subprocess.run([sys.executable, "-B", os.path.join(R5, "gen_steps.py"), "--check"], capture_output=True,
+                           text=True)
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "OK"), r.stdout + r.stderr)
+
+    def test_step_bodies_are_the_r4_commands_with_only_the_declared_substitutions(self):
+        r4 = self.G.r4_commands()
+        for cid in self.G.SCRIPT_IDS:
+            body = _read(os.path.join(R5, "steps", cid + ".sh")).split("\n", 3)[3].rstrip("\n").split("\n")[-1]
+            back = (body.replace("s5-rehearsal/OB9100-r3", "s5-rehearsal/OB9100-r2").replace(self.G.MODEL, "<M>")
+                    .replace("REHEARSAL-BOUND-r5.sha256", "REHEARSAL-BOUND-r4.sha256").replace(self.G.SD, "<SD>")
+                    .replace("<SD>.jsonl", "<S>").replace('N="$1";', "N=snap-1;"))
+            with self.subTest(step=cid):
+                self.assertEqual(back, r4[cid])
+
+    def test_annex_s_equals_the_step_scripts(self):
+        ann = _block(brief(), "STEP-SCRIPTS")
+        for cid, text in self.G.scripts().items():
+            with self.subTest(step=cid):
+                self.assertIn(f"**{cid}.sh**\n```\n" + text.split("\n", 3)[3].rstrip("\n") + "\n```", ann)
+
+    def test_every_bash_step_of_the_table_is_allowed_and_every_allowed_step_is_in_the_brief(self):
+        t = brief()
+        # stand-alone steps and the step script inside the M6 marker command
+        table = set(re.findall(r"(bash " + re.escape(self.G.STEPS) + r"/[A-Za-z0-9]+\.sh(?: snap-[12]b?)?)(?=`)", t))
+        table |= {f"bash {self.G.STEPS}/C7.sh {n}" for n in ("snap-1b", "snap-2b") if f"`{n}`" in t}
+        allowed = {r[5:-1] for r in self.settings["permissions"]["allow"] if r.startswith("Bash(bash ")}
+        self.assertEqual(table, allowed)
+        self.assertIn(f"Bash(bash {self.G.STEPS}/M6.sh)", self.settings["permissions"]["allow"])
+
+    def test_deny_list_blocks_git_search_and_decoration(self):
+        deny = set(self.settings["permissions"]["deny"])
+        for c in ("git", "find", "ls", "cat", "grep", "locate", "date", "echo", "printf"):
+            with self.subTest(cmd=c):
+                self.assertIn(f"Bash({c} *)", deny)
+        self.assertEqual(self.settings.get("env"), {"GIT_OPTIONAL_LOCKS": "0"})
+
+    def test_launcher_runs_the_literal_steps_0a_and_0_and_the_declared_invocation(self):
+        t, launcher = brief(), _read(os.path.join(R5, "launch_rehearsal.sh"))
+        for step in ("| 0a |", "| 0 |"):
+            row = next(l for l in t.split("\n") if l.startswith(step))
+            cmd = re.search(r"\| `(python3 -B .*?)` \|", row).group(1)
+            with self.subTest(step=step):
+                self.assertIn("\n" + cmd + " || {", launcher)
+        inv = ('exec claude --safe-mode --model claude-opus-5-5 --permission-mode dontAsk --settings "$SETTINGS" '
+               '--session-id "$SID" "$(cat "$FM")"')
+        self.assertIn(inv, launcher)
+        self.assertIn(f"SID={self.G.OPERATOR_SESSION_ID}", launcher)
+        self.assertIn(f"--session-id {self.G.OPERATOR_SESSION_ID}", t)
+        self.assertIn("--safe-mode --model claude-opus-5-5 --permission-mode dontAsk", t)
+
+    def test_c2_tests_the_fixed_transcript(self):
+        c2 = _read(os.path.join(R5, "steps", "C2.sh"))
+        self.assertIn(f"test -f {self.G.S} ", c2)
+        self.assertNotIn("ls -t", c2)
+
+    def test_probe_result_passes_for_the_current_settings(self):
+        res = __import__("json").loads(_read(os.path.join(R5, "PROBE-RESULT.txt")))
+        self.assertEqual(res["result"], "PASS")
+        self.assertEqual(res["settings_sha256"], _sha(os.path.join(R5, "OPERATOR-SETTINGS.json")))
+        self.assertEqual((res["expected_allowed_but_denied"], res["expected_denied_but_not_denied"]), ([], []))
+
+    def test_r5_package_names_no_run2_or_run1_environment(self):
+        for name in sorted(os.listdir(R5)) + ["steps/" + n for n in sorted(os.listdir(os.path.join(R5, "steps")))]:
+            p = os.path.join(R5, name)
+            if os.path.isfile(p) and name not in ("RUN3-EVALUATOR-PROMPT.md", "PROBE-RESULT.txt"):
+                with self.subTest(file=name):
+                    self.assertNotIn("OB9100-r2/env", _read(p))
+                    self.assertNotIn("OB9100-r1/env", _read(p))
+
+    def test_transcript_tools_refuse_ambiguity(self):
+        import json as _j
+        import tempfile
+        d = tempfile.mkdtemp()
+
+        def tr(*texts):
+            p = os.path.join(d, f"t{len(os.listdir(d))}.jsonl")
+            with open(p, "w", encoding="utf-8") as f:
+                for i, x in enumerate(texts):
+                    f.write(_j.dumps({"type": "assistant", "timestamp": f"2026-10-08T00:00:0{i}Z",
+                                      "message": {"content": [{"type": "text", "text": x}]}}) + "\n")
+            return p
+        stop = self.T5.OPERATOR_STOP
+        self.assertEqual(self.T5.operator_output(tr("a", f"report\n{stop}.\n")), f"report\n{stop}.")
+        for bad in (tr("a", "b"), tr(f"x {stop}", f"y {stop}")):
+            with self.assertRaises(self.T5.Refused):
+                self.T5.operator_output(bad)
+        with self.assertRaises(self.T5.Refused):
+            self.T5.evaluator_message("{{BRIEF_SHA}} {{BRIEF_SHA}} {{FM_SHA}} {{OPERATOR_OUTPUT}}", "o", "b", "f")
+        prompt = _read(os.path.join(R5, "RUN3-EVALUATOR-PROMPT.md"))
+        msg = self.T5.evaluator_message(prompt, "OP", "BRIEF", "FM")
+        self.assertNotIn("{{BRIEF_SHA}}", msg)
+        self.assertNotIn("{{OPERATOR_OUTPUT}}", msg)
 
 
 if __name__ == "__main__":

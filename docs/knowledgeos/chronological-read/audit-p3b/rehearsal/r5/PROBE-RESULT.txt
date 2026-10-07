@@ -1,0 +1,12 @@
+{
+ "claude_version": "2.1.293 (Claude Code)",
+ "settings_sha256": "5982e365218cb91e3289278038881a8a0cfc9992a8269ad4c29cfc40b7daa12f",
+ "allowed_expected": 22,
+ "denied_expected": 8,
+ "denials_recorded": 10,
+ "expected_allowed_but_denied": [],
+ "expected_denied_but_not_denied": [],
+ "subagent_reader_allowed_and_subagent_ls_cat_denied": true,
+ "base_created": false,
+ "result": "PASS"
+}
