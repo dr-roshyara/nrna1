@@ -56,3 +56,14 @@
 **Status path:** OBSERVED → EXPLORATORY → HYPOTHESIS → FORMALIZED → EMPIRICALLY-SUPPORTED → INDEPENDENTLY-CORROBORATED → CANONICAL. **Exits:** COUNTEREXAMPLE-FOUND, REJECTED, OPEN.
 
 **ML is candidate-generation only,** after adjudication. It covers embedding-based clustering of labels and near-duplicate detection, compared with a lexical (TF-IDF) baseline and a graph baseline. It never decides a status.
+
+**Pass 0c: instrument sensitivity at S5 scale** (`research/SENSITIVITY-v1.md`, EXPLORATORY; synthetic only; `prereg_v1.py` unchanged). Two fresh-context reviews: PASS_WITH_LIMITATIONS, all findings addressed.
+
+| H | Fitness at n ≈ 1,975 | Consequence for the verdict |
+|---|---|---|
+| H1 | calibrated; detects stickiness ρ ≥ 0.05 at α/5 | a positive result still needs the source-versus-agent competing model (identifiability) |
+| H4 | calibrated; high power from 50 objects with ≥ 2 dated, non-tied births | untested in the tie-dominated regime (the pilot's regime) |
+| H5 | **detects only exact closure**; power for near-implications (ε > 0) → 0 as n grows | an H5 null at S5 reads "insufficient evidence for approximate closure", unless P1 is decided **before** S5 data |
+| H2, H3 | may stay UNTESTABLE; H2 is method-constrained | needs a pre-registered verdict rule for UNTESTABLE (P2) |
+
+Proposals P1–P3 are **human decisions**, valid only before any S5 data are seen.
