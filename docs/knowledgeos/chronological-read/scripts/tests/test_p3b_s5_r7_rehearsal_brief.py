@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""R3 (G-LOG-0110: package v4.1 §5, §6 G2): drift guard for the FROZEN rehearsal brief
-audit-p3b/rehearsal/REHEARSAL-BRIEF.md, and the cause-class coverage of every R7 failure string (review B1).
+"""R3 (G-LOG-0110: package v4.1 §5, §6 G2): drift guard for the FROZEN rehearsal brief, from r4
+audit-p3b/rehearsal/REHEARSAL-BRIEF-r4.md (r3, REHEARSAL-BRIEF.md, is the byte-unchanged record of the FAILED run-1),
+and the cause-class coverage of every R7 failure string (review B1).
 
 The brief is approved at G2 by its sha256. These tests break when anything the brief binds drifts:
   - every sha in its BOUND-SHAS block equals the current file, and the sha256sum check file REHEARSAL-BOUND.sha256
@@ -39,8 +40,11 @@ import precheck_v29 as PC                           # noqa: E402
 import rehearsal_batch as RB                        # noqa: E402
 import test_p3b_s5_r7_rehearsal_batch as R2A        # noqa: E402
 
-BRIEF_REL = "audit-p3b/rehearsal/REHEARSAL-BRIEF.md"
-CHECKFILE_REL = "audit-p3b/rehearsal/REHEARSAL-BOUND.sha256"
+BRIEF_REL = "audit-p3b/rehearsal/REHEARSAL-BRIEF-r4.md"
+CHECKFILE_REL = "audit-p3b/rehearsal/REHEARSAL-BOUND-r4.sha256"
+# r3 (approved at G-LOG-0112; the record of run-1): never modified
+R3_BRIEF_REL, R3_BRIEF_SHA = ("audit-p3b/rehearsal/REHEARSAL-BRIEF.md",
+                              "c2c9adced18b225092efc44122211a4684f67181c6f107a3c005fbbca1001993")
 TEST_REL = "scripts/tests/test_p3b_s5_r7_rehearsal_brief.py"
 BRIEF = os.path.join(CR, BRIEF_REL)
 CHECKFILE = os.path.join(CR, CHECKFILE_REL)
@@ -568,6 +572,54 @@ class Procedure(unittest.TestCase):
         t = brief()
         self.assertGreaterEqual(t.count("(proposal for G2)"), 4)
         self.assertIn("## 10. Proposals for G2", t)
+
+
+class RepairR4(unittest.TestCase):
+    """The r4 design-repair round after the FAILED run-1 (evaluation obs. 1, 2, 5; deviations 1, 7, 8)."""
+
+    def test_r3_brief_is_byte_unchanged(self):
+        self.assertEqual(_sha(os.path.join(CR, R3_BRIEF_REL)), R3_BRIEF_SHA)
+
+    def test_a1_assembly_block_restates_the_frozen_a1_row(self):
+        """R3 / obs. 1: the brief restates the A1 row's assembly causes verbatim from EG6-SPEC-A-v2 §3."""
+        sec = _read(EG6).split("**[D] Mechanical mapping**", 1)[1].split("**Residual non-mechanical cases**", 1)[0]
+        a1 = [l for l in sec.split("\n") if l.startswith("|") and l.rstrip().endswith("| **A1** |")]
+        self.assertEqual(len(a1), 1)
+        cause = "`ASSEMBLY-REFUSED` with an agent-record cause (R2–R4, R3′, R11)"
+        self.assertIn(cause, a1[0])
+        self.assertIn(f"- {cause} → **A1**", _block(brief(), "A1-ASSEMBLY"))
+
+    def test_section_6_has_the_pre_verify_a1_row(self):
+        """R3 / obs. 2: the row states class, terminal failure, no automatic retry, a new G2 act and fresh namespaces."""
+        row = next(l for l in brief().split("\n") if l.startswith("| **A1 assembly refusal before verify**"))
+        for s in ("**Class A1.**", "permanently FAILED", "**No automatic retry**", "**new G2 act**",
+                  "fresh rehearsal id, fresh BASE and T, a fresh session and a fresh evidence directory"):
+            self.assertIn(s, row)
+
+    def test_gitnew_probe_in_c3_and_c5c_and_a_stop_rule(self):
+        """R4 / obs. 5: the probes count files under PROD/.git (W's worktree metadata) written after ENV.json."""
+        t = brief()
+        probe = "gitnew=$(find $P/.git -newer $T/ENV.json -type f 2>/dev/null | wc -l)"
+        for cid in ("# C3", "# C5c"):
+            cmd = t.split(cid, 1)[1].split("\n", 2)[1]
+            with self.subTest(cmd=cid):
+                self.assertIn(probe, cmd)
+        self.assertIn("`misroute=0 gitnew=0 wdirty=0 prodnew=0 refused=0`", t)
+        self.assertIn("- a C3 or C5c `gitnew` > 0", t)
+        self.assertIn("**do not prove complete isolation**", t)
+
+    def test_hand_off_and_no_search_rules(self):
+        """N1 / deviations 1, 7, 8: no search for the brief, no git beyond the literal commands."""
+        t = brief()
+        self.assertIn("It never searches for the brief.", t)
+        self.assertIn("- **Hand-off (r4 N1):**", t)
+        self.assertIn("runs no `git` command on PROD or W except the literal commands of this brief", t)
+
+    def test_new_run_identity_and_evidence_namespace(self):
+        t = brief()
+        self.assertNotIn("s5-rehearsal/OB9100-r1/env", t)
+        self.assertIn("/roshyara/s5-rehearsal/OB9100-r2/env", t)
+        self.assertIn("`audit-p3b/rehearsal/run-2/`", t)
 
 
 if __name__ == "__main__":
