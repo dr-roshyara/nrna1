@@ -95,6 +95,26 @@ class Decode(unittest.TestCase):
         ns = ts.notifications(ts.decode(m))
         self.assertEqual([(n["task_id"], n["tool_use_id"], n["status"], n["tool_uses"]) for n in ns], [("a1", "toolu_1", "completed", 3)])
 
+    def test_r4_R5_other_deliveries_of_one_notification_are_not_counted(self):
+        """Brief r4 R5 (run-1 evaluation obs. 6): run-1's transcript carried each completion as one queue-operation
+        enqueue and, for some runs, also as an `attachment` (type queued_command, text in `prompt`) and a `user`
+        record (text in message.content). Those are re-deliveries of the same notification: W1 counts the enqueue
+        only, so a run with all forms still has exactly one notification (not W1-NOTIFICATION-MULTIPLE)."""
+        m = hf.write_main(self.d, [hf.main_notification("a1", "toolu_1", 3), hf.main_notification("a1", "toolu_1", 3, op="remove")])
+        with open(m, encoding="utf-8") as f:
+            recs = [json.loads(l) for l in f if l.strip()]
+        text = next(r["content"] for r in recs if r.get("operation") == "enqueue")
+        parent = next((r["uuid"] for r in reversed(recs) if "uuid" in r), None)   # queue-operation records carry none
+        extra = [{"type": "attachment", "attachment": {"type": "queued_command", "prompt": text}},
+                 {"type": "user", "message": {"role": "user", "content": text}}]
+        with open(m, "a", encoding="utf-8") as f:
+            for i, r in enumerate(extra):
+                r.update(uuid=f"r5-{i}", parentUuid=parent, sessionId=recs[-1].get("sessionId"), timestamp=recs[-1].get("timestamp"))
+                parent = r["uuid"]
+                f.write(json.dumps(r) + "\n")
+        ns = ts.notifications(ts.decode(m))
+        self.assertEqual([(n["task_id"], n["status"], n["tool_uses"]) for n in ns], [("a1", "completed", 3)])
+
     def test_meta(self):
         self.agent([hf.handback("x")])
         self.assertEqual(ts.read_meta(os.path.join(self.d, "subagents", "agent-a0000000000000001.meta.json"))["toolUseId"], "toolu_D1")
