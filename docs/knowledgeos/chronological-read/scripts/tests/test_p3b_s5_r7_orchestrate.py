@@ -152,14 +152,16 @@ class Replay(unittest.TestCase):
             self.assertEqual(got, [f"model_id: {MID}"] if role in ("SINGLE", "SYNTHESIS") else [], role)
 
     def test_r4_R1_required_fields_block_only_for_record_writing_roles(self):
-        """Brief r4 R1: SINGLE / SYNTHESIS prompts restate the keys working_label (own label), model_id (served id) and
-        type_status; UNIT prompts (no object, register or P1-gap records) carry no such block."""
+        """Brief r4 R1: SINGLE / SYNTHESIS prompts restate the keys working_label (own label) and type_status
+        (model_id stays on PL-1/PL-2, for every record kind); UNIT prompts (no object, register or P1-gap records)
+        carry no such block."""
         for run, (lab, role, _) in U.run_owner(STATE["plan"]).items():
             p = self.r["prep"]["prompts"][run]
             if role in ("SINGLE", "SYNTHESIS"):
-                block = O.required_fields_block(lab, MID)
-                self.assertIn("\n".join(block), p, run)
-                self.assertTrue(all(k in "\n".join(block) for k in ("working_label", "model_id", "type_status")))
+                block = "\n".join(O.required_fields_block(lab))
+                self.assertIn(block, p, run)
+                self.assertTrue(all(k in block for k in ("working_label", "type_status")))
+                self.assertNotIn("model_id", block)
                 self.assertIn("apart from REQUIRED FIELDS, this prompt restates no rule.", p)
             else:
                 self.assertNotIn("REQUIRED FIELDS", p, run)
