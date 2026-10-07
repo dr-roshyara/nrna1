@@ -1044,6 +1044,22 @@ class Refusals(unittest.TestCase):
             put_lines(root, rel, ls + [json.dumps(dict(json.loads(ls[0]), working_label=EMPTY))])
             self.refused(root, "R3′")
 
+    def test_R3_prime_missing_malformed_and_mismatch_are_distinguishable(self):
+        """Brief r4 R2 (run-1 evaluation obs. 3): an absent key, a non-string or empty value and another label are
+        three distinct R3′ diagnostics; the first token stays `R3′` (the frozen A1 row names it)."""
+        for kind, name in (("reg", "register.jsonl"), ("gap", "p1-gap.jsonl")):
+            lab = label_with(kind)
+            rel = f"{U.LEDGER}/{final_run(lab)}/{name}"
+            for sub, mut in (("[MISSING]", lambda r: {k: v for k, v in r.items() if k != "working_label"}),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=None)),
+                             ("[MALFORMED]", lambda r: dict(r, working_label="")),
+                             ("[MISMATCH]", lambda r: dict(r, working_label=EMPTY))):
+                root = work()
+                ls = lines_of(root, rel)
+                put_lines(root, rel, [json.dumps(mut(json.loads(ls[0])))] + ls[1:])
+                msg = self.refused(root, "R3′")
+                self.assertTrue(msg.startswith(f"R3′ {sub} "), msg[:160])
+
     def test_R3_prime_a_record_naming_another_agent_label(self):
         a = label_with("reg")
         b = next(l for l in LABELS if l not in (a, EMPTY))
