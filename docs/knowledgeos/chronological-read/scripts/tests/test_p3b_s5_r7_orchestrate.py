@@ -151,6 +151,20 @@ class Replay(unittest.TestCase):
             got = [l for l in self.r["prep"]["prompts"][run].split("\n") if l.startswith("model_id:")]
             self.assertEqual(got, [f"model_id: {MID}"] if role in ("SINGLE", "SYNTHESIS") else [], role)
 
+    def test_r4_R1_required_fields_block_only_for_record_writing_roles(self):
+        """Brief r4 R1: SINGLE / SYNTHESIS prompts restate the keys working_label (own label), model_id (served id) and
+        type_status; UNIT prompts (no object, register or P1-gap records) carry no such block."""
+        for run, (lab, role, _) in U.run_owner(STATE["plan"]).items():
+            p = self.r["prep"]["prompts"][run]
+            if role in ("SINGLE", "SYNTHESIS"):
+                block = O.required_fields_block(lab, MID)
+                self.assertIn("\n".join(block), p, run)
+                self.assertTrue(all(k in "\n".join(block) for k in ("working_label", "model_id", "type_status")))
+                self.assertIn("apart from REQUIRED FIELDS, this prompt restates no rule.", p)
+            else:
+                self.assertNotIn("REQUIRED FIELDS", p, run)
+                self.assertIn("this prompt restates no rule.", p)
+
 
 class Decisions(unittest.TestCase):
     def test_decided_files_are_withheld_from_the_reader_list(self):

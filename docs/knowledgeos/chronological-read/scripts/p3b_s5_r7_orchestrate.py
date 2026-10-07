@@ -214,6 +214,17 @@ PL_FILE_EDITS = "File edits: R7 addendum §3.5, row CALLS · (file edits)."
 PL_READ_RANGE = "Read range: R7 addendum §3.5, row CALLS · (Read)."
 PL_READS_AFTER_WRITE = "Reader calls after writing (SINGLE): R7 addendum §3.5, row CALLS · (reads after the last Write)."
 PL_SCHEMA = "Agent-output schema: R7 addendum §3.5 (the annex between the R7-ANNEX markers)."
+
+
+def required_fields_block(lab, model_id):
+    """Brief r4 R1 (run-1 evaluation obs. 4): for SINGLE / SYNTHESIS only, the annex keys whose omission was observed
+    in run-1 and that assembly or verify checks mechanically, restated by key with the run's own values. working_label
+    and model_id are assembly gates (R3, R3′, R10); type_status is a required OBJ key (verify G-05). The rs_id / gap_id
+    gate (R11) is already in RECORD IDS. Value domains and conditions stay in the annex rows named."""
+    return ["REQUIRED FIELDS (R7 addendum §3.5; restated keys only, the annex rows govern):",
+            f"  objects.jsonl: exactly one object, with working_label = {lab}, model_id = {model_id},",
+            "    and the key type_status always present (values and the null rule: annex row OBJ · type_status).",
+            f"  register.jsonl and p1-gap.jsonl: every record carries working_label = {lab}."]
 # P-23 (group C1, G-LOG-0110/0111; B5-REVIEW MINOR-2): the pointer lines above refer to the §3.5 annex, so prepare
 # refuses unless the frozen addendum carries the §3.5 heading and both annex markers (each as a line of its own).
 ANNEX_HEADING = "### 3.5 R7 agent-output annex"
@@ -264,7 +275,8 @@ def _input_line(root, e):
 
 def render_prompt(run, batch, plan, manifest, reader_abs, commit, root, slice_text=None, model_id=None):
     """The dispatch prompt (package §2, v2.7): the binding line first, pointers to the inputs, the execution grammar.
-    It restates no contract rule and contains no source content. `slice_text` (the run's frozen slice) is needed only
+    It restates no contract rule except the REQUIRED FIELDS keys (brief r4 R1; SINGLE / SYNTHESIS) and contains no
+    source content. `slice_text` (the run's frozen slice) is needed only
     for a hub run (v2.8 §5.9a); without it, or for a non-hub slice, the prompt is unchanged. `model_id` is the
     orchestrator's served model id (G15 row 6, EXPOSE): required for SINGLE / SYNTHESIS, unused for UNIT."""
     lab, role, files = U.run_owner(plan)[run]
@@ -295,9 +307,12 @@ def render_prompt(run, batch, plan, manifest, reader_abs, commit, root, slice_te
     if role in ("SINGLE", "SYNTHESIS"):                  # v2.8 §2.6: the concrete record-identity values (EG-5b)
         L += record_ids_block(run, batch, plan["labels"][lab]["index"])
         L += [f"model_id: {model_id}", PL_MODEL_ID_RULE]                   # PL-1, PL-2 (G15 row 6)
+        L += required_fields_block(lab, model_id)                           # brief r4 R1
     L += [PL_FILE_EDITS, PL_READ_RANGE] + ([PL_READS_AFTER_WRITE] if role == "SINGLE" else []) + [PL_SCHEMA]   # H5
+    rest = ("apart from REQUIRED FIELDS, this prompt restates no rule" if role in ("SINGLE", "SYNTHESIS")
+            else "this prompt restates no rule")
     L += ["NO other tool calls: no ls, find, cat, grep, mkdir, cd, pip, no other Bash, no web. Every other call FAILS the run (W8).",
-          f"Follow the rev3 contract and the R7 addendum for the {role} role; this prompt restates no rule.", "",
+          f"Follow the rev3 contract and the R7 addendum for the {role} role; {rest}.", "",
           f"When finished, call {U.HANDBACK_TOOL} with a one-line summary (counts only). Do not paste source content.", ""]
     return check_prompt("\n".join(L))
 
