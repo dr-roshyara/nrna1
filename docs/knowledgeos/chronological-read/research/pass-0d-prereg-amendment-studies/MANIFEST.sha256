@@ -2,6 +2,14 @@
 0a36783ee9feb10724e6a704565ab3ec0a7ed731e9543106fb3347423564ec00  ./DECISION-READINESS-REVIEW.md
 769272b55aeb7bbb28efbb0c6207c86a6c4ea923ac88dc743acfad4fec220d78  ./DECISION-SHEET-CHECK.md
 c82565070787e3ba3f824b8481f8d1412a95365c46506fa45ac749e7706e509d  ./DECISION-SHEET-v2-CHECK.md
+cab66137221b19d900ea0b65b3a41beef96493590e0f5d796d24f9e397e8ae0b  ./family-size-cost-v1/FAMILY-SIZE-COST-v1.json
+d241584e2026d21768b5dfff610f0c809c650a931cfd1a04705d00df624b39ca  ./family-size-cost-v1/FAMILY-SIZE-COST-v1.md
+d33e5b726ba5090437de42c77c1a7b1600d4c58d51d1606dbffbd34ffa8643bb  ./family-size-cost-v1/family_size_cost_v1.py
+481f6c7289a86224e37abfd4274ea4c7633cda64dd220c63d03ece3f55a293ae  ./family-size-cost-v1-review/FAMILY-SIZE-COST-v1-REVIEW.md
+d33e5b726ba5090437de42c77c1a7b1600d4c58d51d1606dbffbd34ffa8643bb  ./family-size-cost-v1-review/run1/family_size_cost_v1.py
+897316444b1ebc312f6dc177b923f588efb3b419c62dd10ce0020e301f53fe2d  ./family-size-cost-v1-review/run1/FAMILY-SIZE-COST-v1.quick.json
+d33e5b726ba5090437de42c77c1a7b1600d4c58d51d1606dbffbd34ffa8643bb  ./family-size-cost-v1-review/run2/family_size_cost_v1.py
+3897c800ec2b46305835f089e99ed03db096d2847a993c96b22974b64749efc6  ./family-size-cost-v1-review/run2/FAMILY-SIZE-COST-v1.quick.json
 ae3c964762eb6aa729a2b53425950138b1c2813334f1381ed797e82572ba97f5  ./h5-design-v1/H5-DESIGN-v1.1.md
 e2c664a499aae543f1d17418d5b848901edfdb1fc610344de6fbf676fcb5b1c3  ./h5-design-v1/H5-DESIGN-v1.json
 eacd3802615ace973a2b5f75ccfdde3aa6295e69ab5d916d369b6012cf28c514  ./h5-design-v1/H5-DESIGN-v1.md
