@@ -67,3 +67,13 @@
 | H2, H3 | may stay UNTESTABLE; H2 is method-constrained | needs a pre-registered verdict rule for UNTESTABLE (P2) |
 
 Proposals P1–P3 are **human decisions**, valid only before any S5 data are seen.
+
+**Pass 0d: pre-registration amendment studies P1–P3** (`research/pass-0d-prereg-amendment-studies/`, EXPLORATORY; synthetic only; `prereg_v1.py` unchanged; `MANIFEST.sha256`). Each study had a fresh-context review with repair rounds; final verdicts PASS_WITH_LIMITATIONS. The consolidated decision package `P1-P3-PREREG-DECISION-PACKAGE-v3.1.md` was independently reviewed and decides nothing.
+
+| Item | Main finding | Open human decision |
+|---|---|---|
+| P1 (H5) | H5 as worded cannot fail (implications always form a closure system); the frozen test checks only excess exact single-premise implications. A Loevinger count detects strong pairwise dependence, but is an existence test with untested specificity | wording first (1a/1b/1c), then statistic and h₀ |
+| P2 (H2/H3) | the frozen H3 test is upper-tailed on 2-/3-cycles and **can never support "DAG"**; H2 needs m ≥ 28/66/262 dated relations (π = .8/.7/.6, α/5); only rule R3 (fixed family) keeps FWER without an independence premise | verdict rule; whether to amend the H3 statistic |
+| P3 (H1) | H1 rejects under pure agent habit; the replicate and shuffled-control designs each depend on real-agent conditions (κ, alignment, position-0 bias, behaviour on shuffled input) that no synthetic study can test | rule D0–D4; how the real-agent conditions are checked |
+
+All amendments need a new pre-registration version, a re-freeze, an independent review and a human act **before any S5 data**. G-LOG-0117 Decision D stays OPEN until then.
