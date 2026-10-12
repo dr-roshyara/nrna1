@@ -405,3 +405,20 @@ def test_exploratory_error_never_aborts_confirmatory(monkeypatch):
     monkeypatch.setattr(V2, "h3_exploratory", boom)
     out = V2.run(objs, meta, StubC, 29, 4)
     assert out["exploratory"]["H3"]["status"] == "ERROR" and out["confirmatory"] == base["confirmatory"]
+
+
+def test_l1_bh_fixed_family_missing_p_enters_as_1():
+    """L1 = B (G-LOG-0136): a missing exploratory p enters BH with p = 1; the family stays {H3, H5}."""
+    assert V2.bh_fixed({"H3": 0.03, "H5": None}) == []            # 0.03 > q·1/2 = 0.025: not selected
+    assert V2.bh_fixed({"H3": 0.02, "H5": None}) == ["H3"]        # 0.02 ≤ 0.025
+    assert V1.bh({"H3": 0.03}, 0.05) == {"H3"}                    # the old "tested only" rule would select it
+    assert V2.bh_fixed({"H3": None, "H5": None}) == []
+    assert V2.bh_fixed({"H3": 0.01, "H5": 0.04}) == ["H3", "H5"]  # 0.04 ≤ q·2/2
+
+
+def test_l1_run_with_untestable_h3():
+    objs, meta = make_objs(n=20, n_contra=6, edges=False)
+    out = V2.run(objs, meta, StubC, 19, 4)
+    assert out["exploratory"]["H3"]["status"] == "UNTESTABLE"
+    p5 = out["exploratory"]["H5"]["p"]
+    assert out["exploratory"]["BH_q0.05_selected"] == (["H5"] if p5 <= 0.025 else [])

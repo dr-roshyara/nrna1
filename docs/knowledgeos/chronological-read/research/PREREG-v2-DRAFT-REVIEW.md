@@ -92,4 +92,35 @@ The reviewer's own test run gave 23 passed, 0 skipped. Frozen v1 was unchanged.
 - 39 tests pass.
 - `prereg_v1.py` sha `eb6291abfe0653ea…`, unchanged.
 
-**Remaining PENDING-HUMAN item:** L1. When H3 or H5 produces no p, does BH run over the remaining members (as drafted), or do the missing members enter with p = 1?
+**Remaining PENDING-HUMAN item at that time:** L1. Decided afterwards as B (G-LOG-0136); see below.
+
+## L1 = B (G-LOG-0136) and Review 4
+
+**Change.** `bh_fixed`: BH over the fixed exploratory family {H3, H5}. A member without a p (UNTESTABLE, DATA-DEFECT or ERROR) enters with p = 1. The docstring was updated, and two tests were added.
+
+**Review 4 (fresh reviewer): PASS, no corrections.** It covered:
+- the L1 change;
+- the H3 error-handling change from `d5fab6744`, which had not been re-reviewed before.
+
+The reviewer observed:
+- 41 passed, 0 skipped;
+- `prereg_v1.py` unchanged;
+- only the two files changed;
+- `h3_exploratory` matches v1's H3 logic;
+- exploratory exceptions cannot alter or abort the confirmatory result;
+- `bh_fixed` matches G-LOG-0136 and uses frozen `V1.bh` correctly;
+- the L1 unit test discriminates between the old and new rule.
+
+**Accepted low-severity notes, not changed so that the reviewed version is the version to be frozen:**
+- L-a: this record was stale. Fixed here; this note is record-only.
+- L-b: the run-level L1 test discriminates only when 0.025 < p5 ≤ 0.05. The unit test covers that gap.
+- L-c: H3-only error isolation is not tested separately; H5 is patched as well.
+- L-d: ERROR keeps only the exception type name.
+
+**Final state (to be frozen):**
+- `prereg_v2.py` sha256 `827ce461634201fa4da3d69bb87890a5bae0f3bd4ac993042a1eb9cf43b1d87d`
+- `test_prereg_v2.py` sha256 `8e126dd8fc335700bdb7d0fb7ad3ce44aec67194c9c1b4f8757177662b5a18e4`
+- 41 tests pass.
+- `prereg_v1.py` sha256 `eb6291abfe0653ea0a5dcaee8c0dcaf04ab6d47ecf40b3cb960dda103ac1a1f5`, unchanged.
+
+**Changes after the last review:** none to code or tests.

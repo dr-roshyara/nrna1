@@ -31,9 +31,9 @@ give identical statistics). Changes, all decided by the human:
       is "NR" (OPEN), equivalent in reading to UNT.
 
   Exploratory family {H3, H5}: raw p-values plus BH at q = 0.05 (G-LOG-0135 #4); never a confirmatory claim.
-      BH runs over the exploratory members that produced a p (UNTESTABLE / DATA-DEFECT members are left out).
-      PENDING-HUMAN (review L1): keep that, or enter such members with p = 1 as in R3. An exploratory error never
-      aborts the run; it is reported as status ERROR.
+      The BH family is fixed at {H3, H5}: a member without a p (UNTESTABLE / DATA-DEFECT / ERROR) enters with p = 1,
+      as R3 does for the confirmatory family (L1 = B, G-LOG-0136). An exploratory error never aborts the run; it is
+      reported as status ERROR.
   H3  frozen statistic and null + descriptive "acyclic yes/no" over internal edges, "vacuous" at 0 edges
       (G-LOG-0135 #3). Exact validity of the H3 null chain is unproven (G-LOG-0129 m2).
   H5  either-or claim, statistic (b-combine) = joint permutation min-p of exact (support ≥ 3) and loev(h₀ = 0.8,
@@ -159,6 +159,11 @@ def licensed_reading(h, o):
 VERDICT = {"REJ": "H0 REJECTED (the hypothesis's licensed reading applies)", "NR-P": "H0 NOT REJECTED, powered at π = 0.7",
            "NR-U": "OPEN (not rejected, underpowered)", "NR": "OPEN (not rejected)",
            "UNT": "OPEN (untestable; entered Holm with p = 1)", "DATA-DEFECT": "OPEN (data defect)"}
+
+
+def bh_fixed(ps, family=EXPLORATORY, q=BH_Q):
+    """L1 = B (G-LOG-0136): BH over the FIXED exploratory family; a member without a p enters with p = 1."""
+    return sorted(V1.bh({h: (ps.get(h) if ps.get(h) is not None else 1.0) for h in family}, q))
 
 
 # ------------------------------------------------------------------ exploratory H5 (b-combine)
@@ -339,8 +344,7 @@ def run(objs, meta, C, B=999, seed=20260927):
     except Exception as exc:            # an exploratory failure never aborts the confirmatory result (review L3)
         h5 = {"status": "ERROR", "error": type(exc).__name__}
     expl = {"H3": h3, "H5": h5}
-    tested = {h: expl[h]["p"] for h in EXPLORATORY if "p" in expl[h]}
-    expl["BH_q0.05_selected"] = sorted(V1.bh(tested, BH_Q)) if tested else []
+    expl["BH_q0.05_selected"] = bh_fixed({h: expl[h].get("p") for h in EXPLORATORY})
     return {"instrument": "prereg_v2 (DRAFT, not frozen)", "B": B, "seed": seed, "alpha": ALPHA,
             "confirmatory_family": list(CONFIRMATORY), "confirmatory": conf,
             "rng_note": "separate deterministic streams per analysis; p-values not bit-identical to v1's sequence",
