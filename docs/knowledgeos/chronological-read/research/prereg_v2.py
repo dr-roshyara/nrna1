@@ -1,50 +1,46 @@
 #!/usr/bin/env python3
-"""Pre-registered analysis instrument v2: the joint P1–P3 amendment of prereg_v1 (G-LOG-0118–0134).
+"""Pre-registered analysis instrument v2: the joint P1–P3 amendment of prereg_v1 (G-LOG-0118–0135).
 
 DRAFT, NOT FROZEN. The human's freeze act (X-6, G-LOG-0134) is required before any S5 data is analysed with it.
 
-prereg_v1.py is imported **unchanged** (its sha256 is checked at import), so every frozen statistic, null model and
-permutation p-value is computed by the frozen code with the frozen seed. v2 changes only what the human decided:
+prereg_v1.py is imported **unchanged** (sha256 checked at import). v2 reuses its frozen statistics, null models,
+perm_p, holm and bh, and re-implements only the per-hypothesis data extraction (copied from prereg_v1.run, tested to
+give identical statistics). Changes, all decided by the human:
 
-  Confirmatory family {H1, H2, H4}, fixed (P2-7: G-LOG-0126 H5, G-LOG-0130 H3 moved to exploratory; G-LOG-0131 H2 kept).
-    Holm over the fixed family at α = 0.05 (X-1, G-LOG-0118). Rule R3 (P2-1, G-LOG-0128): an UNTESTABLE hypothesis
-    enters Holm with p = 1 and reads OPEN.
-  H1  frozen statistic and null. D0 (P3-1, G-LOG-0132): REJ licenses only "serial dependence present; source/agent
-      unresolved"; non-rejection reads OPEN ("unresolved", never "agent artefact").
-  H2  frozen sign test, reworded to the forward-share claim (P2-6, G-LOG-0131): "contradictions run forward in A.10
-      time more often than chance". Outcome vocabulary (P2-3, G-LOG-0133), H2 only, π = 0.7:
+  Separate random streams (G-LOG-0135 #7). Each analysis draws its nulls from its own deterministic stream
+  random.Random("<seed>:<name>"); exploratory data cannot shift confirmatory draws. Consequence (FACT): p-values are
+  not bit-identical to v1's single-stream sequence (H1, H3, H4, H5, H2); each test's null and p formula are unchanged,
+  so each p stays individually valid.
+
+  Confirmatory family {H1, H2, H4}, fixed (P2-7: G-LOG-0126, 0130, 0131). Holm over the fixed family at α = 0.05
+  (G-LOG-0118). R3 (G-LOG-0128): an UNTESTABLE hypothesis enters Holm with p = 1 and reads OPEN; untestability is
+  decided from that hypothesis's own data only (H2: < 5 dated relations, the frozen guard).
+  H1  frozen statistic and null. D0 (G-LOG-0132): REJ licenses only "serial dependence present; source/agent
+      unresolved"; non-rejection reads OPEN.
+  H2  frozen sign test, confirmatory claim = forward share only (G-LOG-0131). Vocabulary (G-LOG-0133, 0135):
         REJ   p_holm ≤ α
-        NR-P  not REJ and power ≥ 0.8 at π = 0.7 at level α/3 (exact power of the frozen Monte-Carlo test at the B
-              actually used; = m ≥ 58 at B = 999). Reading: "no forward share as large as 0.7" (type-II rate ≤ 0.2;
-              assumes independent orientations, as Model 0 does)
-        NR-U  not REJ, power < 0.8                       → OPEN
-        UNT   < 5 dated relations (frozen guard)          → OPEN
-      DERIVED (drafter): VAC is not assigned to H2 (package l.123 defines VAC for H3 only). PENDING-HUMAN.
-      PENDING-HUMAN: NR-P is evaluated at α/3 (conservative: H2's applying level is never below α/3; at the realized
-      step the minimum m would be 52 at α/2 or 42 at α).
-      v1 declares H2 PARTLY METHOD-CONSTRAINED (the contract orders contradicted_by by timeline predecessor); the
-      licensed reading carries that caveat. PENDING-HUMAN: whether H2's "acyclic" half (moved out of the claim,
-      G-LOG-0131) is reported descriptively; v2 does not report it.
-  H4  frozen statistic and null, one-sided in the pre-registered order lexical < conceptual < formal < operational
-      < governance; non-rejection reads OPEN.
+        NR-P  not REJ and power ≥ 0.8 at π = 0.7 at the fixed level α/3 (exact power of the frozen Monte-Carlo
+              test at the B used; = m ≥ 58 at B = 999). Reading: "no forward share as large as 0.7"
+        NR-U  not REJ, power < 0.8 → OPEN
+        UNT   < 5 dated relations → OPEN.  VAC is not used for H2 (G-LOG-0135 #2).
+      v1 declares H2 PARTLY METHOD-CONSTRAINED; the licensed reading carries that caveat.
+      Descriptive, NOT confirmatory (G-LOG-0135 #8): "acyclic yes/no" of the directed graph of ALL contradiction
+      pairs (source → target) returned by the reconstruction, dated or not (scope stated by the drafter).
+  H4  frozen statistic and null, one-sided in the order lexical < conceptual < formal < operational < governance.
+  H1, H4: no minimum-data guard (as in v1). With no data, T = 0 and every null draw is 0, so p = 1 and the outcome
+      is "NR" (OPEN), equivalent in reading to UNT.
 
-  Exploratory family {H3, H5} (never confirmatory). PENDING-HUMAN: "BH or descriptive" was decided, not the q;
-  v2 reports raw p-values and a BH selection at q = 0.05 as a provisional default.
-  H3  frozen p (reported; exact validity of its chain is unproven, G-LOG-0129 m2) + descriptive "acyclic yes/no"
-      over the internal edges ("vacuous" at 0 edges). PENDING-HUMAN: P2-5.
-  H5  frozen exact count (v1) plus the decided exploratory specification (G-LOG-0119–0124): either-or claim,
-      statistic (b-combine) = joint permutation min-p of exact (support ≥ 3) and loev(h₀ = 0.8, s₀ = 10, e₀ = 10),
-      B = 999, Model 0 = the frozen curveball m0_h5, over an explicit dimension list.
-      PENDING-HUMAN: D and the exact dimension list (12-name list VERIFIED by review, approval pending); rows = all
-      objects, as in v1 (the s5-plan claim scope is non-hub; review of protocol v0, point 8). A rejection never
-      identifies which disjunct, and is never evidence of a coherent theory. An absence key outside the list makes
-      the b-combine result a DATA-DEFECT; that verdict does not alter the confirmatory computation.
-
-  Frozen RNG coupling (FACT, disclosed): prereg_v1.run draws every null from ONE random stream in the order H1, H3,
-  H4, H5, H2, so the H3 and H5 data (exploratory) change which draws H2's null receives. Each p-value stays
-  individually valid; the exact confirmatory p for H2 is nevertheless a function of exploratory data. v2 keeps the
-  frozen procedure. PENDING-HUMAN: accept this coupling, or decide separate streams (a change to the frozen
-  procedure).
+  Exploratory family {H3, H5}: raw p-values plus BH at q = 0.05 (G-LOG-0135 #4); never a confirmatory claim.
+      BH runs over the exploratory members that produced a p (UNTESTABLE / DATA-DEFECT members are left out).
+      PENDING-HUMAN (review L1): keep that, or enter such members with p = 1 as in R3. An exploratory error never
+      aborts the run; it is reported as status ERROR.
+  H3  frozen statistic and null + descriptive "acyclic yes/no" over internal edges, "vacuous" at 0 edges
+      (G-LOG-0135 #3). Exact validity of the H3 null chain is unproven (G-LOG-0129 m2).
+  H5  either-or claim, statistic (b-combine) = joint permutation min-p of exact (support ≥ 3) and loev(h₀ = 0.8,
+      s₀ = 10, e₀ = 10), B draws of the frozen curveball m0_h5, over the 12 approved dimensions (G-LOG-0119–0124,
+      0135 #5), rows = non-hub objects only (G-LOG-0135 #6: object field `hub` is False). A row whose `hub` is not a
+      bool, or an absence key outside the list, makes H5 a DATA-DEFECT. A rejection never identifies which
+      disjunct and is never evidence of a coherent theory.
 
 Run: cd scripts/tests && PYTHONPATH=.:.. python3 -B ../../research/prereg_v2.py [B] [seed]
 """
@@ -72,14 +68,13 @@ _spec.loader.exec_module(V1)
 ALPHA = 0.05                                  # X-1, G-LOG-0118
 CONFIRMATORY = ("H1", "H2", "H4")             # fixed family, R3 (G-LOG-0128); P2-7 (G-LOG-0126, 0130, 0131)
 EXPLORATORY = ("H3", "H5")
-BH_Q = 0.05
+BH_Q = 0.05                                   # G-LOG-0135 #4
 H2_PI = 0.7                                   # P2-3, G-LOG-0133
 H2_POWER = 0.8
-H2_NRP_LEVEL = ALPHA / len(CONFIRMATORY)      # PENDING-HUMAN: α/3 vs realized Holm step
+H2_NRP_LEVEL = ALPHA / len(CONFIRMATORY)      # α/3, fixed in advance (G-LOG-0135 #1)
 H5_H0, H5_S0, H5_E0 = 0.8, 10, 10             # G-LOG-0120, 0124, 0121
 H5_DIMS = ("purpose_rationale", "informal_meaning", "formal_definition", "type_signature", "invariants",
            "dependencies", "assumptions", "semantics", "examples", "warnings", "experiments", "open_questions")
-H5_SEED_OFFSET = 5                            # the exploratory H5 stream never touches the confirmatory RNG
 
 READING = {
     "H1": "serial dependence of change classes present beyond Model 0; source/agent unresolved (D0)",
@@ -209,47 +204,122 @@ def h5_combine(rows, dims, B, rng):
             "p_loev": V1.perm_p(tl[0], tl[1:]), "p": minp(te, tl)}
 
 
-def h5_exploratory(objs, B, seed, dims=H5_DIMS):
-    keys = {k for o in objs for k in (o.get("absences") or {})}
-    extra = sorted(keys - set(dims))
-    if extra:
-        return {"status": "DATA-DEFECT", "absence_keys_outside_list": len(extra)}
+def stream(seed, name):
+    """Deterministic, independent stream per analysis (G-LOG-0135 #7); str seeds are hashed with SHA-512 by random."""
+    return random.Random(f"{seed}:{name}")
+
+
+def h5_rows(objs, dims=H5_DIMS):
+    """Non-hub rows only (G-LOG-0135 #6). Returns (rows, defect) where defect is None or a reason string."""
+    if any(not isinstance(o.get("hub"), bool) for o in objs):
+        return None, "hub field missing or not a bool"
+    keep = [o for o in objs if o["hub"] is False]
+    keys = {k for o in keep for k in (o.get("absences") or {})}
+    if keys - set(dims):
+        return None, f"{len(keys - set(dims))} absence key(s) outside the approved list"
     rows = [{k for k, a in (o.get("absences") or {}).items() if isinstance(a, dict) and a.get("resolution") == "FOUND"}
-            for o in objs]
-    out = h5_combine(rows, list(dims), B, random.Random(seed + H5_SEED_OFFSET))
-    out["n_rows"], out["D"] = len(rows), len(dims)
+            for o in keep]
+    return rows, None
+
+
+def h5_exploratory(objs, B, seed, dims=H5_DIMS):
+    rows, defect = h5_rows(objs, dims)
+    if defect:
+        return {"status": "DATA-DEFECT", "reason": defect}
+    out = h5_combine(rows, list(dims), B, stream(seed, "H5"))
+    out["n_rows_nonhub"], out["n_hub_excluded"], out["D"] = len(rows), len(objs) - len(rows), len(dims)
     return out
 
 
 # ------------------------------------------------------------------ exploratory H3 (descriptive)
 def acyclic(edges):
-    succ, nodes = {}, set()
-    for a, b in edges:
+    """True iff the directed graph has no cycle (Kahn's algorithm; iterative, no recursion limit change)."""
+    succ, indeg = {}, {}
+    for a, b in set(edges):
         succ.setdefault(a, set()).add(b)
-        nodes |= {a, b}
-    state = {}
-
-    def dfs(u):
-        state[u] = 1
+        indeg.setdefault(a, 0)
+        indeg[b] = indeg.get(b, 0) + 1
+    queue = [u for u, d in indeg.items() if d == 0]
+    seen = 0
+    while queue:
+        u = queue.pop()
+        seen += 1
         for w in succ.get(u, ()):
-            if state.get(w) == 1 or (w not in state and not dfs(w)):
-                return False
-        state[u] = 2
-        return True
+            indeg[w] -= 1
+            if indeg[w] == 0:
+                queue.append(w)
+    return seen == len(indeg)
 
-    sys.setrecursionlimit(max(1000, 10 * len(nodes) + 100))
-    return all(dfs(u) for u in sorted(nodes) if u not in state)
+
+def h3_exploratory(objs, B, seed):
+    edges = h3_edges(objs)
+    rng = stream(seed, "H3")
+    h3 = ({"status": "UNTESTABLE", "internal_edges": len(edges)} if len(edges) < 10 else
+          {"T": V1.t_h3(edges), "p": V1.perm_p(V1.t_h3(edges), [V1.t_h3(V1.m0_h3(edges, rng)) for _ in range(B)])})
+    h3.update({"acyclic": "vacuous (0 internal edges)" if not edges else acyclic(edges), "internal_edges": len(edges),
+               "note": "exact validity of the H3 null chain is unproven"})
+    return h3
+
+
+# ------------------------------------------------------------------ extraction (copied from prereg_v1.run)
+def h1_seqs(objs):
+    return [[p.get("change_vs_previous") for p in o.get("timeline") or []] for o in objs
+            if len(o.get("timeline") or []) >= 3]
+
+
+def h3_edges(objs):
+    labels = {o["working_label"] for o in objs}
+    return sorted({(o["working_label"], e["target_label"]) for o in objs for e in o.get("dependency_edges") or []
+                   if isinstance(e, dict) and e.get("target_label") in labels})
+
+
+def h4_dated(objs, meta, C):
+    dated, ties = [], 0
+    for o in objs:
+        d = {}
+        for k, v in (o.get("births") or {}).items():
+            ds = [C.file_position(s, meta) for s in V1.SID.findall(str(v))]
+            ds = [x for x in ds if x != "UNDATED"]
+            if ds:
+                d[k] = min(ds)
+        if len(d) >= 2:
+            dated.append(d)
+            ties += sum(1 for a, b in itertools.combinations(d.values(), 2) if a == b)
+    return dated, ties
+
+
+def h2_relations(objs, meta, C):
+    """Returns (orient, all_pairs): orientations of dated relations (as v1) and every (source, target) pair."""
+    orient, pairs = [], []
+    for o in objs:
+        for (s, tgt), _ in C.contradiction_precedence(o, meta).items():
+            pairs.append((s, tgt))
+            a, b = C.file_position(tgt, meta), C.file_position(s, meta)
+            if "UNDATED" not in (a, b) and a != b:
+                orient.append(a < b)
+    return orient, pairs
 
 
 # ------------------------------------------------------------------ run
 def run(objs, meta, C, B=999, seed=20260927):
-    """v1.run computes every frozen statistic and raw permutation p (same objects, B and seed); v2 applies the
-    decided family, multiplicity rule and readings. v1's own p_holm (Holm over tested H1..H5) is discarded."""
-    raw = V1.run(objs, meta, C, B, seed)["results"]
-    for r in raw.values():
-        r.pop("p_holm", None)
-    if "p" in raw["H2"]:
-        raw["H2"]["m"] = _h2_m(objs, meta, C)
+    raw = {}
+    seqs = h1_seqs(objs)
+    rng = stream(seed, "H1")
+    t = V1.t_h1(seqs)
+    raw["H1"] = {"T": t, "p": V1.perm_p(t, [V1.t_h1(V1.m0_h1(seqs, rng)) for _ in range(B)]), "n_objects": len(seqs)}
+
+    orient, pairs = h2_relations(objs, meta, C)
+    rng = stream(seed, "H2")
+    raw["H2"] = ({"status": "UNTESTABLE", "dated_relations": len(orient)} if len(orient) < 5 else
+                 {"T": V1.t_h2(orient), "m": len(orient),
+                  "p": V1.perm_p(V1.t_h2(orient), [V1.t_h2(V1.m0_h2(orient, rng)) for _ in range(B)])})
+
+    dated, ties = h4_dated(objs, meta, C)
+    rng = stream(seed, "H4")
+    t = V1.t_h4(dated)
+    raw["H4"] = {"T": t, "p": V1.perm_p(t, [V1.t_h4(V1.m0_h4(dated, rng)) for _ in range(B)]),
+                 "n_objects": len(dated), "tied_pairs": ties}
+
     ps = {h: raw[h].get("p") for h in CONFIRMATORY}
     adj = holm_fixed(ps)
     conf = {}
@@ -257,32 +327,26 @@ def run(objs, meta, C, B=999, seed=20260927):
         o = outcome(h, raw[h], adj[h], ALPHA, B)
         conf[h] = {**raw[h], "p_entered": ps[h] if ps[h] is not None else 1.0, "p_holm": adj[h],
                    "outcome": o, "verdict": VERDICT[o], "licensed_reading": licensed_reading(h, o)}
-    labels = {o["working_label"] for o in objs}
-    edges = sorted({(o["working_label"], e["target_label"]) for o in objs for e in o.get("dependency_edges") or []
-                    if isinstance(e, dict) and e.get("target_label") in labels})
-    expl = {"H3": {**raw["H3"], "acyclic": ("vacuous (0 internal edges)" if not edges else acyclic(edges)),
-                   "internal_edges": len(edges), "note": "exact validity of the H3 null chain is unproven"},
-            "H5": {"v1_exact": raw["H5"], "b_combine": h5_exploratory(objs, B, seed)}}
-    eps = {"H3": raw["H3"].get("p"), "H5": expl["H5"]["b_combine"].get("p")}
-    tested = {h: p for h, p in eps.items() if p is not None}
+    conf["H2"]["descriptive_acyclic_NOT_CONFIRMATORY"] = (
+        "vacuous (no contradiction relations)" if not pairs else acyclic(pairs))
+
+    try:
+        h3 = h3_exploratory(objs, B, seed)
+    except Exception as exc:            # an exploratory failure never aborts the confirmatory result (review L3)
+        h3 = {"status": "ERROR", "error": type(exc).__name__}
+    try:
+        h5 = h5_exploratory(objs, B, seed)
+    except Exception as exc:            # an exploratory failure never aborts the confirmatory result (review L3)
+        h5 = {"status": "ERROR", "error": type(exc).__name__}
+    expl = {"H3": h3, "H5": h5}
+    tested = {h: expl[h]["p"] for h in EXPLORATORY if "p" in expl[h]}
     expl["BH_q0.05_selected"] = sorted(V1.bh(tested, BH_Q)) if tested else []
     return {"instrument": "prereg_v2 (DRAFT, not frozen)", "B": B, "seed": seed, "alpha": ALPHA,
             "confirmatory_family": list(CONFIRMATORY), "confirmatory": conf,
-            "rng_note": "frozen v1 single RNG stream (H1, H3, H4, H5, H2): exploratory data change H2's null draws",
-            "exploratory_note": "descriptive/BH (q = 0.05 provisional) only; never a confirmatory claim; never "
+            "rng_note": "separate deterministic streams per analysis; p-values not bit-identical to v1's sequence",
+            "exploratory_note": "raw p + BH at q = 0.05; exploratory only; never a confirmatory claim; never "
                                 "evidence of a coherent theory",
             "exploratory": expl}
-
-
-def _h2_m(objs, meta, C):
-    """Number of dated relations, extracted exactly as prereg_v1.run does for H2."""
-    m = 0
-    for o in objs:
-        for (s, tgt), _ in C.contradiction_precedence(o, meta).items():
-            a, b = C.file_position(tgt, meta), C.file_position(s, meta)
-            if "UNDATED" not in (a, b) and a != b:
-                m += 1
-    return m
 
 
 if __name__ == "__main__":

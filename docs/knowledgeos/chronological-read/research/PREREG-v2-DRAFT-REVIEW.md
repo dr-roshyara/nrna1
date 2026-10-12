@@ -58,3 +58,38 @@ The reviewer's own test run gave 23 passed, 0 skipped. Frozen v1 was unchanged.
 6. H5 row rule: all objects (as in v1) or non-hub only?
 7. The frozen single-RNG coupling: accept it, or use separate streams (a change to the frozen procedure)?
 8. Is H2's removed "acyclic" half reported descriptively?
+
+## Update after G-LOG-0135 (the human's eight decisions)
+
+**Applied in code:**
+- NR-P at α/3; no VAC for H2.
+- H3: acyclic yes/no, reported as "vacuous" at 0 edges.
+- BH at q = 0.05.
+- The 12-name H5 list, checked against `derive_families`.
+- H5 restricted to non-hub rows (`hub` field; DATA-DEFECT if it is missing or not a bool).
+- **Separate deterministic streams** `random.Random("<seed>:<name>")`, with the extraction re-implemented from v1 and its statistics tested to be identical.
+- H2 acyclicity reported as descriptive only.
+
+**Review 3 (fresh reviewer): PASS WITH NOTES.**
+- 37 passed. Every G-LOG-0135 safeguard is VERIFIED.
+- Streams are identical under PYTHONHASHSEED = 1 and 777.
+- The reviewer's counter-check: exploratory changes left every confirmatory number identical.
+- The extraction matches v1 line by line.
+- `hub` is a required, validated S5 field (prepare l.123; verify l.613, l.639).
+- The B = 99 smoke test is adequate as labelled.
+
+**Low-severity notes and their repairs:**
+- L1 (BH when an exploratory member has no p): documented and left PENDING-HUMAN.
+- L2: H1/H4 with no data gives NR, documented.
+- L3: an exploratory error could abort the run. Fixed with an iterative cycle check and error isolation.
+- L4: the H2 acyclicity scope is now stated.
+- L5: cosmetic.
+
+**Review 3 re-check: RESOLVED WITH NOTES.** It noted one remaining overstatement: H3 was not wrapped against errors. The drafter fixed this afterwards: H3 moved into `h3_exploratory` and is wrapped, and the error test was extended. The orchestrator verified the fix (39 passed); it was **not re-reviewed**.
+
+**State at commit:**
+- `prereg_v2.py` sha `872bfa8667ce5a27…`; `test_prereg_v2.py` sha `296700f8f1c45df1…`.
+- 39 tests pass.
+- `prereg_v1.py` sha `eb6291abfe0653ea…`, unchanged.
+
+**Remaining PENDING-HUMAN item:** L1. When H3 or H5 produces no p, does BH run over the remaining members (as drafted), or do the missing members enter with p = 1?
