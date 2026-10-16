@@ -748,3 +748,30 @@ Commissioned by the human's pasted task "S-Series — Reassess Verdict-Criteria 
   - nothing pushed.
 
 **Final verdict on v1.8: PASS-WITH-MINOR-FIX, with every listed fix applied.** v1.8 is the authorized repair, and NM-1 and NM-2 are cured with no new MATERIAL defect found. **It is not ready for adoption as the pre-registered verdict rule** until the Principal decides N-a/C-4 and names the carried items as final pre-data limitations. V-1 itself (the three-outcome scheme) can be put to the Principal. V-1…V-13 remain open.
+
+---
+
+## Round 12 — decision package on N-a/C-4 (2026-10-16): two reviews, NEEDS-REVISION; drafting stopped
+
+**Commission.** The human asked (2026-10-16): "analyse first how far we are now and write the rest of the todos. Continue to work for next step …". The next step after v1.8 is the Principal's decision on N-a/C-4 (v1.8 §22.4). The orchestrator therefore prepared a **decision package**, which decides nothing and changes no rule, under G-LOG-0140.
+
+**Roles.** The orchestrator drafted. The reviewer was a fresh-context `kos-theory-reviewer` that had not been involved in rounds 1–11. Independence limit: the same model, and the orchestrator wrote the prompts. Transcription: condensed "in substance".
+
+| Step | Artifact | sha256 | Result |
+|---|---|---|---|
+| 12-W1 | package v1 (`…-v1.md`) | `68f4c7b0…7888` (before its status note) | options (a) binding blind audit / (b) accepted limitation; Lemma A (a downgrade to ? moves an outcome only toward OPEN) |
+| 12a | review of v1 | — | **NEEDS-REVISION**. **M1:** "only paths" overclaimed; generation, N-c and C-1 are other paths, and a wrong ruling that shapes generation survives any post-close audit (counterexample: {a,b} split into T₁ = {a}, T₂ = {b}, both disposed vacuously). **M2:** "missing at the first §8.1 computation ⇒ ?" keyed a leaf rewrite to the clock — the NM-2 defect class, contradicting l.76. **M3:** an auditor assignment recorded at E_close cannot prove it preceded the ruling. **M4:** "exactly a1–a5 and nothing else" would give an inconsistent v1.9 (l.69, l.94, l.171, l.221, l.270, l.313; D-F would silently become terminal). Minor m1–m7: the Lemma A proof omitted N5/N4 and the outcome order; the "equivalent form" was inexact; the narrow §22.4 (a) was relabelled; the asymmetry was one-sided; the OP l.191 point overstated; FACT/inference labels; N2 (d) interaction. **Lemma A: holds under the stated conditions** (fixed manifest; sound checkers; outcome order; leaves rewritten only by evidence events) |
+| 12-W2 | package v2 | `941cb40e…c007` | M1–M4 and m1–m7 addressed. **Beyond the review:** the orchestrator redefined a leaf as determinate only when ruling and audit agree, offered a5 forms (block / audit freeze), and recommended the audit freeze for locality |
+| 12b | re-review of v2 | — | **NEEDS-REVISION**. M1, M2, M3, m1, m3–m7 and nits resolved; M4 and m2 partial. **N1 (MATERIAL, introduced by the v2 revision):** v2 dropped v1's duty that audits precede the first §8.1 computation, and the audit freeze has no ordering. An auditor can record after seeing the computation. Counterexample: k_min = 2; {a,b} wrongly ruled X and its audit pending; a computation shows NCTF hinges on that leaf; the informed auditor records X and a false NCTF results. Lemma A covers downgrades, not refinements made after results. **Minor:** a4 fuses the pair-level (l.69) and set-level (l.94) conflict rules, which give different results (core {a,b,c}: ab and bc agreed, ac disputed); no code for an unaudited pair (A4 at scale); no fallback for the audit-close stopping rule (one stalling auditor turns the "local" lever global); audit timing versus E_close and "no ruling made after E_close is used" (l.69) is unstated, as is the timing for Kind P rulings; edits for l.69 "one J1 ruling per pair", l.76, the Blind J1 withholding list, P-5 item 1 and the §22.3 rows are missing. **Lemma A: holds under C1–C4 and under the agreement semantics** |
+
+**Orchestrator decision: stop.**
+- This is the fourth consecutive round in which the orchestrator's own additions introduced a new material defect (v1.6 NF-1, v1.7 NM-2, round-10 conditions C-1/C-2/C-4, package v1 M2, package v2 N1).
+- The reviewer's fix for N1 requires a design choice: (i) audits before E_close inside the pass, or (ii) an added ordering duty for the audit freeze. That choice belongs to the Principal.
+- No v3 was drafted. v1.8 is unchanged and not adoptable until N-a/C-4 is decided.
+
+**Simplification observed (DERIVED, not reviewed as a package):** under fix (i), option (a) reduces to a single change of J1:
+- "**each pair receives two independent blind rulings during the pass, by rulers fixed before the ruling; the pair is linked or not linked only if both agree, otherwise unruled (pair-level, l.69)**";
+- every existing v1.8 freeze and ordering rule (l.69, l.75–76) then applies unchanged, with no new event;
+- what remains to settle: the C1 condition (whether the generation procedure reads raw or agreed rulings), the l.69/l.94 conflict reading, and the Kind P pre-data timing.
+
+**Verification.** v1 and v2 are kept with status notes; v1.8 is unchanged (`469fddca…a1d7`). No corpus, data, ledger, archive, hold-out or seal-list material was read; no study; no governance act; nothing pushed.
