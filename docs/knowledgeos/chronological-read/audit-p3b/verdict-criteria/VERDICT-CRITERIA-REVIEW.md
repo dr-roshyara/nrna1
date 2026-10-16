@@ -660,3 +660,91 @@ Commissioned by the human's pasted task "S-Series — Reassess Verdict-Criteria 
 - **Phase 2 (reviewer, B against the unchanged suite): yes-with-conditions.** NM-1, NM-2, D-A, D-C cured in both modes; no false ROBUST/NCTF. New: B-1 MATERIAL (final snapshot waits on S5c; regresses the round-3 B-1 fix), B-2 MATERIAL (selectable recorded invocation), B-3 MATERIAL under L-mech (unblinded, unaudited formalization/vocabulary), B-4…B-8 MINOR.
 - **Phase 3 (reviewer, orchestrator's conditions C-1…C-8): yes-with-changes.** C-1 MATERIAL (monotonicity false for Holm-coupled and competitor inputs), C-2 MATERIAL (no binding invocation; blind formalization vs frozen persisted formal objects), C-4 MATERIAL (auditor/ruler shopping); C-3, C-5, C-6, C-7 work (minor notes); C-8 discloses only.
 - **Orchestrator:** additive procedural rules drew a MATERIAL finding in a fourth consecutive round; the deletions survived two passes. **No v1.8 drafted.** Recommendation (not a decision): "B-core" — deletion-only repair plus C-6/C-7, remaining procedural items declared open, then a full fresh review; B-core as a package is unreviewed. **Human question Q-1:** B-core / full B / narrow A / stop. **v1.7 remains NEEDS-REVISION and is not ready for V-1.**
+
+---
+
+## Round 11 — B-core v1.8: full adversarial review, corrections, re-review (2026-10-16)
+
+**Commission and authorization.** The human's pasted task "S-Series — Implement B-Core Verdict-Criteria v1.8 and Conduct a Full Adversarial Review" was sent after the 2026-10-15 design assessment. The orchestrator took sending it as the Principal's choice of **Q-1 option 1 (B-core) only**. That interpretation is recorded here, and the task created no governance act. Scope: G-LOG-0140 (drafting and review only).
+
+**Baseline (verified):**
+- W HEAD `ca8997dfb`, clean tree.
+- v1.7 `b75cd6da…2ae5`, preserved unchanged.
+- Assessment `e5845557…789f`.
+- Last governance-log change `11dc5cf8c` (G-LOG-0140).
+
+**Roles:**
+- **Drafter:** the orchestrator, by a scripted, assert-checked edit of a copy of v1.7. The scripts are in the session scratchpad.
+- **Reviewer:** one fresh-context `kos-theory-reviewer`, which did not draft v1.8. Its Phase A tests were built from v1.8 l.1–536 before it read the assessment or this record.
+- **Independence limit:** the same model throughout; the orchestrator wrote the reviewer's prompts. The reviewer also disclosed that its Phase A `diff` showed it §22 early.
+- **Transcription:** the reports below are condensed "in substance". Every finding, severity, line reference and verdict is kept, and the full texts are in the session transcript.
+
+| Step | Artifact | sha256 | Result |
+|---|---|---|---|
+| 11-W1 draft | v1.8 draft1 | `6c2f1c37…8d09` | E1 gate removed; E2 invalidation removed; C-6 codes (`UNCHECKED`, `REPRODUCTION-PENDING`; early stop → `STAGE`); C-7 reporting; §22 map, "not changed" list, open-items register |
+| 11a full review | of draft1 | — | **PASS-WITH-MINOR-FIX** |
+| 11-W2 corrections | draft2 | `91f02001…edd5` | A1, A2, A3, A6, A8, register additions, slots |
+| 11b re-review | of draft2 | — | **PASS-WITH-MINOR-FIX** (A1 and slot fix partial; nits) |
+| 11-W3 corrections | draft3 | `14785fd0…7db` | §11.3 (b), the OPEN slot, nits; plus one extra move (the V-13 (β) sentence applies to every core) |
+| 11c check | of draft3 | — | **PASS-WITH-MINOR-FIX**: the extra move follows from P-5 item 6, and the same rule requires (β) in the OPEN wording |
+| 11-W4 final | **v1.8** | **`469fddcabf196e5f89ffd51b39ecd01422620857e2ff09d3cb8f05068118a1d7`** | (β) sentence in §7.4; "Add, if any"; scope instruction for every core; duplicate qualifier removed. The orchestrator verified the diff draft3 → final (4 hunks, each as listed). The reviewer stated that none of the round-11c items needed a further round |
+
+### 11a. Full review of draft1 (condensed in substance)
+
+**Scope.** Within the authorization in substance: no new procedural mechanism, and the logical core is unchanged. One misstatement: §22.2 said V-1…V-13 were unchanged, but V-9 had been amended.
+
+**Own findings (Phase A):**
+- **A1** MINOR, near-MATERIAL. The vacuous disposal (l.102, N3) contradicts l.101, the `SCORING-UNAVAILABLE` row, §11.3 (b) and case 14. Counterexample: manifest {T₁ = {a}}, a K-EG with terminal `SCORING-UNAVAILABLE`, k_min = 2; N3 gives NCTF and l.101 gives OPEN. N3 governs, so the verdict effect is the same as v1.7's.
+- **A2** MINOR. §22.2 versus the V-9 change.
+- **A3** MINOR. The vacuous and finding-backed reporting classes overlap.
+- **A4** MINOR. The code for a declined J1 ruling (`UNCHECKED` or `INSTRUMENT`) is undefined.
+- **A5** MINOR. U-1, steering by an early coherence output; declared.
+- **A6** MINOR. Blind J1 applied at the level of the ruler, not the ruling.
+- **A7** MINOR. The pure-function element of Q-1 option 1 is neither stated nor declared.
+- **A8** NIT. "Deletion-only" overstates.
+- **A9** MINOR. A completed but disagreeing reproduction has no code.
+- **A10** MINOR. No wording slots for late candidates or unblinded rulings.
+- **A11** NIT. Precedence between (a′) and the conflict rule.
+
+**Phase B (the design-assessment fixtures and properties):**
+- F1–F20: 15 PASS, F14b PASS by declaration, and F11, F15, F16 and F18 FAIL. All four failures are declared, and all except N-a fail toward OPEN or indeterminacy.
+- Properties: P1, P2 (with the U-1 caveat), P6, P7, P9 (except N-a) and P11 hold. P3, P4 and P8 are partial. P5, P10 and P12 fail on declared items.
+- Finding status:
+  - resolved: NM-1, NM-2, D-C, D-E, NF-1…NF-6, M-C, M-D, m-1…m-8, N-f, N-g;
+  - moot: M-A;
+  - partly resolved: M-B, D-B, m-9;
+  - open and declared: D-A, D-D, D-F, N-a…N-e, C-1, C-4, nits.
+- Removing the gate misclassifies no subset. Removing the invalidation adds no lever that alters evidence. Exclusivity holds (l.223). The states are distinguishable except for a failed reproduction (A9) and abstention versus non-attempt (A4).
+
+**Adoption.** Carried items must be final pre-data limitations. **N-a together with C-4 is the only open item that can push toward a false ROBUST or NCTF.** The Principal must decide it before any S5 data: (a) a minimal binding-audit rule, which is a new mechanism needing its own authorization, or (b) explicit acceptance with mandatory disclosure. N-b needs a ruling only under V-2 (i). C-1/B-7 should be accepted or ruled explicitly.
+
+### 11b. Re-review of draft2 (condensed in substance)
+
+- Resolved: A2, A3, A6, A8, A10 (for ROBUST and NCTF), the C6b description, the annotations and C-6 provenance.
+- Partial: A1 (the first sentence of §11.3 (b)) and fix 4 (no OPEN slot).
+- The qualifier "unless N3 disposes of it on other grounds" is true at every place it was inserted, and the symmetry claim in §11.3 (b) and the claim in (d) remain valid.
+- R11-4 is consistent with l.69.
+- §22.4 is accurate.
+- Fixture and property results are unchanged.
+- Nits: §11.3 (f) "by a qualifying finding"; §6.5 asserted coherence for an unevaluated candidate; plural agreement in case 14; §5.7 slot placement; the §11.3 (d) heading versus ground (iii).
+
+### 11c. Check of draft3 (condensed in substance)
+
+- All ten hunks are correct and in scope.
+- The extra move is a genuine consequence of P-5 item 6 (l.85, "every outcome under (β) carries in its permitted wording …") and of §11.11.
+- **MINOR, newly exposed:** the OPEN wording (§7.4) also needs the (β) sentence.
+- Nits: "if any" was dropped in one place; the scope instruction sat only in the K-EG bullet; the qualifier was repeated in §11.3 (b).
+- All three were applied in 11-W4.
+
+### Orchestrator verification
+- **Final v1.8:** sha256 `469fddca…a1d7`, 623 lines, labelled PROPOSAL — NOT APPROVED FOR EXECUTION.
+- **v1.7:** preserved (`b75cd6da…2ae5`).
+- **Diff v1.7 → v1.8:** 143 changed lines (`diff | grep -c '^[<>]'`).
+- **Traceability:** v1.8 §22.1 (change map E1…R11b), §22.2 (not changed), §22.3 (register, every round-8 to round-11 item with its identifier), §22.4 (adoption).
+- **Boundaries:**
+  - no corpus, S5 data, batch inputs, ledgers, archives, hold-out or seal-list material was read by the orchestrator or the reviewer;
+  - no run, study, unseal or governance act;
+  - prereg_v1/v2, their tests and O1 are unchanged; the governance log is unchanged;
+  - nothing pushed.
+
+**Final verdict on v1.8: PASS-WITH-MINOR-FIX, with every listed fix applied.** v1.8 is the authorized repair, and NM-1 and NM-2 are cured with no new MATERIAL defect found. **It is not ready for adoption as the pre-registered verdict rule** until the Principal decides N-a/C-4 and names the carried items as final pre-data limitations. V-1 itself (the three-outcome scheme) can be put to the Principal. V-1…V-13 remain open.
