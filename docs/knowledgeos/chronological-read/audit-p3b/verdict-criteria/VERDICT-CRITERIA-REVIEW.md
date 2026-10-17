@@ -775,3 +775,37 @@ Commissioned by the human's pasted task "S-Series — Reassess Verdict-Criteria 
 - what remains to settle: the C1 condition (whether the generation procedure reads raw or agreed rulings), the l.69/l.94 conflict reading, and the Kind P pre-data timing.
 
 **Verification.** v1 and v2 are kept with status notes; v1.8 is unchanged (`469fddca…a1d7`). No corpus, data, ledger, archive, hold-out or seal-list material was read; no study; no governance act; nothing pushed.
+
+---
+
+## Round 13 — first N-a/C-4 sub-decision: audit placement (2026-10-17), NEEDS-REVISION
+
+**Commission.** The human's pasted task "S-Series — N-a/C-4 First Sub-Decision: Decision-Ready Analysis". Documentation and analysis only, under G-LOG-0140. The question: where must a linkage audit sit relative to E_close and verdict computation? Option A is two pre-assigned blind rulings inside the recovery pass; Option B is an audit after E_close with an explicit ordering rule.
+
+**Baseline (verified).**
+- W: branch `s-series/s5-r7-v29-repair`, HEAD `e6cdfdae4`, clean; v1.8 `469fddca…a1d7`.
+- Discrepancy disclosed: PROD is checked out on `election-flow-updated` (another session's switch), and the S-Series state commits `f98a4d8fc` and `83a059f98` sit on that branch, not on `knowelegeos-modelling`. This task made no PROD change. The accidental inclusion of the "Membership — Session 1" section in `83a059f98` stays a disclosed historical fact.
+
+**Roles.**
+- Worker: a fresh general-purpose subagent, which had written no earlier version.
+- Reviewer: a different fresh `kos-theory-reviewer`, which had reviewed no earlier version.
+- Orchestrator: verification only.
+- Independence limit: same model family, and the orchestrator wrote the prompts.
+- Condensed "in substance".
+
+| Step | Artifact | sha256 (content as reviewed) | Result |
+|---|---|---|---|
+| 13-W1 | draft r1 (`…AUDIT-PLACEMENT-2026-10-17-r1.md`) | `5ad31b3c…043a` | formal model (procedural ≺ duties, violation states), traces T1–T8, recommendation A conditional on C1 |
+| 13a | review of r1 | — | **NEEDS-REVISION.** **M1:** the generation comparison was unequal; if generation does not read J1, B has no generation exposure either. **M2:** "early computation leaks only a partial view under A" is false. **M3:** "merge on ?" does not make C1 true, and per-T rulings (l.69 "through T's formal object") are circular. **M4:** the sheet pre-empts Q-a and touches V-13/O1. **M5:** under B, candidate composition reveals the ruler's value (anchoring). **M6:** J3 is scoped asymmetrically. Plus 14 minors and nits (swapped T6 columns, over-strong FACT labels, glossary errors, Cohen's κ the wrong statistic) |
+| 13-W2 | draft r2 (`…AUDIT-PLACEMENT-2026-10-17.md`) | `353b994d…a937d` | all of M1–M6, minors and nits addressed. The generation premise is made prior: G0 (generation does not read J1) vs G1. The sheet is valid only if Q-a = binding. J3 is declared out of scope. T9 added. No recommendation under G1 |
+| 13b | re-review of r2 | — | **NEEDS-REVISION.** Everything from 13a is resolved except M4 (V-13/O1), which is partial. New: **R2-1 MATERIAL:** "both placements protect frozen graphs equally under G0" is false; A is equal or strictly safer (Kind P pairs are ruled before any outcome exists; an early unseal carries terminal `SCORING-UNAVAILABLE` under A and has no consequence under B). **R2-2 MATERIAL (smallest blocker):** the G0/G1 field is itself a pre-data decision on part of the generation procedure. That is an (α)-type partial act under V-13 (β) and plausibly departs from O1, and "not yet fixed" carries N-a/C-4 past the data, leaving v1.8 non-adoptable. The reviewer's suggested fix: a pre-registered conditional option ("if the charter fixes G0: A [or B]; if G1: …") plus a timing statement. Minor: J3 out of scope means N-a/C-4 is only partly settled; the Q-a wording is inconsistent between §1 and §9; the T9 conclusion is overstated; the conflict-reading row is an independent v1.8 repair choice. All traces T1–T9 were re-derived as correct in mechanism |
+
+**Orchestrator decision: stop**, per the commission ("If the package is not decision-ready, report NEEDS-REVISION and the smallest remaining blocker. Do not continue inventing mechanisms to force a pass"; "Avoid repetitive review rounds"). Both drafts are filed in W with status notes. Their content below each note is unchanged from the reviewed version.
+
+**Substantive results (reviewer-confirmed):**
+- Under G0, placement A is equal or strictly safer than B, and needs no new event.
+- Under G1, neither option is shown to protect generation; A's "merge on ?" route lacks an argument because of the per-T circularity.
+- The G0/G1 premise is the real prior question, and it collides with V-13 (β)/O1 timing.
+- Two choices are independent of placement: the conflict reading (pair-level l.69 / set-level l.94 / code-only) and J3 placement.
+
+**Boundaries.** No corpus, S5 data, batch inputs, ledgers, archives, hold-out or seal-list material was read. No run, study, governance act or PROD change. v1.8, v1, v2, prereg and the governance log are unchanged. Nothing pushed.
