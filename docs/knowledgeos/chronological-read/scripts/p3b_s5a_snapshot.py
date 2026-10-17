@@ -40,7 +40,7 @@ def build(root, acceptance_rel):
         run = r["run_id"]
         if run.endswith("R2S"):
             raise c.S5Error("an acceptance record names a COMPARISON run (plan §K)")
-        if not re.fullmatch(r"OB\d{4}-R2(\.\d+)?", run) or r["batch_id"] in seen:
+        if not re.fullmatch(r"OB\d{4}-R(2(\.\d+)?|7)", run) or r["batch_id"] in seen:
             raise c.S5Error("malformed or duplicate acceptance record")
         seen.add(r["batch_id"])
         files = {}
