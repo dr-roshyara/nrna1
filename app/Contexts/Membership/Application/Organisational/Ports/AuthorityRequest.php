@@ -26,6 +26,9 @@ use App\Contexts\Membership\Domain\Organisational\TimePoint;
  *   shape). Added in S2-4b, additively.
  * - `factRef`, `correctedValue` (S2-5a, additive; D-208 §2): `correct-membership-record` = (fact ref, corrected value,
  *   evidence ref); `void-membership-record` = (fact ref, evidence ref). Both require `evidenceRef` (D-206, GC-14).
+ * - `partRef` (S2-6, additive; D-208 §2.2, §2.5; D-257): the Resolution part, for the two PUSHED acts only and always
+ *   there: `exclude-member` = (person, period, part ref); `annul-membership-act` = (fact ref, part ref). Their evidence
+ *   is the part's own evaluation, not an evidence reference.
  * Built by the use cases; never from a caller-supplied authority.
  */
 final readonly class AuthorityRequest
@@ -42,10 +45,15 @@ final readonly class AuthorityRequest
         public ?string $declarationRef = null,
         public ?string $factRef = null,
         public ?TimePoint $correctedValue = null,
+        public ?string $partRef = null,
     ) {
         $correcting = $act === MembershipAct::CorrectMembershipRecord || $act === MembershipAct::VoidMembershipRecord;
-        if ($correcting !== ($factRef !== null && trim($factRef) !== '')) {
-            throw new \InvalidArgumentException('A Correct or a Void names the fact it acts on; no other act does (D-208 §2).');
+        if (($correcting || $act === MembershipAct::AnnulMembershipAct) !== ($factRef !== null && trim($factRef) !== '')) {
+            throw new \InvalidArgumentException('A Correct, a Void or an annulment names the fact it acts on; no other act does (D-208 §2).');
+        }
+        $pushed = $act === MembershipAct::ExcludeMember || $act === MembershipAct::AnnulMembershipAct;
+        if ($pushed !== ($partRef !== null && trim($partRef) !== '')) {
+            throw new \InvalidArgumentException('Only the pushed acts name their Resolution part, and they always do (D-208 §2.2, §2.5).');
         }
         if (($act === MembershipAct::CorrectMembershipRecord) !== ($correctedValue !== null)) {
             throw new \InvalidArgumentException('Only a Correct carries the corrected value, and it always does (D-208 §2).');

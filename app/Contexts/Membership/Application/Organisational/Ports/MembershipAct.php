@@ -25,4 +25,8 @@ enum MembershipAct: string
     case CorrectMembershipRecord = 'correct-membership-record';
     /** D-206, D-208 §2 (S2-5a): void a membership record; recording authority with evidence; reported, challengeable. */
     case VoidMembershipRecord = 'void-membership-record';
+    /** D-208 §2.2 (S2-6, D-257): an organ's exclusion; PUSH only, with the Resolution part's competence as evidence. */
+    case ExcludeMember = 'exclude-member';
+    /** D-208 §2.5 (S2-6, D-206, D-258): annul a membership act, route 1 or 2; PUSH only. */
+    case AnnulMembershipAct = 'annul-membership-act';
 }

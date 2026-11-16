@@ -1,0 +1,166 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Contexts\Membership\Application\Organisational\Push;
+
+use App\Contexts\Membership\Application\Organisational\ApplicationRefusal;
+use App\Contexts\Membership\Application\Organisational\CommandOutcome;
+use App\Contexts\Membership\Application\Organisational\DecideAndAppend;
+use App\Contexts\Membership\Application\Organisational\IdempotencyKey;
+use App\Contexts\Membership\Application\Organisational\Ports\AuthorityRequest;
+use App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort;
+use App\Contexts\Membership\Application\Organisational\Ports\MemberRepositoryPort;
+use App\Contexts\Membership\Application\Organisational\Ports\MembershipAct;
+use App\Contexts\Membership\Application\Organisational\Ports\PushReceiptStorePort;
+use App\Contexts\Membership\Domain\Organisational\AuthorityEvidence;
+use App\Contexts\Membership\Domain\Organisational\EndKind;
+use App\Contexts\Membership\Domain\Organisational\FactId;
+use App\Contexts\Membership\Domain\Organisational\Member;
+use App\Contexts\Membership\Domain\Organisational\MemberId;
+use App\Contexts\Membership\Domain\Organisational\PeriodId;
+use App\Contexts\Membership\Domain\Organisational\PersonRef;
+use App\Contexts\Membership\Domain\Organisational\Provenance;
+use App\Contexts\Membership\Domain\Organisational\RefusalReason;
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+
+/**
+ * PBDIGIT-354 S2-6a (D-246 … D-249, D-257 … D-259): apply one Governance part to the ledger and record its outcome.
+ *
+ * 1. Another organisation's part: refused, never recorded (ISO-9).
+ * 2. Its final outcome already recorded: same content → that outcome (nothing decided again); other content →
+ *    conflicting duplicate, recorded beside the first, which stands.
+ * 3. An evaluation a part may not be applied on → inapplicable(authority-not-established).
+ * 4. S2-6a interim: renewals (S2-6c) and future parts (S2-6b) throw: nothing recorded, the relay retries.
+ * 5. Decide through the SAME loop as every other act (DecideAndAppend). The authority answer is the part's own
+ *    evaluation (PushedPartAuthority). The command key `governance-part:<partId>` commits with the fact, so "applied" is
+ *    atomic; a receipt lost by a crash is rebuilt from the key on redelivery.
+ * 6. Business refusals are recorded outcomes; technical failures throw (TransientPushFailure) and record nothing.
+ */
+final class ApplyPushedPart
+{
+    public function __construct(
+        private readonly MemberRepositoryPort $repository,
+        private readonly PushReceiptStorePort $receipts,
+        private readonly MemberOfFactPort $facts,
+    ) {
+    }
+
+    public function apply(TenantId $tenant, PushedPart $part): PushOutcome
+    {
+        if ($part->organisationId !== $tenant->value()) {
+            throw new PushedPartForAnotherOrganisation("Part {$part->partId} names another organisation; it is not applied here.");
+        }
+        $recorded = $this->receipts->outcomeOf($tenant, $part->partId);
+        if ($recorded !== null) {
+            return $recorded->contentFingerprint === $part->contentFingerprint
+                ? $recorded->outcome
+                : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+        }
+        if (!$part->competence->isApplicable()) {
+            return $this->record($tenant, $part, PushOutcome::inapplicable('authority-not-established'));
+        }
+        if ($part->kind === PushedPartKind::Renewal) {
+            throw new PushedPartNotYetSupported("Part {$part->partId}: renewal parts are applied from S2-6c.");
+        }
+        if ($part->isFuture()) {
+            throw new PushedPartNotYetSupported("Part {$part->partId}: future parts are held from S2-6b (D-246).");
+        }
+
+        return $this->record($tenant, $part, match ($part->kind) {
+            PushedPartKind::Exclusion => $this->exclude($tenant, $part),
+            PushedPartKind::Annulment => $this->annul($tenant, $part),
+        });
+    }
+
+    private function exclude(TenantId $tenant, PushedPart $part): PushOutcome
+    {
+        $person = PersonRef::fromString((string) $part->personRef);
+        $period = PeriodId::fromString((string) $part->periodRef);
+
+        return $this->outcome($this->loop($part, MembershipAct::ExcludeMember)->run(
+            $tenant,
+            IdempotencyKey::fromString($part->idempotencyKey()),
+            $part->contentFingerprint,
+            static fn (?Member $member): AuthorityRequest => new AuthorityRequest(MembershipAct::ExcludeMember, $part->organRef, $person, $period,
+                $part->decisionDate, null, $part->idempotencyKey(), partRef: $part->partId),
+            fn (): ?Member => $this->repository->findByHolder($tenant, $person),
+            static fn (Member $member, AuthorityEvidence $evidence) => $member->decideEnd(FactId::fromString($part->factId()), $period, $part->effectiveDate,
+                $part->decisionDate, EndKind::fromString(EndKind::EXCLUSION), Provenance::decision($part->organRef, $evidence), $part->adoptedAt),
+        ), 'subject-not-member');
+    }
+
+    /** D-258: by part (its recorded `applied` outcome names member and fact; D-247 when absent) or by fact reference. */
+    private function annul(TenantId $tenant, PushedPart $part): PushOutcome
+    {
+        if ($part->targetPartId !== null) {
+            $target = $this->receipts->outcomeOf($tenant, $part->targetPartId);
+            if ($target === null) {
+                return PushOutcome::inapplicable(PushOutcome::TARGET_NOT_YET_APPLIED);
+            }
+            if ($target->outcome->status !== PushOutcomeStatus::Applied || $target->outcome->memberId === null) {
+                return PushOutcome::inapplicable('target-not-applied');
+            }
+            if (count($target->outcome->factIds) !== 1) {
+                return PushOutcome::inapplicable('target-has-several-facts');   // Q-17, decided before S2-6c
+            }
+            $memberId = MemberId::fromString($target->outcome->memberId);
+            $targetFact = FactId::fromString($target->outcome->factIds[0]);
+        } else {
+            $targetFact = FactId::fromString((string) $part->targetFactRef);
+            $memberId = $this->facts->memberOf($tenant, $targetFact);
+            if ($memberId === null) {
+                return PushOutcome::inapplicable('target-not-found');
+            }
+        }
+
+        return $this->outcome($this->loop($part, MembershipAct::AnnulMembershipAct)->run(
+            $tenant,
+            IdempotencyKey::fromString($part->idempotencyKey()),
+            $part->contentFingerprint,
+            static fn (?Member $member): AuthorityRequest => new AuthorityRequest(MembershipAct::AnnulMembershipAct, $part->organRef, $member?->holder(), null,
+                $part->decisionDate, null, $part->idempotencyKey(), factRef: $targetFact->value(), partRef: $part->partId),
+            fn (): ?Member => $this->repository->load($tenant, $memberId),
+            static fn (Member $member, AuthorityEvidence $evidence) => $member->decideAnnul(FactId::fromString($part->factId()), $targetFact,
+                Provenance::decision($part->organRef, $evidence), $part->adoptedAt),
+        ), 'target-not-found');
+    }
+
+    private function loop(PushedPart $part, MembershipAct $act): DecideAndAppend
+    {
+        return new DecideAndAppend($this->repository, new PushedPartAuthority($part, $act));
+    }
+
+    private function outcome(CommandOutcome $command, string $whenMemberMissing): PushOutcome
+    {
+        if ($command->isAppended()) {
+            return PushOutcome::applied($command->appended()->memberId()->value(), [$command->appended()->factId()->value()]);
+        }
+        $domain = $command->domainRefusal();
+        if ($domain !== null) {
+            return PushOutcome::inapplicable(match ($domain) {
+                RefusalReason::ScheduledResignationTakesEffectFirst, RefusalReason::SupersededScheduledResignationTakesEffectFirst => 'pending-scheduled-resignation',
+                RefusalReason::TargetNotLive => 'target-not-live',
+                RefusalReason::TargetHasNoDecisionProvenance => 'target-not-decision',
+                RefusalReason::TargetNotFound => 'target-not-found',
+                default => 'refused:' . $domain->value,
+            });
+        }
+
+        return match ($command->applicationRefusal()) {
+            ApplicationRefusal::MemberNotFound => PushOutcome::inapplicable($whenMemberMissing),
+            ApplicationRefusal::IdempotencyKeyConflict => PushOutcome::conflictingDuplicate(),
+            ApplicationRefusal::ValidTimeNotStorable => PushOutcome::inapplicable('refused:valid_time_not_storable'),
+            ApplicationRefusal::ConcurrentModification, ApplicationRefusal::RecordTimeUnavailable
+                => throw new TransientPushFailure('The ledger could not take the part: ' . $command->applicationRefusal()->value . '. The delivery is retried.'),
+            default => PushOutcome::inapplicable('authority-not-established'),
+        };
+    }
+
+    private function record(TenantId $tenant, PushedPart $part, PushOutcome $outcome): PushOutcome
+    {
+        $this->receipts->record($tenant, new PushReceipt($part->partId, $part->contentFingerprint, $part->kind, $outcome));
+
+        return $outcome;
+    }
+}

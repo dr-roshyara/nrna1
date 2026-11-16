@@ -45,11 +45,13 @@ final class InterimRoleAuthorityTest extends TestCase
     private static function ask(array $roles, MembershipAct $act): AuthorityDecision
     {
         $correcting = in_array($act, [MembershipAct::CorrectMembershipRecord, MembershipAct::VoidMembershipRecord], true);
+        $pushed = in_array($act, [MembershipAct::ExcludeMember, MembershipAct::AnnulMembershipAct], true);   // S2-6: D-208 §2.2, §2.5
 
         return self::authority($roles)->check(TenantId::fromString('O1'),
             new AuthorityRequest($act, 'user-7', PersonRef::fromString('P1'), null, TimePoint::of(20_000), null, 'req-1',
                 $act === MembershipAct::RecordDeath || $correcting ? 'evidence:test' : null,   // S2-3b death, S2-5a Correct / Void: evidence
-                null, $correcting ? 'E1' : null, $act === MembershipAct::CorrectMembershipRecord ? TimePoint::of(20_001) : null));
+                null, $correcting || $act === MembershipAct::AnnulMembershipAct ? 'E1' : null, $act === MembershipAct::CorrectMembershipRecord ? TimePoint::of(20_001) : null,
+                $pushed ? 'part-1' : null));
     }
 
     /** @return array<string, array{string}> */
@@ -137,6 +139,13 @@ final class InterimRoleAuthorityTest extends TestCase
 
             $this->assertFalse($decision->isAuthorised(), $act->value);
             $this->assertSame('interim:unresolved:authority-owner', $decision->evidence()->ruleRef(), $act->value);
+        }
+    }
+
+    public function test_s2_6_no_role_ever_grants_a_pushed_act(): void
+    {
+        foreach ([MembershipAct::ExcludeMember, MembershipAct::AnnulMembershipAct] as $act) {
+            $this->assertFalse(self::ask(['O1' => ['user-7' => 'owner']], $act)->isAuthorised(), "{$act->value}: push only (D-257)");
         }
     }
 

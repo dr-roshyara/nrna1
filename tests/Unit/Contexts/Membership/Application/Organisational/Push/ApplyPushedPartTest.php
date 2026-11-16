@@ -1,0 +1,341 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Contexts\Membership\Application\Organisational\Push;
+
+use App\Contexts\Membership\Application\Organisational\AdmitMember;
+use App\Contexts\Membership\Application\Organisational\AdmitMemberHandler;
+use App\Contexts\Membership\Application\Organisational\Ports\AppendOutcome;
+use App\Contexts\Membership\Application\Organisational\Ports\AppendResult;
+use App\Contexts\Membership\Application\Organisational\Ports\MemberRepositoryPort;
+use App\Contexts\Membership\Application\Organisational\Push\ApplyPushedPart;
+use App\Contexts\Membership\Application\Organisational\Push\PushedCompetence;
+use App\Contexts\Membership\Application\Organisational\Push\PushedPart;
+use App\Contexts\Membership\Application\Organisational\Push\PushedPartForAnotherOrganisation;
+use App\Contexts\Membership\Application\Organisational\Push\PushedPartKind;
+use App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported;
+use App\Contexts\Membership\Application\Organisational\Push\PushedRemedy;
+use App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus;
+use App\Contexts\Membership\Application\Organisational\Push\TransientPushFailure;
+use App\Contexts\Membership\Domain\Organisational\AuthorityOutcome;
+use App\Contexts\Membership\Domain\Organisational\CompetenceKind;
+use App\Contexts\Membership\Domain\Organisational\Decision;
+use App\Contexts\Membership\Domain\Organisational\End;
+use App\Contexts\Membership\Domain\Organisational\FactId;
+use App\Contexts\Membership\Domain\Organisational\Instant;
+use App\Contexts\Membership\Domain\Organisational\MemberId;
+use App\Contexts\Membership\Domain\Organisational\TimePoint;
+use App\Contexts\Membership\Application\Organisational\IdempotencyKey;
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+use PHPUnit\Framework\TestCase;
+use Tests\Doubles\InMemoryMemberRepository;
+use Tests\Unit\Contexts\Membership\Application\Organisational\Support\FakeAuthority;
+
+/**
+ * PBDIGIT-354 S2-6a (D-246 … D-249, D-257 … D-259): applying a Governance part to the ledger.
+ * - Governance decided and evaluated competence; Membership records that evaluation as EVIDENCE (an authority port
+ *   answering from the part) and applies the part under its own invariants. No second authority model.
+ * - Identity = partId: a redelivery returns the recorded outcome; the same partId with other content is a conflicting
+ *   duplicate, recorded beside the first outcome and never applied.
+ * - Business refusals are recorded outcomes; technical failures throw (the relay retries) and record nothing.
+ * - D-247: `target-not-yet-applied` is the one non-final outcome (Governance re-sends; a redelivery decides again).
+ * - S2-6a interim: future parts (S2-6b) and renewals (S2-6c) are not decided yet: they throw, record nothing.
+ * Day ordinals: P1 admitted at 1 (period A1, term [1, 100)), by a registrar (decision provenance).
+ */
+final class ApplyPushedPartTest extends TestCase
+{
+    private const ORG = 'O1';
+    private InMemoryMemberRepository $repo;
+    private InMemoryPushReceiptStore $receipts;
+    private InMemoryMemberOfFact $facts;
+
+    protected function setUp(): void
+    {
+        $clock = 100;
+        $this->repo = new InMemoryMemberRepository(static function () use (&$clock): int {
+            return $clock++;
+        });
+        $this->receipts = new InMemoryPushReceiptStore();
+        $this->facts = new InMemoryMemberOfFact();
+        $this->assertTrue((new AdmitMemberHandler($this->repo, new FakeAuthority()))->handle(
+            new AdmitMember(self::ORG, 'P1', 'M-P1', 'A1', 1, 1, 100, false, 'registrar-1', 'decl-fixture', null, 'k-admit'))->isAppended());
+        $this->facts->map('A1', 'M-P1');
+    }
+
+    private function useCase(?MemberRepositoryPort $repo = null): ApplyPushedPart
+    {
+        return new ApplyPushedPart($repo ?? $this->repo, $this->receipts, $this->facts);
+    }
+
+    private static function competence(string $outcome = 'authorised', ?CompetenceKind $kind = CompetenceKind::WorkedOut): PushedCompetence
+    {
+        return new PushedCompetence($outcome, $kind, 'statute §12(3)', '2026-03', TimePoint::of(50), Instant::of(49), 'sha256:9f2c');
+    }
+
+    private static function exclusion(string $part = 'part-x', int $decision = 50, int $effective = 50, string $fingerprint = 'sha256:aa', string $person = 'P1', ?PushedCompetence $competence = null, string $org = self::ORG): PushedPart
+    {
+        return PushedPart::exclusion($org, $part, 'res-1', TimePoint::of($decision), TimePoint::of($effective), Instant::of(60), 'board', 'sitting-1',
+            $competence ?? self::competence(), $person, 'A1', $fingerprint);
+    }
+
+    private static function annulByPart(string $target, string $part = 'part-an', string $fingerprint = 'sha256:bb', ?PushedRemedy $remedy = null): PushedPart
+    {
+        return PushedPart::annulment(self::ORG, $part, 'res-2', TimePoint::of(70), TimePoint::of(70), Instant::of(80), 'board', 'sitting-2',
+            self::competence(), $target, null, $remedy, $fingerprint);
+    }
+
+    private static function annulByFact(string $fact, string $part = 'part-af', ?PushedRemedy $remedy = null): PushedPart
+    {
+        return PushedPart::annulment(self::ORG, $part, 'res-3', TimePoint::of(70), TimePoint::of(70), Instant::of(80), 'board', 'sitting-2',
+            self::competence(), null, $fact, $remedy, 'sha256:cc');
+    }
+
+    private function member(): \App\Contexts\Membership\Domain\Organisational\Member
+    {
+        return $this->repo->load(TenantId::fromString(self::ORG), MemberId::fromString('M-P1'));
+    }
+
+    /** @return list<string> */
+    private function factIds(): array
+    {
+        return array_map(static fn ($r) => $r->fact()->id()->value(), $this->member()->log());
+    }
+
+    private function fact(string $id): object
+    {
+        foreach ($this->member()->log() as $recorded) {
+            if ($recorded->fact()->id()->value() === $id) {
+                return $recorded->fact();
+            }
+        }
+        $this->fail("no fact {$id}");
+    }
+
+    public function test_an_exclusion_is_applied_as_an_end_with_the_part_as_authority_evidence(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame(['gov:part-x'], $out->factIds);
+        $this->assertSame('M-P1', $out->memberId);
+        $this->assertFalse($this->member()->resolve()->isMember(TimePoint::of(50)));
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(49)));
+        $end = $this->fact('gov:part-x');
+        $this->assertInstanceOf(End::class, $end);
+        $this->assertSame('exclusion', $end->kind()->value());
+        $evidence = $end->provenance()->authorityEvidence();
+        $this->assertSame('board', $end->provenance()->actorOrSource());
+        $this->assertSame('organ:board', $evidence->capacity());
+        $this->assertSame('statute §12(3)', $evidence->ruleRef());
+        $this->assertTrue($evidence->competenceVerified());
+        $this->assertSame(AuthorityOutcome::Authorised, $evidence->basis()->outcome());
+        $this->assertSame(CompetenceKind::WorkedOut, $evidence->basis()->competenceKind());
+        $this->assertSame('part-x', $evidence->basis()->decisionRef());
+        $this->assertSame(['sha256:9f2c', 'sitting-1'], $evidence->basis()->evidence());
+        $this->assertCount(1, $this->receipts->rows);
+    }
+
+    public function test_an_asserted_competence_is_recorded_as_not_verified(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(competence: self::competence(kind: CompetenceKind::Asserted)));
+
+        $this->assertFalse($this->fact('gov:part-x')->provenance()->authorityEvidence()->competenceVerified());
+    }
+
+    public function test_a_redelivery_returns_the_recorded_outcome_and_appends_nothing(): void
+    {
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+        $calls = $this->repo->appendCalls;
+
+        $again = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $this->assertEquals($first, $again);
+        $this->assertSame($calls, $this->repo->appendCalls, 'nothing decided again');
+        $this->assertSame(['A1', 'gov:part-x'], $this->factIds());
+        $this->assertCount(1, $this->receipts->rows);
+    }
+
+    public function test_the_same_part_with_other_content_is_a_conflicting_duplicate_never_applied(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 45, decision: 50, fingerprint: 'sha256:other'));
+
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate, $out->status);
+        $this->assertSame(['A1', 'gov:part-x'], $this->factIds());
+        $this->assertSame([PushOutcomeStatus::Applied, PushOutcomeStatus::ConflictingDuplicate], array_map(static fn ($r) => $r->outcome->status, $this->receipts->rows));
+        $this->assertSame(PushOutcomeStatus::Applied, $this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-x')?->outcome->status, 'the first outcome stands');
+    }
+
+    public function test_a_conflict_found_through_the_command_key_after_a_lost_receipt_is_also_a_conflicting_duplicate(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+        $this->receipts->rows = [];   // a crash between the append and the receipt
+
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion())->status, 'same content: applied, from the key');
+        $this->receipts->rows = [];
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate, $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(fingerprint: 'sha256:other'))->status);
+        $this->assertSame(['A1', 'gov:part-x'], $this->factIds());
+    }
+
+    public function test_an_exclusion_of_a_person_who_is_not_a_member_is_inapplicable(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(person: 'P9'));
+
+        $this->assertSame(PushOutcomeStatus::Inapplicable, $out->status);
+        $this->assertSame('subject-not-member', $out->reason);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_a_kernel_refusal_is_inapplicable_with_its_reason_named(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(part: 'part-y', decision: 60, effective: 60, fingerprint: 'sha256:y'));
+
+        $this->assertSame(PushOutcomeStatus::Inapplicable, $out->status);
+        $this->assertStringStartsWith('refused:', (string) $out->reason);
+        $this->assertSame(['A1', 'gov:part-x'], $this->factIds());
+    }
+
+    public function test_a_part_without_an_established_authorisation_is_inapplicable_and_never_decided(): void
+    {
+        foreach ([['not-authorised', null], ['authorised', CompetenceKind::GapDeclared], ['authorised', CompetenceKind::OwnAct], ['authorised', null]] as $i => [$outcome, $kind]) {
+            $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(part: "p{$i}", competence: self::competence($outcome, $kind)));
+            $this->assertSame('authority-not-established', $out->reason, "case {$i}");
+        }
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_a_part_of_another_organisation_is_never_applied_nor_recorded(): void
+    {
+        $this->expectException(PushedPartForAnotherOrganisation::class);
+        try {
+            $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(org: 'O2'));
+        } finally {
+            $this->assertSame([], $this->receipts->rows);
+            $this->assertSame(['A1'], $this->factIds());
+        }
+    }
+
+    public function test_s2_6a_interim_a_future_part_is_not_decided_and_records_nothing(): void
+    {
+        try {
+            $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(decision: 50, effective: 55));
+            $this->fail('expected PushedPartNotYetSupported');
+        } catch (PushedPartNotYetSupported) {
+        }
+        $this->assertSame([], $this->receipts->rows);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_s2_6a_interim_a_renewal_is_not_decided_and_records_nothing(): void
+    {
+        $part = PushedPart::renewal(self::ORG, 'part-r', 'res-4', TimePoint::of(50), TimePoint::of(50), Instant::of(60), 'board', 'sitting-1', self::competence(), 'sha256:r');
+        $this->assertSame(PushedPartKind::Renewal, $part->kind);
+
+        $this->expectException(PushedPartNotYetSupported::class);
+        $this->useCase()->apply(TenantId::fromString(self::ORG), $part);
+    }
+
+    public function test_an_annulment_by_part_sets_aside_the_applied_exclusion(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame(['gov:part-an'], $out->factIds);
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(60)), 'the exclusion is set aside');
+        $this->assertSame(['A1', 'gov:part-x', 'gov:part-an'], $this->factIds(), 'nothing rewritten');
+    }
+
+    public function test_d247_an_annulment_before_its_target_is_not_yet_applicable_and_decided_again_on_redelivery(): void
+    {
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+        $this->assertSame(PushOutcomeStatus::Inapplicable, $first->status);
+        $this->assertSame('target-not-yet-applied', $first->reason);
+
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+        $again = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $again->status, 'the re-sent part is decided again');
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(60)));
+        $this->assertSame(PushOutcomeStatus::Applied, $this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-an')?->outcome->status);
+    }
+
+    public function test_an_annulment_of_a_part_that_was_refused_is_finally_inapplicable(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(person: 'P9'));
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+
+        $this->assertSame('target-not-applied', $out->reason);
+    }
+
+    public function test_d258_an_annulment_by_fact_reference_sets_aside_an_act_recorded_in_membership(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByFact('A1'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertFalse($this->member()->resolve()->isMember(TimePoint::of(10)), 'the admission is annulled');
+    }
+
+    public function test_an_annulment_by_an_unknown_fact_reference_is_inapplicable(): void
+    {
+        $this->assertSame('target-not-found', $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByFact('NOPE'))->reason);
+    }
+
+    public function test_route_2_a_remedy_is_carried_as_evidence(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x', remedy: new PushedRemedy('adj-det-2027-004', 'rem-1')));
+
+        $basis = $this->fact('gov:part-an')->provenance()->authorityEvidence()->basis();
+        $this->assertSame(['sha256:9f2c', 'sitting-2', 'determination:adj-det-2027-004', 'remedy:rem-1'], $basis->evidence());
+    }
+
+    public function test_a_technical_failure_throws_and_records_nothing_so_the_relay_retries(): void
+    {
+        $conflicting = new class ($this->repo) implements MemberRepositoryPort {
+            public function __construct(private InMemoryMemberRepository $inner)
+            {
+            }
+
+            public function load(TenantId $t, MemberId $id): ?\App\Contexts\Membership\Domain\Organisational\Member
+            {
+                return $this->inner->load($t, $id);
+            }
+
+            public function findByHolder(TenantId $t, \App\Contexts\Membership\Domain\Organisational\PersonRef $h): ?\App\Contexts\Membership\Domain\Organisational\Member
+            {
+                return $this->inner->findByHolder($t, $h);
+            }
+
+            public function create(TenantId $t, MemberId $id, \App\Contexts\Membership\Domain\Organisational\PersonRef $h): \App\Contexts\Membership\Application\Organisational\Ports\CreateResult
+            {
+                return $this->inner->create($t, $id, $h);
+            }
+
+            public function appliedCommand(TenantId $t, IdempotencyKey $k): ?\App\Contexts\Membership\Application\Organisational\Ports\AppliedCommand
+            {
+                return $this->inner->appliedCommand($t, $k);
+            }
+
+            public function append(TenantId $t, MemberId $id, Decision $d, IdempotencyKey $k, string $f): AppendResult
+            {
+                return AppendResult::failed(AppendOutcome::ConcurrencyConflict);
+            }
+        };
+
+        try {
+            $this->useCase($conflicting)->apply(TenantId::fromString(self::ORG), self::exclusion());
+            $this->fail('expected TransientPushFailure');
+        } catch (TransientPushFailure) {
+        }
+        $this->assertSame([], $this->receipts->rows);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+}
