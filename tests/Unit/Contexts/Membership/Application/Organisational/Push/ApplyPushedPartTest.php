@@ -49,6 +49,7 @@ final class ApplyPushedPartTest extends TestCase
     private InMemoryMemberRepository $repo;
     private InMemoryPushReceiptStore $receipts;
     private InMemoryMemberOfFact $facts;
+    private InMemoryHeldPartStore $held;
 
     protected function setUp(): void
     {
@@ -58,6 +59,7 @@ final class ApplyPushedPartTest extends TestCase
         });
         $this->receipts = new InMemoryPushReceiptStore();
         $this->facts = new InMemoryMemberOfFact();
+        $this->held = new InMemoryHeldPartStore();
         $this->assertTrue((new AdmitMemberHandler($this->repo, new FakeAuthority()))->handle(
             new AdmitMember(self::ORG, 'P1', 'M-P1', 'A1', 1, 1, 100, false, 'registrar-1', 'decl-fixture', null, 'k-admit'))->isAppended());
         $this->facts->map('A1', 'M-P1');
@@ -65,7 +67,7 @@ final class ApplyPushedPartTest extends TestCase
 
     private function useCase(?MemberRepositoryPort $repo = null): ApplyPushedPart
     {
-        return new ApplyPushedPart($repo ?? $this->repo, $this->receipts, $this->facts);
+        return new ApplyPushedPart($repo ?? $this->repo, $this->receipts, $this->facts, $this->held);
     }
 
     private static function competence(string $outcome = 'authorised', ?CompetenceKind $kind = CompetenceKind::WorkedOut): PushedCompetence
@@ -232,15 +234,103 @@ final class ApplyPushedPartTest extends TestCase
         }
     }
 
-    public function test_s2_6a_interim_a_future_part_is_not_decided_and_records_nothing(): void
+    /** S2-6b (D-246, D-270): a future exclusion is HELD outside the ledger; the outcome `held` is non-final. Replaces the S2-6a interim test. */
+    public function test_s2_6b_a_future_exclusion_is_held_outside_the_ledger(): void
     {
-        try {
-            $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(decision: 50, effective: 55));
-            $this->fail('expected PushedPartNotYetSupported');
-        } catch (PushedPartNotYetSupported) {
-        }
-        $this->assertSame([], $this->receipts->rows);
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(decision: 50, effective: 55));
+
+        $this->assertSame(PushOutcomeStatus::Held, $out->status);
+        $this->assertSame('M-P1', $out->memberId);
+        $this->assertSame([], $out->factIds);
+        $this->assertFalse($out->isFinal());
+        $this->assertSame(['A1'], $this->factIds(), 'nothing enters the ledger');
+        $this->assertSame('M-P1', $this->held->find(TenantId::fromString(self::ORG), 'part-x')?->memberId);
+        $this->assertNull($this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-x'), 'no final outcome yet');
+        $this->assertCount(1, $this->receipts->rows, 'the held outcome is recorded (D-248)');
+    }
+
+    public function test_s2_6b_a_redelivered_held_part_answers_held_and_records_nothing_new(): void
+    {
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+
+        $again = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+
+        $this->assertEquals($first, $again);
+        $this->assertCount(1, $this->receipts->rows);
+        $this->assertCount(1, $this->held->rows);
+    }
+
+    public function test_s2_6b_a_held_part_redelivered_with_other_content_is_a_conflicting_duplicate_and_stays_held(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 56, fingerprint: 'sha256:other'));
+
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate, $out->status);
+        $this->assertSame('sha256:aa', $this->held->find(TenantId::fromString(self::ORG), 'part-x')?->part->contentFingerprint, 'the first stands');
         $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_s2_6b_a_future_exclusion_of_a_person_who_is_not_a_member_is_finally_inapplicable_and_never_held(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55, person: 'P9'));
+
+        $this->assertSame('subject-not-member', $out->reason);
+        $this->assertTrue($out->isFinal());
+        $this->assertSame([], $this->held->rows);
+    }
+
+    public function test_d271_a_future_dated_annulment_is_refused_finally(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+        $future = PushedPart::annulment(self::ORG, 'part-an', 'res-2', TimePoint::of(70), TimePoint::of(75), Instant::of(80), 'board', 'sitting-2',
+            self::competence(), 'part-x', null, null, 'sha256:bb');
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), $future);
+
+        $this->assertSame(PushOutcomeStatus::Inapplicable, $out->status);
+        $this->assertSame('annulment-has-no-future-date', $out->reason);
+        $this->assertTrue($out->isFinal());
+        $this->assertSame(['A1', 'gov:part-x'], $this->factIds(), 'the exclusion stands');
+    }
+
+    public function test_d259_d272_an_annulment_of_a_held_part_cancels_it_and_writes_no_fact(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame('M-P1', $out->memberId);
+        $this->assertSame([], $out->factIds, 'D-272: applied, naming the member and no fact');
+        $target = $this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-x')?->outcome;
+        $this->assertSame(PushOutcomeStatus::Cancelled, $target?->status);
+        $this->assertSame('part-an', $target?->reason, 'the cancelling part is named');
+        $this->assertTrue($target?->isFinal());
+        $this->assertSame(['A1'], $this->factIds(), 'nothing enters the ledger');
+        $this->assertEquals($out, $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x')), 'redelivery');
+    }
+
+    public function test_d272_a_second_annulment_of_an_already_cancelled_part_is_inapplicable(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x'));
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-x', 'part-an2', 'sha256:b2'));
+
+        $this->assertSame('target-cancelled', $out->reason);
+    }
+
+    public function test_d272_a_cancelling_annulment_whose_own_outcome_was_lost_is_applied_on_redelivery(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(effective: 55));
+        $tenant = TenantId::fromString(self::ORG);
+        $this->receipts->record($tenant, new \App\Contexts\Membership\Application\Organisational\Push\PushReceipt('part-x', 'sha256:aa', PushedPartKind::Exclusion,
+            \App\Contexts\Membership\Application\Organisational\Push\PushOutcome::cancelled('M-P1', 'part-an')));   // a crash after the cancellation
+
+        $out = $this->useCase()->apply($tenant, self::annulByPart('part-x'));
+
+        $this->assertSame([PushOutcomeStatus::Applied, 'M-P1', []], [$out->status, $out->memberId, $out->factIds]);
     }
 
     public function test_s2_6a_interim_a_renewal_is_not_decided_and_records_nothing(): void

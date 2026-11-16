@@ -1,0 +1,222 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE                               35 / 35 (100%)
+
+Time: 00:00.037, Memory: 14.10 MB
+
+There were 35 errors:
+
+1) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_exclusion_is_applied_as_an_end_with_the_part_as_authority_evidence
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+2) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_asserted_competence_is_recorded_as_not_verified
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+3) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_redelivery_returns_the_recorded_outcome_and_appends_nothing
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+4) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_final_refusal_stands_on_redelivery_even_after_the_ledger_changed
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+5) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_the_same_part_with_other_content_is_a_conflicting_duplicate_never_applied
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+6) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_conflict_found_through_the_command_key_after_a_lost_receipt_is_also_a_conflicting_duplicate
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+7) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_exclusion_of_a_person_who_is_not_a_member_is_inapplicable
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+8) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_kernel_refusal_is_inapplicable_with_its_reason_named
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+9) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_part_without_an_established_authorisation_is_inapplicable_and_never_decided
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+10) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_part_of_another_organisation_is_never_applied_nor_recorded
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+11) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_future_exclusion_is_held_outside_the_ledger
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+12) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_redelivered_held_part_answers_held_and_records_nothing_new
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+13) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_held_part_redelivered_with_other_content_is_a_conflicting_duplicate_and_stays_held
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+14) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_future_exclusion_of_a_person_who_is_not_a_member_is_finally_inapplicable_and_never_held
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+15) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d271_a_future_dated_annulment_is_refused_finally
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+16) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d259_d272_an_annulment_of_a_held_part_cancels_it_and_writes_no_fact
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+17) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d272_a_second_annulment_of_an_already_cancelled_part_is_inapplicable
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+18) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d272_a_cancelling_annulment_whose_own_outcome_was_lost_is_applied_on_redelivery
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+19) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6a_interim_a_renewal_is_not_decided_and_records_nothing
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+20) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_annulment_by_part_sets_aside_the_applied_exclusion
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+21) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d247_an_annulment_before_its_target_is_not_yet_applicable_and_decided_again_on_redelivery
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+22) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_annulment_of_a_part_that_was_refused_is_finally_inapplicable
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+23) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d258_an_annulment_by_fact_reference_sets_aside_an_act_recorded_in_membership
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+24) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_an_annulment_by_an_unknown_fact_reference_is_inapplicable
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+25) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_q18_a_fact_reference_held_by_several_members_is_ambiguous_and_never_applied
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+26) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d262_an_annulment_by_person_and_fact_names_exactly_one_fact_even_when_the_fact_id_is_shared
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+27) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d262_a_person_who_is_not_a_member_or_a_fact_not_in_their_record_is_not_found
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+28) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d262_redelivery_and_conflicting_content_keep_their_rules
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+29) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d262_a_bare_fact_reference_still_fails_closed_when_ambiguous
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+30) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d262_a_person_reference_belongs_only_with_a_fact_reference
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+31) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_route_2_a_remedy_is_carried_as_evidence
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+32) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_rejected_part_is_recorded_once_as_inapplicable_and_never_decided
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+33) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_rejected_redelivery_of_an_applied_part_is_a_conflicting_duplicate
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+34) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_rejected_part_of_another_organisation_is_never_recorded
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+35) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_a_technical_failure_throws_and_records_nothing_so_the_relay_retries
+Error: Interface "App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/InMemoryHeldPartStore.php:12
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:62
+
+ERRORS!
+Tests: 35, Assertions: 0, Errors: 35.

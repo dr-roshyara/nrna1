@@ -9,6 +9,7 @@ use App\Contexts\Membership\Application\Organisational\CommandOutcome;
 use App\Contexts\Membership\Application\Organisational\DecideAndAppend;
 use App\Contexts\Membership\Application\Organisational\IdempotencyKey;
 use App\Contexts\Membership\Application\Organisational\Ports\AuthorityRequest;
+use App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort;
 use App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort;
 use App\Contexts\Membership\Application\Organisational\Ports\MemberRepositoryPort;
 use App\Contexts\Membership\Application\Organisational\Ports\MembershipAct;
@@ -31,7 +32,9 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * 2. Its final outcome already recorded: same content → that outcome (nothing decided again); other content →
  *    conflicting duplicate, recorded beside the first, which stands.
  * 3. An evaluation a part may not be applied on → inapplicable(authority-not-established).
- * 4. S2-6a interim: renewals (S2-6c) and future parts (S2-6b) throw: nothing recorded, the relay retries.
+ * 4. Renewals (S2-6c) still throw: nothing recorded, the relay retries. S2-6b-1: a future exclusion is HELD outside the
+ *    ledger (`held`, non-final; D-246, D-270); a future annulment is refused (D-271); an annulment by part of a held part
+ *    cancels it (`cancelled` final; the annulment `applied` with no fact; D-259, D-272). Execution on the date: S2-6b-2.
  * 5. Decide through the SAME loop as every other act (DecideAndAppend). The authority answer is the part's own
  *    evaluation (PushedPartAuthority). The command key `governance-part:<partId>` commits with the fact, so "applied" is
  *    atomic; a receipt lost by a crash is rebuilt from the key on redelivery.
@@ -43,6 +46,7 @@ final class ApplyPushedPart
         private readonly MemberRepositoryPort $repository,
         private readonly PushReceiptStorePort $receipts,
         private readonly MemberOfFactPort $facts,
+        private readonly HeldPartStorePort $held,
     ) {
     }
 
@@ -57,6 +61,12 @@ final class ApplyPushedPart
                 ? $recorded->outcome
                 : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
         }
+        $held = $this->held->find($tenant, $part->partId);
+        if ($held !== null) {   // S2-6b: a held part's identity rules, before anything is decided again
+            return $held->part->contentFingerprint === $part->contentFingerprint
+                ? PushOutcome::held($held->memberId)
+                : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+        }
         if (!$part->competence->isApplicable()) {
             return $this->record($tenant, $part, PushOutcome::inapplicable('authority-not-established'));
         }
@@ -64,7 +74,9 @@ final class ApplyPushedPart
             throw new PushedPartNotYetSupported("Part {$part->partId}: renewal parts are applied from S2-6c.");
         }
         if ($part->isFuture()) {
-            throw new PushedPartNotYetSupported("Part {$part->partId}: future parts are held from S2-6b (D-246).");
+            return $part->kind === PushedPartKind::Annulment
+                ? $this->record($tenant, $part, PushOutcome::inapplicable('annulment-has-no-future-date'))   // D-271
+                : $this->hold($tenant, $part);
         }
 
         return $this->record($tenant, $part, match ($part->kind) {
@@ -92,6 +104,22 @@ final class ApplyPushedPart
         return $outcome;
     }
 
+    /**
+     * S2-6b (D-246, D-270): a future exclusion waits outside the ledger. Its subject must be a member now (as an
+     * immediate exclusion: `subject-not-member`, final); the period and the D-240 / D-245 checks are made when it is
+     * executed on its date (S2-6b-2).
+     */
+    private function hold(TenantId $tenant, PushedPart $part): PushOutcome
+    {
+        $member = $this->repository->findByHolder($tenant, PersonRef::fromString((string) $part->personRef));
+        if ($member === null) {
+            return $this->record($tenant, $part, PushOutcome::inapplicable('subject-not-member'));
+        }
+        $this->held->hold($tenant, new HeldPart($part, $member->id()->value()));
+
+        return $this->record($tenant, $part, PushOutcome::held($member->id()->value()));
+    }
+
     private function exclude(TenantId $tenant, PushedPart $part): PushOutcome
     {
         $person = PersonRef::fromString((string) $part->personRef);
@@ -115,7 +143,21 @@ final class ApplyPushedPart
         if ($part->targetPartId !== null) {
             $target = $this->receipts->outcomeOf($tenant, $part->targetPartId);
             if ($target === null) {
-                return PushOutcome::inapplicable(PushOutcome::TARGET_NOT_YET_APPLIED);
+                $held = $this->held->find($tenant, $part->targetPartId);
+                if ($held === null) {
+                    return PushOutcome::inapplicable(PushOutcome::TARGET_NOT_YET_APPLIED);
+                }
+                // D-259, D-272: cancel the held part. One final outcome per part is the compare-and-swap: re-read which
+                // final outcome stands (this cancellation, or the executor's, S2-6b-2).
+                $this->receipts->record($tenant, new PushReceipt($held->part->partId, $held->part->contentFingerprint, $held->part->kind,
+                    PushOutcome::cancelled($held->memberId, $part->partId)));
+                $target = $this->receipts->outcomeOf($tenant, $part->targetPartId)
+                    ?? throw new TransientPushFailure("The outcome of held part {$part->targetPartId} could not be read back.");
+            }
+            if ($target->outcome->status === PushOutcomeStatus::Cancelled) {
+                return $target->outcome->reason === $part->partId
+                    ? PushOutcome::applied((string) $target->outcome->memberId, [])   // D-272: the member, no fact
+                    : PushOutcome::inapplicable('target-cancelled');
             }
             if ($target->outcome->status !== PushOutcomeStatus::Applied || $target->outcome->memberId === null) {
                 return PushOutcome::inapplicable('target-not-applied');

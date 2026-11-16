@@ -17,6 +17,7 @@ use App\Contexts\Membership\Application\Organisational\ScheduleResignationHandle
 use App\Contexts\Membership\Domain\Organisational\CompetenceKind;
 use App\Contexts\Membership\Domain\Organisational\Instant;
 use App\Contexts\Membership\Domain\Organisational\TimePoint;
+use App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore;
 use App\Contexts\Membership\Infrastructure\Organisational\PostgresMemberOfFact;
 use App\Contexts\Membership\Infrastructure\Organisational\PostgresMemberRepository;
 use App\Contexts\Membership\Infrastructure\Organisational\PostgresPushReceiptStore;
@@ -53,7 +54,8 @@ final class PostgresPushedPartTest extends MembershipPostgresTestCase
 
     private function useCase(?PushReceiptStorePort $receipts = null): ApplyPushedPart
     {
-        return new ApplyPushedPart($this->members(), $receipts ?? new PostgresPushReceiptStore(DB::connection()), new PostgresMemberOfFact(DB::connection()));
+        return new ApplyPushedPart($this->members(), $receipts ?? new PostgresPushReceiptStore(DB::connection()), new PostgresMemberOfFact(DB::connection()),
+            new PostgresHeldPartStore(DB::connection()));
     }
 
     /** an organisation with P1 admitted as M1 (period A1); optionally P2 as M2 with the SAME period fact id A1 */
@@ -244,5 +246,66 @@ final class PostgresPushedPartTest extends MembershipPostgresTestCase
         (new PostgresPushReceiptStore(DB::connection()))->record($org, new PushReceipt('part-x', 'sha256:zz', \App\Contexts\Membership\Application\Organisational\Push\PushedPartKind::Exclusion,
             \App\Contexts\Membership\Application\Organisational\Push\PushOutcome::inapplicable('refused:x')));
         $this->assertSame(['part-x:applied M1 ["gov:part-x"]'], self::receipts($org), 'the store ignores a second final outcome: the first stands');
+    }
+
+    private static function futureExclusion(TenantId $org, string $fingerprint = 'sha256:fx'): PushedPart
+    {
+        return PushedPart::exclusion($org->value(), 'part-x', 'res-1', TimePoint::of(20_030), TimePoint::of(20_040), Instant::of(self::at(20_030, 20)), 'board', 'sitting-1',
+            self::competence(), 'P1', 'A1', $fingerprint);
+    }
+
+    /** S2-6b on PostgreSQL (D-246, D-270): held outside the ledger, round-tripped exactly, once per part, organisation-scoped. */
+    public function test_s2_6b_a_future_exclusion_is_held_round_trips_and_is_scoped(): void
+    {
+        $org = $this->organisation();
+        $other = $this->organisation();
+
+        $out = $this->useCase()->apply($org, self::futureExclusion($org));
+        $this->useCase()->apply($org, self::futureExclusion($org));   // redelivery
+
+        $this->assertSame(PushOutcomeStatus::Held, $out->status);
+        $this->assertSame(['M1:admit:A1@2024-10-04'], self::log($org), 'nothing enters the ledger');
+        $this->assertSame(['part-x:held M1 []'], self::receipts($org));
+        $this->assertSame(1, (int) DB::selectOne('SELECT count(*) AS n FROM org_membership_held_parts WHERE organisation_id = ?', [$org->value()])->n);
+        $held = (new PostgresHeldPartStore(DB::connection()))->find($org, 'part-x');
+        $this->assertEquals(self::futureExclusion($org), $held?->part, 'the part round-trips exactly');
+        $this->assertSame('M1', $held?->memberId);
+        $this->assertNull((new PostgresHeldPartStore(DB::connection()))->find($other, 'part-x'), "another organisation never sees it");
+    }
+
+    /** D-259, D-272 on PostgreSQL: the cancellation is the held part's one final outcome; the annulment is applied with no fact. */
+    public function test_d272_an_annulment_cancels_a_held_part_and_a_second_one_is_inapplicable(): void
+    {
+        $org = $this->organisation();
+        $this->useCase()->apply($org, self::futureExclusion($org));
+
+        $out = $this->useCase()->apply($org, self::annulment($org, 'part-x'));
+        $second = $this->useCase()->apply($org, self::annulment($org, 'part-x', part: 'part-an2'));
+
+        $this->assertSame([PushOutcomeStatus::Applied, 'M1', []], [$out->status, $out->memberId, $out->factIds]);
+        $this->assertSame('target-cancelled', $second->reason);
+        $this->assertSame(['part-x:held M1 []', 'part-x:cancelled(part-an) M1 []', 'part-an:applied M1 []', 'part-an2:inapplicable(target-cancelled)'], self::receipts($org));
+        $this->assertSame(['M1:admit:A1@2024-10-04'], self::log($org));
+    }
+
+    /** D-272: `applied` may name no fact ONLY for an annulment; held parts are insert-only. */
+    public function test_d272_the_schema_keeps_the_relaxation_narrow_and_held_parts_insert_only(): void
+    {
+        $org = $this->organisation();
+        try {
+            DB::insert("INSERT INTO org_membership_push_receipts (organisation_id, part_id, content_fingerprint, kind, status, membership_id) VALUES (?, 'part-q', 'sha256:q', 'exclusion', 'applied', 'M1')", [$org->value()]);
+            $this->fail('an applied exclusion without a fact must be refused');
+        } catch (QueryException $e) {
+            $this->assertStringContainsString('org_membership_push_receipts_status_check', $e->getMessage());
+        }
+        $this->useCase()->apply($org, self::futureExclusion($org));
+        foreach (["UPDATE org_membership_held_parts SET member_id = 'M9' WHERE organisation_id = ?", 'DELETE FROM org_membership_held_parts WHERE organisation_id = ?'] as $sql) {
+            try {
+                DB::statement($sql, [$org->value()]);
+                $this->fail("{$sql} must be refused");
+            } catch (QueryException $e) {
+                $this->assertStringContainsString('insert-only', $e->getMessage());
+            }
+        }
     }
 }

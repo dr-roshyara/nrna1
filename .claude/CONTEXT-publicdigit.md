@@ -9,6 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b-1 done (held future exclusions; D-271; D-272)**
+*Written by Claude (Session A). Additive.*
+- **Built:** future exclusions are held outside the ledger (`held`); future annulments are refused; an annulment cancels a held part (`cancelled` / `applied` with no fact). Two parity migrations (PBDIGIT-359 gate).
+- **A real defect was found by PostgreSQL and fixed:** the store's FINAL predicate lacked `cancelled`.
+- **Evidence:** cluster 600 OK; database-free 1222 OK; architecture unchanged (4 known).
+- **Next:** S2-6b-2 (executor on the date, D-270 kernel method, race with a cancelling annulment); then S2-6c (D-273); Governance S3-1 may run in parallel (D-269).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **D-269 … D-273 recorded: S2-6b, S2-6c and Governance S3-1 authorised**
 *Written by Claude (Session A). Additive.*
 - **Q-24 B → D-269:** Governance S3-1 may run in parallel; S4 / S5 / S6 not authorised.

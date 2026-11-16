@@ -19,7 +19,8 @@ use Illuminate\Database\ConnectionInterface;
  */
 final class PostgresPushReceiptStore implements PushReceiptStorePort
 {
-    private const FINAL = "(status = 'applied' OR (status = 'inapplicable' AND reason <> 'target-not-yet-applied'))";
+    /** The same predicate as the index org_membership_push_receipts_one_final (S2-6b: `cancelled` is final, D-272). */
+    private const FINAL = "(status IN ('applied', 'cancelled') OR (status = 'inapplicable' AND reason <> 'target-not-yet-applied'))";
 
     public function __construct(private readonly ConnectionInterface $db)
     {

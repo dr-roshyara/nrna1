@@ -31,6 +31,18 @@ final readonly class PushOutcome
         return new self(PushOutcomeStatus::Inapplicable, $reason, null, []);
     }
 
+    /** S2-6b (D-246): held outside the ledger, waiting for its date; non-final. */
+    public static function held(string $memberId): self
+    {
+        return new self(PushOutcomeStatus::Held, null, $memberId, []);
+    }
+
+    /** S2-6b (D-259, D-272): a held part set aside before its date; final; the reason names the cancelling part. */
+    public static function cancelled(string $memberId, string $byPartId): self
+    {
+        return new self(PushOutcomeStatus::Cancelled, $byPartId, $memberId, []);
+    }
+
     public static function conflictingDuplicate(): self
     {
         return new self(PushOutcomeStatus::ConflictingDuplicate, null, null, []);
@@ -45,6 +57,7 @@ final readonly class PushOutcome
     public function isFinal(): bool
     {
         return $this->status === PushOutcomeStatus::Applied
-            || ($this->status === PushOutcomeStatus::Inapplicable && $this->reason !== self::TARGET_NOT_YET_APPLIED);
+            || $this->status === PushOutcomeStatus::Cancelled
+            ||($this->status === PushOutcomeStatus::Inapplicable && $this->reason !== self::TARGET_NOT_YET_APPLIED);
     }
 }

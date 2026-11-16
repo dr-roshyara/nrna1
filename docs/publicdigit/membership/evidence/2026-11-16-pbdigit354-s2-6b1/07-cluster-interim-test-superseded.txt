@@ -1,0 +1,44 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 599 ( 10%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 126 / 599 ( 21%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDoutcomes: {"appended:":192,"refused:admission_term_required":119,"refused:duplicate_fact_id":14,"refused:end_not_after_period_start":72,"refused:idempotency_key_conflict":28,"refused:member_not_found":167,"refused:overlapping_membership_periods":112,"refused:period_already_ended":32,"refused:period_not_found":14}
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 599 ( 31%)
+DDDDDDDD
+D-240 free races, the competing End's refusals: {"period_not_found":8}
+DD
+D-245 free races, the correction's refusals: {"superseded_scheduled_resignation_takes_effect_first":8}
+D
+MI-2 free races, winners: {"executed":8}
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..DDDDDDFDDDDDDDDD 252 / 599 ( 42%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 315 / 599 ( 52%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 378 / 599 ( 63%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 441 / 599 ( 73%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 504 / 599 ( 84%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 567 / 599 ( 94%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD                                599 / 599 (100%)
+
+Time: 05:52.874, Memory: 62.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\MembershipPushThroughRelayTest::test_an_unidentifiable_part_and_an_interim_deferral_fail_the_delivery_and_record_nothing
+retried later by the relay, then failed for operators
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'pending:1',
++    0 => 'completed:0',
+     1 => 'pending:1',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Platform/MembershipPushThroughRelayTest.php:205
+
+FAILURES!
+Tests: 599, Assertions: 18948, Failures: 1, Deprecations: 1.

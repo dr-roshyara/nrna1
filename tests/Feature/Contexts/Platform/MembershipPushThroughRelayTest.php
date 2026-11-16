@@ -194,16 +194,29 @@ final class MembershipPushThroughRelayTest extends MembershipPostgresTestCase
         $this->assertSame(['admit:A-M1'], self::facts(self::A));
     }
 
-    public function test_an_unidentifiable_part_and_an_interim_deferral_fail_the_delivery_and_record_nothing(): void
+    public function test_an_unidentifiable_part_fails_the_delivery_and_records_nothing(): void
     {
         self::admit(self::A, 'M1');
         TestGovernancePartProducer::write(self::org(self::A), self::A, ['partId' => '']);
+
+        $this->relay(self::A);
+
+        $this->assertSame(['pending:1'], self::outbox(self::A), 'retried later by the relay, then failed for operators');
+        $this->assertSame([], self::receipts(self::A));
+        $this->assertSame(['admit:A-M1'], self::facts(self::A));
+    }
+
+    /** S2-6b-1 (D-246, D-270): replaces the S2-6a interim deferral. A future part is HELD through the real wiring; the delivery completes. */
+    public function test_a_future_part_is_held_through_the_relay_and_the_delivery_completes(): void
+    {
+        self::admit(self::A, 'M1');
         TestGovernancePartProducer::write(self::org(self::A), self::A, ['partId' => 'part-future', 'effectiveDate' => '2024-12-01']);
 
         $this->relay(self::A);
 
-        $this->assertSame(['pending:1', 'pending:1'], self::outbox(self::A), 'retried later by the relay, then failed for operators');
-        $this->assertSame([], self::receipts(self::A));
-        $this->assertSame(['admit:A-M1'], self::facts(self::A));
+        $this->assertSame(['completed:0'], self::outbox(self::A));
+        $this->assertSame(['part-future:held'], self::receipts(self::A));
+        $this->assertSame(['admit:A-M1'], self::facts(self::A), 'nothing enters the ledger before the date');
+        $this->assertSame(1, (int) self::org(self::A)->selectOne('SELECT count(*) AS n FROM org_membership_held_parts')->n);
     }
 }

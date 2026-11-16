@@ -1,0 +1,60 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..........EEEEEEEE.................                               35 / 35 (100%)
+
+Time: 00:00.039, Memory: 14.00 MB
+
+There were 8 errors:
+
+1) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_future_exclusion_is_held_outside_the_ledger
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:240
+
+2) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_redelivered_held_part_answers_held_and_records_nothing_new
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:254
+
+3) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_held_part_redelivered_with_other_content_is_a_conflicting_duplicate_and_stays_held
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:265
+
+4) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_s2_6b_a_future_exclusion_of_a_person_who_is_not_a_member_is_finally_inapplicable_and_never_held
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:276
+
+5) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d271_a_future_dated_annulment_is_refused_finally
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-an: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:289
+
+6) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d259_d272_an_annulment_of_a_held_part_cancels_it_and_writes_no_fact
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:299
+
+7) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d272_a_second_annulment_of_an_already_cancelled_part_is_inapplicable
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:316
+
+8) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d272_a_cancelling_annulment_whose_own_outcome_was_lost_is_applied_on_redelivery
+App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported: Part part-x: future parts are held from S2-6b (D-246).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Application/Organisational/Push/ApplyPushedPart.php:69
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:326
+
+ERRORS!
+Tests: 35, Assertions: 123, Errors: 8.

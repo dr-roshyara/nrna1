@@ -1,0 +1,86 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+EEEEEEEEEEEE                                                      12 / 12 (100%)
+
+Time: 00:09.829, Memory: 26.00 MB
+
+There were 12 errors:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_an_exclusion_is_appended_with_its_evidence_and_its_receipt
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:110
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_redelivery_and_a_conflicting_duplicate
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:124
+
+3) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_a_receipt_lost_after_the_append_is_rebuilt_from_the_key_on_redelivery
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:148
+
+4) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d240_an_exclusion_on_or_after_a_pending_scheduled_resignation_is_inapplicable
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:167
+
+5) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d247_out_of_order_then_resent_and_applied
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:178
+
+6) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d258_annulment_by_fact_reference_and_q18_ambiguity
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:190
+
+7) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d262_annulment_by_person_and_fact_is_exact_and_organisation_scoped
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:207
+
+8) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_receipts_are_organisation_scoped
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:221
+
+9) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_receipts_are_append_only_with_one_final_outcome_per_part
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:230
+
+10) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_s2_6b_a_future_exclusion_is_held_round_trips_and_is_scoped
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:263
+
+11) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d272_an_annulment_cancels_a_held_part_and_a_second_one_is_inapplicable
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:280
+
+12) Tests\Feature\Contexts\Membership\Organisational\PostgresPushedPartTest::test_d272_the_schema_keeps_the_relaxation_narrow_and_held_parts_insert_only
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresHeldPartStore" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:58
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresPushedPartTest.php:301
+
+ERRORS!
+Tests: 12, Assertions: 19, Errors: 12, Deprecations: 1.
