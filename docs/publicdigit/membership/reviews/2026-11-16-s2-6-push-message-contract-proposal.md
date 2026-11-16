@@ -226,3 +226,25 @@ This document fixes **what that message says**, so Governance S3 can later produ
 | **S2-6c** | grouped renewals (M-8 marker, all or none, size bound) |
 
 **Then:** the Membership lifecycle acceptance package.
+
+## 9. Approval and implementation checks (2026-11-16)
+
+**Approved:** D-257 (contract v1), D-258 (Q-15 A), D-259 (Q-16 A).
+
+**The review's checks, against this contract and the code** (no change to the contract):
+
+| Check | Finding |
+|---|---|
+| identity and versioning | `partId` is the business identity. The idempotency key `governance-part:<partId>` and fingerprint `contentFingerprint` use the existing command-key table, which commits with the fact. `schema` + `version` are checked first. **Unambiguous** |
+| organisation and subject isolation | the relay dead-letters another organisation's event (ISO-9); the use case checks `organisationId` = tenant again. The subject resolves only through the tenant's own repository (`findByHolder`). **Unambiguous** |
+| authority as evidence | an `AuthorityCheckPort` adapter answers **from the part's own evaluation**. `DecideAndAppend` is reused unchanged; Membership re-evaluates nothing. **Unambiguous** |
+| future-dated behaviour | D-205 (3): a fact may not take effect after its decision date. So **a part is "future" exactly when `effectiveDate > decisionDate`**: deterministic, no clock needed. Held in S2-6b (D-246) |
+| annulment behaviour | by part (D-258): the target part's recorded `applied` outcome names its member and fact. Absent → `target-not-yet-applied` (D-247); held → cancel (D-259, S2-6b). By fact: the fact's own member |
+| groups | one message, one transaction, marker `(resolutionId, groupId)`, measured size bound. S2-6c |
+| duplicates / conflicts / order | tested separately in S2-6a (§6) |
+
+**One new ambiguity, outside S2-6a, so it does not block it:**
+- **Q-17:** what does an annulment by `partId` set aside when the target part produced **several** facts (a renewal group)?
+- **Until decided:** such an annulment is `inapplicable(target-has-several-facts)` (fail closed). To be decided before S2-6c.
+
+**S2-6a interim rule for future parts:** until S2-6b exists, a future part is **not decided**. It gets no outcome and the relay retries it (a technical deferral, not a refusal, so D-246 is not breached). No producer exists before Governance S3, and S2-6b lands first.

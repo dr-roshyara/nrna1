@@ -1751,3 +1751,13 @@ Source: the design `docs/publicdigit/architecture/reviews/2026-11-16-platform-mi
 - `--pretend` changes nothing.
 
 **PBDIGIT-359 stays OPEN until Principal acceptance.**
+
+### 11.146 Decisions D-257 … D-259 (PBDIGIT-354 S2-6: the push contract and annulment rules)
+
+Source: `docs/publicdigit/membership/reviews/2026-11-16-s2-6-push-message-contract-proposal.md` (`556b52945`); the Principal DDD review of 2026-11-16 recommending "Approve D-249, Q-15 Option A, Q-16 Option A", subject to implementation checks; accepted by the Human Arb Chief ("I accept the recommendations written in the document", 2026-11-16).
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-257 | **The push contract version 1 (proposal §3) is APPROVED** as the Governance → Membership Published Language: event type `governance.membership-part`, schema `publicdigit.governance.membership-part` v1. **Subject to the implementation checks** of the review: identity and versioning, organisation and subject isolation, authority kept as evidence, deterministic future-dated and annulment behaviour, group size and transaction boundary, and independent tests of duplicate, conflicting and out-of-order delivery. A check that finds a material ambiguity **stops for a decision; the contract is not silently changed.** | direct, as above |
+| D-258 | **Q-15 Option A:** an annulment names its target **by part** (`target.partId`) when the target came from a push, and **by Membership fact reference** (`target.factRef`) for an act recorded directly in Membership. | as D-257 |
+| D-259 | **Q-16 Option A:** an annulment arriving while its target part is **held** (D-246, not yet in effect) **cancels the held application.** Nothing enters the ledger; both outcomes are recorded. | as D-257 |
