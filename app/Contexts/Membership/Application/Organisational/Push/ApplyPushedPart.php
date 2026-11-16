@@ -108,10 +108,14 @@ final class ApplyPushedPart
             $targetFact = FactId::fromString($target->outcome->factIds[0]);
         } else {
             $targetFact = FactId::fromString((string) $part->targetFactRef);
-            $memberId = $this->facts->memberOf($tenant, $targetFact);
-            if ($memberId === null) {
+            $holders = $this->facts->membersOf($tenant, $targetFact);
+            if ($holders === []) {
                 return PushOutcome::inapplicable('target-not-found');
             }
+            if (count($holders) > 1) {
+                return PushOutcome::inapplicable('target-ambiguous');   // Q-18: fact ids are unique per member only
+            }
+            $memberId = $holders[0];
         }
 
         return $this->outcome($this->loop($part, MembershipAct::AnnulMembershipAct)->run(

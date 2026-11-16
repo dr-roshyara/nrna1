@@ -287,6 +287,16 @@ final class ApplyPushedPartTest extends TestCase
         $this->assertSame('target-not-found', $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByFact('NOPE'))->reason);
     }
 
+    public function test_q18_a_fact_reference_held_by_several_members_is_ambiguous_and_never_applied(): void
+    {
+        $this->facts->map('A1', 'M-P2');   // fact ids are unique per member only (the ledger's unique index)
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByFact('A1'));
+
+        $this->assertSame('target-ambiguous', $out->reason);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
     public function test_route_2_a_remedy_is_carried_as_evidence(): void
     {
         $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
