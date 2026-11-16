@@ -1,6 +1,6 @@
 # PBDIGIT-377: No CI job runs any frontend check (tests, ratchet, build)
 
-**Status:** OPEN (2026-11-16), **needs Principal approval** (it adds a CI workflow) · **Context:** frontend toolchain / CI · **Found by:** Session B, PBDIGIT-376 verification
+**Status:** OPEN (2026-11-16); **APPROVED by the Principal (option A, 2026-11-16)**: implementation is the next separate step · **Context:** frontend toolchain / CI · **Found by:** Session B, PBDIGIT-376 verification
 
 ## Finding (verified)
 - **All seven workflows are PHP-only:** `architecture-ratchet`, `greenfield-merge-gate`, `greenfield-quality-tier`, `knowledge-lint`, `membership-architecture`, `regression-detector`, `role-permission-verification`. None sets up Node or runs `npm`, Vitest, the design check, the type/lint ratchet or `vite build`.

@@ -58,7 +58,7 @@
 | Finding | Label | Evidence |
 |---|---|---|
 | **Governance owns committees** (organs, positions, appointments, terms). The legacy Membership committee code is **frozen as a behavioural reference**. | [DECIDED] D-144 | :974 |
-| A committee serves one **organisation unit**. Units and person-to-unit belonging are Organisation's. Committees relate to the unit tree only through a `JurisdictionAssignment`. | [DECIDED] D-142, PO-DR07-01 | :965; record :233, :281 |
+| A committee serves an **organisation unit** that Organisation supplies. **[DECIDED] D-144:** "Organisation supplies the unit a committee serves (D-106, D-142)". Units and person-to-unit belonging are Organisation's (D-142). Committees relate to the unit tree only through a `JurisdictionAssignment`. "**Exactly one** unit per committee" is an **inference [I]** in the record (:88), not ratified. *(Citation corrected 2026-11-16; this row previously gave D-142 alone and "one unit".)* | [DECIDED] D-144, D-142, PO-DR07-01; [I] one unit | :974, :965; record :88, :233, :281 |
 | Members belong to the **unit**, not the committee; every member is in the root unit by default; *"an address alone never moves anyone."* | [DECIDED] D-114 | :884 |
 | PublicDigit never assigns authority by default (D-167). Nobody approves applications until a competent committee decides who admits (D-149). | [DECIDED] | :1124, :1010 |
 | **No new Governance or Organisation model in code.** The Governance context has only a stub `Committee` (id, tenant, member list). S3 and S4 have not started. | [SESSION-A] | `app/Contexts/Governance/Domain/Committee/Committee.php` |

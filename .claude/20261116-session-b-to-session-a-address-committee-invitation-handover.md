@@ -87,7 +87,7 @@ The Principal wants Softrew to work end to end: invite → admit (General or Act
    - read: the units and the members of a unit;
    - organisation-scoped, with an isolation test.
 2. **Governance S3:**
-   - a committee (organ) serving one unit (D-142);
+   - a committee (organ) serving a unit that Organisation supplies (D-144; units D-142). "Exactly one unit" is an inference [I] (record :88), not ratified. *(Citation corrected 2026-11-16.)*
    - offices and holders;
    - AuthorityCheck answers the frontend can render as "act available";
    - read: committees per unit with their offices.
@@ -101,3 +101,14 @@ The Principal wants Softrew to work end to end: invite → admit (General or Act
 - **S-3:** "associate with committee" = unit placement and/or office (both, as separate acts, recommended).
 
 **Legacy items to weigh if S-1 keeps any legacy path:** PBDIGIT-368 S-3 … S-8. Notably S-4 (the unguarded member API used by `CommitteeMemberManager`) and S-6 (committee `store` writes `operational_geo`, eligibility reads `geo_unit_id`).
+
+## 9. Softrew governance: what the first screens need from Governance S3-1 (2026-11-16, at `1693ef0ab`)
+**Principal decision on the root unit: C now** (S3-1 is designed against an Organisation-supplied unit, D-144; no committee is created until it exists), **then B** (a minimal Organisation root unit) when that narrow S4 slice is authorised. D-269 excludes S4.
+
+**Consumer needs** (the shapes are yours; full screen specs in `docs/publicdigit/architecture/reviews/2026-11-16-softrew-governance-frontend-readiness.md` §4):
+1. **Highest Committee:** read {id, name, status, served-unit reference, established on}; an establish act with refusal codes; an "act available" flag from AuthorityCheck.
+2. **Offices and tenure:** offices {id, title}; tenures {holder display name, from, until, status}; appoint and end acts with refusals; "act available".
+3. **Admission authority (D-149):** a read of the designated admitting body or office and its decision reference, or an explicit "not designated".
+4. **No legacy owner/admin role as authority** (D-269). The frontend shows acts only when your props say so.
+
+**Please state in the S3-1 handover** how the served-unit reference looks before Organisation exists (option C), so the screens can show "structure not set up" correctly.
