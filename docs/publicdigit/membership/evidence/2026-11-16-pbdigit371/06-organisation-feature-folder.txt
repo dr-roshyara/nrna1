@@ -1,0 +1,153 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDFDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 100 ( 63%)
+DDDDFFFDDDDFFDDFFFFFFDDDDFDDDDDDDDDDD                           100 / 100 (100%)
+
+Time: 00:13.954, Memory: 32.00 MB
+
+There were 13 failures:
+
+1) Tests\Feature\Organisation\InvitationAcceptanceTest::test_expired_invitation_cannot_be_accepted
+Expected response status code [404] but received 302.
+Failed asserting that 302 is identical to 404.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/InvitationAcceptanceTest.php:161
+
+2) Tests\Feature\Organisation\OrganisationCreationPageTest::test_store_requires_name
+Session missing error: name
+Failed asserting that false is true.
+
+The following errors occurred during the last request:
+
+Creation failed: name ist erforderlich.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1642
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:76
+
+3) Tests\Feature\Organisation\OrganisationCreationPageTest::test_store_requires_name_at_least_3_chars
+Session missing error: name
+Failed asserting that false is true.
+
+The following errors occurred during the last request:
+
+Creation failed: name muss mindestens 3 Zeichen sein.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1642
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:83
+
+4) Tests\Feature\Organisation\OrganisationCreationPageTest::test_store_rejects_name_over_255_chars
+Session missing error: name
+Failed asserting that false is true.
+
+The following errors occurred during the last request:
+
+Creation failed: name darf nicht größer als 255 Zeichen sein.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1642
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:90
+
+5) Tests\Feature\Organisation\OrganisationCreationPageTest::test_organisations_index_lists_users_organisations
+Property [organisations] does not have the expected size.
+Failed asserting that actual size 2 matches expected size 1.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Fluent/Concerns/Has.php:34
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Fluent/Concerns/Has.php:116
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:151
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/inertiajs/inertia-laravel/src/Testing/TestResponseMacros.php:26
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Macroable/Traits/Macroable.php:132
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:2014
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:149
+
+6) Tests\Feature\Organisation\OrganisationCreationPageTest::test_organisations_index_excludes_other_users_organisations
+Property [organisations] does not have the expected size.
+Failed asserting that actual size 1 matches expected size 0.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Fluent/Concerns/Has.php:34
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Fluent/Concerns/Has.php:116
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:162
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/inertiajs/inertia-laravel/src/Testing/TestResponseMacros.php:26
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Macroable/Traits/Macroable.php:132
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:2014
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationCreationPageTest.php:162
+
+7) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_geographical_worldwide_created_successfully
+Failed asserting that a row in the table [organisations] matches the attributes {
+    "name": "NRNA World",
+    "geographic_scope": "worldwide"
+}.
+
+Found similar results: [
+    {
+        "name": "NRNA World",
+        "geographic_scope": null
+    }
+].
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:43
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:73
+
+8) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_geographical_single_country_requires_base_country_code
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:88
+
+9) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_geographical_single_country_saved_correctly
+Failed asserting that a row in the table [organisations] matches the attributes {
+    "name": "CDU Germany",
+    "geographic_scope": "single_country",
+    "base_country_code": "DE"
+}.
+
+Found similar results: [
+    {
+        "name": "CDU Germany",
+        "geographic_scope": null,
+        "base_country_code": null
+    }
+].
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithDatabase.php:43
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:100
+
+10) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_geographical_multi_country_saves_allowed_countries_as_array
+null does not match expected type "array".
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:118
+
+11) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_multi_country_requires_at_least_two_countries
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:130
+
+12) Tests\Feature\Organisation\OrganisationGeographicScopeTest::test_geographical_scope_required_when_structure_is_geographical
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationGeographicScopeTest.php:141
+
+13) Tests\Feature\Organisation\OrganisationSettingsTest::admin_can_update_membership_mode
+Failed asserting that true is false.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Organisation/OrganisationSettingsTest.php:67
+
+FAILURES!
+Tests: 100, Assertions: 409, Failures: 13, Deprecations: 1, PHPUnit Deprecations: 3.

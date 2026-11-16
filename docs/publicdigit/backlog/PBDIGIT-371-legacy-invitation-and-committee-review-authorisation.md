@@ -1,6 +1,6 @@
 # PBDIGIT-371: Legacy security: invitation acceptance without e-mail ownership (S-2); committee application review without authority (S-1)
 
-**Status:** OPEN (created 2026-11-16) · **verified by Session A** · fix **not authorised** (legacy code; needs the Principal's go-ahead) · **Severity: HIGH** (privilege escalation in code reachable from the current UI) · **Context:** legacy Organisation invitation; legacy committee applications · **Source:** Session B's PBDIGIT-368 findings, handover `.claude/20261116-session-b-to-session-a-address-committee-invitation-handover.md` §3
+**Status:** **DONE 2026-11-16** (fix authorised by the Principal 2026-11-16; both fixed test-first; guide `developer_guide/membership/39_…`; evidence `docs/publicdigit/membership/evidence/2026-11-16-pbdigit371/`). Not independently reviewed; S-3 … S-8 stay in PBDIGIT-368 · *history: OPEN, verified by Session A* · **Severity: HIGH** (privilege escalation in code reachable from the current UI) · **Context:** legacy Organisation invitation; legacy committee applications · **Source:** Session B's PBDIGIT-368 findings, handover `.claude/20261116-session-b-to-session-a-address-committee-invitation-handover.md` §3
 
 ## Verified findings (Session A, code read at `79a81fd66`)
 

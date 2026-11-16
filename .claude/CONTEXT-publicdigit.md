@@ -9,6 +9,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-371 DONE: S-2 and S-1 fixed test-first**
+*Written by Claude (Session A). Additive.*
+- **S-2:** accepting an invitation now needs the verified, invited e-mail; otherwise 403, nothing written.
+- **S-1:** reviewing a committee application now needs the owner / admin role in that organisation; otherwise 403.
+- **RED proved both exploitable** (forwarded link accepted; a user without a role got 200).
+- **Pre-existing failures reported, not fixed:**
+  - the expired-invitation test (expects 404, gets 302);
+  - the stale `CommitteeMembershipApplicationTest`;
+  - 12 organisation feature tests that don't reach the changed code.
+- **Next (authorised order):** Membership D-262, then S2-6b; then the four-context consolidation.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Security S-1 / S-2 verified HIGH (PBDIGIT-371); Address journey backend not built; priority decision needed**
 *Written by Claude (Session A). Additive.*
 - **The Principal's latest instruction is for Session B** (frontend F0 … F5). Session A did not take frontend work.

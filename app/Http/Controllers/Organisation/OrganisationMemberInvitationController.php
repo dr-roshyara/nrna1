@@ -168,6 +168,18 @@ class OrganisationMemberInvitationController extends Controller
 
         $user = auth()->user();
 
+        // PBDIGIT-371 S-2: only the owner of the invited, VERIFIED e-mail address may accept. Without this, whoever
+        // holds the link (forwarded, shared, logged) took the invited role, including admin. Compared by the
+        // established rule (trimmed, case-insensitive; Membership\Domain\ValueObjects\Email). The refusal does not
+        // reveal the invited address; the invitation stays open for its owner.
+        if (! $user->hasVerifiedEmail() || self::canonicalEmail((string) $user->email) !== self::canonicalEmail((string) $invitation->email)) {
+            \Log::warning('INVITE_ACCEPT: refused, not the verified invited address', [
+                'invitation_id' => $invitation->id,
+                'user_id'       => $user->id,
+            ]);
+            abort(403, 'This invitation was sent to another e-mail address. Sign in with the invited, verified address to accept it.');
+        }
+
         \Log::info('INVITE_ACCEPT: auth user', [
             'user_id'   => $user?->id,
             'user_email'=> $user?->email,
@@ -234,6 +246,12 @@ class OrganisationMemberInvitationController extends Controller
         return redirect()
             ->route('organisations.show', $invitation->organisation->slug)
             ->with('success', 'Welcome to ' . $invitation->organisation->name . '!');
+    }
+
+    /** PBDIGIT-371: the established e-mail comparison (Membership\Domain\ValueObjects\Email): trimmed, lower-case. */
+    private static function canonicalEmail(string $email): string
+    {
+        return strtolower(trim($email));
     }
 
     private function authorizeManage(Request $request, Organisation $organisation): void

@@ -164,4 +164,66 @@ class InvitationAcceptanceTest extends TestCase
             'organisation_id' => $this->organisation->id,
         ]);
     }
+
+    // ── PBDIGIT-371 S-2: only the owner of the invited, VERIFIED e-mail may accept ─────────────
+
+    private function assertNothingGranted(User $user, OrganisationInvitation $invitation): void
+    {
+        $this->assertDatabaseMissing('organisation_users', ['organisation_id' => $this->organisation->id, 'user_id' => $user->id]);
+        $this->assertDatabaseMissing('user_organisation_roles', ['organisation_id' => $this->organisation->id, 'user_id' => $user->id]);
+        $this->assertSame(0, Member::withoutGlobalScopes()->where('organisation_id', $this->organisation->id)->count());
+        $this->assertSame('pending', $invitation->fresh()->status, 'the invitation stays open for its owner');
+        $this->assertNotSame($this->organisation->id, $user->fresh()->organisation_id, "the user's organisation is not switched");
+    }
+
+    public function test_s2_a_forwarded_link_cannot_be_accepted_by_another_account(): void
+    {
+        $invitation = $this->createInvitation();
+        $other = User::factory()->create(['email' => 'someone-else@example.com']);
+
+        $this->actingAs($other)->get(route('organisations.invitations.accept', $this->token))->assertForbidden();
+
+        $this->assertNothingGranted($other, $invitation);
+    }
+
+    public function test_s2_a_forwarded_admin_invitation_grants_no_admin_role(): void
+    {
+        $invitation = $this->createInvitation(['role' => 'admin']);
+        $other = User::factory()->create(['email' => 'attacker@example.com']);
+
+        $this->actingAs($other)->get(route('organisations.invitations.accept', $this->token))->assertForbidden();
+
+        $this->assertDatabaseMissing('user_organisation_roles', ['organisation_id' => $this->organisation->id, 'role' => 'admin']);
+        $this->assertNothingGranted($other, $invitation);
+    }
+
+    public function test_s2_an_unverified_account_with_the_invited_address_cannot_accept(): void
+    {
+        $invitation = $this->createInvitation();
+        $unverified = User::factory()->unverified()->create(['email' => 'invited@example.com']);
+
+        $this->actingAs($unverified)->get(route('organisations.invitations.accept', $this->token))->assertForbidden();
+
+        $this->assertNothingGranted($unverified, $invitation);
+    }
+
+    public function test_s2_the_address_is_compared_by_the_established_rule_trimmed_and_case_insensitive(): void
+    {
+        $this->createInvitation(['email' => ' Invited@Example.com ']);
+        $owner = User::factory()->create(['email' => 'invited@example.COM']);
+
+        $this->actingAs($owner)->get(route('organisations.invitations.accept', $this->token));
+
+        $this->assertDatabaseHas('organisation_users', ['organisation_id' => $this->organisation->id, 'user_id' => $owner->id]);
+    }
+
+    public function test_s2_a_cancelled_invitation_stays_refused_for_its_owner(): void
+    {
+        $this->createInvitation(['status' => 'cancelled']);
+        $owner = User::factory()->create(['email' => 'invited@example.com']);
+
+        $this->actingAs($owner)->get(route('organisations.invitations.accept', $this->token));
+
+        $this->assertDatabaseMissing('organisation_users', ['organisation_id' => $this->organisation->id, 'user_id' => $owner->id]);
+    }
 }
