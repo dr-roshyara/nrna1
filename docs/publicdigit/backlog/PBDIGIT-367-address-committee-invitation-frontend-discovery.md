@@ -33,5 +33,15 @@ All journey capabilities are **Blocked** (S4, S3, I-4, scheduling of G-M2). S2-6
 ## Readiness check 3 (2026-11-16, at `333dc509f`)
 Address, units, committees, invitation and admission are still **blocked** (S4, S3, I-4). G-M2 is approved (D-263 … D-265) and its HTTP layer is in progress at Session A (uncommitted). It becomes the first frontend-ready capability once committed and handed over; the consumer checklist is in the handover §5. Assessment §8.
 
+## Journey steps J0–J5 (Principal instruction 2026-11-16; labelled J to avoid a clash with the plan's F0 and F4)
+| Step | Capability (owner) | Status at `79a81fd66` |
+|---|---|---|
+| J0 | readiness verification | **done** (this check) |
+| J1 | person profile and address (Organisation) | **NOT IMPLEMENTED**; request in the handover §7 |
+| J2 | units and individual placement (Organisation) | NOT IMPLEMENTED (S4) |
+| J3 | committees (Governance) | NOT IMPLEMENTED (S3; stub only) |
+| J4 | invitation (Identity) | PARTIALLY READY: use cases exist, no HTTP, production refuses (I-4) |
+| J5 | admission (Membership and Governance) | PARTIALLY READY: use case exists, no caller or HTTP, authority unbound (S3) |
+
 ## Traceability
 Principal priority 2026-11-16 · D-79, D-80, D-101, D-144, D-147, D-149, D-196 · PBDIGIT-365 (F0) · PBDIGIT-368.

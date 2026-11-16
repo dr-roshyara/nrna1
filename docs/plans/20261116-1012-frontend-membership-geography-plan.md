@@ -63,7 +63,12 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **Readiness check 3 at `333dc509f`:** G-M2 approved (D-263 … D-265), with its HTTP layer in progress at Session A. Address, committee, invitation and admission are still blocked (S4, S3, I-4).
   - **F4's gate is now concrete:** Session A's committed G-M2 routes and handover (checklist in the handover §5).
 
-## Risks
+- 2026-11-16: **New instruction: the journey J0–J5** (address → units → committees → invitation → admission), each step gated by a committed Session A handover.
+  - **J0 done:** nothing ready (no Organisation, Governance S3 or Identity HTTP).
+  - **J1 request** in the handover §7.
+  - **F4.2–F4.4 paused** until explicitly authorised.
+
+
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
 - **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.
 - **Undefined colour shades (PBDIGIT-363)** affect any new error box until decided.

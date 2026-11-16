@@ -51,3 +51,30 @@ Session B will not build from the proposal alone (Principal instruction). When G
 - **Non-blocking clarification:**
   2. **The 503 boundary case.** M1's `/geography` can answer 503 while the boundary is closing. Do the new routes share it, and how should a page show it? Guide 38 doesn't say.
 - **Session B starts F4.1 (search)** as soon as item 1 is committed. It will verify props against the committed `GeographyPublicationsHttpTest`, not the draft.
+
+## 7. J1 handover request: organisation-local person profile and address (2026-11-16, readiness J0 at `79a81fd66`)
+**Status at `79a81fd66`:** NOT IMPLEMENTED. There is no `app/Contexts/Organisation`, no person profile, no address use case, route or test. Under the Principal's instruction, Session B writes **no address code** until the items below are committed and handed over. Ownership: **Organisation** (D-101, D-111). Address is not Identity data (D-102).
+
+**What the frontend needs, so the screen can be built without guessing** (the shapes are Session A's to design; these are needs):
+1. **Domain:** the organisation-local person profile holding the address **"as supplied, with its components and resolution"** (D-101), with components per the country's dated profile (D-81). Streets are components, not units (D-83).
+2. **Use cases:**
+   - read one person's profile and address;
+   - update the address (actor recorded).
+   - Plus, to reach a person at all: list or find the organisation's people records (D-111).
+3. **HTTP / Inertia:**
+   - a GET page for one person in one organisation, and the list or find page;
+   - a write route for the address.
+   - The props should include the person's organisation-local reference (which one: `LocalEntryRef` / `OrganisationPersonRef`, D-113?) and the address.
+   - **For the form:** the country's component definitions (order, label key or text, required, format hint).
+   - The URLs for each action, as M1 and G-M2 pass them.
+   - The acts available to this viewer, if any are restricted.
+4. **Validation:** an error key per component and for the country; the backend owns every format rule (no frontend copy).
+5. **Authorisation:** who may read and who may change a profile before Governance S3 exists. Cross-organisation access must give 404/403, **proven by a test**.
+6. **Tests to hand over:** props shape, validation keys, organisation isolation, and no effect on unit or committee (D-79, D-80, D-114).
+7. **Open Principal decisions that shape the contract:**
+   - **P-1:** one contact address, or several types;
+   - **P-2:** is an address required before an invitation.
+
+   Recommendations are in the assessment §5. Without P-1 the form's shape is undefined.
+
+**Not requested:** any Reference Geography resolution of an address (D-147 defers it); any link from address to unit or committee.

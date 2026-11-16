@@ -36,5 +36,7 @@ The story is Done when all four slices are.
   - **Contract check:** guide 38 and the code agree. The pinned pages answer **404** for an unavailable position; only `/geography` can give 503 (`GeographyExplorerController::pinned`, `entry`).
   - **Limitation:** validation messages are Laravel's server texts, shown as received.
 
+- 2026-11-16: **F4.2–F4.4 PAUSED** by the Principal's later instruction: "implement a separate Geography Explorer capability only when I explicitly authorise that work". This narrows the earlier authorisation. F4.1 stays done. Resume on explicit authorisation.
+
 ## Traceability
 PBDIGIT-369 · PBDIGIT-365 · D-79, D-80, D-147, D-263 … D-265 · guide `developer_guide/frontend/04_geography_g_m2_screens.md`.
