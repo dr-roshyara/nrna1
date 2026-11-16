@@ -125,7 +125,10 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
 ### Found during step 3: the server breadcrumb data is wrong for 55 routes (H2 follow-up, backend)
 - **What:** `BreadcrumbHelper` adds "Elections" (link `/elections`) to every route whose **name starts with `election`**. That's 55 routes, **including the start page** (`electiondashboard`). **`/elections` returns 404.**
 - **Effect:** since H2, the header shows that trail. On the start page, for example: "Public Digit / Wahlen", with a dead link.
-- **Why the frontend doesn't filter it:** the frontend shows what the server sends and doesn't decide which trail is right. The fix belongs in the server helper (backend). A short-term frontend choice is waiting on the Principal.
+- **Why the frontend doesn't filter it:** the frontend shows what the server sends and doesn't decide which trail is right. The fix belongs in the server helper (backend).
+- **Decision (Principal, H2-B option B):** the **server trail is paused** in `PublicDigitHeader`. Only a page's own `:breadcrumbs` is shown, still with the H2 display rules. The server-side fix is handed to Session A (`.claude/20261116-session-b-to-session-a-h2b-breadcrumb-handover.md`).
+  - **To re-enable later:** in the `breadcrumbs` computed, use `props.breadcrumbs ?? page.props.breadcrumbs ?? []`, and flip the test `does not show the server trail while it is paused (H2-B)`.
+  - **Test-first:** RED (the server trail was shown), then GREEN; header 25/25. Headless Firefox shows the start page without the trail.
 
 ## Testing
 ```bash

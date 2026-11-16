@@ -65,6 +65,10 @@ The Principal said "I accept the recommendations written in the document":
   - **Regression:** suite 321 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
   - **Headless Firefox** (start page, 375 and 1280 px): the header fits and the arrow no longer covers the label.
 - **2026-11-16: new finding H2-B (backend data, waiting on the Principal).** `BreadcrumbHelper` gives 55 routes whose name starts with `election` an "Elections" crumb linking to `/elections`, which returns 404. That includes the start page (`electiondashboard`). Since H2, the header shows this trail.
+- 2026-11-16: **H2-B, Principal option B: the server trail is PAUSED.**
+  - **What:** the header shows only a page's own trail (H1 protection and H2 display rules kept). The helper fix is handed to Session A (`.claude/20261116-session-b-to-session-a-h2b-breadcrumb-handover.md`).
+  - **Tests:** RED → GREEN; header 25/25. Headless Firefox: no trail on the start page.
+  - **Re-enabling** the server trail is a backlog item for when Session A confirms the data is correct.
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

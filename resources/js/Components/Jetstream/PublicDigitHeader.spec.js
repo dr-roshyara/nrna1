@@ -221,21 +221,25 @@ describe('PublicDigitHeader breadcrumbs', () => {
     { label: HOSTILE, url: '/organisations/x' },
   ]
 
-  it('uses the server trail when the page passes none, and renders organisation names as text (H2)', () => {
+  // H2-B (Principal: option B): the server trail is paused until BreadcrumbHelper sends correct data (55 election*
+  // routes, including the start page, got an "Elections" crumb linking to a 404). Re-enabling is a one-line change.
+  it('does not show the server trail while it is paused (H2-B)', () => {
     page.props.breadcrumbs = serverTrail
-    const w = mountHeader()
+    expect(mountHeader().find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+  })
+
+  it('renders a page trail with names as text; URL items are links and none claims to be current', () => {
+    const w = mountHeader({ breadcrumbs: serverTrail })
     const trail = w.find('nav[aria-label="Breadcrumb"]')
     expect(trail.exists()).toBe(true)
     expect(trail.findAll('a').map((a) => a.attributes('href'))).toEqual(['/', '/organisations', '/organisations/x'])
     expect(trail.text()).toContain(HOSTILE)
     expect(w.find('img[onerror]').exists()).toBe(false)
-    // every server item is an ancestor with a URL, so none claims to be the current page
     expect(trail.find('[aria-current]').exists()).toBe(false)
   })
 
-  it('shows no trail when there is only one item (the lone site title on most pages)', () => {
-    page.props.breadcrumbs = [{ label: 'Public Digit', url: '/' }]
-    expect(mountHeader().find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+  it('shows no trail when there is only one item', () => {
+    expect(mountHeader({ breadcrumbs: [{ label: 'Public Digit', url: '/' }] }).find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
   })
 
   it('lets a page switch the trail off with an explicit empty list', () => {

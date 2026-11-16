@@ -422,10 +422,13 @@ const memberLinks = computed(() => {
   return links
 })
 
-// PBDIGIT-361 H2 (Principal: option B). One source: the page's own trail if it passes one, otherwise the server's.
-// Shown only with at least two items (most routes send just the site title).
+// PBDIGIT-361 H2 (Principal: option B). Shown only with at least two items; see the template for links/current.
+// H2-B (Principal: option B, 2026-11-16): the SERVER trail is PAUSED. BreadcrumbHelper gives every route whose name
+// starts with "election" (55, including the start page "electiondashboard") an "Elections" crumb linking to /elections,
+// which is a 404. Until the backend helper is fixed (handed to Session A), only a page's own trail is shown.
+// To re-enable: `props.breadcrumbs ?? page.props.breadcrumbs ?? []` (and flip the H2-B test).
 const breadcrumbs = computed(() => {
-  const trail = props.breadcrumbs ?? page.props.breadcrumbs ?? []
+  const trail = props.breadcrumbs ?? []
   return Array.isArray(trail) && trail.length >= 2 ? trail : []
 })
 
