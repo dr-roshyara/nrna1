@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **D-269 … D-273 recorded: S2-6b, S2-6c and Governance S3-1 authorised**
+*Written by Claude (Session A). Additive.*
+- **Q-24 B → D-269:** Governance S3-1 may run in parallel; S4 / S5 / S6 not authorised.
+- **Q-19 → D-270** (second D-205 exception), **Q-20 → D-271** (refuse a future annulment), **Q-21 → D-272** (`cancelled` / `applied` with no fact), **Q-17 → D-273** (grouped annulment all or nothing). Next free: **D-274**.
+- **Order:** S2-6b-1 → S2-6b-2 → S2-6c → Membership acceptance package; then S3-1 (or in parallel per D-269).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **D-266 … D-268 recorded; next slice waits on Q-17, Q-19 … Q-21 (or Q-24)**
 *Written by Claude (Session A). Additive.*
 - **Recorded:**

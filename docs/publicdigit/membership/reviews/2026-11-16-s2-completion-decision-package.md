@@ -1,6 +1,6 @@
 # Membership S2 completion: decision package (PBDIGIT-354), 2026-11-16
 
-**Status:** decision package; **no code.** Under **D-266**, Membership S2 must complete before Governance S3. S2 cannot complete while these four questions are open. Recommendations are **not decisions**.
+**Status:** **DECIDED 2026-11-16:** Q-24 B → D-269; Q-19 A → D-270; Q-20 A → D-271; Q-21 A → D-272; Q-17 A → D-273. *(History: decision package; no code.)* Under **D-266**, Membership S2 must complete before Governance S3. S2 cannot complete while these four questions are open. Recommendations are **not decisions**.
 
 ## Why these matter in plain language
 

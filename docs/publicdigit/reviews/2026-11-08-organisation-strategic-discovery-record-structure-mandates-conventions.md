@@ -1795,3 +1795,17 @@ Source: `docs/publicdigit/architecture/reviews/2026-11-16-four-context-status-ba
 | D-268 | **(Q-23) No child-change list on a place's publication list.** D-264's subject-based meaning stays: a publication concerns a place when the place is its subject; a change to a child does not concern the parent. Children are inspected through the hierarchy views at a date. **No new read method, prop or frontend contract.** Reconsider only on an evidenced Organisation coverage-review requirement and a new Principal approval. | direct, 2026-11-16: "Q-23 — NO — APPROVED" |
 
 **Not decided (stay OPEN):** Q-17 (annulling a grouped renewal part, before S2-6c); Q-19, Q-20, Q-21 (S2-6b held parts). **Next free: D-269.**
+
+### 11.150 Decisions D-269 … D-273 (PBDIGIT-354 S2 completion; Governance S3-1 in parallel)
+
+Source: `docs/publicdigit/membership/reviews/2026-11-16-s2-completion-decision-package.md` (`16e50ec5c`) and `…/2026-11-16-s2-6b-held-parts-preflight.md`. Explicit Principal answers of 2026-11-16 to a direct question: Q-24 "B: start S3-1 now", Q-17 / Q-19 … Q-21 "All as recommended (A)".
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-269 | **(Q-24 B) A narrow exception to D-266:** **Governance S3-1** (organs/committees, functional offices, appointments, tenure, AuthorityCheck by the actual office holder at the act's time) **may be implemented in parallel** with the remainder of Membership S2. D-266 otherwise stands: no Organisation S4, Forum or Newsletter work is authorised by this; S3-1 follows D-157, D-214, D-216 and uses no legacy owner/admin role as authority. | direct, 2026-11-16 |
+| D-270 | **(Q-19 A) Amends D-205: exactly two exceptions** to "a fact never takes effect after its decision date": (1) the executed scheduled resignation (unchanged); (2) **the executed held Governance exclusion** (D-246): an End of kind exclusion, recorded on or after its effective date, keeping the part's own decision date and evidence. A dedicated kernel decision; every other fact keeps the rule. | direct, 2026-11-16 |
+| D-271 | **(Q-20 A) A future-dated annulment is refused**: outcome `inapplicable(annulment-has-no-future-date)`, final. Governance sends an immediate annulment, or a future exclusion if it means "from a date". | direct, 2026-11-16 |
+| D-272 | **(Q-21 A) An annulment that cancels a held part (D-259):** the held part's outcome is **`cancelled`** (new, final); the annulment's outcome is **`applied`**, naming the member and **no fact**. The receipts check is relaxed so that `applied` may have an empty fact list **only for an annulment**; one migration at central / organisation parity, under PBDIGIT-359. | direct, 2026-11-16 |
+| D-273 | **(Q-17 A) An annulment by `partId` whose target produced several facts (a grouped renewal)** sets aside **all** of them **in one transaction, all or nothing**: if any one cannot be annulled, nothing changes and the outcome is `inapplicable` with the reason; one `applied` outcome names every fact (D-73, "never partial"). | direct, 2026-11-16 |
+
+**Next free: D-274.** No production migration or release is authorised by these decisions (PBDIGIT-359).
