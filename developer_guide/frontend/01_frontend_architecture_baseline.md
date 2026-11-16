@@ -301,7 +301,13 @@ npm run quality:ratchet   # THE gate: both tools, compared per file with scripts
 1. **After pulling, install the new devDependencies:** `npm install --legacy-peer-deps` (or `npm ci --legacy-peer-deps`).
    - **Why the flag:** a peer conflict that already existed, unrelated to this change. `laravel-vite-plugin` 2.1.0 wants Vite 7, the project uses Vite 6.4.3, and npm refuses to resolve without it. That conflict is a separate decision.
 2. **No environment variable, server or production change.** These are development tools only; the production build (`vite build`) is unaffected.
-3. **Git hooks (`.husky/`) are not active** (not executable, no `core.hooksPath`). If they are ever enabled, `lint-staged` will run `eslint --fix` on staged JS/TS files.
+3. **Git hooks (`.husky/`) are switched on by any `npm install` / `npm ci`.** The `prepare` script runs `husky`, which sets `core.hooksPath=.husky/_`.
+   - *Correction 2026-11-16:* this guide earlier said they were inactive; that was true only until PBDIGIT-377's local `npm ci`.
+   - **When active, every commit:**
+     - runs `lint-staged` (the raw-`<button>` check on `.vue`; `eslint --fix` on staged JS/TS);
+     - appends an observation line to `engineering/verification/observations/test-presence.jsonl` (post-commit).
+   - **Every push** runs `scripts/verify.sh` (the design gate).
+   - **To switch them off in a clone:** `git config --unset core.hooksPath`. Whether they should be on is the Principal's decision.
 
 ## Pitfalls
 - **Running Vitest from the repository root also collects nested worktrees** under `.claude/worktrees/`, so exclude them.

@@ -4,7 +4,10 @@
 
 ## Finding (verified)
 - **All seven workflows are PHP-only:** `architecture-ratchet`, `greenfield-merge-gate`, `greenfield-quality-tier`, `knowledge-lint`, `membership-architecture`, `regression-detector`, `role-permission-verification`. None sets up Node or runs `npm`, Vitest, the design check, the type/lint ratchet or `vite build`.
-- **So no frontend regression is blocked by CI.** The local Git hooks are inactive too (`.husky` is not executable; no `core.hooksPath`).
+- **So no frontend regression is blocked by CI.** The local Git hooks were inactive at the time (no `core.hooksPath`).
+  - *Update 2026-11-16:* the `npm ci` run during this story's local validation executed `prepare` → `husky` and **switched them on** (`core.hooksPath=.husky/_`).
+  - **Effects:** the pre-commit `lint-staged` (it left this story's committed file byte-identical) and a post-commit line appended to `engineering/verification/observations/test-presence.jsonl`.
+  - **Whether the hooks stay on is a Principal decision.**
 - **No Node version is pinned** (no `.nvmrc`, no `engines`). The local verification used Node 24.16.0 and npm 11.13.0.
 
 ## Proposal (smallest change; not implemented)
