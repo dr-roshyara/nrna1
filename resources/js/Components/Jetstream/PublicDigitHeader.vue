@@ -12,19 +12,20 @@
           <div class="shrink-0 transform hover:scale-105 transition-transform duration-300 ease-out">
             <img
               src="/images/logo-2.png"
-              alt="PUBLIC DIGIT Logo"
+              alt=""
               class="w-10 h-10 md:w-12 md:h-12 object-contain"
             />
           </div>
 
-          <!-- Brand Text -->
+          <!-- Brand Text. PBDIGIT-361 H4/H5: not a heading (each page owns its only h1); the logo beside it is
+               decorative (alt=""), so the name is read once. -->
           <div class="flex flex-col min-w-0">
-            <h1
+            <p
               class="text-sm md:text-lg font-bold leading-tight truncate text-neutral-100"
               :class="electionMode ? 'font-serif tracking-wide' : ''"
             >
               {{ $t('platform.name') }}
-            </h1>
+            </p>
             <span class="text-xs md:text-sm font-normal text-accent-400/80 truncate hidden sm:block">
               {{ $t('platform.tagline') }}
             </span>
@@ -57,12 +58,13 @@
               <select
                 :value="currentLocale"
                 @change="handleLanguageChange"
-                class="appearance-none bg-white/5 border border-accent-500/30 rounded-md px-2 md:px-4 py-2 text-xs md:text-sm font-medium text-neutral-200 hover:bg-neutral-50/10 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent cursor-pointer transition-all"
+                class="appearance-none bg-white/5 border border-accent-500/30 rounded-md pl-2 pr-7 md:pl-3 md:pr-8 py-2 text-xs md:text-sm font-medium text-neutral-200 hover:bg-neutral-50/10 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent cursor-pointer transition-all"
                 :aria-label="$t('common.select_language')"
               >
-                <option value="de" class="bg-white text-neutral-800">DE</option>
-                <option value="en" class="bg-white text-neutral-800">EN</option>
-                <option value="np" class="bg-white text-neutral-800">NP</option>
+                <!-- PBDIGIT-361 H8: each language named in itself and tagged (np is Nepali: "ne") -->
+                <option value="de" lang="de" class="bg-white text-neutral-800">Deutsch</option>
+                <option value="en" lang="en" class="bg-white text-neutral-800">English</option>
+                <option value="np" lang="ne" class="bg-white text-neutral-800">नेपाली</option>
               </select>
               <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-1 md:px-2 text-accent-500">
                 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -79,7 +81,7 @@
               class="px-2 py-2 text-accent-400 hover:text-accent-400 hover:bg-neutral-50/10 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
               aria-label="Reset language to auto-detect"
             >
-              🔄
+              <span aria-hidden="true">🔄</span>
             </button>
           </div>
 
@@ -117,7 +119,7 @@
             type="button"
             @click="toggleMobileMenu"
             :aria-expanded="showMobileMenu"
-            aria-controls="pd-mobile-menu"
+            :aria-controls="showMobileMenu ? 'pd-mobile-menu' : undefined"
             :aria-label="showMobileMenu ? $t('common.close_menu') : $t('common.open_menu')"
             class="lg:hidden p-2.5 rounded-md hover:bg-neutral-50/10 focus:outline-none focus:ring-2 focus:ring-accent-500 transition-all duration-200"
           >
@@ -193,7 +195,7 @@
             :href="route('platform.dashboard')"
             class="px-3 py-2 text-purple-300 hover:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-400/50 rounded-sm transition-colors duration-200 text-sm font-medium border-l border-purple-400/30 ml-1 pl-4"
           >
-            🔑 Platform Admin
+            <span aria-hidden="true">🔑</span> Platform Admin
           </Link>
         </div>
 
@@ -270,42 +272,42 @@
           <Link href="/" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            🏠 {{ $t('navigation.home') }}
+            <span aria-hidden="true">🏠</span>&nbsp;{{ $t('navigation.home') }}
           </Link>
           <Link href="/about" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            ℹ️ {{ $t('navigation.about') }}
+            <span aria-hidden="true">ℹ️</span>&nbsp;{{ $t('navigation.about') }}
           </Link>
           <Link href="/faq" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            ❓ {{ $t('navigation.faq') }}
+            <span aria-hidden="true">❓</span>&nbsp;{{ $t('navigation.faq') }}
           </Link>
           <Link href="/security" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            🔒 {{ $t('navigation.security') }}
+            <span aria-hidden="true">🔒</span>&nbsp;{{ $t('navigation.security') }}
           </Link>
           <Link :href="route('public.election-architecture')" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            🏛️ {{ $t('navigation.election_architecture', 'Architecture') }}
+            <span aria-hidden="true">🏛️</span>&nbsp;{{ $t('navigation.election_architecture', 'Architecture') }}
           </Link>
           <Link v-if="$page.props.user" :href="route('demo-result.index', { organisation_slug: $page.props.user.organisation?.slug })" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            📊 {{ $t('navigation.demo_result') }}
+            <span aria-hidden="true">📊</span>&nbsp;{{ $t('navigation.demo_result') }}
           </Link>
           <Link :href="route('public-demo.guide')" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            ❓ {{ $t('navigation.demo_guide') }}
+            <span aria-hidden="true">❓</span>&nbsp;{{ $t('navigation.demo_guide') }}
           </Link>
           <Link :href="route('tutorials.hub')" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
-            📚 {{ $t('navigation.tutorials') }}
+            <span aria-hidden="true">📚</span>&nbsp;{{ $t('navigation.tutorials') }}
           </Link>
         </div>
 
@@ -316,7 +318,7 @@
             @click="closeMobileMenu"
             class="block px-4 py-3  text-neutral-50  bg-success-600 font-semibold text-sm rounded-lg hover:bg-success-500 active:opacity-90 transition-all duration-150 text-center min-h-[44px] flex items-center justify-center shadow-md"
           >
-            🎪 {{ $t('navigation.demo', 'Try Demo') }}
+            <span aria-hidden="true">🎪</span>&nbsp;{{ $t('navigation.demo', 'Try Demo') }}
           </Link>
         </div> 
 
@@ -328,7 +330,7 @@
             @click="closeMobileMenu"
             class="block px-4 py-3 bg-primary-600 text-white font-semibold text-sm rounded-lg hover:bg-primary-100 active:opacity-90 transition-all duration-150 text-center min-h-[44px] flex items-center justify-center shadow-md"
           >
-            🔐 {{ $t('navigation.login') }}
+            <span aria-hidden="true">🔐</span>&nbsp;{{ $t('navigation.login') }}
           </a>
           <button
             v-if="isLoggedIn"
@@ -337,7 +339,7 @@
             :disabled="isLoggingOut"
             class="w-full px-4 py-3 border border-accent-400 text-accent-400 font-semibold text-sm rounded-lg hover:bg-accent-400 hover:text-neutral-900 active:opacity-90 transition-all duration-150 min-h-[44px] flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            🚪 {{ isLoggingOut ? $t('navigation.logging_out', 'Logging out...') : $t('navigation.logout') }}
+            <span aria-hidden="true">🚪</span>&nbsp;{{ isLoggingOut ? $t('navigation.logging_out', 'Logging out...') : $t('navigation.logout') }}
           </button>
         </div>
       </div>

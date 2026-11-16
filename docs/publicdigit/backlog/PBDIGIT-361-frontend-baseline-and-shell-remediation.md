@@ -59,6 +59,12 @@ The Principal said "I accept the recommendations written in the document":
   - **Deliberate bugs:** 2 of 2 caught (same-URL rule, first-load rule).
   - **Regression:** suite 315 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
   - **Open:** a live browser check (the extension is disconnected). Follow-ups: finish L-1 (`LanguageSwitcher`, `AdminLayout`, `i18n.js` startup read); the Blade first-paint `lang="np"` (server view).
+- 2026-11-16: **step 3, H4 + H5 + H6 + H8 + H13, IMPLEMENTED.**
+  - **What:** the brand is not a heading; the logo has `alt=""`; every emoji is `aria-hidden`; languages are named Deutsch / English / नेपाली with `lang` de/en/ne; the select reserves room for its arrow; `aria-controls` is only set while the menu exists.
+  - **RED:** 5 (+1 for the arrow room, found in Firefox). **GREEN:** header 24/24. The deliberate mutant (one emoji un-hidden) was caught.
+  - **Regression:** suite 321 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Headless Firefox** (start page, 375 and 1280 px): the header fits and the arrow no longer covers the label.
+- **2026-11-16: new finding H2-B (backend data, waiting on the Principal).** `BreadcrumbHelper` gives 55 routes whose name starts with `election` an "Elections" crumb linking to `/elections`, which returns 404. That includes the start page (`electiondashboard`). Since H2, the header shows this trail.
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

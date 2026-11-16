@@ -253,3 +253,64 @@ describe('PublicDigitHeader breadcrumbs', () => {
     expect(trail.text()).toContain('Help & Guides')
   })
 })
+
+// PBDIGIT-361 step 3 (H4, H5, H6, H8, H13): header semantics for assistive technology.
+const EMOJI = /\p{Extended_Pictographic}/u
+// the text a screen reader gets: everything except aria-hidden subtrees
+function spokenText(el) {
+  const copy = el.cloneNode(true)
+  copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove())
+  return copy.textContent
+}
+
+describe('PublicDigitHeader semantics', () => {
+  beforeEach(() => {
+    page.props.user = null
+    page.props.breadcrumbs = undefined
+    page.url = '/'
+  })
+  afterEach(() => { document.body.innerHTML = '' })
+
+  it('leaves the page its only h1: the brand name is not a heading (H4)', () => {
+    const w = mountHeader()
+    expect(w.findAll('h1, h2, h3, h4, h5, h6')).toHaveLength(0)
+    expect(w.text()).toContain('platform.name')
+  })
+
+  it('treats the logo as decorative next to the visible name (H5)', () => {
+    expect(mountHeader().find('img').attributes('alt')).toBe('')
+  })
+
+  it('keeps every emoji silent for screen readers, signed in and out (H6)', async () => {
+    for (const user of [null, { is_platform_admin: true, organisation: { slug: 'org' } }]) {
+      page.props.user = user
+      const w = mountHeader()
+      await w.find('button[aria-expanded]').trigger('click')
+      expect(EMOJI.test(spokenText(w.element))).toBe(false)
+      w.unmount()
+    }
+  })
+
+  it('names each language in its own language and tags it (H8)', () => {
+    const options = mountHeader().findAll('select option')
+    expect(options.map((o) => o.attributes('value'))).toEqual(['de', 'en', 'np'])
+    expect(options.map((o) => o.attributes('lang'))).toEqual(['de', 'en', 'ne'])
+    expect(options.map((o) => o.text())).toEqual(['Deutsch', 'English', 'नेपाली'])
+  })
+
+  it('reserves room on the right for the dropdown arrow, so a full language name is not covered (H8)', () => {
+    // headless Firefox at 375 px showed the arrow over the "h" of "Deutsch" with symmetric padding
+    const classes = mountHeader().find('select').classes()
+    expect(classes).toContain('pr-7')
+    expect(classes).toContain('md:pr-8')
+  })
+
+  it('never points aria-controls at a menu that is not in the page (H13)', async () => {
+    const w = mountHeader()
+    const toggle = w.find('button[aria-expanded]')
+    const target = () => toggle.attributes('aria-controls')
+    expect(target() === undefined || w.find(`#${target()}`).exists()).toBe(true)
+    await toggle.trigger('click')
+    expect(w.find(`#${target()}`).exists()).toBe(true)
+  })
+})

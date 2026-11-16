@@ -110,6 +110,23 @@ How to add or change a screen so that it fits the shared shell, the design syste
 - **`common` shadowing:** `i18n.js` spreads `locales/common/*.json` after the root files, so their `common` object **replaces** the root files' `common` keys. Shared texts belong in `locales/common/*`.
 - **Not checked in a browser yet:** the Chrome extension was disconnected.
 
+### Step 3: H4, H5, H6, H8, H13, header semantics (2026-11-16)
+All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
+- **H4:** the brand name is a `<p>`, not an `h1`, so **each page owns its only `h1`**. That's also where the shell puts focus after navigation (step 2).
+- **H5:** the logo has `alt=""`, because it's decorative next to the visible name. The name is read once.
+- **H6:** every emoji (mobile menu, demo, login/logout, reset, Platform Admin) is wrapped in `<span aria-hidden="true">`, followed by `&nbsp;` to keep the visual gap. **Rule for new navigation items:** an icon or emoji is always `aria-hidden`.
+- **H8:** the language options are named in their own language and tagged: `Deutsch` (`lang="de"`), `English` (`lang="en"`), `नेपाली` (`lang="ne"`). The values stay `de`, `en`, `np`. The select reserves room for its arrow (`pr-7`, `md:pr-8`). Headless Firefox at 375 px first showed the arrow covering "Deutsch", which is now fixed and re-screenshotted.
+- **H13:** `aria-controls` is set only while the mobile menu exists (`v-if`), so it never points to a missing element.
+
+**Tests:** 7 more in the header spec ("PublicDigitHeader semantics"): no heading in the header; logo `alt=""`; no audible emoji, signed in and out, with the menu open; language names and `lang`; room for the arrow; `aria-controls`. The emoji check strips `aria-hidden` subtrees and searches for `\p{Extended_Pictographic}`. Un-hiding a single emoji (a deliberate mutant) is caught.
+
+**Visual check:** headless Firefox, public start page, 375 and 1280 px. The header fits; "Deutsch" and the arrow sit side by side.
+
+### Found during step 3: the server breadcrumb data is wrong for 55 routes (H2 follow-up, backend)
+- **What:** `BreadcrumbHelper` adds "Elections" (link `/elections`) to every route whose **name starts with `election`**. That's 55 routes, **including the start page** (`electiondashboard`). **`/elections` returns 404.**
+- **Effect:** since H2, the header shows that trail. On the start page, for example: "Public Digit / Wahlen", with a dead link.
+- **Why the frontend doesn't filter it:** the frontend shows what the server sends and doesn't decide which trail is right. The fix belongs in the server helper (backend). A short-term frontend choice is waiting on the Principal.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>
