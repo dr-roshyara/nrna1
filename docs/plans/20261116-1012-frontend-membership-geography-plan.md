@@ -75,6 +75,7 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 - 2026-11-16: **PBDIGIT-376 DONE** (Principal approval via the accepted recommendation). Type check and lint run again; `npm run quality:ratchet` gates new errors (baseline 35 / 1,582). No new-model contract was ready, so no feature step.
 - 2026-11-16: **PBDIGIT-376 strengthened:** fingerprint ratchet (same-count replacement caught), fail-safes, config parity verified. **CI runs no frontend check: PBDIGIT-377** (proposal). D-269 (Governance S3-1 in parallel) is recorded, but no Governance code or contract exists yet.
 - 2026-11-16: **PBDIGIT-378 readiness done:** root-unit decision **C now, then B**; four Softrew governance screens designed (not built); citations corrected (D-144 committee ↔ unit, D-142 units; "one unit" is an inference). **PBDIGIT-377 approved (A)**: the next step.
+- 2026-11-16: **PBDIGIT-377 DONE:** `.github/workflows/frontend-quality.yml` (ratchet, strict design check, build, integrity), locally validated. No GitHub run yet; merge-blocking needs branch protection (administrator).
 
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.

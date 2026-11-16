@@ -1,0 +1,59 @@
+# PBDIGIT-377 (approved by the Principal, option A, 2026-11-16): frontend quality gate.
+#
+# Runs the checks that already exist locally, unchanged:
+#   1. npm run quality:ratchet           type-check + lint, compared per diagnostic fingerprint with the committed
+#                                         baseline (scripts/frontend-quality/baseline.json); fails on ANY new error
+#   2. npm run design-check -- --strict  the design-system check in its failing mode (threshold from
+#                                         scripts/design-rules.json; without --strict it never fails)
+#   3. npm run build                      the production build
+# The baseline is never initialised, shrunk or migrated here, and the last step proves that neither it nor the
+# lockfile was changed. The Vitest suite is NOT a gate yet: 4 known Election failures are tracked separately.
+# Developer guide: developer_guide/frontend-quality/01_frontend_quality_ci.md
+name: Frontend Quality
+
+on:
+  push:
+    branches: [main, postgressql]
+  pull_request:
+    branches: [main, postgressql]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # The build imports Ziggy from vendor/tightenco/ziggy (resources/js/app.js), so the PHP packages are needed.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Install PHP packages (no scripts)
+        run: composer install --no-interaction --no-progress --prefer-dist --no-scripts
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24.16.0'
+          cache: npm
+
+      # --legacy-peer-deps: the existing laravel-vite-plugin 2.1.0 / vite 6.4.3 peer conflict (PBDIGIT-376, "Found")
+      - name: Install npm packages from the lockfile
+        run: npm ci --legacy-peer-deps
+
+      - name: Type-check and lint ratchet
+        run: npm run quality:ratchet
+
+      - name: Design check (strict)
+        run: npm run design-check -- --strict
+
+      - name: Production build
+        run: npm run build
+
+      - name: Baseline and lockfile unchanged
+        run: git diff --exit-code -- scripts/frontend-quality/baseline.json package-lock.json

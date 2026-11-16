@@ -293,7 +293,7 @@ npm run quality:ratchet   # THE gate: both tools, compared per file with scripts
   - 119 Vue recommended rules plus the core recommended rules;
   - browser, Node and ES2021 globals.
 - **Type-check scope (`vue-tsc --listFilesOnly`):** 479 files under `resources/js`; none from `.claude/worktrees`, `*.vue.txt` or `public/`.
-- **CI does not run it** (PBDIGIT-377). It is a local gate until the Principal decides.
+- **CI runs it** in `.github/workflows/frontend-quality.yml` (PBDIGIT-377), on pushes and pull requests to `main` and `postgressql`. See `developer_guide/frontend-quality/01_frontend_quality_ci.md`. No GitHub run has been observed yet.
 
 **Report honestly:** "type-check: N errors (baseline 35)", never "type-check passed", until the baseline is empty.
 
