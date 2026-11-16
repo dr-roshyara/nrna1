@@ -15,6 +15,14 @@
 - **S-2:** where General / Active live in the new model (recommended: a Finance offer for fee and term; a Membership classification only if they carry rights).
 - **S-3:** "associate member with committee" = unit placement and/or office (recommended: both, as separate acts).
 
+## Principal decisions (2026-11-16)
+"I accept the recommendations written in the document":
+- **S-1 B:** wait for the new model; no legacy exception.
+- **S-3 C:** placement and office appointment are separate acts.
+- **S-2 open:** separate the concepts; Session A examines it in Membership discovery.
+
+**Consequence:** no legacy screen is modernised or extended for Softrew. Readiness matrix: PBDIGIT-375.
+
 ## Next (after S-1)
 - **If C:** modernise the legacy apply → approve screens test-first (an explicit legacy-model exception).
 - **Otherwise:** wait for the S4 → S3 → I-4 / admission handovers.

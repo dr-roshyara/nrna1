@@ -52,6 +52,11 @@ The story is Done when all four slices are.
   - **Tests:** spec `PlacePublications.spec.js` 8 tests, RED 8/8 (the behaviour was missing; the page existed) → GREEN 8; 1 deliberate bug caught (a status shown for a notice); the 14 M1 tests are unchanged and green.
   - **Checks:** suite 410 / 4 baseline; design check 91; build succeeds. Firefox (synthetic): 375 px np, 768 px de, 1280 px en, and 1280 px empty.
 - **Story DONE (implementation):** F4.1–F4.4 are complete. Production data still needs Session A's P-1, P-3 and PBDIGIT-359. The date picker (Q-F7) stays open and outside this story.
+- 2026-11-16: **Re-verified** (PBDIGIT-375).
+  - **Shapes:** the fixtures equal Session A's asserted shapes; the Place filled and empty cases are already covered (no duplicate test).
+  - **Checks:** geography and locale 62/62; suite 410 / 4 baseline; design check 91; build succeeds.
+  - **Not runnable:** type check and lint (PBDIGIT-376).
+  - **Still pending:** Principal acceptance.
 
 ## Traceability
 PBDIGIT-369 · PBDIGIT-365 · D-79, D-80, D-147, D-263 … D-265 · guide `developer_guide/frontend/04_geography_g_m2_screens.md`.

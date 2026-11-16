@@ -69,6 +69,9 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **F4.2–F4.4 paused** until explicitly authorised.
 - 2026-11-16: F4.2–F4.4 re-authorised and **done** (PBDIGIT-370; `99d70312a`, `d1f7f6778`, `1825a7c94`).
 - 2026-11-16: **New priority: the Softrew workflow** (PBDIGIT-372). Discovery done (`7991492fd`): Softrew is empty, everything that works is legacy, nothing in the new model is reachable. **Blocked on Principal decisions S-1 … S-3.** Handover §8 to Session A.
+- 2026-11-16: **Principal:** S-1 B (wait), S-3 C; S-2 open.
+  - **Readiness audit done** (PBDIGIT-375): Geography re-verified; nothing else ready; Forum and Newsletter wait for S3 and S4 (consistent with Session A's PBDIGIT-373).
+  - **Toolchain finding:** PBDIGIT-376.
 
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.

@@ -255,6 +255,12 @@ npx vitest run --exclude '.claude/**' --exclude '**/node_modules/**'   # whole s
 npm run design-check
 ```
 
+**Type check and lint (as of 2026-11-16): not runnable** (PBDIGIT-376).
+- `npm run type-check` crashes: vue-tsc 3.2.7 cannot load the installed typescript 7.0.2.
+- `npm run lint` finds no `eslint.config.js`: ESLint 10 ignores `.eslintrc.json`.
+
+Until PBDIGIT-376 is decided, the gates are Vitest, `npm run design-check` and the Vite build. Report the type check and lint as "not runnable", never as passed.
+
 ## Pitfalls
 - **Running Vitest from the repository root also collects nested worktrees** under `.claude/worktrees/`, so exclude them.
 - **Tailwind 4 reads colours from `@theme` in `resources/css/app.css`.** Older guideline text still names `tailwind.config.js` (assessment A6).
