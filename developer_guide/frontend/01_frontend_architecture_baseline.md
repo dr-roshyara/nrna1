@@ -240,6 +240,14 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   - **a test that runs `vitest` on a folder also collects `.claude/worktrees`;** pass the `--exclude` flags;
   - `tokens.css` variables (`--color-danger-bg`) are not Tailwind shades, so they create no utility class.
 
+### Fixing a listed translation gap (PBDIGIT-364 step 1, 2026-11-16)
+How to close one entry of the debt register `tests/js/Architecture/known-frontend-gaps.json` (locale part):
+1. **Find what the page reads.** For example, `Pages/Elections/Voters/Import.vue` reads `t.info_panel.columns_full_membership`. A key that exists only in English renders **empty** in de and np when the page uses a per-page JSON (`pageData[locale] ?? pageData.en`); there is no English fallback per key.
+2. **RED:** a spec that mounts the page in en, de and np and checks the visible text, plus "keys the page reads = keys in each file" (read with `?raw`). See `Pages/Elections/Voters/Import.spec.js`.
+3. **GREEN:** rename or move the existing translations to the new keys **unchanged**, so their meaning is kept, and translate only what is new. Keep technical tokens such as CSV column headers literal.
+4. **Shrink the register:** `LocaleKeyCompleteness.spec.js` now fails with "lists no gap that has already been fixed". Remove exactly that folder's entry; never add one.
+5. Ask for a native speaker's check of new Nepali text.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

@@ -35,7 +35,7 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 - [x] **F0:** consumer requirements, handover, PBDIGIT-365, guide 02, this plan
 - [x] **F1-2:** `Participants/Index.vue` pagination without `v-html` (security, S-1). **PBDIGIT-366 DONE** 2026-11-16
 - [ ] **F1-1:** `Pages/Organisations/Members/Geo/Show.vue` (missing page)
-- [ ] **F1-3:** PBDIGIT-364 voter import keys (de/np)
+- [x] **F1-3:** PBDIGIT-364 voter import keys (de/np). **Step 1 DONE** 2026-11-16 (PBDIGIT-364 stays OPEN for 6 folders)
 - [ ] **F1-4:** handover of `MemberController@suspend/@archive` (`manageMembers` is undefined) and guide 37's out-of-date status line
 - [ ] **F2:** `types/membership.ts`, membership locales, `Components/Membership/*`. **Gate:** accepted contract and merged routes
 - [ ] **F3:** M-S1, M-S2, M-S3 screens. **Gates** per screen (requirements §3)

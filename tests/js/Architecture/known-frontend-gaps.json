@@ -28,24 +28,6 @@
         "form.submit_button_nepali"
       ]
     },
-    "resources/js/locales/pages/Elections/Voters/Import": {
-      "en": [
-        "info_panel.columns",
-        "info_panel.note"
-      ],
-      "de": [
-        "info_panel.columns_election_only",
-        "info_panel.columns_full_membership",
-        "info_panel.note_election_only",
-        "info_panel.note_full_membership"
-      ],
-      "np": [
-        "info_panel.columns_election_only",
-        "info_panel.columns_full_membership",
-        "info_panel.note_election_only",
-        "info_panel.note_full_membership"
-      ]
-    },
     "resources/js/locales/pages/Security": {
       "np": [
         "hero.ceo_description",

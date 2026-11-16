@@ -43,10 +43,16 @@
     "formats_heading": "Unterstützte Formate:",
     "formats": ["CSV (.csv)", "Excel (.xlsx, .xls)"],
     "columns_heading": "Spalten:",
-    "columns": [
+    "columns_full_membership": [
       "email (erforderlich) — muss ein Organisationsmitglied sein"
     ],
-    "note": "Nur bestehende Organisationsmitglieder können als Wähler registriert werden. Nicht-Mitglieder werden automatisch übersprungen.",
+    "columns_election_only": [
+      "firstname (erforderlich)",
+      "lastname (erforderlich)",
+      "email (erforderlich)"
+    ],
+    "note_full_membership": "Nur bestehende Organisationsmitglieder können als Wähler registriert werden. Nicht-Mitglieder werden automatisch übersprungen.",
+    "note_election_only": "Neue Benutzer werden automatisch angelegt und erhalten eine Einladungs-E-Mail, um ihr Passwort festzulegen.",
     "download_template": "Vorlage herunterladen"
   }
 }
