@@ -2,7 +2,7 @@
 
 **Origin:** PBDIGIT-370 (frontend F4), consuming PBDIGIT-369 (Session A, `2ca91c381`).
 **Backend contract:** `developer_guide/reference_geography/38_g_m2_read_routes_and_frontend_contract.md`; tests `tests/Feature/Contexts/ReferenceGeography/GeographyPublicationsHttpTest.php`.
-**Status:** F4.1 search and F4.2 history **implemented**. F4.3 publication and approval status, and F4.4 a place's publications, are **not yet built**; this guide grows with each slice.
+**Status:** F4.1 search, F4.2 history and F4.3 publication with approval status **implemented**. F4.4 a place's publications is **not yet built**; this guide grows with each slice.
 
 ## Purpose and boundaries
 The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36`). They show official reference data **as known at one publication position**.
@@ -77,9 +77,42 @@ The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36
 
 **Merges:** the history shows only a count. The merged places are already among the named `subjects` (guide 38 §4: "a merge concerns the merged identity"); `merges` itself carries ids only.
 
+## F4.3 Publication and D-90 approval status
+**Backend contract (verified at `2ca91c381`, unchanged since):**
+- **Route:** `GET /geography/k/{position}/publications/{publication}`, route name `geography.publication`.
+- **Page component:** `ReferenceGeography/Publication`.
+- **404:** when `publication` < 1, `publication` > `{position}`, or nothing was published at that position (`test_publication_detail_shows_its_approval_status_as_known_at_the_position`).
+- **Props:** the common props plus:
+  - `entry` (as in F4.2);
+  - `approval`: `{status, knownAt, correctedAt, events[{position, event}]}`, **or `null` for a notice**.
+- **Values:**
+  - `status`: `approved | approval-defective | confirmed | corrected | finding-closed`;
+  - `event`: `finding | confirmation | closure | correction`.
+- **As known at the pinned position:** a later finding is invisible at an earlier position.
+
+**Types:** `ApprovalStatus`, `ApprovalEvent`, `PublicationApproval`, `PublicationPageProps`.
+
+**Page `Pages/ReferenceGeography/Publication.vue`:**
+- one `h1` ("Publication N");
+- a back link to the history (`route('geography.publications', {position, date})`; this page receives no history URL);
+- `KnownAtBanner`;
+- the shared `PublicationEntryCard`, **untitled** (`:titled="false"`, so the `h1` is not repeated) and unlinked.
+
+**The approval section:**
+- a labelled section with its `h2`;
+- the status **as text**, then "As known at publication N";
+- "Corrected by publication N" when `correctedAt` is set;
+- the events as an `<ol>` in the backend's order, each linking to that publication at the same position and date (`route('geography.publication', …)`);
+- "No findings recorded." when there are no events;
+- for a notice (`approval: null`), "A notice has no approval status of its own".
+
+**An unknown status or event code is shown as received.**
+
+**Texts:** `publication.*` in en/de/np. The card gained the `titled` prop (default `true`).
+
 ## Tests
 ```bash
-npx vitest run resources/js/Pages/ReferenceGeography/          # Search (17), Publications (11), ReferenceGeography (14)
+npx vitest run resources/js/Pages/ReferenceGeography/          # Search (17), Publications (11), Publication (9), ReferenceGeography (14)
 npx vitest run tests/js/Architecture/                          # locale keys, import boundaries, theme shades
 ```
 - `Search.spec.js` stubs `useForm` (the backend errors are injected through `nextErrors`) and mocks `ziggy-js`.

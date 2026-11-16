@@ -78,6 +78,30 @@
     "emptyTitle": "Keine Veröffentlichungen in diesem Bereich.",
     "emptyDescription": "Bis Veröffentlichung {position} wurde hier nichts veröffentlicht."
   },
+  "publication": {
+    "title": "Veröffentlichung {position}",
+    "back": "Zurück zum Veröffentlichungsverlauf",
+    "approvalTitle": "Freigabestatus",
+    "status": {
+      "approved": "Freigegeben",
+      "approval-defective": "Freigabe mangelhaft",
+      "confirmed": "Bestätigt",
+      "corrected": "Berichtigt",
+      "finding-closed": "Feststellung abgeschlossen"
+    },
+    "knownAt": "Stand: Veröffentlichung {position}",
+    "correctedAt": "Berichtigt durch Veröffentlichung {position}",
+    "events": "Verlauf",
+    "noEvents": "Keine Feststellungen erfasst.",
+    "event": {
+      "finding": "Feststellung erfasst",
+      "confirmation": "Bestätigt",
+      "closure": "Feststellung abgeschlossen",
+      "correction": "Berichtigt"
+    },
+    "eventLine": "Veröffentlichung {position}: {event}",
+    "noApproval": "Ein Hinweis hat keinen eigenen Freigabestatus."
+  },
   "claimKind": {
     "EXISTENCE": "Bestehen",
     "CONTAINMENT": "Zugehörigkeit",

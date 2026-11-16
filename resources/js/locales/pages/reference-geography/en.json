@@ -78,6 +78,30 @@
     "emptyTitle": "No publications in this range.",
     "emptyDescription": "Nothing was published here up to publication {position}."
   },
+  "publication": {
+    "title": "Publication {position}",
+    "back": "Back to the publication history",
+    "approvalTitle": "Approval status",
+    "status": {
+      "approved": "Approved",
+      "approval-defective": "Approval defective",
+      "confirmed": "Confirmed",
+      "corrected": "Corrected",
+      "finding-closed": "Finding closed"
+    },
+    "knownAt": "As known at publication {position}",
+    "correctedAt": "Corrected by publication {position}",
+    "events": "History",
+    "noEvents": "No findings recorded.",
+    "event": {
+      "finding": "Finding recorded",
+      "confirmation": "Confirmed",
+      "closure": "Finding closed",
+      "correction": "Corrected"
+    },
+    "eventLine": "Publication {position}: {event}",
+    "noApproval": "A notice has no approval status of its own."
+  },
   "claimKind": {
     "EXISTENCE": "Existence",
     "CONTAINMENT": "Containment",

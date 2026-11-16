@@ -125,6 +125,25 @@ export interface PublicationsPageProps extends CommonProps {
   nextAfter: number | null
 }
 
+// PBDIGIT-370 F4.3: one publication and its D-90 approval status (guide 38 §3; ExplorerPageData::publication;
+// ApprovalHistory). Status and events are the backend's, as known at knownAt; the page never derives them.
+export type ApprovalStatus = 'approved' | 'approval-defective' | 'confirmed' | 'corrected' | 'finding-closed'
+export type ApprovalEvent = 'finding' | 'confirmation' | 'closure' | 'correction'
+
+export interface PublicationApproval {
+  status: ApprovalStatus
+  knownAt: number
+  correctedAt: number | null
+  /** every finding, its resolution and the correction, in position order */
+  events: { position: number; event: ApprovalEvent }[]
+}
+
+export interface PublicationPageProps extends CommonProps {
+  entry: PublicationEntry
+  /** null for a notice */
+  approval: PublicationApproval | null
+}
+
 export interface SearchPageProps extends CommonProps {
   query: string
   /** best first, as the backend orders them */

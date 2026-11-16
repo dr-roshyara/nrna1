@@ -1,11 +1,11 @@
 <template>
   <Card padding="sm">
-    <component :is="`h${headingLevel}`" class="text-base font-semibold text-neutral-900">
+    <component :is="`h${headingLevel}`" v-if="titled" class="mb-1 text-base font-semibold text-neutral-900">
       <Link v-if="linked" :href="entry.detailUrl" class="text-primary-700 underline underline-offset-2">{{ title }}</Link>
       <template v-else>{{ title }}</template>
     </component>
 
-    <p class="mt-1 text-sm font-medium text-neutral-800">{{ kindText }}</p>
+    <p class="text-sm font-medium text-neutral-800">{{ kindText }}</p>
     <p v-if="entry.concernsPosition !== null" class="text-sm text-neutral-700">
       {{ t('pages.reference-geography.publications.concerns', { position: entry.concernsPosition }) }}
     </p>
@@ -49,6 +49,8 @@ const props = defineProps({
   // the title links to the publication's own page (history list); not on that page itself
   linked: { type: Boolean, default: true },
   headingLevel: { type: Number, default: 2, validator: (n: number) => n >= 2 && n <= 6 },
+  // F4.3: off on the publication's own page, whose h1 already names it
+  titled: { type: Boolean, default: true },
 })
 const { t, te } = useI18n()
 

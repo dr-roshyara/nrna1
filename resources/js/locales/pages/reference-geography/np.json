@@ -78,6 +78,30 @@
     "emptyTitle": "यो दायरामा कुनै प्रकाशन छैन।",
     "emptyDescription": "प्रकाशन {position} सम्म यहाँ केही प्रकाशित भएको छैन।"
   },
+  "publication": {
+    "title": "प्रकाशन {position}",
+    "back": "प्रकाशन इतिहासमा फर्कनुहोस्",
+    "approvalTitle": "स्वीकृति स्थिति",
+    "status": {
+      "approved": "स्वीकृत",
+      "approval-defective": "स्वीकृतिमा त्रुटि",
+      "confirmed": "पुष्टि गरिएको",
+      "corrected": "सच्याइएको",
+      "finding-closed": "निष्कर्ष बन्द"
+    },
+    "knownAt": "प्रकाशन {position} अनुसार",
+    "correctedAt": "प्रकाशन {position} ले सच्याएको",
+    "events": "इतिहास",
+    "noEvents": "कुनै निष्कर्ष अभिलेख गरिएको छैन।",
+    "event": {
+      "finding": "निष्कर्ष अभिलेख गरियो",
+      "confirmation": "पुष्टि गरियो",
+      "closure": "निष्कर्ष बन्द गरियो",
+      "correction": "सच्याइयो"
+    },
+    "eventLine": "प्रकाशन {position}: {event}",
+    "noApproval": "सूचनाको आफ्नै स्वीकृति स्थिति हुँदैन।"
+  },
   "claimKind": {
     "EXISTENCE": "अस्तित्व",
     "CONTAINMENT": "समावेश",
