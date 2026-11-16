@@ -248,3 +248,36 @@ This section maps every requested item to its source with the requested labels, 
 **Design:** complete and ratified. **Development:** complete. **Production:** blocked only by P-1, P-2 acceptance and P-3.
 
 **No Geography code is proposed in this step.** The smallest next Geography step is the G-M2 read routes, when scheduled.
+
+## 11. G-M2 against the ratified model (gap analysis; later on 2026-11-16, fourth Geography directive)
+
+**Why only this:** §§1–10 answer the commission's discovery and tactical questions. What was not yet written down is whether the **implemented** G-M2 read capability (D-263 … D-265; `2756ad84c`, `333dc509f`, `2ca91c381`; guide 38 `g_m2`) stays inside the ratified model. Checked against the code at `d67b2dfe6`.
+
+### 11.1 What G-M2 guarantees
+
+| Question | Answer in the code | Model rule kept |
+|---|---|---|
+| what the read model exposes | `GeographyReadModel`: `lookup` (search), `publicationsSince` (history), `publicationsConcerning` (a place's publications, D-264), `approvalStatus` (D-90), plus the M1 hierarchy queries and `resolve` (K-9) | one published contract; the controller never scans the feed (D-264) |
+| temporal meaning | every page is **pinned to a knowledge position** (`/geography/k/{position}/…`); the valid date is a separate parameter | valid time t and knowledge time τ kept apart (v3.11 §3, §5) |
+| unavailable knowledge | `KnowledgeNotAvailable` → refused, never a partial answer | "never partial" (v3.11 §5) |
+| publication status | the D-90 approval history **as known at that position**: approval, defects, confirmations | D-88 … D-90; no later knowledge leaks into an earlier page |
+| "concerns" | the place is a **subject** of the publication (as the feed's `subjects`); trigram index for candidates, `SlotKey::subject()` decides | D-264; adversarial names tested |
+| unpublished information | never shown: only published revisions are read | insert-only publication ledger (G-4e) |
+| who may read | every signed-in user (D-265); no person data in the responses (D-263) | stewards' identities stay with Identity (D-225) |
+| writes | none | read side only (CQRS light) |
+| downstream use | only the explorer pages (Session B, F4); **no context consumes it yet** | Organisation's use is a later release (D-147) |
+
+### 11.2 Gaps found
+
+| # | Gap | Kind | Action |
+|---|---|---|---|
+| GM-1 | a place's list does **not** show changes to its children (a containment concerns the child) | product semantics, consistent with D-264 | **Q-23** in the four-context baseline (recommendation: no change now) |
+| GM-2 | no context consumes the read model; the C3 checkpoint obligation (P-4) is untested | later release (D-147) | none now |
+| GM-3 | §7 row P-2 ("not built"), §10.2 (f) and §10.3 row G-M2 ("MISSING") are **stale**: P-2 is implemented (PBDIGIT-359, awaiting acceptance) and G-M2 is implemented | documentation | superseded here (those rows are history; not edited) |
+| GM-4 | two guides carry number 38 (`38_g_m2_…`, `38_production_…`) | documentation | PBDIGIT-374; not renamed, because handovers link them |
+
+**No contract change is proposed.** G-M2 stays inside the ratified model; GM-1 is a product question, not a defect.
+
+### 11.3 Gate
+
+**Recommendation (Q-22 in the four-context baseline):** record that **Geography design is complete**. Remaining Geography work is production readiness only: P-1 (PBDIGIT-360), PBDIGIT-359 acceptance, P-3.

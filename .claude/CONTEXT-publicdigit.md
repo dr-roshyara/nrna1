@@ -9,6 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **four-context status baseline delivered (PBDIGIT-373); stopped at the design gate**
+*Written by Claude (Session A). Additive.*
+- **Document:** `docs/publicdigit/architecture/reviews/2026-11-16-four-context-status-baseline.md`; Geography consolidation §11 (G-M2 gap analysis).
+- **Main finding:** Forum and Newsletter depend on Governance S3 and Organisation S4 contracts (K-4, K-7, T-1, T-2, T-4, tenure-based AuthorityCheck). **None exists in `app/`.**
+- **Waiting on the Principal:** Q-G-A (domain order), Q-22 (Geography design gate closed?), Q-23 (minor); plus Q-19 … Q-21 (S2-6b).
+- **No code this step.** Next: the slice the Principal picks under Q-G-A.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b blocked at the Principal gate (Q-19 … Q-21)**
 *Written by Claude (Session A). Additive.*
 - **Preflight:** `docs/publicdigit/membership/reviews/2026-11-16-s2-6b-held-parts-preflight.md`.

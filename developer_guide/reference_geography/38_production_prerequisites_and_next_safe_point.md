@@ -11,6 +11,8 @@
 | **P-3** source data | the importer `Application/ImportEvidencedDataset` (guide 33); evidence under `docs/publicdigit/reference-geography/evidence/2026-11-14-pbdigit346-g8*/` | import only sources the Principal has accepted, with their terms recorded; never secondary copies |
 | **P-4** C3 | `GeographyReadModel::publicationsSince` (guide 23) | the first consumer stores its last position **in the same transaction** as its review signals, and proves it with a crash test |
 
+> **Update 2026-11-16 (later):** P-2 is no longer "nowhere": the migration-approval control is **implemented** (PBDIGIT-359; guide `developer_guide/platform/14_…`) and **awaits the Principal's acceptance**. Until then the administrator rule below stands.
+
 ## The next safe implementation point
 
 - **Nothing in Reference Geography's domain or application layer needs to change.**
