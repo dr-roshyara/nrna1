@@ -281,3 +281,15 @@ This section maps every requested item to its source with the requested labels, 
 ### 11.3 Gate
 
 **Recommendation (Q-22 in the four-context baseline):** record that **Geography design is complete**. Remaining Geography work is production readiness only: P-1 (PBDIGIT-360), PBDIGIT-359 acceptance, P-3.
+
+### 11.4 Decided (2026-11-16)
+
+**D-267:** the design gate is **closed** (§11.3's recommendation adopted). **D-268:** GM-1 stays as it is (no child-change list). Current production-gate status:
+
+| Gate | Implemented | Accepted | Production-authorised |
+|---|---|---|---|
+| P-1 Platform Owner | no (port fails closed; PBDIGIT-360 awaits a decision) | — | no |
+| P-2 migration approval | **yes, tested** (PBDIGIT-359) | **no** | no |
+| P-3 sources | importer yes (G-8, synthetic data) | sources not accepted | no |
+| P-4 checkpoint at first consumer | no consumer | — | no |
+| P-5 Organisation integration | later release (D-147) | — | no |

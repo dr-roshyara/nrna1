@@ -182,3 +182,11 @@ Green: built · yellow: the needed contracts are not built · red: nothing built
 **Every slice:** strict TDD (RED, GREEN, regression, architecture guards, PostgreSQL isolation, concurrency where races exist), a developer guide, administrator notes where something must be configured, its own commit.
 
 **Traceability:** D-50 … D-61, D-93, D-146, D-147, D-150 … D-153, D-158, D-161, D-164, D-168, D-207, D-210, D-213, D-214, D-216, D-217, D-220, D-224 … D-230, D-263 … D-265; PBDIGIT-343, 345, 346, 347, 354, 358, 359, 360, 368, 369, 371, 373.
+
+## 6. Status note (2026-11-16, after the Principal's decisions; history above unchanged)
+
+- **Q-G-A → D-266** (Option A): the order in §5 is now the approved working order.
+- **Q-22 → D-267:** the Geography design gate is **closed**; P-1 … P-5 remain production gates.
+- **Q-23 → D-268:** no change to G-M2.
+- **P-2 reconciled:** the migration-approval control is **implemented and tested** (PBDIGIT-359) and **not yet Principal-accepted**; it authorises no production migration until accepted. Earlier rows saying "not built" are history (Geography consolidation §11 GM-3).
+- **Still OPEN:** Q-17, Q-19, Q-20, Q-21. Under D-266, Membership S2 cannot complete, so **no next slice is authorised** until they are answered or the Principal authorises Governance S3 separately.

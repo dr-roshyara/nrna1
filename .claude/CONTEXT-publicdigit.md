@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **D-266 … D-268 recorded; next slice waits on Q-17, Q-19 … Q-21 (or Q-24)**
+*Written by Claude (Session A). Additive.*
+- **Recorded:**
+  - **D-266:** working order Membership S2 → Governance S3 → Organisation S4 → Forum S5 → Newsletter S6; Geography production work in parallel.
+  - **D-267:** Geography design gate closed.
+  - **D-268:** no child-change list. Next free: **D-269**.
+- **P-2 reconciled:** implemented and tested, not accepted.
+- **Open:** Q-17, Q-19, Q-20, Q-21 (package `docs/publicdigit/membership/reviews/2026-11-16-s2-completion-decision-package.md`), plus Q-24 (may S3 start in parallel).
+- **No slice is authorised until then.** PBDIGIT-373 is DONE.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **four-context status baseline delivered (PBDIGIT-373); stopped at the design gate**
 *Written by Claude (Session A). Additive.*
 - **Document:** `docs/publicdigit/architecture/reviews/2026-11-16-four-context-status-baseline.md`; Geography consolidation §11 (G-M2 gap analysis).

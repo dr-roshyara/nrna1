@@ -1,6 +1,6 @@
 # PBDIGIT-373: Four-context status baseline (Geography, Membership, Forum, Newsletter) and the Geography design gate
 
-**Status:** **DELIVERED 2026-11-16, awaiting Principal review** (a discovery and consolidation item; **not** an implementation story; nothing to mark Done until the Principal answers Q-G-A and Q-22) · **Context:** cross-context (architecture) · **Kind:** discovery (no code)
+**Status:** **DONE 2026-11-16** (discovery item; acceptance met: Q-G-A → D-266, Q-22 → D-267, Q-23 → D-268, recorded; no implementation was in scope) · *history: DELIVERED, awaiting Principal review* · **Context:** cross-context (architecture) · **Kind:** discovery (no code)
 
 ## Deliverables
 

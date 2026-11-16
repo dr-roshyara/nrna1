@@ -70,3 +70,5 @@ The board decides on 1 March: "X is excluded from 1 April". Membership must:
 ## 5. Not decided here
 
 Q-19 … Q-21 have no decision numbers until the Principal answers; they would be recorded from D-266.
+
+**Numbering note (2026-11-16, later):** D-266 … D-268 were assigned to Q-G-A, Q-22, Q-23. Answers to Q-19 … Q-21 will take the next free numbers (from D-269).

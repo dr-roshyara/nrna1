@@ -30,9 +30,9 @@
 4. **Refused, never partial.** If Organisation or Governance cannot answer for the τ, the send or the act is refused (D-73).
 5. **A map change never changes who reads or receives** (D-106 §6). Geography is not a dependency of Forum or Newsletter.
 
-## Build order (blueprint §10; Q-G-A asks the Principal to record it)
+## Build order (APPROVED: D-266, 2026-11-16)
 
-S0 routing → S1 ledger clock → S2 Membership (built up to S2-6a, D-262) → **S3 Governance thin slice + T-1** → **S4 Organisation + K-4, T-2, T-4** → S5 Forum → S6 Newsletter. **Do not start S5 or S6 with stubbed Governance or Organisation answers in production code:** that would reintroduce the legacy shortcuts the accepted design removed.
+S0 routing → S1 ledger clock → S2 Membership (built up to S2-6a, D-262; **S2-6b waits on Q-19 … Q-21, S2-6c on Q-17**) → **S3 Governance thin slice + T-1** → **S4 Organisation + K-4, T-2, T-4** → S5 Forum → S6 Newsletter. **Do not start S5 or S6 with stubbed Governance or Organisation answers in production code:** that would reintroduce the legacy shortcuts the accepted design removed.
 
 ## Pitfalls
 
@@ -44,4 +44,6 @@ S0 routing → S1 ledger clock → S2 Membership (built up to S2-6a, D-262) → 
 
 Nothing to configure for this step.
 
-**Traceability:** PBDIGIT-373 · D-58, D-60, D-73, D-101, D-106, D-147, D-150, D-158, D-210, D-214, D-216.
+- **Geography's design is closed (D-267).** Work there is production readiness only; don't add read methods for child changes (D-268).
+
+**Traceability:** PBDIGIT-373 · D-266, D-267, D-268 · D-58, D-60, D-73, D-101, D-106, D-147, D-150, D-158, D-210, D-214, D-216.

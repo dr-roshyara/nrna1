@@ -1783,3 +1783,15 @@ Source: `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-
 | D-265 | **Q-F6 Option A:** every signed-in user may see publication history and approval status. | as D-263 |
 
 **Not decided:** P-1 (steward appointment) and P-3 (source permissions) stay open. **PBDIGIT-359** remains the production gate for migrations and publication; this approval authorises neither.
+
+### 11.149 Decisions D-266 … D-268 (PBDIGIT-373: working order, Geography design gate, place publications)
+
+Source: `docs/publicdigit/architecture/reviews/2026-11-16-four-context-status-baseline.md` §4 (`1cb6c33df`). Explicit Principal decision record of 2026-11-16 ("Q-G-A Option A — APPROVED; Q-22 YES — APPROVED; Q-23 NO — APPROVED").
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-266 | **(Q-G-A) The working order of implementation is:** (1) complete Membership S2; (2) Governance S3; (3) Organisation S4; (4) Membership Forum S5; (5) Newsletter S6. **Reference Geography production-readiness work continues in parallel** and does not reopen its design. **Qualification:** this sets the order only. It answers none of Q-17, Q-19, Q-20, Q-21, and it authorises no slice or production release by itself; S3 and S4 follow D-157, D-156 and D-216. | direct, 2026-11-16: "Q-G-A — Option A — APPROVED" |
+| D-267 | **(Q-22) The Reference Geography design gate is CLOSED.** D-93 and D-226 remain the design; G-M2 is assessed against them and is no new baseline. **Remaining Geography work is production readiness:** P-1 Platform Owner authority; P-2 the migration-approval control and its acceptance (PBDIGIT-359); P-3 source permissions; P-4 the atomic checkpoint at the first feed consumer; P-5 Organisation integration (later release, D-147). **No production migration, publication, import or source use is authorised by this decision; no new Geography discovery or tactical redesign is authorised.** | direct, 2026-11-16: "Q-22 — YES — APPROVED" |
+| D-268 | **(Q-23) No child-change list on a place's publication list.** D-264's subject-based meaning stays: a publication concerns a place when the place is its subject; a change to a child does not concern the parent. Children are inspected through the hierarchy views at a date. **No new read method, prop or frontend contract.** Reconsider only on an evidenced Organisation coverage-review requirement and a new Principal approval. | direct, 2026-11-16: "Q-23 — NO — APPROVED" |
+
+**Not decided (stay OPEN):** Q-17 (annulling a grouped renewal part, before S2-6c); Q-19, Q-20, Q-21 (S2-6b held parts). **Next free: D-269.**
