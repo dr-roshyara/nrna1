@@ -1,0 +1,61 @@
+# Frontend for Membership and Reference Geography: contract-first (PBDIGIT-365 and follow-ups)
+
+| | |
+|---|---|
+| **Status** | **APPROVED by the Principal 2026-11-16** (plan mode; "Contract-first", "Build the page"; F0 placement "A — Approved") |
+| **Session** | B (frontend only), branch `election-flow-updated`. Session A's working tree and uncommitted S2-6a work are not touched |
+| **Origin** | Plan-mode draft `.claude/plans/flickering-dazzling-pike.md` (runtime file, not committed); this file is the governed copy (ES-004.2) |
+
+## Objective
+Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGIT-354) and Reference Geography (G-0 to G-8), **only on accepted contracts**. Meanwhile, fix frontend defects in the same areas.
+
+## Background (verified 2026-11-16 @ `94f1fd024`)
+- **The S2 Membership ledger has no route, controller, Inertia page or read contract.** Every act fails closed until Governance S3 (authority); scheduling also waits for Organisation S4 (calendar).
+- **Reference Geography:** only the M1 explorer is reachable, and it already has its UI. The write side waits on P-1 to P-3. The read-model data `lookup`, `publicationsSince` and `approvalStatus` has no route. **The M1 routes already accept `?date=`.**
+- **The accepted frontend baseline says "No contract, no screen"**, and legacy membership pages are not to be extended into the new model.
+
+## Scope
+- **In:**
+  - F0 consumer request;
+  - F1 frontend defects: the `v-html` pagination fix, the missing page `Organisations/Members/Geo/Show`, the voter import translations, and the backend-defect handover;
+  - F2–F4, gated.
+- **Out:**
+  - any backend change;
+  - Reference Geography write UI;
+  - Forum and Newsletter (F5: discovery only, on request);
+  - retiring legacy pages without approval.
+
+## Design decisions
+- **Contract-first** (Principal, 2026-11-16).
+- **Build the missing `Members/Geo/Show` page** on the existing route and PUT action (Principal).
+- **One consolidated consumer document** in `docs/publicdigit/architecture/reviews/` (Principal: "A — Approved"). The placement tool knows only the product roots; `--domain=membership` and `--domain=reference-geography` exit 1, "unknown domain".
+- **Page URLs arrive as props, as in M1;** writes use `useForm`, reads use `router.get`.
+
+## Task checklist
+- [x] **F0:** consumer requirements, handover, PBDIGIT-365, guide 02, this plan
+- [ ] **F1-2:** `Participants/Index.vue` pagination without `v-html` (security, S-1)
+- [ ] **F1-1:** `Pages/Organisations/Members/Geo/Show.vue` (missing page)
+- [ ] **F1-3:** PBDIGIT-364 voter import keys (de/np)
+- [ ] **F1-4:** handover of `MemberController@suspend/@archive` (`manageMembers` is undefined) and guide 37's out-of-date status line
+- [ ] **F2:** `types/membership.ts`, membership locales, `Components/Membership/*`. **Gate:** accepted contract and merged routes
+- [ ] **F3:** M-S1, M-S2, M-S3 screens. **Gates** per screen (requirements §3)
+- [ ] **F4:** G-M2 search, date picker, history, approval status. **Gate:** Session A's GET routes (the date picker has none; Q-F7)
+- [ ] **F5:** Forum and Newsletter, discovery only
+
+## Progress
+- 2026-11-16: plan approved; **F0 done** (documentation only). Report given; waiting for "continue".
+
+## Risks
+- **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
+- **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.
+- **Undefined colour shades (PBDIGIT-363)** affect any new error box until decided.
+
+## Open questions
+Q-F1 … Q-F8 in the requirements document §6.
+
+## Next actions
+1. **F1-2**, after the Principal's "continue".
+2. Session A and the Principal handle the F0 request.
+
+## Traceability
+PBDIGIT-365 · PBDIGIT-354 · PBDIGIT-355 · PBDIGIT-361/363/364 · frontend baseline §4/§5 · guide `developer_guide/frontend/02`.
