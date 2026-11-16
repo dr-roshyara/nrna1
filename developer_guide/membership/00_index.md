@@ -43,6 +43,7 @@ The ratified Membership architecture is implemented slice by slice under
 | 34 | [Correct and Void as use cases, and D-240 for a corrected End (lifecycle S2-5a)](34_correct_and_void_use_cases.md) | `PBDIGIT-354` | implemented 2026-11-16; no migration; fail-closed in production until Governance S3 |
 | 35 | [Correcting a renewal's end and a restore's date (lifecycle S2-5b)](35_correcting_a_renewal_and_a_restore.md) | `PBDIGIT-354` | implemented 2026-11-16 (D-237, D-241, D-242, row 14); migration 370000 / 300800 on the throwaway cluster only |
 | 36 | [A superseded scheduled resignation's date is not displaced by a correction (D-245; S2-5 Q-9)](36_a_superseded_resignation_date_is_not_displaced.md) | `PBDIGIT-354` | implemented 2026-11-16; no migration; **S2-5 done** |
+| 37 | [S2-6, the Governance → Membership push contract: reading guide (PROPOSED, not implemented)](37_s2_6_push_contract_reading_guide.md) | 2026-11-16; waiting on the Principal (contract, Q-15, Q-16) |
 
 **Acceptance (2026-11-02, PO):** Slice 0 (`PBDIGIT-258`) and Slice 1a (`PBDIGIT-259`) **accepted**. C-1 G3 first **deferred** for V-2 (guide 09), then **accepted with explicit residual risks** the same day, after the V-2 fix and the W0 clean-copy run (`docs/publicdigit/membership/evidence/2026-11-02-w0-clean-copy/`). Slice 2a (`PBDIGIT-271`) **accepted with explicit residual risks** on 2026-11-02, after an independent review of the committed hardening.
 

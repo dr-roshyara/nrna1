@@ -198,3 +198,25 @@ flowchart LR
 **In parallel, authorise Session A to draft the P-2 design (PBDIGIT-359)** for approval before any code.
 
 **Traceability:** PBDIGIT-346 · D-84, D-84a, D-86, D-87, D-147, D-226, D-228, D-229, D-232 · G-3, G-4 and G-6c conditions · PBDIGIT-352 · PBDIGIT-359 · PBDIGIT-360.
+
+## 10. Addendum (later on 2026-11-16): re-verification, no new report
+
+The directive "Geography completion and gap review" asked for the twelve points that §§1–9 of this document and the consolidation (`2026-11-16-reference-geography-strategic-and-tactical-consolidation.md`) already answer from the artefacts. **A third report would duplicate them,** so this addendum records only what changed.
+
+- **Verified:** no commit touches `app/Contexts/ReferenceGeography`, the `refgeo` migrations or the Geography evidence since `c96b6425f`.
+
+| | Before | Now |
+|---|---|---|
+| **P-1** Platform Owner | open (PBDIGIT-360) | **unchanged: waiting on the Principal's decision** |
+| **P-2** migration approval | no mechanism | **IMPLEMENTED and TESTED** (PBDIGIT-359: `1457bbaf3`, `02ad06219`; D-251 … D-256). **Not Principal-accepted; baseline not signed; not production-authorised** |
+| **P-3** source permissions | the Principal's actions | **unchanged: nothing sent or received** |
+| **P-4** C3 | needs a consumer | unchanged (later release) |
+| **P-5** Organisation integration | later release | unchanged |
+| M1 explorer (PBDIGIT-355, Session B) | implemented | fixed and audited; **awaiting the Principal's acceptance** |
+
+**Geography's critical path to production is now entirely the Principal's actions:**
+1. sign the migration baseline and accept PBDIGIT-359;
+2. decide PBDIGIT-360;
+3. obtain the P-3 permissions and documents (requests in `docs/publicdigit/reference-geography/evidence/2026-11-14-pbdigit346-g8-source-route/`).
+
+**No Geography code is needed before then.** PBDIGIT-346 stays IN PROGRESS.

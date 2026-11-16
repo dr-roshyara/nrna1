@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Geography re-verified (addendum); S2-6 push contract PROPOSED; waiting on the Principal**
+*Written by Claude (Session A). Additive.*
+- **Geography:** no change since `c96b6425f`. Addendum §10 to the readiness assessment: P-2 implemented, not accepted; **the critical path is the Principal's actions only** (sign the baseline and accept PBDIGIT-359; decide PBDIGIT-360; P-3 permissions).
+- **Membership S2-6:**
+  - contract (D-249) proposed: `docs/publicdigit/membership/reviews/2026-11-16-s2-6-push-message-contract-proposal.md`; guide 37;
+  - **open:** contract approval, **Q-15** (annulment target: by part or fact), **Q-16** (annulling a held part: cancel or refuse);
+  - planned S2-6a / b / c; no code.
+- **Handovers from Session B, not started (outside this directive):** B1 JSON-LD `JSON_HEX_TAG` (PBDIGIT-361), H2-B `BreadcrumbHelper`. They wait for the Principal to schedule them.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-359 migration-approval control IMPLEMENTED (dev/test); awaiting the Principal's acceptance and the D-254 baseline signing**
 *Written by Claude (Session A). Additive.*
 - **Decided:** D-251 … D-256 (`1b85ea696`); design approved.
