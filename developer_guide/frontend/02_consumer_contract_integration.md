@@ -76,6 +76,10 @@ The full assessment is `docs/publicdigit/architecture/reviews/2026-11-16-fronten
 
 **Outcome states stay distinct on screen:** invited · bound · applied · admitted · in force. Only the backend moves a person from one to the next.
 
+**Decided by the Principal (2026-11-16):**
+- **P-10:** accepting an invitation is the person's declaration or binding, never admission. An invitation screen must therefore end at "bound", and the admission is shown only when Membership reports it.
+- **P-14:** no screen for these flows before its contract exists.
+
 ## Pitfalls
 - **Building on the legacy membership pages.** `Pages/Organisations/Membership/*` use the legacy `Member` model (statuses such as `expired`, `archived`). The new ledger has no such states; standing is intervals. Keep them apart (assessment: "don't extend legacy pages into the new model").
 - **Personal data in shared props or a store.** Self-view data is per-request page props only (PBDIGIT-339).

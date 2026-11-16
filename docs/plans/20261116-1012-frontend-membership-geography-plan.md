@@ -54,6 +54,11 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **Finding:** all three need backend slices that haven't started (Organisation S4, Governance S3, Identity I-4). D-80 conflicts with F1-1's purpose, so **F1-1 is paused, pending Principal decision P-0.**
   - Backend security findings handed over (PBDIGIT-368).
 
+- 2026-11-16: **Principal decisions P-0 A (F1-1 paused), P-10 A, P-14 A.**
+  - **Readiness re-check:** every journey capability is blocked (S4, S3, I-4, G-M2 scheduling); S2-6a has no frontend consumer.
+  - **No implementation slice started** (P-14).
+  - **PBDIGIT-368** gains S-8 and the frontend exposure details.
+
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
 - **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.

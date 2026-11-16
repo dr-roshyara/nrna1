@@ -11,6 +11,15 @@
 6. **S-6:** jurisdiction and residence data written and read from different columns (`operational_geo` vs `geo_unit_id`; `members.` vs `users.residence_geo_unit_id`); `update` uses unimported classes.
 7. **S-7:** synchronous invitation mail after the row is saved; `expired` never written; cancel also hits participant invitations.
 
+8. **S-8 (added 2026-11-16, re-check):** a `test-membership` route exists in production route files (`routes/api/governance.php:29`, `routes/governance-api.php:30`). The frontend calls it: `Components/CommitteeMemberManager.vue:541-542`, used on `Committee/Dashboard`.
+
+**Frontend exposure (re-checked at `89190bfdb`):**
+- S-1 has no frontend caller;
+- S-2 is reached through invitations sent from `Organisations/Members/Invite.vue`;
+- S-3 and S-4 are exposed by `Committee/Dashboard`, through `CommitteeMemberManager`.
+
+No frontend-only guard was added: that would not be a security control.
+
 Details and evidence: `.claude/20261116-session-b-to-session-a-address-committee-invitation-handover.md` §3.
 
 ## Not Session B's

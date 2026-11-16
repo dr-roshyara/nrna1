@@ -19,5 +19,16 @@
 ## Open decisions (Principal)
 P-0 (pause F1-1) · P-1 · P-2 · P-10 · P-12 · P-13 · P-14. See the assessment §5.
 
+## Principal decisions (2026-11-16)
+"I accept the recommendations written in the document":
+- **P-0 A:** F1-1 paused;
+- **P-10 A:** accepting an invitation is not admission;
+- **P-14 A:** no new feature screens for these flows before their contracts.
+
+P-1, P-2, P-12 and P-13 remain OPEN.
+
+## Readiness re-check (2026-11-16, at `89190bfdb`)
+All journey capabilities are **Blocked** (S4, S3, I-4, scheduling of G-M2). S2-6a has no frontend consumer. No implementation story opened (assessment §7).
+
 ## Traceability
 Principal priority 2026-11-16 · D-79, D-80, D-101, D-144, D-147, D-149, D-196 · PBDIGIT-365 (F0) · PBDIGIT-368.

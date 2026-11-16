@@ -136,3 +136,31 @@ Decisions already settled by accepted records are marked **[DECIDED]**; they are
 
 ## 6. Traceability
 Decisions D-1, D-2, D-79–D-83, D-101, D-102, D-111, D-113, D-114, D-142, D-144, D-147, D-149, D-160, D-163, D-167, D-196, D-199, D-224, D-244; REC-INV; F-4. PBDIGIT-266, 349, 354, 365, 367, 368. Frontend baseline §4. Consumer requirements 2026-11-16 (F0).
+
+## 7. Principal decisions and readiness re-check (2026-11-16, later the same day)
+**Decisions.** The Principal: "I accept the recommendations written in the document" (the review recommending P-0, P-10 and P-14):
+- **P-0 DECIDED: A.** F1-1 is paused. It is not resumed or changed without a new decision.
+- **P-10 DECIDED: A.** Accepting an invitation is the person's declaration or binding; **it does not admit**. Admission stays a separate act by an authorised body (D-2, D-149).
+- **P-14 DECIDED: A.** No new feature screens for these flows before their backend contracts exist; no invented APIs or mock production workflows.
+- **Still OPEN** (the review asked only to "review" them): P-1, P-2, P-12, P-13.
+
+**Readiness at `89190bfdb`.** Since `c3ce3053d` the only backend commit is `710694b63`: documents only (S2-6a close-out, D-260 … D-262, Geography §10). There is no new route, controller or context.
+
+| Backend capability | Domain / application | HTTP contract | Authorisation | Frontend readiness |
+|---|---|---|---|---|
+| Organisation person profile and address (D-101) | Missing (no `app/Contexts/Organisation`) | Missing | Missing | **Blocked** (S4) |
+| Organisation units and placement by act (D-79, D-114) | Missing | Missing | Missing | **Blocked** (S4) |
+| Governance committee (organ), offices, AuthorityCheck (D-144) | Missing (stub only) | Missing | Missing (port unbound) | **Blocked** (S3) |
+| Identity claim: issue, revoke, redeem (D-196) | Verified (I-1 … I-3) | Missing | Production refuses (`NoActingRefYet`) | **Blocked** (I-4 not authorised) |
+| Membership admission (`AdmitMember`) | Verified | Missing | Missing (unbound until S3) | **Blocked** (S3) |
+| Membership S2-6a (Governance push applied) | Verified | **None, and none needed**: an internal Governance → Membership relay with no user workflow | n/a | **No frontend consumer** (nothing to build) |
+| Reference Geography G-M2 reads | Verified (read model) | Missing; Session A records it "MISSING, waits for the Principal to schedule" (consolidation §10, :234) | n/a | **Blocked** (scheduling) |
+
+**Step B result: no capability in the journey qualifies.** Per the prompt, no work is manufactured.
+
+**Frontend exposure of the PBDIGIT-368 findings (re-checked):**
+- **S-1 (committee review):** no Vue file calls `committee.membership.review` or `apply`, so the frontend doesn't expose it. The route itself stays open (backend).
+- **S-2 (invitation accept):** `Pages/Organisations/Members/Invite.vue` **sends** invitations (`useForm` POST); acceptance is a server redirect with no page. The unsafe step is backend-only, but every invitation this page sends leads to it.
+- **S-3:** `Committee/Dashboard` is linked from `Committee/Edit.vue` and `Components/Committee/CommitteeList.vue`.
+- **S-4:** `Components/CommitteeMemberManager.vue` (used by `Committee/Dashboard.vue:95`) **calls the unguarded** `/governance/committees/{id}/members` (GET, POST, DELETE at :377, :455, :485). It also fetches `/organisations/{slug}/api/governance/test-membership` (:541-542), which looks like a test or debug endpoint.
+- **A frontend-only check would not make these safe** and isn't added (prompt §7). They go back to Session A.

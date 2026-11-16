@@ -26,6 +26,11 @@
 | S-6 | Data mismatches: committee `store` writes `operational_geo`, while eligibility reads `geo_unit_id`; `update` ignores `geo_reference` and uses unimported `GeoReferenceBuilder`/`GeoReference`; residence is read from `users.residence_geo_unit_id` via `User::find(memberId)`, but written to `members.residence_geo_unit_id`. | `CommitteeManagementController.php:110,142-194`; `SessionMemberGeoPathProvider.php:25-31` |
 | S-7 | Organisation invitation mail is sent synchronously after the row is saved (an SMTP failure leaves a pending row); `expired` is never written; the cancel step also cancels pending **participant** invitations for the same e-mail. | controller :77-94 |
 
+## 3a. Addendum (2026-11-16, re-check at `89190bfdb`)
+- **S-8:** a `test-membership` route in `routes/api/governance.php:29` and `routes/governance-api.php:30`, called by `Components/CommitteeMemberManager.vue:541-542` (on `Committee/Dashboard`).
+- **Frontend exposure:** S-3 and S-4 are reachable from `Committee/Dashboard`; S-2 is reached by invitations sent from `Organisations/Members/Invite.vue`.
+- **Principal decisions recorded:** P-10 A (accepting an invitation is not admission), P-14 A, P-0 A.
+
 ## 4. Not requested
 - No change to the frozen legacy committee code beyond your own security judgement (D-144).
 - No Reference Geography route before a later release uses it (D-147).
