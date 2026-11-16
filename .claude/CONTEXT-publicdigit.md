@@ -62,6 +62,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Residual risks:** see guide 04, `developer_guide/identity/04_i3_redemption_and_binding.md`.
 - **Next action:** the Principal's I-3 acceptance decision (separate from this merge).
 
+## 📍 UPDATE (2026-11-16 later, Session B, frontend): **PBDIGIT-355 M1 fixed (F1–F4) and audited; awaiting the Principal's acceptance**
+*Supersedes the "Open" list of the block below.*
+- **Fixes:** F1–F4 fixed test-first (`99fdd1642`, `4fd091606`, `2ad1a911f`), local only and not pushed.
+- **Accessibility and browser audit:** done; see guide 36. **No open finding in M1 itself.**
+- **Outside M1, reported for a decision:** K1 (no focus or announcement after Inertia navigation, app-wide), S1 (`EmptyState` uses `h3`, shared), L1–L5 (shared header and footer).
+- **Regression:** M1 15/15; full Vitest 299 pass / 4 fail (the existing Election baseline, 6 files) / 3 skipped; design check 91; the build succeeds.
+- **Open:**
+  - the Principal's acceptance (EP-02);
+  - real place pages, blocked until geography is published;
+  - a real screen-reader listening session and Safari, not possible here.
+- **Next action:** the Principal's M1 decision.
+
 ## 📍 UPDATE (2026-11-16, Session B, frontend status): **PBDIGIT-355 M1 merged and pushed; acceptance and browser check pending**
 *Supersedes the "Where" and "Open" lines of the 2026-11-15 M1 block below; that block is kept as history.*
 - **Implementation:** complete. All five M1 commits (`f8ec41b05`, `635838a9b`, `83d3d11ca`, `cf9e69576`, `32bf02a90`) are in `election-flow-updated` through the Principal's merge `fa63f3ad0`, which is on `origin/election-flow-updated` (**pushed**). The manual test guide is merged as well (`f372518cd`). The worktree `../nrna1-m1-geo` has been removed.

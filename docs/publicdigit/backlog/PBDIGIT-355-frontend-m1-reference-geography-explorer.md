@@ -1,6 +1,6 @@
 # PBDIGIT-355: Frontend M1: read-only Reference Geography explorer
 
-**Status:** DONE (implementation complete 2026-11-15; **merged into `election-flow-updated` (`fa63f3ad0`) and pushed**, as of 2026-11-16; **the Principal's acceptance (EP-02) pending; the real-browser check at desktop and mobile widths pending**; created 2026-11-15; plan approved by the Principal 2026-11-15, "Approve as planned") · **Context:** Reference Geography (delivery only) · **Kind:** frontend vertical slice · **Session:** B (frontend)
+**Status:** IMPLEMENTED, FIXED (F1–F4) AND AUDITED, **awaiting the Principal's acceptance (EP-02); not Done** (2026-11-16; this line said "DONE" before the acceptance; corrected) · history: (implementation complete 2026-11-15; **merged into `election-flow-updated` (`fa63f3ad0`) and pushed**, as of 2026-11-16; **the Principal's acceptance (EP-02) pending; the real-browser check at desktop and mobile widths pending**; created 2026-11-15; plan approved by the Principal 2026-11-15, "Approve as planned") · **Context:** Reference Geography (delivery only) · **Kind:** frontend vertical slice · **Session:** B (frontend)
 
 ## Why
 
@@ -81,6 +81,28 @@ Reference Geography's published read contract (`GeographyReadModel`, G-5a, accep
   - **The local database has no published geography** (position 0), so T03–T07 are BLOCKED there; the others can be run.
   - **The stale local route cache must be cleared first** (`php artisan route:clear`).
   - **The Principal's acceptance (EP-02) is still open.**
+- **2026-11-16: browser check and fixes.**
+  - Done in Chrome via the Claude in Chrome extension.
+  - **Live app:** explorer only (no published data).
+  - **Place page:** a scratch preview with synthetic data.
+  - **Findings:** F1 (long values overflowed on phones: 667 px at 375), F2 (17 px links), F3 (the back arrow was read aloud), F4 (place names didn't look like links).
+  - **All four fixed test-first:** commits `99fdd1642`, `4fd091606`, `2ad1a911f`. M1 Vitest 15/15. Guide 36 decisions 7–10.
+- **2026-11-16: accessibility and browser acceptance audit** (Principal's directive; guide 36, "Accessibility and browser acceptance audit").
+  - **M1 itself: no open accessibility finding.** Keyboard reach, order and visible focus are fine. Headings, landmarks, `lang` and link names are fine. Contrast: no failures (lowest 4.83:1). Responsive at 375 / 768 / 1280 × en/de/np: no overflow. Firefox renders it correctly.
+  - **Outside M1, reported for a decision (not fixed):**
+    - K1: no focus move or announcement after Inertia navigation (app-wide);
+    - S1: `EmptyState` uses `h3` (shared);
+    - L1–L5: shared header and footer (two `h1`s, an unnamed newsletter field, `#` links, no skip link, an invisible focus stop).
+  - **Regression on `c96b6425f`:**
+    - M1 15/15 and header 12/12 pass;
+    - the full suite has 299 pass / **4 fail** / 3 skipped; the 6 failing Election files are identical to the recorded baseline, so they existed before M1;
+    - design check 91; the production build succeeds.
+  - **Not tested:**
+    - real place pages: **blocked until geography is published**;
+    - a real screen-reader listening session (Orca present but can't be operated or heard by this session);
+    - Safari;
+    - language switching in the live app.
+- **Status:** IMPLEMENTED, FIXED AND AUDITED; **awaiting the Principal's acceptance (EP-02).** M1 is **not** Done before that decision.
 
 ## Plan
 

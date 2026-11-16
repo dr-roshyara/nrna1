@@ -120,9 +120,54 @@ No configuration is needed. After deploying:
 
 Production shows the empty state until officially approved data is published through the accepted process (G-8 data, D-84's owner). **Never load test fixtures into production.**
 
+## Accessibility and browser acceptance audit (2026-11-16)
+**Scope:** the M1 pages only. **Not a full WCAG conformance claim.**
+
+**Evidence classes:**
+- **live app:** `127.0.0.1:8000`, explorer only, because the development database has no published geography;
+- **preview:** the scratch Vite preview with synthetic data (real `Place.vue` / `Explorer.vue` and `app.css`; the outer layout and Inertia stubbed);
+- **automated:** Vitest, design check, build.
+
+| Area | Result | Evidence |
+|---|---|---|
+| Keyboard: reach, order, activation | All interactive elements are reachable in visual order (explorer: the banner link; place page: back link → banner → 2 parents → 14 children). Enter activates. No keyboard trap. | live app (explorer), preview (place) |
+| Focus indicator | Visible on every M1 link (2 px solid outline) | live app, preview |
+| Headings | Place page: `h1` → `h2` sections → `h3` per scheme | preview |
+| Landmarks, title, `lang` | Content in `<main>`, labelled navigation, title "Referenzgeografie - Public Digit", `<html lang="de">`; every place name has `lang` (e.g. `ne`) | live app, preview |
+| Link names | Descriptive: the name plus its source note, e.g. "Nepal Source name (en)". The back arrow is silent (F3). | preview |
+| Contrast | No failures. Explorer: 7 elements, lowest 6.16:1. Place page: 70 elements, lowest 4.83:1 (AA: 4.5). | live app, preview |
+| Responsive | 375 / 768 / 1280 px × en, de, np × both pages: no sideways scrolling, nothing past the edge, links 28 px, no untranslated keys | preview (Chrome) |
+| Second engine | Firefox 157 headless at 375 and 1280 px: same layout, Nepali renders | preview |
+
+**Not tested:**
+- **Place pages with real published data** in the real application frame. This is blocked until geography is published.
+- **A real screen-reader listening session.** Orca is installed, but this session can't hear or drive it, so the screen-reader review is semantic and automated only.
+- **Safari.** Not available; Epiphany (WebKit) exists but wasn't automated.
+- **Language switching in the live app.** It would change the user's stored preference; the three languages were checked in the preview.
+
+**Findings outside M1 (reported, not fixed; they need a decision):**
+| # | Finding | Where | Impact |
+|---|---|---|---|
+| K1 | After an Inertia page change, focus falls back to `<body>`, and nothing announces the new page (no live region). | app-wide Inertia setup | A keyboard user starts from the top again, and a screen-reader user isn't told the page changed. |
+| S1 | The empty state's title is an `h3` directly under the page `h1` (a skipped level). | shared `EmptyState.vue` (10 pages) | Heading navigation shows a gap. Best practice, not a WCAG failure. |
+| L1 | The logo in the header is also an `h1`, so pages have two `h1`s. | shared header | Heading navigation |
+| L2 | The newsletter e-mail field has no accessible name (placeholder only). | shared footer | Screen readers announce an unnamed field (WCAG 4.1.2). |
+| L3 | GitHub, Twitter and LinkedIn link to `#`. | shared footer | Dead links |
+| L4 | No skip link. Landmarks exist, which satisfies WCAG 2.4.1, but keyboard users tab through the header on every page. | shared layout | Efficiency |
+| L5 | One focus stop that shows nothing: a `div`, probably a scrollable container that Chrome makes focusable (source not confirmed). | shared layout | A lost focus position |
+
+**How to re-run:**
+1. `npx vitest run resources/js/Pages/ReferenceGeography`
+2. Rebuild the preview as described under F1/F2 above.
+3. In Chrome, record `focusin` events while pressing Tab.
+4. Load the page in iframes of 375 / 768 / 1280 px and compare `scrollWidth` with `innerWidth`.
+5. Firefox: `firefox --headless --screenshot --window-size=375,1700 <preview-url>`.
+
 ## Pitfalls
 - `public/build` is **tracked in git**. A local `vite build` changes tracked files, so for verification build to another directory (`--outDir`).
 - Don't add a fact in Vue (for example "type" or a guessed name). If a page needs something new, it belongs in the published contract (guide 35).
+- Don't run `pkill -f <pattern>` in the same shell command as other work: it can match and kill that very command.
+- Vitest run from the repository root also collects tests in nested worktrees under `.claude/worktrees/`. Use `--exclude '.claude/**'` to measure this codebase only.
 
 ## Traceability
 PBDIGIT-355 step 2 · guides 34 and 35 · UI guidelines (MUST: semantic tokens, design check) · D-87, D-231, D-232 (names and languages).
