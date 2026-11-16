@@ -67,8 +67,10 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **J0 done:** nothing ready (no Organisation, Governance S3 or Identity HTTP).
   - **J1 request** in the handover §7.
   - **F4.2–F4.4 paused** until explicitly authorised.
+- 2026-11-16: F4.2–F4.4 re-authorised and **done** (PBDIGIT-370; `99d70312a`, `d1f7f6778`, `1825a7c94`).
+- 2026-11-16: **New priority: the Softrew workflow** (PBDIGIT-372). Discovery done (`7991492fd`): Softrew is empty, everything that works is legacy, nothing in the new model is reachable. **Blocked on Principal decisions S-1 … S-3.** Handover §8 to Session A.
 
-
+## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
 - **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.
 - **Undefined colour shades (PBDIGIT-363)** affect any new error box until decided.
@@ -77,8 +79,9 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 Q-F1 … Q-F8 in the requirements document §6.
 
 ## Next actions
-1. **F1-2**, after the Principal's "continue".
-2. Session A and the Principal handle the F0 request.
+1. **Principal decisions S-1 … S-3** (Softrew; PBDIGIT-372). With S-1 = C: modernise the legacy apply → approve screens test-first.
+2. Session A: the Softrew backend needs (handover §8), S4 → S3 → I-4 / admission.
+3. Still open and authorised: F1-4 (handover only).
 
 ## Traceability
 PBDIGIT-365 · PBDIGIT-354 · PBDIGIT-355 · PBDIGIT-361/363/364 · frontend baseline §4/§5 · guide `developer_guide/frontend/02`.
