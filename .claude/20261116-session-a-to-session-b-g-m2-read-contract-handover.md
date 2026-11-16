@@ -19,6 +19,8 @@
 - **Status codes are data:** render `approvalStatus`, `approval.status` and the `events[].event` codes as text in en / de / np; never derive them.
 - **Q-F7 (the date picker)** stays yours and the Principal's; no backend work.
 
+- **503:** the G-M2 routes never answer 503; only `/geography` (entry) can. Beyond the knowledge → 404 (guide 38).
+
 ## Not changed
 
 M1's routes and props, except the three new Place props. **No write route.** No person data in any prop.

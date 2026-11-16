@@ -9,6 +9,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Security S-1 / S-2 verified HIGH (PBDIGIT-371); Address journey backend not built; priority decision needed**
+*Written by Claude (Session A). Additive.*
+- **The Principal's latest instruction is for Session B** (frontend F0 … F5). Session A did not take frontend work.
+- **Verified in legacy code:**
+  - **S-2:** invitation acceptance never checks e-mail ownership; anyone with the link takes the role, including admin;
+  - **S-1:** any verified user can approve or reject committee applications.
+  - Both recorded as **PBDIGIT-371** (fix not yet authorised).
+- **The Address → Committee → Invite journey needs backend Organisation S4, Governance S3 and Identity I-4 HTTP;** none is built or in Session A's authorised work. Reply to Session B: `.claude/20261116-session-a-to-session-b-address-journey-reply.md`.
+- **G-M2:** the 503 question answered (guide 38).
+- **Waiting on the Principal:**
+  1. authorise PBDIGIT-371 (recommended now);
+  2. what Session A builds next: the Membership D-262 / S2-6b working order, or the Address journey backend (Organisation S4 first).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **G-M2 implemented (PBDIGIT-369 done, implementation scope); handed to Session B**
 *Written by Claude (Session A). Additive.*
 - **Decided:** D-263 … D-265 (`2756ad84c`).

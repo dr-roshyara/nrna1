@@ -30,6 +30,11 @@ Signed-in users (D-265) can, for the official atlas as known at one publication 
 - **Validation errors** arrive in the Inertia errors bag under the field name.
 - **Dates:** `YYYY-MM-DD`. A label is `{value, kind: display | display_fallback | source | none, language}` (as M1).
 
+**503 (Session B's question):**
+- **The G-M2 routes never answer 503.** They only read at the pinned position (`knowledgeAt`).
+- **Only M1's entry route `/geography`** (`geography.entry`) closes the boundary and may answer 503 ("busy, try again").
+- **A position beyond the committed knowledge** is **404** on every pinned page.
+
 ### 1. Search: `geography.search`, `GET /geography/k/{position}/search`, page `ReferenceGeography/Search`
 
 **Parameters:**
