@@ -140,6 +140,65 @@ Every change keeps the history. What PublicDigit "knew" at any past moment stays
 | Resignation effective time, legal | [LQ] before launch (D-210 (4)); S2 implements D-201 / D-223 as decided |
 | Grouped renewals hold the organisation's membership writes for their duration | size bound: `Inapplicable(too large)`, never partial (D-177 §16 C-3) |
 
+## 7f. Q-9 decision paper (2026-11-16): correcting an ending after it superseded a scheduled resignation. **Awaiting the Principal; not implemented**
+
+**1. The scenario, in plain words.** A member says "I resign from 3 November". Before that date, a different ending of the same membership is recorded with an **earlier** date. Later, someone finds that earlier date was wrong and **corrects it to 3 November or later**. Which date does the membership end on?
+
+**2. The sequence** (one membership period P; the rules already in force):
+
+| When | What is recorded | Rule | State of the declaration D |
+|---|---|---|---|
+| 14 Oct | D: resignation scheduled for **3 Nov** | D-201, D-204 | `scheduled` |
+| 20 Oct | E: an ending of P effective **29 Oct** (e.g. a recorder's resignation, or a death) | allowed: before D's date (MI-3); D-240 does not apply | `scheduled` |
+| 20 Oct … 3 Nov | **a Correct of E to 3 Nov or later is refused** while D is pending | **D-240** (S2-5a: a corrected End is a competing End) | `scheduled` |
+| first confirming step on / after 3 Nov | nothing executed; the period ended earlier | MI-3, M-TDD-01 §5.2 | **`superseded`** (final) |
+| 15 Nov | evidence: E really happened on **8 Nov**; a **Correct of E to 8 Nov** is requested | **the open question** | `superseded` |
+
+**3. Effect on membership standing.** If the Correct is accepted, P ends on 8 Nov instead of 29 Oct.
+- From the Correct's recording time, C1 / C2 say the person was a member, **in force with rights**, from 29 Oct to 8 Nov. That includes 3 – 8 Nov, after their own declared resignation date.
+- Answers "as known" before the Correct do not change (append-only).
+
+**4. Effect on the member's declared intention.** Under the accepted rules the member left on 3 Nov: they declared it, and no withdrawal happened. Accepting the Correct silently overrides that: the ledger says they were a member until 8 Nov. The superseded declaration stays in the history, but nothing acts on it any more (`superseded` is final).
+
+**5. Relation to D-240 and the correction algebra.**
+- **D-240 says "while scheduled".** After supersession its literal scope ends, but its purpose (the member's date is not displaced) is exactly what this Correct would defeat.
+- **The supersession rested on a premise:** the period ended **before** the scheduled date. The Correct makes that premise false after the fact.
+- **The algebra** (C-2, D-COR-3) lets a Correct move an End's date subject to period ordering and the decision date. It has no notion of declarations (they are outside the ledger, D-204).
+- **The S2-5 commission** says a correction must not provide a route around D-240.
+
+**6. The options.**
+- **A (recommended): refuse such a Correct.** Membership refuses a Correct that would move the end of period P onto or after the date of a declaration of P that is `superseded`, with a reason such as "a superseded scheduled resignation takes effect first".
+  - **No link column is needed:** a superseded declaration of P means P ended before its date, so the check is by period and date, at the same append point and under the same locks as D-240.
+  - **Correcting the record** then takes two recorded acts:
+    1. **Void E** (its date never reflected reality), which reopens P;
+    2. **record the resignation effective 3 Nov** citing D's declaration (resign-now with a backdated date, D-5(b)).
+  - The history then shows exactly what happened.
+  - **Cost:** two acts instead of one, and the officer must know to do it (guide and refusal text).
+- **B: allow it.** The Correct stands, P ends on 8 Nov, and the superseded declaration stays final and inert.
+  - **Cost:** the member's declared date is lost, and the ledger shows membership (and rights) for days after they had resigned.
+  - The existing supersession reason ("the period ended before the scheduled date") was true when written; nothing else changes.
+  - **This is what the code does today.**
+- *(Not offered: reviving the superseded declaration. That contradicts "superseded is final", M-TDD-01 §5.2.)*
+
+**7. Tests required.**
+- **A:**
+  - kernel or append check: a Correct onto / after a superseded declaration's date of the same period is refused; one strictly before is accepted; another period's superseded declaration does not count;
+  - PostgreSQL: the full sequence above, then the Void-and-resign remedy recording one End on 3 Nov;
+  - a race test: Correct vs the confirming step that supersedes (the same lock path as D-240);
+  - mutants: the check removed; "on or after" turned into "after"; the period filter removed;
+  - the guide and the administrator note (the remedy).
+- **B:**
+  - a test pinning the accepted behaviour (the Correct is recorded; the declaration stays `superseded`; C1 published);
+  - the guide records the consequence.
+
+**8. Recommendation: A.**
+- It keeps the member's own declared date authoritative, which is what D-201 / D-240 protect.
+- It is the same check, at the same place and under the same locks as D-240.
+- It needs no migration and no new concept.
+- The remedy uses only existing acts (Void, resignation), each with authority and evidence.
+
+**Until the Principal rules, nothing is implemented.** S2-5 stays not-Done.
+
 ## 7e. S2-5 preflight and design (2026-11-16): Correct / Void; Q-6, Q-7, Q-8 **decided: D-241, D-242, D-243 (A / A / A)**; Q-9 open
 
 **Preflight:**

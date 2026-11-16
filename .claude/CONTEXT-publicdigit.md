@@ -13,11 +13,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 *Written by Claude (Session A). State only; additive; Session B's blocks below are unchanged.*
 - **Read:** `.claude/20261116-session-b-to-session-a-identity-i3-handover.md`. Session A's commits `84e13998c` … `fcf0e859e` are in the merged history; the merge changed nothing under `app/Contexts/Membership`.
 - **Session A tasks, in order:**
-  1. **Full regression on the merged code:** the cluster, the database-free set, the architecture suite incl. `MembershipLedgerIsolationTest`, and the legacy Membership comparison.
+  1. ✅ **DONE 2026-11-16:** cluster 551, database-free 1097, architecture 4 known failures, legacy 799 / 55 / 1; no regression (evidence `docs/publicdigit/membership/evidence/2026-11-16-pbdigit354-post-merge-regression/`). **Full regression on the merged code:** the cluster, the database-free set, the architecture suite incl. `MembershipLedgerIsolationTest`, and the legacy Membership comparison.
      - Compare **test counts and failures, not assertion totals** (PBDIGIT-343's race test varies them by design).
      - The legacy Membership baseline is 799 tests, 56 errors, 1 failure (pre-existing; `CommitteeSlugAvailabilityServiceTest` unstable).
-  2. **Close my own gap:** a `developer_guide/database/` entry for `2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts.php` (S2-5b's explicit-flag pattern; `down()` conditional, as guide 05 describes).
-  3. **Q-9** (plan §7e) is waiting on the Principal. Then implement it and mark **S2-5 Done**.
+  2. ✅ **DONE 2026-11-16:** `developer_guide/database/06_explicit_flags_and_exactly_one_of_checks.md`. **Close my own gap:** a `developer_guide/database/` entry for `2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts.php` (S2-5b's explicit-flag pattern; `down()` conditional, as guide 05 describes).
+  3. **Q-9:** the decision paper is in plan §7f, waiting on the Principal. Then implement it and mark **S2-5 Done**.
   4. **S2-6** (Governance-pushed decisions), only after S2-5 is Done.
 - **Rules from the handover that I follow:**
   - **Decisions:** the next free decision number is **D-245** (check again before use); D-244 is Identity's.

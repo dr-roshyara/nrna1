@@ -1,0 +1,4 @@
+new vs S2-5b (pre-merge):
+Tests\Unit\Contexts\Membership\Application\Committee\CommitteeSlugAvailabilityServiceTest::test_check_skips_taken_numeric_suggestions
+gone vs S2-5b:
+Tests\Unit\Contexts\Membership\Application\Committee\CommitteeSlugAvailabilityServiceTest::test_check_provides_error_key_for_taken_slug
