@@ -115,5 +115,17 @@ The Principal said "I accept the recommendations written in the document":
     - "one footer": move `SocialLayout` and `ProfileLayout` to `PublicDigitFooter`? That is a visible change, not a clean-up.
 - **Next:** step 8 (guards: key completeness, import boundary, guidelines aligned with Tailwind 4).
 
+- 2026-11-16: **step 8, A4 + A6 + A7, IMPLEMENTED.**
+  - **Three guards** with a debt register that only shrinks (`tests/js/Architecture/known-frontend-gaps.json`):
+    - translation key completeness;
+    - page import boundaries (4 known edges);
+    - colour shades must exist in `@theme`.
+  - **UI_GUIDELINES:** aligned with Tailwind 4.
+  - **RED 4 → GREEN 9.** The deliberate check (4 entries removed from the register) was caught 4/4.
+  - **Found:**
+    - **PBDIGIT-363:** 602 uses of 23 undefined colour shades produce no CSS (unstyled error boxes); a Principal decision;
+    - **PBDIGIT-364:** 150 missing translation keys in 7 folders, including a real bug on the voter import page.
+- **Next:** step 9 (audit of the `fetch(` files).
+
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

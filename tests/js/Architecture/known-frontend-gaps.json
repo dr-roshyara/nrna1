@@ -1,0 +1,231 @@
+{
+  "_comment": "PBDIGIT-361 step 8 debt register (2026-11-16). Entries may only be removed, never added. locale -> PBDIGIT-364; undefinedShades -> PBDIGIT-363; importEdges -> T-3 follow-up.",
+  "locale": {
+    "resources/js/locales": {
+      "de": [
+        "common.note",
+        "pages.voting.regional_posts.no_posts_message",
+        "pages.voting.regional_posts.no_posts_title",
+        "pages.voting.regional_posts.section_title",
+        "pages.voting.regional_posts.your_region"
+      ],
+      "np": [
+        "common.note",
+        "pages.voting.regional_posts.no_posts_message",
+        "pages.voting.regional_posts.no_posts_title",
+        "pages.voting.regional_posts.section_title",
+        "pages.voting.regional_posts.your_region"
+      ]
+    },
+    "resources/js/locales/pages/Code/CreateCode": {
+      "en": [
+        "form.submit_button_secondary"
+      ],
+      "de": [
+        "form.submit_button_nepali"
+      ],
+      "np": [
+        "form.submit_button_nepali"
+      ]
+    },
+    "resources/js/locales/pages/Elections/Voters/Import": {
+      "en": [
+        "info_panel.columns",
+        "info_panel.note"
+      ],
+      "de": [
+        "info_panel.columns_election_only",
+        "info_panel.columns_full_membership",
+        "info_panel.note_election_only",
+        "info_panel.note_full_membership"
+      ],
+      "np": [
+        "info_panel.columns_election_only",
+        "info_panel.columns_full_membership",
+        "info_panel.note_election_only",
+        "info_panel.note_full_membership"
+      ]
+    },
+    "resources/js/locales/pages/Security": {
+      "np": [
+        "hero.ceo_description",
+        "hero.ceo_tagline",
+        "layers.layer1.explanation",
+        "layers.layer2.explanation",
+        "layers.layer3.explanation",
+        "layers.layer4.explanation",
+        "layers.layer5.explanation",
+        "pillars.anonymity.tagline",
+        "pillars.isolation.tagline",
+        "pillars.verification.tagline",
+        "step1",
+        "step1_desc",
+        "step2",
+        "step2_desc",
+        "step3",
+        "step3_desc",
+        "step4",
+        "step4_desc",
+        "step5",
+        "step5_desc"
+      ]
+    },
+    "resources/js/locales/pages/Tutorials/ElectionJourney": {
+      "np": [
+        "meta.description",
+        "meta.keywords",
+        "meta.og.description",
+        "meta.og.title",
+        "meta.title"
+      ]
+    },
+    "resources/js/locales/pages/Vote/DemoVote/Guide": {
+      "de": [
+        "cta.button_org",
+        "cta.button_public",
+        "faq.items",
+        "faq.title",
+        "hero.cta_org",
+        "modes.comparison.header_feature",
+        "modes.comparison.header_org",
+        "modes.comparison.header_public",
+        "modes.comparison.rows",
+        "modes.comparison.title",
+        "modes.org.badge",
+        "modes.org.cta",
+        "modes.org.description",
+        "modes.org.highlights",
+        "modes.org.title",
+        "modes.org.url_label",
+        "modes.public.badge",
+        "modes.public.cta",
+        "modes.public.description",
+        "modes.public.highlights",
+        "modes.public.title",
+        "modes.public.url_label",
+        "modes.subtitle",
+        "modes.title",
+        "steps_intro.subtitle",
+        "steps_intro.title"
+      ],
+      "np": [
+        "cta.button_org",
+        "cta.button_public",
+        "faq.items",
+        "faq.title",
+        "hero.cta_org",
+        "modes.comparison.header_feature",
+        "modes.comparison.header_org",
+        "modes.comparison.header_public",
+        "modes.comparison.rows",
+        "modes.comparison.title",
+        "modes.org.badge",
+        "modes.org.cta",
+        "modes.org.description",
+        "modes.org.highlights",
+        "modes.org.title",
+        "modes.org.url_label",
+        "modes.public.badge",
+        "modes.public.cta",
+        "modes.public.description",
+        "modes.public.highlights",
+        "modes.public.title",
+        "modes.public.url_label",
+        "modes.subtitle",
+        "modes.title",
+        "steps_intro.subtitle",
+        "steps_intro.title"
+      ]
+    },
+    "resources/js/locales/pages/Welcome": {
+      "en": [
+        "cta.contactUs",
+        "cta.learnMore",
+        "cta.startVoting",
+        "navigation.dashboard",
+        "navigation.login",
+        "navigation.register",
+        "welcome.description",
+        "welcome.joinNetwork",
+        "welcome.noEvents",
+        "welcome.subtitle",
+        "welcome.title",
+        "welcome.upcomingEvents"
+      ],
+      "de": [
+        "cta.contactUs",
+        "cta.learnMore",
+        "cta.startVoting",
+        "hero.cta_secondary",
+        "navigation.dashboard",
+        "navigation.login",
+        "navigation.register",
+        "welcome.description",
+        "welcome.joinNetwork",
+        "welcome.noEvents",
+        "welcome.subtitle",
+        "welcome.title",
+        "welcome.upcomingEvents"
+      ],
+      "np": [
+        "cta_section.btn_demo",
+        "cta_section.btn_register",
+        "cta_section.description",
+        "cta_section.footer_note",
+        "cta_section.perks",
+        "cta_section.pricing_badge",
+        "cta_section.title",
+        "hero.cta_secondary",
+        "hero.description",
+        "hero.security_badge_subtitle",
+        "hero.security_badge_title",
+        "hero.trust_label",
+        "how_it_works.steps",
+        "how_it_works.subtitle",
+        "how_it_works.title",
+        "ngo_features.cards",
+        "ngo_features.org_types",
+        "ngo_features.subtitle",
+        "ngo_features.title",
+        "security.cards",
+        "security.certifications",
+        "security.certifications_title",
+        "security.subtitle",
+        "security.title",
+        "testimonials.subtitle"
+      ]
+    }
+  },
+  "importEdges": [
+    "resources/js/Components/Header/Welcome.vue -> @/Pages/Dashboard.vue",
+    "resources/js/Pages/User/Index.vue -> @/Pages/Message/Sendmessage.vue",
+    "resources/js/Pages/Voter/IndexVoter.vue -> @/Pages/Message/Sendmessage.vue",
+    "resources/js/Pages/Welcome.vue -> @/Pages/Dashboard.vue"
+  ],
+  "undefinedShades": [
+    "accent-300",
+    "accent-900",
+    "danger-100",
+    "danger-200",
+    "danger-300",
+    "danger-400",
+    "danger-50",
+    "danger-700",
+    "danger-800",
+    "danger-900",
+    "neutral-950",
+    "success-100",
+    "success-200",
+    "success-300",
+    "success-400",
+    "success-50",
+    "success-700",
+    "success-800",
+    "warning-100",
+    "warning-200",
+    "warning-50",
+    "warning-700",
+    "warning-800"
+  ],
+  "undefinedShadeUses": 602
+}

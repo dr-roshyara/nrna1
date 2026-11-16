@@ -5,8 +5,9 @@
 **This is a reference guide that describes how to use the actual sources of truth.**
 
 The real sources of truth are:
-- **`tokens.json`** — canonical color values
-- **`tailwind.config.js`** — semantic token → Tailwind mappings
+- **`@theme` in `resources/css/app.css`** — the semantic colour shades. Tailwind 4 (`@tailwindcss/vite`) generates a class **only** for a `--color-<family>-<shade>` defined here. A class for a missing shade (e.g. `text-danger-700`) produces no CSS at all. Guarded by `tests/js/Architecture/ThemeTokens.spec.js`.
+- **`resources/css/tokens.css`** — CSS variables (`--color-primary`, `--color-danger-bg`, …) for custom CSS, imported by `app.css`. These variables do not create utility classes.
+- *(Not read by the build since Tailwind 4: `tailwind.config.js`, because `app.css` has no `@config`, and `resources/js/design-tokens/tokens.json`, which no build step reads. PBDIGIT-361 A6, 2026-11-16.)*
 - **`resources/js/Components/*.vue`** — component contracts and APIs
 - **`.eslintrc.json`** — technical enforcement rules
 - **`design-system.exceptions.json`** — approved deviations with governance
@@ -559,8 +560,7 @@ Add new `secondary-success` token and component variant
 - Backward compatible
 
 **Files to Update:**
-- tokens.json (add values)
-- tailwind.config.js (add mapping)
+- resources/css/app.css (`@theme`: add the `--color-*` shades)
 - Button.vue (add variant)
 - UI_GUIDELINES.md (document usage)
 ```
@@ -576,8 +576,8 @@ Design System Lead (@nab.raj.sharma) reviews:
 
 ### Step 3: Update & Document
 
-1. Update `tokens.json` with new values
-2. Update `tailwind.config.js` to map tokens
+1. Add the `--color-<family>-<shade>` values to `@theme` in `resources/css/app.css` (Tailwind 4 creates the classes from it)
+2. Remove the shade from `undefinedShades` in `tests/js/Architecture/known-frontend-gaps.json` if it was listed there
 3. Update components if needed
 4. Update `UI_GUIDELINES.md` with usage examples
 5. Update `design-system.exceptions.json` if replacing old pattern
@@ -783,9 +783,10 @@ const stateMapping = computed(() =>
 |------|---------|--------------|
 | `.claude/UI_GUIDELINES.md` | This document — reference guide | When patterns change |
 | `.claude/OWNERS` | Governance (approval chain, responsibilities) | When adding new roles |
-| `tokens.json` | Canonical token registry | When adding new semantic tokens |
-| `tailwind.config.js` | Token → Tailwind mappings | Auto-generated from tokens.json |
-| `resources/css/tokens.css` | CSS variables for tokens | Auto-generated from tokens.json |
+| `resources/css/app.css` (`@theme`) | Semantic colour shades → Tailwind classes (Tailwind 4) | When adding a shade |
+| `resources/css/tokens.css` | CSS variables for custom CSS (hand-written, no utilities) | When custom CSS needs a token |
+| `tests/js/Architecture/known-frontend-gaps.json` | Debt register of the step-8 guards (only shrinks) | When a listed gap is fixed |
+| `tailwind.config.js`, `design-tokens/tokens.json` | Not read by the Tailwind 4 build | Don't use for new colours |
 | `design-system.exceptions.json` | Approved deviations + expiry | When granting exceptions (2+ approvers) |
 | `resources/js/Components/*.vue` | Component contracts | When changing API or design |
 | `resources/js/Utils/electionUiMapper.js` | Domain state → UI state | When adding new election states |
@@ -795,7 +796,7 @@ const stateMapping = computed(() =>
 
 ## Questions? Next Steps?
 
-- **Color questions:** Check `tokens.json` and `tailwind.config.js`
+- **Color questions:** Check `@theme` in `resources/css/app.css`; only the shades defined there exist
 - **Component questions:** Read component file in `resources/js/Components/`
 - **Exception questions:** See `design-system.exceptions.json`
 - **Governance questions:** See `.claude/OWNERS`

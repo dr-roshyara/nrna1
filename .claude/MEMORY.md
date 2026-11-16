@@ -6,6 +6,11 @@
 - **PublicDigit is a digitalisation platform for organisations and political parties.** Online voting is **one of its options**; it is **not** a voting platform. The Principal's words: "Public DIGIT is not a voting platform, its a digitilization platform for organsiations and political parties including online Voting options."
 - **Product copy, page titles, SEO texts and documentation must describe it that way.** Since 2026-11-16, the header tagline uses the Principal's option B ("Digitalisation for organisations and political parties"; guarded by `resources/js/locales/platformPositioning.spec.js`). `platform.description`, the SEO texts and some page texts still say "voting platform"; their wording is pending the Principal's decision (PBDIGIT-361).
 
+## Frontend facts (Session B, 2026-11-16)
+- **Colours:** Tailwind 4 creates classes only from `@theme` in `resources/css/app.css`. `tailwind.config.js` and `design-tokens/tokens.json` are not read. A class for an undefined shade (e.g. `text-danger-700`) produces no CSS (PBDIGIT-363).
+- **Guards:** `tests/js/Architecture/{LocaleKeyCompleteness,FrontendImportBoundaries,ThemeTokens}.spec.js` with the debt register `known-frontend-gaps.json`, which **only shrinks**. Never add an entry to make a test pass.
+- **Pages load through `import.meta.glob('./Pages/**/*.vue')`,** so any `.vue` file under `Pages/` is built and can be rendered. Keep no backups there (guarded by `FrontendLeftovers.spec.js`).
+
 ## Authoritative documents (read before working)
 - **Strategic DDD, organisation and governance domain: resume here.** `docs/publicdigit/architecture/strategic-design-status.md` (progress and resumption record: settled / open / next action; points to the full register `docs/publicdigit/reviews/2026-11-02-organisation-governance-strategic-design-status-assessment.md`). EPIC-002 is a separate, accepted scope (evidence and integrity contexts).
 - **Implementation process (FROZEN):** `docs/implementation/Implementation_Process_v1.0.md` — 15-step workflow, 14-box DoD, lifecycle≠progress, derived-% rule. No ticket skips it.

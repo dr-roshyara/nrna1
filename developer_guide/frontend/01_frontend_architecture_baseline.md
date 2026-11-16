@@ -216,6 +216,30 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
 - **Doc:** `app/developer_guide/TRANSLATIONS.md` now carries a note that `ElectionHeader` is gone.
 - **Pitfall:** git history keeps everything removed here (`git show <commit>^:<path>`). Don't keep backup copies in the tree.
 
+### Step 8: A4, A6 and A7, baseline guards (2026-11-16)
+- **The approach.** Each guard holds today's state and fails on anything new. Known gaps live in one **debt register**, `tests/js/Architecture/known-frontend-gaps.json`. It **only shrinks**: a fixed gap that is still listed fails too, so the register can't go stale.
+- **Shared helper:** `tests/js/Architecture/frontendGuards.helpers.js` (`walk`, `read`, `known`). The specs run in the `node` environment.
+- **`LocaleKeyCompleteness.spec.js` (A4, rule L-2):** every folder under `resources/js/locales` with an `en`/`de`/`np` file must have all three, with identical flattened keys. Today 7 of 93 folders miss 150 keys; they're listed in the register and tracked in **PBDIGIT-364**.
+- **`FrontendImportBoundaries.spec.js` (A7, rule T-3):**
+  - a page context (`Pages/<Context>`, or a top-level page file) imports no other page context;
+  - code outside `Pages` imports no page;
+  - the shell (Layouts and the Jetstream header and footers) has no page imports.
+
+  Four existing edges are listed: `Welcome.vue` and `Components/Header/Welcome.vue` → `Dashboard.vue`; `User/Index` and `Voter/IndexVoter` → `Message/Sendmessage`.
+- **`ThemeTokens.spec.js` (A6):**
+  - it reads `@theme` from `resources/css/app.css`, the only colour source Tailwind 4 uses;
+  - it fails on any semantic class (`bg-`, `text-`, `border-`, `ring-`, …) whose shade isn't defined there;
+  - **it found 602 uses of 23 undefined shades in 110 files** (`danger-50/100/200/700/800`, …). The build confirms those classes produce no CSS; they're tracked in **PBDIGIT-363**.
+- **A6 documentation:** `.claude/UI_GUIDELINES.md` now names `@theme` in `app.css` as the colour source. `tailwind.config.js` (not loaded; no `@config`) and `design-tokens/tokens.json` (read by no build step) are marked as unused.
+- **Tests:**
+  - **RED:** 4 failures, with the register empty;
+  - **GREEN:** 9/9 once today's state was recorded;
+  - **deliberate check:** dropping one entry of each kind from the register made all 4 "nothing new" tests fail, so the guards see real gaps.
+- **Pitfalls:**
+  - **don't add to the register to make a test pass;** fix the code. The register's comment says so;
+  - **a test that runs `vitest` on a folder also collects `.claude/worktrees`;** pass the `--exclude` flags;
+  - `tokens.css` variables (`--color-danger-bg`) are not Tailwind shades, so they create no utility class.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>
