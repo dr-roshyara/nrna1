@@ -1,6 +1,6 @@
-# PBDIGIT-375: Two false signals in engineering automation (post-commit R2; guide reminder on `app/**/*.md`)
+# PBDIGIT-379: Two false signals in engineering automation (post-commit R2; guide reminder on `app/**/*.md`)
 
-**Status:** OPEN (found 2026-11-16 by Session A during the S2-6c preflight) · **Context:** engineering tooling (no product story) · **Severity:** low (advisory messages; nothing blocks) · **Not changed:** the shared hooks, by instruction
+**Status:** OPEN (first filed by mistake under the taken ID PBDIGIT-375 in `434924346`, renumbered here; found 2026-11-16 by Session A during the S2-6c preflight) · **Context:** engineering tooling (no product story) · **Severity:** low (advisory messages; nothing blocks) · **Not changed:** the shared hooks, by instruction
 
 ## Findings (verified)
 
