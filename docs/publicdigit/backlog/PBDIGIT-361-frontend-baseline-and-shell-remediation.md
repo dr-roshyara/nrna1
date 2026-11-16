@@ -93,5 +93,16 @@ The Principal said "I accept the recommendations written in the document":
 
     Server SEO texts go to Session A. The Nepali tagline wording needs a native-speaker check.
 
+- 2026-11-16: **step 6, H11 + L3, IMPLEMENTED.**
+  - **H11, proven:** Ziggy 2.6.1 throws on a missing `organisation_slug`, so the header crashed for a signed-in user without an organisation. Now "Demo result" is hidden and "Try demo" uses the existing `public-demo.start` (no auth or guest middleware).
+  - **L3:** the three `#` social links are removed from both footers.
+  - **RED:** 10 header tests (7 existing tests crashed once the `route()` mock behaved like Ziggy) and 2 footer tests. **GREEN:** Jetstream 38/38.
+  - **Regression:** suite 340 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds. Firefox at 1280 px: the footer renders without icons.
+  - **Found (not changed):**
+    - the footer still has a "Newsletter" column ("Bleiben Sie … auf dem Laufenden") with no sign-up since PBDIGIT-362;
+    - the footer quick links (Produkte, Lösungen, Entwickler, API, Blog) were not checked for real destinations;
+    - the demo links read the organisation from the user record, not the URL (D-75 question).
+- **Next:** step 7 (clean-up after a dependency check).
+
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

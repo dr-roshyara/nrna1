@@ -32,6 +32,12 @@ vi.mock('ziggy-js', () => ({
     if (name === undefined) {
       return { params: currentParams, current: (n) => n === currentName }
     }
+    // Like Ziggy 2.6.1, which throws "'x' parameter is required" when a required parameter is missing (H11).
+    for (const [key, value] of Object.entries(params ?? {})) {
+      if (value === undefined || value === null || value === '') {
+        throw new Error(`Ziggy error: '${key}' parameter is required for route '${name}'.`)
+      }
+    }
     return `/r/${name}${params ? '/' + Object.values(params).join('/') : ''}`
   },
 }))
@@ -372,5 +378,46 @@ describe('PublicDigitHeader translations and hygiene', () => {
   it('writes no debug output and uses only semantic colour tokens (H10, H12)', () => {
     expect(headerSource).not.toMatch(/console\.(log|debug|info)\(/)
     expect(headerSource).not.toMatch(/\b(?:text|bg|border|ring|from|to)-purple-\d/)
+  })
+})
+
+// PBDIGIT-361 step 6, H11 (Principal decision 6): demo links that need an organisation are hidden when the user has
+// none; "Try demo" then falls back to the existing, verified public demo (public-demo.start, no auth or guest limit).
+describe('PublicDigitHeader demo links (H11)', () => {
+  beforeEach(() => {
+    page.props.user = null
+    page.url = '/'
+    currentParams = {}
+    currentName = null
+    navigateHandlers.length = 0
+  })
+  afterEach(() => { document.body.innerHTML = '' })
+
+  const hrefs = (w) => w.findAll('a').map((a) => a.attributes('href'))
+  const openMenu = async (w) => { await w.find('button[aria-expanded]').trigger('click') }
+
+  it('renders for a signed-in user without an organisation, without organisation demo links', async () => {
+    page.props.user = { id: 1, name: 'Test Member', organisation: null }
+    const w = mountHeader()
+    await openMenu(w)
+    expect(hrefs(w).filter((h) => h.startsWith('/r/demo-result.index'))).toEqual([])
+    expect(hrefs(w).filter((h) => h.startsWith('/r/election.demo.start'))).toEqual([])
+    expect(hrefs(w).filter((h) => h === '/r/public-demo.start')).toHaveLength(2) // desktop + phone CTA
+  })
+
+  it('keeps the organisation demo links for a member with an organisation', async () => {
+    page.props.user = { id: 1, name: 'Test Member', organisation: { slug: 'org-a' } }
+    const w = mountHeader()
+    await openMenu(w)
+    expect(hrefs(w).filter((h) => h === '/r/demo-result.index/org-a')).toHaveLength(2)
+    expect(hrefs(w).filter((h) => h === '/r/election.demo.start/org-a')).toHaveLength(2)
+    expect(hrefs(w)).not.toContain('/r/public-demo.start')
+  })
+
+  it('gives a guest the public demo and no demo result link', async () => {
+    const w = mountHeader()
+    await openMenu(w)
+    expect(hrefs(w).filter((h) => h.startsWith('/r/demo-result'))).toEqual([])
+    expect(hrefs(w).filter((h) => h === '/r/public-demo.start')).toHaveLength(2)
   })
 })

@@ -178,8 +178,8 @@
             {{ $t('navigation.election_architecture', 'Architecture') }}
           </Link>
           <Link
-            v-if="$page.props.user"
-            :href="route('demo-result.index', { organisation_slug: $page.props.user.organisation?.slug })"
+            v-if="demoResultHref"
+            :href="demoResultHref"
             class="px-3 py-2 text-neutral-200 hover:text-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-500/50 rounded-sm transition-colors duration-200 text-sm font-medium"
           >
             {{ $t('navigation.demo_result') }}
@@ -209,7 +209,7 @@
 
         <!-- Demo Link - Gold CTA -->
         <Link
-          :href="$page.props.user ? route('election.demo.start', { organisation_slug: $page.props.user.organisation?.slug }) : route('public-demo.start')"
+          :href="demoStartHref"
           class="inline-flex items-center gap-2 px-4 py-2 bg-success-600 hover:bg-success-500 text-neutral-50 font-semibold text-sm rounded-md focus:outline-none focus:ring-2 focus:ring-success-400 focus:ring-offset-2 focus:ring-offset-primary-50 transition-all duration-200 whitespace-nowrap shadow-md hover:shadow-lg group"
           :title="$t('navigation.demo_title', 'Try demo election without registration')"
         >
@@ -303,7 +303,7 @@
           >
             <span aria-hidden="true">🏛️</span>&nbsp;{{ $t('navigation.election_architecture', 'Architecture') }}
           </Link>
-          <Link v-if="$page.props.user" :href="route('demo-result.index', { organisation_slug: $page.props.user.organisation?.slug })" @click="closeMobileMenu"
+          <Link v-if="demoResultHref" :href="demoResultHref" @click="closeMobileMenu"
             class="block px-4 py-3 text-neutral-200 hover:text-accent-400 hover:bg-neutral-50/10 active:bg-neutral-50/10 rounded-lg transition-colors duration-150 text-sm font-medium min-h-[44px] flex items-center"
           >
             <span aria-hidden="true">📊</span>&nbsp;{{ $t('navigation.demo_result') }}
@@ -323,7 +323,7 @@
         <!-- Mobile Demo CTA - Gold -->
         <div class="pt-3 border-t border-accent-400/20 px-3">
           <Link
-            :href="$page.props.user ? route('election.demo.start', { organisation_slug: $page.props.user.organisation?.slug }) : route('public-demo.start')"
+            :href="demoStartHref"
             @click="closeMobileMenu"
             class="block px-4 py-3  text-neutral-50  bg-success-600 font-semibold text-sm rounded-lg hover:bg-success-500 active:opacity-90 transition-all duration-150 text-center min-h-[44px] flex items-center justify-center shadow-md"
           >
@@ -413,6 +413,23 @@ const currentOrganisationSlug = computed(() => {
   }
   return null
 })
+
+// PBDIGIT-361 H11 (Principal decision 6): the demo links keep their existing source, the organisation on the
+// user record. Without one, route() would throw (Ziggy: required parameter missing) and the whole header would
+// fail to render. So "Demo result" is hidden and "Try demo" uses the existing, verified public demo, which has
+// no login or guest restriction.
+const demoOrganisationSlug = computed(() => {
+  const slug = page.props.user?.organisation?.slug
+  return typeof slug === 'string' && slug !== '' ? slug : null
+})
+const demoStartHref = computed(() => (
+  demoOrganisationSlug.value
+    ? route('election.demo.start', { organisation_slug: demoOrganisationSlug.value })
+    : route('public-demo.start')
+))
+const demoResultHref = computed(() => (
+  demoOrganisationSlug.value ? route('demo-result.index', { organisation_slug: demoOrganisationSlug.value }) : null
+))
 
 // Member destinations: existing participant pages only. Showing a link grants nothing;
 // every destination enforces authentication and authorisation on the server.

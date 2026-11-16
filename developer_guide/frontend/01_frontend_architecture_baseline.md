@@ -180,6 +180,21 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   Server-side SEO texts belong to Session A.
 - **Pitfall:** a customer quote (`pages/Welcome`, testimonial) is not product copy. Don't rewrite it as part of a wording sweep.
 
+### Step 6: H11 and L3, demo links and placeholder links (2026-11-16)
+- **H11 (Principal decision 6), proven before fixing.** With Ziggy 2.6.1, `route('election.demo.start', { organisation_slug: undefined })` throws "'organisation_slug' parameter is required". So for a signed-in user without an organisation, the header could not render at all.
+  - **Fix:** `PublicDigitHeader.vue` has three computeds:
+    - `demoOrganisationSlug`: the slug on the user record, as before, or `null`;
+    - `demoResultHref`: `null` without an organisation, so "Demo result" is hidden on desktop and phone;
+    - `demoStartHref`: `election.demo.start` with an organisation, otherwise `public-demo.start`.
+  - **Why `public-demo.start` is allowed:** decision 6 permits a generic destination only through an existing, verified route. `routes/election/electionRoutes.php` declares `public-demo.start` with no `auth` or `guest` middleware, so a signed-in user can open it. No route was invented.
+  - **Not changed:** the demo links still read the organisation from the user record, not from the URL as the member links do (D-75). Changing that source is a design question, not part of H11.
+- **L3 (Principal decision 7):** the GitHub, Twitter and LinkedIn icons in `PublicDigitFooter` and `NrnaFooter` pointed to `#`. They are removed, together with their now-unused `.social-icon` styles.
+- **Tests:**
+  - the header spec's `route()` mock now **throws on a missing parameter, like Ziggy**. Seven older tests used a user without an organisation and failed for exactly that reason, which is the H11 crash. RED 10 → GREEN 32/32;
+  - footer spec "links (L3)" for both footers: no `a[href="#"]`, no social links. RED 2 → GREEN.
+- **Checked:** headless Firefox at 1280 px, the footer without icons. H11 has no runtime check because there is no test user without an organisation; the unit tests use the real Ziggy behaviour.
+- **Pitfall:** a test double that is more forgiving than the real library hides crashes. Mock `route()` so it fails the way Ziggy fails.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>
