@@ -271,11 +271,29 @@ npm run quality:ratchet   # THE gate: both tools, compared per file with scripts
 - **`tsconfig.json` (new):** `@/*` → `resources/js/*` (as `vite.config.js`); `strict`; `allowJs: true` with `checkJs: false`, so TS files can import the many JavaScript components without TS7016 errors and without type-checking JavaScript.
 - **`eslint.config.js` (new) replaces `.eslintrc.json`:** the same rule set, the same env globals, the same custom rules and the same Pages override.
 
-**The ratchet** (`scripts/frontend-quality/ratchet.mjs`; tests in `tests/js/Tooling/qualityRatchet.spec.js`):
-- **The baseline at the start:** 35 vue-tsc errors in 9 files, and 1,582 ESLint errors in 207 files (warnings are not gated).
-- **It fails** when a file gains errors, or a file without an entry has any. Fix the code; **never raise the baseline**.
-- **After fixing errors:** `node scripts/frontend-quality/ratchet.mjs --shrink` lowers the baseline (it refuses while anything is above it). `--init` only creates a missing baseline.
-- **Proven:** a deliberate `const x: number = 'string'` in a clean file failed both tools ("0 -> 1"), then was reverted.
+**The ratchet** (`scripts/frontend-quality/ratchet.mjs`; tests in `tests/js/Tooling/qualityRatchet.spec.js`, 15):
+- **Baseline version 2 holds fingerprints**, not counts. Per file, each error is `"<TS code or ESLint rule> <message>"` with its multiplicity.
+  - **Messages are normalised:** whitespace collapsed; the repository path in a message becomes `<root>`, so the baseline is the same on every machine.
+  - **Line numbers are not part of a fingerprint,** so moving code doesn't trip the gate.
+- **It fails (exit 1)** when any fingerprint occurs more often than recorded. That includes **a new error replacing an old one with the same count** (proven on `PublicDigitHeader.vue`: one fix plus one new error, count unchanged at 2, failed), a different rule, a higher multiplicity, a new file, and a **renamed file**.
+  - **A rename moves its debt:** fix the errors, or record the move in a reviewed baseline edit.
+- **Fail-safe (exit 2):**
+  - no baseline (restore it from Git; never re-create it);
+  - a baseline of another version;
+  - a tool that exits non-zero without one diagnostic (a crash is never read as clean);
+  - ESLint output that is not JSON.
+- **Commands:**
+  - `--shrink` lowers the baseline to the current fingerprints after fixes, and refuses while anything is above it;
+  - `--migrate-v1` was used once (count baseline → fingerprints) and refuses if any file's total would rise;
+  - `--init` refuses whenever a baseline exists **or was ever committed** (`git log`), so delete-and-recreate cannot hide errors.
+- **The baseline after migration:** 35 vue-tsc errors (9 files), 1,582 ESLint errors (207 files). **None in Reference Geography.**
+- **Configuration verified with `eslint --print-config`:**
+  - the custom rules and import restrictions are identical to the removed `.eslintrc.json`;
+  - the `<button>` rule applies only under `Pages/`;
+  - 119 Vue recommended rules plus the core recommended rules;
+  - browser, Node and ES2021 globals.
+- **Type-check scope (`vue-tsc --listFilesOnly`):** 479 files under `resources/js`; none from `.claude/worktrees`, `*.vue.txt` or `public/`.
+- **CI does not run it** (PBDIGIT-377). It is a local gate until the Principal decides.
 
 **Report honestly:** "type-check: N errors (baseline 35)", never "type-check passed", until the baseline is empty.
 

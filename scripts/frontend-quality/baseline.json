@@ -1,222 +1,955 @@
 {
+  "version": 2,
   "tsc": {
-    "resources/js/Components/Geography/GeographyCascader.vue": 18,
-    "resources/js/composables/useElectionCapabilities.ts": 1,
-    "resources/js/Constants/ElectionActions.ts": 1,
-    "resources/js/Domain/Election/ElectionPhaseService.ts": 3,
-    "resources/js/Pages/Admin/GeoUnitCreateModal.vue": 2,
-    "resources/js/Pages/Admin/GeoUnits.vue": 2,
-    "resources/js/Pages/Public/VotingSecurity.vue": 2,
-    "resources/js/Pages/Tutorials/GovernanceLevelsTutorial.vue": 4,
-    "resources/js/Pages/Tutorials/TutorialHub.vue": 2
+    "resources/js/Components/Geography/GeographyCascader.vue": {
+      "TS18046 'err' is of type 'unknown'.": 1,
+      "TS2339 Property 'code' does not exist on type 'never'.": 2,
+      "TS2339 Property 'name' does not exist on type 'never'.": 1,
+      "TS2339 Property 'type' does not exist on type '{ index: number; db_level: number; label: string; }'.": 11,
+      "TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.": 3
+    },
+    "resources/js/Constants/ElectionActions.ts": {
+      "TS1355 A 'const' assertions can only be applied to references to enum members, or string, number, boolean, array, or object literals.": 1
+    },
+    "resources/js/Domain/Election/ElectionPhaseService.ts": {
+      "TS2322 Type 'boolean | null' is not assignable to type 'boolean'.": 3
+    },
+    "resources/js/Pages/Admin/GeoUnitCreateModal.vue": {
+      "TS2345 Argument of type '{ style: { backgroundColor: { backgroundColor: string; color?: string; }; }; class: string; }' is not assignable to parameter of type 'HTMLAttributes & ReservedProps & Record<string, unknown>'.": 1,
+      "TS2551 Property 'adminLevel' does not exist on type '{ id: number; name: string; admin_level: number; parent_id: number | null; type: string; }'. Did you mean 'admin_level'?": 1
+    },
+    "resources/js/Pages/Admin/GeoUnits.vue": {
+      "TS2322 Type '{ id: number; code: string; name: string; name_local: Record<string, string>; admin_level: number; admin_type: string; parent_id: number | null; path: string | null; children_count: number; ... 6 more ...; breadcrumb?: { ...; }[] | undefined; }[]' is not assignable to type '{ id: number; name: string; admin_level: number; parent_id: number | null; type: string; }[]'.": 1,
+      "TS2339 Property 'depth' does not exist on type '{ id: number; code: string; name: string; name_local: Record<string, string>; admin_level: number; admin_type: string; parent_id: number | null; path: string | null; children_count: number; ... 6 more ...; breadcrumb?: { ...; }[] | undefined; }'.": 1
+    },
+    "resources/js/Pages/Public/VotingSecurity.vue": {
+      "TS2339 Property 'href' does not exist on type 'Element'.": 1,
+      "TS2339 Property 'rel' does not exist on type 'Element'.": 1
+    },
+    "resources/js/Pages/Tutorials/GovernanceLevelsTutorial.vue": {
+      "TS2322 Type '{ level: number; committee: string; committee_code: string; geo: string; geo_code: string; parent_geo_code: string | null; is_active: boolean; }[]' is not assignable to type '{ level: number; committee: string; geo: string; parent?: string | undefined; committee_code?: string | undefined; geo_code?: string | undefined; parent_geo_code?: string | undefined; is_active?: boolean | undefined; }[]'.": 4
+    },
+    "resources/js/Pages/Tutorials/TutorialHub.vue": {
+      "TS2300 Duplicate identifier 'useI18n'.": 2
+    },
+    "resources/js/composables/useElectionCapabilities.ts": {
+      "TS2591 Cannot find name 'process'. Do you need to install type definitions for node? Try `npm i --save-dev @types/node` and then add 'node' to the types field in your tsconfig.": 1
+    }
   },
   "eslint": {
-    "resources/js/app.js": 1,
-    "resources/js/Components/Auth/Login.vue": 4,
-    "resources/js/Components/Committee/AssignMemberModal.vue": 2,
-    "resources/js/Components/CommitteeMemberManager.vue": 3,
-    "resources/js/Components/Dashboard/MetricCounter.vue": 1,
-    "resources/js/Components/Dashboard/PersonalizedHeader.vue": 1,
-    "resources/js/Components/Dashboard/TrustBadgeBar.vue": 1,
-    "resources/js/Components/Discussion/LeftBar.vue": 1,
-    "resources/js/Components/Discussion/Openions.vue": 5,
-    "resources/js/Components/Discussion/RightBar.vue": 2,
-    "resources/js/Components/Discussion/Timeline.vue": 7,
-    "resources/js/Components/Election/BulkVerifyDialog.vue": 1,
-    "resources/js/Components/Election/ElectionCard.vue": 1,
-    "resources/js/Components/Election/ElectionSelector.vue": 1,
-    "resources/js/Components/Election/ElectionStatsDashboard.vue": 4,
-    "resources/js/Components/Election/IdentityAttestationDialog.vue": 1,
-    "resources/js/Components/Election/VoterAdmissionCard.vue": 1,
-    "resources/js/Components/Election/VoterVerificationModal.vue": 2,
-    "resources/js/Components/Election/VotingLayout.vue": 3,
-    "resources/js/Components/Geography/GeographyCascader.vue": 2,
-    "resources/js/Components/Header/ElectionNavigation.vue": 4,
-    "resources/js/Components/Header/Navigation.vue": 4,
-    "resources/js/Components/Header/Welcome.vue": 2,
-    "resources/js/Components/Jetstream/ConfirmsPassword.vue": 5,
-    "resources/js/Components/Jetstream/DropdownLink.vue": 1,
-    "resources/js/Components/Jetstream/Modal.vue": 1,
-    "resources/js/Components/Jetstream/NavLink.vue": 1,
-    "resources/js/Components/Jetstream/ProfileHeader.vue": 3,
-    "resources/js/Components/Jetstream/PublicDigitHeader.vue": 2,
-    "resources/js/Components/MetaInformation.vue": 4,
-    "resources/js/Components/Newsletter/AttachmentUploader.vue": 3,
-    "resources/js/Components/Openion/Edit.vue": 6,
-    "resources/js/Components/Organisation/GeographicScopeSelector.vue": 13,
-    "resources/js/Components/PerformanceMonitor.vue": 3,
-    "resources/js/Components/Profile/MainContent.vue": 1,
-    "resources/js/Components/SEO/MetaTags.vue": 1,
-    "resources/js/Components/Upload/IconUpload.vue": 3,
-    "resources/js/Components/Upload/ImageUpload_2.vue": 14,
-    "resources/js/Components/Upload/ImageUpload.vue": 15,
-    "resources/js/Components/Upload/ImageUpload2.vue": 4,
-    "resources/js/Components/Welcome/CTASection.vue": 1,
-    "resources/js/Components/Welcome/HeroSection.vue": 2,
-    "resources/js/composables/useCsrfRequest.js": 2,
-    "resources/js/composables/useMeta.js": 1,
-    "resources/js/composables/useOrganisationCreation.js": 1,
-    "resources/js/Domain/Election/ElectionPhaseService.ts": 8,
-    "resources/js/Layouts/AdminLayout.vue": 2,
-    "resources/js/Layouts/ElectionLayout.vue": 1,
-    "resources/js/Layouts/LoginLayout.vue": 1,
-    "resources/js/Layouts/NrnaLayout.vue": 2,
-    "resources/js/Layouts/SocialLayout.vue": 1,
-    "resources/js/Pages/Admin/Dashboard.vue": 2,
-    "resources/js/Pages/Admin/Elections/All.vue": 4,
-    "resources/js/Pages/Admin/Elections/Pending.vue": 4,
-    "resources/js/Pages/Admin/GeoUnitCreateModal.vue": 4,
-    "resources/js/Pages/Admin/GeoUnits.vue": 1,
-    "resources/js/Pages/API/ApiTokenManager.vue": 3,
-    "resources/js/Pages/ApiTokens/Index.vue": 1,
-    "resources/js/Pages/Articles/DddArticlePartOne.vue": 1,
-    "resources/js/Pages/Auth/ConfirmPassword.vue": 1,
-    "resources/js/Pages/Auth/ForgotPassword.vue": 2,
-    "resources/js/Pages/Auth/Login.vue": 1,
-    "resources/js/Pages/Auth/Login1.vue": 1,
-    "resources/js/Pages/Auth/Register.vue": 1,
-    "resources/js/Pages/Auth/ResetPassword.vue": 4,
-    "resources/js/Pages/Auth/SetPassword.vue": 1,
-    "resources/js/Pages/Auth/TwoFactorChallenge.vue": 1,
-    "resources/js/Pages/Auth/VerifyEmail.vue": 2,
-    "resources/js/Pages/Candidacy/CreateCandidacy.vue": 1,
-    "resources/js/Pages/Candidacy/Index.vue": 13,
-    "resources/js/Pages/Code/Agreement.vue": 1,
-    "resources/js/Pages/Code/DemoCode/Agreement.vue": 1,
-    "resources/js/Pages/Code/DemoCode/Create.vue": 1,
-    "resources/js/Pages/Code/VoteDenied.vue": 1,
-    "resources/js/Pages/Committee/Activities.vue": 7,
-    "resources/js/Pages/Committee/Calendar.vue": 6,
-    "resources/js/Pages/Committee/Create.vue": 8,
-    "resources/js/Pages/Committee/Edit.vue": 2,
-    "resources/js/Pages/Committee/Index.vue": 1,
-    "resources/js/Pages/Committee/Tutorial.vue": 1,
-    "resources/js/Pages/Contributions/Create.vue": 2,
-    "resources/js/Pages/Contributions/Index.vue": 2,
-    "resources/js/Pages/Contributions/Leaderboard.vue": 1,
-    "resources/js/Pages/Contributions/Show.vue": 1,
-    "resources/js/Pages/Crop.vue": 1,
-    "resources/js/Pages/Dashboard.vue": 2,
-    "resources/js/Pages/Dashboard/MainDashboard.vue": 2,
-    "resources/js/Pages/Dashboard/Welcome.vue": 3,
-    "resources/js/Pages/Dashboard1.vue": 1,
-    "resources/js/Pages/DeligateVote/CreateDeligateVote.vue": 5,
-    "resources/js/Pages/DeligateVote/ResultDeligateVote.vue": 2,
-    "resources/js/Pages/DeligateVote/ShowDeligateVote.vue": 3,
-    "resources/js/Pages/Demo/Result/Index.vue": 2,
-    "resources/js/Pages/Election/Candidacy/Applications.vue": 2,
-    "resources/js/Pages/Election/Candidacy/Apply.vue": 3,
-    "resources/js/Pages/Election/Candidacy/Index.vue": 3,
-    "resources/js/Pages/Election/ElectionPage.vue": 1,
-    "resources/js/Pages/Election/ElectionResult.vue": 1,
-    "resources/js/Pages/Election/HasVoted.vue": 1,
-    "resources/js/Pages/Election/Management.vue": 35,
-    "resources/js/Pages/Election/Partials/ElectionTimelineSettings.vue": 1,
-    "resources/js/Pages/Election/Partials/StateMachinePanel.vue": 2,
-    "resources/js/Pages/Election/Posts/Index.vue": 4,
-    "resources/js/Pages/Election/Posts/Partials/CandidateForm.vue": 8,
-    "resources/js/Pages/Election/Posts/Partials/PostForm.vue": 5,
-    "resources/js/Pages/Election/ReceiptCodes.vue": 1,
-    "resources/js/Pages/Election/SelectDemoElection.vue": 1,
-    "resources/js/Pages/Election/SelectElection.vue": 3,
-    "resources/js/Pages/Election/Show.vue": 5,
-    "resources/js/Pages/Election/SubmitForApproval.vue": 5,
-    "resources/js/Pages/Election/Timeline.vue": 3,
-    "resources/js/Pages/Election/TimelineView.vue": 1,
-    "resources/js/Pages/Election/Viewboard.vue": 2,
-    "resources/js/Pages/Elections/Settings/Index.vue": 2,
-    "resources/js/Pages/Elections/Voters/Import.vue": 3,
-    "resources/js/Pages/Elections/Voters/ImportTutorial.vue": 2,
-    "resources/js/Pages/Elections/Voters/Index.vue": 12,
-    "resources/js/Pages/Finance/Income/Create.vue": 4,
-    "resources/js/Pages/Finance/Income/IncomeSubmit.vue": 1,
-    "resources/js/Pages/Finance/Income/Verify.vue": 1,
-    "resources/js/Pages/Finance/Index.vue": 1,
-    "resources/js/Pages/Finance/Outcome/Create.vue": 3,
-    "resources/js/Pages/Finance/Outcome/OutcomeSubmit.vue": 1,
-    "resources/js/Pages/Finance/Outcome/Verify.vue": 1,
-    "resources/js/Pages/Finance/Thankyou.vue": 7,
-    "resources/js/Pages/Guides/NewsletterGuide.vue": 4,
-    "resources/js/Pages/Legal/PrivacyPolicy.vue": 1,
-    "resources/js/Pages/Legal/TermsOfService.vue": 1,
-    "resources/js/Pages/Marketing/Vereinswahlen.vue": 1,
-    "resources/js/Pages/Members/Index.vue": 1,
-    "resources/js/Pages/Message/Index.vue": 3,
-    "resources/js/Pages/Organisations/CandidacyCreate.vue": 1,
-    "resources/js/Pages/Organisations/CandidacyList.vue": 1,
-    "resources/js/Pages/Organisations/Candidates.vue": 3,
-    "resources/js/Pages/Organisations/Create.vue": 2,
-    "resources/js/Pages/Organisations/ElectionCommission.vue": 2,
-    "resources/js/Pages/Organisations/ElectionOfficers/Accepted.vue": 1,
-    "resources/js/Pages/Organisations/ElectionOfficers/Index.vue": 4,
-    "resources/js/Pages/Organisations/Elections/Index.vue": 1,
-    "resources/js/Pages/Organisations/Index.vue": 1,
-    "resources/js/Pages/Organisations/Members/Import.vue": 1,
-    "resources/js/Pages/Organisations/Members/ImportTutorial.vue": 1,
-    "resources/js/Pages/Organisations/Membership/Applications/Index.vue": 1,
-    "resources/js/Pages/Organisations/Membership/Applications/Show.vue": 3,
-    "resources/js/Pages/Organisations/Membership/Apply.vue": 2,
-    "resources/js/Pages/Organisations/Membership/Dashboard/Index.vue": 13,
-    "resources/js/Pages/Organisations/Membership/Member/FeeCreate.vue": 3,
-    "resources/js/Pages/Organisations/Membership/Member/Fees.vue": 3,
-    "resources/js/Pages/Organisations/Membership/Member/Finance.vue": 3,
-    "resources/js/Pages/Organisations/Membership/Member/RenewModal.vue": 1,
-    "resources/js/Pages/Organisations/Membership/Newsletter/Create.vue": 3,
-    "resources/js/Pages/Organisations/Membership/Newsletter/Edit.vue": 6,
-    "resources/js/Pages/Organisations/Membership/Newsletter/Index.vue": 2,
-    "resources/js/Pages/Organisations/Membership/Newsletter/Show.vue": 5,
-    "resources/js/Pages/Organisations/Membership/Participants/Import.vue": 4,
-    "resources/js/Pages/Organisations/Membership/PublicApply.vue": 1,
-    "resources/js/Pages/Organisations/Membership/Types/Index.vue": 4,
-    "resources/js/Pages/Organisations/Partials/CandidacyApplicationForm.vue": 1,
-    "resources/js/Pages/Organisations/Partials/DemoResultsSection.vue": 1,
-    "resources/js/Pages/Organisations/Partials/DemoSetupButton.vue": 1,
-    "resources/js/Pages/Organisations/Participants/Index.vue": 1,
-    "resources/js/Pages/Organisations/Posts.vue": 1,
-    "resources/js/Pages/Organisations/Settings/Index.vue": 2,
-    "resources/js/Pages/Organisations/Show.vue": 7,
-    "resources/js/Pages/Organisations/Users/Import.vue": 3,
-    "resources/js/Pages/Organisations/VoterHub.vue": 2,
-    "resources/js/Pages/Organisations/Voters.vue": 2,
-    "resources/js/Pages/Post/IndexPost.vue": 15,
-    "resources/js/Pages/Profile/Show.vue": 1,
-    "resources/js/Pages/Public/ElectionArchitecture.vue": 2,
-    "resources/js/Pages/Result/Index.vue": 3,
-    "resources/js/Pages/RoleSelection/Index.vue": 1,
-    "resources/js/Pages/Student/Create.vue": 3,
-    "resources/js/Pages/Student/Show.vue": 1,
-    "resources/js/Pages/Teams/Create.vue": 1,
-    "resources/js/Pages/Tutorials/ElectionJourney.vue": 1,
-    "resources/js/Pages/Tutorials/ElectionSettings.vue": 1,
-    "resources/js/Pages/Tutorials/GovernanceLevelsTutorial.vue": 4,
-    "resources/js/Pages/Tutorials/MembershipModes.vue": 1,
-    "resources/js/Pages/Tutorials/OrganisationCreateTutorial.vue": 3,
-    "resources/js/Pages/Tutorials/TutorialHub.vue": 1,
-    "resources/js/Pages/User/EditProfile.vue": 2,
-    "resources/js/Pages/User/Index.vue": 8,
-    "resources/js/Pages/Vote/Create.vue": 13,
-    "resources/js/Pages/Vote/CreateVote.vue": 7,
-    "resources/js/Pages/Vote/CreateVotingPage.vue": 4,
-    "resources/js/Pages/Vote/DemoVote/Agreement.vue": 2,
-    "resources/js/Pages/Vote/DemoVote/Create.vue": 1,
-    "resources/js/Pages/Vote/DemoVote/CreateVotingPage.vue": 2,
-    "resources/js/Pages/Vote/DemoVote/PublicResult.vue": 3,
-    "resources/js/Pages/Vote/DemoVote/ThankYou.vue": 3,
-    "resources/js/Pages/Vote/DemoVote/Verify.vue": 1,
-    "resources/js/Pages/Vote/DemoVote/VerifyVotingCode.vue": 2,
-    "resources/js/Pages/Vote/DemoVote/VoteShow.vue": 3,
-    "resources/js/Pages/Vote/Verify.vue": 2,
-    "resources/js/Pages/Vote/VoteDenied.vue": 3,
-    "resources/js/Pages/Vote/VoteDisplay.vue": 2,
-    "resources/js/Pages/Vote/VoteFinal.vue": 3,
-    "resources/js/Pages/Vote/VoteShow.vue": 6,
-    "resources/js/Pages/Vote/VoteShowVerify.vue": 3,
-    "resources/js/Pages/Vote/VoteVerify.vue": 2,
-    "resources/js/Pages/Voter/IndexVoter.vue": 21,
-    "resources/js/Pages/Welcome.vue": 3,
-    "resources/js/Pages/Welcome/Dashboard.vue": 2,
-    "resources/js/Shared/ShowCandidate.vue": 2,
-    "resources/js/Shared/Timeline/TimelineFooter.vue": 1,
-    "resources/js/ziggy.js": 954
+    "resources/js/Components/Auth/Login.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCardLogo\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"NrnaLayout\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Committee/AssignMemberModal.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Components/CommitteeMemberManager.vue": {
+      "no-unused-vars 'e' is defined but never used.": 1,
+      "no-unused-vars 'router' is defined but never used.": 1,
+      "no-useless-escape Unnecessary escape character: \\/.": 1
+    },
+    "resources/js/Components/Dashboard/MetricCounter.vue": {
+      "no-unused-vars 'computed' is defined but never used.": 1
+    },
+    "resources/js/Components/Dashboard/PersonalizedHeader.vue": {
+      "no-unused-vars 'error' is defined but never used.": 1
+    },
+    "resources/js/Components/Dashboard/TrustBadgeBar.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1
+    },
+    "resources/js/Components/Discussion/LeftBar.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Components/Discussion/Openions.vue": {
+      "no-unreachable Unreachable code.": 1,
+      "no-unused-vars '_days' is assigned a value but never used.": 1,
+      "no-useless-assignment The value assigned to '_newDate' is not used in subsequent statements.": 1,
+      "no-useless-assignment The value assigned to 'canEdit' is not used in subsequent statements.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Components/Discussion/RightBar.vue": {
+      "vue/no-unused-vars 'friend' is defined but never used.": 1,
+      "vue/require-v-for-key Elements in iteration expect to have 'v-bind:key' directives.": 1
+    },
+    "resources/js/Components/Discussion/Timeline.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCard\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCardLogo\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetCheckbox\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetLabel\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetValidationErrors\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"NrnaLayout\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Election/BulkVerifyDialog.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Components/Election/ElectionCard.vue": {
+      "no-unused-vars 'error' is defined but never used.": 1
+    },
+    "resources/js/Components/Election/ElectionSelector.vue": {
+      "no-unused-vars 't' is assigned a value but never used.": 1
+    },
+    "resources/js/Components/Election/ElectionStatsDashboard.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-undef 'usePage' is not defined.": 2
+    },
+    "resources/js/Components/Election/IdentityAttestationDialog.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Components/Election/VoterAdmissionCard.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Components/Election/VoterVerificationModal.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'computed' is defined but never used.": 1
+    },
+    "resources/js/Components/Election/VotingLayout.vue": {
+      "no-unused-vars 'ElectionTypeBadge' is defined but never used.": 1,
+      "no-unused-vars 'electionTypeLabel' is assigned a value but never used.": 1,
+      "no-unused-vars 'isDemoMode' is assigned a value but never used.": 1
+    },
+    "resources/js/Components/Geography/GeographyCascader.vue": {
+      "no-unused-vars 'dbLevel' is defined but never used.": 1,
+      "no-unused-vars 'hasGeoLevel' is assigned a value but never used.": 1
+    },
+    "resources/js/Components/Header/ElectionNavigation.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetBanner\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Header/Navigation.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetBanner\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Header/Welcome.vue": {
+      "vue/no-unused-components The \"NGOFeaturesSection\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TestimonialsSection\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Jetstream/ConfirmsPassword.vue": {
+      "no-undef 'axios' is not defined.": 2,
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'form.processing' is not defined.": 1
+    },
+    "resources/js/Components/Jetstream/DropdownLink.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1
+    },
+    "resources/js/Components/Jetstream/Modal.vue": {
+      "vue/no-arrow-functions-in-watch You should not use an arrow function to define a watcher.": 1
+    },
+    "resources/js/Components/Jetstream/NavLink.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1
+    },
+    "resources/js/Components/Jetstream/ProfileHeader.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Components/Jetstream/PublicDigitHeader.vue": {
+      "no-unused-vars 'e' is defined but never used.": 1,
+      "vue/no-dupe-keys Duplicate key 'locale'. May cause name collision in script or template tag.": 1
+    },
+    "resources/js/Components/MetaInformation.vue": {
+      "vue/no-reserved-component-names Name \"Head\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-unused-components The \"Head\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Link\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Newsletter/AttachmentUploader.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'allowedMimes' is assigned a value but never used.": 1
+    },
+    "resources/js/Components/Openion/Edit.vue": {
+      "no-unused-vars 'getCurrentInstance' is defined but never used.": 1,
+      "no-unused-vars 'watchEffect' is defined but never used.": 1,
+      "vue/no-dupe-keys Duplicate key 'form'. May cause name collision in script or template tag.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/prefer-import-from-vue Import from 'vue' instead of '@vue/reactivity'.": 1,
+      "vue/prefer-import-from-vue Import from 'vue' instead of '@vue/runtime-core'.": 1
+    },
+    "resources/js/Components/Organisation/GeographicScopeSelector.vue": {
+      "vue/no-mutating-props Unexpected mutation of \"form\" prop.": 13
+    },
+    "resources/js/Components/PerformanceMonitor.vue": {
+      "no-unused-vars 'e' is defined but never used.": 3
+    },
+    "resources/js/Components/Profile/MainContent.vue": {
+      "no-unused-vars 'error' is defined but never used.": 1
+    },
+    "resources/js/Components/SEO/MetaTags.vue": {
+      "vue/no-v-text-v-html-on-component Using v-text on component may break component's content.": 1
+    },
+    "resources/js/Components/Upload/IconUpload.vue": {
+      "no-unused-vars 'key' is defined but never used.": 1,
+      "vue/no-dupe-keys Duplicate key 'headers'. May cause name collision in script or template tag.": 1,
+      "vue/no-dupe-keys Duplicate key 'params'. May cause name collision in script or template tag.": 1
+    },
+    "resources/js/Components/Upload/ImageUpload.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'processSlotOutlet' is defined but never used.": 1,
+      "no-useless-assignment The value assigned to 'base64' is not used in subsequent statements.": 1,
+      "vue/no-reserved-component-names Name \"Label\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'cropImage' is not defined.": 1,
+      "vue/no-undef-properties 'file.name' is not defined.": 1,
+      "vue/no-undef-properties 'file.size' is not defined.": 1,
+      "vue/no-undef-properties 'file.type' is not defined.": 1,
+      "vue/no-undef-properties 'reader.onload' is not defined.": 1,
+      "vue/no-undef-properties 'reader.readAsDataURL' is not defined.": 1,
+      "vue/no-undef-properties 'reader.result' is not defined.": 1,
+      "vue/no-undef-properties 'result.base64' is not defined.": 1,
+      "vue/no-undef-properties 'result.file' is not defined.": 1,
+      "vue/no-unused-components The \"ImageCompressor\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Label\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Upload/ImageUpload2.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'processSlotOutlet' is defined but never used.": 1,
+      "vue/no-reserved-component-names Name \"Label\" is reserved in HTML.": 1,
+      "vue/no-unused-components The \"Label\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Upload/ImageUpload_2.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'processSlotOutlet' is defined but never used.": 1,
+      "no-useless-assignment The value assigned to 'base64' is not used in subsequent statements.": 1,
+      "vue/no-reserved-component-names Name \"Label\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'file.name' is not defined.": 1,
+      "vue/no-undef-properties 'file.size' is not defined.": 1,
+      "vue/no-undef-properties 'file.type' is not defined.": 1,
+      "vue/no-undef-properties 'reader.onload' is not defined.": 1,
+      "vue/no-undef-properties 'reader.readAsDataURL' is not defined.": 1,
+      "vue/no-undef-properties 'reader.result' is not defined.": 1,
+      "vue/no-undef-properties 'result.base64' is not defined.": 1,
+      "vue/no-undef-properties 'result.file' is not defined.": 1,
+      "vue/no-unused-components The \"ImageCompressor\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Label\" component has been registered but not used.": 1
+    },
+    "resources/js/Components/Welcome/CTASection.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Components/Welcome/HeroSection.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"InertiaLink\" component has been registered but not used.": 1
+    },
+    "resources/js/Domain/Election/ElectionPhaseService.ts": {
+      "no-unused-vars 'ADMIN_LOCKED' is defined but never used.": 1,
+      "no-unused-vars 'NOMINATION_LOCKED' is defined but never used.": 1,
+      "no-unused-vars 'PHASE_LOCKED' is defined but never used.": 1,
+      "no-unused-vars 'RESULTS_PENDING' is defined but never used.": 1,
+      "no-unused-vars 'RESULTS_PUBLISHED' is defined but never used.": 1,
+      "no-unused-vars 'VOTING_CLOSED' is defined but never used.": 1,
+      "no-unused-vars 'VOTING_IN_PROGRESS' is defined but never used.": 1,
+      "no-unused-vars 'election' is defined but never used.": 1
+    },
+    "resources/js/Layouts/AdminLayout.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-unused-components The \"PublicDigitHeader\" component has been registered but not used.": 1
+    },
+    "resources/js/Layouts/ElectionLayout.vue": {
+      "vue/no-unused-components The \"profileHeader\" component has been registered but not used.": 1
+    },
+    "resources/js/Layouts/LoginLayout.vue": {
+      "vue/no-unused-components The \"profileHeader\" component has been registered but not used.": 1
+    },
+    "resources/js/Layouts/NrnaLayout.vue": {
+      "vue/no-unused-components The \"Navigation\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"profileHeader\" component has been registered but not used.": 1
+    },
+    "resources/js/Layouts/SocialLayout.vue": {
+      "vue/no-unused-components The \"profileHeader\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/API/ApiTokenManager.vue": {
+      "no-undef 'route' is not defined.": 3
+    },
+    "resources/js/Pages/Admin/Dashboard.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Admin/Elections/All.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-v-text-v-html-on-component Using v-html on component may break component's content.": 1
+    },
+    "resources/js/Pages/Admin/Elections/Pending.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-unused-components The \"Link\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Admin/GeoUnitCreateModal.vue": {
+      "no-unused-vars 'data' is defined but never used.": 1,
+      "no-unused-vars 'e' is defined but never used.": 2,
+      "no-unused-vars 'err' is defined but never used.": 1
+    },
+    "resources/js/Pages/Admin/GeoUnits.vue": {
+      "no-unused-vars '_crumb' is defined but never used.": 1
+    },
+    "resources/js/Pages/ApiTokens/Index.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Articles/DddArticlePartOne.vue": {
+      "no-unused-vars 'formatDate' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Auth/ConfirmPassword.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/ForgotPassword.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'props' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Auth/Login.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/Login1.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/Register.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/ResetPassword.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/SetPassword.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/TwoFactorChallenge.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Auth/VerifyEmail.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Candidacy/CreateCandidacy.vue": {
+      "vue/require-prop-type-constructor The \"name\" property should be a constructor.": 1
+    },
+    "resources/js/Pages/Candidacy/Index.vue": {
+      "vue/no-reserved-component-names Name \"Dialog\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Table\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'p' is not defined.": 1,
+      "vue/no-undef-properties 'queryBuilderProps' is not defined.": 1,
+      "vue/no-undef-properties 'setQueryBuilder' is not defined.": 1,
+      "vue/no-undef-properties 'showColumn' is not defined.": 1,
+      "vue/no-undef-properties 'sortBy' is not defined.": 1,
+      "vue/no-unused-components The \"Dialog\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogOverlay\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogTitle\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionChild\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionRoot\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Code/Agreement.vue": {
+      "no-unused-vars 'props' is defined but never used.": 1
+    },
+    "resources/js/Pages/Code/DemoCode/Agreement.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Code/DemoCode/Create.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Code/VoteDenied.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Committee/Activities.vue": {
+      "vue/no-unused-components The \"AppLayout\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JoinNetwork\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"LeftBar\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Openions\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"RightBar\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Timeline\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Welcome\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Committee/Calendar.vue": {
+      "vue/no-unused-components The \"AppLayout\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JoinNetwork\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"LeftBar\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Openions\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"RightBar\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Timeline\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Committee/Create.vue": {
+      "no-undef 'route' is not defined.": 8
+    },
+    "resources/js/Pages/Committee/Edit.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Pages/Committee/Index.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Committee/Tutorial.vue": {
+      "no-unused-vars 'breadcrumbs' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Contributions/Create.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Contributions/Index.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-v-text-v-html-on-component Using v-html on component may break component's content.": 1
+    },
+    "resources/js/Pages/Contributions/Leaderboard.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Contributions/Show.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Crop.vue": {
+      "vue/no-undef-properties 'image' is not defined.": 1
+    },
+    "resources/js/Pages/Dashboard.vue": {
+      "vue/no-unused-components The \"Welcome\" component has been registered but not used.": 1,
+      "vue/require-prop-type-constructor The \"imagename\" property should be a constructor.": 1
+    },
+    "resources/js/Pages/Dashboard/MainDashboard.vue": {
+      "vue/no-unused-components The \"LeftBar\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"RightBar\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Dashboard/Welcome.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'card' is assigned a value but never used.": 1,
+      "no-unused-vars 'index' is defined but never used.": 1
+    },
+    "resources/js/Pages/Dashboard1.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/DeligateVote/CreateDeligateVote.vue": {
+      "no-useless-assignment The value assigned to 'candiArray' is not used in subsequent statements.": 1,
+      "vue/no-undef-properties 'agree_button' is not defined.": 1,
+      "vue/no-undef-properties 'find_selected_ids' is not defined.": 1,
+      "vue/no-unused-components The \"JetInput\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"ShowCheckbox\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/DeligateVote/ResultDeligateVote.vue": {
+      "no-dupe-keys Duplicate key 'components'.": 1,
+      "vue/require-v-for-key Elements in iteration expect to have 'v-bind:key' directives.": 1
+    },
+    "resources/js/Pages/DeligateVote/ShowDeligateVote.vue": {
+      "no-dupe-keys Duplicate key 'components'.": 1,
+      "vue/no-undef-properties 'user_name' is not defined.": 1,
+      "vue/require-v-for-key Elements in iteration expect to have 'v-bind:key' directives.": 1
+    },
+    "resources/js/Pages/Demo/Result/Index.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Pages/Election/Candidacy/Applications.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Candidacy/Apply.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Candidacy/Index.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/ElectionPage.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/ElectionResult.vue": {
+      "no-unused-vars 'PublicDigitLayout' is defined but never used.": 1
+    },
+    "resources/js/Pages/Election/HasVoted.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1
+    },
+    "resources/js/Pages/Election/Management.vue": {
+      "no-undef 'route' is not defined.": 24,
+      "no-unused-vars 'StateBadge' is defined but never used.": 1,
+      "no-unused-vars 'isOpenVotingDisabled' is assigned a value but never used.": 1,
+      "no-unused-vars 'isSavingVoterCount' is assigned a value but never used.": 1,
+      "no-unused-vars 'isVotingActive' is assigned a value but never used.": 1,
+      "no-unused-vars 'openVotingBlockedReason' is assigned a value but never used.": 1,
+      "no-unused-vars 'unpublishResults' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'isNominationCompleted' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/require-toggle-inside-transition The element inside `<transition>` is expected to have a `v-if` or `v-show` directive.": 3
+    },
+    "resources/js/Pages/Election/Partials/ElectionTimelineSettings.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Partials/StateMachinePanel.vue": {
+      "no-unused-vars 'currentPhase' is assigned a value but never used.": 1,
+      "no-unused-vars 'getUpdateDisabledReason' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Election/Posts/Index.vue": {
+      "no-undef 'route' is not defined.": 3,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Posts/Partials/CandidateForm.vue": {
+      "vue/no-mutating-props Unexpected mutation of \"form\" prop.": 8
+    },
+    "resources/js/Pages/Election/Posts/Partials/PostForm.vue": {
+      "vue/no-mutating-props Unexpected mutation of \"form\" prop.": 5
+    },
+    "resources/js/Pages/Election/ReceiptCodes.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/SelectDemoElection.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Election/SelectElection.vue": {
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "no-unused-vars 'e' is defined but never used.": 1,
+      "no-unused-vars 'props' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Election/Show.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'PublicDigitFooter' is defined but never used.": 1,
+      "no-unused-vars 'PublicDigitHeader' is defined but never used.": 1,
+      "no-unused-vars 'electionStarted' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/SubmitForApproval.vue": {
+      "no-undef 'route' is not defined.": 3,
+      "no-unused-vars 'usePage' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Timeline.vue": {
+      "no-unused-vars 'onMounted' is defined but never used.": 1,
+      "no-unused-vars 'props' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/TimelineView.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Election/Viewboard.vue": {
+      "no-unused-vars 'user' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Elections/Settings/Index.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Elections/Voters/Import.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Elections/Voters/ImportTutorial.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Elections/Voters/Index.vue": {
+      "no-undef 'route' is not defined.": 9,
+      "no-unused-vars 'ElectionLifecycleStates' is defined but never used.": 1,
+      "no-unused-vars 'suspendVoter' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Finance/Income/Create.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCard\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCardLogo\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetCheckbox\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Finance/Income/IncomeSubmit.vue": {
+      "vue/require-v-for-key Elements in iteration expect to have 'v-bind:key' directives.": 1
+    },
+    "resources/js/Pages/Finance/Income/Verify.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Finance/Index.vue": {
+      "vue/no-unused-components The \"NrnaLayout\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Finance/Outcome/Create.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetAuthenticationCardLogo\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"JetCheckbox\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Finance/Outcome/OutcomeSubmit.vue": {
+      "vue/require-v-for-key Elements in iteration expect to have 'v-bind:key' directives.": 1
+    },
+    "resources/js/Pages/Finance/Outcome/Verify.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Finance/Thankyou.vue": {
+      "no-unused-vars 'JetAuthenticationCard' is defined but never used.": 1,
+      "no-unused-vars 'JetAuthenticationCardLogo' is defined but never used.": 1,
+      "no-unused-vars 'JetCheckbox' is defined but never used.": 1,
+      "no-unused-vars 'JetInput' is defined but never used.": 1,
+      "no-unused-vars 'JetLabel' is defined but never used.": 1,
+      "no-unused-vars 'JetValidationErrors' is defined but never used.": 1,
+      "vue/no-unused-components The \"JetButton\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Guides/NewsletterGuide.vue": {
+      "no-unused-vars 'CheckCircleIcon' is defined but never used.": 1,
+      "no-unused-vars 'XMarkIcon' is defined but never used.": 1,
+      "no-unused-vars 'watch' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Legal/PrivacyPolicy.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Legal/TermsOfService.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Marketing/Vereinswahlen.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Members/Index.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1
+    },
+    "resources/js/Pages/Message/Index.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'router' is defined but never used.": 1
+    },
+    "resources/js/Pages/Organisations/CandidacyCreate.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/CandidacyList.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Candidates.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'Link' is defined but never used.": 1
+    },
+    "resources/js/Pages/Organisations/Create.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/ElectionCommission.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/ElectionOfficers/Accepted.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/ElectionOfficers/Index.vue": {
+      "no-undef 'route' is not defined.": 3,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Elections/Index.vue": {
+      "vue/no-reserved-component-names Name \"Button\" is reserved in HTML.": 1
+    },
+    "resources/js/Pages/Organisations/Index.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Members/Import.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Members/ImportTutorial.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Applications/Index.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Applications/Show.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Apply.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Dashboard/Index.vue": {
+      "no-undef 'route' is not defined.": 11,
+      "no-unused-vars 'CreditCardIcon' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Member/FeeCreate.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'Link' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Member/Fees.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Member/Finance.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Member/RenewModal.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Newsletter/Create.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Newsletter/Edit.vue": {
+      "no-empty Empty block statement.": 1,
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'axios' is defined but never used.": 1,
+      "no-unused-vars 'watch' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Newsletter/Index.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Newsletter/Show.vue": {
+      "no-empty Empty block statement.": 1,
+      "no-undef 'route' is not defined.": 3,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Participants/Import.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'usePage' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/PublicApply.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Membership/Types/Index.vue": {
+      "no-undef 'route' is not defined.": 3,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Partials/CandidacyApplicationForm.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Partials/DemoResultsSection.vue": {
+      "no-unused-vars 'router' is defined but never used.": 1
+    },
+    "resources/js/Pages/Organisations/Partials/DemoSetupButton.vue": {
+      "vue/no-mutating-props Unexpected mutation of \"demoStatus\" prop.": 1
+    },
+    "resources/js/Pages/Organisations/Participants/Index.vue": {
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1
+    },
+    "resources/js/Pages/Organisations/Posts.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Settings/Index.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Pages/Organisations/Show.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'Link' is defined but never used.": 1,
+      "no-unused-vars 'SectionCard' is defined but never used.": 1,
+      "no-unused-vars 'StatusBadge' is defined but never used.": 1,
+      "no-unused-vars 'ref' is defined but never used.": 1,
+      "no-unused-vars 't' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Users/Import.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/VoterHub.vue": {
+      "no-unused-vars 'resolveComponent' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Organisations/Voters.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Pages/Post/IndexPost.vue": {
+      "no-unused-vars 'Head' is defined but never used.": 1,
+      "vue/no-reserved-component-names Name \"Dialog\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Table\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'p' is not defined.": 1,
+      "vue/no-undef-properties 'queryBuilderProps' is not defined.": 1,
+      "vue/no-undef-properties 'setQueryBuilder' is not defined.": 1,
+      "vue/no-undef-properties 'showColumn' is not defined.": 1,
+      "vue/no-undef-properties 'sortBy' is not defined.": 1,
+      "vue/no-unused-components The \"AppLayout\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Dialog\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogOverlay\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogTitle\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionChild\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionRoot\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Profile/Show.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Public/ElectionArchitecture.vue": {
+      "no-unused-vars 'props' is assigned a value but never used.": 1,
+      "no-unused-vars 'setLocale' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Result/Index.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-reserved-component-names Name \"Button\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/RoleSelection/Index.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Student/Create.vue": {
+      "no-unused-vars 'ShowCheckbox' is defined but never used.": 1,
+      "no-unused-vars 'useForm' is defined but never used.": 1,
+      "vue/no-unused-components The \"AppLayout\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Student/Show.vue": {
+      "no-unused-vars 'router' is defined but never used.": 1
+    },
+    "resources/js/Pages/Teams/Create.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Tutorials/ElectionJourney.vue": {
+      "no-unused-vars 'ref' is defined but never used.": 1
+    },
+    "resources/js/Pages/Tutorials/ElectionSettings.vue": {
+      "no-unused-vars 'activeSection' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Tutorials/GovernanceLevelsTutorial.vue": {
+      "no-unused-vars 'bjpLevels' is assigned a value but never used.": 1,
+      "no-unused-vars 'congressLevels' is assigned a value but never used.": 1,
+      "no-unused-vars 'nrnaLevels' is assigned a value but never used.": 1,
+      "no-unused-vars 'spdLevels' is assigned a value but never used.": 1
+    },
+    "resources/js/Pages/Tutorials/MembershipModes.vue": {
+      "no-unused-vars 'computed' is defined but never used.": 1
+    },
+    "resources/js/Pages/Tutorials/OrganisationCreateTutorial.vue": {
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "no-unused-vars 'page' is assigned a value but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Tutorials/TutorialHub.vue": {
+      "no-redeclare 'useI18n' is already defined.": 1
+    },
+    "resources/js/Pages/User/EditProfile.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"JetCheckbox\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/User/Index.vue": {
+      "no-undef 'route' is not defined.": 4,
+      "no-unused-vars 'router' is defined but never used.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'params.user_id' is not defined.": 1,
+      "vue/no-unused-components The \"Sendmessage\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Vote/Create.vue": {
+      "no-undef 'posts' is not defined.": 1,
+      "no-unused-vars 'JetInput' is defined but never used.": 1,
+      "no-unused-vars 'ShowCheckbox' is defined but never used.": 1,
+      "no-unused-vars 'tot_posts' is assigned a value but never used.": 1,
+      "no-useless-assignment The value assigned to 'selected_candis' is not used in subsequent statements.": 1,
+      "vue/no-reserved-component-names Name \"Button\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'agree_button' is not defined.": 1,
+      "vue/no-undef-properties 'errors' is not defined.": 1,
+      "vue/no-undef-properties 'forEach' is not defined.": 1,
+      "vue/no-undef-properties 'onlyUnique' is not defined.": 1,
+      "vue/no-undef-properties 'selectedArray' is not defined.": 1,
+      "vue/no-unused-components The \"Card\" component has been registered but not used.": 1,
+      "vue/no-use-v-if-with-v-for This 'v-if' should be moved to the wrapper element.": 1
+    },
+    "resources/js/Pages/Vote/CreateVote.vue": {
+      "no-unused-vars 'AppLayout' is defined but never used.": 1,
+      "no-unused-vars 'NrnaLayout' is defined but never used.": 1,
+      "no-useless-assignment The value assigned to 'candiArray' is not used in subsequent statements.": 1,
+      "vue/no-undef-properties 'agree_button' is not defined.": 1,
+      "vue/no-undef-properties 'find_selected_ids' is not defined.": 1,
+      "vue/no-unused-components The \"JetInput\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"ShowCheckbox\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Vote/CreateVotingPage.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'e' is defined but never used.": 2
+    },
+    "resources/js/Pages/Vote/DemoVote/Agreement.vue": {
+      "no-undef 'route' is not defined.": 2
+    },
+    "resources/js/Pages/Vote/DemoVote/Create.vue": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/CreateVotingPage.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-undef 'scrollToFirstError' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/PublicResult.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'usePage' is defined but never used.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/ThankYou.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/Verify.vue": {
+      "no-useless-escape Unnecessary escape character: \\/.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/VerifyVotingCode.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'formatCongratulations' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/DemoVote/VoteShow.vue": {
+      "no-undef 'route' is not defined.": 3
+    },
+    "resources/js/Pages/Vote/Verify.vue": {
+      "no-useless-escape Unnecessary escape character: \\/.": 1,
+      "vue/no-unused-components The \"JetValidationErrors\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Vote/VoteDenied.vue": {
+      "no-unused-vars 'err' is defined but never used.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Pages/Vote/VoteDisplay.vue": {
+      "vue/no-use-v-if-with-v-for This 'v-if' should be moved to the wrapper element.": 2
+    },
+    "resources/js/Pages/Vote/VoteFinal.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'e' is defined but never used.": 1,
+      "no-unused-vars 'type' is defined but never used.": 1
+    },
+    "resources/js/Pages/Vote/VoteShow.vue": {
+      "no-undef 'route' is not defined.": 5,
+      "vue/no-mutating-props Unexpected mutation of \"vote_data\" prop.": 1
+    },
+    "resources/js/Pages/Vote/VoteShowVerify.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "vue/no-unused-components The \"VoteFinal\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Vote/VoteVerify.vue": {
+      "no-useless-escape Unnecessary escape character: \\/.": 1,
+      "vue/no-unused-components The \"JetValidationErrors\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Voter/IndexVoter.vue": {
+      "no-undef 'route' is not defined.": 2,
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "no-unused-vars 'defineComponent' is defined but never used.": 1,
+      "no-unused-vars 'page' is defined but never used.": 2,
+      "no-unused-vars 'ref' is defined but never used.": 1,
+      "no-unused-vars 'router' is defined but never used.": 1,
+      "vue/no-reserved-component-names Name \"Dialog\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Link\" is reserved in HTML.": 1,
+      "vue/no-reserved-component-names Name \"Table\" is reserved in HTML.": 1,
+      "vue/no-undef-properties 'queryBuilderProps' is not defined.": 1,
+      "vue/no-undef-properties 'setQueryBuilder' is not defined.": 1,
+      "vue/no-undef-properties 'showColumn' is not defined.": 1,
+      "vue/no-undef-properties 'sortBy' is not defined.": 1,
+      "vue/no-unused-components The \"Dialog\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogOverlay\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"DialogTitle\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"Sendmessage\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionChild\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TransitionRoot\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Welcome.vue": {
+      "vue/no-undef-properties 'route' is not defined.": 1,
+      "vue/no-unused-components The \"NGOFeaturesSection\" component has been registered but not used.": 1,
+      "vue/no-unused-components The \"TestimonialsSection\" component has been registered but not used.": 1
+    },
+    "resources/js/Pages/Welcome/Dashboard.vue": {
+      "no-undef 'route' is not defined.": 1,
+      "vue/no-undef-properties 'route' is not defined.": 1
+    },
+    "resources/js/Shared/ShowCandidate.vue": {
+      "no-unused-vars 'computed' is defined but never used.": 1,
+      "vue/prefer-import-from-vue Import from 'vue' instead of '@vue/runtime-core'.": 1
+    },
+    "resources/js/Shared/Timeline/TimelineFooter.vue": {
+      "vue/valid-template-root The template requires child element.": 1
+    },
+    "resources/js/app.js": {
+      "no-unused-vars 'useGeoLocation' is defined but never used.": 1
+    },
+    "resources/js/composables/useCsrfRequest.js": {
+      "no-undef 'route' is not defined.": 1,
+      "no-unused-vars 'e' is defined but never used.": 1
+    },
+    "resources/js/composables/useMeta.js": {
+      "no-unused-vars 'e' is defined but never used.": 1
+    },
+    "resources/js/composables/useOrganisationCreation.js": {
+      "no-undef 'route' is not defined.": 1
+    },
+    "resources/js/ziggy.js": {
+      "no-useless-escape Unnecessary escape character: \\/.": 954
+    }
   }
 }

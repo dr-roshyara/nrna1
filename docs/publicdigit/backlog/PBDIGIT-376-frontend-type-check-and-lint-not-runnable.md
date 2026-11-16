@@ -41,6 +41,25 @@
 
 **Checks:** suite 417 pass / 4 baseline fails / 3 skipped; design check 91; build succeeds.
 
+## Verification and strengthening (2026-11-16, Principal review)
+**The confirmed weakness:** the v1 ratchet compared error **counts** per file, so a new error replacing an old one passed.
+
+**The fix (test-first; spec 7 → 15, RED on the missing functions → GREEN):**
+- per-diagnostic **fingerprints** with multiplicity; baseline version 2;
+- a fail-safe for a missing baseline, a wrong version, a tool crash and non-JSON ESLint output;
+- `--init` refuses whenever a baseline was ever committed;
+- `--migrate-v1` refuses any per-file rise.
+
+**On real code:**
+- **migration:** totals unchanged at 35 / 1,582;
+- **a same-count replacement in `PublicDigitHeader.vue` was caught** (exit 1), then reverted (exit 0).
+
+**Config verified:** ESLint rules carried over unchanged (`--print-config`); the type-check scope is 479 `resources/js` files, no worktrees.
+
+**CI:** no workflow runs any frontend check. That is **PBDIGIT-377** (proposal, needs approval).
+
+**Checks:** suite 425 pass / 4 baseline fails / 3 skipped; design check 91; build succeeds.
+
 ## Found, not changed
 - **A peer conflict that already existed:** `laravel-vite-plugin` 2.1.0 requires `vite ^7`; the project has `vite ^6.4.3`. Every `npm install` needs `--legacy-peer-deps`. That is a separate decision (upgrade Vite, or pin the plugin).
 - **The old errors themselves** (1,582 / 35) are left to pay down per file with `--shrink`.
