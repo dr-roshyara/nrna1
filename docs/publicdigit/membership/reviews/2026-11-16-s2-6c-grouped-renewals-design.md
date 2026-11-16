@@ -1,6 +1,6 @@
 # S2-6c design: grouped renewals and atomic annulment (PBDIGIT-354), 2026-11-16
 
-**Status:** design from accepted texts; **no code yet.** Two questions for the Principal (§6). Code state: `72d66cc30`.
+**Status:** design from accepted texts. **§6 DECIDED 2026-11-16:** Q-25 A → **D-274** (refuse future-dated renewals); Q-26 A → **D-275** (no group event now). *(History: two questions for the Principal.)* Code state: `72d66cc30`.
 **Sources:**
 - contract `2026-11-16-s2-6-push-message-contract-proposal.md` (D-249, D-257): §3 `group`, §4 renewal items, §5 fact ids, §8 one transaction, §9 marker;
 - D-177 C-3, H-2, M-2, M-8, L-3, L-4;

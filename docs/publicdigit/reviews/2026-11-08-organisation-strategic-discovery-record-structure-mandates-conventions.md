@@ -1809,3 +1809,14 @@ Source: `docs/publicdigit/membership/reviews/2026-11-16-s2-completion-decision-p
 | D-273 | **(Q-17 A) An annulment by `partId` whose target produced several facts (a grouped renewal)** sets aside **all** of them **in one transaction, all or nothing**: if any one cannot be annulled, nothing changes and the outcome is `inapplicable` with the reason; one `applied` outcome names every fact (D-73, "never partial"). | direct, 2026-11-16 |
 
 **Next free: D-274.** No production migration or release is authorised by these decisions (PBDIGIT-359).
+
+### 11.151 Decisions D-274 … D-275 (PBDIGIT-354 S2-6c: grouped renewals)
+
+Source: `docs/publicdigit/membership/reviews/2026-11-16-s2-6c-grouped-renewals-design.md` (`987d138cf`) §6. Explicit Principal answers of 2026-11-16 to a direct question: Q-25 "A: refuse it", Q-26 "A: no event now".
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-274 | **(Q-25 A) A future-dated renewal part is refused**: outcome `inapplicable(renewal-has-no-future-date)`, final, as D-271 for annulments. D-205 (3) and D-270's "exactly two exceptions" stand; a renewal is sent on its effective date (Governance may hold it). D-246's holding applies to exclusions only. | direct, 2026-11-16 |
+| D-275 | **(Q-26 A) No `RenewalGroupApplied` outbox event now.** D-248 governs: a group's outcome is its part's recorded outcome, queried per part. D-177 M-2's event is deferred until Governance S3 names a consumer. M-2's marker (M-8 uniqueness) stands. | direct, 2026-11-16 |
+
+**Next free: D-276.**
