@@ -27,9 +27,9 @@
 - **Architecture:** `ReferenceGeographyDomainPurity`, `ReferenceGeographyNoBypass`, and the import bans on the legacy, Organisation, Membership, Governance and Identity internals.
 - **Tests:** the Geography unit suite and the PostgreSQL concurrency matrix (guide 19).
 
-## Next read capability (proposed, not built)
+## G-M2 read capability (implemented 2026-11-16; guide 38)
 
-**G-M2** (PBDIGIT-369): search, publication history, publication detail with approval status, and (with G-Q1) a place's publications.
+**G-M2** (PBDIGIT-369; D-263 … D-265): search, publication history, publication detail with approval status, and a place's publications (`publicationsConcerning`, D-264).
 - **Contract:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-m2-read-contract-proposal.md`.
 - **Same conventions as M1:** Inertia GET pages, knowledge pinned by `{position}`, `?date=`, published types only.
 

@@ -44,4 +44,5 @@
 | M1-1b (PBDIGIT-355) | [The published hierarchy queries `topLevelAt` and `childrenInAnySchemeOf`](35_m1_hierarchy_queries.md) | implemented 2026-11-15 (Principal: "Extend the contract") |
 | M1-2 (PBDIGIT-355) | [Frontend M1, step 2: the explorer pages (Vue, i18n, design system)](36_m1_explorer_pages.md) | implemented 2026-11-15; includes administrator deployment notes; F1–F4 fixes and the accessibility/browser audit 2026-11-16 |
 | Map | [Architecture map and reading order](37_architecture_map_and_reading_order.md) | 2026-11-16 (consolidation; no new design) |
+| G-M2 (PBDIGIT-369) | [Read routes: search, publication history, approval status, a place's publications; the frontend contract](38_g_m2_read_routes_and_frontend_contract.md) | implemented 2026-11-16; not accepted |
 | Readiness | [Production prerequisites and the next safe implementation point](38_production_prerequisites_and_next_safe_point.md) | 2026-11-16 (P-1 … P-5; administrator rule: no production migrate) |

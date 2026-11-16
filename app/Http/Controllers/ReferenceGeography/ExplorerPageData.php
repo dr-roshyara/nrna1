@@ -6,7 +6,9 @@ namespace App\Http\Controllers\ReferenceGeography;
 
 use App\Contexts\ReferenceGeography\Application\Published\GeographyReadModel;
 use App\Contexts\ReferenceGeography\Application\Published\Knowledge;
+use App\Contexts\ReferenceGeography\Application\Published\LookupMatch;
 use App\Contexts\ReferenceGeography\Application\Published\Place;
+use App\Contexts\ReferenceGeography\Application\Published\PublicationEntry;
 
 /**
  * PBDIGIT-355 (frontend M1): page data for the read-only Geography explorer, composed ONLY from Reference Geography's
@@ -78,6 +80,109 @@ final class ExplorerPageData
             'parents' => $parents,
             'children' => self::byScheme(self::sorted($children)),
         ];
+    }
+
+    /**
+     * PBDIGIT-369 G-M2-1: lookup results, best first, each with its label and a link at the same position and date.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function search(string $text, ?string $withinUnitId, ?string $scheme, int $limit): array
+    {
+        return array_map(fn (LookupMatch $m): array => [
+            'unitId' => $m->unitId,
+            'label' => $this->labelOf($m->unitId),
+            'quality' => $m->quality,
+            'matchedOn' => $m->matchedOn,
+            'matchedValue' => $m->matchedValue,
+            'detail' => $m->detail,
+            'partial' => $m->partial,
+            'mergedInto' => $m->mergedInto === null ? null : ['unitId' => $m->mergedInto, 'placeUrl' => $this->url($m->mergedInto)],
+            'placeUrl' => $this->url($m->unitId),
+        ], $this->geography->lookup($text, $this->validDate, $this->knowledge, $withinUnitId, $scheme, $limit));
+    }
+
+    /**
+     * PBDIGIT-369 G-M2-2: publications after $after, ascending, up to the knowledge.
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function publications(int $after, int $limit): array
+    {
+        return array_map($this->entry(...), $this->geography->publicationsSince($after, $this->knowledge, $limit));
+    }
+
+    /**
+     * PBDIGIT-369 G-M2-3: one publication and its D-90 approval, as known at the knowledge; null if not published by then.
+     *
+     * @return array{entry: array<string, mixed>, approval: ?array<string, mixed>}|null
+     */
+    public function publication(int $position): ?array
+    {
+        $found = $this->geography->publicationsSince($position - 1, $this->knowledge, 1);
+        if ($found === [] || $found[0]->position !== $position) {
+            return null;
+        }
+        $approval = $this->geography->approvalStatus($position, $this->knowledge);
+
+        return [
+            'entry' => $this->entry($found[0]),
+            'approval' => $approval === null ? null : [
+                'status' => $approval->status,
+                'knownAt' => $approval->knownAt,
+                'correctedAt' => $approval->correctedAt,
+                'events' => $approval->events,
+            ],
+        ];
+    }
+
+    /**
+     * PBDIGIT-369 G-M2-4 (D-264): the place's publications, newest first, at most $limit, with each revision's approval
+     * status; and whether there are more.
+     *
+     * @return array{0: list<array<string, mixed>>, 1: bool}
+     */
+    public function placePublications(string $unitId, int $limit): array
+    {
+        $found = $this->geography->publicationsConcerning($unitId, $this->knowledge, $limit + 1);
+        $list = array_map(fn (PublicationEntry $e): array => [
+            'position' => $e->position,
+            'kind' => $e->kind,
+            'approvalStatus' => $e->kind === 'revision' ? $this->geography->approvalStatus($e->position, $this->knowledge)?->status : null,
+            'detailUrl' => $this->detailUrl($e->position),
+        ], array_slice($found, 0, $limit));
+
+        return [$list, count($found) > $limit];
+    }
+
+    /** @return array<string, mixed> */
+    private function entry(PublicationEntry $e): array
+    {
+        return [
+            'position' => $e->position,
+            'recordedAt' => $e->recordedAt,
+            'kind' => $e->kind,
+            'noticeKind' => $e->noticeKind,
+            'concernsPosition' => $e->concernsPosition,
+            'correctsPosition' => $e->correctsPosition,
+            'claimKinds' => $e->claimKinds,
+            'subjects' => array_map(fn (string $unitId): array => ['unitId' => $unitId, 'label' => $this->labelOf($unitId), 'placeUrl' => $this->url($unitId)], $e->subjects),
+            'merges' => $e->merges,
+            'detailUrl' => $this->detailUrl($e->position),
+        ];
+    }
+
+    /** @return array{value: ?string, kind: string, language: ?string} */
+    private function labelOf(string $unitId): array
+    {
+        $place = $this->geography->place($unitId, $this->validDate, $this->knowledge);
+
+        return $place === null ? ['value' => null, 'kind' => 'none', 'language' => null] : $this->label($place);
+    }
+
+    private function detailUrl(int $publication): string
+    {
+        return route('geography.publication', ['position' => $this->knowledge->position, 'publication' => $publication, 'date' => $this->validDate], false);
     }
 
     /** @return array<string, mixed> */

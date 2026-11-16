@@ -1,0 +1,11 @@
+G01 any claim naming the unit counts           tests:10   KILLED (assertions)  the_publications_concerning_a_plac;
+G02 oldest first                               tests:10   KILLED (assertions)  a_place_lists_its_publications_new;the_publications_concerning_a_plac;
+G03 the knowledge bound dropped                tests:10   KILLED (assertions)  a_place_lists_its_publications_new;the_publications_concerning_a_plac;
+G04 the limit ignored                          tests:10   KILLED (assertions)  the_publications_concerning_a_plac;
+G05 nextAfter always null                      tests:10   KILLED (assertions)  history_pages_by_position_and_neve;
+G06 detail of another publication accepted     tests:10   SURVIVED  
+G07 more always false                          tests:10   SURVIVED  
+G08 approval status not looked up              tests:10   KILLED (assertions)  a_place_lists_its_publications_new;
+G09 search links at another position           tests:10   KILLED (assertions)  history_pages_by_position_and_neve;search_finds_a_published_place_and;
+G10 the place limit not checked                tests:19   KILLED (assertions)  publications_concerning_refuses_a_;
+survivors: 2; unexpected (survived without an argued equivalence, or not run): 2

@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **G-M2 implemented (PBDIGIT-369 done, implementation scope); handed to Session B**
+*Written by Claude (Session A). Additive.*
+- **Decided:** D-263 … D-265 (`2756ad84c`).
+- **Built test-first:**
+  - `publicationsConcerning` in the published contract, with a trigram index on `refgeo_claims.slot_key` (`333dc509f`);
+  - three GET routes plus the place-page props (guide 38).
+- **Handover to Session B:** `.claude/20261116-session-a-to-session-b-g-m2-read-contract-handover.md`.
+- **Not accepted; production still gated** by P-1, P-3 and PBDIGIT-359. **Administrator note:** `pg_trgm` extension.
+- **Next:** Membership D-262, then S2-6b; Q-17 before S2-6c.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **G-M2 read contract PROPOSED (PBDIGIT-369); waiting on approval, G-Q1, Q-F6**
 *Written by Claude (Session A). Additive.*
 - **Contract:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-m2-read-contract-proposal.md`.

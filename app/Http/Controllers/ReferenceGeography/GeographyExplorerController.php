@@ -24,6 +24,10 @@ final class GeographyExplorerController
 {
     /** The frontend locale codes (SetLocale) as language codes: `np` is Nepal's country code, Nepali is `ne`. */
     private const LANGUAGES = ['en' => 'en', 'de' => 'de', 'np' => 'ne'];
+    /** PBDIGIT-369 G-M2 defaults (proposal §C) */
+    private const SEARCH_LIMIT = 20;
+    private const HISTORY_LIMIT = 50;
+    private const PLACE_PUBLICATIONS = 20;
 
     public function __construct(private readonly GeographyReadModel $geography)
     {
@@ -56,12 +60,72 @@ final class GeographyExplorerController
     public function place(Request $request, int $position, string $unitId): Response
     {
         $date = $this->validDate($request);
-        $place = $this->pageData($this->pinned($position), $date)->place($unitId);
+        $data = $this->pageData($this->pinned($position), $date);
+        $place = $data->place($unitId);
         if ($place === null) {
             abort(404);
         }
+        // PBDIGIT-369 G-M2-4 (D-264): the place's publications, newest first, with their approval status
+        [$publications, $more] = $data->placePublications($unitId, self::PLACE_PUBLICATIONS);
 
-        return Inertia::render('ReferenceGeography/Place', $this->common($position, $date) + ['place' => $place]);
+        return Inertia::render('ReferenceGeography/Place', $this->common($position, $date) + [
+            'place' => $place,
+            'publications' => $publications,
+            'publicationsMore' => $more,
+            'publicationsUrl' => route('geography.publications', ['position' => $position, 'date' => $date], false),
+        ]);
+    }
+
+    /** PBDIGIT-369 G-M2-1: which places a name or code may mean, at the pinned position and the valid date. A suggestion only (D-79). */
+    public function search(Request $request, int $position): Response
+    {
+        $v = $request->validate([
+            'q' => ['required', 'string', 'max:100'],
+            'date' => ['nullable', 'date_format:Y-m-d'],
+            'within' => ['nullable', 'uuid', 'required_with:scheme'],
+            'scheme' => ['nullable', 'string', 'max:64', 'required_with:within'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:50'],
+        ]);
+        $date = (string) ($v['date'] ?? now()->toDateString());
+        $data = $this->pageData($this->pinned($position), $date);
+
+        return Inertia::render('ReferenceGeography/Search', $this->common($position, $date) + [
+            'query' => $v['q'],
+            'results' => $data->search($v['q'], $v['within'] ?? null, $v['scheme'] ?? null, (int) ($v['limit'] ?? self::SEARCH_LIMIT)),
+        ]);
+    }
+
+    /** PBDIGIT-369 G-M2-2: the publications after `after`, in order, up to the pinned position; paged by position. */
+    public function publications(Request $request, int $position): Response
+    {
+        $v = $request->validate([
+            'after' => ['nullable', 'integer', 'min:0'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'date' => ['nullable', 'date_format:Y-m-d'],
+        ]);
+        $date = (string) ($v['date'] ?? now()->toDateString());
+        $limit = (int) ($v['limit'] ?? self::HISTORY_LIMIT);
+        $entries = $this->pageData($this->pinned($position), $date)->publications((int) ($v['after'] ?? 0), $limit);
+
+        return Inertia::render('ReferenceGeography/Publications', $this->common($position, $date) + [
+            'entries' => $entries,
+            'nextAfter' => count($entries) === $limit ? $entries[$limit - 1]['position'] : null,
+        ]);
+    }
+
+    /** PBDIGIT-369 G-M2-3: one publication and its D-90 approval status and history, as known at the pinned position. */
+    public function publication(Request $request, int $position, int $publication): Response
+    {
+        $date = $this->validDate($request);
+        if ($publication < 1 || $publication > $position) {
+            abort(404);
+        }
+        $detail = $this->pageData($this->pinned($position), $date)->publication($publication);
+        if ($detail === null) {
+            abort(404);
+        }
+
+        return Inertia::render('ReferenceGeography/Publication', $this->common($position, $date) + $detail);
     }
 
     private function pinned(int $position): Knowledge
