@@ -70,3 +70,27 @@ export interface ExplorerProps extends CommonProps {
 export interface PlacePageProps extends CommonProps {
   place: PlaceProfile
 }
+
+// PBDIGIT-370 F4.1: G-M2 search (Session A 2ca91c381; guide 38 §1; ExplorerPageData::search). A match is a
+// SUGGESTION of an official place; it never places anyone (D-79).
+export type MatchQuality = 'exact' | 'very_high' | 'high' | 'medium' | 'low'
+
+export interface SearchMatch {
+  unitId: string
+  label: PlaceLabel
+  quality: MatchQuality
+  matchedOn: 'name' | 'identifier'
+  matchedValue: string
+  /** a name's "language/type", or an identifier's namespace */
+  detail: string
+  /** matched through a run of the name's words, not the whole name */
+  partial: boolean
+  mergedInto: { unitId: string; placeUrl: string } | null
+  placeUrl: string
+}
+
+export interface SearchPageProps extends CommonProps {
+  query: string
+  /** best first, as the backend orders them */
+  results: SearchMatch[]
+}

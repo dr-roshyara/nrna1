@@ -1,0 +1,40 @@
+# PBDIGIT-370: Frontend F4, Reference Geography G-M2 screens
+
+**Status:** IN PROGRESS (2026-11-16). **F4.1 DONE**; F4.2, F4.3 and F4.4 open. · **Context:** Reference Geography (read-only explorer) · **Session:** B (frontend) · **Consumes:** PBDIGIT-369 (Session A, `2ca91c381`; guide 38) · **Request:** PBDIGIT-365 (G-M2)
+
+## Scope (Principal F4 instruction; D-263 … D-265)
+| Slice | Contract | Status |
+|---|---|---|
+| F4.1 Search | `geography.search` → `ReferenceGeography/Search` | **DONE 2026-11-16** |
+| F4.2 Publication history | `geography.publications` → `ReferenceGeography/Publications` (`entries[]`, `nextAfter`) | open |
+| F4.3 Publication and D-90 approval status | `geography.publication` → `ReferenceGeography/Publication` (`entry`, `approval`) | open |
+| F4.4 A place's publications | `geography.place` new props `publications[]`, `publicationsMore`, `publicationsUrl` | open |
+
+**Out of scope:**
+- the date picker (Q-F7, open);
+- any write UI;
+- any link to address, unit or committee (D-79, D-80, D-147).
+
+## Acceptance (per slice)
+- RED → GREEN with the contract's real shapes;
+- en/de/np;
+- one `h1`, labelled controls, text over colour;
+- full suite without new failures; design check ≤ 91; build succeeds;
+- browser at 375/768/1280 px;
+- guide `developer_guide/frontend/04` updated.
+
+The story is Done when all four slices are.
+
+## Progress
+- 2026-11-16: **F4.1 search DONE.**
+  - **Files:** `Components/ReferenceGeography/PlaceSearchForm.vue` (new), `Pages/ReferenceGeography/Search.vue` (new), the Explorer carries the form, types `MatchQuality`/`SearchMatch`/`SearchPageProps`, `search.*` texts in en/de/np.
+  - **Tests:**
+    - `Search.spec.js` 17 tests: RED (module missing) → GREEN 16, plus 1 more after the browser check (the name didn't look like a link, so it now uses `PlaceLabelText link`);
+    - 2 deliberate bugs caught (raw quality code: 3 tests; wrong position: 2 tests);
+    - the M1 spec needed `useForm` and `ziggy-js` mocks (no assertion changed).
+  - **Checks:** suite 382 pass / 4 fail (the known Election baseline, 6 files) / 3 skipped; architecture guards green; design check 91; build succeeds. Headless Firefox (synthetic): 375 px np, 768 px de, 1280 px en, and 375 px empty with a backend error.
+  - **Contract check:** guide 38 and the code agree. The pinned pages answer **404** for an unavailable position; only `/geography` can give 503 (`GeographyExplorerController::pinned`, `entry`).
+  - **Limitation:** validation messages are Laravel's server texts, shown as received.
+
+## Traceability
+PBDIGIT-369 · PBDIGIT-365 · D-79, D-80, D-147, D-263 … D-265 · guide `developer_guide/frontend/04_geography_g_m2_screens.md`.

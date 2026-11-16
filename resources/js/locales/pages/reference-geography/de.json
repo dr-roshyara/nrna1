@@ -29,5 +29,29 @@
     "noChildren": "Keine veröffentlichten Orte innerhalb dieses Ortes.",
     "scheme": "Gliederung: {scheme}",
     "none": "Nichts veröffentlicht"
+  },
+  "search": {
+    "title": "Offizielle Orte suchen",
+    "label": "Ortsname oder Code",
+    "submit": "Suchen",
+    "searching": "Suche läuft…",
+    "suggestion": "Ergebnisse sind Vorschläge offizieller Orte. Eine Suche ordnet niemanden einem Ort zu.",
+    "count": "{n} Ergebnis | {n} Ergebnisse",
+    "emptyTitle": "Kein offizieller Ort passt zu „{query}“.",
+    "emptyDescription": "Versuchen Sie eine andere Schreibweise, einen kürzeren Namen oder einen offiziellen Code.",
+    "matchedName": "Gefundener Name: {value} ({detail})",
+    "matchedNameShort": "Gefundener Name: {value}",
+    "matchedCode": "Gefundener Code: {value} ({detail})",
+    "matchedCodeShort": "Gefundener Code: {value}",
+    "partial": "Ein Teil des Namens wurde gefunden",
+    "mergedInto": "Den Ort öffnen, mit dem dieser zusammengelegt wurde",
+    "back": "Zurück zum Explorer",
+    "quality": {
+      "exact": "Genaue Übereinstimmung",
+      "very_high": "Sehr ähnliche Übereinstimmung",
+      "high": "Ähnliche Übereinstimmung",
+      "medium": "Mögliche Übereinstimmung",
+      "low": "Schwache Übereinstimmung"
+    }
   }
 }

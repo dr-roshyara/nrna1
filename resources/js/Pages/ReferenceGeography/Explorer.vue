@@ -9,6 +9,9 @@
 
       <KnownAtBanner :known-at="knownAt" :valid-date="validDate" />
 
+      <!-- PBDIGIT-370 F4.1: search the official places at this same position (G-M2-1) -->
+      <PlaceSearchForm :position="knownAt.position" :valid-date="validDate" />
+
       <Card v-if="empty" padding="none">
         <EmptyState
           :heading-level="2"
@@ -41,6 +44,7 @@ import Card from '@/Components/Card.vue'
 import EmptyState from '@/Components/EmptyState.vue'
 import KnownAtBanner from '@/Components/ReferenceGeography/KnownAtBanner.vue'
 import PlaceLabelText from '@/Components/ReferenceGeography/PlaceLabelText.vue'
+import PlaceSearchForm from '@/Components/ReferenceGeography/PlaceSearchForm.vue'
 import type { PropType } from 'vue'
 import type { KnownAt, PlaceSummary } from '@/types/referenceGeography'
 

@@ -11,7 +11,10 @@ import np from '@/locales/pages/reference-geography/np.json'
 vi.mock('@inertiajs/vue3', () => ({
   Link: { props: ['href'], template: '<a :href="href"><slot /></a>' },
   Head: { props: ['title'], template: '<span data-head :title="title" />' },
+  // PBDIGIT-370 F4.1: the explorer now holds the search form (its behaviour is tested in Search.spec.js).
+  useForm: (data) => ({ ...data, errors: {}, processing: false, get: () => {} }),
 }))
+vi.mock('ziggy-js', () => ({ route: (name, params) => `/r/${name}/${params.position}` }))
 
 import Explorer from './Explorer.vue'
 import Place from './Place.vue'

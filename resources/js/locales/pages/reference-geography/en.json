@@ -29,5 +29,29 @@
     "noChildren": "No published places inside this one.",
     "scheme": "Scheme: {scheme}",
     "none": "None published"
+  },
+  "search": {
+    "title": "Search official places",
+    "label": "Place name or code",
+    "submit": "Search",
+    "searching": "Searching…",
+    "suggestion": "Results are suggestions of official places. A search never assigns anyone to a place.",
+    "count": "{n} result | {n} results",
+    "emptyTitle": "No official place matches “{query}”.",
+    "emptyDescription": "Try another spelling, a shorter name or an official code.",
+    "matchedName": "Matched name: {value} ({detail})",
+    "matchedNameShort": "Matched name: {value}",
+    "matchedCode": "Matched code: {value} ({detail})",
+    "matchedCodeShort": "Matched code: {value}",
+    "partial": "Matched part of the name",
+    "mergedInto": "Open the place it was merged into",
+    "back": "Back to the explorer",
+    "quality": {
+      "exact": "Exact match",
+      "very_high": "Very close match",
+      "high": "Close match",
+      "medium": "Possible match",
+      "low": "Weak match"
+    }
   }
 }
