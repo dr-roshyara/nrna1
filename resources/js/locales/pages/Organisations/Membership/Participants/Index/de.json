@@ -22,5 +22,8 @@
   "type_guest": "Gast",
   "type_election_committee": "Wahlausschuss",
   "expired": "Abgelaufen",
-  "active": "Aktiv"
+  "active": "Aktiv",
+  "pagination_label": "Seitennavigation",
+  "pagination_previous": "Zurück",
+  "pagination_next": "Weiter"
 }

@@ -112,20 +112,26 @@
           </table>
         </div>
 
-        <!-- Pagination -->
-        <div v-if="participants.last_page > 1" class="mt-6 flex justify-center gap-2">
+        <!-- Pagination. F1-2 (S-1): labels are text, never HTML. Laravel sends [previous, pages and '...', next];
+             previous/next are mapped by position to this page's own words, so no HTML entity is ever decoded. -->
+        <nav v-if="participants.last_page > 1" data-pagination :aria-label="t.pagination_label"
+             class="mt-6 flex justify-center gap-2">
           <Link
-            v-for="link in participants.links"
-            :key="link.label"
-            :href="link.url ?? '#'"
+            v-for="item in paginationItems"
+            :key="item.key"
+            :href="item.url ?? '#'"
+            :aria-current="item.active ? 'page' : undefined"
             :class="[
               'px-3 py-1 text-sm rounded border transition-colors',
-              link.active ? 'bg-primary-600 text-white border-primary-600' : 'bg-white text-neutral-600 border-neutral-300 hover:bg-neutral-50',
-              !link.url ? 'opacity-40 pointer-events-none' : ''
+              item.active ? 'bg-primary-600 text-white border-primary-600' : 'bg-white text-neutral-600 border-neutral-300 hover:bg-neutral-50',
+              !item.url ? 'opacity-40 pointer-events-none' : ''
             ]"
-            v-html="link.label"
-          />
-        </div>
+          >
+            <template v-if="item.kind === 'previous'"><span aria-hidden="true">«</span> {{ t.pagination_previous }}</template>
+            <template v-else-if="item.kind === 'next'">{{ t.pagination_next }} <span aria-hidden="true">»</span></template>
+            <template v-else>{{ item.label }}</template>
+          </Link>
+        </nav>
 
       </div>
     </main>
@@ -166,6 +172,19 @@ const filteredParticipants = computed(() => {
   const data = props.participants.data ?? []
   if (activeType.value === 'all') return data
   return data.filter(p => p.participant_type === activeType.value)
+})
+
+// F1-2: the paginator's first link is always "previous" and its last always "next" (Laravel linkCollection);
+// their server labels carry HTML entities, so they are replaced, not decoded. Index keys: '...' can repeat.
+const paginationItems = computed(() => {
+  const links = props.participants.links ?? []
+  return links.map((link, index) => ({
+    key: index,
+    url: link.url,
+    active: Boolean(link.active),
+    label: String(link.label ?? ''),
+    kind: index === 0 ? 'previous' : index === links.length - 1 ? 'next' : 'page',
+  }))
 })
 
 function typeLabel(type) {

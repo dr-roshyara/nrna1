@@ -22,5 +22,8 @@
   "type_guest": "Guest",
   "type_election_committee": "Election Committee",
   "expired": "Expired",
-  "active": "Active"
+  "active": "Active",
+  "pagination_label": "Pagination",
+  "pagination_previous": "Previous",
+  "pagination_next": "Next"
 }

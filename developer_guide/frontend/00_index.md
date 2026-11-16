@@ -6,3 +6,4 @@
 |---|---|---|---|
 | 01 | [The frontend architecture baseline in practice](01_frontend_architecture_baseline.md) | Principal directive 2026-11-16; PBDIGIT-361 | baseline ACCEPTED 2026-11-16 |
 | 02 | [Integrating a screen with an accepted backend contract](02_consumer_contract_integration.md) | PBDIGIT-365 (F0) | guide for upcoming work; no screen yet |
+| 03 | [Rendering server labels safely (no `v-html`): the pagination case](03_rendering_server_labels_safely.md) | PBDIGIT-366 (F1-2) | implemented |

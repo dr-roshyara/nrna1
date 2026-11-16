@@ -33,7 +33,7 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 
 ## Task checklist
 - [x] **F0:** consumer requirements, handover, PBDIGIT-365, guide 02, this plan
-- [ ] **F1-2:** `Participants/Index.vue` pagination without `v-html` (security, S-1)
+- [x] **F1-2:** `Participants/Index.vue` pagination without `v-html` (security, S-1). **PBDIGIT-366 DONE** 2026-11-16
 - [ ] **F1-1:** `Pages/Organisations/Members/Geo/Show.vue` (missing page)
 - [ ] **F1-3:** PBDIGIT-364 voter import keys (de/np)
 - [ ] **F1-4:** handover of `MemberController@suspend/@archive` (`manageMembers` is undefined) and guide 37's out-of-date status line
@@ -43,7 +43,11 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 - [ ] **F5:** Forum and Newsletter, discovery only
 
 ## Progress
-- 2026-11-16: plan approved; **F0 done** (documentation only). Report given; waiting for "continue".
+- 2026-11-16: plan approved; **F0 done** (documentation only, `dfaa10f2c`). The Principal approved F1-2 only.
+- 2026-11-16: **F1-2 done** (PBDIGIT-366).
+  - **Tests:** RED 6 → GREEN 6; the deliberate bug was caught by 3 tests.
+  - **Checks:** suite 358 / 4 baseline; design check 91; build succeeds; Firefox at 768/1280 px correct.
+  - **Found:** an old 375 px overflow, 3 more pages with the same pattern, and other `v-html` uses (PBDIGIT-366). Waiting for "continue" before F1-1.
 
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
