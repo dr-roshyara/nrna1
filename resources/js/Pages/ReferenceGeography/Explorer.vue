@@ -11,6 +11,7 @@
 
       <Card v-if="empty" padding="none">
         <EmptyState
+          :heading-level="2"
           :title="t('pages.reference-geography.empty.title')"
           :description="t('pages.reference-geography.empty.description')"
         />

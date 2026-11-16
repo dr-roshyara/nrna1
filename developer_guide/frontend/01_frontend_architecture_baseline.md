@@ -130,6 +130,18 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   - **To re-enable later:** in the `breadcrumbs` computed, use `props.breadcrumbs ?? page.props.breadcrumbs ?? []`, and flip the test `does not show the server trail while it is paused (H2-B)`.
   - **Test-first:** RED (the server trail was shown), then GREEN; header 25/25. Headless Firefox shows the start page without the trail.
 
+### Step 4: S1 and L2, shared components (2026-11-16)
+- **S1:** `Components/EmptyState.vue` takes `headingLevel` (2–6, **default 3**). It renders `<component :is="`h${headingLevel}`">` with the same classes.
+  - **The rule:** pass the level that continues your page's outline, usually `:heading-level="2"` directly under the page `h1`.
+  - **Callers:** the M1 explorer now passes 2. The other 9 callers keep `h3` and change only when they're touched (ADR-002). `1` is rejected, because the page owns its only `h1`.
+- **L2:** the footer's newsletter field (`Components/Jetstream/PublicDigitFooter.vue`) has a visually hidden `<label for="pd-footer-newsletter-email">`. The key is `footer.newsletter_email_label`, in the root `en`/`de`/`np.json` (the `footer.*` keys aren't affected by the `common` shadowing). The field also has `autocomplete="email"`.
+  - **Pattern for every field:** a visible `<label>` or an `sr-only` one, linked with `for`/`id`. **A placeholder is never the label.**
+- **Tests:**
+  - `Components/EmptyState.spec.js` (3): default `h3`; caller level; the validator;
+  - `Components/Jetstream/PublicDigitFooter.spec.js` (2): the label is linked; the key exists in en, de and np;
+  - the M1 spec checks that the explorer's empty state is an `h2` with no `h3`.
+- **Found, not fixed (PBDIGIT-362, needs a decision):** the footer's newsletter "sign-up" sends nothing, but shows a success `alert`, in `PublicDigitFooter` and `Jetstream/NrnaFooter`. Consent belongs to the backend (D-213).
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

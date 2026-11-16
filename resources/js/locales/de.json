@@ -163,6 +163,7 @@
     "newsletter": "Newsletter",
     "newsletter_description": "Bleiben Sie mit den neuesten Tech-Updates und Innovationen auf dem Laufenden.",
     "newsletter_placeholder": "Ihre E-Mail",
+    "newsletter_email_label": "E-Mail-Adresse für den Newsletter",
     "newsletter_signup": "Anmelden",
     "legal_info": "Rechtliche Informationen",
     "language": "Sprache:",

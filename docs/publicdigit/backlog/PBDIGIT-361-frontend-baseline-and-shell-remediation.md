@@ -69,6 +69,11 @@ The Principal said "I accept the recommendations written in the document":
   - **What:** the header shows only a page's own trail (H1 protection and H2 display rules kept). The helper fix is handed to Session A (`.claude/20261116-session-b-to-session-a-h2b-breadcrumb-handover.md`).
   - **Tests:** RED → GREEN; header 25/25. Headless Firefox: no trail on the start page.
   - **Re-enabling** the server trail is a backlog item for when Session A confirms the data is correct.
+- 2026-11-16: **step 4, S1 + L2, IMPLEMENTED.**
+  - **What:** `EmptyState` takes `headingLevel` (2–6, default 3; the M1 explorer uses 2). The footer's newsletter field has an `sr-only` `<label for>` (`footer.newsletter_email_label` in en, de and np) and `autocomplete="email"`.
+  - **RED:** 5. **GREEN:** 20/20 focused tests.
+  - **Regression:** suite 327 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Found:** the footer's newsletter sign-up records nothing but reports success, so **PBDIGIT-362 was opened** (a Principal decision).
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

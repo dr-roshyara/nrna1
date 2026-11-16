@@ -146,9 +146,13 @@
 
                     <!-- Newsletter Signup -->
                     <div class="mb-6">
+                        <!-- PBDIGIT-361 L2: a placeholder is not a label; this one is read by screen readers only -->
+                        <label for="pd-footer-newsletter-email" class="sr-only">{{ $t('footer.newsletter_email_label') }}</label>
                         <div class="flex flex-col sm:flex-row gap-2">
                             <input
+                                id="pd-footer-newsletter-email"
                                 type="email"
+                                autocomplete="email"
                                 v-model="newsletterEmail"
                                 :placeholder="$t('footer.newsletter_placeholder')"
                                 class="flex-1 px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-gold-500/50 focus:border-brand-gold-500/50 text-sm transition-colors duration-200"

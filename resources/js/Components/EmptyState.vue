@@ -7,7 +7,7 @@
         </svg>
       </slot>
     </div>
-    <h3 class="text-base font-semibold text-slate-800 mb-1">{{ title }}</h3>
+    <component :is="`h${headingLevel}`" class="text-base font-semibold text-slate-800 mb-1">{{ title }}</component>
     <p class="text-sm text-slate-500 max-w-xs mb-6">{{ description }}</p>
     <slot name="action" />
   </div>
@@ -17,5 +17,8 @@
 defineProps({
   title:       { type: String, required: true },
   description: { type: String, default: '' },
+  // PBDIGIT-361 S1: the caller picks the level that continues its page outline (h2 right under the page h1).
+  // Default 3 keeps every existing caller unchanged; 1 is excluded because the page owns its only h1.
+  headingLevel: { type: Number, default: 3, validator: (level) => [2, 3, 4, 5, 6].includes(level) },
 })
 </script>

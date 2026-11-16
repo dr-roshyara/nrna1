@@ -39,6 +39,9 @@ describe('Explorer', () => {
     const w = mountPage(Explorer, { knownAt: { ...knownAt, position: 0 }, validDate: '2020-01-01', language: 'en', places: [], empty: true })
     expect(w.text()).toContain('No official geography has been published yet.')
     expect(w.findAll('[data-place]')).toHaveLength(0)
+    // PBDIGIT-361 S1: the outline has no gap: the page h1, then the empty state as h2
+    expect(w.findAll('h3')).toHaveLength(0)
+    expect(w.find('h2').text()).toBe('No official geography has been published yet.')
   })
 
   it('lists the top-level places as links to their pinned place pages', () => {
