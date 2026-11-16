@@ -64,6 +64,13 @@ describe('Explorer', () => {
     expect(item.find('[data-label-note]').text()).toContain('en')
   })
 
+  it('keeps place names in the explorer cards plain: the whole card is the link (F4 guard)', () => {
+    const w = mountPage(Explorer, { knownAt, validDate: '2020-01-01', language: 'en', places: [summary('a', { value: 'Nepal', kind: 'source', language: 'en' })], empty: false })
+    const name = w.find('[data-place] [data-label-value]')
+    expect(name.classes()).toContain('text-neutral-900')
+    expect(name.classes()).not.toContain('underline')
+  })
+
   it('uses the page language (Nepali)', () => {
     const w = mountPage(Explorer, { knownAt, validDate: '2020-01-01', language: 'ne', places: [], empty: true }, 'np')
     expect(w.text()).toContain(np.empty.title)
@@ -155,6 +162,17 @@ describe('Place', () => {
     const links = [...w.findAll('[data-parents] a'), ...w.findAll('[data-children-scheme] a')]
     expect(links.length).toBe(3)
     links.forEach((a) => expect(a.classes()).toEqual(expect.arrayContaining(['inline-block', 'py-1'])))
+  })
+
+  it('makes parent and child place names look like links, and keeps the heading plain (F4)', () => {
+    const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place() })
+    const linkNames = [...w.findAll('[data-parents] a'), ...w.findAll('[data-children-scheme] a')].map((a) => a.find('[data-label-value]'))
+    expect(linkNames).toHaveLength(3)
+    // the same link style as the back link and the banner link on these pages
+    linkNames.forEach((n) => expect(n.classes()).toEqual(expect.arrayContaining(['text-primary-700', 'underline', 'underline-offset-2'])))
+    const heading = w.find('h1 [data-label-value]')
+    expect(heading.classes()).not.toContain('underline')
+    expect(heading.classes()).toContain('text-neutral-900')
   })
 
   it('shows the CLDR display name with its release', () => {

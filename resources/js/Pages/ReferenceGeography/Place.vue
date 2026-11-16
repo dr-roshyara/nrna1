@@ -64,7 +64,7 @@
         <ul v-if="place.parents.length" class="space-y-1">
           <li v-for="parent in place.parents" :key="`${parent.scheme}|${parent.unitId}`" class="text-sm">
             <span class="text-xs text-neutral-500">{{ t('pages.reference-geography.place.scheme', { scheme: parent.scheme }) }}</span>
-            · <Link :href="parent.url" class="inline-block py-1 underline underline-offset-2"><PlaceLabelText :label="parent.label" /></Link>
+            · <Link :href="parent.url" class="inline-block py-1"><PlaceLabelText :label="parent.label" link /></Link>
           </li>
         </ul>
         <p v-else class="text-sm text-neutral-500">{{ t('pages.reference-geography.place.noParents') }}</p>
@@ -76,7 +76,7 @@
           <h3 class="text-xs text-neutral-500">{{ t('pages.reference-geography.place.scheme', { scheme }) }}</h3>
           <ul class="mt-1 grid gap-1 sm:grid-cols-2">
             <li v-for="child in children" :key="child.unitId" class="text-sm">
-              <Link :href="child.url" class="inline-block py-1 underline underline-offset-2"><PlaceLabelText :label="child.label" /></Link>
+              <Link :href="child.url" class="inline-block py-1"><PlaceLabelText :label="child.label" link /></Link>
             </li>
           </ul>
         </section>

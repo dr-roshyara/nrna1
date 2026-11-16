@@ -55,7 +55,15 @@ Two read-only pages in the responsive `PublicDigitLayout`:
      - the source-name items get `break-words`;
      - the `dl` rows are `flex flex-wrap gap-x-2`, so a long value moves under its label instead of crushing it.
 9. **Parent and child links are at least 24 px tall** (F2, WCAG 2.5.8). They were 17 px with 4 px gaps; `inline-block py-1` makes them 28 px.
-10. **Open finding F4 (not fixed; awaits a decision).** The parent and child place names show **no underline and use the normal text colour**, so they don't look like links. `underline` on the `<a>` doesn't reach the label, because `PlaceLabelText`'s root is `inline-flex` (an atomic inline box). A candidate fix is a link colour plus underline on the label itself. It has to be checked against the design system first.
+10. **Parent and child place names look like links** (F4, fixed 2026-11-16 on the Principal's go-ahead).
+    - **Before:** they had no underline and used the normal text colour, so they didn't look like links.
+    - **Cause:**
+      - `PlaceLabelText`'s root is `inline-flex`, an atomic inline box, so `underline` on the surrounding `<a>` never reaches the name;
+      - its name `<span>` also hard-coded `text-neutral-900`.
+    - **Fix:** `PlaceLabelText` has a `link` prop (default `false`). When it is set, the name, or the "no name" text, carries the pages' existing link style: `text-primary-700 underline underline-offset-2`, the same as the back link and the banner link. The note ("Source name (en)") stays plain.
+    - **Who sets it:** only the parent and child links pass `link`. The page heading and the explorer cards (where the whole card is the link) stay plain, and a test guards that.
+    - **Checked in Chrome:** all 16 names underlined, `rgb(29, 78, 216)`, contrast **6.7:1** on white (the minimum is 4.5:1), links still 28 px tall.
+    - **Extending:** to use a place name as link text elsewhere, write `<PlaceLabelText :label="…" link />`. Never put link styling on the `<a>` alone.
 
 ## Testing
 ```bash
