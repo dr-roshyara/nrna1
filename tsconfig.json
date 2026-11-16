@@ -1,0 +1,25 @@
+{
+  "//": "PBDIGIT-376: lets `npm run type-check` (vue-tsc) know what to check. The '@' alias mirrors vite.config.js. Existing errors are held by scripts/frontend-quality/baseline.json; new files must be clean (npm run quality:ratchet).",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "jsx": "preserve",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowJs": true,
+    "checkJs": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["resources/js/*"]
+    },
+    "types": ["vite/client"]
+  },
+  "include": ["resources/js/**/*.ts", "resources/js/**/*.vue"],
+  "exclude": ["node_modules", "public", "vendor"]
+}

@@ -255,11 +255,35 @@ npx vitest run --exclude '.claude/**' --exclude '**/node_modules/**'   # whole s
 npm run design-check
 ```
 
-**Type check and lint (as of 2026-11-16): not runnable** (PBDIGIT-376).
-- `npm run type-check` crashes: vue-tsc 3.2.7 cannot load the installed typescript 7.0.2.
-- `npm run lint` finds no `eslint.config.js`: ESLint 10 ignores `.eslintrc.json`.
+### Type check, lint and the quality ratchet (PBDIGIT-376, restored 2026-11-16)
+**Commands:**
+```bash
+npm run type-check        # vue-tsc --noEmit (tsconfig.json); exits non-zero while old errors exist
+npm run lint              # eslint resources/js (eslint.config.js, flat config)
+npm run quality:ratchet   # THE gate: both tools, compared per file with scripts/frontend-quality/baseline.json
+```
 
-Until PBDIGIT-376 is decided, the gates are Vitest, `npm run design-check` and the Vite build. Report the type check and lint as "not runnable", never as passed.
+**What changed:**
+- **Dependencies:**
+  - `typescript ~5.9.3` is now a direct devDependency (it was an indirect 7.0.2, which vue-tsc 3.2.7 cannot load);
+  - `@eslint/js`, `globals` and `typescript-eslint` (the parser only, so `<script lang="ts">` parses);
+  - `vue-eslint-parser` is pinned as a direct devDependency, so it isn't dropped again.
+- **`tsconfig.json` (new):** `@/*` → `resources/js/*` (as `vite.config.js`); `strict`; `allowJs: true` with `checkJs: false`, so TS files can import the many JavaScript components without TS7016 errors and without type-checking JavaScript.
+- **`eslint.config.js` (new) replaces `.eslintrc.json`:** the same rule set, the same env globals, the same custom rules and the same Pages override.
+
+**The ratchet** (`scripts/frontend-quality/ratchet.mjs`; tests in `tests/js/Tooling/qualityRatchet.spec.js`):
+- **The baseline at the start:** 35 vue-tsc errors in 9 files, and 1,582 ESLint errors in 207 files (warnings are not gated).
+- **It fails** when a file gains errors, or a file without an entry has any. Fix the code; **never raise the baseline**.
+- **After fixing errors:** `node scripts/frontend-quality/ratchet.mjs --shrink` lowers the baseline (it refuses while anything is above it). `--init` only creates a missing baseline.
+- **Proven:** a deliberate `const x: number = 'string'` in a clean file failed both tools ("0 -> 1"), then was reverted.
+
+**Report honestly:** "type-check: N errors (baseline 35)", never "type-check passed", until the baseline is empty.
+
+### Administrator instructions (only for this tooling change)
+1. **After pulling, install the new devDependencies:** `npm install --legacy-peer-deps` (or `npm ci --legacy-peer-deps`).
+   - **Why the flag:** a peer conflict that already existed, unrelated to this change. `laravel-vite-plugin` 2.1.0 wants Vite 7, the project uses Vite 6.4.3, and npm refuses to resolve without it. That conflict is a separate decision.
+2. **No environment variable, server or production change.** These are development tools only; the production build (`vite build`) is unaffected.
+3. **Git hooks (`.husky/`) are not active** (not executable, no `core.hooksPath`). If they are ever enabled, `lint-staged` will run `eslint --fix` on staged JS/TS files.
 
 ## Pitfalls
 - **Running Vitest from the repository root also collects nested worktrees** under `.claude/worktrees/`, so exclude them.

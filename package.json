@@ -17,6 +17,7 @@
     "lint": "eslint resources/js --ext .js,.vue",
     "lint:fix": "npm run lint -- --fix",
     "type-check": "vue-tsc --noEmit",
+    "quality:ratchet": "node scripts/frontend-quality/ratchet.mjs",
     "design-check": "bash scripts/design-check.sh",
     "design:fix": "npm run lint:fix && npm run design-check",
     "knowledge-lint": "php scripts/knowledge-lint.php",
@@ -37,6 +38,7 @@
     ]
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/forms": "^0.5.2",
     "@tailwindcss/typography": "^0.5.2",
     "@vitejs/plugin-vue": "^6.0.4",
@@ -48,6 +50,7 @@
     "cross-env": "^10.1.0",
     "eslint": "^10.2.1",
     "eslint-plugin-vue": "^10.9.0",
+    "globals": "^17.14.0",
     "husky": "^9.1.7",
     "jsdom": "^23.0.0",
     "laravel-vite-plugin": "^2.1.0",
@@ -55,9 +58,12 @@
     "lodash": "^4.17.21",
     "postcss": "^8.4.14",
     "tailwindcss": "^4.3.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.72.2",
     "vite": "^6.4.3",
     "vitest": "^4.0.18",
     "vue": "^3.2.33",
+    "vue-eslint-parser": "^10.4.2",
     "vue-tsc": "^3.2.7"
   },
   "dependencies": {

@@ -72,6 +72,7 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 - 2026-11-16: **Principal:** S-1 B (wait), S-3 C; S-2 open.
   - **Readiness audit done** (PBDIGIT-375): Geography re-verified; nothing else ready; Forum and Newsletter wait for S3 and S4 (consistent with Session A's PBDIGIT-373).
   - **Toolchain finding:** PBDIGIT-376.
+- 2026-11-16: **PBDIGIT-376 DONE** (Principal approval via the accepted recommendation). Type check and lint run again; `npm run quality:ratchet` gates new errors (baseline 35 / 1,582). No new-model contract was ready, so no feature step.
 
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
