@@ -62,6 +62,20 @@ The URLs come **from the props** (as M1 passes `url`/`latestUrl`). A page then n
   - theme colours (only shades defined in `@theme`; see PBDIGIT-363).
 - **Browser:** until real data exists, use a scratch Vite preview with synthetic props (guide 36 recipe). Never use the development database.
 
+## Address, committee, invitation: boundaries for screens (PBDIGIT-367)
+The full assessment is `docs/publicdigit/architecture/reviews/2026-11-16-frontend-integration-assessment-address-committee-invitation.md`. Rules a screen must follow:
+
+| Concept | Owner (decision) | The frontend must never… |
+|---|---|---|
+| Address of a person | Organisation, the organisation-local person profile (D-101) | store it on the platform user, or treat it as Identity data (D-102) |
+| Official place | Reference Geography (lookup is "a suggestion only") | treat a lookup result as a placement (D-79, D-80) |
+| Unit and belonging | Organisation, by individual act (D-79, D-114) | move a member because of an address |
+| Committee, offices | Governance (D-144) | compute eligibility or jurisdiction (legacy path-prefix logic is non-conforming) |
+| Invitation | Identity claim, which grants nothing (D-196) | show an invitation, binding or acceptance as membership |
+| Admission | Membership, by an authorised body (D-2, D-149) | infer who may admit |
+
+**Outcome states stay distinct on screen:** invited · bound · applied · admitted · in force. Only the backend moves a person from one to the next.
+
 ## Pitfalls
 - **Building on the legacy membership pages.** `Pages/Organisations/Membership/*` use the legacy `Member` model (statuses such as `expired`, `archived`). The new ledger has no such states; standing is intervals. Keep them apart (assessment: "don't extend legacy pages into the new model").
 - **Personal data in shared props or a store.** Self-view data is per-request page props only (PBDIGIT-339).

@@ -49,6 +49,11 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **Checks:** suite 358 / 4 baseline; design check 91; build succeeds; Firefox at 768/1280 px correct.
   - **Found:** an old 375 px overflow, 3 more pages with the same pattern, and other `v-html` uses (PBDIGIT-366). Waiting for "continue" before F1-1.
 
+- 2026-11-16: **New Principal priority: "Address → Committee → Invite a person as a member".** It takes precedence over F1-1, F1-3 and F1-4, which remain open and unchanged.
+  - The discovery step is done (PBDIGIT-367; assessment `docs/publicdigit/architecture/reviews/2026-11-16-frontend-integration-assessment-address-committee-invitation.md`).
+  - **Finding:** all three need backend slices that haven't started (Organisation S4, Governance S3, Identity I-4). D-80 conflicts with F1-1's purpose, so **F1-1 is paused, pending Principal decision P-0.**
+  - Backend security findings handed over (PBDIGIT-368).
+
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
 - **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.
