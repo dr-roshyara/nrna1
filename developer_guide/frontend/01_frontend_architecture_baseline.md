@@ -81,6 +81,35 @@ How to add or change a screen so that it fits the shared shell, the design syste
 - **Tests:** four more in the "PublicDigitHeader breadcrumbs" block: the server trail, a single item hidden, an explicit `[]` switching it off, plain labels and `aria-current`. Weakening the two-item rule to one (a deliberate mutant) is caught.
 - **Not yet checked in a browser:** the Chrome extension was disconnected. A live check of `/organisations` (expect the trail) and `/geography` (expect none) is still open.
 
+### Step 2: K1, H3 / L-1 and L4, shell accessibility (2026-11-16)
+**`resources/js/Layouts/shellAccessibility.js`** is installed once in `app.js` (`installShellAccessibility({ router, i18n })`). It works app-wide, because Inertia's router is global.
+- **K1 (decision 3):** on Inertia's `navigate` event, when the **URL changed**:
+  - **after one tick**, focus goes to `main h1`, then any `h1`, then `<main>`. `tabindex="-1"` is added if the target isn't focusable;
+  - **the title is announced** in a polite live region, `#pd-route-announcer` (`role="status"`, visually hidden, created once).
+  - **No focus change** on the first page load, or when the URL is unchanged (a form posting back with errors, a partial reload). `navigate` fires only on successful visits, so failed or cancelled visits do nothing.
+- **H3 / L-1 (decision 4):**
+  - after every visit, the module sets vue-i18n to the server's `page.props.locale`;
+  - a watcher keeps `<html lang>` equal to the displayed language, with `np` mapped to `ne`, the valid tag for Nepali.
+  - `PublicDigitHeader` no longer reads or writes `localStorage.preferred_locale`. A language switch asks the server through the `locale` cookie, and the selector follows the active language.
+- **L4:** `PublicDigitLayout` now starts with a "Skip to main content" link: `common.skip_to_content` in en/de/np, visible only on focus, pointing to `<main id="main-content" tabindex="-1">`.
+
+**How to use it:**
+- New pages in `PublicDigitLayout` get all of this automatically.
+- **Give every page exactly one `h1`:** that's where focus lands after navigation.
+- Pages in other layouts get K1 and H3, but no skip link until they move to the target shell (decision 5).
+
+**Tests:**
+- `Layouts/shellAccessibility.spec.js` (7): language tag mapping; `lang` sync; server locale after a visit; no action on first load; focus and announcement on a new URL; fallback to `<main>`; no action on the same URL;
+- `Layouts/PublicDigitLayout.spec.js` (3): the skip link is the first focusable element, it targets `<main>`, and its label exists in en, de and np;
+- the header spec: the language selector shows the active language, not a stale `localStorage` value.
+- **Deliberate-bug checks:** dropping the same-URL rule, or the first-load rule, is each caught.
+
+**Known limits and follow-ups (not in this step):**
+- **Other `preferred_locale` writers:** `LanguageSwitcher.vue`, `AdminLayout.vue` and the startup read in `i18n.js` still use it. The server's locale wins after every visit, but finishing L-1 means removing them.
+- **First paint:** the Blade shell renders `lang="np"` on a full load until the module corrects it to `ne` right after mount. That's a server view, out of Session B's scope.
+- **`common` shadowing:** `i18n.js` spreads `locales/common/*.json` after the root files, so their `common` object **replaces** the root files' `common` keys. Shared texts belong in `locales/common/*`.
+- **Not checked in a browser yet:** the Chrome extension was disconnected.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

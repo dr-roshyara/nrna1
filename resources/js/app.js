@@ -10,6 +10,7 @@ import i18n from './i18n';
 import { useGeoLocation } from './composables/useGeoLocation';
 import { useLocaleDebug } from './composables/useLocaleDebug';
 import { initializeApiClient } from './services/api';
+import { installShellAccessibility } from './Layouts/shellAccessibility';
 
 createInertiaApp({
     id: 'app',
@@ -47,6 +48,10 @@ createInertiaApp({
            .use(ZiggyVue) // Modern way: makes route() available in templates & scripts
            .use(createPinia()) // State management
            .mount(el);
+
+        // PBDIGIT-361 step 2 (K1, H3, L-1): focus + page announcement after each visit; <html lang> follows the
+        // displayed language, which follows the server's page.props.locale.
+        installShellAccessibility({ router, i18n });
 
         // Initialize API client with tenant context from page props
         // Try multiple sources since different controllers pass it differently

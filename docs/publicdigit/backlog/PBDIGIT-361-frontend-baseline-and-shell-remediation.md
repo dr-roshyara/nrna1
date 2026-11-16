@@ -53,6 +53,12 @@ The Principal said "I accept the recommendations written in the document":
   - **Regression:** suite 304 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
   - **Open:** a live browser check (the Chrome extension was disconnected).
 - **Step 1 (H1 + H2) is implemented.** Next is step 2 (K1, H3, L4).
+- 2026-11-16: **step 2, K1 + H3 / L-1 + L4, IMPLEMENTED.**
+  - **What:** `Layouts/shellAccessibility.js` (installed in `app.js`) handles focus and announcement after a visit to a new URL, the server locale after every visit, and `<html lang>` sync (`np` → `ne`). The header stops using `localStorage`. `PublicDigitLayout` has a skip link to `<main id="main-content">`; the label is in en, de and np.
+  - **RED:** the module was missing, plus 4 failures (skip link, `main` id, label keys, header showing a stale `localStorage` language). **GREEN:** 43/43 focused tests.
+  - **Deliberate bugs:** 2 of 2 caught (same-URL rule, first-load rule).
+  - **Regression:** suite 315 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Open:** a live browser check (the extension is disconnected). Follow-ups: finish L-1 (`LanguageSwitcher`, `AdminLayout`, `i18n.js` startup read); the Blade first-paint `lang="np"` (server view).
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

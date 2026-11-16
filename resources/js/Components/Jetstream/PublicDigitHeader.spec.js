@@ -179,6 +179,18 @@ describe('PublicDigitHeader phone menu behaviour', () => {
   })
 })
 
+// PBDIGIT-361 step 2 (L-1, Principal decision 4): the language shown is the one the app runs in (the server's),
+// not an older choice kept in the browser's localStorage.
+describe('PublicDigitHeader language selector', () => {
+  afterEach(() => { document.body.innerHTML = ''; localStorage.clear() })
+
+  it('shows the active language, not a stale localStorage choice', () => {
+    localStorage.setItem('preferred_locale', 'np')
+    const w = mountHeader()
+    expect(w.find('select').element.value).toBe('en')
+  })
+})
+
 // PBDIGIT-361 step 1 (H1, H2): breadcrumb labels are data, never markup. Server breadcrumbs carry organisation names
 // (BreadcrumbHelper), which users type; the SEO JSON-LD is built by the server (SeoService), not here.
 const HOSTILE = 'Org </script><img src=x onerror=window.__pwned=1>'

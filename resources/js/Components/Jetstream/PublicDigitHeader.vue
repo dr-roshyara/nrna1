@@ -432,9 +432,10 @@ const breadcrumbs = computed(() => {
 // organisation names, reach it). The server already builds the BreadcrumbList schema (SeoService); labels here are
 // rendered only through text interpolation.
 
+// PBDIGIT-361 L-1 (Principal decision 4): the language shown is the one the app runs in, which the shell keeps equal
+// to the server's page.props.locale. No competing choice is read from or kept in localStorage; a switch asks the
+// server through the `locale` cookie (SetLocale reads it on the next request).
 function getInitialLocale() {
-  const savedLocale = localStorage.getItem('preferred_locale')
-  if (savedLocale && ['de', 'en', 'np'].includes(savedLocale)) return savedLocale
   if (props.locale && ['de', 'en', 'np'].includes(props.locale)) return props.locale
   if (locale && ['de', 'en', 'np'].includes(locale.value)) return locale.value
   return 'de'
@@ -449,7 +450,6 @@ function handleLanguageChange(event) {
 
 function switchLanguage(newLocale) {
   if (locale) locale.value = newLocale
-  localStorage.setItem('preferred_locale', newLocale)
   const date = new Date()
   date.setFullYear(date.getFullYear() + 1)
   document.cookie = `locale=${newLocale}; expires=${date.toUTCString()}; path=/`
@@ -524,14 +524,15 @@ onBeforeUnmount(() => {
 })
 
 watch(() => props.locale, (newLocale) => {
-  const savedLocale = localStorage.getItem('preferred_locale')
-  if (savedLocale && ['de', 'en', 'np'].includes(savedLocale)) {
-    currentLocale.value = savedLocale
-    if (locale && locale.value !== savedLocale) locale.value = savedLocale
-  } else if (newLocale && ['de', 'en', 'np'].includes(newLocale)) {
+  if (newLocale && ['de', 'en', 'np'].includes(newLocale)) {
     currentLocale.value = newLocale
     if (locale && locale.value !== newLocale) locale.value = newLocale
   }
+})
+
+// L-1: when the shell applies the server's language after a visit, the selector follows it.
+watch(() => locale?.value, (active) => {
+  if (active && ['de', 'en', 'np'].includes(active)) currentLocale.value = active
 })
 </script>
 
