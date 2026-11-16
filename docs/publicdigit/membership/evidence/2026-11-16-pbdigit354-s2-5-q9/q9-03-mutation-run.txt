@@ -1,0 +1,5 @@
+G1 a superseded declaration refuses no correction          tests:21   KILLED (assertions)  d245_a_corrected_end_is_refused_by_a_pen;
+G2 only strictly after the date is refused                 tests:21   KILLED (assertions)  d245_a_corrected_end_is_refused_by_a_pen;
+G3 the append judges a Correct like a new End              tests:5    KILLED (assertions)  d245_after_supersession_a_correction_can;
+G4 the append judges a new End like a Correct (the remedy blocked) tests:5    KILLED (assertions)  d245_after_supersession_a_correction_can;
+survivors: 0; unexpected (survived without an argued equivalence, or not run): 0

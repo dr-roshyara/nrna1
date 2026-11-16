@@ -1,0 +1,18 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDDD
+D-240 free races, the competing End's refusals: {"period_not_found":8}
+DD
+D-245 free races, the correction's refusals: {"superseded_scheduled_resignation_takes_effect_first":8}
+D
+MI-2 free races, winners: {"executed":7,"withdrawn":1}
+D                                                            8 / 8 (100%)
+
+Time: 00:18.350, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 8, Assertions: 317, Deprecations: 1.

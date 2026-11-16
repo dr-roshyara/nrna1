@@ -140,7 +140,7 @@ Every change keeps the history. What PublicDigit "knew" at any past moment stays
 | Resignation effective time, legal | [LQ] before launch (D-210 (4)); S2 implements D-201 / D-223 as decided |
 | Grouped renewals hold the organisation's membership writes for their duration | size bound: `Inapplicable(too large)`, never partial (D-177 §16 C-3) |
 
-## 7f. Q-9 decision paper (2026-11-16): correcting an ending after it superseded a scheduled resignation. **Decided: D-245, Option A** (2026-11-16)
+## 7f. Q-9 decision paper (2026-11-16): correcting an ending after it superseded a scheduled resignation. **Decided: D-245, Option A** (2026-11-16); **implemented 2026-11-16 (guide 36); S2-5 DONE**
 
 **1. The scenario, in plain words.** A member says "I resign from 3 November". Before that date, a different ending of the same membership is recorded with an **earlier** date. Later, someone finds that earlier date was wrong and **corrects it to 3 November or later**. Which date does the membership end on?
 

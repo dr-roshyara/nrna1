@@ -331,6 +331,78 @@ final class PostgresScheduledResignationRaceTest extends MembershipPostgresTestC
         fwrite(STDERR, "\nD-240 free races, the competing End's refusals: " . json_encode(array_count_values($outcomes)) . "\n");
     }
 
+    /** D-245 setup: the organisation of organisation(), plus an earlier End E1 (29 Oct) before D1's date (3 Nov). */
+    private function organisationWithAnEarlierEnd(): string
+    {
+        $org = $this->organisation();
+        $this->assertTrue((new \App\Contexts\Membership\Application\Organisational\ResignMembershipHandler(self::members(), new FakeAuthority()))->handle(
+            new \App\Contexts\Membership\Application\Organisational\ResignMembership($org, 'M1', 'E1', 20_025, 'registrar-1', null, 'k-e1'))->isAppended());
+
+        return $org;
+    }
+
+    /** @return array{0: string, 1?: mixed} a Correct of E1 to 8 Nov (after D1's date) */
+    private static function correctToAfterTheDate(string $org): array
+    {
+        $o = (new \App\Contexts\Membership\Application\Organisational\CorrectMembershipRecordHandler(self::members(), new FakeAuthority()))->handle(
+            new \App\Contexts\Membership\Application\Organisational\CorrectMembershipRecord($org, 'M1', 'C1', 'E1', 20_035, 20_036, 'minutes:2024/12', 'registrar-1', null, 'k-correct'));
+
+        return $o->isAppended() ? ['appended'] : ['refused', ($o->domainRefusal() ?? $o->applicationRefusal())->value];
+    }
+
+    /** D-240 / D-245 under concurrency: the Correct never lands; P keeps its 29 Oct end; D1 ends superseded. */
+    private function assertTheCorrectionNeverLands(string $org, array $correction, string $round): void
+    {
+        self::close($org, self::executor());   // a later close supersedes D1 if the race left it pending
+        [$state] = self::outcome($org);
+        $context = "$round " . json_encode([$correction, $state->value]);
+        $this->assertSame(ScheduledResignationState::Superseded, $state, $context);
+        $this->assertSame('refused', $correction[0], "$context: the member's date is not displaced");
+        $this->assertContains($correction[1], ['scheduled_resignation_takes_effect_first', 'superseded_scheduled_resignation_takes_effect_first'], $context);
+        $this->assertSame(0, DB::table('org_membership_facts')->where('organisation_id', $org)->where('kind', 'correct')->count(), $context);
+        $this->assertSame(['2024-10-29'], DB::table('org_membership_facts')->where('organisation_id', $org)->where('kind', 'end')->pluck('effective_at')->all(), $context);
+    }
+
+    public function test_d245_a_correction_waiting_for_a_superseding_close_is_refused(): void
+    {
+        $org = $this->organisationWithAnEarlierEnd();
+        $slowAfterSuperseding = new class (self::executor()) implements DueScheduledResignations {
+            public function __construct(private DueScheduledResignations $inner) {}
+            public function executeDue(Connection $db, TenantId $organisation, Instant $t): void
+            {
+                $this->inner->executeDue($db, $organisation, $t);   // supersedes D1 (P already ended on 29 Oct)
+                usleep(400_000);
+            }
+        };
+
+        [$close, $correction] = $this->race([
+            fn (): array => self::close($org, $slowAfterSuperseding),
+            function () use ($org): array { usleep(100_000); return self::correctToAfterTheDate($org); },   // waits on the clock row
+        ]);
+
+        $this->assertNotNull($close[1], json_encode($close));
+        $this->assertSame(['refused', 'superseded_scheduled_resignation_takes_effect_first'], $correction, 'it waited, then saw D1 superseded (D-245)');
+        $this->assertTheCorrectionNeverLands($org, $correction, 'close first');
+    }
+
+    public function test_d245_free_races_between_a_correction_and_the_superseding_close(): void
+    {
+        $outcomes = [];
+        for ($round = 0; $round < self::ROUNDS; $round++) {
+            $org = $this->organisationWithAnEarlierEnd();
+
+            [$close, $correction] = $this->race([
+                fn (): array => self::close($org, self::executor()),
+                fn (): array => self::correctToAfterTheDate($org),
+            ]);
+
+            $this->assertNotSame('error', $close[0], json_encode($close));
+            $this->assertTheCorrectionNeverLands($org, $correction, "round $round");
+            $outcomes[] = $correction[1];
+        }
+        fwrite(STDERR, "\nD-245 free races, the correction's refusals: " . json_encode(array_count_values($outcomes)) . "\n");
+    }
+
     public function test_mi2_free_races_always_end_with_exactly_one_success_and_never_two_ends(): void
     {
         $winners = [];

@@ -235,7 +235,8 @@ final class PostgresMemberRepository implements MemberRepositoryPort
             if (!$declaration->period()->equals($period) || ($executing !== null && $declaration->id()->equals($executing))) {
                 continue;
             }
-            $refusal = $declaration->refusesCompetingEndOn($effectiveAt);
+            // D-245: a Correct is also refused by a superseded declaration; a new End only by a pending one (D-240)
+            $refusal = $fact instanceof Correct ? $declaration->refusesCorrectedEndOn($effectiveAt) : $declaration->refusesCompetingEndOn($effectiveAt);
             if ($refusal !== null) {
                 return $refusal;
             }

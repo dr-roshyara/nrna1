@@ -1,0 +1,210 @@
+diff --git a/app/Contexts/Membership/Domain/Organisational/RefusalReason.php b/app/Contexts/Membership/Domain/Organisational/RefusalReason.php
+index 6598620c9..1e269f262 100644
+--- a/app/Contexts/Membership/Domain/Organisational/RefusalReason.php
++++ b/app/Contexts/Membership/Domain/Organisational/RefusalReason.php
+@@ -93,6 +93,13 @@ enum RefusalReason: string
+      */
+     case ScheduledResignationTakesEffectFirst = 'scheduled_resignation_takes_effect_first';
+ 
++    /**
++     * Guard (D-245, Q-9 Option A): a Correct may not move a period's end onto or after the date of a scheduled
++     * resignation of that period which was superseded (the period had ended earlier). Remedy: Void the wrong ending,
++     * then record the resignation on the declared date.
++     */
++    case SupersededScheduledResignationTakesEffectFirst = 'superseded_scheduled_resignation_takes_effect_first';
++
+     /** Guard (D-3 = E1): a `legacy` End is reserved for attested migration history. */
+     case LegacyEndRequiresAttestedHistory = 'legacy_end_requires_attested_history';
+ 
+diff --git a/app/Contexts/Membership/Domain/Organisational/ScheduledResignation.php b/app/Contexts/Membership/Domain/Organisational/ScheduledResignation.php
+index d6aebd58d..bf2d3942e 100644
+--- a/app/Contexts/Membership/Domain/Organisational/ScheduledResignation.php
++++ b/app/Contexts/Membership/Domain/Organisational/ScheduledResignation.php
+@@ -128,6 +128,23 @@ final readonly class ScheduledResignation
+             : null;
+     }
+ 
++    /**
++     * D-240 + D-245 (Q-9 Option A): the refusal for a CORRECTED End of this declaration's period moved to $effectiveAt.
++     * - `scheduled`: as any competing End (D-240);
++     * - `superseded`: on or after its date, refused too. The supersession rested on "the period ended before this date";
++     *   a Correct may not make that false and so displace the member's declared date. (A NEW End is not refused by a
++     *   superseded declaration: that is the remedy, Void then record the resignation on the declared date.)
++     * - withdrawn or executed: nothing.
++     */
++    public function refusesCorrectedEndOn(TimePoint $effectiveAt): ?RefusalReason
++    {
++        if ($this->state === ScheduledResignationState::Superseded) {
++            return $effectiveAt->isBefore($this->effectiveDate) ? null : RefusalReason::SupersededScheduledResignationTakesEffectFirst;
++        }
++
++        return $this->refusesCompetingEndOn($effectiveAt);
++    }
++
+     /** MI-3: the period ended earlier (another End, or an Annul / Void of the period); the reason is recorded. */
+     public function supersede(string $because): self|RefusalReason
+     {
+diff --git a/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php b/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php
+index 4b82b92c1..08d1acc49 100644
+--- a/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php
++++ b/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php
+@@ -235,7 +235,8 @@ final class PostgresMemberRepository implements MemberRepositoryPort
+             if (!$declaration->period()->equals($period) || ($executing !== null && $declaration->id()->equals($executing))) {
+                 continue;
+             }
+-            $refusal = $declaration->refusesCompetingEndOn($effectiveAt);
++            // D-245: a Correct is also refused by a superseded declaration; a new End only by a pending one (D-240)
++            $refusal = $fact instanceof Correct ? $declaration->refusesCorrectedEndOn($effectiveAt) : $declaration->refusesCompetingEndOn($effectiveAt);
+             if ($refusal !== null) {
+                 return $refusal;
+             }
+diff --git a/tests/Feature/Contexts/Membership/Organisational/PostgresCorrectAndVoidTest.php b/tests/Feature/Contexts/Membership/Organisational/PostgresCorrectAndVoidTest.php
+index c87768392..88062c560 100644
+--- a/tests/Feature/Contexts/Membership/Organisational/PostgresCorrectAndVoidTest.php
++++ b/tests/Feature/Contexts/Membership/Organisational/PostgresCorrectAndVoidTest.php
+@@ -137,6 +137,36 @@ final class PostgresCorrectAndVoidTest extends MembershipPostgresTestCase
+         $this->assertTrue($this->correct($org, 20_026, 'C1', 'k-c3', 'C3')->isAppended());
+     }
+ 
++    /**
++     * D-245 (Q-9 A), the plan §7f sequence: D1 for 3 Nov; E1 on 29 Oct (earlier, allowed); the confirming step on 3 Nov
++     * supersedes D1; a Correct of E1 to 8 Nov is then refused, so the member's date stays authoritative. The remedy:
++     * Void E1, then record the resignation effective 3 Nov, citing the declaration.
++     */
++    public function test_d245_after_supersession_a_correction_cannot_move_the_end_onto_or_after_the_declared_date(): void
++    {
++        $org = $this->organisation(scheduled: true, earlierEnd: 20_025);
++        // the confirming step after every recording so far (they are stamped 8 Nov 09:mm): the date has come, D1 is due,
++        // its period already ended → superseded (MI-3)
++        (new LedgerClockCloser(DB::connection(), new ScriptedLedgerClockReader(static fn (): int => self::at(20_036, 1)),
++            new ScheduledResignationExecutor(new FixedOffsetOrganisationCalendar(0))))->closeOrRead($org);
++        $this->assertSame('superseded', $this->declarationState($org));
++        $this->minute = 24 * 60 + 120;   // later recordings: after the close (9 Nov, 11:00 onwards)
++
++        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $this->correct($org, 20_035, key: 'k-8nov')->domainRefusal(), '8 Nov');
++        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $this->correct($org, 20_030, key: 'k-3nov')->domainRefusal(), 'on the date');
++        $this->assertSame(['admit:A1@2024-10-04', 'end:E1@2024-10-29'], $this->log($org), 'nothing written');
++        $this->assertTrue($this->correct($org, 20_027, key: 'k-31oct')->isAppended(), 'still before the date: allowed');
++
++        // the remedy: Void the wrong ending (and its correction chain), then the resignation on the declared date
++        $this->assertTrue($this->void($org, 'E1')->isAppended());
++        $this->assertTrue((new ResignMembershipHandler($this->members(), new FakeAuthority()))->handle(
++            new ResignMembership($org->value(), 'M1', 'E-declared', 20_030, 'registrar-1', null, 'k-remedy'))->isAppended(), 'a new End on the declared date');
++        $member = $this->members()->load($org, MemberId::fromString('M1'));
++        $this->assertTrue($member->resolve()->isMember(TimePoint::of(20_029)));
++        $this->assertFalse($member->resolve()->isMember(TimePoint::of(20_030)), 'the membership ends on the member\'s date');
++        $this->assertSame('superseded', $this->declarationState($org), 'superseded stays final');
++    }
++
+     public function test_d240_does_not_touch_a_correction_before_the_date_or_of_an_admission_or_a_void(): void
+     {
+         $org = $this->organisation(scheduled: true, earlierEnd: 20_025);
+diff --git a/tests/Feature/Contexts/Membership/Organisational/PostgresScheduledResignationRaceTest.php b/tests/Feature/Contexts/Membership/Organisational/PostgresScheduledResignationRaceTest.php
+index ce705f794..73e4cf2b1 100644
+--- a/tests/Feature/Contexts/Membership/Organisational/PostgresScheduledResignationRaceTest.php
++++ b/tests/Feature/Contexts/Membership/Organisational/PostgresScheduledResignationRaceTest.php
+@@ -331,6 +331,78 @@ final class PostgresScheduledResignationRaceTest extends MembershipPostgresTestC
+         fwrite(STDERR, "\nD-240 free races, the competing End's refusals: " . json_encode(array_count_values($outcomes)) . "\n");
+     }
+ 
++    /** D-245 setup: the organisation of organisation(), plus an earlier End E1 (29 Oct) before D1's date (3 Nov). */
++    private function organisationWithAnEarlierEnd(): string
++    {
++        $org = $this->organisation();
++        $this->assertTrue((new \App\Contexts\Membership\Application\Organisational\ResignMembershipHandler(self::members(), new FakeAuthority()))->handle(
++            new \App\Contexts\Membership\Application\Organisational\ResignMembership($org, 'M1', 'E1', 20_025, 'registrar-1', null, 'k-e1'))->isAppended());
++
++        return $org;
++    }
++
++    /** @return array{0: string, 1?: mixed} a Correct of E1 to 8 Nov (after D1's date) */
++    private static function correctToAfterTheDate(string $org): array
++    {
++        $o = (new \App\Contexts\Membership\Application\Organisational\CorrectMembershipRecordHandler(self::members(), new FakeAuthority()))->handle(
++            new \App\Contexts\Membership\Application\Organisational\CorrectMembershipRecord($org, 'M1', 'C1', 'E1', 20_035, 20_036, 'minutes:2024/12', 'registrar-1', null, 'k-correct'));
++
++        return $o->isAppended() ? ['appended'] : ['refused', ($o->domainRefusal() ?? $o->applicationRefusal())->value];
++    }
++
++    /** D-240 / D-245 under concurrency: the Correct never lands; P keeps its 29 Oct end; D1 ends superseded. */
++    private function assertTheCorrectionNeverLands(string $org, array $correction, string $round): void
++    {
++        self::close($org, self::executor());   // a later close supersedes D1 if the race left it pending
++        [$state] = self::outcome($org);
++        $context = "$round " . json_encode([$correction, $state->value]);
++        $this->assertSame(ScheduledResignationState::Superseded, $state, $context);
++        $this->assertSame('refused', $correction[0], "$context: the member's date is not displaced");
++        $this->assertContains($correction[1], ['scheduled_resignation_takes_effect_first', 'superseded_scheduled_resignation_takes_effect_first'], $context);
++        $this->assertSame(0, DB::table('org_membership_facts')->where('organisation_id', $org)->where('kind', 'correct')->count(), $context);
++        $this->assertSame(['2024-10-29'], DB::table('org_membership_facts')->where('organisation_id', $org)->where('kind', 'end')->pluck('effective_at')->all(), $context);
++    }
++
++    public function test_d245_a_correction_waiting_for_a_superseding_close_is_refused(): void
++    {
++        $org = $this->organisationWithAnEarlierEnd();
++        $slowAfterSuperseding = new class (self::executor()) implements DueScheduledResignations {
++            public function __construct(private DueScheduledResignations $inner) {}
++            public function executeDue(Connection $db, TenantId $organisation, Instant $t): void
++            {
++                $this->inner->executeDue($db, $organisation, $t);   // supersedes D1 (P already ended on 29 Oct)
++                usleep(400_000);
++            }
++        };
++
++        [$close, $correction] = $this->race([
++            fn (): array => self::close($org, $slowAfterSuperseding),
++            function () use ($org): array { usleep(100_000); return self::correctToAfterTheDate($org); },   // waits on the clock row
++        ]);
++
++        $this->assertNotNull($close[1], json_encode($close));
++        $this->assertSame(['refused', 'superseded_scheduled_resignation_takes_effect_first'], $correction, 'it waited, then saw D1 superseded (D-245)');
++        $this->assertTheCorrectionNeverLands($org, $correction, 'close first');
++    }
++
++    public function test_d245_free_races_between_a_correction_and_the_superseding_close(): void
++    {
++        $outcomes = [];
++        for ($round = 0; $round < self::ROUNDS; $round++) {
++            $org = $this->organisationWithAnEarlierEnd();
++
++            [$close, $correction] = $this->race([
++                fn (): array => self::close($org, self::executor()),
++                fn (): array => self::correctToAfterTheDate($org),
++            ]);
++
++            $this->assertNotSame('error', $close[0], json_encode($close));
++            $this->assertTheCorrectionNeverLands($org, $correction, "round $round");
++            $outcomes[] = $correction[1];
++        }
++        fwrite(STDERR, "\nD-245 free races, the correction's refusals: " . json_encode(array_count_values($outcomes)) . "\n");
++    }
++
+     public function test_mi2_free_races_always_end_with_exactly_one_success_and_never_two_ends(): void
+     {
+         $winners = [];
+diff --git a/tests/Unit/Contexts/Membership/Domain/Organisational/ScheduledResignationTest.php b/tests/Unit/Contexts/Membership/Domain/Organisational/ScheduledResignationTest.php
+index df96cc9db..c7f98bbe8 100644
+--- a/tests/Unit/Contexts/Membership/Domain/Organisational/ScheduledResignationTest.php
++++ b/tests/Unit/Contexts/Membership/Domain/Organisational/ScheduledResignationTest.php
+@@ -133,6 +133,21 @@ final class ScheduledResignationTest extends TestCase
+         }
+     }
+ 
++    public function test_d245_a_corrected_end_is_refused_by_a_pending_or_superseded_declaration(): void
++    {
++        $d = self::schedule(self::admitted());   // 30
++        $superseded = $d->supersede('the period ended before the scheduled date (period_already_ended)');
++
++        $this->assertSame(RefusalReason::ScheduledResignationTakesEffectFirst, $d->refusesCorrectedEndOn(self::t(30)), 'pending: D-240');
++        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $superseded->refusesCorrectedEndOn(self::t(30)), 'superseded, on the date: D-245');
++        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $superseded->refusesCorrectedEndOn(self::t(35)));
++        $this->assertNull($superseded->refusesCorrectedEndOn(self::t(29)), 'before the date: allowed');
++        $this->assertNull($superseded->refusesCompetingEndOn(self::t(35)), 'D-245 is about corrections: a new End is not refused by a superseded declaration (the remedy)');
++        foreach ([$d->withdraw(self::t(20), self::by()), $d->markExecuted(FactId::fromString('E0'))] as $other) {
++            $this->assertNull($other->refusesCorrectedEndOn(self::t(35)), $other->state()->value);
++        }
++    }
++
+     public function test_a_withdrawal_records_when_and_by_whom_and_keeps_the_declaration(): void
+     {
+         $w = self::schedule(self::admitted())->withdraw(self::t(20), Provenance::decision('registrar-1'));

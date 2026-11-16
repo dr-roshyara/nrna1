@@ -93,6 +93,13 @@ enum RefusalReason: string
      */
     case ScheduledResignationTakesEffectFirst = 'scheduled_resignation_takes_effect_first';
 
+    /**
+     * Guard (D-245, Q-9 Option A): a Correct may not move a period's end onto or after the date of a scheduled
+     * resignation of that period which was superseded (the period had ended earlier). Remedy: Void the wrong ending,
+     * then record the resignation on the declared date.
+     */
+    case SupersededScheduledResignationTakesEffectFirst = 'superseded_scheduled_resignation_takes_effect_first';
+
     /** Guard (D-3 = E1): a `legacy` End is reserved for attested migration history. */
     case LegacyEndRequiresAttestedHistory = 'legacy_end_requires_attested_history';
 

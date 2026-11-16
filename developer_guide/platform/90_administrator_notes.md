@@ -284,4 +284,5 @@ Never mark an organisation operational or change `schema_state` by hand.
    - a wrong date on an admission, an ending, a renewal's end or a restore: **Correct** it;
    - a record that never happened, a renewal with a wrong start, or a wrong suspension: **Void** it and record it again.
    - **Never edit or delete rows by hand.** The ledger is append-only by design.
+   - **If a correction is refused with `superseded_scheduled_resignation_takes_effect_first` (D-245):** the member had declared a resignation date, and the wrong ending is being moved onto or past it. **Void the wrong ending, then record the resignation effective on the declared date**, citing the member's declaration as evidence (guide 36).
 7. **Not usable in production yet, by design:** no authority check is wired until Governance (S3).

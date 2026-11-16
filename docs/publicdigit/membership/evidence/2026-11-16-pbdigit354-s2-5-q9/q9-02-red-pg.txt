@@ -1,0 +1,19 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDDED                                                               5 / 5 (100%)
+
+Time: 00:08.374, Memory: 26.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresCorrectAndVoidTest::test_d245_after_supersession_a_correction_cannot_move_the_end_onto_or_after_the_declared_date
+Error: Undefined constant App\Contexts\Membership\Domain\Organisational\RefusalReason::SupersededScheduledResignationTakesEffectFirst
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresCorrectAndVoidTest.php:155
+
+ERRORS!
+Tests: 5, Assertions: 34, Errors: 1, Deprecations: 1.

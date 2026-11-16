@@ -133,6 +133,21 @@ final class ScheduledResignationTest extends TestCase
         }
     }
 
+    public function test_d245_a_corrected_end_is_refused_by_a_pending_or_superseded_declaration(): void
+    {
+        $d = self::schedule(self::admitted());   // 30
+        $superseded = $d->supersede('the period ended before the scheduled date (period_already_ended)');
+
+        $this->assertSame(RefusalReason::ScheduledResignationTakesEffectFirst, $d->refusesCorrectedEndOn(self::t(30)), 'pending: D-240');
+        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $superseded->refusesCorrectedEndOn(self::t(30)), 'superseded, on the date: D-245');
+        $this->assertSame(RefusalReason::SupersededScheduledResignationTakesEffectFirst, $superseded->refusesCorrectedEndOn(self::t(35)));
+        $this->assertNull($superseded->refusesCorrectedEndOn(self::t(29)), 'before the date: allowed');
+        $this->assertNull($superseded->refusesCompetingEndOn(self::t(35)), 'D-245 is about corrections: a new End is not refused by a superseded declaration (the remedy)');
+        foreach ([$d->withdraw(self::t(20), self::by()), $d->markExecuted(FactId::fromString('E0'))] as $other) {
+            $this->assertNull($other->refusesCorrectedEndOn(self::t(35)), $other->state()->value);
+        }
+    }
+
     public function test_a_withdrawal_records_when_and_by_whom_and_keeps_the_declaration(): void
     {
         $w = self::schedule(self::admitted())->withdraw(self::t(20), Provenance::decision('registrar-1'));

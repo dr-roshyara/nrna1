@@ -128,6 +128,23 @@ final readonly class ScheduledResignation
             : null;
     }
 
+    /**
+     * D-240 + D-245 (Q-9 Option A): the refusal for a CORRECTED End of this declaration's period moved to $effectiveAt.
+     * - `scheduled`: as any competing End (D-240);
+     * - `superseded`: on or after its date, refused too. The supersession rested on "the period ended before this date";
+     *   a Correct may not make that false and so displace the member's declared date. (A NEW End is not refused by a
+     *   superseded declaration: that is the remedy, Void then record the resignation on the declared date.)
+     * - withdrawn or executed: nothing.
+     */
+    public function refusesCorrectedEndOn(TimePoint $effectiveAt): ?RefusalReason
+    {
+        if ($this->state === ScheduledResignationState::Superseded) {
+            return $effectiveAt->isBefore($this->effectiveDate) ? null : RefusalReason::SupersededScheduledResignationTakesEffectFirst;
+        }
+
+        return $this->refusesCompetingEndOn($effectiveAt);
+    }
+
     /** MI-3: the period ended earlier (another End, or an Annul / Void of the period); the reason is recorded. */
     public function supersede(string $because): self|RefusalReason
     {
