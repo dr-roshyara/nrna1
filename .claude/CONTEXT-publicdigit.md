@@ -9,6 +9,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-359 migration-approval control: design PROPOSED; waiting on Q-M-1 … Q-M-6**
+*Written by Claude (Session A). Additive.*
+- **Design:** `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_migration_approval_control_design.md`.
+- **What it proposes:**
+  - a guard in Laravel's `migrator` singleton, which covers every migrate route including organisation provisioning;
+  - the whole pending set checked before the first migration;
+  - an Ed25519-signed manifest;
+  - destructive commands and schema-dump loads prohibited;
+  - protected = environment OR a database marker.
+- **Not implemented.** Do not run `migrate` on any production database.
+- **Unchanged:** Membership S2-6 at the D-249 schema gate; Geography P-1 / P-3 waiting on the Principal.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Geography production-readiness assessment done; waiting on the Principal for P-3 actions and the P-2 design authorisation**
 *Written by Claude (Session A). Additive; the blocks below are unchanged.*
 - **Assessment:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md`; guide 38.
