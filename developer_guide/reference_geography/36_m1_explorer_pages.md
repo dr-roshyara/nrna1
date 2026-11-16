@@ -47,10 +47,15 @@ Two read-only pages in the responsive `PublicDigitLayout`:
 
    **This wasn't measured in a browser** (jsdom has no layout, and the worktree has no running app), so it remains an acceptance check for the Principal.
 7. **Decorative symbols are hidden from assistive technology** (2026-11-16, review finding F3; WCAG 1.1.1). The back link's "←" is wrapped in `<span aria-hidden="true">`, so a screen reader announces only the translated label, not "left arrow". Use the same pattern for any purely decorative arrow, bullet or icon placed next to text.
-   - **Still to be checked in a real browser at phone width:**
-     - **F1:** long classification or identifier values in the `flex` rows have no `min-w-0` / `break-words` and might overflow.
-     - **F2:** parent and child links are small inline `text-sm` tap targets.
-   - Both wait for the Principal's browser check; nothing is changed for them yet.
+8. **Long values wrap inside their card** (F1, confirmed in Chrome 2026-11-16).
+   - Cards in a CSS grid keep `min-width: auto`, so one unbreakable identifier or URL widened the whole page. At 375 px the page was 667 px wide.
+   - Fix:
+     - the two grid cards get `min-w-0`;
+     - every `dt`/`dd` gets `min-w-0 break-words`;
+     - the source-name items get `break-words`;
+     - the `dl` rows are `flex flex-wrap gap-x-2`, so a long value moves under its label instead of crushing it.
+9. **Parent and child links are at least 24 px tall** (F2, WCAG 2.5.8). They were 17 px with 4 px gaps; `inline-block py-1` makes them 28 px.
+10. **Open finding F4 (not fixed; awaits a decision).** The parent and child place names show **no underline and use the normal text colour**, so they don't look like links. `underline` on the `<a>` doesn't reach the label, because `PlaceLabelText`'s root is `inline-flex` (an atomic inline box). A candidate fix is a link colour plus underline on the label itself. It has to be checked against the design system first.
 
 ## Testing
 ```bash
@@ -75,6 +80,24 @@ npx vitest run resources/js/Pages/ReferenceGeography
 **Mutants:** H (the fallback note never shown) and I (the empty state never shown), both killed.
 
 **F3 (2026-11-16):** the test `keeps the back arrow decorative, so screen readers read only the words` failed on the unchanged page (RED: no `aria-hidden` arrow) and passes with the fix (11 of 11). Removing `aria-hidden` makes it fail again.
+
+**F1 / F2 (2026-11-16):**
+- **Vitest:** two tests pin the rules, because jsdom has no layout. Both were RED on the unchanged page, and the M1 spec now passes 13 of 13.
+- **Layout proof in a real browser (Chrome):** a scratch-only preview served by Vite renders the real `Place.vue` and `Explorer.vue` with the real `app.css`. It uses synthetic data with deliberately long values; Inertia's `Link`/`Head` and the outer layout are stubbed. Each page was then measured inside a 375 px frame.
+
+| Check at 375 px | Before | After |
+|---|---|---|
+| Page width | 667 px (sideways scrolling) | 357 px (none) |
+| Elements past the screen edge | 8 | 0 |
+| Smallest parent or child link | 17 px | 28 px |
+
+The same results hold in en, de and np and on both pages, and at desktop width no value runs past its card.
+
+**Why a preview and not the app:** the development database has no published geography (position 0), so its place pages can't be opened, and publishing data isn't frontend work. How to rebuild such a preview:
+1. Create a folder outside the repository and symlink `node_modules` from the project into it.
+2. Add a Vite config with `@tailwindcss/vite` and `@vitejs/plugin-vue`. Alias `@` to `resources/js`, and alias `@inertiajs/vue3` and `@/Layouts/PublicDigitLayout.vue` to stubs.
+3. Add a CSS file that imports `resources/css/app.css` and declares `@source` for the page and component folders.
+4. Add a `main.js` that mounts the page with synthetic props and `vue-i18n`.
 
 **Backend:** `GeographyExplorerHttpTest` now also requires the pages to exist (Inertia's page check) and checks `knownAt.explorerUrl`.
 

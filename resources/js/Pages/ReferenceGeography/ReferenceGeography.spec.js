@@ -134,6 +134,29 @@ describe('Place', () => {
     expect(visible.textContent.trim()).toBe(en.place.back)
   })
 
+  // jsdom has no layout: these pin the CSS rules that the real-browser check (375 px) showed are needed.
+  it('lets long names, classifications and identifiers wrap inside their cards on a phone (F1)', () => {
+    const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place() })
+    const cls = (el) => el.classes()
+    // grid items keep min-width:auto unless told otherwise, so one long value would widen the whole page
+    const gridCards = w.find('.grid.md\\:grid-cols-2').findAll(':scope > *')
+    expect(gridCards).toHaveLength(2)
+    gridCards.forEach((c) => expect(cls(c)).toContain('min-w-0'))
+    const cells = w.findAll('dl dt, dl dd')
+    expect(cells.length).toBeGreaterThan(0)
+    cells.forEach((c) => expect(cls(c)).toEqual(expect.arrayContaining(['min-w-0', 'break-words'])))
+    w.findAll('ul.space-y-1.text-sm li').forEach((li) => expect(cls(li)).toContain('break-words'))
+    // a value too long for the row moves under its label instead of crushing the label
+    w.findAll('dl > div').forEach((row) => expect(cls(row)).toContain('flex-wrap'))
+  })
+
+  it('gives parent and child links a tap target of at least 24 px (F2, WCAG 2.5.8)', () => {
+    const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place() })
+    const links = [...w.findAll('[data-parents] a'), ...w.findAll('[data-children-scheme] a')]
+    expect(links.length).toBe(3)
+    links.forEach((a) => expect(a.classes()).toEqual(expect.arrayContaining(['inline-block', 'py-1'])))
+  })
+
   it('shows the CLDR display name with its release', () => {
     const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place({ displayName: { value: 'Bagmati Province', origin: 'CLDR', resolvedLocale: 'en', cldrRelease: '46', fallbackLocale: null } }) })
     expect(w.find('[data-display-name]').text()).toContain('Bagmati Province')
