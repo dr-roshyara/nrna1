@@ -1,6 +1,6 @@
 # PBDIGIT-369: Reference Geography G-M2 backend read routes (search, publication history, approval status)
 
-**Status:** DESIGNED: contract PROPOSED 2026-11-16, **waiting for the Human Arb Chief:** approval of the contract, G-Q1 (place → publications), Q-F6 (visibility). Implementation not authorised. **Context:** Reference Geography (read side; web adapter) · **Consumer:** PBDIGIT-365 (Session B)
+**Status:** APPROVED 2026-11-16 (D-263 contract, D-264 G-Q1 A, D-265 Q-F6 A); implementation AUTHORISED test-first; IN PROGRESS. **Context:** Reference Geography (read side; web adapter) · **Consumer:** PBDIGIT-365 (Session B)
 **Contract:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-m2-read-contract-proposal.md`
 
 ## Scope when authorised (strict TDD, isolated cluster)
