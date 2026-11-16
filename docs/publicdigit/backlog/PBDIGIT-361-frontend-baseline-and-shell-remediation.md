@@ -47,6 +47,12 @@ The Principal said "I accept the recommendations written in the document":
   - **GREEN:** header spec 13/13.
   - **Regression:** full suite 300 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
   - **Checked:** the unused `ElectionHeader` isn't in the build; the other JSON-LD writers are safe.
+- 2026-11-16: **step 1b, H2, FIXED** (Principal: option B).
+  - **What it does:** the server trail is used when a page passes none; shown only with at least 2 items; URL items are links; only a URL-less last item gets `aria-current`.
+  - **RED:** 2 tests failed (the server trail was ignored; a URL-less label was a link). **GREEN:** header spec 17/17. The deliberate mutant (two-item rule weakened to one) was caught.
+  - **Regression:** suite 304 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Open:** a live browser check (the Chrome extension was disconnected).
+- **Step 1 (H1 + H2) is implemented.** Next is step 2 (K1, H3, L4).
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

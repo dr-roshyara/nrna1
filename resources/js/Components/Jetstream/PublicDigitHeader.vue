@@ -218,14 +218,19 @@
       >
         <ol class="container mx-auto px-3 md:px-6 flex flex-wrap items-center gap-1 text-xs md:text-sm">
           <li v-for="(item, index) in breadcrumbs" :key="index" class="flex items-center">
+            <!-- H2: an item with a URL is a link; without one it is text, and only a URL-less last item is the current page -->
             <a
-              v-if="index < breadcrumbs.length - 1"
+              v-if="item.url"
               :href="item.url"
               class="text-accent-400 hover:text-accent-400 transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500/50 px-1 py-0.5 rounded"
             >
               {{ item.label }}
             </a>
-            <span v-else class="text-neutral-400 px-1 py-0.5 font-medium">
+            <span
+              v-else
+              class="text-neutral-400 px-1 py-0.5 font-medium"
+              :aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined"
+            >
               {{ item.label }}
             </span>
             <span v-if="index < breadcrumbs.length - 1" class="text-accent-500/50 mx-1" aria-hidden="true">/</span>
@@ -359,11 +364,12 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // null (default) = use the server's trail (page.props.breadcrumbs); [] = this page shows no trail.
   breadcrumbs: {
     type: Array,
-    default: () => [],
+    default: null,
     validator: (value) => {
-      return value.every(item =>
+      return value === null || value.every(item =>
         typeof item.label === 'string' &&
         (typeof item.url === 'string' || item.url === null)
       )
@@ -414,7 +420,12 @@ const memberLinks = computed(() => {
   return links
 })
 
-const breadcrumbs = computed(() => props.breadcrumbs || page.props.breadcrumbs || [])
+// PBDIGIT-361 H2 (Principal: option B). One source: the page's own trail if it passes one, otherwise the server's.
+// Shown only with at least two items (most routes send just the site title).
+const breadcrumbs = computed(() => {
+  const trail = props.breadcrumbs ?? page.props.breadcrumbs ?? []
+  return Array.isArray(trail) && trail.length >= 2 ? trail : []
+})
 
 // PBDIGIT-361 H1 (Principal decision 2): no client-side JSON-LD. It was built with JSON.stringify and inserted with
 // v-html, so a label containing a closing script tag could inject markup (stored XSS once server breadcrumbs, which carry

@@ -60,6 +60,27 @@ How to add or change a screen so that it fits the shared shell, the design syste
 - **Not frontend:** the server's own JSON-LD (`meta-info.blade.php`) lacks `JSON_HEX_TAG`. That's B1, handed to Session A.
 - **Pitfall found on the way:** a comment containing the literal closing script tag inside `<script setup>` ends the block early, and the component then fails to compile. Don't write that tag in `.vue` scripts, not even in comments.
 
+### Step 1b: H2, the server's breadcrumb trail (2026-11-16, Principal: option B)
+- **What changed:**
+  - **The property:** `PublicDigitHeader`'s `breadcrumbs` prop now defaults to `null`. Before, it defaulted to `[]`, which is truthy, so `page.props.breadcrumbs` was never reached.
+  - **One source of truth:** the page's own trail if it passes one, otherwise the server's (`HandleInertiaRequests` → `BreadcrumbHelper`).
+  - **Display rules:**
+    - the trail is shown only with **at least two items**, because most routes send just the site title "Public Digit";
+    - an item **with a URL is a link**, one **without a URL is text**;
+    - only a URL-less **last** item gets `aria-current="page"`.
+- **How a page uses it:**
+  - **Server trail:** pass nothing.
+  - **No trail:** `:breadcrumbs="[]"`.
+  - **Its own trail:** `:breadcrumbs="[{ label, url }, …]"` with `url: null` for plain labels and the current page.
+- **What users see:**
+  - organisation pages show "Public Digit › Organisations › *name*", all links;
+  - election pages likewise;
+  - most other pages show no trail;
+  - tutorial pages are unchanged, except that "Help & Guides" without a URL is now plain text, not a dead link.
+- **Security:** the labels are text only (H1). The test uses an organisation name containing a closing script tag and an `<img onerror>`.
+- **Tests:** four more in the "PublicDigitHeader breadcrumbs" block: the server trail, a single item hidden, an explicit `[]` switching it off, plain labels and `aria-current`. Weakening the two-item rule to one (a deliberate mutant) is caught.
+- **Not yet checked in a browser:** the Chrome extension was disconnected. A live check of `/organisations` (expect the trail) and `/geography` (expect none) is still open.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

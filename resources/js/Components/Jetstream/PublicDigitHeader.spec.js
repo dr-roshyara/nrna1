@@ -200,4 +200,44 @@ describe('PublicDigitHeader breadcrumbs', () => {
     expect(trail.exists()).toBe(true)
     expect(trail.text()).toContain(HOSTILE)
   })
+
+  // H2, Principal's option B: the server trail is used when the page sets none; shown only with ≥ 2 items; an item
+  // with a URL is a link, one without is text, and only a URL-less last item is the current page.
+  const serverTrail = [
+    { label: 'Public Digit', url: '/' },
+    { label: 'Organisations', url: '/organisations' },
+    { label: HOSTILE, url: '/organisations/x' },
+  ]
+
+  it('uses the server trail when the page passes none, and renders organisation names as text (H2)', () => {
+    page.props.breadcrumbs = serverTrail
+    const w = mountHeader()
+    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    expect(trail.exists()).toBe(true)
+    expect(trail.findAll('a').map((a) => a.attributes('href'))).toEqual(['/', '/organisations', '/organisations/x'])
+    expect(trail.text()).toContain(HOSTILE)
+    expect(w.find('img[onerror]').exists()).toBe(false)
+    // every server item is an ancestor with a URL, so none claims to be the current page
+    expect(trail.find('[aria-current]').exists()).toBe(false)
+  })
+
+  it('shows no trail when there is only one item (the lone site title on most pages)', () => {
+    page.props.breadcrumbs = [{ label: 'Public Digit', url: '/' }]
+    expect(mountHeader().find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+  })
+
+  it('lets a page switch the trail off with an explicit empty list', () => {
+    page.props.breadcrumbs = serverTrail
+    expect(mountHeader({ breadcrumbs: [] }).find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+  })
+
+  it('renders a URL-less label as text and marks only the last URL-less item as the current page', () => {
+    const w = mountHeader({ breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Help & Guides', url: null }, { label: 'Membership Modes', url: null }] })
+    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    expect(trail.findAll('a').map((a) => a.text())).toEqual(['Home'])
+    const current = trail.findAll('[aria-current="page"]')
+    expect(current).toHaveLength(1)
+    expect(current[0].text()).toBe('Membership Modes')
+    expect(trail.text()).toContain('Help & Guides')
+  })
 })
