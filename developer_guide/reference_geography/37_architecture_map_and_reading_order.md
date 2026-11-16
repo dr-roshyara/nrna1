@@ -10,6 +10,7 @@
 2. **The governing design:** v3.11 (`docs/publicdigit/architecture/reviews/2026-11-09-reference-geography-tactical-design-baseline-v3.11.md`, ratified D-93). Where it differs from the next document, **v3.11 governs**.
 3. **The implementation map:** the standalone tactical completion (`…/2026-11-13-reference-geography-standalone-tactical-completion.md`, D-226), §3 maps every v3.11 element to a class.
 4. **The slice guides 01 … 36** in this folder: one per implemented step.
+5. **The discovery package index** (consolidation §10, 2026-11-16): every strategic and tactical item with its source and status (existing, ratified, open, missing, blocked); actors and authority; address vs unit vs placement (D-79, D-81, D-83, D-114); integration needs (Organisation K-9 later; frontend G-M2 read routes); the open decisions P-1, P-3, G-M2.
 
 ## Where things live
 

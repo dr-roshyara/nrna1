@@ -41,3 +41,5 @@ Each slice: RED → GREEN → guide; review at each boundary.
 - **P-4** needs a consumer (P-5, later release).
 
 **None complete. Story stays IN PROGRESS.**
+
+**2026-11-16 (Session A): discovery package index** (consolidation §10): no new design. Gaps filled: subdomain classification, actors, address vs unit, committees, integration needs including the frontend G-M2 request (PBDIGIT-365). **Open:** P-1, P-3, G-M2 scheduling. Story stays IN PROGRESS.

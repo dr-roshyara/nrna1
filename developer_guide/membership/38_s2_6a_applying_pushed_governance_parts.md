@@ -69,6 +69,12 @@ MEMBERSHIP_PG_IMAGE=… MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/me
 
 `tests/Support/Membership/TestGovernancePartProducer.php` writes a v1 event into an organisation's outbox (**tests only**).
 
+## Decisions recorded after S2-6a (D-260 … D-262)
+
+- **D-260:** `target-not-yet-applied` is the one non-final outcome (confirmed).
+- **D-261:** the content fingerprint's exact canonical form is the contract §11. `GovernanceMembershipPartPayload::fingerprint()` is the reference implementation; change it only with the contract.
+- **D-262:** an annulment by fact names `{personRef, factRef}`. **Not yet implemented.** It is the next authorised Membership step: parse `personRef`, resolve the member with `findByHolder`, then the fact in that record; a bare `factRef` stays `target-ambiguous` when several members hold it.
+
 ## Pitfalls
 
 - **A redelivery is answered, not re-decided** (except `target-not-yet-applied`). Don't "retry" a refused part by redelivering it; Governance sends a new part.

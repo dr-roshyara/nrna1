@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6a closeout; D-260 … D-262 recorded; Geography discovery package index (no new design)**
+*Written by Claude (Session A). Additive.*
+- **Membership:**
+  - closeout `docs/publicdigit/membership/reviews/2026-11-16-s2-6a-closeout.md`;
+  - **D-260** (D-247 non-final reading confirmed), **D-261** (fingerprint canonical form, contract §11), **D-262** (Q-18 = C, `{personRef, factRef}`; the condition is met by the schema's uniqueness).
+  - **D-262 is not yet implemented.**
+- **Geography:** consolidation §10 is the discovery package index with labels and gap fill; open decisions: P-1, P-3, G-M2 scheduling (Session B's PBDIGIT-365 request).
+- **Next (needs authorisation):** D-262 implementation plus S2-6b (held parts) in Membership, or the G-M2 read routes. Forum and Newsletter discovery come after Membership (working order).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Membership S2-6a DONE (pushed exclusion and annulment); waiting on Q-18; S2-6b next**
 *Written by Claude (Session A). Additive.*
 - **Decided:** D-257 (contract v1), D-258 (Q-15 A), D-259 (Q-16 A); `6aaaac0be`.

@@ -156,3 +156,95 @@ flowchart LR
 **No Geography code is proposed in this step.**
 
 **Traceability:** D-82 … D-93, D-147, D-224 … D-232; v3.11; D-226 tactical completion; PBDIGIT-346; PBDIGIT-355 (M1, Session B).
+
+## 10. Discovery package index and gap fill (later on 2026-11-16, third Geography directive)
+
+**Why an index, not a new package:** the directive asks for a strategic discovery and tactical design, "avoiding duplicate or competing documents". They exist:
+- the ratified design (v3.11, **D-93**);
+- the accepted tactical completion (**D-226**);
+- this consolidation;
+- the readiness assessment (`2026-11-16-reference-geography-production-readiness.md`, with its §10 addendum).
+
+This section maps every requested item to its source with the requested labels, and fills only the real gaps.
+
+**Labels:**
+- **EXISTING:** documented or implemented;
+- **RATIFIED:** an accepted decision;
+- **PROPOSED:** a recommendation awaiting approval;
+- **OPEN:** needs a decision;
+- **MISSING:** a capability not built;
+- **BLOCKED:** waiting on a decision or an upstream context.
+
+### 10.1 Where each requested item is
+
+| Requested | Source | Label |
+|---|---|---|
+| current-state assessment | readiness §2, §10; this §5, §7 | EXISTING |
+| purpose, scope, vision | this §1; v3.11 §1 | RATIFIED (D-93) |
+| ubiquitous language | this §3; v3.11 §2–§4 | RATIFIED |
+| bounded context, ownership | this §2 | RATIFIED (D-82, D-83, D-85 … D-87, D-147) |
+| context map, upstream / downstream, Published Language | this §4 | RATIFIED; Organisation integration K-9 **BLOCKED** (later release, D-147) |
+| tactical design (aggregates, VOs, services, ports, adapters, transactions) | this §5; D-226 §3–§4 | RATIFIED / EXISTING |
+| temporal rules (valid time t, knowledge time τ, never partial) | v3.11 §3, §5; D-228 | RATIFIED / EXISTING |
+| changes: endings, corrections, succession (splits, mergers), renaming | D-228 (endings, corrections, succession kinds); names are claims in their slot | RATIFIED / EXISTING |
+| publication authority, approval, D-90 | D-84, D-84a, D-88 … D-92, D-230 | RATIFIED / EXISTING; **who appoints stewards (P-1) OPEN** |
+| sources, coverage | D-82, D-86, D-87, D-227, D-229, D-232 | RATIFIED; **source permissions (P-3) BLOCKED** on the Principal |
+| implementation readiness | readiness §2, §4, §9, §10 | EXISTING |
+
+### 10.2 Gaps filled here
+
+**(a) Subdomain classification** (PROPOSED: classification only, nothing changes)
+- **Reference Geography is a SUPPORTING subdomain** for PublicDigit. It is not core, because the core is organisational democracy (Membership, Governance, Elections), and not generic, because its evidence, steward and history rules are PublicDigit's own (D-84 ff.).
+- **Display names (CLDR, D-87) are a GENERIC capability** consumed from Unicode.
+
+**(b) Actors and authority** (RATIFIED unless marked)
+
+| Actor | Authority | Source |
+|---|---|---|
+| Platform Owner | appoints stewards and matter reviewers; never decides a matter | D-84, D-84a; **who: OPEN (P-1, PBDIGIT-360)** |
+| Steward | prepares, assesses and publishes on recorded evidence; structural changes need a second person | D-84, D-88, D-89 |
+| Second person / matter reviewer | approves structural changes; decides judgment matters | D-88, D-84a, D-230 |
+| Organisation, member, public | submit **candidates** and **objections**; they change knowledge only through a revision | v3.11 §15–16 |
+| Identity | says whether two references are the same natural person | D-225 |
+
+**(c) Business processes and events** (EXISTING):
+1. propose → assess → (approve) → publish a revision (`RevisionPublished`);
+2. a D-90 finding → confirmation (`GovernanceNoticePublished`);
+3. a candidate decided (`CandidateDecided`);
+4. an objection decided (`ObjectionDecided`);
+5. close through τ.
+
+**(d) Address vs official unit vs assignment** (RATIFIED):
+- **A person's residential or postal address is not a geographical unit.** Streets are address components (**D-83**).
+- **An address may produce a suggestion, never a belonging** (**D-79**).
+- **Placement in a unit is an individual act** by the organisation's rules (**D-79**), with the root unit as default (**D-114**).
+- **Addresses and committees read the same dated country profile** (**D-81**): no universal level scheme, levels 3–10 are positions in each country's profile.
+
+**(e) Committees and organisation areas** (RATIFIED):
+- **Committees and organisation-defined areas belong to Organisation / Governance, never to Reference Geography** (**D-82**, **D-147**).
+- **They may only reference official units** (coverage reference, this §4).
+- **In release 1 the reference is not even used** (D-147: placement by individual act; area allocation rules §51 deferred).
+
+**(f) Integration requirements**
+
+| Consumer | Requirement | Label |
+|---|---|---|
+| Organisation (later release) | keep `(ReferenceUnitId, knownAtPosition, valid period, basis)`; resolve `resolve(ref, p)` (K-9); review signals from the feed; C3 checkpoint atomicity | RATIFIED design; **BLOCKED** (D-147); C3 **MISSING** (no consumer) |
+| Membership | **none in release 1.** Membership's units come from Organisation (D-114), never from Geography directly | RATIFIED (D-147) |
+| Frontend G-M2 (Session B handover, PBDIGIT-365) | GET routes over `lookup` and `publicationsSince`; a way for a place page to find the publication(s) whose approval status to show | **MISSING**, read-only; waits for the Principal to schedule it (not part of this directive) |
+
+### 10.3 Open decision register (Geography)
+
+| # | Question | Recommendation | Blocks |
+|---|---|---|---|
+| P-1 | who is the Platform Owner, and how is that recorded (PBDIGIT-360) | B: an append-only Platform appointment record | production steward appointments and publication |
+| P-3 | sources: send the M49 / ISO requests, Nepal documents, accept CLDR 47, Germany's Länder yes / no | CLDR 47 now; send the requests | production data |
+| G-M2 | schedule the frontend read routes (PBDIGIT-365) | after PBDIGIT-359 acceptance; read-only, small | the explorer's history and status screens |
+
+**No other open Geography decision was found.** P-2 is implemented and awaiting your acceptance (PBDIGIT-359); P-4 / P-5 are a later release.
+
+### 10.4 Readiness
+
+**Design:** complete and ratified. **Development:** complete. **Production:** blocked only by P-1, P-2 acceptance and P-3.
+
+**No Geography code is proposed in this step.** The smallest next Geography step is the G-M2 read routes, when scheduled.

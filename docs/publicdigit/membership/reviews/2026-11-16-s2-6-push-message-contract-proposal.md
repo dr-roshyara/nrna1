@@ -270,3 +270,30 @@ This document fixes **what that message says**, so Governance S3 can later produ
   - **A (recommended): the target becomes `{ "factRef": { "membershipId", "factId" } }`.** Membership publishes both, and the contract is still unproduced, so changing it costs nothing;
   - **B:** fact ids unique per organisation from now on (a new constraint; older data may already collide);
   - **C:** keep a string and define a Membership-owned encoding `<membershipId>/<factId>`.
+
+## 11. The content fingerprint, exactly (D-261), and the amended annulment target (D-262)
+
+**Content fingerprint.** Governance and Membership compute it identically.
+1. **Input:** the payload object as sent, **without its top-level `contentFingerprint` member**. Nested members of that name are not removed; v1 has none.
+2. **Objects:**
+   - members sorted by key, comparing keys as **UTF-8 byte strings** (so `B` < `a` < `b` < `ä`), at every depth;
+   - an object must not repeat a key.
+3. **Lists:** order kept as sent.
+4. **Serialisation:**
+   - JSON with **no whitespace** between tokens;
+   - strings as UTF-8 characters **as sent**: no Unicode normalisation, no `\u` escaping of non-ASCII, `/` not escaped;
+   - `"` and `\` escaped as `\"` and `\\`;
+   - control characters U+0000 … U+001F as JSON short escapes where JSON has one (`\b \f \n \r \t`), otherwise `\u00xx` with **lowercase** hex.
+5. **Numbers:** v1 carries **integers only** (`version`, `group.size`): base 10, no `+`, no leading zeros, no fraction, no exponent. **Floats are not allowed in v1.**
+6. **Literals:** `true`, `false`, `null`.
+7. **Null ≠ missing.** A v1 producer **always sends every top-level member**: `schema`, `version`, `organisationId`, `partId`, `resolutionId`, `kind`, `decisionDate`, `effectiveDate`, `adoptedAt`, `organ`, `competence`, `subject`, `group`, `remedy`, `contentFingerprint`. It sends `null` for `group` / `remedy` when not applicable, so a re-send is byte-identical.
+8. **No empty objects** in v1. Membership's decoder would read `{}` as `[]`, so a producer must not send one.
+9. **Result:** `sha256:` followed by the 64 **lowercase** hex digits of SHA-256 over the UTF-8 bytes of 4.
+
+*Reference implementation:* `GovernanceMembershipPartPayload::fingerprint()`. Tests: key-order independence, mismatch → `malformed`.
+
+**Amended annulment target (D-262, Q-18 C).** §3.1 `annulment` by Membership fact:
+- **from** `{ "target": { "factRef": "…" } }`;
+- **to** `{ "target": { "personRef": "…", "factRef": "…" } }`.
+
+`{ "target": { "partId": "…" } }` is unchanged. Unique by the schema: one record per person per organisation, fact ids unique within a record. **Not yet implemented** (next authorised Membership step). Until then a bare `factRef` held by several members is `target-ambiguous`.
