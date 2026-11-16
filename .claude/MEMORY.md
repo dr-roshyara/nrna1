@@ -4,7 +4,7 @@
 
 ## Product positioning (Principal, 2026-11-16)
 - **PublicDigit is a digitalisation platform for organisations and political parties.** Online voting is **one of its options**; it is **not** a voting platform. The Principal's words: "Public DIGIT is not a voting platform, its a digitilization platform for organsiations and political parties including online Voting options."
-- **Product copy, page titles, SEO texts and documentation must describe it that way.** As of 2026-11-16, the header tagline ("Sichere Wahlplattform" / "Secure Voting Platform") and several SEO texts still say "voting platform". New wording is pending the Principal's choice (PBDIGIT-361 step 5).
+- **Product copy, page titles, SEO texts and documentation must describe it that way.** Since 2026-11-16, the header tagline uses the Principal's option B ("Digitalisation for organisations and political parties"; guarded by `resources/js/locales/platformPositioning.spec.js`). `platform.description`, the SEO texts and some page texts still say "voting platform"; their wording is pending the Principal's decision (PBDIGIT-361).
 
 ## Authoritative documents (read before working)
 - **Strategic DDD, organisation and governance domain: resume here.** `docs/publicdigit/architecture/strategic-design-status.md` (progress and resumption record: settled / open / next action; points to the full register `docs/publicdigit/reviews/2026-11-02-organisation-governance-strategic-design-status-assessment.md`). EPIC-002 is a separate, accepted scope (evidence and integrity contexts).

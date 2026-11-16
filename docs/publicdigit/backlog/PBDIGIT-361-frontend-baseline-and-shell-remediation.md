@@ -83,5 +83,15 @@ The Principal said "I accept the recommendations written in the document":
     - **A9:** `Place.vue` (M1) uses `text-warning-800`, but the theme has only `warning-500/600`, so the class isn't generated;
     - **positioning:** the header tagline still says "Sichere Wahlplattform" / "Secure Voting Platform", against the Principal's positioning (MEMORY); new wording needs the Principal's choice.
 
+- 2026-11-16: **positioning: the header tagline, option B (Principal), DONE.**
+  - **New wording:** en "Digitalisation for organisations and political parties" · de "Digitalisierung für Organisationen und Parteien" · np "संस्था र राजनीतिक दलहरूका लागि डिजिटलीकरण".
+  - **Tests:** `locales/platformPositioning.spec.js`, RED 2 → GREEN 2.
+  - **Regression:** suite 335 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds. Firefox at 1280 px: the tagline fits.
+  - **Open (Principal's decision):** 34 more frontend texts still say "voting platform":
+    - `platform.description` and `seo.*` in `locales/{en,de,np}.json`;
+    - `pages/Welcome`, `pages/faq`, `pages/voting-start` and `pages/Tutorials/ElectionJourney`.
+
+    Server SEO texts go to Session A. The Nepali tagline wording needs a native-speaker check.
+
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

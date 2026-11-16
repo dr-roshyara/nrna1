@@ -163,6 +163,23 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   - **Tailwind 4 generates no class for a token that doesn't exist.** The theme defines only `danger-500/600` and `warning-500/600`. Check `resources/css/app.css` before using a shade. `Place.vue` (M1) uses `text-warning-800`, which isn't generated; recorded in PBDIGIT-361.
   - **Root-level keys** (`navigation.*`, `footer.*`) go in `locales/{en,de,np}.json`; **`common.*` keys** go in `locales/common/*.json` (shadowing, step 2).
 
+### Positioning: the header tagline, option B (2026-11-16)
+- **Why:** the Principal's positioning (`.claude/MEMORY.md`). PublicDigit is a digitalisation platform for organisations and political parties; online voting is one option. The tagline said "Secure Voting Platform" / "Sichere Wahlplattform".
+- **What:** `platform.tagline` in `locales/{en,de,np}.json` is now:
+  - en: "Digitalisation for organisations and political parties";
+  - de: "Digitalisierung für Organisationen und Parteien";
+  - np: "संस्था र राजनीतिक दलहरूका लागि डिजिटलीकरण".
+
+  It appears in the header, the footer and the admin layout.
+- **Tests:** `resources/js/locales/platformPositioning.spec.js` checks the exact wording, and that no tagline says "voting platform" / "Wahlplattform" / "मतदान प्लेटफर्म". RED 2 → GREEN 2.
+- **Checked:** headless Firefox at 1280 px (the tagline fits); at 375 px the tagline is hidden, as before.
+- **Not changed (Principal's decision):** 34 more texts still say "voting platform":
+  - `platform.description` and the `seo.*` texts in `locales/{en,de,np}.json`;
+  - `pages/Welcome` (subtitle, a quote), `pages/faq` (first answer), `pages/voting-start` (subtitle) and `pages/Tutorials/ElectionJourney` (keywords).
+
+  Server-side SEO texts belong to Session A.
+- **Pitfall:** a customer quote (`pages/Welcome`, testimonial) is not product copy. Don't rewrite it as part of a wording sweep.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>
