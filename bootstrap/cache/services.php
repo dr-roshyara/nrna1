@@ -53,6 +53,7 @@
     49 => 'App\\Contexts\\Identity\\Infrastructure\\Providers\\IdentityServiceProvider',
     50 => 'App\\Contexts\\ReferenceGeography\\Infrastructure\\Providers\\ReferenceGeographyServiceProvider',
     51 => 'App\\Contexts\\Platform\\Infrastructure\\Providers\\PlatformServiceProvider',
+    52 => 'App\\Contexts\\Platform\\Infrastructure\\MigrationApproval\\MigrationApprovalServiceProvider',
   ),
   'eager' => 
   array (
@@ -92,6 +93,7 @@
     33 => 'App\\Contexts\\Identity\\Infrastructure\\Providers\\IdentityServiceProvider',
     34 => 'App\\Contexts\\ReferenceGeography\\Infrastructure\\Providers\\ReferenceGeographyServiceProvider',
     35 => 'App\\Contexts\\Platform\\Infrastructure\\Providers\\PlatformServiceProvider',
+    36 => 'App\\Contexts\\Platform\\Infrastructure\\MigrationApproval\\MigrationApprovalServiceProvider',
   ),
   'deferred' => 
   array (

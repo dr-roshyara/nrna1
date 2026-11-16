@@ -3,3 +3,9 @@
 *.scss linguist-vendored
 *.js linguist-vendored
 CHANGELOG.md export-ignore
+
+# PBDIGIT-359: approvals bind a migration's EXACT bytes (SHA-256). Migrations are always LF; the signed manifest and
+# its signature are never converted at all.
+database/migrations/**/*.php text eol=lf
+app/Contexts/**/Database/**/*.php text eol=lf
+database/migration-approvals/* -text

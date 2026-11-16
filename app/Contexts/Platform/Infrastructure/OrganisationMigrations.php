@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Contexts\Platform\Infrastructure;
 
-use Illuminate\Database\Migrations\Migrator;
+use App\Contexts\Platform\Infrastructure\MigrationApproval\ApprovedMigrator;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -21,11 +21,14 @@ use Illuminate\Support\Facades\DB;
  *   KNOWN LIMIT: Laravel migrations use the Schema:: and DB:: facades, so the default must point at the organisation
  *   database while they run. The switch is scoped and restored in a finally block, but it is process-wide while it
  *   lasts: provisioning must run this in its own process (task 5), never inside a request or a worker serving others.
+ * - PBDIGIT-359: the migrator is the GUARDED one. After the organisation guard, the whole pending set is approved for
+ *   this organisation's database (its own marker, scope `organisation`) BEFORE its history table is created; a refusal
+ *   leaves the database untouched (MigrationApprovalRefused; provisioning reports ProvisioningFailed).
  */
 final class OrganisationMigrations
 {
     /** @param list<string> $paths the organisation set (config organisation_routing.migration_paths), one per owning context */
-    public function __construct(private readonly Migrator $migrator, private readonly array $paths)
+    public function __construct(private readonly ApprovedMigrator $migrator, private readonly array $paths)
     {
     }
 
@@ -33,6 +36,7 @@ final class OrganisationMigrations
     public function apply(OrganisationContext $context): array
     {
         return $this->migrator->usingConnection($this->guard($context), function (): array {
+            $this->migrator->assertApprovedFor($this->paths);
             if (!$this->migrator->repositoryExists()) {
                 $this->migrator->getRepository()->createRepository();
             }

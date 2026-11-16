@@ -33,4 +33,16 @@ Design for approval first. Then, RED → GREEN:
 
 Related: PBDIGIT-352 (`SchemaState::Migrating`).
 
+## Progress
+
+| Step | What | Status |
+|---|---|---|
+| decisions | D-251 … D-256; design approved | recorded 2026-11-16 (`1b85ea696`) |
+| P2-a | policy, manifest, gate; signature (sodium Ed25519); classifier | implemented, tested, committed 2026-11-16 (`1457bbaf3`) |
+| P2-b + P2-d | `ApprovedMigrator`, `GuardedMigrateCommand`, `GuardedWipeCommand`, wiring, execution records (D-255) central + organisation, `OrganisationMigrations` approves first; operator commands (keygen, manifest draft, sign, check); guide 14; administrator notes | implemented, tested, committed 2026-11-16 (one commit: they share the provider); evidence `docs/publicdigit/platform/evidence/2026-11-16-pbdigit359/` |
+| baseline (D-254) | the Human Arb Chief drafts, reviews and **signs** the manifest | **not done: the Principal's act** |
+| acceptance | the Principal accepts the control | **open** |
+
+**Not production-authorised.** No production database has been migrated, marked or configured.
+
 **Traceability:** G-4 acceptance condition · PBDIGIT-346 · PBDIGIT-354 (Membership migrations 340000 … 370000) · PBDIGIT-352.

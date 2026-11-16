@@ -1,0 +1,21 @@
+P01 runPending approves nothing                                tests:17   KILLED (assertions)  a_protected_database_without_its_e;m03_an_approved_set_runs_and_each_;m09_m15_the_migrator_itself_refuse;m11_a_fully_approved_organisation_;m18_rollback_reset_refresh_fresh_a;the_execution_record_is_append_onl;
+P02 the command skips the early check                          tests:17   KILLED (assertions)  a_protected_database_without_its_e;
+P03 pretend may create the history on a protected database     tests:17   KILLED (assertions)  m21_pretend_on_a_protected_databas;
+P04 rollback unguarded                                         tests:17   KILLED (assertions)  m18_rollback_reset_refresh_fresh_a;m18_the_migrator_itself_refuses_ro;
+P05 reset unguarded                                            tests:17   KILLED (assertions)  m18_rollback_reset_refresh_fresh_a;m18_the_migrator_itself_refuses_ro;
+P06 db:wipe unguarded                                          tests:17   KILLED (assertions)  m18_rollback_reset_refresh_fresh_a;
+P07 schema dump unguarded at the command                       tests:17   KILLED (assertions)  m19_a_schema_dump_is_refused_on_a_;
+P08 no evidence precondition                                   tests:17   KILLED+ERRORS (1: RuntimeException: PBDIGIT-359: migrations ran but their execution records could not be written (no platform_mi)  a_protected_database_without_its_e;
+P09 records never written                                      tests:17   KILLED+ERRORS (6: RuntimeException: PBDIGIT-359: migrations ran but their execution records could not be written (no platform_mi)  a_protected_database_without_its_e;m03_an_approved_set_runs_and_each_;m11_a_fully_approved_organisation_;m18_rollback_reset_refresh_fresh_a;m18_the_migrator_itself_refuses_ro;the_execution_record_is_append_onl;
+P10 provisioning skips the early check                         tests:17   KILLED (assertions)  m10_provisioning_an_organisation_w;m11_a_fully_approved_organisation_;
+P11 hash not compared                                          tests:65   KILLED (assertions)  m02_a_changed_migration_is_refused;m09_one_bad_migration_among_good_o;
+P12 scope not compared                                         tests:65   KILLED (assertions)  the_scope_must_match_the_target;the_target_scope_comes_from_the_cl;
+P13 classifier error counts as unprotected                     tests:65   KILLED (assertions)  destructive_operations_are_refused;m12_a_classifier_error_counts_as_p;
+P14 environment ignored                                        tests:65   KILLED+ERRORS (5: RuntimeException: cannot connect: password=hunter2)  every_environment_other_than_local;
+P15 any marker value protects                                  tests:65   KILLED (assertions)  only_the_exact_marker_value_protec;
+P16 signature not verified                                     tests:65   KILLED (assertions)  a_garbled_signature_file_is_refuse;m17_a_manifest_edited_after_signin;m17_a_signature_by_another_key_is_;
+P17 duplicate entries accepted                                 tests:65   KILLED (assertions)  any_defect_makes_the_whole_manifes;the_duplicate_defect_names_the_mig;
+P18 an unreadable file passes                                  tests:65   KILLED+ERRORS (1: TypeError: hash_equals(): Argument #2 ($user_string) must be of type string, null given)  an_unreadable_file_is_refused;
+P19 Migrator::class not aliased                                tests:5    SURVIVED  
+P20 db:wipe command not replaced                               tests:5    KILLED (assertions)  m20_the_commands_artisan_runs_are_;
+survivors: 1; unexpected (survived without an argued equivalence, or not run): 1

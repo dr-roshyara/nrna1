@@ -286,3 +286,106 @@ Never mark an organisation operational or change `schema_state` by hand.
    - **Never edit or delete rows by hand.** The ledger is append-only by design.
    - **If a correction is refused with `superseded_scheduled_resignation_takes_effect_first` (D-245):** the member had declared a resignation date, and the wrong ending is being moved onto or past it. **Void the wrong ending, then record the resignation effective on the declared date**, citing the member's declaration as evidence (guide 36).
 7. **Not usable in production yet, by design:** no authority check is wired until Governance (S3).
+
+## PBDIGIT-359: the migration-approval control (2026-11-16; D-251 … D-256)
+
+**Status:** implemented, **not yet accepted by the Principal.** Until it is accepted, **do not run `migrate` against any production database.** Nothing below has been done on any server; these are the steps for when the Principal authorises them.
+
+### 1. The key pair (the Human Arb Chief only, once)
+
+- **Make the pair**, on the Human Arb Chief's own machine:
+
+  ```bash
+  php artisan platform:migrations:keygen --out=/absolute/path/outside/the/repository/migration-approval.key
+  ```
+
+- **Where the secret key lives:** the file is written mode 0600, never inside the repository, never over an existing file. **Keep it offline; never put it on a server, in Git, in a log, in a ticket or in a chat.**
+- **Deploy the public key:** the command prints `MIGRATION_APPROVAL_PUBLIC_KEY=…`. Set it in each server's environment, outside the repository.
+- **Without it,** every migration on a protected database is refused (`MA-SIGNATURE`).
+
+### 2. The baseline (D-254, the Human Arb Chief's approval act, once)
+
+1. **Draft the manifest:**
+
+   ```bash
+   php artisan platform:migrations:manifest --ref="D-254 baseline" --by="Human Arb Chief" --at=<YYYY-MM-DD>
+   ```
+
+   This writes `database/migration-approvals/manifest.json`, **unsigned**, covering every migration file of both sets (about 260).
+2. **Review it.** Signing approves every entry.
+3. **Sign it:**
+
+   ```bash
+   php artisan platform:migrations:sign --key=<secret key file>
+   ```
+
+   This writes `manifest.json.sig`.
+4. **Commit both files.**
+5. **Check before deploying:** `php artisan platform:migrations:check` verifies the signature with the deployed public key and that every migration file is covered. It touches no database.
+
+### 3. Mark the protected databases (D-253)
+
+- **Which:** each production database, the central one and each organisation's own.
+- **How:** run as the database owner (a superuser is not needed):
+
+  ```sql
+  ALTER DATABASE <name> SET publicdigit.migration_approval = 'required';
+  ```
+
+- **When it takes effect:** for new connections.
+- **Production already counts as protected** when `APP_ENV` is anything but `local` or `testing`. The marker is a second, independent signal, for a server mistakenly set to `local`.
+- **Removing a marker** is the same kind of act as an unapproved migration. Don't do it without the Principal's decision.
+
+### 4. Each later migration
+
+The developer adds the migration and a draft entry (`platform:migrations:manifest --ref=<story> --by="Human Arb Chief" --at=<date>`). The Human Arb Chief reviews and signs. Deploy, then run `platform:migrations:check`, then `migrate`.
+
+### 5. What a refusal looks like, and what to do
+
+`Migration approval refused on connection '<name>' (database '<db>'). Nothing was run.` is followed by one line per problem:
+
+| Code | Meaning | Action |
+|---|---|---|
+| `MA-UNLISTED` | the file is not in the manifest | draft the entry; the Principal reviews and signs |
+| `MA-CHANGED` | the file differs from the approved bytes | find out why; re-approve or restore the approved file |
+| `MA-SCOPE` | approved for the other kind of database | the entry's scope is wrong: re-draft |
+| `MA-SIGNATURE` | missing or wrong signature, or no public key deployed | deploy the key; re-sign if the manifest was edited |
+| `MA-MANIFEST` | the manifest is invalid | regenerate the draft |
+| `MA-EVIDENCE` | the database lacks `platform_migration_executions` | include its migration in the run |
+| `MA-DESTRUCTIVE` | rollback / reset / refresh / fresh / wipe on a protected database | not allowed: correct forward with a new approved migration |
+| `MA-SCHEMA-DUMP` | a schema dump would be loaded | not allowed on protected databases |
+| `MA-PRETEND` | `--pretend` would create the history table | run on a database with its history, or drop `--pretend` |
+| `MA-CONNECTION` | not PostgreSQL | protected databases are PostgreSQL only |
+| `MA-GUARD` | the check itself failed | investigate; nothing was run |
+
+**After a refusal there is nothing to recover:** nothing changed. A provisioning refusal leaves the organisation unroutable; provision again after approval.
+
+### 6. Execution evidence (D-255)
+
+**What is recorded:** every migration run on a protected database leaves a row in `platform_migration_executions` in **that** database:
+- the migration;
+- the hash of the file that ran;
+- the manifest digest;
+- the approval reference;
+- the OS user;
+- the time.
+
+The table is append-only. Read it with `SELECT * FROM platform_migration_executions ORDER BY id;`.
+
+### 7. Key rotation and loss
+
+**New pair:** the Principal makes a new pair, re-signs the current manifest, and the administrator replaces `MIGRATION_APPROVAL_PUBLIC_KEY`.
+
+**If the secret key may be compromised,** in addition:
+- do the same immediately;
+- review the Git history of `database/migration-approvals/`;
+- check each database's execution records.
+
+### 8. What the application cannot enforce: set this up separately
+
+- **Database roles:**
+  - the application's runtime role has **no** DDL rights (not the schema owner, no `CREATE`);
+  - migrations run with a separate role, used only by the migrate process;
+  - no superuser for the application.
+- **Deployment:** from CI-built artefacts only; no code edited on servers.
+- **The public key** is set by the administrator. Changing it is a recorded operational act.

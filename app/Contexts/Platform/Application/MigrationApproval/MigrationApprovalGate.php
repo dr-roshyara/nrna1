@@ -77,7 +77,7 @@ final class MigrationApprovalGate
         }
     }
 
-    private function describe(string $connection): string
+    public function describe(string $connection): string
     {
         try {
             return $this->classifier->describe($connection);

@@ -216,6 +216,8 @@ return [
         App\Contexts\ReferenceGeography\Infrastructure\Providers\ReferenceGeographyServiceProvider::class,
         // PBDIGIT-345 task 2: the Platform registry (central database) for organisation routing
         App\Contexts\Platform\Infrastructure\Providers\PlatformServiceProvider::class,
+        // PBDIGIT-359: the migration-approval control (guarded migrator and commands; D-251 … D-256)
+        App\Contexts\Platform\Infrastructure\MigrationApproval\MigrationApprovalServiceProvider::class,
 
     ],
 

@@ -1,87 +1,96 @@
-# 14: The migration-approval control (PBDIGIT-359): how it will be built (DESIGN, not implemented)
+# 14: The migration-approval control (PBDIGIT-359)
 
-**Status:** design APPROVED 2026-11-16 (D-251 … D-256). Implementation in steps:
-
-| Step | What | Status |
-|---|---|---|
-| P2-a | policy, manifest, gate (`Application/MigrationApproval/`); `ManifestSigner`, `SignedJsonManifestSource`, `EnvironmentAndMarkerClassifier` (`Infrastructure/MigrationApproval/`) | implemented 2026-11-16; 59 unit tests |
-| P2-b | `ApprovedMigrator`, provider wiring, command guards | next |
-| P2-c | execution records (D-255), organisation path, PostgreSQL proofs | after P2-b |
-| P2-d | key, manifest and sign commands; administrator notes | after P2-c |
-Design: `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`.
+**Status:** design APPROVED 2026-11-16 (D-251 … D-256); **implemented test-first 2026-11-16 (P2-a, P2-b, P2-d); awaiting the Principal's acceptance.** PBDIGIT-359 stays open until then.
+**Design:** `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md` (§22 records the implementation deviations).
+**Owner:** Platform (operations). No Geography, Membership or other context code changed.
 
 ## What it does
 
-On a protected database, Laravel runs a migration only if three things hold:
-- it is listed in the signed approval manifest;
+On a **protected** database, the application runs migrations only if **the whole pending set** passes three checks:
+- each migration is listed in the **signed** manifest;
 - its bytes match the approved SHA-256;
-- the manifest's signature verifies.
+- its scope (`central` or `organisation`) matches the target.
 
-Otherwise **nothing runs**, not even the approved migrations before it in the batch.
+**One failure refuses the set before anything runs.** Not even the `migrations` table is created.
 
-## Where things will live (owner: Platform)
+On a protected database the following are also refused:
+- rollback, reset, refresh, fresh and wipe;
+- schema-dump loads.
 
-| Piece | Path (planned) |
-|---|---|
-| manifest and signature | `database/migration-approvals/manifest.json`, `manifest.json.sig` |
-| policy and value objects (pure PHP) | `app/Contexts/Platform/Application/MigrationApproval/` |
-| ports | `ApprovalManifestSource`, `ProtectedDatabaseClassifier` |
-| Laravel adapters | `app/Contexts/Platform/Infrastructure/MigrationApproval/`: `ApprovedMigrator` (extends `Migrator`), `SignedJsonManifestSource`, `EnvironmentAndMarkerClassifier`, `MigrationApprovalServiceProvider` |
+## Where the code is
 
-**Wiring:**
-- `extend('migrator')` returns `ApprovedMigrator`, and `alias('migrator', Migrator::class)`;
-- `DB::prohibitDestructiveCommands()` when protected;
-- a `CommandStarting` listener blocks schema-dump loads.
+| Layer | Path | Role |
+|---|---|---|
+| Application (pure PHP) | `app/Contexts/Platform/Application/MigrationApproval/` | `MigrationApprovalPolicy` (the rule over the set); `ApprovalManifest` (validated as a whole); `MigrationApprovalGate` (decides for one connection, **fails closed**); value objects `PendingMigration`, `ManifestEntry`, `Violation`, `Verdict`, `GateDecision`, `MigrationScope` |
+| Ports | `…/MigrationApproval/Ports/` | `ApprovalManifestSource` (load **after** verifying the signature), `ProtectedDatabaseClassifier` |
+| Adapters | `app/Contexts/Platform/Infrastructure/MigrationApproval/` | `SignedJsonManifestSource` + `ManifestSigner` (Ed25519, sodium); `EnvironmentAndMarkerClassifier`; **`ApprovedMigrator`**; `GuardedMigrateCommand`; `GuardedWipeCommand`; `MigrationInventory`, `ManifestBuilder`; `Console/` operator commands; `MigrationApprovalServiceProvider` |
+| Evidence tables (D-255) | `database/migrations/2026_11_16_380000_…`, `database/migrations/organisation/2026_11_16_300500_…` | `platform_migration_executions`, append-only (triggers refuse UPDATE, DELETE, TRUNCATE) |
+| Configuration | `config/migration_approval.php` | manifest and signature paths; `MIGRATION_APPROVAL_PUBLIC_KEY` |
 
-## Why the migrator, not an event
+## How it is wired (and why so)
 
-`MigrationsStarted` does not carry the file list, and it is dispatched only if a dispatcher exists, so a guard built on it would fail open. Every route uses the `migrator` singleton:
-- `migrate` with `--path`, `--database` or `Artisan::call`;
-- organisation provisioning (`OrganisationMigrations::apply`).
+- **`migrator` → `ApprovedMigrator`.** Laravel itself binds `Migrator::class` to `$app['migrator']`, so both names resolve to the guarded instance.
+  - `MigrationApprovalWiringTest` proves this. If a Laravel upgrade dropped that binding, the test would fail.
+  - Every route uses this instance: `migrate` with any `--path` / `--database`, `Artisan::call`, the legacy module installer, and provisioning (`OrganisationMigrations`, now typed `ApprovedMigrator`).
+- **`ApprovedMigrator::runPending`** approves the whole set, then calls Laravel's `runPending`. This is the **hard layer**, independent of any event.
+  - `rollback()` / `reset()` refuse on a protected database.
+- **`migrate` → `GuardedMigrateCommand`.** Before Laravel prepares the database, it:
+  - refuses a schema dump;
+  - handles `--pretend` (allowed, D-256, unless it would create the history table);
+  - runs the **early check**.
+- **`db:wipe` → `GuardedWipeCommand`.** `migrate:fresh` wipes through it.
+- **In a protected *environment*,** Laravel's own `DB::prohibitDestructiveCommands(true)` applies as well.
+- **Not events.**
+  - `MigrationsStarted` has no file list.
+  - Laravel emits `CommandStarting` only when it reroutes console events, which it skips while running unit tests.
+  - A guard on either could be absent. Command subclasses and the migrator subclass cannot.
 
-So the singleton is the one place to guard.
+## What counts as protected (D-253)
 
-## Central and organisation paths
+A database is protected if **either** signal holds:
+- **the environment:** it is not exactly `local` or `testing` (an unset `APP_ENV` is `production`);
+- **the marker:** the **target** PostgreSQL database has `publicdigit.migration_approval = 'required'`.
 
-- **Central:** `migrate` → `ApprovedMigrator::runPending` checks the whole pending set against `scope: central`.
-- **Organisation:** `OrganisationMigrations::apply` first applies its own guard (never the central database), then the approval guard checks against `scope: organisation`. A refusal means `ProvisioningFailed`, and the organisation stays unroutable.
+**A classifier error counts as protected.** Development and the test suites are unaffected: there the environment is `testing` or `local` and no marker is set.
 
-## What counts as protected
+## Adding a migration that will reach production
 
-Either signal makes a database protected:
-- `APP_ENV` is not `local` or `testing` (unset means production, which is protected);
-- the target database carries `publicdigit.migration_approval = 'required'`.
+1. Write it test-first, as usual.
+2. Run `php artisan platform:migrations:manifest --ref=<story or decision> --by="Human Arb Chief" --at=<date>`. It writes the **unsigned** draft.
+   - Unchanged files keep their approvals.
+   - New or changed files take the given ones.
+3. Commit the draft with the migration. **Do not sign.**
+   - Developers and AI sessions never hold the key (D-251, D-252).
+4. The Human Arb Chief reviews and signs: `php artisan platform:migrations:sign --key=<secret key file outside the repository>`. Commit the `.sig`.
+5. **Editing the migration afterwards** changes its hash: back to step 2.
 
-Your local and test databases behave exactly as today.
+## Testing
 
-## Before adding a production migration (once implemented)
+```bash
+# unit (pure policy, manifest, signatures, classifier, builder): 65 tests
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Platform/Application/MigrationApproval tests/Unit/Contexts/Platform/Infrastructure/MigrationApproval
+# wiring and operator commands (database-free)
+php -d memory_limit=-1 vendor/bin/phpunit tests/Feature/Platform/MigrationApprovalWiringTest.php tests/Feature/Platform/MigrationApprovalCommandsTest.php
+# PostgreSQL proofs (isolated harness: marker, central and organisation paths, no partial effects): 17 tests
+MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
+  MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/membership-pg.sh --testsuite PlatformPostgres --filter MigrationApprovalPostgresTest
+```
 
-1. Write the migration test-first, as usual.
-2. Add a manifest entry: name, scope, `sha256sum <file>`, and the approval ref. **Leave it unsigned.**
-3. The Principal reviews the migration and signs the manifest. **Never sign or self-approve as a developer or an AI session.**
-4. **Any later edit to the file needs a new hash and a new signature.**
-
-## Testing (planned)
-
-The tests M-01 … M-21 are in design §16:
-- **Unit:** the policy, the manifest validation, sodium signatures.
-- **Feature:** the container, the commands and the prohibitions.
-- **PostgreSQL:** the isolated harness, a real marker, a real organisation connection, "three pending, the third unlisted: none applied".
+**Two kinds of proof:**
+- **Refusals:** each PostgreSQL refusal test asserts that nothing changed: no table, no `migrations` row, no execution record, and **no `up()` called** (a sentinel file).
+- **Mutation:** 20 mutants, one per guard condition (evidence folder).
 
 ## Pitfalls
 
-- **Don't check one migration at a time.** A batch would then be half-applied.
-- **Don't normalise line endings before hashing.** The bytes are the approval.
-- **Don't add a rollback path for production.** A correction is a new forward migration.
-- **The guard does not stop `psql` as superuser.** Separate database roles are an infrastructure measure (design §19).
+- **Never check one migration at a time.** The set is approved before the first runs.
+- **Never normalise bytes before hashing.** A CRLF checkout is a different file and is refused. `.gitattributes` pins LF for migrations.
+- **No production rollback path.** A correction is a new, approved forward migration.
+- **A new `new Migrator(...)` in `app/` fails `MigrationApprovalWiringTest`.**
+- **Limits** (design §19): the guard cannot stop SQL typed by a database superuser, or edited code on a server. Use separate database roles and controlled deployment (administrator notes).
+- **Execution record:** written after Laravel logs each migration, **not atomically** with the DDL (design §15).
 
 ## For administrators
 
-**Today, until this control is implemented and accepted: do not run `php artisan migrate` against any production database.** After implementation, the setup steps are:
-- the public key;
-- the database marker;
-- two database roles.
+See `90_administrator_notes.md`, section **PBDIGIT-359**: the key pair, the public key, markers, the baseline signing, recovery. **Until the Principal accepts this control, do not run `migrate` against any production database.**
 
-They will be written in `90_administrator_notes.md`; there is nothing to configure now.
-
-**Traceability:** PBDIGIT-359 · G-4 acceptance condition · design 2026-11-16 · PBDIGIT-345 (`OrganisationMigrations`) · PBDIGIT-352.
+**Traceability:** PBDIGIT-359 · D-251 … D-256 · G-4 acceptance condition · PBDIGIT-345 (`OrganisationMigrations`) · PBDIGIT-352.

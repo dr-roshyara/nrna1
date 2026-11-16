@@ -9,6 +9,24 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-359 migration-approval control IMPLEMENTED (dev/test); awaiting the Principal's acceptance and the D-254 baseline signing**
+*Written by Claude (Session A). Additive.*
+- **Decided:** D-251 … D-256 (`1b85ea696`); design approved.
+- **Built test-first:**
+  - P2-a (`1457bbaf3`);
+  - P2-b + P2-d: `ApprovedMigrator`, guarded `migrate` / `db:wipe`, execution records (central + organisation), operator commands `platform:migrations:{keygen,manifest,sign,check}`.
+- **Evidence:** `docs/publicdigit/platform/evidence/2026-11-16-pbdigit359/`.
+- **Results:**
+  - cluster: 571 OK;
+  - database-free: 1163 OK;
+  - architecture: 369 tests, the 4 known Election failures unchanged;
+  - mutants: 19 of 20 killed; P19 equivalent (Laravel already binds `Migrator::class`; design T12 corrected).
+- **Open:**
+  - the Principal signs the baseline (D-254) and accepts the control;
+  - infrastructure measures (separate database roles) are outside the application;
+  - **no production `migrate` until acceptance.**
+- **Unchanged:** Membership S2-6 at the D-249 schema gate; Geography P-1 / P-3 waiting on the Principal.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-359 migration-approval control: design PROPOSED; waiting on Q-M-1 … Q-M-6**
 *Written by Claude (Session A). Additive.*
 - **Design:** `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_migration_approval_control_design.md`.

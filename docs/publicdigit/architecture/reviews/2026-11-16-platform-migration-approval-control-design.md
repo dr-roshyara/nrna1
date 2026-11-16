@@ -332,3 +332,31 @@ The subclass checks the actual `$migrations` array **before** `parent::runPendin
 5. **The control is accepted by the Principal before any production migration** (G-4).
 
 **Verdict: READY FOR PRINCIPAL DESIGN APPROVAL** (subject to Q-M-1 … Q-M-6).
+
+## 22. Implementation record and deviations (2026-11-16, after approval D-251 … D-256)
+
+**The approved properties are unchanged. Three mechanisms differ from §§9–10, each stronger for the same property:**
+
+| Design text | Implemented | Why |
+|---|---|---|
+| §9/§10: a `CommandStarting` listener refuses schema-dump loads | **`GuardedMigrateCommand`** (bound in place of `migrate`) refuses them, and also runs the **early check** before Laravel creates the `migrations` table | Laravel emits `CommandStarting` only when the console kernel reroutes Symfony's events, which it skips while running unit tests (`Kernel::__construct`, `runningUnitTests()`). A listener would be a guard that can be absent. A bound command subclass cannot |
+| §5 T9: destructive commands via `prohibitDestructiveCommands` + `ApprovedMigrator::rollback/reset` | the same, **plus `GuardedWipeCommand`** (bound in place of `db:wipe`) | `db:wipe`, and `migrate:fresh` through it, drop tables without the migrator. The prohibition alone covers protected *environments* but not a *marked* database reached from `local` |
+| §12: the guard runs inside `OrganisationMigrations` | `OrganisationMigrations` now takes an **`ApprovedMigrator`** and approves the set **before** creating the organisation's history table | a refusal leaves the organisation database with no table at all |
+
+**Additions** (inside the approved design's intent):
+- **`MA-PRETEND`:** `--pretend` on a protected database without a history table is refused, because Laravel would create the table. This proves "pretend changes nothing" (D-256).
+- **`MA-EVIDENCE`:** a protected run is refused unless `platform_migration_executions` exists or the run creates it. Records made before the table exists are written as soon as it does. This makes D-255 hold from the first run.
+- **The architecture checker** `OrganisationMigrationSetTest` adds `on` to its SQL-keyword ignore list, for "BEFORE TRUNCATE ON t". `ON` is reserved and never an unquoted table name, and the table is still seen by the `ON t FOR EACH` pattern. **No detection is lost.**
+- **`.gitattributes`:** migrations `eol=lf`; the manifest and signature `-text` (§7). All migration files were already LF in the index.
+
+**Operator commands** (§17): `platform:migrations:keygen`, `:manifest` (unsigned draft), `:sign`, `:check`. Secret keys are accepted only as absolute paths outside the repository.
+
+**Review point for the Principal** (proof obligation: "the marker cannot be removed through an ordinary application migration"):
+- A migration that resets the marker must itself be approved (listed and signed), and `ALTER DATABASE` needs the database owner.
+- **Recommended:** the migration role (§19) is not the database owner. Then no application migration can remove the marker at all.
+- No content scanner was added: one is trivially evaded and adds no real protection.
+
+**Correction to §5 T12 (found by mutation P19):** "`Migrator::class` is today not aliased" was **wrong**.
+- **The fact:** Laravel 12 binds it: `MigrationServiceProvider::registerMigrator`, `$this->app->bind(Migrator::class, fn ($app) => $app['migrator'])`. My earlier search covered only `Application.php`.
+- **What changed:** the redundant alias was removed. The property (one guarded instance for both names) is unchanged and proved by `MigrationApprovalWiringTest`.
+- **P19** is recorded as an equivalent mutant.
