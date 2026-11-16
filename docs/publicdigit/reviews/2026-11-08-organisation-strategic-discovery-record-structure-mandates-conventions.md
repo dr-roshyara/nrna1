@@ -1727,3 +1727,27 @@ Source: the S2-6 contract preflight (`docs/publicdigit/membership/reviews/2026-1
 | D-250 | **Q-14 deferred to Governance S3.** Whether and how a **correction of Governance's own record** (rev 5 §3.3, e.g. a mistyped effective date) reaches Membership is decided with S3. **S2-6 applies decisions only.** | as D-246 ("Q-14: Defer to Governance S3") |
 
 **Not changed:** the S2-6 scope (D-236); D-240 / D-245 apply to every pushed End; tribunal exclusion (D-212) still waits.
+
+### 11.145 Decisions D-251 … D-256 (PBDIGIT-359: the migration-approval control) and design approval
+
+Source: the design `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md` (`53a0b7762`) §20; the Principal DDD review of 2026-11-16 recommending adoption of the six answers and approval of the design; accepted by the Human Arb Chief ("I accept the recommendations written in the document", 2026-11-16). **The review labels every answer "A"; the design's letters differ for Q-M-2 and Q-M-3. The decisions below are recorded by substance.**
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-251 | **Q-M-1:** only the **Human Arb Chief** approves a production migration, for now. Revisit when the Platform Owner (PBDIGIT-360) is decided. | direct, as above |
+| D-252 | **Q-M-2: approval is proved by an Ed25519-signed manifest.** The Human Arb Chief alone holds the private key; the deployed application verifies with a **public key held outside the repository**. A Git commit is not approval. A missing key, a missing signature or a failed verification refuses everything. (Design option **B**.) | as D-251 |
+| D-253 | **Q-M-3: a database is protected if the environment is not `local` / `testing` (unset = production) OR the target database carries the marker `publicdigit.migration_approval = 'required'`.** Either signal suffices; a classification error counts as protected. (Design option **B**.) | as D-251 |
+| D-254 | **Q-M-4: the baseline is every existing migration file, reviewed and signed once by the Human Arb Chief.** Signing is a real approval act; the agent prepares unsigned material only. | as D-251 |
+| D-255 | **Q-M-5: execution evidence is an append-only table in each target database** (central and each organisation's own). | as D-251 |
+| D-256 | **Q-M-6: `--pretend` is allowed without approval,** provided it is proved to change nothing and to bypass nothing. | as D-251 |
+
+**Design approval:** the design (`53a0b7762`) is **APPROVED for test-first implementation**, with the Principal review's proof obligations:
+- every route resolves to the guarded migrator;
+- no direct construction bypasses it;
+- the marker cannot be removed by an ordinary application migration without approval;
+- the private key is never in the repository;
+- manifest changes, key rotation and approval references are auditable;
+- refusals have no partial effect;
+- `--pretend` changes nothing.
+
+**PBDIGIT-359 stays OPEN until Principal acceptance.**

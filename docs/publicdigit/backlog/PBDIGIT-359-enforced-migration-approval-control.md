@@ -1,6 +1,6 @@
 # PBDIGIT-359: an enforced migration-approval control (P-2)
 
-**Status:** OPEN (created 2026-11-16) · **design PROPOSED 2026-11-16** (`docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_…`); waiting on Q-M-1 … Q-M-6 and design approval · implementation **not authorised** · **Context:** Platform / operations · **Kind:** missing control (accepted requirement)
+**Status:** OPEN (created 2026-11-16) · **design APPROVED 2026-11-16 (D-251 … D-256)** (`docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_…`); implementation AUTHORISED test-first; OPEN until Principal acceptance · **Context:** Platform / operations · **Kind:** missing control (accepted requirement)
 **Found by:** the Reference Geography production-readiness assessment (`docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md` §3 P-2).
 
 ## Requirement (accepted)
