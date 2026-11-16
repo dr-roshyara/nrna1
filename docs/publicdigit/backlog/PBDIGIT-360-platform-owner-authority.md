@@ -1,0 +1,32 @@
+# PBDIGIT-360: Platform Owner authority (P-1)
+
+**Status:** OPEN (created 2026-11-16) · **waiting on a Principal decision** · **Context:** Platform (adapter); Reference Geography consumes the existing port · **Kind:** unresolved authority (accepted requirement)
+**Found by:** the Reference Geography production-readiness assessment (`docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md` §3 P-1).
+
+## Requirement (accepted)
+
+D-84: "The platform owner appoints Geography stewards"; D-84a: the platform owner appoints matter reviewers. G-3 acceptance item 3: no production roster-writing authority until the authority is explicitly established.
+
+## Current state
+
+- **Port:** `App\Contexts\ReferenceGeography\Application\Ports\PlatformOwnerAuthority`.
+- **Production adapter:** `UnestablishedPlatformOwnerAuthority` refuses everyone (fail-closed; `ProductionWiringTest`).
+- **Not established:** who the Platform Owner is, and how that is recorded.
+
+## Options (for the Principal)
+
+- **A:** the Human Arb Chief's Identity person reference set in deployment configuration. Simple; no appointment history.
+- **B (recommended):** a small append-only Platform record of the Platform Owner (who, from when, act, evidence; one at a time), bootstrapped once by an administrator command. Audited and reproducible. Needs a central migration, so it **depends on PBDIGIT-359**.
+- **C:** a legacy global role. Not recommended (not person-evidenced; legacy tables).
+
+## Scope when decided (test first)
+
+- a Platform adapter implementing the existing port;
+- **no change to Reference Geography's domain or application code;**
+- tests:
+  - only the recorded person passes;
+  - an ended appointment no longer passes;
+  - everyone else is refused;
+  - the production wiring resolves the new adapter.
+
+**Traceability:** D-84, D-84a, D-88, D-89 · G-3 acceptance item 3 · PBDIGIT-346 · PBDIGIT-359.

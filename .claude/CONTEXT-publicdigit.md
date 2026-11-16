@@ -9,6 +9,14 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Geography production-readiness assessment done; waiting on the Principal for P-3 actions and the P-2 design authorisation**
+*Written by Claude (Session A). Additive; the blocks below are unchanged.*
+- **Assessment:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md`; guide 38.
+- **New backlog items:** PBDIGIT-359 (enforced migration-approval control, Platform; blocks Geography **and** Membership production), PBDIGIT-360 (Platform Owner authority).
+- **Working direction (Principal, 2026-11-16; not a numbered decision):** Geography → Membership → Forum → Newsletter. Governance S3 and Organisation S4 are upstream of every production release after Geography.
+- **Prerequisite order (working proposal, accepted):** P-3 first (Principal: send the M49 / ISO requests, Nepal documents, accept CLDR 47, Germany yes / no); P-2 design and P-1 decision in parallel; P-4 / P-5 later release.
+- **Membership:** unchanged; S2-6 at the D-249 schema gate.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Geography consolidation done; S2-6 decisions D-246 … D-250 recorded; waiting on Q-G-A / Q-G-B**
 *Written by Claude (Session A). Additive; the blocks below are unchanged.*
 - **Membership S2-6:**

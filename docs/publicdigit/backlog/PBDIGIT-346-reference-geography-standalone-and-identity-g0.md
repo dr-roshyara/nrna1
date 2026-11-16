@@ -33,3 +33,11 @@ Each slice: RED → GREEN → guide; review at each boundary.
 - **The race test's non-vacuity (no mutation run) stays open** as a known limit.
 
 **2026-11-16 (Session A): strategic and tactical consolidation** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-strategic-and-tactical-consolidation.md` (no new design; guide 37). **Open production prerequisites:** P-1 Platform Owner authority, P-2 enforced migration-approval control, P-3 G-8 source permissions, P-4 G-6c C3 with the first consumer; P-5 Organisation integration (later release). **Not Done.**
+
+**2026-11-16 (Session A): production-readiness assessment** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md` (guide 38).
+- **P-1** Platform Owner → **PBDIGIT-360** (decision needed).
+- **P-2** migration-approval control → **PBDIGIT-359** (no design or code exists; shared with Membership).
+- **P-3:** the 2026-11-14 package is reused; actions are the Principal's; Germany's Länder are flagged as not in the initial scope.
+- **P-4** needs a consumer (P-5, later release).
+
+**None complete. Story stays IN PROGRESS.**
