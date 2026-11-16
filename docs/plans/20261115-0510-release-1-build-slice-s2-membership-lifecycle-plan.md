@@ -115,7 +115,7 @@ Every change keeps the history. What PublicDigit "knew" at any past moment stays
 | **S2-3** | **Resign now**, self-service (`ownAct`, D-203) and by a recorder; **record a death** (`record-death`) | authority rows of D-177 §12 for these acts | — |
 | **S2-4** | **Scheduled resignation:** the declaration record outside the ledger (scheduled → executed / withdrawn / superseded); execution in the `closedThrough` step (the real `DueScheduledResignations`); the D-205 exception; D-223 late execution; withdrawal vs execution by compare-and-set | **MI-1 … MI-4, MI-10, MI-15a … f, LC-4** | S2-3 |
 | **S2-5** | **Correct / Void** use cases with recording authority (D-206); a Void reported to the organisation | D-206 | S2-1, S2-2 |
-| **S2-6** | **Push shapes, Membership's side:** apply an exclusion part (K-6); grouped renewals (marker with a unique group key, all or none, size bound); the Annul push. **Proven with a test producer; the real producer is S3** | D-177 §12 grouped rows; §19 M-8 test | S2-1, S2-3 |
+| **S2-6** | *(2026-11-16: preflight `docs/publicdigit/membership/reviews/2026-11-16-s2-6-governance-membership-contract-preflight.md`; **Q-10 … Q-13 open**, Q-14 proposed deferred to S3; no code)* **Push shapes, Membership's side:** apply an exclusion part (K-6); grouped renewals (marker with a unique group key, all or none, size bound); the Annul push. **Proven with a test producer; the real producer is S3** | D-177 §12 grouped rows; §19 M-8 test | S2-1, S2-3 |
 
 **Each step:**
 - one commit `(PBDIGIT-354)`;

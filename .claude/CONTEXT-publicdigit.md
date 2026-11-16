@@ -18,7 +18,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
      - The legacy Membership baseline is 799 tests, 56 errors, 1 failure (pre-existing; `CommitteeSlugAvailabilityServiceTest` unstable).
   2. ✅ **DONE 2026-11-16:** `developer_guide/database/06_explicit_flags_and_exactly_one_of_checks.md`. **Close my own gap:** a `developer_guide/database/` entry for `2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts.php` (S2-5b's explicit-flag pattern; `down()` conditional, as guide 05 describes).
   3. ✅ **DONE 2026-11-16:** Q-9 → D-245 (Option A), implemented (guide 36); **S2-5 DONE**.
-  4. **NEXT: S2-6** (Governance-pushed decisions): first the Governance → Membership contract preflight; a decision paper if anything is missing.
+  4. **S2-6:** contract preflight DONE 2026-11-16 (`docs/publicdigit/membership/reviews/2026-11-16-s2-6-governance-membership-contract-preflight.md`). **Waiting on the Principal: Q-10 (future-dated parts), Q-11 (out of order), Q-12 (report back), Q-13 (message schema);** Q-14 proposed deferred to S3.
   5. **To raise at the Membership acceptance gate:** the two Principal directives of 2026-11-16 give different post-Membership orders (Governance → Organisation → Forum → Newsletter → Geography, vs Geography → Forum → Newsletter with Governance / Organisation as dependencies).
 - **Rules from the handover that I follow:**
   - **Decisions:** the next free decision number is **D-245** (check again before use); D-244 is Identity's.
