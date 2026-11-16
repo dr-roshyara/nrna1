@@ -31,3 +31,5 @@ Each slice: RED → GREEN → guide; review at each boundary.
 
   **Closed.**
 - **The race test's non-vacuity (no mutation run) stays open** as a known limit.
+
+**2026-11-16 (Session A): strategic and tactical consolidation** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-strategic-and-tactical-consolidation.md` (no new design; guide 37). **Open production prerequisites:** P-1 Platform Owner authority, P-2 enforced migration-approval control, P-3 G-8 source permissions, P-4 G-6c C3 with the first consumer; P-5 Organisation integration (later release). **Not Done.**

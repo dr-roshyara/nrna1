@@ -9,6 +9,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Geography consolidation done; S2-6 decisions D-246 … D-250 recorded; waiting on Q-G-A / Q-G-B**
+*Written by Claude (Session A). Additive; the blocks below are unchanged.*
+- **Membership S2-6:**
+  - Q-10 … Q-13 decided A (D-246 … D-249); Q-14 deferred to S3 (D-250); `737a23b07`.
+  - **Next, when Membership resumes:** the consumer schema for approval (D-249).
+- **Geography:**
+  - **consolidation, not a new design** (v3.11 ratified D-93; tactical completion D-226; G-0 … G-8 built): `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-strategic-and-tactical-consolidation.md`; guide 37.
+  - **Production blocked by:** P-1 Platform Owner, P-2 migration-approval control, P-3 source permissions; P-4 C3 with the first consumer.
+- **Waiting on the Principal:**
+  - **Q-G-A:** record the working domain order (the two 2026-11-16 directives differ);
+  - **Q-G-B:** which Geography prerequisite first.
+
 ## 📍 UPDATE (2026-11-16, Session A, Membership): **Session B's I-3 handover received (`15bbdb2e6`); Session A task list after the merge (`b5d74762e`)**
 *Written by Claude (Session A). State only; additive; Session B's blocks below are unchanged.*
 - **Read:** `.claude/20261116-session-b-to-session-a-identity-i3-handover.md`. Session A's commits `84e13998c` … `fcf0e859e` are in the merged history; the merge changed nothing under `app/Contexts/Membership`.

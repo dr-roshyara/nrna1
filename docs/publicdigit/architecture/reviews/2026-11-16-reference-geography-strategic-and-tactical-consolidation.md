@@ -1,0 +1,158 @@
+# Reference Geography: strategic and tactical consolidation (2026-11-16)
+
+| | |
+|---|---|
+| **Commission** | Principal directive of 2026-11-16, "Geography strategic discovery and tactical design" |
+| **Author** | Claude (Session A). **A consolidation of what is accepted and built, not a new design; decides nothing.** |
+| **Why not a new design** | Geography's strategic baseline and tactical design (v3.11) are **ratified (D-93)**; the standalone tactical completion is **accepted (D-226)**; G-0 … G-8 are implemented and largely accepted. The earlier Principal review: "Geography strategic and tactical design should not be restarted … the next Geography work should address the remaining source-data, authority, migration and publication prerequisites". The canonical-discovery rule forbids a second design. **This document maps each item the directive asks for onto those texts and the code, and lists only real gaps.** |
+| **Code state** | `election-flow-updated` at `737a23b07` |
+| **Labels** | **[ACC]** accepted decision or text · **[IMP]** implemented (code + tests) · **[PROP]** proposed here · **[OPEN]** open, needs the Principal or a prerequisite |
+
+## 1. Business purpose (plain language) [ACC]
+
+**Reference Geography is PublicDigit's trusted atlas** (tactical completion §1, D-226):
+- which official places exist;
+- how they are officially arranged (in a country's own schemes);
+- how that changed over time, on what evidence, and who approved each change.
+
+**Guarantees:**
+- **Nothing is overwritten:** changes are revisions, published at gap-free positions.
+- **"What was valid on date t, as PublicDigit knew it at τ?"** always gets a complete answer or a refusal, never a guess.
+- **Important (structural) changes need two different people** (D-84, D-88, D-89), checked by Identity's person references (D-225).
+- **It decides nothing about people:** no membership, belonging, entitlement or sovereignty (v3.11 §1).
+
+**Why it is a separate bounded context:** official geography is **platform-level reference knowledge** with its own authority (stewards, evidence, publication governance), shared by every organisation. Organisation records may *refer to* it but never change it (D-31, baseline §4a, D-147).
+
+## 2. Ownership: what Geography owns and does not own
+
+| Thing | Owner | Source |
+|---|---|---|
+| level 1: the five UN M49 regions (statistical groupings) | Reference Geography | D-85, D-231 |
+| level 2: neutral "country or area" entries; PublicDigit-owned identity; ISO / M49 codes as external identifiers | Reference Geography | D-86, D-91, D-92 |
+| official sub-country units (provinces, districts, municipalities, wards, or the country's equivalents) **per the country's own scheme** | Reference Geography, **only with a competent official instrument** | D-82, D-227, D-229, v3.11 §13 (`CountryScheme` from PROFILE_* claims) |
+| display names | **CLDR** in the user's language; official names kept as alternatives | D-87, D-231, D-232 |
+| **streets** | **not Geography units; address components where relevant; no global street register** | **D-83** |
+| **organisation-defined local areas** (toles, settlements, neighbourhoods, street-based areas) | **the organisation (Organisation context)**, as organisation-owned facts | **D-82** (option C), D-83 |
+| **committees and their jurisdictions; members' unit placement; area allocation** | **Organisation / Governance**, never Geography | D-147, D-79, D-114 (release 1 places by individual act; area allocation rules (§51) and use of Reference Geography come later) |
+| who is a member, rights, belonging | Membership / Organisation | v3.11 §1 |
+| identity of people (stewards, approvers) | Identity (opaque `ContextPersonRef`) | D-225 (IG-1 … IG-6) |
+| the legacy `App\Contexts\Geography` (15 readers) | legacy, untouched; cutover = Organisation integration, later release | D-226 §2, D-147 |
+
+**Country variation [ACC]:** no universal tree.
+- Each country has its own scheme(s) and profile claims (v3.11 §13).
+- Several schemes may exist (`childrenInAnySchemeOf`, M1-1b).
+- "One meaning per position" is enforced (G-6, guide 08).
+
+## 3. Ubiquitous language (from the accepted texts)
+
+| Term | Meaning | Source |
+|---|---|---|
+| **Reference unit** (`ReferenceUnitId`) | an opaque, minted-once identity of an official place | v3.11 §2, I-3 |
+| **Claim** | an insert-only statement about a unit (23 kinds), in a **slot**, valid over `[from, to)`, with a **basis** (instrument, correction, …) | v3.11 §3, D-228 |
+| **Revision** | a prepared, assessed and approved set of claims; publishing gives it a **position** | v3.11 §16 |
+| **Position / knowledge time τ** | the gap-free sequence of publications; "as known at τ" | v3.11 §6 |
+| **Steward / matter reviewer / second person** | who may assess, approve and publish | D-84, D-84a, D-88, D-89 |
+| **Structural vs non-structural change** | admission and existence (structural, two persons) vs grouping (one steward) | D-91, D-92 |
+| **Belief** | published / disputed / reconciled | v3.11 §4 |
+| **Candidate, Objection** | operational submissions; effect on knowledge only through a revision | v3.11 §15–16 |
+| **Governance notice (D-90)** | a published finding that an approval was substantively defective | D-90, G-6c |
+
+## 4. Context map [ACC]
+
+```mermaid
+flowchart LR
+  ID[Identity] -- "IG-1..IG-6: ContextPersonRef, ActingPerson (D-225)" --> RG[Reference Geography]
+  PL[Platform] -- "Platform Owner authority (UNRESOLVED)" --> RG
+  RG -- "published read model / PlaceLookup / publication feed (G-5)" --> ORG[Organisation]
+  RG -- "read-only explorer (M1, Session B)" --> UI[Web UI]
+  ORG -. "K-9 resolve(ref, p): later release (D-147)" .-> RG
+```
+
+- **Upstream of Geography:** Identity (person references, D-225); Platform (the Platform Owner who appoints stewards, D-84; **unresolved**, §7).
+- **Downstream:**
+  - Organisation, later release (K-9; coverage references `(ReferenceUnitId, knownAtPosition, valid period, basis)`, M-TDD-01 §9);
+  - the read-only explorer (PBDIGIT-355).
+- **Published language:**
+  - the published read model (`PlacesAt`, `PlaceLookup`, `HierarchyAt`, `BeliefOf`, `DisplayName`, `PositionAt`);
+  - the publication feed and domain events `RevisionPublished`, `GovernanceNoticePublished`, `CandidateDecided`, `ObjectionDecided` (central outbox).
+- **Translation boundary:** consumers store a reference with `knownAtPosition`. They **never** copy Geography's claims as their own truth, so a later revision cannot silently change an organisation's record (it raises `CoverageReviewNeeded`, scenario 15 of M-TDD-01).
+- **Guarded [IMP]:** `ReferenceGeography` imports nothing from Geography (legacy), Organisation, Membership, Governance or Identity internals; no other context reads `refgeo_*` (architecture tests, `ReferenceGeographyNoBypass`, `ReferenceGeographyDomainPurity`).
+
+## 5. Tactical model (accepted, D-226 §3; implemented G-1 … G-7)
+
+| Element | Kind | Invariants | Code / guide |
+|---|---|---|---|
+| `Revision` | **aggregate** | draft → submitted (frozen content version) → approved → published / stale / withdrawn; approvals bound to (revision, version, roster version); re-preparation voids assessments and approvals | G-2a … G-2d, guides 02–09 |
+| `StewardRoster` | **aggregate** | appointments over time; `secondStewardEverAppointed` latches (D-89); matter reviewers, conflicts, identity notices | G-3, guides 11–12, 15 |
+| `Candidate`, `Objection` | **aggregates** | their lifecycles; knowledge changes only through a revision | G-6a/b, guides 24–25 |
+| `Claim`, `SlotKey`, `ValidInterval`, `Basis`, `ReferenceUnitId`, `Belief`, `GovernanceNotice`, `PublicationEntry` | value objects | insert-only; the key starts with the kind; I-1 … I-4 | G-1, guide 01 |
+| `SlotHistory`, `IdentifierInvariants`, `RevisionValidator`, `PublicationGovernance`, `Reconciliation` | domain services (justified: they span claims, slots or the roster) | §3, §5, §8, §12 | G-1 … G-3 |
+| `PublicationLedger` (one lock, gap-free positions, `CloseThroughTime`) | outbound port + PostgreSQL adapter | the only write path to published knowledge (PO-2) | G-4e, guide 17 |
+| Application services | `RevisionService`, `StewardRosterService`, `CandidateService`, `ObjectionService`, `PublishRevision`, `ConfirmPublication`, `ImportEvidencedDataset` | DTO commands; ports only | G-4f, G-6, G-8 |
+| Ports | `RevisionRepository`, `StewardRosterStore`, `RosterReader`, `CandidateRepository`, `ObjectionRepository`, `PublicationLedger`, `LockedLedger`, `PublishedClaims`, `PublishedAtlasSource`, `GeographyReadSource`, `EvidenceFiles`, `ActingPerson`, **`PlatformOwnerAuthority`**, `TimeBoundary`, `PublicationChanges`, `PublicationRecord` | — | `app/Contexts/ReferenceGeography/Application/Ports/` |
+
+**Persistence [ACC/IMP]:**
+- central database, `refgeo_*` tables;
+- insert-only; guard triggers (database guide 02);
+- one publication lock;
+- PO-1 … PO-8 proof obligations, executed per slice, G-4 concurrency matrix (guide 19).
+
+**Publication, versioning, history, corrections, retirement [ACC/IMP]:**
+- **Publishing:** gap-free positions; knowledge time τ.
+- **Endings and corrections:** an ending is a `none` claim on an instrument; a correction is a `none` claim with a correction basis; succession has kinds (D-228).
+- **Evidence and governance:** cumulative evidence (D-229); D-90 notices for defective approvals (G-6c).
+- **Reproducibility:** any answer "at t as known at τ" is reproducible.
+
+## 6. Hexagonal assessment
+
+- **Dependency direction holds:**
+  - the domain is pure PHP with no clock (domain purity test);
+  - the application layer has ports and DTOs;
+  - infrastructure is PostgreSQL;
+  - the HTTP read adapter (M1) uses only the published read model.
+- **Risks:**
+  - the legacy `App\Contexts\Geography` coexists, with 15 readers. Mixing the two models would be the main architectural hazard; guarded by tests, and the cutover is a later release;
+  - the first feed consumer must prove its checkpoint atomicity (G-6c condition **C3**, open);
+  - a large dependency on unresolved platform authority (§7).
+
+## 7. What remains: production prerequisites (not design)
+
+| # | Item | Status | Owner of the decision / work |
+|---|---|---|---|
+| P-1 | **Platform Owner authority** (D-84: "the platform owner appoints Geography stewards"): who it is and how it is established in Platform | **[OPEN]** since G-3 (accepted with "Platform Owner authority unresolved"); code fails closed (`PlatformOwnerRequired`) | the Principal; Platform context |
+| P-2 | **an enforced migration-approval control** before any production migration (the G-4 condition; also gates Membership's migrations) | **[OPEN]**; not built | the Principal; Platform / operations |
+| P-3 | **G-8 data sources:** CLDR 47 ready (Unicode License V3); **UN M49 terms restrict commercial and derivative use (decision)**; ISO 3166-1 terms unknown, unreachable; Nepal sources unreachable. The request drafts are prepared (`docs/publicdigit/reference-geography/evidence/2026-11-14-pbdigit346-g8-source-route/`) | **[OPEN]**, waiting on the Principal (send requests, decide M49) | the Principal |
+| P-4 | **G-6c C3:** the first feed consumer proves that its last processed position is stored atomically with its effect | **[OPEN]**, obligation on the first consumer | the consumer's story |
+| P-5 | **Organisation integration** (K-9; coverage references; the legacy readers' cutover; area allocation rules §51) | **later release** (D-147) | — |
+
+**Nothing in §§1–6 needs redesign.** The importer exists (G-8) and is tested on synthetic data. It publishes nothing by itself: publication goes only through `PublishRevision` under D-84 governance.
+
+## 8. Decisions for the Principal
+
+**Q-G-A. The working order of domains (formal record).**
+- **The conflict:** the directives of 2026-11-16 give two orders after Membership:
+  - (A) Governance → Organisation → Forum → Newsletter → Geography production prerequisites;
+  - (B) Geography → Forum → Newsletter, with Governance and Organisation as dependencies.
+- **Today's directive works to (B).** Nothing in the decision register records either.
+- **Recommendation:** record the order you want as one decision, so later sessions don't follow the superseded directive.
+- **Note on the dependencies:** (B) reaches Forum and Newsletter, which need AuthorityCheck (Governance S3, K-5) and `MembersOfScopeAsAt` (Organisation, K-4) to run in production. Their design can proceed in either order; their production cannot precede S3 / S4.
+
+**Q-G-B. Which Geography prerequisite first.**
+- **Recommended order:**
+  1. **P-3 sources** (only you can send the requests or decide M49; CLDR names could be loaded first, being licence-clear);
+  2. **P-1 Platform Owner authority** (a Platform design question; without it nothing can be published in production);
+  3. **P-2 the migration-approval control** (shared with Membership);
+  4. **P-4 C3** with the first consumer.
+- **Alternative:** design P-1 / P-2 first, while the source requests are pending.
+
+## 9. Implementation readiness
+
+| Area | Readiness |
+|---|---|
+| domain, application, persistence, read model, feed, governance, CLDR, importer | **built and accepted** (G-2 … G-6c with conditions, G-5 accepted, G-7, G-8 importer) |
+| production publication | **blocked** by P-1, P-2, P-3 (fail-closed in code) |
+| Organisation consumption | later release (D-147); the first consumer carries C3 |
+
+**No Geography code is proposed in this step.**
+
+**Traceability:** D-82 … D-93, D-147, D-224 … D-232; v3.11; D-226 tactical completion; PBDIGIT-346; PBDIGIT-355 (M1, Session B).
