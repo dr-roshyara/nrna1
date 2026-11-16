@@ -78,3 +78,26 @@ Session B will not build from the proposal alone (Principal instruction). When G
    Recommendations are in the assessment §5. Without P-1 the form's shape is undefined.
 
 **Not requested:** any Reference Geography resolution of an address (D-147 defers it); any link from address to unit or committee.
+
+## 8. Softrew workflow: backend needs (2026-11-16, at `1825a7c94`; discovery `docs/publicdigit/architecture/reviews/2026-11-16-softrew-workflow-frontend-discovery.md`)
+The Principal wants Softrew to work end to end: invite → admit (General or Active) → geographic committees → members with committees. **Nothing in the new model is reachable yet.** Consumer needs, in the Principal's journey order (the shapes are yours to design; this invents nothing):
+1. **Organisation S4:**
+   - units (root by default, D-114; organisation-defined, D-82);
+   - placement of a member in a unit by an individual act (D-79);
+   - read: the units and the members of a unit;
+   - organisation-scoped, with an isolation test.
+2. **Governance S3:**
+   - a committee (organ) serving one unit (D-142);
+   - offices and holders;
+   - AuthorityCheck answers the frontend can render as "act available";
+   - read: committees per unit with their offices.
+3. **Identity I-4:** issue, revoke and redeem a claim over HTTP; claim status; delivery. **Redemption binds only** (D-196, P-10).
+4. **Membership:** an admission route (application or Admit naming the declaration) with the designated authority (D-149); a member-register read.
+   - **Member types (General / Active)** have no home in the ledger. **The Principal decides S-2 first.**
+
+**Pending Principal decisions that shape these contracts:**
+- **S-1:** run on legacy now / wait / mix (C recommended);
+- **S-2:** where member types live;
+- **S-3:** "associate with committee" = unit placement and/or office (both, as separate acts, recommended).
+
+**Legacy items to weigh if S-1 keeps any legacy path:** PBDIGIT-368 S-3 … S-8. Notably S-4 (the unguarded member API used by `CommitteeMemberManager`) and S-6 (committee `store` writes `operational_geo`, eligibility reads `geo_unit_id`).
