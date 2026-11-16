@@ -67,8 +67,24 @@ export interface ExplorerProps extends CommonProps {
   empty: boolean
 }
 
+// PBDIGIT-370 F4.4: a place's own publications (guide 38 §4; ExplorerPageData::placePublications). "Concerns" means
+// the place is a SUBJECT of the publication (D-264); never computed in the frontend.
+export interface PlacePublication {
+  position: number
+  kind: 'revision' | 'notice'
+  /** a revision's D-90 status as known at the pinned position; null for a notice */
+  approvalStatus: string | null
+  detailUrl: string
+}
+
 export interface PlacePageProps extends CommonProps {
   place: PlaceProfile
+  /** newest first, at most 20 */
+  publications: PlacePublication[]
+  /** true when the place has more publications than listed */
+  publicationsMore: boolean
+  /** the full publication history at the same position and date */
+  publicationsUrl: string
 }
 
 // PBDIGIT-370 F4.1: G-M2 search (Session A 2ca91c381; guide 38 §1; ExplorerPageData::search). A match is a

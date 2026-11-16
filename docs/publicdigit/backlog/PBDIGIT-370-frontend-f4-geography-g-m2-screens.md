@@ -1,6 +1,6 @@
 # PBDIGIT-370: Frontend F4, Reference Geography G-M2 screens
 
-**Status:** IN PROGRESS (2026-11-16). **F4.1, F4.2 and F4.3 DONE**; F4.4 open. · **Context:** Reference Geography (read-only explorer) · **Session:** B (frontend) · **Consumes:** PBDIGIT-369 (Session A, `2ca91c381`; guide 38) · **Request:** PBDIGIT-365 (G-M2)
+**Status:** **DONE (2026-11-16): implementation scope, all four slices.** Principal acceptance pending; production use is gated by Session A's P-1, P-3 and PBDIGIT-359. · **Context:** Reference Geography (read-only explorer) · **Session:** B (frontend) · **Consumes:** PBDIGIT-369 (Session A, `2ca91c381`; guide 38) · **Request:** PBDIGIT-365 (G-M2)
 
 ## Scope (Principal F4 instruction; D-263 … D-265)
 | Slice | Contract | Status |
@@ -8,7 +8,7 @@
 | F4.1 Search | `geography.search` → `ReferenceGeography/Search` | **DONE 2026-11-16** |
 | F4.2 Publication history | `geography.publications` → `ReferenceGeography/Publications` (`entries[]`, `nextAfter`) | **DONE 2026-11-16** |
 | F4.3 Publication and D-90 approval status | `geography.publication` → `ReferenceGeography/Publication` (`entry`, `approval`) | **DONE 2026-11-16** |
-| F4.4 A place's publications | `geography.place` new props `publications[]`, `publicationsMore`, `publicationsUrl` | open |
+| F4.4 A place's publications | `geography.place` new props `publications[]`, `publicationsMore`, `publicationsUrl` | **DONE 2026-11-16** |
 
 **Out of scope:**
 - the date picker (Q-F7, open);
@@ -47,6 +47,11 @@ The story is Done when all four slices are.
   - **Files:** `Publication.vue` (new), the card's `titled` prop, approval types, `publication.*` texts in en/de/np.
   - **Tests:** spec 9 tests, RED (module missing) → GREEN 9; 2 deliberate bugs caught (raw status; event link to the wrong publication), failing 5 tests.
   - **Checks:** suite 402 / 4 baseline; design check 91; build succeeds. Firefox (synthetic): 375 px np, 768 px de, 1280 px en, and 1280 px for a notice.
+- 2026-11-16: **F4.4 a place's publications DONE.**
+  - **Files:** Place page section, types, `place.publications*` / `publications.kindNotice` texts.
+  - **Tests:** spec `PlacePublications.spec.js` 8 tests, RED 8/8 (the behaviour was missing; the page existed) → GREEN 8; 1 deliberate bug caught (a status shown for a notice); the 14 M1 tests are unchanged and green.
+  - **Checks:** suite 410 / 4 baseline; design check 91; build succeeds. Firefox (synthetic): 375 px np, 768 px de, 1280 px en, and 1280 px empty.
+- **Story DONE (implementation):** F4.1–F4.4 are complete. Production data still needs Session A's P-1, P-3 and PBDIGIT-359. The date picker (Q-F7) stays open and outside this story.
 
 ## Traceability
 PBDIGIT-369 · PBDIGIT-365 · D-79, D-80, D-147, D-263 … D-265 · guide `developer_guide/frontend/04_geography_g_m2_screens.md`.

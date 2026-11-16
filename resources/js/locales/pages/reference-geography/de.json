@@ -28,7 +28,11 @@
     "noParents": "Liegt in keinem anderen Ort.",
     "noChildren": "Keine veröffentlichten Orte innerhalb dieses Ortes.",
     "scheme": "Gliederung: {scheme}",
-    "none": "Nichts veröffentlicht"
+    "none": "Nichts veröffentlicht",
+    "publicationsTitle": "Veröffentlichungen",
+    "publicationsNone": "Keine Veröffentlichung betrifft diesen Ort.",
+    "publicationsMore": "Es werden nur die neuesten Veröffentlichungen angezeigt.",
+    "publicationsAll": "Vollständiger Veröffentlichungsverlauf"
   },
   "search": {
     "title": "Offizielle Orte suchen",
@@ -60,6 +64,7 @@
     "back": "Zurück zum Explorer",
     "entryTitle": "Veröffentlichung {position}",
     "kindRevision": "Überarbeitung",
+    "kindNotice": "Hinweis",
     "notice": "Hinweis: {kind}",
     "noticeKind": {
       "finding": "Feststellung",

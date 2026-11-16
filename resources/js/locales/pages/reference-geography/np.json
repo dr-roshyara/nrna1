@@ -28,7 +28,11 @@
     "noParents": "अर्को कुनै स्थानभित्र पर्दैन।",
     "noChildren": "यसभित्र कुनै प्रकाशित स्थान छैन।",
     "scheme": "संरचना: {scheme}",
-    "none": "केही प्रकाशित छैन"
+    "none": "केही प्रकाशित छैन",
+    "publicationsTitle": "प्रकाशनहरू",
+    "publicationsNone": "यो स्थानसँग सम्बन्धित कुनै प्रकाशन छैन।",
+    "publicationsMore": "सबैभन्दा पछिल्ला प्रकाशनहरू मात्र देखाइएका छन्।",
+    "publicationsAll": "पूरा प्रकाशन इतिहास"
   },
   "search": {
     "title": "आधिकारिक स्थानहरू खोज्नुहोस्",
@@ -60,6 +64,7 @@
     "back": "एक्सप्लोररमा फर्कनुहोस्",
     "entryTitle": "प्रकाशन {position}",
     "kindRevision": "संशोधन",
+    "kindNotice": "सूचना",
     "notice": "सूचना: {kind}",
     "noticeKind": {
       "finding": "निष्कर्ष",

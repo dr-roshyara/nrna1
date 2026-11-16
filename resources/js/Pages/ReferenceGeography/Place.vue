@@ -82,6 +82,28 @@
         </section>
         <p v-if="!place.children.length" data-no-children class="text-sm text-neutral-500">{{ t('pages.reference-geography.place.noChildren') }}</p>
       </Card>
+
+      <!-- PBDIGIT-370 F4.4 (G-M2-4, D-264): the publications in which this place is a subject, newest first, as the
+           backend lists them; their status is as known at this pinned position. -->
+      <Card padding="md" data-place-publications>
+        <h2 class="mb-2 font-bold text-neutral-900">{{ t('pages.reference-geography.place.publicationsTitle') }}</h2>
+        <ol v-if="publications.length" class="space-y-1">
+          <li v-for="item in publications" :key="item.position" data-place-publication class="text-sm">
+            <Link :href="item.detailUrl" class="inline-block py-1 text-primary-700 underline underline-offset-2">
+              {{ t('pages.reference-geography.publications.entryTitle', { position: item.position }) }}
+            </Link>
+            · <span class="text-neutral-700">{{ kindText(item.kind) }}</span>
+            <template v-if="item.approvalStatus !== null">
+              · <span data-approval-status class="font-medium text-neutral-800">{{ statusText(item.approvalStatus) }}</span>
+            </template>
+          </li>
+        </ol>
+        <p v-else class="text-sm text-neutral-500">{{ t('pages.reference-geography.place.publicationsNone') }}</p>
+        <p v-if="publicationsMore" class="mt-2 text-sm text-neutral-600">{{ t('pages.reference-geography.place.publicationsMore') }}</p>
+        <Link v-if="publicationsUrl" :href="publicationsUrl" data-publications-all class="mt-2 inline-block py-1 text-sm text-primary-700 underline underline-offset-2">
+          {{ t('pages.reference-geography.place.publicationsAll') }}
+        </Link>
+      </Card>
     </div>
   </PublicDigitLayout>
 </template>
@@ -97,7 +119,7 @@ import PublicDigitLayout from '@/Layouts/PublicDigitLayout.vue'
 import Card from '@/Components/Card.vue'
 import KnownAtBanner from '@/Components/ReferenceGeography/KnownAtBanner.vue'
 import PlaceLabelText from '@/Components/ReferenceGeography/PlaceLabelText.vue'
-import type { KnownAt, PlaceProfile, RelatedPlace } from '@/types/referenceGeography'
+import type { KnownAt, PlaceProfile, PlacePublication, RelatedPlace } from '@/types/referenceGeography'
 
 // Runtime props typed by the page-data contract (PlacePageProps); imported types cannot be resolved by defineProps<…>().
 const props = defineProps({
@@ -105,8 +127,19 @@ const props = defineProps({
   validDate: { type: String, required: true },
   language: { type: String, required: true },
   place: { type: Object as PropType<PlaceProfile>, required: true },
+  // PBDIGIT-370 F4.4: always sent by the backend since 2ca91c381; defaults keep the M1 page renderable without them
+  publications: { type: Array as PropType<PlacePublication[]>, default: () => [] },
+  publicationsMore: { type: Boolean, default: false },
+  publicationsUrl: { type: String, default: '' },
 })
-const { t } = useI18n()
+const { t, te } = useI18n()
+
+// Codes as words; an unknown code is shown as received (the backend decides the status, as known at this position).
+const word = (key: string, code: string): string => (te(key) ? t(key) : code)
+const statusText = (status: string): string => word(`pages.reference-geography.publication.status.${status}`, status)
+const kindText = (kind: string): string =>
+  kind === 'revision' ? t('pages.reference-geography.publications.kindRevision')
+    : kind === 'notice' ? t('pages.reference-geography.publications.kindNotice') : kind
 
 // The backend orders children by scheme, then label (ExplorerPageData::byScheme); grouping keeps that order.
 const childrenByScheme = computed(() => {

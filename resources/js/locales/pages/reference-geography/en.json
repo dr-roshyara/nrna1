@@ -28,7 +28,11 @@
     "noParents": "Not contained in another place.",
     "noChildren": "No published places inside this one.",
     "scheme": "Scheme: {scheme}",
-    "none": "None published"
+    "none": "None published",
+    "publicationsTitle": "Publications",
+    "publicationsNone": "No publications concern this place.",
+    "publicationsMore": "Only the most recent publications are shown.",
+    "publicationsAll": "Full publication history"
   },
   "search": {
     "title": "Search official places",
@@ -60,6 +64,7 @@
     "back": "Back to the explorer",
     "entryTitle": "Publication {position}",
     "kindRevision": "Revision",
+    "kindNotice": "Notice",
     "notice": "Notice: {kind}",
     "noticeKind": {
       "finding": "Finding",

@@ -2,7 +2,7 @@
 
 **Origin:** PBDIGIT-370 (frontend F4), consuming PBDIGIT-369 (Session A, `2ca91c381`).
 **Backend contract:** `developer_guide/reference_geography/38_g_m2_read_routes_and_frontend_contract.md`; tests `tests/Feature/Contexts/ReferenceGeography/GeographyPublicationsHttpTest.php`.
-**Status:** F4.1 search, F4.2 history and F4.3 publication with approval status **implemented**. F4.4 a place's publications is **not yet built**; this guide grows with each slice.
+**Status:** all four slices **implemented**: F4.1 search, F4.2 history, F4.3 publication with approval status, F4.4 a place's publications. Implementation is complete; Principal acceptance is separate.
 
 ## Purpose and boundaries
 The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36`). They show official reference data **as known at one publication position**.
@@ -110,9 +110,32 @@ The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36
 
 **Texts:** `publication.*` in en/de/np. The card gained the `titled` prop (default `true`).
 
+## F4.4 A place's publications (Place page)
+**Backend contract (verified at `2ca91c381`, unchanged since):** `geography.place` (`ReferenceGeography/Place`) gains three props.
+- **`publications[]`:** `{position, kind (revision | notice), approvalStatus (a D-90 status | null for a notice), detailUrl}`, **newest first, at most 20** (`ExplorerPageData::placePublications`).
+- **`publicationsMore`:** true when there are more.
+- **`publicationsUrl`:** the full history at the same position and date.
+- **What "concerns" means:** the place is a **subject** of the publication (D-264; read via `publicationsConcerning`, never by scanning the feed).
+- **Tests:** `test_a_place_lists_its_publications_newest_first_with_their_approval_status`, `test_a_place_with_more_than_twenty_publications_shows_twenty_and_says_there_are_more`.
+
+**Types:** `PlacePublication`; `PlacePageProps` gained the three props.
+
+**`Pages/ReferenceGeography/Place.vue`:** a new card `data-place-publications` after "Contains".
+- **The heading:** an `h2` "Publications".
+- **The list:** an `<ol>` in the backend's order. Each item is a link "Publication N" (to `detailUrl`), then the kind, then, for a revision only, the approval status as words (shared `publication.status.*`; unknown codes as received).
+- **When empty:** "No publications concern this place."
+- **`publicationsMore`:** shows "Only the most recent publications are shown." **The number 20 is the backend's, so it is not repeated in the text.**
+- **The history link** ("Full publication history") always appears.
+- **Defaults:** the three props have empty defaults, so the M1 page still renders without them. The backend always sends them since `2ca91c381`.
+
+**Texts:** `place.publications*` and `publications.kindNotice` in en/de/np.
+
+## Navigation across the explorer (after F4)
+Explorer → (search form) → Search → place. Place → its publications → publication → (events) → other publications, or → (back) → history → (next or first page). **Every link stays at the pinned position and valid date.**
+
 ## Tests
 ```bash
-npx vitest run resources/js/Pages/ReferenceGeography/          # Search (17), Publications (11), Publication (9), ReferenceGeography (14)
+npx vitest run resources/js/Pages/ReferenceGeography/          # Search (17), Publications (11), Publication (9), PlacePublications (8), ReferenceGeography (14)
 npx vitest run tests/js/Architecture/                          # locale keys, import boundaries, theme shades
 ```
 - `Search.spec.js` stubs `useForm` (the backend errors are injected through `nextErrors`) and mocks `ziggy-js`.
