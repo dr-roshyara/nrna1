@@ -156,6 +156,19 @@ final class ApplyPushedPartTest extends TestCase
         $this->assertCount(1, $this->receipts->rows);
     }
 
+    public function test_a_final_refusal_stands_on_redelivery_even_after_the_ledger_changed(): void
+    {
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(person: 'P2'));
+        $this->assertSame('subject-not-member', $first->reason);
+        $this->assertTrue((new AdmitMemberHandler($this->repo, new FakeAuthority()))->handle(
+            new AdmitMember(self::ORG, 'P2', 'M-P2', 'A1', 1, 1, 100, false, 'registrar-1', 'decl-fixture', null, 'k-admit-2'))->isAppended());
+
+        $again = $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion(person: 'P2'));
+
+        $this->assertEquals($first, $again, 'the recorded outcome is the answer; the part is not decided again');
+        $this->assertTrue($this->repo->load(TenantId::fromString(self::ORG), MemberId::fromString('M-P2'))->resolve()->isMember(TimePoint::of(60)));
+    }
+
     public function test_the_same_part_with_other_content_is_a_conflicting_duplicate_never_applied(): void
     {
         $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
@@ -305,6 +318,37 @@ final class ApplyPushedPartTest extends TestCase
 
         $basis = $this->fact('gov:part-an')->provenance()->authorityEvidence()->basis();
         $this->assertSame(['sha256:9f2c', 'sitting-2', 'determination:adj-det-2027-004', 'remedy:rem-1'], $basis->evidence());
+    }
+
+    public function test_a_rejected_part_is_recorded_once_as_inapplicable_and_never_decided(): void
+    {
+        $rejected = new \App\Contexts\Membership\Application\Organisational\Push\RejectedPart(self::ORG, 'part-v2', 'sha256:v2', PushedPartKind::Exclusion, 'unsupported-version');
+
+        $first = $this->useCase()->reject(TenantId::fromString(self::ORG), $rejected);
+        $again = $this->useCase()->reject(TenantId::fromString(self::ORG), $rejected);
+
+        $this->assertSame('unsupported-version', $first->reason);
+        $this->assertEquals($first, $again);
+        $this->assertCount(1, $this->receipts->rows);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_a_rejected_redelivery_of_an_applied_part_is_a_conflicting_duplicate(): void
+    {
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());
+
+        $out = $this->useCase()->reject(TenantId::fromString(self::ORG),
+            new \App\Contexts\Membership\Application\Organisational\Push\RejectedPart(self::ORG, 'part-x', 'sha256:bad', PushedPartKind::Exclusion, 'malformed'));
+
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate, $out->status);
+        $this->assertSame(PushOutcomeStatus::Applied, $this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-x')?->outcome->status);
+    }
+
+    public function test_a_rejected_part_of_another_organisation_is_never_recorded(): void
+    {
+        $this->expectException(PushedPartForAnotherOrganisation::class);
+        $this->useCase()->reject(TenantId::fromString(self::ORG),
+            new \App\Contexts\Membership\Application\Organisational\Push\RejectedPart('O2', 'part-z', 'sha256:z', PushedPartKind::Exclusion, 'malformed'));
     }
 
     public function test_a_technical_failure_throws_and_records_nothing_so_the_relay_retries(): void

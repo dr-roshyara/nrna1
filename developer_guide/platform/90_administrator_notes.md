@@ -389,3 +389,16 @@ The table is append-only. Read it with `SELECT * FROM platform_migration_executi
   - no superuser for the application.
 - **Deployment:** from CI-built artefacts only; no code edited on servers.
 - **The public key** is set by the administrator. Changing it is a recorded operational act.
+
+## Membership S2-6a: push receipts (2026-11-16, PBDIGIT-354)
+
+**Development and test only.** The migrations are under the migration-approval control (PBDIGIT-359).
+1. **Two migrations, always together (parity rule):**
+   - central: `database/migrations/2026_11_16_390000_create_org_membership_push_receipts.php`;
+   - organisation set: `app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_16_300900_create_org_membership_push_receipts.php`.
+2. **What they add:** `org_membership_push_receipts`, append-only (triggers), one final outcome per pushed part.
+3. **Existing test organisation databases:** re-provision, or `platform:operate <organisation> migration-repair`.
+4. **Operations:**
+   - `membership.push.outcome` log lines record each part's outcome;
+   - a pushed-part outbox row in `failed` was unidentifiable, or deferred (future parts and renewals until S2-6b / c). Investigate it; never edit receipts.
+5. **No producer exists before Governance S3:** in production nothing arrives.

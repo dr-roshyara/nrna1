@@ -248,3 +248,25 @@ This document fixes **what that message says**, so Governance S3 can later produ
 - **Until decided:** such an annulment is `inapplicable(target-has-several-facts)` (fail closed). To be decided before S2-6c.
 
 **S2-6a interim rule for future parts:** until S2-6b exists, a future part is **not decided**. It gets no outcome and the relay retries it (a technical deferral, not a refusal, so D-246 is not breached). No producer exists before Governance S3, and S2-6b lands first.
+
+## 10. Implementation record S2-6a (2026-11-16)
+
+**Implemented test-first** (guide 38): exclusion; annulment by part and by fact (routes 1 and 2); outcomes and idempotency; the anti-corruption layer; end to end through the organisation relay.
+
+**Choices within the approved contract** (no change of meaning; for the Principal to confirm):
+- **The canonical form of `contentFingerprint`** (§3 says "canonical payload" without defining it):
+  - JSON with object keys sorted recursively, lists in order, compact, slashes and Unicode unescaped;
+  - SHA-256, written `sha256:<64 lowercase hex>`.
+  - Governance S3 must produce exactly this.
+- **D-247 reading:** `inapplicable(target-not-yet-applied)` is the one **non-final** outcome. Governance "re-sends", which with idempotency by `partId` is only meaningful if a redelivery decides again. Every other outcome is final.
+- **`AuthorityRequest`** gains the D-208 §2.2 / §2.5 shapes, additively: `partRef` for the two pushed acts; an annulment names its fact. `MembershipAct` gains `exclude-member` and `annul-membership-act`; the interim role adapter never grants them.
+- **Placement:** the translation code is in `Infrastructure/Adapters/Governance/` (the existing home for adapters to other contexts), not in the ledger adapter, whose architecture guard bans other contexts' vocabulary.
+- **Hydrator ownership is interim:** Membership registers it until Governance S3, the producer, exists (the convention is that the producer registers it).
+
+**New finding, for the Principal: Q-18. How does Membership's published fact reference name ONE fact?**
+- **The problem:** fact ids are unique **per member only** (the ledger's unique index), so a bare `factRef` (§3.1, D-258) can name facts of several members.
+- **Interim:** several holders → `inapplicable(target-ambiguous)`; nothing is applied (fail closed).
+- **Options:**
+  - **A (recommended): the target becomes `{ "factRef": { "membershipId", "factId" } }`.** Membership publishes both, and the contract is still unproduced, so changing it costs nothing;
+  - **B:** fact ids unique per organisation from now on (a new constraint; older data may already collide);
+  - **C:** keep a string and define a Membership-owned encoding `<membershipId>/<factId>`.

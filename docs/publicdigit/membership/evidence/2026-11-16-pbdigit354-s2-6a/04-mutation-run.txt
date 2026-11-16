@@ -1,0 +1,16 @@
+S01 another organisation accepted                  tests:42   KILLED (assertions)  a_part_of_another_organisation_is_;
+S02 a recorded outcome is ignored                  tests:42   KILLED (assertions)  a_final_refusal_stands_on_redelive;
+S03 other content returns the old outcome          tests:42   KILLED (assertions)  the_same_part_with_other_content_i;
+S04 any evaluation is applicable                   tests:42   KILLED+ERRORS (1: InvalidArgumentException: An authorisation names how the competence was established.)  an_unknown_competence_kind_is_carr;a_part_without_an_established_auth;
+S05 asserted counted as verified                   tests:42   KILLED (assertions)  an_asserted_competence_is_recorded;
+S06 future parts applied now                       tests:42   KILLED (assertions)  s2_6a_interim_a_future_part_is_not;
+S07 out-of-order target is final                   tests:42   KILLED (assertions)  d247_an_annulment_before_its_targe;
+S08 ambiguous fact reference takes the first       tests:42   KILLED (assertions)  q18_a_fact_reference_held_by_sever;
+S09 a refused target counts as applied             tests:42   SURVIVED (equivalent: a FINAL outcome other than applied never names a member (PushOutcome::inapplicable sets none; the table CHECK forbids one), so the removed condition cannot change the answer)  
+S10 a technical failure recorded as refusal        tests:42   KILLED (assertions)  a_technical_failure_throws_and_rec;
+S11 fingerprint not checked                        tests:42   KILLED (assertions)  an_identifiable_but_invalid_part_i;
+S12 version not checked                            tests:42   KILLED (assertions)  an_identifiable_but_invalid_part_i;
+S13 fingerprint depends on key order               tests:42   KILLED (assertions)  the_fingerprint_is_independent_of_;
+S14 rejection of another organisation recorded     tests:42   KILLED (assertions)  a_rejected_part_of_another_organis;
+S15 the remedy is not carried                      tests:42   KILLED (assertions)  route_2_a_remedy_is_carried_as_evi;
+survivors: 1; unexpected (survived without an argued equivalence, or not run): 0

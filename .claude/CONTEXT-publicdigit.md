@@ -9,6 +9,21 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Membership S2-6a DONE (pushed exclusion and annulment); waiting on Q-18; S2-6b next**
+*Written by Claude (Session A). Additive.*
+- **Decided:** D-257 (contract v1), D-258 (Q-15 A), D-259 (Q-16 A); `6aaaac0be`.
+- **Built test-first:** S2-6a `94f1fd024`, `90356d580` + the anti-corruption layer and relay commit:
+  - `ApplyPushedPart` through `DecideAndAppend` with the part's evaluation as evidence (no second authority model);
+  - receipts (append-only, one final outcome per part); routed adapters;
+  - parser and fingerprint; the listener on the organisation relay.
+- **Results:**
+  - mutants: 14 of 15 killed, S09 argued equivalent;
+  - architecture: 369 tests, the 4 known Election failures unchanged.
+- **Open for the Principal:**
+  - **Q-18:** fact ids are unique per member only, so how does a published fact reference name one fact? Interim: `target-ambiguous`;
+  - **confirm:** the canonical fingerprint form; the D-247 non-final reading.
+- **Next:** S2-6b (held parts, D-246, Q-16 = D-259), then S2-6c (renewals, Q-17), then the Membership acceptance package.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Geography re-verified (addendum); S2-6 push contract PROPOSED; waiting on the Principal**
 *Written by Claude (Session A). Additive.*
 - **Geography:** no change since `c96b6425f`. Addendum §10 to the readiness assessment: P-2 implemented, not accepted; **the critical path is the Principal's actions only** (sign the baseline and accept PBDIGIT-359; decide PBDIGIT-360; P-3 permissions).

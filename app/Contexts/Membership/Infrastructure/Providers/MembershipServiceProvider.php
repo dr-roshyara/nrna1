@@ -128,6 +128,11 @@ class MembershipServiceProvider extends ServiceProvider
         // closer to ScheduledResignationExecutor TOGETHER, in one authorised change (guide 32).
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\ScheduledResignationStorePort::class,
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedScheduledResignationStore::class);
+        // PBDIGIT-354 S2-6a (D-248, D-258): push receipts and the fact-holder lookup on the routed organisation's database.
+        $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\PushReceiptStorePort::class,
+            \App\Contexts\Membership\Infrastructure\Organisational\RoutedPushReceiptStore::class);
+        $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort::class,
+            \App\Contexts\Membership\Infrastructure\Organisational\RoutedMemberOfFact::class);
 
         // Read model adapters
         $this->app->bind(
@@ -603,6 +608,15 @@ class MembershipServiceProvider extends ServiceProvider
         $hydrators->register(new \App\Contexts\Membership\Infrastructure\Outbox\FeePaidHydrator());
         // C1 MembershipCoverageResolved, written by the ledger's append (PBDIGIT-343 plan D-6).
         $hydrators->register(new \App\Contexts\Membership\Infrastructure\Outbox\MembershipCoverageResolvedHydrator());
+        // PBDIGIT-354 S2-6a (D-257): the pushed Governance part. INTERIM: registered by the consumer until Governance S3,
+        // the producer, exists (GovernanceMembershipPartHydrator). Applied in the organisation's context by the listener.
+        if (!$hydrators->has(\App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartHydrator::EVENT_TYPE)) {
+            $hydrators->register(new \App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartHydrator());
+        }
+        \Illuminate\Support\Facades\Event::listen(
+            \App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartDelivered::class,
+            [\App\Contexts\Membership\Infrastructure\Adapters\Governance\ApplyDeliveredGovernancePart::class, 'handle'],
+        );
 
         // Register routes (if needed in future)
         // $this->loadRoutesFrom(__DIR__ . '/../Http/Routes/membership.php');

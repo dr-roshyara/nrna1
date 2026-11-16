@@ -1,6 +1,6 @@
-# 37: S2-6, the Governance → Membership push contract: reading guide (PROPOSED, not implemented), PBDIGIT-354
+# 37: S2-6, the Governance → Membership push contract: reading guide (approved D-257; S2-6a in guide 38), PBDIGIT-354
 
-**Status:** the contract is **proposed** for the Principal's approval (D-249). **No S2-6 code exists.** Don't build against it until it is approved; Q-15 and Q-16 are open.
+**Status:** the contract is **APPROVED** (D-257; Q-15 A = D-258; Q-16 A = D-259). **S2-6a is implemented: see guide 38.** S2-6b (held parts) and S2-6c (renewals) follow; Q-17 and Q-18 are open.
 **Proposal:** `docs/publicdigit/membership/reviews/2026-11-16-s2-6-push-message-contract-proposal.md`. **Preflight:** `…/2026-11-16-s2-6-governance-membership-contract-preflight.md`. **Decisions:** D-246 … D-250.
 
 ## What S2-6 will do

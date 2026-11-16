@@ -73,6 +73,25 @@ final class ApplyPushedPart
         });
     }
 
+    /** A part that could not be read: recorded once as inapplicable with its reason; the same identity rules as apply(). */
+    public function reject(TenantId $tenant, RejectedPart $part): PushOutcome
+    {
+        if ($part->organisationId !== $tenant->value()) {
+            throw new PushedPartForAnotherOrganisation("Part {$part->partId} names another organisation; it is not recorded here.");
+        }
+        $recorded = $this->receipts->outcomeOf($tenant, $part->partId);
+        $outcome = match (true) {
+            $recorded === null => PushOutcome::inapplicable($part->reason),
+            $recorded->contentFingerprint === $part->contentFingerprint => $recorded->outcome,
+            default => PushOutcome::conflictingDuplicate(),
+        };
+        if ($recorded === null || $outcome->status === PushOutcomeStatus::ConflictingDuplicate) {
+            $this->receipts->record($tenant, new PushReceipt($part->partId, $part->contentFingerprint, $part->kind, $outcome));
+        }
+
+        return $outcome;
+    }
+
     private function exclude(TenantId $tenant, PushedPart $part): PushOutcome
     {
         $person = PersonRef::fromString((string) $part->personRef);
