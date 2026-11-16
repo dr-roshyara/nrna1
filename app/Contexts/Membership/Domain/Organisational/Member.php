@@ -357,8 +357,8 @@ final readonly class Member
     }
 
     /**
-     * S2-4a: execute a scheduled resignation. **D-205's single exception:** this is the only End that may take effect
-     * after its decision. Its decision is the declaration (`decidedAt` stays the declaration's), its effective date is
+     * S2-4a: execute a scheduled resignation. **D-205's first exception** (D-270 adds exactly one more:
+     * decideHeldExclusionEnd): an End that may take effect after its decision. Its decision is the declaration (`decidedAt` stays the declaration's), its effective date is
      * the scheduled date, and it is recorded on or after that date, never before (D-205 (1), D-223; MI-1, MI-15).
      * Every other fact keeps "effective date not after decision date" (decideEnd and the others are unchanged).
      *
@@ -393,6 +393,50 @@ final readonly class Member
 
         return $this->accept(new End($id, $declaration->period(), $declaration->effectiveDate(), EndKind::fromString(EndKind::RESIGNATION),
             $provenance, $declaration->decidedAt() ?? $recordedDecidedAt));
+    }
+
+    /**
+     * PBDIGIT-354 S2-6b-2: execute a held Governance exclusion. **D-205's SECOND exception (D-270, amending D-205;
+     * D-246):** the only other End that may take effect after its decision date. It is narrow by construction:
+     * - only an exclusion, only on an organ's decision provenance, only for a genuinely future part
+     *   (decisionDate < effectiveDate; anything else is an ordinary End through decideEnd and keeps D-205 (3));
+     * - effective = the held effective date; decided = the organ's adoption ($decidedAt), never the execution;
+     * - recorded on or after the effective date, never before (as MI-15c).
+     *
+     * @param TimePoint $recordingDate the organisation-local date on which it is recorded (from the calendar)
+     * @throws \InvalidArgumentException outside the exception's scope (a programming error, never a business refusal)
+     */
+    public function decideHeldExclusionEnd(FactId $id, PeriodId $period, TimePoint $decisionDate, TimePoint $effectiveDate, TimePoint $recordingDate,
+        Provenance $provenance, Instant $decidedAt): Decision
+    {
+        self::requireFiniteDates($effectiveDate, $decisionDate);
+        if ($recordingDate->isInfinite()) {
+            throw new \InvalidArgumentException('The recording date is finite.');
+        }
+        if (!$decisionDate->isBefore($effectiveDate)) {
+            throw new \InvalidArgumentException('Only a future part is held (D-246); a part effective on or before its decision is an ordinary End.');
+        }
+        if ($provenance->kind() !== ProvenanceKind::Decision) {
+            throw new \InvalidArgumentException("A held exclusion rests on an organ's decision (D-270).");
+        }
+        if ($this->usesFactId($id)) {
+            return Decision::refused(RefusalReason::DuplicateFactId);
+        }
+        if ($recordingDate->isBefore($effectiveDate)) {
+            return Decision::refused(RefusalReason::ExecutionBeforeEffectiveDate);
+        }
+        $target = $this->resolve()->period($period);
+        if ($target === null) {
+            return Decision::refused(RefusalReason::PeriodNotFound);
+        }
+        if (!$target->baseClaim()->isOpenEnded()) {
+            return Decision::refused(RefusalReason::PeriodAlreadyEnded);
+        }
+        if (!$target->baseClaim()->start()->isBefore($effectiveDate)) {
+            return Decision::refused(RefusalReason::EndNotAfterPeriodStart);
+        }
+
+        return $this->accept(new End($id, $period, $effectiveDate, EndKind::fromString(EndKind::EXCLUSION), $provenance, $decidedAt));
     }
 
     /** Correction contract §3.1 (C-1): set aside an earlier decision fact; liveness only (D-COR-5 (A)). */

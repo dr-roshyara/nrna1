@@ -72,3 +72,5 @@ The board decides on 1 March: "X is excluded from 1 April". Membership must:
 Q-19 … Q-21 have no decision numbers until the Principal answers; they would be recorded from D-266.
 
 **Numbering note (2026-11-16, later):** D-266 … D-268 were assigned to Q-G-A, Q-22, Q-23. Answers to Q-19 … Q-21 will take the next free numbers (from D-269).
+
+**Implementation note (2026-11-16, S2-6b-2):** R-4 as written ("a held exclusion meeting a pending scheduled resignation on or after its date") cannot arise through the close: due resignations execute first in the same close (then R-3 applies), and D-240 never refuses an exclusion effective **before** a pending later resignation (that exclusion ends the period; the declaration is superseded, MI-3). The mapping to `pending-scheduled-resignation` is kept defensively. Guide 41.

@@ -9,6 +9,14 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b-2 done: held exclusions execute on their date; execution vs cancellation proven**
+*Written by Claude (Session A). Additive.*
+- **Built:** D-270 kernel exception (`decideHeldExclusionEnd`); `HeldExclusionExecutor` in the ledger close (after scheduled resignations); the claim-first compare-and-swap.
+- **Proven:** real PostgreSQL race tests (5); mutant "ignore a lost claim" killed; crash/retry.
+- **Regression:** cluster 611 OK; database-free 1229 OK; architecture unchanged (4 known); two vocabulary-guard findings fixed by renaming.
+- **Not wired in production** (Organisation calendar, D-239; guard G3 extended).
+- **Next:** S2-6c (D-273, grouped renewals); Governance S3-1 may run in parallel (D-269).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b-1 done (held future exclusions; D-271; D-272)**
 *Written by Claude (Session A). Additive.*
 - **Built:** future exclusions are held outside the ledger (`held`); future annulments are refused; an annulment cancels a held part (`cancelled` / `applied` with no fact). Two parity migrations (PBDIGIT-359 gate).

@@ -1,6 +1,6 @@
 # 40: S2-6b-1: holding future Governance exclusions, refusing future annulments, cancelling a held part (PBDIGIT-354)
 
-**Status:** implemented test-first 2026-11-16. **Execution on the effective date is S2-6b-2 (not built yet):** a held exclusion does not yet take effect by itself.
+**Status:** implemented test-first 2026-11-16. **Update (later 2026-11-16):** execution on the effective date is built in S2-6b-2 (guide 41), in the ledger close; not wired in production until the Organisation calendar exists (D-239).
 **Decisions:** D-246 (hold outside the ledger), D-259 (an annulment cancels a held part), D-270 (D-205's second exception, used in S2-6b-2), D-271 (no future annulment), D-272 (`cancelled` / `applied` with no fact).
 
 ## Business behaviour

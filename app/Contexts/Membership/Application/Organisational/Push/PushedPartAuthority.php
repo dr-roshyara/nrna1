@@ -35,22 +35,32 @@ final class PushedPartAuthority implements AuthorityCheckPort
         if ($request->act !== $this->act || !$this->part->competence->isApplicable()) {
             throw new \LogicException('A pushed part answers only for its own act, and only with an applicable evaluation.');
         }
-        $c = $this->part->competence;
-        $evidence = [$c->fingerprint, $this->part->sittingRef];
-        if ($this->part->remedy !== null) {
-            $evidence[] = 'determination:' . $this->part->remedy->determinationRef;
-            $evidence[] = 'remedy:' . $this->part->remedy->remedyPartRef;
+
+        return AuthorityDecision::of(self::evidenceOf($this->part));
+    }
+
+    /** The part's own evaluation as authority evidence; also used when a held part is executed on its date (S2-6b-2). */
+    public static function evidenceOf(PushedPart $part): AuthorityEvidence
+    {
+        if (!$part->competence->isApplicable()) {
+            throw new \LogicException('Only an applicable evaluation is evidence.');
+        }
+        $c = $part->competence;
+        $evidence = [$c->fingerprint, $part->sittingRef];
+        if ($part->remedy !== null) {
+            $evidence[] = 'determination:' . $part->remedy->determinationRef;
+            $evidence[] = 'remedy:' . $part->remedy->remedyPartRef;
         }
 
-        return AuthorityDecision::of(AuthorityEvidence::of(
-            $this->part->organRef,
-            'organ:' . $this->part->organRef,
+        return AuthorityEvidence::of(
+            $part->organRef,
+            'organ:' . $part->organRef,
             $c->provision,
             $c->provisionVersion,
             true,
             $c->evaluatedAt,
             $c->kind === CompetenceKind::WorkedOut,
-            AuthorityBasis::of(AuthorityOutcome::Authorised, null, $c->evaluatedFor, $c->kind, $this->part->partId, $evidence),
-        ));
+            AuthorityBasis::of(AuthorityOutcome::Authorised, null, $c->evaluatedFor, $c->kind, $part->partId, $evidence),
+        );
     }
 }

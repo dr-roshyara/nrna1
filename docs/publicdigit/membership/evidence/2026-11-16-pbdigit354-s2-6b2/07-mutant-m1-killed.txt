@@ -1,0 +1,44 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDDDDDDFFDD                                                       11 / 11 (100%)
+
+Time: 00:10.433, Memory: 28.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionRaceTest::test_r6_a_cancellation_in_flight_makes_a_concurrent_execution_write_nothing
+cancellation first [["annulment","applied",[]],[{"status":"cancelled","reason":"part-an"}],1,0]: cancelled → no End, nothing to annul
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 0,
++    0 => 1,
+     1 => 0,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionRaceTest.php:183
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionRaceTest.php:227
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionRaceTest::test_r6_released_together_exactly_one_wins_every_round
+round 1 ["closed",1794845031881431] [["annulment","applied",[]],[{"status":"cancelled","reason":"part-an"}],1,0]: cancelled → no End, nothing to annul
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 0,
++    0 => 1,
+     1 => 0,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionRaceTest.php:183
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionRaceTest.php:238
+
+FAILURES!
+Tests: 11, Assertions: 65, Failures: 2, Deprecations: 1.

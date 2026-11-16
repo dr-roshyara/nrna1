@@ -20,7 +20,27 @@ use Illuminate\Database\ConnectionInterface;
 final class PostgresPushReceiptStore implements PushReceiptStorePort
 {
     /** The same predicate as the index org_membership_push_receipts_one_final (S2-6b: `cancelled` is final, D-272). */
-    private const FINAL = "(status IN ('applied', 'cancelled') OR (status = 'inapplicable' AND reason <> 'target-not-yet-applied'))";
+    public const FINAL = "(status IN ('applied', 'cancelled') OR (status = 'inapplicable' AND reason <> 'target-not-yet-applied'))";
+
+    /**
+     * S2-6b-2: record a FINAL outcome only if no final outcome exists for the part; true when this one was recorded.
+     * The compare-and-swap between the held part's executor and a cancelling annulment: on a concurrent uncommitted
+     * final row PostgreSQL waits for that transaction, then inserts (it rolled back) or does nothing (it committed).
+     */
+    public function claimFinal(TenantId $tenant, PushReceipt $receipt): bool
+    {
+        if (!$receipt->outcome->isFinal()) {
+            throw new \InvalidArgumentException('Only a final outcome is claimed.');
+        }
+        $o = $receipt->outcome;
+
+        return $this->db->selectOne(
+            'INSERT INTO org_membership_push_receipts (organisation_id, part_id, content_fingerprint, kind, status, reason, membership_id, fact_ids)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb) ON CONFLICT DO NOTHING RETURNING seq',
+            [$tenant->value(), $receipt->partId, $receipt->contentFingerprint, $receipt->kind->value, $o->status->value, $o->reason, $o->memberId,
+                json_encode($o->factIds, JSON_THROW_ON_ERROR)],
+        ) !== null;
+    }
 
     public function __construct(private readonly ConnectionInterface $db)
     {

@@ -1,0 +1,182 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+E..............................................................  63 / 479 ( 13%)
+............................................................... 126 / 479 ( 26%)
+.............EEEEEEEEEEEEEEEEEEEEEEEEEE........................ 189 / 479 ( 39%)
+............................................................... 252 / 479 ( 52%)
+............................................................... 315 / 479 ( 65%)
+............................................................... 378 / 479 ( 78%)
+............................................................... 441 / 479 ( 92%)
+......................................                          479 / 479 (100%)
+
+Time: 00:38.362, Memory: 108.00 MB
+
+There were 27 errors:
+
+1) Tests\Unit\Contexts\Membership\Domain\Committee\CommitteeAssignmentTest::reconstruct_creates_assignment_with_all_fields
+InvalidArgumentException: Invalid tenant user ID format: 01JKUSER1234567890ABCDEFGH. Expected UUID v4 (8-4-4-4-12 hex with dashes)
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/ValueObjects/TenantUserId.php:40
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/ValueObjects/TenantUserId.php:25
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Committee/CommitteeAssignmentTest.php:36
+
+2) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::fee_starts_as_pending
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 38
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:38
+
+3) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::mark_as_paid_with_payment_details_transitions_status
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 52
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:52
+
+4) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::mark_as_paid_stores_payment_details_on_fee
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 75
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:75
+
+5) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::mark_as_paid_fires_fee_paid_event
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 102
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:102
+
+6) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::mark_as_paid_on_already_paid_fee_throws_domain_exception
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 127
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:127
+
+7) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::mark_as_paid_on_overdue_fee_is_allowed
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 151
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:151
+
+8) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::waive_transitions_status_to_waived
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 180
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:180
+
+9) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::waive_on_paid_fee_throws_domain_exception
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 196
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:196
+
+10) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::waive_on_overdue_fee_throws_domain_exception
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 220
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:220
+
+11) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::waive_fires_fee_waived_event_with_reason
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 240
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:240
+
+12) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::paid_fee_has_payment_details
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 260
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:260
+
+13) Tests\Unit\Contexts\Membership\Domain\Fee\FeeTest::unpaid_fee_has_no_payment_details
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php on line 285
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/FeeTest.php:285
+
+14) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::allows_pending_fee_for_matching_tenant
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 38
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:38
+
+15) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::allows_overdue_fee_for_matching_tenant
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 60
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:60
+
+16) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::throws_when_fee_belongs_to_different_tenant
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 88
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:88
+
+17) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::throws_when_fee_is_already_paid
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 110
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:110
+
+18) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::throws_when_transaction_reference_already_exists
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 137
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:137
+
+19) Tests\Unit\Contexts\Membership\Domain\Fee\PaymentPolicyTest::allows_null_transaction_reference_without_duplicate_check
+TypeError: App\Contexts\Membership\Domain\Fee\Fee::create(): Argument #3 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php on line 175
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Fee/Fee.php:51
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Fee/PaymentPolicyTest.php:175
+
+20) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_can_be_registered
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 36
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:36
+
+21) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_records_registration_event
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 49
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:49
+
+22) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_can_be_activated
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 62
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:62
+
+23) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_cannot_be_suspended_if_already_suspended
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 75
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:75
+
+24) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_can_be_suspended
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 88
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:88
+
+25) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_can_be_archived
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 100
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:100
+
+26) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_status_transitions_are_valid
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 112
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:112
+
+27) Tests\Unit\Contexts\Membership\Domain\Member\MemberTest::test_member_cannot_transition_from_archived
+TypeError: App\Contexts\Membership\Domain\Member\Member::register(): Argument #1 ($tenantId) must be of type App\Contexts\Shared\Domain\ValueObjects\TenantId, App\Contexts\Membership\Domain\ValueObjects\TenantId given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php on line 133
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Contexts/Membership/Domain/Member/Member.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Member/MemberTest.php:133
+
+ERRORS!
+Tests: 479, Assertions: 543216, Errors: 27, PHPUnit Deprecations: 40.

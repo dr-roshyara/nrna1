@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F..                                                                 3 / 3 (100%)
+
+Time: 00:00.308, Memory: 20.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\MembershipScheduledResignationWiringTest::test_the_scanner_finds_each_planted_violation
+a comment is never a violation; a date-label DateTimeZone is not a time-zone setting
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     2 => 'app/Contexts/Membership/Infrastructure/Organisational/Boundary.php: G3 constructs ScheduledResignationExecutor',
+     3 => 'app/Contexts/Membership/Infrastructure/Organisational/Tz.php: G4 reads a time zone',
+     4 => 'app/Contexts/Membership/Infrastructure/Organisational/Config.php: G4 reads a time zone',
+-    5 => 'app/Contexts/Membership/Infrastructure/Organisational/Held.php: G3 constructs HeldGovernanceExclusionExecutor',
+-    6 => 'app/Contexts/Membership/Infrastructure/Organisational/Steps.php: G3 constructs ClosingStepExecutions',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Architecture/MembershipScheduledResignationWiringTest.php:95
+
+FAILURES!
+Tests: 3, Assertions: 3, Failures: 1.

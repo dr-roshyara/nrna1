@@ -46,9 +46,32 @@ final class PostgresHeldPartStore implements HeldPartStorePort
     {
         $row = $this->db->selectOne('SELECT part_id, member_id, payload::text AS payload FROM org_membership_held_parts WHERE organisation_id = ? AND part_id = ?',
             [$tenant->value(), $partId]);
-        if ($row === null) {
-            return null;
-        }
+
+        return $row === null ? null : self::fromRow($tenant, $row);
+    }
+
+    /**
+     * S2-6b-2 (the executor, inside the ledger close): this organisation's held parts with effective date ≤ $today and
+     * no final outcome yet, oldest date first. Not a lock: the final-outcome claim decides who wins.
+     *
+     * @return list<HeldPart>
+     */
+    public function due(TenantId $tenant, TimePoint $today): array
+    {
+        $rows = $this->db->select(
+            'SELECT h.part_id, h.member_id, h.payload::text AS payload FROM org_membership_held_parts h
+             WHERE h.organisation_id = ? AND h.effective_date <= ?
+               AND NOT EXISTS (SELECT 1 FROM org_membership_push_receipts r WHERE r.organisation_id = h.organisation_id AND r.part_id = h.part_id AND '
+            . PostgresPushReceiptStore::FINAL . ')
+             ORDER BY h.effective_date, h.part_id',
+            [$tenant->value(), DateOrdinal::toDate($today)],
+        );
+
+        return array_map(static fn (object $row): HeldPart => self::fromRow($tenant, $row), $rows);
+    }
+
+    private static function fromRow(TenantId $tenant, object $row): HeldPart
+    {
         $p = json_decode($row->payload, true, 8, JSON_THROW_ON_ERROR);
         $c = $p['competence'];
         $competence = new PushedCompetence($c['outcome'], $c['kind'] === null ? null : CompetenceKind::from($c['kind']), $c['provision'], $c['provisionVersion'],

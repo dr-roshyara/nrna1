@@ -13,8 +13,9 @@ use PHPUnit\Framework\TestCase;
  * - G1 no production class implements OrganisationCalendar (its production answer belongs to Organisation S4; when S4
  *      lands, this guard is changed in that authorised step, together with G3);
  * - G2 no production code refers to a test calendar or to anything under Tests\;
- * - G3 the production closer keeps NoDueScheduledResignations: ScheduledResignationExecutor is constructed nowhere in
- *      app/, and RoutedLedgerBoundary builds its closer without an executor;
+ * - G3 the production closer keeps NoDueScheduledResignations: ScheduledResignationExecutor (and, since S2-6b-2,
+ *      HeldExclusionExecutor and ClosingStepExecutions) is constructed nowhere in app/, and
+ *      RoutedLedgerBoundary builds its closer without an executor;
  * - G4 Membership's organisational code and its organisation migrations never read a time zone (no legacy
  *      `organisations.timezone`, no Membership-owned time zone, no UTC substitute).
  */
@@ -68,6 +69,12 @@ final class MembershipScheduledResignationWiringTest extends TestCase
             if (preg_match('/new\s+\\\\?(?:[A-Za-z_\\\\]*\\\\)?ScheduledResignationExecutor\b/', $code)) {
                 $found[] = "$path: G3 constructs ScheduledResignationExecutor";
             }
+            // S2-6b-2 (D-246, R-7): the held-exclusion executor and the composite closing step need the same calendar
+            foreach (['HeldExclusionExecutor', 'ClosingStepExecutions'] as $class) {
+                if (preg_match('/new\s+\\\\?(?:[A-Za-z_\\\\]*\\\\)?' . $class . '\b/', $code)) {
+                    $found[] = "$path: G3 constructs $class";
+                }
+            }
             // a time-zone SETTING (a column, config key, property or variable), not PHP's DateTimeZone class, which
             // DateOrdinal uses only to turn a date label into a day number (no instant becomes a local date there)
             if (str_contains($path, 'Contexts/Membership/') && preg_match('/(?<![A-Za-z])time_?zone/i', $code)) {
@@ -88,6 +95,8 @@ final class MembershipScheduledResignationWiringTest extends TestCase
             'app/Contexts/Membership/Infrastructure/Organisational/Comment.php' => self::code("<?php\n// organisations.timezone is never read; new ScheduledResignationExecutor(...)\n"),
             'app/Contexts/Membership/Infrastructure/Organisational/Label.php' => self::code("<?php\n\$d = new \\DateTimeImmutable('1970-01-01', new \\DateTimeZone('UTC'));\n"),
             'app/Contexts/Membership/Infrastructure/Organisational/Config.php' => self::code("<?php\n\$tz = config('app.timezone');\n"),
+            'app/Contexts/Membership/Infrastructure/Organisational/Held.php' => self::code("<?php\n\$e = new HeldExclusionExecutor(\$cal);\n"),
+            'app/Contexts/Membership/Infrastructure/Organisational/Steps.php' => self::code("<?php\n\$e = new \\App\\X\\ClosingStepExecutions([]);\n"),
         ];
 
         $this->assertSame([
@@ -96,6 +105,8 @@ final class MembershipScheduledResignationWiringTest extends TestCase
             'app/Contexts/Membership/Infrastructure/Organisational/Boundary.php: G3 constructs ScheduledResignationExecutor',
             'app/Contexts/Membership/Infrastructure/Organisational/Tz.php: G4 reads a time zone',
             'app/Contexts/Membership/Infrastructure/Organisational/Config.php: G4 reads a time zone',
+            'app/Contexts/Membership/Infrastructure/Organisational/Held.php: G3 constructs HeldExclusionExecutor',
+            'app/Contexts/Membership/Infrastructure/Organisational/Steps.php: G3 constructs ClosingStepExecutions',
         ], self::violations($planted), 'a comment is never a violation; a date-label DateTimeZone is not a time-zone setting');
     }
 

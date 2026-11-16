@@ -1,0 +1,80 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+FDFFFF                                                              6 / 6 (100%)
+
+Time: 00:09.336, Memory: 26.00 MB
+
+There were 5 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionExecutionTest::test_d270_the_close_executes_a_due_held_exclusion_once_on_its_date_keeping_the_organs_decision
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'M1:admit:A1@2024-10-04',
+-    1 => 'M1:end:gov:part-x@2024-11-13',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionExecutionTest.php:130
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionExecutionTest::test_r3_a_period_already_ended_before_the_date_makes_it_finally_inapplicable
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'part-x:held []',
+-    1 => 'part-x:inapplicable(no-open-period)',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionExecutionTest.php:160
+
+3) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionExecutionTest::test_d240_an_exclusion_before_a_pending_later_resignation_takes_effect_and_the_resignation_is_superseded
+one End only
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'M1:admit:A1@2024-10-04',
+-    1 => 'M1:end:gov:part-x@2024-11-13',
++    1 => 'M1:end:scheduled-resignation:D1@2024-11-23',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionExecutionTest.php:171
+
+4) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionExecutionTest::test_an_executed_exclusion_is_annulled_by_the_normal_route_afterwards
+annuls the written fact
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #6660 (Applied, 'applied'),
+-    1 => Array &1 [
+-        0 => 'gov:part-an',
+-    ],
++    1 => Array &1 [],
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionExecutionTest.php:185
+
+5) Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionExecutionTest::test_the_close_executes_only_its_own_organisations_held_parts
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'M1:admit:A1@2024-10-04',
+-    1 => 'M1:end:gov:part-x@2024-11-13',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresHeldExclusionExecutionTest.php:195
+
+FAILURES!
+Tests: 6, Assertions: 25, Failures: 5, Deprecations: 1.

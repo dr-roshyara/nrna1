@@ -1,0 +1,52 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEFE.                                                             7 / 7 (100%)
+
+Time: 00:00.021, Memory: 14.00 MB
+
+There were 5 errors:
+
+1) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_d270_on_its_date_the_held_exclusion_ends_the_period_with_the_organs_decision_kept
+Error: Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:50
+
+2) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_d270_late_execution_still_takes_effect_on_the_held_date
+Error: Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:65
+
+3) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_d270_execution_before_the_effective_date_is_refused
+Error: Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:70
+
+4) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_d270_the_exception_covers_only_a_genuinely_future_part
+Error: Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:77
+
+5) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_the_period_must_still_be_open_and_exist_on_the_date
+Error: Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:97
+
+--
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Membership\Domain\Organisational\HeldGovernanceExclusionTest::test_d270_the_exception_covers_only_an_organs_decision
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Call to undefined method App\Contexts\Membership\Domain\Organisational\Member::decideHeldGovernanceExclusionEnd()" at
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:42
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Domain/Organisational/HeldGovernanceExclusionTest.php:88
+.
+
+ERRORS!
+Tests: 7, Assertions: 10, Errors: 5, Failures: 1.
