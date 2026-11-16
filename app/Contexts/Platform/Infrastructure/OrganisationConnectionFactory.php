@@ -29,6 +29,12 @@ final class OrganisationConnectionFactory
         return 'org_' . str_replace('-', '', strtolower($organisation->value()));
     }
 
+    /** the inverse test of connectionName(): 'org_' + 32 lowercase hex (PBDIGIT-359: the target's migration scope) */
+    public static function isOrganisationConnectionName(string $name): bool
+    {
+        return preg_match('/\Aorg_[0-9a-f]{32}\z/', $name) === 1;
+    }
+
     public function establish(ResolvedOrganisation $resolved): OrganisationContext
     {
         $locator = $resolved->locator;

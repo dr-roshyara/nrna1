@@ -1,6 +1,13 @@
 # 14: The migration-approval control (PBDIGIT-359): how it will be built (DESIGN, not implemented)
 
-**Status:** design proposed 2026-11-16, awaiting the Principal's approval. **Nothing in this guide exists in code yet.**
+**Status:** design APPROVED 2026-11-16 (D-251 … D-256). Implementation in steps:
+
+| Step | What | Status |
+|---|---|---|
+| P2-a | policy, manifest, gate (`Application/MigrationApproval/`); `ManifestSigner`, `SignedJsonManifestSource`, `EnvironmentAndMarkerClassifier` (`Infrastructure/MigrationApproval/`) | implemented 2026-11-16; 59 unit tests |
+| P2-b | `ApprovedMigrator`, provider wiring, command guards | next |
+| P2-c | execution records (D-255), organisation path, PostgreSQL proofs | after P2-b |
+| P2-d | key, manifest and sign commands; administrator notes | after P2-c |
 Design: `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`.
 
 ## What it does
