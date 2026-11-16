@@ -195,6 +195,27 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
 - **Checked:** headless Firefox at 1280 px, the footer without icons. H11 has no runtime check because there is no test user without an organisation; the unit tests use the real Ziggy behaviour.
 - **Pitfall:** a test double that is more forgiving than the real library hides crashes. Mock `route()` so it fails the way Ziggy fails.
 
+### Step 7: A1 and A2, leftovers removed after a dependency check (2026-11-16)
+- **Decision 8:** clean-up only after a dependency check. For every candidate I searched JS, tests, PHP, routes, config and `package.json`:
+  - backups and copies were searched by their exact file name and, for pages, by their Inertia name. The stem alone gives false hits: `NrnaLayout.vue_backup` "matches" every use of the live `NrnaLayout`;
+  - other files were searched by their import name.
+- **Removed (18 files, 0 live references):**
+  - 15 backup or copy files:
+    - `Components/Jetstream/`: `AuthenticationCardLogo_backup.vue`, `NrnaFooter.vue_backup`, `NrnaHeader copy.vue`, `NrnaHeader.vue.backup`, `NrnaHeader_backup.vue`;
+    - `Components/Profile/MainContent copy.vue`, `Components/Upload/IconUpload copy.vue`, `Components/Upload/ImageUpload copy.vue`;
+    - `Layouts/`: `ElectionLayout_backup.backup.vue`, `LoginLayout.vue_backup`, `NrnaLayout.vue_backup`;
+    - `Pages/`: `Auth/Register_backup.vue`, `Election/ElectionPage.vue.bak`, `Vote/CreateVotingPage.vue.bak`, `Vote/DemoVote/Create_backup.bak.vue`;
+  - `stores/geographyStore.v2.js` and `stores/geographyStore.v3.js`;
+  - `Components/Header/ElectionHeader.vue` (it carried the H1 flaw).
+- **Kept, because they are in use:**
+  - `stores/geographyStore.js` (`GeographyCascader.vue`);
+  - `NrnaFooter.vue` (`SocialLayout`, `ProfileLayout`). "One footer" would change what those pages show, so it is not a clean-up. It is open for a decision.
+- **Held for the Principal:** the 52 `Components/*.vue.txt` files. They are code recovered from unreachable git objects (commit `0b9876de0`, indexed in `unreachable-blobs.txt`). No code uses them, but removing recovered material is the owner's call.
+- **Why the page backups mattered:** `app.js` loads pages with `import.meta.glob('./Pages/**/*.vue')`, so `Register_backup.vue` and `Create_backup.bak.vue` were built and shipped as page chunks. The build has 391 assets before and 388 after.
+- **Guard:** `tests/js/Architecture/FrontendLeftovers.spec.js` (node environment) fails on any `_backup` / `.backup` / `.bak` / ` copy` file under `resources/js`, and on the return of the three unused files. It also checks that the two live files remain. RED 2 (it listed exactly the 15 files) → GREEN 3/3.
+- **Doc:** `app/developer_guide/TRANSLATIONS.md` now carries a note that `ElectionHeader` is gone.
+- **Pitfall:** git history keeps everything removed here (`git show <commit>^:<path>`). Don't keep backup copies in the tree.
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

@@ -66,6 +66,8 @@ When the app boots, it determines the user's locale in this order:
 
 Users can switch languages via the `ElectionHeader` language selector, which updates both `$i18n.locale` and `localStorage`.
 
+> **Superseded (2026-11-16, PBDIGIT-361 step 7):** `Components/Header/ElectionHeader.vue` was unused and has been removed. The language selector lives in `Components/Jetstream/PublicDigitHeader.vue`, and the server locale is the source of truth (it no longer writes `localStorage`). See `developer_guide/frontend/01_frontend_architecture_baseline.md`, steps 2 and 7. The `ElectionHeader` mentions below are historical.
+
 ---
 
 ## Usage in Vue Components

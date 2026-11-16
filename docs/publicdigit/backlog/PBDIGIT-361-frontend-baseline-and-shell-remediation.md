@@ -104,5 +104,16 @@ The Principal said "I accept the recommendations written in the document":
     - the demo links read the organisation from the user record, not the URL (D-75 question).
 - **Next:** step 7 (clean-up after a dependency check).
 
+- 2026-11-16: **step 7, A1 + A2, IMPLEMENTED (partly held).**
+  - **Dependency check** of 72 candidates (JS, tests, PHP, routes, config).
+  - **Removed (0 live references):** 15 backup/copy files, `geographyStore.v2/.v3`, and the unused `ElectionHeader`. Two page backups were built into the bundle through the `Pages/**/*.vue` glob (391 → 388 build assets).
+  - **Guard:** `tests/js/Architecture/FrontendLeftovers.spec.js`, RED 2 → GREEN 3.
+  - **Regression:** suite 343 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Kept (in use):** `geographyStore.js`, `NrnaFooter.vue`.
+  - **Open for the Principal:**
+    - the 52 recovered `Components/*.vue.txt` files (commit `0b9876de0`): remove, or keep?
+    - "one footer": move `SocialLayout` and `ProfileLayout` to `PublicDigitFooter`? That is a visible change, not a clean-up.
+- **Next:** step 8 (guards: key completeness, import boundary, guidelines aligned with Tailwind 4).
+
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.
