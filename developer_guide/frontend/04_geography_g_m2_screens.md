@@ -2,7 +2,7 @@
 
 **Origin:** PBDIGIT-370 (frontend F4), consuming PBDIGIT-369 (Session A, `2ca91c381`).
 **Backend contract:** `developer_guide/reference_geography/38_g_m2_read_routes_and_frontend_contract.md`; tests `tests/Feature/Contexts/ReferenceGeography/GeographyPublicationsHttpTest.php`.
-**Status:** F4.1 search **implemented**. F4.2 history, F4.3 publication and approval status, and F4.4 a place's publications are **not yet built**; this guide grows with each slice.
+**Status:** F4.1 search and F4.2 history **implemented**. F4.3 publication and approval status, and F4.4 a place's publications, are **not yet built**; this guide grows with each slice.
 
 ## Purpose and boundaries
 The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36`). They show official reference data **as known at one publication position**.
@@ -51,9 +51,35 @@ The G-M2 screens extend the read-only M1 explorer (guide `reference_geography/36
 - quality is always text, never colour alone;
 - long names wrap (`break-words`, `min-w-0`).
 
+## F4.2 Publication history
+**Backend contract (verified at `2ca91c381`, unchanged since):**
+- **Route:** `GET /geography/k/{position}/publications`, route name `geography.publications`.
+- **Page component:** `ReferenceGeography/Publications`.
+- **Parameters:**
+  - `after` ≥ 0 (default 0);
+  - `limit` 1–100 (default 50);
+  - `date`.
+- **Errors:** an invalid parameter gives a validation error; a position beyond the knowledge gives 404 (`test_history_validation_and_position_beyond_the_knowledge`).
+- **Props:** the common props plus `entries[]` (ascending, `after < p ≤ position`) and `nextAfter`. `nextAfter` is the last position when the page is full, otherwise `null`.
+- **Entry fields, in order:** `position, recordedAt, kind (revision | notice), noticeKind (finding | confirmation | closure | null), concernsPosition, correctsPosition, claimKinds[], subjects[{unitId, label, placeUrl}], merges[{identity, canonical|null}], detailUrl` (`ExplorerPageData::entry`; asserted in `test_history_pages_by_position_and_never_shows_a_later_publication`).
+
+**Types:** `PublicationKind`, `NoticeKind`, `PublicationSubject`, `PublicationEntry`, `PublicationsPageProps`.
+
+**Components:**
+| File | Role |
+|---|---|
+| `Components/ReferenceGeography/PublicationEntryCard.vue` | One publication. The title links to `detailUrl` (`linked`, `headingLevel` props, so the F4.3 detail page can reuse it unlinked). Codes become words: kind, notice kind and the 21 `claimKind` codes. **An unknown code is shown as received.** It shows "concerns" / "corrects" lines, the recorded time **as received**, and a merge count; the places are links (`PlaceLabelText link`). |
+| `Pages/ReferenceGeography/Publications.vue` | One `h1`, a back link, the intro, `KnownAtBanner`, an `<ol>` of cards in the backend's order, `EmptyState` (`h2`), and a `<nav>` with "from the first publication" (`after=0`) and "next publications" (`after=nextAfter`, **only when the backend gives one**). |
+
+**Paging:** `route('geography.publications', {position: knownAt.position, after, date: validDate})`. The position and date stay pinned, so a later publication can never appear. `nextAfter` is the backend's, never computed. The page has no "previous" link (the contract pages forward only).
+
+**Texts:** `publications.*` and `claimKind.*` in en/de/np.
+
+**Merges:** the history shows only a count. The merged places are already among the named `subjects` (guide 38 §4: "a merge concerns the merged identity"); `merges` itself carries ids only.
+
 ## Tests
 ```bash
-npx vitest run resources/js/Pages/ReferenceGeography/          # Search.spec.js (17) + ReferenceGeography.spec.js (14)
+npx vitest run resources/js/Pages/ReferenceGeography/          # Search (17), Publications (11), ReferenceGeography (14)
 npx vitest run tests/js/Architecture/                          # locale keys, import boundaries, theme shades
 ```
 - `Search.spec.js` stubs `useForm` (the backend errors are injected through `nextErrors`) and mocks `ziggy-js`.

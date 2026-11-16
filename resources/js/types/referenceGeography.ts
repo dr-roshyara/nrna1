@@ -89,6 +89,42 @@ export interface SearchMatch {
   placeUrl: string
 }
 
+// PBDIGIT-370 F4.2: G-M2 publication history (guide 38 §2; ExplorerPageData::entry; PublicationEntry).
+export type PublicationKind = 'revision' | 'notice'
+export type NoticeKind = 'finding' | 'confirmation' | 'closure'
+
+export interface PublicationSubject {
+  unitId: string
+  label: PlaceLabel
+  placeUrl: string
+}
+
+export interface PublicationEntry {
+  position: number
+  /** as recorded by the backend; shown as received */
+  recordedAt: string
+  kind: PublicationKind
+  /** a notice's kind (D-90); null for a revision */
+  noticeKind: NoticeKind | null
+  /** a notice's referent */
+  concernsPosition: number | null
+  /** a revision published as a full-coverage correction of that publication */
+  correctsPosition: number | null
+  /** the kinds of fact it published (ClaimKind codes, sorted) */
+  claimKinds: string[]
+  subjects: PublicationSubject[]
+  /** canonical null: a reversal */
+  merges: { identity: string; canonical: string | null }[]
+  detailUrl: string
+}
+
+export interface PublicationsPageProps extends CommonProps {
+  /** ascending, positions after < p <= knownAt.position */
+  entries: PublicationEntry[]
+  /** ask again with after = nextAfter; null when this page was not full */
+  nextAfter: number | null
+}
+
 export interface SearchPageProps extends CommonProps {
   query: string
   /** best first, as the backend orders them */

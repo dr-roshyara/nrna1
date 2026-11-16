@@ -39,7 +39,7 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
 - [ ] **F1-4:** handover of `MemberController@suspend/@archive` (`manageMembers` is undefined) and guide 37's out-of-date status line
 - [ ] **F2:** `types/membership.ts`, membership locales, `Components/Membership/*`. **Gate:** accepted contract and merged routes
 - [ ] **F3:** M-S1, M-S2, M-S3 screens. **Gates** per screen (requirements §3)
-- [ ] **F4:** (PBDIGIT-370) F4.1 search **DONE** 2026-11-16; F4.2–F4.4 open. G-M2 search, date picker, history, approval status. **Gate:** Session A's GET routes (the date picker has none; Q-F7)
+- [ ] **F4:** (PBDIGIT-370) F4.1 search and F4.2 history **DONE** 2026-11-16; F4.3–F4.4 open. G-M2 search, date picker, history, approval status. **Gate:** Session A's GET routes (the date picker has none; Q-F7)
 - [ ] **F5:** Forum and Newsletter, discovery only
 
 ## Progress

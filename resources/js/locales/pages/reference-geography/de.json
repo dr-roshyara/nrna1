@@ -53,5 +53,52 @@
       "medium": "Mögliche Übereinstimmung",
       "low": "Schwache Übereinstimmung"
     }
+  },
+  "publications": {
+    "title": "Veröffentlichungsverlauf",
+    "intro": "Veröffentlichungen bis Veröffentlichung {position}, älteste zuerst.",
+    "back": "Zurück zum Explorer",
+    "entryTitle": "Veröffentlichung {position}",
+    "kindRevision": "Überarbeitung",
+    "notice": "Hinweis: {kind}",
+    "noticeKind": {
+      "finding": "Feststellung",
+      "confirmation": "Bestätigung",
+      "closure": "Abschluss"
+    },
+    "concerns": "Betrifft Veröffentlichung {position}",
+    "corrects": "Berichtigt Veröffentlichung {position}",
+    "recorded": "Erfasst {time}",
+    "facts": "Veröffentlichte Angaben: {list}",
+    "places": "Orte",
+    "noPlaces": "Keine Orte genannt",
+    "merges": "{n} Zusammenlegung | {n} Zusammenlegungen",
+    "next": "Weitere Veröffentlichungen",
+    "first": "Ab der ersten Veröffentlichung",
+    "emptyTitle": "Keine Veröffentlichungen in diesem Bereich.",
+    "emptyDescription": "Bis Veröffentlichung {position} wurde hier nichts veröffentlicht."
+  },
+  "claimKind": {
+    "EXISTENCE": "Bestehen",
+    "CONTAINMENT": "Zugehörigkeit",
+    "CLASSIFICATION": "Einstufung",
+    "BOUNDARY": "Grenze",
+    "SUCCESSION": "Nachfolge",
+    "IDENTIFIER": "Kennung",
+    "GROUPING": "Gruppierung",
+    "ADMISSION": "Aufnahme",
+    "SOURCE_NAME": "Name laut Quelle",
+    "CLDR_NAME": "CLDR-Name",
+    "CLDR_INHERITANCE": "CLDR-Vererbung",
+    "ISSUER": "Herausgeber",
+    "MANDATE": "Mandat",
+    "COMPETENCE": "Zuständigkeit",
+    "PRECEDENCE": "Vorrang",
+    "DISPUTE": "Streitfall",
+    "RECONCILIATION": "Abgleich",
+    "PROFILE_SCHEME": "Profil: Gliederung",
+    "PROFILE_TIER": "Profil: Ebene",
+    "PROFILE_CLASS": "Profil: Klasse",
+    "PLATFORM_DEFAULT_LOCALE": "Standardsprache der Plattform"
   }
 }

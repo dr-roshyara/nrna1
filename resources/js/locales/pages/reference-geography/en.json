@@ -53,5 +53,52 @@
       "medium": "Possible match",
       "low": "Weak match"
     }
+  },
+  "publications": {
+    "title": "Publication history",
+    "intro": "Publications up to publication {position}, oldest first.",
+    "back": "Back to the explorer",
+    "entryTitle": "Publication {position}",
+    "kindRevision": "Revision",
+    "notice": "Notice: {kind}",
+    "noticeKind": {
+      "finding": "Finding",
+      "confirmation": "Confirmation",
+      "closure": "Closure"
+    },
+    "concerns": "Concerns publication {position}",
+    "corrects": "Corrects publication {position}",
+    "recorded": "Recorded {time}",
+    "facts": "Published facts: {list}",
+    "places": "Places",
+    "noPlaces": "No places named",
+    "merges": "{n} merge | {n} merges",
+    "next": "Next publications",
+    "first": "From the first publication",
+    "emptyTitle": "No publications in this range.",
+    "emptyDescription": "Nothing was published here up to publication {position}."
+  },
+  "claimKind": {
+    "EXISTENCE": "Existence",
+    "CONTAINMENT": "Containment",
+    "CLASSIFICATION": "Classification",
+    "BOUNDARY": "Boundary",
+    "SUCCESSION": "Succession",
+    "IDENTIFIER": "Identifier",
+    "GROUPING": "Grouping",
+    "ADMISSION": "Admission",
+    "SOURCE_NAME": "Source name",
+    "CLDR_NAME": "CLDR name",
+    "CLDR_INHERITANCE": "CLDR inheritance",
+    "ISSUER": "Issuer",
+    "MANDATE": "Mandate",
+    "COMPETENCE": "Competence",
+    "PRECEDENCE": "Precedence",
+    "DISPUTE": "Dispute",
+    "RECONCILIATION": "Reconciliation",
+    "PROFILE_SCHEME": "Profile scheme",
+    "PROFILE_TIER": "Profile tier",
+    "PROFILE_CLASS": "Profile class",
+    "PLATFORM_DEFAULT_LOCALE": "Platform default language"
   }
 }

@@ -53,5 +53,52 @@
       "medium": "सम्भावित मेल",
       "low": "कमजोर मेल"
     }
+  },
+  "publications": {
+    "title": "प्रकाशन इतिहास",
+    "intro": "प्रकाशन {position} सम्मका प्रकाशनहरू, पुरानो पहिले।",
+    "back": "एक्सप्लोररमा फर्कनुहोस्",
+    "entryTitle": "प्रकाशन {position}",
+    "kindRevision": "संशोधन",
+    "notice": "सूचना: {kind}",
+    "noticeKind": {
+      "finding": "निष्कर्ष",
+      "confirmation": "पुष्टि",
+      "closure": "समापन"
+    },
+    "concerns": "प्रकाशन {position} सँग सम्बन्धित",
+    "corrects": "प्रकाशन {position} सच्याउँछ",
+    "recorded": "अभिलेख गरिएको {time}",
+    "facts": "प्रकाशित तथ्यहरू: {list}",
+    "places": "स्थानहरू",
+    "noPlaces": "कुनै स्थान उल्लेख छैन",
+    "merges": "{n} गाभिएको | {n} गाभिएका",
+    "next": "थप प्रकाशनहरू",
+    "first": "पहिलो प्रकाशनदेखि",
+    "emptyTitle": "यो दायरामा कुनै प्रकाशन छैन।",
+    "emptyDescription": "प्रकाशन {position} सम्म यहाँ केही प्रकाशित भएको छैन।"
+  },
+  "claimKind": {
+    "EXISTENCE": "अस्तित्व",
+    "CONTAINMENT": "समावेश",
+    "CLASSIFICATION": "वर्गीकरण",
+    "BOUNDARY": "सीमा",
+    "SUCCESSION": "उत्तराधिकार",
+    "IDENTIFIER": "पहिचानकर्ता",
+    "GROUPING": "समूहीकरण",
+    "ADMISSION": "प्रवेश",
+    "SOURCE_NAME": "स्रोतअनुसारको नाम",
+    "CLDR_NAME": "CLDR नाम",
+    "CLDR_INHERITANCE": "CLDR विरासत",
+    "ISSUER": "जारीकर्ता",
+    "MANDATE": "कार्यादेश",
+    "COMPETENCE": "क्षेत्राधिकार",
+    "PRECEDENCE": "प्राथमिकता",
+    "DISPUTE": "विवाद",
+    "RECONCILIATION": "मिलान",
+    "PROFILE_SCHEME": "प्रोफाइल संरचना",
+    "PROFILE_TIER": "प्रोफाइल तह",
+    "PROFILE_CLASS": "प्रोफाइल वर्ग",
+    "PLATFORM_DEFAULT_LOCALE": "प्लेटफर्मको पूर्वनिर्धारित भाषा"
   }
 }
