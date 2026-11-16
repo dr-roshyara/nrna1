@@ -42,6 +42,11 @@ The Principal said "I accept the recommendations written in the document":
 ## Progress
 - 2026-11-16: assessment and baseline written; developer guide `developer_guide/frontend/01`. No application code changed.
 - 2026-11-16: decisions recorded; the baseline is now ACCEPTED. B1 handed over to Session A (`.claude/20261116-session-b-to-session-a-b1-jsonld-handover.md`).
+- 2026-11-16: **step 1a, H1, FIXED.** The client JSON-LD is removed from `PublicDigitHeader`.
+  - **RED:** the hostile label injected `<img onerror>` in the component itself.
+  - **GREEN:** header spec 13/13.
+  - **Regression:** full suite 300 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
+  - **Checked:** the unused `ElectionHeader` isn't in the build; the other JSON-LD writers are safe.
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

@@ -233,9 +233,6 @@
         </ol>
       </nav>
 
-      <!-- JSON-LD BreadcrumbList Schema for SEO -->
-      <div v-if="jsonLdString" v-html="jsonLdString" style="display: none;"></div>
-
       <!-- Mobile Menu - Dropdown for small screens -->
       <div
         v-if="showMobileMenu"
@@ -419,25 +416,10 @@ const memberLinks = computed(() => {
 
 const breadcrumbs = computed(() => props.breadcrumbs || page.props.breadcrumbs || [])
 
-// JSON-LD BreadcrumbList schema for SEO
-const jsonLdSchema = computed(() => {
-  if (!breadcrumbs.value || breadcrumbs.value.length === 0) return null
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    'itemListElement': breadcrumbs.value.map((item, index) => ({
-      '@type': 'ListItem',
-      'position': index + 1,
-      'name': item.label,
-      'item': item.url,
-    })),
-  }
-})
-
-const jsonLdString = computed(() => {
-  if (!jsonLdSchema.value) return ''
-  return `<script type="application/ld+json">${JSON.stringify(jsonLdSchema.value)}<\/script>`
-})
+// PBDIGIT-361 H1 (Principal decision 2): no client-side JSON-LD. It was built with JSON.stringify and inserted with
+// v-html, so a label containing a closing script tag could inject markup (stored XSS once server breadcrumbs, which carry
+// organisation names, reach it). The server already builds the BreadcrumbList schema (SeoService); labels here are
+// rendered only through text interpolation.
 
 function getInitialLocale() {
   const savedLocale = localStorage.getItem('preferred_locale')

@@ -1,6 +1,6 @@
 # 01. The frontend architecture baseline in practice
 
-**Status:** the baseline is **PROPOSED** (`docs/publicdigit/architecture/publicdigit-frontend-architecture-baseline.md`). This guide is the how-to. When the Principal decides, it is updated, and it is never ahead of what's accepted.
+**Status:** the baseline is **ACCEPTED** (Principal, 2026-11-16; `docs/publicdigit/architecture/publicdigit-frontend-architecture-baseline.md`). This guide is the how-to, and it is never ahead of what's implemented.
 
 ## Purpose
 How to add or change a screen so that it fits the shared shell, the design system and the language rules, and stays a pure presentation of what the backend decides.
@@ -48,6 +48,17 @@ How to add or change a screen so that it fits the shared shell, the design syste
 - **Don't decide business questions in Vue.** If a screen needs "may this person …?", the backend answers it in the props.
 - **Writes on Inertia pages** go through `router.post` / `useForm`, never `fetch`.
 - **Don't import another context's components.** Shared needs go to `Components/` (base) after checking for reuse (ADR-001).
+
+## Implemented so far (PBDIGIT-361)
+### Step 1a: H1, no client-side JSON-LD in the header (2026-11-16)
+- **What changed:** `PublicDigitHeader.vue` no longer builds a `BreadcrumbList` JSON-LD string. It used to `JSON.stringify` it and insert it with `v-html`. The server builds that schema already (`SeoService::buildBreadcrumbSchema`). Breadcrumb labels reach the page only through `{{ item.label }}`, which Vue escapes.
+- **Why:** `JSON.stringify` leaves a closing script tag intact. A label such as `Org </script><img src=x onerror=…>` produced a real `<img onerror>` inside the header: the RED test proved it in the component itself.
+- **Test:** `PublicDigitHeader.spec.js`, block "PublicDigitHeader breadcrumbs": `renders a hostile label as plain text: no injected element, no client-side JSON-LD (H1)`.
+- **Checked as well:**
+  - the unused `Components/Header/ElectionHeader.vue` (same old code) is imported only by `.vue.txt` snapshots and is **not in the production build**;
+  - the other JSON-LD writers (`MetaTags.vue`, `Guide.vue`, `VotingSecurity.vue`: `textContent`; `EventSchema.vue`: `innerHTML` on a `<script>` element) keep hostile text as text, which a test showed.
+- **Not frontend:** the server's own JSON-LD (`meta-info.blade.php`) lacks `JSON_HEX_TAG`. That's B1, handed to Session A.
+- **Pitfall found on the way:** a comment containing the literal closing script tag inside `<script setup>` ends the block early, and the component then fails to compile. Don't write that tag in `.vue` scripts, not even in comments.
 
 ## Testing
 ```bash

@@ -38,8 +38,9 @@ vi.mock('ziggy-js', () => ({
 
 import PublicDigitHeader from './PublicDigitHeader.vue'
 
-function mountHeader() {
+function mountHeader(props = {}) {
   return mount(PublicDigitHeader, {
+    props,
     attachTo: document.body,
     global: {
       mocks: { $t: (key, fallback) => fallback ?? key, $page: page },
@@ -175,5 +176,28 @@ describe('PublicDigitHeader phone menu behaviour', () => {
     const w = mountHeader()
     w.unmount()
     expect(unsubscribe).toHaveBeenCalledTimes(1)
+  })
+})
+
+// PBDIGIT-361 step 1 (H1, H2): breadcrumb labels are data, never markup. Server breadcrumbs carry organisation names
+// (BreadcrumbHelper), which users type; the SEO JSON-LD is built by the server (SeoService), not here.
+const HOSTILE = 'Org </script><img src=x onerror=window.__pwned=1>'
+
+describe('PublicDigitHeader breadcrumbs', () => {
+  beforeEach(() => {
+    page.props.user = null
+    page.props.breadcrumbs = undefined
+    page.url = '/'
+  })
+  afterEach(() => { document.body.innerHTML = '' })
+
+  it('renders a hostile label as plain text: no injected element, no client-side JSON-LD (H1)', () => {
+    const w = mountHeader({ breadcrumbs: [{ label: 'Home', url: '/' }, { label: HOSTILE, url: null }] })
+    expect(w.find('img[onerror]').exists()).toBe(false)
+    expect(w.find('script').exists()).toBe(false)
+    expect(w.find('[style*="display: none"]').exists()).toBe(false)
+    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    expect(trail.exists()).toBe(true)
+    expect(trail.text()).toContain(HOSTILE)
   })
 })
