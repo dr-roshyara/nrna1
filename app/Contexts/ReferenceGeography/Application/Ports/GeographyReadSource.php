@@ -37,6 +37,14 @@ interface GeographyReadSource
     /** @return list<PublicationChanges> publications with after < position ≤ upTo, ascending, at most $limit (G-5c) */
     public function publicationsBetween(int $after, int $upTo, int $limit): array;
 
+    /**
+     * PBDIGIT-369 (D-264): publications at positions ≤ upTo with a published claim whose slot SUBJECT is the unit,
+     * descending, at most $limit; each with all its changes (as publicationsBetween gives them).
+     *
+     * @return list<PublicationChanges>
+     */
+    public function publicationsConcerning(ReferenceUnitId $unit, int $upTo, int $limit): array;
+
     /** @return list<SlotHistory> every published slot of the kind, at positions ≤ p (G-5b: names and codes) */
     public function slotsOfKind(ClaimKind $kind, int $p): array;
 

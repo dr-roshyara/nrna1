@@ -70,6 +70,8 @@ final class PublishedGeographyTest extends TestCase
         $add(SlotKey::sourceName($u(self::BAGMATI), 'gazette', 'en', 'official'), self::claim(SlotKey::sourceName($u(self::BAGMATI), 'gazette', 'en', 'official'), 'Bagmati Province'), 2);
         $add(SlotKey::identifier($u(self::BAGMATI), 'iso3166-2'), self::claim(SlotKey::identifier($u(self::BAGMATI), 'iso3166-2'), 'NP-P3'), 2);
         $add(SlotKey::sourceName($u(self::KOSHI), 'gazette', 'en', 'official'), self::claim(SlotKey::sourceName($u(self::KOSHI), 'gazette', 'en', 'official'), 'Koshi Province'), 3);
+        // PBDIGIT-369 (D-264): a second publication about Nepal (position 4), in a namespace no lookup test asks for
+        $add(SlotKey::identifier($u(self::NEPAL), 'pbdigit369-test'), self::claim(SlotKey::identifier($u(self::NEPAL), 'pbdigit369-test'), 'zz-369', '1768-01-01'), 4);
 
         return new class ($slots, $committed) implements GeographyReadSource {
             /** @param array<string, SlotHistory> $slots */
@@ -134,6 +136,21 @@ final class PublishedGeographyTest extends TestCase
                 }
 
                 return $out;
+            }
+
+            public function publicationsConcerning(ReferenceUnitId $unit, int $upTo, int $limit): array
+            {
+                $about = array_filter($this->publicationsBetween(0, $upTo, PHP_INT_MAX), static function (PublicationChanges $c) use ($unit): bool {
+                    foreach ($c->changes as [$slot]) {
+                        if ($slot->subject()?->equals($unit) === true) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                });
+
+                return array_slice(array_reverse(array_values($about)), 0, $limit);
             }
 
             public function slotsOfKind(ClaimKind $kind, int $p): array
@@ -241,6 +258,7 @@ final class PublishedGeographyTest extends TestCase
             static fn (PublishedGeography $g) => $g->displayName(self::NEPAL, 'de', '2020-01-01', $forged),   // G-7
             static fn (PublishedGeography $g) => $g->topLevelAt('2020-01-01', $forged),   // PBDIGIT-355
             static fn (PublishedGeography $g) => $g->childrenInAnySchemeOf(self::NEPAL, '2020-01-01', $forged),   // PBDIGIT-355
+            static fn (PublishedGeography $g) => $g->publicationsConcerning(self::NEPAL, $forged),   // PBDIGIT-369, D-264
         ] as $i => $query) {
             try {
                 $query(self::geography());
@@ -384,6 +402,35 @@ final class PublishedGeographyTest extends TestCase
         $this->assertSame([1, 2], array_map(static fn ($e) => $e->position, $g->publicationsSince(0, $g->knowledgeAt(2))), 'never beyond the knowledge');
         $this->assertSame([], $g->publicationsSince(4, $k));
         $this->assertSame([], $g->publicationsSince(9, $k), 'past the knowledge: nothing, not an error');
+    }
+
+    /** PBDIGIT-369 (D-264): the publications whose subjects include the place, newest first, never beyond the knowledge. */
+    public function test_the_publications_concerning_a_place_are_newest_first_and_never_beyond_the_knowledge(): void
+    {
+        $g = self::geography();
+        $k = $g->knowledgeAt(4);
+
+        $nepal = $g->publicationsConcerning(self::NEPAL, $k);
+        $this->assertSame([4, 1], array_map(static fn ($e) => $e->position, $nepal));
+        $this->assertEquals($g->publicationsSince(3, $k, 1)[0], $nepal[0], 'the same entry the feed gives');
+        $this->assertSame([2], array_map(static fn ($e) => $e->position, $g->publicationsConcerning(self::BAGMATI, $k)), 'a containment naming Nepal is about Bagmati, not Nepal');
+        $this->assertSame([4], array_map(static fn ($e) => $e->position, $g->publicationsConcerning(self::OLD_ID, $k)), 'a merge is about the merged identity');
+        $this->assertSame([1], array_map(static fn ($e) => $e->position, $g->publicationsConcerning(self::NEPAL, $g->knowledgeAt(3))), 'never beyond the knowledge');
+        $this->assertSame([4], array_map(static fn ($e) => $e->position, $g->publicationsConcerning(self::NEPAL, $k, 1)), 'the newest first, up to the limit');
+        $this->assertSame([], $g->publicationsConcerning(self::KOSHI, $g->knowledgeAt(2)), 'not yet published');
+    }
+
+    public function test_publications_concerning_refuses_a_malformed_place_and_an_unreasonable_limit(): void
+    {
+        $g = self::geography();
+        foreach ([['not-a-uuid', 20], [self::NEPAL, 0], [self::NEPAL, 101]] as [$unit, $limit]) {
+            try {
+                $g->publicationsConcerning($unit, $g->knowledgeAt(4), $limit);
+                $this->fail("({$unit}, {$limit}) was accepted");
+            } catch (\InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
     }
 
     public function test_the_feed_refuses_a_negative_position_and_an_unreasonable_limit(): void

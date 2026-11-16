@@ -201,12 +201,27 @@ final class PublishedGeography implements GeographyReadModel
             return [];
         }
 
-        return array_map(static function (PublicationChanges $c): PublicationEntry {
-            $summary = PublicationSummary::of($c->changes);
+        return array_map(self::entry(...), $this->source->publicationsBetween($afterPosition, $p, $limit));
+    }
 
-            return new PublicationEntry($c->position, $c->recordedAt, $c->kind, $c->revisionId, $c->contentVersion, $c->governanceRule,
-                $summary->kinds, $summary->subjects, $summary->merges, $c->noticeKind, $c->concernsPosition, $c->correctsPosition);
-        }, $this->source->publicationsBetween($afterPosition, $p, $limit));
+    /** PBDIGIT-369 (D-264): a place's publications, newest first, as the feed reports each one. */
+    public function publicationsConcerning(string $unitId, Knowledge $knowledge, int $limit = 20): array
+    {
+        $p = $this->checked($knowledge->position);
+        $unit = ReferenceUnitId::fromString($unitId);
+        if ($limit < 1 || $limit > 100) {
+            throw new \InvalidArgumentException("A place's publication limit is 1 to 100, not {$limit}.");
+        }
+
+        return array_map(self::entry(...), $this->source->publicationsConcerning($unit, $p, $limit));
+    }
+
+    private static function entry(PublicationChanges $c): PublicationEntry
+    {
+        $summary = PublicationSummary::of($c->changes);
+
+        return new PublicationEntry($c->position, $c->recordedAt, $c->kind, $c->revisionId, $c->contentVersion, $c->governanceRule,
+            $summary->kinds, $summary->subjects, $summary->merges, $c->noticeKind, $c->concernsPosition, $c->correctsPosition);
     }
 
     public function displayName(string $unitId, string $locale, string $validDate, Knowledge $knowledge, string $form = 'standard'): ?DisplayName

@@ -101,9 +101,7 @@ final class PostgresGeographyReadSource implements GeographyReadSource
     /** G-5c: the publication rows in (after, upTo], ascending, with their claims' slot keys and values (no mapping). */
     public function publicationsBetween(int $after, int $upTo, int $limit): array
     {
-        $rows = $this->db->select('SELECT position, recorded_at::text AS recorded_at, kind, revision_id::text AS revision_id, content_version, governance_rule,
-                notice_kind, concerns_position, corrects_position
-            FROM refgeo_publications WHERE position > ? AND position <= ? ORDER BY position LIMIT ?', [$after, $upTo, $limit]);
+        $rows = $this->db->select('SELECT ' . self::PUBLICATION_COLUMNS . ' FROM refgeo_publications WHERE position > ? AND position <= ? ORDER BY position LIMIT ?', [$after, $upTo, $limit]);
         if ($rows === []) {
             return [];
         }
@@ -113,9 +111,52 @@ final class PostgresGeographyReadSource implements GeographyReadSource
             $changes[(int) $c->position][] = [SlotKey::decode($c->slot_key), $c->value];
         }
 
-        return array_map(static fn (object $r): PublicationChanges => new PublicationChanges((int) $r->position, $r->recorded_at, $r->kind, $r->revision_id,
+        return array_map(static fn (object $r): PublicationChanges => self::changes($r, $changes), $rows);
+    }
+
+    /**
+     * PBDIGIT-369 (D-264): the trigram index (refgeo_claims_slot_key_trgm) finds the candidate claims naming the unit;
+     * SlotKey::subject() keeps only those whose SUBJECT it is (a value or another component naming it is not), exactly
+     * as subjectSlots does. Positions newest first, at most $limit; each publication with all its changes.
+     */
+    public function publicationsConcerning(ReferenceUnitId $unit, int $upTo, int $limit): array
+    {
+        $needle = '%=' . strlen($unit->value()) . ':' . $unit->value() . '|%';
+        $positions = [];
+        foreach ($this->db->select('SELECT DISTINCT p.position, c.slot_key ' . self::PUBLISHED . ' WHERE c.slot_key LIKE ? AND p.position <= ? ORDER BY p.position DESC, c.slot_key', [$needle, $upTo]) as $row) {
+            $position = (int) $row->position;
+            if (!isset($positions[$position]) && SlotKey::decode($row->slot_key)->subject()?->equals($unit) === true) {
+                $positions[$position] = true;
+                if (count($positions) >= $limit) {
+                    break;
+                }
+            }
+        }
+        if ($positions === []) {
+            return [];
+        }
+        $list = '{' . implode(',', array_keys($positions)) . '}';
+        $rows = [];
+        foreach ($this->db->select('SELECT ' . self::PUBLICATION_COLUMNS . ' FROM refgeo_publications WHERE position = ANY(?::bigint[])', [$list]) as $r) {
+            $rows[(int) $r->position] = $r;
+        }
+        $changes = [];
+        foreach ($this->db->select('SELECT p.position, c.slot_key, c.value ' . self::PUBLISHED . ' WHERE p.position = ANY(?::bigint[]) ORDER BY p.position, c.slot_key, c.claim_id', [$list]) as $c) {
+            $changes[(int) $c->position][] = [SlotKey::decode($c->slot_key), $c->value];
+        }
+
+        return array_map(static fn (int $position): PublicationChanges => self::changes($rows[$position], $changes), array_keys($positions));
+    }
+
+    private const PUBLICATION_COLUMNS = 'position, recorded_at::text AS recorded_at, kind, revision_id::text AS revision_id, content_version, governance_rule,
+        notice_kind, concerns_position, corrects_position';
+
+    /** @param array<int, list<array{0: SlotKey, 1: ?string}>> $changes */
+    private static function changes(object $r, array $changes): PublicationChanges
+    {
+        return new PublicationChanges((int) $r->position, $r->recorded_at, $r->kind, $r->revision_id,
             $r->content_version === null ? null : (int) $r->content_version, $r->governance_rule, $changes[(int) $r->position] ?? [],
-            $r->notice_kind, $r->concerns_position === null ? null : (int) $r->concerns_position, $r->corrects_position === null ? null : (int) $r->corrects_position), $rows);
+            $r->notice_kind, $r->concerns_position === null ? null : (int) $r->concerns_position, $r->corrects_position === null ? null : (int) $r->corrects_position);
     }
 
     public function findingLifecycle(int $publication, int $p): ?FindingLifecycle

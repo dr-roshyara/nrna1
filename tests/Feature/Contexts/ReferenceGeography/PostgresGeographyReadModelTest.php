@@ -339,4 +339,39 @@ final class PostgresGeographyReadModelTest extends RefgeoPostgresTestCase
         $this->expectException(KnowledgeNotAvailable::class);
         $g->knowledgeAt((int) DB::selectOne('SELECT last_position FROM refgeo_sequence')->last_position + 1);
     }
+
+    /** PBDIGIT-369 (D-264): a place's publications, newest first, exactly the feed's subjects, never beyond the knowledge. */
+    public function test_the_publications_concerning_a_place_on_postgresql(): void
+    {
+        [$country, $province, $merged, $other] = [self::unit(), self::unit(), self::unit(), self::unit()];
+        $first = self::publishDirect(self::c(SlotKey::existence($country), 'exists', '1768-01-01'));
+        $second = self::publishDirect(
+            self::c(SlotKey::existence($province), 'exists'),
+            self::c(SlotKey::containment($province, 'admin'), $country->value()),   // names the country as a VALUE: about the province
+        );
+        $third = self::publishDirect(self::c(SlotKey::sourceName($country, 'gazette', 'en', 'official'), 'Country X', '1768-01-01'));
+        $fourth = self::publishDirect(
+            self::c(SlotKey::reconciliation($merged), $province->value()),   // a merge: about the merged identity
+            // a set-valued name of ANOTHER unit whose text contains the country's encoded subject: never about the country
+            self::c(SlotKey::sourceNameValue($other, 'gazette', 'en', 'alternative', '|subject=36:' . $country->value() . '|'), 'x'),
+        );
+        $g = self::geography();
+        $k = $g->knowledgeAt($fourth);
+
+        $positions = static fn (array $entries): array => array_map(static fn ($e) => $e->position, $entries);
+        $this->assertSame([$third, $first], $positions($g->publicationsConcerning($country->value(), $k)));
+        $this->assertSame([$second], $positions($g->publicationsConcerning($province->value(), $k)));
+        $this->assertSame([$fourth], $positions($g->publicationsConcerning($merged->value(), $k)));
+        $this->assertSame([$fourth], $positions($g->publicationsConcerning($other->value(), $k)));
+        $this->assertSame([$third], $positions($g->publicationsConcerning($country->value(), $k, 1)), 'newest first, up to the limit');
+        $this->assertSame([$first], $positions($g->publicationsConcerning($country->value(), $g->knowledgeAt($second))), 'never beyond the knowledge');
+        $this->assertEquals($g->publicationsSince($third - 1, $k, 1), [$g->publicationsConcerning($country->value(), $k)[0]], 'the same entry the feed gives');
+        $this->assertSame([], $g->publicationsConcerning(self::unit()->value(), $k), 'a place with no publication');
+    }
+
+    public function test_the_slot_key_has_a_trigram_index_for_subject_lookups(): void
+    {
+        $this->assertNotNull(DB::selectOne("SELECT 1 AS x FROM pg_indexes WHERE tablename = 'refgeo_claims' AND indexname = 'refgeo_claims_slot_key_trgm'"),
+            'PBDIGIT-369: the subject query must not scan every claim');
+    }
 }
