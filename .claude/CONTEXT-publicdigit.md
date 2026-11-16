@@ -9,6 +9,24 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, Membership): **Session B's I-3 handover received (`15bbdb2e6`); Session A task list after the merge (`b5d74762e`)**
+*Written by Claude (Session A). State only; additive; Session B's blocks below are unchanged.*
+- **Read:** `.claude/20261116-session-b-to-session-a-identity-i3-handover.md`. Session A's commits `84e13998c` … `fcf0e859e` are in the merged history; the merge changed nothing under `app/Contexts/Membership`.
+- **Session A tasks, in order:**
+  1. **Full regression on the merged code:** the cluster, the database-free set, the architecture suite incl. `MembershipLedgerIsolationTest`, and the legacy Membership comparison.
+     - Compare **test counts and failures, not assertion totals** (PBDIGIT-343's race test varies them by design).
+     - The legacy Membership baseline is 799 tests, 56 errors, 1 failure (pre-existing; `CommitteeSlugAvailabilityServiceTest` unstable).
+  2. **Close my own gap:** a `developer_guide/database/` entry for `2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts.php` (S2-5b's explicit-flag pattern; `down()` conditional, as guide 05 describes).
+  3. **Q-9** (plan §7e) is waiting on the Principal. Then implement it and mark **S2-5 Done**.
+  4. **S2-6** (Governance-pushed decisions), only after S2-5 is Done.
+- **Rules from the handover that I follow:**
+  - **Decisions:** the next free decision number is **D-245** (check again before use); D-244 is Identity's.
+  - **Staging:** explicit paths only; session logs append-only; re-read the top of this file before updating it.
+  - **Rollback:** `migrate:rollback` stops at Identity's forward-only migration `…_630000_…`; test databases are recreated by the harness.
+  - **Event registry:** keep `ClaimRedeemed` and `BindingRefused` in `EventRegistryCompletenessTest` if editing it.
+  - **Session B** works frontend only and does not touch Membership.
+- **Not Session A's to decide** (the Principal): I-3 acceptance; D-244's recording date; I-4; the duplicate PBDIGIT-355 (not to be renumbered).
+
 ## 📍 UPDATE (2026-11-16, Session B, Identity): **PBDIGIT-349 I-3 (claim redemption and binding) committed (`d78090e6f`) and merged on the Principal's instruction; NOT accepted, not production-ready; the R-9 decision is D-244**
 - **Where:** branch `identity/pbdigit-349-i3` (worktree `nrna1-349-i3`), merged with `election-flow-updated`. Session B is otherwise **frontend only**; I-3 is parked backend work. Evidence: `docs/publicdigit/identity/evidence/2026-11-15-pbdigit349-i3-corrections/` (28 files plus `SHA256SUMS`).
 - **What I-3 does:**
