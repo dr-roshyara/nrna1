@@ -1,0 +1,33 @@
+# PBDIGIT-361: Frontend architecture baseline and shared-shell remediation
+
+**Status:** OPEN (created 2026-11-16) · **waiting on Principal decisions** (assessment §8) · **Context:** frontend (shell, design system, localisation); no business authority · **Kind:** architecture baseline plus a remediation track · **Session:** B (frontend)
+**Found by:** the frontend architecture assessment `docs/publicdigit/architecture/reviews/2026-11-16-frontend-architecture-assessment.md`, which builds on the header review of 2026-11-16 and the M1 audit (guide 36).
+
+## Why
+The shared header and frame are used by most pages. Their findings affect security (H1), accessibility (K1, H3–H6, H8, H13, S1, L2, L4), localisation (H7) and maintainability (four shells, leftovers). New domain screens (Membership, Forum, Newsletter) must not be built on this inconsistent base.
+
+## Scope (each step needs the Principal's approval; test-first; one commit per step)
+1. H1, then H2: safe breadcrumbs. Recommended: remove the client JSON-LD; the server already builds the schema.
+2. K1, H3, L4: focus and announcement after navigation, `lang` sync, skip link.
+3. H4, H5, H6, H8, H13: header semantics.
+4. S1, L2: `EmptyState` heading level, footer field label.
+5. H7, H9, H10, H12: translations and hygiene.
+6. H11: demo links for users without an organisation, after the product decision.
+7. A1, A2: remove leftovers (15 backup files, 2 unused stores, the unused `ElectionHeader`), one footer.
+8. A4, A6, A7: key-completeness tests for every context, an import-boundary test, guidelines aligned with Tailwind 4.
+9. A5: audit of the 25 `fetch(` files.
+
+## Not in scope (dependencies)
+- **B1 (backend):** `meta-info.blade.php` prints its JSON-LD without `JSON_HEX_TAG`. For the backend owner (Session A or the Principal); recorded here so it isn't lost.
+- Membership, Forum and Newsletter screens wait for their accepted read contracts.
+
+## Acceptance
+- The Principal decides on the baseline (assessment §8).
+- Each approved step: RED → GREEN; design check ≤ 91; build succeeds; browser check at 375/768/1280; guide updated.
+- The baseline document becomes ACCEPTED only by the Principal's decision.
+
+## Progress
+- 2026-11-16: assessment and PROPOSED baseline written; developer guide `developer_guide/frontend/01`. **No application code changed.**
+
+## Traceability
+Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

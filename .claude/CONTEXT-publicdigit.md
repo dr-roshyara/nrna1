@@ -74,6 +74,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Residual risks:** see guide 04, `developer_guide/identity/04_i3_redemption_and_binding.md`.
 - **Next action:** the Principal's I-3 acceptance decision (separate from this merge).
 
+## 📍 UPDATE (2026-11-16 evening, Session B, frontend): **Frontend architecture assessment and PROPOSED baseline; PBDIGIT-361 OPEN, waiting on Principal decisions**
+- **Assessment:** `docs/publicdigit/architecture/reviews/2026-11-16-frontend-architecture-assessment.md`.
+  - H1, a breadcrumb XSS in the shared header, is **confirmed and latent**; it must be fixed before H2.
+  - B1 (backend): the server's JSON-LD lacks `JSON_HEX_TAG`.
+- **Baseline (PROPOSED):** `docs/publicdigit/architecture/publicdigit-frontend-architecture-baseline.md`. Keeps ADR-002; M1 is the template module.
+- **Next action:** the Principal's decisions (assessment §8), then step 1 (H1 → H2), test-first. No application code changed.
+
 ## 📍 UPDATE (2026-11-16 later, Session B, frontend): **PBDIGIT-355 M1 fixed (F1–F4) and audited; awaiting the Principal's acceptance**
 *Supersedes the "Open" list of the block below.*
 - **Fixes:** F1–F4 fixed test-first (`99fdd1642`, `4fd091606`, `2ad1a911f`), local only and not pushed.
