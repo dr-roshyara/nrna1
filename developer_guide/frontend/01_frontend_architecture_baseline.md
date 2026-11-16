@@ -141,6 +141,9 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   - `Components/Jetstream/PublicDigitFooter.spec.js` (2): the label is linked; the key exists in en, de and np;
   - the M1 spec checks that the explorer's empty state is an `h2` with no `h3`.
 - **Found, not fixed (PBDIGIT-362, needs a decision):** the footer's newsletter "sign-up" sends nothing, but shows a success `alert`, in `PublicDigitFooter` and `Jetstream/NrnaFooter`. Consent belongs to the backend (D-213).
+- **PBDIGIT-362 resolved (Principal: option A):** both footers no longer have a sign-up form. That also removes the L2 label, because there's no field left to label.
+  - **Rule:** **never show a control that pretends to record something** (a subscription, consent, a vote) when no backend contract exists. Leave it out until the owning context publishes one.
+  - **Tests:** `Components/Jetstream/PublicDigitFooter.spec.js` covers both footers.
 
 ## Testing
 ```bash

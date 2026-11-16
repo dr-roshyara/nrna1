@@ -1,6 +1,6 @@
 # PBDIGIT-362: The footer's newsletter sign-up records nothing but reports success
 
-**Status:** OPEN (created 2026-11-16) · **needs a Principal (product) decision** · **Context:** Newsletter / Communication (consent belongs to the backend, D-213); found in the frontend shell · **Kind:** misleading UI, consent risk · **Found by:** Session B, PBDIGIT-361 step 4 (L2)
+**Status:** **DONE (2026-11-16): option A implemented** (the Principal: "A, continue") · history: OPEN, needed a Principal (product) decision · **Context:** Newsletter / Communication (consent belongs to the backend, D-213); found in the frontend shell · **Kind:** misleading UI, consent risk · **Found by:** Session B, PBDIGIT-361 step 4 (L2)
 
 ## Finding (verified in code)
 - **Where:** `Components/Jetstream/PublicDigitFooter.vue`, on most pages, and `Components/Jetstream/NrnaFooter.vue` both show a newsletter e-mail field with a "sign up" button.
@@ -19,6 +19,17 @@
 
 ## Out of scope for Session B without a decision
 Any backend endpoint or consent handling; that belongs to the Newsletter context.
+
+## Resolution (2026-11-16, option A)
+- **The forms are removed** (e-mail field, button, `subscribeNewsletter`, `isValidEmail`, `newsletterEmail`) from `Components/Jetstream/PublicDigitFooter.vue` and `Components/Jetstream/NrnaFooter.vue`. The "Newsletter" heading and description text are kept.
+- **Also removed:**
+  - `NrnaFooter`'s `console.log('Subscribing email:', …)`, which wrote the visitor's e-mail address to the console;
+  - the two blocking `alert()`s;
+  - the label key `footer.newsletter_email_label` added in PBDIGIT-361 step 4, since its field is gone.
+- **Test-first:** `Components/Jetstream/PublicDigitFooter.spec.js` (4 tests over both footers: no e-mail field or sign-up button; no sign-up method). RED 4/4, then GREEN.
+- **Regression:** suite 329 pass / 4 fail (Election baseline) / 3 skipped; design check 91; build succeeds.
+- **Not touched:** the unused copy `Components/Header/PublicDigitFooter.vue` (0 importers), which is for the clean-up step (PBDIGIT-361 step 7).
+- **A real sign-up** waits for the Newsletter context's contract (consent, double opt-in).
 
 ## Traceability
 PBDIGIT-361 (step 4, L2: the field now has a proper label) · D-210 · D-213 · baseline rule "no business decision in Vue".

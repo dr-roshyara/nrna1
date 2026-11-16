@@ -144,27 +144,9 @@
                         {{ $t('footer.newsletter_description') }}
                     </p>
 
-                    <!-- Newsletter Signup -->
-                    <div class="mb-6">
-                        <!-- PBDIGIT-361 L2: a placeholder is not a label; this one is read by screen readers only -->
-                        <label for="pd-footer-newsletter-email" class="sr-only">{{ $t('footer.newsletter_email_label') }}</label>
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input
-                                id="pd-footer-newsletter-email"
-                                type="email"
-                                autocomplete="email"
-                                v-model="newsletterEmail"
-                                :placeholder="$t('footer.newsletter_placeholder')"
-                                class="flex-1 px-3 py-2 bg-white/5 border border-white/20 rounded-lg text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-brand-gold-500/50 focus:border-brand-gold-500/50 text-sm transition-colors duration-200"
-                            />
-                            <button
-                                @click="subscribeNewsletter"
-                                class="px-4 py-2 bg-brand-gold-500 hover:bg-brand-gold-500-dark text-slate-900 font-semibold rounded-lg transition-colors duration-200 text-sm"
-                            >
-                                {{ $t('footer.newsletter_signup') }}
-                            </button>
-                        </div>
-                    </div>
+                    <!-- PBDIGIT-362 (Principal: option A): no newsletter sign-up here until the Newsletter context publishes a
+                         real one with recorded consent. The old form sent nothing but reported success. -->
+                    <div class="mb-6"></div>
 
                     <!-- Legal Links -->
                     <div class="space-y-2">
@@ -242,7 +224,6 @@ export default {
 
     data() {
         return {
-            newsletterEmail: '',
             currentYear: new Date().getFullYear()
         };
     },
@@ -255,20 +236,6 @@ export default {
     },
 
     methods: {
-        subscribeNewsletter() {
-            if (this.newsletterEmail && this.isValidEmail(this.newsletterEmail)) {
-                alert(this.$t('footer.newsletter_success'));
-                this.newsletterEmail = '';
-            } else {
-                alert(this.$t('footer.newsletter_error'));
-            }
-        },
-
-        isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        },
-
         scrollToTop() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }

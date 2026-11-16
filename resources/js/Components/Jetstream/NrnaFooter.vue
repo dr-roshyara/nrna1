@@ -149,23 +149,9 @@
                         }}
                     </p>
                     
-                    <!-- Newsletter Signup -->
-                    <div class="mb-6">
-                        <div class="flex flex-col sm:flex-row gap-2">
-                            <input 
-                                type="email" 
-                                v-model="newsletterEmail"
-                                :placeholder="language === 'de' ? 'Ihre E-Mail' : 'Your email'"
-                                class="flex-1 px-3 py-2 bg-purple-800/50 border border-purple-600 rounded-lg text-white placeholder-purple-300 focus:outline-hidden focus:ring-2 focus:ring-purple-400 focus:border-transparent text-sm"
-                            />
-                            <button 
-                                @click="subscribeNewsletter"
-                                class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors duration-200 text-sm font-medium"
-                            >
-                                {{ language === 'de' ? 'Anmelden' : 'Sign Up' }}
-                            </button>
-                        </div>
-                    </div>
+                    <!-- PBDIGIT-362 (Principal: option A): no newsletter sign-up here until the Newsletter context publishes a
+                         real one with recorded consent. The old form sent nothing but reported success. -->
+                    <div class="mb-6"></div>
 
                     <!-- Legal Links -->
                     <div class="space-y-2">
@@ -257,7 +243,6 @@ export default {
     
     data() {
         return {
-            newsletterEmail: '',
             currentYear: new Date().getFullYear()
         };
     },
@@ -275,28 +260,6 @@ export default {
             this.$emit('language-changed', newLanguage);
         },
         
-        subscribeNewsletter() {
-            if (this.newsletterEmail && this.isValidEmail(this.newsletterEmail)) {
-                console.log('Subscribing email:', this.newsletterEmail);
-                
-                alert(this.language === 'de' ? 
-                    'Vielen Dank! Ihre E-Mail wurde erfolgreich registriert.' :
-                    'Thank you! Your email has been successfully registered.'
-                );
-                
-                this.newsletterEmail = '';
-            } else {
-                alert(this.language === 'de' ? 
-                    'Bitte geben Sie eine gültige E-Mail-Adresse ein.' :
-                    'Please enter a valid email address.'
-                );
-            }
-        },
-        
-        isValidEmail(email) {
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return emailRegex.test(email);
-        },
         
         scrollToTop() {
             window.scrollTo({
