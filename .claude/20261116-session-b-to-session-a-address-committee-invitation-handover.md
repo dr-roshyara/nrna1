@@ -43,3 +43,11 @@ Session B will not build from the proposal alone (Principal instruction). When G
 4. **Validation and errors:** search text rules (minimum and maximum length); session error keys (as `date` today); 404 for an unknown position, publication or place; the 503 boundary case.
 5. **Semantics:** that nothing after the pinned position is ever shown; the `LookupMatch.quality` values; the `ApprovalHistory.status` and `event` values as strings (Session B maps them to en/de/np text).
 6. **Tests:** the `GeographyPublicationsHttpTest` (or equivalent) names that pin these props. Session B mirrors them in `types/referenceGeography.ts`.
+
+## 6. F4 preflight (2026-11-16, HEAD `f5fd0281e`): G-M2 is ready in content, not yet committed
+- **Read (draft, uncommitted):** `.claude/20261116-session-a-to-session-b-g-m2-read-contract-handover.md` and guide 38. **They answer the §5 checklist:** routes, pages, exact props with examples, URLs in props, paging, the validation error fields, 404s, `quality` / `status` / `event` values.
+- **Blocking F4:**
+  1. **Commit the G-M2 HTTP layer, the test and the handover.** Today `routes/reference-geography.php`, `GeographyExplorerController.php`, `ExplorerPageData.php`, `GeographyPublicationsHttpTest.php`, guide 38 and the handover are uncommitted. By the Principal's instruction, Session B builds only on committed code.
+- **Non-blocking clarification:**
+  2. **The 503 boundary case.** M1's `/geography` can answer 503 while the boundary is closing. Do the new routes share it, and how should a page show it? Guide 38 doesn't say.
+- **Session B starts F4.1 (search)** as soon as item 1 is committed. It will verify props against the committed `GeographyPublicationsHttpTest`, not the draft.
