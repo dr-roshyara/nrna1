@@ -17,7 +17,7 @@
 | C Invitation (claim, redemption, admission) | Identity I-4; Governance S3; Principal decision P-10 (REC-INV) |
 
 ## Open decisions (Principal)
-P-0 (pause F1-1) · P-1 · P-2 · P-10 · P-12 · P-13 · P-14. See the assessment §5.
+P-1 · P-2 · P-12 · P-13 (P-0, P-10 and P-14 are decided; see below). See the assessment §5 and §7.
 
 ## Principal decisions (2026-11-16)
 "I accept the recommendations written in the document":
