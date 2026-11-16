@@ -145,6 +145,24 @@ All of these are in `Components/Jetstream/PublicDigitHeader.vue`:
   - **Rule:** **never show a control that pretends to record something** (a subscription, consent, a vote) when no backend contract exists. Leave it out until the owning context publishes one.
   - **Tests:** `Components/Jetstream/PublicDigitFooter.spec.js` covers both footers.
 
+### Step 5: H7, H9, H10, H12, translations and hygiene in the header (2026-11-16)
+- **H7, translations:**
+  - **Missing keys added:** `navigation.election_architecture`, `logging_out`, `logout_failed` and `platform_admin` in en, de and np; `navigation.demo` and `demo_title` in np; `common.reset_language` and `common.breadcrumb` in en, de and np.
+  - **No hard-coded English left:** the reset button's `title` and `aria-label`, "Platform Admin" and the breadcrumb label now use `$t(…)`.
+  - **Breadcrumb test hook:** the trail has a `data-breadcrumb` attribute, because its `aria-label` is translated now.
+  - The German header shows **"Architektur"** (headless Firefox).
+- **H9, logout failure:** no `alert()`. The header shows `navigation.logout_failed` inline as `<p role="alert">` (`danger-600` text on white, about 4.8:1), cleared on the next try. There's no notification framework in the project yet, and none was added.
+- **H10:** the reset button no longer writes `console.log` lines.
+- **H12:** "Platform Admin" uses the semantic `accent-*` tokens of the shell (ADR-003) instead of raw `purple-*`.
+- **Tests** (4 in the header spec, "PublicDigitHeader translations and hygiene"):
+  - **every `$t('…')` key the header uses exists in en, de and np.** The keys are read from the component source (`?raw`); the pattern excludes `current('…')`, which my first version wrongly matched;
+  - no hard-coded labels;
+  - the inline logout error, with no `alert`;
+  - no `console.log`/`debug`/`info` and no `purple-*` in the source.
+- **Pitfalls:**
+  - **Tailwind 4 generates no class for a token that doesn't exist.** The theme defines only `danger-500/600` and `warning-500/600`. Check `resources/css/app.css` before using a shade. `Place.vue` (M1) uses `text-warning-800`, which isn't generated; recorded in PBDIGIT-361.
+  - **Root-level keys** (`navigation.*`, `footer.*`) go in `locales/{en,de,np}.json`; **`common.*` keys** go in `locales/common/*.json` (shadowing, step 2).
+
 ## Testing
 ```bash
 npx vitest run resources/js/Pages/<Context>

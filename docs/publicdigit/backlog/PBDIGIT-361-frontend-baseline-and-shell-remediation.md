@@ -74,6 +74,14 @@ The Principal said "I accept the recommendations written in the document":
   - **RED:** 5. **GREEN:** 20/20 focused tests.
   - **Regression:** suite 327 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds.
   - **Found:** the footer's newsletter sign-up records nothing but reports success, so **PBDIGIT-362 was opened** (a Principal decision).
+- 2026-11-16: PBDIGIT-362 **DONE** (option A: sign-up removed from both footers; the L2 label went with the field).
+- 2026-11-16: **step 5, H7 + H9 + H10 + H12, IMPLEMENTED.**
+  - **What:** 11 missing header keys added (en/de/np), no hard-coded English, an inline logout error (`role="alert"`, no `alert()`), no debug logging, semantic tokens for "Platform Admin".
+  - **RED:** 4, plus 3 breadcrumb tests moved to a `data-breadcrumb` hook. **GREEN:** header 29/29. One test pattern of mine was too loose (it matched `current('…')`) and was fixed.
+  - **Regression:** suite 333 pass / 4 fail (the same 6 Election baseline files) / 3 skipped; design check 91; build succeeds. Firefox shows "Architektur".
+  - **Found:**
+    - **A9:** `Place.vue` (M1) uses `text-warning-800`, but the theme has only `warning-500/600`, so the class isn't generated;
+    - **positioning:** the header tagline still says "Sichere Wahlplattform" / "Secure Voting Platform", against the Principal's positioning (MEMORY); new wording needs the Principal's choice.
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.

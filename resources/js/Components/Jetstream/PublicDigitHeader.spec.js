@@ -37,6 +37,14 @@ vi.mock('ziggy-js', () => ({
 }))
 
 import PublicDigitHeader from './PublicDigitHeader.vue'
+import headerSource from './PublicDigitHeader.vue?raw'
+import { router } from '@inertiajs/vue3'
+import rootEn from '@/locales/en.json'
+import rootDe from '@/locales/de.json'
+import rootNp from '@/locales/np.json'
+import commonEn from '@/locales/common/en.json'
+import commonDe from '@/locales/common/de.json'
+import commonNp from '@/locales/common/np.json'
 
 function mountHeader(props = {}) {
   return mount(PublicDigitHeader, {
@@ -208,7 +216,7 @@ describe('PublicDigitHeader breadcrumbs', () => {
     expect(w.find('img[onerror]').exists()).toBe(false)
     expect(w.find('script').exists()).toBe(false)
     expect(w.find('[style*="display: none"]').exists()).toBe(false)
-    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    const trail = w.find('nav[data-breadcrumb]')
     expect(trail.exists()).toBe(true)
     expect(trail.text()).toContain(HOSTILE)
   })
@@ -225,12 +233,12 @@ describe('PublicDigitHeader breadcrumbs', () => {
   // routes, including the start page, got an "Elections" crumb linking to a 404). Re-enabling is a one-line change.
   it('does not show the server trail while it is paused (H2-B)', () => {
     page.props.breadcrumbs = serverTrail
-    expect(mountHeader().find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+    expect(mountHeader().find('nav[data-breadcrumb]').exists()).toBe(false)
   })
 
   it('renders a page trail with names as text; URL items are links and none claims to be current', () => {
     const w = mountHeader({ breadcrumbs: serverTrail })
-    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    const trail = w.find('nav[data-breadcrumb]')
     expect(trail.exists()).toBe(true)
     expect(trail.findAll('a').map((a) => a.attributes('href'))).toEqual(['/', '/organisations', '/organisations/x'])
     expect(trail.text()).toContain(HOSTILE)
@@ -239,17 +247,17 @@ describe('PublicDigitHeader breadcrumbs', () => {
   })
 
   it('shows no trail when there is only one item', () => {
-    expect(mountHeader({ breadcrumbs: [{ label: 'Public Digit', url: '/' }] }).find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+    expect(mountHeader({ breadcrumbs: [{ label: 'Public Digit', url: '/' }] }).find('nav[data-breadcrumb]').exists()).toBe(false)
   })
 
   it('lets a page switch the trail off with an explicit empty list', () => {
     page.props.breadcrumbs = serverTrail
-    expect(mountHeader({ breadcrumbs: [] }).find('nav[aria-label="Breadcrumb"]').exists()).toBe(false)
+    expect(mountHeader({ breadcrumbs: [] }).find('nav[data-breadcrumb]').exists()).toBe(false)
   })
 
   it('renders a URL-less label as text and marks only the last URL-less item as the current page', () => {
     const w = mountHeader({ breadcrumbs: [{ label: 'Home', url: '/' }, { label: 'Help & Guides', url: null }, { label: 'Membership Modes', url: null }] })
-    const trail = w.find('nav[aria-label="Breadcrumb"]')
+    const trail = w.find('nav[data-breadcrumb]')
     expect(trail.findAll('a').map((a) => a.text())).toEqual(['Home'])
     const current = trail.findAll('[aria-current="page"]')
     expect(current).toHaveLength(1)
@@ -316,5 +324,53 @@ describe('PublicDigitHeader semantics', () => {
     expect(target() === undefined || w.find(`#${target()}`).exists()).toBe(true)
     await toggle.trigger('click')
     expect(w.find(`#${target()}`).exists()).toBe(true)
+  })
+})
+
+// PBDIGIT-361 step 5 (H7, H9, H10, H12): translations, error presentation, hygiene, design tokens.
+describe('PublicDigitHeader translations and hygiene', () => {
+  const locales = {
+    en: { ...rootEn, ...commonEn },
+    de: { ...rootDe, ...commonDe },
+    np: { ...rootNp, ...commonNp },
+  }
+  const lookup = (messages, key) => key.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), messages)
+
+  beforeEach(() => { page.props.user = { is_platform_admin: true, organisation: { slug: 'org' } }; page.props.breadcrumbs = undefined })
+  afterEach(() => { document.body.innerHTML = ''; vi.restoreAllMocks(); router.post.mockReset() })
+
+  it('has every key it uses in en, de and np (H7)', () => {
+    // only $t('…') / t('…') calls: not current('…') or other identifiers ending in "t"
+    const keys = [...new Set([...headerSource.matchAll(/(?<![\w.])\$?t\('([a-z_]+\.[a-z_.]+)'/g)].map((m) => m[1]))]
+    expect(keys.length).toBeGreaterThan(20)
+    const missing = Object.entries(locales).flatMap(([lang, messages]) =>
+      keys.filter((k) => typeof lookup(messages, k) !== 'string').map((k) => `${lang}:${k}`))
+    expect(missing).toEqual([])
+  })
+
+  it('has no hard-coded English labels (H7)', () => {
+    const w = mountHeader({ breadcrumbs: [{ label: 'A', url: '/' }, { label: 'B', url: null }] })
+    const reset = w.findAll('button').find((b) => b.attributes('aria-label')?.includes('reset'))
+    expect(reset.attributes('aria-label')).toBe('common.reset_language')
+    expect(reset.attributes('title')).toBe('common.reset_language')
+    expect(w.find('nav[data-breadcrumb]').attributes('aria-label')).toBe('common.breadcrumb')
+    expect(w.text()).toContain('navigation.platform_admin')
+    expect(w.text()).not.toContain('Platform Admin')
+  })
+
+  it('shows a failed logout inline, in the page language, without a blocking alert (H9)', async () => {
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {})
+    router.post.mockImplementation((_url, _data, options) => { options.onError?.({}); options.onFinish?.() })
+    const w = mountHeader()
+    await w.findAll('button').find((b) => b.text().includes('navigation.logout')).trigger('click')
+    expect(alert).not.toHaveBeenCalled()
+    const message = w.find('[role="alert"]')
+    expect(message.exists()).toBe(true)
+    expect(message.text()).toBe('navigation.logout_failed')
+  })
+
+  it('writes no debug output and uses only semantic colour tokens (H10, H12)', () => {
+    expect(headerSource).not.toMatch(/console\.(log|debug|info)\(/)
+    expect(headerSource).not.toMatch(/\b(?:text|bg|border|ring|from|to)-purple-\d/)
   })
 })

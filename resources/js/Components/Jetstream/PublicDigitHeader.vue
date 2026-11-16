@@ -77,9 +77,9 @@
             <button
               @click="resetLanguagePreferences"
               type="button"
-              title="Clear saved language preference and detect your location automatically"
+              :title="$t('common.reset_language')"
               class="px-2 py-2 text-accent-400 hover:text-accent-400 hover:bg-neutral-50/10 rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-accent-500"
-              aria-label="Reset language to auto-detect"
+              :aria-label="$t('common.reset_language')"
             >
               <span aria-hidden="true">🔄</span>
             </button>
@@ -132,6 +132,13 @@
           </button>
         </div>
       </div>
+
+      <!-- PBDIGIT-361 H9: inline, announced, in the page language -->
+      <p
+        v-if="logoutFailed"
+        role="alert"
+        class="mb-3 rounded-md border border-danger-500 bg-white px-3 py-2 text-sm font-medium text-danger-600"
+      >{{ $t('navigation.logout_failed') }}</p>
 
       <!-- Navigation Row - Desktop Only -->
       <nav
@@ -193,9 +200,10 @@
           <Link
             v-if="$page.props.user?.is_platform_admin"
             :href="route('platform.dashboard')"
-            class="px-3 py-2 text-purple-300 hover:text-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-400/50 rounded-sm transition-colors duration-200 text-sm font-medium border-l border-purple-400/30 ml-1 pl-4"
+            class="px-3 py-2 text-accent-400 hover:text-accent-200 focus:outline-none focus:ring-2 focus:ring-accent-500/50 rounded-sm transition-colors duration-200 text-sm font-medium border-l border-accent-400/30 ml-1 pl-4"
           >
-            <span aria-hidden="true">🔑</span> Platform Admin
+            <!-- PBDIGIT-361 H12: semantic accent token (shell identity, ADR-003) instead of raw purple; H7: translated -->
+            <span aria-hidden="true">🔑</span> {{ $t('navigation.platform_admin') }}
           </Link>
         </div>
 
@@ -216,7 +224,8 @@
       <nav
         v-if="breadcrumbs && breadcrumbs.length > 0"
         class="border-t border-accent-500/20 py-2"
-        aria-label="Breadcrumb"
+        data-breadcrumb
+        :aria-label="$t('common.breadcrumb')"
       >
         <ol class="container mx-auto px-3 md:px-6 flex flex-wrap items-center gap-1 text-xs md:text-sm">
           <li v-for="(item, index) in breadcrumbs" :key="index" class="flex items-center">
@@ -465,11 +474,7 @@ function resetLanguagePreferences() {
   localStorage.removeItem('preferred_locale')
   document.cookie = 'locale=; max-age=0; path=/'
 
-  // Show debug info in console
-  console.log('🔄 Language preferences cleared. Reloading to detect location...')
-  console.log('Browser timezone:', Intl.DateTimeFormat().resolvedOptions().timeZone)
-
-  // Reload page to trigger geo-detection in app.js
+  // Reload page to trigger geo-detection in app.js (PBDIGIT-361 H10: no debug output in production)
   location.reload()
 }
 
@@ -481,8 +486,12 @@ function closeMobileMenu() {
   showMobileMenu.value = false
 }
 
+// PBDIGIT-361 H9: a failed logout is shown inline in the page language (role="alert"), not in a blocking alert().
+const logoutFailed = ref(false)
+
 function logout() {
   closeMobileMenu()
+  logoutFailed.value = false
   isLoggingOut.value = true
   router.post(route('logout'), {}, {
     preserveState: false,
@@ -490,7 +499,7 @@ function logout() {
     onFinish: () => { isLoggingOut.value = false },
     onError: () => {
       isLoggingOut.value = false
-      alert('Logout failed. Please try again.')
+      logoutFailed.value = true
     },
   })
 }
