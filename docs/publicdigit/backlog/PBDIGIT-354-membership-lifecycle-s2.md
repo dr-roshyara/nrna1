@@ -44,7 +44,7 @@ Plan §4, steps S2-1 … S2-6.
 - **Q-6:** which date of a Suspend a Correct may change. Recommended A: neither in release 1 (Void and record again; a Restore ends it earlier).
 - **Q-7:** may a Correct change a Renew's start? Recommended A: no (Void and record again); a Correct of a Renew means its `until` (D-237).
 - **Q-8:** what "a Void is reported to the organisation" requires in S2-5. Recommended A: recorded with its evidence, and visible through C1; a dedicated notice becomes a backlog item.
-- **Q-9 (found in S2-5a): decision paper in plan §7f (2026-11-16), awaiting the Principal.** a Correct moving an End onto or after the date of a declaration that End had already superseded. Recommended A: refuse it.
+- **Q-9 → D-245 (Option A), 2026-11-16:** a Correct may not move a period's end onto / after a superseded scheduled resignation's date. *(as found:)* a Correct moving an End onto or after the date of a declaration that End had already superseded. Recommended A: refuse it.
 
 ## Decided: Q-5 → D-240 (Option A)
 
