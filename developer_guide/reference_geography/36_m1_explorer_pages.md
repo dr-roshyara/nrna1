@@ -46,6 +46,11 @@ Two read-only pages in the responsive `PublicDigitLayout`:
    - the banner wraps (`flex-wrap`).
 
    **This wasn't measured in a browser** (jsdom has no layout, and the worktree has no running app), so it remains an acceptance check for the Principal.
+7. **Decorative symbols are hidden from assistive technology** (2026-11-16, review finding F3; WCAG 1.1.1). The back link's "←" is wrapped in `<span aria-hidden="true">`, so a screen reader announces only the translated label, not "left arrow". Use the same pattern for any purely decorative arrow, bullet or icon placed next to text.
+   - **Still to be checked in a real browser at phone width:**
+     - **F1:** long classification or identifier values in the `flex` rows have no `min-w-0` / `break-words` and might overflow.
+     - **F2:** parent and child links are small inline `text-sm` tap targets.
+   - Both wait for the Principal's browser check; nothing is changed for them yet.
 
 ## Testing
 ```bash
@@ -68,6 +73,8 @@ npx vitest run resources/js/Pages/ReferenceGeography
 - **identical locale keys in en, de and np.**
 
 **Mutants:** H (the fallback note never shown) and I (the empty state never shown), both killed.
+
+**F3 (2026-11-16):** the test `keeps the back arrow decorative, so screen readers read only the words` failed on the unchanged page (RED: no `aria-hidden` arrow) and passes with the fix (11 of 11). Removing `aria-hidden` makes it fail again.
 
 **Backend:** `GeographyExplorerHttpTest` now also requires the pages to exist (Inertia's page check) and checks `knownAt.explorerUrl`.
 

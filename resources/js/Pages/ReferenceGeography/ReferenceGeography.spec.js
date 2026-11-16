@@ -122,6 +122,18 @@ describe('Place', () => {
     expect(w.find('[data-no-children]').exists()).toBe(true)
   })
 
+  it('keeps the back arrow decorative, so screen readers read only the words (F3, WCAG 1.1.1)', () => {
+    const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place() })
+    const back = w.find('[data-back]')
+    const arrow = back.find('[aria-hidden="true"]')
+    expect(arrow.exists()).toBe(true)
+    expect(arrow.text()).toBe('←')
+    // what remains for assistive technology is the translated label alone
+    const visible = back.element.cloneNode(true)
+    visible.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove())
+    expect(visible.textContent.trim()).toBe(en.place.back)
+  })
+
   it('shows the CLDR display name with its release', () => {
     const w = mountPage(Place, { knownAt, validDate: '2020-01-01', language: 'en', place: place({ displayName: { value: 'Bagmati Province', origin: 'CLDR', resolvedLocale: 'en', cldrRelease: '46', fallbackLocale: null } }) })
     expect(w.find('[data-display-name]').text()).toContain('Bagmati Province')

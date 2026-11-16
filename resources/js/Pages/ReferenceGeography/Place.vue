@@ -3,7 +3,7 @@
     <Head :title="place.label.value || t('pages.reference-geography.title')" />
     <div class="mx-auto max-w-4xl px-4 py-8 space-y-6">
       <Link :href="knownAt.explorerUrl" data-back class="text-sm text-primary-700 underline underline-offset-2">
-        ← {{ t('pages.reference-geography.place.back') }}
+        <span aria-hidden="true">←</span> {{ t('pages.reference-geography.place.back') }}
       </Link>
 
       <header>
