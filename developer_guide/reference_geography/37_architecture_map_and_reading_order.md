@@ -19,13 +19,19 @@
 | Domain (pure PHP, no clock) | `app/Contexts/ReferenceGeography/Domain/` | aggregates `Revision`, `StewardRoster`, `Candidate`, `Objection`; claims are insert-only |
 | Application (ports, DTOs) | `app/Contexts/ReferenceGeography/Application/` (+ `Ports/`) | `PublishRevision` is the **only** write path to published knowledge |
 | Infrastructure (PostgreSQL, central) | `app/Contexts/ReferenceGeography/Infrastructure/` | `refgeo_*` tables; guard triggers; one publication lock |
-| HTTP (read-only explorer) | `app/Contexts/ReferenceGeography/Http/` | published read model only (PBDIGIT-355) |
+| HTTP (read-only explorer) | `app/Http/Controllers/ReferenceGeography/` (`GeographyExplorerController`, `ExplorerPageData`); routes `routes/reference-geography.php` | published read model only (PBDIGIT-355). *Corrected 2026-11-16: an earlier version of this guide named a non-existent `app/Contexts/ReferenceGeography/Http/` folder.* |
 | Legacy (do not touch) | `app/Contexts/Geography/` | 15 readers; cutover is Organisation integration, a later release |
 
 ## Guards that must stay green
 
 - **Architecture:** `ReferenceGeographyDomainPurity`, `ReferenceGeographyNoBypass`, and the import bans on the legacy, Organisation, Membership, Governance and Identity internals.
 - **Tests:** the Geography unit suite and the PostgreSQL concurrency matrix (guide 19).
+
+## Next read capability (proposed, not built)
+
+**G-M2** (PBDIGIT-369): search, publication history, publication detail with approval status, and (with G-Q1) a place's publications.
+- **Contract:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-m2-read-contract-proposal.md`.
+- **Same conventions as M1:** Inertia GET pages, knowledge pinned by `{position}`, `?date=`, published types only.
 
 ## Before you build anything
 

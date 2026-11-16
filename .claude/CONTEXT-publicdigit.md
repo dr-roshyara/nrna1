@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **G-M2 read contract PROPOSED (PBDIGIT-369); waiting on approval, G-Q1, Q-F6**
+*Written by Claude (Session A). Additive.*
+- **Contract:** `docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-g-m2-read-contract-proposal.md`.
+- **Ready on approval:** G-M2-1 search, G-M2-2 history, G-M2-3 detail with approval status, over the existing published contract (no domain or contract change).
+- **G-M2-4** (place → publications) is **blocked by G-Q1** (recommended A: read-only `publicationsConcerning`).
+- **Q-F6** visibility: recommended all signed-in users.
+- **P-1 / P-3:** context restated, not decided. New P-3 observation: CLDR containment data is licence-clear, but would be secondary evidence against D-85 / D-229.
+- **Correction:** I earlier overstated Geography as "development complete"; PBDIGIT-346 is still in progress. Guide 37 had a wrong HTTP path; fixed.
+- **Membership waits:** D-262, then S2-6b; Q-17 before S2-6c.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6a closeout; D-260 … D-262 recorded; Geography discovery package index (no new design)**
 *Written by Claude (Session A). Additive.*
 - **Membership:**

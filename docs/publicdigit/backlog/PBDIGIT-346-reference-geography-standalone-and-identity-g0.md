@@ -43,3 +43,5 @@ Each slice: RED → GREEN → guide; review at each boundary.
 **None complete. Story stays IN PROGRESS.**
 
 **2026-11-16 (Session A): discovery package index** (consolidation §10): no new design. Gaps filled: subdomain classification, actors, address vs unit, committees, integration needs including the frontend G-M2 request (PBDIGIT-365). **Open:** P-1, P-3, G-M2 scheduling. Story stays IN PROGRESS.
+
+**2026-11-16 (Session A): G-M2 read contract PROPOSED** → **PBDIGIT-369** (waiting on contract approval, G-Q1, Q-F6). P-1 / P-3 decision context restated there; not decided.
