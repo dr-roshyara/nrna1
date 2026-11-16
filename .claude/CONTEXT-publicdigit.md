@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b blocked at the Principal gate (Q-19 … Q-21)**
+*Written by Claude (Session A). Additive.*
+- **Preflight:** `docs/publicdigit/membership/reviews/2026-11-16-s2-6b-held-parts-preflight.md`.
+- **Finding:** the kernel names the executed scheduled resignation as **D-205's single exception** (an End effective after its decision). A held exclusion (D-246) would be a second one.
+- **Questions:**
+  - **Q-19:** amend D-205 to two exceptions (recommended A);
+  - **Q-20:** a future-dated annulment (recommended A: refuse);
+  - **Q-21:** how the cancelling annulment's outcome is recorded (recommended A).
+- **Next while waiting:** Step 4, the four-context consolidation (documents only).
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **Membership D-262 implemented; next S2-6b (held parts)**
 *Written by Claude (Session A). Additive.*
 - **What:** an annulment by fact names `{personRef, factRef}` → exactly one fact; a bare `factRef` still fails closed (`target-ambiguous`).
