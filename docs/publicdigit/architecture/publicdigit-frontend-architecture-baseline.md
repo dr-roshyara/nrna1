@@ -1,6 +1,20 @@
 # PublicDigit frontend architecture baseline
 
-**Status:** **PROPOSED (2026-11-16), not accepted.** Decisions it needs: see the assessment `reviews/2026-11-16-frontend-architecture-assessment.md` §8.
+**Status:** **ACCEPTED by the Principal, 2026-11-16, subject to ADR-001, ADR-002 and ADR-003.** The Principal said "I accept the recommendations written in the document" for the review's ten recommended decisions. The previous status was PROPOSED.
+
+**The ten decisions (2026-11-16):**
+1. The baseline is accepted, with no folder reorganisation.
+2. H1: remove the client-side JSON-LD; render breadcrumbs as text.
+3. K1 approved: the shell moves focus and announces the page after navigation.
+4. L-1: the server's `page.props.locale` is the language source of truth.
+5. `PublicDigitLayout` is the target shell, migrated incrementally.
+6. H11: hide organisation-dependent demo links when there is no organisation; use a generic destination only via an existing, verified route.
+7. L3: remove the placeholder `#` social links.
+8. Clean-up only after a per-file dependency check.
+9. B1 is assigned to Session A (backend).
+10. M1 acceptance and push remain separate decisions.
+
+**Each implementation step still has its own scope, tests and evidence (PBDIGIT-361).**
 **Builds on (doesn't replace):**
 - ADR-001 *Reuse before create*;
 - ADR-002 *Incremental frontend DDD* (no folder reorganisation, no big-bang rewrite);

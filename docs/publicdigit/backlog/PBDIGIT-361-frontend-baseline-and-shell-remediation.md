@@ -1,6 +1,6 @@
 # PBDIGIT-361: Frontend architecture baseline and shared-shell remediation
 
-**Status:** OPEN (created 2026-11-16) · **waiting on Principal decisions** (assessment §8) · **Context:** frontend (shell, design system, localisation); no business authority · **Kind:** architecture baseline plus a remediation track · **Session:** B (frontend)
+**Status:** OPEN (created 2026-11-16) · **decisions taken 2026-11-16** (see below); remediation steps in progress · **Context:** frontend (shell, design system, localisation); no business authority · **Kind:** architecture baseline plus a remediation track · **Session:** B (frontend)
 **Found by:** the frontend architecture assessment `docs/publicdigit/architecture/reviews/2026-11-16-frontend-architecture-assessment.md`, which builds on the header review of 2026-11-16 and the M1 audit (guide 36).
 
 ## Why
@@ -26,8 +26,22 @@ The shared header and frame are used by most pages. Their findings affect securi
 - Each approved step: RED → GREEN; design check ≤ 91; build succeeds; browser check at 375/768/1280; guide updated.
 - The baseline document becomes ACCEPTED only by the Principal's decision.
 
+## Principal decisions (2026-11-16)
+The Principal said "I accept the recommendations written in the document":
+1. baseline accepted (ADR-001/002/003 kept);
+2. remove the client JSON-LD;
+3. K1 approved;
+4. server locale;
+5. `PublicDigitLayout`, incrementally;
+6. hide organisation-dependent demo links;
+7. remove the placeholder social links;
+8. clean-up after a dependency check;
+9. B1 to Session A;
+10. M1 acceptance and push are separate.
+
 ## Progress
-- 2026-11-16: assessment and PROPOSED baseline written; developer guide `developer_guide/frontend/01`. **No application code changed.**
+- 2026-11-16: assessment and baseline written; developer guide `developer_guide/frontend/01`. No application code changed.
+- 2026-11-16: decisions recorded; the baseline is now ACCEPTED. B1 handed over to Session A (`.claude/20261116-session-b-to-session-a-b1-jsonld-handover.md`).
 
 ## Traceability
 Assessment 2026-11-16 · baseline (PROPOSED) · ADR-001/002/003 · PBDIGIT-355 (M1) · guide 36.
