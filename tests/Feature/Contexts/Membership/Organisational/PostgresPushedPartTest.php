@@ -194,6 +194,24 @@ final class PostgresPushedPartTest extends MembershipPostgresTestCase
         $this->assertSame(['M1:admit:A1@2024-10-04', 'M1:annul:gov:part-an'], self::log($single));
     }
 
+    /** D-262 on PostgreSQL: {personRef, factRef} names one fact even when members share the fact id; only in the tenant's own records. */
+    public function test_d262_annulment_by_person_and_fact_is_exact_and_organisation_scoped(): void
+    {
+        $org = $this->organisation(second: true);   // M1 (P1) and M2 (P2) both hold fact id A1
+        $other = $this->organisation();              // another organisation: P1 there too, also with A1
+        $part = PushedPart::annulment($org->value(), 'part-pf', 'res-5', TimePoint::of(20_032), TimePoint::of(20_032), Instant::of(self::at(20_032, 20)), 'board', 'sitting-3',
+            self::competence(), null, 'A1', null, 'sha256:pf', targetPersonRef: 'P2');
+
+        $out = $this->useCase()->apply($org, $part);
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame('M2', $out->memberId);
+        $this->assertSame(['M1:admit:A1@2024-10-04', 'M2:admit:A1@2024-10-04', 'M2:annul:gov:part-pf'], self::log($org));
+        $this->assertSame(['M1:admit:A1@2024-10-04'], self::log($other), 'the other organisation is untouched');
+        $this->assertSame('target-not-found', $this->useCase()->apply($org, PushedPart::annulment($org->value(), 'part-pf9', 'res-5', TimePoint::of(20_032), TimePoint::of(20_032),
+            Instant::of(self::at(20_032, 20)), 'board', 'sitting-3', self::competence(), null, 'A1', null, 'sha256:pf9', targetPersonRef: 'P9'))->reason);
+    }
+
     public function test_receipts_are_organisation_scoped(): void
     {
         $a = $this->organisation();

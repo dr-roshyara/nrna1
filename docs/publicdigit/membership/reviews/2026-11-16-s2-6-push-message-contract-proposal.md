@@ -296,4 +296,4 @@ This document fixes **what that message says**, so Governance S3 can later produ
 - **from** `{ "target": { "factRef": "…" } }`;
 - **to** `{ "target": { "personRef": "…", "factRef": "…" } }`.
 
-`{ "target": { "partId": "…" } }` is unchanged. Unique by the schema: one record per person per organisation, fact ids unique within a record. **Not yet implemented** (next authorised Membership step). Until then a bare `factRef` held by several members is `target-ambiguous`.
+`{ "target": { "partId": "…" } }` is unchanged. Unique by the schema: one record per person per organisation, fact ids unique within a record. **Implemented 2026-11-16** (guide 38). A bare `factRef` is still read and stays `target-ambiguous` when several members hold it.

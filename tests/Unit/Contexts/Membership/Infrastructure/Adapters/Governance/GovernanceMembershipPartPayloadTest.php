@@ -89,6 +89,22 @@ final class GovernanceMembershipPartPayloadTest extends TestCase
         $this->assertSame([null, 'A1', 'adj-det-2027-004', 'rem-1'], [$byFact->targetPartId, $byFact->targetFactRef, $byFact->remedy?->determinationRef, $byFact->remedy?->remedyPartRef]);
     }
 
+    public function test_d262_an_annulment_target_may_name_the_person_and_the_fact(): void
+    {
+        $part = GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'annulment', 'subject' => ['target' => ['personRef' => 'P1', 'factRef' => 'A1']]]));
+
+        $this->assertSame(['P1', 'A1', null], [$part->targetPersonRef, $part->targetFactRef, $part->targetPartId]);
+    }
+
+    public function test_d262_a_person_reference_alone_or_with_a_part_is_malformed(): void
+    {
+        foreach ([['personRef' => 'P1'], ['personRef' => 'P1', 'partId' => 'x']] as $target) {
+            $r = GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'annulment', 'subject' => ['target' => $target]]));
+            $this->assertInstanceOf(RejectedPart::class, $r);
+            $this->assertSame('malformed', $r->reason);
+        }
+    }
+
     public function test_a_renewal_is_recognised(): void
     {
         $this->assertSame(PushedPartKind::Renewal, GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'renewal',

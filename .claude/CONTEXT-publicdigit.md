@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-16, Session A, backend): **Membership D-262 implemented; next S2-6b (held parts)**
+*Written by Claude (Session A). Additive.*
+- **What:** an annulment by fact names `{personRef, factRef}` → exactly one fact; a bare `factRef` still fails closed (`target-ambiguous`).
+- **Evidence:** unit RED 4 errors → GREEN; parser RED 2 → GREEN; PostgreSQL 9 OK (the D-262 PostgreSQL test confirms; no RED run); database-free 1215 OK; architecture unchanged.
+- **Next:** S2-6b preflight: identify any missing rules and ask before coding.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **PBDIGIT-371 DONE: S-2 and S-1 fixed test-first**
 *Written by Claude (Session A). Additive.*
 - **S-2:** accepting an invitation now needs the verified, invited e-mail; otherwise 403, nothing written.

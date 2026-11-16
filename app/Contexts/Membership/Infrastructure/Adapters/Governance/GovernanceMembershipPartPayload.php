@@ -115,7 +115,14 @@ final class GovernanceMembershipPartPayload
             $r = new PushedRemedy(self::required($remedy['determinationRef'] ?? null), self::required($remedy['remedyPartRef'] ?? null));
         }
 
-        return PushedPart::annulment(...[...$common, self::text($target['partId'] ?? null), self::text($target['factRef'] ?? null), $r, $fingerprint]);
+        $person = $target['personRef'] ?? null;
+        if ($person !== null && self::text($person) === null) {
+            throw new \InvalidArgumentException('a person reference is a non-empty string');
+        }
+
+        // D-262: {personRef, factRef} names exactly one fact; PushedPart refuses a person reference without a fact reference
+        return PushedPart::annulment(...[...$common, self::text($target['partId'] ?? null), self::text($target['factRef'] ?? null), $r, $fingerprint],
+            targetPersonRef: self::text($person));
     }
 
     /** @return array<string, mixed> */

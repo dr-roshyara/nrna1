@@ -125,6 +125,15 @@ final class ApplyPushedPart
             }
             $memberId = MemberId::fromString($target->outcome->memberId);
             $targetFact = FactId::fromString($target->outcome->factIds[0]);
+        } elseif ($part->targetPersonRef !== null) {
+            // D-262: the person names the one membership record (unique per organisation); the fact is found inside it,
+            // and the kernel refuses a fact that record does not hold (TargetNotFound).
+            $targetFact = FactId::fromString((string) $part->targetFactRef);
+            $holder = $this->repository->findByHolder($tenant, PersonRef::fromString($part->targetPersonRef));
+            if ($holder === null) {
+                return PushOutcome::inapplicable('target-not-found');
+            }
+            $memberId = $holder->id();
         } else {
             $targetFact = FactId::fromString((string) $part->targetFactRef);
             $holders = $this->facts->membersOf($tenant, $targetFact);

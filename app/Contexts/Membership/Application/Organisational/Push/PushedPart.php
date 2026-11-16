@@ -34,6 +34,7 @@ final readonly class PushedPart
         public ?string $targetPartId = null,
         public ?string $targetFactRef = null,
         public ?PushedRemedy $remedy = null,
+        public ?string $targetPersonRef = null,
     ) {
         foreach (['organisationId' => $organisationId, 'partId' => $partId, 'resolutionId' => $resolutionId, 'organRef' => $organRef,
             'sittingRef' => $sittingRef, 'contentFingerprint' => $contentFingerprint] as $field => $value) {
@@ -54,16 +55,26 @@ final readonly class PushedPart
             $competence, $contentFingerprint, personRef: $personRef, periodRef: $periodRef);
     }
 
-    /** D-258: exactly one target, by part (a pushed decision) or by Membership fact reference (an act recorded in Membership). */
+    /**
+     * D-258: exactly one target, by part (a pushed decision) or by Membership fact reference (an act recorded in
+     * Membership). D-262: a fact reference names its PERSON too ({personRef, factRef}): one membership record per person
+     * per organisation, fact ids unique within it, so exactly one fact. A bare fact reference is still read (legacy
+     * shape, fail-closed when several members hold the id). A person reference never comes without a fact reference.
+     */
     public static function annulment(string $organisationId, string $partId, string $resolutionId, TimePoint $decisionDate, TimePoint $effectiveDate, Instant $adoptedAt,
-        string $organRef, string $sittingRef, PushedCompetence $competence, ?string $targetPartId, ?string $targetFactRef, ?PushedRemedy $remedy, string $contentFingerprint): self
+        string $organRef, string $sittingRef, PushedCompetence $competence, ?string $targetPartId, ?string $targetFactRef, ?PushedRemedy $remedy, string $contentFingerprint,
+        ?string $targetPersonRef = null): self
     {
-        if (($targetPartId === null || trim($targetPartId) === '') === ($targetFactRef === null || trim($targetFactRef) === '')) {
+        $hasFact = $targetFactRef !== null && trim($targetFactRef) !== '';
+        if (($targetPartId === null || trim($targetPartId) === '') === !$hasFact) {
             throw new \InvalidArgumentException('An annulment names exactly one target: a part or a fact reference.');
+        }
+        if ($targetPersonRef !== null && (trim($targetPersonRef) === '' || !$hasFact)) {
+            throw new \InvalidArgumentException('A person reference names the record of a fact reference; it never comes alone or with a part (D-262).');
         }
 
         return new self($organisationId, $partId, $resolutionId, PushedPartKind::Annulment, $decisionDate, $effectiveDate, $adoptedAt, $organRef, $sittingRef,
-            $competence, $contentFingerprint, targetPartId: $targetPartId, targetFactRef: $targetFactRef, remedy: $remedy);
+            $competence, $contentFingerprint, targetPartId: $targetPartId, targetFactRef: $targetFactRef, remedy: $remedy, targetPersonRef: $targetPersonRef);
     }
 
     /** S2-6c carries the items and the group; S2-6a only recognises the kind. */

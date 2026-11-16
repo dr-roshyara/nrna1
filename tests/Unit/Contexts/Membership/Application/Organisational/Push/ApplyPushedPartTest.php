@@ -310,6 +310,68 @@ final class ApplyPushedPartTest extends TestCase
         $this->assertSame(['A1'], $this->factIds());
     }
 
+    private static function annulByPersonAndFact(string $person, string $fact, string $part = 'part-pf', string $fingerprint = 'sha256:pf'): PushedPart
+    {
+        return PushedPart::annulment(self::ORG, $part, 'res-5', TimePoint::of(70), TimePoint::of(70), Instant::of(80), 'board', 'sitting-3',
+            self::competence(), null, $fact, null, $fingerprint, targetPersonRef: $person);
+    }
+
+    private function admitSecond(): void
+    {
+        $this->assertTrue((new AdmitMemberHandler($this->repo, new FakeAuthority()))->handle(
+            new AdmitMember(self::ORG, 'P2', 'M-P2', 'A1', 1, 1, 100, false, 'registrar-1', 'decl-fixture', null, 'k-admit-2'))->isAppended());
+        $this->facts->map('A1', 'M-P2');   // P2's period has the SAME fact id: fact ids are unique per member only
+    }
+
+    public function test_d262_an_annulment_by_person_and_fact_names_exactly_one_fact_even_when_the_fact_id_is_shared(): void
+    {
+        $this->admitSecond();
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P2', 'A1'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame('M-P2', $out->memberId);
+        $this->assertFalse($this->repo->load(TenantId::fromString(self::ORG), MemberId::fromString('M-P2'))->resolve()->isMember(TimePoint::of(10)), "P2's admission annulled");
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(10)), "P1's admission, with the same fact id, untouched");
+    }
+
+    public function test_d262_a_person_who_is_not_a_member_or_a_fact_not_in_their_record_is_not_found(): void
+    {
+        $this->assertSame('target-not-found', $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P9', 'A1'))->reason);
+        $this->assertSame('target-not-found', $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P1', 'NOPE', 'part-pf2'))->reason);
+        $this->assertSame(['A1'], $this->factIds());
+    }
+
+    public function test_d262_redelivery_and_conflicting_content_keep_their_rules(): void
+    {
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P1', 'A1'));
+
+        $this->assertEquals($first, $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P1', 'A1')));
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate,
+            $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P1', 'A1', fingerprint: 'sha256:other'))->status);
+        $this->assertSame(['A1', 'gov:part-pf'], $this->factIds());
+    }
+
+    public function test_d262_a_bare_fact_reference_still_fails_closed_when_ambiguous(): void
+    {
+        $this->admitSecond();
+
+        $this->assertSame('target-ambiguous', $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByFact('A1'))->reason);
+    }
+
+    public function test_d262_a_person_reference_belongs_only_with_a_fact_reference(): void
+    {
+        foreach ([[null, null, 'P1'], ['part-x', null, 'P1']] as [$part, $fact, $person]) {
+            try {
+                PushedPart::annulment(self::ORG, 'part-bad', 'res-6', TimePoint::of(70), TimePoint::of(70), Instant::of(80), 'board', 'sitting-3',
+                    self::competence(), $part, $fact, null, 'sha256:bad', targetPersonRef: $person);
+                $this->fail('accepted a person reference without a fact reference');
+            } catch (\InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
     public function test_route_2_a_remedy_is_carried_as_evidence(): void
     {
         $this->useCase()->apply(TenantId::fromString(self::ORG), self::exclusion());

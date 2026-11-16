@@ -73,7 +73,11 @@ MEMBERSHIP_PG_IMAGE=… MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/me
 
 - **D-260:** `target-not-yet-applied` is the one non-final outcome (confirmed).
 - **D-261:** the content fingerprint's exact canonical form is the contract §11. `GovernanceMembershipPartPayload::fingerprint()` is the reference implementation; change it only with the contract.
-- **D-262:** an annulment by fact names `{personRef, factRef}`. **Not yet implemented.** It is the next authorised Membership step: parse `personRef`, resolve the member with `findByHolder`, then the fact in that record; a bare `factRef` stays `target-ambiguous` when several members hold it.
+- **D-262: IMPLEMENTED 2026-11-16.** An annulment by fact may name `{personRef, factRef}`.
+  - `GovernanceMembershipPartPayload` reads it; `PushedPart::annulment(…, targetPersonRef:)` refuses a person reference without a fact reference, or with a part.
+  - `ApplyPushedPart` resolves the member by `findByHolder` (unique per organisation); the kernel refuses a fact that record doesn't hold (`target-not-found`).
+  - **A bare `factRef` (legacy shape) keeps failing closed:** `target-ambiguous` when several members hold it.
+  - Tests: `test_d262_*` in `ApplyPushedPartTest`, `GovernanceMembershipPartPayloadTest` and `PostgresPushedPartTest` (organisation-scoped).
 
 ## Pitfalls
 
