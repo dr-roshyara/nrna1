@@ -30,5 +30,8 @@ P-1, P-2, P-12 and P-13 remain OPEN.
 ## Readiness re-check (2026-11-16, at `89190bfdb`)
 All journey capabilities are **Blocked** (S4, S3, I-4, scheduling of G-M2). S2-6a has no frontend consumer. No implementation story opened (assessment §7).
 
+## Readiness check 3 (2026-11-16, at `333dc509f`)
+Address, units, committees, invitation and admission are still **blocked** (S4, S3, I-4). G-M2 is approved (D-263 … D-265) and its HTTP layer is in progress at Session A (uncommitted). It becomes the first frontend-ready capability once committed and handed over; the consumer checklist is in the handover §5. Assessment §8.
+
 ## Traceability
 Principal priority 2026-11-16 · D-79, D-80, D-101, D-144, D-147, D-149, D-196 · PBDIGIT-365 (F0) · PBDIGIT-368.

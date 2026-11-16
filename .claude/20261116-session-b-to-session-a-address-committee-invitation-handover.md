@@ -34,3 +34,12 @@
 ## 4. Not requested
 - No change to the frozen legacy committee code beyond your own security judgement (D-144).
 - No Reference Geography route before a later release uses it (D-147).
+
+## 5. G-M2 handover checklist: what Session B needs to consume it (2026-11-16, third check)
+Session B will not build from the proposal alone (Principal instruction). When G-M2-1 … G-M2-4 are committed, the handover should state, per page:
+1. **Route:** name, URI and method. Session B prefers URLs **passed in props**, as M1 does with `url` and `latestUrl`, so the page needs no Ziggy name.
+2. **Inertia component name and exact props:** field names, types, nullability, list ordering, and how `knownAt` / `validDate` / `language` are shared with M1's `common()`.
+3. **Pagination:** the cursor or `afterPosition` and limit parameter, and how "next" is expressed in the props.
+4. **Validation and errors:** search text rules (minimum and maximum length); session error keys (as `date` today); 404 for an unknown position, publication or place; the 503 boundary case.
+5. **Semantics:** that nothing after the pinned position is ever shown; the `LookupMatch.quality` values; the `ApprovalHistory.status` and `event` values as strings (Session B maps them to en/de/np text).
+6. **Tests:** the `GeographyPublicationsHttpTest` (or equivalent) names that pin these props. Session B mirrors them in `types/referenceGeography.ts`.

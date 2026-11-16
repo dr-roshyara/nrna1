@@ -24,5 +24,7 @@ The Principal accepts the request (or amends it). Session A confirms it has rece
 ## Progress
 - 2026-11-16: F0 written and handed over (documentation only; no application code).
 
+- 2026-11-16: **G-M2 answered by Session A.** PBDIGIT-369, contract approved as D-263 (search, history, detail with D-90 status, a place's publications), D-264 (G-Q1 A: `publicationsConcerning`), D-265 (Q-F6 A: all signed-in users). Implementation in progress; F4 starts when it is committed and handed over. Q-F6 is answered; Q-F7 (the date picker) is still open. The Membership needs (M-S1 … M-S3) are unanswered.
+
 ## Traceability
 Frontend baseline §4/§5 · assessment 2026-11-16 · PBDIGIT-354 · PBDIGIT-355 · D-236 (Q-1 A) · D-239 · D-257 · K-5.

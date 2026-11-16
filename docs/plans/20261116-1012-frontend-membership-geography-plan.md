@@ -59,6 +59,10 @@ Build the frontend for what Session A built, the S2 Membership lifecycle (PBDIGI
   - **No implementation slice started** (P-14).
   - **PBDIGIT-368** gains S-8 and the frontend exposure details.
 
+- 2026-11-16: F1-3 done (`13bbd2f54`).
+  - **Readiness check 3 at `333dc509f`:** G-M2 approved (D-263 … D-265), with its HTTP layer in progress at Session A. Address, committee, invitation and admission are still blocked (S4, S3, I-4).
+  - **F4's gate is now concrete:** Session A's committed G-M2 routes and handover (checklist in the handover §5).
+
 ## Risks
 - **Contracts may arrive late** (S3/S4 gates). F1 keeps the frontend useful meanwhile.
 - **Guessing shapes before acceptance** would create a second contract. Never write types before acceptance.

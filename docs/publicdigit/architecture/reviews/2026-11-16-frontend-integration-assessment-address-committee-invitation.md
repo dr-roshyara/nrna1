@@ -164,3 +164,22 @@ Decisions D-1, D-2, D-79–D-83, D-101, D-102, D-111, D-113, D-114, D-142, D-144
 - **S-3:** `Committee/Dashboard` is linked from `Committee/Edit.vue` and `Components/Committee/CommitteeList.vue`.
 - **S-4:** `Components/CommitteeMemberManager.vue` (used by `Committee/Dashboard.vue:95`) **calls the unguarded** `/governance/committees/{id}/members` (GET, POST, DELETE at :377, :455, :485). It also fetches `/organisations/{slug}/api/governance/test-membership` (:541-542), which looks like a test or debug endpoint.
 - **A frontend-only check would not make these safe** and isn't added (prompt §7). They go back to Session A.
+
+## 8. Readiness matrix, third check (2026-11-16, HEAD `333dc509f`)
+Since the second check, Session A committed `2756ad84c` (D-263 … D-265: the G-M2 contract approved, G-Q1 A, Q-F6 A) and `333dc509f` (G-M2-a: `publicationsConcerning` in the read model). **The G-M2 HTTP layer is in progress and uncommitted** (`routes/reference-geography.php`, `GeographyExplorerController.php`, `ExplorerPageData.php`, `GeographyPublicationsHttpTest.php`). It is not read as a contract until it is committed and handed over.
+
+| Capability | Domain logic | Use case | HTTP contract | Authorisation | Frontend |
+|---|---|---|---|---|---|
+| Organisation person profile | missing (no `app/Contexts/Organisation`) | missing | missing | missing | **blocked** (S4) |
+| Address read and update (D-101) | missing | missing | missing | missing | **blocked** (S4; P-1, P-2 open) |
+| Organisation units and placement | missing | missing | missing | missing | **blocked** (S4) |
+| Geography reference: search, history, detail, a place's publications (G-M2) | verified (`GeographyReadModel`; `publicationsConcerning` since `333dc509f`) | verified | **approved (D-263); implementation in progress, uncommitted** | `auth`, all signed-in users (D-265) | **wait for Session A's commit and handover** |
+| Governance committees | stub only (`Governance/Domain/Committee/Committee.php`) | missing | missing | `AuthorityCheckPort` unbound | **blocked** (S3) |
+| Committee detail and permitted operations | missing | missing | missing | missing | **blocked** (S3) |
+| Identity invitation: issue, revoke, redeem | verified (I-1 … I-3) | verified (`IssueClaim`, `RevokeClaim`, `RedeemClaim`) | missing (no route) | production refuses (`NoActingRefYet`, `IdentityServiceProvider.php:45`) | **blocked** (I-4 not authorised) |
+| Membership admission | verified (`Member::decideAdmit`) | verified (`AdmitMemberHandler`, no caller) | missing | unbound until S3 | **blocked** (S3) |
+
+**First capability ready for frontend consumption: none.**
+- Address (step 1 of the journey) is blocked by S4.
+- G-M2 (step 2) will be the first one ready, as soon as its HTTP layer is committed and handed over. The consumer checklist is in the Session A handover §5.
+- Committee and invitation screens are not started (P-14).
