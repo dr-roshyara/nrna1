@@ -1,0 +1,281 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+EEFEEEEFDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDEEEEEEEEEEEE            54 / 54 (100%)
+
+Time: 00:05.053, Memory: 28.00 MB
+
+There were 18 errors:
+
+1) Tests\Feature\VoterSlugFeatureTest::user_can_generate_voting_slug
+Illuminate\Database\QueryException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "is_voter" of relation "users" does not exist
+LINE 1: ...egion", "organisation_id", "is_committee_member", "is_voter"...
+                                                             ^ (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: nrna_test, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "region", "organisation_id", "is_committee_member", "is_voter", "can_vote", "id", "updated_at", "created_at") values (Test User, test@example.com, 2026-11-17 15:29:07, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, zzPGIhFqpy, Missouri, cdd3022d-c745-4c64-bb09-76730e69c99f, 0, 1, 1, 01a1ea20-4d76-7a41-9e06-cee6270164a4, 2026-11-17 15:29:07, 2026-11-17 15:29:07))
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:370
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php:275
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:365
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:321
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:315
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:25
+
+Caused by
+PDOException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "is_voter" of relation "users" does not exist
+LINE 1: ...egion", "organisation_id", "is_committee_member", "is_voter"...
+                                                             ^
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:370
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php:275
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:365
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:321
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:315
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:25
+
+2) Tests\Feature\VoterSlugFeatureTest::valid_slug_allows_access_to_protected_route
+Illuminate\Database\QueryException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "is_voter" of relation "users" does not exist
+LINE 1: ...egion", "organisation_id", "is_committee_member", "is_voter"...
+                                                             ^ (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: nrna_test, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "region", "organisation_id", "is_committee_member", "is_voter", "can_vote", "id", "updated_at", "created_at") values (Test User, test2@example.com, 2026-11-17 15:29:08, $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi, tRjwu7aejJ, Connecticut, cdd3022d-c745-4c64-bb09-76730e69c99f, 0, 1, 1, 01a1ea20-4dbe-75fb-86e6-f5b8280dec16, 2026-11-17 15:29:08, 2026-11-17 15:29:08))
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:370
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php:275
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:365
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:321
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:315
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:51
+
+Caused by
+PDOException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "is_voter" of relation "users" does not exist
+LINE 1: ...egion", "organisation_id", "is_committee_member", "is_voter"...
+                                                             ^
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:370
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Collections/Traits/EnumeratesValues.php:275
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:365
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:321
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Factories/Factory.php:315
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:51
+
+3) Tests\Feature\VoterSlugFeatureTest::expired_slug_returns_403
+Illuminate\Database\QueryException: SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "organisation_id" of relation "voter_slugs" violates not-null constraint
+DETAIL:  Failing row contains (01a1ea20-4e49-7574-a63f-accc853829ab, null, null, 01a1ea20-4e38-7e7e-bc6f-4c916df7e7c6, expired-slug, 1, null, 2026-11-17 15:29:08, 2026-11-17 15:29:08, null, null, 2026-11-17 15:19:08, t, f, t, null, null, null, null, null, null, null, null, null, null, 30, active, null). (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: nrna_test, SQL: insert into "voter_slugs" ("user_id", "slug", "expires_at", "is_active", "id", "organisation_id", "status", "can_vote_now", "updated_at", "created_at") values (01a1ea20-4e38-7e7e-bc6f-4c916df7e7c6, expired-slug, 2026-11-17 15:19:08, 1, 01a1ea20-4e49-7574-a63f-accc853829ab, ?, active, 1, 2026-11-17 15:29:08, 2026-11-17 15:29:08))
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1219
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1218
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2544
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2560
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:87
+
+Caused by
+PDOException: SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "organisation_id" of relation "voter_slugs" violates not-null constraint
+DETAIL:  Failing row contains (01a1ea20-4e49-7574-a63f-accc853829ab, null, null, 01a1ea20-4e38-7e7e-bc6f-4c916df7e7c6, expired-slug, 1, null, 2026-11-17 15:29:08, 2026-11-17 15:29:08, null, null, 2026-11-17 15:19:08, t, f, t, null, null, null, null, null, null, null, null, null, null, 30, active, null).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1219
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1218
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2544
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2560
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:87
+
+4) Tests\Feature\VoterSlugFeatureTest::inactive_slug_returns_403
+Illuminate\Database\QueryException: SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "organisation_id" of relation "voter_slugs" violates not-null constraint
+DETAIL:  Failing row contains (01a1ea20-4e84-799d-a685-adc8a9f48343, null, null, 01a1ea20-4e81-7d22-8d8e-16ff93332594, inactive-slug, 1, null, 2026-11-17 15:29:08, 2026-11-17 15:29:08, null, null, 2026-11-17 15:59:08, f, f, t, null, null, null, null, null, null, null, null, null, null, 30, active, null). (Connection: pgsql, Host: 127.0.0.1, Port: 5432, Database: nrna_test, SQL: insert into "voter_slugs" ("user_id", "slug", "expires_at", "is_active", "id", "organisation_id", "status", "can_vote_now", "updated_at", "created_at") values (01a1ea20-4e81-7d22-8d8e-16ff93332594, inactive-slug, 2026-11-17 15:59:08, 0, 01a1ea20-4e84-799d-a685-adc8a9f48343, ?, active, 1, 2026-11-17 15:29:08, 2026-11-17 15:29:08))
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1219
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1218
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2544
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2560
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:107
+
+Caused by
+PDOException: SQLSTATE[23502]: Not null violation: 7 ERROR:  null value in column "organisation_id" of relation "voter_slugs" violates not-null constraint
+DETAIL:  Failing row contains (01a1ea20-4e84-799d-a685-adc8a9f48343, null, null, 01a1ea20-4e81-7d22-8d8e-16ff93332594, inactive-slug, 1, null, 2026-11-17 15:29:08, 2026-11-17 15:29:08, null, null, 2026-11-17 15:59:08, f, f, t, null, null, null, null, null, null, null, null, null, null, 30, active, null).
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Query/Builder.php:4125
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:2237
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1412
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:1240
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1219
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/helpers.php:393
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Builder.php:1218
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Support/Traits/ForwardsCalls.php:23
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2544
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Eloquent/Model.php:2560
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:107
+
+5) Tests\Feature\VoterSlugFeatureTest::generating_new_slug_revokes_previous_active_slugs
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php on line 126 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:126
+
+6) Tests\Feature\VoterSlugFeatureTest::middleware_makes_voter_available_in_request
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php on line 146 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:146
+
+7) Tests\Unit\VoterSlugServiceTest::it_generates_slug_for_user
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+8) Tests\Unit\VoterSlugServiceTest::it_generates_unique_slugs
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+9) Tests\Unit\VoterSlugServiceTest::it_revokes_previous_active_slugs_when_generating_new_one
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+10) Tests\Unit\VoterSlugServiceTest::it_gets_active_slug_for_user
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+11) Tests\Unit\VoterSlugServiceTest::it_returns_null_when_no_active_slug_exists
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+12) Tests\Unit\VoterSlugServiceTest::it_returns_null_when_only_expired_slugs_exist
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+13) Tests\Unit\VoterSlugServiceTest::it_can_revoke_specific_slug
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+14) Tests\Unit\VoterSlugServiceTest::it_can_revoke_all_slugs_for_user
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+15) Tests\Unit\VoterSlugServiceTest::it_can_extend_slug_expiry
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+16) Tests\Unit\VoterSlugServiceTest::it_cannot_extend_inactive_slug_expiry
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+17) Tests\Unit\VoterSlugServiceTest::it_can_cleanup_expired_slugs
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+18) Tests\Unit\VoterSlugServiceTest::it_builds_voting_link
+ArgumentCountError: Too few arguments to function App\Services\VoterSlugService::__construct(), 0 passed in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php on line 20 and exactly 1 expected
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Services/VoterSlugService.php:19
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/VoterSlugServiceTest.php:20
+
+--
+
+There were 2 failures:
+
+1) Tests\Feature\VoterSlugFeatureTest::invalid_slug_returns_403
+Expected response status code [403] but received 404.
+Failed asserting that 404 is identical to 403.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:76
+
+2) Tests\Feature\VoterSlugFeatureTest::unauthenticated_user_cannot_generate_slug
+Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:200
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/VoterSlugFeatureTest.php:161
+
+ERRORS!
+Tests: 54, Assertions: 341, Errors: 18, Failures: 2, Deprecations: 1, PHPUnit Deprecations: 20.

@@ -34,6 +34,25 @@ final class DebugRoutesRemovedTest extends TestCase
         $this->assertSame([], $debug);
     }
 
+    /**
+     * PBDIGIT-383 S-10, S-11 (D-281): the Election test / debug routes. `test/generate-slug` let any signed-in account
+     * create a voter slug outside the code and eligibility flow (and deactivate its other slugs); `v/{vslug}/test` and
+     * `elections/{slug}/debug-tenant` returned voter / election diagnostics. No route may be named `test.*` or `*debug*`.
+     */
+    public function test_s10_s11_no_election_test_or_debug_route_is_registered(): void
+    {
+        $found = [];
+        foreach (Route::getRoutes() as $route) {
+            $name = (string) $route->getName();
+            if (preg_match('~(^|/)test/generate-slug$|^v/\{vslug\}/test$|debug-tenant$|/auth-test$~', $route->uri())
+                || str_starts_with($name, 'test.') || str_contains($name, 'debug') || str_ends_with($name, '-test')) {
+                $found[] = $route->uri() . ' (' . $name . ')';
+            }
+        }
+
+        $this->assertSame([], $found);
+    }
+
     public function test_s8_the_session_id_endpoint_answers_not_found_for_a_signed_in_member(): void
     {
         $organisation = Organisation::factory()->create();

@@ -381,37 +381,9 @@ Route::middleware(['auth', 'verified', 'tenant'])
         // Authorization check moved to controller (line 1265) to handle tenant context properly
     });
 
-// Test routes for voter slug system (Phase 1)
-Route::middleware(['auth'])->group(function () {
-    Route::get('/test/generate-slug', function () {
-        $user = auth()->user();
-        $slugService = new \App\Services\VoterSlugService();
-        $slug = $slugService->generateSlugForUser($user);
-
-        return response()->json([
-            'success' => true,
-            'slug' => $slug->slug,
-            'expires_at' => $slug->expires_at,
-            'test_link' => route('test.voter.page', ['vslug' => $slug->slug])
-        ]);
-    })->name('test.generate-slug');
-});
-
-Route::prefix('v/{vslug}')->middleware([\Illuminate\Routing\Middleware\SubstituteBindings::class, 'voter.slug.window'])->group(function () {
-    Route::get('test', function (\Illuminate\Http\Request $request) {
-        $voter = $request->attributes->get('voter');
-        $voterSlug = $request->attributes->get('voter_slug');
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Voter slug validation working!',
-            'voter_id' => $voter->id,
-            'voter_name' => $voter->name,
-            'slug_expires_at' => $voterSlug->expires_at,
-            'time_remaining' => $voterSlug->expires_at->diffForHumans()
-        ]);
-    })->name('test.voter.page');
-});
+// PBDIGIT-383 S-10 (D-281): the test routes `test/generate-slug` (any signed-in account created a voter slug outside the
+// code and eligibility flow, deactivating its other slugs) and `v/{vslug}/test` (voter diagnostics) were removed.
+// DebugRoutesRemovedTest guards that no route is named `test.*` or `*debug*`.
 
 // Step-based voter workflow routes (test routes for development)
 // Route::prefix('v/{vslug}')->middleware(['voter.slug.window', 'voter.step.order'])->group(function () {
@@ -715,45 +687,5 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'verified', 'committee.membe
     Route::get('voting-security/report', [VotingSecurityController::class, 'generateReport'])->name('admin.voting.security.report');
 });
 
-// DEBUG: Test with TenantContext middleware applied
-Route::get('/elections/{election:slug}/debug-tenant', function (\App\Models\Election $election) {
-    $user = auth()->user();
-    return response()->json([
-        'user_id' => $user->id,
-        'user_email' => $user->email,
-        'user_organisation_id' => $user->organisation_id,
-        'session_organisation_id' => session('current_organisation_id'),
-        'election_id' => $election->id,
-        'election_slug' => $election->slug,
-        'election_state' => $election->state,
-        'election_org_id' => $election->organisation_id,
-        'can_manage' => $user->can('manageSettings', $election),
-    ]);
-})->middleware(['auth', 'verified', 'tenant'])->name('election.debug-tenant');
-
-// DEBUG: Direct authorization test
-Route::get('/elections/{election:slug}/auth-test', function (\App\Models\Election $election) {
-    $user = auth()->user();
-    if (!$user) {
-        return response()->json(['error' => 'Not authenticated'], 401);
-    }
-
-    return response()->json([
-        'user_id' => $user->id,
-        'user_email' => $user->email,
-        'election_id' => $election->id,
-        'election_slug' => $election->slug,
-        'election_state' => $election->state,
-        'can_manage' => $user->can('manageSettings', $election),
-        'allows_action' => $election->allowsAction('manage_settings'),
-        'is_chief' => \App\Models\ElectionOfficer::where('user_id', $user->id)
-            ->where('election_id', $election->id)
-            ->where('role', 'chief')
-            ->where('status', 'active')
-            ->exists(),
-        'is_org_owner' => \App\Models\UserOrganisationRole::where('user_id', $user->id)
-            ->where('organisation_id', $election->organisation_id)
-            ->where('role', 'owner')
-            ->exists(),
-    ]);
-})->middleware(['auth', 'verified'])->name('election.auth-test');
+// PBDIGIT-383 S-11 (D-281): the diagnostic routes `elections/{slug}/debug-tenant` and `elections/{slug}/auth-test`
+// (user e-mail, election state, chief / owner flags) were removed. DebugRoutesRemovedTest guards it.

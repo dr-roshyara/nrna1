@@ -14,6 +14,12 @@
 - `IdentifyTenantFromHeader` (`tenant.api`) runs **before** `auth` (bootstrap order). It used to call `$request->user()->organisations()` on a null user.
 - **Now:** without a user it hands over to `auth`, which answers 401 JSON. With a user, the membership check is unchanged.
 
+**S-10 / S-11 (D-281, PBDIGIT-383):** removed from `routes/election/electionRoutes.php`:
+- `test/generate-slug` (self-generated voter slug) and `v/{vslug}/test`;
+- `elections/{slug}/debug-tenant` and `elections/{slug}/auth-test`.
+
+The guard now also refuses any route named `test.*`, `*debug*` or `*-test`.
+
 ## Rules
 
 - **Never add debug routes** to a route file. `tests/Feature/Security/DebugRoutesRemovedTest.php` scans every registered route for `test-auth`, `test-membership`, `test-post-debug` and `test-debug`.

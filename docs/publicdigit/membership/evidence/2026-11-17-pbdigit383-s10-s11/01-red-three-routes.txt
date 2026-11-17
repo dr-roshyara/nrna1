@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:04.816, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Security\DebugRoutesRemovedTest::test_s10_s11_no_election_test_or_debug_route_is_registered
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'test/generate-slug (test.generate-slug)',
++    1 => 'v/{vslug}/test (test.voter.page)',
++    2 => 'elections/{election}/debug-tenant (election.debug-tenant)',
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/DebugRoutesRemovedTest.php:53
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1, Deprecations: 1.

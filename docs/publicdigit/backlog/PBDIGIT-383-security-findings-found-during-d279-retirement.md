@@ -1,6 +1,6 @@
 # PBDIGIT-383: Security findings found during the D-279 retirement (outside D-279's scope)
 
-**Status:** OPEN (found 2026-11-17 by Session A, by reading the loaded route list and code) · **Kind:** security · **Needs:** a Principal fix / retire decision per finding · **Not changed:** none of these was touched
+**Status:** OPEN · **S-10, S-11 (+ S-11b `elections/{slug}/auth-test`) REMOVED 2026-11-17** (D-281, test-first; guide `http/04`); S-12, S-13 await a decision · *history:* OPEN (found 2026-11-17 by Session A, by reading the loaded route list and code) · **Kind:** security · **Needs:** a Principal fix / retire decision per finding · **Not changed:** none of these was touched
 
 | # | Finding | Evidence | Severity (by reading; not exploited) | Context |
 |---|---|---|---|---|
@@ -10,3 +10,9 @@
 | **S-13** | committee create / edit / update, member search and member geography without `ensure.organisation` | `routes/committee/committeeRoutes.php` group: `auth, verified` only. Committee binding is tenant-scoped by `BelongsToTenant` (session organisation), so the cross-organisation risk depends on each controller | MEDIUM (defence in depth) | Membership legacy / Organisation |
 
 **Acceptance:** per finding, the Principal decides fix or retire; each fix starts with a RED test reproducing it.
+
+**S-10 exploitability (verified by reading `VoterSlugService::generateSlugForUser`):**
+- **What it did:** created a voter slug for the session's selected election or a demo election, the election being found **without the tenant scope**, and deactivated the account's other active slugs.
+- **What it did not do:** cast a vote. Voting still requires the election codes.
+- **Removed:** with `v/{vslug}/test`.
+- **Legacy test of the retired endpoint, to retire (not edited):** `Tests\Feature\VoterSlugFeatureTest::unauthenticated_user_cannot_generate_slug`. The rest of `VoterSlugFeatureTest` / `VoterSlugServiceTest` **already failed before** (19, baseline).
