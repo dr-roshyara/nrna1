@@ -39,9 +39,8 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api')
                 ->group(base_path('routes/api.php'));
 
-            Route::middleware('api')
-                ->prefix('api/v1')
-                ->group(base_path('routes/api/governance_v1.php'));
+            // PBDIGIT-383 S-12 (D-283): the unauthenticated Governance API v1 (routes/api/governance_v1.php) is retired.
+            // Governance S3 publishes accepted read contracts (P-14). LegacyCommitteeRetiredTest guards it.
 
             // ============================================================
             // GOVERNANCE API ROUTES (session auth, NO Inertia rendering)

@@ -48,6 +48,21 @@ final class LegacyCommitteeRetiredTest extends TestCase
         $this->assertSame([], $reached);
     }
 
+    /** PBDIGIT-383 S-12 (D-283): the unauthenticated Governance API v1 routes are retired; S3 publishes accepted read contracts. */
+    public function test_s12_no_governance_api_v1_route_is_registered(): void
+    {
+        $retired = ['api/v1/governance/hierarchy', 'api/v1/governance/committees/{id}', 'api/v1/governance/committees/{id}/children',
+            'api/v1/governance/committees/{id}/governance', 'api/v1/governance/health/projections'];
+        $found = [];
+        foreach (Route::getRoutes() as $route) {
+            if (in_array($route->uri(), $retired, true) || str_starts_with($route->getActionName(), 'App\Contexts\Governance\API\V1\Controllers\\')) {
+                $found[] = $route->uri() . ' → ' . $route->getActionName();
+            }
+        }
+
+        $this->assertSame([], $found);
+    }
+
     public function test_s3_s5_an_account_of_another_organisation_cannot_read_a_committee_dashboard(): void
     {
         $a = Organisation::factory()->create();

@@ -13,6 +13,12 @@
 
 **After this,** no route uses `tenant.api` any more. `routes/governance-api.php` and `routes/api_v1.php` hold no routes. Their groups remain registered and harmless.
 
+**Also retired, PBDIGIT-383 S-12 (D-283):**
+- **What went:** the unauthenticated Governance API v1. `routes/api/governance_v1.php` and its registration in `RouteServiceProvider` are removed.
+- **Paths:** `api/v1/governance/hierarchy`, `…/committees/{id}`, `…/children`, `…/governance`, `…/health/projections`.
+- **State before removal:** they answered 500 with no data (`CacheInterface` unbound), but would have become unauthenticated reads once wired.
+- **The controllers stay** (`GovernanceHierarchyControllerTest` uses them directly). Governance S3 publishes accepted read contracts instead (P-14).
+
 ## Guard
 
 `tests/Feature/Security/LegacyCommitteeRetiredTest.php` fails if **any** loaded route (including duplicates) reaches one of the six retired controller actions.

@@ -1,0 +1,29 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:04.383, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Security\LegacyCommitteeRetiredTest::test_s12_no_governance_api_v1_route_is_registered
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'api/v1/governance/hierarchy → App\Contexts\Governance\API\V1\Controllers\GovernanceHierarchyController@hierarchy',
++    1 => 'api/v1/governance/committees/{id} → App\Contexts\Governance\API\V1\Controllers\GovernanceCommitteeController@show',
++    2 => 'api/v1/governance/committees/{id}/children → App\Contexts\Governance\API\V1\Controllers\GovernanceCommitteeController@children',
++    3 => 'api/v1/governance/committees/{id}/governance → App\Contexts\Governance\API\V1\Controllers\GovernanceCommitteeController@governance',
++    4 => 'api/v1/governance/health/projections → App\Contexts\Governance\API\V1\Controllers\GovernanceHealthController@projections',
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeRetiredTest.php:63
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1, Deprecations: 1.
