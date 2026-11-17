@@ -1,0 +1,19 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+ED                                                                  2 / 2 (100%)
+
+Time: 00:03.546, Memory: 24.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Security\DebugRoutesRemovedTest::test_s9_tenant_api_hands_an_anonymous_request_on_without_touching_the_user
+Error: Call to a member function organisations() on null
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/app/Http/Middleware/IdentifyTenantFromHeader.php:46
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/DebugRoutesRemovedTest.php:65
+
+ERRORS!
+Tests: 2, Assertions: 2, Errors: 1, Deprecations: 1.

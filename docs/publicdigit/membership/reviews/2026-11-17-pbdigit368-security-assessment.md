@@ -35,3 +35,17 @@
 - **S-8:** recommendation **remove now**.
 
 Every fix starts with a RED test proving the finding.
+
+
+## Correction (2026-11-17, later; the table above is history and is not edited)
+
+**S-3 / S-5 were rated HIGH by code reading. A test then showed the cross-organisation read is blocked in practice:**
+- `CommitteeModel` uses `BelongsToTenant`, whose global scope limits every committee query to the session's current organisation.
+- Organisation selection refuses organisations the account is not bound to (PBDIGIT-345, D-235).
+- An outsider's request for another organisation's dashboard therefore answers 404 (the binding finds nothing).
+
+**Corrected rating:** S-3 / S-5 **MEDIUM, a defence-in-depth gap.** The protection rests on a session-scoped global scope, not on a route guard; the route group still lacks `ensure.organisation`.
+
+**S-4 stays HIGH by code reading.** An HTTP exploit was **not reproduced** (my fixtures lacked a real member and committee aggregate).
+
+**Both were retired anyway (D-279):** see PBDIGIT-368's status.

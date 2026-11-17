@@ -1,0 +1,12 @@
+# PBDIGIT-383: Security findings found during the D-279 retirement (outside D-279's scope)
+
+**Status:** OPEN (found 2026-11-17 by Session A, by reading the loaded route list and code) · **Kind:** security · **Needs:** a Principal fix / retire decision per finding · **Not changed:** none of these was touched
+
+| # | Finding | Evidence | Severity (by reading; not exploited) | Context |
+|---|---|---|---|---|
+| **S-10** | **any signed-in account can create a VOTER SLUG for itself** outside the code and eligibility flow | `GET /test/generate-slug` (`routes/election/electionRoutes.php:386`, `auth` only), calls `VoterSlugService::generateSlugForUser` | **HIGH (voting integrity)** if a slug grants voting access; to be verified | Election |
+| **S-11** | election and organisation diagnostics | `GET /elections/{slug}/debug-tenant` (`electionRoutes.php:719`, `auth, verified, tenant`) returns ids, state and `can_manage` | LOW–MEDIUM | Election |
+| **S-12** | **unauthenticated** committee governance reads | `GET api/v1/governance/committees/{id}`, `…/children`, `…/governance` (`routes/api/governance_v1.php`, middleware `api` + throttle only) return committee state flags (no personal data) | MEDIUM | Governance (legacy) |
+| **S-13** | committee create / edit / update, member search and member geography without `ensure.organisation` | `routes/committee/committeeRoutes.php` group: `auth, verified` only. Committee binding is tenant-scoped by `BelongsToTenant` (session organisation), so the cross-organisation risk depends on each controller | MEDIUM (defence in depth) | Membership legacy / Organisation |
+
+**Acceptance:** per finding, the Principal decides fix or retire; each fix starts with a RED test reproducing it.

@@ -20,11 +20,5 @@ use Illuminate\Support\Facades\Route;
 
 // ── Committee Member Management ────────────────────────────────────────────
 // ✅ DIRECT ROUTES (no nested prefix - bootstrap/app.php already handles 'api/v1')
-Route::get('/governance/committees/{committeeId}/members', [CommitteeMemberController::class, 'index'])
-    ->name('governance.committees.members.index');
-
-Route::post('/governance/committees/{committeeId}/members', [CommitteeMemberController::class, 'store'])
-    ->name('governance.committees.members.store');
-
-Route::delete('/governance/committees/{committeeId}/members/{memberId}', [CommitteeMemberController::class, 'destroy'])
-    ->name('governance.committees.members.destroy');
+// PBDIGIT-368 S-4 (D-279): the committee-member endpoints index / store / destroy are RETIRED (no Governance
+// authority). Governance S3 replaces them; LegacyCommitteeRetiredTest guards it.

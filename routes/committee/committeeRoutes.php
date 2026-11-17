@@ -41,8 +41,8 @@ Route::middleware(['auth', 'verified'])->prefix('organisations/{organisation}')-
     // Committee List & Dashboard
     Route::get('/committees', [CommitteeManagementController::class, 'index'])
         ->name('committees.index');
-    Route::get('/committees/{committee}/dashboard', [CommitteeDashboardController::class, 'show'])
-        ->name('committee.dashboard');
+    // PBDIGIT-368 S-3 / S-5 (D-279): the legacy committee dashboard (committee.dashboard) is RETIRED. Governance S3
+    // replaces it; LegacyCommitteeRetiredTest guards that no route reaches CommitteeDashboardController@show.
 
     // Committee Management
     Route::get('/committees/create', [CommitteeManagementController::class, 'create'])
@@ -54,13 +54,8 @@ Route::middleware(['auth', 'verified'])->prefix('organisations/{organisation}')-
     Route::patch('/committees/{committee}', [CommitteeManagementController::class, 'update'])
         ->name('committees.update');
 
-    // Committee Members
-    Route::post('/committees/{committee}/members', [CommitteeMemberController::class, 'assign'])
-        ->name('committees.members.assign')
-        ->middleware(['throttle:20,60']);
-    Route::delete('/committees/{committee}/members/{assignmentId}', [CommitteeMemberController::class, 'remove'])
-        ->name('committees.members.remove')
-        ->middleware(['throttle:20,60']);
+    // PBDIGIT-368 S-4 (D-279): legacy committee member assign / remove are RETIRED. They were authorised by an
+    // owner/admin role (manageCommittee), the shortcut D-167 rejects. Appointments come from Governance S3.
 
     // Member Search
     Route::get('/members/search', [MemberSearchController::class, 'index'])

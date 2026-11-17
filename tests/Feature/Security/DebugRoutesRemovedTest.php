@@ -49,11 +49,44 @@ final class DebugRoutesRemovedTest extends TestCase
         $this->assertStringNotContainsString('session_id', (string) $response->getContent());
     }
 
-    public function test_s9_an_anonymous_api_call_is_unauthenticated_not_a_server_error(): void
+    /**
+     * S-9 at the middleware itself: `tenant.api` runs before `auth`. Without a user it must hand the request on (to
+     * `auth`, which answers 401) and never dereference the null user. Tested on the middleware because, after the
+     * S-3 / S-4 retirement (D-279), no route uses `tenant.api` any more; its HTTP form was RED in this slice's S-8/S-9
+     * evidence (500).
+     */
+    public function test_s9_tenant_api_hands_an_anonymous_request_on_without_touching_the_user(): void
     {
         $organisation = Organisation::factory()->create();
+        $request = \Illuminate\Http\Request::create('/api/v1/anything', 'GET', server: ['HTTP_X_ORGANISATION_ID' => $organisation->id]);
+        $request->setUserResolver(static fn () => null);
+        $handedOn = false;
 
-        $this->getJson('/api/v1/governance/committees/' . '01J0000000000000000000000' . '/members', ['X-Organisation-ID' => $organisation->id])
-            ->assertUnauthorized();
+        $response = (new \App\Http\Middleware\IdentifyTenantFromHeader())->handle($request, function () use (&$handedOn) {
+            $handedOn = true;
+
+            return response('next');
+        });
+
+        $this->assertTrue($handedOn, 'handed on to the next middleware (auth)');
+        $this->assertSame('next', $response->getContent());
+    }
+
+    public function test_s9_a_member_with_a_header_still_passes_and_a_stranger_is_refused(): void
+    {
+        $organisation = Organisation::factory()->create();
+        $member = User::factory()->create();
+        UserOrganisationRole::withoutGlobalScopes()->create(['organisation_id' => $organisation->id, 'user_id' => $member->id, 'role' => 'member']);
+        $member->organisations()->syncWithoutDetaching([$organisation->id]);
+        $stranger = User::factory()->create();
+        $run = static function (User $user) use ($organisation): int {
+            $request = \Illuminate\Http\Request::create('/api/v1/anything', 'GET', server: ['HTTP_X_ORGANISATION_ID' => $organisation->id]);
+            $request->setUserResolver(static fn () => $user);
+
+            return (new \App\Http\Middleware\IdentifyTenantFromHeader())->handle($request, static fn () => response('next'))->getStatusCode();
+        };
+
+        $this->assertSame(200, $run($member), 'the membership check is unchanged for a member');
+        $this->assertSame(403, $run($stranger), 'and still refuses a stranger');
     }
 }

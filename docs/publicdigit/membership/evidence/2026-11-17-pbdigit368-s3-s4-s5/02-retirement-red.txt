@@ -1,0 +1,33 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+FDD                                                                 3 / 3 (100%)
+
+Time: 00:04.940, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Security\LegacyCommitteeRetiredTest::test_no_loaded_route_reaches_a_retired_action_including_duplicates
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'GET organisations/{organisation}/api/governance/committees/{committeeId}/members → App\Http\Controllers\Api\Governance\CommitteeMemberController@index',
++    1 => 'POST organisations/{organisation}/api/governance/committees/{committeeId}/members → App\Http\Controllers\Api\Governance\CommitteeMemberController@store',
++    2 => 'DELETE organisations/{organisation}/api/governance/committees/{committeeId}/members/{memberId} → App\Http\Controllers\Api\Governance\CommitteeMemberController@destroy',
++    3 => 'GET organisations/{organisation}/committees/{committee}/dashboard → App\Http\Controllers\Committee\CommitteeDashboardController@show',
++    4 => 'POST organisations/{organisation}/committees/{committee}/members → App\Http\Controllers\Committee\CommitteeMemberController@assign',
++    5 => 'DELETE organisations/{organisation}/committees/{committee}/members/{assignmentId} → App\Http\Controllers\Committee\CommitteeMemberController@remove',
++    6 => 'GET api/v1/governance/committees/{committeeId}/members → App\Http\Controllers\Api\Governance\CommitteeMemberController@index',
++    7 => 'POST api/v1/governance/committees/{committeeId}/members → App\Http\Controllers\Api\Governance\CommitteeMemberController@store',
++    8 => 'DELETE api/v1/governance/committees/{committeeId}/members/{memberId} → App\Http\Controllers\Api\Governance\CommitteeMemberController@destroy',
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeRetiredTest.php:48
+
+FAILURES!
+Tests: 3, Assertions: 17, Failures: 1, Deprecations: 1.
