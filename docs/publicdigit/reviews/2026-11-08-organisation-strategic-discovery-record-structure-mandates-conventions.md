@@ -1820,3 +1820,16 @@ Source: `docs/publicdigit/membership/reviews/2026-11-16-s2-6c-grouped-renewals-d
 | D-275 | **(Q-26 A) No `RenewalGroupApplied` outbox event now.** D-248 governs: a group's outcome is its part's recorded outcome, queried per part. D-177 M-2's event is deferred until Governance S3 names a consumer. M-2's marker (M-8 uniqueness) stands. | direct, 2026-11-16 |
 
 **Next free: D-276.**
+
+### 11.152 Decisions D-276 … D-279 (Governance S3-1; PBDIGIT-368)
+
+Source: `docs/publicdigit/architecture/reviews/2026-11-17-session-a-decision-package-s3-1-security-s2-geography.md` (`2fa50cbd3`) and the plan `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md`. Explicit Principal answers of 2026-11-17 to a direct question.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-276 | **(Q-27 A′) Until Organisation S4, Governance learns active units only through a read port `UnitsAsAt` owned by Organisation, whose interim adapter knows exactly ONE unit: the organisation's root unit** (D-114), active from the organisation's registration. Governance owns no unit; the port never writes; lower-unit committees wait for S4. **Retirement rule:** S4 replaces the interim adapter in the same commit that creates Organisation's unit store, keeping the root unit's identity. | direct, 2026-11-17: "A′: root unit only" |
+| D-277 | **(Q-28 A) The new Governance model lives in `app/Contexts/Governance/{Domain,Application,Infrastructure}/Organisational/`**, beside the frozen legacy committee / authority / approval code, with an architecture test forbidding imports in either direction. | direct, 2026-11-17 |
+| D-278 | **The Governance S3-1 plan is APPROVED** (EP-01), as amended by D-276 / D-277: organs, offices (incl. editor and moderator), appointments and tenure, the registrar (D-148), the DecisionLog with `governanceClosedThrough`, AuthorityCheck by the actual office holder, T-1. Strict TDD; no production migration (PBDIGIT-359). | direct, 2026-11-17: "Approve" |
+| D-279 | **PBDIGIT-368:** the debug routes (**S-8**, with **S-9**) are **removed now**. The legacy committee screens and API (**S-3, S-4, S-5**) are **retired**, coordinated with Session B; Governance S3 replaces them. **No owner/admin authority shortcut** (D-167). S-6, S-7: later slices. | direct, 2026-11-17: "Retire S-3/4/5; remove S-8 now" |
+
+**Next free: D-280.** Membership S2 acceptance (G1-1) remains with the Principal.

@@ -1,6 +1,6 @@
 # Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder (plan, PROPOSED)
 
-**Status:** **PROPOSED, awaiting the Principal's approval (EP-01).** No code before approval. Authorisation to build exists in principle (D-269); **this plan and its two questions (§7) need approval first.**
+**Status:** **APPROVED 2026-11-17 (D-278)**, with Q-27 → **D-276** (root unit only) and Q-28 → **D-277** (`…/Organisational/`). *(History: PROPOSED, awaiting the Principal's approval (EP-01).)* No code before approval. Authorisation to build exists in principle (D-269); **this plan and its two questions (§7) need approval first.**
 **Author:** Claude (Session A), 2026-11-17.
 **Accepted design (consumed, not redesigned):**
 - **D-157:** Governance thin slice, `docs/publicdigit/reviews/2026-11-10-governance-thin-slice-minimum-package.md` §4, §6.
