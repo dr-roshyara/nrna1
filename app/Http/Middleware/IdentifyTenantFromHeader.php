@@ -12,6 +12,12 @@ class IdentifyTenantFromHeader
 {
     public function handle(Request $request, Closure $next): Response
     {
+        // PBDIGIT-368 S-9: this middleware runs BEFORE `auth`. Without a user there is nothing to check here: hand over
+        // to `auth`, which answers 401. (It used to dereference the null user and answer 500.) No tenant context is set.
+        if ($request->user() === null) {
+            return $next($request);
+        }
+
         // Try multiple header variations (case-insensitive + aliases)
         // Laravel's header() helper is case-insensitive, but adding fallbacks for safety
         $organisationId = $request->header('X-Organisation-ID')

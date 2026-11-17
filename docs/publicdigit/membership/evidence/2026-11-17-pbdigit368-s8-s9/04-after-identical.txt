@@ -1,0 +1,114 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+FFFDFFFFFFDFFFFDDDDDDDDDDD...SSSSSS                               35 / 35 (100%)
+
+Time: 00:06.046, Memory: 28.00 MB
+
+There were 13 failures:
+
+1) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_get_committee_members_returns_projection_data
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:54
+
+2) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_api_enforces_tenant_isolation
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:94
+
+3) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_empty_committee_returns_empty_members
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:116
+
+4) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_assign_member_validates_member_id
+Expected response status code [400] but received 404.
+Failed asserting that 404 is identical to 400.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:152
+
+5) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_remove_member_triggers_domain_command
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:177
+
+6) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_remove_nonexistent_member_is_safe
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:197
+
+7) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_api_endpoints_are_accessible
+Failed asserting that false is true.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:217
+
+8) Tests\Feature\Governance\Api\CommitteeMemberApiTest::test_api_response_has_consistent_dto_shape
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Api/CommitteeMemberApiTest.php:250
+
+9) Tests\Feature\Governance\Ui\CommitteeMemberManagerTest::test_component_can_fetch_committee_members
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Ui/CommitteeMemberManagerTest.php:49
+
+10) Tests\Feature\Governance\Ui\CommitteeMemberManagerTest::test_component_can_remove_member_via_api
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Ui/CommitteeMemberManagerTest.php:97
+
+11) Tests\Feature\Governance\Ui\CommitteeMemberManagerTest::test_component_shows_validation_error_for_invalid_member_id
+Expected response status code [400] but received 404.
+Failed asserting that 404 is identical to 400.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Ui/CommitteeMemberManagerTest.php:118
+
+12) Tests\Feature\Governance\Ui\CommitteeMemberManagerTest::test_component_enforces_tenant_isolation
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Ui/CommitteeMemberManagerTest.php:144
+
+13) Tests\Feature\Governance\Ui\CommitteeMemberManagerTest::test_component_handles_missing_tenant_context
+Expected response status code [400] but received 404.
+Failed asserting that 404 is identical to 400.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Governance/Ui/CommitteeMemberManagerTest.php:164
+
+FAILURES!
+Tests: 35, Assertions: 72, Failures: 13, Deprecations: 3, Skipped: 6.

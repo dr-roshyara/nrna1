@@ -15,34 +15,8 @@ use Illuminate\Support\Facades\Route;
  * Result: Routes become /api/v1/governance/... with proper middleware pipeline
  */
 
-// ── Test/Debug Endpoints ────────────────────────────────────────────────
-Route::get('/test-auth', function () {
-    return response()->json([
-        'authenticated' => auth()->check(),
-        'user' => auth()->user() ? [
-            'id' => auth()->user()->id,
-            'email' => auth()->user()->email,
-            'name' => auth()->user()->name,
-        ] : null,
-        'session_id' => session()->getId(),
-        'timestamp' => now(),
-    ]);
-})->name('test-auth');
-
-Route::post('/test-post-debug', function () {
-    \Log::info('[DEBUG POST] ✓✓✓ API v1 TEST ROUTE HIT ✓✓✓', [
-        'user_id' => auth()->id(),
-        'user_email' => auth()->user()?->email,
-        'tenant_header' => request()->header('X-Organisation-ID'),
-    ]);
-
-    return response()->json([
-        'success' => true,
-        'message' => 'API v1 POST route is working correctly!',
-        'user' => auth()->user()?->email,
-        'organisation_id' => request()->header('X-Organisation-ID'),
-    ]);
-})->name('test-post-debug');
+// PBDIGIT-368 S-8 (D-279): the debug routes test-auth (it returned the session id) and test-post-debug were removed.
+// Never add debug routes here; DebugRoutesRemovedTest guards it.
 
 // ── Committee Member Management ────────────────────────────────────────────
 // ✅ DIRECT ROUTES (no nested prefix - bootstrap/app.php already handles 'api/v1')
