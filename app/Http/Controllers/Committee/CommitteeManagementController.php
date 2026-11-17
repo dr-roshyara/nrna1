@@ -114,10 +114,9 @@ final class CommitteeManagementController extends Controller
             return back()->withErrors(['slug' => 'committee.slug.taken']);
         }
 
-        return redirect()->route('committee.dashboard', [
-            'organisation' => $organisation,
-            'committee' => $committeeModel->slug,
-        ])->with('success', 'Committee created successfully.');
+        // D-286: the committee list (the dashboard was retired by D-279, PBDIGIT-368)
+        return redirect()->route('committees.index', ['organisation' => $organisation])
+            ->with('success', 'Committee created successfully.');
     }
 
     public function edit(Organisation $organisation, CommitteeModel $committee): Response

@@ -1,0 +1,93 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+DDDDDDDDDDEDEDDDFFDDFDEEEDDF                                      28 / 28 (100%)
+
+Time: 00:07.329, Memory: 30.00 MB
+
+There were 5 errors:
+
+1) Tests\Feature\Committee\CreateCommitteeWithGovernanceTest::test_store_accepts_governance_level_and_geo_unit_id
+Illuminate\Database\RecordNotFoundException: No record found for the given query.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php:384
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Committee/CreateCommitteeWithGovernanceTest.php:159
+
+2) Tests\Feature\Committee\CreateCommitteeWithGovernanceTest::test_store_creates_committee_with_governance_assignment
+Illuminate\Database\RecordNotFoundException: No record found for the given query.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Database/Concerns/BuildsQueries.php:384
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Committee/CreateCommitteeWithGovernanceTest.php:193
+
+3) Tests\Feature\Membership\CommitteeManagementTest::test_admin_can_remove_member_from_committee_via_http
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [committees.members.remove] not defined.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:548
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php:870
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementTest.php:69
+
+4) Tests\Feature\Membership\CommitteeManagementTest::test_guest_cannot_remove_member
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [committees.members.remove] not defined.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:548
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php:870
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementTest.php:81
+
+5) Tests\Feature\Membership\CommitteeManagementTest::test_non_admin_cannot_remove_member
+Symfony\Component\Routing\Exception\RouteNotFoundException: Route [committees.members.remove] not defined.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Routing/UrlGenerator.php:548
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php:870
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementTest.php:93
+
+--
+
+There were 4 failures:
+
+1) Tests\Feature\Membership\CommitteeManagementHttpTest::test_admin_can_create_committee
+Failed asserting that null matches expected 'Committee created successfully.'.
+
+The following errors occurred during the last request:
+
+type ist erforderlich.
+governance level ist erforderlich.
+geo unit id ist erforderlich.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1554
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementHttpTest.php:137
+
+2) Tests\Feature\Membership\CommitteeManagementHttpTest::test_admin_can_create_committee_with_geo_selections
+Failed asserting that null matches expected 'Committee created successfully.'.
+
+The following errors occurred during the last request:
+
+type ist erforderlich.
+governance level ist erforderlich.
+geo unit id ist erforderlich.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1554
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementHttpTest.php:169
+
+3) Tests\Feature\Membership\CommitteeManagementHttpTest::test_admin_can_search_members
+Failed to assert that the response count matched the expected 1
+Failed asserting that actual size 0 matches expected size 1.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:82
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1030
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementHttpTest.php:228
+
+4) Tests\Feature\Membership\CommitteeManagementTest::test_non_admin_cannot_update_committee
+Expected response status code [403] but received 302.
+Failed asserting that 302 is identical to 403.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:141
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Membership/CommitteeManagementTest.php:140
+
+ERRORS!
+Tests: 28, Assertions: 97, Errors: 5, Failures: 4, Deprecations: 1.

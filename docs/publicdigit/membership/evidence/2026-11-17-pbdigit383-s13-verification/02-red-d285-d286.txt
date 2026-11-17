@@ -1,0 +1,50 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+DDDDDDFFDFD                                                       11 / 11 (100%)
+
+Time: 00:05.486, Memory: 30.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_dual_admin_opens_bs_committee_through_bs_url_from_a_session_on_a
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:152
+
+2) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_dual_admin_opens_bs_member_geography_through_bs_url_from_a_session_on_a
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:163
+
+3) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d286_creating_a_committee_redirects_to_the_committee_list
+Failed asserting that two strings are equal.
+
+The following errors occurred during the last request:
+
+governance level ist erforderlich.
+geo unit id ist erforderlich.
+
+--- Expected
++++ Actual
+@@ @@
+-'http://localhost/organisations/von-ltd/committees'
++'http://localhost'
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:432
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:206
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:185
+
+FAILURES!
+Tests: 11, Assertions: 17, Failures: 3, Deprecations: 1.

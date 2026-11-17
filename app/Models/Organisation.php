@@ -51,6 +51,22 @@ class Organisation extends Model
         'governance_configured_at' => 'datetime',
     ];
 
+    /**
+     * PBDIGIT-383 S-13 (D-285): the legacy committees of THIS organisation, for URL-scoped route binding
+     * (`scopeBindings()` on the S-13 routes). The session-based `tenant` scope is replaced by this organisation's own
+     * key, so the URL decides; it is never a cross-organisation query.
+     */
+    public function committees(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Contexts\Membership\Infrastructure\Models\CommitteeModel::class, 'organisation_id')->withoutGlobalScope('tenant');
+    }
+
+    /** PBDIGIT-383 S-13 (D-285): the legacy member records of THIS organisation, for URL-scoped route binding (as committees()). */
+    public function members(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(\App\Contexts\Membership\Infrastructure\Models\MemberContextModel::class, 'organisation_id')->withoutGlobalScope('tenant');
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

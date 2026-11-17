@@ -144,6 +144,58 @@ final class LegacyCommitteeManagementHardenedTest extends TestCase
         $this->get("/organisations/{$this->b->slug}/committees")->assertRedirect();
     }
 
+    /** D-285 scenario 2: the URL decides. Session A, URL B, B's OWN committee: bound within B, served, session switched to B. */
+    public function test_d285_dual_admin_opens_bs_committee_through_bs_url_from_a_session_on_a(): void
+    {
+        $committeeOfB = $this->committee($this->b);
+
+        $this->asDualAdminInSessionOf($this->a)->get("/organisations/{$this->b->slug}/committees/{$committeeOfB->slug}/edit")->assertOk();
+        $this->assertSame($this->b->id, session('current_organisation_id'), 'ensure.organisation switches to the URL organisation');
+
+        $this->asDualAdminInSessionOf($this->a)->patch("/organisations/{$this->b->slug}/committees/{$committeeOfB->slug}", ['name' => 'Renamed in B']);
+        $this->assertSame('Renamed in B', CommitteeModel::withoutGlobalScopes()->find($committeeOfB->id)->name);
+    }
+
+    /**
+     * D-285 for {member}: session A, URL B binds B's member within B (no 404) and behaves exactly as with session B.
+     * Not asserted 200: MemberGeographyController::show has a PRE-EXISTING TypeError (wrong MemberId class passed to the
+     * repository; PBDIGIT-384), so the screen fails for every caller once the member is bound.
+     */
+    public function test_d285_dual_admin_binds_bs_member_through_bs_url_from_a_session_on_a(): void
+    {
+        $memberOfB = $this->member($this->b);
+        $url = "/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography";
+
+        $fromA = $this->asDualAdminInSessionOf($this->a)->get($url);
+        $fromB = $this->asDualAdminInSessionOf($this->b)->get($url);
+
+        $this->assertNotSame(404, $fromA->getStatusCode(), "B's member is bound within B's URL");
+        $this->assertSame($fromB->getStatusCode(), $fromA->getStatusCode(), 'the URL decides: the same as from a session on B');
+    }
+
+    /** D-285: binding is within the URL organisation, so a stranger never gets the resource (refused by ensure.organisation). */
+    public function test_d285_a_stranger_resolving_bs_committee_gets_nothing_of_it(): void
+    {
+        $committeeOfB = $this->committee($this->b, 'Secret');
+        $stranger = User::factory()->create();
+
+        $response = $this->actingAs($stranger)->get("/organisations/{$this->b->slug}/committees/{$committeeOfB->slug}/edit");
+
+        $this->assertFalse($response->isSuccessful());
+        $this->assertStringNotContainsString('Secret', (string) $response->getContent());
+    }
+
+    /** D-286: creating a committee redirects to the committee list (it redirected to the retired committee.dashboard and crashed). */
+    public function test_d286_creating_a_committee_redirects_to_the_committee_list(): void
+    {
+        $response = $this->asDualAdminInSessionOf($this->b)->post("/organisations/{$this->b->slug}/committees", [
+            'name' => 'New Committee', 'code' => 'NEWC' . random_int(100, 999), 'type' => 'central', 'governanceLevel' => 0, 'geoUnitId' => $this->geoUnit(),
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        $response->assertRedirect(route('committees.index', ['organisation' => $this->b]));
+    }
+
     public function test_the_admin_still_uses_the_legacy_screens_of_the_organisation_in_the_url(): void
     {
         $committeeOfB = $this->committee($this->b);

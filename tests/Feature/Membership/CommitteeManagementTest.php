@@ -63,41 +63,11 @@ final class CommitteeManagementTest extends TestCase
         $this->assignmentId = $assignment['id'];
     }
 
-    public function test_admin_can_remove_member_from_committee_via_http(): void
-    {
-        $response = $this->actingAs($this->admin)
-            ->delete(route('committees.members.remove', [
-                'organisation' => $this->organisation->slug,
-                'committee' => $this->committee->slug,
-                'assignmentId' => $this->assignmentId,
-            ]));
-
-        $response->assertRedirect();
-        $response->assertSessionHas('success');
-    }
-
-    public function test_guest_cannot_remove_member(): void
-    {
-        $response = $this->delete(route('committees.members.remove', [
-            'organisation' => $this->organisation->slug,
-            'committee' => $this->committee->slug,
-            'assignmentId' => $this->assignmentId,
-        ]));
-
-        $response->assertRedirect(route('login'));
-    }
-
-    public function test_non_admin_cannot_remove_member(): void
-    {
-        $response = $this->actingAs($this->regularUser)
-            ->delete(route('committees.members.remove', [
-                'organisation' => $this->organisation->slug,
-                'committee' => $this->committee->slug,
-                'assignmentId' => $this->assignmentId,
-            ]));
-
-        $response->assertForbidden();
-    }
+    // RETIRED 2026-11-17 (D-279, PBDIGIT-368 S-4): test_admin_can_remove_member_from_committee_via_http,
+    // test_guest_cannot_remove_member and test_non_admin_cannot_remove_member exercised the legacy committee-member
+    // `remove` route, retired on purpose (owner/admin authority, rejected by D-167). Replacement:
+    // Tests\Feature\Security\LegacyCommitteeRetiredTest (no route reaches the action; a plain member cannot assign or
+    // remove on any legacy path).
 
     public function test_admin_can_update_committee_name_via_http(): void
     {

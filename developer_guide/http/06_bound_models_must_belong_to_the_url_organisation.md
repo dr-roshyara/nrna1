@@ -29,6 +29,34 @@ Route-model binding runs **before** route middleware.
 
 **Not in the group:** committee-membership `apply` / `review`, which D-284 does not cover.
 
+## D-285: the URL decides (2026-11-17, later; this supersedes "the user must switch first")
+
+**The verification found an inconsistency inside the group:**
+- with the session on A, B's committee **list** switched the session to B (`ensure.organisation`);
+- B's committee **edit** answered 404, because `{committee}` was bound under the session's organisation before any middleware.
+
+**`organisation.bound` alone was a post-binding ownership assertion, not URL-scoped binding.**
+
+**Now (D-285):**
+- the S-13 group uses **`scopeBindings()`**, so `{committee}` / `{member}` are bound through **`Organisation::committees()` / `Organisation::members()`**;
+- those relations filter by the URL organisation's own key and drop only the session-based `tenant` scope, so they are never a cross-organisation query.
+
+**The order is:**
+1. bind within the URL's organisation;
+2. `organisation.bound` (defence in depth);
+3. `ensure.organisation` (membership; switches the session to the URL's organisation, as it does everywhere).
+
+**Scenarios (all tested):**
+
+| # | Situation | Result |
+|---|---|---|
+| 1 | session A, URL B, **A's** resource | not found within B → 404 at binding; session not switched |
+| 2 | session A, URL B, **B's** resource | bound within B, served, session switched to B |
+| 3 | session B, URL B | as before |
+| 4 | a stranger | binding resolves but `ensure.organisation` refuses before the controller; nothing of the resource is returned |
+
+**`{member}` is scoped only on these routes.** It is shared by 13 other legacy Membership routes (fees, finance, …), which are **unchanged**: no global binding was added.
+
 ## Authority boundary
 
 **The owner/admin policy inside these controllers is legacy SCREEN access only (D-104).** It is never Governance authority (D-167): committees, offices and appointments come from Governance S3 (D-278).
