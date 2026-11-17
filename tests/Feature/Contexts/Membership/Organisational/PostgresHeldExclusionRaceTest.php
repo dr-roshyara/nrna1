@@ -74,7 +74,7 @@ final class PostgresHeldExclusionRaceTest extends MembershipPostgresTestCase
     private static function useCase(): ApplyPushedPart
     {
         return new ApplyPushedPart(self::members(), new PostgresPushReceiptStore(DB::connection()), new PostgresMemberOfFact(DB::connection()),
-            new PostgresHeldPartStore(DB::connection()));
+            new PostgresHeldPartStore(DB::connection()), new \App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend(DB::connection(), self::members()));
     }
 
     private static function competence(): PushedCompetence

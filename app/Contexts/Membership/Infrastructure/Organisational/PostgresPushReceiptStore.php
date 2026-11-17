@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Contexts\Membership\Infrastructure\Organisational;
 
 use App\Contexts\Membership\Application\Organisational\Ports\PushReceiptStorePort;
+use App\Contexts\Membership\Application\Organisational\Push\FactRef;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPartKind;
 use App\Contexts\Membership\Application\Organisational\Push\PushOutcome;
 use App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus;
@@ -49,12 +50,20 @@ final class PostgresPushReceiptStore implements PushReceiptStorePort
     public function record(TenantId $tenant, PushReceipt $receipt): void
     {
         $o = $receipt->outcome;
-        $this->db->insert(
+        $row = $this->db->selectOne(
             'INSERT INTO org_membership_push_receipts (organisation_id, part_id, content_fingerprint, kind, status, reason, membership_id, fact_ids)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb) ON CONFLICT DO NOTHING',
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?::jsonb) ON CONFLICT DO NOTHING RETURNING seq',
             [$tenant->value(), $receipt->partId, $receipt->contentFingerprint, $receipt->kind->value, $o->status->value, $o->reason, $o->memberId,
                 json_encode($o->factIds, JSON_THROW_ON_ERROR)],
         );
+        // S2-6c: a multi-record `applied` outcome names its (record, fact) pairs, foreign-keyed to the records. Written
+        // only with the receipt that won; a caller in a transaction (PostgresGroupAppend) commits them together.
+        if ($row !== null) {
+            foreach ($o->spread as $n => $ref) {
+                $this->db->insert('INSERT INTO org_membership_push_receipt_facts (organisation_id, part_id, ordinal, membership_id, fact_id) VALUES (?, ?, ?, ?, ?)',
+                    [$tenant->value(), $receipt->partId, $n + 1, $ref->memberId, $ref->factId]);
+            }
+        }
     }
 
     public function outcomeOf(TenantId $tenant, string $partId): ?PushReceipt
@@ -68,7 +77,14 @@ final class PostgresPushReceiptStore implements PushReceiptStorePort
             return null;
         }
 
+        $status = PushOutcomeStatus::from($row->status);
+        $spread = $status === PushOutcomeStatus::Applied && $row->membership_id === null
+            ? array_map(static fn (object $p): FactRef => new FactRef($p->membership_id, $p->fact_id), $this->db->select(
+                'SELECT membership_id, fact_id FROM org_membership_push_receipt_facts WHERE organisation_id = ? AND part_id = ? ORDER BY ordinal',
+                [$tenant->value(), $partId]))
+            : [];
+
         return new PushReceipt($row->part_id, $row->content_fingerprint, PushedPartKind::from($row->kind),
-            PushOutcome::of(PushOutcomeStatus::from($row->status), $row->reason, $row->membership_id, json_decode($row->fact_ids, true, 4, JSON_THROW_ON_ERROR)));
+            PushOutcome::of($status, $row->reason, $row->membership_id, json_decode($row->fact_ids, true, 4, JSON_THROW_ON_ERROR), $spread));
     }
 }

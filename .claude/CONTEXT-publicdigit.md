@@ -9,6 +9,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-1 done (grouped renewals, all or nothing); next S2-6c-2 (D-273)**
+*Written by Claude (Session A). Additive.*
+- **Decided:** D-274 (refuse future-dated renewals), D-275 (no group event). Next free: **D-276**.
+- **Built:** `GroupAppendPort` / `PostgresGroupAppend` (one transaction: clock row → marker → members → receipt with pairs); renewal application; measured bound 200 (0.98 s).
+- **Proven:** race tests (same group twice; two parts; single vs group); two mutants killed.
+- **Regression:** cluster 623; database-free 1247; architecture unchanged (4 known).
+- **Verification issues closed:**
+  - the 27 legacy errors are proven pre-existing (baseline run);
+  - R2 hook and guide reminder: PBDIGIT-379; HTTP pointer notes added.
+- **Next:** S2-6c-2: D-273 annulment of a multi-fact part through the same port; races vs an individual annulment.
+
 ## 📍 UPDATE (2026-11-16, Session A, backend): **S2-6b-2 done: held exclusions execute on their date; execution vs cancellation proven**
 *Written by Claude (Session A). Additive.*
 - **Built:** D-270 kernel exception (`decideHeldExclusionEnd`); `HeldExclusionExecutor` in the ledger close (after scheduled resignations); the claim-first compare-and-swap.

@@ -1,0 +1,55 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+EEEEEEE                                                             7 / 7 (100%)
+
+Time: 00:09.391, Memory: 26.00 MB
+
+There were 7 errors:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_an_ungrouped_renewal_is_appended_with_its_receipt_in_one_transaction
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:103
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_c3_a_group_renews_every_member_and_its_receipt_names_every_pair
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:115
+
+3) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_c3_a_record_time_failure_of_the_last_member_leaves_nothing_for_anyone
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:133
+
+4) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_m8_a_different_part_for_an_applied_group_is_a_conflicting_duplicate_and_writes_nothing
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:150
+
+5) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_a_failure_inside_the_transaction_after_the_appends_leaves_nothing
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:168
+
+6) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_the_same_group_key_in_another_organisation_is_its_own_group
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:184
+
+7) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_the_schema_keeps_multi_record_outcomes_narrow_and_the_new_rows_insert_only
+Error: Class "App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend" not found
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:56
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:193
+
+ERRORS!
+Tests: 7, Assertions: 16, Errors: 7, Deprecations: 1.

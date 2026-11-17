@@ -214,6 +214,25 @@ final class PostgresMemberRepository implements MemberRepositoryPort
     }
 
     /**
+     * PBDIGIT-354 S2-6c (D-177 C-3, H-2): append INSIDE a group's transaction (PostgresGroupAppend), on this connection,
+     * with every check of append() and this connection's own clock reading. Nothing commits here: the group's
+     * transaction commits all its members, or none.
+     *
+     * @throws \LogicException outside a transaction (it is never a way around append()'s rules)
+     */
+    public function appendWithinGroup(TenantId $tenant, MemberId $id, Decision $accepted, IdempotencyKey $key, string $fingerprint): AppendResult
+    {
+        if (!$accepted->isAccepted()) {
+            throw new \InvalidArgumentException('Only accepted decisions can be appended.');
+        }
+        if ($this->db->transactionLevel() === 0) {
+            throw new \LogicException('appendWithinGroup() runs only inside a group transaction.');
+        }
+
+        return $this->appendInTransaction($tenant, $id, $accepted, $key, $fingerprint);
+    }
+
+    /**
      * D-240: the refusal of a pending scheduled resignation of the End's period, or null. The rule is the declaration's
      * (`ScheduledResignation::refusesCompetingEndOn`); this only supplies the declarations, under the right locks:
      * - the membership row FOR UPDATE: the lock a new scheduling takes (PostgresScheduledResignationStore::record), so no

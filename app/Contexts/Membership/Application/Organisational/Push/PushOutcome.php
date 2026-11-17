@@ -15,9 +15,41 @@ final readonly class PushOutcome
 {
     public const TARGET_NOT_YET_APPLIED = 'target-not-yet-applied';
 
-    /** @param list<string> $factIds */
-    private function __construct(public PushOutcomeStatus $status, public ?string $reason, public ?string $memberId, public array $factIds)
+    /**
+     * @param list<string> $factIds the facts of $memberId (single-member outcomes)
+     * @param list<FactRef> $spread S2-6c: the (record, fact) pairs of a MULTI-member `applied` outcome ($memberId null)
+     */
+    private function __construct(public PushOutcomeStatus $status, public ?string $reason, public ?string $memberId, public array $factIds, public array $spread = [])
     {
+    }
+
+    /**
+     * S2-6c: an `applied` outcome over one or more records (a renewal, a grouped renewal, D-273's annulment of one).
+     * One record keeps the single shape (`memberId` + `factIds`); several records name every pair.
+     *
+     * @param list<FactRef> $facts
+     */
+    public static function appliedTo(array $facts): self
+    {
+        if ($facts === []) {
+            throw new \InvalidArgumentException('An applied outcome names its facts.');
+        }
+        $members = array_values(array_unique(array_map(static fn (FactRef $f): string => $f->memberId, $facts)));
+        if (count($members) === 1) {
+            return new self(PushOutcomeStatus::Applied, null, $members[0], array_map(static fn (FactRef $f): string => $f->factId, $facts));
+        }
+
+        return new self(PushOutcomeStatus::Applied, null, null, array_map(static fn (FactRef $f): string => $f->factId, $facts), $facts);
+    }
+
+    /** @return list<FactRef> every (record, fact) this outcome names, whatever its shape */
+    public function factRefs(): array
+    {
+        if ($this->spread !== []) {
+            return $this->spread;
+        }
+
+        return $this->memberId === null ? [] : array_map(fn (string $f): FactRef => new FactRef((string) $this->memberId, $f), $this->factIds);
     }
 
     /** @param list<string> $factIds */
@@ -48,10 +80,13 @@ final readonly class PushOutcome
         return new self(PushOutcomeStatus::ConflictingDuplicate, null, null, []);
     }
 
-    /** @param list<string> $factIds for rehydration by a store */
-    public static function of(PushOutcomeStatus $status, ?string $reason, ?string $memberId, array $factIds): self
+    /**
+     * @param list<string> $factIds for rehydration by a store
+     * @param list<FactRef> $spread a multi-member `applied` outcome's pairs
+     */
+    public static function of(PushOutcomeStatus $status, ?string $reason, ?string $memberId, array $factIds, array $spread = []): self
     {
-        return new self($status, $reason, $memberId, $factIds);
+        return new self($status, $reason, $memberId, $factIds, $spread);
     }
 
     public function isFinal(): bool

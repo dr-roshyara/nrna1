@@ -1,0 +1,48 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DFDDFDFDDF                                                        10 / 10 (100%)
+
+Time: 00:10.787, Memory: 26.00 MB
+
+There were 4 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalRaceTest::test_m8_two_different_parts_for_one_group_at_once_apply_exactly_one
+round 1 [["applied",null,null],["applied",null,null]]
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'applied',
+-    1 => 'conflicting-duplicate',
++    1 => 'applied',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalRaceTest.php:170
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_c3_a_group_renews_every_member_and_its_receipt_names_every_pair
+Failed asserting that null is identical to 'part-r'.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:121
+
+3) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_m8_a_different_part_for_an_applied_group_is_a_conflicting_duplicate_and_writes_nothing
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #9234 (ConflictingDuplicate, 'conflicting-duplicate')
++App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #8822 (Applied, 'applied')
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:155
+
+4) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_the_schema_keeps_multi_record_outcomes_narrow_and_the_new_rows_insert_only
+org_membership_push_groups must be insert-only
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:204
+
+FAILURES!
+Tests: 10, Assertions: 84, Failures: 4, Deprecations: 1.

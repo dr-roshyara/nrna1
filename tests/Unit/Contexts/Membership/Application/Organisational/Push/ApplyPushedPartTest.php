@@ -15,7 +15,10 @@ use App\Contexts\Membership\Application\Organisational\Push\PushedPart;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPartForAnotherOrganisation;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPartKind;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPartNotYetSupported;
+use App\Contexts\Membership\Application\Organisational\Push\FactRef;
+use App\Contexts\Membership\Application\Organisational\Push\PushedGroup;
 use App\Contexts\Membership\Application\Organisational\Push\PushedRemedy;
+use App\Contexts\Membership\Application\Organisational\Push\PushedRenewalItem;
 use App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus;
 use App\Contexts\Membership\Application\Organisational\Push\TransientPushFailure;
 use App\Contexts\Membership\Domain\Organisational\AuthorityOutcome;
@@ -50,6 +53,7 @@ final class ApplyPushedPartTest extends TestCase
     private InMemoryPushReceiptStore $receipts;
     private InMemoryMemberOfFact $facts;
     private InMemoryHeldPartStore $held;
+    private InMemoryGroupAppend $group;
 
     protected function setUp(): void
     {
@@ -60,14 +64,15 @@ final class ApplyPushedPartTest extends TestCase
         $this->receipts = new InMemoryPushReceiptStore();
         $this->facts = new InMemoryMemberOfFact();
         $this->held = new InMemoryHeldPartStore();
+        $this->group = new InMemoryGroupAppend($this->repo, $this->receipts);
         $this->assertTrue((new AdmitMemberHandler($this->repo, new FakeAuthority()))->handle(
             new AdmitMember(self::ORG, 'P1', 'M-P1', 'A1', 1, 1, 100, false, 'registrar-1', 'decl-fixture', null, 'k-admit'))->isAppended());
         $this->facts->map('A1', 'M-P1');
     }
 
-    private function useCase(?MemberRepositoryPort $repo = null): ApplyPushedPart
+    private function useCase(?MemberRepositoryPort $repo = null, int $maxGroupSize = ApplyPushedPart::MAX_GROUP_SIZE): ApplyPushedPart
     {
-        return new ApplyPushedPart($repo ?? $this->repo, $this->receipts, $this->facts, $this->held);
+        return new ApplyPushedPart($repo ?? $this->repo, $this->receipts, $this->facts, $this->held, $this->group, $maxGroupSize);
     }
 
     private static function competence(string $outcome = 'authorised', ?CompetenceKind $kind = CompetenceKind::WorkedOut): PushedCompetence
@@ -333,13 +338,111 @@ final class ApplyPushedPartTest extends TestCase
         $this->assertSame([PushOutcomeStatus::Applied, 'M-P1', []], [$out->status, $out->memberId, $out->factIds]);
     }
 
-    public function test_s2_6a_interim_a_renewal_is_not_decided_and_records_nothing(): void
+    /** @param list<array{0: string, 1: string, 2: int}> $items person, period, until */
+    private static function renewal(array $items, ?string $group = null, string $part = 'part-r', int $decision = 50, int $effective = 50, string $fingerprint = 'sha256:r'): PushedPart
     {
-        $part = PushedPart::renewal(self::ORG, 'part-r', 'res-4', TimePoint::of(50), TimePoint::of(50), Instant::of(60), 'board', 'sitting-1', self::competence(), 'sha256:r');
-        $this->assertSame(PushedPartKind::Renewal, $part->kind);
+        return PushedPart::renewal(self::ORG, $part, 'res-4', TimePoint::of($decision), TimePoint::of($effective), Instant::of(60), 'board', 'sitting-1', self::competence(),
+            $fingerprint, array_map(static fn (array $i) => new PushedRenewalItem($i[0], $i[1], TimePoint::of($i[2])), $items),
+            $group === null ? null : new PushedGroup($group, count($items)));
+    }
 
-        $this->expectException(PushedPartNotYetSupported::class);
-        $this->useCase()->apply(TenantId::fromString(self::ORG), $part);
+    private function member2(): \App\Contexts\Membership\Domain\Organisational\Member
+    {
+        return $this->repo->load(TenantId::fromString(self::ORG), MemberId::fromString('M-P2'));
+    }
+
+    /** @return list<string> */
+    private static function log(\App\Contexts\Membership\Domain\Organisational\Member $m): array
+    {
+        return array_map(static fn ($r) => $r->fact()->id()->value(), $m->log());
+    }
+
+    public function test_s2_6c_an_ungrouped_renewal_extends_the_named_period(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200]]));
+
+        $this->assertSame([PushOutcomeStatus::Applied, 'M-P1', ['gov:part-r#1']], [$out->status, $out->memberId, $out->factIds]);
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(150)), 'the term now reaches 200');
+        $this->assertSame(PushOutcomeStatus::Applied, $this->receipts->outcomeOf(TenantId::fromString(self::ORG), 'part-r')?->outcome->status);
+    }
+
+    public function test_s2_6c_a_group_renews_every_member_in_one_append(): void
+    {
+        $this->admitSecond();
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-1'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertNull($out->memberId, 'several members');
+        $this->assertSame([['M-P1', 'gov:part-r#1'], ['M-P2', 'gov:part-r#2']], array_map(static fn (FactRef $f) => [$f->memberId, $f->factId], $out->factRefs()));
+        $this->assertSame(1, $this->group->calls);
+        $this->assertTrue($this->member2()->resolve()->isMember(TimePoint::of(250)));
+    }
+
+    /** @return iterable<string, array{0: list<array{0: string, 1: string, 2: int}>, 1: string}> */
+    public static function refusedGroups(): iterable
+    {
+        yield 'a person who is not a member' => [[['P1', 'A1', 200], ['P9', 'A1', 200]], 'item-2:subject-not-member'];
+        yield 'a kernel refusal (empty segment)' => [[['P1', 'A1', 200], ['P2', 'A1', 40]], 'item-2:refused:empty_segment'];
+        yield 'another period than the one the renewal extends' => [[['P1', 'B7', 200], ['P2', 'A1', 200]], 'item-1:period-mismatch'];
+    }
+
+    /** @param list<array{0: string, 1: string, 2: int}> $items */
+    #[\PHPUnit\Framework\Attributes\DataProvider('refusedGroups')]
+    public function test_d177_c3_one_refused_item_refuses_the_whole_group_and_nothing_is_written(array $items, string $reason): void
+    {
+        $this->admitSecond();
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal($items, 'g-1'));
+
+        $this->assertSame([PushOutcomeStatus::Inapplicable, $reason], [$out->status, $out->reason]);
+        $this->assertSame(0, $this->group->calls, 'nothing is appended for anyone');
+        $this->assertSame(['A1'], self::log($this->member()));
+        $this->assertSame(['A1'], self::log($this->member2()));
+    }
+
+    public function test_d274_a_future_dated_renewal_is_refused_finally(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200]], effective: 55));
+
+        $this->assertSame('renewal-has-no-future-date', $out->reason);
+        $this->assertTrue($out->isFinal());
+        $this->assertSame([], $this->held->rows, 'never held (D-274: holding is for exclusions only)');
+    }
+
+    public function test_c3_a_group_above_the_size_bound_is_refused_never_split(): void
+    {
+        $this->admitSecond();
+
+        $out = $this->useCase(maxGroupSize: 1)->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 200]], 'g-1'));
+
+        $this->assertSame('group-too-large', $out->reason);
+        $this->assertSame(0, $this->group->calls);
+    }
+
+    public function test_m8_a_redelivery_answers_the_recorded_outcome_and_a_different_part_for_the_same_group_is_a_conflicting_duplicate(): void
+    {
+        $this->admitSecond();
+        $first = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-1'));
+
+        $again = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-1'));
+        $other = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 400], ['P2', 'A1', 400]], 'g-1', 'part-r2', fingerprint: 'sha256:r2'));
+
+        $this->assertEquals($first, $again);
+        $this->assertSame(PushOutcomeStatus::ConflictingDuplicate, $other->status, 'the group was already applied by part-r');
+        $this->assertSame(['A1', 'gov:part-r#1'], self::log($this->member()), 'applied once');
+    }
+
+    public function test_a_concurrency_conflict_retries_the_whole_group_and_exhaustion_is_transient(): void
+    {
+        $this->admitSecond();
+        $this->group->failNext = 1;
+
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-1'))->status);
+
+        $this->group->failNext = 99;
+        $this->expectException(TransientPushFailure::class);
+        $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 400]], part: 'part-r3', fingerprint: 'sha256:r3'));
     }
 
     public function test_an_annulment_by_part_sets_aside_the_applied_exclusion(): void

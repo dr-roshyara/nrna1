@@ -131,6 +131,8 @@ class MembershipServiceProvider extends ServiceProvider
         // PBDIGIT-354 S2-6a (D-248, D-258): push receipts and the fact-holder lookup on the routed organisation's database.
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\PushReceiptStorePort::class,
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedPushReceiptStore::class);
+        $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\GroupAppendPort::class,   // PBDIGIT-354 S2-6c (D-177 C-3)
+            \App\Contexts\Membership\Infrastructure\Organisational\RoutedGroupAppend::class);
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort::class,   // PBDIGIT-354 S2-6b (D-246)
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedHeldPartStore::class);
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort::class,

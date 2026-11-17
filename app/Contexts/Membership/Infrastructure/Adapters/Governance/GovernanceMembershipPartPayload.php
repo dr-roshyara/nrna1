@@ -7,7 +7,10 @@ namespace App\Contexts\Membership\Infrastructure\Adapters\Governance;
 use App\Contexts\Membership\Application\Organisational\Push\PushedCompetence;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPart;
 use App\Contexts\Membership\Application\Organisational\Push\PushedPartKind;
+use App\Contexts\Membership\Application\Organisational\Push\PushedGroup;
 use App\Contexts\Membership\Application\Organisational\Push\PushedRemedy;
+use App\Contexts\Membership\Application\Organisational\Push\PushedRenewalItem;
+use App\Contexts\Membership\Domain\Organisational\TimePoint;
 use App\Contexts\Membership\Application\Organisational\Push\RejectedPart;
 use App\Contexts\Membership\Domain\Organisational\CompetenceKind;
 use App\Contexts\Membership\Domain\Organisational\Instant;
@@ -101,8 +104,34 @@ final class GovernanceMembershipPartPayload
         return match ($kind) {
             PushedPartKind::Exclusion => PushedPart::exclusion(...[...$common, self::required($subject['personRef'] ?? null), self::required($subject['periodRef'] ?? null), $fingerprint]),
             PushedPartKind::Annulment => self::annulment($common, $subject, $p['remedy'] ?? null, $fingerprint),
-            PushedPartKind::Renewal => PushedPart::renewal(...[...$common, $fingerprint]),
+            PushedPartKind::Renewal => self::renewal($common, $subject, $p['group'] ?? null, $fingerprint),
         };
+    }
+
+    /** S2-6c (contract §3, §4): items in order; `until` a date or null (open-ended); the group size an integer. */
+    private static function renewal(array $common, array $subject, mixed $group, string $fingerprint): PushedPart
+    {
+        $items = $subject['items'] ?? null;
+        if (!is_array($items) || !array_is_list($items)) {
+            throw new \InvalidArgumentException('renewal items are a list');
+        }
+        $parsed = array_map(static function (mixed $item): PushedRenewalItem {
+            $item = self::object($item);
+            $until = $item['until'] ?? null;
+
+            return new PushedRenewalItem(self::required($item['personRef'] ?? null), self::required($item['periodRef'] ?? null),
+                $until === null ? TimePoint::infinity() : DateOrdinal::fromDate(self::required($until)));
+        }, $items);
+        $g = null;
+        if ($group !== null) {
+            $group = self::object($group);
+            if (!is_int($group['size'] ?? null)) {
+                throw new \InvalidArgumentException('a group size is an integer');
+            }
+            $g = new PushedGroup(self::required($group['groupId'] ?? null), $group['size']);
+        }
+
+        return PushedPart::renewal(...[...$common, $fingerprint, $parsed, $g]);
     }
 
     /** @param list<mixed> $common @param array<string, mixed> $subject */

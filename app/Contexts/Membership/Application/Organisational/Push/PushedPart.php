@@ -35,6 +35,9 @@ final readonly class PushedPart
         public ?string $targetFactRef = null,
         public ?PushedRemedy $remedy = null,
         public ?string $targetPersonRef = null,
+        /** @var list<PushedRenewalItem> S2-6c: a renewal's items, in order */
+        public array $items = [],
+        public ?PushedGroup $group = null,
     ) {
         foreach (['organisationId' => $organisationId, 'partId' => $partId, 'resolutionId' => $resolutionId, 'organRef' => $organRef,
             'sittingRef' => $sittingRef, 'contentFingerprint' => $contentFingerprint] as $field => $value) {
@@ -78,11 +81,34 @@ final readonly class PushedPart
     }
 
     /** S2-6c carries the items and the group; S2-6a only recognises the kind. */
+    /**
+     * S2-6c (contract §4): without a group exactly one item; with a group exactly `size` items (the whole group travels
+     * as one part).
+     *
+     * @param list<PushedRenewalItem> $items
+     */
     public static function renewal(string $organisationId, string $partId, string $resolutionId, TimePoint $decisionDate, TimePoint $effectiveDate, Instant $adoptedAt,
-        string $organRef, string $sittingRef, PushedCompetence $competence, string $contentFingerprint): self
+        string $organRef, string $sittingRef, PushedCompetence $competence, string $contentFingerprint, array $items, ?PushedGroup $group = null): self
     {
+        if (!array_is_list($items) || $items === [] || array_filter($items, static fn ($i): bool => !$i instanceof PushedRenewalItem) !== []) {
+            throw new \InvalidArgumentException('A renewal carries a list of items.');
+        }
+        if ($group === null ? count($items) !== 1 : count($items) !== $group->size) {
+            throw new \InvalidArgumentException('An ungrouped renewal has one item; a group carries all of its items.');
+        }
+
         return new self($organisationId, $partId, $resolutionId, PushedPartKind::Renewal, $decisionDate, $effectiveDate, $adoptedAt, $organRef, $sittingRef,
-            $competence, $contentFingerprint);
+            $competence, $contentFingerprint, items: $items, group: $group);
+    }
+
+    /** S2-6c (contract §5): the fact id of item $n (from 1) of a renewal part. */
+    public function itemFactId(int $n): string
+    {
+        if ($n < 1 || $n > count($this->items)) {
+            throw new \OutOfRangeException("Part {$this->partId} has no item {$n}.");
+        }
+
+        return 'gov:' . $this->partId . '#' . $n;
     }
 
     public function isFuture(): bool

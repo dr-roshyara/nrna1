@@ -37,7 +37,8 @@ final class OrganisationMigrationsTest extends MembershipPostgresTestCase
     private const LEDGER = ['org_memberships', 'org_membership_facts', 'org_membership_commands', 'org_membership_ledger_clocks',
         'org_membership_scheduled_resignations', 'org_membership_declaration_commands',   // PBDIGIT-354 S2-4b
         'org_membership_push_receipts',   // PBDIGIT-354 S2-6a (D-248)
-        'org_membership_held_parts'];   // PBDIGIT-354 S2-6b-1 (D-246)
+        'org_membership_held_parts',   // PBDIGIT-354 S2-6b-1 (D-246)
+        'org_membership_push_groups', 'org_membership_push_receipt_facts'];   // PBDIGIT-354 S2-6c-1 (D-177 M-8)
 
     private OrganisationConnectionFactory $factory;
 

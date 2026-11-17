@@ -1,0 +1,36 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDFDDFDDDD                                                        10 / 10 (100%)
+
+Time: 00:10.773, Memory: 26.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalRaceTest::test_h2_a_single_renewal_racing_the_group_never_leaves_the_group_half_applied
+round 1 [["applied",null,null],["applied",null,"M2"]]: the whole group and the single one
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'M1:gov:part-g#1',
+-    1 => 'M2:gov:part-g#2',
+-    2 => 'M2:gov:part-s#1',
+-    3 => 'M3:gov:part-g#3',
++    1 => 'M2:gov:part-s#1',
++    2 => 'M3:gov:part-g#3',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalRaceTest.php:188
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_c3_a_record_time_failure_of_the_last_member_leaves_nothing_for_anyone
+Failed asserting that true is false.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:140
+
+FAILURES!
+Tests: 10, Assertions: 83, Failures: 2, Deprecations: 1.

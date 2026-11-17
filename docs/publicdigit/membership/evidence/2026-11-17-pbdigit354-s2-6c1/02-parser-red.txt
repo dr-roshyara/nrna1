@@ -1,0 +1,75 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+......FEFFFFFFFF...............                                   31 / 31 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_an_ungrouped_renewal_has_exactly_one_item
+TypeError: PHPUnit\Framework\Assert::assertCount(): Argument #2 ($haystack) must be of type Countable|Traversable|array, null given, called in /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php on line 132
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:132
+
+--
+
+There were 9 failures:
+
+1) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_grouped_renewal_carries_its_group_and_every_item_in_order
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'g-2027',
+-    1 => 2,
++    0 => null,
++    1 => null,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:119
+
+2) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "ungrouped with two items" ([null, [[['P1', 'A1', null], ['P1', 'A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+3) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "no items" ([null, [[]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+4) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "group size differs from the items" ([['g', 3], [[['P1', 'A1', null], ['P1', 'A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+5) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "group without id" ([['', 1], [[['P1', 'A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+6) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "group size not a positive integer" ([['g', '1'], [[['P1', 'A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+7) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "item without person" ([null, [[['A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+8) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "item until not a date" ([null, [[['P1', 'A1', '2027-02-30']]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+9) Tests\Unit\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceMembershipPartPayloadTest::test_s2_6c_a_malformed_renewal_is_rejected with data set "items not a list" ([null, [[['P1', 'A1', null]]]])
+Failed asserting that an instance of class App\Contexts\Membership\Application\Organisational\Push\PushedPart is an instance of class App\Contexts\Membership\Application\Organisational\Push\RejectedPart.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Infrastructure/Adapters/Governance/GovernanceMembershipPartPayloadTest.php:155
+
+ERRORS!
+Tests: 31, Assertions: 90, Errors: 1, Failures: 9, Warnings: 3.

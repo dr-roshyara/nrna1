@@ -9,6 +9,11 @@ use App\Contexts\Membership\Application\Organisational\CommandOutcome;
 use App\Contexts\Membership\Application\Organisational\DecideAndAppend;
 use App\Contexts\Membership\Application\Organisational\IdempotencyKey;
 use App\Contexts\Membership\Application\Organisational\Ports\AuthorityRequest;
+use App\Contexts\Membership\Application\Organisational\Ports\AppendOutcome;
+use App\Contexts\Membership\Application\Organisational\Ports\GroupAppendPort;
+use App\Contexts\Membership\Application\Organisational\Ports\GroupMarker;
+use App\Contexts\Membership\Application\Organisational\Ports\GroupMemberAppend;
+use App\Contexts\Membership\Domain\Organisational\Renew;
 use App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort;
 use App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort;
 use App\Contexts\Membership\Application\Organisational\Ports\MemberRepositoryPort;
@@ -42,11 +47,21 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 final class ApplyPushedPart
 {
+    /**
+     * D-177 C-3: above this many items a group is refused, never split. Measured 2026-11-17 (isolated PostgreSQL 15):
+     * ~7.8 ms per item; 500 items held the organisation's membership writes for 3.9 s. 200 keeps one group under the
+     * 2 s budget with margin (PostgresGroupSizeBoundTest; guide 42).
+     */
+    public const MAX_GROUP_SIZE = 200;
+    private const GROUP_ATTEMPTS = 3;
+
     public function __construct(
         private readonly MemberRepositoryPort $repository,
         private readonly PushReceiptStorePort $receipts,
         private readonly MemberOfFactPort $facts,
         private readonly HeldPartStorePort $held,
+        private readonly GroupAppendPort $group,
+        private readonly int $maxGroupSize = self::MAX_GROUP_SIZE,
     ) {
     }
 
@@ -70,19 +85,19 @@ final class ApplyPushedPart
         if (!$part->competence->isApplicable()) {
             return $this->record($tenant, $part, PushOutcome::inapplicable('authority-not-established'));
         }
-        if ($part->kind === PushedPartKind::Renewal) {
-            throw new PushedPartNotYetSupported("Part {$part->partId}: renewal parts are applied from S2-6c.");
-        }
         if ($part->isFuture()) {
-            return $part->kind === PushedPartKind::Annulment
-                ? $this->record($tenant, $part, PushOutcome::inapplicable('annulment-has-no-future-date'))   // D-271
-                : $this->hold($tenant, $part);
+            return match ($part->kind) {
+                PushedPartKind::Annulment => $this->record($tenant, $part, PushOutcome::inapplicable('annulment-has-no-future-date')),   // D-271
+                PushedPartKind::Renewal => $this->record($tenant, $part, PushOutcome::inapplicable('renewal-has-no-future-date')),       // D-274
+                PushedPartKind::Exclusion => $this->hold($tenant, $part),
+            };
         }
 
-        return $this->record($tenant, $part, match ($part->kind) {
-            PushedPartKind::Exclusion => $this->exclude($tenant, $part),
-            PushedPartKind::Annulment => $this->annul($tenant, $part),
-        });
+        return match ($part->kind) {
+            PushedPartKind::Exclusion => $this->record($tenant, $part, $this->exclude($tenant, $part)),
+            PushedPartKind::Annulment => $this->record($tenant, $part, $this->annul($tenant, $part)),
+            PushedPartKind::Renewal => $this->renew($tenant, $part),
+        };
     }
 
     /** A part that could not be read: recorded once as inapplicable with its reason; the same identity rules as apply(). */
@@ -118,6 +133,73 @@ final class ApplyPushedPart
         $this->held->hold($tenant, new HeldPart($part, $member->id()->value()));
 
         return $this->record($tenant, $part, PushOutcome::held($member->id()->value()));
+    }
+
+    /**
+     * S2-6c (D-177 C-3, M-8; contract §4, §5, §8): a renewal part, ungrouped (one item) or an indivisible group, ALL OR
+     * NOTHING. Every item is decided first (holder, kernel Renew with the part's evidence, the named period); one refusal
+     * refuses the whole part and nothing is written. Then one group append: marker, every member, and the receipt in
+     * one transaction. A concurrency conflict decides the whole group again (bounded); exhaustion is transient.
+     */
+    private function renew(TenantId $tenant, PushedPart $part): PushOutcome
+    {
+        if (count($part->items) > $this->maxGroupSize) {
+            return $this->record($tenant, $part, PushOutcome::inapplicable('group-too-large'));   // never split (L-3)
+        }
+        $evidence = PushedPartAuthority::evidenceOf($part);
+        $marker = $part->group === null ? null : new GroupMarker($part->resolutionId, $part->group->groupId, $part->partId);
+
+        for ($attempt = 1; $attempt <= self::GROUP_ATTEMPTS; $attempt++) {
+            $appends = [];
+            $facts = [];
+            $seen = [];
+            foreach ($part->items as $i => $item) {
+                $n = $i + 1;
+                if (isset($seen[$item->personRef])) {
+                    return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$n}:duplicate-person"));
+                }
+                $seen[$item->personRef] = true;
+                $member = $this->repository->findByHolder($tenant, PersonRef::fromString($item->personRef));
+                if ($member === null) {
+                    return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$n}:subject-not-member"));
+                }
+                $decision = $member->decideRenew(FactId::fromString($part->itemFactId($n)), $part->effectiveDate, $part->decisionDate, $item->until,
+                    Provenance::decision($part->organRef, $evidence), $part->adoptedAt);
+                if (!$decision->isAccepted()) {
+                    return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$n}:refused:" . $decision->refusal()?->value));
+                }
+                $renew = $decision->fact();
+                if (!$renew instanceof Renew || !$renew->period()->equals(PeriodId::fromString($item->periodRef))) {
+                    return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$n}:period-mismatch"));   // never another period than the organ named
+                }
+                $appends[] = new GroupMemberAppend($member->id(), $decision, IdempotencyKey::fromString($part->idempotencyKey() . '#' . $n), $part->contentFingerprint);
+                $facts[] = new FactRef($member->id()->value(), $part->itemFactId($n));
+            }
+            $outcome = PushOutcome::appliedTo($facts);
+            $result = $this->group->appendAll($tenant, $marker, $appends, new PushReceipt($part->partId, $part->contentFingerprint, $part->kind, $outcome));
+
+            if ($result->isAppended()) {
+                return $outcome;
+            }
+            if ($result->kind === 'marker-taken') {
+                $recorded = $this->receipts->outcomeOf($tenant, $part->partId);   // a concurrent delivery of this part won
+
+                return $recorded !== null && $recorded->contentFingerprint === $part->contentFingerprint
+                    ? $recorded->outcome
+                    : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+            }
+            if ($result->kind === 'refused') {
+                return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$result->index}:refused:" . $result->refusal?->value));
+            }
+            if ($result->failure === AppendOutcome::IdempotencyKeyConflict) {
+                return $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+            }
+            if (!in_array($result->failure, [AppendOutcome::ConcurrencyConflict, AppendOutcome::RecordTimeRefused], true)) {
+                throw new TransientPushFailure("Part {$part->partId}: the group could not be appended ({$result->failure?->value}).");
+            }
+        }
+
+        throw new TransientPushFailure("Part {$part->partId}: the group met concurrent changes {$attempt} times; the delivery is retried.");
     }
 
     private function exclude(TenantId $tenant, PushedPart $part): PushOutcome

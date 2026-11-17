@@ -111,6 +111,51 @@ final class GovernanceMembershipPartPayloadTest extends TestCase
             'subject' => ['items' => [['personRef' => 'P1', 'periodRef' => 'A1', 'until' => null]]]]))->kind);
     }
 
+    public function test_s2_6c_a_grouped_renewal_carries_its_group_and_every_item_in_order(): void
+    {
+        $part = GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'renewal', 'group' => ['groupId' => 'g-2027', 'size' => 2],
+            'subject' => ['items' => [['personRef' => 'P1', 'periodRef' => 'A1', 'until' => '2027-12-31'], ['personRef' => 'P2', 'periodRef' => 'B1', 'until' => null]]]]));
+
+        $this->assertSame(['g-2027', 2], [$part->group?->groupId, $part->group?->size]);
+        $this->assertCount(2, $part->items);
+        $this->assertSame(['P1', 'A1', 21_183], [$part->items[0]->personRef, $part->items[0]->periodRef, $part->items[0]->until->ordinal()]);
+        $this->assertTrue($part->items[1]->until->isInfinite(), 'null = open-ended');
+        $this->assertSame(['gov:' . $part->partId . '#1', 'gov:' . $part->partId . '#2'], [$part->itemFactId(1), $part->itemFactId(2)]);
+    }
+
+    public function test_s2_6c_an_ungrouped_renewal_has_exactly_one_item(): void
+    {
+        $part = GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'renewal',
+            'subject' => ['items' => [['personRef' => 'P1', 'periodRef' => 'A1', 'until' => null]]]]));
+
+        $this->assertNull($part->group);
+        $this->assertCount(1, $part->items);
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function malformedRenewals(): iterable
+    {
+        $item = ['personRef' => 'P1', 'periodRef' => 'A1', 'until' => null];
+        yield 'ungrouped with two items' => [['group' => null, 'subject' => ['items' => [$item, $item]]]];
+        yield 'no items' => [['group' => null, 'subject' => ['items' => []]]];
+        yield 'group size differs from the items' => [['group' => ['groupId' => 'g', 'size' => 3], 'subject' => ['items' => [$item, $item]]]];
+        yield 'group without id' => [['group' => ['groupId' => '', 'size' => 1], 'subject' => ['items' => [$item]]]];
+        yield 'group size not a positive integer' => [['group' => ['groupId' => 'g', 'size' => '1'], 'subject' => ['items' => [$item]]]];
+        yield 'item without person' => [['group' => null, 'subject' => ['items' => [['periodRef' => 'A1', 'until' => null]]]]];
+        yield 'item until not a date' => [['group' => null, 'subject' => ['items' => [['personRef' => 'P1', 'periodRef' => 'A1', 'until' => '2027-02-30']]]]];
+        yield 'items not a list' => [['group' => null, 'subject' => ['items' => ['a' => $item]]]];
+    }
+
+    /** @param array<string, mixed> $override */
+    #[DataProvider('malformedRenewals')]
+    public function test_s2_6c_a_malformed_renewal_is_rejected(array $override): void
+    {
+        $r = GovernanceMembershipPartPayload::parse(self::payload(['kind' => 'renewal', ...$override]));
+
+        $this->assertInstanceOf(RejectedPart::class, $r);
+        $this->assertSame('malformed', $r->reason);
+    }
+
     public function test_an_unknown_competence_kind_is_carried_as_none_and_so_never_applicable(): void
     {
         $part = GovernanceMembershipPartPayload::parse(self::payload(['competence' => ['outcome' => 'authorised', 'kind' => 'by-acclamation', 'provision' => 'x',

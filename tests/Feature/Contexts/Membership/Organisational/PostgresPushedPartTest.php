@@ -55,7 +55,7 @@ final class PostgresPushedPartTest extends MembershipPostgresTestCase
     private function useCase(?PushReceiptStorePort $receipts = null): ApplyPushedPart
     {
         return new ApplyPushedPart($this->members(), $receipts ?? new PostgresPushReceiptStore(DB::connection()), new PostgresMemberOfFact(DB::connection()),
-            new PostgresHeldPartStore(DB::connection()));
+            new PostgresHeldPartStore(DB::connection()), new \App\Contexts\Membership\Infrastructure\Organisational\PostgresGroupAppend(DB::connection(), $this->members()));
     }
 
     /** an organisation with P1 admitted as M1 (period A1); optionally P2 as M2 with the SAME period fact id A1 */
