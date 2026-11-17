@@ -1,0 +1,54 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+FFDDDDD                                                             7 / 7 (100%)
+
+Time: 00:03.986, Memory: 30.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_every_route_of_the_group_carries_the_organisation_guard_and_the_bound_model_check
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'organisations/{organisation}/api/geography/cascader-config lacks ensure.organisation',
++    1 => 'organisations/{organisation}/api/geography/cascader-config lacks organisation.bound',
++    2 => 'organisations/{organisation}/api/committees/check-code/{code} lacks ensure.organisation',
++    3 => 'organisations/{organisation}/api/committees/check-code/{code} lacks organisation.bound',
++    4 => 'organisations/{organisation}/api/committees/check-slug lacks ensure.organisation',
++    5 => 'organisations/{organisation}/api/committees/check-slug lacks organisation.bound',
++    6 => 'organisations/{organisation}/committees lacks ensure.organisation',
++    7 => 'organisations/{organisation}/committees lacks organisation.bound',
++    8 => 'organisations/{organisation}/committees/create lacks ensure.organisation',
++    9 => 'organisations/{organisation}/committees/create lacks organisation.bound',
++    10 => 'organisations/{organisation}/committees lacks ensure.organisation',
++    11 => 'organisations/{organisation}/committees lacks organisation.bound',
++    12 => 'organisations/{organisation}/committees/{committee}/edit lacks ensure.organisation',
++    13 => 'organisations/{organisation}/committees/{committee}/edit lacks organisation.bound',
++    14 => 'organisations/{organisation}/committees/{committee} lacks ensure.organisation',
++    15 => 'organisations/{organisation}/committees/{committee} lacks organisation.bound',
++    16 => 'organisations/{organisation}/members/search lacks ensure.organisation',
++    17 => 'organisations/{organisation}/members/search lacks organisation.bound',
++    18 => 'organisations/{organisation}/members/{member}/geography lacks ensure.organisation',
++    19 => 'organisations/{organisation}/members/{member}/geography lacks organisation.bound',
++    20 => 'organisations/{organisation}/members/{member}/geography lacks ensure.organisation',
++    21 => 'organisations/{organisation}/members/{member}/geography lacks organisation.bound',
++    22 => 'organisations/{organisation}/members/{member}/nearby-committees lacks ensure.organisation',
++    23 => 'organisations/{organisation}/members/{member}/nearby-committees lacks organisation.bound',
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:93
+
+2) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_dual_admin_cannot_read_a_committee_of_the_session_organisation_through_another_organisations_url
+A's committee must not be served under B's URL
+Failed asserting that true is false.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:102
+
+FAILURES!
+Tests: 7, Assertions: 11, Failures: 2, Deprecations: 1.

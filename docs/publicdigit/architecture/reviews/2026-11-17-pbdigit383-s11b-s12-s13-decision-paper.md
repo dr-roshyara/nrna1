@@ -63,3 +63,5 @@
 1. **Ratify** (or reverse) the removal of `v/{vslug}/test` and `elections/{slug}/auth-test`.
 2. **S-12:** A / B / C.
 3. **S-13:** A / B / C.
+
+**Status note (2026-11-17, later):** D-282 ratified both extra Election removals; S-12 retired (D-283, `29aa48220`); **S-13 hardened** (D-284): `organisation.bound` + `ensure.organisation`; the dual-admin read was reproduced over HTTP and is now refused (guide `http/06`).

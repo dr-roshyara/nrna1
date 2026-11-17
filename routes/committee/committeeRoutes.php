@@ -26,6 +26,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::middleware(['auth', 'verified'])->prefix('organisations/{organisation}')->group(function () {
     // Local model binding for this group only (doesn't interfere with organisations.php)
     Route::model('organisation', Organisation::class);
+
+    // PBDIGIT-383 S-13 (D-284): legacy committee management and member geography / search are HARDENED until Governance
+    // S3 / Organisation S4 replace them. `organisation.bound` (first) refuses any bound route model that does not belong
+    // to the URL's organisation, before anything switches the session; `ensure.organisation` then requires membership of
+    // it. The owner/admin policy inside stays legacy SCREEN access (D-104), never Governance authority (D-167).
+    Route::middleware(['organisation.bound', 'ensure.organisation'])->group(function () {
     // Cascader Config (API endpoint)
     Route::get('/api/geography/cascader-config', [CommitteeManagementController::class, 'cascaderConfig'])
         ->name('committee.geography.config');
@@ -68,6 +74,7 @@ Route::middleware(['auth', 'verified'])->prefix('organisations/{organisation}')-
         ->name('members.geography.update');
     Route::get('/members/{member}/nearby-committees', [MemberGeographyController::class, 'nearbyCommittees'])
         ->name('members.geography.nearby-committees');
+    });   // end of the S-13 hardened group (D-284)
 
     // Committee Membership Applications
     Route::post('/committee/membership/apply', [CommitteeMembershipApplicationController::class, 'apply'])

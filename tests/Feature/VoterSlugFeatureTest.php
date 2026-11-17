@@ -153,11 +153,9 @@ class VoterSlugFeatureTest extends TestCase
         $this->assertEquals($user->name, $responseData['voter_name']);
     }
 
-    /** @test */
-    public function unauthenticated_user_cannot_generate_slug()
-    {
-        $response = $this->get('/test/generate-slug');
-
-        $response->assertRedirect('/login');
-    }
+    // RETIRED 2026-11-17 (D-281, PBDIGIT-383 S-10): unauthenticated_user_cannot_generate_slug asserted that the test
+    // endpoint `test/generate-slug` redirected guests to login. The endpoint is removed on purpose (any signed-in account
+    // could create a voter slug outside the eligibility flow). Replacement: Tests\Feature\Security\DebugRoutesRemovedTest.
+    // NOTE: the other tests above still use the removed `test/generate-slug` / `v/{vslug}/test` as a vehicle; all seven of them
+    // already failed before (baseline at 92719d747~). They need replacing with tests on a real voter route (PBDIGIT-383 follow-up).
 }

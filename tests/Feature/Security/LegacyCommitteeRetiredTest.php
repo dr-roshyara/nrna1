@@ -51,11 +51,16 @@ final class LegacyCommitteeRetiredTest extends TestCase
     /** PBDIGIT-383 S-12 (D-283): the unauthenticated Governance API v1 routes are retired; S3 publishes accepted read contracts. */
     public function test_s12_no_governance_api_v1_route_is_registered(): void
     {
+        // Exactly the five retired endpoints and their five legacy actions, NOT the whole controller namespace: an accepted
+        // future Governance read contract (P-14) may live there.
         $retired = ['api/v1/governance/hierarchy', 'api/v1/governance/committees/{id}', 'api/v1/governance/committees/{id}/children',
             'api/v1/governance/committees/{id}/governance', 'api/v1/governance/health/projections'];
+        $actions = array_map(static fn (string $a) => 'App\Contexts\Governance\API\V1\Controllers\\' . $a, [
+            'GovernanceHierarchyController@hierarchy', 'GovernanceCommitteeController@show', 'GovernanceCommitteeController@children',
+            'GovernanceCommitteeController@governance', 'GovernanceHealthController@projections']);
         $found = [];
         foreach (Route::getRoutes() as $route) {
-            if (in_array($route->uri(), $retired, true) || str_starts_with($route->getActionName(), 'App\Contexts\Governance\API\V1\Controllers\\')) {
+            if (in_array($route->uri(), $retired, true) || in_array($route->getActionName(), $actions, true)) {
                 $found[] = $route->uri() . ' → ' . $route->getActionName();
             }
         }

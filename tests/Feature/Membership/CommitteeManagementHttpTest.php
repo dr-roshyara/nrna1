@@ -240,36 +240,10 @@ class CommitteeManagementHttpTest extends TestCase
         $response->assertJsonCount(0);
     }
 
-    public function test_assign_member_route_exists(): void
-    {
-        $committee = $this->createTestCommittee();
-
-        $response = $this->actingAs($this->admin)
-            ->post(route('committees.members.assign', [
-                'organisation' => $this->organisation,
-                'committee' => $committee->slug,
-            ]), [
-                'member_id' => $this->member->id,
-                'role_path' => '1.1',
-                'nomination_type' => 'appointed',
-            ]);
-
-        $this->assertContains($response->status(), [200, 302, 422]);
-    }
-
-    public function test_remove_member_route_exists(): void
-    {
-        $committee = $this->createTestCommittee();
-
-        $response = $this->actingAs($this->admin)
-            ->delete(route('committees.members.remove', [
-                'organisation' => $this->organisation,
-                'committee' => $committee->slug,
-                'assignmentId' => CommitteeAssignmentId::generate()->value(),
-            ]));
-
-        $this->assertContains($response->status(), [200, 302, 404, 422]);
-    }
+    // RETIRED 2026-11-17 (D-279, PBDIGIT-368 S-4): test_assign_member_route_exists and test_remove_member_route_exists
+    // asserted that the legacy committee-member assign / remove routes exist. Those routes are retired on purpose
+    // (owner/admin authority, rejected by D-167). Replacement: Tests\Feature\Security\LegacyCommitteeRetiredTest proves
+    // no route reaches those actions. (test_assign_member_route_exists already failed before the retirement.)
 
     private function createTestCommittee()
     {

@@ -98,6 +98,8 @@ return Application::configure(basePath: dirname(__DIR__))
             // organisation & Multi-tenancy
             'committee.member' => \App\Http\Middleware\EnsureCommitteeMember::class,
             'ensure.organisation' => \App\Http\Middleware\EnsureOrganisationMember::class,
+            // PBDIGIT-383 S-13 (D-284): bound route models must belong to the URL's organisation
+            'organisation.bound' => \App\Http\Middleware\EnsureBoundModelsBelongToOrganisation::class,
             'ensure.election.voter' => \App\Http\Middleware\EnsureElectionVoter::class,
 
             // Election State Machine
