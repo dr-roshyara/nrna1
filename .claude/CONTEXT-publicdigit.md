@@ -9,6 +9,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-2 committed; PBDIGIT-368 assessed; Governance S3-1 plan proposed**
+*Written by Claude (Session A). Additive.*
+- **Committed:**
+  - `33fa7b8f3`: S2-6c-2 + Membership S2 acceptance package + database guide 07;
+  - `009f15acd`: PBDIGIT-368 S-3 … S-8 confirmed (S-3/S-4/S-5 HIGH; S-8 session id exposed).
+- **Plan, PROPOSED:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md`, with Q-27 (units before S4) and Q-28 (where the new model lives).
+- **Waiting on the Principal:**
+  - G1-1, S2 acceptance;
+  - fix or retire per PBDIGIT-368 finding;
+  - S3-1 plan approval with Q-27 / Q-28.
+
 ## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-2 implemented (uncommitted); Membership S2 implementation complete; acceptance package delivered**
 *Written by Claude (Session A). Additive.*
 - **D-273:** an annulment of a grouped renewal sets aside every renewal or none.
