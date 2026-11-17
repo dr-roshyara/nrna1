@@ -1856,3 +1856,14 @@ Source: `docs/publicdigit/architecture/reviews/2026-11-17-pbdigit383-s11b-s12-s1
 | D-284 | **S-13: harden now, retire later.** The legacy committee-management and member geography / search routes get `ensure.organisation` and URL-organisation-scoped bindings now. They are retired when Governance S3 / Organisation S4 replace them. **The owner/admin role remains only legacy screen access (D-104), never Governance authority (D-167).** | direct, 2026-11-17: "B: harden, retire later" |
 
 **Next free: D-285.**
+
+### 11.155 Decisions D-285 … D-286 (PBDIGIT-383 S-13 verification)
+
+Explicit Principal answers of 2026-11-17 to a direct question, after the S-13 verification showed: with the session on A, B's committee **list** switched the session to B (`ensure.organisation`), but B's committee **edit** answered 404, because route-model binding ran under the session's organisation before any middleware.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-285 | **On the S-13 legacy screens, the URL decides the organisation.** Committees and members are bound **within the URL's organisation** (explicit organisation filter; no general tenant bypass). `ensure.organisation` then requires membership and switches the session, as it already does for the list. `organisation.bound` stays as defence in depth. Applies to the S-13 routes only. | direct, 2026-11-17: "URL decides" |
+| D-286 | **After creating a committee, the legacy `store` redirects to the committee list** (`committees.index` of the URL's organisation) with the existing success message. It replaces the redirect to the retired `committee.dashboard` (stale code from D-279). | direct, 2026-11-17: "Committee list" |
+
+**Next free: D-287.**
