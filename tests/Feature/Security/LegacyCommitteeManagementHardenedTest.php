@@ -157,20 +157,87 @@ final class LegacyCommitteeManagementHardenedTest extends TestCase
     }
 
     /**
-     * D-285 for {member}: session A, URL B binds B's member within B (no 404) and behaves exactly as with session B.
-     * Not asserted 200: MemberGeographyController::show has a PRE-EXISTING TypeError (wrong MemberId class passed to the
-     * repository; PBDIGIT-384), so the screen fails for every caller once the member is bound.
+     * The model actually bound for {member} by the last request (the router keeps the dispatched route and its
+     * resolved parameters), or null when binding did not produce a model. This proves IDENTITY independently of the
+     * screen: MemberGeographyController::show then fails with a PRE-EXISTING TypeError for every caller (PBDIGIT-384).
      */
-    public function test_d285_dual_admin_binds_bs_member_through_bs_url_from_a_session_on_a(): void
+    private function boundMember(): ?\App\Contexts\Membership\Infrastructure\Models\MemberContextModel
+    {
+        $bound = $this->app['router']->current()?->parameter('member');
+
+        return $bound instanceof \App\Contexts\Membership\Infrastructure\Models\MemberContextModel ? $bound : null;
+    }
+
+    /** D-285 scenario A: session A, URL B, B's member → B's member is the bound model; the session switches to B. */
+    public function test_d285_scenario_a_session_a_url_b_binds_exactly_bs_member_and_switches_to_b(): void
     {
         $memberOfB = $this->member($this->b);
-        $url = "/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography";
 
-        $fromA = $this->asDualAdminInSessionOf($this->a)->get($url);
-        $fromB = $this->asDualAdminInSessionOf($this->b)->get($url);
+        $this->asDualAdminInSessionOf($this->a)->get("/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography");
 
-        $this->assertNotSame(404, $fromA->getStatusCode(), "B's member is bound within B's URL");
-        $this->assertSame($fromB->getStatusCode(), $fromA->getStatusCode(), 'the URL decides: the same as from a session on B');
+        $this->assertSame([$memberOfB->id, $this->b->id], [$this->boundMember()?->id, $this->boundMember()?->organisation_id]);
+        $this->assertSame($this->b->id, session('current_organisation_id'), 'switched to B after membership of B was verified');
+    }
+
+    /** D-285 scenario B: session A, URL B, A's member → no model bound (404 at binding); the session stays on A. */
+    public function test_d285_scenario_b_session_a_url_b_with_as_member_binds_nothing(): void
+    {
+        $memberOfA = $this->member($this->a);
+
+        $response = $this->asDualAdminInSessionOf($this->a)->get("/organisations/{$this->b->slug}/members/{$memberOfA->id}/geography");
+
+        $response->assertNotFound();
+        $this->assertNull($this->boundMember(), 'A member of A is never bound under B');
+        $this->assertSame($this->a->id, session('current_organisation_id'));
+    }
+
+    /** D-285 scenario C: a stranger gets no member data and is refused membership of B. */
+    public function test_d285_scenario_c_a_stranger_gets_no_member_data(): void
+    {
+        $memberOfB = $this->member($this->b);
+        $stranger = User::factory()->create();
+
+        $response = $this->actingAs($stranger)->get("/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography");
+
+        $this->assertFalse($response->isSuccessful());
+        $this->assertStringNotContainsString((string) $memberOfB->membership_number, (string) $response->getContent());
+        $this->assertNotSame($this->b->id, session('current_organisation_id'), 'membership of B refused: no switch');
+    }
+
+    /** D-285 scenario D: session B, URL B binds the very same model as scenario A. */
+    public function test_d285_scenario_d_session_b_url_b_binds_the_same_member(): void
+    {
+        $memberOfB = $this->member($this->b);
+
+        $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography");
+
+        $this->assertSame([$memberOfB->id, $this->b->id], [$this->boundMember()?->id, $this->boundMember()?->organisation_id]);
+    }
+
+    /** The URL-scoped relations drop ONLY the session `tenant` scope: soft deletion still applies (nothing deleted is bound). */
+    public function test_d285_the_relations_keep_the_soft_delete_scope(): void
+    {
+        $deletedCommittee = $this->committee($this->b);
+        $deletedCommittee->delete();
+        $deletedMember = $this->member($this->b);
+        \App\Contexts\Membership\Infrastructure\Models\MemberContextModel::withoutGlobalScopes()->find($deletedMember->id)->delete();
+
+        $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/committees/{$deletedCommittee->slug}/edit")->assertNotFound();
+        $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/members/{$deletedMember->id}/geography")->assertNotFound();
+        $this->assertSame(0, $this->b->committees()->whereKey($deletedCommittee->id)->count());
+    }
+
+    /** D-285 for {committee}: the bound committee is B's, through Organisation::committees() (scopeBindings). */
+    public function test_d285_committee_binding_resolves_bs_committee_through_the_organisation_relation(): void
+    {
+        $committeeOfB = $this->committee($this->b);
+        $route = collect(Route::getRoutes())->first(fn ($r) => $r->getName() === 'committees.edit');
+
+        $this->asDualAdminInSessionOf($this->a)->get("/organisations/{$this->b->slug}/committees/{$committeeOfB->slug}/edit")->assertOk();
+
+        $bound = $this->app['router']->current()?->parameter('committee');
+        $this->assertSame([(string) $committeeOfB->id, $this->b->id], [(string) $bound?->id, $bound?->organisation_id]);
+        $this->assertTrue($route->enforcesScopedBindings(), 'committees.edit binds through scopeBindings()');
     }
 
     /** D-285: binding is within the URL organisation, so a stranger never gets the resource (refused by ensure.organisation). */
@@ -194,6 +261,17 @@ final class LegacyCommitteeManagementHardenedTest extends TestCase
 
         $response->assertSessionHasNoErrors();
         $response->assertRedirect(route('committees.index', ['organisation' => $this->b]));
+        $response->assertSessionHas('success', 'Committee created successfully.');
+        $this->assertSame(1, CommitteeModel::withoutGlobalScopes()->where('organisation_id', $this->b->id)->where('name', 'New Committee')->count(), 'persisted in B');
+    }
+
+    public function test_d286_invalid_input_returns_errors_and_never_reports_success(): void
+    {
+        $response = $this->asDualAdminInSessionOf($this->b)->post("/organisations/{$this->b->slug}/committees", ['name' => '']);
+
+        $response->assertSessionHasErrors(['name', 'code', 'type']);
+        $response->assertSessionMissing('success');
+        $this->assertSame(0, CommitteeModel::withoutGlobalScopes()->where('organisation_id', $this->b->id)->count());
     }
 
     public function test_the_admin_still_uses_the_legacy_screens_of_the_organisation_in_the_url(): void

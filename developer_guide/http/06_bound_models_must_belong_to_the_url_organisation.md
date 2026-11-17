@@ -55,6 +55,8 @@ Route-model binding runs **before** route middleware.
 | 3 | session B, URL B | as before |
 | 4 | a stranger | binding resolves but `ensure.organisation` refuses before the controller; nothing of the resource is returned |
 
+**Identity proof:** the tests read the bound model itself from the router, not only the status. Scenarios A–D for members, the committee identity, and soft deletion are kept; the relation details are in guide `models/01`.
+
 **`{member}` is scoped only on these routes.** It is shared by 13 other legacy Membership routes (fees, finance, …), which are **unchanged**: no global binding was added.
 
 ## Authority boundary

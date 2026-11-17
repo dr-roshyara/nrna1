@@ -1,0 +1,159 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+DDDDDDFFFDDFDDD                                                   15 / 15 (100%)
+
+Time: 00:06.094, Memory: 30.00 MB
+
+There were 4 failures:
+
+1) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_dual_admin_opens_bs_committee_through_bs_url_from_a_session_on_a
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:152
+
+2) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_scenario_a_session_a_url_b_binds_exactly_bs_member_and_switches_to_b
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => '01a1ea4e-ddd8-7497-95e7-d4c25767dda9',
+-    1 => '01a1ea4e-ddba-70e1-9502-c38ba02bb9f3',
++    0 => null,
++    1 => null,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:178
+
+3) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_scenario_b_session_a_url_b_with_as_member_binds_nothing
+A member of A is never bound under B
+Failed asserting that App\Contexts\Membership\Infrastructure\Models\MemberContextModel Object #1258 (
+    'connection' => 'pgsql',
+    'table' => 'members',
+    'primaryKey' => 'id',
+    'keyType' => 'string',
+    'incrementing' => false,
+    'with' => Array &0 [],
+    'withCount' => Array &1 [],
+    'preventsLazyLoading' => false,
+    'perPage' => 15,
+    'exists' => true,
+    'wasRecentlyCreated' => false,
+    'escapeWhenCastingToString' => false,
+    'attributes' => Array &2 [
+        'id' => '01a1ea4e-de1d-7b89-afe8-acf182f69e9d',
+        'organisation_id' => '01a1ea4e-ddff-73ca-ad00-7f50fa26d53b',
+        'organisation_user_id' => '01a1ea4e-de1c-7d53-bb95-7e456ea953a6',
+        'membership_number' => 'M6afc7eaf9afc1',
+        'joined_at' => '2026-11-17 16:19:59',
+        'membership_expires_at' => null,
+        'last_renewed_at' => null,
+        'created_by' => null,
+        'updated_by' => null,
+        'created_at' => '2026-11-17 16:19:59',
+        'updated_at' => '2026-11-17 16:19:59',
+        'deleted_at' => null,
+        'ended_at' => null,
+        'end_reason' => null,
+        'status' => 'active',
+        'fees_status' => 'unpaid',
+        'membership_type_id' => null,
+        'newsletter_unsubscribed_at' => null,
+        'newsletter_unsubscribe_token' => null,
+        'newsletter_bounced_at' => null,
+        'personal_info' => null,
+        'residence_geo_unit_id' => null,
+        'fee_state' => 'unpaid',
+    ],
+    'original' => Array &3 [
+        'id' => '01a1ea4e-de1d-7b89-afe8-acf182f69e9d',
+        'organisation_id' => '01a1ea4e-ddff-73ca-ad00-7f50fa26d53b',
+        'organisation_user_id' => '01a1ea4e-de1c-7d53-bb95-7e456ea953a6',
+        'membership_number' => 'M6afc7eaf9afc1',
+        'joined_at' => '2026-11-17 16:19:59',
+        'membership_expires_at' => null,
+        'last_renewed_at' => null,
+        'created_by' => null,
+        'updated_by' => null,
+        'created_at' => '2026-11-17 16:19:59',
+        'updated_at' => '2026-11-17 16:19:59',
+        'deleted_at' => null,
+        'ended_at' => null,
+        'end_reason' => null,
+        'status' => 'active',
+        'fees_status' => 'unpaid',
+        'membership_type_id' => null,
+        'newsletter_unsubscribed_at' => null,
+        'newsletter_unsubscribe_token' => null,
+        'newsletter_bounced_at' => null,
+        'personal_info' => null,
+        'residence_geo_unit_id' => null,
+        'fee_state' => 'unpaid',
+    ],
+    'changes' => Array &4 [],
+    'previous' => Array &5 [],
+    'casts' => Array &6 [
+        'id' => 'string',
+        'organisation_id' => 'string',
+        'organisation_user_id' => 'string',
+        'membership_type_id' => 'string',
+        'status' => 'string',
+        'fees_status' => 'string',
+        'fee_state' => 'string',
+        'residence_geo_unit_id' => 'integer',
+        'deleted_at' => 'datetime',
+    ],
+    'classCastCache' => Array &7 [],
+    'attributeCastCache' => Array &8 [],
+    'dateFormat' => null,
+    'appends' => Array &9 [],
+    'dispatchesEvents' => Array &10 [],
+    'observables' => Array &11 [],
+    'relations' => Array &12 [],
+    'touches' => Array &13 [],
+    'relationAutoloadCallback' => null,
+    'relationAutoloadContext' => null,
+    'timestamps' => true,
+    'usesUniqueIds' => false,
+    'hidden' => Array &14 [],
+    'visible' => Array &15 [],
+    'fillable' => Array &16 [
+        0 => 'id',
+        1 => 'organisation_id',
+        2 => 'organisation_user_id',
+        3 => 'membership_type_id',
+        4 => 'status',
+        5 => 'fees_status',
+        6 => 'fee_state',
+        7 => 'residence_geo_unit_id',
+        8 => 'personal_info',
+        9 => 'created_at',
+        10 => 'updated_at',
+        11 => 'deleted_at',
+    ],
+    'guarded' => Array &17 [
+        0 => '*',
+    ],
+    'forceDeleting' => false,
+) is null.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:190
+
+4) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_committee_binding_resolves_bs_committee_through_the_organisation_relation
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:223
+
+FAILURES!
+Tests: 15, Assertions: 25, Failures: 4, Deprecations: 1.

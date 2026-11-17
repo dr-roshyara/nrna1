@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.xml
+
+DDDDDDDFDDDDDDD                                                   15 / 15 (100%)
+
+Time: 00:05.978, Memory: 30.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Security\LegacyCommitteeManagementHardenedTest::test_d285_scenario_a_session_a_url_b_binds_exactly_bs_member_and_switches_to_b
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => '01a1ea4f-1f5c-74f1-884a-3b26b15dd75e',
+-    1 => '01a1ea4f-1f3f-7e18-8790-b38449e2f4f4',
++    0 => null,
++    1 => null,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Security/LegacyCommitteeManagementHardenedTest.php:178
+
+FAILURES!
+Tests: 15, Assertions: 30, Failures: 1, Deprecations: 1.
