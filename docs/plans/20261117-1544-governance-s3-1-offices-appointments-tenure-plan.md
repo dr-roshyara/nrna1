@@ -94,6 +94,8 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 | **A (recommended)** | `…/Governance/*/Organisational/`, beside the frozen legacy code, with a guard against cross-imports. |
 | B | A new top-level context folder. Clearer, but splits Governance across two folders. |
 
+**Addendum (2026-11-17, later):** **no organisation-unit data exists** in the repository, so Q-27's Option A is restated as **A′: the interim adapter knows only the organisation's root unit** (D-114). See `docs/publicdigit/architecture/reviews/2026-11-17-session-a-decision-package-s3-1-security-s2-geography.md` §1–§2.
+
 ## 8. Progress
 
 - 2026-11-17: plan written (no code).
