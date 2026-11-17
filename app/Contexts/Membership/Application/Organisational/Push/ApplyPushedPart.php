@@ -175,31 +175,89 @@ final class ApplyPushedPart
                 $appends[] = new GroupMemberAppend($member->id(), $decision, IdempotencyKey::fromString($part->idempotencyKey() . '#' . $n), $part->contentFingerprint);
                 $facts[] = new FactRef($member->id()->value(), $part->itemFactId($n));
             }
-            $outcome = PushOutcome::appliedTo($facts);
-            $result = $this->group->appendAll($tenant, $marker, $appends, new PushReceipt($part->partId, $part->contentFingerprint, $part->kind, $outcome));
-
-            if ($result->isAppended()) {
-                return $outcome;
-            }
-            if ($result->kind === 'marker-taken') {
-                $recorded = $this->receipts->outcomeOf($tenant, $part->partId);   // a concurrent delivery of this part won
-
-                return $recorded !== null && $recorded->contentFingerprint === $part->contentFingerprint
-                    ? $recorded->outcome
-                    : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
-            }
-            if ($result->kind === 'refused') {
-                return $this->record($tenant, $part, PushOutcome::inapplicable("item-{$result->index}:refused:" . $result->refusal?->value));
-            }
-            if ($result->failure === AppendOutcome::IdempotencyKeyConflict) {
-                return $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
-            }
-            if (!in_array($result->failure, [AppendOutcome::ConcurrencyConflict, AppendOutcome::RecordTimeRefused], true)) {
-                throw new TransientPushFailure("Part {$part->partId}: the group could not be appended ({$result->failure?->value}).");
+            $settled = $this->appendGroup($tenant, $part, $marker, $appends, $facts, 'item');
+            if ($settled !== null) {
+                return $settled;
             }
         }
 
         throw new TransientPushFailure("Part {$part->partId}: the group met concurrent changes {$attempt} times; the delivery is retried.");
+    }
+
+    /**
+     * S2-6c-2 (D-273): an annulment by part whose target produced several facts (a grouped renewal) sets aside EVERY one,
+     * in one all-or-nothing append. Each record decides its own Annul (fact id `gov:<partId>#<n>`, n = the target's
+     * order); one refusal refuses the whole annulment (`target-<n>:<reason>`) and nothing is written.
+     *
+     * @param list<FactRef> $targets
+     */
+    private function annulAll(TenantId $tenant, PushedPart $part, array $targets): PushOutcome
+    {
+        $evidence = PushedPartAuthority::evidenceOf($part);
+        for ($attempt = 1; $attempt <= self::GROUP_ATTEMPTS; $attempt++) {
+            $appends = [];
+            $facts = [];
+            $seen = [];
+            foreach ($targets as $i => $target) {
+                $n = $i + 1;
+                if (isset($seen[$target->memberId])) {
+                    return PushOutcome::inapplicable("target-{$n}:duplicate-record");   // one Annul per record per append
+                }
+                $seen[$target->memberId] = true;
+                $member = $this->repository->load($tenant, MemberId::fromString($target->memberId));
+                if ($member === null) {
+                    return PushOutcome::inapplicable("target-{$n}:target-not-found");
+                }
+                $id = $part->factId() . '#' . $n;
+                $decision = $member->decideAnnul(FactId::fromString($id), FactId::fromString($target->factId), Provenance::decision($part->organRef, $evidence), $part->adoptedAt);
+                if (!$decision->isAccepted()) {
+                    return PushOutcome::inapplicable("target-{$n}:refused:" . $decision->refusal()?->value);
+                }
+                $appends[] = new GroupMemberAppend($member->id(), $decision, IdempotencyKey::fromString($part->idempotencyKey() . '#' . $n), $part->contentFingerprint);
+                $facts[] = new FactRef($target->memberId, $id);
+            }
+            $settled = $this->appendGroup($tenant, $part, null, $appends, $facts, 'target');
+            if ($settled !== null) {
+                return $settled;
+            }
+        }
+
+        throw new TransientPushFailure("Part {$part->partId}: the annulment met concurrent changes {$attempt} times; the delivery is retried.");
+    }
+
+    /**
+     * The shared tail of renew() and annulAll(): one all-or-nothing append with the part's receipt. Returns the settled
+     * outcome, or null when the whole group must be decided again (a concurrency conflict).
+     *
+     * @param list<GroupMemberAppend> $appends
+     * @param list<FactRef> $facts
+     */
+    private function appendGroup(TenantId $tenant, PushedPart $part, ?GroupMarker $marker, array $appends, array $facts, string $label): ?PushOutcome
+    {
+        $outcome = PushOutcome::appliedTo($facts);
+        $result = $this->group->appendAll($tenant, $marker, $appends, new PushReceipt($part->partId, $part->contentFingerprint, $part->kind, $outcome));
+
+        if ($result->isAppended()) {
+            return $outcome;
+        }
+        if ($result->kind === 'marker-taken') {
+            $recorded = $this->receipts->outcomeOf($tenant, $part->partId);   // a concurrent delivery of this part won
+
+            return $recorded !== null && $recorded->contentFingerprint === $part->contentFingerprint
+                ? $recorded->outcome
+                : $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+        }
+        if ($result->kind === 'refused') {
+            return $this->record($tenant, $part, PushOutcome::inapplicable("{$label}-{$result->index}:refused:" . $result->refusal?->value));
+        }
+        if ($result->failure === AppendOutcome::IdempotencyKeyConflict) {
+            return $this->record($tenant, $part, PushOutcome::conflictingDuplicate());
+        }
+        if (!in_array($result->failure, [AppendOutcome::ConcurrencyConflict, AppendOutcome::RecordTimeRefused], true)) {
+            throw new TransientPushFailure("Part {$part->partId}: the group could not be appended ({$result->failure?->value}).");
+        }
+
+        return null;
     }
 
     private function exclude(TenantId $tenant, PushedPart $part): PushOutcome
@@ -241,14 +299,18 @@ final class ApplyPushedPart
                     ? PushOutcome::applied((string) $target->outcome->memberId, [])   // D-272: the member, no fact
                     : PushOutcome::inapplicable('target-cancelled');
             }
-            if ($target->outcome->status !== PushOutcomeStatus::Applied || $target->outcome->memberId === null) {
+            if ($target->outcome->status !== PushOutcomeStatus::Applied) {
                 return PushOutcome::inapplicable('target-not-applied');
             }
-            if (count($target->outcome->factIds) !== 1) {
-                return PushOutcome::inapplicable('target-has-several-facts');   // Q-17, decided before S2-6c
+            $refs = $target->outcome->factRefs();
+            if ($refs === []) {
+                return PushOutcome::inapplicable('target-has-no-fact');   // e.g. D-272's cancelling annulment wrote none
             }
-            $memberId = MemberId::fromString($target->outcome->memberId);
-            $targetFact = FactId::fromString($target->outcome->factIds[0]);
+            if (count($refs) > 1) {
+                return $this->annulAll($tenant, $part, $refs);   // D-273: every fact the part produced, all or none
+            }
+            $memberId = MemberId::fromString($refs[0]->memberId);
+            $targetFact = FactId::fromString($refs[0]->factId);
         } elseif ($part->targetPersonRef !== null) {
             // D-262: the person names the one membership record (unique per organisation); the fact is found inside it,
             // and the kernel refuses a fact that record does not hold (TargetNotFound).

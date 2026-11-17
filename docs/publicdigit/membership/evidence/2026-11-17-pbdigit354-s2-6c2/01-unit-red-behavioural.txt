@@ -1,0 +1,45 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..........................FFF.................                    46 / 46 (100%)
+
+Time: 00:00.115, Memory: 14.00 MB
+
+There were 3 failures:
+
+1) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d273_an_annulment_of_a_grouped_renewal_sets_aside_every_renewal_together
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #1118 (Applied, 'applied')
++App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #1396 (Inapplicable, 'inapplicable')
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:451
+
+2) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d273_one_renewal_that_cannot_be_annulled_refuses_the_whole_annulment
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #1396 (Inapplicable, 'inapplicable'),
+-    1 => 'target-2:refused:target_not_live',
++    1 => 'target-not-applied',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:469
+
+3) Tests\Unit\Contexts\Membership\Application\Organisational\Push\ApplyPushedPartTest::test_d273_a_concurrency_conflict_decides_the_whole_annulment_again
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #1118 (Applied, 'applied')
++App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus Enum #1396 (Inapplicable, 'inapplicable')
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Unit/Contexts/Membership/Application/Organisational/Push/ApplyPushedPartTest.php:479
+
+FAILURES!
+Tests: 46, Assertions: 213, Failures: 3.

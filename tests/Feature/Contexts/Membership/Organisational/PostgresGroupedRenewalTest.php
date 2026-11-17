@@ -187,6 +187,64 @@ final class PostgresGroupedRenewalTest extends MembershipPostgresTestCase
         $this->assertSame(PushOutcomeStatus::Applied, $out->status);
     }
 
+    private static function annulment(string $org, ?string $targetPart, ?string $person = null, ?string $fact = null, string $part = 'part-an'): PushedPart
+    {
+        return PushedPart::annulment($org, $part, 'res-10', TimePoint::of(20_120), TimePoint::of(20_120), Instant::of(1_738_800_000_000_000), 'board', 'sitting-10',
+            self::competence(), $targetPart, $fact, null, "sha256:{$part}", targetPersonRef: $person);
+    }
+
+    /** D-273 on PostgreSQL: one Annul per record, the receipt naming every pair, in one transaction. */
+    public function test_d273_a_grouped_renewal_is_annulled_as_a_whole(): void
+    {
+        $org = $this->organisation();
+        self::useCase()->apply(TenantId::fromString($org), self::renewal($org, [['P1', 'A1', 20_730], ['P2', 'A1', 20_730]]));
+
+        $out = self::useCase()->apply(TenantId::fromString($org), self::annulment($org, 'part-r'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame(['M1:admit:A1', 'M1:renew:gov:part-r#1', 'M1:annul:gov:part-an#1', 'M2:admit:A1', 'M2:renew:gov:part-r#2', 'M2:annul:gov:part-an#2'], self::log($org));
+        $this->assertEquals($out, (new PostgresPushReceiptStore(DB::connection()))->outcomeOf(TenantId::fromString($org), 'part-an')?->outcome);
+    }
+
+    public function test_d273_when_one_renewal_was_already_annulled_alone_the_group_annulment_writes_nothing(): void
+    {
+        $org = $this->organisation();
+        self::useCase()->apply(TenantId::fromString($org), self::renewal($org, [['P1', 'A1', 20_730], ['P2', 'A1', 20_730]]));
+        self::useCase()->apply(TenantId::fromString($org), self::annulment($org, null, 'P2', 'gov:part-r#2', 'part-one'));
+        $before = self::log($org);
+
+        $out = self::useCase()->apply(TenantId::fromString($org), self::annulment($org, 'part-r'));
+
+        $this->assertSame('target-2:refused:target_not_live', $out->reason);
+        $this->assertSame($before, self::log($org), "P1's renewal stands: nothing of the group annulment remains");
+    }
+
+    /** D-275: no group-level event. A group (and its annulment) writes only the per-record C1 event every append writes. */
+    public function test_d275_a_group_and_its_annulment_emit_no_group_level_event(): void
+    {
+        $org = $this->organisation();
+        self::useCase()->apply(TenantId::fromString($org), self::renewal($org, [['P1', 'A1', 20_730], ['P2', 'A1', 20_730]]));
+        self::useCase()->apply(TenantId::fromString($org), self::annulment($org, 'part-r'));
+
+        $types = array_map(static fn ($r) => $r->event_type, DB::select('SELECT DISTINCT event_type FROM outbox_events WHERE organisation_id = ?', [$org]));
+
+        $this->assertSame([\App\Contexts\Membership\Infrastructure\Organisational\MembershipCoverageResolvedOutbox::EVENT_TYPE], $types, 'only C1; outcomes are queried per part (D-248)');
+    }
+
+    /** D-273 under organisation isolation: an annulment names a part of ITS organisation only. */
+    public function test_d273_another_organisations_annulment_never_touches_this_group(): void
+    {
+        $a = $this->organisation();
+        $b = $this->organisation();
+        self::useCase()->apply(TenantId::fromString($a), self::renewal($a, [['P1', 'A1', 20_730], ['P2', 'A1', 20_730]]));
+        $before = self::log($a);
+
+        $out = self::useCase()->apply(TenantId::fromString($b), self::annulment($b, 'part-r'));
+
+        $this->assertSame('target-not-yet-applied', $out->reason, "B has no part-r");
+        $this->assertSame($before, self::log($a), "A's group is untouched");
+    }
+
     public function test_the_schema_keeps_multi_record_outcomes_narrow_and_the_new_rows_insert_only(): void
     {
         $org = $this->organisation();

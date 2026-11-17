@@ -1,0 +1,48 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/phpunit.membership-pg.xml
+
+DDFFDDDDDDDDFD                                                    14 / 14 (100%)
+
+Time: 00:09.128, Memory: 26.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalRaceTest::test_d273_a_group_annulment_racing_an_individual_annulment_is_all_or_nothing
+round 1 [["applied",null,null],["applied",null,"M2"],["M1:gov:part-ag#1","M2:gov:part-ai","M3:gov:part-ag#3"]]: the whole group
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'M1:gov:part-ag#1',
+-    1 => 'M2:gov:part-ag#2',
++    1 => 'M2:gov:part-ai',
+     2 => 'M3:gov:part-ag#3',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalRaceTest.php:209
+
+2) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalRaceTest::test_d273_two_group_annulments_at_once_annul_once
+round 1 [[["applied",null,null],["error","InvalidArgumentException: An applied outcome names its facts."]],["M1:gov:part-a1#1","M2:gov:part-a1#2"]]
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'applied',
+-    1 => 'inapplicable',
++    1 => 'error',
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalRaceTest.php:237
+
+3) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupedRenewalTest::test_d273_when_one_renewal_was_already_annulled_alone_the_group_annulment_writes_nothing
+Failed asserting that null is identical to 'target-2:refused:target_not_live'.
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/tests/Feature/Contexts/Membership/Organisational/PostgresGroupedRenewalTest.php:218
+
+FAILURES!
+Tests: 14, Assertions: 118, Failures: 3, Deprecations: 1.

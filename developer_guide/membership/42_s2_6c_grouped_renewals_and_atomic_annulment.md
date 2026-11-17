@@ -2,7 +2,7 @@
 
 **Status:**
 - **S2-6c-1, grouped renewals:** implemented test-first 2026-11-17.
-- **S2-6c-2, D-273 atomic annulment:** next; this guide is extended then.
+- **S2-6c-2, D-273 atomic annulment:** implemented test-first 2026-11-17 (section below).
 
 **Not a production release:** no Governance producer exists before S3, and the migrations need PBDIGIT-359's signed approval.
 **Decisions:** D-177 (C-3, H-2, M-8, L-3), D-249 / D-257 (contract), D-262, D-273, **D-274** (refuse future-dated renewals), **D-275** (no group event; D-248 governs). Design: `docs/publicdigit/membership/reviews/2026-11-16-s2-6c-grouped-renewals-design.md`.
@@ -87,6 +87,34 @@ MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6
   - two parts for one group;
   - a single renewal racing the group.
 - **Mutants** (evidence): "no marker" is killed by 4 tests; "skip a failed member" is killed by 2.
+
+## S2-6c-2: annulling a grouped renewal as a whole (D-273)
+
+**Business rule:** an annulment by `partId` whose target produced **several** facts sets aside **every** one of them, or none.
+
+**How it works (`ApplyPushedPart::annulAll()`):**
+1. The target's recorded `applied` outcome names its `(record, fact)` pairs (`factRefs()`).
+2. **More than one pair:**
+   - each record decides its own `Annul`, with fact id `gov:<annulPartId>#<n>` (n = the target's order) and command key `pushed-part:<annulPartId>#<n>`;
+   - **any refusal → `inapplicable(target-<n>:refused:<reason>)`, and nothing is written;**
+   - otherwise one `GroupAppendPort::appendAll` (no marker; idempotency comes from the part's receipt and the keys) writes every `Annul` and the receipt with its pairs.
+3. **One pair:** the single-record route, as before (`DecideAndAppend`).
+
+**Other cases:**
+- a target that wrote no fact (e.g. D-272's cancelling annulment) → `target-has-no-fact`;
+- the same record twice among the targets → `target-<n>:duplicate-record`.
+
+**Not broadened:** one renewal of a group may still be annulled alone by `{personRef, factRef}` (D-262). A later group annulment is then refused (`target-<n>:refused:target_not_live`), and nothing of it is written.
+
+**Shared tail:** `appendGroup()` settles `markerTaken`, a domain refusal, a key conflict and a concurrency conflict (decide again, 3 attempts, then transient) for both renewals and annulments.
+
+**Tests:**
+- unit: `test_d273_*` in `ApplyPushedPartTest`;
+- PostgreSQL: `test_d273_*` in `PostgresGroupedRenewalTest`;
+- races (`PostgresGroupedRenewalRaceTest`, 4 rounds each):
+  - a group annulment vs an individual annulment of one renewal: exactly one committed state;
+  - two group annulments at once: one annulment per renewal;
+- **mutant M3** (skip a target that cannot be annulled) is killed by 1 unit, 1 PostgreSQL and 2 race tests.
 
 ## Diagnosing failures
 

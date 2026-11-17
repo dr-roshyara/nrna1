@@ -433,6 +433,53 @@ final class ApplyPushedPartTest extends TestCase
         $this->assertSame(['A1', 'gov:part-r#1'], self::log($this->member()), 'applied once');
     }
 
+    private function renewedGroup(): void
+    {
+        $this->admitSecond();
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-1'))->status);
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(150)));
+    }
+
+    /** D-273: an annulment by part of a grouped renewal sets aside EVERY renewal of the group, in one append. */
+    public function test_d273_an_annulment_of_a_grouped_renewal_sets_aside_every_renewal_together(): void
+    {
+        $this->renewedGroup();
+        $calls = $this->group->calls;
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-r'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status);
+        $this->assertSame([['M-P1', 'gov:part-an#1'], ['M-P2', 'gov:part-an#2']], array_map(static fn (FactRef $f) => [$f->memberId, $f->factId], $out->factRefs()));
+        $this->assertSame($calls + 1, $this->group->calls, 'one all-or-nothing append');
+        $this->assertFalse($this->member()->resolve()->isMember(TimePoint::of(150)), "P1's renewal set aside: the term ends at 100 again");
+        $this->assertFalse($this->member2()->resolve()->isMember(TimePoint::of(150)), "P2's too");
+        $this->assertEquals($out, $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-r')), 'redelivery answers the recorded outcome');
+    }
+
+    /** D-273: if any one renewal cannot be annulled, NONE is, and the reason names it. */
+    public function test_d273_one_renewal_that_cannot_be_annulled_refuses_the_whole_annulment(): void
+    {
+        $this->renewedGroup();
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPersonAndFact('P2', 'gov:part-r#2'))->status,
+            "P2's renewal annulled on its own (D-262; D-273 does not forbid it)");
+        $calls = $this->group->calls;
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-r'));
+
+        $this->assertSame([PushOutcomeStatus::Inapplicable, 'target-2:refused:target_not_live'], [$out->status, $out->reason]);
+        $this->assertSame($calls, $this->group->calls, 'nothing appended');
+        $this->assertTrue($this->member()->resolve()->isMember(TimePoint::of(150)), "P1's renewal stands");
+    }
+
+    public function test_d273_a_concurrency_conflict_decides_the_whole_annulment_again(): void
+    {
+        $this->renewedGroup();
+        $this->group->failNext = 1;
+
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-r'))->status);
+        $this->assertFalse($this->member2()->resolve()->isMember(TimePoint::of(150)));
+    }
+
     public function test_a_concurrency_conflict_retries_the_whole_group_and_exhaustion_is_transient(): void
     {
         $this->admitSecond();

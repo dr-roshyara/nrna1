@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-2 implemented (uncommitted); Membership S2 implementation complete; acceptance package delivered**
+*Written by Claude (Session A). Additive.*
+- **D-273:** an annulment of a grouped renewal sets aside every renewal or none.
+- **Evidence:** unit RED 3 → GREEN 77; PostgreSQL / race 14; mutant M3 killed; cluster 627; database-free 1250; architecture unchanged (4 known).
+- **Instruction 2026-11-17:** no commits without authorisation. The S2-6c-2 changes are in the working tree; commands in the acceptance package §8.
+- **Waiting on the Principal:**
+  - G1-1, S2 acceptance (`docs/publicdigit/membership/reviews/2026-11-17-membership-s2-acceptance-package.md`);
+  - commit authorisation.
+- **Governance S3-1:** authorised (D-269); not started (verified 2026-11-17).
+
 ## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-1 done (grouped renewals, all or nothing); next S2-6c-2 (D-273)**
 *Written by Claude (Session A). Additive.*
 - **Decided:** D-274 (refuse future-dated renewals), D-275 (no group event). Next free: **D-276**.

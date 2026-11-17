@@ -173,6 +173,72 @@ final class PostgresGroupedRenewalRaceTest extends MembershipPostgresTestCase
         }
     }
 
+    private static function annulment(string $org, ?string $targetPart, string $part, ?string $person = null, ?string $fact = null): PushedPart
+    {
+        return PushedPart::annulment($org, $part, 'res-10', TimePoint::of(20_120), TimePoint::of(20_120), Instant::of(1_738_800_000_000_000), 'board', 'sitting-10',
+            new PushedCompetence('authorised', CompetenceKind::WorkedOut, 's', 'v', TimePoint::of(20_120), Instant::of(1), 'sha256:c'), $targetPart, $fact, null,
+            "sha256:{$part}", targetPersonRef: $person);
+    }
+
+    /** @return list<string> live annul facts */
+    private static function annuls(string $org): array
+    {
+        return array_map(static fn ($r) => "{$r->membership_id}:{$r->fact_id}",
+            DB::select("SELECT membership_id, fact_id FROM org_membership_facts WHERE organisation_id = ? AND kind = 'annul' ORDER BY membership_id, fact_id", [$org]));
+    }
+
+    /**
+     * D-273 vs D-262: the group's annulment and an individual annulment of ONE of its renewals, released together.
+     * Exactly one of two committed states: the individual one won (it alone annulled M2's renewal; the group annulment is
+     * refused and wrote nothing) or the group one won (every renewal annulled; the individual one is refused).
+     */
+    public function test_d273_a_group_annulment_racing_an_individual_annulment_is_all_or_nothing(): void
+    {
+        $winners = [];
+        for ($round = 1; $round <= self::ROUNDS; $round++) {
+            $org = $this->organisation();
+            self::apply($org, self::renewal($org, ['P1', 'P2', 'P3'], 'g-1', 'part-r'));
+
+            [$group, $single] = $this->race([
+                fn () => self::apply($org, self::annulment($org, 'part-r', 'part-ag')),
+                fn () => self::apply($org, self::annulment($org, null, 'part-ai', 'P2', 'gov:part-r#2')),
+            ]);
+
+            $context = "round $round " . json_encode([$group, $single, self::annuls($org)]);
+            if ($group[0] === 'applied') {
+                $this->assertSame(['M1:gov:part-ag#1', 'M2:gov:part-ag#2', 'M3:gov:part-ag#3'], self::annuls($org), "$context: the whole group");
+                $this->assertSame('inapplicable', $single[0], $context);
+                $winners[] = 'group';
+            } else {
+                $this->assertSame(['applied', null, 'M2'], $single, $context);
+                $this->assertSame(['inapplicable', 'target-2:refused:target_not_live'], [$group[0], $group[1]], $context);
+                $this->assertSame(['M2:gov:part-ai'], self::annuls($org), "$context: nothing of the group annulment");
+                $winners[] = 'single';
+            }
+        }
+
+        $this->assertCount(self::ROUNDS, $winners);
+    }
+
+    public function test_d273_two_group_annulments_at_once_annul_once(): void
+    {
+        for ($round = 1; $round <= self::ROUNDS; $round++) {
+            $org = $this->organisation();
+            self::apply($org, self::renewal($org, ['P1', 'P2'], 'g-1', 'part-r'));
+
+            $results = $this->race([
+                fn () => self::apply($org, self::annulment($org, 'part-r', 'part-a1')),
+                fn () => self::apply($org, self::annulment($org, 'part-r', 'part-a2')),
+            ]);
+
+            $context = "round $round " . json_encode([$results, self::annuls($org)]);
+            $statuses = array_map(static fn (array $r) => $r[0], $results);
+            sort($statuses);
+            $this->assertSame(['applied', 'inapplicable'], $statuses, $context);
+            $this->assertCount(2, self::annuls($org), "$context: one annulment per renewal, from one part");
+        }
+    }
+
     public function test_h2_a_single_renewal_racing_the_group_never_leaves_the_group_half_applied(): void
     {
         for ($round = 1; $round <= self::ROUNDS; $round++) {
