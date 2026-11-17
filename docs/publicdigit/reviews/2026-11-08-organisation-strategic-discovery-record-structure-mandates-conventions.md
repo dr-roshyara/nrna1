@@ -1844,3 +1844,15 @@ Explicit Principal answers of 2026-11-17 to a direct question.
 | D-281 | **PBDIGIT-383 S-10 and S-11 are removed now:** `GET /test/generate-slug` (self-generated voter slug) and `GET /elections/{slug}/debug-tenant`, test-first. Exploitability is verified and recorded in the slice. | direct, 2026-11-17: "Remove it now" |
 
 **Next free: D-282.**
+
+### 11.154 Decisions D-282 … D-284 (PBDIGIT-383)
+
+Source: `docs/publicdigit/architecture/reviews/2026-11-17-pbdigit383-s11b-s12-s13-decision-paper.md` (`3f8334ded`). Explicit Principal answers of 2026-11-17 to a direct question.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-282 | **Ratifies the removal of `v/{vslug}/test` (S-10's companion) and `elections/{slug}/auth-test` (S-11b)**, done beyond D-281's wording in `2132c1d65`. Both stay removed. | direct, 2026-11-17: "Ratify both removals" |
+| D-283 | **S-12: the unauthenticated Governance API v1 routes (`routes/api/governance_v1.php`) are retired.** Governance S3 will publish accepted read contracts (P-14). | direct, 2026-11-17: "A: retire them" |
+| D-284 | **S-13: harden now, retire later.** The legacy committee-management and member geography / search routes get `ensure.organisation` and URL-organisation-scoped bindings now. They are retired when Governance S3 / Organisation S4 replace them. **The owner/admin role remains only legacy screen access (D-104), never Governance authority (D-167).** | direct, 2026-11-17: "B: harden, retire later" |
+
+**Next free: D-285.**
