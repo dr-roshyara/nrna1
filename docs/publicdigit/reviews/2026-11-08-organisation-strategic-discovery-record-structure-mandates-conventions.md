@@ -1833,3 +1833,14 @@ Source: `docs/publicdigit/architecture/reviews/2026-11-17-session-a-decision-pac
 | D-279 | **PBDIGIT-368:** the debug routes (**S-8**, with **S-9**) are **removed now**. The legacy committee screens and API (**S-3, S-4, S-5**) are **retired**, coordinated with Session B; Governance S3 replaces them. **No owner/admin authority shortcut** (D-167). S-6, S-7: later slices. | direct, 2026-11-17: "Retire S-3/4/5; remove S-8 now" |
 
 **Next free: D-280.** Membership S2 acceptance (G1-1) remains with the Principal.
+
+### 11.153 Decisions D-280 … D-281 (root-unit identity; PBDIGIT-383 S-10, S-11)
+
+Explicit Principal answers of 2026-11-17 to a direct question.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-280 | **The root unit's identity (D-276) is derived from the organisation:** `rootUnitId = UUID v5(fixed PublicDigit namespace, organisation id)`. The interim `UnitsAsAt` adapter returns it; **Organisation S4 creates its root unit with exactly that id** (no temporary id, no remapping). **One contract test**, run against the interim adapter and later against S4's, proves they agree; roots of two organisations never coincide. | direct, 2026-11-17: "Derived from the org id" |
+| D-281 | **PBDIGIT-383 S-10 and S-11 are removed now:** `GET /test/generate-slug` (self-generated voter slug) and `GET /elections/{slug}/debug-tenant`, test-first. Exploitability is verified and recorded in the slice. | direct, 2026-11-17: "Remove it now" |
+
+**Next free: D-282.**
