@@ -1,6 +1,6 @@
 # PBDIGIT-383: Security findings found during the D-279 retirement (outside D-279's scope)
 
-**Status:** OPEN · **S-10, S-11 (+ S-11b `elections/{slug}/auth-test`) REMOVED 2026-11-17** (D-281, test-first; guide `http/04`); S-12, S-13 await a decision · *history:* OPEN (found 2026-11-17 by Session A, by reading the loaded route list and code) · **Kind:** security · **Needs:** a Principal fix / retire decision per finding · **Not changed:** none of these was touched
+**Status:** OPEN · **S-10, S-11 REMOVED 2026-11-17 (D-281)**; **`v/{vslug}/test` and S-11b `elections/{slug}/auth-test` also removed: AWAITING PRINCIPAL RATIFICATION** (not named in D-281); **S-12 reproduced as dormant (500, no data); S-13 policy-gated**; decision paper `docs/publicdigit/architecture/reviews/2026-11-17-pbdigit383-s11b-s12-s13-decision-paper.md` · *history:* OPEN (found 2026-11-17 by Session A, by reading the loaded route list and code) · **Kind:** security · **Needs:** a Principal fix / retire decision per finding · **Not changed:** none of these was touched
 
 | # | Finding | Evidence | Severity (by reading; not exploited) | Context |
 |---|---|---|---|---|

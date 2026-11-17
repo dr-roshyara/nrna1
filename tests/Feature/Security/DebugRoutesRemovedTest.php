@@ -39,14 +39,33 @@ final class DebugRoutesRemovedTest extends TestCase
      * create a voter slug outside the code and eligibility flow (and deactivate its other slugs); `v/{vslug}/test` and
      * `elections/{slug}/debug-tenant` returned voter / election diagnostics. No route may be named `test.*` or `*debug*`.
      */
-    public function test_s10_s11_no_election_test_or_debug_route_is_registered(): void
+    /**
+     * EXPLICIT list (no naming heuristic, so a legitimate route containing "test" is never forbidden). What this proves:
+     * none of these known diagnostic endpoints, nor a duplicate of one, is registered under any route set. What it
+     * does NOT prove: that no other diagnostic route exists anywhere; that needs review, not a name scan.
+     */
+    private const FORBIDDEN_URIS = [
+        'api/v1/test-auth', 'api/v1/test-post-debug',                                           // S-8
+        'organisations/{organisation}/api/governance/test-auth',                                  // S-8
+        'organisations/{organisation}/api/governance/test-membership',                            // S-8
+        'organisations/{organisation}/api/governance/test-post-debug',                            // S-8
+        'test/generate-slug',                                                                     // S-10 (D-281)
+        'v/{vslug}/test',                                                                         // S-10 companion (awaits ratification)
+        'elections/{election}/debug-tenant',                                                      // S-11 (D-281)
+        'elections/{election}/auth-test',                                                         // S-11b (awaits ratification)
+    ];
+
+    private const FORBIDDEN_NAMES = [
+        'api.v1.test-auth', 'api.v1.test-post-debug', 'api.governance.test-auth', 'api.governance.test-membership',
+        'api.governance.test-post-debug', 'test.generate-slug', 'test.voter.page', 'election.debug-tenant', 'election.auth-test',
+    ];
+
+    public function test_s10_s11_no_known_diagnostic_route_is_registered_by_path_or_name(): void
     {
         $found = [];
         foreach (Route::getRoutes() as $route) {
-            $name = (string) $route->getName();
-            if (preg_match('~(^|/)test/generate-slug$|^v/\{vslug\}/test$|debug-tenant$|/auth-test$~', $route->uri())
-                || str_starts_with($name, 'test.') || str_contains($name, 'debug') || str_ends_with($name, '-test')) {
-                $found[] = $route->uri() . ' (' . $name . ')';
+            if (in_array($route->uri(), self::FORBIDDEN_URIS, true) || in_array((string) $route->getName(), self::FORBIDDEN_NAMES, true)) {
+                $found[] = $route->uri() . ' (' . $route->getName() . ')';
             }
         }
 
