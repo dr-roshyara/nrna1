@@ -96,9 +96,25 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 
 **Addendum (2026-11-17, later):** **no organisation-unit data exists** in the repository, so Q-27's Option A is restated as **A′: the interim adapter knows only the organisation's root unit** (D-114). See `docs/publicdigit/architecture/reviews/2026-11-17-session-a-decision-package-s3-1-security-s2-geography.md` §1–§2.
 
+## 7a. Root-unit identity (D-280)
+
+- **The reference:** `rootUnitId = UUID v5(fixed PublicDigit namespace, organisation id)`.
+  - The namespace is a constant **owned by Organisation's Published Language**.
+  - Governance stores and compares a `UnitRef` (that UUID, with its organisation).
+- **Interim adapter:** answers `{rootUnitId(org)}` for dates on or after the organisation's registration; refuses earlier dates and other organisations.
+- **S4:** creates its root unit with exactly `rootUnitId(org)`. One **contract test** runs against the interim adapter now and against S4's later.
+- **Isolation:** `rootUnitId(A) ≠ rootUnitId(B)`; the port answers only for the organisation asked about.
+
 ## 8. Progress
 
 - 2026-11-17: plan written (no code).
+- 2026-11-17:
+  - APPROVED (D-278), with D-276, D-277 and D-280.
+  - **Security gate before S3-1a, satisfied on the backend:**
+    - PBDIGIT-368 S-3 / S-4 / S-5 retired (`f64613ecb`);
+    - S-8 / S-9 (`db8bc1472`, `00bcc5081`);
+    - PBDIGIT-383 S-10 / S-11 (`2132c1d65`).
+  - **Frontend retirement pending with Session B.** S3-1a is next.
 
 ## 9. Next actions
 
