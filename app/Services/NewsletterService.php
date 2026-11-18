@@ -411,6 +411,20 @@ class NewsletterService
             );
         }
 
+        // D-310 / D-312 (COM-04): no new send while frozen. The draft is kept; the attempt is recorded.
+        if (LegacyNewsletterFreeze::isActive()) {
+            NewsletterAuditLog::create([
+                'organisation_newsletter_id' => $newsletter->id,
+                'organisation_id'            => $newsletter->organisation_id,
+                'actor_user_id'              => auth()->id() ?? $newsletter->created_by,
+                'action'                     => 'blocked_by_freeze',
+                'metadata'                   => ['decision' => 'D-310'],
+                'ip_address'                 => request()->ip(),
+            ]);
+
+            throw new InvalidNewsletterStateException(LegacyNewsletterFreeze::MESSAGE);
+        }
+
         $org = $newsletter->organisation;
 
         DB::transaction(function () use ($newsletter, $org) {

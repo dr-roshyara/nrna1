@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\NewsletterAuditLog;
 use App\Models\NewsletterRecipient;
 use App\Models\OrganisationNewsletter;
+use App\Services\LegacyNewsletterFreeze;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -27,6 +28,19 @@ class DispatchNewsletterBatchJob implements ShouldQueue
         $newsletter = OrganisationNewsletter::find($this->newsletterId);
 
         if (! $newsletter || $newsletter->status !== 'queued') {
+            return;
+        }
+
+        // D-312 (COM-04): a campaign queued before or during the freeze does not start. It stays "queued", its
+        // recipients stay "pending", and nothing resumes automatically.
+        if (LegacyNewsletterFreeze::isActive()) {
+            NewsletterAuditLog::create([
+                'organisation_newsletter_id' => $newsletter->id,
+                'organisation_id'            => $newsletter->organisation_id,
+                'actor_user_id'              => $newsletter->created_by,
+                'action'                     => 'held_by_freeze',
+                'metadata'                   => ['decision' => 'D-312'],
+            ]);
             return;
         }
 

@@ -68,6 +68,8 @@ class NewsletterUnsubscribeTest extends TestCase
 
     public function test_unsubscribed_members_excluded_from_recipients_on_dispatch(): void
     {
+        // Sending once authorised again (D-312); the unsubscribe tests above run with the freeze ON.
+        config(['newsletter.legacy_sending_frozen' => false]);
         $activeUser    = User::factory()->create();
         $activeOrgUser = OrganisationUser::create([
             'organisation_id' => $this->organisation->id,
@@ -108,6 +110,8 @@ class NewsletterUnsubscribeTest extends TestCase
 
     public function test_bounced_members_excluded_from_recipients_on_dispatch(): void
     {
+        // Sending once authorised again (D-312).
+        config(['newsletter.legacy_sending_frozen' => false]);
         $activeUser    = User::factory()->create();
         $activeOrgUser = OrganisationUser::create([
             'organisation_id' => $this->organisation->id,

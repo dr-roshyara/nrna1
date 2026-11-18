@@ -8,6 +8,7 @@ use App\Mail\OrganisationNewsletterMail;
 use App\Models\NewsletterAuditLog;
 use App\Models\NewsletterRecipient;
 use App\Models\OrganisationNewsletter;
+use App\Services\LegacyNewsletterFreeze;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -33,6 +34,12 @@ class SendNewsletterBatchJob implements ShouldQueue
         $newsletter = OrganisationNewsletter::with('attachments')->find($this->newsletterId);
 
         if (! $newsletter || in_array($newsletter->status, ['cancelled', 'failed'])) {
+            return;
+        }
+
+        // D-312 (COM-04): a batch in progress sends nothing while frozen. Unsent recipients stay "pending" (they
+        // document what was not sent); the campaign is NOT marked failed.
+        if (LegacyNewsletterFreeze::isActive()) {
             return;
         }
 

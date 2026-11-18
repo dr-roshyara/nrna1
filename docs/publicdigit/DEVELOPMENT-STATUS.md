@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `fdcd9f2b5` (2026-11-18): docs(newsletter): record D-310: freeze new legacy newsletter sends until COM-03 is settled; send path inspected, enforcement proposed, not implemented |
-| Commits | 138 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 21 (count only) |
-| Next free decision number | D-312 |
-| Backlog items | 235: open 163 · done 58 · other 14 |
+| HEAD | `006f57af3` (2026-11-18): docs(platform): record D-311 (Owner, Administrator, Governance Engineer; hybrid authority) and the strategic/tactical proposal: Platform owns it, Geography authority stays a D-84 steward appointment (PBDIGIT-360) |
+| Commits | 139 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 32 (count only) |
+| Next free decision number | D-313 |
+| Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-312 / PBDIGIT-390 DONE:** the legacy newsletter freeze is enforced in code (frozen by default; sending refused; queued and in-progress sends stop; unsubscribe unaffected). **Administrator: restart the queue workers after deploying.** Newsletter tests: 72, only the 15 pre-existing failures.
   - **D-311:** three service-provider roles (Owner, Administrator, Governance Engineer), hybrid authority. Proposal `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`: Platform owns it; Geography authority = a D-84 steward appointment; open Q-1 … Q-6. No implementation.
   - **D-310 (COM-04):** the legacy newsletter's new sends are frozen. **Decided, NOT yet enforced in code:** an administrator can still press Send. Open: in-flight campaigns, and the go for the code guard (guide `developer_guide/newsletter/11`).
   - **D-309 and tests G1, G2:** a committee end on the day a recorded term starts is refused (confirms the code); the same-day refusals are proven to change nothing. Governance 150 tests. S3-1b still awaits your acceptance.

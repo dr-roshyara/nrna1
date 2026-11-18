@@ -2020,3 +2020,13 @@ Explicit Principal decision of 2026-11-18, on the Principal DDD Architect's reco
 | D-311 | **PublicDigit distinguishes three service-provider roles: Owner, Administrator, Governance Engineer. The Governance Engineer authority model is HYBRID (option C).**<br>(1) The Owner defines the Governance Engineer role and its **maximum** permissible authority.<br>(2) The Owner appoints individual Governance Engineers.<br>(3) Each appointment states the person's actual authority and scope.<br>(4) A Governance Engineer has **only** the authority explicitly assigned; holding the role grants nothing by itself.<br>(5) Administrator privileges do not imply governance authority.<br>(6) Platform-wide authority stays separate from each organisation's own authority: a platform appointment never grants authority inside an organisation.<br>(7) Authority assignments and their exercise are traceable.<br>A Governance Engineer **may be assigned** platform-level Reference Geography authority (source stewardship, official publication) within an explicit scope.<br>**Not decided:** the permission matrix; appointment and removal procedure; temporary or permanent authority; multiple scopes; how the Owner itself is recorded (P-1, PBDIGIT-360); implementation. **No code, migration or permission change is authorised.** | Principal, 2026-11-18: "Accepted — Hybrid Option C" (relayed by the Principal DDD Architect) |
 
 **Next free: D-312.**
+
+### 11.170 Decision D-312 (COM-04 freeze enforced in code; queued sends stop)
+
+Explicit Principal decision of 2026-11-18, answering Session A's questions 1 and 2 on D-310.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-312 | **(1) The D-310 freeze is ENFORCED IN CODE, test-first,** as proposed in `developer_guide/newsletter/11-com-04-sending-freeze.md`. One flag, `newsletter.legacy_sending_frozen`, is **frozen by default** (a missing value means frozen); sending through `NewsletterService::dispatch()` is refused while frozen, and the draft is kept.<br>**(2) Campaigns already queued or in progress STOP:** the batch jobs send nothing while frozen; recipients not yet sent stay `pending` and the campaign is not marked failed.<br>Unsubscribe, bounce handling, transactional mail, queues and mail configuration are not changed. **Lifting the freeze** is an administrator act, taken only after the Principal's explicit authorisation (D-310). | Principal, 2026-11-18: "yes, enforce the freeze in code and stop queued sends" |
+
+**Next free: D-313.**

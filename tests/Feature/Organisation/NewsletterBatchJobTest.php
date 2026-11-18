@@ -28,6 +28,8 @@ class NewsletterBatchJobTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // These tests describe sending once it is authorised again; the freeze itself is NewsletterSendingFreezeTest (D-312).
+        config(['newsletter.legacy_sending_frozen' => false]);
 
         $this->organisation = Organisation::factory()->create();
         $this->admin        = User::factory()->create();
