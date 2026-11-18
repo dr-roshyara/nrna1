@@ -12,4 +12,9 @@ enum ApplicationRefusal: string
     case DocumentNotFiled = 'document_not_filed';
     case FoundingRegistrarAlreadyRecorded = 'founding_registrar_already_recorded';
     case UnknownOrgan = 'unknown_organ';
+    case UnknownPosition = 'unknown_position';
+    case UnknownResolution = 'unknown_resolution';
+    case IdAlreadyUsed = 'id_already_used';
+    /** D-66, D-145: abolition and the organ's end end terms as rule effects; a caller cannot claim them */
+    case ReasonIsARuleEffect = 'reason_is_a_rule_effect';
 }
