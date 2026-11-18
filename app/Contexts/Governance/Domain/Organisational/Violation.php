@@ -28,4 +28,13 @@ enum Violation: string
     case TenureNotFound = 'tenure_not_found';
     case TenureAlreadyEnded = 'tenure_already_ended';                    // D-24: never revived
     case VacancyNeedsADecision = 'vacancy_needs_a_decision';             // D-24
+    // S3-1a-3: Resolution, Part, CompetenceEvaluation, Correction
+    case ResolutionNeedsAPart = 'resolution_needs_a_part';
+    case DuplicatePart = 'duplicate_part';
+    case PartNotFound = 'part_not_found';
+    case AttachmentNotCovering = 'attachment_not_covering';              // asserted: the organ's unit on the decision date
+    case SittingMismatch = 'sitting_mismatch';                           // asserted: this Resolution's sitting
+    case RecorderMismatch = 'recorder_mismatch';                         // asserted: this Resolution's recorder
+    case NothingToCorrect = 'nothing_to_correct';
+    case CorrectionNeedsEvidence = 'correction_needs_evidence';          // GC-7
 }

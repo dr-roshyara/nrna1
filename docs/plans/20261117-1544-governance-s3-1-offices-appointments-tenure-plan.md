@@ -61,7 +61,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 
 ## 5. Task checklist (strict TDD; each its own commit, guide and evidence)
 
-- [ ] **S3-1a:** domain (pure PHP):
+- [x] **S3-1a:** domain (pure PHP), **done 2026-11-18** (D-294; PBDIGIT-389; guides `developer_guide/governance/01` … `03`):
   - Organ, Position / Tenure (G-I1, Basis, functional-office scope), Resolution parts with competence;
   - invariants and proofs GC-1 … (the relevant GC rows), G-I1, G-I4, G-I7 (per Q-27).
 - [ ] **S3-1b:** application:
@@ -120,6 +120,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
   - **S3-1a-1 done:** value objects and Organ, test-first; guide `developer_guide/governance/01`.
   - Open question: what happens to a joint committee when one of its units ends (fails closed meanwhile).
   - **S3-1a-2 done:** Position and Tenure; guide `02`.
+  - **S3-1a-3 done:** Resolution, Part, CompetenceEvaluation, Correction; guide `03`. **S3-1a complete.** S3-1b needs the Principal's go.
 
 ## 9. Next actions
 
