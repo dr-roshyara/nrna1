@@ -9,6 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A): **PBDIGIT-388 DONE; permanent register created**
+*Written by Claude (Session A). Additive.*
+- **Start every session** with `docs/publicdigit/DEVELOPMENT-STATUS.md` and `docs/publicdigit/implementation-roadmap.md`.
+- **Waiting on the Principal:** the S3-1a go; G1-3; production evidence; P-1 / P-3; acceptances (register §G of the status file).
+
 ## 📍 UPDATE (2026-11-18, Session A): **D-291 recorded; P-O-4 complete for its scope (acceptance pending)**
 *Written by Claude (Session A). Additive.*
 - **Waiting on the Principal:**

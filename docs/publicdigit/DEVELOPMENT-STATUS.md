@@ -2,20 +2,47 @@
 
 | | |
 |---|---|
-| **Purpose** | The single current answer to "where is PublicDigit's development right now?", in business language with evidence pointers |
-| **Type / role** | runtime status reference (mutable); **updated at the end of every Session A step** (Principal instruction, 2026-11-18). **§0 is regenerated automatically** by `.claude/scripts/development-status-sync.php` (Stop hook); the other sections are written by hand. |
-| **Steward** | Session A (backend). Session B updates its own frontend rows. |
-| **Authority** | **none.** It decides nothing. **The decision record** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), **the backlog** and **the evidence folders win where they differ.** Dated snapshots (e.g. `architecture/reviews/2026-11-16-four-context-status-baseline.md`, the decision pack `architecture/reviews/2026-11-18-principal-decision-pack-r1.md`) stay as history. |
-| **Last updated** (manual sections) | 2026-11-18, Session A, after D-291 and the P-O-4 reconciliation. Branch and HEAD: see §0 |
+| **Purpose** | the concise, truthful snapshot: what PublicDigit has, what is in progress, what remains. **The detailed checklist is the permanent register `docs/publicdigit/implementation-roadmap.md`** (88 rows on 2026-11-18). |
+| **Read first** | **every session (Session A and Session B) starts by reading this file and the register** (MEMORY rule, 2026-11-18). |
+| **Updating** | §0 is regenerated automatically (`.claude/scripts/development-status-sync.php`, Stop hook). **The other sections are written by hand at the end of every session**, following register §4. |
+| **Authority** | **none.** It decides nothing. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog and the evidence folders win where they differ. |
+| **Last updated** (manual sections) | 2026-11-18, Session A: PBDIGIT-388 done; register created; sections A–G introduced |
 
-**Status words used:**
-- **designed** (accepted design);
-- **implemented** (code and tests);
-- **verified** (tests re-run, with the date);
-- **accepted** (by Principal decision);
-- **production-ready** (all production gates closed).
+**Eight different states, never merged:**
+- architecture accepted;
+- design completed;
+- implementation in progress;
+- implementation completed;
+- tests passed;
+- independently reviewed;
+- **accepted by the Principal**;
+- **production authorised**.
 
 ---
+
+
+
+## A. What PublicDigit is
+
+**A digitalisation platform for organisations and political parties, with online voting as one option** (the Principal, 2026-11-16, MEMORY; D-100). It serves many independent organisations. Each has its own members, units, committees, forums, newsletters, finances and records, kept separate (D-222).
+- *Wording note:* the brainstorming phrase "geography-based governance platform" is **not** used (D-80, D-147; Revision 1.3 C-7). Geography supports organisations; it does not define them.
+
+## B. Architectural baseline (pointers; the records govern)
+
+| Principle | Where it is decided |
+|---|---|
+| Modular monolith; DDD and Hexagonal (domain pure, application ports, infrastructure adapters) | D-173, D-214 (ratified strategic baseline); PBDIGIT-348 (architecture ratchet) |
+| Bounded-context ownership: Identity · Platform · Organisation · Membership · Governance · Deliberation · Communication · Finance · Reference Geography | D-214 table; Revision 1.3 §6 (working reference, D-290) |
+| Identity owns Person, Account, PersonRef, claims (never membership or authority) | XD-3a; D-200; D-225; D-244 |
+| Membership owns the formal membership lifecycle (ledger) | D-163, D-177, D-287 |
+| Organisation owns units, belonging, placement | D-142, D-172 |
+| Governance owns organs, offices, appointments, decisions, AuthorityCheck; **no authority by default** | D-157, D-167, **D-291** |
+| Reference Geography owns official geography; it is **not** organisation units | D-80, D-93, D-147, D-226 |
+| Finance owns financial facts; Governance owns fee rules | D-220 |
+| Direction rules: Membership never reads Organisation; Deliberation and Communication never read Membership (they get standing through K-4) | D-210 §4 |
+| No feature screen before its backend read contract | P-14 |
+| Audit as the domain-event consumer (BR-5); its scope for the new contexts | *Q-BR5, open* |
+| Explicit cross-context contracts | Revision 1.3 §19 |
 
 <!-- AUTO-STATUS:BEGIN -->
 ## 0. Repository facts (generated automatically; do not edit by hand)
@@ -25,89 +52,102 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `d72d72c8b` (2026-11-18): test(membership): PBDIGIT-388 T-1 … T-10 and the T-11 rename, test-only (RED via reverted mutants, then GREEN); record D-292 (P-O-4 accepted, PBDIGIT-388 authorised) (PBDIGIT-388) |
-| Commits | 115 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 23 (count only) |
+| HEAD | `b018fa406` (2026-11-18): test(membership): complete PBDIGIT-388: T-11 admission-term test moved unchanged; mutation re-run (1695 killed, 197 escaped, 0 new); evidence and records (PBDIGIT-388) |
+| Commits | 116 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 21 (count only) |
 | Next free decision number | D-293 |
 | Backlog items | 234: open 162 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
-## 1. Overview
+## C. Status by bounded context
 
-| Context | Designed | Implemented | Accepted | Production-ready | Next step |
-|---|---|---|---|---|---|
-| **Reference Geography** | yes (D-93, D-226; gate closed D-267) | yes (G-0 … G-8; G-M2) | partly: G-0 … G-8 (G-4, G-6c with conditions); **PBDIGIT-355, 369, 370 awaiting acceptance** | **no**: P-1, P-3 open; P-2 control accepted (D-288), baseline unsigned; P-4 / P-5 later; **no reference data loaded** | Principal: G1-4, P-1, P-3 |
-| **Platform: migration control** | yes (D-251 … D-256) | yes (PBDIGIT-359) | **control accepted (D-288)** | **baseline NOT signed: production migrations LOCKED** | production-state evidence; decisions F-1, F-2, Q-C (architecture-based review) |
-| **Membership** | yes (M-TDD-01; D-177; plan D-236) | yes (S2-1 … S2-6c) | **yes, with conditions (D-287, 2026-11-18)** | **no** (PBDIGIT-385 P-O-3: Organisation calendar, Governance producer, PBDIGIT-359) | follow-ups in PBDIGIT-385 |
-| ↳ **Membership: what is still missing** | application journey described in the business baseline (**Rev 1.3, working reference**, §10) | **no:** application, completeness check, recommendation, approval, digital card, workflow versions, admission process, placement request; **no route or screen reaches the new ledger** | — | no | decisions C-2, A-1, A-3 / Q-207, B-1, B-2 (after S3, with S4; C-1 / A-2 decided by D-291); **the legacy membership / fee / application code is still routed (two models, G1-3)** |
-| **Governance (new model)** | yes (D-157, D-216; S3-1 plan D-278) | **no** | — | no | **S3-1a, awaiting explicit implementation authorisation** |
-| **Organisation** | partly (§49–§51, M-TDD-01 §6) | no (only the interim root-unit contract, D-276 / D-280, planned in S3-1) | — | no | after S3 |
-| **Membership Forum (Deliberation)** | yes (D-158); widening open (PBDIGIT-347 Q-D1 … Q-D5) | **no** | — | no | after S3, S4 |
-| **Newsletter (Communication)** | yes (D-158, D-213) | **no** (legacy newsletter still live) | — | no; **U-3 legal basis open** | after S3, S4; counsel |
+| Context | Architecture | Implementation | Accepted | Production | Remaining (register rows) | Depends on |
+|---|---|---|---|---|---|---|
+| **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented | **I-3 not accepted** | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-3 acceptance, I-4, recovery, verification) | — |
+| **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-13 | your production evidence |
+| **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
+| **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **none** (new model) | — | no | GOV-01 … GOV-10 | **your go for S3-1a** |
+| **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
+| **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
+| **Newsletter (Communication)** | accepted (D-158, D-213) | none (legacy newsletter live) | — | no; legal U-3 | COM-01 … COM-04 | S3, S4, counsel |
+| **Finance** | narrow scope ratified [DEF]; fee-rule split D-220; wider scope [AGR] | none (legacy fees live) | — | no | FIN-01 … FIN-03 | *A-7, D-132, F-1 … F-8* |
+| **Audit, security, quality** | BR-5 (scope open) | security fixes (D-279 … D-286) | partly | — | QA-01 … QA-09 | — |
 
-## 2. Latest verified test evidence
+## D. Current active work
+
+- **PBDIGIT-388: DONE 2026-11-18** (11 of 11, test-only, no production change).
+  - Mutation run 3: 1,695 killed, 197 escaped (was 206), 0 newly escaped.
+  - Evidence: `membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.
+  - Awaiting your review.
+- **PBDIGIT-385 (S2 proof obligations):**
+  - P-O-1: 17 of 18 proven; 5c is kernel-only (no import exists); 12c is P-O-2;
+  - P-O-4: **accepted (D-292)**;
+  - P-O-2: blocked (S5, S6); P-O-3: blocked (S3, S4, signed baseline); P-O-5: counsel.
+- **Nothing else is in progress in Session A.**
+
+**Latest verified test evidence:**
 
 | Date | Suite | Result |
 |---|---|---|
-| 2026-11-18 | ReferenceGeography unit | 317 OK |
-| 2026-11-18 | ReferenceGeographyPostgres | 186 OK (includes the 20 HTTP feature tests, also run separately: 20 OK) |
-| 2026-11-18 | Membership PostgreSQL cluster | 629 OK |
-| 2026-11-18 | database-free set | 1250 OK |
-| 2026-11-18 | Architecture | 369; **4 failures = known Election (PBDIGIT-358)** |
-| 2026-11-18 | Membership S2 rule tests (`ScheduledResignationTest`, `HeldExclusionTest`, `ApplyPushedPartTest`) | 21 / 7 / 46 OK |
-| 2026-11-18 | PBDIGIT-359 migration-approval control (unit / wiring / PostgreSQL) | 65 / 9 / 17 OK |
+| 2026-11-18 | database-free set | **1,266 OK** |
+| 2026-11-18 | Membership Organisational unit (coverage run) | 643 OK |
+| 2026-11-18 | Architecture | 370; **4 failures, the known Election ones (PBDIGIT-358)** |
+| 2026-11-18 | Membership PostgreSQL cluster | 629 OK (earlier the same day) |
+| 2026-11-18 | ReferenceGeography unit / PostgreSQL / HTTP | 317 / 186 / 20 OK |
+| 2026-11-18 | migration-approval control (unit / wiring / PostgreSQL) | 65 / 9 / 17 OK |
+| 2026-11-18 | mutation, Membership Domain + Application | run 3: MSI 86 %, 0 skipped |
 
-## 3. Decisions waiting for the Principal
+## E. Implementation roadmap (accepted order; not an authorisation)
 
-| ID | Question | Recommendation (not a decision) | Unblocks |
-|---|---|---|---|
-| **G1-4 signing** | sign the production baseline. **D-288: control accepted; signing postponed.** Architecture-based review of all 267 entries: `platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` (READY 12 · REVIEW REQUIRED 200 · BLOCKED 16 · UNVERIFIED 39) | first obtain production-state evidence (engine; applied migrations; whether F-1 ran) | every production migration; P-1 B |
-| **F-1** (PBDIGIT-386) | legacy `2026_04_15_140049` marks every active member with an unpaid fee as **exempt** (irreversible). **D-289: option A, production state first** | harmless if `members` is empty (Membership is in development); one query: `SELECT count(*) FROM members;` | signing |
-| **F-2** (PBDIGIT-387) | legacy `2026_05_19_215036` creates a table named `false`. **D-289: option A, production state first** | then a no-op (pending) or a forward removal (applied), test-first | signing |
-| ~~Q-C~~ | **decided (D-289, B):** class L, live Election product (109 migrations) | — | — |
-| **P-1** | who is Platform Owner (PBDIGIT-360) | B: audited Platform record | official Geography publication |
-| **P-3** | reference-data sources | accept CLDR 47; send M49 / ISO requests; supply Nepal documents | real Geography data |
-| **G1-3** | legacy application / fee / newsletter code freeze | needs a precise definition: development freeze vs. live operation | stops a second membership model |
-| **S3-1a** | explicit implementation authorisation | ready (D-269, D-278) | Governance, then everything after |
-| PBDIGIT-384 | fix or retire the member-geography routes early (changes D-284 timing) | retire, test-first; check other consumers first | — |
-| PBDIGIT-355 / 369 / 370 | acceptance | conditional (real-data browser checks) | — |
-| Forum Q-D1 … Q-D5; Newsletter U-3 | later | before S5 / S6 design or launch | S5, S6 |
+1. **Membership S2:** accepted (D-287).
+2. **Governance S3:** S3-1 plan approved (D-278); **S3-1a needs your explicit go**.
+3. **Organisation S4.**
+4. **Membership Forum S5.**
+5. **Newsletter S6.**
 
-### 3b. Membership roadmap
+Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
+- **Approving the order authorises no package** (D-266).
+- Each package needs its own plan (EP-01) and your go.
+- Details and dependencies: register §2.
 
-**Roadmap and decision brief:** `docs/publicdigit/membership/2026-11-18-membership-context-implementation-roadmap.md` (items M-1 … M-15).
-- Decisions it asks for, in order: ~~C-1 / A-2~~ (D-291) → G1-3 → A-1 → B-1, B-2 → C-2, A-3 / Q-207.
-- **S2 proof work (2026-11-18):**
-  - the P-O-1 mapping is done (13 of 18 sub-rows proven; 3 small test gaps);
-  - the real 200 / 201 cap is proven, and "writes nothing" is now asserted;
-  - P-O-4 mutation run: **DONE** for Domain and Application (MSI 86 %, 0 skipped), awaiting acceptance. The missing tests it found are in **PBDIGIT-388** (11 items, test-only, no decision needed).
+## F. Restrictions in force
 
-### 3a. The business-rules baseline (Rev 1 → Rev 1.2.1 → **Rev 1.3**)
+- **No production migration and no deployment** without explicit authorisation. **The baseline is unsigned; production migrations are locked** (D-288, D-289).
+- **No signing of the production baseline** without your approval.
+- **No Governance S3-1a implementation** without your explicit go.
+- **No change to accepted business rules** without a recorded decision. Revision 1.3 is a working reference only (D-290).
+- **No feature screen before its accepted backend read contract** (P-14).
+- **No push and no merge** without your approval.
 
-- **Current working reference (2026-11-18): Revision 1.3** (`architecture/publicdigit-principal-ddd-architecture-revision-1.3.md`). It is a narrow correction pass after the Principal DDD review (precedence, contradiction count, step classes, three ownerships, former-member access, access-control questions, status as of 18 November).
-- **Correction report:** `architecture/reviews/2026-11-18-…-revision-1.3-correction-report.md`. Revision 1.2.1 is unchanged.
+## G. Next Principal decisions (yours; not decided here)
 
-- **Status:** `docs/publicdigit/architecture/publicdigit-principal-ddd-architecture-revision-1.2.1.md` is **DRAFT, NOT RATIFIED**.
-  - It derives from `architecture/brainstorming/20261117_1028_principal_ddd_architecture_business_rules_baseline_rev1.md`.
-  - Its reviews: the self-review (C-1 … C-7), the 1.1 correction report, the 1.2 verification report and the 1.2.1 correction report (`architecture/reviews/2026-11-17-…`).
-- **DECIDED (D-290, G1-5 Option A):** a **working reference only**. Each rule enters by its own Principal decision; nothing is implemented because it appears there.
-- **C-1 resolved (D-291, 2026-11-18):** no automatic higher-committee takeover; only an adopted rule or a designation (D-167 unchanged). **A-2b** (an optional rule template) is still open. Open contradictions now: C-2, C-3, C-6.
+| # | Decision | Unblocks |
+|---|---|---|
+| 1 | **The go for Governance S3-1a** | GOV-01 … GOV-05; then Membership's real authority answer |
+| 2 | **G1-3 / X-8: the legacy membership, fee and newsletter code** (inventory first) | MEM-13, COM-04; ends the two-model risk |
+| 3 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
+| 4 | **P-1 (Platform Owner), P-3 (data sources)** | official Geography |
+| 5 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-388, PBDIGIT-355 / 369 / 370, Identity I-3** | closes open records |
+| 6 | Application journey: A-1, B-1, B-2, C-2, A-3 / Q-207 | MEM-07 … MEM-09 (with S4) |
+| 7 | B1 (working-organisation routing): record it as a decision | PL-11 |
+| 8 | Forum Q-D1 … Q-D5; notifications N-1, N-2, A-5, Q-158; Q-BR5; legal U-3; Finance A-7, F-1 … F-8 | S5, S6, Finance |
 
-## 4. Open defects and record issues
+## H. Open defects and record issues
 
-- **Defects:**
-  - PBDIGIT-382 (unknown `/api/v1` → 500, cause not established);
-  - PBDIGIT-384 (member-geography TypeError);
-  - PBDIGIT-358 (4 Election architecture failures);
-  - PBDIGIT-379.
-- **Record issues** (flagged, not yet corrected):
+- **Defects:** PBDIGIT-382, 384, 358 (4 Election architecture failures), 379, 350.
+- **Record issues:**
   - duplicate PBDIGIT-355 (PBDIGIT-374);
-  - PBDIGIT-370's status says DONE while acceptance is pending;
-  - the S3-1 plan title still says PROPOSED.
+  - PBDIGIT-370 says DONE while acceptance is pending;
+  - the S3-1 plan title still says PROPOSED;
+  - **PBDIGIT-340 says "not committed" though `754144edb` exists** (register §5).
 
-## 5. Change log (newest first)
+## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Permanent register created:** `docs/publicdigit/implementation-roadmap.md` (88 rows in 11 workstreams; 15 statuses; maintenance rules §4).
+  - **This file restructured** into sections A–H. A follows the recorded positioning ("digitalisation platform … with online voting as one option"), not "geography-based".
+  - Discrepancies recorded: PBDIGIT-340; B1 without a D-number.
   - **PBDIGIT-388 DONE** (11 of 11, test-only; no production change).
     - Mutation run 3: 1,695 killed, 197 escaped (was 206), 0 newly escaped.
     - Regression: 1,266 database-free tests OK; Architecture 370 with the 4 known Election failures.

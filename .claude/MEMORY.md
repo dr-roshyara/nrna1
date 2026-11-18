@@ -11,6 +11,10 @@
   - **Update it at the end of every step**: overview row, latest verified tests, waiting decisions, and a change-log line.
   - The Principal's words: "is there any written document about actual status of the development, update it … update it everytime."
   - It decides nothing; the decision record, the backlog and the evidence win where they differ.
+  - **The permanent TODO register is `docs/publicdigit/implementation-roadmap.md`** (Principal, 2026-11-18).
+    - Every capability has a row: owner, dependencies, decisions, status (15 fixed values), authorisation, acceptance, evidence.
+    - **Every session (A and B) starts by reading DEVELOPMENT-STATUS.md and the register, and ends by updating both** (register §4).
+    - **Planned ≠ authorised. Rows are never deleted.**
   - **§0 is automatic** (2026-11-18): `.claude/scripts/development-status-sync.php` runs at every Stop hook and regenerates the AUTO-STATUS block (repository facts only). The manual sections still need a hand update each step; the hook reminds you.
 
 ## Frontend facts (Session B, 2026-11-16)

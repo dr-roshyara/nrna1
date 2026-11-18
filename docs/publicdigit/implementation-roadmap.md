@@ -1,0 +1,240 @@
+# PublicDigit implementation roadmap and TODO register (permanent)
+
+| | |
+|---|---|
+| **Purpose** | One permanent list of **every capability PublicDigit must eventually have**, with owner, dependencies, decisions, authorisation and completion evidence. **Nothing leaves this list because a session ends.** |
+| **Companion** | `docs/publicdigit/DEVELOPMENT-STATUS.md`, the concise current snapshot. This register is the detailed checklist. |
+| **Authority** | **none.** Planned ≠ authorised. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog (`docs/publicdigit/backlog/`) and Revision 1.3 (working reference, D-290) win where they differ. |
+| **Created** | 2026-11-18 by Session A. Seeded from the decision record (D-1 … D-292), the backlog, Revision 1.3, the Membership roadmap and the four-context baseline. **Rows with no verified evidence say so.** |
+| **Maintenance** | the rules in §4; every session updates it (Session A backend rows, Session B frontend rows) |
+
+## 1. How to read a row
+
+**Columns:**
+- **ID**;
+- **Capability** (what, and why it matters);
+- **Owner** (bounded context);
+- **Depends on**;
+- **Decisions** (accepted, or pending in *italics*);
+- **Backlog**;
+- **Status**;
+- **Auth** (is implementation authorised?);
+- **Done when** (acceptance);
+- **Evidence**.
+
+**Statuses** (exactly these):
+
+| Status | Meaning |
+|---|---|
+| `NOT_ANALYSED` | not yet looked at |
+| `NEEDS_BUSINESS_DECISION` | a Principal decision is missing |
+| `NEEDS_ARCHITECTURE_DESIGN` | strategic placement or contract missing |
+| `NEEDS_TACTICAL_DESIGN` | model, aggregates or contract detail missing |
+| `BLOCKED_BY_DEPENDENCY` | waits for another row |
+| `PLANNED_NOT_AUTHORISED` | designed or ready to plan, but not authorised |
+| `READY_FOR_AUTHORISATION` | a plan or design is accepted; only the go is missing |
+| `AUTHORISED` | authorised, not started |
+| `IN_PROGRESS` | being built |
+| `IMPLEMENTED_AWAITING_TESTS` | built, proof incomplete |
+| `TESTED_AWAITING_REVIEW` | proven, awaiting review |
+| `REVIEWED_AWAITING_ACCEPTANCE` | reviewed, awaiting the Principal |
+| `ACCEPTED` | accepted by the Principal |
+| `PRODUCTION_AUTHORISED` | may run in production |
+| `CANCELLED_OR_SUPERSEDED` | no longer wanted, or replaced |
+
+**Auth values:**
+- **no** = not authorised;
+- **yes** = authorised (the source is named);
+- **dev/test** = authorised for development and test only.
+
+## 2. Dependencies and phases (planning only; never permission)
+
+**Accepted order (D-266, with the D-269 exception):**
+
+```
+Membership S2 (accepted D-287) → Governance S3 (S3-1 may run in parallel, D-269) → Organisation S4 → Membership Forum S5 → Newsletter S6
+Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel throughout.
+```
+
+**Key dependencies:**
+- **Identity** (Person, PersonRef) → every person-facing capability.
+- **Governance AuthorityCheck** → every act needing competence: admission (D-149), moderation (D-150), sending (D-58), placement (D-172).
+- **Organisation units and belonging (K-4, T-2)** → placement, forum reading, newsletter audience (D-213).
+- **Membership standing** reaches Deliberation and Communication **through K-4**; those contexts compute `InForceUnrestricted` (D-210 §4, D-177 §12).
+- **Finance** contracts → any fee or payment screen.
+- **P-14** → no feature screen before its backend read contract.
+
+**Can run in parallel now:**
+- Geography production readiness (decisions and external permissions);
+- Governance S3-1a (once you give the go);
+- Platform operations readiness.
+
+**Must wait:** S4 after S3; S5 and S6 after S3 and S4; Finance after its design and its place in the order (*A-7*).
+
+## 3. The register
+
+### A. Identity and Account
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| ID-01 | Canonical Person and the platform-context person reference (G-0) | Identity | — | XD-3a, D-225, D-226 | PBDIGIT-346 G-0 | `IMPLEMENTED_AWAITING_TESTS`: implemented; production rollout gated by its migration header | dev/test | rollout approved; migration signed | migration `2026_11_13_100000`; guide identity/01 |
+| ID-02 | Organisation PersonRef (I-1) | Identity | ID-01 | D-200, D-244 | PBDIGIT-349 | `TESTED_AWAITING_REVIEW` (the story: "I-1 DONE 2026-11-15") | dev/test (D-244) | Principal acceptance; production authorisation | migration `610000`; guide identity/02 |
+| ID-03 | Claims and bindings: issue, replace, revoke (I-2) | Identity | ID-02, Governance `manage-claims` (D-196) | D-196, D-200, D-244 | PBDIGIT-349 | `TESTED_AWAITING_REVIEW` ("I-2 DONE 2026-11-15"; production refuses until I-4) | dev/test | as ID-02 | migration `620000` |
+| ID-04 | Claim redemption and binding (I-3) | Identity | ID-03 | D-244 | PBDIGIT-349 | `TESTED_AWAITING_REVIEW` ("implemented, NOT ACCEPTED"; review corrections awaiting Principal review; merged `d78090e6f`) | dev/test | Principal acceptance of I-3 | migration `630000` |
+| ID-05 | I-4 and later Identity steps | Identity | ID-04 accepted | D-244 ("I-4 NOT authorised") | PBDIGIT-349 | `PLANNED_NOT_AUTHORISED` | no | separate decision after I-3 | — |
+| ID-06 | Accounts no longer resolved by matching e-mail (replaced by claims) | Identity | ID-04 | — | PBDIGIT-341 | `NEEDS_TACTICAL_DESIGN` ("design first") | no | design accepted; RED → GREEN | — |
+| ID-07 | Social sign-in removal (Google, Facebook) | Identity | — | P-I5 (2026-11-09, recorded in the backlog item) | PBDIGIT-340 | `TESTED_AWAITING_REVIEW` (RED → GREEN reported): **record discrepancy, see §5** | yes (P-I5) | Principal acceptance | commit `754144edb` (route guard) |
+| ID-08 | Account recovery and authentication security (beyond the legacy login) | Identity | ID-01 … ID-04 | XD-3 | — | `NOT_ANALYSED` | no | analysis and design | — |
+| ID-09 | Identity verification (person evidence) | Identity | ID-04 | — | — | `NOT_ANALYSED` | no | — | — |
+
+### B. Platform and organisation onboarding
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| PL-01 | Per-organisation routing and isolation; served-organisation registry | Platform | — | D-193, D-222, D-235 | PBDIGIT-345 | `ACCEPTED` (D-235; "not production-ready") | yes (done) | — | PBDIGIT-345 evidence |
+| PL-02 | Restore drills and backup-copy protections (go-live blocker) | Platform | PL-01 | — | PBDIGIT-351 | `PLANNED_NOT_AUTHORISED` | no | drills proven | — |
+| PL-03 | `SchemaState::Migrating` unroutable | Platform | PL-01 | — | PBDIGIT-352 | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| PL-04 | Locator immutability at the database | Platform | PL-01 | — | PBDIGIT-353 | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| PL-05 | Migration-approval control | Platform | — | D-251 … D-256, D-288 | PBDIGIT-359 | `ACCEPTED` (control, D-288) | yes (done) | — | evidence 2026-11-16, 2026-11-18 |
+| PL-06 | Production migration baseline: review, production evidence, signature | Platform / Principal | PL-05; three production queries | D-288, D-289; *F-1, F-2 changes; signing scope* | PBDIGIT-359, 386, 387 | `NEEDS_BUSINESS_DECISION` | no | signed by the Principal | reviews `platform/reviews/2026-11-18-g1-4-*` |
+| PL-07 | Platform Owner authority | Platform | PL-06 (option B needs a migration) | D-84; *P-1* | PBDIGIT-360 | `NEEDS_BUSINESS_DECISION` | no | adapter test-first | — |
+| PL-08 | Organisation creation and the founding application | Platform / Organisation | PL-01 | D-148, D-174, D-185 | PBDIGIT-345 (task 5) | `ACCEPTED` as an evidence slice; not production-ready | — | production authorisation | migration `310000` |
+| PL-09 | PublicDigit operator organisation vs customer organisations; bootstrap rules | Platform | PL-01, PL-07 | — | — | `NOT_ANALYSED` | no | — | — |
+| PL-10 | Organisation joining, invitations, affiliation (**not** membership) | Organisation | ID-04 | D-104 (workspace access), D-196 | PBDIGIT-367 (discovery only) | `NEEDS_TACTICAL_DESIGN` | no | design accepted | — |
+| PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | PL-01, PL-10 | **B1 "approved earlier" in brainstorming S0; no D-number located in the register** | — | `NEEDS_BUSINESS_DECISION` (record B1 as a decision, or confirm it) | no | decision recorded; behaviour tested | Revision 1.3 §18.1 |
+| PL-12 | Organisation lifecycle (suspension, closure) | Organisation / Platform | PL-01 | — | — | `NOT_ANALYSED` | no | — | — |
+| PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | S4 | D-239 | — | `BLOCKED_BY_DEPENDENCY` (S4) | no | calendar port; executors wired (MEM-06) | — |
+
+### C. Membership
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| MEM-01 | Ledger after admission: renew, suspend, restore, resign (now or scheduled), death, corrections, Governance exclusions, group renewals ≤ 200 | Membership | — | D-177, D-236, D-270 … D-275, **D-287** | PBDIGIT-354 | `ACCEPTED` (with conditions, D-287); **not production-ready** | yes (done) | — | guides 25 … 43 |
+| MEM-02 | S2 proof obligations P-O-1 … P-O-5 | Membership | see row | D-287, D-292 | PBDIGIT-385 | **P-O-1:** 17 of 18 proven, awaiting acceptance. **P-O-4:** `ACCEPTED` (D-292). **P-O-2:** blocked (S5, S6). **P-O-3:** blocked (S3, S4, PL-06). **P-O-5:** legal | per obligation | each closed with evidence | traceability 2026-11-18 |
+| MEM-03 | Tests for implemented rules (T-1 … T-11) | Membership | — | D-292 | PBDIGIT-388 | `TESTED_AWAITING_REVIEW` (done 2026-11-18) | yes (D-292) | Principal review | evidence `2026-11-18-pbdigit388-mutation-rerun` |
+| MEM-04 | Admission guard covers the S2 facts | Membership | — | — | PBDIGIT-355 (guard gap) | `PLANNED_NOT_AUTHORISED` | no | RED → GREEN | — |
+| MEM-05 | Real authority answer behind `AuthorityCheckPort` | Governance → Membership | GOV-01 … GOV-04 | D-238, D-278 (S3-1e) | — | `BLOCKED_BY_DEPENDENCY` (S3-1) | no | contract test | — |
+| MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | PL-13 | D-239 | PBDIGIT-385 P-O-3 | `BLOCKED_BY_DEPENDENCY` | no | wiring test | — |
+| MEM-07 | **Application journey:** draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | GOV-*, ORG-*, ID-04 | D-149, D-167, **D-291**; *A-1, B-1, B-2* | — | `NEEDS_BUSINESS_DECISION` | no | decisions → tactical design (EP-01) → build | Revision 1.3 §10 |
+| MEM-08 | Procedure configuration and versions | Membership | MEM-07 | *A-1*; D-1a | — | `NEEDS_BUSINESS_DECISION` | no | as MEM-07 | — |
+| MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3) | Membership + Organisation | ORG-04 | D-172, D-210 §6; *C-2, G-1 … G-3, Q-207* | — | `NEEDS_TACTICAL_DESIGN` (S4) | no | S4 design accepted | — |
+| MEM-10 | Digital membership card | Membership | MEM-07 | *B-7* (external verification) | — | `NEEDS_TACTICAL_DESIGN` | no | — | — |
+| MEM-11 | Former-member read-only history and the ended person's route | Membership | MEM-01 | Revision 1.3 §10.5; *X-7* | — | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| MEM-12 | Member and administrator read contracts (S2 facts) | Membership | — | P-14 | PBDIGIT-365 (request) | `NEEDS_TACTICAL_DESIGN` | no | accepted read contract | — |
+| MEM-13 | Legacy membership / fee / application code: disposition | Membership (legacy) | inventory first | *G1-3 / X-8* | PBDIGIT-322, 386 | `NEEDS_BUSINESS_DECISION` | no | decision recorded | — |
+| MEM-14 | Death fact vs membership end | Membership | — | — | PBDIGIT-356 | `NOT_ANALYSED` | no | — | — |
+| MEM-15 | Void report notification | Membership + Communication | S6 | D-243 | PBDIGIT-357 | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+| MEM-16 | Attested import (history without a term) | Membership | — | D-177 §3 | P-O-1 row 5c | `NOT_ANALYSED` | no | import use case and tests | kernel tests only |
+| MEM-17 | "Struck off for non-payment" classification | Membership / Finance | FIN-01 | *D-217 open point* | — | `NEEDS_BUSINESS_DECISION` | no | before Finance design | — |
+
+### D. Organisation structure and placement
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| ORG-01 | Organisation bounded context (S4) | Organisation | S3 | D-142, D-156, D-266 | — | `NEEDS_TACTICAL_DESIGN` | no | S4 plan (EP-01) | — |
+| ORG-02 | Units, root unit (identity derived from the organisation id), hierarchy, unit lifecycle | Organisation | ORG-01 | D-114, D-276, **D-280** | — | `NEEDS_TACTICAL_DESIGN` (interim root-unit adapter planned in S3-1) | no | contract test interim = S4 | S3-1 plan §7a |
+| ORG-03 | `UnitsAsAt` read contract | Organisation | ORG-02 | D-276 | — | `READY_FOR_AUTHORISATION` (interim, inside S3-1) | no | S3-1 contract test | — |
+| ORG-04 | Belonging and placement; initial placement after admission | Organisation | ORG-02, GOV authority | D-142, D-147, D-154, D-172, D-210 §6 | — | `NEEDS_TACTICAL_DESIGN` | no | — | — |
+| ORG-05 | Placement-change (transfer) requests and authorisation; effective dates; history | Organisation | ORG-04 | *A-4*, *A-8* | — | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | ORG-04, MEM-01 | D-210 §4, D-215 | — | `NEEDS_TACTICAL_DESIGN` | no | — | — |
+| ORG-07 | Member directory projection and visibility | Organisation | ORG-06 | *B-5*; [LQ] L-1 | — | `NEEDS_BUSINESS_DECISION` | no | counsel + decision | — |
+| ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | GOV-*, ORG-* | D-284 … D-286 | PBDIGIT-383, 384 | `BLOCKED_BY_DEPENDENCY` (hardened meanwhile) | no | replacement live | — |
+
+### E. Governance
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| GOV-01 | S3-1a domain: organs, positions, tenures, resolutions | Governance | ORG-03 interim | D-157, D-269, D-276, D-277, **D-278**, D-280 | — (plan `docs/plans/20261117-1544-…`) | `READY_FOR_AUTHORISATION` | **no (needs your explicit go)** | RED → GREEN; guide | — |
+| GOV-02 | S3-1b application: commands, registrar bootstrap (D-148) | Governance | GOV-01 | D-148, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
+| GOV-03 | S3-1c persistence, DecisionLog, `governanceClosedThrough` | Governance | GOV-02, PL-05 | D-216, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
+| GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3) | Governance | GOV-03 | D-157 §6.2, D-216 | — | `READY_FOR_AUTHORISATION` | no | — | — |
+| GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | GOV-04 | D-238, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
+| GOV-06 | Acting responsibility (rule or designation only) | Governance | GOV-04 | **D-291**, D-167; *A-2b (template)* | — | `NEEDS_TACTICAL_DESIGN` | no | S3 design | Revision 1.3 §12.3 |
+| GOV-07 | S3-2: participation rule K-7, mandate events, delegation | Governance | GOV-05 | D-157 (delegation deferred) | — | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| GOV-08 | Governance push producer of exclusions and renewals | Governance | GOV-05 | D-257 | — | `PLANNED_NOT_AUTHORISED` | no | end-to-end push test | Membership side done |
+| GOV-09 | Fee rules on file | Governance | GOV-03 | D-220 | — | `NEEDS_TACTICAL_DESIGN` | no | — | — |
+| GOV-10 | Governance read contracts (who holds which office) | Governance | GOV-04 | P-14 | PBDIGIT-378 (frontend readiness) | `NEEDS_TACTICAL_DESIGN` | no | accepted read contract | — |
+
+### F. Reference Geography
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| GEO-01 | G-0 … G-8 domain, stream, revisions, notices, importer | Reference Geography | — | D-93, D-226, D-267 (design closed) | PBDIGIT-346 | `TESTED_AWAITING_REVIEW` (stages accepted; the story is in progress) | — | story closed | 317 unit and 186 PostgreSQL tests OK, 2026-11-18 |
+| GEO-02 | G-M2 read routes (search, history, approval status) | Reference Geography | GEO-01 | D-263 … D-265 | PBDIGIT-369 | `REVIEWED_AWAITING_ACCEPTANCE` | yes (done) | Principal acceptance | 20 HTTP tests OK |
+| GEO-03 | Explorer and G-M2 screens (Session B) | Frontend | GEO-02 | — | PBDIGIT-355 (explorer), 370 | `REVIEWED_AWAITING_ACCEPTANCE` | yes (done) | acceptance; real-data browser check | — |
+| GEO-04 | P-1 Platform Owner | Platform | PL-07 | D-84 | PBDIGIT-360 | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| GEO-05 | P-3 source permissions (CLDR, M49, ISO, Nepal, Germany) | Principal / legal | external replies | D-86, D-87, D-229, D-232 | — | `NEEDS_BUSINESS_DECISION` | no | permissions on file | readiness assessment §3 |
+| GEO-06 | Reference data load and first official publication | Reference Geography | GEO-04, GEO-05, PL-06 | D-267 | PBDIGIT-346 G-8 | `BLOCKED_BY_DEPENDENCY` | no | published, signed migration | — |
+| GEO-07 | P-4 first consumer checkpoint; P-5 Organisation integration (coverage references) | Organisation | ORG-* | D-147, D-267 | — | `BLOCKED_BY_DEPENDENCY` (later release) | no | — | — |
+
+### G. Member experience and administrator experience
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| MX-01 | Navigation, dashboard, My Membership, My Organisation, My Committees, My Forums, profile | Frontend (Session B) over each context's read contract | MEM-12, ORG-06, GOV-10, FOR-* | **P-14**; Revision 1.3 §16 (proposal) | — | `BLOCKED_BY_DEPENDENCY` (no read contracts) | no | each screen after its contract | — |
+| MX-02 | Administrator and financial experience | Frontend | GOV-*, FIN-* | P-14 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+| MX-03 | Frontend baseline: shell, colours, translations, accessibility | Frontend | — | — | PBDIGIT-361, 363, 364 | `IN_PROGRESS` (Session B) | partly | per item | — |
+
+### H. Forum (Deliberation)
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| FOR-01 | Unit forums: read (belonging in the unit or below), post (K-7 or the default), forum open (moderator coverage T-1) | Deliberation | ORG-06, GOV-04, GOV-07 | D-150 … D-153, D-158, D-161, D-216 | — | `BLOCKED_BY_DEPENDENCY` (S3, S4) | no | S5 plan | Revision 1.3 §14 |
+| FOR-02 | Moderation (hidden, never deleted; review waits for a named body) | Deliberation | GOV-04 | D-53 as amended by D-167 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+| FOR-03 | Hybrid forum widening: topics, feed, following, public reading, groups, guest posting, official answers | Deliberation | FOR-01 | *Q-D1 … Q-D5* | PBDIGIT-347 | `NEEDS_BUSINESS_DECISION` | no | decisions recorded | — |
+| FOR-04 | Forum notifications (routing D-158 §4; recipients, defaults, records) | Communication | FOR-01, COM-01 | D-158 §4; *N-1, N-2, A-5, Q-158, Q-BR5* | — | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| FOR-05 | Access after termination or transfer; contributions preserved | Deliberation | FOR-01, ORG-05 | Revision 1.3 §10.5, §14 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+
+### I. Newsletter and publications (Communication)
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | ORG-06, GOV-04 (editor) | D-58, D-151, D-158, D-213, D-216 T-4 | — | `BLOCKED_BY_DEPENDENCY` (S3, S4) | no | S6 plan | — |
+| COM-02 | Opt-out per series; editors see counts only | Communication | COM-01 | D-151 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+| COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | counsel | D-151 [LQ], D-158; U-3 | — | `NEEDS_BUSINESS_DECISION` (counsel) | no | counsel's answer recorded | — |
+| COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | MEM-13 | *G1-3 / X-8* | PBDIGIT-362 (footer signup, done) | `NEEDS_BUSINESS_DECISION` | no | — | — |
+
+### J. Finance
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| FIN-01 | Finance strategic and tactical design: membership fees and payments first | Finance | GOV-09 | D-146, D-163, D-220; *A-7, D-132 ARB act, F-1 … F-8* | — | `NEEDS_BUSINESS_DECISION` | no | design accepted | Revision 1.3 §13 |
+| FIN-02 | Fee assessments, payments, receipts, balances, waivers, adjustments, member financial view | Finance | FIN-01 | as FIN-01 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
+| FIN-03 | Donations and contributions; expenses and budgets; statements | Finance | FIN-02 | [AGR] scope; *A-9* | PBDIGIT-332 (contribution points: Product Owner decision) | `NEEDS_BUSINESS_DECISION` | no | — | — |
+
+### K. Audit, security and platform quality
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| QA-01 | Legacy security findings (committees, invitations, debug routes) | Platform | — | D-279, D-281 … D-286 | PBDIGIT-368, 383 | `IN_PROGRESS` (backend fixed; frontend retirement with Session B) | yes | remaining items | security tests |
+| QA-02 | Unknown `/api/v1` paths answer 500; entry-test order | Platform | — | — | PBDIGIT-382 | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| QA-03 | Four known Election architecture failures | Election | — | — | PBDIGIT-358 | `PLANNED_NOT_AUTHORISED` | no | — | Architecture suite: 4 failures |
+| QA-04 | Outbox relay skips events written in the same second | Shared | — | — | PBDIGIT-350 | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| QA-05 | Legacy migration risks F-1 (fee waiver), F-2 (table `false`) | Platform / Principal | PL-06 | D-289 | PBDIGIT-386, 387 | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| QA-06 | Hook and reminder false signals; documentation number collisions | Tooling | — | — | PBDIGIT-379, 374 | `PLANNED_NOT_AUTHORISED` | no | — | — |
+| QA-07 | Audit as the sole domain-event consumer (BR-5) clarification | Architecture | — | *Q-BR5* | — | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| QA-08 | PostgreSQL-only infrastructure proofs (races, outbox, real cap) as their own obligation | Membership | — | D-292 | PBDIGIT-385 | `TESTED_AWAITING_REVIEW` (tests exist: cluster 629 OK, 2026-11-18) | — | acceptance as a separate obligation | membership-pg cluster |
+| QA-09 | Observability, monitoring of stuck executions and clock anomalies | Platform | — | D-210 (4) [EXT] | — | `NOT_ANALYSED` | no | — | — |
+
+## 4. Maintenance rules (every session, Session A and Session B)
+
+At the **start** of a session, read `DEVELOPMENT-STATUS.md` and this register.
+
+At the **end** of a session:
+1. Update `DEVELOPMENT-STATUS.md`. §0 is automatic; update the manual sections by hand.
+2. Update the rows you touched here: status, evidence, commit.
+3. **Mark a row `ACCEPTED` only on a recorded Principal decision.** Mark it done only with evidence.
+4. **Add newly discovered work as a new row**, linked to a backlog item.
+5. Record blockers and missing decisions in the row.
+6. Keep backlog references current.
+7. Update the developer guide of the step.
+8. Record commits and **the tests actually run, with their results**.
+9. Name the exact next actionable row in `DEVELOPMENT-STATUS.md`.
+
+**Never delete a row.** A deferred row says why. A cancelled row becomes `CANCELLED_OR_SUPERSEDED` with its reason. A completed row keeps its evidence.
+
+## 5. Record discrepancies found while building this register (2026-11-18)
+
+- **PBDIGIT-340:** its status line says "IMPLEMENTED (working tree, not committed)", but commit `754144edb` ("guard that social sign-in stays removed") exists. The item's own status line was **not changed**; it is for its owner to reconcile.
+- **"B1"** (working-organisation routing) is cited as "approved earlier" (Revision 1.3, source S0), but **no D-number was located** in the decision record.
+- **Duplicate ID PBDIGIT-355** (Membership guard gap vs Geography explorer) is still open as PBDIGIT-374.
