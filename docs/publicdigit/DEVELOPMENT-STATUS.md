@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `6cf289695` (2026-11-18): docs(status): register MX-04, the Membership administrator experience workstream (own view, scoped list, full register only with specific authority), blocked until read contracts and authority rules exist |
-| Commits | 121 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
-| Next free decision number | D-295 |
+| HEAD | `b192395da` (2026-11-18): fix(governance): S3-1a isolation: a Resolution refuses an organ of another organisation; an editor office refuses a unit scope of another organisation (review findings 1 and 2), test-first (PBDIGIT-389) |
+| Commits | 122 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 19 (count only) |
+| Next free decision number | D-300 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -67,7 +67,7 @@
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-13 | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
-| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a done (D-294):** domain model complete; no application, persistence or AuthorityCheck yet | — | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b authorised (D-297)**, in progress; no persistence or AuthorityCheck yet | S3-1a yes (D-295) | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
 | **Newsletter (Communication)** | accepted (D-158, D-213) | none (legacy newsletter live) | — | no; legal U-3 | COM-01 … COM-04 | S3, S4, counsel |
@@ -85,7 +85,7 @@
   - P-O-4: **accepted (D-292)**;
   - P-O-2: blocked (S5, S6); P-O-3: blocked (S3, S4, signed baseline); P-O-5: counsel.
 - **PBDIGIT-388 ACCEPTED (D-293).**
-- **Governance S3-1a: IN PROGRESS (D-294, PBDIGIT-389).** **S3-1a DONE** (Organ; Position and Tenure; Resolution, competence evidence, corrections), awaiting your review. **S3-1b needs your go.**
+- **Governance S3-1a: ACCEPTED (D-295, PBDIGIT-389)**, not production-ready. **S3-1b: AUTHORISED (D-297)**, in progress. S3-1c … S3-1e need their own go. Joint committee: D-296. Committee-kind rule and Events & Calendar: deferred (D-298, D-299).
 
 **Latest verified test evidence:**
 
@@ -125,7 +125,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | ~~The go for Governance S3-1a~~ **given (D-294), S3-1a done**. **Next: review S3-1a; the go for S3-1b (application, registrar)**; the joint-committee question | GOV-02 … GOV-05; then Membership's real authority answer |
+| 1 | ~~S3-1a go~~ (D-294), ~~S3-1a acceptance~~ (D-295), ~~S3-1b go~~ (D-297), ~~joint committee~~ (D-296). **Next: review S3-1b; the go for S3-1c (persistence, DecisionLog)** | GOV-02 … GOV-05; then Membership's real authority answer |
 | 2 | **G1-3 / X-8: the legacy membership, fee and newsletter code** (inventory first) | MEM-13, COM-04; ends the two-model risk |
 | 3 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
 | 4 | **P-1 (Platform Owner), P-3 (data sources)** | official Geography |
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Decisions D-295 … D-299 recorded:** S3-1a ACCEPTED (D-295); joint committee: the constitution or a formal resolution decides, otherwise wait (D-296); S3-1b AUTHORISED (D-297); committee-kind rule DEFERRED (D-298); Events & Calendar DEFERRED (D-299).
   - **S3-1a review:** two isolation defects found in its own code and **fixed test-first** (a Resolution with another organisation's organ; an editor scoped to another organisation's unit). Domain 53 tests; mutation 398 of 415 killed. **S3-1a awaits your acceptance;** S3-1b needs its go; the joint-committee question is open.
   - **Register MX-04 added:** the Membership administrator experience is a planned workstream (own view · scoped list · full register only with specific authority). It is blocked until the read contracts and authority rules exist; no screens.
   - **S3-1a-3 done; S3-1a COMPLETE.** Resolution, Part, CompetenceEvaluation, Correction (GD-1, D-12, the four elements, GC-5, GC-7, GC-8). Domain: 50 tests; mutation 389 of 406 killed.

@@ -1,6 +1,6 @@
 # PBDIGIT-389: Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder
 
-**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE 2026-11-18** (implementation; Principal review pending). S3-1b … S3-1e need their own go · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
+**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE and ACCEPTED 2026-11-18 (D-295).** **S3-1b AUTHORISED (D-297).** S3-1c … S3-1e need their own go · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278; root unit D-276, D-280).
 
 ## Steps
