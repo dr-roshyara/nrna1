@@ -1,6 +1,6 @@
 # 15. Service-provider roles (PROPOSED, NOT IMPLEMENTED)
 
-> **Nothing in this guide exists in code.** It explains the proposed design so that developers do not build around it by mistake. The design is `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` (revision 4, self-authored, awaiting independent review). Implementation is **not authorised**.
+> **Nothing in this guide exists in code.** It explains the proposed design so that developers do not build around it by mistake. The design is `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` (revision 5 consolidated, self-authored, awaiting independent review). Implementation is **not authorised**.
 
 ## What exists today
 
@@ -10,14 +10,24 @@
 | `UnestablishedPlatformOwnerAuthority` (production adapter) | `app/Contexts/ReferenceGeography/Infrastructure/` | **refuses everyone** (fail-closed) until the Owner record exists (PBDIGIT-360) |
 | Ed25519 signing and verification | `app/Contexts/Platform/Infrastructure/MigrationApproval/ManifestSigner.php` | the Principal signs on their own machine; the server only verifies (D-288). **Proposed for reuse** by the Owner bootstrap |
 
-## What is decided (D-311, D-313 … D-315)
+## What is decided (D-311, D-313 … D-321)
 
 - Three roles: **Owner**, **Administrator**, **PublicDigit Governance Engineer**. **A role grants nothing by itself.**
 - The Owner is D-84's platform owner, kept in an append-only Platform record.
 - Geography authority comes only from a D-84 steward appointment (unscoped).
 - Governance Engineer appointments: open-ended with an optional end, several per person, only the Owner appoints and ends them.
+- **D-316:**
+  - the Principal's signature establishes the initial Owner, and an Administrator only executes the bootstrap;
+  - "unable to act" means resignation, death or legal removal, each evidenced;
+  - representatives act jointly, with official evidence;
+  - the fallback only fills a vacancy.
+- **D-317:** when an appointment ends, the stewardship stays as history but steward acts are refused; matter reviewers must be current Governance Engineers too; an approval is judged at the time it is given.
+- **D-318 (option A confirmed):** a dispute is its own evidence-supported entry. While it is open, the affected authority is `Undetermined`: it cannot be exercised and the act waits; earlier valid acts stand. *How a dispute is resolved (R-D) is open.*
+- **D-320:** a submission made while eligible stays valid if the submitter later loses eligibility. Every **new** act needs eligibility at that act.
+- **D-321:** an open Owner dispute suspends **only Owner-only acts**. Existing valid Governance Engineer and steward appointments keep working; this is no immunity for an appointment that was invalid or is independently challenged.
+- **D-319:** `PlatformOwnerAuthority` becomes three-valued; `Undetermined` waits.
 
-## What is proposed (answers pending formal recording; open questions B-1 … B-6)
+## What is proposed (O-1 … O-7 still pending formal recording; open questions in the proposal §5)
 
 - **At most one Owner, vacancy allowed.** In a vacancy, Owner-only acts are impossible; no one inherits them.
 - **Bootstrap once:** an Administrator runs the command, but its authority comes from a **Principal-signed authorisation**, verified on the server.

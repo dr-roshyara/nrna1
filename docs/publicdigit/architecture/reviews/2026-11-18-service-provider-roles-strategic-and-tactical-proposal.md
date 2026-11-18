@@ -1,14 +1,15 @@
-# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 4)
+# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 5)
 
 | | |
 |---|---|
-| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions. §2 lists the Principal's answers to O-1 … O-7 **and B-1 … B-6**, **recorded as PROPOSED PRINCIPAL DECISIONS, PENDING VERIFICATION AND FORMAL RECORDING** (no D-numbers). §4 is the tactical proposal. §5 lists the business decisions still open. |
+| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions (D-311, D-313 … D-321). §2 lists the Principal's answers: **B-1 … B-5 and E-1 … E-6 are CONFIRMED decisions (D-316 … D-321)**; **O-1 … O-7 and Owner continuity stay PROPOSED, pending formal recording** (no D-numbers); B-6 is undecided; O-6 is deferred. §4 is the tactical proposal. §5 lists the business decisions still open. |
 | **Authorises nothing** | **No implementation, migration, permission change, production configuration change or deployment** is authorised by this document or by the answers in §2. **The initial Owner identity is undecided.** It is needed only to **run** the real bootstrap, not for design, test-identity tests or the review. |
 | **Decision record wins** | D-311, D-313, D-314 and D-315 keep their recorded meaning; nothing here rewrites them. |
+| **Revision 5** | records the Principal's confirmations: **B-1 … B-5 → D-316, D-317**; **E-1 … E-4 → D-317 … D-319**; **D-318's consequence (option A)**: an open dispute makes the affected authority Undetermined; **E-5 → D-320**, **E-6 → D-321**. Adds the design-level impact list (§10) and the review package (§11). Re-applied on 2026-11-18 after an editing incident had emptied this file; restored from `18d2bcdc5` first. |
 | **Revision 4** | records the Principal's B-1 … B-6 answers (§2). Verifies the proposed reuse of the D-288 signer against the code, and adds **purpose separation, replay protection and key traceability** (§4.2a). Corrects **B-5**: a known end of eligibility is `Refused`, not `Undetermined`, and Platform never changes Geography's roster. Corrects revision 3's claim that "nothing can be built until the Owner is named". |
 | **Revision 3** | records the Principal's answers (§2); corrects two defects of revision 2 that the Principal DDD review found: **"exactly one Owner every day"** (now: at most one, vacancy allowed) and **"callers treat `Undetermined` as `Refused`"** (now: three distinct outcomes); separates evidence-based authority from the technical execution of the bootstrap. |
 
-## 1. Accepted decisions (unchanged)
+## 1. Accepted decisions
 
 | Decision | Content |
 |---|---|
@@ -17,8 +18,16 @@
 | D-313 | The Owner is D-84's platform owner, recorded in an append-only formal Platform record; no conflicting concurrent Owner records. |
 | D-314 | Geography authority only through a D-84 steward appointment by the Owner; unscoped; no parallel publication authority. |
 | D-315 | "PublicDigit Governance Engineer"; open-ended appointments with an optional end date; several per person; only the Owner appoints and ends them, by recorded acts. |
+| D-316 | bootstrap by the Principal's signature (the Administrator only executes); "unable to act" only on evidenced resignation, death or legal removal; representatives with official evidence, acting jointly; the fallback only fills a vacancy |
+| D-317 | an ended Governance Engineer appointment: the stewardship stays as history, steward acts are refused; matter reviewers must also be current Governance Engineers; approvals are judged at the time given |
+| D-318 | a dispute is its own evidence-supported entry; **while open, the affected authority is Undetermined, cannot be exercised, and waits** (option A); earlier valid acts are not rewritten. The resolution procedure is open |
+| D-319 | `PlatformOwnerAuthority` becomes three-valued; Undetermined waits |
+| D-320 | a valid submission stays valid after the submitter loses eligibility; new acts need eligibility at the act |
+| D-321 | an open Owner dispute suspends only Owner-only acts; existing valid appointments stay effective; no general immunity |
 
-## 2. Proposed Principal answers (PENDING VERIFICATION AND FORMAL RECORDING; no D-numbers)
+## 2. Principal answers (rows marked CONFIRMED are decisions D-316 … D-321; the others are PENDING FORMAL RECORDING, no D-numbers)
+
+*Rows marked CONFIRMED are decisions (D-316 … D-321). The other rows (O-1 … O-7, Owner continuity) are still **proposed**, pending formal recording.*
 
 | Question | Answer | Meaning as recorded here |
 |---|---|---|
@@ -31,12 +40,18 @@
 | O-7 Owner self-appointment | **A** | allowed, with a recorded conflict declaration |
 | Owner continuity | **A** | at most one Owner in force at any time; a vacancy is permitted; Owner-only authority fails closed during it |
 | O-6 Capability matrices | **deferred** | no Administrator matrix and no further Governance Engineer capability is designed here |
-| B-1 Who vouches for the bootstrap | **A** | the Principal signs the Owner bootstrap authorisation. **Confirmed: the Principal's signature is the authority that establishes the initial platform Owner**, not a technical approval. |
-| B-2 Owner "unable to act" | **A** | only objective, evidenced events: resignation, death, legally effective removal |
-| B-3 Legal representative's authority | **A** | an official register extract (or equivalent authoritative evidence) plus the representative's verified Identity `PersonRef`. **All legally required representatives act jointly**: the provider's legal representation rule is followed, never an assumed single representative |
-| B-4 Fallback removes an Owner in office? | **A** | no. A legal removal is first established and recorded as the end of the term (B-2 A); the fallback then fills the vacancy |
-| B-5 Governance Engineer appointment ends | **B** (corrected) | the historical Geography stewardship stays recorded, but the person **cannot exercise steward authority or publish**: loss of eligibility is a **known fact** (`Refused`), not `Undetermined`. Geography changes its own records only through its own rules |
+| B-1 Who vouches for the bootstrap | **A**, **CONFIRMED (D-316)** | the Principal signs the Owner bootstrap authorisation. **Confirmed: the Principal's signature is the authority that establishes the initial platform Owner**, not a technical approval. |
+| B-2 Owner "unable to act" | **A**, **CONFIRMED (D-316)** | only objective, evidenced events: resignation, death, legally effective removal |
+| B-3 Legal representative's authority | **A**, **CONFIRMED (D-316)** | an official register extract (or equivalent authoritative evidence) plus the representative's verified Identity `PersonRef`. **All legally required representatives act jointly**: the provider's legal representation rule is followed, never an assumed single representative |
+| B-4 Fallback removes an Owner in office? | **A**, **CONFIRMED (D-316)** | no. A legal removal is first established and recorded as the end of the term (B-2 A); the fallback then fills the vacancy |
+| B-5 Governance Engineer appointment ends | **B**, **CONFIRMED (D-317)** | the historical Geography stewardship stays recorded, but the person **cannot exercise steward authority or publish**: loss of eligibility is a **known fact** (`Refused`), not `Undetermined`. Geography changes its own records only through its own rules |
 | B-6 Initial Owner | **to be determined** | required only before the real bootstrap is executed |
+| E-1 Matter-reviewer eligibility | **A, CONFIRMED (D-317)** | only a current PublicDigit Governance Engineer may be appointed matter reviewer (D-84a) |
+| E-2 Approval after the appointment ends | **A, CONFIRMED (D-317)** | judged at the time the approval is given; a valid approval stays valid |
+| E-3 Disputes | **A, CONFIRMED (D-318); its consequence also confirmed (option A)** | a separate evidence-supported dispute entry, by the Owner or a legally authorised representative. While open, the affected authority is `Undetermined`, cannot be exercised, and waits; earlier valid acts are not rewritten |
+| E-4 Three-valued Owner check | **A, CONFIRMED (D-319)** | `PlatformOwnerAuthority` becomes Authorised / Refused / Undetermined; Undetermined waits (Geography application change, later authorisation) |
+| E-5 Submission after the submitter loses eligibility | **A, CONFIRMED (D-320)** | judged at the time of submission; a valid submission stays valid. Every **new** act needs eligibility at that act |
+| E-6 Scope of an open Owner dispute | **A, CONFIRMED (D-321)** | only **Owner-only** acts are suspended (appointing or ending Governance Engineers, stewards, matter reviewers; charter changes; succession). **Existing valid appointments stay effective**; no immunity for an appointment that was invalid or is independently challenged |
 
 ## 3. Strategic placement (unchanged)
 
@@ -116,14 +131,17 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 
 ## 5. Still open
 
-| # | Item | Kind | Recommendation |
-|---|---|---|---|
-| **B-6** | the initial Owner | Principal decision | needed only before the real bootstrap is run |
-| **S-1** | one Principal key with purpose strings, or a **separate key pair** for Owner acts | security design (independent review) | purpose strings at minimum; a separate key if the reviewer finds the shared key too broad |
-| **S-2** | the provider's representation rule (who must act jointly) | evidence to supply | supplied with the first fallback act, not assumed |
-| **S-3** | how the installation identifier is defined and protected | security design | a fixed id written at installation, never changed |
-| **F-R** | formal recording of the O-1 … O-7 and B-1 … B-5 answers as decisions | Principal decision | after the independent review of this revision |
-| O-6 | capability matrices | deferred | — |
+| # | Item | Kind | Recommendation | Blocks |
+|---|---|---|---|---|
+| **F-R** | formal recording of the **O-1 … O-7** and continuity answers (still proposed) | Principal confirmation | confirm them, so that the whole model rests on decisions | implementation authorisation |
+| **R-D** | **how a recorded dispute is resolved or closed** (D-318 says only how it is filed and what it suspends) | Principal decision | A an act by the Owner and the legal representatives jointly, with evidence · B an external arbiter's decision, recorded with evidence · C the dispute stays open until the filer withdraws it | the fallback (R-2) |
+| **S-1** | one Principal key with purpose strings, or a separate key pair for Owner acts | security design | purpose strings at minimum; a separate key if the security review finds one key too broad | R-1 |
+| **S-2** | the provider's actual representation rule | evidence to supply | supplied with the first fallback act | a real fallback |
+| **S-3** | the installation identifier: definition and protection (none exists yet, V-2) | security design | a fixed id written once at installation, never changed | R-1 |
+| **S-4** | the clone and replay limit (V-3) | risk acceptance | accept, with a short `notAfter` and production bootstrapped first | R-1 |
+| **S-5** | a compromised key (V-4) | Principal decision | re-attestation of the Owner record by a new key, recorded as its own act | R-1 |
+| **B-6** | the initial Owner | Principal decision | — | only the real bootstrap |
+| O-6 | capability matrices | deferred | — | — |
 
 ## 6. Consistency check
 
@@ -138,7 +156,7 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 | D-170, D-173 | the Administrator's access into organisations stays a service-operation grant |
 | D-104, D-148, D-167 | no platform role gives workspace access, registrar status or authority inside an organisation |
 
-**Found conflict: none.** One point needs care: O-5 A and B-5 B change Geography's **application** code. ~~one port, one check~~ **Corrected by the verification (§9): a check before every steward act (appoint, submit, approve, publish, conflict review), and a three-valued Owner port.** It is not a domain or design change, but it **is** a change to accepted Geography code and needs an explicit go when implementation is authorised.
+**Found conflict: none.** D-320 and D-321 are consistent with D-317, D-318 and D-84 (they decide when eligibility is judged and what a dispute suspends; nothing in Geography's domain). One point needs care: O-5 A and B-5 B change Geography's **application** code. ~~one port, one check~~ **Corrected by the verification (§9): a check before every steward act (appoint, submit, approve, publish, conflict review), and a three-valued Owner port.** It is not a domain or design change, but it **is** a change to accepted Geography code and needs an explicit go when implementation is authorised.
 
 ## 7. Independent-review checklist
 
@@ -179,10 +197,39 @@ Each finding is marked: **[code]** proven by existing code · **[proposed]** in 
 | V-4 | **Key lifecycle:** to verify history after a rotation, the record must store the **public key itself** (not only its fingerprint) and a key id inside the signed text. A **compromised** key cannot prove that earlier signatures came before the compromise. Proposal: re-attestation of the Owner record by a new key, recorded as its own act. | [proposed] / [risk] |
 | V-5 | **Bootstrap and succession are not interchangeable** only if each verifier accepts exactly one purpose string (§4.2a). Every security-relevant field must be inside the signed bytes: purpose, installation id, key id, initial Owner `PersonRef`, effective date, evidence fingerprints, authorisation id, `notAfter`. | [proposed] |
 | V-6 | **Integrity, authenticity and authority are distinct.** The signature proves who signed. The fingerprints prove the documents are unchanged. The **signer's authority** comes from B-1 (pending confirmation). **The named Owner's identity** comes from Identity (`PersonRef`). The system judges none of the documents' legal authenticity. | [proposed] |
-| V-7 | **Succession atomicity:** one `PlatformOwnerHistory` aggregate holds the end and the successor's start, so both are written in one transaction. The fallback only acts from a vacancy. **"Disputed" must itself be a recorded fact** (a dispute entry with evidence); otherwise the system cannot know of a dispute and would see only valid or invalid signatures. | [proposed] / [risk] |
+| V-7 | *(E-3 decided: D-318; its scope: D-321.)* **Succession atomicity:** one `PlatformOwnerHistory` aggregate holds the end and the successor's start, so both are written in one transaction. The fallback only acts from a vacancy. **"Disputed" must itself be a recorded fact** (a dispute entry with evidence); otherwise the system cannot know of a dispute and would see only valid or invalid signatures. | [proposed] / [risk] |
 | V-8 | **Four-eyes "ever" rule:** `StewardRoster::secondStewardEverAppointedAt` stays true once a second steward has **ever** been appointed. Ending an ineligible person's stewardship does **not** bring back sole publication. If too few eligible stewards remain, a structural change **waits** (D-84: "if none is available, the change waits"). The existing route out is **D-84a**: the Owner appoints a **matter reviewer** for that matter (`mayActForAt` accepts one). Nothing is weakened. | [code] |
 | V-9 | **B-5 B needs more than revision 4 said:** refusing an ineligible steward's acts needs the eligibility check before **every** steward act (appoint, submit, approve, publish, conflict review), in Geography's **application** services. `PublicationGovernance` is a pure domain function and cannot ask Platform. | [code] / correction |
-| V-10 | **Approvals already given:** `mayPublish` replays approvals against the roster version **at approval**. Whether an approval given while the approver was eligible still counts if their appointment ends **before publication** is not decided. | [risk] (decision) |
-| V-11 | **Three outcomes cannot pass through today's port:** `PlatformOwnerAuthority::isPlatformOwner(): bool` is binary, and `StewardRosterService` throws `PlatformOwnerRequired` on `false`. `Undetermined` would silently become a refusal, unless the port becomes three-valued and the service gets a waiting path (Geography application change). | [code] |
+| V-10 | *(Decided: E-2, D-317: eligibility at the time of approval; E-5, D-320: likewise for submissions.)* **Approvals already given:** `mayPublish` replays approvals against the roster version **at approval**. Whether an approval given while the approver was eligible still counts if their appointment ends **before publication** is not decided. | [risk] (decision) |
+| V-11 | *(Decided: E-4, D-319: the port becomes three-valued.)* **Three outcomes cannot pass through today's port:** `PlatformOwnerAuthority::isPlatformOwner(): bool` is binary, and `StewardRosterService` throws `PlatformOwnerRequired` on `false`. `Undetermined` would silently become a refusal, unless the port becomes three-valued and the service gets a waiting path (Geography application change). | [code] |
 | V-12 | **Boundaries hold:** no element gives membership, committee or voting authority in an organisation; Identity alone supplies `PersonRef`; the Administrator assignment is separate from service-operation grants. | [proposed], consistent with D-104, D-148, D-167, D-170, D-173 |
 | V-13 | **The status facts block** is correct in the working tree (HEAD `d81e13c0a`, 146 ahead). The **committed** copy always lags one commit: a file cannot contain the hash of its own commit; the Stop hook refreshes it after each commit. | [code] (by design) |
+
+## 10. Design-level impact list (what a later implementation would touch; NOT authorised)
+
+| Context | Element | Change | Source |
+|---|---|---|---|
+| Platform | `PlatformOwnerHistory` (new aggregate) | Owner terms; bootstrap; succession; **dispute entries** (open or closed) | D-313, D-316, D-318 |
+| Platform | `OwnerBootstrapAuthorisation`, `OwnerSuccessionAuthorisation` (new value objects) | signed payloads with purpose strings, installation id, key id, `notAfter` | D-316, §4.2a, S-1 … S-5 |
+| Platform | `PlatformAuthorityPort` (new) | three outcomes; Owner-only acts Undetermined during an open dispute (D-321) | D-318, D-319, D-321 |
+| Platform | `GovernanceEngineerCharter`, `GovernanceEngineerAppointment`, `AdministratorAssignment` (new) | as §4.5; **not** suspended by an Owner dispute (D-321) | D-311, D-315, D-321; O-3, O-4 (proposed) |
+| Platform → Geography | the adapter behind `PlatformOwnerAuthority`; a new eligibility port (e.g. `GovernanceEngineerEligibility`) | answered by Platform; **read only, never writes Geography** | D-314, D-317, D-319 |
+| Geography (application) | `PlatformOwnerAuthority` | **bool → three outcomes** | D-319 |
+| Geography (application) | `StewardRosterService::appointSteward`, `appointMatterReviewer` | Owner check (three outcomes; Undetermined during an Owner dispute) plus the appointee's eligibility | D-317, D-319, D-321 |
+| Geography (application) | `StewardRosterService::endSteward`, `declareConflict` | Owner check for `endSteward` (three outcomes); a conflict declaration by an ineligible steward refused | D-317, D-319 |
+| Geography (application) | `RevisionService::submit`, `approve` | the actor's eligibility **at the act** (D-317 E-2, D-320); earlier valid acts keep their validity | D-317, D-320 |
+| Geography (application) | `PublishRevision::publish`, `ConfirmPublication::confirm` | no re-check of earlier valid submissions or approvals (D-317, D-320); the acting person's eligibility at the act | D-317, D-320 |
+| Geography (domain) | `PublicationGovernance`, `StewardRoster` | **unchanged** (D-267) | — |
+| Governance, Membership, Organisation | — | **none**: no platform role confers authority inside an organisation | D-104, D-148, D-167 |
+
+## 11. Review package (for a later independent review)
+
+| Item | Content |
+|---|---|
+| Subject | this file, revision 5, and `developer_guide/platform/15_service_provider_roles_proposed.md` |
+| Decisions to check against | D-84, D-84a, D-104, D-148, D-167, D-170, D-173, D-267, D-288, D-291, D-311, D-313 … D-321 |
+| Scope | Platform service-provider roles and their Geography integration; **out:** Membership, Forum, Newsletter, Governance internals |
+| Checklist | §7 |
+| Evidence | §9 (Session A verification V-1 … V-13, a **self-review**) and §10; code paths: `app/Contexts/Platform/Infrastructure/MigrationApproval/ManifestSigner.php`, `app/Contexts/ReferenceGeography/Application/{StewardRosterService,RevisionService,PublishRevision,ConfirmPublication}.php`, `app/Contexts/ReferenceGeography/Domain/{PublicationGovernance,StewardRoster}.php` |
+| Questions for the reviewer | Is purpose-string separation enough, or is a separate key needed (S-1)? Is the clone limit acceptable (S-4)? Is re-attestation enough after a key compromise (S-5)? Is the four-eyes "ever" rule with the D-84a route acceptable under ineligibility (V-8)? Is the temporal model (eligibility at the act; earlier valid acts stand, D-317, D-320) complete for every steward act? Is D-321's line between Owner-only acts and existing appointments clear enough? Is the impact list (§10) complete? |
+| Status | **not reviewed independently; not accepted; not implemented** |

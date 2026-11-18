@@ -17,6 +17,23 @@ D-84: "The platform owner appoints Geography stewards"; D-84a: the platform owne
 
 The role model is decided: Owner, Administrator, Governance Engineer, hybrid. **Decided by D-313:** the Owner **is** D-84's platform owner, recorded by **option B** below (an append-only Platform record). **Still open:** who the initial Owner is, the bootstrap and its evidence, and succession. Implementation is not authorised yet. See `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`.
 
+## Update 2026-11-18 (D-316 … D-319)
+
+- Bootstrap by a Principal-signed authorisation, executed by an Administrator (D-316).
+- Evidence-based succession and a vacancy-only fallback (D-316).
+- Geography eligibility rules (D-317) and disputes (D-318).
+- **The port `PlatformOwnerAuthority` becomes three-valued (D-319).**
+
+Still open:
+- the initial Owner;
+- dispute resolution (R-D);
+
+*(E-5 and E-6 decided 2026-11-18: D-320, D-321.)*
+- the security design S-1 … S-5;
+- the formal recording of O-1 … O-7.
+
+D-318's consequence (an open dispute suspends the affected authority) is confirmed as option A. Not authorised; not Done.
+
 ## Options (for the Principal)
 
 - **A:** the Human Arb Chief's Identity person reference set in deployment configuration. Simple; no appointment history.
