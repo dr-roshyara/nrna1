@@ -2102,4 +2102,12 @@ Explicit Principal decision of 2026-11-18 on question Q-D324 of the service-prov
 | the dispute does not concern the Owner personally | the Owner and the legally authorised representatives, jointly, with evidence (D-324) |
 | the dispute concerns the Owner personally | the legally authorised representatives, jointly, with evidence; **the Owner is excluded** (D-326) |
 
-**Next free: D-327.**
+### 11.177 Decision D-327 (Identity I-3 accepted for development and test)
+
+Explicit Principal decision of 2026-11-18, accepting the recommendation of the review package `docs/publicdigit/architecture/reviews/2026-11-18-identity-i3-acceptance-review-package.md` (finding READY_FOR_PRINCIPAL_ACCEPTANCE). **Adds to D-244 without changing its scope.**
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-327 | **(1) Identity step I-3 (claim redemption and the Identity binding; commits `fcaba62ca` and the review corrections `d78090e6f`, PBDIGIT-349) is ACCEPTED for development and test only, under D-244 (1).**<br>**(2) Conditions carried, OPEN, into the separate production decision (D-244 (4)):** **C-1** ratification of the redemption-throttle values (5 / 10 / 900 s); **C-2** load evidence for lock behaviour and the absence of deadlocks under load (PI-34, PI-36, the remaining PI-15 interleavings); **C-3** the PI-17b security assessment. None is complete.<br>**(3) The recorded TDD deviations (R-4, R-8) and the residuals C-4 … C-9 of the package are noted, not corrected.**<br>**(4) Not authorised by this decision:** I-4 (the `IdentityBindings` adapter and the acting-reference adapter R-1), production rollout, real claim issuance, M-S1. **D-244 (2) is now satisfied as to its precondition:** an EP-01 plan for I-4 may be prepared; I-4 code needs its own authorisation after that plan is approved.<br>**(5) The review was an AI repository review (Session A, which did not write I-3), not an external or human security review.** | Principal, 2026-11-18: "I accept the recommendations written in the document" (review of the I-3 package and the four-area readiness plan) |
+
+**Next free: D-328.**
