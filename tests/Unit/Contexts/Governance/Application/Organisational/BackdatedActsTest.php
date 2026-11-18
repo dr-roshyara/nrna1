@@ -83,6 +83,16 @@ final class BackdatedActsTest extends CommandTestCase
         $this->assertNothingChanged($commits);
     }
 
+    /** G1 (D-309): ending the committee on the very day its chair's recorded term starts is refused as a whole. */
+    public function test_g1_an_end_on_the_day_a_recorded_term_starts_is_refused_and_commits_nothing(): void
+    {
+        $this->seedResolution($this->organ('cc'), 'r-1', 'p-1', PartType::EndTerm, 25);
+        $commits = $this->store->commits;
+
+        self::assertRefusedBy(Violation::LaterFactRecorded, $this->endOrgan(25, BasisInput::resolutionPart('r-1', 'p-1')));
+        $this->assertNothingChanged($commits);
+    }
+
     public function test_a_backdated_detachment_is_refused(): void
     {
         $this->seedResolution($this->organ('cc'), 'r-1', 'p-1', PartType::EndTerm, 22);

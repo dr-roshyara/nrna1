@@ -1990,3 +1990,13 @@ Explicit Principal decision of 2026-11-18, on the Principal DDD Architect's ques
 | D-308 | **An office abolition dated on the same calendar day as the start of an already-recorded term is REFUSED (option A)**, as D-304 refuses an abolition dated earlier. Example: an office abolished on 15 June while a chair's recorded term begins on 15 June is refused. The office is not abolished, the term is neither closed nor rewritten, and nothing else changes; the two same-day events are not reinterpreted. This confirms the behaviour implemented in `2965ea623` (`Position::abolish`); **no code change follows from it.** | Principal, 2026-11-18: "Decision 1 — same-day office/tenure events: A — Refuse the abolition" |
 
 **Next free: D-309.**
+
+### 11.167 Decision D-309 (same-day committee end and a recorded term; tests G1, G2)
+
+Explicit Principal decision of 2026-11-18, answering Session A's question 1 of its readiness report (G1, G2, with the recommendation to refuse).
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-309 | **A committee end dated on the same day a recorded term of one of its offices starts is REFUSED**, like D-308 for abolition: the committee does not end, no office or term changes, and the command commits nothing. This confirms the behaviour of `2965ea623` (`Position::organEnded`, applied by `EndOrgan` / `DetachUnit` under D-145); **no code change follows.** The test-only additions G1 (this case) and G2 (D-308's refusal changes nothing) are authorised. | Principal, 2026-11-18: "yes, add G1 and G2 tests" (answering "should a committee end on the same day a recorded term starts be refused, like D-308? I recommend yes") |
+
+**Next free: D-310.**

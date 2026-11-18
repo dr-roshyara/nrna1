@@ -141,8 +141,14 @@ final class TemporalIntegrityTest extends TestCase
     {
         [, $chair] = self::chair();
         $chair->startTenure(TenureId::fromString('t'), PersonRef::fromString('P'), Day::of(25), self::basis(), null);
+        $chair->releaseEvents();
 
         self::assertViolation(Violation::LaterFactRecorded, static fn () => $chair->abolish(Day::of(25), self::basis()));
+        // G2 (D-308): the refused same-day abolition changes nothing; the term is neither closed nor rewritten
+        $this->assertSame('P', $chair->holdersAt(Day::of(25))[0]->value());
+        $this->assertSame('P', $chair->holdersAt(Day::of(90))[0]->value());
+        $this->assertFalse($chair->isAbolishedAt(Day::of(25)));
+        $this->assertSame([], $chair->releaseEvents(), 'a refused act records no event');
     }
 
     public function test_an_office_cannot_be_abolished_before_a_recorded_term_end(): void
@@ -179,6 +185,20 @@ final class TemporalIntegrityTest extends TestCase
         self::assertViolation(Violation::LaterFactRecorded, static fn () => $chair->organEnded($organ));
         $this->assertSame('P', $chair->holdersAt(Day::of(30))[0]->value());
         $this->assertFalse($chair->isAbolishedAt(Day::of(30)));
+    }
+
+    /** G1 (D-309): a committee end on the same day a recorded term of its office starts is refused, like D-308. */
+    public function test_d145_an_organ_end_on_the_day_a_term_starts_is_refused_and_changes_nothing(): void
+    {
+        [$organ, $chair] = self::chair();
+        $chair->startTenure(TenureId::fromString('t'), PersonRef::fromString('P'), Day::of(25), self::basis(), null);
+        $chair->releaseEvents();
+        $organ->end(Day::of(25), self::basis());
+
+        self::assertViolation(Violation::LaterFactRecorded, static fn () => $chair->organEnded($organ));
+        $this->assertSame('P', $chair->holdersAt(Day::of(25))[0]->value());
+        $this->assertFalse($chair->isAbolishedAt(Day::of(25)));
+        $this->assertSame([], $chair->releaseEvents());
     }
 
     public function test_d145_an_organ_end_cannot_precede_the_creation_of_its_office(): void

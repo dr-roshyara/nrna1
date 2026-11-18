@@ -12,7 +12,7 @@ The Principal decided (D-304) that such an act is **refused**. Later facts are n
 |---|---|
 | `Organ::end`, `Organ::detach` (and so `DetachUnit`, `EndOrgan`, D-145) | **before** a recorded attachment or detachment of any of the committee's units |
 | `Position::abolish` | **on or before** the start of a recorded term (that term would stay open after the office ended; the same-day case is confirmed by **D-308**), or **before** a recorded term end |
-| `Position::organEnded` (D-145, applied by `EndOrgan`/`DetachUnit`) | before the office's creation, on or before a recorded term's start, or before a recorded term end |
+| `Position::organEnded` (D-145, applied by `EndOrgan`/`DetachUnit`) | before the office's creation, on or before a recorded term's start (the same-day case is confirmed by **D-309**), or before a recorded term end |
 
 **Not a conflict:**
 - a fact on the **same day** as the act (except a term starting on the abolition day);
@@ -39,6 +39,11 @@ The registrar submits the act again once a competent resolution exists. `Waiting
 
 - `tests/Unit/Contexts/Governance/Domain/Organisational/TemporalIntegrityTest.php` (11 tests, directly on the domain).
 - `tests/Unit/Contexts/Governance/Application/Organisational/BackdatedActsTest.php` (5 tests: the review's probes B1 and B2 through the commands, state unchanged, valid end, idempotency).
+- **Added later (D-309, test-only):**
+  - **G1:** a committee end on the day a recorded term starts is refused and commits nothing, tested in the domain and through `EndOrgan`;
+  - **G2:** the refused same-day abolition (D-308) changes nothing.
+
+  Both pin existing behaviour, so they passed at once (no RED). Governance now has 150 tests, 600 assertions.
 - **RED:** first an error on the missing violation. With the value added, 8 domain and 4 application failures followed, each because the backdated act was still accepted. Then **GREEN**.
 - Domain and application together: 148 tests, 582 assertions. Guard: 5. Architecture suite: 375, with the 4 known Election failures.
 - **Mutation:** 633 of 659 killed. All new mutants are killed; the 15 escapes are the known equivalent ones (casts, null-safe calls, one repeated guard).
