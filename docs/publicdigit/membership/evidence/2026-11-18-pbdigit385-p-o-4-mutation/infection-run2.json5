@@ -1,0 +1,8 @@
+{
+  "source": { "directories": ["app/Contexts/Membership/Domain/Organisational", "app/Contexts/Membership/Application/Organisational"] },
+  "phpUnit": { "configDir": "<scratch>" },
+  "timeout": 400,
+  "tmpDir": "<scratch>/tmp",
+  "logs": { "text": "<scratch>/run2-infection-log.txt", "summary": "<scratch>/run2-infection-summary.txt", "json": "<scratch>/run2-infection.json" },
+  "mutators": { "@default": true }
+}

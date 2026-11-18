@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|---|---|
 | M-1 | P-O-1 rule-to-test map | Membership | PBDIGIT-385 | **mapping done 2026-11-18** | 3 small tests (missing authority answer; `evaluatedFor` ≠ `checkedAt`; `Payment` in the boundary guard) + 2 renames | — | each RED → GREEN | yes |
 | M-2 | the real 200 / 201 cap proof | Membership | D-287 | **done 2026-11-18** (already real-limit; "writes nothing" assertions added) | — | — | `PostgresGroupSizeBoundTest` GREEN | — |
-| M-3 | P-O-4 full mutation run | Membership | PBDIGIT-385 | **in progress:** run 1 incomplete (647 kernel mutants skipped by the 60 s timeout); run 2 (400 s) running; findings so far in the traceability §4 | tests for the escaped rules found: duplicate person in a group, duplicate target in an annulment group, the exact-boundary group at unit level | — | escaped mutants killed or justified | yes |
+| M-3 | P-O-4 full mutation run | Membership | PBDIGIT-385 | **run DONE** (MSI 86 %, 0 skipped; traceability §4); missing tests in **PBDIGIT-388** | tests for the escaped rules found: duplicate person in a group, duplicate target in an annulment group, the exact-boundary group at unit level | — | escaped mutants killed or justified | yes |
 | M-4 | P-O-2 `InForceUnrestricted` consumers | Deliberation / Communication | PBDIGIT-385 | open | consumer tests | S5, S6 | consumer property test | dep |
 | M-5 | P-O-3 production wiring | Organisation / Governance / Platform | PBDIGIT-385, D-239 | open | calendar; push producer; migration baseline signature | S3, S4, G1-4 signature | executors wired; signed baseline | dep |
 | M-6 | P-O-5 retention, resignation timing | Legal | U-3 | open | counsel | counsel | written legal answer → a D-number | no |

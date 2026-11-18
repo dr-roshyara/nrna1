@@ -54,6 +54,8 @@ Re-run on 2026-11-18 (no code change):
 
 **Use a timeout of 400 s:** the exhaustive and property tests that cover `Member` and `Resolution` take more than 60 s.
 
+**Result on 2026-11-18:** run 2 complete in 762 s; MSI 86 %. The configuration files and results are in `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`. The gaps it found are in PBDIGIT-388.
+
 ## Pitfalls
 
 - Reading MI-15f's original text ("the exception applies to no other fact") literally. Since D-270 there are two exceptions.

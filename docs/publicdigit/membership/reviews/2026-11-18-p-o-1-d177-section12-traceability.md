@@ -65,7 +65,7 @@ All 12 §12 properties are mapped to named tests, in 18 sub-rows:
 
 **Traceability:** D-177 §12 · D-287 · PBDIGIT-354 · PBDIGIT-385.
 
-## 4. P-O-4: full mutation run (in progress)
+## 4. P-O-4: full mutation run (run 2 complete)
 
 **Scope.**
 - **Source:** `app/Contexts/Membership/{Domain,Application}/Organisational/`.
@@ -98,6 +98,27 @@ All 12 §12 properties are mapped to named tests, in 18 sub-rows:
 
 Most other escapes are message-text mutations (`Concat`, `UnwrapTrim`, `CastString`). They are probably equivalent or harmless; this is to be confirmed one by one.
 
-**Run 2 (timeout 400 s):** started 2026-11-18. Its results will be added here.
+**Run 2 (timeout 400 s): COMPLETE.** 762 s. Evidence: `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`.
 
-**P-O-4 status: IN PROGRESS. Not complete.**
+| Result | Count |
+|---|---|
+| Mutants generated | 1,958 |
+| Killed | 1,683 |
+| Escaped | 206 |
+| Not covered | 66 |
+| Errored | 3 |
+| Timed out | 0 |
+| **Skipped** | **0** |
+
+MSI **86 %**, mutation code coverage 96 %, covered-code MSI 89 %.
+
+**Escaped mutants, classified.** The highest-risk ones were read one by one. **The rest are classified by mutator kind, not individually confirmed.**
+
+| Class | Examples | Meaning |
+|---|---|---|
+| **Missing test for an implemented rule** (real gaps) | `ApplyPushedPart` duplicate person in a renewal group (`item-n:duplicate-person`) and duplicate target in an annulment group: **no test at all** · `Member::__construct` stored-log checks (seq order 1..n; `recordedAt` never decreasing), mutant `Foreach_` line 26 · stored-log guard "a Correct may not correct a Suspend" (D-241), line 92 · the kernel's own finite-date guard `requireFiniteDates` (4 call sites); only the command boundary is tested · `Interval::isAdjacentTo`, both directions · the exact group boundary (`>` → `>=`) at unit level | tests to add, test-first: **PBDIGIT-388** |
+| **Probably equivalent** | `TrueValue` on maps read only with `isset()` (Member line 102; Resolution lines 200, 222, 260); `Throw_` / `MatchArmRemoval` on unreachable `default` arms (Resolution lines 162–167, 326–329); `UnwrapArrayValues` where order or keys are re-normalised | no behaviour difference expected; confirm while doing PBDIGIT-388 |
+| **Message and string mutations** | `Concat`, `ConcatOperandRemoval`, `UnwrapTrim`, `CastString` (≈ 92) | refusal-reason texts and keys are mostly not asserted character by character; decide per case whether the text is part of the contract (e.g. push outcome reasons are published language) |
+| **Covered only by PostgreSQL tests** | retry-loop bounds (`GROUP_ATTEMPTS`), the real 200 cap | killed by the PostgreSQL suites, which are outside this run's scope |
+
+**P-O-4 status: the full run is DONE for its declared scope** (Domain and Application, database-free tests). **Closing the obligation is the Principal's acceptance;** the follow-up tests are in PBDIGIT-388.

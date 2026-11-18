@@ -10,7 +10,7 @@
 | P-O-1 | Map D-177 §12 row by row to named tests (today mapped by file only) | nothing; documentation and test naming | **open: mapping DONE 2026-11-18; proof NOT complete.** `docs/publicdigit/membership/reviews/2026-11-18-p-o-1-d177-section12-traceability.md`: 13 of 18 sub-rows proven; gaps 10b (a missing authority answer), 10c (`evaluatedFor` ≠ `checkedAt`), 12b (`Payment` absent from the boundary guard); two renames; 5c kernel-only |
 | P-O-2 | Prove the `InForceUnrestricted` consumer property | Deliberation (S5) / Communication (S6) consumers | open |
 | P-O-3 | Production wiring, which is not done by design: (1) the held-exclusion and scheduled-resignation executors need the Organisation calendar (D-239, guard G3); (2) the Governance push producer comes with S3; (3) every S2 migration needs PBDIGIT-359's signed approval | Organisation S4; Governance S3; G1-4 | open |
-| P-O-4 | A full mutation run (only targeted mutants so far) | nothing | **open: IN PROGRESS 2026-11-18.** Run 1 is incomplete (1,958 mutants, 647 skipped by the 60 s timeout). Run 2 (400 s) is running. Findings so far: no test for "duplicate person in a group" or "duplicate target in an annulment group" (traceability §4) |
+| P-O-4 | A full mutation run (only targeted mutants so far) | nothing | **run DONE 2026-11-18, awaiting acceptance.** Scope: Domain and Application, database-free tests. 1,958 mutants · 1,683 killed · 206 escaped · 66 not covered · 3 errored · 0 skipped · MSI 86 %. Evidence `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`. The missing tests it found are in **PBDIGIT-388** |
 | P-O-5 | U-3 legal questions for launch: retention; resignation effective time | counsel | open |
 
 ## Acceptance
