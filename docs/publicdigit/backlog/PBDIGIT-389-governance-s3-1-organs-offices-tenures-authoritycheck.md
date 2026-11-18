@@ -1,6 +1,6 @@
 # PBDIGIT-389: Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder
 
-**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE and ACCEPTED 2026-11-18 (D-295).** **S3-1b DONE 2026-11-18 (D-297), awaiting Principal review.** S3-1c … S3-1e need their own go. Story stays IN PROGRESS until S3-1 is complete · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
+**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE and ACCEPTED 2026-11-18 (D-295).** **S3-1b DONE 2026-11-18 (D-297), awaiting Principal review; acceptance review prepared 2026-11-18 (SELF-REVIEW by the implementing session, not independent): `architecture/reviews/2026-11-18-governance-s3-1b-acceptance-review.md`, finding READY_FOR_PRINCIPAL_ACCEPTANCE.** S3-1c … S3-1e need their own go. Story stays IN PROGRESS until S3-1 is complete · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278; root unit D-276, D-280).
 
 ## Steps
@@ -24,8 +24,8 @@
 
 ## Gaps for S3-1b's acceptance criteria (review 2026-11-18; not S3-1a defects)
 
-- A term must not start after its committee ended: application check, or apply D-145 first.
-- Emit `ResolutionRecorded` (D-157 GTS §6.3).
+- ~~A term must not start after its committee ended~~ **closed** (`gap3_a_term_cannot_start_after_its_organ_ended`).
+- ~~Emit `ResolutionRecorded` (D-157 GTS §6.3)~~ **closed** (`a_resolution_is_recorded_with_its_asserted_evidence_and_announced`).
 - The "kind" / own-joint rule (round 7, a proposal) needs a Principal decision before it is enforced.
 
 ## Acceptance
