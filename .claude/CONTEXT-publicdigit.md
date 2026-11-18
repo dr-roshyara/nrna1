@@ -9,6 +9,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A, backend): **D-288 (G1-4 Option B): control accepted; baseline unsigned; migrations reviewed**
+*Written by Claude (Session A). Additive.*
+- **Production migrations remain LOCKED.**
+- **Review:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-new-model-migration-readiness-review.md` (11 / 15 / 16 / 0).
+- **Waiting on the Principal:**
+  - the review's findings;
+  - production-state evidence (engine; applied migrations);
+  - the signing scope;
+  - then P-1, P-3, G1-3, the S3-1a authorisation.
+- **Status reference:** `docs/publicdigit/DEVELOPMENT-STATUS.md`.
+
 ## 📍 UPDATE (2026-11-18, Session A, backend): **G1-4 prepared (nothing signed)**
 *Written by Claude (Session A). Additive.*
 - **PBDIGIT-359 re-verified:** unit 65, wiring 9, PostgreSQL 17, all OK.

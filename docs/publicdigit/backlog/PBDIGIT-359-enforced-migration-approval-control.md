@@ -1,6 +1,7 @@
 # PBDIGIT-359: an enforced migration-approval control (P-2)
 
-**Status:** OPEN (created 2026-11-16) · **design APPROVED 2026-11-16 (D-251 … D-256)** (`docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_…`); implementation AUTHORISED test-first; OPEN until Principal acceptance · **Context:** Platform / operations · **Kind:** missing control (accepted requirement)
+**Status (2026-11-18, D-288):** **control ACCEPTED; production baseline NOT signed; production migrations LOCKED.** The story stays **OPEN** for the baseline signature (D-254), which is the Principal's later act.
+- *History:* OPEN (created 2026-11-16) · **design APPROVED 2026-11-16 (D-251 … D-256)** (`docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md`; guide `developer_guide/platform/14_…`); implementation AUTHORISED test-first; OPEN until Principal acceptance · **Context:** Platform / operations · **Kind:** missing control (accepted requirement)
 **Found by:** the Reference Geography production-readiness assessment (`docs/publicdigit/architecture/reviews/2026-11-16-reference-geography-production-readiness.md` §3 P-2).
 
 ## Requirement (accepted)
@@ -42,8 +43,10 @@ Related: PBDIGIT-352 (`SchemaState::Migrating`).
 | P2-b + P2-d | `ApprovedMigrator`, `GuardedMigrateCommand`, `GuardedWipeCommand`, wiring, execution records (D-255) central + organisation, `OrganisationMigrations` approves first; operator commands (keygen, manifest draft, sign, check); guide 14; administrator notes | implemented, tested, committed 2026-11-16 (one commit: they share the provider); evidence `docs/publicdigit/platform/evidence/2026-11-16-pbdigit359/` |
 | re-verification | fresh test run before acceptance (Principal review, 2026-11-18) | **done 2026-11-18:** unit 65, wiring 9, PostgreSQL 17, all OK; evidence `docs/publicdigit/platform/evidence/2026-11-18-pbdigit359-reverify/` |
 | baseline draft | unsigned `database/migration-approvals/manifest.json`, 267 entries (SHA-256 `a50a4924…b44f`) | **drafted 2026-11-18 by Session A (G1-4 preparation; unsigned)**; review brief `docs/publicdigit/platform/reviews/2026-11-18-g1-4-migration-baseline-review-brief.md` |
-| baseline (D-254) | the Human Arb Chief drafts, reviews and **signs** the manifest | **not done: the Principal's act** (review and signature) |
-| acceptance | the Principal accepts the control | **open** |
+| acceptance | the Principal accepts the control | **ACCEPTED 2026-11-18 (D-288, G1-4 Option B)** (was: open) |
+| migration-by-migration review | the 42 new-model migrations; production-state needs for the 225 legacy ones | **done 2026-11-18:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-new-model-migration-readiness-review.md`; READY FOR PRINCIPAL REVIEW 11 · REVIEW REQUIRED 15 · BLOCKED 16 · UNVERIFIED 0 |
+| baseline (D-254) | the Human Arb Chief drafts, reviews and **signs** the manifest | **NOT DONE: postponed by D-288**; awaiting a further Principal decision |
+| production marking and migrations | D-253 markers; guarded `migrate` | **NOT AUTHORISED** |
 
 **Not production-authorised.** No production database has been migrated, marked or configured.
 

@@ -1,5 +1,7 @@
 # G1-4: what you are signing when you sign the migration baseline (review brief, 2026-11-18)
 
+**Outcome (2026-11-18): the Human Arb Chief chose Option B (D-288).** The control is accepted; the baseline is **not signed**. The migration-by-migration review is `2026-11-18-g1-4-new-model-migration-readiness-review.md`.
+
 **For:** the Human Arb Chief. **By:** Claude (Session A). **This brief decides nothing.** Only you can sign (D-251, D-252). Session A has never held, generated or seen a secret key.
 **Control:** PBDIGIT-359; design D-251 … D-256; developer guide `developer_guide/platform/14_…`; administrator notes `developer_guide/platform/90_administrator_notes.md` §PBDIGIT-359.
 

@@ -1,6 +1,11 @@
 # 14: The migration-approval control (PBDIGIT-359)
 
-**Status:** design APPROVED 2026-11-16 (D-251 … D-256); **implemented test-first 2026-11-16 (P2-a, P2-b, P2-d); awaiting the Principal's acceptance.** PBDIGIT-359 stays open until then.
+**Status:** design APPROVED 2026-11-16 (D-251 … D-256); implemented test-first 2026-11-16 (P2-a, P2-b, P2-d); **control ACCEPTED 2026-11-18 (D-288).**
+- **The baseline is NOT signed;** production migrations stay locked. The draft `database/migration-approvals/manifest.json` is unsigned, and its approval fields are placeholders.
+- **Before signing,** read the readiness review `docs/publicdigit/platform/reviews/2026-11-18-g1-4-new-model-migration-readiness-review.md`.
+- **Developers:** keep drafting new migrations into the manifest as before (step 2 below). Never create a key or a `.sig` file.
+
+*History:* "awaiting the Principal's acceptance" (until 2026-11-18).
 **Design:** `docs/publicdigit/architecture/reviews/2026-11-16-platform-migration-approval-control-design.md` (§22 records the implementation deviations).
 **Owner:** Platform (operations). No Geography, Membership or other context code changed.
 
