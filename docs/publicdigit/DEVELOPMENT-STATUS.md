@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f123f6d49` (2026-11-18): docs(platform): service-provider roles proposal revision 2: accepted decisions D-311, D-313 to D-315 separated from the proposal; self-challenge; open decisions O-1 to O-7 (PBDIGIT-360) |
-| Commits | 143 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 19 (count only) |
+| HEAD | `95c7e13e5` (2026-11-18): docs(status): reconcile DEVELOPMENT-STATUS and the register with the Principal DDD summary: milestones 1 and 2, corrected work packages, five new register rows (PL-14, COM-05, COM-06, QA-10, QA-11); TODO regenerated |
+| Commits | 144 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 21 (count only) |
 | Next free decision number | D-316 |
 | Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -82,7 +82,7 @@
 |---|---|---|
 | **Governance S3-1b** (PBDIGIT-389) | implemented and tested, including the corrections D-300 … D-302, D-304 … D-309 (150 tests); **self-reviewed only** | **independent review → your acceptance**; then the S3-1c go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
-| **Service-provider roles** (PBDIGIT-360, PL-14) | direction decided (D-311, D-313 … D-315); proposal revision 2, self-authored | independent review; your answers O-1 … O-7; then the implementation go |
+| **Service-provider roles** (PBDIGIT-360, PL-14) | direction decided (D-311, D-313 … D-315); your answers to O-1 … O-7 recorded **as proposed** (no D-numbers); **proposal revision 3** (vacancy allowed; three authority outcomes; Principal-signed bootstrap proposed); self-authored | independent review; your answers B-1 … B-6; formal recording; then the implementation go |
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
 
@@ -164,6 +164,7 @@
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Roles proposal revision 3** (uncommitted on instruction): O-1 … O-7 answers recorded as proposed; "exactly one Owner" and "Undetermined = Refused" corrected; bootstrap authority proposed via the D-288 Ed25519 signature; open B-1 … B-6; guide `developer_guide/platform/15` (proposed, not implemented).
   - **Status reconciled with the Principal DDD summary:** milestones 1 and 2 defined; work packages corrected (the freeze is implemented; the S3-1a fixes and D-304 … D-309 are done, not TODO; mandates are Governance, GOV-07, not Organisation); register +5 rows (PL-14, COM-05, COM-06, QA-10, QA-11).
   - **Roles proposal, revision 2:** answers D-313 … D-315 recorded; self-challenge: separate Administrator and Governance Engineer models; open O-1 … O-7 (first Owner and bootstrap, succession, charter narrowing, steward eligibility, capability matrices, self-appointment). Design only.
   - **Newsletter freeze, second pass:** one sending path confirmed; no bounce processor exists; transactional mail proven unaffected (7 freeze tests). Two questions for you: stop an active batch per email (up to 50 emails otherwise); may the switch be lifted outside tests.
