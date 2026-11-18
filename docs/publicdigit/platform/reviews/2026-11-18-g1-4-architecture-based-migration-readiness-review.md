@@ -3,6 +3,11 @@
 **For:** the Human Arb Chief. **By:** Claude (Session A).
 **Under:** D-288 (G1-4 Option B) and the Principal's scope decision of 2026-11-18 (**Option B: classify by architectural ownership, not file date**).
 **Supersedes:** the *classification methodology* of `2026-11-18-g1-4-new-model-migration-readiness-review.md` (date-based). That review stays as historical evidence; the decisions it records are unchanged.
+**Follow-up (D-289):**
+- Q-C is decided as B: 109 rows form class **L** (live Election product).
+- F-1 and F-2 are decided as A: production state first.
+- **Environment reconciliation:** `2026-11-18-g1-4-migration-environment-reconciliation.md`.
+
 **Full inventory (all 267 rows, 16 columns):** `2026-11-18-g1-4-architecture-based-migration-readiness-review-appendix-inventory.md`.
 
 > **This report approves nothing and authorises no production migration.** D-288 remains in force:

@@ -1,6 +1,8 @@
 # PBDIGIT-387: a legacy migration creates a table named `false` (F-2)
 
-**Status:** OPEN (created 2026-11-18) · **waiting on a Principal decision** · not authorised · **Context:** Election (legacy) · **Kind:** defect in the migration baseline
+**Status (2026-11-18, D-289):** OPEN. **Option A decided: production state first**, then a no-op (if pending) or a forward removal (if applied), each a separate test-first change.
+- It runs on the central (Election production) database.
+- *History:* OPEN (created 2026-11-18) · waiting on a Principal decision · not authorised · **Context:** Election (legacy) · **Kind:** defect in the migration baseline
 **Found by:** the architecture-based migration review (§7, §12 F-2).
 
 ## Finding (verified by reading the file)

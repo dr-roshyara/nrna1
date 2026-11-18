@@ -1887,3 +1887,13 @@ Explicit Principal decision of 2026-11-18 on G1-4 (Option B), on the evidence of
 | D-288 | **(G1-4 Option B) Two separate matters:**<br>- **(A) The PBDIGIT-359 migration-approval control is ACCEPTED** as the required mechanism protecting production database migrations (design D-251 … D-256, unchanged).<br>- **(B) The production migration baseline is NOT approved and NOT signed.**<br>&nbsp;&nbsp;- The drafted manifest (`database/migration-approvals/manifest.json`, 267 entries, SHA-256 `a50a4924…b44f`) stays **unsigned**.<br>&nbsp;&nbsp;- Its placeholder approval fields are not an approval.<br>&nbsp;&nbsp;- The **42 new-model migrations** first receive a documented migration-by-migration readiness review.<br>&nbsp;&nbsp;- The **legacy migrations** receive a production-state assessment. Session A has no production access and verifies no production state.<br>**Boundaries:**<br>- no signing, no signing key and no signature file;<br>- no production database marked;<br>- no production migration and no production deployment;<br>- **the Human Arb Chief alone decides the later signing** (D-251, D-254).<br>**Production migrations remain locked.** | direct, 2026-11-18: "Option B" |
 
 **Next free: D-289.**
+
+### 11.158 Decision D-289 (migration review: environments, F-1, F-2, Q-C)
+
+Principal answers of 2026-11-18 to the architecture-based migration review (`docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` §12) and to the follow-up question on production.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-289 | **(1) Production fact, stated by the Principal:** Election is the live production system. **Membership is in the development phase:** no Membership functionality is in production.<br>**(2) F-1 (PBDIGIT-386): option A.** Establish the production state before any change; the migration file stays unchanged until a further decision.<br>**(3) F-2 (PBDIGIT-387): option A.** Establish the production state first; if pending, correct it to a no-op; if applied, remove the table by a new forward migration. Each is a separate, test-first, authorised change; nothing is changed by this decision.<br>**(4) Q-C: option B.** The live Election product's schema is its own class **L (live Election product)**, distinct from retired legacy (class B).<br>**Boundaries:** D-288 stands. The baseline stays unsigned and production migrations stay locked. No migration file, manifest entry, key or signature is changed. | direct, 2026-11-18: "I accept the recommendations written in the document" (F-1 A, F-2 A, Q-C B) and "Membership is still in developement phase." |
+
+**Next free: D-290.**

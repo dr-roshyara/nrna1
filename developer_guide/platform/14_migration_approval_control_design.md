@@ -91,6 +91,13 @@ The baseline review classifies every manifest entry by **ownership, not date**:
 
 None of them is a production approval.
 
+**Class L (D-289):** the live Election product's schema is its own class, separate from retired legacy (B).
+
+**Environments (D-289; reconciliation `docs/publicdigit/platform/reviews/2026-11-18-g1-4-migration-environment-reconciliation.md`):**
+- Every central migration runs on **one** central database, the Election production database, through one `migrate`.
+- A feature "not in production" can therefore still have its tables there.
+- Only the organisation set runs elsewhere, through provisioning.
+
 **When you add a migration:**
 1. State its owning context, story and decisions in the header.
 2. Never write business data in a schema migration (see F-1, PBDIGIT-386).

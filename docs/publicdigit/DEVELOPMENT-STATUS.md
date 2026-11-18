@@ -6,7 +6,7 @@
 | **Type / role** | runtime status reference (mutable); **updated at the end of every Session A step** (Principal instruction, 2026-11-18) |
 | **Steward** | Session A (backend). Session B updates its own frontend rows. |
 | **Authority** | **none.** It decides nothing. **The decision record** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), **the backlog** and **the evidence folders win where they differ.** Dated snapshots (e.g. `architecture/reviews/2026-11-16-four-context-status-baseline.md`, the decision pack `architecture/reviews/2026-11-18-principal-decision-pack-r1.md`) stay as history. |
-| **Last updated** | 2026-11-18, Session A, after the architecture-based migration review. Branch `election-flow-updated`, base HEAD `cbb2b72e1` + the review commit |
+| **Last updated** | 2026-11-18, Session A, after D-289 and the migration environment reconciliation. Branch `election-flow-updated`, base HEAD `cbb2b72e1` + the review commit |
 
 **Status words used:**
 - **designed** (accepted design);
@@ -46,9 +46,9 @@
 | ID | Question | Recommendation (not a decision) | Unblocks |
 |---|---|---|---|
 | **G1-4 signing** | sign the production baseline. **D-288: control accepted; signing postponed.** Architecture-based review of all 267 entries: `platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` (READY 12 · REVIEW REQUIRED 200 · BLOCKED 16 · UNVERIFIED 39) | first obtain production-state evidence (engine; applied migrations; whether F-1 ran) | every production migration; P-1 B |
-| **F-1** (PBDIGIT-386) | legacy `2026_04_15_140049` marks every active member with an unpaid fee as **exempt** (irreversible) | production state first; if pending, neutralise it test-first before signing | signing |
-| **F-2** (PBDIGIT-387) | legacy `2026_05_19_215036` creates a table named `false` | correct it to a no-op test-first (unless already applied) | signing |
-| Q-C | is the live Election schema "legacy" in the baseline? | give it its own class (non-blocking) | — |
+| **F-1** (PBDIGIT-386) | legacy `2026_04_15_140049` marks every active member with an unpaid fee as **exempt** (irreversible). **D-289: option A, production state first** | harmless if `members` is empty (Membership is in development); one query: `SELECT count(*) FROM members;` | signing |
+| **F-2** (PBDIGIT-387) | legacy `2026_05_19_215036` creates a table named `false`. **D-289: option A, production state first** | then a no-op (pending) or a forward removal (applied), test-first | signing |
+| ~~Q-C~~ | **decided (D-289, B):** class L, live Election product (109 migrations) | — | — |
 | **P-1** | who is Platform Owner (PBDIGIT-360) | B: audited Platform record | official Geography publication |
 | **P-3** | reference-data sources | accept CLDR 47; send M49 / ISO requests; supply Nepal documents | real Geography data |
 | **G1-3** | legacy application / fee / newsletter code freeze | needs a precise definition: development freeze vs. live operation | stops a second membership model |
@@ -72,6 +72,11 @@
 ## 5. Change log (newest first)
 
 - **2026-11-18:**
+  - **D-289:**
+    - Election is live; Membership is in development.
+    - F-1 and F-2: production state first.
+    - Q-C: class L (live Election product).
+    - **Environment reconciliation:** all central migrations share one central database, so "not in production" is about the feature, not the schema. Production evidence is narrowed to three read-only queries (engine, `migrations` table, `members` row count).
   - **Architecture-based migration review:** all 267 entries classified (A 41 · B 207 · C 0 · D 14 · E 5) and given a readiness disposition. **F-1** (fee-waiver backfill) and **F-2** (`false` table) were found and need Principal decisions. Manifest unchanged and unsigned; production state NOT VERIFIED.
   - **D-288 (G1-4 Option B):** the migration-approval control is **accepted**. The production baseline is **not signed**; **production migrations stay locked**. Migration-by-migration readiness review written. Production state of the 225 legacy migrations is NOT VERIFIED (no production access).
   - **G1-4 preparation:** PBDIGIT-359 re-verified (65 / 9 / 17 OK); unsigned baseline manifest drafted (267 entries); review brief written. **Nothing signed; production still locked.**

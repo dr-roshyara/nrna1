@@ -9,6 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A, backend): **D-289; environment reconciliation**
+*Written by Claude (Session A). Additive.*
+- **D-289:** Election live; Membership in development; F-1 A; F-2 A; Q-C B (class L).
+- **Finding:** all central migrations share one database.
+- **Next:** the operator runs three read-only queries (reconciliation §5). Then the Principal decides the F-1 / F-2 changes and the signing scope.
+- **Production stays locked.**
+
 ## 📍 UPDATE (2026-11-18, Session A, backend): **architecture-based migration review done; F-1 / F-2 found**
 *Written by Claude (Session A). Additive.*
 - **Review:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` (+ appendix inventory).

@@ -1,6 +1,9 @@
 # PBDIGIT-386: the legacy migration that waives unpaid fees (F-1)
 
-**Status:** OPEN (created 2026-11-18) · **waiting on a Principal decision** · not authorised · **Context:** Membership (legacy fee model) · **Kind:** production data risk in the migration baseline
+**Status (2026-11-18, D-289):** OPEN. **Option A decided: production state first; the file stays unchanged.**
+- The Principal states that Membership is in development, so `members` should be empty and the update would change 0 rows.
+- One read-only check settles it: `SELECT count(*) FROM members;` on production (environment reconciliation §5).
+- *History:* OPEN (created 2026-11-18) · waiting on a Principal decision · not authorised · **Context:** Membership (legacy fee model) · **Kind:** production data risk in the migration baseline
 **Found by:** the architecture-based migration review (`docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` §7, §12 F-1).
 
 ## Finding (verified by reading the file)
