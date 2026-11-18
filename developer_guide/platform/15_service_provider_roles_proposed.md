@@ -1,6 +1,6 @@
 # 15. Service-provider roles (PROPOSED, NOT IMPLEMENTED)
 
-> **Nothing in this guide exists in code.** It explains the proposed design so that developers do not build around it by mistake. The design is `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` (revision 5 consolidated, self-authored, awaiting independent review). Implementation is **not authorised**.
+> **Nothing in this guide exists in code.** It explains the proposed design so that developers do not build around it by mistake. The design is `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` (revision 8, self-authored, awaiting independent review). Implementation is **not authorised**.
 
 ## What exists today
 
@@ -10,7 +10,7 @@
 | `UnestablishedPlatformOwnerAuthority` (production adapter) | `app/Contexts/ReferenceGeography/Infrastructure/` | **refuses everyone** (fail-closed) until the Owner record exists (PBDIGIT-360) |
 | Ed25519 signing and verification | `app/Contexts/Platform/Infrastructure/MigrationApproval/ManifestSigner.php` | the Principal signs on their own machine; the server only verifies (D-288). **Proposed for reuse** by the Owner bootstrap |
 
-## What is decided (D-311, D-313 … D-323)
+## What is decided (D-311, D-313 … D-326)
 
 - Three roles: **Owner**, **Administrator**, **PublicDigit Governance Engineer**. **A role grants nothing by itself.**
 - The Owner is D-84's platform owner, kept in an append-only Platform record.
@@ -38,7 +38,15 @@
   - the Owner may appoint themselves, with a conflict declaration;
   - capability matrices (O-6) deferred.
 
-## Design still to be reviewed (not implemented; open questions in the proposal §5: R-D, S-1 … S-5, B-6)
+- **D-324:** a recorded Owner dispute is resolved by the Owner and the legal representatives jointly, with evidence. **D-326:** if the dispute concerns the Owner personally, the legal representatives resolve it alone, and the Owner is excluded.
+- **D-325 (bootstrap security):**
+  - every Owner act carries a mandatory purpose string;
+  - the representation rule is supplied as evidence;
+  - a fixed installation id, written once;
+  - the clone limit is accepted, with a short `notAfter` and production bootstrapped first;
+  - re-attestation by a new key after a compromise.
+
+## Design still to be reviewed (not implemented; open in the proposal §5: the S-1 key question for the security review, B-6)
 
 - **At most one Owner, vacancy allowed.** In a vacancy, Owner-only acts are impossible; no one inherits them.
 - **Bootstrap once:** an Administrator runs the command, but its authority comes from a **Principal-signed authorisation**, verified on the server.

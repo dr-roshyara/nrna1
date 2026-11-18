@@ -1,10 +1,12 @@
-# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 6)
+# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 8)
 
 | | |
 |---|---|
-| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions (D-311, D-313 … D-323). §2 lists the Principal's answers: **B-1 … B-5, E-1 … E-6, O-1 … O-5, O-7 and Owner continuity are CONFIRMED decisions (D-316 … D-323)**; B-6 (initial Owner) is undecided; O-6 is deferred. |
+| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions (D-311, D-313 … D-326). §2 lists the Principal's answers: **B-1 … B-5, E-1 … E-6, O-1 … O-5, O-7, Owner continuity, R-D, Q-D324 and S-1 … S-5 are CONFIRMED decisions (D-316 … D-326)**; B-6 (initial Owner) is undecided; O-6 is deferred. |
 | **Authorises nothing** | **No implementation, migration, permission change, production configuration change or deployment** is authorised by this document or by the answers in §2. **The initial Owner identity is undecided.** It is needed only to **run** the real bootstrap, not for design, test-identity tests or the review. |
 | **Decision record wins** | D-311, D-313, D-314 and D-315 keep their recorded meaning; nothing here rewrites them. |
+| **Revision 8** | records **Q-D324 → D-326**: a dispute about the Owner personally is resolved by the legally authorised representatives alone (jointly, with evidence), and the Owner is excluded. D-324's general rule is unchanged. The open list shrinks accordingly. |
+| **Revision 7** | records **R-D → D-324** (a dispute is resolved by the Owner and the legal representatives jointly, with evidence) and **S-1 … S-5 → D-325** (the bootstrap security design as recommended). The open list (§5) then held B-6, O-6, a question on D-324 (decided in revision 8), and the independent review. |
 | **Revision 6** | records **F-R**: O-1, O-2, continuity → **D-322**; O-3, O-4, O-5, O-7 → **D-323**; O-6 deferred. Corrects **V-10**, which still called an already decided question (D-317 E-2) undecided, and the O-1 row's outdated note. Removes F-R from the open list. |
 | **Revision 5** | records the Principal's confirmations: **B-1 … B-5 → D-316, D-317**; **E-1 … E-4 → D-317 … D-319**; **D-318's consequence (option A)**: an open dispute makes the affected authority Undetermined; **E-5 → D-320**, **E-6 → D-321**. Adds the design-level impact list (§10) and the review package (§11). Re-applied on 2026-11-18 after an editing incident had emptied this file; restored from `18d2bcdc5` first. |
 | **Revision 4** | records the Principal's B-1 … B-6 answers (§2). Verifies the proposed reuse of the D-288 signer against the code, and adds **purpose separation, replay protection and key traceability** (§4.2a). Corrects **B-5**: a known end of eligibility is `Refused`, not `Undetermined`, and Platform never changes Geography's roster. Corrects revision 3's claim that "nothing can be built until the Owner is named". |
@@ -26,11 +28,14 @@
 | D-320 | a valid submission stays valid after the submitter loses eligibility; new acts need eligibility at the act |
 | D-321 | an open Owner dispute suspends only Owner-only acts; existing valid appointments stay effective; no general immunity |
 | D-322 | the Owner model: controlled one-time bootstrap with formal evidence (O-1); the current Owner's succession with the legal-representative fallback (O-2); at most one Owner, vacancy permitted, fail-closed (continuity) |
+| D-324 | an Owner dispute is resolved by the Owner and the legal representatives jointly, with evidence |
+| D-326 | exception to D-324: a dispute about the Owner personally is resolved by the legally authorised representatives alone (jointly, with evidence); the Owner is excluded |
+| D-325 | bootstrap security: purpose strings (S-1), the representation rule as evidence (S-2), a fixed installation id (S-3), the clone limit accepted with a short `notAfter` (S-4), re-attestation after a key compromise (S-5) |
 | D-323 | role rules: separate Administrator model (O-3); no charter narrowing while exceeding appointments remain (O-4); only current Governance Engineers become stewards (O-5); Owner self-appointment with a conflict declaration (O-7); O-6 deferred |
 
-## 2. Principal answers (rows marked CONFIRMED are decisions D-316 … D-323)
+## 2. Principal answers (rows marked CONFIRMED are decisions D-316 … D-326)
 
-*Rows marked CONFIRMED are decisions (D-316 … D-323). Not decided: B-6 (the initial Owner); O-6 is deferred.*
+*Rows marked CONFIRMED are decisions (D-316 … D-326). Not decided: B-6 (the initial Owner); O-6 is deferred.*
 
 | Question | Answer | Meaning as recorded here |
 |---|---|---|
@@ -54,6 +59,13 @@
 | E-3 Disputes | **A, CONFIRMED (D-318); its consequence also confirmed (option A)** | a separate evidence-supported dispute entry, by the Owner or a legally authorised representative. While open, the affected authority is `Undetermined`, cannot be exercised, and waits; earlier valid acts are not rewritten |
 | E-4 Three-valued Owner check | **A, CONFIRMED (D-319)** | `PlatformOwnerAuthority` becomes Authorised / Refused / Undetermined; Undetermined waits (Geography application change, later authorisation) |
 | E-5 Submission after the submitter loses eligibility | **A, CONFIRMED (D-320)** | judged at the time of submission; a valid submission stays valid. Every **new** act needs eligibility at that act |
+| R-D Dispute resolution | **A, CONFIRMED (D-324)** | resolved or closed by an act of the Owner and the legal representatives jointly, with evidence; until then D-318 / D-321 apply |
+| Q-D324 Dispute about the Owner personally | **B, CONFIRMED (D-326)** | the legally authorised representatives resolve it jointly, with evidence; **the Owner is excluded**; D-318 / D-321 apply until then. Other disputes: D-324 |
+| S-1 Purpose separation and keys | **CONFIRMED (D-325)** | a mandatory purpose string for every Owner act; a separate key pair only if the security review finds one key too broad |
+| S-2 Representation rule | **CONFIRMED (D-325)** | supplied as evidence with the first fallback act |
+| S-3 Installation id | **CONFIRMED (D-325)** | a fixed id written once at installation, never changed |
+| S-4 Clone and replay limit | **CONFIRMED (D-325), risk accepted** | a short `notAfter`; production bootstrapped first |
+| S-5 Compromised key | **CONFIRMED (D-325)** | re-attestation of the Owner record by a new key, as its own act |
 | E-6 Scope of an open Owner dispute | **A, CONFIRMED (D-321)** | only **Owner-only** acts are suspended (appointing or ending Governance Engineers, stewards, matter reviewers; charter changes; succession). **Existing valid appointments stay effective**; no immunity for an appointment that was invalid or is independently challenged |
 
 ## 3. Strategic placement (unchanged)
@@ -136,14 +148,10 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 
 | # | Item | Kind | Recommendation | Blocks |
 |---|---|---|---|---|
-| **R-D** | **how a recorded dispute is resolved or closed** (D-318 says only how it is filed and what it suspends) | Principal decision | A an act by the Owner and the legal representatives jointly, with evidence · B an external arbiter's decision, recorded with evidence · C the dispute stays open until the filer withdraws it | the fallback (R-2) |
-| **S-1** | one Principal key with purpose strings, or a separate key pair for Owner acts | security design | purpose strings at minimum; a separate key if the security review finds one key too broad | R-1 |
-| **S-2** | the provider's actual representation rule | evidence to supply | supplied with the first fallback act | a real fallback |
-| **S-3** | the installation identifier: definition and protection (none exists yet, V-2) | security design | a fixed id written once at installation, never changed | R-1 |
-| **S-4** | the clone and replay limit (V-3) | risk acceptance | accept, with a short `notAfter` and production bootstrapped first | R-1 |
-| **S-5** | a compromised key (V-4) | Principal decision | re-attestation of the Owner record by a new key, recorded as its own act | R-1 |
+| **S-1 review** | whether one Principal key is too broad (D-325 leaves this to the security review) | independent security review | — | R-1 |
 | **B-6** | the initial Owner | Principal decision | — | only the real bootstrap |
 | O-6 | capability matrices | deferred | — | — |
+| **Review** | independent review of this revision (§11) | review | — | the implementation go |
 
 ## 6. Consistency check
 
@@ -228,10 +236,10 @@ Each finding is marked: **[code]** proven by existing code · **[proposed]** in 
 
 | Item | Content |
 |---|---|
-| Subject | this file, revision 6, and `developer_guide/platform/15_service_provider_roles_proposed.md` |
-| Decisions to check against | D-84, D-84a, D-104, D-148, D-167, D-170, D-173, D-267, D-288, D-291, D-311, D-313 … D-323 |
+| Subject | this file, revision 8, and `developer_guide/platform/15_service_provider_roles_proposed.md` |
+| Decisions to check against | D-84, D-84a, D-104, D-148, D-167, D-170, D-173, D-267, D-288, D-291, D-311, D-313 … D-326 |
 | Scope | Platform service-provider roles and their Geography integration; **out:** Membership, Forum, Newsletter, Governance internals |
 | Checklist | §7 |
 | Evidence | §9 (Session A verification V-1 … V-13, a **self-review**) and §10; code paths: `app/Contexts/Platform/Infrastructure/MigrationApproval/ManifestSigner.php`, `app/Contexts/ReferenceGeography/Application/{StewardRosterService,RevisionService,PublishRevision,ConfirmPublication}.php`, `app/Contexts/ReferenceGeography/Domain/{PublicationGovernance,StewardRoster}.php` |
-| Questions for the reviewer | Is purpose-string separation enough, or is a separate key needed (S-1)? Is the clone limit acceptable (S-4)? Is re-attestation enough after a key compromise (S-5)? Is the four-eyes "ever" rule with the D-84a route acceptable under ineligibility (V-8)? Is the temporal model (eligibility at the act; earlier valid acts stand, D-317, D-320) complete for every steward act? Is D-321's line between Owner-only acts and existing appointments clear enough? Is the impact list (§10) complete? |
+| Questions for the reviewer | Is purpose-string separation enough, or is a separate key needed (D-325 leaves S-1's key question to you)? Are the accepted clone limit (S-4) and re-attestation (S-5) adequately specified? Is the D-324 / D-326 split (the Owner excluded from a dispute about themselves) complete, e.g. when the representatives are themselves disputed? Is the four-eyes "ever" rule with the D-84a route acceptable under ineligibility (V-8)? Is the temporal model (eligibility at the act; earlier valid acts stand, D-317, D-320) complete for every steward act? Is D-321's line between Owner-only acts and existing appointments clear enough? Is the impact list (§10) complete? |
 | Status | **not reviewed independently; not accepted; not implemented** |

@@ -2077,3 +2077,29 @@ Explicit Principal confirmation of 2026-11-18 ("F-R") of answers O-1 … O-5, O-
 | D-323 | **Service-provider role rules.**<br>**(O-3 A)** The Administrator's operational assignment is a **separate model** from PublicDigit Governance Engineer appointments and from service-operation grants.<br>**(O-4 A)** Narrowing the Governance Engineer charter is **refused while appointments exceeding the new charter remain in force**; they must first be ended explicitly.<br>**(O-5 A)** Only a person with a **current** PublicDigit Governance Engineer appointment may be appointed **Geography steward** (matter reviewers: D-317).<br>**(O-7 A)** The Owner may appoint themselves as PublicDigit Governance Engineer, **with a recorded conflict declaration**; D-84's conflict and four-eyes rules in Geography still apply.<br>**(O-6)** deferred: no capability matrix is decided. | Principal, 2026-11-18: F-R |
 
 **Next free: D-324.**
+
+### 11.175 Decisions D-324, D-325 (dispute resolution; the bootstrap security design)
+
+Explicit Principal decisions of 2026-11-18 on R-D and S-1 … S-5 of `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` (revision 6, §5). **No implementation, key change, production configuration change or deployment is authorised.**
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-324 | **(R-D, option A) A recorded Owner dispute (D-318) is resolved or closed by an act of the Owner and the service provider's legal representatives jointly, with evidence.** Until that act, D-318 and D-321 apply: Owner-only authority is Undetermined. *Exception for a dispute about the Owner personally: **D-326**.* | Principal, 2026-11-18: "R-D: A" |
+| D-325 | **(S-1 … S-5, as recommended) The bootstrap security design:**<br>**(S-1)** Every Owner act is signed with a **mandatory purpose string** (`PublicDigit/platform-owner-bootstrap/v1`, `…/platform-owner-succession/v1`). A **separate key pair** for Owner acts is adopted only if the independent security review finds one Principal key too broad.<br>**(S-2)** The service provider's actual legal representation rule is **supplied as evidence with the first fallback act**; it is not assumed.<br>**(S-3)** The installation identifier is a **fixed id written once at installation, never changed**.<br>**(S-4)** The residual risk that a complete clone made **before** the bootstrap could replay the authorisation **within** its validity is **accepted**, with a **short `notAfter`** and **production bootstrapped first**.<br>**(S-5)** After a key compromise, the Owner record is **re-attested by a new key**, recorded as its own act. | Principal, 2026-11-18: "S-1 to S-5 as recommended" |
+
+**Next free: D-326.**
+
+### 11.176 Decision D-326 (a dispute about the Owner personally)
+
+Explicit Principal decision of 2026-11-18 on question Q-D324 of the service-provider roles proposal (revision 7). **A narrow exception to D-324; D-324's general rule is unchanged.** No implementation is authorised.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-326 | **(Q-D324, option B) When a dispute concerns the Owner personally (their own authority), the Owner does not take part in resolving it: the service provider's legally authorised representatives resolve it jointly, with supporting evidence**, all legally required representatives acting together under the actual representation rule, evidenced as D-325 (S-2) requires. The Owner neither decides, approves nor supplies the resolving authority.<br>Until it is resolved, **D-318 and D-321 apply**: the affected Owner-only authority stays Undetermined; existing valid appointments stay effective; earlier valid acts are not rewritten.<br>**Every other dispute** follows D-324: the Owner and the legal representatives jointly, with evidence. | Principal, 2026-11-18: "Q-D324: Option B" |
+
+| Situation | Who resolves the dispute |
+|---|---|
+| the dispute does not concern the Owner personally | the Owner and the legally authorised representatives, jointly, with evidence (D-324) |
+| the dispute concerns the Owner personally | the legally authorised representatives, jointly, with evidence; **the Owner is excluded** (D-326) |
+
+**Next free: D-327.**

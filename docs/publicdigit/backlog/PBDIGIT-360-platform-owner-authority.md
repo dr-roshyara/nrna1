@@ -26,7 +26,8 @@ The role model is decided: Owner, Administrator, Governance Engineer, hybrid. **
 
 Still open:
 - the initial Owner;
-- dispute resolution (R-D);
+- *(dispute resolution decided: D-324; the security design: D-325)*;
+- *(a dispute about the Owner personally: decided, D-326)*;
 
 *(E-5 and E-6 decided 2026-11-18: D-320, D-321.)*
 - the security design S-1 … S-5;
