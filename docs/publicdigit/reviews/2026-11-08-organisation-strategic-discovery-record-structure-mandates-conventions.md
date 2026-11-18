@@ -1965,3 +1965,18 @@ Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's rec
 | D-303 | **The two TODO-tooling refinements are a SEPARATE tooling task**, never mixed with S3-1b: (1) visible failure reporting instead of the silent `2>/dev/null \|\| true`; (2) verify and narrow the PublicDigit-only trigger paths. The register and the backlog stay the sources; there is no competing source of truth. | Principal, 2026-11-18: "Decision 4 — separate tooling task" |
 
 **Next free: D-304.**
+
+### 11.165 Decisions D-304 … D-307 (temporal integrity of Governance records; Refused; merge gate)
+
+Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's recommendation, accepted by the Principal ("I accept the recommendations written in the document"). They answer Session A's self-review of S3-1b (BLOCKER-1, MINOR-1) and the tooling question.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-304 | **(BLOCKER-1, option A) A committee end, a unit detachment or an office abolition is REFUSED when its effective date is earlier than a relevant fact already recorded for that committee or office** (a later unit attachment or detachment, a later office, a later term or a later recorded term end). The command makes no change. **Later facts are never voided or rewritten** (option B rejected). A genuine historical correction needs a separately designed correction process, which is not part of this decision. | Principal, 2026-11-18: "1. BLOCKER-1: A" |
+| D-305 | **The accepted S3-1a domain code (D-295) may be changed where strictly necessary to implement D-304, test-first.** This permission does not reopen the S3-1a design and authorises no unrelated refactoring. | Principal, 2026-11-18: "2. Implementation permission: Yes" |
+| D-306 | **(MINOR-1, option A) A joint-committee detach or end without the required resolution returns `Refused`:** nothing is recorded, no pending request is created, nothing resumes automatically. D-296's "the action waits" is the business requirement (no change without a valid basis); `Refused` is the technical outcome. | Principal, 2026-11-18: "3. MINOR-1: A" |
+| D-307 | **`developer_guide/merge_gate/` is shared repository infrastructure and does not trigger the PublicDigit TODO list** (D-303 tooling). | Principal, 2026-11-18: "4. TODO tooling: B" |
+
+**Not decided by these:** acceptance of S3-1b; S3-1c. S3-1b stays implemented, awaiting the Principal's acceptance.
+
+**Next free: D-308.**

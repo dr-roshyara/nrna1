@@ -15,6 +15,7 @@
 | S3-1b-2 | organ, position and tenure commands; D-145 applied; tenure needs an active organ; D-296 respected | **done 2026-11-18** (guide `05`) |
 | S3-1b-3 | `RecordResolution`, `ResolutionRecorded` | **done 2026-11-18** (guide `06`). **S3-1b complete; awaiting Principal review.** Mutation (S3-1a + S3-1b): 594 of 621 killed |
 | S3-1b fix | review findings F-1 (D-300) and F-2 (D-301); empty-part regression test; guides (D-302) | **done 2026-11-18** (guide `07`); **S3-1b awaiting acceptance** |
+| S3-1b temporal fix | D-304 (refuse backdated end, detach or abolition before later recorded facts), D-305, D-306 (Refused wording) | open |
 | S3-1c … S3-1e | persistence, AuthorityCheck, Membership wiring | **not authorised** |
 
 ## Open questions found while building (for the Principal; nothing decided)

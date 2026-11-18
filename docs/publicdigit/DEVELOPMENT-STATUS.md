@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `aff4d1597` (2026-11-18): test(governance): direct domain test that a resolution part must state what was decided (D-302 A2.5) (PBDIGIT-389) |
-| Commits | 131 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 19 (count only) |
-| Next free decision number | D-304 |
+| HEAD | `d73603e83` (2026-11-18): fix(tooling): scope PublicDigit TODO sync: the cohesion and AI-engineering guides are not PublicDigit work (D-303, second verification pass), test-first |
+| Commits | 132 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 18 (count only) |
+| Next free decision number | D-308 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Decisions D-304 … D-307:** backdated end, detach or abolition refused (D-304); S3-1a domain may change for it (D-305); a joint committee without a resolution is `Refused` (D-306); merge gate excluded from the TODO trigger (D-307).
   - **TODO trigger, second pass (D-303):** `developer_guide/cohesion/` and `developer_guide/ai_platform/` (KnowledgeOS / engineering) no longer trigger the list; `merge_gate/` is an open question. No story applies.
   - **D-302 A2.5 closed:** a direct domain test that `Part::of` refuses an empty part (characterisation: the rule already existed). Governance 132 tests. **S3-1b is still not acceptable:** BLOCKER-1 (backdated ends) awaits your decision.
   - **TODO tooling refined (D-303, separate task):** hook failures are now reported visibly (non-blocking); KnowledgeOS and engineering guides and tooling tests no longer trigger the list. 25 tooling tests. No story applies.
