@@ -1952,3 +1952,16 @@ Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's rec
 | D-299 | **Events & Calendar is DEFERRED**: no discovery and no implementation now. It is revisited only after the existing accepted implementation sequence, and it is **not** added to the register as approved work. (It is distinct from the Organisation calendar of D-239.) | Principal, 2026-11-18: "5. Events & Calendar discovery: B — Defer" |
 
 **Next free: D-300.**
+
+### 11.164 Decisions D-300 … D-303 (S3-1b review findings F-1, F-2; correction go; TODO tooling)
+
+Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's recommendation, accepted by the Principal ("I accept the recommendations written in the document"). They answer Session A's verification of S3-1b (findings F-1, F-2).
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-300 | **(F-1, option A) Only a resolution part whose competence evaluation is *worked out* or *asserted* can be the basis of an organisational action.** A declared gap, a contradiction, or a missing or unrecognised evaluation never authorises: fail closed. **No action-type matching** (option B is not decided). Detailed authority verification stays in S3-1d. | Principal, 2026-11-18: "Decision 1 — F-1: A" |
+| D-301 | **(F-2, option B) Detaching a unit from a joint committee, or ending a joint committee, requires a formally recorded resolution part whose competence satisfies D-300**, within the constitutional or formal basis of D-296. **Evidence alone does not authorise these changes;** it may still be recorded as supporting material. No new constitutional decision model; no Organisation S4 work. | Principal, 2026-11-18: "Decision 2 — F-2: B" |
+| D-302 | **The S3-1b corrections are AUTHORISED**, limited to D-300 and D-301, plus a regression test for an empty or missing resolution part, and the affected developer guides and the stale Governance index wording. **This is not an acceptance of S3-1b.** S3-1c, S3-1d, S3-1e and Organisation S4 stay unauthorised. | Principal, 2026-11-18: "Decision 3 — Yes, within S3-1b, limited to my decisions" |
+| D-303 | **The two TODO-tooling refinements are a SEPARATE tooling task**, never mixed with S3-1b: (1) visible failure reporting instead of the silent `2>/dev/null \|\| true`; (2) verify and narrow the PublicDigit-only trigger paths. The register and the backlog stay the sources; there is no competing source of truth. | Principal, 2026-11-18: "Decision 4 — separate tooling task" |
+
+**Next free: D-304.**
