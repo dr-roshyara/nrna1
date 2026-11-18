@@ -11,6 +11,7 @@
   - **Update it at the end of every step**: overview row, latest verified tests, waiting decisions, and a change-log line.
   - The Principal's words: "is there any written document about actual status of the development, update it … update it everytime."
   - It decides nothing; the decision record, the backlog and the evidence win where they differ.
+  - **§0 is automatic** (2026-11-18): `.claude/scripts/development-status-sync.php` runs at every Stop hook and regenerates the AUTO-STATUS block (repository facts only). The manual sections still need a hand update each step; the hook reminds you.
 
 ## Frontend facts (Session B, 2026-11-16)
 - **Colours:** Tailwind 4 creates classes only from `@theme` in `resources/css/app.css`. `tailwind.config.js` and `design-tokens/tokens.json` are not read. A class for an undefined shade (e.g. `text-danger-700`) produces no CSS (PBDIGIT-363).

@@ -9,6 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A): **DEVELOPMENT-STATUS.md §0 is now automatic**
+*Written by Claude (Session A). Additive.*
+- **Automatic:** the Stop hook `development-status-sync.sh` regenerates the repository facts; the manual sections are still updated each step.
+- **Membership:** the application journey is the real gap; it is blocked by C-1 / A-2, C-2, A-1, A-3 / Q-207, B-1, B-2 and G1-5.
+
 ## 📍 UPDATE (2026-11-18, Session A, backend): **D-289; environment reconciliation**
 *Written by Claude (Session A). Additive.*
 - **D-289:** Election live; Membership in development; F-1 A; F-2 A; Q-C B (class L).
