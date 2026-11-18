@@ -2,7 +2,14 @@
 
 **Prepared by:** Claude (Session A). **For:** the Human Arb Chief (decision G1-1 in `2026-11-17-publicdigit-principal-decision-brief-r1.md`). Independent review: GPT-6.
 
-**This package does not declare S2 accepted.** S2 is **implementation complete**; acceptance is the Principal's decision.
+**Principal decision (2026-11-18, D-287): ACCEPTED WITH CONDITIONS** for the defined implementation scope.
+1. MI-15f is aligned with D-270 (§7 V-1).
+2. The 200-member cap is accepted for release 1 (§7 V-2).
+3. P-O-1 … P-O-5 stay open as tracked follow-up obligations (§6; PBDIGIT-385). They are not blockers.
+
+**Not production-ready; no production migration authorised.**
+
+*History:* "This package does not declare S2 accepted. S2 is implementation complete; acceptance is the Principal's decision." (2026-11-17, before D-287.)
 
 **Code state:** branch `election-flow-updated`. S2-6c-2 and this package are committed together on the Principal's instruction "commit at the end of each step" (see §8).
 
@@ -86,7 +93,7 @@
 | legacy suites no worse than the baseline | 27 legacy domain errors **proven pre-existing** (baseline run at `292947c0e~1`); 12 Organisation feature tests and the expired-invitation test: **pre-existing, not proven by a baseline run** | partly proven |
 | Domain and Application free of Laravel | architecture guards (Slice 1a / 1b, ledger isolation) green | met |
 | a guide per step | guides 25 … 42 | met |
-| **the Principal accepts** | — | **open (G1-1)** |
+| **the Principal accepts** | D-287 (2026-11-18) | **accepted with conditions** (was: open, G1-1) |
 
 ## 4. Test evidence (latest runs, 2026-11-17)
 
@@ -116,6 +123,8 @@
 
 ## 6. Proof obligations still outstanding
 
+**After D-287 (2026-11-18):** all five stay **OPEN**. They are tracked in PBDIGIT-385, are not blockers to the acceptance, and are not completed by it. Each is addressed in its own scope and with its own dependencies.
+
 - **P-O-1:** map D-177 §12 row by row to named tests (today only by file).
 - **P-O-2:** the `InForceUnrestricted` consumer property, with Deliberation (S5) / Communication (S6).
 - **P-O-3:** **not production-wired, by design:**
@@ -128,7 +137,15 @@
 ## 7. Deviations for Principal review
 
 - **V-1:** MI-15f reads "the exception applies to no other fact". **D-270 made it two exceptions.** The tests prove the two named exceptions and the D-205 rule for every other fact, but MI-15f's wording predates D-270 and should be read as "no fact other than the two".
+  - **Resolved by D-287 (2026-11-18):** MI-15f reads *"no fact other than the two exceptions of D-270 takes effect after its decision date"*:
+    - (a) the executed scheduled resignation;
+    - (b) the executed held Governance exclusion (D-246).
+
+    D-270 is unchanged; no new exception.
 - **V-2: the group size bound is 200 items** (measured: 0.98 s; 500 items took 3.9 s). This is a technical setting with a business effect: an indivisible renewal of more than 200 members must be split by the committee. Ungrouped renewals are unlimited.
+  - **Accepted by D-287 (2026-11-18) as a release-1 business constraint.**
+    - The rule: a group renewal with all-or-none semantics holds at most 200 members; a larger group is divided into separate groups; ungrouped renewals have no cap.
+    - Implementation (`ApplyPushedPart::MAX_GROUP_SIZE = 200`) and measurement unchanged.
 - **V-3:** S2-6c-2's commit is **pending authorisation** (§8).
 
 ## 8. Git commands (executed 2026-11-17 on the Principal's "commit at the end of each step"; the commit hash is in the session log)

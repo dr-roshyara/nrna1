@@ -350,4 +350,8 @@
     - **MI-15d** withdrawal before the date wins; after the date has started, refused;
     - **MI-15e** knowledge boundary: no C2 answer at τ ≥ the effective date until the End is recorded (with MI-10);
     - **MI-15f** the exception applies to no other fact.
+      - *Alignment note (2026-11-18, D-287; append-only, the text above is historical):* since D-270 there are two exceptions.
+      - MI-15f is read as: **no fact other than the two exceptions of D-270 takes effect after its decision date**. The two are:
+        - (a) the executed scheduled resignation;
+        - (b) the executed held Governance exclusion (D-246).
 - **Platform mechanism:** D-222.

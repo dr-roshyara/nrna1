@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | `IMPLEMENTATION COMPLETE, AWAITING PRINCIPAL ACCEPTANCE (G1-1)` (2026-11-17; acceptance package delivered) · *history:* `IN PROGRESS`: plan **approved (D-236)**; S2-1 implemented and proven except D-177 row 20 (rule decided, D-237; implemented in S2-5); **S2-2 DONE 2026-11-15**; **S2-3 DONE 2026-11-15**; **S2-4 DONE 2026-11-16** (D-239, D-240); S2-5, S2-6 open |
+| **Status** | **`DONE: ACCEPTED WITH CONDITIONS` (2026-11-18, D-287) for the S2 implementation scope.**<br>Conditions:<br>- MI-15f aligned with D-270 (two exceptions);<br>- the 200-member cap for all-or-none group renewals accepted for release 1;<br>- P-O-1 … P-O-5 stay **open** in PBDIGIT-385 (not blockers).<br>**Not production-ready; no production migration authorised** (PBDIGIT-359, the Organisation calendar D-239).<br>*History:* `IMPLEMENTATION COMPLETE, AWAITING PRINCIPAL ACCEPTANCE (G1-1)` (2026-11-17; acceptance package delivered) · `IN PROGRESS`: plan **approved (D-236)**; S2-1 implemented and proven except D-177 row 20 (rule decided, D-237; implemented in S2-5); **S2-2 DONE 2026-11-15**; **S2-3 DONE 2026-11-15**; **S2-4 DONE 2026-11-16** (D-239, D-240); S2-5, S2-6 open |
 | **Plan** | `docs/plans/20261115-0510-release-1-build-slice-s2-membership-lifecycle-plan.md` |
 | **Context** | Membership (organisation database) |
 | **Authorisation** | Principal, 2026-11-15 (development and test only): "proceed with Membership lifecycle", starting with the readiness assessment |

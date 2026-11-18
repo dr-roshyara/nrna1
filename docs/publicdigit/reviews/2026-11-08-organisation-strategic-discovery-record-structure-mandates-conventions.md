@@ -1867,3 +1867,13 @@ Explicit Principal answers of 2026-11-17 to a direct question, after the S-13 ve
 | D-286 | **After creating a committee, the legacy `store` redirects to the committee list** (`committees.index` of the URL's organisation) with the existing success message. It replaces the redirect to the retired `committee.dashboard` (stale code from D-279). | direct, 2026-11-17: "Committee list" |
 
 **Next free: D-287.**
+
+### 11.156 Decision D-287 (G1-1: Membership S2 acceptance)
+
+Explicit Principal decision of 2026-11-18 on G1-1 (decision brief R1, Group 1; Principal Decision Pack R1 §3 A), on the evidence of `docs/publicdigit/membership/reviews/2026-11-17-membership-s2-acceptance-package.md`.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-287 | **Membership S2 (PBDIGIT-354) is ACCEPTED WITH CONDITIONS, for its defined implementation scope** (S2-1 … S2-6c, plan D-236).<br>- **(1) MI-15f is aligned with D-270.** It reads: *no fact other than the two exceptions of D-270 takes effect after its decision date*. The two exceptions are **(a) the executed scheduled resignation** and **(b) the executed held Governance exclusion** (D-246). D-270 itself is unchanged; no new exception is introduced.<br>- **(2) The 200-member cap is accepted for release 1.** It applies to a **group renewal that must succeed for all members or none** (D-177 C-3, D-273). A larger group must be divided into separate groups. **Ungrouped renewals have no such cap.** The implementation and its measurement are unchanged.<br>- **(3) Proof obligations P-O-1 … P-O-5 stay OPEN** as tracked follow-up obligations (PBDIGIT-385). They are **not blockers** to this acceptance and are **not completed** by it.<br>- **(4) Boundaries:** this acceptance authorises **no production migration**, does **not** sign the migration baseline (G1-4 / PBDIGIT-359), decides neither P-1 nor P-3, and does **not** authorise Governance S3-1a or any Organisation, Forum or Newsletter work. Membership is **not** production-ready (P-O-3). | direct, 2026-11-18: "Accept with conditions" (G1-1 option A) |
+
+**Next free: D-288.**

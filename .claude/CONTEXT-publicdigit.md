@@ -9,6 +9,26 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A, backend): **G1-1 decided: Membership S2 ACCEPTED WITH CONDITIONS (D-287)**
+*Written by Claude (Session A). Additive.*
+- **Recorded:**
+  - D-287;
+  - the acceptance package aligned (MI-15f per D-270; 200-member cap, release 1);
+  - PBDIGIT-354 DONE (accepted with conditions);
+  - P-O-1 … P-O-5 open in **PBDIGIT-385**;
+  - guide `developer_guide/membership/43`;
+  - the new living status document **`docs/publicdigit/DEVELOPMENT-STATUS.md`** (update every step).
+- **Not authorised:** production migrations, G1-4, P-1, P-3, S3-1a.
+- **Waiting on the Principal:**
+  - G1-4;
+  - P-1;
+  - P-3;
+  - G1-3 (freeze definition);
+  - S3-1a authorisation;
+  - PBDIGIT-384 (retire early?);
+  - acceptance of PBDIGIT-355 / 369 / 370.
+- **Uncommitted, not part of this commit:** `docs/publicdigit/architecture/reviews/2026-11-18-principal-decision-pack-r1.md` (awaiting commit approval).
+
 ## 📍 UPDATE (2026-11-17, Session A, backend): **S2-6c-2 committed; PBDIGIT-368 assessed; Governance S3-1 plan proposed**
 *Written by Claude (Session A). Additive.*
 - **Committed:**
