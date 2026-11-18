@@ -11,7 +11,7 @@ The Principal decided (D-304) that such an act is **refused**. Later facts are n
 | Act | Refused (`Violation::LaterFactRecorded`) when the act's date is … |
 |---|---|
 | `Organ::end`, `Organ::detach` (and so `DetachUnit`, `EndOrgan`, D-145) | **before** a recorded attachment or detachment of any of the committee's units |
-| `Position::abolish` | **on or before** the start of a recorded term (that term would stay open after the office ended), or **before** a recorded term end |
+| `Position::abolish` | **on or before** the start of a recorded term (that term would stay open after the office ended; the same-day case is confirmed by **D-308**), or **before** a recorded term end |
 | `Position::organEnded` (D-145, applied by `EndOrgan`/`DetachUnit`) | before the office's creation, on or before a recorded term's start, or before a recorded term end |
 
 **Not a conflict:**

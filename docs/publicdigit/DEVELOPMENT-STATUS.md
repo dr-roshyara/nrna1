@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `2965ea623` (2026-11-18): fix(governance): reject retroactive organisational changes: an end, detachment or abolition dated before a recorded fact is refused and changes nothing (D-304, D-305); Refused, not Waiting (D-306), test-first (PBDIGIT-389) |
-| Commits | 134 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 20 (count only) |
-| Next free decision number | D-308 |
+| HEAD | `913d4321b` (2026-11-18): fix(tooling): exclude shared merge gate from PublicDigit TODO sync (D-307), test-first |
+| Commits | 135 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 18 (count only) |
+| Next free decision number | D-309 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-308:** an office abolition on the same day as a recorded term start is refused (confirms the implemented behaviour; no code change).
   - **TODO trigger (D-307):** `developer_guide/merge_gate/` is excluded as shared infrastructure. 25 tooling tests. No story applies.
   - **S3-1b temporal correction (D-304 … D-306):** an end, detachment or abolition before a recorded fact is refused in the domain (closes B1 to B4); `Refused`, not `Waiting`. 148 tests; mutation 633 of 659 killed. **S3-1b awaits your acceptance.**
   - **Decisions D-304 … D-307:** backdated end, detach or abolition refused (D-304); S3-1a domain may change for it (D-305); a joint committee without a resolution is `Refused` (D-306); merge gate excluded from the TODO trigger (D-307).

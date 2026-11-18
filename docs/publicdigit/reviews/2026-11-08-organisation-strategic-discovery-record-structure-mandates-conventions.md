@@ -1980,3 +1980,13 @@ Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's rec
 **Not decided by these:** acceptance of S3-1b; S3-1c. S3-1b stays implemented, awaiting the Principal's acceptance.
 
 **Next free: D-308.**
+
+### 11.166 Decision D-308 (same-day office abolition and a recorded term)
+
+Explicit Principal decision of 2026-11-18, on the Principal DDD Architect's question, accepted by the Principal ("I accept the recommendations written in the document").
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-308 | **An office abolition dated on the same calendar day as the start of an already-recorded term is REFUSED (option A)**, as D-304 refuses an abolition dated earlier. Example: an office abolished on 15 June while a chair's recorded term begins on 15 June is refused. The office is not abolished, the term is neither closed nor rewritten, and nothing else changes; the two same-day events are not reinterpreted. This confirms the behaviour implemented in `2965ea623` (`Position::abolish`); **no code change follows from it.** | Principal, 2026-11-18: "Decision 1 — same-day office/tenure events: A — Refuse the abolition" |
+
+**Next free: D-309.**
