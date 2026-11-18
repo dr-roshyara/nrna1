@@ -30,7 +30,7 @@
   - `Authorised`;
   - `Refused` (a fact);
   - `Undetermined`: blocked and **waiting**, never logged or shown as a refusal.
-- **Only current Governance Engineers** can be appointed Geography stewards. This is a check in Geography's application layer; the domain and four-eyes stay unchanged.
+- **Only current Governance Engineers** can be appointed Geography stewards, and an ended appointment stops their steward acts. That needs a check before **every** steward act in Geography's application services, plus a three-valued Owner port (proposal §9, V-9, V-11). The domain and four-eyes stay unchanged.
 
 ## Rules for developers until then
 

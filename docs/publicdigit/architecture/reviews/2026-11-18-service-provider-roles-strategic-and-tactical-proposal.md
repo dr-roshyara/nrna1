@@ -138,7 +138,7 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 | D-170, D-173 | the Administrator's access into organisations stays a service-operation grant |
 | D-104, D-148, D-167 | no platform role gives workspace access, registrar status or authority inside an organisation |
 
-**Found conflict: none.** One point needs care: O-5 A changes Geography's **application** code (one port, one check). It is not its domain or design, but it **is** a change to accepted Geography code and needs an explicit go when implementation is authorised.
+**Found conflict: none.** One point needs care: O-5 A and B-5 B change Geography's **application** code. ~~one port, one check~~ **Corrected by the verification (§9): a check before every steward act (appoint, submit, approve, publish, conflict review), and a three-valued Owner port.** It is not a domain or design change, but it **is** a change to accepted Geography code and needs an explicit go when implementation is authorised.
 
 ## 7. Independent-review checklist
 
@@ -166,3 +166,23 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 | R-4 Geography eligibility (O-5, B-5) | a steward without a current appointment refused; `Undetermined` waits; four-eyes unchanged | none |
 
 **Traceability:** D-84, D-84a, D-104, D-148, D-167, D-170, D-173, D-267, D-288, D-291, D-311, D-313, D-314, D-315 · PBDIGIT-360 · PL-07, PL-09, PL-14, GEO-04.
+
+## 9. Session A verification of revision 4 (self-review, 2026-11-18; NOT independent)
+
+Each finding is marked: **[code]** proven by existing code · **[proposed]** in this design, not implemented · **[risk]** unresolved.
+
+| # | Finding | Kind |
+|---|---|---|
+| V-1 | `ManifestSigner` signs and verifies Ed25519 over raw bytes. The secret key is read from a file on the Principal's machine (`SignManifestCommand`) and wiped from memory; the server holds one public key (`MIGRATION_APPROVAL_PUBLIC_KEY`). It has no purpose separation, no key id, no rotation and no replay protection. | [code] |
+| V-2 | **No installation identifier exists** anywhere in `app`, `config` or the migrations. The replay protection of §4.2a is therefore entirely proposed. | [code] / [proposed] |
+| V-3 | **Cloning limit:** a complete copy of an installation (database **and** environment) cannot be told apart from the original, so an authorisation could be replayed on a clone made **before** the bootstrap and **within** `notAfter`. Mitigations: a short `notAfter` (hours); bootstrap production first, so later clones already contain the Owner. **A restored pre-bootstrap backup** re-accepts the **same** authorisation and recreates the **same** Owner term (same person, date and evidence): reproduction, not new authority. | [risk] (bounded) |
+| V-4 | **Key lifecycle:** to verify history after a rotation, the record must store the **public key itself** (not only its fingerprint) and a key id inside the signed text. A **compromised** key cannot prove that earlier signatures came before the compromise. Proposal: re-attestation of the Owner record by a new key, recorded as its own act. | [proposed] / [risk] |
+| V-5 | **Bootstrap and succession are not interchangeable** only if each verifier accepts exactly one purpose string (§4.2a). Every security-relevant field must be inside the signed bytes: purpose, installation id, key id, initial Owner `PersonRef`, effective date, evidence fingerprints, authorisation id, `notAfter`. | [proposed] |
+| V-6 | **Integrity, authenticity and authority are distinct.** The signature proves who signed. The fingerprints prove the documents are unchanged. The **signer's authority** comes from B-1 (pending confirmation). **The named Owner's identity** comes from Identity (`PersonRef`). The system judges none of the documents' legal authenticity. | [proposed] |
+| V-7 | **Succession atomicity:** one `PlatformOwnerHistory` aggregate holds the end and the successor's start, so both are written in one transaction. The fallback only acts from a vacancy. **"Disputed" must itself be a recorded fact** (a dispute entry with evidence); otherwise the system cannot know of a dispute and would see only valid or invalid signatures. | [proposed] / [risk] |
+| V-8 | **Four-eyes "ever" rule:** `StewardRoster::secondStewardEverAppointedAt` stays true once a second steward has **ever** been appointed. Ending an ineligible person's stewardship does **not** bring back sole publication. If too few eligible stewards remain, a structural change **waits** (D-84: "if none is available, the change waits"). The existing route out is **D-84a**: the Owner appoints a **matter reviewer** for that matter (`mayActForAt` accepts one). Nothing is weakened. | [code] |
+| V-9 | **B-5 B needs more than revision 4 said:** refusing an ineligible steward's acts needs the eligibility check before **every** steward act (appoint, submit, approve, publish, conflict review), in Geography's **application** services. `PublicationGovernance` is a pure domain function and cannot ask Platform. | [code] / correction |
+| V-10 | **Approvals already given:** `mayPublish` replays approvals against the roster version **at approval**. Whether an approval given while the approver was eligible still counts if their appointment ends **before publication** is not decided. | [risk] (decision) |
+| V-11 | **Three outcomes cannot pass through today's port:** `PlatformOwnerAuthority::isPlatformOwner(): bool` is binary, and `StewardRosterService` throws `PlatformOwnerRequired` on `false`. `Undetermined` would silently become a refusal, unless the port becomes three-valued and the service gets a waiting path (Geography application change). | [code] |
+| V-12 | **Boundaries hold:** no element gives membership, committee or voting authority in an organisation; Identity alone supplies `PersonRef`; the Administrator assignment is separate from service-operation grants. | [proposed], consistent with D-104, D-148, D-167, D-170, D-173 |
+| V-13 | **The status facts block** is correct in the working tree (HEAD `d81e13c0a`, 146 ahead). The **committed** copy always lags one commit: a file cannot contain the hash of its own commit; the Stop hook refreshes it after each commit. | [code] (by design) |

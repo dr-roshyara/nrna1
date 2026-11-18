@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `4ccb7dfd7` (2026-11-18): docs(platform): service-provider roles proposal revision 3: proposed Principal answers O-1 to O-7, vacancy-permitting Owner history, three authority outcomes, Principal-signed bootstrap; open B-1 to B-6 (PBDIGIT-360) |
-| Commits | 145 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 21 (count only) |
+| HEAD | `d81e13c0a` (2026-11-18): docs(platform): service-provider roles proposal revision 4: B-1 to B-6 answers (proposed); D-288 signer verified, purpose separation, replay protection and key traceability required; B-5 corrected (PBDIGIT-360) |
+| Commits | 146 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 19 (count only) |
 | Next free decision number | D-316 |
 | Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
