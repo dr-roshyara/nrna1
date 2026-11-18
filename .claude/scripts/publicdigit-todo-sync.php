@@ -35,10 +35,10 @@ const GENERATED = [TODO_FILE, 'docs/publicdigit/DEVELOPMENT-STATUS.md'];
 /**
  * D-303 (2): KnowledgeOS / engineering guides under developer_guide/, verified folder by folder on 2026-11-18
  * (second pass added cohesion/, the EngineeringKnowledge cohesion capability, and ai_platform/, the AI engineering
- * process). Every other guide folder is PublicDigit product documentation; merge_gate/ (the repository CI gate) is an
- * open question for the Principal and still counts.
+ * process). D-307: merge_gate/, the repository's CI merge gate, is shared infrastructure. Every other guide folder is
+ * PublicDigit product documentation.
  */
-const NOT_PUBLICDIGIT = ['developer_guide/knowledgeos/', 'developer_guide/engineering_observations/', 'developer_guide/cohesion/', 'developer_guide/ai_platform/'];
+const NOT_PUBLICDIGIT = ['developer_guide/knowledgeos/', 'developer_guide/engineering_observations/', 'developer_guide/cohesion/', 'developer_guide/ai_platform/', 'developer_guide/merge_gate/'];
 /** A test of the engineering tooling (scripts/observations/, EngineeringKnowledge\) is engineering work, wherever it lives. */
 const ENGINEERING_TEST = '#scripts/observations/|scripts/lib/EngineeringKnowledge|EngineeringKnowledge\\\\#';
 

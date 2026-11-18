@@ -37,7 +37,7 @@ It writes only if something changed **today** (uncommitted, or committed since m
 
 - KnowledgeOS, engineering and governance work (`docs/knowledgeos/`, `engineering/`, …) does not trigger it.
 - **Narrowed under D-303, after verifying the repository on 2026-11-18.** Inside the roots, these are **not** PublicDigit work:
-  - `developer_guide/knowledgeos/`, `developer_guide/engineering_observations/`, `developer_guide/cohesion/` (the `EngineeringKnowledge` cohesion capability) and `developer_guide/ai_platform/` (the AI engineering process). The last two were added on a second, folder-by-folder pass on 2026-11-18;
+  - `developer_guide/knowledgeos/`, `developer_guide/engineering_observations/`, `developer_guide/cohesion/` (the `EngineeringKnowledge` cohesion capability) and `developer_guide/ai_platform/` (the AI engineering process), added on a second folder-by-folder pass on 2026-11-18; and `developer_guide/merge_gate/`, the repository's CI merge gate (shared infrastructure, **D-307**);
   - **any test of the engineering tooling**: a changed file under `tests/` whose code loads `scripts/observations/` or `EngineeringKnowledge\`. That covers `tests/Unit/Cohesion/` (38 files) and the 13 tooling tests at the top of `tests/Unit` (KnowledgeOS doctor, LCOM4, test presence, recommendation engine, …). New tooling tests are recognised by their content, without a list to maintain.
 - The two generated files (`TODO.md` and `DEVELOPMENT-STATUS.md`) do not count, so the hook never triggers itself.
 
@@ -69,7 +69,7 @@ php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/
 
 Regenerating is deterministic: a trigger that wasn't needed rewrites nothing unless the register or the backlog changed. A missed trigger, by contrast, leaves the list silently stale. So every one of the ~70 guide folders is reviewed and the few non-PublicDigit ones are excluded, rather than listing ~66 product folders that would each need adding by hand.
 
-**Open question:** `developer_guide/merge_gate/` (the repository's CI merge gate) is shared infrastructure; it still counts as PublicDigit until the Principal decides.
+**Decided (D-307):** `developer_guide/merge_gate/` is shared repository infrastructure and does not trigger the list. Review the exclusions again if the repository gains further independent projects.
 
 ## Pitfalls
 

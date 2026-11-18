@@ -125,6 +125,8 @@ final class PublicDigitTodoSyncTest extends TestCase
             // re-checked 2026-11-18 (second pass): the cohesion capability (EngineeringKnowledge) and the AI engineering process
             'developer_guide/cohesion/01_track1_php_adapter.md' => "# guide\n",
             'developer_guide/ai_platform/01_registry_first_workflow.md' => "# guide\n",
+            // D-307: the repository's CI merge gate is shared infrastructure
+            'developer_guide/merge_gate/02_ci_workflows.md' => "# guide\n",
             'tests/Unit/Cohesion/CohesionPipelineTest.php' => "<?php\nuse EngineeringKnowledge\\Cohesion\\Pipeline;\n",
             'tests/Unit/Lcom4CollectorTest.php' => "<?php\nrequire_once dirname(__DIR__, 2) . '/scripts/observations/Lcom4Collector.php';\n",
         ] as $path => $content) {
