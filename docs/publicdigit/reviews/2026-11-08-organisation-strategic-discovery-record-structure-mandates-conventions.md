@@ -1897,3 +1897,13 @@ Principal answers of 2026-11-18 to the architecture-based migration review (`doc
 | D-289 | **(1) Production fact, stated by the Principal:** Election is the live production system. **Membership is in the development phase:** no Membership functionality is in production.<br>**(2) F-1 (PBDIGIT-386): option A.** Establish the production state before any change; the migration file stays unchanged until a further decision.<br>**(3) F-2 (PBDIGIT-387): option A.** Establish the production state first; if pending, correct it to a no-op; if applied, remove the table by a new forward migration. Each is a separate, test-first, authorised change; nothing is changed by this decision.<br>**(4) Q-C: option B.** The live Election product's schema is its own class **L (live Election product)**, distinct from retired legacy (class B).<br>**Boundaries:** D-288 stands. The baseline stays unsigned and production migrations stay locked. No migration file, manifest entry, key or signature is changed. | direct, 2026-11-18: "I accept the recommendations written in the document" (F-1 A, F-2 A, Q-C B) and "Membership is still in developement phase." |
 
 **Next free: D-290.**
+
+### 11.159 Decision D-290 (G1-5: status of the business-rules baseline Revision 1.2.1)
+
+Explicit Principal decision of 2026-11-18 on G1-5 (decision brief R1, Group 1), with the business-rules baseline (`docs/publicdigit/architecture/brainstorming/20261117_1028_principal_ddd_architecture_business_rules_baseline_rev1.md` → `docs/publicdigit/architecture/publicdigit-principal-ddd-architecture-revision-1.2.1.md`) and its review chain (self-review; 1.1, 1.2 and 1.2.1 reports in `docs/publicdigit/architecture/reviews/2026-11-17-…`).
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-290 | **(G1-5 Option A) Revision 1.2.1 is a WORKING REFERENCE ONLY. It is not ratified and is not an authoritative specification.**<br>- **(1)** Each of its business rules enters the architecture only by a **separate Principal decision** (A-9), with its reconciliation against the record.<br>- **(2)** No rule may be implemented merely because it appears there.<br>- **(3)** Its contradictions with accepted decisions stay **visible and open** until decided, in particular C-1 against **D-167**, C-2 against **D-172**, and A-3 against **D-207** (Q-207).<br>- **(4)** It may guide discovery and name missing requirements; it never overrides the record, the ratified strategic baseline (D-214) or accepted tactical designs. | direct, 2026-11-18: "G1-5 — Option A selected" |
+
+**Next free: D-291.**

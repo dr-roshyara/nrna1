@@ -66,7 +66,15 @@ final class PostgresGroupSizeBoundTest extends MembershipPostgresTestCase
                 $items, new PushedGroup("g-{$id}", $n));
         };
 
+        $this->assertSame(200, $max, 'D-287: the release-1 cap is 200; this test runs against the real constant, never an injected bound');
         $this->assertSame('group-too-large', $useCase->apply(TenantId::fromString($org), $part($max + 1, 'over'))->reason);
+        // D-287 / D-177 C-3: the refused group is all or none, so NONE of its 201 members is renewed and no group marker
+        // exists. Its only trace is the one final `inapplicable` outcome the push contract records for every part (D-248).
+        $this->assertSame(0, DB::table('org_membership_facts')->where('organisation_id', $org)->where('kind', 'renew')->count(), 'no renewal fact for anyone');
+        $this->assertSame(0, DB::table('org_membership_push_groups')->where('organisation_id', $org)->count(), 'no group marker');
+        $receipts = DB::table('org_membership_push_receipts')->where('organisation_id', $org)->get(['part_id', 'status', 'reason', 'fact_ids']);
+        $this->assertCount(1, $receipts, 'exactly one outcome: the refusal itself');
+        $this->assertSame(['over', 'inapplicable', 'group-too-large', '[]'], [$receipts[0]->part_id, $receipts[0]->status, $receipts[0]->reason, $receipts[0]->fact_ids]);
         $started = microtime(true);
         $out = $useCase->apply(TenantId::fromString($org), $part($max, 'at'));
         $seconds = microtime(true) - $started;

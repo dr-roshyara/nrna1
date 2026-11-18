@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A): **D-290; Membership S2 proof step (P-O-4 in progress)**
+*Written by Claude (Session A). Additive.*
+- **Roadmap:** `docs/publicdigit/membership/2026-11-18-membership-context-implementation-roadmap.md`.
+- **P-O-4:** mutation run 2 still to be recorded.
+- **Next:** the Principal's decisions C-1 / A-2 and G1-3; the S3-1a go.
+
 ## 📍 UPDATE (2026-11-18, Session A): **DEVELOPMENT-STATUS.md §0 is now automatic**
 *Written by Claude (Session A). Additive.*
 - **Automatic:** the Stop hook `development-status-sync.sh` regenerates the repository facts; the manual sections are still updated each step.
