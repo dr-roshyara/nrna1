@@ -120,6 +120,13 @@ final readonly class Resolution
         return array_values($this->parts);
     }
 
+    /** S3-1b-3 (GTS §6.3): the event announcing this recorded Resolution. */
+    public function recordedEvent(): ResolutionRecorded
+    {
+        return new ResolutionRecorded($this->id, $this->organisation, $this->decider, $this->decisionDate, $this->sitting,
+            array_map(static fn (Part $part): PartId => $part->id, $this->parts()), $this->recorder, $this->recordingAuthority);
+    }
+
     /**
      * GC-7: a correction of the RECORD (the sitting, a part's citation), with evidence, by the recorder. Nothing about
      * what was decided can be expressed here.

@@ -1,6 +1,6 @@
 # PBDIGIT-389: Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder
 
-**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE and ACCEPTED 2026-11-18 (D-295).** **S3-1b AUTHORISED (D-297).** S3-1c … S3-1e need their own go · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
+**Status:** IN PROGRESS (created 2026-11-18). **S3-1a DONE and ACCEPTED 2026-11-18 (D-295).** **S3-1b DONE 2026-11-18 (D-297), awaiting Principal review.** S3-1c … S3-1e need their own go. Story stays IN PROGRESS until S3-1 is complete · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278; root unit D-276, D-280).
 
 ## Steps
@@ -13,7 +13,7 @@
 | S3-1a fix | review findings 1 and 2: an organ of another organisation in `Resolution::record`; an editor scope of another organisation in `Position::create` | **done 2026-11-18**, test-first (RED 2 → GREEN); domain 53 tests; mutation 398 of 415 killed |
 | S3-1b-1 | ports (incl. `UnitsAsAt` and its contract), recording pipeline (idempotency, recording authority asked, one commit), founding registrar (D-148) | **done 2026-11-18** (guide `04`) |
 | S3-1b-2 | organ, position and tenure commands; D-145 applied; tenure needs an active organ; D-296 respected | **done 2026-11-18** (guide `05`) |
-| S3-1b-3 | `RecordResolution`, `ResolutionRecorded` | open |
+| S3-1b-3 | `RecordResolution`, `ResolutionRecorded` | **done 2026-11-18** (guide `06`). **S3-1b complete; awaiting Principal review.** Mutation (S3-1a + S3-1b): 594 of 621 killed |
 | S3-1c … S3-1e | persistence, AuthorityCheck, Membership wiring | **not authorised** |
 
 ## Open questions found while building (for the Principal; nothing decided)
