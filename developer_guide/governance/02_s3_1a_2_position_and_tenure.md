@@ -19,6 +19,7 @@
 | Rule | Behaviour | Source |
 |---|---|---|
 | office in a live organ | `create` needs an organ active on the creation date | GTS §6.1 |
+| isolation | an editor's unit scope belongs to the organ's organisation (`OtherOrganisation`); **fixed 2026-11-18 after review finding 2** | D-222 |
 | **G-I1** | an exclusive office: no overlapping tenures; adjacent terms are fine | GTS §6.1 |
 | Basis | every tenure start and end carries a `Basis` (by type) | GTS §6.1 |
 | no empty tenure | `until` and the end are after `from`; never before the office | — |

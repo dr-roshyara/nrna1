@@ -244,4 +244,25 @@ final class PositionTest extends TestCase
         $this->assertSame('t-2', $events[0]->tenure->value());
         self::assertViolation(Violation::PositionAbolished, static fn () => $member->abolish(Day::of(60), self::decision()));
     }
+
+    /** Isolation (review finding 2, 2026-11-18): an editor's unit scope belongs to the organ's own organisation. */
+    public function test_an_editor_office_refuses_a_unit_scope_of_another_organisation(): void
+    {
+        $foreignUnit = UnitRef::of('22222222-2222-4222-8222-222222222222', self::ROOT);
+
+        self::assertViolation(Violation::OtherOrganisation, static fn () => Position::create(PositionId::fromString('editor'),
+            PositionKind::newsletterEditor('series-1', $foreignUnit), true, Day::of(10), self::decision(), self::organ()));
+    }
+
+    public function test_an_editor_scope_of_the_same_organisation_matches_whatever_the_letter_case(): void
+    {
+        $lettered = 'abcdef01-1111-4111-8111-111111111111';
+        $unit = UnitRef::of($lettered, self::ROOT);
+        $organ = Organ::establish(OrganId::fromString('c'), TenantId::fromString(strtoupper($lettered)), [$unit], Day::of(10),
+            Basis::registrarRecord('evidence:x'), ActiveUnits::asAt(TenantId::fromString(strtoupper($lettered)), Day::of(10), $unit));
+
+        $editor = Position::create(PositionId::fromString('editor'), PositionKind::newsletterEditor('series-1', $unit), true, Day::of(10), self::decision(), $organ);
+
+        $this->assertSame('editor', $editor->id()->value());
+    }
 }

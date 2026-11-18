@@ -144,7 +144,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 
 | ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| GOV-01 | S3-1a domain: organs, positions, tenures, resolutions | Governance | ORG-03 interim | D-157, D-269, D-276, D-277, **D-278**, D-280, **D-294** | PBDIGIT-389 | `TESTED_AWAITING_REVIEW` (S3-1a done 2026-11-18: Organ, Position/Tenure, Resolution/Competence/Correction) | **yes (D-294)** | RED → GREEN; guide | `developer_guide/governance/01` … `03`; 50 domain + 4 guard tests; domain mutation 389 of 406 killed |
+| GOV-01 | S3-1a domain: organs, positions, tenures, resolutions | Governance | ORG-03 interim | D-157, D-269, D-276, D-277, **D-278**, D-280, **D-294** | PBDIGIT-389 | `TESTED_AWAITING_REVIEW` (S3-1a done 2026-11-18: Organ, Position/Tenure, Resolution/Competence/Correction) | **yes (D-294)** | RED → GREEN; guide | `developer_guide/governance/01` … `03`; 53 domain + 4 guard tests; domain mutation 398 of 415 killed (isolation fix 2026-11-18) |
 | GOV-02 | S3-1b application: commands, registrar bootstrap (D-148) | Governance | GOV-01 | D-148, D-278 | PBDIGIT-389 | `READY_FOR_AUTHORISATION` (S3-1a done) | **no (needs your go)** | — | — |
 | GOV-03 | S3-1c persistence, DecisionLog, `governanceClosedThrough` | Governance | GOV-02, PL-05 | D-216, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
 | GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3) | Governance | GOV-03 | D-157 §6.2, D-216 | — | `READY_FOR_AUTHORISATION` | no | — | — |

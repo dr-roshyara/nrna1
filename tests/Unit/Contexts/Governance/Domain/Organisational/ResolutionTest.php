@@ -273,4 +273,16 @@ final class ResolutionTest extends TestCase
 
         $this->assertSame('art. 14', $correction->evaluationAlongside(PartId::fromString('7'))?->ruleRef());
     }
+
+    /** Isolation (review finding 1, 2026-11-18): a Resolution is recorded only with an organ of its own organisation. */
+    public function test_a_resolution_refuses_an_organ_of_another_organisation(): void
+    {
+        $other = '22222222-2222-4222-8222-222222222222';
+        $unit = UnitRef::of($other, self::ROOT);
+        $foreignOrgan = Organ::establish(OrganId::fromString('central-committee'), TenantId::fromString($other), [$unit], Day::of(10),
+            Basis::registrarRecord('evidence:x'), ActiveUnits::asAt(TenantId::fromString($other), Day::of(10), $unit));
+        $part = Part::of(PartId::fromString('p-1'), PartType::CreateOffice, ['position' => 'treasurer'], Day::of(41), CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', []));
+
+        self::assertViolation(Violation::OtherOrganisation, static fn () => self::record([$part], $foreignOrgan));
+    }
 }

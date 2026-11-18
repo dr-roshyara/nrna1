@@ -47,6 +47,9 @@ final readonly class Resolution
         if ($parts === []) {
             throw new GovernanceRuleViolation(Violation::ResolutionNeedsAPart);
         }
+        if (!$organ->organisation()->equals($organisation)) {
+            throw new GovernanceRuleViolation(Violation::OtherOrganisation);
+        }
         if (!$organ->id()->equals($decider)) {
             throw new GovernanceRuleViolation(Violation::WrongOrgan);
         }

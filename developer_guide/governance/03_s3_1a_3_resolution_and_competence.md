@@ -26,6 +26,7 @@ Members can see and challenge this evidence. A wrongly typed record is **correct
 |---|---|---|
 | GD-1 / GC-5 | `Resolution`, `Part`, `CompetenceEvaluation`, `RuleCitation`, `SittingRef`, `Correction` are `final readonly`; no update or delete method (tested by reflection) | Governance completion §3.2 |
 | ≥ 1 part, unique ids | `ResolutionNeedsAPart`, `DuplicatePart` | — |
+| isolation | the organ must belong to the Resolution's organisation (`OtherOrganisation`); **fixed 2026-11-18 after review finding 1** | D-222 |
 | D-12 | the decider must be the given organ, **active on the decision date** (`WrongOrgan`, `OrganNotActive`) | D-12 |
 | asserted = 4 elements | citation (provision, version, fingerprint), sitting, recorder and recording authority, unit attachment. **Each must be present; the sitting and recorder must be the Resolution's own; the unit must be an attachment of the organ on the decision date** | GTS §3 |
 | GC-8 | rule reference and policy version are kept for **every** kind | Governance completion §7 |

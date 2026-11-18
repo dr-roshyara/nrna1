@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `cd5d12355` (2026-11-18): feat(governance): S3-1a-3 Resolution, Part, CompetenceEvaluation and Correction (GD-1, D-12, asserted needs its four elements, GC-5, GC-7, GC-8), test-first; S3-1a complete (PBDIGIT-389) |
-| Commits | 120 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 16 (count only) |
+| HEAD | `6cf289695` (2026-11-18): docs(status): register MX-04, the Membership administrator experience workstream (own view, scoped list, full register only with specific authority), blocked until read contracts and authority rules exist |
+| Commits | 121 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-295 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **S3-1a review:** two isolation defects found in its own code and **fixed test-first** (a Resolution with another organisation's organ; an editor scoped to another organisation's unit). Domain 53 tests; mutation 398 of 415 killed. **S3-1a awaits your acceptance;** S3-1b needs its go; the joint-committee question is open.
   - **Register MX-04 added:** the Membership administrator experience is a planned workstream (own view · scoped list · full register only with specific authority). It is blocked until the read contracts and authority rules exist; no screens.
   - **S3-1a-3 done; S3-1a COMPLETE.** Resolution, Part, CompetenceEvaluation, Correction (GD-1, D-12, the four elements, GC-5, GC-7, GC-8). Domain: 50 tests; mutation 389 of 406 killed.
   - **S3-1a-2 done:** Position and Tenure (G-I1, D-24, D-37, D-66, D-145; actual holder on a date). 35 domain tests; domain mutation 282 of 295 killed.

@@ -10,11 +10,18 @@
 | S3-1a-1 | value objects; Organ (G-I7, D-145, round 7) | **done 2026-11-18** (guide `developer_guide/governance/01`) |
 | S3-1a-2 | Position and Tenure (G-I1, Basis required, D-24, D-37, D-66, D-145 functional offices; holder at a date for G-I4) | **done 2026-11-18** (guide `02`; domain mutation check 282 of 295 killed) |
 | S3-1a-3 | Resolution, Part, CompetenceEvaluation (GD-1; asserted needs four elements; GC-5, GC-7, GC-8) | **done 2026-11-18** (guide `03`; domain mutation 389 of 406 killed, 4 equivalent) |
+| S3-1a fix | review findings 1 and 2: an organ of another organisation in `Resolution::record`; an editor scope of another organisation in `Position::create` | **done 2026-11-18**, test-first (RED 2 → GREEN); domain 53 tests; mutation 398 of 415 killed |
 | S3-1b … S3-1e | application, persistence, AuthorityCheck, Membership wiring | **not authorised** |
 
 ## Open questions found while building (for the Principal; nothing decided)
 
 - **Joint committee, unit ends:** D-145 decides the committee of *one* unit. For a committee attached to several units when one ends, the domain **fails closed** (`JointOrganUnitEndUndecided`) until decided.
+
+## Gaps for S3-1b's acceptance criteria (review 2026-11-18; not S3-1a defects)
+
+- A term must not start after its committee ended: application check, or apply D-145 first.
+- Emit `ResolutionRecorded` (D-157 GTS §6.3).
+- The "kind" / own-joint rule (round 7, a proposal) needs a Principal decision before it is enforced.
 
 ## Acceptance
 

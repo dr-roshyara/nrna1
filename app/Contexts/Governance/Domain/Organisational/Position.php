@@ -46,6 +46,9 @@ final class Position
         if (!$organ->isActiveAt($from)) {
             throw new GovernanceRuleViolation(Violation::OrganNotActive);
         }
+        if ($kind->unitScope !== null && $kind->unitScope->organisationId() !== strtolower($organ->organisation()->value())) {
+            throw new GovernanceRuleViolation(Violation::OtherOrganisation);
+        }
         $position = new self($id, $organ->id(), $organ->organisation(), $kind, $exclusive, $from);
         $position->events[] = new PositionCreated($id, $organ->id(), $kind, $exclusive, $from, $basis);
 
