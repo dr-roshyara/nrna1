@@ -119,6 +119,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
   - **S3-1a authorised (D-294);** story PBDIGIT-389.
   - **S3-1a-1 done:** value objects and Organ, test-first; guide `developer_guide/governance/01`.
   - Open question: what happens to a joint committee when one of its units ends (fails closed meanwhile).
+  - **S3-1a-2 done:** Position and Tenure; guide `02`.
 
 ## 9. Next actions
 

@@ -1,0 +1,206 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Contexts\Governance\Domain\Organisational;
+
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+
+/**
+ * Governance S3-1a-2 (D-294; plan D-278 §5; accepted design D-157 GTS §6.1): an office of one organ, with its tenures
+ * inside.
+ *
+ * Invariants:
+ * - The office belongs to an organ **active on its creation date**.
+ * - **G-I1:** an exclusive office has at most one holder on any date. Adjacent terms do not overlap.
+ * - A tenure exists only with a **Basis** (by type), is never empty, and never starts before the office.
+ * - **D-24:** a seat is vacated by a formal decision (`VacatedByDecision` needs a Resolution part). The end of a
+ *   membership is not a reason. **An ended tenure is never revived.**
+ * - **D-37:** death ends a tenure; when is the rules' matter, carried by the Basis.
+ * - **D-66:** abolition ends an occupied tenure on its date, by rule effect, when the rules are silent.
+ * - **D-145:** an office (functional or ordinary) and its tenures end with its organ.
+ *
+ * `holdersAt(d)` is the actual holder on a date: the input AuthorityCheck (S3-1d) evaluates for G-I4. **Holding an
+ * office is not yet authority;** competence comes from the rules and resolutions (S3-1a-3, S3-1d).
+ */
+final class Position
+{
+    /** @var array<string, array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day}> */
+    private array $tenures = [];
+    private ?Day $abolishedOn = null;
+    /** @var list<object> */
+    private array $events = [];
+
+    private function __construct(
+        private readonly PositionId $id,
+        private readonly OrganId $organ,
+        private readonly TenantId $organisation,
+        private readonly PositionKind $kind,
+        private readonly bool $exclusive,
+        private readonly Day $createdOn,
+    ) {
+    }
+
+    public static function create(PositionId $id, PositionKind $kind, bool $exclusive, Day $from, Basis $basis, Organ $organ): self
+    {
+        if (!$organ->isActiveAt($from)) {
+            throw new GovernanceRuleViolation(Violation::OrganNotActive);
+        }
+        $position = new self($id, $organ->id(), $organ->organisation(), $kind, $exclusive, $from);
+        $position->events[] = new PositionCreated($id, $organ->id(), $kind, $exclusive, $from, $basis);
+
+        return $position;
+    }
+
+    public function id(): PositionId
+    {
+        return $this->id;
+    }
+
+    public function organ(): OrganId
+    {
+        return $this->organ;
+    }
+
+    public function organisation(): TenantId
+    {
+        return $this->organisation;
+    }
+
+    public function kind(): PositionKind
+    {
+        return $this->kind;
+    }
+
+    public function isAbolishedAt(Day $day): bool
+    {
+        return $this->abolishedOn !== null && !$day->isBefore($this->abolishedOn);
+    }
+
+    /** @return list<PersonRef> who actually holds the office on the date (G-I4 input) */
+    public function holdersAt(Day $day): array
+    {
+        // No tenure starts before the office, and abolition closes every open tenure: the tenures alone decide.
+        $out = [];
+        foreach ($this->tenures as $t) {
+            $end = self::effectiveEnd($t);
+            if (!$day->isBefore($t['from']) && ($end === null || $day->isBefore($end))) {
+                $out[] = $t['holder'];
+            }
+        }
+
+        return $out;
+    }
+
+    public function startTenure(TenureId $id, PersonRef $holder, Day $from, Basis $basis, ?Day $until): void
+    {
+        if ($this->abolishedOn !== null) {
+            throw new GovernanceRuleViolation(Violation::PositionAbolished);
+        }
+        if ($from->isBefore($this->createdOn)) {
+            throw new GovernanceRuleViolation(Violation::BeforeCreation);
+        }
+        if ($until !== null && !$from->isBefore($until)) {
+            throw new GovernanceRuleViolation(Violation::EmptyTenure);
+        }
+        if (isset($this->tenures[$id->value()])) {
+            throw new GovernanceRuleViolation(Violation::DuplicateTenure);
+        }
+        if ($this->exclusive) {
+            foreach ($this->tenures as $t) {
+                if (self::overlaps($t['from'], self::effectiveEnd($t), $from, $until)) {
+                    throw new GovernanceRuleViolation(Violation::ExclusiveOfficeOccupied);
+                }
+            }
+        }
+        $this->tenures[$id->value()] = ['holder' => $holder, 'from' => $from, 'until' => $until, 'endedOn' => null];
+        $this->events[] = new TenureStarted($this->id, $id, $holder, $from, $until, $basis);
+    }
+
+    public function endTenure(TenureId $id, Day $on, TenureEndReason $reason, Basis $basis): void
+    {
+        $t = $this->tenures[$id->value()] ?? throw new GovernanceRuleViolation(Violation::TenureNotFound);
+        $end = self::effectiveEnd($t);
+        if ($t['endedOn'] !== null || ($end !== null && $end->isBefore($on))) {
+            throw new GovernanceRuleViolation(Violation::TenureAlreadyEnded);
+        }
+        if (!$t['from']->isBefore($on)) {
+            throw new GovernanceRuleViolation(Violation::EmptyTenure);
+        }
+        if ($reason === TenureEndReason::VacatedByDecision && $basis->kind !== BasisKind::ResolutionPart) {
+            throw new GovernanceRuleViolation(Violation::VacancyNeedsADecision);
+        }
+        $this->close($id->value(), $on, $reason, $basis);
+    }
+
+    /** D-66, when the rules are silent: occupied tenures end on the abolition's effective date. */
+    public function abolish(Day $on, Basis $basis): void
+    {
+        if ($this->abolishedOn !== null) {
+            throw new GovernanceRuleViolation(Violation::PositionAbolished);
+        }
+        if ($on->isBefore($this->createdOn)) {
+            throw new GovernanceRuleViolation(Violation::BeforeCreation);
+        }
+        $this->closeOpenTenures($on, TenureEndReason::Abolition, Basis::ruleEffect('D-66'));
+        $this->abolishedOn = $on;
+        $this->events[] = new PositionAbolished($this->id, $on, $basis);
+    }
+
+    /** D-145: the office and its tenures end with its organ, on the organ's end date. */
+    public function organEnded(Organ $organ): void
+    {
+        if (!$organ->id()->equals($this->organ)) {
+            throw new GovernanceRuleViolation(Violation::WrongOrgan);
+        }
+        $on = $organ->endedOn() ?? throw new GovernanceRuleViolation(Violation::OrganNotEnded);
+        if ($this->abolishedOn !== null) {
+            throw new GovernanceRuleViolation(Violation::PositionAbolished);
+        }
+        $rule = Basis::ruleEffect('D-145');
+        $this->closeOpenTenures($on, TenureEndReason::OrganEnded, $rule);
+        $this->abolishedOn = $on;
+        $this->events[] = new PositionAbolished($this->id, $on, $rule);
+    }
+
+    /** @return list<object> the events recorded since the last call */
+    public function releaseEvents(): array
+    {
+        $events = $this->events;
+        $this->events = [];
+
+        return $events;
+    }
+
+    private function closeOpenTenures(Day $on, TenureEndReason $reason, Basis $basis): void
+    {
+        foreach ($this->tenures as $key => $t) {
+            $end = self::effectiveEnd($t);
+            if ($t['from']->isBefore($on) && ($end === null || $on->isBefore($end))) {
+                $this->close($key, $on, $reason, $basis);
+            }
+        }
+    }
+
+    private function close(string $key, Day $on, TenureEndReason $reason, Basis $basis): void
+    {
+        $this->tenures[$key]['endedOn'] = $on;
+        $this->events[] = new TenureEnded($this->id, TenureId::fromString($key), $on, $reason, $basis);
+    }
+
+    /** @param array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day} $t */
+    private static function effectiveEnd(array $t): ?Day
+    {
+        if ($t['endedOn'] === null) {
+            return $t['until'];
+        }
+
+        return $t['until'] !== null && $t['until']->isBefore($t['endedOn']) ? $t['until'] : $t['endedOn'];
+    }
+
+    /** Half-open intervals [aFrom, aUntil) and [bFrom, bUntil); null = open-ended. */
+    private static function overlaps(Day $aFrom, ?Day $aUntil, Day $bFrom, ?Day $bUntil): bool
+    {
+        return ($aUntil === null || $bFrom->isBefore($aUntil)) && ($bUntil === null || $aFrom->isBefore($bUntil));
+    }
+}

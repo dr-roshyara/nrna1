@@ -109,6 +109,7 @@ final class OrganTest extends TestCase
 
         $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
 
+        $this->assertTrue($organ->releaseEvents()[1]->attached, 'an attachment');
         $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(19)));
         $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(20)));
         self::assertViolation(Violation::AlreadyAttached, static fn () => $organ->attach(self::unit(self::WARD), Day::of(21), self::basis(), self::active(21, self::unit(self::WARD))));
@@ -126,6 +127,7 @@ final class OrganTest extends TestCase
         $this->assertFalse($organ->isActiveAt(Day::of(30)), 'ended on the day its last unit was detached');
         $events = $organ->releaseEvents();
         $this->assertInstanceOf(OrganAttachmentChanged::class, $events[0]);
+        $this->assertFalse($events[0]->attached, 'a detachment');
         $this->assertInstanceOf(OrganEnded::class, $events[1]);
     }
 
@@ -190,5 +192,38 @@ final class OrganTest extends TestCase
 
         $this->assertCount(1, $organ->releaseEvents());
         $this->assertSame([], $organ->releaseEvents());
+    }
+
+    public function test_no_detach_or_unit_end_after_the_end_or_before_establishment(): void
+    {
+        $ended = self::organ(10);
+        $ended->end(Day::of(40), self::basis());
+
+        self::assertViolation(Violation::OrganEnded, static fn () => $ended->detach(self::unit(self::ROOT), Day::of(41), self::basis()));
+        self::assertViolation(Violation::OrganEnded, static fn () => $ended->unitEnded(self::unit(self::ROOT), Day::of(41)));
+        self::assertViolation(Violation::BeforeEstablishment, static fn () => self::organ(10)->detach(self::unit(self::ROOT), Day::of(9), self::basis()));
+        self::assertViolation(Violation::NotAttached, static fn () => self::organ(10)->unitEnded(self::unit(self::WARD), Day::of(20)));
+    }
+
+    public function test_the_end_of_a_unit_the_joint_organ_is_not_attached_to_is_not_attached(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        self::assertViolation(Violation::NotAttached, static fn () => $organ->unitEnded(self::unit('0b1c3d5e-0000-5000-8000-000000000003'), Day::of(30)));
+    }
+
+    public function test_a_violation_names_its_rule_in_the_message(): void
+    {
+        $this->assertSame('unit_not_active', (new GovernanceRuleViolation(Violation::UnitNotActive))->getMessage());
+    }
+
+    public function test_the_organisation_is_compared_case_insensitively(): void
+    {
+        $lettered = 'abcdef01-1111-4111-8111-111111111111';
+        $organ = Organ::establish(OrganId::fromString('c'), TenantId::fromString(strtoupper($lettered)), [self::unit(self::ROOT, $lettered)], Day::of(10), self::basis(),
+            ActiveUnits::asAt(TenantId::fromString(strtoupper($lettered)), Day::of(10), self::unit(self::ROOT, $lettered)));
+
+        $this->assertTrue($organ->isActiveAt(Day::of(10)));
     }
 }

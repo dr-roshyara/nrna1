@@ -10,6 +10,8 @@ use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\OrganId;
 use App\Contexts\Governance\Domain\Organisational\PartId;
 use App\Contexts\Governance\Domain\Organisational\PersonRef;
+use App\Contexts\Governance\Domain\Organisational\PositionId;
+use App\Contexts\Governance\Domain\Organisational\TenureId;
 use App\Contexts\Governance\Domain\Organisational\ResolutionId;
 use App\Contexts\Governance\Domain\Organisational\UnitRef;
 use PHPUnit\Framework\TestCase;
@@ -28,6 +30,8 @@ final class GovernanceValueObjectsTest extends TestCase
         $a = UnitRef::of('11111111-1111-4111-8111-111111111111', '0b1c3d5e-0000-5000-8000-000000000001');
 
         $this->assertTrue($a->equals(UnitRef::of('11111111-1111-4111-8111-111111111111', '0B1C3D5E-0000-5000-8000-000000000001')), 'case-insensitive');
+        $this->assertTrue($a->equals(UnitRef::of('11111111-1111-4111-8111-111111111111', '0b1c3d5e-0000-5000-8000-000000000001')));
+        $this->assertSame('aaaaaaaa-1111-4111-8111-111111111111', UnitRef::of('AAAAAAAA-1111-4111-8111-111111111111', '0b1c3d5e-0000-5000-8000-000000000001')->organisationId(), 'stored lower-case');
         $this->assertFalse($a->equals(UnitRef::of('22222222-2222-4222-8222-222222222222', '0b1c3d5e-0000-5000-8000-000000000001')), 'another organisation is another unit');
         $this->expectException(\InvalidArgumentException::class);
         UnitRef::of('11111111-1111-4111-8111-111111111111', 'not-a-uuid');
@@ -38,14 +42,15 @@ final class GovernanceValueObjectsTest extends TestCase
         $this->assertTrue(Day::of(1)->isBefore(Day::of(2)));
         $this->assertFalse(Day::of(2)->isBefore(Day::of(2)));
         $this->assertTrue(Day::of(2)->equals(Day::of(2)));
+        $this->assertSame(0, Day::of(0)->ordinal(), 'day zero is a day');
         $this->expectException(\InvalidArgumentException::class);
         Day::of(-1);
     }
 
     public function test_identifiers_are_never_empty(): void
     {
-        foreach ([static fn () => OrganId::fromString(' '), static fn () => ResolutionId::fromString(''), static fn () => PartId::fromString(''),
-            static fn () => PersonRef::fromString('')] as $make) {
+        foreach ([static fn () => OrganId::fromString(' '), static fn () => ResolutionId::fromString(' '), static fn () => PartId::fromString(' '),
+            static fn () => PersonRef::fromString(' '), static fn () => PositionId::fromString(' '), static fn () => TenureId::fromString(' ')] as $make) {
             try {
                 $make();
                 $this->fail('an empty identifier was accepted');

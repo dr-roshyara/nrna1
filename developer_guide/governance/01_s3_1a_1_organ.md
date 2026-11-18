@@ -49,6 +49,7 @@ php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/
 
 - **RED first:** 17 errors (classes absent); the purity guard failed 1 of 4 (no domain yet).
 - **GREEN:** 17 tests and 4 guard tests.
+- **Strengthened in S3-1a-2** after a mutation check: detach and unit-end guards, case-insensitive organisation, the joint-organ NotAttached case, and the exception message.
 - **Architecture suite:** 374, with only the 4 known Election failures (PBDIGIT-358).
 
 ## Pitfalls

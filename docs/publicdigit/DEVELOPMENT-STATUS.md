@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3231387cc` (2026-11-18): docs(status): permanent implementation register (88 capabilities, owners, dependencies, decisions, status, authorisation, evidence) and DEVELOPMENT-STATUS.md restructured into sections A–H; session start and end rules |
-| Commits | 117 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
+| HEAD | `8e935f5c3` (2026-11-18): feat(governance): S3-1a-1 Organ aggregate and value objects in the new Governance model (G-I7, D-145, round 7), test-first; architecture guard for D-277; record D-293 (PBDIGIT-388 accepted) and D-294 (S3-1a go) (PBDIGIT-389) |
+| Commits | 118 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 37 (count only) |
 | Next free decision number | D-295 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -67,7 +67,7 @@
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-13 | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
-| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a in progress (D-294):** Organ done | — | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a in progress (D-294):** Organ, Position, Tenure done | — | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
 | **Newsletter (Communication)** | accepted (D-158, D-213) | none (legacy newsletter live) | — | no; legal U-3 | COM-01 … COM-04 | S3, S4, counsel |
@@ -85,7 +85,7 @@
   - P-O-4: **accepted (D-292)**;
   - P-O-2: blocked (S5, S6); P-O-3: blocked (S3, S4, signed baseline); P-O-5: counsel.
 - **PBDIGIT-388 ACCEPTED (D-293).**
-- **Governance S3-1a: IN PROGRESS (D-294, PBDIGIT-389).** S3-1a-1 (Organ) done; Position and Tenure next.
+- **Governance S3-1a: IN PROGRESS (D-294, PBDIGIT-389).** S3-1a-1 (Organ) and S3-1a-2 (Position, Tenure) done; S3-1a-3 (Resolution) next.
 
 **Latest verified test evidence:**
 
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **S3-1a-2 done:** Position and Tenure (G-I1, D-24, D-37, D-66, D-145; actual holder on a date). 35 domain tests; domain mutation 282 of 295 killed.
   - **D-293:** PBDIGIT-388 accepted. **D-294:** Governance S3-1a go.
     - **S3-1a-1 done:** Organ and value objects, test-first (17 tests + 4 guard tests); story PBDIGIT-389.
     - Architecture: 374 tests with the 4 known failures.

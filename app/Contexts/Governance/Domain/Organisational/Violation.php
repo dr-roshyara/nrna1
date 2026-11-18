@@ -16,4 +16,16 @@ enum Violation: string
     case OrganEnded = 'organ_ended';
     case BeforeEstablishment = 'before_establishment';
     case JointOrganUnitEndUndecided = 'joint_organ_unit_end_undecided';  // D-145 does not decide it: fail closed
+    // S3-1a-2: Position and Tenure
+    case OrganNotActive = 'organ_not_active';
+    case WrongOrgan = 'wrong_organ';
+    case OrganNotEnded = 'organ_not_ended';
+    case PositionAbolished = 'position_abolished';
+    case BeforeCreation = 'before_creation';
+    case EmptyTenure = 'empty_tenure';
+    case DuplicateTenure = 'duplicate_tenure';
+    case ExclusiveOfficeOccupied = 'exclusive_office_occupied';          // G-I1
+    case TenureNotFound = 'tenure_not_found';
+    case TenureAlreadyEnded = 'tenure_already_ended';                    // D-24: never revived
+    case VacancyNeedsADecision = 'vacancy_needs_a_decision';             // D-24
 }

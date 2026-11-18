@@ -19,7 +19,7 @@ final readonly class ActiveUnits
 
     public static function asAt(TenantId $organisation, Day $day, UnitRef ...$units): self
     {
-        return new self($organisation, $day, array_values($units));
+        return new self($organisation, $day, $units);
     }
 
     public function contains(UnitRef $unit): bool
