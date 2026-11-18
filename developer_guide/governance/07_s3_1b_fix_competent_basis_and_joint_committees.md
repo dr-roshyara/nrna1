@@ -24,7 +24,7 @@ The correction itself is authorised by D-302.
 - **Action-type matching** ("this part decides exactly this act") is not decided (D-300 option B).
 - **Whether the deciding organ was competent for this act**, and the constitutional route of D-296, belong to AuthorityCheck (S3-1d).
 
-Until S3-1d, the constitutional route waits.
+Until S3-1d, the constitutional route is not available. Without a resolution part, the command returns **`Refused`**: nothing is recorded and nothing is pending. That fulfils D-296's "the action waits" (D-306; guide 08).
 
 ## Behaviour on refusal
 
@@ -43,6 +43,7 @@ Until S3-1d, the constitutional route waits.
 ## Pitfalls
 
 - Do not let a caller work around D-301 by detaching a joint committee's units one by one on evidence. The check runs on every detach while the committee still has more than one unit.
+- **Backdating** the act to a day when the committee had one unit was a way around this rule (review finding B1). D-304 closes it in the domain: an end or detachment before a recorded unit change is refused (guide 08).
 - When adding a command that takes a resolution basis, use `BasisResolver`. Never build `Basis::resolutionPart` directly.
 
 **Administrator instructions:** none. There is no migration, no configuration, and no route.

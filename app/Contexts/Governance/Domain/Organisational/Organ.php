@@ -104,6 +104,7 @@ final class Organ
     public function detach(UnitRef $unit, Day $on, Basis $basis): void
     {
         $this->requireOpenOn($on);
+        $this->requireNoLaterFact($on);
         $index = $this->openAttachmentIndex($unit, $on);
         if ($index === null) {
             throw new GovernanceRuleViolation(Violation::NotAttached);
@@ -119,6 +120,7 @@ final class Organ
     public function end(Day $on, Basis $basis): void
     {
         $this->requireOpenOn($on);
+        $this->requireNoLaterFact($on);
         $this->endedOn = $on;
         $this->events[] = new OrganEnded($this->id, $on, $basis);
     }
@@ -146,6 +148,19 @@ final class Organ
         $this->events = [];
 
         return $events;
+    }
+
+    /**
+     * D-304: an end or a detachment may not be dated before a unit change already recorded (a later attachment, or a
+     * later detachment). Later facts are never rewritten; a genuine correction needs its own process.
+     */
+    private function requireNoLaterFact(Day $on): void
+    {
+        foreach ($this->attachments as $a) {
+            if ($on->isBefore($a['from']) || ($a['until'] !== null && $on->isBefore($a['until']))) {
+                throw new GovernanceRuleViolation(Violation::LaterFactRecorded);
+            }
+        }
     }
 
     private function requireOpenOn(Day $on): void

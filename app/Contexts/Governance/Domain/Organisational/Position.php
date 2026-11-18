@@ -145,6 +145,7 @@ final class Position
         if ($on->isBefore($this->createdOn)) {
             throw new GovernanceRuleViolation(Violation::BeforeCreation);
         }
+        $this->requireNoLaterTenureFact($on);
         $this->closeOpenTenures($on, TenureEndReason::Abolition, Basis::ruleEffect('D-66'));
         $this->abolishedOn = $on;
         $this->events[] = new PositionAbolished($this->id, $on, $basis);
@@ -160,6 +161,11 @@ final class Position
         if ($this->abolishedOn !== null) {
             throw new GovernanceRuleViolation(Violation::PositionAbolished);
         }
+        // D-304: the organ's end may not precede this office's creation or one of its recorded terms.
+        if ($on->isBefore($this->createdOn)) {
+            throw new GovernanceRuleViolation(Violation::LaterFactRecorded);
+        }
+        $this->requireNoLaterTenureFact($on);
         $rule = Basis::ruleEffect('D-145');
         $this->closeOpenTenures($on, TenureEndReason::OrganEnded, $rule);
         $this->abolishedOn = $on;
@@ -173,6 +179,20 @@ final class Position
         $this->events = [];
 
         return $events;
+    }
+
+    /**
+     * D-304: the office cannot end on `$on` if a term starts on or after it (it would stay open after the office ended),
+     * or if a term's end was already recorded after it (that recorded end is never rewritten). A planned `until` is not
+     * a recorded fact: abolition still ends the term early (D-66).
+     */
+    private function requireNoLaterTenureFact(Day $on): void
+    {
+        foreach ($this->tenures as $t) {
+            if (!$t['from']->isBefore($on) || ($t['endedOn'] !== null && $on->isBefore($t['endedOn']))) {
+                throw new GovernanceRuleViolation(Violation::LaterFactRecorded);
+            }
+        }
     }
 
     private function closeOpenTenures(Day $on, TenureEndReason $reason, Basis $basis): void

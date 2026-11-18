@@ -11,6 +11,7 @@ The new Governance model (D-277) lives in `app/Contexts/Governance/{Domain,Appli
 | 05 | [S3-1b-2: organ, office and term commands](05_s3_1b_2_organ_position_tenure_commands.md) | 2026-11-18, D-296, D-297 |
 | 06 | [S3-1b-3: RecordResolution and ResolutionRecorded](06_s3_1b_3_record_resolution.md) | 2026-11-18, D-297 |
 | 07 | [S3-1b correction: competent basis; joint committees only by resolution](07_s3_1b_fix_competent_basis_and_joint_committees.md) | 2026-11-18, D-300 … D-302 |
+| 08 | [S3-1b correction: no end, detachment or abolition before recorded facts](08_s3_1b_fix_temporal_integrity.md) | 2026-11-18, D-304 … D-306 |
 
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278).
-**Status:** S3-1a **accepted** (D-295). S3-1b **implemented**, corrected under D-300 … D-302, and **awaiting Principal acceptance**. S3-1c … S3-1e are **not authorised**.
+**Status:** S3-1a **accepted** (D-295). S3-1b **implemented**, corrected under D-300 … D-302 and D-304 … D-306, and **awaiting Principal acceptance**. S3-1c … S3-1e are **not authorised**.

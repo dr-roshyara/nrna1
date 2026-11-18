@@ -37,4 +37,6 @@ enum Violation: string
     case RecorderMismatch = 'recorder_mismatch';                         // asserted: this Resolution's recorder
     case NothingToCorrect = 'nothing_to_correct';
     case CorrectionNeedsEvidence = 'correction_needs_evidence';          // GC-7
+    // D-304: an end, detachment or abolition may not be dated before a fact already recorded
+    case LaterFactRecorded = 'later_fact_recorded';
 }

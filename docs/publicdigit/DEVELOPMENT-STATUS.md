@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `d73603e83` (2026-11-18): fix(tooling): scope PublicDigit TODO sync: the cohesion and AI-engineering guides are not PublicDigit work (D-303, second verification pass), test-first |
-| Commits | 132 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 18 (count only) |
+| HEAD | `0debfa93b` (2026-11-18): docs(governance): record D-304 to D-307: refuse backdated end, detach or abolition before later recorded facts; S3-1a may change for it; Refused, not Waiting; merge gate outside the TODO trigger (PBDIGIT-389) |
+| Commits | 133 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 28 (count only) |
 | Next free decision number | D-308 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **S3-1b temporal correction (D-304 … D-306):** an end, detachment or abolition before a recorded fact is refused in the domain (closes B1 to B4); `Refused`, not `Waiting`. 148 tests; mutation 633 of 659 killed. **S3-1b awaits your acceptance.**
   - **Decisions D-304 … D-307:** backdated end, detach or abolition refused (D-304); S3-1a domain may change for it (D-305); a joint committee without a resolution is `Refused` (D-306); merge gate excluded from the TODO trigger (D-307).
   - **TODO trigger, second pass (D-303):** `developer_guide/cohesion/` and `developer_guide/ai_platform/` (KnowledgeOS / engineering) no longer trigger the list; `merge_gate/` is an open question. No story applies.
   - **D-302 A2.5 closed:** a direct domain test that `Part::of` refuses an empty part (characterisation: the rule already existed). Governance 132 tests. **S3-1b is still not acceptable:** BLOCKER-1 (backdated ends) awaits your decision.
