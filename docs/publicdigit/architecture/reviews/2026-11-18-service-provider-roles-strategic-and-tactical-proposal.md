@@ -1,10 +1,11 @@
-# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 3)
+# Service-provider roles and PublicDigit Governance Engineer authority: strategic and tactical proposal (2026-11-18, revision 4)
 
 | | |
 |---|---|
-| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions. §2 lists the Principal's answers to O-1 … O-7, **recorded as PROPOSED PRINCIPAL DECISIONS, PENDING VERIFICATION AND FORMAL RECORDING** (no D-numbers). §4 is the tactical proposal. §5 lists the business decisions still open. |
-| **Authorises nothing** | **No implementation, migration, permission change, production configuration change or deployment** is authorised by this document or by the answers in §2. **The initial Owner identity is undecided.** |
+| **Status** | **PROPOSAL, self-authored, awaiting independent review.** §1 lists accepted decisions. §2 lists the Principal's answers to O-1 … O-7 **and B-1 … B-6**, **recorded as PROPOSED PRINCIPAL DECISIONS, PENDING VERIFICATION AND FORMAL RECORDING** (no D-numbers). §4 is the tactical proposal. §5 lists the business decisions still open. |
+| **Authorises nothing** | **No implementation, migration, permission change, production configuration change or deployment** is authorised by this document or by the answers in §2. **The initial Owner identity is undecided.** It is needed only to **run** the real bootstrap, not for design, test-identity tests or the review. |
 | **Decision record wins** | D-311, D-313, D-314 and D-315 keep their recorded meaning; nothing here rewrites them. |
+| **Revision 4** | records the Principal's B-1 … B-6 answers (§2). Verifies the proposed reuse of the D-288 signer against the code, and adds **purpose separation, replay protection and key traceability** (§4.2a). Corrects **B-5**: a known end of eligibility is `Refused`, not `Undetermined`, and Platform never changes Geography's roster. Corrects revision 3's claim that "nothing can be built until the Owner is named". |
 | **Revision 3** | records the Principal's answers (§2); corrects two defects of revision 2 that the Principal DDD review found: **"exactly one Owner every day"** (now: at most one, vacancy allowed) and **"callers treat `Undetermined` as `Refused`"** (now: three distinct outcomes); separates evidence-based authority from the technical execution of the bootstrap. |
 
 ## 1. Accepted decisions (unchanged)
@@ -30,6 +31,12 @@
 | O-7 Owner self-appointment | **A** | allowed, with a recorded conflict declaration |
 | Owner continuity | **A** | at most one Owner in force at any time; a vacancy is permitted; Owner-only authority fails closed during it |
 | O-6 Capability matrices | **deferred** | no Administrator matrix and no further Governance Engineer capability is designed here |
+| B-1 Who vouches for the bootstrap | **A** | the Principal signs the Owner bootstrap authorisation. **Confirmed: the Principal's signature is the authority that establishes the initial platform Owner**, not a technical approval. |
+| B-2 Owner "unable to act" | **A** | only objective, evidenced events: resignation, death, legally effective removal |
+| B-3 Legal representative's authority | **A** | an official register extract (or equivalent authoritative evidence) plus the representative's verified Identity `PersonRef`. **All legally required representatives act jointly**: the provider's legal representation rule is followed, never an assumed single representative |
+| B-4 Fallback removes an Owner in office? | **A** | no. A legal removal is first established and recorded as the end of the term (B-2 A); the fallback then fills the vacancy |
+| B-5 Governance Engineer appointment ends | **B** (corrected) | the historical Geography stewardship stays recorded, but the person **cannot exercise steward authority or publish**: loss of eligibility is a **known fact** (`Refused`), not `Undetermined`. Geography changes its own records only through its own rules |
+| B-6 Initial Owner | **to be determined** | required only before the real bootstrap is executed |
 
 ## 3. Strategic placement (unchanged)
 
@@ -60,16 +67,28 @@
 |---|---|
 | What it is | the **first** `OwnerTerm` ever. Permitted **only when the history is empty**. A later vacancy is resolved by succession (§4.3), **never** by a second bootstrap. |
 | Who executes it | an Administrator runs one console command (`platform:owner:bootstrap`). Running it **gives the Administrator no Owner authority**: the command only verifies and records. |
-| Where its authority comes from | an **Owner bootstrap authorisation**: a small document (the initial Owner's `PersonRef`, the effective date, references to the evidence documents and their SHA-256 fingerprints), **signed with the Principal's Ed25519 key on the Principal's own machine**. **This reuses the D-288 migration-approval signing mechanism** (`ManifestSigner`, `platform:migrations:sign`): the deployed application only **verifies** against the configured public key. An Administrator cannot produce a valid authorisation. Final choice: §5, B-1. |
+| Where its authority comes from | an **Owner bootstrap authorisation**: a small document (the initial Owner's `PersonRef`, the effective date, references to the evidence documents and their SHA-256 fingerprints), **signed with the Principal's Ed25519 key on the Principal's own machine** (B-1 A). It builds on the D-288 signing primitive, **with the additions of §4.2a**: the deployed application only **verifies**. An Administrator cannot produce a valid authorisation. |
 | One-time and atomic | a database uniqueness constraint (one bootstrap entry) plus a transaction. A second run is refused: "the Owner history is not empty". |
 | Incomplete or contradictory evidence | the signature does not verify, a referenced document's fingerprint does not match, or the `PersonRef` is unknown to Identity: **refused, nothing recorded**. The command explains which check failed. |
+
+### 4.2a Verification of the D-288 signer (read-only, 2026-11-18) and the resulting requirements
+
+**What the code does.** `ManifestSigner` (`app/Contexts/Platform/Infrastructure/MigrationApproval/`) signs and verifies Ed25519 over **raw bytes**. The secret key is used only on the Principal's machine (`platform:migrations:sign`). The server holds one public key, `migration_approval.public_key` ← `MIGRATION_APPROVAL_PUBLIC_KEY`. Error messages contain no key material. **There is no purpose separation, no key rotation and no replay protection**: none was needed for one manifest.
+
+| Requirement for the bootstrap | Why | Proposal |
+|---|---|---|
+| **Purpose separation** | a signature over raw bytes is valid in any context that accepts those bytes | the signed bytes **start with a fixed context string** `PublicDigit/platform-owner-bootstrap/v1`, followed by the canonical JSON. The migration verifier never accepts it, and the bootstrap verifier accepts nothing else. *Optional, stronger:* a **separate key pair** for Owner acts (open point S-1) |
+| **Replay protection** | "the history is empty" stops a second run on the same database, but not the **same authorisation on a fresh, empty database** (e.g. a staging copy) | the payload carries an **installation identifier** (the platform instance's id) and a **`notAfter`** date; the authorisation's id is stored, unique |
+| **Key traceability** | there is one configured key and no rotation | the Owner term stores the **public-key fingerprint** that verified it, the authorisation's id and its full signed text, so the record stays verifiable after any later key change |
+| **Integrity is not authenticity** | a SHA-256 fingerprint proves only that a document is unchanged | the fingerprints **bind** the authorisation to specific evidence documents. Their **authenticity** is vouched for by the signer, which B-1 confirms is the Principal's authority. The system never claims to judge a document's legal authenticity |
+| **The same applies to fallback acts** (B-3) | the representatives' acts are equally powerful | the same signed-authorisation pattern, with purpose `PublicDigit/platform-owner-succession/v1`, signed by **every legally required representative** |
 
 ### 4.3 Succession and fallback
 
 | Route | Proposal | Still open |
 |---|---|---|
 | **Current Owner** | one recorded act by the Owner in force: the successor's term starts on day *d*, and the Owner's own term ends on *d*. Both are written together, so there is no overlap and no unintended gap. | — |
-| **Legal-representative fallback** | used only when the Owner **cannot act**. It records a successor (and, where applicable, the end of the former term) **with evidence of the representative's authority**. | **B-2:** what counts as "cannot act". **B-3:** what evidence of the representative's authority, and how it is verified. **B-4:** may the fallback end a term that is still in force (removal), or only fill a vacancy? |
+| **Legal-representative fallback** | **only from a vacancy** (B-4 A), which arises only from an evidenced resignation, death or legal removal (B-2 A). It records the successor's term with **an official register extract (or equivalent) and the verified `PersonRef` of every legally required representative**, all signing jointly (B-3 A, §4.2a). | **S-2:** the provider's actual representation rule (who must act jointly) must be supplied as evidence; it is not assumed |
 | Disputed or missing representative evidence | the authority answer is **`Undetermined`** (§4.4): nothing is recorded; the act waits until the evidence is complete. | — |
 
 ### 4.4 Three authority outcomes (correction of revision 2)
@@ -92,19 +111,19 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 | `GovernanceEngineerAppointment` (append-only) | capabilities ⊆ the charter; open-ended with an optional end; several per person; only the Owner appoints and ends (D-315). **O-7 A:** if the appointee is the Owner, a conflict declaration is required and recorded on the appointment. |
 | `AdministratorAssignment` (**separate, O-3 A**) | operational role only. No governance capability; access into organisation data only through service-operation grants (D-170, D-173). Its capabilities are **deferred (O-6).** |
 | Geography eligibility (**O-5 A**) | a new read port in Reference Geography's **application** layer, e.g. `GovernanceEngineerEligibility::isCurrentGovernanceEngineer(PersonRef, Day)`, answered by Platform. `StewardRosterService::appointSteward` refuses a person without a current appointment, and waits on `Undetermined`. **No change** to Geography's domain, its four-eyes rule, its per-matter conflict declaration or its design (D-267). The O-7 conflict declaration on the Platform appointment does **not** replace D-84's declarations in Geography. |
-| What a steward can do once their Governance Engineer appointment ends | **B-5**, open (§5). |
+| A steward whose Governance Engineer appointment has ended (**B-5 B**) | Platform answers the eligibility port with **`Refused`** (the end is a known fact) from the end date onwards. Geography then refuses that person's steward acts: approving, publishing, conflict-free review. The **stewardship record stays** as history. **Platform never writes Geography's roster.** If the Owner wants it ended, the Owner uses Geography's own `StewardRosterService::endSteward`. `Undetermined` is answered **only** when Platform cannot evaluate the appointment (e.g. its record is unavailable). |
+| Observation for the reviewer (not decided) | D-84 counts stewards for four-eyes approval. A steward who is still recorded but no longer eligible cannot approve, so a structural change may wait until an eligible second person exists. That is fail-closed and consistent, but worth confirming. |
 
-## 5. Business decisions still open (plain language)
+## 5. Still open
 
-| # | Question | Options | Recommendation |
+| # | Item | Kind | Recommendation |
 |---|---|---|---|
-| **B-1** | **Who vouches for the bootstrap evidence?** | **A** the Principal signs the bootstrap authorisation with the D-288 key (the Administrator only runs the command) · **B** two Administrators confirm it (four-eyes; weaker: both are operators) · **C** an external notary's attestation is uploaded and checked by hand | **A**: it reuses an accepted mechanism, and nobody can forge it on the server |
-| **B-2** | **When is the Owner "unable to act"** for the fallback? | **A** only on objective, recorded facts: the Owner's term has ended (resignation, death or legal removal, each evidenced) · **B** also when the Owner is unreachable for a set period (needs a definition and a notice procedure) | **A**: "unreachable" is subjective and could be abused |
-| **B-3** | **What proves the legal representative's authority?** | **A** an official extract (e.g. a commercial-register entry) plus the representative's own Identity `PersonRef`, signed as in B-1 · **B** a document uploaded by an Administrator and accepted on its face | **A**. If the service provider has **several** representatives who may only act jointly, the act needs all the required persons, otherwise `Undetermined`. This depends on the provider's articles, so **you must state it.** |
-| **B-4** | **May the fallback remove an Owner still in force?** | **A** no: it only fills a vacancy (B-2 A makes the vacancy) · **B** yes, with evidence of a legal removal act | **A**. A removal is then recorded as the legal act ending the term (B-2 A), and the fallback fills the vacancy afterwards. |
-| **B-5** | **A steward whose Governance Engineer appointment ends** | **A** the stewardship is ended in Geography in the same act (needs the Owner's recorded act in Geography) · **B** the stewardship stays, but new publications wait (`Undetermined`) until the Owner acts | **B**: Geography's roster is never changed automatically by Platform; the Owner decides explicitly |
-| **B-6** | **The initial Owner** | — | your choice; nothing is implemented until it is named |
-| O-6 | capability matrices | deferred | name the operations each role needs first |
+| **B-6** | the initial Owner | Principal decision | needed only before the real bootstrap is run |
+| **S-1** | one Principal key with purpose strings, or a **separate key pair** for Owner acts | security design (independent review) | purpose strings at minimum; a separate key if the reviewer finds the shared key too broad |
+| **S-2** | the provider's representation rule (who must act jointly) | evidence to supply | supplied with the first fallback act, not assumed |
+| **S-3** | how the installation identifier is defined and protected | security design | a fixed id written at installation, never changed |
+| **F-R** | formal recording of the O-1 … O-7 and B-1 … B-5 answers as decisions | Principal decision | after the independent review of this revision |
+| O-6 | capability matrices | deferred | — |
 
 ## 6. Consistency check
 
@@ -133,12 +152,15 @@ All three block an unauthorised act. The distinction follows D-291 (`Undetermine
 - [ ] Identity alone supplies `PersonRef`
 - [ ] Geography keeps its roster, four-eyes and conflict rules; only the O-5 port is added
 - [ ] the Administrator assignment stays separate from appointments and service-operation grants
+- [ ] **purpose separation, replay protection (installation id, `notAfter`, unique authorisation id) and key traceability** are in the design (§4.2a)
+- [ ] B-5: a known end of eligibility is `Refused`; Platform never writes Geography's roster; `Undetermined` only when evaluation is impossible
+- [ ] fallback acts need every legally required representative (B-3), only from a vacancy (B-4)
 
 ## 8. Implementation plan, once authorised (strict TDD; NOT authorised)
 
 | Step | RED first | Administrator instructions |
 |---|---|---|
-| R-1 `PlatformOwnerHistory`, bootstrap (B-1), the current-Owner succession | refuse overlap; allow vacancy; vacancy means no Owner; a second bootstrap refused; a bad signature, fingerprint or unknown person refused with nothing recorded | migration (D-288 control); configure the public key; run the bootstrap once with the Principal-signed authorisation |
+| R-1 `PlatformOwnerHistory`, bootstrap (B-1), the current-Owner succession | refuse overlap; allow vacancy; vacancy means no Owner; a second bootstrap refused; a bad signature, fingerprint or unknown person refused with nothing recorded; **a migration-manifest signature refused as a bootstrap; a wrong installation id or an expired authorisation refused; a reused authorisation id refused** (test identities only; the real Owner is not needed) | migration (D-288 control); configure the public key; run the bootstrap once with the Principal-signed authorisation |
 | R-2 fallback succession (B-2 … B-4) | only from a vacancy; representative evidence verified; disputed evidence → `Undetermined`, nothing recorded | as R-1 |
 | R-3 charter, appointments, `AdministratorAssignment`, `PlatformAuthorityPort` (three outcomes) | O-4, O-7, D-315 | migration |
 | R-4 Geography eligibility (O-5, B-5) | a steward without a current appointment refused; `Undetermined` waits; four-eyes unchanged | none |
