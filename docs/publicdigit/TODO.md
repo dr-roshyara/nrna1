@@ -4,7 +4,7 @@
 *Sources: `docs/publicdigit/implementation-roadmap.md` (the register: status, owner, dependencies) and `docs/publicdigit/backlog/` (stories).*
 *To change an item, change its source. The register and the decision record win over this view.*
 
-**Register:** 89 rows: 82 open · 7 finished (not listed).
+**Register:** 94 rows: 87 open · 7 finished (not listed).
 **Backlog:** 163 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
@@ -18,6 +18,7 @@
 | PL-06 | Production migration baseline: review, production evidence, signature | Platform / Principal | `NEEDS_BUSINESS_DECISION` | PL-05; three production queries | PBDIGIT-359, 386, 387 |
 | PL-07 | Platform Owner authority | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (option B needs a migration) | PBDIGIT-360 |
 | PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | `NEEDS_BUSINESS_DECISION` | PL-01, PL-10 | — |
+| PL-14 | Service-provider roles: the Owner record (D-313), PublicDigit Governance Engineer charter and appointments (D-315), the Administrator model; Geography authority only by a D-84 steward appointment (D-314) | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (migration), Identity person reference | PBDIGIT-360 |
 | MEM-07 | Application journey: draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | `NEEDS_BUSINESS_DECISION` | GOV-*, ORG-*, ID-04 | — |
 | MEM-08 | Procedure configuration and versions | Membership | `NEEDS_BUSINESS_DECISION` | MEM-07 | — |
 | MEM-11 | Former-member read-only history and the ended person's route | Membership | `NEEDS_BUSINESS_DECISION` | MEM-01 | — |
@@ -39,11 +40,14 @@
 | FOR-04 | Forum notifications (routing D-158 §4; recipients, defaults, records) | Communication | `NEEDS_BUSINESS_DECISION` | FOR-01, COM-01 | — |
 | COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | `NEEDS_BUSINESS_DECISION` | counsel | — |
 | COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | `NEEDS_BUSINESS_DECISION` | MEM-13 | PBDIGIT-362 (footer signup, done) |
+| COM-05 | Legacy newsletter sending freeze enforced in code (frozen by default; sending refused; queued and in-progress batches stop; unsubscribe and transactional mail unaffected) | Communication (legacy) | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-390 |
+| COM-06 | Freeze follow-ups: stop an actively sending batch per email; who may lift the switch | Communication (legacy) | `NEEDS_BUSINESS_DECISION` | COM-05 | PBDIGIT-390 |
 | FIN-01 | Finance strategic and tactical design: membership fees and payments first | Finance | `NEEDS_BUSINESS_DECISION` | GOV-09 | — |
 | FIN-03 | Donations and contributions; expenses and budgets; statements | Finance | `NEEDS_BUSINESS_DECISION` | FIN-02 | PBDIGIT-332 (contribution points: Product Owner decision) |
 | QA-05 | Legacy migration risks F-1 (fee waiver), F-2 (table `false`) | Platform / Principal | `NEEDS_BUSINESS_DECISION` | PL-06 | PBDIGIT-386, 387 |
 | QA-07 | Audit as the sole domain-event consumer (BR-5) clarification | Architecture | `NEEDS_BUSINESS_DECISION` | — | — |
 | QA-08 | PostgreSQL-only infrastructure proofs (races, outbox, real cap) as their own obligation | Membership | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-385 |
+| QA-11 | Independent review of self-authored work (S3-1b, the roles proposal, the freeze) | Architecture | `NEEDS_BUSINESS_DECISION` | — | — |
 
 ## 2. Being built
 
@@ -103,6 +107,7 @@
 | QA-04 | Outbox relay skips events written in the same second | Shared | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-350 |
 | QA-06 | Hook and reminder false signals; documentation number collisions | Tooling | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-379, 374 |
 | QA-09 | Observability, monitoring of stuck executions and clock anomalies | Platform | `NOT_ANALYSED` | — | — |
+| QA-10 | 15 pre-existing `NewsletterAudienceSegmentationTest` failures (e.g. null `actor_user_id` in `newsletter_audit_logs`; constraint errors) | Communication (legacy) | `NOT_ANALYSED` | — | — |
 
 ## 4. Open backlog stories
 

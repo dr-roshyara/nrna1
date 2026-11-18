@@ -5,7 +5,7 @@
 | **Purpose** | One permanent list of **every capability PublicDigit must eventually have**, with owner, dependencies, decisions, authorisation and completion evidence. **Nothing leaves this list because a session ends.** |
 | **Companion** | `docs/publicdigit/DEVELOPMENT-STATUS.md`, the concise current snapshot. This register is the detailed checklist. |
 | **Authority** | **none.** Planned ≠ authorised. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog (`docs/publicdigit/backlog/`) and Revision 1.3 (working reference, D-290) win where they differ. |
-| **Created** | 2026-11-18 by Session A (89 rows after MX-04). Seeded from the decision record (D-1 … D-292), the backlog, Revision 1.3, the Membership roadmap and the four-context baseline. **Rows with no verified evidence say so.** |
+| **Created** | 2026-11-18 by Session A (89 rows after MX-04; 94 after PL-14, COM-05, COM-06, QA-10, QA-11). Seeded from the decision record (D-1 … D-292), the backlog, Revision 1.3, the Membership roadmap and the four-context baseline. **Rows with no verified evidence say so.** |
 | **Maintenance** | the rules in §4; every session updates it (Session A backend rows, Session B frontend rows) |
 
 ## 1. How to read a row
@@ -104,6 +104,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | PL-01, PL-10 | **B1 "approved earlier" in brainstorming S0; no D-number located in the register** | — | `NEEDS_BUSINESS_DECISION` (record B1 as a decision, or confirm it) | no | decision recorded; behaviour tested | Revision 1.3 §18.1 |
 | PL-12 | Organisation lifecycle (suspension, closure) | Organisation / Platform | PL-01 | — | — | `NOT_ANALYSED` | no | — | — |
 | PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | S4 | D-239 | — | `BLOCKED_BY_DEPENDENCY` (S4) | no | calendar port; executors wired (MEM-06) | — |
+| PL-14 | Service-provider roles: the Owner record (D-313), PublicDigit Governance Engineer charter and appointments (D-315), the Administrator model; Geography authority only by a D-84 steward appointment (D-314) | Platform | PL-06 (migration), Identity person reference | D-311, D-313 … D-315; *O-1 … O-7* | PBDIGIT-360 | `NEEDS_BUSINESS_DECISION` (O-1 … O-7; proposal rev 2 self-authored, needs independent review) | no | design accepted; RED → GREEN; migration with administrator instructions | `architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` |
 
 ### C. Membership
 
@@ -194,6 +195,8 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | COM-02 | Opt-out per series; editors see counts only | Communication | COM-01 | D-151 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
 | COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | counsel | D-151 [LQ], D-158; U-3 | — | `NEEDS_BUSINESS_DECISION` (counsel) | no | counsel's answer recorded | — |
 | COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | MEM-13 | *G1-3 / X-8* | PBDIGIT-362 (footer signup, done) | `NEEDS_BUSINESS_DECISION` (**freeze decided D-310; enforced in code D-312, PBDIGIT-390 done 2026-11-18**; open: resuming or replacing legacy sending, after COM-03) | no | — | — |
+| COM-05 | Legacy newsletter sending freeze enforced in code (frozen by default; sending refused; queued and in-progress batches stop; unsubscribe and transactional mail unaffected) | Communication (legacy) | — | D-310, D-312 | PBDIGIT-390 | `TESTED_AWAITING_REVIEW` (implemented and tested 2026-11-18; not deployed) | yes (D-312) | your acceptance; deployment with `config:cache` + `queue:restart` | `e9f00330d`, `f530b72f2`; guide `newsletter/11` |
+| COM-06 | Freeze follow-ups: stop an actively sending batch per email; who may lift the switch | Communication (legacy) | COM-05 | *D-310* | PBDIGIT-390 | `NEEDS_BUSINESS_DECISION` | no | decided; RED → GREEN if changed | guide `newsletter/11` "Open questions" |
 
 ### J. Finance
 
@@ -216,6 +219,8 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | QA-07 | Audit as the sole domain-event consumer (BR-5) clarification | Architecture | — | *Q-BR5* | — | `NEEDS_BUSINESS_DECISION` | no | — | — |
 | QA-08 | PostgreSQL-only infrastructure proofs (races, outbox, real cap) as their own obligation | Membership | — | D-292 | PBDIGIT-385 | `TESTED_AWAITING_REVIEW` (tests exist: cluster 629 OK, 2026-11-18) | — | acceptance as a separate obligation | membership-pg cluster |
 | QA-09 | Observability, monitoring of stuck executions and clock anomalies | Platform | — | D-210 (4) [EXT] | — | `NOT_ANALYSED` | no | — | — |
+| QA-10 | 15 pre-existing `NewsletterAudienceSegmentationTest` failures (e.g. null `actor_user_id` in `newsletter_audit_logs`; constraint errors) | Communication (legacy) | — | — | — | `NOT_ANALYSED` | no | cause found; story created | baseline 2026-11-18 (`PBDIGIT-390` evidence) |
+| QA-11 | Independent review of self-authored work (S3-1b, the roles proposal, the freeze) | Architecture | — | — | — | `NEEDS_BUSINESS_DECISION` (who reviews) | no | an independent reviewer named | — |
 
 ## 4. Maintenance rules (every session, Session A and Session B)
 

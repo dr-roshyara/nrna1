@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f530b72f2` (2026-11-18): test(newsletter): prove the freeze leaves transactional mail alone and an explicit setting blocks; document the single send path and two open questions (PBDIGIT-390) |
-| Commits | 142 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 18 (count only) |
+| HEAD | `f123f6d49` (2026-11-18): docs(platform): service-provider roles proposal revision 2: accepted decisions D-311, D-313 to D-315 separated from the proposal; self-challenge; open decisions O-1 to O-7 (PBDIGIT-360) |
+| Commits | 143 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 19 (count only) |
 | Next free decision number | D-316 |
 | Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -64,28 +64,27 @@
 | Context | Architecture | Implementation | Accepted | Production | Remaining (register rows) | Depends on |
 |---|---|---|---|---|---|---|
 | **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented | **I-3 not accepted** | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-3 acceptance, I-4, recovery, verification) | — |
-| **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-13 | your production evidence |
+| **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
 | **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b done (D-297)**, awaiting review; no persistence or AuthorityCheck yet | S3-1a yes (D-295) | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
-| **Newsletter (Communication)** | accepted (D-158, D-213) | none (legacy newsletter live) | — | no; legal U-3 | COM-01 … COM-04 | S3, S4, counsel |
+| **Newsletter (Communication)** | accepted (D-158, D-213) | new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
 | **Finance** | narrow scope ratified [DEF]; fee-rule split D-220; wider scope [AGR] | none (legacy fees live) | — | no | FIN-01 … FIN-03 | *A-7, D-132, F-1 … F-8* |
 | **Audit, security, quality** | BR-5 (scope open) | security fixes (D-279 … D-286) | partly | — | QA-01 … QA-09 | — |
 
 ## D. Current active work
 
-- **PBDIGIT-388: DONE 2026-11-18** (11 of 11, test-only, no production change).
-  - Mutation run 3: 1,695 killed, 197 escaped (was 206), 0 newly escaped.
-  - Evidence: `membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.
-  - Awaiting your review.
-- **PBDIGIT-385 (S2 proof obligations):**
-  - P-O-1: 17 of 18 proven; 5c is kernel-only (no import exists); 12c is P-O-2;
-  - P-O-4: **accepted (D-292)**;
-  - P-O-2: blocked (S5, S6); P-O-3: blocked (S3, S4, signed baseline); P-O-5: counsel.
-- **PBDIGIT-388 ACCEPTED (D-293).**
-- **Governance S3-1a: ACCEPTED (D-295, PBDIGIT-389)**, not production-ready. **S3-1b: DONE (D-297)**, awaiting your review; still not usable: no storage (S3-1c), no recording-authority answer (S3-1d). S3-1c … S3-1e need their own go. Joint committee: D-296. Committee-kind rule and Events & Calendar: deferred (D-298, D-299).
+*Status vocabulary, used strictly: designed · authorised · implemented · tested · independently reviewed · Principal-accepted · production-ready. A green test suite or a completed design is none of the later ones.*
+
+| Item | Where it stands | Next |
+|---|---|---|
+| **Governance S3-1b** (PBDIGIT-389) | implemented and tested, including the corrections D-300 … D-302, D-304 … D-309 (150 tests); **self-reviewed only** | **independent review → your acceptance**; then the S3-1c go |
+| **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
+| **Service-provider roles** (PBDIGIT-360, PL-14) | direction decided (D-311, D-313 … D-315); proposal revision 2, self-authored | independent review; your answers O-1 … O-7; then the implementation go |
+| **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
+| **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
 
 **Latest verified test evidence:**
 
@@ -99,24 +98,41 @@
 | 2026-11-18 | migration-approval control (unit / wiring / PostgreSQL) | 65 / 9 / 17 OK |
 | 2026-11-18 | mutation, Membership Domain + Application | run 3: MSI 86 %, 0 skipped |
 
-## E. Implementation roadmap (accepted order; not an authorisation)
+## E. Implementation roadmap (accepted order D-266; not an authorisation)
 
-1. **Membership S2:** accepted (D-287).
-2. **Governance S3:** S3-1 plan approved (D-278); **S3-1a needs your explicit go**.
-3. **Organisation S4.**
-4. **Membership Forum S5.**
-5. **Newsletter S6.**
+1. **Membership S2:** lifecycle accepted (D-287). Remaining: proof obligations, read contracts, the admission journey (after your decisions and with S4).
+2. **Governance S3:** S3-1a accepted (D-295). **S3-1b: independent review and acceptance next.** Then S3-1c (persistence, DecisionLog, interim `UnitsAsAt` adapter; migrations), S3-1d (AuthorityCheck), S3-1e (Membership wiring), each with its own go. Later: GOV-07 (participation rule K-7, **mandate events**, delegation).
+3. **Organisation S4:** units, root unit, hierarchy; belonging and placement; transfers and history; K-4 published language (`MembersOfScopeAsAt`); the member directory projection (ORG-07).
+4. **Membership Forum S5:** unit forums and moderation (after ORG-06 and S3-1d); widening and notifications after your decisions (Q-D1 … Q-D5, N-1, N-2).
+5. **Newsletter S6:** series, issues and audience (after ORG-06 and S3-1d); legal basis COM-03 / U-3 first.
 
-Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
-- **Approving the order authorises no package** (D-266).
-- Each package needs its own plan (EP-01) and your go.
-- Details and dependencies: register §2.
+**In parallel:** Reference Geography production readiness (P-1 … P-5) and the Platform roles (PL-14). **Approving the order authorises no package** (D-266); each needs its own plan (EP-01) and your go. Details: register §2; generated view: `docs/publicdigit/TODO.md`.
+
+### Milestones (definitions; not decisions)
+
+- **Milestone 1: functional architecture and implementation baseline.**
+  - Every agreed context has its accepted domain and application implementation.
+  - The cross-context contracts are implemented and tested.
+  - Membership, Governance, Organisation, Forum and Newsletter work together.
+  - Reference Geography has authorised data and its publication capability.
+  - Architecture guards enforce the boundaries.
+  - Guides and evidence are complete.
+  - You have accepted the slices.
+- **Milestone 2: production-ready baseline.** Milestone 1 plus:
+  - the Owner established (O-1);
+  - the signed migration baseline (D-288);
+  - Geography permissions and data;
+  - the Identity blockers resolved (I-3 acceptance, I-4, social sign-in removal ID-07 accepted);
+  - production migrations authorised;
+  - tenancy, audit, monitoring, backup and recovery verified (PBDIGIT-351, QA-09);
+  - the final production-readiness review and your approval.
 
 ## F. Restrictions in force
 
 - **No production migration and no deployment** without explicit authorisation. **The baseline is unsigned; production migrations are locked** (D-288, D-289).
 - **No signing of the production baseline** without your approval.
-- **No Governance S3-1a implementation** without your explicit go.
+- **No Governance S3-1c … S3-1e, no Organisation S4, no Platform roles implementation** without your explicit go.
+- **No resumption of legacy newsletter sending** without your explicit authorisation (D-310).
 - **No change to accepted business rules** without a recorded decision. Revision 1.3 is a working reference only (D-290).
 - **No feature screen before its accepted backend read contract** (P-14).
 - **No push and no merge** without your approval.
@@ -125,18 +141,20 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | ~~S3-1a go~~ (D-294), ~~S3-1a acceptance~~ (D-295), ~~S3-1b go~~ (D-297), ~~joint committee~~ (D-296). **Next: review and accept S3-1b; the go for S3-1c (persistence, DecisionLog, interim `UnitsAsAt` adapter)** | GOV-02 … GOV-05; then Membership's real authority answer |
-| 2 | **G1-3 / X-8: the legacy membership, fee and newsletter code** (inventory first) | MEM-13, COM-04; ends the two-model risk |
-| 3 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
-| 4 | **P-1 (Platform Owner), P-3 (data sources)** | official Geography |
-| 5 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-388, PBDIGIT-355 / 369 / 370, Identity I-3** | closes open records |
-| 6 | Application journey: A-1, B-1, B-2, C-2, A-3 / Q-207 | MEM-07 … MEM-09 (with S4) |
-| 7 | B1 (working-organisation routing): record it as a decision | PL-11 |
-| 8 | Forum Q-D1 … Q-D5; notifications N-1, N-2, A-5, Q-158; Q-BR5; legal U-3; Finance A-7, F-1 … F-8 | S5, S6, Finance |
+| 1 | **S3-1b: arrange the independent review, then accept** (commits `304fe9512`, `c067ccc12`, `22a763645`, `ec7230777`, `aff4d1597`, `2965ea623`, `989226e88`) | the S3-1c go; GOV-03 … GOV-05; Membership's real authority answer |
+| 2 | **Legacy newsletter freeze:** accept PBDIGIT-390; per-email stop of an active batch (A stop within one email / B keep the batch check); who may lift the switch (A documented setting / B only in tests) | COM-05, COM-06; the safe deployment |
+| 3 | **Platform roles O-1 … O-7** (first Owner and bootstrap, succession, separate Administrator model, charter narrowing, steward eligibility, capability matrices, self-appointment) | PL-14; P-1 and the Geography roster |
+| 4 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
+| 5 | **P-3 (data sources)** | official Geography |
+| 6 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-355 / 369 / 370, Identity I-3, ID-07 (social sign-in removal)** | closes open records |
+| 7 | Application journey: A-1, B-1, B-2, C-2, A-3 / Q-207 | MEM-07 … MEM-09 (with S4) |
+| 8 | G1-3 / X-8: the legacy membership, fee and newsletter code (inventory first) | MEM-13; ends the two-model risk |
+| 9 | B1 (working-organisation routing): record it as a decision | PL-11 |
+| 10 | Forum Q-D1 … Q-D5; notifications N-1, N-2, A-5, Q-158; Q-BR5; legal U-3; Finance A-7, F-1 … F-8 | S5, S6, Finance |
 
 ## H. Open defects and record issues
 
-- **Defects:** PBDIGIT-382, 384, 358 (4 Election architecture failures), 379, 350.
+- **Defects:** PBDIGIT-382, 384, 358 (4 Election architecture failures), 379, 350; **15 pre-existing `NewsletterAudienceSegmentationTest` failures** (e.g. a null `actor_user_id` in the audit log; QA-10, no story yet).
 - **Record issues:**
   - duplicate PBDIGIT-355 (PBDIGIT-374);
   - PBDIGIT-370 says DONE while acceptance is pending;
@@ -146,6 +164,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Status reconciled with the Principal DDD summary:** milestones 1 and 2 defined; work packages corrected (the freeze is implemented; the S3-1a fixes and D-304 … D-309 are done, not TODO; mandates are Governance, GOV-07, not Organisation); register +5 rows (PL-14, COM-05, COM-06, QA-10, QA-11).
   - **Roles proposal, revision 2:** answers D-313 … D-315 recorded; self-challenge: separate Administrator and Governance Engineer models; open O-1 … O-7 (first Owner and bootstrap, succession, charter narrowing, steward eligibility, capability matrices, self-appointment). Design only.
   - **Newsletter freeze, second pass:** one sending path confirmed; no bounce processor exists; transactional mail proven unaffected (7 freeze tests). Two questions for you: stop an active batch per email (up to 50 emails otherwise); may the switch be lifted outside tests.
   - **D-313 … D-315:** the Owner is D-84's platform owner, in an append-only record; a Governance Engineer's Geography authority = a D-84 steward appointment (unscoped); the name "PublicDigit Governance Engineer"; open-ended, several appointments, only the Owner appoints and ends. Q-7 and Q-8 = D-312 (already implemented). No implementation authorised.
