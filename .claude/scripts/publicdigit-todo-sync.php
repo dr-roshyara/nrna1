@@ -32,6 +32,10 @@ const TODO_FILE = 'docs/publicdigit/TODO.md';
 const ROADMAP = 'docs/publicdigit/implementation-roadmap.md';
 const PUBLICDIGIT_ROOTS = ['app/', 'routes/', 'resources/', 'database/', 'config/', 'tests/', 'docs/publicdigit/', 'developer_guide/'];
 const GENERATED = [TODO_FILE, 'docs/publicdigit/DEVELOPMENT-STATUS.md'];
+/** D-303 (2), verified on the repository 2026-11-18: KnowledgeOS / engineering guides under developer_guide/. */
+const NOT_PUBLICDIGIT = ['developer_guide/knowledgeos/', 'developer_guide/engineering_observations/'];
+/** A test of the engineering tooling (scripts/observations/, EngineeringKnowledge\) is engineering work, wherever it lives. */
+const ENGINEERING_TEST = '#scripts/observations/|scripts/lib/EngineeringKnowledge|EngineeringKnowledge\\\\#';
 
 /** Register statuses by who must act; anything else listed in the register's vocabulary is finished. */
 const GROUPS = [
@@ -63,8 +67,16 @@ if (!$force) {
             $paths[] = $line;
         }
     }
-    $publicDigit = array_filter($paths, static function (string $p): bool {
+    $publicDigit = array_filter($paths, static function (string $p) use ($root): bool {
         if (in_array($p, GENERATED, true)) {
+            return false;
+        }
+        foreach (NOT_PUBLICDIGIT as $prefix) {
+            if (str_starts_with($p, $prefix)) {
+                return false;
+            }
+        }
+        if (str_starts_with($p, 'tests/') && is_file($root . '/' . $p) && preg_match(ENGINEERING_TEST, (string) file_get_contents($root . '/' . $p))) {
             return false;
         }
         foreach (PUBLICDIGIT_ROOTS as $prefix) {

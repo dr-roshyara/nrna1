@@ -112,6 +112,68 @@ final class PublicDigitTodoSyncTest extends TestCase
         $this->assertSame("edited by hand\n", file_get_contents($this->dir . '/' . self::TODO));
     }
 
+    /**
+     * D-303 (2): KnowledgeOS and engineering work under the broad roots is NOT PublicDigit work. Verified on the
+     * repository on 2026-11-18: developer_guide/knowledgeos/, developer_guide/engineering_observations/, and the tests
+     * of the engineering tooling (they load scripts/observations/ or EngineeringKnowledge\, e.g. tests/Unit/Cohesion/).
+     */
+    public function test_knowledgeos_and_engineering_work_under_the_broad_roots_is_not_publicdigit_work(): void
+    {
+        foreach ([
+            'developer_guide/knowledgeos/04_session_bootstrap.md' => "# guide\n",
+            'developer_guide/engineering_observations/02_test_presence_collector.md' => "# guide\n",
+            'tests/Unit/Cohesion/CohesionPipelineTest.php' => "<?php\nuse EngineeringKnowledge\\Cohesion\\Pipeline;\n",
+            'tests/Unit/Lcom4CollectorTest.php' => "<?php\nrequire_once dirname(__DIR__, 2) . '/scripts/observations/Lcom4Collector.php';\n",
+        ] as $path => $content) {
+            @mkdir(\dirname($this->dir . '/' . $path), 0777, true);
+            file_put_contents($this->dir . '/' . $path, $content);
+        }
+
+        [$code, $out] = $this->sync();
+
+        $this->assertSame(0, $code);
+        $this->assertFileDoesNotExist($this->dir . '/' . self::TODO);
+        $this->assertStringContainsString('no PublicDigit work', $out);
+    }
+
+    public function test_a_product_test_and_a_product_guide_are_publicdigit_work(): void
+    {
+        foreach (['tests/Unit/Contexts/Governance/OrganTest.php' => "<?php\nuse App\\Contexts\\Governance\\Organ;\n", 'developer_guide/governance/07_fix.md' => "# guide\n"] as $path => $content) {
+            mkdir(\dirname($this->dir . '/' . $path), 0777, true);
+            file_put_contents($this->dir . '/' . $path, $content);
+            $this->sync();
+            $this->assertFileExists($this->dir . '/' . self::TODO, $path);
+            unlink($this->dir . '/' . self::TODO);
+            unlink($this->dir . '/' . $path);
+        }
+    }
+
+    /** D-303 (1): a failing generation is reported visibly by the hook wrapper (non-blocking), never swallowed. */
+    public function test_the_hook_wrapper_reports_a_failure_visibly(): void
+    {
+        mkdir($this->dir . '/app', 0777, true);
+        file_put_contents($this->dir . '/app/Thing.php', "<?php\n");
+        unlink($this->dir . '/docs/publicdigit/implementation-roadmap.md');
+
+        [$code, $stdout, $stderr] = $this->wrapper();
+
+        $this->assertSame(1, $code, 'a non-blocking hook error');
+        $this->assertStringContainsString('publicdigit-todo-sync FAILED (exit 2)', $stderr);
+        $this->assertStringContainsString('docs/publicdigit/TODO.md may be stale', $stderr);
+        $this->assertStringContainsString('not found', $stdout . $stderr, 'the script\'s own reason is not hidden');
+    }
+
+    public function test_the_hook_wrapper_is_silent_on_success(): void
+    {
+        mkdir($this->dir . '/app', 0777, true);
+        file_put_contents($this->dir . '/app/Thing.php', "<?php\n");
+
+        [$code, , $stderr] = $this->wrapper();
+
+        $this->assertSame([0, ''], [$code, $stderr]);
+        $this->assertFileExists($this->dir . '/' . self::TODO);
+    }
+
     public function test_force_runs_without_publicdigit_work(): void
     {
         [$code] = $this->sync(force: true);
@@ -210,6 +272,17 @@ final class PublicDigitTodoSyncTest extends TestCase
         exec($cmd, $out, $code);
 
         return [$code, implode("\n", $out)];
+    }
+
+    /** @return array{int, string, string} exit code, stdout, stderr of the Stop-hook wrapper, pointed at the temporary repository */
+    private function wrapper(): array
+    {
+        $process = proc_open(['bash', $this->repoRoot . '/.claude/scripts/publicdigit-todo-sync.sh'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes,
+            null, ['PUBLICDIGIT_TODO_ROOT' => $this->dir, 'PATH' => (string) getenv('PATH')]);
+        $stdout = (string) stream_get_contents($pipes[1]);
+        $stderr = (string) stream_get_contents($pipes[2]);
+
+        return [proc_close($process), $stdout, $stderr];
     }
 
     private function git(string $args, string $env = ''): string

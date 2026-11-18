@@ -11,10 +11,10 @@
 | File | Role |
 |---|---|
 | `.claude/scripts/publicdigit-todo-sync.php` | generates `docs/publicdigit/TODO.md` |
-| `.claude/scripts/publicdigit-todo-sync.sh` | the Stop-hook wrapper; never fails the session |
+| `.claude/scripts/publicdigit-todo-sync.sh` | the Stop-hook wrapper. **D-303:** the script's output stays visible, and a failure prints `publicdigit-todo-sync FAILED (exit N): docs/publicdigit/TODO.md may be stale …` on stderr with exit 1. That is a **non-blocking** hook error you see; it never blocks the session (exit 2 is never used) |
 | `.claude/scripts/lib/publicdigit-backlog.php` | **the one backlog classifier**, shared with `development-status-sync.php` (guide 01) so that both count stories the same way (ES-005.4: never a copy) |
 | `.claude/settings.json` | `Stop` hook entry (timeout 20 s) |
-| `tests/Unit/Tooling/PublicDigitTodoSyncTest.php` | 11 hermetic tests; each builds its own temporary git repository |
+| `tests/Unit/Tooling/PublicDigitTodoSyncTest.php` | 15 hermetic tests, each building its own temporary git repository; they also run the wrapper (`PUBLICDIGIT_TODO_ROOT`) |
 
 ## What the list contains
 
@@ -36,6 +36,9 @@ It writes only if something changed **today** (uncommitted, or committed since m
 `app/ · routes/ · resources/ · database/ · config/ · tests/ · docs/publicdigit/ · developer_guide/`
 
 - KnowledgeOS, engineering and governance work (`docs/knowledgeos/`, `engineering/`, …) does not trigger it.
+- **Narrowed under D-303, after verifying the repository on 2026-11-18.** Inside the roots, these are **not** PublicDigit work:
+  - `developer_guide/knowledgeos/` and `developer_guide/engineering_observations/`;
+  - **any test of the engineering tooling**: a changed file under `tests/` whose code loads `scripts/observations/` or `EngineeringKnowledge\`. That covers `tests/Unit/Cohesion/` (38 files) and the 13 tooling tests at the top of `tests/Unit` (KnowledgeOS doctor, LCOM4, test presence, recommendation engine, …). New tooling tests are recognised by their content, without a list to maintain.
 - The two generated files (`TODO.md` and `DEVELOPMENT-STATUS.md`) do not count, so the hook never triggers itself.
 
 ```bash
@@ -60,7 +63,7 @@ The next Stop hook, or `--force`, regenerates the list.
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Tooling
 ```
 
-21 tests: 11 for this script and the 10 of guide 01, which still pass after the classifier was extracted. On the real repository the backlog counts were identical before and after the extraction (235 stories: 163 open, 58 done, 14 other).
+25 tests: 15 for this script (11, plus 4 added under D-303) and the 10 of guide 01, which still pass after the classifier was extracted. On the real repository the backlog counts were identical before and after the extraction (235 stories: 163 open, 58 done, 14 other).
 
 ## Pitfalls
 
