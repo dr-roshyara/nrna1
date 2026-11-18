@@ -22,6 +22,12 @@ final readonly class ActiveUnits
         return new self($organisation, $day, $units);
     }
 
+    /** @return list<UnitRef> the active units in the answer (S3-1b: the `UnitsAsAt` contract reads them) */
+    public function units(): array
+    {
+        return $this->units;
+    }
+
     public function contains(UnitRef $unit): bool
     {
         foreach ($this->units as $u) {

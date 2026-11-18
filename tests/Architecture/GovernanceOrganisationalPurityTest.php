@@ -21,6 +21,12 @@ final class GovernanceOrganisationalPurityTest extends TestCase
     private const NAMESPACE = 'App\\Contexts\\Governance\\Domain\\Organisational';
     private const ALLOWED_IMPORTS = ['App\\Contexts\\Shared\\Domain\\ValueObjects\\TenantId'];
     private const NEW_MODEL = '/App\\\\Contexts\\\\Governance\\\\(Domain|Application|Infrastructure)\\\\Organisational\\\\/';
+    private const APPLICATION = 'app/Contexts/Governance/Application/Organisational';
+    private const APPLICATION_NAMESPACE = 'App\\Contexts\\Governance\\Application\\Organisational';
+    private const FORBIDDEN = [
+        '/Illuminate\\\\|Laravel\\\\|Eloquent|App\\\\Models\\\\|DB::|Carbon|DateTime|\\\\Http\\\\/',
+        '/\b(?:time|date|now|rand|mt_rand|random_int|random_bytes|uniqid|microtime|hrtime)\s*\(/',
+    ];
 
     /** @return array<string, string> relative path => code without comments */
     private static function sources(string $dir): array
@@ -78,6 +84,34 @@ final class GovernanceOrganisationalPurityTest extends TestCase
             foreach ($forbidden as $pattern) {
                 if (preg_match($pattern, $code, $m)) {
                     $violations[] = "$file: {$m[0]}";
+                }
+            }
+        }
+
+        $this->assertSame([], $violations);
+    }
+
+    /**
+     * S3-1b (D-297): the new application layer exists and imports only itself, the new Governance domain and the shared
+     * TenantId: no Laravel, no persistence, no clock, no legacy Governance, no other context (units come through the
+     * `UnitsAsAt` port, D-276, D-280).
+     */
+    public function test_the_new_application_layer_imports_only_itself_the_new_domain_and_the_tenant_id(): void
+    {
+        $sources = self::sources(self::APPLICATION);
+        $this->assertNotSame([], $sources, 'D-297: the application layer lives in ' . self::APPLICATION);
+        $violations = [];
+        foreach ($sources as $file => $code) {
+            preg_match_all('/^use\s+([^;]+);/m', $code, $m);
+            foreach ($m[1] as $import) {
+                if (!in_array($import, self::ALLOWED_IMPORTS, true) && !str_starts_with($import, self::NAMESPACE . '\\')
+                    && !str_starts_with($import, self::APPLICATION_NAMESPACE . '\\')) {
+                    $violations[] = "$file: use $import";
+                }
+            }
+            foreach (self::FORBIDDEN as $pattern) {
+                if (preg_match($pattern, $code, $hit)) {
+                    $violations[] = "$file: {$hit[0]}";
                 }
             }
         }

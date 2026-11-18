@@ -64,7 +64,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 - [x] **S3-1a:** domain (pure PHP), **done 2026-11-18** (D-294; PBDIGIT-389; guides `developer_guide/governance/01` … `03`):
   - Organ, Position / Tenure (G-I1, Basis, functional-office scope), Resolution parts with competence;
   - invariants and proofs GC-1 … (the relevant GC rows), G-I1, G-I4, G-I7 (per Q-27).
-- [ ] **S3-1b:** application:
+- [ ] **S3-1b:** application (**authorised D-297**; step 1 done 2026-11-18, guide `04`):
   - commands `EstablishOrgan`, `CreatePosition`, `StartTenure`, `EndTenure`, `RecordResolution` (registrar, D-148);
   - the recording authority (registrar ≠ decider).
 - [ ] **S3-1c:** persistence: parity migrations (PBDIGIT-359 gate), DecisionLog, `governanceClosedThrough`, routed adapters, organisation isolation (ISO).

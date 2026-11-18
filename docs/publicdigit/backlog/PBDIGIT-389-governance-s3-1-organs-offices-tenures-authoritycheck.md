@@ -11,7 +11,10 @@
 | S3-1a-2 | Position and Tenure (G-I1, Basis required, D-24, D-37, D-66, D-145 functional offices; holder at a date for G-I4) | **done 2026-11-18** (guide `02`; domain mutation check 282 of 295 killed) |
 | S3-1a-3 | Resolution, Part, CompetenceEvaluation (GD-1; asserted needs four elements; GC-5, GC-7, GC-8) | **done 2026-11-18** (guide `03`; domain mutation 389 of 406 killed, 4 equivalent) |
 | S3-1a fix | review findings 1 and 2: an organ of another organisation in `Resolution::record`; an editor scope of another organisation in `Position::create` | **done 2026-11-18**, test-first (RED 2 → GREEN); domain 53 tests; mutation 398 of 415 killed |
-| S3-1b … S3-1e | application, persistence, AuthorityCheck, Membership wiring | **not authorised** |
+| S3-1b-1 | ports (incl. `UnitsAsAt` and its contract), recording pipeline (idempotency, recording authority asked, one commit), founding registrar (D-148) | **done 2026-11-18** (guide `04`) |
+| S3-1b-2 | organ, position and tenure commands; D-145 applied; tenure needs an active organ | open |
+| S3-1b-3 | `RecordResolution`, `ResolutionRecorded` | open |
+| S3-1c … S3-1e | persistence, AuthorityCheck, Membership wiring | **not authorised** |
 
 ## Open questions found while building (for the Principal; nothing decided)
 

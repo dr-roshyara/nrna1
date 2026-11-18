@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `b192395da` (2026-11-18): fix(governance): S3-1a isolation: a Resolution refuses an organ of another organisation; an editor office refuses a unit scope of another organisation (review findings 1 and 2), test-first (PBDIGIT-389) |
-| Commits | 122 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 19 (count only) |
+| HEAD | `648147041` (2026-11-18): docs(governance): record D-295 to D-299: S3-1a accepted; joint committee decided by the constitution or a resolution, otherwise wait; S3-1b authorised; committee-kind rule and Events & Calendar deferred (PBDIGIT-389) |
+| Commits | 123 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 27 (count only) |
 | Next free decision number | D-300 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **S3-1b-1 done:** ports (`UnitsAsAt` with its contract test), recording pipeline (idempotency; the registrar's authority is asked, `Undetermined` waits), founding registrar from evidence (D-148). 79 tests; mutation 450 of 467 killed, no escapes in new code.
   - **Decisions D-295 … D-299 recorded:** S3-1a ACCEPTED (D-295); joint committee: the constitution or a formal resolution decides, otherwise wait (D-296); S3-1b AUTHORISED (D-297); committee-kind rule DEFERRED (D-298); Events & Calendar DEFERRED (D-299).
   - **S3-1a review:** two isolation defects found in its own code and **fixed test-first** (a Resolution with another organisation's organ; an editor scoped to another organisation's unit). Domain 53 tests; mutation 398 of 415 killed. **S3-1a awaits your acceptance;** S3-1b needs its go; the joint-committee question is open.
   - **Register MX-04 added:** the Membership administrator experience is a planned workstream (own view · scoped list · full register only with specific authority). It is blocked until the read contracts and authority rules exist; no screens.
