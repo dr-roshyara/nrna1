@@ -13,6 +13,10 @@ D-84: "The platform owner appoints Geography stewards"; D-84a: the platform owne
 - **Production adapter:** `UnestablishedPlatformOwnerAuthority` refuses everyone (fail-closed; `ProductionWiringTest`).
 - **Not established:** who the Platform Owner is, and how that is recorded.
 
+## Update 2026-11-18 (D-311)
+
+The role model is decided: Owner, Administrator, Governance Engineer, hybrid. **Still open here:** whether the Owner is D-84's platform owner (Q-1) and how it is recorded, option A or B below (Q-2). See `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`.
+
 ## Options (for the Principal)
 
 - **A:** the Human Arb Chief's Identity person reference set in deployment configuration. Simple; no appointment history.

@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `989226e88` (2026-11-18): test(governance): G1 a committee end on the day a recorded term starts is refused (D-309); G2 the refused same-day abolition changes nothing (D-308) (PBDIGIT-389) |
-| Commits | 137 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 20 (count only) |
-| Next free decision number | D-311 |
+| HEAD | `fdcd9f2b5` (2026-11-18): docs(newsletter): record D-310: freeze new legacy newsletter sends until COM-03 is settled; send path inspected, enforcement proposed, not implemented |
+| Commits | 138 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 21 (count only) |
+| Next free decision number | D-312 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-311:** three service-provider roles (Owner, Administrator, Governance Engineer), hybrid authority. Proposal `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`: Platform owns it; Geography authority = a D-84 steward appointment; open Q-1 … Q-6. No implementation.
   - **D-310 (COM-04):** the legacy newsletter's new sends are frozen. **Decided, NOT yet enforced in code:** an administrator can still press Send. Open: in-flight campaigns, and the go for the code guard (guide `developer_guide/newsletter/11`).
   - **D-309 and tests G1, G2:** a committee end on the day a recorded term starts is refused (confirms the code); the same-day refusals are proven to change nothing. Governance 150 tests. S3-1b still awaits your acceptance.
   - **D-308:** an office abolition on the same day as a recorded term start is refused (confirms the implemented behaviour; no code change).
