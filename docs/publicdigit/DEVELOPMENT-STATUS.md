@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `18d2bcdc5` (2026-11-18): docs(platform): Session A verification of roles proposal revision 4 (V-1 to V-13); correct the Geography check scope (PBDIGIT-360) |
-| Commits | 147 ahead of `origin/election-flow-updated` |
+| HEAD | `22d42703b` (2026-11-18): docs(platform): record D-316 to D-321; roles proposal revision 5 (restored and re-applied), impact list and review package (PBDIGIT-360) |
+| Commits | 148 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 23 (count only) |
-| Next free decision number | D-322 |
+| Next free decision number | D-324 |
 | Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -82,7 +82,7 @@
 |---|---|---|
 | **Governance S3-1b** (PBDIGIT-389) | implemented and tested, including the corrections D-300 … D-302, D-304 … D-309 (150 tests); **self-reviewed only** | **independent review → your acceptance**; then the S3-1c go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
-| **Service-provider roles** (PBDIGIT-360, PL-14) | direction decided (D-311, D-313 … D-315); your answers to O-1 … O-7 recorded **as proposed** (no D-numbers); **D-316 … D-319 decided** (bootstrap by your signature; evidenced succession; a vacancy-only fallback; Geography eligibility for stewards and matter reviewers; disputes as entries; a three-valued Owner check); **proposal revision 5**; O-1 … O-7 still proposed; self-authored | your confirmation of O-1 … O-7; dispute resolution (R-D); security S-1 … S-5; an independent review; then the implementation go |
+| **Service-provider roles** (PBDIGIT-360, PL-14) | **all business answers decided: D-311, D-313 … D-323** (roles; the Owner as D-84 platform owner in an append-only record, bootstrap by your signature, succession with a vacancy-only fallback, at most one Owner; the PublicDigit Governance Engineer and Geography eligibility; disputes; a three-valued Owner check); O-6 deferred; **proposal revision 6**, self-authored; **nothing implemented** | dispute resolution (R-D); security S-1 … S-5; the initial Owner (only for the real bootstrap); an independent review; then the implementation go |
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
 
@@ -164,6 +164,7 @@
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-322, D-323 recorded (F-R):** the Owner model (bootstrap, succession, at most one Owner with vacancy) and the role rules (separate Administrator, charter narrowing, steward eligibility, self-appointment); O-6 deferred. Proposal revision 6: V-10 corrected. Not committed.
   - **D-320, D-321 recorded:** a valid submission stays valid after the submitter loses eligibility; an open Owner dispute suspends only Owner-only acts. **Incident:** the roles proposal file was emptied by Session A's own edit script in the previous step; **restored from `18d2bcdc5` and revision 5 re-applied** (with D-316 … D-321, §10, §11) on the Principal's instruction. Not committed.
   - **Roles proposal revision 5 consolidated:** D-318 option A (an open dispute suspends the affected authority) confirmed; design-level impact list and review package added; new open E-5, E-6. Not committed (instruction).
   - **D-316 … D-319 recorded:** B-1 … B-5 confirmed; E-1 … E-4 A. Proposal revision 5. Open: O-1 … O-7 recording, dispute resolution, S-1 … S-5, the initial Owner. Not authorised.

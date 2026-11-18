@@ -30,7 +30,7 @@ Still open:
 
 *(E-5 and E-6 decided 2026-11-18: D-320, D-321.)*
 - the security design S-1 … S-5;
-- the formal recording of O-1 … O-7.
+- *(O-1 … O-5, O-7 and Owner continuity formally recorded 2026-11-18: D-322, D-323; O-6 deferred.)*
 
 D-318's consequence (an open dispute suspends the affected authority) is confirmed as option A. Not authorised; not Done.
 
