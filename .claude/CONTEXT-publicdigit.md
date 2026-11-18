@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A): **Revision 1.3 of the business baseline (working reference, D-290)**
+*Written by Claude (Session A). Additive.*
+- **Revision 1.3** is the current working reference.
+- **Next decisions:** C-1 / A-2 and G1-3 (X-8 inventory first); the S3-1a go.
+- **P-O-4** mutation run 2 still to be recorded.
+
 ## 📍 UPDATE (2026-11-18, Session A): **D-290; Membership S2 proof step (P-O-4 in progress)**
 *Written by Claude (Session A). Additive.*
 - **Roadmap:** `docs/publicdigit/membership/2026-11-18-membership-context-implementation-roadmap.md`.
