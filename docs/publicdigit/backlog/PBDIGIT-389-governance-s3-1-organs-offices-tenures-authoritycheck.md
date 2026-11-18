@@ -1,0 +1,26 @@
+# PBDIGIT-389: Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder
+
+**Status:** IN PROGRESS (created 2026-11-18). **S3-1a authorised (D-294)**; S3-1b … S3-1e need their own go · **Context:** Governance (new model, `…/Organisational/`, D-277) · **Kind:** implementation story for an approved plan
+**Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278; root unit D-276, D-280).
+
+## Steps
+
+| Step | Scope (plan §5) | Status |
+|---|---|---|
+| S3-1a-1 | value objects; Organ (G-I7, D-145, round 7) | **done 2026-11-18** (guide `developer_guide/governance/01`) |
+| S3-1a-2 | Position and Tenure (G-I1, Basis required, D-24, D-37, D-66, D-145 functional offices; holder at a date for G-I4) | next |
+| S3-1a-3 | Resolution, Part, CompetenceEvaluation (GD-1; asserted needs four elements; GC-5, GC-7, GC-8) | open |
+| S3-1b … S3-1e | application, persistence, AuthorityCheck, Membership wiring | **not authorised** |
+
+## Open questions found while building (for the Principal; nothing decided)
+
+- **Joint committee, unit ends:** D-145 decides the committee of *one* unit. For a committee attached to several units when one ends, the domain **fails closed** (`JointOrganUnitEndUndecided`) until decided.
+
+## Acceptance
+
+- Each step: RED → GREEN, with a guide.
+- Architecture guard `GovernanceOrganisationalPurityTest` green.
+- No legacy import in either direction.
+- The Principal accepts.
+
+**Traceability:** D-157 · D-167 · D-216 · D-269 · D-276 · D-277 · D-278 · D-280 · D-291 · D-294.

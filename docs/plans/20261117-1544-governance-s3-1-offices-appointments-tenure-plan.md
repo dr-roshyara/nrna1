@@ -115,6 +115,10 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
     - S-8 / S-9 (`db8bc1472`, `00bcc5081`);
     - PBDIGIT-383 S-10 / S-11 (`2132c1d65`).
   - **Frontend retirement pending with Session B.** S3-1a is next.
+- 2026-11-18:
+  - **S3-1a authorised (D-294);** story PBDIGIT-389.
+  - **S3-1a-1 done:** value objects and Organ, test-first; guide `developer_guide/governance/01`.
+  - Open question: what happens to a joint committee when one of its units ends (fails closed meanwhile).
 
 ## 9. Next actions
 

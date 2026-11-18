@@ -1927,3 +1927,14 @@ Explicit Principal decision of 2026-11-18 on the two questions of the D-291 repo
 | D-292 | **(1) P-O-4 is ACCEPTED** as fulfilling the mutation-testing proof obligation **for its declared scope**: Membership Domain and Application (`…/Organisational/`), with the database-free tests. Evidence: `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`. **The PostgreSQL-specific infrastructure proofs stay separate obligations**, each with its own evidence and acceptance status.<br>**(2) PBDIGIT-388 is AUTHORISED:** all 11 verified test-only items. Conditions:<br>&nbsp;&nbsp;(a) test-first RED → GREEN;<br>&nbsp;&nbsp;(b) no accepted business rule changed;<br>&nbsp;&nbsp;(c) **no production code changed under this authorisation**;<br>&nbsp;&nbsp;(d) if a test needs a production change, **stop and ask**;<br>&nbsp;&nbsp;(e) re-run the relevant mutation tests with complete evidence;<br>&nbsp;&nbsp;(f) backlog, developer guide, session log and DEVELOPMENT-STATUS updated.<br>**Not authorised:** Governance S3-1a, Organisation S4, production migrations, deployment or any other scope. | direct, 2026-11-18: "Accept P-O-4 and authorise PBDIGIT-388." (with the conditions above, in the Principal's words) |
 
 **Next free: D-293.**
+
+### 11.162 Decisions D-293, D-294 (PBDIGIT-388 accepted; Governance S3-1a go)
+
+Explicit Principal decisions of 2026-11-18, on the Principal DDD Architect's recommendation, accepted by the Principal ("I accept the recommendations written in the document").
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-293 | **PBDIGIT-388 is ACCEPTED** within the scope D-292 authorised: 11 test-only items; evidence commits `d72d72c8b`, `b018fa406`; mutation re-run in `docs/publicdigit/membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.<br>**Not closed by this:** P-O-1 (17 of 18), P-O-2, P-O-3 and the PostgreSQL-only proofs. **No production authorisation.** | Principal, 2026-11-18, accepting the architect's recommendation "Decision A — PBDIGIT-388: ACCEPT" |
+| D-294 | **Governance S3-1a implementation is AUTHORISED**: the exact S3-1a of the plan approved by D-278 (`docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` §5).<br>**Bound by:** D-167 (unchanged); D-291; D-276 (`UnitsAsAt`); D-277 (`…/Organisational/`); D-280 (`UnitRef`). Hierarchy never confers authority; `Undetermined` waits; strict TDD.<br>**Not authorised:** S3-1b … S3-1e and the rest of S3; Organisation S4; S5; S6; production migrations or deployment; baseline signing; frontend screens; changes to accepted rules. | Principal, 2026-11-18, accepting "Decision B — Governance S3-1a: GO". *Session A notes that the architect's summary listed S3-1b … S3-1d elements (registrar, DecisionLog, AuthorityCheck); per D-278 §5 they are later steps, and are not read into this go.* |
+
+**Next free: D-295.**

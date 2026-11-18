@@ -1,6 +1,6 @@
 # PBDIGIT-388: Membership S2: tests missing for implemented rules (found by P-O-1 and P-O-4)
 
-**Status:** **DONE 2026-11-18: all 11 items, test-only, no production change** (D-292 conditions met; Principal review pending).
+**Status:** **DONE: ACCEPTED 2026-11-18 (D-293)** within the D-292 scope. All 11 items, test-only, no production change.
 - **(a) RED → GREEN:** T-1 … T-10 each RED against a deliberate, reverted mutant, then GREEN on unchanged code; T-11 is a rename and a move with assertions unchanged.
 - **(c) No production change:** `git diff 16d7428fb -- app/` is empty.
 - **(e) Mutation re-run:** run 3, 1,695 killed (was 1,683), 197 escaped (was 206), 0 newly escaped. All targeted mutants are killed except 2 equivalent ones. Evidence: `docs/publicdigit/membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.

@@ -111,7 +111,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 |---|---|---|---|---|---|---|---|---|---|
 | MEM-01 | Ledger after admission: renew, suspend, restore, resign (now or scheduled), death, corrections, Governance exclusions, group renewals ≤ 200 | Membership | — | D-177, D-236, D-270 … D-275, **D-287** | PBDIGIT-354 | `ACCEPTED` (with conditions, D-287); **not production-ready** | yes (done) | — | guides 25 … 43 |
 | MEM-02 | S2 proof obligations P-O-1 … P-O-5 | Membership | see row | D-287, D-292 | PBDIGIT-385 | **P-O-1:** 17 of 18 proven, awaiting acceptance. **P-O-4:** `ACCEPTED` (D-292). **P-O-2:** blocked (S5, S6). **P-O-3:** blocked (S3, S4, PL-06). **P-O-5:** legal | per obligation | each closed with evidence | traceability 2026-11-18 |
-| MEM-03 | Tests for implemented rules (T-1 … T-11) | Membership | — | D-292 | PBDIGIT-388 | `TESTED_AWAITING_REVIEW` (done 2026-11-18) | yes (D-292) | Principal review | evidence `2026-11-18-pbdigit388-mutation-rerun` |
+| MEM-03 | Tests for implemented rules (T-1 … T-11) | Membership | — | D-292, **D-293** | PBDIGIT-388 | `ACCEPTED` (D-293, within D-292 scope) | yes (done) | — | evidence `2026-11-18-pbdigit388-mutation-rerun` |
 | MEM-04 | Admission guard covers the S2 facts | Membership | — | — | PBDIGIT-355 (guard gap) | `PLANNED_NOT_AUTHORISED` | no | RED → GREEN | — |
 | MEM-05 | Real authority answer behind `AuthorityCheckPort` | Governance → Membership | GOV-01 … GOV-04 | D-238, D-278 (S3-1e) | — | `BLOCKED_BY_DEPENDENCY` (S3-1) | no | contract test | — |
 | MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | PL-13 | D-239 | PBDIGIT-385 P-O-3 | `BLOCKED_BY_DEPENDENCY` | no | wiring test | — |
@@ -144,7 +144,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 
 | ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
 |---|---|---|---|---|---|---|---|---|---|
-| GOV-01 | S3-1a domain: organs, positions, tenures, resolutions | Governance | ORG-03 interim | D-157, D-269, D-276, D-277, **D-278**, D-280 | — (plan `docs/plans/20261117-1544-…`) | `READY_FOR_AUTHORISATION` | **no (needs your explicit go)** | RED → GREEN; guide | — |
+| GOV-01 | S3-1a domain: organs, positions, tenures, resolutions | Governance | ORG-03 interim | D-157, D-269, D-276, D-277, **D-278**, D-280, **D-294** | PBDIGIT-389 | `IN_PROGRESS` (S3-1a-1 Organ done 2026-11-18; S3-1a-2, S3-1a-3 next) | **yes (D-294)** | RED → GREEN; guide | `developer_guide/governance/01`; 17 domain + 4 guard tests |
 | GOV-02 | S3-1b application: commands, registrar bootstrap (D-148) | Governance | GOV-01 | D-148, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
 | GOV-03 | S3-1c persistence, DecisionLog, `governanceClosedThrough` | Governance | GOV-02, PL-05 | D-216, D-278 | — | `READY_FOR_AUTHORISATION` | no | — | — |
 | GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3) | Governance | GOV-03 | D-157 §6.2, D-216 | — | `READY_FOR_AUTHORISATION` | no | — | — |

@@ -1,0 +1,194 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Contexts\Governance\Domain\Organisational;
+
+use App\Contexts\Governance\Domain\Organisational\ActiveUnits;
+use App\Contexts\Governance\Domain\Organisational\Basis;
+use App\Contexts\Governance\Domain\Organisational\Day;
+use App\Contexts\Governance\Domain\Organisational\GovernanceRuleViolation;
+use App\Contexts\Governance\Domain\Organisational\Organ;
+use App\Contexts\Governance\Domain\Organisational\OrganAttachmentChanged;
+use App\Contexts\Governance\Domain\Organisational\OrganEnded;
+use App\Contexts\Governance\Domain\Organisational\OrganEstablished;
+use App\Contexts\Governance\Domain\Organisational\OrganId;
+use App\Contexts\Governance\Domain\Organisational\UnitRef;
+use App\Contexts\Governance\Domain\Organisational\Violation;
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Governance S3-1a (D-294; plan D-278 §5; accepted design D-157 GTS §6.1, round 7):
+ * - **Organ**: a committee attached to at least one unit **active on the date** (G-I7). Units are Organisation's,
+ *   referenced as `UnitRef` (D-276, D-280); Governance never creates them. The answer of `UnitsAsAt` is passed in as
+ *   `ActiveUnits` by the application layer (S3-1b).
+ * - Detaching the last unit ends the committee (round 7).
+ * - D-145: a committee ends with its unit when nothing else is said.
+ * Day ordinals are organisation-local dates.
+ */
+final class OrganTest extends TestCase
+{
+    private const ORG = '11111111-1111-4111-8111-111111111111';
+    private const OTHER_ORG = '22222222-2222-4222-8222-222222222222';
+    private const ROOT = '0b1c3d5e-0000-5000-8000-000000000001';
+    private const WARD = '0b1c3d5e-0000-5000-8000-000000000002';
+
+    private static function unit(string $id, string $org = self::ORG): UnitRef
+    {
+        return UnitRef::of($org, $id);
+    }
+
+    private static function active(int $day, UnitRef ...$units): ActiveUnits
+    {
+        return ActiveUnits::asAt(TenantId::fromString(self::ORG), Day::of($day), ...$units);
+    }
+
+    private static function basis(): Basis
+    {
+        return Basis::registrarRecord('evidence:founding-minutes');
+    }
+
+    private static function organ(int $from = 10): Organ
+    {
+        return Organ::establish(OrganId::fromString('central-committee'), TenantId::fromString(self::ORG), [self::unit(self::ROOT)],
+            Day::of($from), self::basis(), self::active($from, self::unit(self::ROOT)));
+    }
+
+    private static function assertViolation(Violation $expected, callable $act): void
+    {
+        try {
+            $act();
+        } catch (GovernanceRuleViolation $e) {
+            self::assertSame($expected, $e->violation);
+
+            return;
+        }
+        self::fail("expected {$expected->value}");
+    }
+
+    public function test_an_organ_is_established_attached_to_an_active_unit(): void
+    {
+        $organ = self::organ(10);
+
+        $this->assertFalse($organ->isActiveAt(Day::of(9)), 'not before its establishment');
+        $this->assertTrue($organ->isActiveAt(Day::of(10)));
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(10)));
+        $this->assertInstanceOf(OrganEstablished::class, $organ->releaseEvents()[0]);
+    }
+
+    public function test_g_i7_an_organ_needs_at_least_one_unit(): void
+    {
+        self::assertViolation(Violation::OrganNeedsAUnit, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG), [],
+            Day::of(10), self::basis(), self::active(10, self::unit(self::ROOT))));
+    }
+
+    public function test_g_i7_a_unit_not_active_on_the_date_is_refused(): void
+    {
+        self::assertViolation(Violation::UnitNotActive, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG), [self::unit(self::WARD)],
+            Day::of(10), self::basis(), self::active(10, self::unit(self::ROOT))));
+    }
+
+    public function test_a_unit_of_another_organisation_is_refused(): void
+    {
+        self::assertViolation(Violation::OtherOrganisation, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG), [self::unit(self::ROOT, self::OTHER_ORG)],
+            Day::of(10), self::basis(), self::active(10, self::unit(self::ROOT))));
+    }
+
+    public function test_the_active_units_answer_must_be_for_the_same_date_and_organisation(): void
+    {
+        self::assertViolation(Violation::ActiveUnitsMismatch, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG), [self::unit(self::ROOT)],
+            Day::of(10), self::basis(), self::active(11, self::unit(self::ROOT))));
+        self::assertViolation(Violation::ActiveUnitsMismatch, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG), [self::unit(self::ROOT)],
+            Day::of(10), self::basis(), ActiveUnits::asAt(TenantId::fromString(self::OTHER_ORG), Day::of(10), self::unit(self::ROOT, self::OTHER_ORG))));
+    }
+
+    public function test_a_unit_is_attached_only_while_active_and_only_once(): void
+    {
+        $organ = self::organ(10);
+
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(19)));
+        $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(20)));
+        self::assertViolation(Violation::AlreadyAttached, static fn () => $organ->attach(self::unit(self::WARD), Day::of(21), self::basis(), self::active(21, self::unit(self::WARD))));
+        self::assertViolation(Violation::UnitNotActive, static fn () => self::organ(10)->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT))));
+    }
+
+    public function test_round_7_detaching_the_last_unit_ends_the_committee(): void
+    {
+        $organ = self::organ(10);
+        $organ->releaseEvents();
+
+        $organ->detach(self::unit(self::ROOT), Day::of(30), self::basis());
+
+        $this->assertTrue($organ->isActiveAt(Day::of(29)));
+        $this->assertFalse($organ->isActiveAt(Day::of(30)), 'ended on the day its last unit was detached');
+        $events = $organ->releaseEvents();
+        $this->assertInstanceOf(OrganAttachmentChanged::class, $events[0]);
+        $this->assertInstanceOf(OrganEnded::class, $events[1]);
+    }
+
+    public function test_detaching_one_of_two_units_keeps_the_committee(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        $organ->detach(self::unit(self::WARD), Day::of(30), self::basis());
+
+        $this->assertTrue($organ->isActiveAt(Day::of(30)));
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(30)));
+        self::assertViolation(Violation::NotAttached, static fn () => $organ->detach(self::unit(self::WARD), Day::of(31), self::basis()));
+    }
+
+    public function test_an_ended_organ_takes_no_further_act(): void
+    {
+        $organ = self::organ(10);
+        $organ->end(Day::of(40), self::basis());
+
+        $this->assertFalse($organ->isActiveAt(Day::of(40)));
+        $this->assertSame([], $organ->attachmentsAt(Day::of(40)));
+        $this->assertSame(40, $organ->endedOn()?->ordinal());
+        self::assertViolation(Violation::OrganEnded, static fn () => $organ->attach(self::unit(self::WARD), Day::of(41), self::basis(), self::active(41, self::unit(self::WARD))));
+        self::assertViolation(Violation::OrganEnded, static fn () => $organ->end(Day::of(50), self::basis()));
+    }
+
+    public function test_an_organ_cannot_end_before_it_was_established(): void
+    {
+        self::assertViolation(Violation::BeforeEstablishment, static fn () => self::organ(10)->end(Day::of(9), self::basis()));
+    }
+
+    public function test_d145_a_committee_ends_with_its_only_unit_by_the_rule_effect(): void
+    {
+        $organ = self::organ(10);
+        $organ->releaseEvents();
+
+        $organ->unitEnded(self::unit(self::ROOT), Day::of(60));
+
+        $this->assertFalse($organ->isActiveAt(Day::of(60)));
+        $ended = $organ->releaseEvents()[1];
+        $this->assertInstanceOf(OrganEnded::class, $ended);
+        $this->assertSame('rule-effect:D-145', $ended->basis->toString());
+    }
+
+    /**
+     * D-145 speaks of "its committee". What happens to a committee attached to SEVERAL units when one of them ends is
+     * not decided (open question, plan §8). The domain fails closed: it refuses, and nothing changes.
+     */
+    public function test_d145_the_end_of_one_unit_of_a_joint_committee_is_not_decided_and_changes_nothing(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        self::assertViolation(Violation::JointOrganUnitEndUndecided, static fn () => $organ->unitEnded(self::unit(self::WARD), Day::of(60)));
+        $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(60)));
+    }
+
+    public function test_events_are_released_once(): void
+    {
+        $organ = self::organ(10);
+
+        $this->assertCount(1, $organ->releaseEvents());
+        $this->assertSame([], $organ->releaseEvents());
+    }
+}
