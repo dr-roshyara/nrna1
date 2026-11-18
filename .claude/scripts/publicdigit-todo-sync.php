@@ -32,8 +32,13 @@ const TODO_FILE = 'docs/publicdigit/TODO.md';
 const ROADMAP = 'docs/publicdigit/implementation-roadmap.md';
 const PUBLICDIGIT_ROOTS = ['app/', 'routes/', 'resources/', 'database/', 'config/', 'tests/', 'docs/publicdigit/', 'developer_guide/'];
 const GENERATED = [TODO_FILE, 'docs/publicdigit/DEVELOPMENT-STATUS.md'];
-/** D-303 (2), verified on the repository 2026-11-18: KnowledgeOS / engineering guides under developer_guide/. */
-const NOT_PUBLICDIGIT = ['developer_guide/knowledgeos/', 'developer_guide/engineering_observations/'];
+/**
+ * D-303 (2): KnowledgeOS / engineering guides under developer_guide/, verified folder by folder on 2026-11-18
+ * (second pass added cohesion/, the EngineeringKnowledge cohesion capability, and ai_platform/, the AI engineering
+ * process). Every other guide folder is PublicDigit product documentation; merge_gate/ (the repository CI gate) is an
+ * open question for the Principal and still counts.
+ */
+const NOT_PUBLICDIGIT = ['developer_guide/knowledgeos/', 'developer_guide/engineering_observations/', 'developer_guide/cohesion/', 'developer_guide/ai_platform/'];
 /** A test of the engineering tooling (scripts/observations/, EngineeringKnowledge\) is engineering work, wherever it lives. */
 const ENGINEERING_TEST = '#scripts/observations/|scripts/lib/EngineeringKnowledge|EngineeringKnowledge\\\\#';
 

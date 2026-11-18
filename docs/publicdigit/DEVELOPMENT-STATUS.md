@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `7e88d9b9d` (2026-11-18): chore(tooling): TODO hook reports failures visibly (non-blocking) and no longer triggers on KnowledgeOS or engineering-tooling work (D-303), test-first |
-| Commits | 130 ahead of `origin/election-flow-updated` |
+| HEAD | `aff4d1597` (2026-11-18): test(governance): direct domain test that a resolution part must state what was decided (D-302 A2.5) (PBDIGIT-389) |
+| Commits | 131 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 19 (count only) |
 | Next free decision number | D-304 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **TODO trigger, second pass (D-303):** `developer_guide/cohesion/` and `developer_guide/ai_platform/` (KnowledgeOS / engineering) no longer trigger the list; `merge_gate/` is an open question. No story applies.
   - **D-302 A2.5 closed:** a direct domain test that `Part::of` refuses an empty part (characterisation: the rule already existed). Governance 132 tests. **S3-1b is still not acceptable:** BLOCKER-1 (backdated ends) awaits your decision.
   - **TODO tooling refined (D-303, separate task):** hook failures are now reported visibly (non-blocking); KnowledgeOS and engineering guides and tooling tests no longer trigger the list. 25 tooling tests. No story applies.
   - **S3-1b corrected (D-302):** only worked-out or asserted competence is a basis (D-300); a joint committee is detached or ended only by a competent resolution (D-301); empty-part regression test. 131 tests; mutation 605 of 631 killed. **S3-1b awaits your acceptance.**

@@ -122,6 +122,9 @@ final class PublicDigitTodoSyncTest extends TestCase
         foreach ([
             'developer_guide/knowledgeos/04_session_bootstrap.md' => "# guide\n",
             'developer_guide/engineering_observations/02_test_presence_collector.md' => "# guide\n",
+            // re-checked 2026-11-18 (second pass): the cohesion capability (EngineeringKnowledge) and the AI engineering process
+            'developer_guide/cohesion/01_track1_php_adapter.md' => "# guide\n",
+            'developer_guide/ai_platform/01_registry_first_workflow.md' => "# guide\n",
             'tests/Unit/Cohesion/CohesionPipelineTest.php' => "<?php\nuse EngineeringKnowledge\\Cohesion\\Pipeline;\n",
             'tests/Unit/Lcom4CollectorTest.php' => "<?php\nrequire_once dirname(__DIR__, 2) . '/scripts/observations/Lcom4Collector.php';\n",
         ] as $path => $content) {
