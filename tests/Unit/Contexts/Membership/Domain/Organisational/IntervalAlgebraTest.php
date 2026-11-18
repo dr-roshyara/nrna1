@@ -65,6 +65,10 @@ final class IntervalAlgebraTest extends TestCase
         $this->assertTrue(self::iv(1, 5)->isAdjacentTo(self::iv(5, 9)));
         $this->assertFalse(self::iv(1, 5)->overlaps(self::iv(5, 9)));
         $this->assertFalse(self::iv(5, 9)->overlaps(self::iv(1, 5)));
+        // PBDIGIT-388 T-7 (D-292): adjacency holds in BOTH directions, and is false with a gap (both operands proven).
+        $this->assertTrue(self::iv(5, 9)->isAdjacentTo(self::iv(1, 5)), 'the reverse order is adjacent too');
+        $this->assertFalse(self::iv(1, 5)->isAdjacentTo(self::iv(6, 9)), 'a gap is not adjacency');
+        $this->assertFalse(self::iv(6, 9)->isAdjacentTo(self::iv(1, 5)), 'a gap is not adjacency, reversed');
     }
 
     public function test_overlap_requires_a_shared_point(): void

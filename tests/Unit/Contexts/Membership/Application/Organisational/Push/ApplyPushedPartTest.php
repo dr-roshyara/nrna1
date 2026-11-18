@@ -19,6 +19,8 @@ use App\Contexts\Membership\Application\Organisational\Push\FactRef;
 use App\Contexts\Membership\Application\Organisational\Push\PushedGroup;
 use App\Contexts\Membership\Application\Organisational\Push\PushedRemedy;
 use App\Contexts\Membership\Application\Organisational\Push\PushedRenewalItem;
+use App\Contexts\Membership\Application\Organisational\Push\PushOutcome;
+use App\Contexts\Membership\Application\Organisational\Push\PushReceipt;
 use App\Contexts\Membership\Application\Organisational\Push\PushOutcomeStatus;
 use App\Contexts\Membership\Application\Organisational\Push\TransientPushFailure;
 use App\Contexts\Membership\Domain\Organisational\AuthorityOutcome;
@@ -693,5 +695,46 @@ final class ApplyPushedPartTest extends TestCase
         }
         $this->assertSame([], $this->receipts->rows);
         $this->assertSame(['A1'], $this->factIds());
+    }
+
+    // ─── PBDIGIT-388 (D-292): tests for implemented rules that P-O-4's mutation run found unproven ──────────────────────
+
+    /** T-1 (D-177 C-3, D-273): a renewal group naming the same person twice is refused whole; nothing is written. */
+    public function test_pbdigit388_t1_a_renewal_group_naming_one_person_twice_is_refused_and_writes_nothing(): void
+    {
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P1', 'A1', 300]], 'g-dup'));
+
+        $this->assertSame([PushOutcomeStatus::Inapplicable, 'item-2:duplicate-person'], [$out->status, $out->reason]);
+        $this->assertSame(0, $this->group->calls, 'nothing appended');
+        $this->assertSame(['A1'], self::log($this->member()), 'P1 is not renewed at all, not even once');
+    }
+
+    /**
+     * T-2 (D-273): an annulment whose target names one record twice is refused whole (one Annul per record per append).
+     * The duplicate can only come from a recorded outcome; it is planted here, behind the receipt port, to prove the guard.
+     */
+    public function test_pbdigit388_t2_an_annulment_naming_one_record_twice_is_refused_and_writes_nothing(): void
+    {
+        $this->assertSame(PushOutcomeStatus::Applied, $this->useCase()->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200]]))->status);
+        $this->receipts->record(TenantId::fromString(self::ORG), new PushReceipt('part-twice', 'sha256:tw', PushedPartKind::Renewal,
+            PushOutcome::appliedTo([new FactRef('M-P1', 'gov:part-r#1'), new FactRef('M-P1', 'gov:part-r#1')])));
+        $calls = $this->group->calls;
+
+        $out = $this->useCase()->apply(TenantId::fromString(self::ORG), self::annulByPart('part-twice'));
+
+        $this->assertSame([PushOutcomeStatus::Inapplicable, 'target-2:duplicate-record'], [$out->status, $out->reason]);
+        $this->assertSame($calls, $this->group->calls, 'nothing appended');
+        $this->assertSame(['A1', 'gov:part-r#1'], self::log($this->member()), 'the renewal stands');
+    }
+
+    /** T-3 (D-287): a group of EXACTLY the bound is applied; one more is refused (unit level; the real 200 is PostgresGroupSizeBoundTest). */
+    public function test_pbdigit388_t3_a_group_of_exactly_the_bound_is_applied(): void
+    {
+        $this->admitSecond();
+
+        $out = $this->useCase(maxGroupSize: 2)->apply(TenantId::fromString(self::ORG), self::renewal([['P1', 'A1', 200], ['P2', 'A1', 300]], 'g-at'));
+
+        $this->assertSame(PushOutcomeStatus::Applied, $out->status, 'count == bound is inside the bound');
+        $this->assertCount(2, $out->factRefs());
     }
 }

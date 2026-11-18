@@ -20,6 +20,7 @@ use App\Contexts\Membership\Domain\Organisational\PeriodId;
 use App\Contexts\Membership\Domain\Organisational\PersonRef;
 use App\Contexts\Membership\Domain\Organisational\Provenance;
 use App\Contexts\Membership\Domain\Organisational\RecordedFact;
+use App\Contexts\Membership\Domain\Organisational\Suspend;
 use App\Contexts\Membership\Domain\Organisational\TimePoint;
 use App\Contexts\Membership\Domain\Organisational\TrimConsequence;
 use App\Contexts\Membership\Domain\Organisational\VoidFact;
@@ -146,5 +147,38 @@ final class MemberLogValidationTest extends TestCase
         );
 
         $this->assertSame(13, $member->version());
+    }
+
+    // ─── PBDIGIT-388 (D-292): stored-log guards P-O-4 found unproven (exact messages, so another failure cannot pass) ──
+
+    /** T-4: a stored history is read as truth only in seq order 1..n. */
+    public function test_pbdigit388_t4_a_stored_log_out_of_seq_order_is_refused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('The log must be in seq order 1..n.');
+
+        Member::fromLog(MemberId::fromString('M1'), PersonRef::fromString('P1'), TenantId::fromString('O1'),
+            RecordedFact::of(1, Instant::of(1000), self::admit('A1')), RecordedFact::of(3, Instant::of(1001), self::end('E1', 'A1')));
+    }
+
+    /** T-4: record times never go backwards along seq (D-209: never adjusted, refused on regression). */
+    public function test_pbdigit388_t4_a_stored_log_whose_record_time_decreases_is_refused(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('recordedAt must not decrease along seq.');
+
+        Member::fromLog(MemberId::fromString('M1'), PersonRef::fromString('P1'), TenantId::fromString('O1'),
+            RecordedFact::of(1, Instant::of(1000), self::admit('A1')), RecordedFact::of(2, Instant::of(999), self::end('E1', 'A1')));
+    }
+
+    /** T-5 (D-241): a Suspend's dates are not correctable in release 1, so a stored Correct of a Suspend is refused on load. */
+    public function test_pbdigit388_t5_a_stored_correct_of_a_suspend_is_refused_on_load(): void
+    {
+        $suspend = new Suspend(self::id('S1'), PeriodId::fromString('A1'), TimePoint::of(10), TimePoint::infinity(), self::decision());
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('corrects a Suspend (D-241)');
+
+        self::load(self::admit('A1'), $suspend, self::correct('C1', 'S1', 11));
     }
 }

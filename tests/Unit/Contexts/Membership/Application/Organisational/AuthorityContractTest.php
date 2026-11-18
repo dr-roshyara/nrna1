@@ -164,6 +164,11 @@ final class AuthorityContractTest extends TestCase
         $this->assertSame(50, $basis->evaluatedFor()->ordinal());
         $this->assertSame('resolution:7/part:1', $basis->decisionRef());
         $this->assertSame(['sha256:e1'], $basis->evidence());
+        // PBDIGIT-388 T-9 (D-292): evaluatedFor is the DATE authority was evaluated for (the decision date, D-12);
+        // checkedAt is the INSTANT the check ran. Two facts, stored side by side; here they differ.
+        $evidence = $this->member()->log()[1]->fact()->provenance()->authorityEvidence();
+        $this->assertSame(1, $evidence->checkedAt()->ordinal(), 'the instant of the (first) check');
+        $this->assertNotSame($basis->evaluatedFor()->ordinal(), $evidence->checkedAt()->ordinal(), 'evaluatedFor and checkedAt are never conflated');
     }
 
     public function test_own_act_is_accepted_only_for_a_resignation_by_the_member_concerned(): void
@@ -212,5 +217,30 @@ final class AuthorityContractTest extends TestCase
 
         $this->assertSame(AuthorityOutcome::NotAuthorised, $decision->outcome(), 'no basis: a false result is a refusal, never Undetermined');
         $this->assertTrue(AuthorityDecision::of(AuthorityEvidence::of('a', 'c', 'r', 'v1', true, Instant::of(1), false))->isAuthorised());
+    }
+
+    /**
+     * PBDIGIT-388 T-8 (D-177 §8, D-238, D-292): when the authority service FAILS (it throws; the port has no "no
+     * answer" value), the failure surfaces as a technical failure and NOTHING is recorded. It is never turned into a
+     * refusal or a decision.
+     */
+    public function test_pbdigit388_t8_a_failing_authority_check_records_nothing_and_surfaces(): void
+    {
+        $failing = new class implements AuthorityCheckPort {
+            public function check(TenantId $tenant, AuthorityRequest $request): AuthorityDecision
+            {
+                throw new \RuntimeException('authority service unavailable');
+            }
+        };
+
+        $surfaced = null;
+        try {
+            (new EndMembershipHandler($this->repo, $failing))->handle(new EndMembership('O1', 'M-P1', 'E1', 'A1', 50, 50, 'resignation', 'registrar-1', null, 'k-fail'));
+        } catch (\RuntimeException $e) {
+            $surfaced = $e->getMessage();
+        }
+        $this->assertSame('authority service unavailable', $surfaced, 'the failure surfaces; it is not turned into a refusal');
+        $this->assertSame(1, $this->member()->version(), 'nothing appended');
+        $this->assertTrue($this->end('resignation', 'k-fail')->isAppended(), 'the same key is free again: no refusal was remembered');
     }
 }

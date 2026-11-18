@@ -221,7 +221,7 @@ final class RenewTest extends TestCase
         $this->assertTrue($h->member->knownAt(Instant::of(2000))->isMember(self::t(15)));
     }
 
-    public function test_correcting_a_renewal_changes_its_until_d237(): void
+    public function test_row20_correcting_a_renewal_changes_its_until_d237(): void   // PBDIGIT-388 T-11: row label added
     {
         // D-177 row 20 under D-237 (S2-5b): a Correct of a Renew sets its `until`. Detailed rules: CorrectRenewAndRestoreTest.
         $h = self::admitted();

@@ -20,6 +20,8 @@ final class MembershipSlice1aBoundaryTest extends TestCase
 {
     private const APPLICATION = 'app/Contexts/Membership/Application/Organisational';
     private const KERNEL = 'app/Contexts/Membership/Domain/Organisational';
+    /** Vocabulary owned by other contexts (Governance, Election, Finance). */
+    private const FORBIDDEN_VOCABULARY = '/Committee|Participation|Tenure|Appointment|\bPosition\b|Mandate|Governance|Elections?\b|Election\\\\|VotingEntitlement|Finance|\bFee\b|Payment/i';
 
     /** @return array<string, string> relative path => code without comments */
     private static function sources(string $dir): array
@@ -83,7 +85,7 @@ final class MembershipSlice1aBoundaryTest extends TestCase
 
     public function test_no_governance_election_or_finance_vocabulary_in_membership(): void
     {
-        $pattern = '/Committee|Participation|Tenure|Appointment|\bPosition\b|Mandate|Governance|Elections?\b|Election\\\\|VotingEntitlement|Finance|\bFee\b/i';
+        $pattern = self::FORBIDDEN_VOCABULARY;
         $violations = [];
         foreach ([self::APPLICATION, self::KERNEL] as $dir) {
             foreach (self::sources($dir) as $file => $code) {
@@ -101,5 +103,13 @@ final class MembershipSlice1aBoundaryTest extends TestCase
         $port = self::sources(self::APPLICATION)['Ports/MemberRepositoryPort.php'];
 
         $this->assertDoesNotMatchRegularExpression('/function\s+(?:update|delete|remove|save|replace|rewrite)\w*\s*\(/i', $port, 'append-only (R-1a-4)');
+    }
+
+    /** PBDIGIT-388 T-10 (D-220, D-214, D-292): payment facts are Finance's; the guard must catch payment vocabulary. */
+    public function test_pbdigit388_t10_the_vocabulary_guard_forbids_payment_words(): void
+    {
+        foreach (['final class PaymentRecorded {}', 'function recordPayment() {}', '$paymentId = 1;'] as $planted) {
+            $this->assertSame(1, preg_match(self::FORBIDDEN_VOCABULARY, $planted), "planted violation not caught: {$planted}");
+        }
     }
 }
