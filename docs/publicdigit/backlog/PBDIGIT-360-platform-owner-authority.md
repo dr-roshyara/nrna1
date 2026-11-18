@@ -15,7 +15,7 @@ D-84: "The platform owner appoints Geography stewards"; D-84a: the platform owne
 
 ## Update 2026-11-18 (D-311)
 
-The role model is decided: Owner, Administrator, Governance Engineer, hybrid. **Still open here:** whether the Owner is D-84's platform owner (Q-1) and how it is recorded, option A or B below (Q-2). See `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`.
+The role model is decided: Owner, Administrator, Governance Engineer, hybrid. **Decided by D-313:** the Owner **is** D-84's platform owner, recorded by **option B** below (an append-only Platform record). **Still open:** who the initial Owner is, the bootstrap and its evidence, and succession. Implementation is not authorised yet. See `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`.
 
 ## Options (for the Principal)
 

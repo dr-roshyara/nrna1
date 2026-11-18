@@ -2030,3 +2030,15 @@ Explicit Principal decision of 2026-11-18, answering Session A's questions 1 and
 | D-312 | **(1) The D-310 freeze is ENFORCED IN CODE, test-first,** as proposed in `developer_guide/newsletter/11-com-04-sending-freeze.md`. One flag, `newsletter.legacy_sending_frozen`, is **frozen by default** (a missing value means frozen); sending through `NewsletterService::dispatch()` is refused while frozen, and the draft is kept.<br>**(2) Campaigns already queued or in progress STOP:** the batch jobs send nothing while frozen; recipients not yet sent stay `pending` and the campaign is not marked failed.<br>Unsubscribe, bounce handling, transactional mail, queues and mail configuration are not changed. **Lifting the freeze** is an administrator act, taken only after the Principal's explicit authorisation (D-310). | Principal, 2026-11-18: "yes, enforce the freeze in code and stop queued sends" |
 
 **Next free: D-313.**
+
+### 11.171 Decisions D-313 … D-315 (Owner, Geography authority, PublicDigit Governance Engineer appointments)
+
+Explicit Principal decisions of 2026-11-18, answering questions Q-1 … Q-6 of `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` ("10 selections accepted", relayed by the Principal DDD Architect). **Q-7 and Q-8 of the same set (enforce the newsletter freeze; stop queued sends) were already decided as D-312 and implemented in `e9f00330d` (PBDIGIT-390); they are not recorded twice.** These decisions refine D-311; **they authorise no implementation, migration or permission change.**
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-313 | **(Q-1 A, Q-2 B) The PublicDigit Owner is the "platform owner" of D-84, and is recorded in an append-only formal Platform record** (the appointment act, its evidence, effective dates; no conflicting concurrent Owner records). **Still open:** who the initial Owner is; the bootstrap and its evidence; succession and removal. | Principal, 2026-11-18: "1A, 2B" |
+| D-314 | **(Q-3 A, Q-4 A) A PublicDigit Governance Engineer receives Geography authority only through an explicit D-84 steward appointment by the Owner**; D-84's four-eyes approval, conflict declaration and publication rules apply unchanged, and no parallel Platform publication authority exists. **Geography stewardship stays unscoped** (no country-specific stewardship; D-84 and D-267 are not reopened). | Principal, 2026-11-18: "3A, 4A" |
+| D-315 | **(Q-5 C, Q-6 A/A/A) The product role is named "PublicDigit Governance Engineer"** (always in full, distinct from the KnowledgeOS process role). Its appointments are **open-ended with an optional end date**; **a person may hold several explicit appointments**; **only the Owner appoints and ends them, each by a recorded act.** Holding the role grants nothing by itself (D-311 (4)). **Still open:** the capability matrices (Administrator, Governance Engineer), evidence and conflict controls beyond D-84, the scope model for non-Geography capabilities. | Principal, 2026-11-18: "5C, 6a A, 6b A, 6c A" |
+
+**Next free: D-316.**
