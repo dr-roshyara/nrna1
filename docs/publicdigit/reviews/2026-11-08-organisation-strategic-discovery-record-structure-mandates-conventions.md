@@ -1907,3 +1907,13 @@ Explicit Principal decision of 2026-11-18 on G1-5 (decision brief R1, Group 1), 
 | D-290 | **(G1-5 Option A) Revision 1.2.1 is a WORKING REFERENCE ONLY. It is not ratified and is not an authoritative specification.**<br>- **(1)** Each of its business rules enters the architecture only by a **separate Principal decision** (A-9), with its reconciliation against the record.<br>- **(2)** No rule may be implemented merely because it appears there.<br>- **(3)** Its contradictions with accepted decisions stay **visible and open** until decided, in particular C-1 against **D-167**, C-2 against **D-172**, and A-3 against **D-207** (Q-207).<br>- **(4)** It may guide discovery and name missing requirements; it never overrides the record, the ratified strategic baseline (D-214) or accepted tactical designs. | direct, 2026-11-18: "G1-5 — Option A selected" |
 
 **Next free: D-291.**
+
+### 11.160 Decision D-291 (C-1 / A-2: acting responsibility of a higher committee)
+
+Explicit Principal decision of 2026-11-18 on C-1 / A-2 (Revision 1.3 §12.3 (5), §25; Membership roadmap §4), recommended Option A.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-291 | **(A-2 Option A) D-167 stays unchanged, and MBR-047 … 049 are read consistently with it.**<br>- **(1)** A higher committee may act for a lower unit **only** when **(a)** the organisation's formally adopted rules explicitly permit that committee to perform the act, **or (b)** a competent body formally designates it for that unit and act kind.<br>- **(2)** **Organisational hierarchy alone never grants authority**; it only names candidates.<br>- **(3)** Without (a) or (b), the authority answer is **`Undetermined` and the act waits.**<br>- **(4)** C-1 is resolved for MBR-047 … 049 (T-08). The same principle (2) means MBR-013's "lowest available committee recommends" (T-06) is not a platform default either; it applies only through (a) or (b).<br>**Not decided by this:** the Governance model (`ActingResponsibility` record, its aggregate, how a rule clause is represented, precedence; Revision 1.3 §12.3 (2), (4)) stays **[PRO]** for S3 tactical design. **A-2b** (an optional coverage-rule template) stays **open**. **No implementation is authorised; Governance S3-1a still needs its own go.** | Principal, 2026-11-18, relayed to Session A in the pasted confirmation "Agreed. I will treat this as your Principal DDD decision for C-1 / A-2 … Decision accepted", with "I accept the recommendations written in the document". *The Principal's own answer to the question was not visible to Session A; the relayed record is cited.* |
+
+**Next free: D-292.**

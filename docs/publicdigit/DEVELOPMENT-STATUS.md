@@ -6,7 +6,7 @@
 | **Type / role** | runtime status reference (mutable); **updated at the end of every Session A step** (Principal instruction, 2026-11-18). **§0 is regenerated automatically** by `.claude/scripts/development-status-sync.php` (Stop hook); the other sections are written by hand. |
 | **Steward** | Session A (backend). Session B updates its own frontend rows. |
 | **Authority** | **none.** It decides nothing. **The decision record** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), **the backlog** and **the evidence folders win where they differ.** Dated snapshots (e.g. `architecture/reviews/2026-11-16-four-context-status-baseline.md`, the decision pack `architecture/reviews/2026-11-18-principal-decision-pack-r1.md`) stay as history. |
-| **Last updated** (manual sections) | 2026-11-18, Session A, after D-290 and the Membership S2 proof-closure step. Branch and HEAD: see §0 |
+| **Last updated** (manual sections) | 2026-11-18, Session A, after D-291 and the P-O-4 reconciliation. Branch and HEAD: see §0 |
 
 **Status words used:**
 - **designed** (accepted design);
@@ -25,10 +25,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `830f0cb6b` (2026-11-18): docs(architecture): Revision 1.3 of the Principal DDD architecture, a narrow correction pass after the 2026-11-18 review (precedence, contradiction count, application step classes, three ownerships, former-member access, access-control questions, status); working reference per D-290 |
-| Commits | 112 ahead of `origin/election-flow-updated` |
+| HEAD | `30eac810c` (2026-11-18): test(membership): P-O-4 full mutation run of the Membership Organisational domain and application (1958 mutants, MSI 86%, 0 skipped); evidence, findings and PBDIGIT-388 for the missing tests (PBDIGIT-385) |
+| Commits | 113 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 22 (count only) |
-| Next free decision number | D-291 |
+| Next free decision number | D-292 |
 | Backlog items | 234: open 163 · done 57 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -39,7 +39,7 @@
 | **Reference Geography** | yes (D-93, D-226; gate closed D-267) | yes (G-0 … G-8; G-M2) | partly: G-0 … G-8 (G-4, G-6c with conditions); **PBDIGIT-355, 369, 370 awaiting acceptance** | **no**: P-1, P-3 open; P-2 control accepted (D-288), baseline unsigned; P-4 / P-5 later; **no reference data loaded** | Principal: G1-4, P-1, P-3 |
 | **Platform: migration control** | yes (D-251 … D-256) | yes (PBDIGIT-359) | **control accepted (D-288)** | **baseline NOT signed: production migrations LOCKED** | production-state evidence; decisions F-1, F-2, Q-C (architecture-based review) |
 | **Membership** | yes (M-TDD-01; D-177; plan D-236) | yes (S2-1 … S2-6c) | **yes, with conditions (D-287, 2026-11-18)** | **no** (PBDIGIT-385 P-O-3: Organisation calendar, Governance producer, PBDIGIT-359) | follow-ups in PBDIGIT-385 |
-| ↳ **Membership: what is still missing** | application journey designed in the business baseline (Rev 1 → **Rev 1.2.1, DRAFT**, §4) | **no:** application, completeness check, recommendation, approval, digital card, workflow versions, admission process, placement request; **no route or screen reaches the new ledger** | — | no | decisions C-1 / A-2, C-2, A-1, A-3 / Q-207, B-1, B-2 (after S3, with S4); **the legacy membership / fee / application code is still routed (two models, G1-3)** |
+| ↳ **Membership: what is still missing** | application journey described in the business baseline (**Rev 1.3, working reference**, §10) | **no:** application, completeness check, recommendation, approval, digital card, workflow versions, admission process, placement request; **no route or screen reaches the new ledger** | — | no | decisions C-2, A-1, A-3 / Q-207, B-1, B-2 (after S3, with S4; C-1 / A-2 decided by D-291); **the legacy membership / fee / application code is still routed (two models, G1-3)** |
 | **Governance (new model)** | yes (D-157, D-216; S3-1 plan D-278) | **no** | — | no | **S3-1a, awaiting explicit implementation authorisation** |
 | **Organisation** | partly (§49–§51, M-TDD-01 §6) | no (only the interim root-unit contract, D-276 / D-280, planned in S3-1) | — | no | after S3 |
 | **Membership Forum (Deliberation)** | yes (D-158); widening open (PBDIGIT-347 Q-D1 … Q-D5) | **no** | — | no | after S3, S4 |
@@ -76,7 +76,7 @@
 ### 3b. Membership roadmap
 
 **Roadmap and decision brief:** `docs/publicdigit/membership/2026-11-18-membership-context-implementation-roadmap.md` (items M-1 … M-15).
-- Decisions it asks for, in order: C-1 / A-2 → G1-3 → A-1 → B-1, B-2 → C-2, A-3 / Q-207.
+- Decisions it asks for, in order: ~~C-1 / A-2~~ (D-291) → G1-3 → A-1 → B-1, B-2 → C-2, A-3 / Q-207.
 - **S2 proof work (2026-11-18):**
   - the P-O-1 mapping is done (13 of 18 sub-rows proven; 3 small test gaps);
   - the real 200 / 201 cap is proven, and "writes nothing" is now asserted;
@@ -91,7 +91,7 @@
   - It derives from `architecture/brainstorming/20261117_1028_principal_ddd_architecture_business_rules_baseline_rev1.md`.
   - Its reviews: the self-review (C-1 … C-7), the 1.1 correction report, the 1.2 verification report and the 1.2.1 correction report (`architecture/reviews/2026-11-17-…`).
 - **DECIDED (D-290, G1-5 Option A):** a **working reference only**. Each rule enters by its own Principal decision; nothing is implemented because it appears there.
-- **Most consequential contradiction:** **C-1**. "A higher committee takes over automatically" conflicts with **D-167**. It must be resolved (A-2 / A-2b) before Governance designations and the application journey are designed.
+- **C-1 resolved (D-291, 2026-11-18):** no automatic higher-committee takeover; only an adopted rule or a designation (D-167 unchanged). **A-2b** (an optional rule template) is still open. Open contradictions now: C-2, C-3, C-6.
 
 ## 4. Open defects and record issues
 
@@ -108,9 +108,10 @@
 ## 5. Change log (newest first)
 
 - **2026-11-18:**
+  - **D-291 (C-1 / A-2 Option A):** D-167 unchanged; a higher committee acts only by an adopted rule or a designation, otherwise `Undetermined`. Revision 1.3 CH-37. **P-O-4 reconciled:** the run is complete for its declared scope (evidence checksums verified); **awaiting the Principal's acceptance**. **PBDIGIT-388** decision brief written (11 test-only items, verified); not started.
   - **P-O-4 complete (run 2):** 1,958 mutants, 1,683 killed, 206 escaped, 66 not covered, 0 skipped; MSI 86 %. **PBDIGIT-388** opened for 11 missing tests (e.g. duplicate person in a group, stored-log order, the D-241 decode guard).
   - **Revision 1.3** of the business-rules baseline: working reference (D-290); 11 corrections (CH-26 … CH-36); no decision taken. Disagreement recorded: standing still reaches Deliberation and Communication through K-4 (D-210 §4).
-  - **D-290 (G1-5 A):** Revision 1.2.1 is a working reference only. **Membership S2 proof step:** P-O-1 mapped (13 of 18 sub-rows proven); the real 200 / 201 cap is proven with "writes nothing"; P-O-4 is in progress; roadmap and decision brief written (`membership/2026-11-18-membership-context-implementation-roadmap.md`). **Correction:** the cap was already tested at the real limit; the earlier "only an injected bound" statement was wrong.
+  - **D-290 (G1-5 A):** Revision 1.2.1 is a working reference only. **Membership S2 proof step:** P-O-1 mapped (13 of 18 sub-rows proven); the real 200 / 201 cap is proven with "writes nothing"; P-O-4 was in progress at that point (*superseded: run complete, see above*); roadmap and decision brief written (`membership/2026-11-18-membership-context-implementation-roadmap.md`). **Correction:** the cap was already tested at the real limit; the earlier "only an injected bound" statement was wrong.
   - **Status automation:** §0 (repository facts) is regenerated by `.claude/scripts/development-status-sync.php` on every Stop hook. Test: `tests/Unit/Tooling/DevelopmentStatusSyncTest.php` (9 OK).
   - **Membership status analysis:**
     - S2 is accepted, but the application journey (business baseline §4) is not designed, and no route reaches the new ledger;

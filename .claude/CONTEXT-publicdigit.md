@@ -9,6 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A): **D-291 recorded; P-O-4 complete for its scope (acceptance pending)**
+*Written by Claude (Session A). Additive.*
+- **Waiting on the Principal:**
+  - (1) accept P-O-4 at its declared scope?
+  - (2) authorise PBDIGIT-388 (test-only)?
+  - then G1-3 (X-8 inventory first) and the S3-1a go.
+
 ## 📍 UPDATE (2026-11-18, Session A): **Revision 1.3 of the business baseline (working reference, D-290)**
 *Written by Claude (Session A). Additive.*
 - **Revision 1.3** is the current working reference.

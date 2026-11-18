@@ -50,4 +50,13 @@ The review asks that "the consuming context must obtain each answer from its act
 - Diagram 3's note was changed (text only). **Mermaid was not rendered**, because no CLI is installed; it was checked for unchanged syntax. The other 10 diagrams are unchanged.
 - **The real 1.2.1 hash is cited.** A first draft of the header carried an invented prefix; it was found and corrected before commit.
 
+## 5. Addendum (later on 2026-11-18): CH-37, D-291 recorded
+
+- **The Principal decided C-1 / A-2 (D-291).** CH-37 updates §1, §3.2 (T-06, T-08), §10.3, §12.3 (5), §25, §26.1, §26.2 R-2, §27 and the §28 checklist.
+- **Not changed:**
+  - D-167 (unchanged by the decision);
+  - the [PRO] Governance model in §12.3 (2) and (4);
+  - A-2b, which stays open.
+- **Applied by the decision's own principle (2):** MBR-013 (T-06) is not a platform default either. If the Principal reads it otherwise, this line is to be corrected.
+
 **Traceability:** D-149 · D-153 · D-167 · D-172 · D-177 §12 · D-207 · D-210 §4, §6 · D-214 · D-218 (3) · D-220 · D-276 … D-290 · X-8 · Q-BR5 · PBDIGIT-347 · PBDIGIT-385.

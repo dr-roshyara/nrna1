@@ -62,7 +62,7 @@ The design may not assume:
 
 **G1-5, the business-rules baseline. DECIDED 2026-11-18: D-290, Option A (working reference only).** Every rule enters by its own decision.
 
-**C-1 / A-2, acting responsibility (D-167).**
+**C-1 / A-2, acting responsibility (D-167). DECIDED 2026-11-18: D-291, Option A** (only by an adopted rule or a designation; otherwise `Undetermined`). *The analysis below is kept as history.*
 - *Automatic takeover:* when a ward has no committee, the next committee up decides automatically. This is simple, but **D-167 removed exactly this default**, because it creates authority nobody adopted.
 - *By rule or designation (A-2 / A-2b):* a higher committee acts **only** where the organisation's adopted rules say so, or a competent body has designated it, recorded in Governance. PublicDigit may offer an optional rule template.
 - **Recommendation:** by rule or designation. Applications in units without a competent body then wait, which is safe.
@@ -86,12 +86,12 @@ The design may not assume:
 | B-2 | fixed stages for everyone, or "not required" by the organisation's rules? | a small association admits by one decision; a party needs all stages | D-218 (3) puts the organisation's rules above product principles |
 | C-2 | automatic placement in the chosen unit at admission? | members expect to land in their ward at once | **D-172**: only if the admitting body is competent to place, else the root unit |
 
-**Recommended order:** C-1 / A-2 → G1-3 → A-1 → B-1, B-2 → C-2, A-3 / Q-207. The last two are needed with Organisation S4.
+**Recommended order:** ~~C-1 / A-2~~ (D-291) → G1-3 → A-1 → B-1, B-2 → C-2, A-3 / Q-207. The last two are needed with Organisation S4.
 
 ## 5. Recommended sequence (unchanged order D-266)
 
 1. **Now, without new decisions:** M-1 and M-3 (small test-first fixes).
-2. **Your decisions:** C-1 / A-2, G1-3 (§4).
+2. **Your decisions:** G1-3 (§4). C-1 / A-2 is decided (D-291).
 3. **Governance S3-1a, on your explicit go** (D-269, D-278).
 4. Organisation S4 (calendar, units, placement contract).
 5. Application-journey tactical design (EP-01) once §4 is decided; then build.

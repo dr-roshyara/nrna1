@@ -4,11 +4,11 @@
 |---|---|
 | **Status** | **WORKING REFERENCE, NOT RATIFIED (D-290, G1-5 Option A, 2026-11-18).** Each business rule enters the architecture only by its own Principal decision; nothing is implemented because it appears here. Revision 1.3 is a **narrow correction pass** on Revision 1.2.1, following the Principal DDD architecture review of 2026-11-18 (CH-26 … CH-36, §0.2b). It decides nothing; every recommendation is labelled. |
 | **Supersedes** | nothing. **Revision 1** (`f22b7f16…`), **1.1** (`26d0d4ab…`), **1.2** (`595481c0…`) and **1.2.1** (`d4d56d28…`) are preserved unchanged. Where this text differs, this text is the current working reference. |
-| **1.3 changes** | CH-26 … CH-36 (§0.2b). Correction report `reviews/2026-11-18-publicdigit-principal-ddd-architecture-revision-1.3-correction-report.md` |
+| **1.3 changes** | CH-26 … CH-37 (§0.2b; CH-37 records D-291). Correction report `reviews/2026-11-18-publicdigit-principal-ddd-architecture-revision-1.3-correction-report.md` |
 | **1.2.1 changes** | CH-22 … CH-25 (§0.2a). Correction report `reviews/2026-11-17-publicdigit-principal-ddd-architecture-revision-1.2.1-correction-report.md` |
 | **Date / author** | 1.3: 2026-11-18 · Session A (Claude). 1.2.1 and earlier: 2026-11-17 · Session B (Claude), Senior DDD Architect. **Not an independent review.** |
 | **Reports** | Rev 1.1 correction report `reviews/2026-11-17-publicdigit-principal-ddd-architecture-revision-1.1-correction-report.md`; **Rev 1.2 verification report `reviews/2026-11-17-publicdigit-principal-ddd-architecture-revision-1.2-verification-report.md`** |
-| **Primary record** | `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md` (D-1 … D-290; Revision 1.2.1 read D-1 … D-275 in full on 2026-11-17; D-276 … D-290 added for §27.4 in Revision 1.3) |
+| **Primary record** | `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md` (D-1 … D-291; Revision 1.2.1 read D-1 … D-275 in full on 2026-11-17; D-276 … D-291 added in Revision 1.3) |
 | **Ratified strategic model** | `docs/publicdigit/architecture/publicdigit-strategic-ddd-baseline.md` v1.1 rev 4, **ratified by D-214** (Revision 1 wrongly cited `…-baseline-rev3.md`) |
 | **Implementation authorisation** | **None.** No story, slice, route, schema, test or screen is authorised. |
 
@@ -97,6 +97,7 @@ Source: the Principal DDD architecture review of Revision 1.2.1 (2026-11-18), it
 | CH-34 | §25 X-8 | a transition decision with an inventory first (finding 5) |
 | CH-35 | §25 Q-BR5 | interim reading, proposed (finding 9) |
 | CH-36 | §18.4 | legal answers are per-capability prerequisites (finding 10) |
+| CH-37 | §1, §3.2, §10.3, §12.3, §25, §26, §27, §28 | **D-291 recorded (2026-11-18):** C-1 resolved, A-2 decided; A-2b and the Governance model stay open or [PRO] |
 
 ## 0.2a What changed from Revision 1.2 (precision corrections)
 
@@ -136,10 +137,10 @@ Source: the Principal DDD architecture review of Revision 1.2.1 (2026-11-18), it
 - **adds only what has no owner yet:** the application procedure before `Admit`, the placement-change request, a member notification capability, the member directory and the member financial experience;
 - **reuses what exists instead of proposing duplicates.** The admission → placement mechanism (D-210 §6), the moderator-coverage contract (D-216 T-1), the capacity queries (D-215 T-2), the contact rule (D-216 T-4) and the fee-rule ownership (D-220) are all already accepted.
 
-**Seven contradictions were found (§26.1). Four stay open for the Principal: C-1, C-2, C-3, C-6.** Three are settled in the text and are traceability only: C-4 (rows not adopted), C-5 (the ratified names are used), C-7 (the ratified wording is used). *(CH-28: Revision 1.2.1 said all seven stay open.)*
+**Seven contradictions were found (§26.1). C-1 is resolved by D-291 (2026-11-18); three stay open for the Principal: C-2, C-3, C-6.** Three are settled in the text and are traceability only: C-4 (rows not adopted), C-5 (the ratified names are used), C-7 (the ratified wording is used). *(CH-28: Revision 1.2.1 said all seven stay open.)*
 
 The most important:
-- **C-1:** automatic higher-committee responsibility vs **D-167**.
+- **C-1:** automatic higher-committee responsibility vs **D-167**: **resolved by D-291.** D-167 stands; a higher committee acts only by an adopted rule or a designation.
 - **C-3:** notification defaults vs the accepted D-158 row "members who opted in".
 - **C-6:** the agreed Finance scope vs **D-163, D-146 and D-266**.
 
@@ -195,9 +196,9 @@ Read in full; unchanged in this assignment.
 | T-03 | S1 MBR-010 … 012; S2 | Central Committee extends the workflow; versioned | [AGR] | §10.2 |
 | T-04 | S3 MBR-050, 051 | in-flight applications keep their version | [AGR] | §10.2 |
 | T-05 | S4 F5 | authority substitution ≠ migration | review | §10.2 |
-| T-06 | S1 MBR-013, 014 | lowest available committee recommends | [AGR] | **C-1** |
+| T-06 | S1 MBR-013, 014 | lowest available committee recommends | [AGR] | **C-1 → D-291**: not a platform default; only by rule or designation |
 | T-07 | S3 MBR-046 | unit without committee | [AGR], consistent with D-114, D-150 | §11.1 |
-| T-08 | S3 MBR-047 … 049 | higher committee assumes responsibility | [AGR] | **C-1**, §12.3 |
+| T-08 | S3 MBR-047 … 049 | higher committee assumes responsibility | [AGR] | **C-1 → D-291** (read under D-167), §12.3 |
 | T-09 | S3 MBR-043, 044 | selected unit; automatic placement | [AGR] | **C-2**, §10.4 |
 | T-10 | S1 MBR-021 … 024; S3 MBR-045 | placement change by request | [AGR] | §11.4 |
 | T-11 | S3 MBR-052 … 054 | placement history | [AGR] | §11.3 |
@@ -485,7 +486,7 @@ Revision 1.2.1's note "each step waits while no competent body exists" overgener
 
 ### 10.3 Recommendation routing
 
-MBR-014 (no committee → pending) agrees with D-149/D-167. **MBR-013 as a platform default conflicts with D-167 (C-1).** See §12.3.
+MBR-014 (no committee → pending) agrees with D-149/D-167. **MBR-013 as a platform default conflicts with D-167 (C-1); D-291 resolved it: it applies only by an adopted rule or a designation.** See §12.3.
 
 ### 10.4 Admission and initial placement
 
@@ -620,9 +621,15 @@ flowchart TD
 - how a rule clause is represented in rules on file;
 - the read view "who is currently responsible for unit U".
 
-**5. Needs a Principal decision:**
-- **A-2:** accept this reading of MBR-047 … 049 under D-167, **or** amend D-167 by an ARB act. Recommendation: accept the reading.
-- **A-2b:** may PublicDigit offer the coverage clause as an optional **template** the organisation adopts?
+**5. Principal decisions:**
+- **A-2: DECIDED (D-291, 2026-11-18).** The reading in point 3 is accepted.
+  - D-167 is unchanged.
+  - A higher committee acts only by (a) an adopted rule or (b) a formal designation.
+  - Hierarchy alone never grants authority.
+  - Otherwise `Undetermined`, and the act waits.
+
+  **The Governance model in points 2 and 4 stays [PRO]** for S3 tactical design.
+- **A-2b (open):** may PublicDigit offer the coverage clause as an optional **template** the organisation adopts?
 
 ---
 
@@ -1073,7 +1080,7 @@ Scheduled resignation (D-204), held Governance parts (D-246) and any future-date
 | # | Decision | Options |
 |---|---|---|
 | A-1 | application procedure ownership | split Membership/Governance [PRO] · all Membership |
-| A-2 | acting responsibility | rule or designation in Governance [PRO] · amend D-167 |
+| ~~A-2~~ | acting responsibility | **decided D-291:** rule or designation; D-167 unchanged (the Governance model stays [PRO]) |
 | A-2b | offer a coverage-rule template | yes · no |
 | A-4 | placement-change request owner | Organisation [PRO] · Membership |
 | A-5 (narrowed) | **routing to Communication is accepted (D-158 §4).** Open: are in-app records, read state and preferences Communication records? | yes, Communication [PRO, the reading most consistent with D-158] · another home (would need a reason against D-158) |
@@ -1091,11 +1098,11 @@ Scheduled resignation (D-204), held Governance parts (D-246) and any future-date
 
 ## 26. Contradictions and risks
 
-### 26.1 Contradictions (status per row: four open, three settled in the text; CH-28)
+### 26.1 Contradictions (status per row: C-1 resolved by D-291; three open; three settled in the text; CH-28, CH-37)
 
 | # | Brainstorming | Ratified | Status |
 |---|---|---|---|
-| C-1 | MBR-013, 047 … 049: higher committee by default | D-167 (amending D-145) | open → A-2 |
+| C-1 | MBR-013, 047 … 049: higher committee by default | D-167 (amending D-145) | **resolved: D-291** |
 | C-2 | MBR-044: automatic placement | D-172, D-154 (2), D-114 | open; valid where designation includes placement |
 | C-3 | ME-002 default | D-158 §4 row "Members who opted in" | open → N-2 |
 | C-4 | S11 rows Organisation → Membership, Membership → Forum | D-210 §4 | rows not adopted |
@@ -1108,7 +1115,7 @@ Scheduled resignation (D-204), held Governance parts (D-246) and any future-date
 | # | Risk | Mitigation |
 |---|---|---|
 | R-1 | [AGR] rules unrecorded → divergent interpretations | A-9 |
-| R-2 | acting responsibility built as a hierarchy shortcut | C-1 first; tests for `Undetermined` |
+| R-2 | acting responsibility built as a hierarchy shortcut | D-291 forbids it; S3 tests must prove `Undetermined` without a rule or designation |
 | R-3 | special-category data exposure | L-1 … L-4 before design is final |
 | R-4 | notification volume | per-forum/channel controls |
 | R-5 | Finance designed before F-questions | Finance tactical design waits |
@@ -1139,7 +1146,7 @@ flowchart LR
 | Kind | Content |
 |---|---|
 | **Architecture dependencies** | Forum and Newsletter need K-4 (S4) and T-1/K-7 (S3); applications need AuthorityCheck act kinds (S3); transfers need the Organisation calendar (S4); notifications need Forum (S5) and A-5 |
-| **Design prerequisites** | C-1/A-2, A-1, B-1, B-2 (applications); N-1, N-2, A-5 (notifications); PBDIGIT-347 Q-D1 … Q-D5 (forum widening); F-1 … F-8, D-132 ARB act (Finance) |
+| **Design prerequisites** | A-1, B-1, B-2 (applications; C-1/A-2 decided D-291, A-2b open); N-1, N-2, A-5 (notifications); PBDIGIT-347 Q-D1 … Q-D5 (forum widening); F-1 … F-8, D-132 ARB act (Finance) |
 | **Implementation sequence** | D-266 only (Diagram 11) |
 | **Production readiness** | Geography D-267 P-1 … P-5; [LQ] items; D-210 (4) launch items |
 | **Implementation authorisation** | **none here.** Each slice needs an EP-01-approved plan. **Finance: none, and no position in the sequence until A-7.** |
@@ -1150,7 +1157,7 @@ flowchart LR
 
 | Area | Correct approach | Waiting for |
 |---|---|---|
-| **Membership** | finish S2 on the ledger; applications as a separate Membership aggregate (D-2) with AuthorityCheck per step; admission + placement via D-210 §6 | C-1/A-2, A-1, B-1, B-2, X-8 |
+| **Membership** | finish S2 on the ledger; applications as a separate Membership aggregate (D-2) with AuthorityCheck per step; admission + placement via D-210 §6 | A-1, B-1, B-2, X-8 (C-1/A-2 decided D-291) |
 | **Membership forum** | Deliberation per D-158 with T-1 and K-4/T-2; moderation; later notification request | S3, S4; PBDIGIT-347; N-1, N-2, A-5 |
 | **Newsletter** | Communication per D-158/D-213/T-4: designated editors, audience snapshot at one τ, per-series opt-out, mail ACL; the legacy newsletter stays legacy | S3, S4; [LQ] D-151 |
 | **Geographic context** | Reference Geography production readiness only (D-267 P-1 … P-5); **no new strategic discovery, no redesign**; never placement from addresses or legacy `residence_geo_unit_id` | see the D-267 status table, §27.4 |
@@ -1170,13 +1177,14 @@ The living status is `docs/publicdigit/DEVELOPMENT-STATUS.md`. This section reco
 | **Governance S3-1** | plan **approved (D-278)** with D-276 (`UnitsAsAt`, interim root unit only), D-277 (`…/Organisational/` beside the frozen legacy code) and D-280 (root-unit identity derived from the organisation id). **S3-1a needs the Principal's explicit go; not started.** |
 | **Legacy screens** | PBDIGIT-368 / PBDIGIT-383: debug and unauthenticated routes removed (D-279, D-281 … D-283); legacy committee screens hardened and URL-scoped (D-284 … D-286). **This hardening is not the X-8 disposition**, which stays open. |
 | **Business baseline** | this document: working reference (D-290). |
+| **Acting responsibility** | **D-291:** a higher committee acts only by an adopted rule or a designation (D-167 unchanged) |
 
 **Order:** D-266 / D-269 unchanged; D-267 readiness work runs in parallel.
 
 ## 28. Principal DDD review checklist
 
 - [ ] D-quotations in §10.4, §12.3, §15.2, §20.1 match the record
-- [ ] C-1 / A-2: reading under D-167 accepted, or D-167 amended?
+- [x] C-1 / A-2: reading under D-167 accepted (**D-291**, 2026-11-18); D-167 unchanged
 - [ ] C-2: MBR-044 limited by D-172 accepted?
 - [ ] C-3 / N-2: option A, B or C? N-1 recipients?
 - [ ] C-6 / A-7 / A-9: Finance scope recorded? position in the sequence?
