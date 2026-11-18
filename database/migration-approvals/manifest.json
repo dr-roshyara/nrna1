@@ -1,0 +1,2942 @@
+{
+    "format": 1,
+    "entries": [
+        {
+            "migration": "2022_10_02_113256_create_income_table",
+            "path": "database/migrations/2022_10_02_113256_create_income_table.php",
+            "scope": "central",
+            "sha256": "39aaecea4d35db85b6f5cf41b9d1e0d9dbb1648178663c37af7dd5816f009d2a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2025_01_01_000001_create_countries_table",
+            "path": "app/Contexts/Geography/Infrastructure/Database/Migrations/Landlord/2025_01_01_000001_create_countries_table.php",
+            "scope": "central",
+            "sha256": "cd3885a4a49631fa3b3ffa7e424bfcb0a6a0682baff96c8073bddeb557cad073",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2025_01_01_000002_create_geo_administrative_units_table",
+            "path": "app/Contexts/Geography/Infrastructure/Database/Migrations/Landlord/2025_01_01_000002_create_geo_administrative_units_table.php",
+            "scope": "central",
+            "sha256": "be2d586a6997f7a96e3b56d28f76e38c7281e2f6e1e0d885101686bc3189e38b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_14_000003_extend_level_range_add_continents",
+            "path": "app/Contexts/Geography/Infrastructure/Database/Migrations/Landlord/2026_01_14_000003_extend_level_range_add_continents.php",
+            "scope": "central",
+            "sha256": "3b714b0765b11495dd5a48479e0c502979d23fdb1cbff6dc70aad6606cf7ba56",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_16_000002_create_committees_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_01_16_000002_create_committees_table.php",
+            "scope": "central",
+            "sha256": "8bf342b89fb20002a5ce9ea49e0d0adde6a4f5be900dd78b9484dbb42e953d5e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_16_000003_create_committee_assignments_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_01_16_000003_create_committee_assignments_table.php",
+            "scope": "central",
+            "sha256": "4807d219fcc68c68e46480bab90078828394351ae052de88c82bb4c126187f37",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_16_000004_create_role_hierarchy_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_01_16_000004_create_role_hierarchy_table.php",
+            "scope": "central",
+            "sha256": "4eaa383492cc022f3a1eae5f5b2d1c3b09872fc3d9f29a3e802ad46a30b9fd9b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_16_000005_create_role_localizations_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_01_16_000005_create_role_localizations_table.php",
+            "scope": "central",
+            "sha256": "c3cc5b251e42f7d966c0d02cb8602f9f5a3ea6f61a61bbd71e8f601f8b0f92a1",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_01_16_000006_create_committee_role_mappings_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_01_16_000006_create_committee_role_mappings_table.php",
+            "scope": "central",
+            "sha256": "daa79061920ee2440627e58abb940e96a18549bce3dad80d0443f10d657fa22b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000001_create_uuid_organisations_table",
+            "path": "database/migrations/2026_03_05_000001_create_uuid_organisations_table.php",
+            "scope": "central",
+            "sha256": "cd66b57f42383410f0da56a1ceebef438afc970727558adc12f885018bd3f31f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000002_create_uuid_users_table",
+            "path": "database/migrations/2026_03_05_000002_create_uuid_users_table.php",
+            "scope": "central",
+            "sha256": "8c2262dc601f02ebf7b17e5ecba9db6e786e876a91aad0c8dcf72619b0f9e845",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000003_create_user_organisation_roles_table",
+            "path": "database/migrations/2026_03_05_000003_create_user_organisation_roles_table.php",
+            "scope": "central",
+            "sha256": "c5b66dfd06eb675cafc20da434955b1fee7067536e8bec23d97fa146e7244a7c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000004_create_uuid_elections_table",
+            "path": "database/migrations/2026_03_05_000004_create_uuid_elections_table.php",
+            "scope": "central",
+            "sha256": "6ae273ef2493db09a852d8e9abe8dde56ef5589107a109cac11d9fb860045f6b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000005_create_uuid_posts_table",
+            "path": "database/migrations/2026_03_05_000005_create_uuid_posts_table.php",
+            "scope": "central",
+            "sha256": "7a614b6eef6b6864f00b6303a782b76c327b033987780f37fa643b1a9420a567",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000006_create_uuid_candidacies_table",
+            "path": "database/migrations/2026_03_05_000006_create_uuid_candidacies_table.php",
+            "scope": "central",
+            "sha256": "6185c93c8c1c9bd3d50530b569bab98296fe4c677fae936fdefbe223875e6eeb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000007_create_uuid_codes_table",
+            "path": "database/migrations/2026_03_05_000007_create_uuid_codes_table.php",
+            "scope": "central",
+            "sha256": "a8c9ac4486a8576ec553cbc0d258ce8b70c3d0fe5eabf70169f04c645f4b280d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000008_create_uuid_voter_registrations_table",
+            "path": "database/migrations/2026_03_05_000008_create_uuid_voter_registrations_table.php",
+            "scope": "central",
+            "sha256": "2b74ce557292dc548d7c8dc873b84926df848fce9536b26893fe1a409f81600a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000009_create_uuid_voter_slugs_table",
+            "path": "database/migrations/2026_03_05_000009_create_uuid_voter_slugs_table.php",
+            "scope": "central",
+            "sha256": "de1c71756792852633e20284c712c59f636ed5edfa03270bc916757f4599de4f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000010_create_uuid_voter_slug_steps_table",
+            "path": "database/migrations/2026_03_05_000010_create_uuid_voter_slug_steps_table.php",
+            "scope": "central",
+            "sha256": "e7fbe0c451ad7890714da698b6093b98923735205416328bb81f8da14b547f19",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000011_create_uuid_votes_table",
+            "path": "database/migrations/2026_03_05_000011_create_uuid_votes_table.php",
+            "scope": "central",
+            "sha256": "075984b4e3b7eeab6d8183a54f9e3f9cee3534078034a44e0c60a1871cd6a399",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000012_create_uuid_results_table",
+            "path": "database/migrations/2026_03_05_000012_create_uuid_results_table.php",
+            "scope": "central",
+            "sha256": "5b078004643d73cc8cb474069d105e30cebf5d20c587a3600545e3081db858c5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000013_create_uuid_demo_tables",
+            "path": "database/migrations/2026_03_05_000013_create_uuid_demo_tables.php",
+            "scope": "central",
+            "sha256": "f73a76b146fa11f9e966a5478e144a19dfb1bab2de852fa45f85e1e6a77c5431",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000014_create_standard_laravel_tables",
+            "path": "database/migrations/2026_03_05_000014_create_standard_laravel_tables.php",
+            "scope": "central",
+            "sha256": "059e620a7c778ef7a2a428ee12cb632d99c7ff3912c2e25b5582575151746295",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_05_000015_create_spatie_permission_tables",
+            "path": "database/migrations/2026_03_05_000015_create_spatie_permission_tables.php",
+            "scope": "central",
+            "sha256": "d6956c6eaa3cb4803e058cf3e8baf21012ddb785b194420b3535ff66684ef98b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_06_111241_update_demo_votes_add_receipt_hash_and_participation_proof",
+            "path": "database/migrations/2026_03_06_111241_update_demo_votes_add_receipt_hash_and_participation_proof.php",
+            "scope": "central",
+            "sha256": "5fd78d4b36dac3e1259219f7ff94be4a7b9c9380344183d93bda46a34688df6f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_06_113127_update_votes_add_verification_columns",
+            "path": "database/migrations/2026_03_06_113127_update_votes_add_verification_columns.php",
+            "scope": "central",
+            "sha256": "d6f774d1ca1b2ae89cdd31288fac9474d9e00508fa890bf8cb520bc8ef6138cc",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_06_add_position_order_to_demo_posts",
+            "path": "database/migrations/2026_03_06_add_position_order_to_demo_posts.php",
+            "scope": "central",
+            "sha256": "51bdd512b8e74cc488648ab659a0dd652f55547967a3120b1707ca33a3a805de",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_000001_create_priority1_tables",
+            "path": "database/migrations/2026_03_07_000001_create_priority1_tables.php",
+            "scope": "central",
+            "sha256": "8a82a941076b8f9e8d8f983164a45b5ff5f5ae50d7006db74a24b754f73408fe",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_145528_create_organisation_users_table",
+            "path": "database/migrations/2026_03_07_145528_create_organisation_users_table.php",
+            "scope": "central",
+            "sha256": "2b0befc8bf4843120b910c91e5a03acb8dc0be041fc801d02e8dfce495e71dac",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_145529_create_members_table",
+            "path": "database/migrations/2026_03_07_145529_create_members_table.php",
+            "scope": "central",
+            "sha256": "cefe1adbc61e82bc9bbaacbf3f6b0ef2e05be580b074ff47b6f91d214074121c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_145529_create_voters_table",
+            "path": "database/migrations/2026_03_07_145529_create_voters_table.php",
+            "scope": "central",
+            "sha256": "ad3667f518ad42dc256a4be69b2d3419510229cf95249342b7391714b50faa0b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_145530_add_voter_id_to_codes_and_voter_slugs",
+            "path": "database/migrations/2026_03_07_145530_add_voter_id_to_codes_and_voter_slugs.php",
+            "scope": "central",
+            "sha256": "c74cd3d601be8bb5c9d07edcee987454887d6375d517604d454d33b35406eb6d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_152934_add_voting_step_columns_to_voter_slugs",
+            "path": "database/migrations/2026_03_07_152934_add_voting_step_columns_to_voter_slugs.php",
+            "scope": "central",
+            "sha256": "18f8a5f761f7fb5792a9cdb53a0a1bb4339a9881fbd61b32ebe8792e06e9e346",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_203926_refactor_demo_codes_semantic_naming",
+            "path": "database/migrations/2026_03_07_203926_refactor_demo_codes_semantic_naming.php",
+            "scope": "central",
+            "sha256": "c1fa511fd2d716e5ebf8a6f4fa937c3aea785b00a88da20d94421b8a1788a9f2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_221941_add_election_id_to_voter_slug_steps",
+            "path": "database/migrations/2026_03_07_221941_add_election_id_to_voter_slug_steps.php",
+            "scope": "central",
+            "sha256": "0945c6651f220c177350d57ceb90d91293c4a5b6dfa5c432eb6a73eb63d0b2c4",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_224500_add_missing_voting_state_columns_to_demo_codes",
+            "path": "database/migrations/2026_03_07_224500_add_missing_voting_state_columns_to_demo_codes.php",
+            "scope": "central",
+            "sha256": "9cb8ba547b4f3fb728acbda49ca3b80d48bc0738aa4702ed496c881f6ac0c5aa",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_234510_add_voting_code_to_demo_codes",
+            "path": "database/migrations/2026_03_07_234510_add_voting_code_to_demo_codes.php",
+            "scope": "central",
+            "sha256": "1ee4db377e3c3abf178bb032abff5a04065b25218fc0044d804ddd276b7219b3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_07_add_organisation_isolation_to_priority1_models",
+            "path": "database/migrations/2026_03_07_add_organisation_isolation_to_priority1_models.php",
+            "scope": "central",
+            "sha256": "d2348ded98a3ea7101e95bc719e5f61e3871de06d1ab02d829ae74c484defab0",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_000431_add_device_fingerprint_to_demo_codes",
+            "path": "database/migrations/2026_03_08_000431_add_device_fingerprint_to_demo_codes.php",
+            "scope": "central",
+            "sha256": "1dba502d8f0c467189086141380b37c7313c9c7a3d2d68fbbb60b43ebea2145e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_000527_add_voting_time_in_minutes_to_demo_codes",
+            "path": "database/migrations/2026_03_08_000527_add_voting_time_in_minutes_to_demo_codes.php",
+            "scope": "central",
+            "sha256": "78c7449e8b392d86e76d35592d86781500d47e1d6babac7566bc36cf268274bf",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_000756_remove_voting_time_min_from_demo_codes",
+            "path": "database/migrations/2026_03_08_000756_remove_voting_time_min_from_demo_codes.php",
+            "scope": "central",
+            "sha256": "8162b791492d63423dfcda81aede362d99b456d0a6e22fad4eb33bdded4cb5ea",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_001030_add_voting_time_in_minutes_to_voter_slugs",
+            "path": "database/migrations/2026_03_08_001030_add_voting_time_in_minutes_to_voter_slugs.php",
+            "scope": "central",
+            "sha256": "9d4a18be3ff82a337bc9901771050c325fb2c1731400cebe6d3f4b04c7e3be49",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_001100_remove_voting_time_min_from_voter_slugs",
+            "path": "database/migrations/2026_03_08_001100_remove_voting_time_min_from_voter_slugs.php",
+            "scope": "central",
+            "sha256": "a915f9575dabfb3823d68ff7ee8e4df06f77747fea25a124d76269cbdc9687ad",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_001200_add_voting_step_columns_to_demo_voter_slugs",
+            "path": "database/migrations/2026_03_08_001200_add_voting_step_columns_to_demo_voter_slugs.php",
+            "scope": "central",
+            "sha256": "86070ea824f2eaefd11eb0ab795638a0c83df9b8f7344c69df9ea5d69183c5d9",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_001300_add_anonymity_and_fraud_detection_to_demo_votes",
+            "path": "database/migrations/2026_03_08_001300_add_anonymity_and_fraud_detection_to_demo_votes.php",
+            "scope": "central",
+            "sha256": "fc6d075ab6def6b1ab29af169a86ca9f20e47166ad3f19c3b8735877e597098f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_080218_add_expired_status_to_voter_slugs",
+            "path": "database/migrations/2026_03_08_080218_add_expired_status_to_voter_slugs.php",
+            "scope": "central",
+            "sha256": "1ce0919317fa4e5c58fe519fddd75ae3f0bdb31b44e46adcb3f44296da8d478d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_104633_add_session_name_and_voting_slug_to_demo_codes",
+            "path": "database/migrations/2026_03_08_104633_add_session_name_and_voting_slug_to_demo_codes.php",
+            "scope": "central",
+            "sha256": "adc82a9458549ff0d07d82fb4d17a5400f3df945ad56eca8bd1098d1cc798adf",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_104658_add_session_name_and_voting_slug_to_codes",
+            "path": "database/migrations/2026_03_08_104658_add_session_name_and_voting_slug_to_codes.php",
+            "scope": "central",
+            "sha256": "3058ea24450ad4bc44e98522395644b4c34398c21b3ec6e2ccab974d2255dada",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_113000_add_step_data_to_voter_slug_steps",
+            "path": "database/migrations/2026_03_08_113000_add_step_data_to_voter_slug_steps.php",
+            "scope": "central",
+            "sha256": "bd9f4ba209ebf3294cd3aa9418309efffad9106a2f045969321bb572683c957e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_140000_add_missing_columns_to_demo_candidacies",
+            "path": "database/migrations/2026_03_08_140000_add_missing_columns_to_demo_candidacies.php",
+            "scope": "central",
+            "sha256": "e393cc76bda51e8e96fefbef763fa8e45352c5d9ce0fca97a47a74e1e0b35847",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_141742_add_client_ip_to_codes_table",
+            "path": "database/migrations/2026_03_08_141742_add_client_ip_to_codes_table.php",
+            "scope": "central",
+            "sha256": "28ec85d2a9b5a24ae0284984889373d6e77ad22f00aa248d1da6dd61ebfb7d0e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_163734_create_demo_results_table",
+            "path": "database/migrations/2026_03_08_163734_create_demo_results_table.php",
+            "scope": "central",
+            "sha256": "5bb9d7b6992e35b2b2a5efec2ec2ed8ffbf2302dba0ad85c615d423ac5c980bb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_164029_add_receipt_hash_to_results_tables",
+            "path": "database/migrations/2026_03_08_164029_add_receipt_hash_to_results_tables.php",
+            "scope": "central",
+            "sha256": "0f8c0fe3803c99272ecb58a00020d9911443ae64ed458709648f2895371f0883",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_171418_align_demo_votes_with_votes_table",
+            "path": "database/migrations/2026_03_08_171418_align_demo_votes_with_votes_table.php",
+            "scope": "central",
+            "sha256": "5d7129e7dd876699484cf19b0f386fb17f917ea86edc871b76bbc92e188823e2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_192306_extend_candidate_columns_to_text",
+            "path": "database/migrations/2026_03_08_192306_extend_candidate_columns_to_text.php",
+            "scope": "central",
+            "sha256": "3d1894f7216ab1be97dde37f2fb8e60a32bf8e25562ac170fc11461a63f45c76",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_08_232312_fix_demo_codes_unique_key_include_user_id",
+            "path": "database/migrations/2026_03_08_232312_fix_demo_codes_unique_key_include_user_id.php",
+            "scope": "central",
+            "sha256": "1b165b995e04050cbb7f0cf9e36bc6575ae1a8b9007726e1bd6df65d8cec006a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_09_000000_add_election_id_to_demo_voter_slug_steps",
+            "path": "database/migrations/2026_03_09_000000_add_election_id_to_demo_voter_slug_steps.php",
+            "scope": "central",
+            "sha256": "8abc5171fea7e7ff5d66ee2e0bd98c89444a3b39a7f29cdcf71bb7c622ee9ab8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_10_000000_fix_demo_votes_candidate_columns_size",
+            "path": "database/migrations/2026_03_10_000000_fix_demo_votes_candidate_columns_size.php",
+            "scope": "central",
+            "sha256": "df77aa737147b917e9dfa89142a374a224ea8fe4aeef1d1f304311eb541eb06c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_10_000001_add_step_data_to_demo_voter_slug_steps",
+            "path": "database/migrations/2026_03_10_000001_add_step_data_to_demo_voter_slug_steps.php",
+            "scope": "central",
+            "sha256": "8b5cbff16dbe6e984ade92b5c576d4457a6875cbcc4250a3ffee27526f9e25ba",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_10_000002_add_id_to_demo_voter_slug_steps",
+            "path": "database/migrations/2026_03_10_000002_add_id_to_demo_voter_slug_steps.php",
+            "scope": "central",
+            "sha256": "e0568039ab4653fb191533e69a2491376c26fdaed1c276faeddb32597c277f6c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_11_000000_add_no_vote_to_results_tables",
+            "path": "database/migrations/2026_03_11_000000_add_no_vote_to_results_tables.php",
+            "scope": "central",
+            "sha256": "545e961a8edd38503fdeda91871ac31ada7e63746fe373122edd9d79649c879b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_16_155012_create_member_import_jobs_table",
+            "path": "database/migrations/2026_03_16_155012_create_member_import_jobs_table.php",
+            "scope": "central",
+            "sha256": "647d21eff2bdef8d46050b9c58a225ec74a621cb3fd89ede72ac1fc42f9739ed",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_17_213211_add_composite_unique_to_elections_table",
+            "path": "database/migrations/2026_03_17_213211_add_composite_unique_to_elections_table.php",
+            "scope": "central",
+            "sha256": "6fe9fa29aba64f577dac5c3c06053e25ace5f4a0a5a58100f38f88277248887a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_17_213212_create_election_memberships_table",
+            "path": "database/migrations/2026_03_17_213212_create_election_memberships_table.php",
+            "scope": "central",
+            "sha256": "7b09a0e0d110cb35ac62b4028de5d71a9eea18cb4dc10a010e9c647ccc55d8ac",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_17_220000_add_expires_at_index_to_election_memberships_table",
+            "path": "database/migrations/2026_03_17_220000_add_expires_at_index_to_election_memberships_table.php",
+            "scope": "central",
+            "sha256": "ed0a7a67083986373c64af46be330437d94615fdf30899475efa47f6c7e870f3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_19_214205_create_election_officers_table",
+            "path": "database/migrations/2026_03_19_214205_create_election_officers_table.php",
+            "scope": "central",
+            "sha256": "2c4b05ef10a2ade8da9205ebe4e7f45b5c7ed168162618da387629014e8f98ac",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_20_205442_add_results_published_to_elections_table",
+            "path": "database/migrations/2026_03_20_205442_add_results_published_to_elections_table.php",
+            "scope": "central",
+            "sha256": "59a83dfe1713d720730303227f3276b977d3b0277403323814769ffb315a3d47",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_20_205443_convert_legacy_commission_roles_to_officers",
+            "path": "database/migrations/2026_03_20_205443_convert_legacy_commission_roles_to_officers.php",
+            "scope": "central",
+            "sha256": "80781c58188041291e0a9cc08aee9be4c2372ecb769b51214b1ea07483482bb7",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_21_235637_add_onboarded_at_to_users_table",
+            "path": "database/migrations/2026_03_21_235637_add_onboarded_at_to_users_table.php",
+            "scope": "central",
+            "sha256": "668a99c8d8dfcdd18a51f2b7e9ad5305b011acf05391797457abfc806f905adb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_22_000001_add_voted_fields_to_election_memberships",
+            "path": "database/migrations/2026_03_22_000001_add_voted_fields_to_election_memberships.php",
+            "scope": "central",
+            "sha256": "9e1543c62e8fff18907c172aac09333d076988cd253491b2b67527fc473d9f3c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_22_213421_add_suspension_proposal_columns_to_election_memberships",
+            "path": "database/migrations/2026_03_22_213421_add_suspension_proposal_columns_to_election_memberships.php",
+            "scope": "central",
+            "sha256": "090718ba2511fe433cf0d03f9340372a6efc007ab51c3d3e51b8477e9af6efaa",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_23_170035_add_demo_code_columns_to_codes_table",
+            "path": "database/migrations/2026_03_23_170035_add_demo_code_columns_to_codes_table.php",
+            "scope": "central",
+            "sha256": "b3829530cf58dee92678f322bbd10f1b0d23d7a9b31216b2ff86c4422552b694",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_23_202745_add_images_to_candidacies_table",
+            "path": "database/migrations/2026_03_23_202745_add_images_to_candidacies_table.php",
+            "scope": "central",
+            "sha256": "495c76e310cd094d6d45c0c78977db176052d1e5f97e2b42bb1e9801c015dd54",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_24_205317_create_candidacy_applications_table",
+            "path": "database/migrations/2026_03_24_205317_create_candidacy_applications_table.php",
+            "scope": "central",
+            "sha256": "faf1e2d03bb701cc21aa2ab0306b0d306721abe8f1c6ae440aa9df585f0486de",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_24_224518_add_photo_to_candidacy_applications_table",
+            "path": "database/migrations/2026_03_24_224518_add_photo_to_candidacy_applications_table.php",
+            "scope": "central",
+            "sha256": "f527b713ac346d3e17def77adff3a24e74c02d0d1df0e897ffb69104f173832e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_25_000001_add_candidacy_id_to_candidacy_applications_table",
+            "path": "database/migrations/2026_03_25_000001_add_candidacy_id_to_candidacy_applications_table.php",
+            "scope": "central",
+            "sha256": "d86545bfc774dc9fb851df95e7ee2dd1c7e14b49b5701c8aee5185b8dea620ba",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_25_210316_make_code1_nullable_in_codes_table",
+            "path": "database/migrations/2026_03_25_210316_make_code1_nullable_in_codes_table.php",
+            "scope": "central",
+            "sha256": "26c44e8f77e2b86f460d73fbf8480a67624dfe25599b976d0cf7c126e36dfd88",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_27_190121_add_no_vote_option_to_votes_table",
+            "path": "database/migrations/2026_03_27_190121_add_no_vote_option_to_votes_table.php",
+            "scope": "central",
+            "sha256": "ddc92e95b001fdae193c8914ea45a831ef75159c69e135d2084dc604b58c0655",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_03_28_185033_add_logo_to_organisations_table",
+            "path": "database/migrations/2026_03_28_185033_add_logo_to_organisations_table.php",
+            "scope": "central",
+            "sha256": "a37f6591872c9970ab37fd4f9c329ad51a17c9e55457b47b7c80d5d0f71c6c71",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_02_000001_create_organisation_invitations_table",
+            "path": "database/migrations/2026_04_02_000001_create_organisation_invitations_table.php",
+            "scope": "central",
+            "sha256": "6ad51cef0f2869c01e2d77edf366703b967472ecb6e23af705a097f5e6dc2b2c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155706_create_membership_types_table",
+            "path": "database/migrations/2026_04_03_155706_create_membership_types_table.php",
+            "scope": "central",
+            "sha256": "b6ac22691ec449669e9ff9c2715a32fa7c69eb5542cac8b8708b549d3df5dabe",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155707_create_membership_fees_table",
+            "path": "database/migrations/2026_04_03_155707_create_membership_fees_table.php",
+            "scope": "central",
+            "sha256": "145dcd00ed5d0eee6e6cb9d0f43bd71bf81383953691dd32f0f03f3de856a314",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155708_create_membership_renewals_table",
+            "path": "database/migrations/2026_04_03_155708_create_membership_renewals_table.php",
+            "scope": "central",
+            "sha256": "026c49d60f8fe52379fa03bf399f9e6712897531d35fcd219c7f52fb533d971a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155709_add_ended_fields_to_members_table",
+            "path": "database/migrations/2026_04_03_155709_add_ended_fields_to_members_table.php",
+            "scope": "central",
+            "sha256": "2851b68aa5dd2fe79ba6863eea6254f7017cee9ffb5823f8d12b621830f9472d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155710_create_membership_applications_table",
+            "path": "database/migrations/2026_04_03_155710_create_membership_applications_table.php",
+            "scope": "central",
+            "sha256": "e384863ec7feb7eb2ff3db2ee59fe39d8cd4de5d12eaa37c00ec545f452a0a1f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_03_155711_add_ended_status_to_members_table",
+            "path": "database/migrations/2026_04_03_155711_add_ended_status_to_members_table.php",
+            "scope": "central",
+            "sha256": "24e867f250928607874b27a787b0c4b434101463da14b5f957afc1550abcf864",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_04_113506_add_membership_dashboard_indexes",
+            "path": "database/migrations/2026_04_04_113506_add_membership_dashboard_indexes.php",
+            "scope": "central",
+            "sha256": "0f958b0cc5d6ba741cc5426096d2f85fcf24dee8898cf3f2f29ce2920bcc2042",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_05_000001_add_fees_status_to_members_table",
+            "path": "database/migrations/2026_04_05_000001_add_fees_status_to_members_table.php",
+            "scope": "central",
+            "sha256": "07e32073ce59fd8bc381de3b26587fb3b16b9bdc7cf6197e2d6b8ae03f7c00fa",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_05_000002_add_grants_voting_rights_to_membership_types_table",
+            "path": "database/migrations/2026_04_05_000002_add_grants_voting_rights_to_membership_types_table.php",
+            "scope": "central",
+            "sha256": "f20239d5d52626168306f16d8801ecb3fb98c8440b0830224efa5d0d31ba2265",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_05_000003_create_organisation_participants_table",
+            "path": "database/migrations/2026_04_05_000003_create_organisation_participants_table.php",
+            "scope": "central",
+            "sha256": "92f621ae4eebc86185ce9087b429c078202c2b0b8de757e67055c9086d1e7a08",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_05_000004_add_membership_type_id_to_members_table",
+            "path": "database/migrations/2026_04_05_000004_add_membership_type_id_to_members_table.php",
+            "scope": "central",
+            "sha256": "dea40ef4afa7136854c7fe1a887353172164359199e12faf6ac207139739f857",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_000001_add_firstname_lastname_to_users_table",
+            "path": "database/migrations/2026_04_06_000001_add_firstname_lastname_to_users_table.php",
+            "scope": "central",
+            "sha256": "d59e85d5cc05d472dab78d76d487ec50030ba8e8f0c1867674fca031a816bb70",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_082448_add_participant_fields_to_organisation_invitations_table",
+            "path": "database/migrations/2026_04_06_082448_add_participant_fields_to_organisation_invitations_table.php",
+            "scope": "central",
+            "sha256": "56e9f16c5ca0ad994514fe14eceb7bfe51b7fb268f8c673436ee6a4b7c9e475a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_090741_create_organisation_newsletters_table",
+            "path": "database/migrations/2026_04_06_090741_create_organisation_newsletters_table.php",
+            "scope": "central",
+            "sha256": "c66825733970a809fd90522db04df83242b20d5b64dc1172477836745f2f6948",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_090742_create_newsletter_recipients_table",
+            "path": "database/migrations/2026_04_06_090742_create_newsletter_recipients_table.php",
+            "scope": "central",
+            "sha256": "1567032bbe370179be50e0c09efd285452ede17a69bc45e1e9a5586a1f6d6fa6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_090744_create_newsletter_audit_logs_table",
+            "path": "database/migrations/2026_04_06_090744_create_newsletter_audit_logs_table.php",
+            "scope": "central",
+            "sha256": "3ea691215eb907f3e13cf212f84fbe337264a2461569b4243b65ce8f434b3111",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_090745_add_newsletter_fields_to_members_table",
+            "path": "database/migrations/2026_04_06_090745_add_newsletter_fields_to_members_table.php",
+            "scope": "central",
+            "sha256": "6937eca77dff03e70d19b3d4b0f741281587c8d0c300763145427f3d89813c63",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_100000_create_newsletter_attachments_table",
+            "path": "database/migrations/2026_04_06_100000_create_newsletter_attachments_table.php",
+            "scope": "central",
+            "sha256": "af223109c88eb200c873c149656425f57fe4416d5cd4b555bbfd5338db26865b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_200001_add_education_profession_to_users_table",
+            "path": "database/migrations/2026_04_06_200001_add_education_profession_to_users_table.php",
+            "scope": "central",
+            "sha256": "0a9bee6d3d3dd6a299b94ced5a7fa73590da048a5f0ac7a0c337d0b25693a2bb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_06_200002_make_public_fields_nullable_on_membership_applications",
+            "path": "database/migrations/2026_04_06_200002_make_public_fields_nullable_on_membership_applications.php",
+            "scope": "central",
+            "sha256": "99a8dd520546387222c5199a733e220e86ae151f03db726268fc56cdbadffb49",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_07_000001_create_public_demo_sessions_table",
+            "path": "database/migrations/2026_04_07_000001_create_public_demo_sessions_table.php",
+            "scope": "central",
+            "sha256": "318ccc3bef3b927ff6e2a5cf12eb00672a3803ced090d543d0a260bf6f52cfc8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_08_000001_add_vote_completed_at_to_voter_slugs",
+            "path": "database/migrations/2026_04_08_000001_add_vote_completed_at_to_voter_slugs.php",
+            "scope": "central",
+            "sha256": "e19e85c1c03e053c487080b7af21515c7146e2e6f02eb9157b5cae44533d9627",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_11_000001_create_contributions_tables",
+            "path": "database/migrations/2026_04_11_000001_create_contributions_tables.php",
+            "scope": "central",
+            "sha256": "d90bf12129264ffa546744d6582f8596aeb477bb6114bcc427a60bca38dacdcc",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_11_000002_add_community_attestation_proof_type",
+            "path": "database/migrations/2026_04_11_000002_add_community_attestation_proof_type.php",
+            "scope": "central",
+            "sha256": "ceb445d4e83158063fec20a433d5229fc8faa62be2c945c85496d427220071e6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_12_000001_add_election_settings_columns",
+            "path": "database/migrations/2026_04_12_000001_add_election_settings_columns.php",
+            "scope": "central",
+            "sha256": "29712da2c1b61dca953af7972da94e94977d3cb5b24a2dd3abb90fc44dd4d3e3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_12_000002_add_remaining_settings_to_elections",
+            "path": "database/migrations/2026_04_12_000002_add_remaining_settings_to_elections.php",
+            "scope": "central",
+            "sha256": "bf480c5483df3196ff59bb6095ce5d12268323cbf674218f2672a0b1908e7122",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_12_000003_create_voter_verifications_table",
+            "path": "database/migrations/2026_04_12_000003_create_voter_verifications_table.php",
+            "scope": "central",
+            "sha256": "ee2f7ce3360589f85f937b5e912a14811fab5a7bf28ca1df5a4074cf43ee70ce",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_12_000004_add_voter_verification_mode_to_elections",
+            "path": "database/migrations/2026_04_12_000004_add_voter_verification_mode_to_elections.php",
+            "scope": "central",
+            "sha256": "869818bd8ba161d930d218af3fa9a7828cc2e9e86ee3ea3f0d2e7b9390531725",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_13_000000_make_vote_hash_nullable",
+            "path": "database/migrations/2026_04_13_000000_make_vote_hash_nullable.php",
+            "scope": "central",
+            "sha256": "5cacdde7d799f1dd252a1d169d76c687b9f880adbc2abee39427f99acdc35c42",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_15_120000_add_uses_full_membership_to_organisations",
+            "path": "database/migrations/2026_04_15_120000_add_uses_full_membership_to_organisations.php",
+            "scope": "central",
+            "sha256": "971f6f623dddd1c62476c3be107a92899b733072f16fe107535799f21a157f97",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_15_140049_backfill_active_members_fees_status_to_exempt",
+            "path": "database/migrations/2026_04_15_140049_backfill_active_members_fees_status_to_exempt.php",
+            "scope": "central",
+            "sha256": "dd979190faf7f89b211dcd9d57b58f3eca9f3cfd0825eccf34cfcaffc06ca64a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_15_204144_create_voter_invitations_table",
+            "path": "database/migrations/2026_04_15_204144_create_voter_invitations_table.php",
+            "scope": "central",
+            "sha256": "a2d7bed5811a7f9ba9a0abe5a19680d2e4378e31170d4b0c62b70abf918cea25",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_16_063404_add_index_to_organisation_users_table",
+            "path": "database/migrations/2026_04_16_063404_add_index_to_organisation_users_table.php",
+            "scope": "central",
+            "sha256": "2bcc1663c4736a073683dcfe05476139a3c70a4c8f09a9269394afa6ec0265a8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_17_000001_add_organisation_fields_to_incomes_table",
+            "path": "database/migrations/2026_04_17_000001_add_organisation_fields_to_incomes_table.php",
+            "scope": "central",
+            "sha256": "e23af426e98218f5b0b08592064ca625966c6eb3923843b77e5648259ab73e93",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_18_add_newsletter_columns_to_users",
+            "path": "database/migrations/2026_04_18_add_newsletter_columns_to_users.php",
+            "scope": "central",
+            "sha256": "5fb8d1836ed25b4f1d445eb99c86724b8dcf1ea2ad0a8b0c904b79bef6ba5c65",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000000_add_audience_to_organisation_newsletters",
+            "path": "database/migrations/2026_04_19_000000_add_audience_to_organisation_newsletters.php",
+            "scope": "central",
+            "sha256": "175d3f133d26179d6c23402e848c263b8234e8545fba76bb0fd13d34638b1c85",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000000_add_status_to_demo_voter_slugs",
+            "path": "database/migrations/2026_04_19_000000_add_status_to_demo_voter_slugs.php",
+            "scope": "central",
+            "sha256": "f2776675c09fee5bb95e5972112ca5f87d7de81cdf9f475c0f4bdce7ce4d91a1",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000001_convert_all_enums_to_varchar_for_postgresql",
+            "path": "database/migrations/2026_04_19_000001_convert_all_enums_to_varchar_for_postgresql.php",
+            "scope": "central",
+            "sha256": "b9fb4ed80cfbbe5e81ba0d443cd58be98d5136b45f6f025b368a94eecd2695bb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000001_drop_legacy_demo_codes_columns",
+            "path": "database/migrations/2026_04_19_000001_drop_legacy_demo_codes_columns.php",
+            "scope": "central",
+            "sha256": "74eb0f8c8194a219314c2e9365b00f1b845deb460e00540721b1655edf27d866",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000001_update_newsletter_recipients_for_segmentation",
+            "path": "database/migrations/2026_04_19_000001_update_newsletter_recipients_for_segmentation.php",
+            "scope": "central",
+            "sha256": "cd85fa954581edfdadb963ccbe7ec3c92f482d6d96734c1dc35f90dae53325fc",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_19_000002_fix_demo_voter_slug_steps_id_column",
+            "path": "database/migrations/2026_04_19_000002_fix_demo_voter_slug_steps_id_column.php",
+            "scope": "central",
+            "sha256": "ccec55a166f720ba7f7a6a6a3dd605c7e2028e0d6489aca8e74626a4cc470933",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_20_180659_add_integrity_columns_to_votes",
+            "path": "database/migrations/2026_04_20_180659_add_integrity_columns_to_votes.php",
+            "scope": "central",
+            "sha256": "263e7a780ce556345acdadc9379a405217438d92dd16be16a010ae99b42dfdd7",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_20_214903_add_results_published_at_to_elections_table",
+            "path": "database/migrations/2026_04_20_214903_add_results_published_at_to_elections_table.php",
+            "scope": "central",
+            "sha256": "daed65cf24f2be5cbce67b57117b8ab2bb7c921743c7740bf21f4ecb470d770d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_20_214908_create_receipt_codes_table",
+            "path": "database/migrations/2026_04_20_214908_create_receipt_codes_table.php",
+            "scope": "central",
+            "sha256": "a5333a651d094c4a04a1ce89635bc6aa8255f0b276da2a19a5309c20e98a9b9f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_21_181032_add_election_state_machine_to_elections_table",
+            "path": "database/migrations/2026_04_21_181032_add_election_state_machine_to_elections_table.php",
+            "scope": "central",
+            "sha256": "1e299a4df7d1a5e9741c2bc69e99edacd7380df86778ec3fd1bac9158ebe72c6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_21_185000_add_rejection_reason_to_candidacies_table",
+            "path": "database/migrations/2026_04_21_185000_add_rejection_reason_to_candidacies_table.php",
+            "scope": "central",
+            "sha256": "4f7726f2ec6f5ec6e478cee29a5c7d2d167942d86d79f660bc9597b1b35c6723",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_22_000001_create_election_state_transitions_table",
+            "path": "database/migrations/2026_04_22_000001_create_election_state_transitions_table.php",
+            "scope": "central",
+            "sha256": "0144fe595757dec846cdefbc15da048149d654e5c41e4e164edb74342859dd5f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_22_000002_create_election_audit_logs_table",
+            "path": "database/migrations/2026_04_22_000002_create_election_audit_logs_table.php",
+            "scope": "central",
+            "sha256": "ce2dff9c8a2e9c76de62299d7586c64ca4fc50ccba4220aed05c2edd1b4ee562",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_22_000003_add_locking_columns_to_elections_table",
+            "path": "database/migrations/2026_04_22_000003_add_locking_columns_to_elections_table.php",
+            "scope": "central",
+            "sha256": "50febe77b721d005eedc378c111008c03cd176a4ed4b9b6a63845220132e69d3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_25_000001_add_business_condition_columns_to_elections",
+            "path": "database/migrations/2026_04_25_000001_add_business_condition_columns_to_elections.php",
+            "scope": "central",
+            "sha256": "4a4e74d874a23ad4a7ca6cef40717e929471cc2f1585597764318dcd0a9ec802",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_26_004809_add_state_column_to_elections_table",
+            "path": "database/migrations/2026_04_26_004809_add_state_column_to_elections_table.php",
+            "scope": "central",
+            "sha256": "42ba2a180a8304c1d7b7c57fbbdb15ac06e7e9165f75e1bf505b4eeaaf4f82a2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_26_012325_add_approval_fields_to_elections_table",
+            "path": "database/migrations/2026_04_26_012325_add_approval_fields_to_elections_table.php",
+            "scope": "central",
+            "sha256": "9f61f2e27ca026574ca2f841069f713a82d1c39cf511233c156c52c40296f124",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_26_add_committee_role_to_election_memberships",
+            "path": "database/migrations/2026_04_26_add_committee_role_to_election_memberships.php",
+            "scope": "central",
+            "sha256": "2bcb503367aae97545b973d0de73e3cc756f9a6d8709607133ab1abb14e0069e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_27_200451_add_expected_voter_count_to_elections_table",
+            "path": "database/migrations/2026_04_27_200451_add_expected_voter_count_to_elections_table.php",
+            "scope": "central",
+            "sha256": "a6449b94bef908d77f5e708b58bea9d9d82b17ac247a38f9ee342013f6008fe5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_27_215422_add_is_super_admin_to_users_table",
+            "path": "database/migrations/2026_04_27_215422_add_is_super_admin_to_users_table.php",
+            "scope": "central",
+            "sha256": "5f11be3a2d465a30c7e7de9fab6b82c6875de4168ab18c17332f6dafa64891df",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_27_220725_replace_is_super_admin_with_platform_role",
+            "path": "database/migrations/2026_04_27_220725_replace_is_super_admin_with_platform_role.php",
+            "scope": "central",
+            "sha256": "ac9559dd8e8dc46201b2a6a019e65f98b3350d61196255c6466e5ba86360d308",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_29_182744_add_is_committee_member_to_users_table",
+            "path": "database/migrations/2026_04_29_182744_add_is_committee_member_to_users_table.php",
+            "scope": "central",
+            "sha256": "d1ebaf899f7ed7038b6fd78baee5c08035d3964f390eed753ddee9d7f20db424",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_04_29_190020_add_voting_time_columns_to_demo_voter_slugs_table",
+            "path": "database/migrations/2026_04_29_190020_add_voting_time_columns_to_demo_voter_slugs_table.php",
+            "scope": "central",
+            "sha256": "462dc9dee37063d5989ae85a238a2e4d36cbae89531c11e32ffcfa6b9cdd1ddb",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_01_add_default_language_to_organisations",
+            "path": "database/migrations/2026_05_01_add_default_language_to_organisations.php",
+            "scope": "central",
+            "sha256": "00a35a63cd2d00066dd2902ee440a332da5c695dbf71127ae097319681a09e61",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_03_000001_create_membership_payments_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_03_000001_create_membership_payments_table.php",
+            "scope": "central",
+            "sha256": "a736ce470cf60459bd80827b62131d332506bacb0457812212964c93953f98a7",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_03_140057_add_personal_info_to_members_table",
+            "path": "database/migrations/2026_05_03_140057_add_personal_info_to_members_table.php",
+            "scope": "central",
+            "sha256": "622afe02de5424557a684a4a1beef6e14594f786af13f598dc6e66dafab86332",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_04_000001_add_geographic_scope_to_organisations",
+            "path": "database/migrations/2026_05_04_000001_add_geographic_scope_to_organisations.php",
+            "scope": "central",
+            "sha256": "d214cc2fe534d7216a81ada4a53a52d60aea8a503310197abadea0346984a2b2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_04_000001_create_outbox_events_table",
+            "path": "database/migrations/2026_05_04_000001_create_outbox_events_table.php",
+            "scope": "central",
+            "sha256": "2de072c2b8129cc2f86408bddd117e8c91da7ed2899a196a2418f9c5cbd441ee",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_04_000002_add_unique_transaction_reference_constraint",
+            "path": "database/migrations/2026_05_04_000002_add_unique_transaction_reference_constraint.php",
+            "scope": "central",
+            "sha256": "7fa52891ce54d6af4d237c050cae56a30a2fb0a2ce84787667c1cb2168331d4c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_04_000003_add_amount_currency_to_membership_fees",
+            "path": "database/migrations/2026_05_04_000003_add_amount_currency_to_membership_fees.php",
+            "scope": "central",
+            "sha256": "f370fb7fc301af9856c9ce17abe4df87688e1fcc525c12cdea76ebe85e205aad",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_04_add_metadata_to_incomes_table",
+            "path": "database/migrations/2026_05_04_add_metadata_to_incomes_table.php",
+            "scope": "central",
+            "sha256": "5d6a50fc37f1f6677f7d67639657983a48eba1c0718bd5226e1449cf49128df4",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_05_000001_add_slug_to_committees_table",
+            "path": "database/migrations/2026_05_05_000001_add_slug_to_committees_table.php",
+            "scope": "central",
+            "sha256": "ea3d6a2782f51226de725e250c06934ccc46fab2eb98bf5376dc0456cf2b24a8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_05_000002_add_geographic_levels_to_organisations",
+            "path": "database/migrations/2026_05_05_000002_add_geographic_levels_to_organisations.php",
+            "scope": "central",
+            "sha256": "970978ccf8dfc7162caab223e58f292999f44e5209cdc3c96dd4c1b3f83854bd",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_06_000001_create_committee_structures_tables",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_06_000001_create_committee_structures_tables.php",
+            "scope": "central",
+            "sha256": "5f23ed20511af6e6157053ddb2e0a8c57f00e42052b4d85aa22e8980b7dfe3c0",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_06_000001_create_regions_tables",
+            "path": "database/migrations/2026_05_06_000001_create_regions_tables.php",
+            "scope": "central",
+            "sha256": "4e2ae9604258b2a93de80e9c0e0961a9cabac6dd22e715732f4f7eb9d2562e2d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_06_000002_add_geo_columns_to_committees",
+            "path": "database/migrations/2026_05_06_000002_add_geo_columns_to_committees.php",
+            "scope": "central",
+            "sha256": "3fb83394a43fb2c9a45ccfedc5007ab2e790e87e687c6c89cf3bf7a82a0df188",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_06_000003_add_unique_active_structure_constraint",
+            "path": "database/migrations/2026_05_06_000003_add_unique_active_structure_constraint.php",
+            "scope": "central",
+            "sha256": "d11ad90c873c0b054c88bb36fb215d5e47783f2911d64cc8ed98f1d6add0825c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000000_add_parent_structure_id_column",
+            "path": "database/migrations/landlord/2026_05_07_000000_add_parent_structure_id_column.php",
+            "scope": "central",
+            "sha256": "302afd78c39ca7668aa1028f296615cf7b30d9b13abb0d027d62b44eab940749",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000001_add_governance_snapshot_columns_to_committees",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_07_000001_add_governance_snapshot_columns_to_committees.php",
+            "scope": "central",
+            "sha256": "c15e6b4f767eff558d1cd5a4bc76567fd35b3f7a6bf54fa10f833269648d1f5c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000001_add_governance_status_to_organisations",
+            "path": "database/migrations/2026_05_07_000001_add_governance_status_to_organisations.php",
+            "scope": "central",
+            "sha256": "8fb82d94e2d4dccd0f6dc3198d3755f6f02f63c5c03062e1fa837466f01ba520",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000001_add_snapshot_columns_to_committees",
+            "path": "database/migrations/2026_05_07_000001_add_snapshot_columns_to_committees.php",
+            "scope": "central",
+            "sha256": "0c26ee89c57cada070c07a0ecbd2cbf43ad011e02e4ba0b1bdba89ec2036cf09",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000001_enforce_governance_epoch_integrity",
+            "path": "database/migrations/landlord/2026_05_07_000001_enforce_governance_epoch_integrity.php",
+            "scope": "central",
+            "sha256": "66b52683862c4630c6dfc9087232e8ffb322e4dafbedc2fb0c5dd3cd3b4de522",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000002_add_activation_metadata_to_committee_structures",
+            "path": "database/migrations/2026_05_07_000002_add_activation_metadata_to_committee_structures.php",
+            "scope": "central",
+            "sha256": "f3f4c668712176de2f27d1ff036f44d263f5c95cd059997ffc9ad6f536cd78f4",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000002_refine_governance_snapshot_semantics",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_07_000002_refine_governance_snapshot_semantics.php",
+            "scope": "central",
+            "sha256": "dc507295d9ef2c9f44ff1cbc69a50c370150635d04c4aeab23b8a6626769ee43",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000003_add_code_to_committee_structure_levels",
+            "path": "database/migrations/2026_05_07_000003_add_code_to_committee_structure_levels.php",
+            "scope": "central",
+            "sha256": "a94491f438ecdbc6137807b1dc990b1df36ac8cd27debb660093facb02c2be62",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_07_000004_make_level_column_nullable",
+            "path": "database/migrations/2026_05_07_000004_make_level_column_nullable.php",
+            "scope": "central",
+            "sha256": "1a5aaf9b7454e328fd7bb2e081c57fe9061c18609b129932805cc7299dfc9ca5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_08_000001_create_governance_decisions_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_08_000001_create_governance_decisions_table.php",
+            "scope": "central",
+            "sha256": "250022f11fd0481b569f52373002fa68bae2033fc24c9f638afa96ee9acc3f5d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000001_create_committee_governance_projections_table",
+            "path": "database/migrations/2026_05_10_000001_create_committee_governance_projections_table.php",
+            "scope": "central",
+            "sha256": "9b360086fac15990f2db958806305c11e138ef966cf0f51bd05406f6388e71f1",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000002_create_processed_events_table",
+            "path": "database/migrations/2026_05_10_000002_create_processed_events_table.php",
+            "scope": "central",
+            "sha256": "2732c3f9c1d3b07736f86998f40eefd495496e6d8736bda13282ff63465b9032",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000003_add_governance_snapshot_fields_to_projections",
+            "path": "database/migrations/2026_05_10_000003_add_governance_snapshot_fields_to_projections.php",
+            "scope": "central",
+            "sha256": "d8ae98a3f3e42dd83363874832d25d895dad6dd39933b9c43552cbb88cc37665",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000004_create_projection_rebuild_runs_table",
+            "path": "app/Contexts/Governance/Infrastructure/Database/Migrations/Landlord/2026_05_10_000004_create_projection_rebuild_runs_table.php",
+            "scope": "central",
+            "sha256": "95d943118d8977d441376cae8ba3e48ce6365bc19e2ffd2ea93974862c15a6d5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000005_add_projection_freshness_metadata",
+            "path": "app/Contexts/Governance/Infrastructure/Database/Migrations/Landlord/2026_05_10_000005_add_projection_freshness_metadata.php",
+            "scope": "central",
+            "sha256": "a4c9931d50fa83da0e759184960396f50c0d5e80744d43b2cd452df7a70a7841",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000010_create_governance_level_definitions_table",
+            "path": "database/migrations/2026_05_10_000010_create_governance_level_definitions_table.php",
+            "scope": "central",
+            "sha256": "b54113ba4fae6c5a51f158985d79c7fe639204a6ca850d8d3a8c6b023ee598b5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_10_000011_add_election_type_and_status_to_voter_registrations",
+            "path": "database/migrations/2026_05_10_000011_add_election_type_and_status_to_voter_registrations.php",
+            "scope": "central",
+            "sha256": "e33f81a5207876518fc2fd68aabe04dd87a3d669cebb1c28f96f0ff7a38c5c5d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_11_000001_add_version_to_geo_administrative_units",
+            "path": "app/Contexts/Geography/Infrastructure/Database/Migrations/Landlord/2026_05_11_000001_add_version_to_geo_administrative_units.php",
+            "scope": "central",
+            "sha256": "c08035522c85eefa0d592180e1c13306defc72cdc9bbdb0ea203d01f94313b11",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_11_213435_fix_election_officers_unique_constraint",
+            "path": "database/migrations/2026_05_11_213435_fix_election_officers_unique_constraint.php",
+            "scope": "central",
+            "sha256": "93bdd54cf01ac4f2b359a9dbff6c1d9bbb6ccdd11639d5bc5fb9d02b86ae708f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_12_000001_create_constitutional_committees_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_12_000001_create_constitutional_committees_table.php",
+            "scope": "central",
+            "sha256": "ebd0fb26ec083ac93cda6ec84410441d08f1953483a0f129e2ea08ad2e45a71f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_000001_add_geo_unit_id_to_committees",
+            "path": "database/migrations/2026_05_13_000001_add_geo_unit_id_to_committees.php",
+            "scope": "central",
+            "sha256": "0b87272869a5205822a34e0558e8e5952cf5861ee76f588ecf55c1f17324e3fe",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_000001_add_residence_geo_unit_id_to_members",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_13_000001_add_residence_geo_unit_id_to_members.php",
+            "scope": "central",
+            "sha256": "8acbab52818b0c35d8344b3cc66ea583249aae2a17a6a61b8d8b13ae42f0d532",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_000003_add_canonical_geo_id_to_committees",
+            "path": "database/migrations/2026_05_13_000003_add_canonical_geo_id_to_committees.php",
+            "scope": "central",
+            "sha256": "2410e1933aa9a9823c0ff5f50335ae00615f9f53b332de278906cf174c738242",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_134247_make_geo_administrative_units_country_code_nullable",
+            "path": "database/migrations/2026_05_13_134247_make_geo_administrative_units_country_code_nullable.php",
+            "scope": "central",
+            "sha256": "1768bd5ea31cb0c2e33774857021d6e32114b5d4085a65b95b4a6b847bc547f3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_134529_add_organisation_id_to_geo_administrative_units",
+            "path": "database/migrations/2026_05_13_134529_add_organisation_id_to_geo_administrative_units.php",
+            "scope": "central",
+            "sha256": "d1e5df3028ef2f51499a6f1d76d743d8b69c313e9a18cacaa34cf607e05ce705",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_143004_add_governance_columns_to_committees",
+            "path": "database/migrations/2026_05_13_143004_add_governance_columns_to_committees.php",
+            "scope": "central",
+            "sha256": "5dd35c977bfe376cac9eb823f8abc65ce2198756e150ae895c89be51e6dcf146",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_13_143633_make_committees_type_nullable",
+            "path": "database/migrations/2026_05_13_143633_make_committees_type_nullable.php",
+            "scope": "central",
+            "sha256": "9a826884cee7137e44c2581ecec98d6ac87d62084b3c9f58b72b25b37b46ad10",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_14_000001_add_residence_geo_unit_id_to_users",
+            "path": "database/migrations/2026_05_14_000001_add_residence_geo_unit_id_to_users.php",
+            "scope": "central",
+            "sha256": "875464d3cfa2e25dcbda201ad72d3f723d317d2030401ce5f7adedf875aa2895",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_14_000001_create_committee_associations_table",
+            "path": "database/migrations/2026_05_14_000001_create_committee_associations_table.php",
+            "scope": "central",
+            "sha256": "46c7c9fd839b026569616a30dd49cd4670a1e76bfa093ad0ba554fc7cae19d19",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_14_000001_create_committee_membership_applications_table",
+            "path": "app/Contexts/Membership/Infrastructure/Database/Migrations/Tenant/2026_05_14_000001_create_committee_membership_applications_table.php",
+            "scope": "central",
+            "sha256": "247b269b31d9a315651f0da64ed182b4963315dc048c3c39bf62b7362480ed88",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_14_000002_add_lineage_id_to_committee_associations",
+            "path": "database/migrations/2026_05_14_000002_add_lineage_id_to_committee_associations.php",
+            "scope": "central",
+            "sha256": "00a1167e1185626a44d766dda62bd0469b551126f922796de94caf59ba2825e6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000000_add_fee_state_to_members_table",
+            "path": "database/migrations/2026_05_16_000000_add_fee_state_to_members_table.php",
+            "scope": "central",
+            "sha256": "df8609341e502bb308bde84e935afc8478058d00f42b24a7c29e0b6349fc2839",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000000_create_committee_member_projection_table",
+            "path": "database/migrations/2026_05_16_000000_create_committee_member_projection_table.php",
+            "scope": "central",
+            "sha256": "13a54238eb45a8a7115919af851f80e8029e9f1ee1a417b319c2894690007112",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000000_make_organisation_user_id_nullable_in_members",
+            "path": "database/migrations/2026_05_16_000000_make_organisation_user_id_nullable_in_members.php",
+            "scope": "central",
+            "sha256": "afddb688fa693707957833102a662ad1ce3f3d88ad289cd15356172ef102f24f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000001_change_committee_id_to_string_in_projection",
+            "path": "database/migrations/2026_05_16_000001_change_committee_id_to_string_in_projection.php",
+            "scope": "central",
+            "sha256": "bbde0630f6ef4b3b10f8e32428baa1c60dd205d211022a5ae6c0990e9fa17b00",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000002_add_member_denormalization_to_projection",
+            "path": "database/migrations/2026_05_16_000002_add_member_denormalization_to_projection.php",
+            "scope": "central",
+            "sha256": "b7d14fff2209d00f117ee8a9a1adb427e5d59c646fa12d200c091397a6d937f9",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_000003_add_role_to_committee_member_projection",
+            "path": "database/migrations/2026_05_16_000003_add_role_to_committee_member_projection.php",
+            "scope": "central",
+            "sha256": "65d7debdaf810a20e9a42b62220990f9088fc3f9255fddfbf8d260499fd63d0d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_16_201226_create_member_directories_table",
+            "path": "database/migrations/2026_05_16_201226_create_member_directories_table.php",
+            "scope": "central",
+            "sha256": "feae602a36df9c109e60e1715e9e5b3e91f159f42cb62944ddf5ec29cd8bea55",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_19_000001_harden_election_memberships_for_election_only_mode",
+            "path": "database/migrations/2026_05_19_000001_harden_election_memberships_for_election_only_mode.php",
+            "scope": "central",
+            "sha256": "eb6db8437c598b05cb2f98aedcb166e63a63151b398056928209c7baaf70ddf0",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_19_211617_add_timezone_to_organisations",
+            "path": "database/migrations/2026_05_19_211617_add_timezone_to_organisations.php",
+            "scope": "central",
+            "sha256": "ccc9b87704203308422326e4b07b17f43a5ccca8077e7404acde1c2b005fb0d5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_19_211659_add_timezone_to_elections",
+            "path": "database/migrations/2026_05_19_211659_add_timezone_to_elections.php",
+            "scope": "central",
+            "sha256": "20f79a0cde9360185a863fef963e737e38b8e9162155fe24ab67c390ad3ed52f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_19_215036_fix_election_memberships_unique_index_mysql_compat",
+            "path": "database/migrations/2026_05_19_215036_fix_election_memberships_unique_index_mysql_compat.php",
+            "scope": "central",
+            "sha256": "af0f768e2a286005e0c03ddc57c3d6eb2063757a26a2d0c476686264d7ccd67f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_20_000001_create_dead_letter_queue_table",
+            "path": "database/migrations/2026_05_20_000001_create_dead_letter_queue_table.php",
+            "scope": "central",
+            "sha256": "84be0a703060f4dc45216ae2b69ad6c17e9a99695f9e7f905250d1b02c70979b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_20_085627_fix_election_memberships_unique_index_mysql_compat",
+            "path": "database/migrations/2026_05_20_085627_fix_election_memberships_unique_index_mysql_compat.php",
+            "scope": "central",
+            "sha256": "c0224749dd1f1a309c75f91d55469ebfa0d7945bdd49a0668d0198aa40c1df9c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_22_000000_add_setup_started_at_to_elections_table",
+            "path": "database/migrations/2026_05_22_000000_add_setup_started_at_to_elections_table.php",
+            "scope": "central",
+            "sha256": "e3e6cca66a7ec4ef82770ce38d00dc3ad9ff84d39b45f701ceb1dcd0af8d88a6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_22_000001_add_archived_at_to_elections_table",
+            "path": "database/migrations/2026_05_22_000001_add_archived_at_to_elections_table.php",
+            "scope": "central",
+            "sha256": "af71568af1aa3b1bda743a75613c81c452a701df97dea26de28788cb8434c450",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_22_000002_add_suspension_fields_to_elections_table",
+            "path": "database/migrations/2026_05_22_000002_add_suspension_fields_to_elections_table.php",
+            "scope": "central",
+            "sha256": "f63a3f304f43cc8b3edbed8f0c41d614aff607e99adc6bba00028e5f46666978",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_22_000003_add_suspension_governance_metadata_to_elections_table",
+            "path": "database/migrations/2026_05_22_000003_add_suspension_governance_metadata_to_elections_table.php",
+            "scope": "central",
+            "sha256": "a0d2b292928f3fa7c7275ca26002bf1936f0a3e4e9a2d13d2431e6385a5d6b0e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_25_000000_add_voter_source_strategy_to_elections",
+            "path": "database/migrations/2026_05_25_000000_add_voter_source_strategy_to_elections.php",
+            "scope": "central",
+            "sha256": "04d0df0ef9b0aa6ad1719dc8afd47cf054122d129bdc26f53e38923aa171892d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_26_000000_add_constitutional_security_strategy_to_elections",
+            "path": "database/migrations/2026_05_26_000000_add_constitutional_security_strategy_to_elections.php",
+            "scope": "central",
+            "sha256": "deea8619cec2d63d6ca573c726e49abf2c0f73679025a1e08995fe5e82ba32c6",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_26_000001_create_election_security_events_table",
+            "path": "database/migrations/2026_05_26_000001_create_election_security_events_table.php",
+            "scope": "central",
+            "sha256": "8e2f141c1e4da5e7f93045c5c35557489884b215a4a3e6c04ebd694029f02020",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_26_000002_add_security_articles_snapshot_to_elections",
+            "path": "database/migrations/2026_05_26_000002_add_security_articles_snapshot_to_elections.php",
+            "scope": "central",
+            "sha256": "a9f16eb6d4c8e5dbb3848fa2f1b168d106a48a870c33489cdcd6d69c632bb200",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_27_120000_add_trust_columns_to_elections",
+            "path": "database/migrations/2026_05_27_120000_add_trust_columns_to_elections.php",
+            "scope": "central",
+            "sha256": "fa9034959668d4e937e05be9e2e7966451dc10bedc27e9c32f022eb5648e3fad",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_27_120001_ensure_election_security_events_schema",
+            "path": "database/migrations/2026_05_27_120001_ensure_election_security_events_schema.php",
+            "scope": "central",
+            "sha256": "c2d32f486d80ff318f40c14632bf3b7193429cd5fc395a0a0fd1717094eda699",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_27_120002_add_evaluation_summary_to_election_security_events",
+            "path": "database/migrations/2026_05_27_120002_add_evaluation_summary_to_election_security_events.php",
+            "scope": "central",
+            "sha256": "a2fc1a7f7492b3070851da822fabe133079f43a153be62fcbf29e21f65c713af",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_28_000000_create_constitutional_divergence_tables",
+            "path": "database/migrations/2026_05_28_000000_create_constitutional_divergence_tables.php",
+            "scope": "central",
+            "sha256": "faf07ef964318993ae4677a324c6e2276cdc8f54a8591c6df2d41606faa11578",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_05_30_215300_add_missing_columns_to_demo_codes_table",
+            "path": "database/migrations/2026_05_30_215300_add_missing_columns_to_demo_codes_table.php",
+            "scope": "central",
+            "sha256": "76f9a06f185554fcb244a35ca96d5c7160bc1ed16add16ae7b9cb5fabc878c70",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_06_27_000001_create_determinations_table",
+            "path": "app/Contexts/Adjudication/Infrastructure/Database/Migrations/Tenant/2026_06_27_000001_create_determinations_table.php",
+            "scope": "central",
+            "sha256": "12ee03803279082087270f309d1681d7af019291b79f7393da951fe10df7a130",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_06_000001_create_inbox_events_table",
+            "path": "database/migrations/2026_07_06_000001_create_inbox_events_table.php",
+            "scope": "central",
+            "sha256": "69041cf56e28b002998ae21693392678ef8cd5f7a2e6ab078e620062092637be",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_08_000001_add_contested_outcome_to_determinations",
+            "path": "app/Contexts/Adjudication/Infrastructure/Database/Migrations/Tenant/2026_07_08_000001_add_contested_outcome_to_determinations.php",
+            "scope": "central",
+            "sha256": "aba57c98a12e6dc9580fbdd67f9bacbf8ad79519c3c5438a6a9a4f4d0049aa9c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_08_000002_create_election_applied_determinations_table",
+            "path": "app/Contexts/Election/Infrastructure/Database/Migrations/Tenant/2026_07_08_000002_create_election_applied_determinations_table.php",
+            "scope": "central",
+            "sha256": "bb430a22946396a19ee3008f40445619f3ec97e3e53cbb5b8d71f9333b41e6a2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_09_000001_create_challenges_table",
+            "path": "app/Contexts/Contestation/Infrastructure/Database/Migrations/Tenant/2026_07_09_000001_create_challenges_table.php",
+            "scope": "central",
+            "sha256": "2e894e6f74f001b35c172cd11f8d6bf3818b83e9b66ef1bb4116859c2ba98d38",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_10_000001_add_provenance_to_outbox_events",
+            "path": "database/migrations/2026_07_10_000001_add_provenance_to_outbox_events.php",
+            "scope": "central",
+            "sha256": "e2e80232873782fd87537c55ad0c31072dbf8958232377c1051f02f0b94ecb1a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_07_30_000001_create_adjudication_processes_table",
+            "path": "app/Contexts/Adjudication/Infrastructure/Database/Migrations/Tenant/2026_07_30_000001_create_adjudication_processes_table.php",
+            "scope": "central",
+            "sha256": "e4d4036affc3bb96dcfac4df9c17d4df0a511ae3ba37a84220edefefd2fa7767",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_08_03_000001_add_issuance_context_to_adjudication_processes_table",
+            "path": "app/Contexts/Adjudication/Infrastructure/Database/Migrations/Tenant/2026_08_03_000001_add_issuance_context_to_adjudication_processes_table.php",
+            "scope": "central",
+            "sha256": "68ff184592cdea1b773ac989bc201f6e6338f177d0af7536c59e1877311b4ee4",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_09_14_081219_add_last_login_at_to_users_table",
+            "path": "database/migrations/2026_09_14_081219_add_last_login_at_to_users_table.php",
+            "scope": "central",
+            "sha256": "76ba086ad928e37f2a0dc78acccd7cf332fd6f8abe124481e31c16f70f05ef17",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_04_000001_add_voter_admission_policy_to_elections_table",
+            "path": "database/migrations/2026_10_04_000001_add_voter_admission_policy_to_elections_table.php",
+            "scope": "central",
+            "sha256": "ddb6d229c12a8723f0116a7f599003fc00b5bd74937fc61bfee9befe8acfad1a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_04_000002_add_admission_evidence_fields_to_voter_verifications_table",
+            "path": "database/migrations/2026_10_04_000002_add_admission_evidence_fields_to_voter_verifications_table.php",
+            "scope": "central",
+            "sha256": "8682fff779ced4e075573170a43aeaf8241c30c2921665414eff9bea024d183f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_06_000001_create_voter_ip_verifications_table",
+            "path": "database/migrations/2026_10_06_000001_create_voter_ip_verifications_table.php",
+            "scope": "central",
+            "sha256": "ace0388b5ae761969ea1c5cb5e0aec7f16f85b82c363e74a91c87f6c2e31807f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_06_000002_add_ip_verification_enabled_to_elections",
+            "path": "database/migrations/2026_10_06_000002_add_ip_verification_enabled_to_elections.php",
+            "scope": "central",
+            "sha256": "6bf6d8c097f3fb1839a3545a10134de29e826c0de50aa421baa2402cbb322387",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_06_000003_add_ip_binding_enabled_to_elections",
+            "path": "database/migrations/2026_10_06_000003_add_ip_binding_enabled_to_elections.php",
+            "scope": "central",
+            "sha256": "1912fd863aab1972fac9fcf0de8eba1f4443b30da078789f7f0be18dc230ffd7",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_09_100000_create_org_membership_tables",
+            "path": "database/migrations/2026_10_09_100000_create_org_membership_tables.php",
+            "scope": "central",
+            "sha256": "df01ba4383dc6de3a97feb9f0ac34694ed2a4f2dc8becc5a0b6aa3c023fe6536",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_10_12_000001_replace_voter_slugs_pair_unique_with_active_partial_index",
+            "path": "database/migrations/2026_10_12_000001_replace_voter_slugs_pair_unique_with_active_partial_index.php",
+            "scope": "central",
+            "sha256": "b64838992a1544b746dcb95bd6d7494125310d82fa06522bdff1c82cddde50a2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_02_180000_normalise_org_membership_commands",
+            "path": "database/migrations/2026_11_02_180000_normalise_org_membership_commands.php",
+            "scope": "central",
+            "sha256": "a98dc8d072456288ff51da8fee55936ee3ad55d4baf7ba44a202d130ff69f604",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_03_120000_extend_org_membership_facts_for_corrections",
+            "path": "database/migrations/2026_11_03_120000_extend_org_membership_facts_for_corrections.php",
+            "scope": "central",
+            "sha256": "00ad9ab2bf84b2064f10ecd07f81934d9706520b2a7ae9188ad9174e5b911124",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_12_130000_create_org_membership_ledger_clocks_table",
+            "path": "database/migrations/2026_11_12_130000_create_org_membership_ledger_clocks_table.php",
+            "scope": "central",
+            "sha256": "c3c4c06b3287fa21a0f0cdab681c63483a5c928412d7f42e1d0074b40fd643c1",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_100000_create_identity_minimal_persons_and_context_refs",
+            "path": "database/migrations/2026_11_13_100000_create_identity_minimal_persons_and_context_refs.php",
+            "scope": "central",
+            "sha256": "ff7c5172af25a473be7ba531d5aba59d2c9f262b8ad674f6abf0e2712b9b13a2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_120000_create_refgeo_publication_stream",
+            "path": "database/migrations/2026_11_13_120000_create_refgeo_publication_stream.php",
+            "scope": "central",
+            "sha256": "021a4a7fedce19f6ad9683946216c06407a9ce1d43aaac1c38a0fab8c3f47b13",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_130000_create_refgeo_revisions",
+            "path": "database/migrations/2026_11_13_130000_create_refgeo_revisions.php",
+            "scope": "central",
+            "sha256": "86a7f0224beca982079cec28ac8dfc553b2b2369ffa7e28aeb10d22f4f592ba3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_140000_freeze_refgeo_claims_with_before_images",
+            "path": "database/migrations/2026_11_13_140000_freeze_refgeo_claims_with_before_images.php",
+            "scope": "central",
+            "sha256": "205c7bbdf29576e46d28bcc709a78ebe30d4ec26e23f5d94b2cb4715347f01e3",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_150000_close_published_refgeo_revisions",
+            "path": "database/migrations/2026_11_13_150000_close_published_refgeo_revisions.php",
+            "scope": "central",
+            "sha256": "195a2592ea506a3414ec15fb5abdfac642d6244434236452d0573932851d0523",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_170000_create_platform_served_organisations",
+            "path": "database/migrations/2026_11_13_170000_create_platform_served_organisations.php",
+            "scope": "central",
+            "sha256": "1ae98ff6d7c98011b3574995e78b72f1a0f9c90a818f7f5fbe6f86884ec876e8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_180000_create_refgeo_candidates",
+            "path": "database/migrations/2026_11_13_180000_create_refgeo_candidates.php",
+            "scope": "central",
+            "sha256": "0c04ca53c66613af92aaafb161180c5bfc32fb25040750b4473e4d0495b1d44f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_181000_one_candidate_per_proposed_revision",
+            "path": "database/migrations/2026_11_13_181000_one_candidate_per_proposed_revision.php",
+            "scope": "central",
+            "sha256": "5c449b691981ee28823c573bf555be79edac761c9caea39c4ecbf9aa8f59a6ad",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_13_190000_create_refgeo_objections",
+            "path": "database/migrations/2026_11_13_190000_create_refgeo_objections.php",
+            "scope": "central",
+            "sha256": "c98597b714d0cd565c319ca8544fdd4c38ee4870c3b67745aa40cef3064ceabd",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_100000_add_refgeo_governance_notices",
+            "path": "database/migrations/2026_11_14_100000_add_refgeo_governance_notices.php",
+            "scope": "central",
+            "sha256": "24eaeb1ee803818a01f1326b187713cbade815535ba295712dee39f20f176bb1",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_110000_refgeo_findings_resolved_once",
+            "path": "database/migrations/2026_11_14_110000_refgeo_findings_resolved_once.php",
+            "scope": "central",
+            "sha256": "ef78b74837e7c8e9b4c79897e55f86e53c002e4adb8c564642aca635ad68e2a8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_300000_create_organisation_identity",
+            "path": "database/migrations/organisation/2026_11_14_300000_create_organisation_identity.php",
+            "scope": "organisation",
+            "sha256": "37e5a7bef9ed7b5d580aaee3b60eb0421fe38b3fc54c398bc2c37f91fd500a44",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_300100_create_org_membership_ledger",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_14_300100_create_org_membership_ledger.php",
+            "scope": "organisation",
+            "sha256": "7e269d435551ee898741f493b22eb7b171064ab7acdabae420c5c3fcf0f10d30",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_300200_create_ledger_clock_on_organisation_identity",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_14_300200_create_ledger_clock_on_organisation_identity.php",
+            "scope": "organisation",
+            "sha256": "7421257671090bd0d85b10095af6150423644679e9baa0bfca04cc53af5e613d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_300300_create_ledger_readiness_function",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_14_300300_create_ledger_readiness_function.php",
+            "scope": "organisation",
+            "sha256": "1276e94476c5f6531dc26f0915581be77583a511628d47eca322cbd5d2790dca",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_300400_create_outbox_events",
+            "path": "database/migrations/organisation/2026_11_14_300400_create_outbox_events.php",
+            "scope": "organisation",
+            "sha256": "b723bf4b56756aac27167c20e6973b0da7d988dcb6a7af3c595aa6ca419716a5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_310000_add_founding_application_to_platform_served_organisations",
+            "path": "database/migrations/2026_11_14_310000_add_founding_application_to_platform_served_organisations.php",
+            "scope": "central",
+            "sha256": "011673b9d6af50cc7f4aafe2e9a3ed9560ae20f27b055bbf0ca27645dc92967b",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_14_320000_create_organisation_jobs_table",
+            "path": "database/migrations/2026_11_14_320000_create_organisation_jobs_table.php",
+            "scope": "central",
+            "sha256": "f21884daefb777e7493859d93f3f407e3212c5a8e6e93f6f0a18a64f3066bf1c",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_300500_add_renew_to_org_membership_facts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_15_300500_add_renew_to_org_membership_facts.php",
+            "scope": "organisation",
+            "sha256": "1587f2ea258c6ce8fb3840652f62c2470d1847d83f2b5738a30f41050428cb31",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_300600_add_suspend_restore_to_org_membership_facts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_15_300600_add_suspend_restore_to_org_membership_facts.php",
+            "scope": "organisation",
+            "sha256": "323f1c87a3c99183f75ce7eb2981f4337852849697e39b251e0431fde28170fd",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_300700_create_org_membership_scheduled_resignations",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_15_300700_create_org_membership_scheduled_resignations.php",
+            "scope": "organisation",
+            "sha256": "32a510678548e676f6a059cdec0efe7a4f84b89c80178b3db55b850d31f1363e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_330000_create_platform_technical_operations",
+            "path": "database/migrations/2026_11_15_330000_create_platform_technical_operations.php",
+            "scope": "central",
+            "sha256": "5465849a19e7e8bed4425ba399818330e9bcdcf74375da0295d05c2e2cb134d5",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_340000_add_renew_to_org_membership_facts",
+            "path": "database/migrations/2026_11_15_340000_add_renew_to_org_membership_facts.php",
+            "scope": "central",
+            "sha256": "eccfd59418d176fa31e29ee5b283409a2d386d8712b7c1ccb8263403bdb8224a",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_350000_add_suspend_restore_to_org_membership_facts",
+            "path": "database/migrations/2026_11_15_350000_add_suspend_restore_to_org_membership_facts.php",
+            "scope": "central",
+            "sha256": "3654b1bd58bebbbd5bdca74a4a1b0a87a5caa6702b20423d445ee1b48fc64682",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_360000_create_org_membership_scheduled_resignations",
+            "path": "database/migrations/2026_11_15_360000_create_org_membership_scheduled_resignations.php",
+            "scope": "central",
+            "sha256": "788eb67a2bfebc0f5352bce681536c8b69773bd4f93dd93778c0822250db1db0",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_610000_create_identity_issued_references",
+            "path": "database/migrations/2026_11_15_610000_create_identity_issued_references.php",
+            "scope": "central",
+            "sha256": "fd04d9ed5730ad362c1270b64d9a4501768c157757c7948b4ebaee0cdf6c4789",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_620000_create_identity_claims_and_bindings",
+            "path": "database/migrations/2026_11_15_620000_create_identity_claims_and_bindings.php",
+            "scope": "central",
+            "sha256": "5a9152b73b366667f3f85c931398d3d2269bd40864f5a13ea6a7e93540fcae0e",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_15_630000_identity_redemption_and_claim_cleanup_safety",
+            "path": "database/migrations/2026_11_15_630000_identity_redemption_and_claim_cleanup_safety.php",
+            "scope": "central",
+            "sha256": "afc6e5ef0167a6e39cd4956eeee562241043dc00d29a931bfbabaebab844ca8d",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_300500_create_platform_migration_executions",
+            "path": "database/migrations/organisation/2026_11_16_300500_create_platform_migration_executions.php",
+            "scope": "organisation",
+            "sha256": "8acf72604b396bc6e11a3edf26a5c441722809d584267127199b4b8ba09a00a2",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_300800_add_correct_value_unlimited_to_org_membership_facts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_16_300800_add_correct_value_unlimited_to_org_membership_facts.php",
+            "scope": "organisation",
+            "sha256": "d18030daa179624a091e76b14b04fef8aa2a51d053c4647eaa4e4cf78e8e5bc8",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_300900_create_org_membership_push_receipts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_16_300900_create_org_membership_push_receipts.php",
+            "scope": "organisation",
+            "sha256": "3b2741f84786fac3c71d595597d4c40a965540ed2a804f8fed6f3648a6f25f77",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_301000_hold_future_governance_parts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_16_301000_hold_future_governance_parts.php",
+            "scope": "organisation",
+            "sha256": "716f268ce15427badbc7579022a22418f114b6f48fa61c17242c2ff7d2f4c12f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts",
+            "path": "database/migrations/2026_11_16_370000_add_correct_value_unlimited_to_org_membership_facts.php",
+            "scope": "central",
+            "sha256": "269fa2f3661b490ec999bc8bf9cb783cec59a4d76a3c7f467a0e8b8b7b75d98f",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_380000_create_platform_migration_executions",
+            "path": "database/migrations/2026_11_16_380000_create_platform_migration_executions.php",
+            "scope": "central",
+            "sha256": "9b078b5c84bee1065d8e19879aee088190f4a535f033eb0942f489ff8adfe797",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_390000_create_org_membership_push_receipts",
+            "path": "database/migrations/2026_11_16_390000_create_org_membership_push_receipts.php",
+            "scope": "central",
+            "sha256": "b3703cd352fb723b432333c6eeebd941123221594353300d3a1a5414345f0605",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_400000_add_refgeo_claims_slot_key_trigram_index",
+            "path": "database/migrations/2026_11_16_400000_add_refgeo_claims_slot_key_trigram_index.php",
+            "scope": "central",
+            "sha256": "c976d2ed1ea2306db870ee900fcc17f934141ac9abe1579095cd66afcac0c470",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_16_410000_hold_future_governance_parts",
+            "path": "database/migrations/2026_11_16_410000_hold_future_governance_parts.php",
+            "scope": "central",
+            "sha256": "5bb54858949e7d739a40271822e311d6db9b9dd1a71ff49aadfc9555a5d75cf9",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_17_301100_add_grouped_renewal_receipts",
+            "path": "app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_17_301100_add_grouped_renewal_receipts.php",
+            "scope": "organisation",
+            "sha256": "e942e933ed53af0717100140f8733c81a20f663ce3de068928e7a0f719ac6297",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        },
+        {
+            "migration": "2026_11_17_420000_add_grouped_renewal_receipts",
+            "path": "database/migrations/2026_11_17_420000_add_grouped_renewal_receipts.php",
+            "scope": "central",
+            "sha256": "42987f9d68f83d5342050aceb2f1cfa13469e9ebfcac7af5b51be42a90d246e9",
+            "approval": {
+                "ref": "D-254 baseline",
+                "by": "Human Arb Chief",
+                "at": "2026-11-18"
+            }
+        }
+    ]
+}

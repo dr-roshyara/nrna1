@@ -6,7 +6,7 @@
 | **Type / role** | runtime status reference (mutable); **updated at the end of every Session A step** (Principal instruction, 2026-11-18) |
 | **Steward** | Session A (backend). Session B updates its own frontend rows. |
 | **Authority** | **none.** It decides nothing. **The decision record** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), **the backlog** and **the evidence folders win where they differ.** Dated snapshots (e.g. `architecture/reviews/2026-11-16-four-context-status-baseline.md`, the decision pack `architecture/reviews/2026-11-18-principal-decision-pack-r1.md`) stay as history. |
-| **Last updated** | 2026-11-18, Session A, after D-287 (G1-1). Branch `election-flow-updated`; base HEAD `ed9f04b12` + the D-287 commit |
+| **Last updated** | 2026-11-18, Session A, after the G1-4 preparation. Branch `election-flow-updated` |
 
 **Status words used:**
 - **designed** (accepted design);
@@ -38,12 +38,13 @@
 | 2026-11-18 | database-free set | 1250 OK |
 | 2026-11-18 | Architecture | 369; **4 failures = known Election (PBDIGIT-358)** |
 | 2026-11-18 | Membership S2 rule tests (`ScheduledResignationTest`, `HeldExclusionTest`, `ApplyPushedPartTest`) | 21 / 7 / 46 OK |
+| 2026-11-18 | PBDIGIT-359 migration-approval control (unit / wiring / PostgreSQL) | 65 / 9 / 17 OK |
 
 ## 3. Decisions waiting for the Principal
 
 | ID | Question | Recommendation (not a decision) | Unblocks |
 |---|---|---|---|
-| **G1-4** | sign the migration baseline; accept PBDIGIT-359 | review evidence (re-verify first), then sign | every production migration; P-1 B |
+| **G1-4** | sign the migration baseline; accept PBDIGIT-359. **Prepared 2026-11-18:** re-verified; unsigned draft of 267 entries (42 new-model); brief `platform/reviews/2026-11-18-g1-4-migration-baseline-review-brief.md` | accept the control now; sign after confirming the 42 new-model migrations | every production migration; P-1 B |
 | **P-1** | who is Platform Owner (PBDIGIT-360) | B: audited Platform record | official Geography publication |
 | **P-3** | reference-data sources | accept CLDR 47; send M49 / ISO requests; supply Nepal documents | real Geography data |
 | **G1-3** | legacy application / fee / newsletter code freeze | needs a precise definition: development freeze vs. live operation | stops a second membership model |
@@ -67,4 +68,6 @@
 ## 5. Change log (newest first)
 
 - **2026-11-18:**
+  - **G1-4 preparation:** PBDIGIT-359 re-verified (65 / 9 / 17 OK); unsigned baseline manifest drafted (267 entries); review brief written. **Nothing signed; production still locked.**
+  - Principal Decision Pack R1 committed (`be41faa5b`).
   - **D-287:** Membership S2 accepted with conditions (MI-15f aligned with D-270; 200-member cap for release 1; P-O-1 … P-O-5 open in PBDIGIT-385). Document created.

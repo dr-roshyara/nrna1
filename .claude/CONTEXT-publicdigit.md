@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A, backend): **G1-4 prepared (nothing signed)**
+*Written by Claude (Session A). Additive.*
+- **PBDIGIT-359 re-verified:** unit 65, wiring 9, PostgreSQL 17, all OK.
+- **Unsigned baseline drafted:** `database/migration-approvals/manifest.json`, 267 entries.
+- **Brief:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-migration-baseline-review-brief.md`.
+- **Waiting on the Principal:**
+  - the G1-4 decision and the signature, on their own machine;
+  - then P-1, P-3, G1-3, the S3-1a authorisation.
+
 ## 📍 UPDATE (2026-11-18, Session A, backend): **G1-1 decided: Membership S2 ACCEPTED WITH CONDITIONS (D-287)**
 *Written by Claude (Session A). Additive.*
 - **Recorded:**
