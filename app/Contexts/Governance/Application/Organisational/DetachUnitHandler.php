@@ -46,6 +46,10 @@ final readonly class DetachUnitHandler
                 if ($organ === null) {
                     return ApplicationRefusal::UnknownOrgan;
                 }
+                $joint = JointCommitteeBasis::refusal($organ, Day::of($c->on), $c->basis);
+                if ($joint !== null) {
+                    return $joint;
+                }
                 $basis = $this->bases->resolve($organisation, $c->basis);
                 if (!$basis instanceof Basis) {
                     return $basis;

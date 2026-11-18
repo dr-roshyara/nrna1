@@ -32,7 +32,7 @@ $handler->handle(new RecordResolution($org, 'r-12', 'central-committee', 'sittin
 
 - `PartApplied` / `PartInapplicable`;
 - the DecisionLog and its order (S3-1c);
-- whether an evaluation authorises an act (S3-1d);
+- whether an evaluation covers a particular act (S3-1d). *A gap-declared or contradiction part is recorded, but it is never accepted as a basis (D-300, guide 07).*
 - filing rules documents (`FileRulesDocument`).
 
 ## Testing

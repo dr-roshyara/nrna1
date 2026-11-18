@@ -17,4 +17,8 @@ enum ApplicationRefusal: string
     case IdAlreadyUsed = 'id_already_used';
     /** D-66, D-145: abolition and the organ's end end terms as rule effects; a caller cannot claim them */
     case ReasonIsARuleEffect = 'reason_is_a_rule_effect';
+    /** D-300: the cited resolution part's competence is neither worked out nor asserted (a gap or a contradiction) */
+    case CompetenceNotEstablished = 'competence_not_established';
+    /** D-301: a joint committee is detached from a unit, or ended, only on a resolution part, never on evidence alone */
+    case JointCommitteeNeedsAResolution = 'joint_committee_needs_a_resolution';
 }

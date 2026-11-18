@@ -11,6 +11,8 @@ use App\Contexts\Governance\Application\Organisational\OutcomeKind;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
 use App\Contexts\Governance\Application\Organisational\Ports\RecordingAnswer;
 use App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation;
+use App\Contexts\Governance\Domain\Organisational\CompetenceKind;
+use App\Contexts\Governance\Domain\Organisational\RuleCitation;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\Organ;
 use App\Contexts\Governance\Domain\Organisational\OrganId;
@@ -74,12 +76,19 @@ abstract class CommandTestCase extends TestCase
     }
 
     /** Seeds a recorded Resolution of `$organ` (RecordResolution is S3-1b-3) with one part of the given type. */
-    protected function seedResolution(Organ $organ, string $resolution, string $part, PartType $type, int $day = 40): void
+    protected function seedResolution(Organ $organ, string $resolution, string $part, PartType $type, int $day = 40, CompetenceKind $kind = CompetenceKind::WorkedOut): void
     {
         $sitting = SittingRef::of('sitting-' . $resolution, Day::of($day), 'evidence:minutes-' . $resolution);
+        $evaluation = match ($kind) {
+            CompetenceKind::WorkedOut => CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', []),
+            CompetenceKind::Asserted => CompetenceEvaluation::asserted(RuleCitation::of('art. 12', 'statutes-v3', 'sha256:abc'), $sitting,
+                PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'), $organ->attachmentsAt(Day::of($day))[0]),
+            CompetenceKind::GapDeclared => CompetenceEvaluation::gapDeclared('art. 30', 'statutes-v3', 'no provision'),
+            CompetenceKind::Contradiction => CompetenceEvaluation::contradiction('art. 4 / art. 7', 'statutes-v3', 'two organs competent'),
+        };
         $recorded = Resolution::record(ResolutionId::fromString($resolution), TenantId::fromString(self::ORG), $organ->id(), $sitting, Day::of($day),
             ['evidence:minutes-' . $resolution], PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'),
-            [Part::of(PartId::fromString($part), $type, ['decided' => 'yes'], Day::of($day), CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', []))], $organ);
+            [Part::of(PartId::fromString($part), $type, ['decided' => 'yes'], Day::of($day), $evaluation)], $organ);
         $this->store->commit(TenantId::fromString(self::ORG), IdempotencyKey::fromString('seed-' . $resolution), 'seed', new Changes(resolutions: [$recorded]), null);
     }
 

@@ -23,8 +23,8 @@
 | Decision | Source |
 |---|---|
 | `BasisInput` only offers `registrarRecord(evidence)` and `resolutionPart(resolution, part)`. **A caller cannot claim a rule effect** | D-66, D-145, D-159 |
-| A cited resolution part must be **recorded in this organisation** (`UnknownResolution`, `PartNotFound`). **Whether it was competent is S3-1d** | GTS §5; D-297 |
-| **D-296 joint committee:** nothing happens automatically. A resolution part can keep the committee for its remaining units (`DetachUnit`) or end it (`EndOrgan`). A constitutional provision applies only once AuthorityCheck can evaluate rules (S3-1d); until then the act waits. Organisation's `UnitEnded` arrives with S4, and the domain still refuses it for a joint organ (`JointOrganUnitEndUndecided`) | D-296 |
+| A cited resolution part must be **recorded in this organisation** (`UnknownResolution`, `PartNotFound`) **and its competence worked out or asserted** (`CompetenceNotEstablished`; D-300, guide 07). Whether it covers this particular act is S3-1d | GTS §5; D-297; D-300 |
+| **D-296 joint committee:** nothing happens automatically. **Only a competent resolution part** can keep the committee for its remaining units (`DetachUnit`) or end it (`EndOrgan`); **evidence alone is refused** (`JointCommitteeNeedsAResolution`; D-301, guide 07). A constitutional provision applies only once AuthorityCheck can evaluate rules (S3-1d); until then the act waits. Organisation's `UnitEnded` arrives with S4, and the domain still refuses it for a joint organ (`JointOrganUnitEndUndecided`) | D-296 |
 | **No committee-kind uniqueness rule** | D-298 (deferred) |
 | `AbolishPosition`, `RecordResignationSubmitted`, `RecordDeath` (GTS §6.3) are **not** in D-297's scope | D-297 |
 

@@ -13,8 +13,9 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 
 /**
  * Turns a `BasisInput` into a domain `Basis`. A cited Resolution part must be **recorded in this organisation**
- * (unknown resolution: refused; unknown part: `PartNotFound`). Whether that part was competent for the act is
- * AuthorityCheck's question (S3-1d), not this one.
+ * (unknown resolution: refused; unknown part: `PartNotFound`) and its competence must be **worked out or asserted**
+ * (D-300; otherwise `CompetenceNotEstablished`). Whether that competence covers this particular act (action-type
+ * matching, the deciding organ's authority) is not decided here: it is AuthorityCheck's question (S3-1d).
  */
 final readonly class BasisResolver
 {
@@ -32,6 +33,12 @@ final readonly class BasisResolver
             return ApplicationRefusal::UnknownResolution;
         }
 
-        return Basis::resolutionPart($resolution->id(), $resolution->part(PartId::fromString((string) $input->partId))->id);
+        $part = $resolution->part(PartId::fromString((string) $input->partId));
+        // D-300 (F-1 A): only a worked-out or asserted competence can be a basis; a gap or a contradiction never is.
+        if (!$part->evaluation->isAuthorising()) {
+            return ApplicationRefusal::CompetenceNotEstablished;
+        }
+
+        return Basis::resolutionPart($resolution->id(), $part->id);
     }
 }

@@ -13,7 +13,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 - **Decisions:** D-295 (S3-1a accepted); D-296 (joint committee: the constitution or a resolution decides, otherwise wait); D-297 (S3-1b go); D-298 (committee-kind rule deferred); D-299 (Events & Calendar deferred). **Next free: D-300.**
 - **S3-1b** (`app/Contexts/Governance/Application/Organisational/`):
-  - commits `304fe9512`, `c067ccc12` and the S3-1b-3 commit;
+  - commits `304fe9512`, `c067ccc12`, `22a763645`; correction under D-300 … D-302 (guide 07);
   - guides `developer_guide/governance/04` … `06`.
 - **Not usable yet:** no adapters. Storage, the DecisionLog and the interim `UnitsAsAt` adapter are S3-1c; the recording-authority answer is S3-1d.
 - **Next:** Principal review of S3-1b → the go for S3-1c. Nothing pushed.
