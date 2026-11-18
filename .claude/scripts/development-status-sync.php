@@ -23,7 +23,8 @@ const BEGIN_MARK = '<!-- AUTO-STATUS:BEGIN -->';
 const END_MARK = '<!-- AUTO-STATUS:END -->';
 const STATUS_FILE = 'docs/publicdigit/DEVELOPMENT-STATUS.md';
 const REGISTER = 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md';
-const BACKLOG = 'docs/publicdigit/backlog';
+
+require __DIR__ . '/lib/publicdigit-backlog.php';
 
 $opts = getopt('', ['root::', 'check']);
 $root = rtrim((string) ($opts['root'] ?? dirname(__DIR__, 2)), '/');
@@ -65,24 +66,11 @@ if (is_file($register) && preg_match_all('/\*\*Next free: (D-\d+)\.\*\*/', (stri
     $nextFree = end($m[1]);
 }
 
-$total = $open = $done = 0;
-foreach (glob($root . '/' . BACKLOG . '/PBDIGIT-*.md') ?: [] as $file) {
-    $total++;
-    $status = '';
-    // The status FIELD: a line starting with "**Status" or "| **Status" (never a title that mentions "status").
-    foreach (file($file, FILE_IGNORE_NEW_LINES) ?: [] as $line) {
-        if (preg_match('/^\s*(\|\s*)?\*\*Status/i', $line) || preg_match('/·\s*\*\*Status:\*\*/i', $line)) {
-            $status = strtoupper($line);
-            break;
-        }
-    }
-    $current = strtok($status, '·') ?: $status;   // the current state comes first; "History:" parts follow
-    if (preg_match('/\bOPEN\b|IN PROGRESS|PROPOSED|AWAITING|BLOCKED|PAUSED|BACKLOG|NOT SCHEDULED|REQUIRED|AUTHORI[SZ]ED|PARTIALLY/', $current)) {
-        $open++;
-    } elseif (preg_match('/\bDONE\b|\bACCEPTED\b|\bCLOSED\b|\bRETIRED\b|\bSUPERSEDED\b|\bRESOLVED\b|\bFIXED\b|\bREPAIRED\b|\bIMPLEMENTED\b|\bGREEN\b/', $current)) {
-        $done++;
-    }
-}
+// One classifier for all PublicDigit tooling (lib/publicdigit-backlog.php), so the counts here and the TODO list agree.
+$items = publicdigit_backlog_items($root);
+$total = count($items);
+$open = count(array_filter($items, static fn (array $i): bool => $i['class'] === 'open'));
+$done = count(array_filter($items, static fn (array $i): bool => $i['class'] === 'done'));
 $other = $total - $open - $done;
 
 // The block must not change unless a fact changes: no clock time, only the HEAD's own commit date.

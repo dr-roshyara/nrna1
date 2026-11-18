@@ -98,6 +98,15 @@
             "timeout": 20
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/publicdigit-todo-sync.sh",
+            "timeout": 20
+          }
+        ]
       }
     ],
     "SessionEnd": [

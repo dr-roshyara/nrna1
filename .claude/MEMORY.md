@@ -16,6 +16,7 @@
     - **Every session (A and B) starts by reading DEVELOPMENT-STATUS.md and the register, and ends by updating both** (register §4).
     - **Planned ≠ authorised. Rows are never deleted.**
   - **§0 is automatic** (2026-11-18): `.claude/scripts/development-status-sync.php` runs at every Stop hook and regenerates the AUTO-STATUS block (repository facts only). The manual sections still need a hand update each step; the hook reminds you.
+  - **`docs/publicdigit/TODO.md` is generated** (Principal, 2026-11-18: "make a list … update the list automatically … only when we are working in publicdigit"). `.claude/scripts/publicdigit-todo-sync.php` runs at every Stop hook, but **writes only when a PublicDigit path changed today**. It lists open register rows by who must act, plus open backlog stories. **Never edit it by hand: change the register or the story.** Guide `developer_guide/project_status/03`.
 
 ## Frontend facts (Session B, 2026-11-16)
 - **Colours:** Tailwind 4 creates classes only from `@theme` in `resources/css/app.css`. `tailwind.config.js` and `design-tokens/tokens.json` are not read. A class for an undefined shade (e.g. `text-danger-700`) produces no CSS (PBDIGIT-363).
