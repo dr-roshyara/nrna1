@@ -275,4 +275,17 @@ final class MembershipCommandHandlersTest extends TestCase
             }
         }
     }
+
+    /** D-177 §3 (S2-1): a release-1 admission states its term. Moved here unchanged from RenewMembershipHandlerTest (PBDIGIT-388 T-11). */
+    public function test_d177_3_a_release_1_admission_must_state_its_term(): void
+    {
+        $handler = new AdmitMemberHandler($this->repo, $this->authority);
+
+        $outcome = $handler->handle(new AdmitMember('O1', 'P2', 'M-P2', 'A1', 1, 1, null, false, 'registrar-1', 'decl-fixture', null, 'k2'));
+
+        $this->assertSame(RefusalReason::AdmissionTermRequired, $outcome->domainRefusal());
+        $this->assertNull($this->repo->findByHolder(TenantId::fromString('O1'), PersonRef::fromString('P2')), 'nothing is created, not even an empty Member record');
+        $this->assertTrue($handler->handle(new AdmitMember('O1', 'P2', 'M-P2', 'A1', 1, 1, null, true, 'registrar-1', 'decl-fixture', null, 'k3'))->isAppended(), 'open-ended is a stated term');
+        $this->assertTrue($handler->handle(new AdmitMember('O1', 'P3', 'M-P3', 'A1', 1, 1, 9, false, 'registrar-1', 'decl-fixture', null, 'k4'))->isAppended(), 'a finite term');
+    }
 }

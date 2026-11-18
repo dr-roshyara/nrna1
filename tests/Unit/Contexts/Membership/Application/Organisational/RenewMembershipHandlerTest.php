@@ -19,7 +19,6 @@ use App\Contexts\Membership\Domain\Organisational\FactId;
 use App\Contexts\Membership\Domain\Organisational\Instant;
 use App\Contexts\Membership\Domain\Organisational\MemberId;
 use App\Contexts\Membership\Domain\Organisational\PeriodId;
-use App\Contexts\Membership\Domain\Organisational\PersonRef;
 use App\Contexts\Membership\Domain\Organisational\Provenance;
 use App\Contexts\Membership\Domain\Organisational\RefusalReason;
 use App\Contexts\Membership\Domain\Organisational\Renew;
@@ -160,17 +159,8 @@ final class RenewMembershipHandlerTest extends TestCase
         $this->assertSame(ApplicationRefusal::IdempotencyKeyConflict, $this->handler()->handle(self::renew('k1', 'R1', 8, 21))->applicationRefusal());
     }
 
-    public function test_d177_3_a_release_1_admission_must_state_its_term(): void
-    {
-        $handler = new AdmitMemberHandler($this->repo, $this->authority);
-
-        $outcome = $handler->handle(new AdmitMember('O1', 'P2', 'M-P2', 'A1', 1, 1, null, false, 'registrar-1', 'decl-fixture', null, 'k2'));
-
-        $this->assertSame(RefusalReason::AdmissionTermRequired, $outcome->domainRefusal());
-        $this->assertNull($this->repo->findByHolder(TenantId::fromString('O1'), PersonRef::fromString('P2')), 'nothing is created, not even an empty Member record');
-        $this->assertTrue($handler->handle(new AdmitMember('O1', 'P2', 'M-P2', 'A1', 1, 1, null, true, 'registrar-1', 'decl-fixture', null, 'k3'))->isAppended(), 'open-ended is a stated term');
-        $this->assertTrue($handler->handle(new AdmitMember('O1', 'P3', 'M-P3', 'A1', 1, 1, 9, false, 'registrar-1', 'decl-fixture', null, 'k4'))->isAppended(), 'a finite term');
-    }
+    // PBDIGIT-388 T-11: test_d177_3_a_release_1_admission_must_state_its_term moved, unchanged, to
+    // MembershipCommandHandlersTest (it tests the admission handler, not renewal).
 
     public function test_a_renewal_is_storable_iff_both_its_dates_are(): void
     {

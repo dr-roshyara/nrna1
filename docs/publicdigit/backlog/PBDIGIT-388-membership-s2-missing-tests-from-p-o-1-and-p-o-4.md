@@ -1,10 +1,14 @@
 # PBDIGIT-388: Membership S2: tests missing for implemented rules (found by P-O-1 and P-O-4)
 
-**Status (2026-11-18, D-292 authorised):** **IN PROGRESS: 10 of 11 items done, test-only, with no production change** (`git diff -- app/` empty after each mutant was reverted).
-- T-1 … T-10 and half of T-11 (the row-20 rename) are done; each was shown RED against a deliberate mutant, then GREEN on unchanged code.
-- Regression: the Membership Organisational unit suite, 643 tests OK; `MembershipSlice1aBoundaryTest` 5 OK.
-- **Left:** T-11's move of `test_d177_3_…` into an admission test file, and **the mutation re-run** (condition (e)). Not Done until both are complete.
-- *History:* OPEN (created 2026-11-18) · not yet authorised (test-only work; no new decision needed) · **Context:** Membership · **Kind:** test gaps for implemented behaviour
+**Status:** **DONE 2026-11-18: all 11 items, test-only, no production change** (D-292 conditions met; Principal review pending).
+- **(a) RED → GREEN:** T-1 … T-10 each RED against a deliberate, reverted mutant, then GREEN on unchanged code; T-11 is a rename and a move with assertions unchanged.
+- **(c) No production change:** `git diff 16d7428fb -- app/` is empty.
+- **(e) Mutation re-run:** run 3, 1,695 killed (was 1,683), 197 escaped (was 206), 0 newly escaped. All targeted mutants are killed except 2 equivalent ones. Evidence: `docs/publicdigit/membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.
+- **Regression:**
+  - database-free set: 1,266 tests OK;
+  - Membership Organisational unit suite: 643 OK;
+  - Architecture: 370 tests, **4 failures, the known Election ones (PBDIGIT-358)**.
+- *History:* IN PROGRESS, 10 of 11 (commit `d72d72c8b`) · OPEN (created 2026-11-18) · not yet authorised.
 **Found by:**
 - the P-O-1 traceability (`docs/publicdigit/membership/reviews/2026-11-18-p-o-1-d177-section12-traceability.md` §1);
 - the P-O-4 mutation run (same document §4; evidence `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`).

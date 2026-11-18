@@ -1,0 +1,13 @@
+.: killed, M: escaped, U: uncovered, E: fatal error, X: syntax error, T: timed out, S: skipped, I: ignored
+1958 mutations were generated:
+    1695 mutants were killed
+      63 mutants were not covered by tests
+     197 covered mutants were not detected
+       3 errors were encountered
+       0 syntax errors were encountered
+       0 time outs were encountered
+       0 mutants required more time than configured
+         Mutation Score Indicator (MSI): 86%
+         Mutation Code Coverage: 96%
+         Covered Code MSI: 89%
+Time: 12m 27s. Memory: 0.15GB. Threads: 8

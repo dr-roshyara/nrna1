@@ -1,0 +1,10 @@
+Total: 1958
+
+Killed: 1695
+Errored: 3
+Syntax Errors: 0
+Escaped: 197
+Timed Out: 0
+Skipped: 0
+Ignored: 0
+Not Covered: 63

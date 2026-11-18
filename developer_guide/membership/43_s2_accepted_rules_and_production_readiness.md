@@ -56,6 +56,51 @@ Re-run on 2026-11-18 (no code change):
 
 **Result on 2026-11-18:** run 2 complete in 762 s; MSI 86 %. The configuration files and results are in `docs/publicdigit/membership/evidence/2026-11-18-pbdigit385-p-o-4-mutation/`. The gaps it found are in PBDIGIT-388.
 
+## PBDIGIT-388: tests for implemented rules (2026-11-18, D-292)
+
+Test-only. **No production code changed.** Each test was first shown **RED against a deliberate mutant** of the line it protects (reverted at once; `git diff -- app/` empty afterwards), then GREEN on the unchanged code.
+
+| # | Rule | Test | Mutant that made it RED |
+|---|---|---|---|
+| T-1 | a renewal group naming one person twice is refused; nothing written | `ApplyPushedPartTest::test_pbdigit388_t1_…` | duplicate check disabled |
+| T-2 | an annulment naming one record twice is refused (`target-n:duplicate-record`) | `ApplyPushedPartTest::test_pbdigit388_t2_…` (the duplicate is planted behind the receipt port) | duplicate check disabled |
+| T-3 | a group of exactly the bound is applied (unit level) | `ApplyPushedPartTest::test_pbdigit388_t3_…` | `>` → `>=` |
+| T-4 | a stored log out of seq order, or with decreasing `recordedAt`, is refused | `MemberLogValidationTest::test_pbdigit388_t4_…` (×2) | constructor check loop emptied |
+| T-5 | a stored Correct of a Suspend is refused (D-241) | `MemberLogValidationTest::test_pbdigit388_t5_…` | `instanceof Suspend` → `false` |
+| T-6 | the kernel refuses infinite effective or decision dates itself | `KernelFiniteDatesTest` (4 methods × 2 dates) | guard body disabled |
+| T-7 | adjacency holds both ways, and is false with a gap | `IntervalAlgebraTest::test_adjacent_intervals_are_disjoint_not_overlapping` | each `||` operand negated (two mutants) |
+| T-8 | a failing authority check surfaces and records nothing | `AuthorityContractTest::test_pbdigit388_t8_…` | failure caught and turned into `NotAuthorised` |
+| T-9 | `evaluatedFor` (a date) and `checkedAt` (an instant) stay distinct | `AuthorityContractTest::test_the_basis_is_recorded_on_the_fact` | `checkedAt` set from `evaluatedFor` |
+| T-10 | `Payment` is forbidden vocabulary in Membership | `MembershipSlice1aBoundaryTest::test_pbdigit388_t10_…` | the pattern before `Payment` was added |
+| T-11 | traceable names | rename to `test_row20_…`; `test_d177_3_…` moved to `MembershipCommandHandlersTest` | — (assertions unchanged) |
+
+**Mutation re-run (run 3), same scope:**
+- 1,695 killed (was 1,683), 197 escaped (was 206), 63 not covered (was 66), 0 newly escaped.
+- All targeted mutants are killed except 2 equivalent `TrueValue` mutants on `isset()`-only maps.
+- Evidence: `docs/publicdigit/membership/evidence/2026-11-18-pbdigit388-mutation-rerun/`.
+
+**Scope limits that stay:**
+- P-O-4 covers Domain and Application with the database-free tests; the PostgreSQL proofs are separate obligations.
+- 5c (attested import) is kernel-only until an import use case exists.
+- 12c is P-O-2 (forum and newsletter consumers).
+
+**Pitfall found while writing T-8:** PHPUnit's own `fail()` throws an exception that extends `RuntimeException`. A `try { …; $this->fail(); } catch (\RuntimeException)` therefore swallows the failure. Capture the exception into a variable and assert after the `try`.
+
+**How to run:**
+
+```bash
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter pbdigit388 tests/Unit/Contexts/Membership
+```
+
+That runs the 7 tests named `pbdigit388`, which cover T-1 … T-5 and T-8. T-6, T-7 and T-9 live in tests with other names:
+
+```bash
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Membership/Domain/Organisational/KernelFiniteDatesTest.php
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php --filter 'test_adjacent_intervals_are_disjoint_not_overlapping|test_the_basis_is_recorded_on_the_fact' tests/Unit/Contexts/Membership
+```
+
+T-10 is an architecture test: `tests/Architecture/MembershipSlice1aBoundaryTest.php`.
+
 ## Pitfalls
 
 - Reading MI-15f's original text ("the exception applies to no other fact") literally. Since D-270 there are two exceptions.

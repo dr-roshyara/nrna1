@@ -25,11 +25,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `16d7428fb` (2026-11-18): docs(decisions): record D-291 (C-1 / A-2: a higher committee acts only by an adopted rule or a designation; D-167 unchanged) through Revision 1.3 CH-37; reconcile the P-O-4 status; PBDIGIT-388 decision brief (PBDIGIT-385) |
-| Commits | 114 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 26 (count only) |
+| HEAD | `d72d72c8b` (2026-11-18): test(membership): PBDIGIT-388 T-1 … T-10 and the T-11 rename, test-only (RED via reverted mutants, then GREEN); record D-292 (P-O-4 accepted, PBDIGIT-388 authorised) (PBDIGIT-388) |
+| Commits | 115 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 23 (count only) |
 | Next free decision number | D-293 |
-| Backlog items | 234: open 163 · done 57 · other 14 |
+| Backlog items | 234: open 162 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
 ## 1. Overview
@@ -108,6 +108,10 @@
 ## 5. Change log (newest first)
 
 - **2026-11-18:**
+  - **PBDIGIT-388 DONE** (11 of 11, test-only; no production change).
+    - Mutation run 3: 1,695 killed, 197 escaped (was 206), 0 newly escaped.
+    - Regression: 1,266 database-free tests OK; Architecture 370 with the 4 known Election failures.
+    - **P-O-1:** 17 of 18 proven.
   - **D-292:** P-O-4 accepted (declared scope); PBDIGIT-388 authorised. **PBDIGIT-388: 10 of 11 tests done** (RED via reverted mutants, then GREEN; no production change; 643 unit tests OK). **Left:** T-11 test move, mutation re-run.
   - **D-291 (C-1 / A-2 Option A):** D-167 unchanged; a higher committee acts only by an adopted rule or a designation, otherwise `Undetermined`. Revision 1.3 CH-37. **P-O-4 reconciled:** the run is complete for its declared scope (evidence checksums verified); **awaiting the Principal's acceptance**. **PBDIGIT-388** decision brief written (11 test-only items, verified); not started.
   - **P-O-4 complete (run 2):** 1,958 mutants, 1,683 killed, 206 escaped, 66 not covered, 0 skipped; MSI 86 %. **PBDIGIT-388** opened for 11 missing tests (e.g. duplicate person in a group, stored-log order, the D-241 decode guard).
