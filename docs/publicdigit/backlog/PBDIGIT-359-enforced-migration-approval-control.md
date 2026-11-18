@@ -45,6 +45,8 @@ Related: PBDIGIT-352 (`SchemaState::Migrating`).
 | baseline draft | unsigned `database/migration-approvals/manifest.json`, 267 entries (SHA-256 `a50a4924…b44f`) | **drafted 2026-11-18 by Session A (G1-4 preparation; unsigned)**; review brief `docs/publicdigit/platform/reviews/2026-11-18-g1-4-migration-baseline-review-brief.md` |
 | acceptance | the Principal accepts the control | **ACCEPTED 2026-11-18 (D-288, G1-4 Option B)** (was: open) |
 | migration-by-migration review | the 42 new-model migrations; production-state needs for the 225 legacy ones | **done 2026-11-18:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-new-model-migration-readiness-review.md`; READY FOR PRINCIPAL REVIEW 11 · REVIEW REQUIRED 15 · BLOCKED 16 · UNVERIFIED 0 |
+| architecture-based review | all 267 entries classified by ownership; code of the 60 class A / D / E entries and flagged legacy entries read | **done 2026-11-18:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` (+ appendix inventory). Classes A 41 · B 207 · C 0 · D 14 · E 5; readiness READY 12 · REVIEW REQUIRED 200 · BLOCKED 16 · UNVERIFIED 39. **Findings F-1 (fee-waiver backfill) and F-2 (`false` table) need Principal decisions** |
+| production-state evidence | engine, applied migrations per database | **NOT VERIFIED** (no production access); request in the review §11 |
 | baseline (D-254) | the Human Arb Chief drafts, reviews and **signs** the manifest | **NOT DONE: postponed by D-288**; awaiting a further Principal decision |
 | production marking and migrations | D-253 markers; guarded `migrate` | **NOT AUTHORISED** |
 

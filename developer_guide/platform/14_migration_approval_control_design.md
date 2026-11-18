@@ -69,6 +69,35 @@ A database is protected if **either** signal holds:
 4. The Human Arb Chief reviews and signs: `php artisan platform:migrations:sign --key=<secret key file outside the repository>`. Commit the `.sig`.
 5. **Editing the migration afterwards** changes its hash: back to step 2.
 
+## Classifying a new migration (architecture-based review, 2026-11-18)
+
+The baseline review classifies every manifest entry by **ownership, not date**:
+- the authoritative report: `docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md`;
+- the full inventory: its `…-appendix-inventory.md`.
+
+| Class | Meaning |
+|---|---|
+| **A** | persistence of a new bounded context (`org_membership*`, `refgeo*`, `identity_*`, organisation set, Adjudication / Contestation / Election determinations) |
+| **B** | legacy application model, including old context-folder migrations |
+| **C** | primarily transitional |
+| **D** | shared platform / infrastructure |
+| **E** | owner unresolved |
+
+**Readiness is separate:**
+- READY FOR PRINCIPAL REVIEW;
+- REVIEW REQUIRED;
+- BLOCKED;
+- UNVERIFIED.
+
+None of them is a production approval.
+
+**When you add a migration:**
+1. State its owning context, story and decisions in the header.
+2. Never write business data in a schema migration (see F-1, PBDIGIT-386).
+3. Guard a destructive `down()`: refuse while rows exist, as the Membership S2 migrations do.
+4. Keep PostgreSQL-only SQL explicit.
+5. Re-draft the manifest (step 2 above). Never sign.
+
 ## Testing
 
 ```bash

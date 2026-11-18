@@ -1,5 +1,7 @@
 # G1-4: migration-by-migration readiness review of the production baseline (2026-11-18)
 
+> **Methodology superseded (2026-11-18, the Principal's scope decision Option B):** this review's date-based split (42 / 225) is replaced by the architecture-based classification in `2026-11-18-g1-4-architecture-based-migration-readiness-review.md`. The text below is kept unchanged as historical evidence; the decisions it records (D-288) are unchanged.
+
 **For:** the Human Arb Chief. **By:** Claude (Session A). **Under:** D-288 (G1-4 Option B). **This review approves nothing.** A classification is an evidence finding, **never a production approval**; only the Human Arb Chief signs (D-251, D-254).
 
 **State reviewed:**

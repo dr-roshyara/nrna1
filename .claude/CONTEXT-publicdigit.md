@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-18, Session A, backend): **architecture-based migration review done; F-1 / F-2 found**
+*Written by Claude (Session A). Additive.*
+- **Review:** `docs/publicdigit/platform/reviews/2026-11-18-g1-4-architecture-based-migration-readiness-review.md` (+ appendix inventory).
+- **Findings:**
+  - F-1 (PBDIGIT-386): a legacy fee-waiver backfill;
+  - F-2 (PBDIGIT-387): a legacy table named `false`.
+- **Production migrations remain LOCKED.**
+- **Next:** the production operator supplies production-state evidence (review §11); the Principal decides F-1, F-2, Q-C.
+
 ## 📍 UPDATE (2026-11-18, Session A, backend): **D-288 (G1-4 Option B): control accepted; baseline unsigned; migrations reviewed**
 *Written by Claude (Session A). Additive.*
 - **Production migrations remain LOCKED.**
