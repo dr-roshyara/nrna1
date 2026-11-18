@@ -16,7 +16,7 @@ The correction itself is authorised by D-302.
 | A "missing" or "unrecognised" evaluation cannot exist: `Part::of` requires a `CompetenceEvaluation`, and `CompetenceKind` is a closed set of four | the type system (tested by reflection) | — | D-300 |
 | A **joint** committee (more than one unit **on the day of the act**) is detached or ended only on a **resolution part**; evidence alone is refused. The part must then pass D-300 | `JointCommitteeBasis::refusal`, called by `DetachUnitHandler` and `EndOrganHandler` before the basis is resolved | `JointCommitteeNeedsAResolution` | D-301, D-296 |
 | A committee with **one** unit may still be recorded from evidence (e.g. the last congress minutes) | — | — | D-148, D-159 |
-| An empty resolution part cannot be recorded, so it can never be a basis | `Part::of` (domain) | `InvalidArgumentException` | D-302 |
+| An empty resolution part cannot be recorded, so it can never be a basis | `Part::of` (domain; tested directly in `ResolutionTest::test_a_part_states_what_was_decided`, and through `RecordResolution` in `CompetentBasisTest`) | `InvalidArgumentException` | D-302 |
 
 **Evidence versus authority.** "Recorded from evidence" says *that something happened*, with a document anyone can challenge (D-148, D-159). It does not establish that the organisation's constitution or a competent body decided it. For a joint committee D-296 requires that decision, so evidence may accompany the record but never replaces the resolution.
 

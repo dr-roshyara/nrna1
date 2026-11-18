@@ -111,6 +111,18 @@ final class ResolutionTest extends TestCase
         $this->assertSame(PartType::Appoint, $r->part(PartId::fromString('p-1'))->type);
     }
 
+    /** D-302 (A2.5): a part states what was decided. An empty part is refused; a part with content is kept as given. */
+    public function test_a_part_states_what_was_decided(): void
+    {
+        $evaluation = CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', []);
+
+        $part = Part::of(PartId::fromString('p-1'), PartType::Appoint, ['position' => 'chair'], Day::of(41), $evaluation);
+        $this->assertSame(['position' => 'chair'], $part->content);
+
+        $this->expectExceptionObject(new \InvalidArgumentException('A part states what was decided.'));
+        Part::of(PartId::fromString('p-2'), PartType::Appoint, [], Day::of(41), $evaluation);
+    }
+
     public function test_a_resolution_has_at_least_one_part_and_unique_part_ids(): void
     {
         self::assertViolation(Violation::ResolutionNeedsAPart, static fn () => self::record([]));

@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ec7230777` (2026-11-18): fix(governance): enforce competence and joint committee authority: only worked-out or asserted competence is a basis (D-300); a joint committee is detached or ended only by a competent resolution (D-301); empty-part regression test, test-first (PBDIGIT-389) |
-| Commits | 129 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 20 (count only) |
+| HEAD | `7e88d9b9d` (2026-11-18): chore(tooling): TODO hook reports failures visibly (non-blocking) and no longer triggers on KnowledgeOS or engineering-tooling work (D-303), test-first |
+| Commits | 130 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 19 (count only) |
 | Next free decision number | D-304 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-302 A2.5 closed:** a direct domain test that `Part::of` refuses an empty part (characterisation: the rule already existed). Governance 132 tests. **S3-1b is still not acceptable:** BLOCKER-1 (backdated ends) awaits your decision.
   - **TODO tooling refined (D-303, separate task):** hook failures are now reported visibly (non-blocking); KnowledgeOS and engineering guides and tooling tests no longer trigger the list. 25 tooling tests. No story applies.
   - **S3-1b corrected (D-302):** only worked-out or asserted competence is a basis (D-300); a joint committee is detached or ended only by a competent resolution (D-301); empty-part regression test. 131 tests; mutation 605 of 631 killed. **S3-1b awaits your acceptance.**
   - **Decisions D-300 … D-303:** F-1 A (only worked-out or asserted competence is a basis); F-2 B (a joint committee is detached or ended only by a competent resolution part); S3-1b corrections authorised (not an acceptance); TODO refinements as a separate task.
