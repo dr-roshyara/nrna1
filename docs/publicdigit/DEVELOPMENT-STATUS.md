@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `e9f00330d` (2026-11-18): feat(newsletter): enforce the legacy sending freeze (D-310, D-312): frozen by default, sending refused with the draft kept, queued and in-progress batches send nothing; unsubscribe unaffected, test-first (PBDIGIT-390) |
-| Commits | 140 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 19 (count only) |
+| HEAD | `52c786dd4` (2026-11-18): docs(platform): record D-313 to D-315: the Owner is D-84's platform owner in an append-only record; Geography authority only by a D-84 steward appointment, unscoped; PublicDigit Governance Engineer appointments (PBDIGIT-360) |
+| Commits | 141 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 20 (count only) |
 | Next free decision number | D-316 |
 | Backlog items | 236: open 163 · done 59 · other 14 |
 <!-- AUTO-STATUS:END -->
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **Newsletter freeze, second pass:** one sending path confirmed; no bounce processor exists; transactional mail proven unaffected (7 freeze tests). Two questions for you: stop an active batch per email (up to 50 emails otherwise); may the switch be lifted outside tests.
   - **D-313 … D-315:** the Owner is D-84's platform owner, in an append-only record; a Governance Engineer's Geography authority = a D-84 steward appointment (unscoped); the name "PublicDigit Governance Engineer"; open-ended, several appointments, only the Owner appoints and ends. Q-7 and Q-8 = D-312 (already implemented). No implementation authorised.
   - **D-312 / PBDIGIT-390 DONE:** the legacy newsletter freeze is enforced in code (frozen by default; sending refused; queued and in-progress sends stop; unsubscribe unaffected). **Administrator: restart the queue workers after deploying.** Newsletter tests: 72, only the 15 pre-existing failures.
   - **D-311:** three service-provider roles (Owner, Administrator, Governance Engineer), hybrid authority. Proposal `docs/publicdigit/architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md`: Platform owns it; Geography authority = a D-84 steward appointment; open Q-1 … Q-6. No implementation.

@@ -14,7 +14,10 @@
 | 4 | A batch in progress sends nothing; recipients stay `pending`; the campaign is not marked failed | `…test_a_batch_in_progress…` |
 | 5 | Lifting the flag restores the previous behaviour | `…test_when_the_freeze_is_lifted…` and the existing sending tests (explicitly unfrozen) |
 | 6 | Unsubscribe still works while frozen | `NewsletterUnsubscribeTest` token tests run with the freeze ON |
+| 6b | Transactional email unaffected; an explicit `true` also blocks | `…test_transactional_email_is_not_affected…`, `…test_an_explicitly_frozen_setting…` (added 2026-11-18) |
 | 7 | No regression | newsletter tests: 72, failing exactly the 15 pre-existing `NewsletterAudienceSegmentationTest` failures; Architecture suite: 375, the 4 known Election failures |
+
+**Open questions (guide 11):** stopping an actively sending batch per email; whether the setting may be lifted outside the test environment.
 
 **Not in scope:** the new Newsletter context (S6); deleting or migrating any record; the frontend Send button (Session B, optional); resuming legacy sending.
 

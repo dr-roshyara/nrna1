@@ -143,6 +143,31 @@ class NewsletterSendingFreezeTest extends TestCase
         $this->assertSame('processing', $newsletter->refresh()->status);
     }
 
+    public function test_an_explicitly_frozen_setting_blocks_sending_too(): void
+    {
+        config(['newsletter.legacy_sending_frozen' => true]);
+        Queue::fake();
+        $newsletter = $this->newsletter('draft');
+
+        $this->actingAs($this->admin)
+             ->patch(route('organisations.membership.newsletters.send', [$this->organisation->slug, $newsletter->id]))
+             ->assertStatus(422);
+
+        $this->assertSame('draft', $newsletter->refresh()->status);
+        Queue::assertNothingPushed();
+    }
+
+    /** D-310: essential transactional and service email is not covered by the freeze. */
+    public function test_transactional_email_is_not_affected_by_the_freeze(): void
+    {
+        Mail::fake();
+        $this->assertTrue(LegacyNewsletterFreeze::isActive());
+
+        Mail::to('someone@example.invalid')->send(new \App\Mail\VerifyEmailMail($this->admin, 'https://example.invalid/verify'));
+
+        Mail::assertSent(\App\Mail\VerifyEmailMail::class);
+    }
+
     public function test_when_the_freeze_is_lifted_sending_works_as_before(): void
     {
         config(['newsletter.legacy_sending_frozen' => false]);
