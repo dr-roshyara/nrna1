@@ -193,7 +193,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | ORG-06, GOV-04 (editor) | D-58, D-151, D-158, D-213, D-216 T-4 | — | `BLOCKED_BY_DEPENDENCY` (S3, S4) | no | S6 plan | — |
 | COM-02 | Opt-out per series; editors see counts only | Communication | COM-01 | D-151 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
 | COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | counsel | D-151 [LQ], D-158; U-3 | — | `NEEDS_BUSINESS_DECISION` (counsel) | no | counsel's answer recorded | — |
-| COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | MEM-13 | *G1-3 / X-8* | PBDIGIT-362 (footer signup, done) | `NEEDS_BUSINESS_DECISION` | no | — | — |
+| COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | MEM-13 | *G1-3 / X-8* | PBDIGIT-362 (footer signup, done) | `NEEDS_BUSINESS_DECISION` (**freeze decided: D-310**; open: in-flight campaigns, and the go for code enforcement) | no | — | — |
 
 ### J. Finance
 

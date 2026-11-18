@@ -2000,3 +2000,13 @@ Explicit Principal decision of 2026-11-18, answering Session A's question 1 of i
 | D-309 | **A committee end dated on the same day a recorded term of one of its offices starts is REFUSED**, like D-308 for abolition: the committee does not end, no office or term changes, and the command commits nothing. This confirms the behaviour of `2965ea623` (`Position::organEnded`, applied by `EndOrgan` / `DetachUnit` under D-145); **no code change follows.** The test-only additions G1 (this case) and G2 (D-308's refusal changes nothing) are authorised. | Principal, 2026-11-18: "yes, add G1 and G2 tests" (answering "should a committee end on the same day a recorded term starts be refused, like D-308? I recommend yes") |
 
 **Next free: D-310.**
+
+### 11.168 Decision D-310 (COM-04: the legacy newsletter's sending is frozen)
+
+Explicit Principal decision of 2026-11-18, on the Principal DDD Architect's recommendation (Session A's readiness report, question 2), accepted by the Principal.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-310 | **(COM-04, option A) The legacy Newsletter temporarily stops all NEW outbound newsletter publication sends** until the legal basis, consent and retention (COM-03 / U-3) are clarified **and** the Principal explicitly authorises resumption or replacement.<br>**Stop:** new campaigns or issues; newly scheduled publications.<br>**Preserve, untouched:** subscriber records, consent history, templates, drafts, sent-message history, archives (no deletion, rewriting or migration).<br>**Not covered:** essential transactional or service emails (and so not unsubscribe handling).<br>**Not:** a retirement or removal of the legacy Newsletter, nor an approval of the new Newsletter or its legal basis.<br>**Enforcement:** the mechanism is to be inspected and reported first; production sending configuration, infrastructure and other email services are not changed without explicit authorisation. | Principal, 2026-11-18: "Decision accepted — COM-04 Option A" (relayed by the Principal DDD Architect) |
+
+**Next free: D-311.**

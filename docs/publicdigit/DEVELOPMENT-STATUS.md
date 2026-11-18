@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f6ac0c6e5` (2026-11-18): docs(governance): record D-308: an office abolition on the same day as a recorded term start is refused (confirms the implemented behaviour) (PBDIGIT-389) |
-| Commits | 136 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 21 (count only) |
-| Next free decision number | D-310 |
+| HEAD | `989226e88` (2026-11-18): test(governance): G1 a committee end on the day a recorded term starts is refused (D-309); G2 the refused same-day abolition changes nothing (D-308) (PBDIGIT-389) |
+| Commits | 137 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 20 (count only) |
+| Next free decision number | D-311 |
 | Backlog items | 235: open 163 · done 58 · other 14 |
 <!-- AUTO-STATUS:END -->
 
@@ -146,6 +146,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel.
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-18:**
+  - **D-310 (COM-04):** the legacy newsletter's new sends are frozen. **Decided, NOT yet enforced in code:** an administrator can still press Send. Open: in-flight campaigns, and the go for the code guard (guide `developer_guide/newsletter/11`).
   - **D-309 and tests G1, G2:** a committee end on the day a recorded term starts is refused (confirms the code); the same-day refusals are proven to change nothing. Governance 150 tests. S3-1b still awaits your acceptance.
   - **D-308:** an office abolition on the same day as a recorded term start is refused (confirms the implemented behaviour; no code change).
   - **TODO trigger (D-307):** `developer_guide/merge_gate/` is excluded as shared infrastructure. 25 tooling tests. No story applies.
