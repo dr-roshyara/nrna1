@@ -1,6 +1,39 @@
 # PBDIGIT-394: The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`)
 
-**Status:** OPEN (found 2026-11-19 by Session B in PBDIGIT-392) · **Context:** frontend architecture guard, Election · **Kind:** guard finding needing a decision · **Not authorised**
+**Status:** **BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition.** No code changed. A new decision is needed · **Context:** frontend architecture guard, Election · **Kind:** guard finding
+
+## Investigation (2026-11-19, option B conditionally authorised: "use an existing server-supplied flag; otherwise stop and report")
+
+**1. What the page receives today:**
+- **`stateMachine`:** built by `ElectionManagementController.php:1366-1385`. It contains `currentState`, `stateInfo`, `completedStates`, `projectionAvailable`, counts and `capabilities` (+ metadata).
+  - `currentState` comes from `ElectionLifecycle::of($election)->snapshot()`.
+  - In that engine (`ElectionLifecycleEngineImpl.php:98-112`), `voting_active` **already means:** voting explicitly opened (`voting_locked`) **and** the window open now (server clock) **and** approved candidates exist.
+- **`election`:** the serialised model, with `voting_starts_at` and `voting_ends_at`. The model has no `$appends` and no voting-window accessor.
+
+**2. What is missing:** a server fact the page can use **without comparing to a lifecycle constant**: "votes may be cast now". The backend computes exactly that (`ElectionLifecycleSnapshot::$canVote`, `ElectionLifecycle::canVote()`), but **it is not in the Management payload.**
+
+**3. Why the frontend cannot derive it safely:**
+- Recognising "the current phase is the voting phase" in Vue needs `=== ElectionLifecycleStates.VOTING_ACTIVE`, the pattern the guard forbids.
+- A static "shows countdown" marker on the phase list would be a frontend-derived substitute that only dodges the guard's regex.
+- **The current condition is also inconsistent with the server.** `isPhaseActive` (`StateMachinePanel.vue:589-598`) uses the **browser clock** against `voting_starts_at` / `voting_ends_at` and ignores the server's state. So "Voting ends in …" shows whenever the browser time is inside the window, **even when the server says voting has not been opened** (`voting_locked` false → `ready_for_voting`), or when no candidate is approved.
+
+**4. The smallest backend contract change (proposed; Session A's lane; NOT done):**
+- **Backend:** add one field to the existing `stateMachine` payload in `ElectionManagementController::buildStateMachine` (around `:1366`): `'canVote' => $lifecycle->canVote`. There `$lifecycle` already **is** the `ElectionLifecycleSnapshot` (`…::of($election)->snapshot()`); `canVote` is its public readonly property.
+- **Frontend:** then `v-if="phase.state === stateMachine.currentState && stateMachine.canVote"` (no lifecycle constant; the server clock decides), plus a type entry in `StateMachineWithCapabilities` and tests.
+- **The guard stays unchanged** and keeps detecting real authority fragmentation.
+
+**5. Business and architectural implications:**
+- **Business:** officers see the countdown only when votes can really be cast. This removes a misleading timer before voting is opened.
+- **Architecture:** it is an additive field in an existing read payload, owned by the Election backend, with no authority meaning (it is a display fact, not a capability check).
+- **Order:** it needs a Principal decision and Session A, because the frontend must not add backend fields.
+
+**Decision needed (Principal):**
+- **(a)** authorise the one-field addition (Session A), then the frontend change (Session B, test-first, guard unchanged) — **recommended**; or
+- **(b)** choose option A instead (refine the guard with a narrow, reviewed display-only exception); or
+- **(c)** leave it open.
+
+---
+*Original finding (2026-11-19, kept for history):*
 
 ## Finding (verified)
 - **The guard:** `tests/js/Architecture/ElectionFrontendArchitectureTest.spec.ts`, rule "Constitutional authority fragmentation — no lifecycle+role combinations".
