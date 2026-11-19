@@ -1,6 +1,15 @@
 # PBDIGIT-392: Election frontend test stabilisation (test-loading defects; Suspend-button test per D-330)
 
-**Status:** **DONE (2026-11-19, implementation and verification); Principal acceptance not yet recorded** · **Context:** frontend tests (Election area) · **Session:** B · **Kind:** test and test-configuration defects · **Decisions:** D-330 · **Production code changed:** **none**
+**Status:** **ACCEPTED (2026-11-19, D-334)**
+
+| Stage | Date | Record |
+|---|---|---|
+| 1. implementation completed (tests and test config only) | 2026-11-19 | this item, "The defects" |
+| 2. evidence collected (mutation probes; before/after results) | 2026-11-19 | this item, "Proof" and "Results" |
+| 3. committed | 2026-11-19 | `6aa1491ca` |
+| 4. **Principal acceptance recorded** | 2026-11-19 | **D-334** (decision record §11.181). **Covers this item's work and evidence only, not the whole Election test suite**; PBDIGIT-393 and PBDIGIT-394 stay open |
+
+**Context:** frontend tests (Election area) · **Session:** B · **Kind:** test and test-configuration defects · **Decisions:** D-330 · **Production code changed:** **none**
 
 ## The defects
 
@@ -46,7 +55,7 @@ Each probe was a temporary production edit, reverted afterwards (`git diff` empt
 - [x] the Suspend tests encode D-330, with a mutant showing they fail if the button is hidden;
 - [x] no production code changed; no assertion weakened, deleted or skipped; no threshold or baseline changed;
 - [x] the remaining failures are explained and filed (PBDIGIT-393, PBDIGIT-394);
-- [ ] Principal acceptance (not recorded).
+- [x] Principal acceptance: **D-334** (2026-11-19).
 
 **Guide:** `developer_guide/frontend/06_test_loading_and_stale_specs.md`.
 **Traceability:** report `docs/publicdigit/frontend/2026-11-19-session-b-frontend-status-report.md` §5 · D-330.

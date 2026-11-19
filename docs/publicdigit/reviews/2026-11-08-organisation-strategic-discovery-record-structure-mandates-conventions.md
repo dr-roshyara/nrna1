@@ -2128,4 +2128,12 @@ Explicit Principal decisions of 2026-11-19, given on GPT-6's decision request af
 | D-330 | **Election Suspend button (option B):** when the server says the current officer may not suspend the election, **the button stays visible, disabled, with the reason shown** (as `resources/js/Pages/Election/Management.vue` renders it today). **The backend alone decides and enforces whether suspension is permitted**; the disabled button is an explanation, not a security control. The frontend test is aligned to this. No permission rule changes. | direct, 2026-11-19: "Election Suspend button — Option B" |
 | D-331 | **X-8 (option A): NEW FEATURE development is frozen in the legacy Membership, Fee and Newsletter screens.**<br>**Allowed:** security fixes; critical defect fixes; necessary maintenance to keep existing functionality safe and operational.<br>**Not allowed without a new Principal decision:** new business features in legacy screens; expanding legacy workflows; re-implementing new-model domain capabilities in legacy code.<br>**Not implied:** no deletion of legacy code, no data migration, no disabling of screens, no change of production behaviour, no retirement date.<br>**Relation to D-310 / D-312:** those decisions already freeze the legacy newsletter's *sending* (COM-04, enforced in code). D-331 neither lifts nor changes them. | direct, 2026-11-19: "X-8 legacy freeze — Option A" (decision brief R1, G1-3) |
 
-**Next free: D-332.**
+### 11.181 Decision D-334 (PBDIGIT-392 accepted: Election frontend test stabilisation)
+
+Explicit Principal decision of 2026-11-19 (option A), on GPT-6's review of Session B's report. Recorded by Session B. **Numbering:** D-332 and D-333 are §11.180 (Governance S3-1c design), recorded by Session A.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-334 | **PBDIGIT-392 is ACCEPTED** (commit `6aa1491ca`).<br>**The acceptance covers exactly the documented work and evidence:**<br>- five test files load again (mock hoisting, the `composables` path case, `resolve.extensions` aligned with the build, `vi.stubEnv`, i18n in the two vote-spec mounts);<br>- the Election Suspend tests encode D-330;<br>- the mutation probes as reported;<br>- the verification results obtained (Vitest 477 passed / 19 failed / 3 skipped; ratchet, design check, build, `verify.sh` green).<br>**It is NOT acceptance of the whole Election test suite:** PBDIGIT-393 (18 stale vote-spec tests) and PBDIGIT-394 (the architecture-guard finding) stay open. | direct, 2026-11-19: "PBDIGIT-392 — Accept (A)" |
+
+**Next free: D-335.**
