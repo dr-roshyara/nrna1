@@ -1,4 +1,3 @@
-<!-- markdownlint-disable MD013 -->
 # 12. S3-1c step 3: concurrency, database uniqueness and the routed store
 
 **Purpose (business).** Two officers recording at the same moment must never produce two chairs of one committee, two founding registrars, two committees with one id, or a committee change that silently erases another. Before this step that was possible: the first real-database race test recorded **four** holders of one exclusive office. Now the database decides, and the losing officer gets a clear "changed meanwhile, try again" answer instead of an error or a wrong record.

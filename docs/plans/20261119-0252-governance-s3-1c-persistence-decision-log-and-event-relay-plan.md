@@ -105,6 +105,7 @@ None for development and test. **For production (later, separately authorised):*
 - 2026-11-19: **task 1 done** (rebuild factories, D-332; guide `10`). RED 12 → GREEN; reconstitution 29 tests; guard 8 (no initial RED, recorded); Governance 183; Architecture 395 (4 known).
 - 2026-11-19: **tasks 2–4 done** (migration, store round trips, atomic commit; guide `11`). RED 9 → GREEN 9; Platform + Governance PostgreSQL 143 OK; Architecture 395 (4 known). No central copy of the tables (D-160, D-233), so no parity migration.
 - 2026-11-19: **tasks 5 and 8 done** (concurrency and uniqueness on the database, routed store, scoped wiring; guide `12`). RED 2: 5/6 real failures (an outdated write accepted, 4 holders of one exclusive office, 4 committees of one id, two crashes) → GREEN 6/6 in 3 runs; Governance PostgreSQL 19; Architecture 395 (4 known).
+- 2026-11-19: **task 6 done** (DecisionLog, head first in every commit, governanceClosedThrough with NOWAIT and regression guard; guide `13`). RED 9 → GREEN 9; Governance PostgreSQL 28; Architecture 395 (4 known). The closer is not wired to a consumer (S3-1d).
 
 ## 10. Next actions
 Principal approves (or amends) this plan **revision 3** and authorises S3-1c for development and test.

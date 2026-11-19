@@ -27,8 +27,8 @@ use Illuminate\Database\QueryException;
  * S3-1c (D-335): the Governance ports on ONE organisation database (the connection it is given; RoutedGovernanceStore
  * supplies the routed one).
  *
- * `commit` is ONE transaction: the aggregates, the recording (idempotency key, fingerprint, authority evidence) and an
- * outbox row per event commit together or not at all. Reads rebuild through GovernanceRecordDecoder (D-332).
+ * `commit` is ONE transaction: the DecisionLog head (locked first; D-216 (1)), the aggregates, the recording (idempotency
+ * key, fingerprint, authority evidence), its DecisionLog entry and an outbox row per event commit together or not at all. Reads rebuild through GovernanceRecordDecoder (D-332).
  * `$afterWrite` is a test seam only (failure injection after 'aggregates', 'recording', 'outbox'); production passes null.
  *
  * Concurrency (step 3, F-1): the version of every committee and office is remembered **per loaded object** (a WeakMap:
@@ -111,6 +111,16 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
     {
         $this->db->transaction(function () use ($organisation, $key, $fingerprint, $changes, $recordingEvidence): void {
             $o = $organisation->value();
+            // Step 4 (D-216 (1)): the DecisionLog head FIRST (one lock order for every commit), then ONE clock reading t.
+            $this->db->statement('INSERT INTO gov_decision_log_heads (organisation_id) VALUES (?) ON CONFLICT (organisation_id) DO NOTHING', [$o]);
+            $head = $this->db->selectOne('SELECT last_seq, clock_timestamp()::text AS t,
+                    (closed_through IS NOT NULL AND clock_timestamp() <= closed_through) AS at_or_before_boundary,
+                    (last_recorded_at IS NOT NULL AND clock_timestamp() < last_recorded_at) AS regressed
+                FROM gov_decision_log_heads WHERE organisation_id = ? FOR UPDATE', [$o]);
+            if ($head->at_or_before_boundary || $head->regressed) {
+                throw new RecordingAtOrBeforeBoundaryRefused("A recording at or before governanceClosedThrough (or before the last recording) is refused for {$o}.");
+            }
+            $t = $head->t;
             foreach ($changes->organs as $organ) {
                 $this->writeOrgan($o, $organ);
             }
@@ -127,8 +137,11 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
             }
             $this->written('aggregates');
 
-            $this->db->insert('INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (?, ?, ?, ?)',
-                [$o, $key->value(), $fingerprint, $recordingEvidence]);
+            $this->db->insert('INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence, recorded_at) VALUES (?, ?, ?, ?, ?::timestamptz)',
+                [$o, $key->value(), $fingerprint, $recordingEvidence, $t]);
+            $seq = (int) $head->last_seq + 1;
+            $this->db->insert('INSERT INTO gov_decision_log (organisation_id, seq, idempotency_key, recorded_at) VALUES (?, ?, ?, ?::timestamptz)', [$o, $seq, $key->value(), $t]);
+            $this->db->update('UPDATE gov_decision_log_heads SET last_seq = ?, last_recorded_at = ?::timestamptz WHERE organisation_id = ?', [$seq, $t, $o]);
             $this->written('recording');
 
             foreach ($changes->events as $event) {

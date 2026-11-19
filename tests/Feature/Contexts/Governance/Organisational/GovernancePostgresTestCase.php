@@ -148,7 +148,7 @@ abstract class GovernancePostgresTestCase extends MembershipPostgresTestCase
     protected function counts(string $organisation): array
     {
         $out = [];
-        foreach (['gov_organs', 'gov_organ_attachments', 'gov_positions', 'gov_tenures', 'gov_resolutions', 'gov_founding_registrars', 'gov_recordings', 'outbox_events'] as $table) {
+        foreach (['gov_organs', 'gov_organ_attachments', 'gov_positions', 'gov_tenures', 'gov_resolutions', 'gov_founding_registrars', 'gov_recordings', 'gov_decision_log', 'outbox_events'] as $table) {
             $out[$table] = (int) $this->db($organisation)->selectOne("SELECT count(*) AS n FROM {$table}")->n;
         }
 
