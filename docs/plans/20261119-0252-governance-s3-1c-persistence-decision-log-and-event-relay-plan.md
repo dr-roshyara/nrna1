@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **APPROVED — revision 3 — for development and test only (D-335, 2026-11-19).** Design: D-332, D-333. Production, S3-1d, S3-1e, PBDIGIT-391, PBDIGIT-395 not authorised. |
+| **Status** | **APPROVED — revision 3, with revision 4 clarifications (technical only, no change of scope) — for development and test only (D-335, 2026-11-19).** Design: D-332, D-333. Production, S3-1d, S3-1e, PBDIGIT-391, PBDIGIT-395 not authorised. |
 | **Story** | PBDIGIT-389, step S3-1c |
 | **Preconditions** | S3-1a accepted (D-295); S3-1b accepted for development and test (D-328) |
 | **Parent plan** | `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278), task S3-1c |
@@ -95,11 +95,12 @@ None for development and test. **For production (later, separately authorised):*
 ## 9. Progress
 - 2026-11-19: plan written (Session A); commit `1bd6fa9d5`.
 - 2026-11-19: revision 2: Q-C1 = D-332, Q-C2 = D-333; whole-operation transaction; interim root-unit limitation explicit; no inferred commit authority; Audit consumer split out (PBDIGIT-391).
+- 2026-11-19: **revision 4 label** (documentation only): the two implementation notes recorded at approval are named revision 4 at the Principal's request; content unchanged.
 - 2026-11-19: **revision 3** (documentation only, Principal: plan not yet approved): "exactly once per `event_id`" replaced by the at-least-once transport / idempotent-processing model; relay acceptance cases 1–8. D-333 unchanged.
 
-**Implementation notes (within D-333 and the Principal's safeguards; no change of scope):**
-- the receiver's processed-`event_id` record and its protected effect share **one connection and one transaction** (the Shared inbox, ADR-T4, is central-only today, so the test receiver keeps both on the same connection);
-- the Governance store is a **fresh instance per command** (never a container singleton), so loaded objects and versions never leak between commands;
+**Revision 4 — two technical clarifications (within D-332, D-333 and the Principal's safeguards; no change of scope, no new business rule):**
+- **Durable receiver-side deduplication:** the receiver's processed-`event_id` record and the effect it protects commit in **one transaction on one connection**: both or neither; a repeated `event_id` has no second effect; this survives a crash and a restart. For organisation-scoped effects the record lives in the **organisation database**. The Shared inbox (ADR-T4) is central-only, so it is not used where it would break that atomicity. S3-1c's receiver is a test harness (proven, cases 3–5); the production receiver is PBDIGIT-391, which must follow this rule;
+- **Fresh store per command:** the store is isolated to one command execution (bound `scoped`: one per request or job, never a shared singleton); versions are captured at load, checked and advanced at commit under database protection; no loaded aggregate or version survives into the next command;
 - "preserve invariants on rebuild" means **structural** consistency of the stored history (well-formed, ordered, one organisation, existing references); a rebuild never re-runs business rules or asks other contexts (D-332).
 
 - 2026-11-19: **task 1 done** (rebuild factories, D-332; guide `10`). RED 12 → GREEN; reconstitution 29 tests; guard 8 (no initial RED, recorded); Governance 183; Architecture 395 (4 known).
