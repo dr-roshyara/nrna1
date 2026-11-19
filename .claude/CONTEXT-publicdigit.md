@@ -9,6 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-19, Session A): **Governance S3-1c implemented and tested (D-335); D-336 recorded**
+- S3-1c (PBDIGIT-389) steps 1–7 committed (`2aacfe9c8` … `1370175b8`); guides `governance/10` … `15`; evidence `docs/publicdigit/governance/evidence/2026-11-19-pbdigit389-s3-1c/`. **Not accepted: independent review next.**
+- **D-336 (PL-13, A):** refusing days before registration deferred to Organisation S4 (guide `organisation/01`).
+- Open before S3-1d: the 25 surviving mutation cases (triage), Q-1 … Q-4. Not authorised: S3-1d, S3-1e, PBDIGIT-391, -395, -397.
+
 ## 📍 UPDATE (2026-11-18, Session A): **Governance S3-1a ACCEPTED (D-295); S3-1b DONE, awaiting review**
 
 - **Decisions:** D-295 (S3-1a accepted); D-296 (joint committee: the constitution or a resolution decides, otherwise wait); D-297 (S3-1b go); D-298 (committee-kind rule deferred); D-299 (Events & Calendar deferred). **Next free: D-300.**

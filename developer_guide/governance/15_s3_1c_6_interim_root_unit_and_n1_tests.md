@@ -24,7 +24,7 @@ return ActiveUnits::asAt($organisation, $day, UnitRef::of($organisation->value()
 
 ## Explicit limitations (not Organisation integration)
 1. **No other unit** can be attached until S4.
-2. **Days before the organisation's registration are not refused** (D-280 asks for it). The domain's `Day` ordinal has no mapping to a calendar date yet; that is the organisation calendar, PL-13, which is blocked by S4. **A Principal decision** is requested in the S3-1c report.
+2. **Days before the organisation's registration are not refused yet.** The approved S3-1 plan (D-278 §7a) requires it; the domain's `Day` ordinal has no mapping to a calendar date yet (the organisation calendar, PL-13). **D-336 (PL-13, option A):** deferred to Organisation S4, which must supply the mapping and implement and verify the refusal (contract test). A limitation, not a waiver; do not invent a mapping here. See `developer_guide/organisation/01_root_unit_identity.md`.
 
 ## N-1 (B-1 re-review), now committed
 `OrganTest::test_n1_an_attachment_before_an_open_recorded_period_of_the_same_unit_is_refused` and `…_in_a_gap_before_a_later_recorded_period_is_refused`. They lock in the consequence N-2: an attachment is open-ended, so one dated before, or in a gap before, a recorded period of the same unit overlaps it. They passed at once: the behaviour exists since B-1, and they add coverage, not a RED.

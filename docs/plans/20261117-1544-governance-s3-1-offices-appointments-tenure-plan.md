@@ -101,7 +101,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 - **The reference:** `rootUnitId = UUID v5(fixed PublicDigit namespace, organisation id)`.
   - The namespace is a constant **owned by Organisation's Published Language**.
   - Governance stores and compares a `UnitRef` (that UUID, with its organisation).
-- **Interim adapter:** answers `{rootUnitId(org)}` for dates on or after the organisation's registration; refuses earlier dates and other organisations.
+- **Interim adapter:** answers `{rootUnitId(org)}` for dates on or after the organisation's registration; refuses earlier dates and other organisations. *(2026-11-19, D-336: the refusal of earlier dates is **deferred to Organisation S4**, which supplies the calendar mapping (PL-13) and must implement and verify it; the requirement stands.)*
 - **S4:** creates its root unit with exactly `rootUnitId(org)`. One **contract test** runs against the interim adapter now and against S4's later.
 - **Isolation:** `rootUnitId(A) ≠ rootUnitId(B)`; the port answers only for the organisation asked about.
 

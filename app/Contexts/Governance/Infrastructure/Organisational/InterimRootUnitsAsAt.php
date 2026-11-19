@@ -21,8 +21,9 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * - Answers only for the current routed organisation that the registry routes now (Platform's published
  *   RoutedOrganisation); any other organisation is refused (NotTheRoutedOrganisation).
  * - **Explicit limitations:** no other unit (attaching one is impossible until S4); days before the organisation's
- *   registration are NOT refused yet, because no Day ↔ calendar mapping exists (PL-13, blocked by S4). Not Organisation
- *   integration.
+ *   registration are NOT refused yet, because no Day ↔ calendar mapping exists (PL-13, blocked by S4). **D-336:** deferred
+ *   to Organisation S4, which must supply the mapping and implement and verify the refusal; the requirement (plan D-278
+ *   §7a) stands. Do not add a date mapping here. Not Organisation integration.
  */
 final class InterimRootUnitsAsAt implements UnitsAsAt
 {
