@@ -271,6 +271,32 @@ final class OrganTest extends TestCase
         $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(30)), 'the new period, counted once: periods touching at a day do not overlap');
     }
 
+    /** N-1 (B-1 re-review): before an OPEN recorded period of the same unit, a new open period overlaps it. */
+    public function test_n1_an_attachment_before_an_open_recorded_period_of_the_same_unit_is_refused(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        self::assertViolation(Violation::AttachmentPeriodOverlaps, static fn () => $organ->attach(self::unit(self::WARD), Day::of(15), self::basis(),
+            self::active(15, self::unit(self::ROOT), self::unit(self::WARD))));
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(15)));
+    }
+
+    /** N-1 / N-2: in the gap between two recorded periods, a new open period overlaps the later one, so it is refused. */
+    public function test_n1_an_attachment_in_a_gap_before_a_later_recorded_period_is_refused(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+        $organ->detach(self::unit(self::WARD), Day::of(30), self::basis());
+        $organ->attach(self::unit(self::WARD), Day::of(40), self::basis(), self::active(40, self::unit(self::ROOT), self::unit(self::WARD)));
+        $organ->detach(self::unit(self::WARD), Day::of(50), self::basis());
+
+        self::assertViolation(Violation::AttachmentPeriodOverlaps, static fn () => $organ->attach(self::unit(self::WARD), Day::of(35), self::basis(),
+            self::active(35, self::unit(self::ROOT), self::unit(self::WARD))));
+        $organ->attach(self::unit(self::WARD), Day::of(50), self::basis(), self::active(50, self::unit(self::ROOT), self::unit(self::WARD)));
+        $this->assertCount(2, $organ->attachmentsAt(Day::of(50)), 'after the last recorded period it is allowed');
+    }
+
     /** Not Q-1: a backdated attachment of a unit with no recorded period is unchanged by B-1. */
     public function test_b1b_an_earlier_dated_attachment_of_a_unit_with_no_recorded_period_is_unchanged(): void
     {

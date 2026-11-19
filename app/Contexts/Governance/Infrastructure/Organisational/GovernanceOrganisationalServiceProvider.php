@@ -18,8 +18,8 @@ use Illuminate\Support\ServiceProvider;
  *
  * ONE RoutedGovernanceStore per request or queued job (`scoped`) for all five ports: a version read through one port is
  * the one the commit checks through another, and nothing loaded survives into the next request or job.
- * Development and test only (D-288). `RecordingAuthorityPort`, `UnitsAsAt` and `FiledDocuments` are not bound here:
- * their adapters are S3-1d / Organisation S4 / a later slice; the interim UnitsAsAt is S3-1c step 6.
+ * Development and test only (D-288). `UnitsAsAt` is the interim root-unit adapter (step 6) until Organisation S4.
+ * `RecordingAuthorityPort` and `FiledDocuments` are not bound here: their adapters are S3-1d and a later slice.
  */
 final class GovernanceOrganisationalServiceProvider extends ServiceProvider
 {
@@ -29,6 +29,8 @@ final class GovernanceOrganisationalServiceProvider extends ServiceProvider
         foreach ([OrganRepository::class, PositionRepository::class, ResolutionRepository::class, FoundingRegistrarRepository::class, GovernanceUnitOfWork::class] as $port) {
             $this->app->bind($port, static fn ($app): RoutedGovernanceStore => $app->make(RoutedGovernanceStore::class));
         }
+        // step 6: the interim root-unit-only answer (D-276 A′, D-280), until Organisation S4 replaces it
+        $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\UnitsAsAt::class, InterimRootUnitsAsAt::class);
     }
 
     /** D-333: Governance owns the hydrators of the events it produces (Event Registry, ADR-T3). */
