@@ -85,6 +85,7 @@
 | **Service-provider roles** (PBDIGIT-360, PL-14) | **all business answers decided: D-311, D-313 … D-326** (roles; the Owner as D-84 platform owner in an append-only record, bootstrap by your signature, succession with a vacancy-only fallback, at most one Owner; the PublicDigit Governance Engineer and Geography eligibility; disputes; a three-valued Owner check); O-6 deferred; **proposal revision 8**, self-authored; **nothing implemented** | the S-1 key question (security review); the initial Owner (only for the real bootstrap); an independent review; then the implementation go |
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
+| **Frontend (Session B)** | PBDIGIT-380 **accepted (D-329)**; PBDIGIT-381 done (pre-push `verify.sh` green) | Election test stabilisation (5 test-loading defects; the Suspend-button test per D-330); then PBDIGIT-364 |
 
 **Latest verified test evidence:**
 
@@ -133,6 +134,7 @@
 - **No signing of the production baseline** without your approval.
 - **No Governance S3-1c … S3-1e, no Organisation S4, no Platform roles implementation** without your explicit go.
 - **No resumption of legacy newsletter sending** without your explicit authorisation (D-310).
+- **No new features in the legacy Membership, Fee and Newsletter screens** (D-331); security fixes, critical defect fixes and necessary maintenance stay allowed.
 - **No change to accepted business rules** without a recorded decision. Revision 1.3 is a working reference only (D-290).
 - **No feature screen before its accepted backend read contract** (P-14).
 - **No push and no merge** without your approval.
@@ -148,7 +150,7 @@
 | 5 | **P-3 (data sources)** | official Geography |
 | 6 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-355 / 369 / 370, Identity I-3, ID-07 (social sign-in removal)** | closes open records |
 | 7 | Application journey: A-1, B-1, B-2, C-2, A-3 / Q-207 | MEM-07 … MEM-09 (with S4) |
-| 8 | G1-3 / X-8: the legacy membership, fee and newsletter code (inventory first) | MEM-13; ends the two-model risk |
+| 8 | ~~G1-3 / X-8~~ **decided 2026-11-19: D-331** (new features frozen in the legacy screens). Deletion, migration and retirement are **not** decided | MEM-13 |
 | 9 | B1 (working-organisation routing): record it as a decision | PL-11 |
 | 10 | Forum Q-D1 … Q-D5; notifications N-1, N-2, A-5, Q-158; Q-BR5; legal U-3; Finance A-7, F-1 … F-8 | S5, S6, Finance |
 
@@ -163,6 +165,8 @@
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-11-19:**
+  - **D-329 … D-331 recorded (Session B):** PBDIGIT-380 **accepted** (D-329); Election Suspend button stays visible, disabled, with the reason when the server refuses (D-330, option B); **X-8: new features frozen in the legacy Membership, Fee and Newsletter screens**, security and critical fixes allowed; D-310 / D-312 unchanged (D-331, option A).
 - **2026-11-18:**
   - **D-326 recorded:** a dispute about the Owner personally is resolved by the legal representatives alone (Q-D324 B). Proposal revision 8. **Membership–geography discovery stopped at a conflict with accepted decisions** (D-73, D-142, D-114, D-118, D-79, D-80): put to the Principal. Not committed.
   - **D-324, D-325 recorded:** a dispute is resolved by the Owner and the legal representatives jointly (R-D A); the bootstrap security design as recommended (S-1 … S-5). Proposal revision 7. Question Q-D324 raised. Not committed.

@@ -1,6 +1,12 @@
 # PBDIGIT-380: The Voter Management "Voted" filter is a raw `<select>` and blocks every push
 
-**Status:** **DONE (2026-11-19):** implemented test-first, visually verified, committed on the Principal's instruction ("commit at end of each step"). The Principal's 2026-11-19 assessment acknowledges the work; **an explicit acceptance act is not recorded** · **Context:** frontend (Election screen; shared design-system component) · **Session:** B · **Kind:** defect (quality-gate regression)
+**Status:** **ACCEPTED (2026-11-19, D-329)**
+
+| Stage | Date | Record |
+|---|---|---|
+| implemented test-first and visually verified | 2026-11-19 | evidence `docs/publicdigit/frontend/evidence/2026-11-19-pbdigit380/` |
+| committed | 2026-11-19 | `9bb85c454`, on the Principal's instruction ("commit at end of each step") |
+| **formally accepted by the Principal** | 2026-11-19 | **D-329** (decision record §11.179). Acceptance covers the collected evidence only; no screen-reader, Safari or live-frame certification is claimed | · **Context:** frontend (Election screen; shared design-system component) · **Session:** B · **Kind:** defect (quality-gate regression)
 **Found by:** Session B, git-hooks impact review (`docs/publicdigit/architecture/reviews/2026-11-16-git-hooks-shared-clone-impact-review.md` §3); plan `docs/publicdigit/frontend/frontend-readiness-and-safe-work-plan.md` §8 step 1.
 
 ## Finding (verified)
@@ -56,7 +62,7 @@ Evidence: `docs/publicdigit/frontend/evidence/2026-11-19-pbdigit380/` (README, s
 - [x] the shared `Dropdown` has an accessible name without a visible label, with tests;
 - [x] a visual check at 375 / 768 / 1280 px (2026-11-19), with keyboard operation;
 - [x] committed (2026-11-19, on the Principal's instruction);
-- [ ] an explicit Principal acceptance act (not recorded).
+- [x] an explicit Principal acceptance act: **D-329** (2026-11-19).
 
 ## Found, not in scope
 - **PBDIGIT-381:** the component-audit gate fails intermittently with exit 141 (SIGPIPE under `pipefail`).
