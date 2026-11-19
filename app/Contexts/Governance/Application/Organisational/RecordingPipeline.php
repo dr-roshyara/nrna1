@@ -6,6 +6,7 @@ namespace App\Contexts\Governance\Application\Organisational;
 
 use App\Contexts\Governance\Application\Organisational\Ports\AnswerKind;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
+use App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork;
 use App\Contexts\Governance\Application\Organisational\Ports\RecordingAuthorityPort;
 use App\Contexts\Governance\Application\Organisational\Ports\RecordingRequest;
@@ -57,7 +58,12 @@ final readonly class RecordingPipeline
         if ($result instanceof GovernanceOutcome) {
             return $result;
         }
-        $this->unitOfWork->commit($organisation, $key, $fingerprint, $result, $evidence);
+        try {
+            $this->unitOfWork->commit($organisation, $key, $fingerprint, $result, $evidence);
+        } catch (ConcurrentChange) {
+            // S3-1c (F-1): another command won the race; the commit was rolled back. Nothing recorded; a retry is evaluated again.
+            return GovernanceOutcome::refused(ApplicationRefusal::ConcurrentChange);
+        }
 
         return GovernanceOutcome::recorded($result->events);
     }

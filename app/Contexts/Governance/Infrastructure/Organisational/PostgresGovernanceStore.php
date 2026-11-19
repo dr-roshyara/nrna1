@@ -6,6 +6,7 @@ namespace App\Contexts\Governance\Infrastructure\Organisational;
 
 use App\Contexts\Governance\Application\Organisational\IdempotencyKey;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
+use App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange;
 use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork;
 use App\Contexts\Governance\Application\Organisational\Ports\OrganRepository;
@@ -20,6 +21,7 @@ use App\Contexts\Governance\Domain\Organisational\Resolution;
 use App\Contexts\Governance\Domain\Organisational\ResolutionId;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use Illuminate\Database\Connection;
+use Illuminate\Database\QueryException;
 
 /**
  * S3-1c (D-335): the Governance ports on ONE organisation database (the connection it is given; RoutedGovernanceStore
@@ -28,11 +30,21 @@ use Illuminate\Database\Connection;
  * `commit` is ONE transaction: the aggregates, the recording (idempotency key, fingerprint, authority evidence) and an
  * outbox row per event commit together or not at all. Reads rebuild through GovernanceRecordDecoder (D-332).
  * `$afterWrite` is a test seam only (failure injection after 'aggregates', 'recording', 'outbox'); production passes null.
+ *
+ * Concurrency (step 3, F-1): the version of every committee and office is remembered **per loaded object** (a WeakMap:
+ * nothing leaks, no id is ever confused) and checked at commit with a compare-and-set; a new record is a plain INSERT.
+ * A lost race (an outdated version, or a unique fact recorded meanwhile: an id, the founding registrar, the request key)
+ * rolls the whole commit back and raises ConcurrentChange. One store instance per command or request
+ * (RoutedGovernanceStore is bound `scoped`), so versions never leak between commands.
  */
 class PostgresGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork
 {
+    /** @var \WeakMap<object, int> the version each loaded committee or office was read at */
+    private \WeakMap $versions;
+
     public function __construct(private readonly Connection $db, private readonly ?\Closure $afterWrite = null)
     {
+        $this->versions = new \WeakMap();
     }
 
     public function findOrgan(TenantId $organisation, OrganId $id): ?Organ
@@ -79,6 +91,24 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
 
     public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
     {
+        try {
+            $this->write($organisation, $key, $fingerprint, $changes, $recordingEvidence);
+        } catch (QueryException $e) {
+            if (($e->errorInfo[0] ?? null) === '23505') {   // unique_violation, by SQLSTATE (not by message)
+                throw new ConcurrentChange($this->constraintOf($e));
+            }
+            throw $e;
+        }
+        // the committed objects are now at their new version (a second commit of the same objects is a new command)
+        foreach ([...$changes->organs, ...$changes->positions] as $aggregate) {
+            if (isset($this->versions[$aggregate])) {
+                $this->versions[$aggregate] = $this->versions[$aggregate] + 1;
+            }
+        }
+    }
+
+    private function write(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
+    {
         $this->db->transaction(function () use ($organisation, $key, $fingerprint, $changes, $recordingEvidence): void {
             $o = $organisation->value();
             foreach ($changes->organs as $organ) {
@@ -118,21 +148,45 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
     private function organFrom(TenantId $organisation, object $row): Organ
     {
         $attachments = $this->db->select('SELECT * FROM gov_organ_attachments WHERE organisation_id = ? AND organ_id = ? ORDER BY seq', [$organisation->value(), $row->id]);
+        $organ = GovernanceRecordDecoder::organ($organisation, $row, $attachments);
+        $this->versions[$organ] = (int) $row->version;
 
-        return GovernanceRecordDecoder::organ($organisation, $row, $attachments);
+        return $organ;
     }
 
     private function positionFrom(TenantId $organisation, object $row): Position
     {
         $tenures = $this->db->select('SELECT * FROM gov_tenures WHERE organisation_id = ? AND position_id = ? ORDER BY seq', [$organisation->value(), $row->id]);
+        $position = GovernanceRecordDecoder::position($organisation, $row, $tenures);
+        $this->versions[$position] = (int) $row->version;
 
-        return GovernanceRecordDecoder::position($organisation, $row, $tenures);
+        return $position;
+    }
+
+    /** Compare-and-set for a loaded record; a plain INSERT for a new one (a duplicate id is then a unique violation). */
+    private function claim(string $table, string $o, string $id, object $aggregate, string $set, array $values, string $insert, array $insertValues): void
+    {
+        if (!isset($this->versions[$aggregate])) {
+            $this->db->insert($insert, $insertValues);
+
+            return;
+        }
+        $updated = $this->db->update("UPDATE {$table} SET {$set}, version = version + 1 WHERE organisation_id = ? AND id = ? AND version = ?",
+            [...$values, $o, $id, $this->versions[$aggregate]]);
+        if ($updated !== 1) {
+            throw new ConcurrentChange($table);
+        }
+    }
+
+    private function constraintOf(QueryException $e): string
+    {
+        return preg_match('/constraint "([a-z0-9_]+)"/', $e->getMessage(), $m) === 1 ? $m[1] : 'a unique key';
     }
 
     private function writeOrgan(string $o, Organ $organ): void
     {
-        $this->db->statement('INSERT INTO gov_organs (organisation_id, id, established_on, ended_on) VALUES (?, ?, ?, ?)
-            ON CONFLICT (organisation_id, id) DO UPDATE SET ended_on = EXCLUDED.ended_on',
+        $this->claim('gov_organs', $o, $organ->id()->value(), $organ, 'ended_on = ?', [$organ->endedOn()?->ordinal()],
+            'INSERT INTO gov_organs (organisation_id, id, established_on, ended_on) VALUES (?, ?, ?, ?)',
             [$o, $organ->id()->value(), $organ->establishedOn()->ordinal(), $organ->endedOn()?->ordinal()]);
         foreach ($organ->storedAttachments() as $i => $a) {
             $this->db->statement('INSERT INTO gov_organ_attachments (organisation_id, organ_id, seq, unit_organisation, unit_id, from_day, until_day) VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -143,8 +197,8 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
 
     private function writePosition(string $o, Position $position): void
     {
-        $this->db->statement('INSERT INTO gov_positions (organisation_id, id, organ_id, kind, exclusive, created_on, abolished_on) VALUES (?, ?, ?, ?::jsonb, ?, ?, ?)
-            ON CONFLICT (organisation_id, id) DO UPDATE SET abolished_on = EXCLUDED.abolished_on',
+        $this->claim('gov_positions', $o, $position->id()->value(), $position, 'abolished_on = ?', [$position->abolishedOn()?->ordinal()],
+            'INSERT INTO gov_positions (organisation_id, id, organ_id, kind, exclusive, created_on, abolished_on) VALUES (?, ?, ?, ?::jsonb, ?, ?, ?)',
             [$o, $position->id()->value(), $position->organ()->value(), json_encode(GovernanceRecordDecoder::encodeKind($position->kind()), JSON_THROW_ON_ERROR),
                 $position->isExclusive(), $position->createdOn()->ordinal(), $position->abolishedOn()?->ordinal()]);
         foreach ($position->storedTenures() as $i => $t) {

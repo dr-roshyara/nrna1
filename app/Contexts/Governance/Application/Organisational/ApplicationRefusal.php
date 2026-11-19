@@ -15,6 +15,7 @@ enum ApplicationRefusal: string
     case UnknownPosition = 'unknown_position';
     case UnknownResolution = 'unknown_resolution';
     case IdAlreadyUsed = 'id_already_used';
+    case ConcurrentChange = 'concurrent_change';                         // S3-1c (F-1): another write won the race; nothing recorded, retry
     /** D-66, D-145: abolition and the organ's end end terms as rule effects; a caller cannot claim them */
     case ReasonIsARuleEffect = 'reason_is_a_rule_effect';
     /** D-300: the cited resolution part's competence is neither worked out nor asserted (a gap or a contradiction) */

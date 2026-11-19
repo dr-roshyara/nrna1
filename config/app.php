@@ -208,6 +208,7 @@ return [
         App\Contexts\Geography\Infrastructure\Providers\GeographyServiceProvider::class,
         App\Contexts\Membership\Infrastructure\Providers\MembershipServiceProvider::class,
         App\Contexts\Governance\Infrastructure\Providers\GovernanceServiceProvider::class,
+        App\Contexts\Governance\Infrastructure\Organisational\GovernanceOrganisationalServiceProvider::class,   // S3-1c (D-335)
         App\Contexts\Adjudication\Infrastructure\Providers\AdjudicationServiceProvider::class,
         App\Contexts\Election\Infrastructure\Providers\ElectionServiceProvider::class,
         App\Contexts\Contestation\Infrastructure\Providers\ContestationServiceProvider::class,

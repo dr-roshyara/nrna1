@@ -100,9 +100,10 @@ abstract class GovernancePostgresTestCase extends MembershipPostgresTestCase
         parent::tearDown();
     }
 
+    /** By connection NAME, so a forked child (after DB::purge) opens its own connection to the same database. */
     protected function db(string $organisation): Connection
     {
-        return $this->contexts[$organisation]->connection;
+        return DB::connection($this->contexts[$organisation]->connection->getName());
     }
 
     /** A FRESH store on the organisation's own connection (one per command, as in production). */

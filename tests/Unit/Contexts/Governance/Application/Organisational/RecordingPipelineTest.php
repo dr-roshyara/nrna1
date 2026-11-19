@@ -127,6 +127,33 @@ final class RecordingPipelineTest extends TestCase
         $this->assertSame(OutcomeKind::Recorded, $outcome->kind);
     }
 
+    /** S3-1c step 3 (F-1): a write that lost a race is refused as a concurrent change; nothing recorded; a retry is evaluated again. */
+    public function test_a_concurrent_change_is_a_clean_refusal_and_a_retry_is_evaluated_again(): void
+    {
+        $org = TenantId::fromString(self::ORG);
+        $request = new RecordingRequest($org, PersonRef::fromString('P-7'), PositionId::fromString('registrar'), Day::of(200), RecordingAct::EstablishOrgan, IdempotencyKey::fromString('k-1'));
+        $losing = new class implements \App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork {
+            public int $commits = 0;
+
+            public function recall(TenantId $organisation, IdempotencyKey $key): ?string
+            {
+                return null;
+            }
+
+            public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
+            {
+                ++$this->commits;
+                throw new \App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange('gov_organs');
+            }
+        };
+
+        $outcome = (new RecordingPipeline($losing, $this->authority))->run($org, IdempotencyKey::fromString('k-1'), 'fp-1', $request, static fn (): Changes => new Changes());
+
+        $this->assertSame([OutcomeKind::Refused, ApplicationRefusal::ConcurrentChange], [$outcome->kind, $outcome->refusal]);
+        $this->assertSame(1, $losing->commits);
+        $this->assertSame(OutcomeKind::Recorded, $this->runCommand()->kind, 'a retry is evaluated again and may succeed');
+    }
+
     public function test_a_recording_command_without_an_authority_port_is_a_programming_error(): void
     {
         $org = TenantId::fromString(self::ORG);
