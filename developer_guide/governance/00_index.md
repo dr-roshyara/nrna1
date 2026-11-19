@@ -14,6 +14,7 @@ The new Governance model (D-277) lives in `app/Contexts/Governance/{Domain,Appli
 | 08 | [S3-1b correction: no end, detachment or abolition before recorded facts](08_s3_1b_fix_temporal_integrity.md) | 2026-11-18, D-304 … D-306 |
 | 09 | [S3-1b correction B-1: one attachment period per unit at a time](09_s3_1b_fix_one_attachment_period_per_unit.md) | 2026-11-19, independent review B-1, Principal Option A |
 | 10 | [S3-1c step 1: rebuilding aggregates from stored facts](10_s3_1c_1_reconstitution.md) | 2026-11-19, D-332, D-335 |
+| 11 | [S3-1c step 2: the PostgreSQL store and the one-transaction command](11_s3_1c_2_postgres_store_and_command_transaction.md) | 2026-11-19, D-333 (1), D-335 |
 
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278).
 **Status:** S3-1a **accepted** (D-295). S3-1b **implemented**, corrected under D-300 … D-302, D-304 … D-306 and B-1 (2026-11-19), and **accepted for development and test (D-328, 2026-11-19; B-1 closed after independent re-review)**. S3-1c … S3-1e are **not authorised**.

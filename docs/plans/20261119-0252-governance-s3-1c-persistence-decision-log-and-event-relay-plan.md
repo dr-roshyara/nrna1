@@ -103,6 +103,7 @@ None for development and test. **For production (later, separately authorised):*
 - "preserve invariants on rebuild" means **structural** consistency of the stored history (well-formed, ordered, one organisation, existing references); a rebuild never re-runs business rules or asks other contexts (D-332).
 
 - 2026-11-19: **task 1 done** (rebuild factories, D-332; guide `10`). RED 12 → GREEN; reconstitution 29 tests; guard 8 (no initial RED, recorded); Governance 183; Architecture 395 (4 known).
+- 2026-11-19: **tasks 2–4 done** (migration, store round trips, atomic commit; guide `11`). RED 9 → GREEN 9; Platform + Governance PostgreSQL 143 OK; Architecture 395 (4 known). No central copy of the tables (D-160, D-233), so no parity migration.
 
 ## 10. Next actions
 Principal approves (or amends) this plan **revision 3** and authorises S3-1c for development and test.

@@ -21,6 +21,7 @@ return [
     'migration_paths' => [
         dirname(__DIR__) . '/database/migrations/organisation',
         dirname(__DIR__) . '/app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations',
+        dirname(__DIR__) . '/app/Contexts/Governance/Infrastructure/Database/OrganisationMigrations',
     ],
 
     /*

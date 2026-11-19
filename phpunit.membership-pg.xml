@@ -33,6 +33,10 @@
         <testsuite name="ReferenceGeographyPostgres">
             <directory suffix="Test.php">./tests/Feature/Contexts/ReferenceGeography</directory>
         </testsuite>
+        <!-- PBDIGIT-389 S3-1c (D-335): Governance persistence on real organisation databases, on the same throwaway cluster. -->
+        <testsuite name="GovernancePostgres">
+            <directory suffix="Test.php">./tests/Feature/Contexts/Governance/Organisational</directory>
+        </testsuite>
     </testsuites>
     <php>
         <server name="APP_ENV" value="testing"/>
