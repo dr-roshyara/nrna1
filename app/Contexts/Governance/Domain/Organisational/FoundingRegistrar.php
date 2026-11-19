@@ -32,6 +32,16 @@ final readonly class FoundingRegistrar
         return new self($organisation, $office, $holder, $from, $statutesRef, $namingDecisionRef);
     }
 
+    /** S3-1c, D-332: rebuild from the stored record. **Only the persistence decoder calls this** (architecture guard). */
+    public static function reconstitute(TenantId $organisation, PositionId $office, PersonRef $holder, Day $from, string $statutesRef, string $namingDecisionRef): self
+    {
+        try {
+            return new self($organisation, $office, $holder, $from, $statutesRef, $namingDecisionRef);
+        } catch (\InvalidArgumentException $e) {
+            throw new InconsistentStoredRecord('founding registrar', $e->getMessage());
+        }
+    }
+
     public function recordedEvent(): FoundingRegistrarRecorded
     {
         return new FoundingRegistrarRecorded($this->organisation, $this->office, $this->holder, $this->from, $this->statutesRef, $this->namingDecisionRef);

@@ -62,6 +62,62 @@ final class Organ
         return $organ;
     }
 
+    /**
+     * S3-1c, D-332: rebuild from the stored facts, exactly. **Only the persistence decoder calls this** (architecture
+     * guard `GovernanceReconstitutionGuardTest`). No business rule is re-run and no other context is asked (Organisation's
+     * `UnitsAsAt` answer of the original day is history, not re-checked). Only STRUCTURAL consistency is checked; a
+     * history no sequence of acts could produce is refused. No event is raised.
+     *
+     * @param list<StoredAttachment> $attachments
+     */
+    public static function reconstitute(OrganId $id, TenantId $organisation, Day $establishedOn, array $attachments, ?Day $endedOn): self
+    {
+        $fail = static fn (string $reason): InconsistentStoredRecord => new InconsistentStoredRecord('organ ' . $id->value(), $reason);
+        if ($attachments === []) {
+            throw $fail('no attachment (G-I7)');
+        }
+        if ($endedOn !== null && $endedOn->isBefore($establishedOn)) {
+            throw $fail('ended before establishment');
+        }
+        $organ = new self($id, $organisation, $establishedOn);
+        foreach ($attachments as $i => $a) {
+            if ($a->unit->organisationId() !== strtolower($organisation->value())) {
+                throw $fail('a unit of another organisation');
+            }
+            if ($a->from->isBefore($establishedOn)) {
+                throw $fail('an attachment before establishment');
+            }
+            if ($a->until !== null && !$a->from->isBefore($a->until)) {
+                throw $fail('an empty attachment period');
+            }
+            if ($endedOn !== null && $endedOn->isBefore($a->from)) {
+                throw $fail('an attachment after the end');
+            }
+            foreach (array_slice($attachments, 0, $i) as $earlier) {
+                if ($earlier->unit->equals($a->unit)
+                    && ($earlier->until === null || $a->from->isBefore($earlier->until))
+                    && ($a->until === null || $earlier->from->isBefore($a->until))) {
+                    throw $fail('overlapping periods of one unit (B-1)');
+                }
+            }
+            $organ->attachments[] = ['unit' => $a->unit, 'from' => $a->from, 'until' => $a->until];
+        }
+        $organ->endedOn = $endedOn;
+
+        return $organ;
+    }
+
+    public function establishedOn(): Day
+    {
+        return $this->establishedOn;
+    }
+
+    /** S3-1c: the recorded attachment history, in recording order, for the persistence encoder. Read-only. */
+    public function storedAttachments(): array
+    {
+        return array_map(static fn (array $a): StoredAttachment => new StoredAttachment($a['unit'], $a['from'], $a['until']), $this->attachments);
+    }
+
     public function id(): OrganId
     {
         return $this->id;

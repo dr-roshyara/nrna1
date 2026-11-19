@@ -102,6 +102,8 @@ None for development and test. **For production (later, separately authorised):*
 - the Governance store is a **fresh instance per command** (never a container singleton), so loaded objects and versions never leak between commands;
 - "preserve invariants on rebuild" means **structural** consistency of the stored history (well-formed, ordered, one organisation, existing references); a rebuild never re-runs business rules or asks other contexts (D-332).
 
+- 2026-11-19: **task 1 done** (rebuild factories, D-332; guide `10`). RED 12 → GREEN; reconstitution 29 tests; guard 8 (no initial RED, recorded); Governance 183; Architecture 395 (4 known).
+
 ## 10. Next actions
 Principal approves (or amends) this plan **revision 3** and authorises S3-1c for development and test.
 

@@ -55,6 +55,79 @@ final class Position
         return $position;
     }
 
+    /**
+     * S3-1c, D-332: rebuild from the stored facts, exactly. **Only the persistence decoder calls this** (architecture
+     * guard). No business rule is re-run (the organ's state on the creation day is history); only STRUCTURAL
+     * consistency is checked. No event is raised.
+     *
+     * @param list<StoredTenure> $tenures in recording order
+     */
+    public static function reconstitute(PositionId $id, OrganId $organ, TenantId $organisation, PositionKind $kind, bool $exclusive, Day $createdOn,
+        array $tenures, ?Day $abolishedOn): self
+    {
+        $fail = static fn (string $reason): InconsistentStoredRecord => new InconsistentStoredRecord('position ' . $id->value(), $reason);
+        if ($kind->unitScope !== null && $kind->unitScope->organisationId() !== strtolower($organisation->value())) {
+            throw $fail('a unit scope of another organisation');
+        }
+        if ($abolishedOn !== null && $abolishedOn->isBefore($createdOn)) {
+            throw $fail('abolished before creation');
+        }
+        $position = new self($id, $organ, $organisation, $kind, $exclusive, $createdOn);
+        foreach ($tenures as $t) {
+            if (isset($position->tenures[$t->id->value()])) {
+                throw $fail('a duplicate tenure id');
+            }
+            if ($t->from->isBefore($createdOn)) {
+                throw $fail('a tenure before creation');
+            }
+            if (($t->until !== null && !$t->from->isBefore($t->until)) || ($t->endedOn !== null && !$t->from->isBefore($t->endedOn))) {
+                throw $fail('an empty tenure');
+            }
+            $record = ['holder' => $t->holder, 'from' => $t->from, 'until' => $t->until, 'endedOn' => $t->endedOn];
+            $end = self::effectiveEnd($record);
+            if ($abolishedOn !== null && ($end === null || $abolishedOn->isBefore($end))) {
+                throw $fail('a tenure open after abolition');
+            }
+            if ($exclusive) {
+                foreach ($position->tenures as $other) {
+                    if (self::overlaps($other['from'], self::effectiveEnd($other), $t->from, $end)) {
+                        throw $fail('two holders of an exclusive office (G-I1)');
+                    }
+                }
+            }
+            $position->tenures[$t->id->value()] = $record;
+        }
+        $position->abolishedOn = $abolishedOn;
+
+        return $position;
+    }
+
+    public function isExclusive(): bool
+    {
+        return $this->exclusive;
+    }
+
+    public function createdOn(): Day
+    {
+        return $this->createdOn;
+    }
+
+    public function abolishedOn(): ?Day
+    {
+        return $this->abolishedOn;
+    }
+
+    /** @return list<StoredTenure> S3-1c: the recorded tenures, in recording order, for the persistence encoder. Read-only. */
+    public function storedTenures(): array
+    {
+        $out = [];
+        foreach ($this->tenures as $key => $t) {
+            $out[] = new StoredTenure(TenureId::fromString((string) $key), $t['holder'], $t['from'], $t['until'], $t['endedOn']);
+        }
+
+        return $out;
+    }
+
     public function id(): PositionId
     {
         return $this->id;

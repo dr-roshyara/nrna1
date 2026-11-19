@@ -68,6 +68,37 @@ final readonly class Resolution
         return new self($id, $organisation, $decider, $sitting, $decisionDate, $procedureEvidence, $recorder, $recordingAuthority, $byId);
     }
 
+    /**
+     * S3-1c, D-332: rebuild from the stored record, exactly. **Only the persistence decoder calls this** (architecture
+     * guard). The organ's state on the decision date (active, its attachments) is history and is not re-checked; what
+     * the record says about itself is: at least one part, unique part ids, an asserted part naming this Resolution's own
+     * sitting and recorder.
+     *
+     * @param list<string> $procedureEvidence
+     * @param list<Part> $parts
+     */
+    public static function reconstitute(ResolutionId $id, TenantId $organisation, OrganId $decider, SittingRef $sitting, Day $decisionDate,
+        array $procedureEvidence, PersonRef $recorder, PositionId $recordingAuthority, array $parts): self
+    {
+        $fail = static fn (string $reason): InconsistentStoredRecord => new InconsistentStoredRecord('resolution ' . $id->value(), $reason);
+        if ($parts === []) {
+            throw $fail('no part');
+        }
+        $byId = [];
+        foreach ($parts as $part) {
+            if (isset($byId[$part->id->value()])) {
+                throw $fail('a duplicate part id');
+            }
+            if ($part->evaluation->kind === CompetenceKind::Asserted
+                && (!$part->evaluation->sitting?->equals($sitting) || !$part->evaluation->recorder?->equals($recorder))) {
+                throw $fail('an asserted part naming another sitting or recorder');
+            }
+            $byId[$part->id->value()] = $part;
+        }
+
+        return new self($id, $organisation, $decider, $sitting, $decisionDate, $procedureEvidence, $recorder, $recordingAuthority, $byId);
+    }
+
     public function id(): ResolutionId
     {
         return $this->id;
