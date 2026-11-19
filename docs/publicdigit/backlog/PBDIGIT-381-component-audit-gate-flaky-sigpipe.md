@@ -1,6 +1,17 @@
 # PBDIGIT-381: The component-audit push gate fails intermittently (SIGPIPE under `pipefail`)
 
-**Status:** OPEN (found 2026-11-17 by Session B during PBDIGIT-380) · **Context:** frontend quality tooling · **Kind:** tooling defect · **Not authorised for implementation yet** (outside PBDIGIT-380's scope)
+**Status:** **DONE (2026-11-19):** implemented test-first after the Principal accepted the recommendation "close the immediate quality-gate defects in small, independently verified changes" · **Context:** frontend quality tooling · **Kind:** tooling defect · found 2026-11-17 by Session B during PBDIGIT-380
+
+## Resolution (2026-11-19)
+- **RED:** `tests/js/Tooling/componentAudit.spec.js`, the real script in a temporary project with a 40-page fixture.
+  - Test 1: exit **141 on 25 of 25 runs**.
+  - Test 2: no offender list printed.
+- **GREEN:** the two-line correction below, exactly as proposed; plus an explicit 60 s budget for the 25-run test (it takes about 7 s; the earlier RED was a real 141, not a timeout). 2/2 pass.
+- **Real repository:** `bash scripts/component-audit.sh --strict` gave exit 0 on 6 of 6 runs. The offender list now shows per-file totals (e.g. `5 resources/js/Pages/Vote/VoteFinal.vue`).
+- **Pre-push:** `bash scripts/verify.sh` gave exit 0 on 3 of 3 runs, every gate passing.
+- **Guide:** `developer_guide/frontend-quality/02_component_audit_gate_stability.md`.
+- **No baseline, count, threshold or gate rule changed.**
+- **Note:** the `<Dropdown>` usage counter still misses multi-line tags (informational only; not in scope).
 
 ## Finding (verified by running it)
 - **The script:** `scripts/component-audit.sh` runs under `set -euo pipefail` (:12).

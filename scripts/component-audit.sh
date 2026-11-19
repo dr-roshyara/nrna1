@@ -153,7 +153,11 @@ echo ""
 # ──────────────────────────────────────────────
 echo "📋 Top Raw <button> Offenders:"
 echo "────────────────────────────"
-grep -rn '<button[[:space:]>]' "$SCAN_DIR" --include="*.vue" $GREP_EXCLUDE 2>/dev/null | grep -v "<!--" | sed 's/:[^:]*$//' | sort | uniq -c | sort -rn | head -10 | while read count file; do
+# PBDIGIT-381: collect the full list first, then take the top 10 with `sed -n` (reads all input), so no upstream
+# command can receive SIGPIPE under pipefail (it made the gate exit 141 at random); count per FILE (cut -d: -f1),
+# not per line.
+TOP_BUTTON_FILES=$(grep -rn '<button[[:space:]>]' "$SCAN_DIR" --include="*.vue" $GREP_EXCLUDE 2>/dev/null | grep -v "<!--" | cut -d: -f1 | sort | uniq -c | sort -rn || true)
+printf '%s\n' "$TOP_BUTTON_FILES" | sed -n '1,10p' | while read -r count file; do
   printf "  %4d  %s\n" "$count" "$(echo "$file" | sed "s|$PROJECT_DIR/||")"
 done
 
