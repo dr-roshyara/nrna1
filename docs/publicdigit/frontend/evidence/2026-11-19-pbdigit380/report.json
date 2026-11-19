@@ -1,0 +1,157 @@
+{
+  "375": {
+    "scrollW": 375,
+    "innerW": 375,
+    "trigger": [
+      16,
+      413,
+      144,
+      39
+    ],
+    "insideBar": true,
+    "ariaLabel": "Filter by voted: All",
+    "selects": [
+      [
+        114,
+        40
+      ],
+      [
+        111,
+        40
+      ]
+    ],
+    "open": {
+      "label": "Filter by voted",
+      "box": [
+        16,
+        456,
+        144,
+        125
+      ],
+      "options": [
+        "All",
+        "Voted",
+        "Not voted"
+      ],
+      "focusInList": true,
+      "scrollW": 375
+    },
+    "after": {
+      "calls": [
+        {
+          "voted": "voted"
+        }
+      ],
+      "triggerText": "Voted",
+      "listOpen": false
+    }
+  },
+  "768": {
+    "scrollW": 768,
+    "innerW": 768,
+    "trigger": [
+      415,
+      341,
+      144,
+      39
+    ],
+    "insideBar": true,
+    "ariaLabel": "Filter by voted: All",
+    "selects": [
+      [
+        114,
+        40
+      ],
+      [
+        111,
+        40
+      ]
+    ],
+    "open": {
+      "label": "Filter by voted",
+      "box": [
+        415,
+        384,
+        144,
+        125
+      ],
+      "options": [
+        "All",
+        "Voted",
+        "Not voted"
+      ],
+      "focusInList": true,
+      "scrollW": 768
+    },
+    "after": {
+      "calls": [
+        {
+          "voted": "voted"
+        }
+      ],
+      "triggerText": "Voted",
+      "listOpen": false
+    }
+  },
+  "1280": {
+    "scrollW": 1280,
+    "innerW": 1280,
+    "trigger": [
+      903,
+      189,
+      144,
+      39
+    ],
+    "insideBar": true,
+    "ariaLabel": "Filter by voted: All",
+    "selects": [
+      [
+        114,
+        40
+      ],
+      [
+        111,
+        40
+      ]
+    ],
+    "open": {
+      "label": "Filter by voted",
+      "box": [
+        903,
+        232,
+        144,
+        125
+      ],
+      "options": [
+        "All",
+        "Voted",
+        "Not voted"
+      ],
+      "focusInList": true,
+      "scrollW": 1280
+    },
+    "after": {
+      "calls": [
+        {
+          "voted": "voted"
+        }
+      ],
+      "triggerText": "Voted",
+      "listOpen": false
+    }
+  },
+  "preselected": "Not voted",
+  "console": [
+    "[vite] connecting...",
+    "[vite] connected.",
+    "router.get {\"voted\":\"voted\"}",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "router.get {\"voted\":\"voted\"}",
+    "[vite] connecting...",
+    "[vite] connected.",
+    "router.get {\"voted\":\"voted\"}",
+    "[vite] connecting...",
+    "[vite] connected."
+  ]
+}

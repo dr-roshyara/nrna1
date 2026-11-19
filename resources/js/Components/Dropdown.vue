@@ -16,7 +16,7 @@
       ref="triggerRef"
       type="button"
       class="dropdown-trigger"
-      :class="{ 'dropdown-trigger--open': open, 'dropdown-trigger--error': error }"
+      :class="[{ 'dropdown-trigger--open': open, 'dropdown-trigger--error': error }, size === 'sm' || size === 'lg' ? `dropdown-trigger--${size}` : '']"
       :aria-haspopup="searchable ? 'combobox' : 'listbox'"
       :aria-expanded="open"
       :aria-controls="listboxId"
@@ -71,7 +71,9 @@
         ref="listRef"
         class="dropdown-list"
         role="listbox"
+        tabindex="-1"
         :aria-labelledby="label ? labelId : undefined"
+        :aria-label="!label && ariaLabel ? ariaLabel : undefined"
         :aria-activedescendant="activeDescendant"
         @keydown="handleListKeydown"
       >
@@ -99,6 +101,7 @@
         <!-- Options -->
         <div
           v-for="(item, idx) in filteredItems"
+          :id="`${listboxId}-option-${idx}`"
           :key="item.value ?? item"
           :ref="el => { if (el && (item.value ?? item) === modelValue) activeOptionRef = el }"
           class="dropdown-option"
@@ -152,6 +155,8 @@ const props = defineProps({
   modelValue:       { type: [String, Number, null], default: null },
   items:            { type: Array,  default: () => [] },
   label:            { type: String, default: '' },
+  // Accessible name when no visible label is shown (e.g. a filter bar). Ignored when `label` is set.
+  ariaLabel:        { type: String, default: '' },
   placeholder:      { type: String, default: '' },
   error:            { type: String, default: '' },
   disabled:         { type: Boolean, default: false },
@@ -196,10 +201,12 @@ const selectedLabel = computed(() => {
   return selectedItem.value.label ?? String(selectedItem.value)
 })
 
+const accessibleName = computed(() => props.label || props.ariaLabel)
+
 const triggerLabel = computed(() => {
   return selectedLabel.value
-    ? `${props.label}: ${selectedLabel.value}`
-    : `Select ${props.label || 'option'}`
+    ? `${accessibleName.value}: ${selectedLabel.value}`
+    : `Select ${accessibleName.value || 'option'}`
 })
 
 const activeDescendant = computed(() => {
@@ -369,6 +376,16 @@ watch(open, (val) => { if (!val) searchQuery.value = '' })
   cursor: pointer;
   text-align: left;
   transition: all var(--transition-fast, 120ms cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+/* size prop (PBDIGIT-380): md is the rule above */
+.dropdown-trigger--sm {
+  padding: var(--space-2, 0.5rem) var(--space-3, 0.75rem);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+.dropdown-trigger--lg {
+  padding: var(--space-3, 0.75rem) var(--space-5, 1.25rem);
+  font-size: var(--font-size-lg, 1.125rem);
 }
 
 .dropdown-trigger:hover {

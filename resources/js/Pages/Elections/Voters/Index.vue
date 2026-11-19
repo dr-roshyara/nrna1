@@ -95,12 +95,16 @@
             <option value="inactive">Suspended</option>
             <option value="removed">Removed</option>
           </select>
-          <!-- PBDIGIT-253: Voted filter (codes.has_voted, server-side) -->
-          <select v-model="votedFilter" @change="applyFilters" data-testid="voted-filter" class="filter-select" aria-label="Filter by voted">
-            <option value="">All</option>
-            <option value="voted">Voted</option>
-            <option value="not_voted">Not voted</option>
-          </select>
+          <!-- PBDIGIT-253: Voted filter (codes.has_voted, server-side). PBDIGIT-380: the shared Dropdown, not a raw <select>. -->
+          <Dropdown
+            v-model="votedFilter"
+            :items="votedFilterItems"
+            aria-label="Filter by voted"
+            size="sm"
+            data-testid="voted-filter"
+            class="filter-dropdown"
+            @change="applyFilters"
+          />
           <select v-model="perPage" @change="applyFilters" class="filter-select filter-select--narrow">
             <option :value="25">25 / page</option>
             <option :value="50">50 / page</option>
@@ -472,6 +476,7 @@ import IdentityVerificationCell from '@/Components/Election/IdentityVerification
 import BulkVerifyDialog from '@/Components/Election/BulkVerifyDialog.vue'
 import VoterVerificationModal from '@/Components/Election/VoterVerificationModal.vue'
 import Button from '@/Components/Button.vue'
+import Dropdown from '@/Components/Dropdown.vue'
 import { ElectionLifecycleStates } from '@/Constants/ElectionLifecycleStates'
 
 const props = defineProps({
@@ -501,6 +506,11 @@ const loadingId              = ref(null)
 const searchQuery            = ref(props.filters?.search ?? '')
 const statusFilter           = ref(props.filters?.status ?? '')
 const votedFilter            = ref(props.filters?.voted ?? '')   // PBDIGIT-253
+const votedFilterItems = [                                       // PBDIGIT-380: options for the shared Dropdown
+  { value: '', label: 'All' },
+  { value: 'voted', label: 'Voted' },
+  { value: 'not_voted', label: 'Not voted' },
+]
 const perPage                = ref(props.filters?.per_page ?? 50)
 
 // Verify Identity (attestation dialog)
@@ -794,6 +804,7 @@ const cancelProposal = (m) => {
   cursor: pointer;
 }
 .filter-select--narrow { min-width: 0; width: auto; }
+.filter-dropdown { min-width: 9rem; } /* PBDIGIT-380: keeps the Voted filter as wide as the selects beside it */
 .filter-clear { font-size: 0.8rem; color: #9ca3af; cursor: pointer; background: none; border: none; padding: 0.25rem; }
 .filter-clear:hover { color: #374151; }
 .filter-count { font-size: 0.75rem; color: #9ca3af; font-family: 'JetBrains Mono', monospace; margin-left: auto; }

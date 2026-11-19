@@ -8,3 +8,4 @@
 | 02 | [Integrating a screen with an accepted backend contract](02_consumer_contract_integration.md) | PBDIGIT-365 (F0) | guide for upcoming work; no screen yet |
 | 03 | [Rendering server labels safely (no `v-html`): the pagination case](03_rendering_server_labels_safely.md) | PBDIGIT-366 (F1-2) | implemented |
 | 04 | [Reference Geography G-M2 screens (F4)](04_geography_g_m2_screens.md) | PBDIGIT-370 | F4.1–F4.4 implemented (search, history, publication, a place's publications) |
+| 05 | [Using the shared `Dropdown` in filter bars](05_shared_dropdown_in_filter_bars.md) | PBDIGIT-380 | implemented and visually verified (Voted filter; `ariaLabel`, keyboard selection and `size` fixed) |
