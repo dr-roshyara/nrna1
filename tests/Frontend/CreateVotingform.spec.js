@@ -10,7 +10,12 @@
  */
 
 import { mount } from '@vue/test-utils';
+import { createI18n } from 'vue-i18n';
 import CreateVotingform from '@/Pages/Vote/CreateVotingform.vue';
+
+// PBDIGIT-391: the component uses $t and $i18n.locale; this spec (written for the earlier Jest setup) never
+// loaded in Vitest, so it never had an i18n instance. Keys resolve to themselves; the tests assert behaviour.
+const i18n = createI18n({ legacy: false, globalInjection: true, locale: 'en', missingWarn: false, fallbackWarn: false, messages: { en: {} } });
 
 describe('CreateVotingform.vue - Vote Bug Fix', () => {
     let wrapper;
@@ -47,7 +52,8 @@ describe('CreateVotingform.vue - Vote Bug Fix', () => {
             props: {
                 post: mockPost,
                 candidates: mockCandidates
-            }
+            },
+            global: { plugins: [i18n] }
         });
     });
 

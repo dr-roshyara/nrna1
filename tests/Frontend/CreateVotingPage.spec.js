@@ -9,7 +9,12 @@
  */
 
 import { mount } from '@vue/test-utils';
+import { vi } from 'vitest';
+import { createI18n } from 'vue-i18n';
 import CreateVotingPage from '@/Pages/Vote/CreateVotingPage.vue';
+
+// PBDIGIT-391: the page uses $t; this spec never loaded, so it never had an i18n instance.
+const i18n = createI18n({ legacy: false, globalInjection: true, locale: 'en', missingWarn: false, fallbackWarn: false, messages: { en: {} } });
 
 describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
     let wrapper;
@@ -46,12 +51,13 @@ describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
     };
 
     beforeEach(() => {
-        // Mock import.meta.env
-        import.meta.env = { VITE_SELECT_ALL_REQUIRED: 'no' };
+        // PBDIGIT-391: `import.meta.env = {…}` is invalid syntax (the file failed to parse); Vitest's supported way:
+        vi.stubEnv('VITE_SELECT_ALL_REQUIRED', 'no');
 
         wrapper = mount(CreateVotingPage, {
             props: mockProps,
             global: {
+                plugins: [i18n],
                 stubs: {
                     'nrna-layout': true,
                     'app-layout': true,
@@ -65,6 +71,7 @@ describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
 
     afterEach(() => {
         wrapper.unmount();
+        vi.unstubAllEnvs();
     });
 
     /**

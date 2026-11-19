@@ -85,7 +85,7 @@
 | **Service-provider roles** (PBDIGIT-360, PL-14) | **all business answers decided: D-311, D-313 … D-326** (roles; the Owner as D-84 platform owner in an append-only record, bootstrap by your signature, succession with a vacancy-only fallback, at most one Owner; the PublicDigit Governance Engineer and Geography eligibility; disputes; a three-valued Owner check); O-6 deferred; **proposal revision 8**, self-authored; **nothing implemented** | the S-1 key question (security review); the initial Owner (only for the real bootstrap); an independent review; then the implementation go |
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
-| **Frontend (Session B)** | PBDIGIT-380 **accepted (D-329)**; PBDIGIT-381 done (pre-push `verify.sh` green) | Election test stabilisation (5 test-loading defects; the Suspend-button test per D-330); then PBDIGIT-364 |
+| **Frontend (Session B)** | PBDIGIT-380 **accepted (D-329)**; PBDIGIT-381 done (pre-push `verify.sh` green); PBDIGIT-392 done (Vitest 477 / 19 / 3) | **PBDIGIT-392 done**: Election tests load again (5 files); Suspend tests per D-330. **Open:** PBDIGIT-393 (18 stale vote-spec tests), PBDIGIT-394 (guard finding); then PBDIGIT-364 |
 
 **Latest verified test evidence:**
 
@@ -166,6 +166,7 @@
 ## I. Change log (newest first; history, not rewritten)
 
 - **2026-11-19:**
+  - **PBDIGIT-392 (Session B): Election frontend test stabilisation done** (tests and test config only; no production code). Five test files load again; the Suspend-button tests encode D-330 (mutants killed). Vitest 444 / 4 / 3 → **477 / 19 / 3**: 3 of the 4 old Election failures fixed; 1 remains (guard finding, PBDIGIT-394); 18 newly *visible* in two stale vote specs (PBDIGIT-393). `verify.sh` green.
   - **D-329 … D-331 recorded (Session B):** PBDIGIT-380 **accepted** (D-329); Election Suspend button stays visible, disabled, with the reason when the server refuses (D-330, option B); **X-8: new features frozen in the legacy Membership, Fee and Newsletter screens**, security and critical fixes allowed; D-310 / D-312 unchanged (D-331, option A).
 - **2026-11-18:**
   - **D-326 recorded:** a dispute about the Owner personally is resolved by the legal representatives alone (Q-D324 B). Proposal revision 8. **Membership–geography discovery stopped at a conflict with accepted decisions** (D-73, D-142, D-114, D-118, D-79, D-80): put to the Principal. Not committed.

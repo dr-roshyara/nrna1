@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { computed, ref } from 'vue'
-import { useElectionCapabilities, type StateMachineWithCapabilities } from '@/Composables/useElectionCapabilities'
+// PBDIGIT-391: the folder is `composables` (lowercase); `@/Composables/…` only resolved on case-insensitive filesystems
+import { useElectionCapabilities, type StateMachineWithCapabilities } from '@/composables/useElectionCapabilities'
 import { ElectionActions } from '@/Constants/ElectionActions'
 
 function makeSM(overrides: Partial<StateMachineWithCapabilities> = {}): StateMachineWithCapabilities {

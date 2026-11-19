@@ -20,6 +20,9 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': path.resolve(__dirname, './resources/js'),
-        }
+        },
+        // PBDIGIT-391: the same list as vite.config.js, so tests resolve imports exactly as the build does
+        // (e.g. `@/Shared/ShowCandidate` without `.vue`, which the build accepts and Vitest refused).
+        extensions: ['.ts', '.tsx', '.js', '.vue', '.json'],
     }
 });

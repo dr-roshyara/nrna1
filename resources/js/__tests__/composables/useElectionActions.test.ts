@@ -16,8 +16,10 @@
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 
 // ── Mock Inertia router ──────────────────────────────────────────────────────
-// Must be hoisted before any import that transitively loads the module.
-const routerPostMock = vi.fn()
+// Must be hoisted before any import that transitively loads the module. vi.mock factories are hoisted above
+// top-level declarations, so the mock is created with vi.hoisted() (PBDIGIT-391; a plain `const` threw
+// "Cannot access 'routerPostMock' before initialization" and the file ran no tests).
+const routerPostMock = vi.hoisted(() => vi.fn())
 
 vi.mock('@inertiajs/vue3', () => ({
   router: {

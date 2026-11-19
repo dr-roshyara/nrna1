@@ -34,7 +34,7 @@ describe('Frontend Architecture — Constitutional Invariants', () => {
   describe('useElectionCapabilities.ts must use ElectionActions constants', () => {
     it('no hardcoded action strings in canDo() or denialReason() calls', () => {
       const violations = codeLines(
-        readFile('Composables/useElectionCapabilities.ts'),
+        readFile('composables/useElectionCapabilities.ts'), // PBDIGIT-391: the folder is lowercase (was ENOENT)
         /canDo\('[^']+'\)|denialReason\('[^']+'\)|isDenied\('[^']+'\)/
       )
       expect(violations).toHaveLength(0)

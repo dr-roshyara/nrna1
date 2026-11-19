@@ -109,16 +109,41 @@ describe('Management.vue — Suspend UI', () => {
     expect(suspendButton.exists()).toBe(true)
   })
 
-  it('hides suspend button when canSuspend is false', () => {
+  // D-330 (Principal, 2026-11-19, option B): when the server says the officer may not suspend, the button stays
+  // VISIBLE and DISABLED, with the reason shown. The server alone decides and enforces; the disabled button is an
+  // explanation, not a security control. (This test previously expected the button to be hidden.)
+  it('keeps the suspend button visible but disabled, with the reason, when the server refuses (D-330)', () => {
     const wrapper = mountManagement({
       stateMachine: makeStateMachine({
         capabilities: {
-          suspend: { allowed: false, denial_reason: 'not_authorized', denial_detail: null },
+          suspend: { allowed: false, denial_reason: 'missing_role', denial_detail: null },
         },
       }),
     })
+    // ActionButton is stubbed as a plain <button>, so `disabled` reaches the native element
     const suspendButton = wrapper.find('[data-testid="suspend-button"]')
-    expect(suspendButton.exists()).toBe(false)
+    expect(suspendButton.exists()).toBe(true)
+    expect((suspendButton.element as HTMLButtonElement).disabled).toBe(true)
+    expect(wrapper.text()).toContain('Insufficient privileges for this action')
+  })
+
+  it("shows the server's detailed explanation in preference to the generic reason (D-330)", () => {
+    const wrapper = mountManagement({
+      stateMachine: makeStateMachine({
+        capabilities: {
+          suspend: { allowed: false, denial_reason: 'missing_role', denial_detail: 'Only the chief returning officer may suspend this election' },
+        },
+      }),
+    })
+    expect((wrapper.find('[data-testid="suspend-button"]').element as HTMLButtonElement).disabled).toBe(true)
+    expect(wrapper.text()).toContain('Only the chief returning officer may suspend this election')
+    expect(wrapper.text()).not.toContain('Insufficient privileges for this action')
+  })
+
+  it('enables the suspend button, with no refusal text, when the server allows it', () => {
+    const wrapper = mountManagement()
+    expect((wrapper.find('[data-testid="suspend-button"]').element as HTMLButtonElement).disabled).toBe(false)
+    expect(wrapper.text()).not.toContain('Insufficient privileges for this action')
   })
 
   it('opens governance modal on suspend button click', async () => {
@@ -137,9 +162,11 @@ describe('Management.vue — Suspend UI', () => {
     const reasonTextarea = wrapper.find('[data-testid="suspend-reason"]')
     await reasonTextarea.setValue('Election integrity concerns require immediate suspension')
 
-    // Select category
+    // Select category. PBDIGIT-391: 'investigation' is only a legacy alias the server still accepts
+    // (Election::SUSPENSION_CATEGORIES); the page offers the four current categories, so it could not be chosen
+    // and the form never submitted.
     const categorySelect = wrapper.find('[data-testid="suspend-category"]')
-    await categorySelect.setValue('investigation')
+    await categorySelect.setValue('administrative_review')
 
     // Click confirm
     await wrapper.find('[data-testid="suspend-confirm"]').trigger('click')
@@ -149,7 +176,7 @@ describe('Management.vue — Suspend UI', () => {
       expect.stringContaining('elections.suspend'),
       expect.objectContaining({
         reason: 'Election integrity concerns require immediate suspension',
-        suspension_category: 'investigation',
+        suspension_category: 'administrative_review',
       }),
       expect.objectContaining({ preserveScroll: true }),
     )
