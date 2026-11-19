@@ -1,0 +1,27 @@
+# PBDIGIT-395: Governance discovery: controlled configurability and constitutional rules
+
+**Status:** NEW (created 2026-11-19) · **Context:** Governance (strategic) · **Kind:** strategic discovery · **Not authorised.** Nothing here is decided.
+**Source:** the Principal's brainstorming in `docs/publicdigit/architecture/brainstorming/governence/` (five AI-assisted conversations, 2026-11-18; untracked; **not authoritative**, EKP rule: AI-generated knowledge is never authoritative without human review).
+
+## The idea (as brainstormed, not ratified)
+- PublicDigit defines a **finite, central catalogue** of governance rules and permitted options (e.g. how a district committee is established; committee term; who amends the constitution; delegation).
+- Each organisation adopts options in a **Governance Profile**, versioned and immutable once approved; changes need a formal decision of the body the constitution names (not assumed to be the "highest committee").
+- Governance evaluates acts against the **profile version that applied at the time**; history is never re-judged by a later version.
+- Storage direction: PostgreSQL (relational + JSONB), append-only decision history, original documents in object storage, YAML only as export.
+- "Architect for the long term, implement the smallest useful version first" (progressive governance architecture).
+- Preliminary choices noted in the brainstorm: P-1 catalogue owned by PublicDigit (A), P-2 one profile per organisation (A), P-3 changed only by the constitutionally authorised highest body (A). **Discovery inputs, not decisions.**
+- Open question raised there: draft → submit → approve → activate for profile changes.
+
+## Why a discovery first
+It touches accepted decisions: D-157 (Governance design), D-291 (no authority by default), D-300 (competence basis), D-202 (what a recorded decision must explain), and the S3-1d AuthorityCheck design. The brainstorm itself excludes changes to S3-1b, S3-1c and S3-1d.
+
+## Distinctions to keep (found while reading)
+- The brainstorm's **"Governance Decision Log"** (formal decisions about the profile, with their authority) is **not** S3-1c's **DecisionLog** (D-216 / GD-12: the ordered log of every Governance recording with `governanceClosedThrough`). Same words, different things.
+- "Audit records the activity" assumes an Audit consumer, which does not exist (PBDIGIT-391, D-333).
+- Authorisation (may this user press the button) ≠ Governance authority (does a legitimate basis exist): consistent with D-291.
+
+## Next
+A Principal decision on whether and when to run the discovery (after S3-1c / S3-1d, or earlier as design-only).
+
+## Traceability
+Brainstorming folder above · D-157, D-202, D-216, D-291, D-300, D-333 · PBDIGIT-389, PBDIGIT-391.
