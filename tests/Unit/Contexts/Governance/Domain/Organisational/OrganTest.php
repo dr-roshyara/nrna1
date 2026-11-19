@@ -226,4 +226,60 @@ final class OrganTest extends TestCase
 
         $this->assertTrue($organ->isActiveAt(Day::of(10)));
     }
+
+    // B-1 (independent S3-1b review 2026-11-19; correction authorised by the Principal, Option A): one unit, one
+    // attachment period at a time. Counting the same unit twice made a one-unit committee look joint.
+
+    public function test_b1a_a_unit_listed_twice_at_establishment_is_refused(): void
+    {
+        self::assertViolation(Violation::DuplicateUnit, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG),
+            [self::unit(self::ROOT), self::unit(self::ROOT)], Day::of(10), self::basis(), self::active(10, self::unit(self::ROOT))));
+    }
+
+    public function test_b1a_the_duplicate_is_recognised_whatever_the_letter_case(): void
+    {
+        $lettered = 'abcdef01-0000-5000-8000-000000000001';
+        self::assertViolation(Violation::DuplicateUnit, static fn () => Organ::establish(OrganId::fromString('c'), TenantId::fromString(self::ORG),
+            [self::unit($lettered), self::unit(strtoupper($lettered))], Day::of(10), self::basis(), self::active(10, self::unit($lettered))));
+    }
+
+    public function test_b1b_an_attachment_overlapping_a_recorded_period_of_the_same_unit_is_refused_and_changes_nothing(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+        $organ->detach(self::unit(self::WARD), Day::of(30), self::basis());
+        $organ->releaseEvents();
+
+        self::assertViolation(Violation::AttachmentPeriodOverlaps, static fn () => $organ->attach(self::unit(self::WARD), Day::of(15), self::basis(),
+            self::active(15, self::unit(self::ROOT), self::unit(self::WARD))));
+
+        $this->assertSame([], $organ->releaseEvents(), 'no event for a refused act');
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(15)), 'the refused period was not recorded');
+        $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(25)), 'the recorded period is intact');
+        $this->assertEquals([self::unit(self::ROOT)], $organ->attachmentsAt(Day::of(40)), 'the recorded detachment still holds');
+    }
+
+    public function test_b1b_a_new_period_after_the_recorded_detachment_is_still_allowed(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+        $organ->detach(self::unit(self::WARD), Day::of(30), self::basis());
+
+        $organ->attach(self::unit(self::WARD), Day::of(30), self::basis(), self::active(30, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(29)), 'the first period, until 30');
+        $this->assertEquals([self::unit(self::ROOT), self::unit(self::WARD)], $organ->attachmentsAt(Day::of(30)), 'the new period, counted once: periods touching at a day do not overlap');
+    }
+
+    /** Not Q-1: a backdated attachment of a unit with no recorded period is unchanged by B-1. */
+    public function test_b1b_an_earlier_dated_attachment_of_a_unit_with_no_recorded_period_is_unchanged(): void
+    {
+        $organ = self::organ(10);
+        $organ->attach(self::unit(self::WARD), Day::of(20), self::basis(), self::active(20, self::unit(self::ROOT), self::unit(self::WARD)));
+
+        $district = '0b1c3d5e-0000-5000-8000-000000000003';
+        $organ->attach(self::unit($district), Day::of(15), self::basis(), self::active(15, self::unit(self::ROOT), self::unit($district)));
+
+        $this->assertEquals([self::unit(self::ROOT), self::unit($district)], $organ->attachmentsAt(Day::of(15)));
+    }
 }

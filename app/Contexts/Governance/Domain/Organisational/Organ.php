@@ -19,6 +19,10 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * - **D-145:** an organ ends with its only unit (rule effect). For a joint organ the rule is not decided, so the act
  *   fails closed.
  * - Nothing is edited: attachments and the end are dated facts (history kept).
+ * - **B-1** (independent S3-1b review 2026-11-19; corrective amendment authorised by the Principal, Option A): one
+ *   unit has at most one attachment period at a time: a unit listed twice at establishment is refused
+ *   (`DuplicateUnit`), and a new period overlapping a recorded one of the same unit is refused
+ *   (`AttachmentPeriodOverlaps`). Units are therefore counted once, so round 7 and D-145 see the real unit count.
  *
  * An organ grants no authority by being higher in a hierarchy (D-167, D-291). Authority comes only from offices,
  * tenures and resolutions (S3-1a-2, S3-1a-3; AuthorityCheck in S3-1d).
@@ -42,8 +46,13 @@ final class Organ
             throw new GovernanceRuleViolation(Violation::OrganNeedsAUnit);
         }
         $organ = new self($id, $organisation, $from);
-        foreach ($units as $unit) {
+        foreach ($units as $i => $unit) {
             $organ->requireAttachable($unit, $from, $active);
+            foreach (array_slice($units, 0, $i) as $earlier) {
+                if ($earlier->equals($unit)) {
+                    throw new GovernanceRuleViolation(Violation::DuplicateUnit);
+                }
+            }
         }
         foreach ($units as $unit) {
             $organ->attachments[] = ['unit' => $unit, 'from' => $from, 'until' => null];
@@ -95,6 +104,12 @@ final class Organ
         $this->requireAttachable($unit, $on, $active);
         if ($this->isAttachedAt($unit, $on)) {
             throw new GovernanceRuleViolation(Violation::AlreadyAttached);
+        }
+        // B-1: the new period [on, open) overlaps a recorded period of the same unit unless that period ended on or before `on`
+        foreach ($this->attachments as $a) {
+            if ($a['unit']->equals($unit) && ($a['until'] === null || $on->isBefore($a['until']))) {
+                throw new GovernanceRuleViolation(Violation::AttachmentPeriodOverlaps);
+            }
         }
         $this->attachments[] = ['unit' => $unit, 'from' => $on, 'until' => null];
         $this->events[] = new OrganAttachmentChanged($this->id, $unit, $on, true, $basis);

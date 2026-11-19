@@ -39,4 +39,7 @@ enum Violation: string
     case CorrectionNeedsEvidence = 'correction_needs_evidence';          // GC-7
     // D-304: an end, detachment or abolition may not be dated before a fact already recorded
     case LaterFactRecorded = 'later_fact_recorded';
+    // B-1 (independent S3-1b review 2026-11-19; correction authorised by the Principal): one unit, one period at a time
+    case DuplicateUnit = 'duplicate_unit';                               // a unit listed twice at establishment
+    case AttachmentPeriodOverlaps = 'attachment_period_overlaps';        // a new period would overlap a recorded one
 }
