@@ -1,0 +1,172 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+EEEEEEEFE                                                           9 / 9 (100%)
+
+Time: 00:20.666, Memory: 26.00 MB
+
+There were 8 errors:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_every_successful_commit_appends_one_entry_in_order_and_nothing_else_does
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY s...
+                                         ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_a, SQL: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY seq)
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:44
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:54
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY s...
+                                         ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:44
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:54
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_a_failed_commit_appends_no_entry
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY s...
+                                         ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_a, SQL: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY seq)
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:44
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:70
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT seq, idempotency_key FROM gov_decision_log ORDER BY s...
+                                         ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:44
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:70
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_the_log_and_the_recording_carry_the_same_recording_time
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT l.recorded_at = r.recorded_at AS same FROM gov_decisi...
+                                                          ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_a, SQL: SELECT l.recorded_at = r.recorded_at AS same FROM gov_decision_log l JOIN gov_recordings r USING (organisation_id, idempotency_key))
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:77
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log" does not exist
+LINE 1: SELECT l.recorded_at = r.recorded_at AS same FROM gov_decisi...
+                                                          ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:77
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_closing_covers_every_recording_and_a_later_recording_lies_after_the_boundary
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\GovernanceDecisionLogCloser" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:38
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:85
+
+5) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_a_recording_at_or_before_the_boundary_is_refused_and_nothing_is_written
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: UPDATE gov_decision_log_heads SET closed_through = clock_tim...
+               ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_a, SQL: UPDATE gov_decision_log_heads SET closed_through = clock_timestamp() + interval '1 day')
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:99
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: UPDATE gov_decision_log_heads SET closed_through = clock_tim...
+               ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:609
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:99
+
+6) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_the_boundary_never_moves_backwards
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: INSERT INTO gov_decision_log_heads (organisation_id) VALUES ...
+                    ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_a, SQL: INSERT INTO gov_decision_log_heads (organisation_id) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60) ON CONFLICT DO NOTHING)
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:114
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: INSERT INTO gov_decision_log_heads (organisation_id) VALUES ...
+                    ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:114
+
+7) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_a_busy_head_is_not_waited_for_and_the_last_committed_boundary_is_returned
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\GovernanceDecisionLogCloser" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:38
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:124
+
+8) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_an_organisation_never_closed_has_no_boundary_and_the_logs_are_separate
+Illuminate\Database\QueryException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: SELECT closed_through FROM gov_decision_log_heads
+                                   ^ (Connection: org_1c8f6b415d2e4e6f8b4a3e6d9f2a5b71, Host: 127.0.0.1, Port: 35433, Database: platform_pg_org_b, SQL: SELECT closed_through FROM gov_decision_log_heads)
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:157
+
+Caused by
+PDOException: SQLSTATE[42P01]: Undefined table: 7 ERROR:  relation "gov_decision_log_heads" does not exist
+LINE 1: SELECT closed_through FROM gov_decision_log_heads
+                                   ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:157
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionLogTest::test_closing_inside_a_transaction_is_refused
+Failed asserting that exception of type "Error" matches expected exception "LogicException". Message was: "Class "App\Contexts\Governance\Infrastructure\Organisational\GovernanceDecisionLogCloser" not found" at
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:38
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionLogTest.php:147
+.
+
+ERRORS!
+Tests: 9, Assertions: 10, Errors: 8, Failures: 1, Deprecations: 1.

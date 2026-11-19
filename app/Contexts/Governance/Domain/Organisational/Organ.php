@@ -112,7 +112,7 @@ final class Organ
         return $this->establishedOn;
     }
 
-    /** S3-1c: the recorded attachment history, in recording order, for the persistence encoder. Read-only. */
+    /** @return list<StoredAttachment> S3-1c: the recorded attachment history, in recording order, for the persistence encoder. Read-only. */
     public function storedAttachments(): array
     {
         return array_map(static fn (array $a): StoredAttachment => new StoredAttachment($a['unit'], $a['from'], $a['until']), $this->attachments);

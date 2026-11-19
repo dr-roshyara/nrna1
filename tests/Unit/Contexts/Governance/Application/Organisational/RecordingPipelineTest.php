@@ -152,6 +152,7 @@ final class RecordingPipelineTest extends TestCase
         $this->assertSame([OutcomeKind::Refused, ApplicationRefusal::ConcurrentChange], [$outcome->kind, $outcome->refusal]);
         $this->assertSame(1, $losing->commits);
         $this->assertSame(OutcomeKind::Recorded, $this->runCommand()->kind, 'a retry is evaluated again and may succeed');
+        $this->assertSame('concurrent change of gov_organs', (new \App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange('gov_organs'))->getMessage());
     }
 
     public function test_a_recording_command_without_an_authority_port_is_a_programming_error(): void

@@ -1,0 +1,91 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FFFFFDE                                                             7 / 7 (100%)
+
+Time: 00:16.254, Memory: 26.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_8_the_originating_organisation_is_preserved_throughout
+ErrorException: Undefined array key 0
+
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Bootstrap/HandleExceptions.php:262
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:177
+
+--
+
+There were 5 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_1_and_2_a_committed_event_reaches_the_registered_receiver_and_is_completed
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'delivered' => 1,
++    'delivered' => 0,
+     'retried' => 0,
+-    'dead_lettered' => 0,
++    'dead_lettered' => 1,
+ ]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:93
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_3_the_same_event_id_processed_again_has_no_second_effect
+delivered twice: at least once
+Failed asserting that actual size 0 matches expected size 2.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:111
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_4_a_failure_before_processing_is_retried_safely_and_nothing_is_lost
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     'delivered' => 0,
+-    'retried' => 1,
+-    'dead_lettered' => 0,
++    'retried' => 0,
++    'dead_lettered' => 1,
+ ]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:121
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_5_a_failure_after_processing_before_the_acknowledgement_redelivers_without_a_duplicate_effect
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     'delivered' => 0,
+-    'retried' => 1,
+-    'dead_lettered' => 0,
++    'retried' => 0,
++    'dead_lettered' => 1,
+ ]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:135
+
+5) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceRelayTest::test_case_6_a_relay_restart_loses_no_pending_event
+a new relay claims the expired lease
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    'delivered' => 1,
++    'delivered' => 0,
+     'retried' => 0,
+-    'dead_lettered' => 0,
++    'dead_lettered' => 1,
+ ]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceRelayTest.php:152
+
+ERRORS!
+Tests: 7, Assertions: 16, Errors: 1, Failures: 5, Deprecations: 1.

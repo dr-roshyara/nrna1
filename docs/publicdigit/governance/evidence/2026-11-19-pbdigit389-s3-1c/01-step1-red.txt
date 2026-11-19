@@ -1,0 +1,85 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEE                                                        10 / 10 (100%)
+
+Time: 00:00.014, Memory: 14.00 MB
+
+There were 2 PHPUnit errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_inconsistent_organ_history_is_refused
+The data provider specified for Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_inconsistent_organ_history_is_refused is invalid
+Class "App\Contexts\Governance\Domain\Organisational\StoredAttachment" not found
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:154
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_inconsistent_position_history_is_refused
+The data provider specified for Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_inconsistent_position_history_is_refused is invalid
+Class "App\Contexts\Governance\Domain\Organisational\StoredTenure" not found
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:232
+
+--
+
+There were 10 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_organ_is_rebuilt_exactly_from_its_stored_attachments
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Organ::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:81
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:101
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_a_rebuilt_organ_still_obeys_its_invariants
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Organ::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:81
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:113
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_ended_organ_is_rebuilt_ended
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Organ::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:81
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:129
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_a_position_is_rebuilt_exactly_with_its_tenure_history
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Position::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:174
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:181
+
+5) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_a_rebuilt_exclusive_office_still_has_one_holder
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Position::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:174
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:193
+
+6) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_abolished_position_is_rebuilt_abolished
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Position::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:174
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:207
+
+7) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_two_holders_of_a_non_exclusive_office_are_consistent
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Position::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:240
+
+8) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_a_resolution_is_rebuilt_exactly
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Resolution::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:260
+
+9) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_an_inconsistent_resolution_is_refused
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Resolution::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:87
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:275
+
+10) Tests\Unit\Contexts\Governance\Domain\Organisational\ReconstitutionTest::test_a_founding_registrar_is_rebuilt_exactly_and_an_incomplete_one_is_refused
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\FoundingRegistrar::reconstitute()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ReconstitutionTest.php:286
+
+ERRORS!
+Tests: 10, Assertions: 0, Errors: 12.

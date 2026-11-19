@@ -1,0 +1,232 @@
+Instructions for interpreting errors
+---------
+
+Each error has an associated identifier, like `argument.type`
+or `return.missing`.
+
+Each error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier>
+This page contains code example, explanation why is this an error
+and instruction how to fix it.
+Before fixing the error, fetch the documentation page for its identifier.
+
+The error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.
+Do not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.
+Do not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.
+Do not add type casts just to silence errors.
+Do not widen parameter or return types just to make the error go away.
+ ------ ----------------------------------------------------------------------- 
+  Line   Adjudication/Infrastructure/Repositories/EloquentAdjudicationProcessS  
+         tore.php                                                               
+ ------ ----------------------------------------------------------------------- 
+  53     Instanceof between stdClass|null and                                   
+         App\Contexts\Adjudication\Infrastructure\Models\AdjudicationProcessMo  
+         del will always evaluate to false.                                     
+         🪪  instanceof.alwaysFalse                                             
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan-gre  
+         enfield.neon.                                                          
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Handler/FillCommitteeSeatHandler.p  
+         hp                                                                     
+ ------ ----------------------------------------------------------------------- 
+  107    Cannot call method requiredVotes() on                                  
+         App\Contexts\Election\Domain\OperatingCore\Gate\AcceptanceGateDecisio  
+         n|null.                                                                
+         🪪  method.nonObject                                                   
+  112    Cannot call method unableToFunction() on                               
+         App\Contexts\Election\Domain\OperatingCore\Committee\ElectionCommitte  
+         e|null.                                                                
+         🪪  method.nonObject                                                   
+  118    Cannot call method fillSeat() on                                       
+         App\Contexts\Election\Domain\OperatingCore\Committee\ElectionCommitte  
+         e|null.                                                                
+         🪪  method.nonObject                                                   
+  130    Parameter #1 $committee of method                                      
+         App\Contexts\Election\Domain\OperatingCore\Repository\ElectionCommitt  
+         eeRepository::save() expects                                           
+         App\Contexts\Election\Domain\OperatingCore\Committee\ElectionCommitte  
+         e,                                                                     
+         App\Contexts\Election\Domain\OperatingCore\Committee\ElectionCommitte  
+         e|null given.                                                          
+         🪪  argument.type                                                      
+  136    Cannot call method unableToFunction() on                               
+         App\Contexts\Election\Domain\OperatingCore\Committee\ElectionCommitte  
+         e|null.                                                                
+         🪪  method.nonObject                                                   
+  140    Cannot call method gate() on                                           
+         App\Contexts\Election\Domain\OperatingCore\Gate\AcceptanceGateDecisio  
+         n|null.                                                                
+         🪪  method.nonObject                                                   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Handler/RecordCommitteeConstitutio  
+         nHandler.php                                                           
+ ------ ----------------------------------------------------------------------- 
+  21     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\RecordCommitt  
+         eeConstitutionHandler::$committees is never read, only written.        
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  22     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\RecordCommitt  
+         eeConstitutionHandler::$protocol is never read, only written.          
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  23     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\RecordCommitt  
+         eeConstitutionHandler::$instants is never read, only written.          
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Handler/ReportPeriodExpiryHandler.  
+         php                                                                    
+ ------ ----------------------------------------------------------------------- 
+  23     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\ReportPeriodE  
+         xpiryHandler::$committees is never read, only written.                 
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  24     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\ReportPeriodE  
+         xpiryHandler::$gates is never read, only written.                      
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  25     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\ReportPeriodE  
+         xpiryHandler::$recoveries is never read, only written.                 
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  26     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\ReportPeriodE  
+         xpiryHandler::$protocol is never read, only written.                   
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  27     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Handler\ReportPeriodE  
+         xpiryHandler::$instants is never read, only written.                   
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Query/ClockReadingQuery.php         
+ ------ ----------------------------------------------------------------------- 
+  22     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\ClockReadingQue  
+         ry::$recoveries is never read, only written.                           
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Query/GateIntervalStateQuery.php    
+ ------ ----------------------------------------------------------------------- 
+  22     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\GateIntervalSta  
+         teQuery::$gates is never read, only written.                           
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  23     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\GateIntervalSta  
+         teQuery::$committees is never read, only written.                      
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Query/ProgressionEligibilityQuery.  
+         php                                                                    
+ ------ ----------------------------------------------------------------------- 
+  21     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\ProgressionElig  
+         ibilityQuery::$gates is never read, only written.                      
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+  22     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\ProgressionElig  
+         ibilityQuery::$committees is never read, only written.                 
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Application/OperatingCore/Query/RecoveryPeriodStatusQuery.ph  
+         p                                                                      
+ ------ ----------------------------------------------------------------------- 
+  21     Property                                                               
+         App\Contexts\Election\Application\OperatingCore\Query\RecoveryPeriodS  
+         tatusQuery::$recoveries is never read, only written.                   
+         🪪  property.onlyWritten                                               
+         💡  See:                                                               
+         https://phpstan.org/developing-extensions/always-read-written-propert  
+         ies                                                                    
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Domain/OperatingCore/Event/AppointmentsAwaited.php            
+ ------ ----------------------------------------------------------------------- 
+  26     Strict comparison using === between non-empty-list<string> and array{  
+         } will always evaluate to false.                                       
+         🪪  identical.alwaysFalse                                              
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan-gre  
+         enfield.neon.                                                          
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Election/Domain/OperatingCore/Recovery/RecoveryProcess.php             
+ ------ ----------------------------------------------------------------------- 
+  87     Offset int<0, max>|null might not exist on list<array{int, int|null}>  
+         .                                                                      
+         🪪  offsetAccess.notFound                                              
+  87     Possibly invalid array key type int<0, max>|null.                      
+         🪪  offsetAccess.invalidOffset                                         
+  92     Possibly invalid array key type int<0, max>|null.                      
+         🪪  offsetAccess.invalidOffset                                         
+  92     Property                                                               
+         App\Contexts\Election\Domain\OperatingCore\Recovery\RecoveryProcess::  
+         $intervals (list<array{int, int|null}>) does not accept non-empty-arr  
+         ay<''|int<0, max>, array{int, int|null}>.                              
+         🪪  assign.propertyType                                                
+         💡  non-empty-array<''|int<0, max>, array{int, int|null}> might not be  
+         a list.                                                                
+  103    Offset int<0, max>|null might not exist on list<array{int, int|null}>  
+         .                                                                      
+         🪪  offsetAccess.notFound                                              
+  103    Possibly invalid array key type int<0, max>|null.                      
+         🪪  offsetAccess.invalidOffset                                         
+ ------ ----------------------------------------------------------------------- 
+
+ [ERROR] Found 28 errors                                                        
+

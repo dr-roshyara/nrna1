@@ -1,0 +1,78 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FFFFFD                                                              6 / 6 (100%)
+
+Time: 00:16.582, Memory: 26.00 MB
+
+There were 5 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceConcurrencyTest::test_a_write_based_on_an_outdated_load_is_refused_and_changes_nothing
+the outdated write must be refused
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:137
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceConcurrencyTest::test_concurrent_appointments_to_one_exclusive_office_give_exactly_one_holder
+one winner: [["recorded",""],["recorded",""],["recorded",""],["recorded",""]]
+Failed asserting that actual size 4 matches expected size 1.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:112
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:162
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceConcurrencyTest::test_concurrent_founding_registrars_give_exactly_one
+no error: [["refused","founding_registrar_already_recorded"],["recorded",""],["refused","founding_registrar_already_recorded"],["error","Illuminate\\Database\\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint \"gov_founding_registrars_pkey\"\nDETAIL:  Key (organisation_id)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_founding_registrars (organisation_id, office, holder, from_day, statutes_ref, naming_decision_ref) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, registrar, P-3, 1, doc:statutes, doc:naming))"]]
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => Array &1 [
++        0 => 'error',
++        1 => 'Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "gov_founding_registrars_pkey"\n
++DETAIL:  Key (organisation_id)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_founding_registrars (organisation_id, office, holder, from_day, statutes_ref, naming_decision_ref) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, registrar, P-3, 1, doc:statutes, doc:naming))',
++    ],
++]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:111
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:178
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceConcurrencyTest::test_concurrent_committees_with_one_id_give_exactly_one
+one winner: [["recorded",""],["recorded",""],["recorded",""],["recorded",""]]
+Failed asserting that actual size 4 matches expected size 1.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:112
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:186
+
+5) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceConcurrencyTest::test_one_key_sent_concurrently_is_recorded_once_and_a_retry_replays
+[["error","Illuminate\\Database\\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint \"gov_recordings_pkey\"\nDETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))"],["recorded",""],["error","Illuminate\\Database\\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint \"gov_recordings_pkey\"\nDETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))"],["error","Illuminate\\Database\\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint \"gov_recordings_pkey\"\nDETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))"]]
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => Array &1 [
++        0 => 'error',
++        1 => 'Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "gov_recordings_pkey"\n
++DETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))',
++    ],
++    1 => Array &2 [
++        0 => 'error',
++        1 => 'Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "gov_recordings_pkey"\n
++DETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))',
++    ],
++    2 => Array &3 [
++        0 => 'error',
++        1 => 'Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "gov_recordings_pkey"\n
++DETAIL:  Key (organisation_id, idempotency_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 40749, Database: platform_pg_org_a, SQL: INSERT INTO gov_recordings (organisation_id, idempotency_key, fingerprint, recording_evidence) VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, same-key, establish-organ:c8e852a1bb6f92c19a82636cb94b26f398a9707daf2d60ca5af2b120aaa26455, authority:registrar))',
++    ],
++]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceConcurrencyTest.php:195
+
+FAILURES!
+Tests: 6, Assertions: 16, Failures: 5, Deprecations: 1.

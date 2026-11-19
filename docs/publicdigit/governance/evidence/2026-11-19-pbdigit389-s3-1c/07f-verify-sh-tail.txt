@@ -1,0 +1,40 @@
+    [INCONCLUSIVE] S3 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md
+           Vocabulary of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md' could not be assessed (vocabulary config not readable at <repo>/docs/knowledge/schema/vocabulary-integrity.yaml). Absence of evidence is not PASS.
+    [INCONCLUSIVE] S4 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md
+           Table column counts in '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md': no table block (a header row followed by a separator row) found; nothing to evaluate. Absence of evidence is not PASS.
+    [INCONCLUSIVE] S5 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md
+           Competing-current-definition check of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-PYTHON-OWD9-post-owd8-corpus-validation.md' (§0.4.4 · DP-3): the document does not declare the canonical-document rule (no "## 0.4.4" heading, or no "no two competing current definitions" statement); nothing to evaluate. Absence of evidence is not PASS.
+    [INCONCLUSIVE] S3 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md
+           Vocabulary of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md' could not be assessed (vocabulary config not readable at <repo>/docs/knowledge/schema/vocabulary-integrity.yaml). Absence of evidence is not PASS.
+    [INCONCLUSIVE] S4 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md
+           Table column counts in '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md': no table block (a header row followed by a separator row) found; nothing to evaluate. Absence of evidence is not PASS.
+    [INCONCLUSIVE] S5 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md
+           Competing-current-definition check of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-first-rule-implementation-static-methods.md' (§0.4.4 · DP-3): the document does not declare the canonical-document rule (no "## 0.4.4" heading, or no "no two competing current definitions" statement); nothing to evaluate. Absence of evidence is not PASS.
+    [INCONCLUSIVE] S3 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-implementation-backlog.md
+           Vocabulary of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-implementation-backlog.md' could not be assessed (vocabulary config not readable at <repo>/docs/knowledge/schema/vocabulary-integrity.yaml). Absence of evidence is not PASS.
+    [INCONCLUSIVE] S5 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-implementation-backlog.md
+           Competing-current-definition check of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-implementation-backlog.md' (§0.4.4 · DP-3): the document does not declare the canonical-document rule (no "## 0.4.4" heading, or no "no two competing current definitions" statement); nothing to evaluate. Absence of evidence is not PASS.
+    [INCONCLUSIVE] S3 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-parity-inventory.md
+           Vocabulary of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-parity-inventory.md' could not be assessed (vocabulary config not readable at <repo>/docs/knowledge/schema/vocabulary-integrity.yaml). Absence of evidence is not PASS.
+    [INCONCLUSIVE] S5 · <repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-parity-inventory.md
+           Competing-current-definition check of '<repo>/scripts/../docs/knowledgeos/architecture/adapter/2026-09-28-KOS-python-semantic-parity-inventory.md' (§0.4.4 · DP-3): the document does not declare the canonical-document rule (no "## 0.4.4" heading, or no "no two competing current definitions" statement); nothing to evaluate. Absence of evidence is not PASS.
+    
+    Summary by slice:
+      S1  PASS 38 · FAIL 0 · WARN 0 · INCONCLUSIVE 40
+      S2  PASS 32 · FAIL 4 · WARN 0 · INCONCLUSIVE 42
+      S3  PASS 0 · FAIL 0 · WARN 0 · INCONCLUSIVE 78
+      S4  PASS 47 · FAIL 2 · WARN 0 · INCONCLUSIVE 29
+      S5  PASS 1 · FAIL 0 · WARN 0 · INCONCLUSIVE 77
+    
+    ⛔ NOT CHECKED (stated positively): mechanical assurance proves DECLARED STRUCTURE — identifier uniqueness, intra-document reference resolution, declared vocabulary, table shape, disposition labelling. It does NOT check soundness, completeness, authority, or provenance — architecture review discovers UNDECLARED ARCHITECTURAL CONTENT. A PASS here is mechanical, not architectural, assurance.
+
+  ✅ Gate passed: Track-2 Structural Integrity (Phase 0, warn-only)
+
+
+╔══════════════════════════════════════════════════╗
+║  📊 Design Governance Summary                    ║
+╚══════════════════════════════════════════════════╝
+
+  Duration: 1.094s
+
+  ✅ ALL GATES PASSED — Design governance compliant.

@@ -1,0 +1,657 @@
+Instructions for interpreting errors
+---------
+
+Each error has an associated identifier, like `argument.type`
+or `return.missing`.
+
+Each error identifier has documentation at URL https://phpstan.org/error-identifiers/<identifier>
+This page contains code example, explanation why is this an error
+and instruction how to fix it.
+Before fixing the error, fetch the documentation page for its identifier.
+
+The error usually indicates a real bug or incorrect type in the code. Fix the underlying cause, do not just make the error go away.
+Do not add `@phpstan-ignore` comments, `@phpstan-ignore-next-line` comments, or baseline entries to suppress the error.
+Do not use assert() or inline @var PHPDoc tag to override PHPStan's inferred type.
+Do not add type casts just to silence errors.
+Do not widen parameter or return types just to make the error go away.
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/AttachUnit.php                   
+ ------ ----------------------------------------------------------------------- 
+  26     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/CreatePosition.php               
+ ------ ----------------------------------------------------------------------- 
+  28     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/DetachUnit.php                   
+ ------ ----------------------------------------------------------------------- 
+  26     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/EndOrgan.php                     
+ ------ ----------------------------------------------------------------------- 
+  25     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/EndTenure.php                    
+ ------ ----------------------------------------------------------------------- 
+  28     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/EstablishOrgan.php               
+ ------ ----------------------------------------------------------------------- 
+  27     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/RecordResolution.php             
+ ------ ----------------------------------------------------------------------- 
+  33     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Application/Organisational/StartTenure.php                  
+ ------ ----------------------------------------------------------------------- 
+  29     Parameter #2 $fields of static method                                  
+         App\Contexts\Governance\Application\Organisational\Recording::fingerp  
+         rint() expects array<string, mixed>, array<mixed> given.               
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Domain/Organisational/ActiveUnits.php                       
+ ------ ----------------------------------------------------------------------- 
+  22     Parameter #3 $units of class                                           
+         App\Contexts\Governance\Domain\Organisational\ActiveUnits constructor  
+         expects list<App\Contexts\Governance\Domain\Organisational\UnitRef>,   
+         array<int<0, max>|string,                                              
+         App\Contexts\Governance\Domain\Organisational\UnitRef> given.          
+         🪪  argument.type                                                      
+         💡  array<int<0, max>|string,                                          
+         App\Contexts\Governance\Domain\Organisational\UnitRef> might not be a  
+         list.                                                                  
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Domain/Organisational/Organ.php                             
+ ------ ----------------------------------------------------------------------- 
+  116    Method                                                                 
+         App\Contexts\Governance\Domain\Organisational\Organ::storedAttachment  
+         s() return type has no value type specified in iterable type array.    
+         🪪  missingType.iterableValue                                          
+         💡  See:                                                               
+         https://phpstan.org/blog/solving-phpstan-no-value-type-specified-in-i  
+         terable-type                                                           
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Infrastructure/Organisational/GovernanceDecisionLogCloser.  
+         php                                                                    
+ ------ ----------------------------------------------------------------------- 
+  54     Cannot access property $regressed on mixed.                            
+         🪪  property.nonObject                                                 
+  55     Cannot access property $t on mixed.                                    
+         🪪  property.nonObject                                                 
+  59     Cannot access property $t on mixed.                                    
+         🪪  property.nonObject                                                 
+  75     Cannot access property $us on mixed.                                   
+         🪪  property.nonObject                                                 
+  75     Cannot access property $us on mixed.                                   
+         🪪  property.nonObject                                                 
+  75     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Infrastructure/Organisational/GovernanceEventOutbox.php     
+ ------ ----------------------------------------------------------------------- 
+  46     Parameter #3 $fields of static method                                  
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceEvent  
+         Outbox::aggregateId() expects array<string, mixed>, array<mixed> give  
+         n.                                                                     
+         🪪  argument.type                                                      
+  77     Parameter #1 $object_or_class of function method_exists expects        
+         object|string, mixed given.                                            
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Infrastructure/Organisational/GovernanceOrganisationalServ  
+         iceProvider.php                                                        
+ ------ ----------------------------------------------------------------------- 
+  30     Anonymous function should return                                       
+         App\Contexts\Governance\Infrastructure\Organisational\RoutedGovernanc  
+         eStore but returns mixed.                                              
+         🪪  return.type                                                        
+  30     Cannot call method make() on mixed.                                    
+         🪪  method.nonObject                                                   
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Infrastructure/Organisational/GovernanceRecordDecoder.php   
+ ------ ----------------------------------------------------------------------- 
+  42     Access to an undefined property object::$id.                           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  42     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\OrganId::fromString()    
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  44     Access to an undefined property object::$established_on.               
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  44     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  46     Access to an undefined property object::$from_day.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  46     Access to an undefined property object::$unit_id.                      
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  46     Access to an undefined property object::$unit_organisation.            
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  46     Access to an undefined property object::$until_day.                    
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  46     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  46     Parameter #1 $organisationId of static method                          
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  46     Parameter #2 $unitId of static method                                  
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  47     Access to an undefined property object::$ended_on.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  55     Access to an undefined property object::$id.                           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  55     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PositionId::fromString(  
+         ) expects string, mixed given.                                         
+         🪪  argument.type                                                      
+  56     Access to an undefined property object::$organ_id.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  56     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\OrganId::fromString()    
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  58     Access to an undefined property object::$kind.                         
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  58     Parameter #1 $k of static method                                       
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::kind() expects array<string, mixed>, array<mixed> given.     
+         🪪  argument.type                                                      
+  59     Access to an undefined property object::$exclusive.                    
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  60     Access to an undefined property object::$created_on.                   
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  60     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  61     Access to an undefined property object::$holder.                       
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  61     Access to an undefined property object::$tenure_id.                    
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  61     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PersonRef::fromString()  
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  61     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\TenureId::fromString()   
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  62     Access to an undefined property object::$ended_on.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  62     Access to an undefined property object::$from_day.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  62     Access to an undefined property object::$until_day.                    
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  62     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  63     Access to an undefined property object::$abolished_on.                 
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  70     Access to an undefined property object::$id.                           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  70     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\ResolutionId::fromStrin  
+         g() expects string, mixed given.                                       
+         🪪  argument.type                                                      
+  72     Access to an undefined property object::$decider.                      
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  72     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\OrganId::fromString()    
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  73     Access to an undefined property object::$sitting.                      
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  73     Parameter #1 $s of static method                                       
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::sitting() expects array<string, mixed>, array<mixed> given.  
+         🪪  argument.type                                                      
+  74     Access to an undefined property object::$decision_day.                 
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  74     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  75     Access to an undefined property object::$procedure_evidence.           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  75     Parameter #1 $callback of function array_map expects                   
+         (callable(mixed): mixed)|null, 'strval' given.                         
+         🪪  argument.type                                                      
+         💡  Type #1 from the union: Type                                       
+         bool|float|GMP|int|resource|string|null of parameter #1 $value of      
+         passed callable needs to be same or wider than parameter type mixed    
+         of accepting callable.                                                 
+  76     Access to an undefined property object::$recorder.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  76     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PersonRef::fromString()  
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  77     Access to an undefined property object::$recording_authority.          
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  77     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PositionId::fromString(  
+         ) expects string, mixed given.                                         
+         🪪  argument.type                                                      
+  78     Access to an undefined property object::$parts.                        
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  78     Parameter #1 $callback of function array_map expects                   
+         (callable(mixed): mixed)|null, Closure(array<string, mixed>): App\Con  
+         texts\Governance\Domain\Organisational\Part given.                     
+         🪪  argument.type                                                      
+         💡  Type #1 from the union: Type array<string, mixed> of parameter #1   
+         $p of passed callable needs to be same or wider than parameter type    
+         mixed of accepting callable.                                           
+  78     Parameter #9 $parts of static method                                   
+         App\Contexts\Governance\Domain\Organisational\Resolution::reconstitut  
+         e() expects list<App\Contexts\Governance\Domain\Organisational\Part>,  
+          array<App\Contexts\Governance\Domain\Organisational\Part> given.      
+         🪪  argument.type                                                      
+         💡  array<int|string, App\Contexts\Governance\Domain\Organisational\Pa  
+         rt> might not be a list.                                               
+  84     Access to an undefined property object::$holder.                       
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  84     Access to an undefined property object::$office.                       
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  84     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PersonRef::fromString()  
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  84     Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PositionId::fromString(  
+         ) expects string, mixed given.                                         
+         🪪  argument.type                                                      
+  85     Access to an undefined property object::$from_day.                     
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  85     Access to an undefined property object::$naming_decision_ref.          
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  85     Access to an undefined property object::$statutes_ref.                 
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  85     Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  85     Parameter #5 $statutesRef of static method                             
+         App\Contexts\Governance\Domain\Organisational\FoundingRegistrar::reco  
+         nstitute() expects string, mixed given.                                
+         🪪  argument.type                                                      
+  85     Parameter #6 $namingDecisionRef of static method                       
+         App\Contexts\Governance\Domain\Organisational\FoundingRegistrar::reco  
+         nstitute() expects string, mixed given.                                
+         🪪  argument.type                                                      
+  134    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  152    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  153    Cannot access offset 'organisationId' on mixed.                        
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  153    Cannot access offset 'unitId' on mixed.                                
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  153    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  153    Parameter #1 $organisationId of static method                          
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  153    Parameter #2 $unitId of static method                                  
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  154    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  162    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  162    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  162    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  169    Cannot access offset 'kind' on mixed.                                  
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  169    Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\CompetenceKind::from()   
+         expects int|string, mixed given.                                       
+         🪪  argument.type                                                      
+  170    Cannot access offset 'conditions' on mixed.                            
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  170    Cannot access offset 'policyVersion' on mixed.                         
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  170    Cannot access offset 'ruleRef' on mixed.                               
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  170    Parameter #1 $grantProvision of static method                          
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::w  
+         orkedOut() expects string, mixed given.                                
+         🪪  argument.type                                                      
+  170    Parameter #2 $grantVersion of static method                            
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::w  
+         orkedOut() expects string, mixed given.                                
+         🪪  argument.type                                                      
+  170    Parameter #3 $conditions of static method                              
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::w  
+         orkedOut() expects array<string, string>, mixed given.                 
+         🪪  argument.type                                                      
+  172    Cannot access offset 'citation' on mixed.                              
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Cannot access offset 'citation' on mixed.                              
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Cannot access offset 'citation' on mixed.                              
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Cannot access offset 'documentVersion' on mixed.                       
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Cannot access offset 'fingerprint' on mixed.                           
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Cannot access offset 'provision' on mixed.                             
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  172    Parameter #1 $provision of static method                               
+         App\Contexts\Governance\Domain\Organisational\RuleCitation::of()       
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  172    Parameter #2 $documentVersion of static method                         
+         App\Contexts\Governance\Domain\Organisational\RuleCitation::of()       
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  172    Parameter #3 $fingerprint of static method                             
+         App\Contexts\Governance\Domain\Organisational\RuleCitation::of()       
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  173    Cannot access offset 'recorder' on mixed.                              
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  173    Cannot access offset 'recordingAuthority' on mixed.                    
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  173    Cannot access offset 'sitting' on mixed.                               
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  173    Parameter #1 $s of static method                                       
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::sitting() expects array<string, mixed>, mixed given.         
+         🪪  argument.type                                                      
+  173    Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PersonRef::fromString()  
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  173    Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PositionId::fromString(  
+         ) expects string, mixed given.                                         
+         🪪  argument.type                                                      
+  174    Cannot access offset 'attachment' on mixed.                            
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  174    Cannot access offset 'attachment' on mixed.                            
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  174    Cannot access offset 'organisationId' on mixed.                        
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  174    Cannot access offset 'unitId' on mixed.                                
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  174    Parameter #1 $organisationId of static method                          
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  174    Parameter #2 $unitId of static method                                  
+         App\Contexts\Governance\Domain\Organisational\UnitRef::of() expects    
+         string, mixed given.                                                   
+         🪪  argument.type                                                      
+  175    Cannot access offset 'diagnostic' on mixed.                            
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  175    Cannot access offset 'policyVersion' on mixed.                         
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  175    Cannot access offset 'ruleRef' on mixed.                               
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  175    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  175    Parameter #1 $ruleRef of static method                                 
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::g  
+         apDeclared() expects string, mixed given.                              
+         🪪  argument.type                                                      
+  175    Parameter #2 $policyVersion of static method                           
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::g  
+         apDeclared() expects string, mixed given.                              
+         🪪  argument.type                                                      
+  176    Cannot access offset 'diagnostic' on mixed.                            
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  176    Cannot access offset 'policyVersion' on mixed.                         
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  176    Cannot access offset 'ruleRef' on mixed.                               
+         🪪  offsetAccess.nonOffsetAccessible                                   
+  176    Cannot cast mixed to string.                                           
+         🪪  cast.string                                                        
+  176    Parameter #1 $ruleRef of static method                                 
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::c  
+         ontradiction() expects string, mixed given.                            
+         🪪  argument.type                                                      
+  176    Parameter #2 $policyVersion of static method                           
+         App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation::c  
+         ontradiction() expects string, mixed given.                            
+         🪪  argument.type                                                      
+  179    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  179    Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PartId::fromString()     
+         expects string, mixed given.                                           
+         🪪  argument.type                                                      
+  179    Parameter #1 $value of static method                                   
+         App\Contexts\Governance\Domain\Organisational\PartType::from()         
+         expects int|string, mixed given.                                       
+         🪪  argument.type                                                      
+  179    Parameter #3 $content of static method                                 
+         App\Contexts\Governance\Domain\Organisational\Part::of() expects       
+         array<string, string>, mixed given.                                    
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+ ------ ----------------------------------------------------------------------- 
+  Line   Governance/Infrastructure/Organisational/PostgresGovernanceStore.php   
+ ------ ----------------------------------------------------------------------- 
+  54     Parameter #2 $row of method                                            
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::organFrom() expects object, mixed given.                     
+         🪪  argument.type                                                      
+  61     Parameter #2 $row of method                                            
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::positionFrom() expects object, mixed given.                  
+         🪪  argument.type                                                      
+  68     Method                                                                 
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::positionsOfOrgan() should return list<App\Contexts\Governan  
+         ce\Domain\Organisational\Position> but returns array<App\Contexts\Gov  
+         ernance\Domain\Organisational\Position>.                               
+         🪪  return.type                                                        
+         💡  array<int|string, App\Contexts\Governance\Domain\Organisational\Po  
+         sition> might not be a list.                                           
+  68     Parameter #1 $callback of function array_map expects                   
+         (callable(mixed): mixed)|null, Closure(object):                        
+         App\Contexts\Governance\Domain\Organisational\Position given.          
+         🪪  argument.type                                                      
+         💡  Type #1 from the union: Type object of parameter #1 $row of passed  
+         callable needs to be same or wider than parameter type mixed of        
+         accepting callable.                                                    
+  75     Parameter #2 $row of static method                                     
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::resolution() expects object, mixed given.                    
+         🪪  argument.type                                                      
+  82     Parameter #2 $row of static method                                     
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::foundingRegistrar() expects object, mixed given.             
+         🪪  argument.type                                                      
+  89     Cannot access property $fingerprint on mixed.                          
+         🪪  property.nonObject                                                 
+  89     Method                                                                 
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::recall() should return string|null but returns mixed.        
+         🪪  return.type                                                        
+  120    Cannot access property $at_or_before_boundary on mixed.                
+         🪪  property.nonObject                                                 
+  120    Cannot access property $regressed on mixed.                            
+         🪪  property.nonObject                                                 
+  123    Cannot access property $t on mixed.                                    
+         🪪  property.nonObject                                                 
+  142    Cannot access property $last_seq on mixed.                             
+         🪪  property.nonObject                                                 
+  142    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  163    Access to an undefined property object::$id.                           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  164    Parameter #3 $attachments of static method                             
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::organ() expects list<object>, array given.                   
+         🪪  argument.type                                                      
+         💡  array<int|string, mixed> might not be a list.                      
+  165    Access to an undefined property object::$version.                      
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  165    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  172    Access to an undefined property object::$id.                           
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  173    Parameter #3 $tenures of static method                                 
+         App\Contexts\Governance\Infrastructure\Organisational\GovernanceRecor  
+         dDecoder::position() expects list<object>, array given.                
+         🪪  argument.type                                                      
+         💡  array<int|string, mixed> might not be a list.                      
+  174    Access to an undefined property object::$version.                      
+         🪪  property.notFound                                                  
+         💡  Learn more: https://phpstan.org/blog/solving-phpstan-access-to-und  
+         efined-property                                                        
+  174    Cannot cast mixed to int.                                              
+         🪪  cast.int                                                           
+  180    Method                                                                 
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::claim() has parameter $insertValues with no value type       
+         specified in iterable type array.                                      
+         🪪  missingType.iterableValue                                          
+         💡  See:                                                               
+         https://phpstan.org/blog/solving-phpstan-no-value-type-specified-in-i  
+         terable-type                                                           
+  180    Method                                                                 
+         App\Contexts\Governance\Infrastructure\Organisational\PostgresGoverna  
+         nceStore::claim() has parameter $values with no value type specified   
+         in iterable type array.                                                
+         🪪  missingType.iterableValue                                          
+         💡  See:                                                               
+         https://phpstan.org/blog/solving-phpstan-no-value-type-specified-in-i  
+         terable-type                                                           
+  207    Cannot access property $from on mixed.                                 
+         🪪  property.nonObject                                                 
+  207    Cannot access property $unit on mixed.                                 
+         🪪  property.nonObject                                                 
+  207    Cannot access property $unit on mixed.                                 
+         🪪  property.nonObject                                                 
+  207    Cannot access property $until on mixed.                                
+         🪪  property.nonObject                                                 
+  207    Cannot call method ordinal() on mixed.                                 
+         🪪  method.nonObject                                                   
+  207    Cannot call method ordinal() on mixed.                                 
+         🪪  method.nonObject                                                   
+  207    Cannot call method organisationId() on mixed.                          
+         🪪  method.nonObject                                                   
+  207    Cannot call method unitId() on mixed.                                  
+         🪪  method.nonObject                                                   
+ ------ ----------------------------------------------------------------------- 
+
+ [ERROR] Found 164 errors                                                       
+
