@@ -9,6 +9,7 @@ use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWor
 use App\Contexts\Governance\Application\Organisational\Ports\OrganRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\PositionRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\ResolutionRepository;
+use App\Contexts\Shared\Infrastructure\Outbox\EventHydratorRegistry;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -27,6 +28,15 @@ final class GovernanceOrganisationalServiceProvider extends ServiceProvider
         $this->app->scoped(RoutedGovernanceStore::class);
         foreach ([OrganRepository::class, PositionRepository::class, ResolutionRepository::class, FoundingRegistrarRepository::class, GovernanceUnitOfWork::class] as $port) {
             $this->app->bind($port, static fn ($app): RoutedGovernanceStore => $app->make(RoutedGovernanceStore::class));
+        }
+    }
+
+    /** D-333: Governance owns the hydrators of the events it produces (Event Registry, ADR-T3). */
+    public function boot(): void
+    {
+        $hydrators = $this->app->make(EventHydratorRegistry::class);
+        foreach (GovernanceFactRecordedHydrator::EVENT_TYPES as $type) {
+            $hydrators->register(new GovernanceFactRecordedHydrator($type));
         }
     }
 }

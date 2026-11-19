@@ -32,6 +32,9 @@ final class EventRegistryCompletenessTest extends TestCase
         'MembershipCoverageResolved',   // Membership ledger C1 (MembershipCoverageResolvedOutbox) -- PBDIGIT-343
         'ClaimRedeemed',        // Identity redemption C-I3 (PostgresClaims → identity_outbox_events) -- PBDIGIT-349 I-3
         'BindingRefused',       // Identity redemption C-I6 (PostgresClaims → identity_outbox_events) -- PBDIGIT-349 I-3
+        // Governance S3-1c (GovernanceEventOutbox → organisation outbox_events) -- PBDIGIT-389, D-333
+        'OrganEstablished', 'OrganAttachmentChanged', 'OrganEnded', 'PositionCreated', 'PositionAbolished',
+        'TenureStarted', 'TenureEnded', 'ResolutionRecorded', 'FoundingRegistrarRecorded',
     ];
 
     public function test_every_produced_event_type_has_exactly_one_hydrator(): void
