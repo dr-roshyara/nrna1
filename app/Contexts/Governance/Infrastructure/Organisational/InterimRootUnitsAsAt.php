@@ -18,8 +18,10 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * Organisation S4 exists: **only the organisation's root unit**, with the identity Organisation's published language
  * derives (RootUnitIdentity). Passes UnitsAsAtContractTestCase, as S4's adapter will.
  *
- * - Answers only for the current routed organisation that the registry routes now (Platform's published
- *   RoutedOrganisation); any other organisation is refused (NotTheRoutedOrganisation).
+ * - Answers only for the current routed organisation (Platform's published `RoutedOrganisation::current()`); any other
+ *   organisation, or none, is refused (NotTheRoutedOrganisation). **D-339 (F-R4 option 3): no registry read** — this
+ *   runs inside the decision lock; the registry was asked when the operation was routed (E-1 / E-2), and a change
+ *   after that takes effect at the next request or job attempt (D-233 §8.2).
  * - **Explicit limitations:** no other unit (attaching one is impossible until S4); days before the organisation's
  *   registration are NOT refused yet, because no Day ↔ calendar mapping exists (PL-13, blocked by S4). **D-336:** deferred
  *   to Organisation S4, which must supply the mapping and implement and verify the refusal; the requirement (plan D-278
@@ -33,7 +35,9 @@ final class InterimRootUnitsAsAt implements UnitsAsAt
 
     public function asAt(TenantId $organisation, Day $day): ActiveUnits
     {
-        if (!$this->routed->isRegistryRouted($organisation)) {
+        // D-339 (F-R4 option 3): the routed IDENTITY only, no registry read: this runs inside the Governance decision lock
+        // (Establish, Attach). Eligibility was checked when the operation was routed (E-1 / E-2; D-233 §8.2).
+        if ($this->routed->current()?->value() !== $organisation->value()) {
             throw new NotTheRoutedOrganisation('Units are answered only for the organisation this operation is routed to.');
         }
 

@@ -1,0 +1,19 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+DDDDDDFDDD                                                        10 / 10 (100%)
+
+Time: 00:31.760, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_f_r2_decide_inside_an_already_open_transaction_is_refused_and_a_top_level_decide_still_works
+a decision transaction is never nested inside a caller transaction
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:246
+
+FAILURES!
+Tests: 10, Assertions: 61, Failures: 1, Deprecations: 1.

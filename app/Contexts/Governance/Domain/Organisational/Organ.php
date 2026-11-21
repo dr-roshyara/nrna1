@@ -107,6 +107,20 @@ final class Organ
         return $organ;
     }
 
+    /**
+     * D-337 (Principal, 2026-11-20, "Option A"): once this committee's END IS RECORDED, no new office or term may be
+     * recorded in it afterwards, whatever its proposed effective date (the order of recording decides; no automatic
+     * correction). Callers invoke it after all their existing checks, so those reasons keep precedence:
+     * `Position::create` after OrganNotActive and OtherOrganisation; the term path (StartTenureHandler) after
+     * OrganNotActive and `Position::startTenure`'s own checks (PositionAbolished, …). F-R1 of the F-01 re-review.
+     */
+    public function requireNoRecordedEnd(): void
+    {
+        if ($this->endedOn !== null) {
+            throw new GovernanceRuleViolation(Violation::OrganEnded);
+        }
+    }
+
     public function establishedOn(): Day
     {
         return $this->establishedOn;

@@ -140,6 +140,11 @@ final class RecordingPipelineTest extends TestCase
                 return null;
             }
 
+            public function decide(TenantId $organisation, \Closure $work): mixed
+            {
+                return $work();
+            }
+
             public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
             {
                 ++$this->commits;

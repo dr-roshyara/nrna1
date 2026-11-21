@@ -1,0 +1,56 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FFFFFFD                                                             7 / 7 (100%)
+
+Time: 00:24.572, Memory: 26.00 MB
+
+There were 6 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t1_an_office_recorded_first_is_ended_with_its_committee
+command 2 waited on the organisation lock: {"first":["recorded",""],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:170
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t1p_the_reviewers_probe_p1_an_office_dated_after_a_concurrent_end_never_lands_in_an_ended_committee
+command 2 waited on the organisation lock: {"first":["recorded",""],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:181
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t2_the_reviewers_probe_p2_an_office_submitted_while_the_committee_ends_is_refused
+command 2 waited on the organisation lock: {"first":["recorded",""],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:193
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t3_a_term_submitted_while_the_committee_ends_is_refused_and_no_holder_remains
+command 2 waited on the organisation lock: {"first":["refused","concurrent_change"],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:206
+
+5) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t4_a_resolution_decided_after_a_concurrent_end_is_refused_d12
+command 2 waited on the organisation lock: {"first":["recorded",""],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:218
+
+6) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t5_an_office_submitted_while_the_last_unit_is_detached_is_refused
+command 2 waited on the organisation lock: {"first":["recorded",""],"second":["recorded",""],"waitedOnLock":false,"secondFinishedDuringPause":true}
+Failed asserting that false is true.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:150
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:228
+
+FAILURES!
+Tests: 7, Assertions: 23, Failures: 6, Deprecations: 1.

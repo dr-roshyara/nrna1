@@ -49,6 +49,9 @@ final class Position
         if ($kind->unitScope !== null && $kind->unitScope->organisationId() !== strtolower($organ->organisation()->value())) {
             throw new GovernanceRuleViolation(Violation::OtherOrganisation);
         }
+        // D-337: not after the committee's end is recorded, whatever the date. After ALL existing checks (F-R1), so
+        // organ_not_active and other_organisation keep their precedence.
+        $organ->requireNoRecordedEnd();
         $position = new self($id, $organ->id(), $organ->organisation(), $kind, $exclusive, $from);
         $position->events[] = new PositionCreated($id, $organ->id(), $kind, $exclusive, $from, $basis);
 

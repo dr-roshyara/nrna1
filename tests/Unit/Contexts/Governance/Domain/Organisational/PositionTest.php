@@ -265,4 +265,15 @@ final class PositionTest extends TestCase
 
         $this->assertSame('editor', $editor->id()->value());
     }
+
+    /** F-R1 (F-01 re-review; Principal: Option A): the existing other-organisation refusal keeps its precedence over D-337. */
+    public function test_f_r1_a_foreign_unit_scope_is_still_other_organisation_when_the_committee_has_ended(): void
+    {
+        $organ = self::organ(10);
+        $organ->end(Day::of(30), self::decision());
+        $foreign = PositionKind::newsletterEditor('series-1', UnitRef::of('22222222-2222-4222-8222-222222222222', '0b1c3d5e-0000-5000-8000-000000000009'));
+
+        self::assertViolation(Violation::OtherOrganisation, static fn () => Position::create(PositionId::fromString('editor'), $foreign, true, Day::of(20), self::decision(), $organ));
+        self::assertViolation(Violation::OrganEnded, static fn () => Position::create(PositionId::fromString('chair'), PositionKind::ordinary('Chair'), true, Day::of(20), self::decision(), $organ));
+    }
 }

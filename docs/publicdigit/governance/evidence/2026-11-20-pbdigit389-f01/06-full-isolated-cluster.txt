@@ -1,0 +1,31 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+[S2-6c size bound] 200 items applied in one transaction in 1.278 s (budget 2.0 s)
+DDD  63 / 671 (  9%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 126 / 671 ( 18%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDoutcomes: {"appended:":192,"refused:admission_term_required":119,"refused:duplicate_fact_id":14,"refused:end_not_after_period_start":72,"refused:idempotency_key_conflict":28,"refused:member_not_found":167,"refused:overlapping_membership_periods":112,"refused:period_already_ended":32,"refused:period_not_found":14}
+D 189 / 671 ( 28%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+D-240 free races, the competing End's refusals: {"period_not_found":8}
+DD
+D-245 free races, the correction's refusals: {"superseded_scheduled_resignation_takes_effect_first":7,"scheduled_resignation_takes_effect_first":1}
+D
+MI-2 free races, winners: {"executed":8}
+DDDDDDDDDDDDDDDDDDDDDDD 252 / 671 ( 37%)
+DDDDDDDDDDD..DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 315 / 671 ( 46%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 378 / 671 ( 56%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 441 / 671 ( 65%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 504 / 671 ( 75%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 567 / 671 ( 84%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 630 / 671 ( 93%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD                       671 / 671 (100%)
+
+Time: 07:03.266, Memory: 62.00 MB
+
+OK, but there were issues!
+Tests: 671, Assertions: 19657, Deprecations: 1.

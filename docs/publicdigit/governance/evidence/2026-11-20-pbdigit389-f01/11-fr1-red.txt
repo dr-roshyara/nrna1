@@ -1,0 +1,23 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.022, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\PositionTest::test_f_r1_a_foreign_unit_scope_is_still_other_organisation_when_the_committee_has_ended
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Domain\Organisational\Violation Enum #294 (OtherOrganisation, 'other_organisation')
++App\Contexts\Governance\Domain\Organisational\Violation Enum #313 (OrganEnded, 'organ_ended')
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/PositionTest.php:73
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/PositionTest.php:276
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1.

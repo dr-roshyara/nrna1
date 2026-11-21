@@ -76,6 +76,11 @@ final class RoutedGovernanceStore implements OrganRepository, PositionRepository
         return $this->on($organisation)->recall($organisation, $key);
     }
 
+    public function decide(TenantId $organisation, \Closure $work): mixed
+    {
+        return $this->on($organisation)->decide($organisation, $work);   // the routing refusal is asked first, every call
+    }
+
     public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
     {
         $this->on($organisation)->commit($organisation, $key, $fingerprint, $changes, $recordingEvidence);

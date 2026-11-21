@@ -82,6 +82,12 @@ final class InMemoryGovernanceStore implements OrganRepository, PositionReposito
         return $this->keys[$organisation->value() . '|' . $key->value()] ?? null;
     }
 
+    /** In memory there is nothing to lock and only commit() changes what is stored: the work runs as it is. Not evidence of PostgreSQL behaviour. */
+    public function decide(TenantId $organisation, \Closure $work): mixed
+    {
+        return $work();
+    }
+
     public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
     {
         $this->lastEvidence = $recordingEvidence;

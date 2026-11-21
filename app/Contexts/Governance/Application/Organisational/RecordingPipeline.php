@@ -47,24 +47,33 @@ final readonly class RecordingPipeline
             }
             $evidence = $answer->detail;
         }
-        try {
-            $result = $decide();
-        } catch (GovernanceRuleViolation $violation) {
-            return GovernanceOutcome::refusedByRule($violation->violation);
-        }
-        if ($result instanceof ApplicationRefusal) {
-            return GovernanceOutcome::refused($result);
-        }
-        if ($result instanceof GovernanceOutcome) {
-            return $result;
-        }
-        try {
-            $this->unitOfWork->commit($organisation, $key, $fingerprint, $result, $evidence);
-        } catch (ConcurrentChange) {
-            // S3-1c (F-1): another command won the race; the commit was rolled back. Nothing recorded; a retry is evaluated again.
-            return GovernanceOutcome::refused(ApplicationRefusal::ConcurrentChange);
-        }
+        // S3-1c Amendment 1 (F-01, A2): the decision's reads and its commit run in ONE transaction, under the
+        // organisation's DecisionLog head lock. The authority question above stays outside: no lock is held while
+        // another context answers. A refusal or a violation inside rolls everything back.
+        return $this->unitOfWork->decide($organisation, function () use ($organisation, $key, $fingerprint, $decide, $evidence): GovernanceOutcome {
+            $known = $this->unitOfWork->recall($organisation, $key);   // again, under the lock: a same-key command may have won
+            if ($known !== null) {
+                return $known === $fingerprint ? GovernanceOutcome::replayed() : GovernanceOutcome::refused(ApplicationRefusal::IdempotencyKeyReused);
+            }
+            try {
+                $result = $decide();
+            } catch (GovernanceRuleViolation $violation) {
+                return GovernanceOutcome::refusedByRule($violation->violation);
+            }
+            if ($result instanceof ApplicationRefusal) {
+                return GovernanceOutcome::refused($result);
+            }
+            if ($result instanceof GovernanceOutcome) {
+                return $result;
+            }
+            try {
+                $this->unitOfWork->commit($organisation, $key, $fingerprint, $result, $evidence);
+            } catch (ConcurrentChange) {
+                // a lost race on a version or a unique key: rolled back; nothing recorded; a retry decides again
+                return GovernanceOutcome::refused(ApplicationRefusal::ConcurrentChange);
+            }
 
-        return GovernanceOutcome::recorded($result->events);
+            return GovernanceOutcome::recorded($result->events);
+        });
     }
 }

@@ -1,0 +1,46 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FFF                                                                 3 / 3 (100%)
+
+Time: 00:14.608, Memory: 24.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_t3_a_term_submitted_while_the_committee_ends_is_refused_and_no_holder_remains
+F-R7: the exact reason (the office ended with its committee, D-145)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'refused',
+-    1 => 'position_abolished',
++    1 => 'organ_ended',
+ ]
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:211
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_f_r6_the_decision_transaction_is_read_committed_even_under_a_repeatable_read_session_default
+set for the decision transaction itself
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'read committed'
++'repeatable read'
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:270
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresDecisionTransactionRaceTest::test_f_r6_a_waiting_command_with_a_repeatable_read_session_default_still_sees_the_winners_commit
+no infrastructure error: {"first":["recorded",""],"second":["error","Illuminate\\Database\\QueryException: SQLSTATE[40001]: Serialization failure: 7 ERROR:  could not serialize access due to concurrent update (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60_second, Host: 127.0.0.1, Port: 35043, Database: platform_pg_org_a, SQL: SELECT 1 FROM gov_decision_log_heads WHERE organisation_id = 0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60 FOR UPDATE)"],"waitedOnLock":true,"secondFinishedDuringPause":false}
+Failed asserting that two strings are not identical.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:152
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresDecisionTransactionRaceTest.php:279
+
+FAILURES!
+Tests: 3, Assertions: 12, Failures: 3, Deprecations: 1.

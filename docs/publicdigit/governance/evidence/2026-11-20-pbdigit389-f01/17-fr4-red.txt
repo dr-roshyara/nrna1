@@ -1,0 +1,86 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEFFE..                                                       11 / 11 (100%)
+
+Time: 00:00.030, Memory: 14.00 MB
+
+There were 7 errors:
+
+1) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_the_answer_is_for_the_asked_organisation_and_day
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:30
+
+2) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_a_known_organisation_has_an_active_unit_on_an_active_day
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:40
+
+3) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_every_unit_belongs_to_the_asked_organisation
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:46
+
+4) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_two_organisations_never_share_a_unit
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:55
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:57
+
+5) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_asking_twice_gives_the_same_answer
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/Ports/UnitsAsAtContractTestCase.php:64
+
+6) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_f_r4_the_current_routed_organisation_is_answered_without_a_registry_read
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:89
+
+7) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_the_only_unit_is_the_root_unit_derived_by_organisations_published_language
+LogicException: F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock).
+
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:76
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:118
+
+--
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_f_r4_outside_any_routed_operation_nothing_is_answered
+Failed asserting that exception of type "LogicException" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock)." at
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:97
+.
+
+2) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\InterimRootUnitsAsAtTest::test_f_r4_another_organisation_than_the_routed_one_is_refused_without_a_registry_read
+Failed asserting that exception of type "LogicException" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "F-R4 option 3: the interim UnitsAsAt never reads the registry (it runs inside the decision lock)." at
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:62
+<repo>/app/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAt.php:36
+<repo>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php:103
+.
+
+ERRORS!
+Tests: 11, Assertions: 7, Errors: 7, Failures: 2.

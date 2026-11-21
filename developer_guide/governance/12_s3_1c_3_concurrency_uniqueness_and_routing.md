@@ -54,6 +54,9 @@ Evidence (2026-11-19):
 - **Routed:** RED 4 errors (ports not wired) → GREEN.
 - **Totals:** Governance PostgreSQL 19 pass; Governance unit 189 pass; Architecture 395 with only the 4 known Election failures.
 
+## Superseded in part (2026-11-20, F-01, D-337)
+The version check above protects only what a command **writes**. The independent review (F-01) showed that a command that only **reads** a committee could decide on outdated state. Since Amendment 1 every command decides **and** commits in one transaction under the organisation's DecisionLog head lock (`GovernanceUnitOfWork::decide`); the version check and unique keys stay as defence in depth. See guide `16`.
+
 ## Pitfalls
 - **Never** bind the store as a singleton (versions would leak across requests) or as a plain `bind` per port (the version would be lost between ports).
 - Detect unique violations by SQLSTATE (`errorInfo[0] === '23505'`), not by message text.

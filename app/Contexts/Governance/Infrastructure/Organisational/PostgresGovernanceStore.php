@@ -41,6 +41,9 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
 {
     /** @var \WeakMap<object, int> the version each loaded committee or office was read at */
     private \WeakMap $versions;
+    /** Amendment 1 (A2): the organisation whose decision transaction is open (its head is locked), or null */
+    private ?string $deciding = null;
+    private bool $committedInDecision = false;
 
     public function __construct(private readonly Connection $db, private readonly ?\Closure $afterWrite = null)
     {
@@ -89,8 +92,49 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
         return $row?->fingerprint;
     }
 
+    /**
+     * Amendment 1 (F-01, A2): ONE transaction for the decision and its commit. The organisation's DecisionLog head is
+     * created if absent and locked (FOR UPDATE) FIRST, before `$work` reads anything; it is held until the end. Under
+     * READ COMMITTED (set for this transaction only) each later statement sees everything committed before it, so the
+     * decision reads the latest Governance state. Commits only if `$work` called commit() successfully; a refusal, a
+     * violation or any exception rolls everything back.
+     */
+    public function decide(TenantId $organisation, \Closure $work): mixed
+    {
+        if ($this->deciding !== null) {
+            throw new \LogicException('A Governance decision transaction is never nested.');
+        }
+        // F-R2: never inside a caller's open transaction (it would become a savepoint: a "recorded" the caller can still
+        // roll back). Same convention as GovernanceDecisionLogCloser.
+        if ($this->db->transactionLevel() > 0) {
+            throw new \LogicException('A Governance decision transaction never runs inside an open transaction.');
+        }
+        $o = $organisation->value();
+        $this->db->beginTransaction();
+        try {
+            $this->db->statement('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+            $this->db->statement('INSERT INTO gov_decision_log_heads (organisation_id) VALUES (?) ON CONFLICT (organisation_id) DO NOTHING', [$o]);
+            $this->db->selectOne('SELECT 1 FROM gov_decision_log_heads WHERE organisation_id = ? FOR UPDATE', [$o]);
+            $this->deciding = $o;
+            $this->committedInDecision = false;
+            $result = $work();
+            $committed = $this->committedInDecision;
+        } catch (\Throwable $e) {
+            $this->deciding = null;
+            $this->db->rollBack();
+            throw $e;
+        }
+        $this->deciding = null;
+        $committed ? $this->db->commit() : $this->db->rollBack();
+
+        return $result;
+    }
+
     public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
     {
+        if ($this->deciding !== null && $this->deciding !== $organisation->value()) {
+            throw new \LogicException('A commit joins only the decision transaction of its own organisation.');
+        }
         try {
             $this->write($organisation, $key, $fingerprint, $changes, $recordingEvidence);
         } catch (QueryException $e) {
@@ -98,6 +142,9 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
                 throw new ConcurrentChange($this->constraintOf($e));
             }
             throw $e;
+        }
+        if ($this->deciding !== null) {
+            $this->committedInDecision = true;
         }
         // the committed objects are now at their new version (a second commit of the same objects is a new command)
         foreach ([...$changes->organs, ...$changes->positions] as $aggregate) {
@@ -109,14 +156,19 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
 
     private function write(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void
     {
-        $this->db->transaction(function () use ($organisation, $key, $fingerprint, $changes, $recordingEvidence): void {
+        $this->written('before-writes');   // test seam: after the decision's reads, before any write (Amendment 1 race tests)
+        $inDecision = $this->deciding !== null;
+        $body = function () use ($organisation, $key, $fingerprint, $changes, $recordingEvidence, $inDecision): void {
             $o = $organisation->value();
             // Step 4 (D-216 (1)): the DecisionLog head FIRST (one lock order for every commit), then ONE clock reading t.
-            $this->db->statement('INSERT INTO gov_decision_log_heads (organisation_id) VALUES (?) ON CONFLICT (organisation_id) DO NOTHING', [$o]);
+            // Inside decide() the head is already locked by this transaction: it is read, not locked again.
+            if (!$inDecision) {
+                $this->db->statement('INSERT INTO gov_decision_log_heads (organisation_id) VALUES (?) ON CONFLICT (organisation_id) DO NOTHING', [$o]);
+            }
             $head = $this->db->selectOne('SELECT last_seq, clock_timestamp()::text AS t,
                     (closed_through IS NOT NULL AND clock_timestamp() <= closed_through) AS at_or_before_boundary,
                     (last_recorded_at IS NOT NULL AND clock_timestamp() < last_recorded_at) AS regressed
-                FROM gov_decision_log_heads WHERE organisation_id = ? FOR UPDATE', [$o]);
+                FROM gov_decision_log_heads WHERE organisation_id = ?' . ($inDecision ? '' : ' FOR UPDATE'), [$o]);
             if ($head->at_or_before_boundary || $head->regressed) {
                 throw new RecordingAtOrBeforeBoundaryRefused("A recording at or before governanceClosedThrough (or before the last recording) is refused for {$o}.");
             }
@@ -148,7 +200,8 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
                 GovernanceEventOutbox::write($this->db, $organisation, $event);
             }
             $this->written('outbox');
-        });
+        };
+        $inDecision ? $body() : $this->db->transaction($body);
     }
 
     private function written(string $stage): void

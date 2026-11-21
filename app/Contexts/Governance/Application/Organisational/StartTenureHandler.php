@@ -57,6 +57,9 @@ final readonly class StartTenureHandler
                 }
                 $position->startTenure(TenureId::fromString($c->tenureId), PersonRef::fromString($c->person), $from, $basis,
                     $c->until === null ? null : Day::of($c->until));
+                // D-337: no term after the committee's end is recorded, whatever the date. After the office's own rules,
+                // so an abolished office still answers PositionAbolished; nothing is committed on a refusal.
+                $organ->requireNoRecordedEnd();
 
                 return new Changes(positions: [$position], events: $position->releaseEvents());
             });

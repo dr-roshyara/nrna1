@@ -1,0 +1,61 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFF.F                                                               5 / 5 (100%)
+
+Time: 00:00.020, Memory: 14.00 MB
+
+There were 4 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\DecisionTransactionPipelineTest::test_recall_and_authority_outside_then_recall_decision_and_commit_inside_one_decision_transaction
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'recall:outside',
+     1 => 'authority',
+-    2 => 'decide:begin',
+-    3 => 'recall:inside',
+-    4 => 'decision-reads',
+-    5 => 'commit:inside',
+-    6 => 'decide:end',
++    2 => 'decision-reads',
++    3 => 'commit:outside',
+ ]
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/DecisionTransactionPipelineTest.php:114
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\DecisionTransactionPipelineTest::test_a_same_key_recorded_meanwhile_is_a_replay_found_inside_and_nothing_is_decided_or_committed
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1246 (Replayed, 'replayed')
++App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1247 (Recorded, 'recorded')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/DecisionTransactionPipelineTest.php:125
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\DecisionTransactionPipelineTest::test_a_same_key_with_another_fingerprint_recorded_meanwhile_keeps_the_established_refusal
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1245 (Refused, 'refused'),
+-    1 => App\Contexts\Governance\Application\Organisational\ApplicationRefusal Enum #1212 (IdempotencyKeyReused, 'idempotency_key_reused'),
++    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1247 (Recorded, 'recorded'),
++    1 => null,
+ ]
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/DecisionTransactionPipelineTest.php:134
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\DecisionTransactionPipelineTest::test_a_lost_race_is_concurrent_change_and_a_retry_repeats_the_whole_decision_under_the_lock
+each attempt decided under the lock
+Failed asserting that 0 is identical to 2.
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/DecisionTransactionPipelineTest.php:165
+
+FAILURES!
+Tests: 5, Assertions: 12, Failures: 4.
