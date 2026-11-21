@@ -4,7 +4,8 @@
 |---|---|
 | **Date** | 2026-11-20; revision 4 on 2026-11-21 |
 | **Kind** | resolution package: **decision forms**. It records no decision in the decision record. **Revision 4 records the Principal's answers given in conversation** (Part 0). They become decisions only when they are entered in the decision record with the next free numbers. That waits until Session A has committed its open edits of that file (D-337 … D-339). **The package proposes; the ARB disposes.** |
-| **Revisions** | 1 `85968eeec` · 2 `c93d62ee3` · 3 `e8e10e409` · **4: this text.** Revision 4 applies the independent review of revision 3 (`docs/publicdigit/architecture/reviews/2026-11-21-forum-resolution-package-revision-3-independent-review.md`, findings **R3-1 … R3-16** and §3) and records the Principal's answers of 2026-11-21. Revision 3 applied the review of revision 2 (`…/2026-11-20-forum-resolution-package-independent-review.md`, IR-1 … IR-15). |
+| **Revision 5** (2026-11-21) | records the Principal's P-11 answers ([PA]): **no back-dated closing**; **an ended committee records no decisions**; **the closing takes effect only when an authorised person performs the closing act ("clicks the closing button")**, not by the decision alone. ARB-1 (5) adjusted accordingly: candidate (d′). |
+| **Revisions** | 1 `85968eeec` · 2 `c93d62ee3` · 3 `e8e10e409` · 4 `3300ee1d3` · **5: this text.** Revision 4 applies the independent review of revision 3 (`docs/publicdigit/architecture/reviews/2026-11-21-forum-resolution-package-revision-3-independent-review.md`, findings **R3-1 … R3-16** and §3) and records the Principal's answers of 2026-11-21. Revision 3 applied the review of revision 2 (`…/2026-11-20-forum-resolution-package-independent-review.md`, IR-1 … IR-15). |
 | **Author** | Claude (Opus 5.5), author of revisions 1 … 3. **Not independent.** A further independent review of revision 4 is required before the ARB signs (Part 4). |
 | **Changes nothing else** | no code, test, plan, backlog, guide, decision or status record; no slice authorised. **No test suite was run.** |
 | **Labels** | [V] verified this session (path:line) · [R] reported · [I] inferred · [P] proposed · [U] unverified · [PD] Principal decision · **[PA] Principal's answer, given in conversation, not yet in the decision record** |
@@ -37,7 +38,11 @@
 | "A closed ward … we should create a new one and the old is archived for always." | **P-8** | ☑ **not in release 1, nor later as reinstatement:** a reopened ward is a **new unit with a new forum**; the old forum stays archived forever. **Replaces working decision D-14** (not ratified) | yes; D-14 is a working decision |
 | "Only the members who belong to the closed ward can read the forum." **And:** "those who belonged on the day it closed." | **P-9** | ☑ **only those who belonged to the ward on the day it closed** | yes; needs a contract extension (ARB-4) |
 
-**Still open from you:** P-2, P-3a (quick); P-7, P-10, P-11, the P-1 open lines, Q-207 (P-12), P-5; and the counsel commission P-4. **New from your answers:** whether existing committees and office holders are imported too (P-13).
+| "Can a closing date ever be in the past? **No, it can be today or now.**" | **P-11 (1)** | ☑ **a closing takes effect on the day the closing act is performed; never back-dated** | yes; avoids D-304 refusals from back-dating |
+| "**A closed committee can not record decisions.**" | **P-11 (2)** | ☑ **after its end is recorded, a committee records no resolutions, offices or terms** | extends D-337 (offices and terms) to resolutions: a new business rule, recorded here as [PA] |
+| "**Closing decision alone is not enough; someone must click on the closing button.**" | **P-11 (3)** | ☑ **the closing takes effect only through a separate closing act performed by a person**; the decision is its basis | yes; consistent with D-148 ("recording is not deciding"). ARB-1 (5) becomes (d′) |
+
+**Still open from you:** P-2, P-3a (quick); P-7, P-10, the P-1 open lines, Q-207 (P-12), P-5; who may perform the closing act (P-11 (4)); and the counsel commission P-4. **New from your answers:** whether existing committees and office holders are imported too (P-13).
 
 ---
 
@@ -80,24 +85,27 @@
 
    | Candidate | Assessment |
    |---|---|
-   | **(d) recommended [P]: with the closing act.** Closing a unit is a structural decision by the designated body (D-154 (1)), recorded in Governance. **In the same Governance transaction** as that resolution, the registrar records `Organ::unitEnded` for each attached organ, effective on the unit's end date, unless the resolution itself disposes of the committee otherwise (D-145 "the deciding act may provide otherwise"). Organisation then ends the unit with that resolution as its basis. | **The recorder exists** (the resolution's registrar, R3-3). **No window**, because the end is recorded with the act (R3-2, D-337 "order decides"). The deciding act's disposition is available (R3-4). **A joint organ** is refused unless the resolution disposes of it (D-296, `JointOrganUnitEndUndecided`). **Needs:** the PROPOSED tactical model's "Governance decides; Organisation applies" for closures (:1445) to be accepted, and the Organisation-side command to require that basis (S4). |
+   | ~~(d) with the closing resolution~~ **superseded by (d′) after P-11 (3) [PA]** | the Principal requires a separate closing act; a resolution alone does not close |
+   | **(d′) recommended [P], following P-11 [PA]: with the closing act.** Closing a unit is decided by the designated body (D-154 (1)) in a resolution. **The closing takes effect only when an authorised person performs the closing act** (P-11 (3)) citing that resolution. **The closing act is recorded in one Governance transaction that also:** <br>- records `Organ::unitEnded` for each attached organ, effective **on the day of the closing act** (P-11 (1): never earlier), unless the resolution disposes of the committee otherwise (D-145);<br>- writes Organisation's unit end through the outbox (ARB-2), with the resolution as `basisRef`. **Open for the ARB:** whether this is one Governance transaction feeding Organisation, or an Organisation command consuming Governance's closing record. Each context writes only its own tables (no shared persistence). | **The recorder is the person who performs the closing act**; their recording authority is checked (R3-3). **No window**, because the end is recorded at the act, dated the same day (R3-2). **A joint organ** is refused unless the resolution disposes of it (D-296). **D-304 still bites** for a fact already recorded with a **future** date (e.g. a term starting next month): the closing act is then refused and reported, never partially applied. |
    | (a) Governance consumes `UnitEnded` | **Not proposed:** no recorder (R3-3); D-304 refuses it if anything later was recorded in the window (R3-2); the event carries no disposition (R3-4) |
    | (b) reconciliation read before each command | **Not proposed:** same recorder and D-304 problems; reading `UnitsAsAt` inside the lock breaks D-339; queries (T-1, K-5) are not commands, so the window stays open for them |
    | (c) a recorded act by a named body, separate from the closing act | **[PD] P-11** (it changes when D-145 takes effect) |
 
    - **Removed (R3-7):** revision 3's T1-U4. After the end is recorded, D-337's refusal already covers offices and terms (`Organ::requireNoRecordedEnd`, uncommitted). Under (d) there is no window before it.
-   - **Open [PD]:** whether **resolutions** in an ended committee must also be refused. D-337 covers offices and terms only, and `RecordResolutionHandler` has no organ-state check [V by review]. This is a business rule: P-11 (2).
+   - **Resolutions too (P-11 (2) [PA]):** once a committee's end is recorded, **resolutions are refused** as well as offices and terms. Today `RecordResolutionHandler` has no organ-state check and D-337 covers offices and terms only [V by review], so this is **new behaviour**: an S3-1d RED test ("a resolution in an ended organ is refused; nothing recorded").
    - **Removed (R3-5):** the T-1 "safety net" from `UnitsAsAt`. A moderator of an archived forum whose office belongs to another committee keeps T-1 coverage until their own tenure ends. **Moderation in an archived forum is refused by Deliberation from its own forum state (ARB-2 (7)), not by T-1.**
    - **Tests (when unit ending is in scope, P-7):**
-     - T1-U1: a closing resolution with silent disposition → the ward's organ is detached by D-145 in the same transaction; its tenures end on the end date;
-     - T1-U1b: a joint organ with no disposition → the closing resolution is refused, nothing recorded;
-     - T1-U2: a recorded later fact makes D-145 refused (D-304) → the closing resolution is refused as a whole, nothing recorded;
+     - T1-U0: a closing resolution alone closes nothing; the unit and its committee stay active until the closing act (P-11 (3));
+     - T1-U1: the closing act with silent disposition → the ward's organ is detached by D-145 in the same transaction; its tenures end on the day of the act;
+     - T1-U1a: a closing act dated before today → refused (P-11 (1));
+     - T1-U1b: a joint organ with no disposition → the closing act is refused, nothing recorded;
+     - T1-U2: a future-dated fact already recorded in the committee (D-304) → the closing act is refused as a whole and reported, nothing recorded;
      - T1-U3: K-5 `moderate` after the recorded end → `NotAuthorised` within the boundary; `Unknown` beyond it;
      - FOR-U1: moderation in an archived forum → refused by Deliberation, nothing recorded.
 6. **"As known at τ" (R3-5, R3-6):** **(a)** T-1 stays Governance-only and reflects a unit's end only through the recorded D-145 consequence. The safety-net clause is removed. The other options ((b) `UnitsAsAt` with τ and a boundary; (c) never back-date) are no longer needed for T-1. **The back-dating question is still asked**, because D-304 makes it matter for (5): P-11 (1).
 7. **ARB-1-Q1** (hiding unlawful content) is for the Principal and counsel: P-4 question 5.
 
-**The ARB act would state:** "ARB-1 accepted (1)–(7) [or amended]; D-145 is applied with the closing act (5)(d); T-1 is Governance-only (6)(a); no accepted decision reopened."
+**The ARB act would state:** "ARB-1 accepted (1)–(7) [or amended]; D-145 is applied with the closing act (5)(d′), dated the day of the act, per the Principal's P-11; T-1 is Governance-only (6)(a); no accepted decision reopened."
 
 ### ARB-2: unit lifecycle events
 
@@ -218,17 +226,19 @@ The "deferrable" label comes from the **PROPOSED blueprint** (`docs/publicdigit/
 
 - ☐ **Not in release 1** · ☐ **In release 1** (its own event; never End + Establish).
 
-### P-11: closing a unit and its committee (plain words)
+### P-11: closing a unit and its committee: ☑ **[PA] answered 2026-11-21**
 
-1. **May a unit's closing date ever lie in the past** (back-dated)?
-   - ☐ **No:** a closing takes effect on or after the day it is decided. This avoids refusals when something newer is already recorded (D-304).
-   - ☐ **Yes:** then the closing is refused whenever anything newer is already recorded in that committee.
-2. **After a committee has ended, may it still record decisions (resolutions)?** Today only new offices and terms are refused (D-337).
-   - ☐ **No, refuse them** · ☐ **Yes** (e.g. to record late minutes).
-3. **Who triggers the committee's end?**
-   - ☐ **Automatically, with the closing decision** (recommended, ARB-1 (5)(d));
-   - ☐ **A separate act** by ________.
+1. **Back-dating:** ☑ **[PA] no.** A closing takes effect today, at the moment the closing act is performed; never in the past.
+2. **Decisions after the end:** ☑ **[PA] a closed committee records no decisions** (no resolutions, offices or terms).
+3. **Trigger:** ☑ **[PA] the decision alone is not enough; a person must perform the closing act ("click the closing button").**
    - *Note:* a committee covering several units (joint committee) never ends automatically; the closing decision must say what happens to it (D-296).
+4. **Still open:** **who may perform the closing act?**
+   - ☐ the registrar of the body that decided the closing;
+   - ☐ another authorised person named by that body: ________.
+   - *An administrator role alone is not enough (D-167).*
+5. **Still open:** **may a closing be scheduled for a future date?** Your answer said "today or now".
+   - ☐ **No:** only today;
+   - ☐ **Yes:** a future date set in the closing act.
 
 ### P-12 (new, R3-12): Q-207
 
@@ -266,7 +276,7 @@ Your customers "already have geographical committees".
 |---|---|---|---|
 | 1 | S3-1c: F-01 correction; **a further re-review is authorised (D-339, uncommitted)**; acceptance; commit | — | Session A; you |
 | 2 | ARB-1 (corrected), ARB-2, **ARB-4** (only if P-7 = yes) | an independent review of revision 4 | ARB |
-| 3 | P-2, P-3a; P-3b after ARB-1; P-11 | — | you |
+| 3 | P-2, P-3a; P-3b after ARB-1; P-11 (4)–(5) (P-11 (1)–(3) answered) | — | you |
 | 4 | P-1 open lines, **P-12, P-13** | before the membership-entry plan | you |
 | 5 | P-6 (A-4, A-8, closure fallback), P-7, P-10 | before the S4 plan | you |
 | 6 | **S3-1d** plan → implementation | S3-1c accepted; ARB-1; P-2 | — |
@@ -326,7 +336,7 @@ Your customers "already have geographical committees".
    - Organisation cannot answer for τ → reading and posting are denied;
    - **T-1 `Refused` or K-7 refused → posting is denied, reading is unaffected** (blueprint :123);
    - **AuthorityCheck `Unknown` → moderation is refused**;
-8. **only if P-7 = yes:** after Ward 4 is closed, its committee ends with the closing decision (ARB-1 (5)(d)). Its forum is archived. Only those who belonged on the closing day can read it (P-9 [PA], ARB-4). Moderation there is refused (subject to P-4 question 5). A reopened ward is a new unit with a new forum (P-8 [PA]);
+8. **only if P-7 = yes:** a closing resolution alone closes nothing. When an authorised person performs the closing act (dated today), Ward 4's committee ends in the same step (ARB-1 (5)(d′)) and can record no further decisions (P-11 [PA]). Its forum is archived. Only those who belonged on the closing day can read it (P-9 [PA], ARB-4). Moderation there is refused (subject to P-4 question 5). A reopened ward is a new unit with a new forum (P-8 [PA]);
 9. all architecture guards pass, including ARCH-01 and ARCH-02 (PBDIGIT-398); **one end-to-end test proves every criterion in F1's scope**;
 10. guides and evidence exist; an independent review and your acceptance close it. **F1 is not production;**
 11. a ward forum with no direct moderator, while only the district has one, is read-only (D-150);
