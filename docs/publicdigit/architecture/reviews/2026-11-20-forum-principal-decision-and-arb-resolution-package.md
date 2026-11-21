@@ -2,390 +2,332 @@
 
 | | |
 |---|---|
-| **Date** | 2026-11-20 |
-| **Kind** | resolution package: **ready-to-sign decision forms**. It records no decision. Each form becomes a decision only when you (or the ARB) answer it and it is entered in the decision record with the next free number. **The package proposes; the ARB disposes:** the entry recording ARB-1 or ARB-2 must say "accepted as written" or list the ARB's amendments. |
-| **Revision 1** | commit `85968eeec`: ARB-1 … ARB-3 and forms P-1 … P-6 |
-| **Revision 2** | commit `c93d62ee3`: ARB-1 (5) unit ending; ARB-2 ordering; P-1 caution; parallelism; Part 5 carry-forwards |
-| **Revision 3** | this text. **Applies every finding IR-1 … IR-15** of the independent review `docs/publicdigit/architecture/reviews/2026-11-20-forum-resolution-package-independent-review.md`. Changes: <br>- ARB-1 (5) rewritten to respect D-145 and the "as known at τ" rule;<br>- ARB-2 (4) corrected (Governance does not refuse acts on ended units today);<br>- "no resurrection" separated from "no reinstatement";<br>- event schema completed;<br>- P-1, P-4, P-6 completed;<br>- **five new Principal forms (P-7 … P-11)**;<br>- S3-1e restored;<br>- F1 criteria corrected. |
-| **Builds on** | consolidated review `…/2026-11-20-geographic-membership-forum-consolidated-delivery-and-fitness-review.md`; decision package `…/2026-11-20-forum-arb-and-principal-decision-package.md` (its Part A analysis stands; its Part B is superseded by Part 2 here) |
-| **Author** | Claude (Opus 5.5), the author of revisions 1 and 2. **Not independent.** A further independent review of revision 3 is required before signing (Part 4). |
-| **Changes nothing** | no code, test, plan, backlog, guide, decision or status record; no slice authorised. **No test suite was run.** |
-| **Labels** | [V] verified this session (path:line) · [R] reported · [I] inferred · [P] proposed · [U] unverified · [PD] Principal decision |
+| **Date** | 2026-11-20; revision 4 on 2026-11-21 |
+| **Kind** | resolution package: **decision forms**. It records no decision in the decision record. **Revision 4 records the Principal's answers given in conversation** (Part 0). They become decisions only when they are entered in the decision record with the next free numbers. That waits until Session A has committed its open edits of that file (D-337 … D-339). **The package proposes; the ARB disposes.** |
+| **Revisions** | 1 `85968eeec` · 2 `c93d62ee3` · 3 `e8e10e409` · **4: this text.** Revision 4 applies the independent review of revision 3 (`docs/publicdigit/architecture/reviews/2026-11-21-forum-resolution-package-revision-3-independent-review.md`, findings **R3-1 … R3-16** and §3) and records the Principal's answers of 2026-11-21. Revision 3 applied the review of revision 2 (`…/2026-11-20-forum-resolution-package-independent-review.md`, IR-1 … IR-15). |
+| **Author** | Claude (Opus 5.5), author of revisions 1 … 3. **Not independent.** A further independent review of revision 4 is required before the ARB signs (Part 4). |
+| **Changes nothing else** | no code, test, plan, backlog, guide, decision or status record; no slice authorised. **No test suite was run.** |
+| **Labels** | [V] verified this session (path:line) · [R] reported · [I] inferred · [P] proposed · [U] unverified · [PD] Principal decision · **[PA] Principal's answer, given in conversation, not yet in the decision record** |
 
 **Plain-language key (first use).**
-- **D-nnn:** an accepted decision in the decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`).
-- **D-1 … D-24:** working decisions in the same file, not ratified (:472).
-- **IR-nn:** a finding of the independent review.
+- **D-nnn:** an accepted decision in the decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`). D-1 … D-24 are working decisions, not ratified (:472).
+- **D-337 … D-339** exist only in Session A's uncommitted edit of that record. They are cited here as **uncommitted**.
 - **τ (tau):** the one "as known at" moment an operation uses for every fact it combines.
 - **The questions each department answers:**
-  - **T-1:** Governance's "is a moderator covering this forum on day d, as known at τ?";
-  - **K-4:** Organisation's "who belongs to this unit, with their standing";
-  - **K-5:** Governance's "may this person do this act?";
+  - **T-1:** Governance's "is a moderator covering this forum?";
+  - **K-4:** Organisation's "who belongs where, with standing";
+  - **K-3:** Organisation's internal "members of a unit on a business date, as known at τ";
+  - **K-5:** Governance's "may this person act?";
   - **K-7:** Governance's "who may post";
-  - **K-2:** Membership's event pattern: full state, one sequence number per membership, and "same number, different content = integrity error".
-- **AF-11:** "what identifies a forum". **AF-12:** "how others learn that a unit began or ended".
-- **F1:** the first end-to-end Forum milestone, development and test only.
-- **D-337** (no office recorded after a committee's recorded end) **exists only in Session A's uncommitted edit of the record** [V] (IR-14). It is cited here as **uncommitted**.
+  - **K-2:** Membership's event pattern (full state, a sequence per membership, "same sequence, different content = integrity error").
+- **IR-nn / R3-nn:** findings of the two independent reviews.
+- **F1:** the first end-to-end Forum milestone (development and test only).
 
 ---
 
-## 0. Agreement and disagreements
+## Part 0: the Principal's answers (2026-11-21) and how they map to the forms
 
-### Revisions 1 and 2 (kept, shortened)
-- **W-1:** the covering instruction "commit at end of each step" is read as authorising that step's commit, of that step's file only.
-- **W-2:** P-6 gates the S4 plan.
-- **W-3:** direct-only coverage follows from D-150 + D-167.
-- **W-4:** the plan amendment for P-2 waits for your go and for Session A.
-- **W-5:** Session A's files are not touched.
-- **W-6:** a planning prompt addressed to a non-author was not run.
-- **W-7:** archived-forum moderation risk raised; now reassigned (IR-12).
-- **W-8:** event ordering reuses the K-2 pattern.
-- **W-9:** one file per commit.
-
-### Revision 3: disagreements (written first)
-
-I agree with all fifteen findings and apply them as instructed. Two clarifications:
-
-| # | Point | Position |
-|---|---|---|
-| **V-1** | IR-10: "a D-291 (b)-style designation does not create containing-forum coverage". | **Agreed, with a precision that keeps it consistent with D-291.** D-291 (1)(b): a higher committee may act for a lower unit when "a competent body formally designates it **for that unit and act kind**" [V] record :1917. Such a designation **names the lower forum itself**. If it creates a moderator tenure, the coverage is **`via: direct`**, never `via: containingForum`. So the statement is: *"a D-291 (b) designation never creates containment; where it designates moderation of a named forum, that is direct coverage of that forum."* Stating that a D-291 (b) designation cannot authorise moderation at all would contradict D-291; this package does not say that. |
-| **V-2** | The prompt asks for "implementation steps for S3-1d, I-4 and membership entry" in Part 3. | Given as an **ordered list of slice steps with their first RED tests**, explicitly **not a plan** and not authorised. A plan for each still needs EP-01 (`.claude/CLAUDE.md`). |
-
-### Revision 3: response to the independent review, finding by finding
-
-| IR | Finding (plain words) | What changed | Left open |
+| The Principal said | Form | Recorded as [PA] | Fits the accepted record? |
 |---|---|---|---|
-| **IR-1** | D-145 ends a committee's offices with its unit; revision 2 said the tenure keeps running | ARB-1 (5) rewritten: D-145's effect must be **recorded**, with three trigger candidates (§ARB-1 (5)); T-1 `NotCovered` kept only as a safety net for **other** committees' moderators; T1-U2 narrowed to them | trigger choice (ARB); candidate (c) **[PD] P-11** |
-| **IR-2** | revision 2 said Governance already refuses acts on ended units; false | ARB-2 (4) corrected: only `EstablishOrganHandler` and `AttachUnitHandler` read `UnitsAsAt` [V]; the gap is named and tied to the IR-1 trigger | same as IR-1 |
-| **IR-3** | revision 2 drew a negative T-1 answer from `UnitsAsAt`, which has no τ or boundary | three options in ARB-1 (6); T-1's `Refused{…}` result restated in ARB-1 (3) | ARB choice; option (c) **[PD]** within P-11 |
-| **IR-4** | "no reinstatement, ever" contradicts D-14 | delivery-level "no resurrection" kept; reinstatement or closure correction moved to **[PD] P-8**; schema leaves room for a later transition | P-8 |
-| **IR-5** | once a unit ends, nobody belongs to it, so nobody can read its archived forum under D-152 | new **[PD] P-9** (who reads an archived forum); added to counsel (P-4) | P-9 |
-| **IR-6** | `parentUnitRef` in events conflicts with "Deliberation keeps no hierarchy" | **dropped from v1 events** (ARB-2 (2)) | — |
-| **IR-7** | `recordedAt` undefined | defined in ARB-2 (2), refuse-and-retry clock | — |
-| **IR-8** | how `ForumRef` is parsed, and that it changes S3-1b | ARB-1 (1)–(2): parsed at input (`PositionKindInput`), never on reconstitution; S3-1d item; lower-case UUID; organisation from the organ | — |
-| **IR-9** | "re-parent out of release 1" is a scope call | **[PD] P-10**; the "never End + Establish" constraint stays in ARB-2 | P-10 |
-| **IR-10** | state that "where the rules allow" means written rules only | ARB-1 (3), with V-1's precision | — |
-| **IR-11** | P-2 C and direct-only coverage share a consequence | stated in plain words on P-2 and P-3b | — |
-| **IR-12** | ARB-1-Q1 (hiding unlawful content) belongs to you and counsel, and is wider | owner changed; widened; **inside P-4** as question 5 | counsel |
-| **IR-13** | forum design §3.4 is cited as if fixed | cited as "current text, Q-158 open" | Q-158 |
-| **IR-14** | D-337 cited as accepted while uncommitted | cited as uncommitted (key above) | Session A commits it |
-| **IR-15** | F1 item 8 widened scope silently | marked **[PD] P-7**; F1 criteria corrected (Part 5) | P-7 |
+| "My customers will be organisations and parties who already have members and geographical committees." | **P-1** | ☑ **Staged: import of the existing register first; online application for new members** | yes; D-160's cutover gates apply to existing organisations |
+| "The organisation's geographical units have different names." | — | confirms that units belong to each organisation, with its own names and levels | yes (D-80, D-147); official geography is not needed in release 1 |
+| "The organisation's authorised person / committee / administrator first creates infrastructure … all existing geographical units." | **P-1** (attester); structure | the existing units are created first, by a person or body **the organisation has authorised** | yes, provided the authorisation is recorded (D-148 founding evidence, or D-154 (1) designation). **An administrator role alone grants no authority (D-167, D-291).** [I] the same authorised person attests the register (P-1 open line below) |
+| "Then the import list contains where the member belongs to." | **P-1**, **P-6** | ☑ **imported members' units come from the register**, recorded as the organisation's own attested record | yes: placement by the organisation's record, never by address (D-79, D-80) |
+| "For a new member, he has to select the working unit. The working unit may differ from his real address." **And:** "admission names the unit." | **P-6 C-2**, **G-3** | ☑ **C-2:** MBR-044 is read as limited by D-172; the unit the applicant selected is **named in the admission**. ☑ **G-3 [I]:** the selected unit is kept with the application until admission (see P-6) | yes (D-172, D-210 §6, D-80) |
+| "A closed ward … we should create a new one and the old is archived for always." | **P-8** | ☑ **not in release 1, nor later as reinstatement:** a reopened ward is a **new unit with a new forum**; the old forum stays archived forever. **Replaces working decision D-14** (not ratified) | yes; D-14 is a working decision |
+| "Only the members who belong to the closed ward can read the forum." **And:** "those who belonged on the day it closed." | **P-9** | ☑ **only those who belonged to the ward on the day it closed** | yes; needs a contract extension (ARB-4) |
+
+**Still open from you:** P-2, P-3a (quick); P-7, P-10, P-11, the P-1 open lines, Q-207 (P-12), P-5; and the counsel commission P-4. **New from your answers:** whether existing committees and office holders are imported too (P-13).
 
 ---
 
-## Part 1: ARB resolution forms (technical; not for the Principal unless marked)
+## Part 1: ARB resolution forms
 
-### ARB-1: forum identity and moderator coverage (AF-11 with BC-1)
-
-**Question:** how is a forum identified across Governance and Deliberation, which moderators cover it in release 1, and what happens when its unit ends?
+### ARB-1: forum identity and moderator coverage
 
 **Constraints [V]:**
-- D-145, kept by D-167 ("the rest of D-145 stands", :1124): a committee ends with its unit when nothing else is said, and its offices end with it;
-- thin slice scenario 10: "District D2 dissolved; act silent → D-145: its committee and its editor and moderator offices end" (`docs/publicdigit/reviews/2026-11-10-governance-thin-slice-minimum-package.md:167`);
-- D-150 (containing forum "where the rules allow"); D-167 (no assumed authority); D-291 (designations);
-- D-210 §4 (Governance never reads the map);
-- D-216 T-1 (`forumId`; validity "Governance alone … the consumer never re-checks"; incomplete knowledge → `Refused`, never `NotCovered`; `Refused` → posting denied, reading unaffected) (blueprint :117-123);
-- D-295 (`PositionKind::forumModerator(string $forumRef)`);
-- `UnitsAsAt::asAt(TenantId, Day): ActiveUnits`: a flat set, **no τ, no boundary** (`UnitsAsAt.php:17-20`, `ActiveUnits.php:16-40`).
+- D-145, kept by D-167 (:982, :1124);
+- thin slice scenario 10 (:167);
+- **the approved S3-1 plan already scopes "Organ … ended (D-145 on unit end)"** (plan :33);
+- **the domain already implements it:** `Organ::unitEnded(UnitRef, Day)` detaches with `Basis::ruleEffect('D-145')` and **refuses a joint organ** (`JointOrganUnitEndUndecided`) (`Organ.php:217-226`, `Violation.php:18`); it has no caller (R3-1);
+- D-296 and D-301 (joint committees: a resolution decides; otherwise the matter waits);
+- D-304 (an end dated before a recorded fact is refused; `Organ.php:189-192, :242-249`; `Position.php:231-247`);
+- D-337 (2) (order of recording decides; no automatic correction; uncommitted);
+- D-339 (no cross-context I/O inside the decision lock; uncommitted);
+- every Governance recording needs a recorder and a recording-authority check (`Recording.php:17-21`, `RecordingAuthorityPort.php:11-14`; D-148 "recording is not deciding");
+- T-1: validity "Governance alone"; incomplete knowledge → `Refused`, never `NotCovered`; `Refused` → posting denied, reading unaffected (blueprint :117-123);
+- D-295 (`PositionKind::forumModerator(string)`);
+- `UnitsAsAt` is flat, with no τ and no boundary.
 
 **Proposed resolution [P]:**
 
-1. **Identity:** a release-1 unit forum is identified by its unit: `forumRef = "unit-forum:" + <unit UUID, lower-case>`.
-   - **Lower-case** is what `UnitRef::of` produces (`UnitRef.php:14, :25`) [V].
-   - `ForumRef` is a closed set of kinds; an unknown prefix is refused. Committee forums (D-56) are a later kind.
-   - Deliberation keys unit forums by `(organisationId, unitRef)`.
-2. **Where it is parsed (IR-8):**
-   - `ForumRef` is parsed **at application input** (`PositionKindInput::forumModerator`, `PositionKindInput.php:29`) [V];
-   - it is **never parsed during reconstitution**: `GovernanceRecordDecoder` keeps rehydrating the stored string (:154) [R], so stored history stays readable;
-   - the forum's `UnitRef` takes its organisation **from the organ**, as `Position::create` already does for unit scopes (`Position.php:50`) [V].
-   - **This changes accepted S3-1b behaviour** (today any non-empty string is accepted; `CreatePositionHandler` has no `UnitsAsAt` dependency) [V]. **It is an S3-1d slice item,** with its own RED test.
-3. **Coverage in release 1: direct only (IR-10, V-1).**
-   - D-150's "where the rules allow" means **the organisation's written rules**, which release 1 cannot record (RuleProvision is out of S3-1, plan §3) [V].
-   - **A D-291 (b) designation never creates containment.** Where it designates moderation of a named forum, that is direct coverage of that forum (V-1).
-   - T-1 results in release 1:
-     - `Covered{via: direct}`;
-     - `NotCovered`;
-     - **`Refused{BOUNDARY_NOT_CLOSED | SCOPE_UNRESOLVED | UNAVAILABLE}`** (blueprint :82; **restated, IR-3**).
-     - `via: containingForum` is never produced.
-   - Test: T1-7(r1) "a moderator of the district forum does not cover a ward forum".
-4. **No change to `UnitsAsAt` for containment.** Parents can be added later, additively, when a rules capability is designed.
-5. **When a unit ends (IR-1, IR-2): D-145's effect must be recorded, not left running and not assumed.**
-   - **Today's code [V]:**
-     - D-145's effect is applied only when someone records `EndOrgan` or `DetachUnit` (`OrganEndEffect.php:13`, `DetachUnitHandler.php:23`);
-     - a caller cannot claim it directly (`EndTenure.php:15`, `ApplicationRefusal.php:19`) [R];
-     - and only `EstablishOrganHandler` and `AttachUnitHandler` read `UnitsAsAt`. **After a unit ends, Governance would still accept positions, tenures and resolutions in its committee** until the end is recorded.
-   - **The trigger must be decided.** Three candidates:
+1. **Identity:** `forumRef = "unit-forum:" + <unit UUID, lower-case>` (as `UnitRef::of` produces, `UnitRef.php:25`). It is a closed set of kinds; an unknown prefix is refused; committee forums (D-56) are a later kind. Deliberation keys unit forums by `(organisationId, unitRef)`.
+2. **Parsing (R3-10):**
+   - `ForumRef` is an **input-only value object**, parsed in `PositionKindInput::forumModerator` (`PositionKindInput.php:29`).
+   - Domain `PositionKind` **keeps the plain string** (D-295).
+   - `GovernanceRecordDecoder` rehydrates stored strings unchanged (:154) [V by review].
+   - The organisation is **derived from the command's tenant** (`PositionKindInput.php:34-37`) and **checked** against the organ (`Position.php:49-50`).
+   - **Active-unit check (R3-9, restored):** `CreatePosition(forumModerator)` is refused unless the named unit is active on the position's start day. The `UnitsAsAt` read happens **outside** the decision lock (D-339). Interim: only the root forum.
+   - **This changes accepted S3-1b behaviour; it is an S3-1d item** with its own RED test.
+3. **Coverage in release 1: direct only (R3-8 wording).**
+   - D-150's "where the rules allow" means written rules, which release 1 cannot record (plan §3 "Out"). Recording rules is PBDIGIT-395 / D-338, uncommitted.
+   - **Coverage arises only from a tenure in a moderator office whose `forumRef` names that forum.**
+   - **A D-291 (b) designation** may make a higher committee **competent to create or fill** such an office for the lower unit (otherwise `Undetermined`). **It never creates coverage itself.**
+   - T-1 results: `Covered{via: direct}` · `NotCovered` · `Refused{BOUNDARY_NOT_CLOSED | SCOPE_UNRESOLVED | UNAVAILABLE}` (blueprint :82). Never `via: containingForum`.
+   - Test T1-7(r1): a moderator of the District 2 forum does not cover the Ward 4 forum.
+4. **No change to `UnitsAsAt` for containment.** Parents can be added later, when rules can be recorded (PBDIGIT-395).
+5. **When a unit ends (R3-1 … R3-4, R3-7).** The question is not a new trigger, but **which application path calls the existing `Organ::unitEnded`, under which recorder.** Candidates:
 
-     | Candidate | How | Consequence |
-     |---|---|---|
-     | **(a)** Governance consumes `UnitEnded` (ARB-2) and records the D-145 consequence as a rule-based record | Organisation → Governance event, inside the accepted direction (Organisation is upstream, D-276) | automatic, as D-145 intends "when nothing else is said". **But** the deciding act may "say otherwise" (successor committee, D-145), so the record must wait for, or be correctable by, that act |
-     | **(b)** a reconciliation read: before any Governance command on an organ, check its units are still active (`UnitsAsAt`) and record the D-145 consequence first | no new event consumer; closes IR-2's window at the next command | the consequence is recorded late, at the next command, with its effective date = the unit's end |
-     | **(c)** a recorded act by a named body | **[PD] P-11** | D-145 applies "when nothing else is said", so requiring an act changes when D-145 takes effect; only you can decide that |
+   | Candidate | Assessment |
+   |---|---|
+   | **(d) recommended [P]: with the closing act.** Closing a unit is a structural decision by the designated body (D-154 (1)), recorded in Governance. **In the same Governance transaction** as that resolution, the registrar records `Organ::unitEnded` for each attached organ, effective on the unit's end date, unless the resolution itself disposes of the committee otherwise (D-145 "the deciding act may provide otherwise"). Organisation then ends the unit with that resolution as its basis. | **The recorder exists** (the resolution's registrar, R3-3). **No window**, because the end is recorded with the act (R3-2, D-337 "order decides"). The deciding act's disposition is available (R3-4). **A joint organ** is refused unless the resolution disposes of it (D-296, `JointOrganUnitEndUndecided`). **Needs:** the PROPOSED tactical model's "Governance decides; Organisation applies" for closures (:1445) to be accepted, and the Organisation-side command to require that basis (S4). |
+   | (a) Governance consumes `UnitEnded` | **Not proposed:** no recorder (R3-3); D-304 refuses it if anything later was recorded in the window (R3-2); the event carries no disposition (R3-4) |
+   | (b) reconciliation read before each command | **Not proposed:** same recorder and D-304 problems; reading `UnitsAsAt` inside the lock breaks D-339; queries (T-1, K-5) are not commands, so the window stays open for them |
+   | (c) a recorded act by a named body, separate from the closing act | **[PD] P-11** (it changes when D-145 takes effect) |
 
-   - **Whichever is chosen:** Governance refuses new positions, tenures and resolutions in an organ whose unit has ended (closing IR-2), with a RED test.
-   - **T-1 safety net:** for a forum whose unit has ended, T-1 answers `NotCovered` for **moderators belonging to other committees** (e.g. a ward forum moderated by the district committee through a direct designation). **This does not replace D-145.**
-   - **Tests:**
-     - T1-U1: a unit ends on day 10 → its own committee's moderator tenure is ended by the chosen trigger, effective day 10;
-     - T1-U2 (narrowed): **for another committee's moderator**, the tenure record is unchanged; T-1 answers `NotCovered` from day 10;
-     - T1-U3: K-5 `moderate` on day 10 → `NotAuthorised` once the end is known within the boundary; beyond it → `Unknown`;
-     - T1-U4 (IR-2): `CreatePosition` / `StartTenure` / `RecordResolution` in an organ whose unit has ended → refused, nothing recorded;
-     - FOR-U1: a moderation act in an archived forum is refused and records nothing (subject to P-4 question 5).
-6. **"As known at τ" for the unit's end (IR-3).** `UnitsAsAt` has no τ, so a negative answer drawn from it could change after a back-dated unit end. The ARB chooses:
-   - **(a)** **T-1 stays Governance-only**: it reflects the unit's end only through the recorded D-145 consequence (5), and Deliberation applies "unit ended at τ" from Organisation's own answer;
-   - **(b)** `UnitsAsAt` gains τ and a completeness boundary (an S4 obligation and a port change), and T-1 answers `Refused` beyond it;
-   - **(c)** **[PD] within P-11:** you rule that a unit's end is never back-dated.
+   - **Removed (R3-7):** revision 3's T1-U4. After the end is recorded, D-337's refusal already covers offices and terms (`Organ::requireNoRecordedEnd`, uncommitted). Under (d) there is no window before it.
+   - **Open [PD]:** whether **resolutions** in an ended committee must also be refused. D-337 covers offices and terms only, and `RecordResolutionHandler` has no organ-state check [V by review]. This is a business rule: P-11 (2).
+   - **Removed (R3-5):** the T-1 "safety net" from `UnitsAsAt`. A moderator of an archived forum whose office belongs to another committee keeps T-1 coverage until their own tenure ends. **Moderation in an archived forum is refused by Deliberation from its own forum state (ARB-2 (7)), not by T-1.**
+   - **Tests (when unit ending is in scope, P-7):**
+     - T1-U1: a closing resolution with silent disposition → the ward's organ is detached by D-145 in the same transaction; its tenures end on the end date;
+     - T1-U1b: a joint organ with no disposition → the closing resolution is refused, nothing recorded;
+     - T1-U2: a recorded later fact makes D-145 refused (D-304) → the closing resolution is refused as a whole, nothing recorded;
+     - T1-U3: K-5 `moderate` after the recorded end → `NotAuthorised` within the boundary; `Unknown` beyond it;
+     - FOR-U1: moderation in an archived forum → refused by Deliberation, nothing recorded.
+6. **"As known at τ" (R3-5, R3-6):** **(a)** T-1 stays Governance-only and reflects a unit's end only through the recorded D-145 consequence. The safety-net clause is removed. The other options ((b) `UnitsAsAt` with τ and a boundary; (c) never back-date) are no longer needed for T-1. **The back-dating question is still asked**, because D-304 makes it matter for (5): P-11 (1).
+7. **ARB-1-Q1** (hiding unlawful content) is for the Principal and counsel: P-4 question 5.
 
-   **My recommendation [P]: (a).** It keeps T-1's validity "Governance alone" (blueprint :119) and puts the joint-τ question where RK-4 already belongs (Part 1, "Not ARB items").
-7. **ARB-1-Q1 is no longer an ARB item (IR-12).** Hiding unlawful content is for **you and counsel**: P-4 question 5. The ARB designs the mechanism only after counsel's answer.
+**The ARB act would state:** "ARB-1 accepted (1)–(7) [or amended]; D-145 is applied with the closing act (5)(d); T-1 is Governance-only (6)(a); no accepted decision reopened."
 
-**What the ARB act would state:** "ARB-1 accepted (1)–(7) [or amended as follows …]; D-216 T-1 and T1-7 are read for release 1 as direct coverage only; the D-145 trigger is candidate (…); the τ rule is option (…); no accepted decision reopened."
-
-**Blocks:** the S3-1d plan, S5, DRAFT-GOV-03.
-
-### ARB-2: unit lifecycle events (AF-12)
+### ARB-2: unit lifecycle events
 
 **Constraints [V]:**
 - D-215 blueprint §9 ("CreateForum (on `UnitEstablished`)");
-- forum design §3.4 (**current text, Q-158 open**, IR-13; accepted fingerprint differs, D-158 :1052);
-- D-276 (S4 owns units);
-- D-333 (a Governance S3-1c decision: outbox in the same transaction, at least once, idempotent receiver), **extended here to Organisation by analogy**, and stated as such;
-- the K-2 pattern (M-TDD-01 §4);
-- working decision D-22 (Organisation keeps tree consistency by change sets and a tree version) [V] :488.
+- forum design §3.4 (current text, Q-158 open);
+- D-276;
+- **D-333, a Governance decision, extended here by analogy to Organisation**;
+- K-2 (M-TDD-01 :59);
+- working decision **D-22** (change sets, tree version) :488;
+- D-209 (2) and D-215 (2) (refuse on clock regression and retry; never adjust).
 
 **Proposed resolution [P]:**
-1. **Organisation publishes `UnitEstablished` and `UnitEnded`** through its outbox, in the same transaction as the unit change. Delivery is at least once.
+1. Organisation publishes `UnitEstablished` and `UnitEnded` through its outbox, in the same transaction as the unit change. Delivery is **at least once, not exactly once** (D-333); receivers **deduplicate by `eventId`** and by `unitSeq` (6).
 2. **Schema v1:**
-   - `eventId`, `schemaVersion`, `organisationId`, `unitRef`, `unitSeq`, `state` (`established | ended`), `effectiveFrom`, `effectiveTo` (null while established), `changeSetRef`, `treeVersion`, `recordedAt`.
-   - **`parentUnitRef` is dropped (IR-6):** Deliberation and Communication keep no hierarchy (M-TDD-01 §8); hierarchy reaches them through K-4 `BelongingWithAncestorsAsAt`.
-   - **`recordedAt` (IR-7):** the time Organisation recorded the change. It is taken under the same refuse-and-retry clock rule as the other ledgers: refuse on clock regression and retry; never adjust (D-215 (2); M-TDD-01 §5.5).
-   - **`changeSetRef` and `treeVersion` (D-22):** carried so that a consumer can tell that several unit events belong to one closure or division. **Order across units is still not claimed.**
-3. **Re-parenting:** **never modelled as End + Establish**, because that would change the unit's identity and with it the forum's (ARB-1 (1)). **Whether re-parenting is in release 1 is [PD] P-10** (IR-9).
-4. **Governance and unit ends (IR-1, IR-2 corrected):**
-   - Governance **does not** refuse acts on ended units today (ARB-1 (5)).
-   - Whether Governance **consumes** `UnitEnded` depends on the D-145 trigger (ARB-1 (5) candidate (a)).
-   - Ending a committee with its unit is D-145's rule effect, to be recorded by the chosen trigger.
-5. **Producer and consumer tests:**
-   - producer (S4): a unit change and its event commit together or not at all;
-   - consumers (S5): a repeated event creates one forum; `UnitEnded` archives it, history kept.
+   - `eventId`, `schemaVersion`;
+   - `organisationId`, `unitRef`, `unitSeq`, `state` (`established | ended`);
+   - **`effectiveFrom` / `effectiveTo`: organisation business dates** (PL-13 calendar); `effectiveTo` is null while established (restored, IR-7);
+   - **`basisRef`:** the Governance resolution that established or closed the unit (ARB-1 (5)(d));
+   - `changeSetRef`, **labelled as resting on working decision D-22**;
+   - `recordedAt`: when Organisation recorded the change, taken under **D-209 (2) and D-215 (2)**, refuse on clock regression and retry, never adjust (R3-14).
+   - **Dropped:** `parentUnitRef` (Deliberation keeps no hierarchy) and **`treeVersion`** (no consumer use; it would expose an internal mechanism).
+3. Re-parenting is never End + Establish; **whether it is in release 1 is P-10.**
+4. **Governance does not consume these events.** D-145 is recorded with the closing act (ARB-1 (5)(d)); **Governance does not refuse acts on ended units from `UnitsAsAt`** (IR-2).
+5. Producer test (S4): the unit change and its event commit together or not at all. Consumer tests (S5): a repeated event creates one forum; `UnitEnded` archives it.
 6. **Ordering:**
-   - `unitSeq` strictly increases per `(organisationId, unitRef)`, assigned under the unit's row lock.
-   - Events carry the full state.
-   - The consumer applies only a higher `unitSeq`, ignores a lower or equal one, and raises an **integrity error** on the same `unitSeq` with different content (as K-2).
-   - **Delivery-level "no resurrection" (IR-4, sound):** a delayed, lower-sequence `established` never re-opens an archived forum.
-   - **"No reinstatement or correction, ever" is not proposed.** It would contradict D-14 ("a dissolved unit brought back as the same unit", :480). **Whether release 1 supports reinstatement or closure correction is [PD] P-8.**
-   - **The schema leaves room:** if P-8 allows it, reinstatement is a **later transition with a higher `unitSeq`** (`ended → established`), which the consumer applies.
-   - **Until P-8 is answered,** S4 refuses reinstatement (EV-5 kept as "refused in release 1 unless P-8 allows it"). A consumer receiving a higher-sequence `established` after `ended` raises an integrity error.
-   - **Tests EV-1 … EV-4 unchanged:**
-     - EV-1: `unitSeq` strictly increases per unit; a concurrent second change waits on the row lock;
-     - EV-2: delivery order `Ended(2)` then `Established(1)` → one archived forum, never open;
-     - EV-3: a duplicate `Established(1)` → no-op;
-     - EV-4: two different events with the same `unitSeq` → integrity error, forum unchanged.
-   - **EV-5 per P-8.**
-7. **K-2's limit, stated for unit events:**
-   - unit events serve **current views only** (the forum's current state: created, archived);
-   - every read, post or moderation act at τ still rests on the answers at τ (K-4, T-1, K-5), never on the event projection (M-TDD-01 §4 K-2, §8).
+   - `unitSeq` strictly increases per unit, under the unit's row lock;
+   - events carry the full state;
+   - the consumer applies only a higher `unitSeq` and ignores a lower or equal one;
+   - same `unitSeq` with different content → integrity error (K-2).
+   - **Addition to K-2, labelled as such:** an `established` with a higher `unitSeq` after `ended` → integrity error. **Effect:** that unit's stream is quarantined and reported; nothing is applied.
+   - **Following P-8 [PA], no unit is ever reinstated:** a reopened ward is a new `UnitRef`; S4 refuses re-establishing an ended `UnitRef` (EV-5). Tests EV-1 … EV-5.
+7. **Current view versus τ (R3-6):**
+   - a forum's **archived** state is **Deliberation's own fact**, set when it applies `UnitEnded`;
+   - an act on an archived forum is refused **from Deliberation's own state**;
+   - **all other read, post and moderation decisions rest on the answers at τ** (K-4, T-1, K-5, K-7), never on another context's event projection.
 
-**What the ARB act would state:** "ARB-2 accepted (1)–(7) [or amended]; `UnitEstablished` and `UnitEnded` v1 are Organisation published language; added to the Context Map (Organisation → Deliberation, Communication; Governance per ARB-1 (5))."
+**The ARB act would state:** "ARB-2 accepted (1)–(7); `UnitEstablished` / `UnitEnded` v1 are Organisation published language; added to the Context Map (Organisation → Deliberation, Communication)."
 
-**Blocks:** the S4 plan, S5.
+### ARB-3: the boundary guard
 
-### ARB-3: the boundary guard (AF-05, PBDIGIT-398)
+No ARB act is needed while the S4 plan adds a per-consumer check to A-3. A-3 is one global list today (`ArchitectureRatchetTest.php:155-156`); changing its meaning would need an act.
 
-**No ARB act is needed** while the S4 plan **adds** a per-consumer check to A-3 (rules O-1 … O-3, D-1, C-1; planted cases PC-1 … PC-11; blueprint §8.3).
-- **A-3 is one global list today:** `ArchitectureRatchetTest.php:156` loads the single `baselines/published-language.json` [V].
-- **Changing that list's meaning would need an ARB act.**
+### ARB-4 (new, from P-9 [PA]): K-4 belonging on a past business date
 
-### Not ARB items now (placement corrected)
+**Question:** P-9 says only those who belonged to the ward **on the day it closed** may read its archived forum. **K-4 answers only "as known at τ" with no business date** (`BelongingWithAncestorsAsAt(person, τ)`, M-TDD-01 :61) [V]. Organisation's internal K-3 does take a date (`EffectiveMembersAsAt(scopeUnit, asOf, τ)`, :60) [V].
+
+**Proposed [P]:**
+- Add an `asOf` business date to `BelongingWithAncestorsAsAt` for this one use: "did this person belong to unit U on date d, as known at τ?";
+- Deliberation asks it with d = the archived forum's end date. **It keeps no member list** (M-TDD-01 §12).
+- Refused beyond the boundary, never partial.
+- An additive Context Map change to K-4; tests in S4.
+
+**Blocks:** archived-forum reading (only if P-7 brings unit ending into F1).
+
+### Not ARB items now
 
 | Item | Where it is settled |
 |---|---|
-| **RK-4:** choosing one τ when Organisation and Governance have different closed boundaries | **before the RED test of F1 item 7** (the first end-to-end test), in the S5 tactical design; **and** ARB-1 (6) option (a) depends on it, so the S3-1d plan must reference it |
-| **G-1, G-2:** the admission message's content | S4 tactical design; G-3 needs Q-207 first (P-6) |
-| **X-4:** review of a moderation act | behaviour decided by D-167 (recorded, waits) [V] :1124. **Where the waiting challenge is recorded is unstated** (Deliberation, or Contestation's intake). Proposed [P]: **Deliberation records it** with the act, because Contestation's intake needs a named reviewing body, which D-167 says may not exist. To be named in the S5 design; FOR-06 scope per P-5 |
+| RK-4 (joint τ when Organisation and Governance have different boundaries) | before the RED of F1 item 7, in the S5 design |
+| G-1, G-2 (admission message content) | S4 design; it carries the selected unit named in the admission (P-6 [PA]) |
+| **X-4** (where a challenge to a moderation act is recorded) | **an ARB question before the S5 plan** (§3.4 of the revision 3 review). D-53 routes reviews through Contestation and Adjudication; D-167 removed only the default tribunal. Moving intake to Deliberation would be a context-ownership change. No proposal is made here |
 
 ---
 
-## Part 2: Principal decision forms (business)
+## Part 2: Principal forms
 
-**Order:** P-2, P-3a, ARB-1 and ARB-2 can be signed together. P-3b follows ARB-1. P-1 waits until you know your first organisations. P-6 to P-10 come before the S4 plan. P-11 only if ARB-1 (5) or (6) needs it. P-5 at the S5 plan. P-4 goes to counsel in parallel.
+### P-1: how members first enter the register: ☑ **[PA] staged (import first; application for new members)**
 
-### P-2: where the "who may post" rule (K-7) is built
+**Still to answer:**
+- ☐ **Who attests the imported register?** [I] The person or body the organisation authorised to create its structure (Part 0). Confirm: ☐ yes · ☐ another: ________.
+- ☐ **Evidence** required for the import: ________.
+- ☐ **Duplicates** (two rows for one person, or a person already a member): ☐ refuse the row and report it · ☐ hold it for the attester to resolve.
+- ☐ **A bad row:** ☐ stops only itself · ☐ stops the whole import.
+- **Terms:** ☐ a row with no end date may be recorded as **open-ended** · ☐ it is recorded as "no term" and **starts lapsed** (can read, cannot post or receive newsletters).
+- **Linking people to accounts:** by Identity's claim codes (issue, then redeem), never by matching e-mail (ID-06). **No choice needed.**
+- **Cutover:** existing organisations join after gates C-1 … C-10 (D-160). **No choice needed.**
+- **A new import use case is needed** (BC-2: `AdmitMemberHandler` only records decisions).
 
-The rule is decided (D-168: the organisation's written rule, else members in force and not suspended). The approved S3-1 plan contradicts itself about where it is built (plan :47 vs :71 [V]).
+### P-2: where the "who may post" rule is built
 
-- ☐ **A:** a separate small step before the Forum.
-- ☐ **B:** wait for the full S3-2 package.
-- ☐ **C (recommended):** build the K-7 query inside S3-1d; recording written rules stays in S3-2.
+- ☐ A: a separate small step before the Forum.
+- ☐ B: wait for the full S3-2 package.
+- ☐ **C (recommended):** inside S3-1d.
 
-**What this means in practice (IR-11):** in release 1 an organisation **cannot record its own posting rule**, so posting always follows the platform default (members in good standing). Likewise, **every unit forum needs its own moderator appointment**, or it stays read-only (ARB-1 (3)).
+**In practice (IR-11):** release 1 cannot record an organisation's own posting rule, so posting follows the default (members in good standing). Every ward forum needs its own moderator, or it is read-only.
 
-### P-3a: approve the Identity I-4 plan
+### P-3a: approve the I-4 plan (sign-in → member)
 
-The plan exists (`docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md`, status PROPOSED :5) [V]. Its precondition is met: I-3 was accepted by D-327 [V] :2111.
+The plan exists (`docs/plans/20261118-2036-…`, PROPOSED); I-3 was accepted (D-327).
+- ☐ **Yes** · ☐ **With changes:** ________ · ☐ **No.**
 
-- ☐ **Yes:** approve the I-4 plan for development and test.
-- ☐ **With changes:** ________.
-- ☐ **No.**
+### P-3b: prepare the S3-1d plan
 
-Implementation then needs your separate go (D-244 (2)).
-
-### P-3b: prepare the Governance S3-1d plan
-
-- **Preconditions:** ARB-1 accepted (with its (5) and (6) choices) and P-2 answered. Implementation also waits for S3-1c's acceptance.
-- **Consequence:** as for P-2 (IR-11).
-- ☐ **Yes, after ARB-1.**
-- ☐ **Not now.**
-
-### P-1: how members first enter the register
-
-**What decides it:** whether the first organisations are existing parties with registers, or new organisations.
-- **D-160:** release 1 serves only organisations whose membership store is the new ledger. Existing organisations join **after the cutover gates C-1 … C-10** [V] :1068.
-
-| Route | What you must also answer |
-|---|---|
-| ☐ **Import first** (existing registers) | A **new** import use case is needed: today `AdmitMemberHandler` only records decisions (BC-2, verified twice). You must answer:<br>- **who may attest** a register (no such authority exists in the records);<br>- **what evidence** is required;<br>- **duplicates:** two rows for the same person, or a person already a member;<br>- whether **a bad row** stops the whole import or only itself;<br>- **how each imported person is linked to their account** without matching e-mail addresses (forbidden, ID-06). The accepted route is Identity's claim codes (issue, then redeem; I-2, I-3);<br>- the **cutover gates** C-1 … C-10 (D-160);<br>- counsel on transferring the register (P-4). |
-| ☐ **Application first** (new organisations) | A-1, B-1, B-2 (the procedure). Admission waits until the organisation designates an admitting body (D-149). **C-2** (automatic placement at admission) and **Q-207** (whether D-207 forbids any new Membership → Organisation contract) also apply. |
-| ☐ **Staged** | both lists, import first |
-
-**Decision line on terms (for the import route):**
-- ☐ an imported row **may** be recorded as **"open-ended"** when the register gives no end date (D-163 allows open-ended terms; D-177 §3 keeps "no term" for attested history);
-- ☐ an imported row **must** carry a finite term or be recorded as "no term" (and then starts lapsed: can read, cannot post or receive newsletters).
-
-**Practice notes** (general observations, **not decisions and not evidence about your organisations**): branch secretaries hold the lists, and a higher body usually certifies them. Members expect not to re-apply. Registers often lack a per-member end date.
+Waits for the ARB to accept ARB-1 (corrected here) and for P-2.
+- ☐ **Yes, after ARB-1** · ☐ **Not now.**
 
 ### P-6: placement rules (gate on the S4 plan)
 
-| Sub-decision | State in the record [V] | Your choice |
-|---|---|---|
-| **C-2 (Revision 1.3 meaning: MBR-044, automatic placement at admission)** | **Already decided by D-172** (:1143): the admitting body places only where its designation includes placement; otherwise the root unit. **Not a choice.** A **designation template** "admitting body also places" is recorded as a Governance design option [PRO] (Revision 1.3 :496) | ☐ offer the template · ☐ do not offer it |
-| **G-3:** keep the requested unit when placement is undetermined | "may need a decision under **Q-207**" (Revision 1.3 :1095) | **Precondition: answer Q-207 first** (does D-207 forbid any new Membership → Organisation contract?). Then ☐ keep · ☐ do not keep |
-| **A-4:** who owns a transfer request | Organisation [PRO] or Membership (Revision 1.3 :1085) | ☐ Organisation · ☐ Membership |
-| **A-8:** future-dated transfers | held request [PRO] or same-date only (:1089) | ☐ held request · ☐ same-date only |
-| **Closure fallback** (where members of an ended unit belong) | D-121 accepted (the "awaiting placement" flag) :906. **Working decisions, not ratified:** D-17 (a member of a divided unit falls back to the nearest active higher unit), D-18 (unallocated child units fall back likewise), D-19 (a fallback may skip a level), D-13 (fallbacks are worked out "as at", never written into records) [V] :476-486. The tactical model's closure row (:1445, PROPOSED) agrees | ☐ confirm D-13, D-17 … D-19 for release 1 · ☐ the root unit instead |
+| Item | State |
+|---|---|
+| **C-2 (Revision 1.3's open contradiction: "MBR-044 limited by D-172 accepted?", :140, :1106, :1188)** | ☑ **[PA] confirmed:** the admission names the unit; the admitting body places only where its designation includes placement (D-172). **Optional:** ☐ offer a designation template "the admitting body also places" ([PRO], Revision 1.3 :496) · ☐ do not offer it |
+| **G-3:** keep the applicant's selected unit while placement is undetermined | ☑ **[PA] in substance:** the selected working unit is carried to the admission. **Formally needs Q-207 (P-12)** |
+| **A-4:** who owns a transfer request | ☐ Organisation [PRO] · ☐ Membership |
+| **A-8:** future-dated transfers | ☐ held request [PRO] · ☐ same-date only |
+| **Closure fallback** (where members of a closed ward belong afterwards) | the tactical model's invariant **C-2 of §51.4** (:1429; a different "C-2", corrected R3-11): no effective belonging in the closed unit; nearest active higher unit (working decisions D-17, D-18, D-19; derived "as at", D-13); "awaiting placement" flag (D-121, accepted). ☐ confirm for release 1 · ☐ the root unit instead. **Gates S4 only if P-7 = yes.** |
 
-**Label clash resolved:** "C-2" above is Revision 1.3's MBR-044 item. The tactical model's closure row cites a different "C-2" (a contradiction number in that document). This package uses "C-2" only for MBR-044.
+### P-7: is closing a unit in F1?
 
-**Gating:** C-2, G-3, A-4 and A-8 gate the S4 plan. **The closure fallback gates S4 only if unit ending is in S4 / F1 scope (P-7).**
+The "deferrable" label comes from the **PROPOSED blueprint** (`docs/publicdigit/proposals/…:631`), not from the accepted release-1 blueprint (R3-13).
+- ☐ **Yes** (then ARB-1 (5), ARB-4, P-9 and the closure fallback are needed before the S4 plan) · ☐ **No.**
 
-### P-7 (new, IR-15): is unit ending in F1?
+### P-8: reopening a closed unit: ☑ **[PA] never reinstated; a new unit and a new forum; the old forum stays archived forever.** Replaces working decision D-14.
 
-The blueprint listed ending a unit as **deferrable** (blueprint §13, "ORG-03 (end unit; unless needed)") [V]. Revision 2 added it to F1 without asking you.
-- ☐ **Yes:** unit ending, forum archiving and the D-145 trigger are in F1 (then P-9, P-11 and the closure fallback are needed before the S4 plan).
-- ☐ **No:** F1 has no unit ending; S4 builds unit ending later.
+### P-9: who reads an archived forum: ☑ **[PA] only those who belonged to the ward on the day it closed.** Needs ARB-4.
 
-### P-8 (new, IR-4): reinstatement or closure correction in release 1
+### P-10: is "moving a unit under a different parent unit" (re-parenting) in release 1?
 
-D-14 (working decision): "When a dissolved unit is brought back as the same unit, the decision bringing it back states whether former members … return. If it says nothing, nobody returns." The tactical model also has "correct a wrongly recorded closure" (:1446, PROPOSED).
-- ☐ **Not in release 1:** S4 refuses reinstatement and correction.
-- ☐ **Reinstatement in release 1** (as D-14).
-- ☐ **Correction only** (a wrongly recorded closure is corrected; earlier answers stay as they were known).
+- ☐ **Not in release 1** · ☐ **In release 1** (its own event; never End + Establish).
 
-### P-9 (new, IR-5): who may read an archived forum?
+### P-11: closing a unit and its committee (plain words)
 
-Under D-152, a forum is read by the unit's members and those of units below it. Once the unit has ended, nobody belongs to it [I].
-- ☐ **Former members** as at the end date.
-- ☐ **The members of the parent unit.**
-- ☐ **Nobody** (kept for the record only).
-- ☐ **Decide after counsel** (P-4).
+1. **May a unit's closing date ever lie in the past** (back-dated)?
+   - ☐ **No:** a closing takes effect on or after the day it is decided. This avoids refusals when something newer is already recorded (D-304).
+   - ☐ **Yes:** then the closing is refused whenever anything newer is already recorded in that committee.
+2. **After a committee has ended, may it still record decisions (resolutions)?** Today only new offices and terms are refused (D-337).
+   - ☐ **No, refuse them** · ☐ **Yes** (e.g. to record late minutes).
+3. **Who triggers the committee's end?**
+   - ☐ **Automatically, with the closing decision** (recommended, ARB-1 (5)(d));
+   - ☐ **A separate act** by ________.
+   - *Note:* a committee covering several units (joint committee) never ends automatically; the closing decision must say what happens to it (D-296).
 
-### P-10 (new, IR-9): is re-parenting a unit in release 1?
+### P-12 (new, R3-12): Q-207
 
-The accepted forum design §3.4 has a re-parent row (current text, Q-158 open). D-122 (2) foresees inserting a new top unit above the root [V] :912.
-- ☐ **Not in release 1.**
-- ☐ **In release 1** (its own event; never End + Establish).
+**Plain question:** your rule D-207 says applications create no new link from Membership to Organisation. Does that apply only to the applicant clarification it was written for, or to every new link? Your answer on G-3 (carrying the selected unit to the admission) needs this.
+- ☐ **Only to the applicant clarification:** G-3 may carry the selected unit (inside the accepted admission message, D-210 §6).
+- ☐ **To every new link:** the selected unit must travel only inside the admission act itself.
 
-### P-11 (new, IR-1; IR-3 option (c)): how D-145's unit-end consequence is triggered, if not automatic
+### P-13 (new, from your answers): existing committees and office holders
 
-Needed **only if** the ARB proposes ARB-1 (5) candidate (c), or ARB-1 (6) option (c).
-- ☐ **D-145 stays automatic** ("when nothing else is said"): the ARB picks (a) or (b).
-- ☐ **A recorded act by a named body** is required. This changes when D-145 takes effect; name the body: ________.
-- **And, if ARB-1 (6) (c) is proposed:** ☐ unit ends are **never back-dated** · ☐ they may be back-dated.
+Your customers "already have geographical committees".
+- ☐ **Import them with evidence**: committees, offices (including moderators) and terms are recorded from the organisation's evidence, challengeable (as D-148 does for the founding registrar).
+- ☐ **Create them fresh** in PublicDigit by their own decisions after onboarding.
 
 ### P-5: moderation records
 
-- ☐ **F1 records the accepted minimum** (reason, actor, basis, time).
-- **And FOR-06 ("a challenge is recorded and waits", D-167):** ☐ **in F1** (add to the criteria) · ☐ **not in F1**.
-- ☐ **Clarify Q-BR5** (does the audit rule bind the Forum?) **before S5.**
+- ☐ F1 records the accepted minimum (reason, actor, basis, time).
+- **FOR-06** (a challenge is recorded and waits): ☐ in F1 · ☐ not in F1. **Where it is recorded:** ARB question X-4.
+- ☐ Clarify Q-BR5 before S5.
 
-### P-4: counsel (a commission, not a decision now; blocks launch, not development)
+### P-4: counsel (commission now; blocks launch, not development)
 
-☐ Commission counsel on these questions:
-1. Is party membership, and are forum posts, special-category data here; on what legal basis?
-2. Who may see member lists, placement and posts?
-3. Retention for posts, moderation acts and dispatch records.
-4. The lawful basis for transferring an existing register into PublicDigit (P-1).
-5. **(IR-12, widened):** may, or must, unlawful content be hidden or removed:
-   - in an **archived forum**;
-   - in **any forum without a covering moderator** (read-only under D-150);
-   - and by an **operator legal-notice takedown**, which is not a Governance moderation act.
-
-   Who may decide, and with what record?
-6. **Erasure requests** vs the design's "history never deleted" (design §3.3).
-7. **Who may read archived forums** (P-9).
+1. Special-category status of party membership and posts; legal basis.
+2. Who may see member lists, placement and posts.
+3. Retention.
+4. The lawful basis for importing a register.
+5. Hiding or removing unlawful content: in archived forums; in forums without a moderator; operator legal-notice takedowns. Who decides, with what record.
+6. Erasure requests vs "history never deleted".
+7. **(updated by P-9)** Is limiting an archived forum to those who belonged on the closing day lawful and sufficient?
 
 ---
 
-## Part 3: the sequence (gates and owners)
+## Part 3: the sequence
 
 | # | Step | Gate | Owner |
 |---|---|---|---|
-| 1 | finish S3-1c (F-01); its re-review is saved (`74082f127`); acceptance; commit | — | Session A; you |
-| 2 | **ARB-1** (with (5) trigger and (6) τ choices) and **ARB-2** | — | ARB |
-| 3 | **P-2, P-3a**; **P-3b** after ARB-1; **P-11** only if needed | 2 for P-3b | you |
-| 4 | **P-1** | when the first organisations are known | you |
-| 5 | **P-6 … P-10** | before the S4 plan | you |
-| 6 | **S3-1d** plan → implementation | S3-1c accepted; ARB-1; P-2 | planning session; you |
-| 7 | **S3-1e**: wire Membership's `AuthorityCheckPort` to Governance (**critical path:** every Membership act, incl. admission, needs it) | S3-1d accepted | planning session; you |
-| 8 | **I-4** implementation | P-3a and your go | — |
-| 9 | **membership entry** (route per P-1) | P-1; S3-1e; I-4 for binding | — |
-| 10 | **S4** plan → implementation | ARB-2; P-6 … P-10; S3-1d | — |
-| 11 | **S5** Forum | its upstream contracts accepted; RK-4 before F1 item 7's RED; P-5 | — |
+| 1 | S3-1c: F-01 correction; **a further re-review is authorised (D-339, uncommitted)**; acceptance; commit | — | Session A; you |
+| 2 | ARB-1 (corrected), ARB-2, **ARB-4** (only if P-7 = yes) | an independent review of revision 4 | ARB |
+| 3 | P-2, P-3a; P-3b after ARB-1; P-11 | — | you |
+| 4 | P-1 open lines, **P-12, P-13** | before the membership-entry plan | you |
+| 5 | P-6 (A-4, A-8, closure fallback), P-7, P-10 | before the S4 plan | you |
+| 6 | **S3-1d** plan → implementation | S3-1c accepted; ARB-1; P-2 | — |
+| 7 | **S3-1e** (Membership asks Governance "may act"; critical path) | S3-1d accepted | — |
+| 8 | **I-4** implementation | P-3a; your go | — |
+| 9 | **membership entry: import first**, then application | P-1, P-12, P-13; S3-1e; I-4 for linking accounts | — |
+| 10 | **S4**: ARB-3 guard first (RED); root unit from S4 and the **D-336** pre-registration refusal (restored); units created by the authorised body; placement (import, admission); K-4; ARB-2 events; **ARB-1 (5) closing path and ARB-4 if P-7 = yes** | ARB-2; P-6, P-7, P-10; S3-1d | — |
+| 11 | **S5 Forum** | I-4; membership entry; S4 accepted; RK-4 before F1 item 7's RED; P-5; **X-4 (ARB)**; P-9 / ARB-4 if P-7 = yes | — |
 | ∥ | Reference Geography prerequisites | off the Forum path (D-147) | — |
 
-**Slice steps with first RED tests** (V-2: an order, **not a plan, not authorised**):
+**Slice steps with first RED tests** (an order; **not a plan, not authorised**):
 
-| Slice | Steps (each RED before GREEN) |
+| Slice | Steps |
 |---|---|
-| **S3-1d** | 1. T1-5 boundary refusal and GQ-1. 2. `ForumRef` parsing at input (ARB-1 (2)). 3. T1-3, T1-4, T1-6, T1-7(r1). 4. T1-U1 … T1-U4 (ARB-1 (5)). 5. GQ-3; GQ-2 and the K-7 query if P-2 = C |
-| **S3-1e** | 1. contract test against D-238. 2. Membership acts receive Governance's answer; `Undetermined` waits |
-| **I-4** | the plan's own order (DD-1 … DD-8): `IdentityBindingsAdapterTest` first (plan task 5) |
-| **Membership entry (import)** | 1. the import use case refuses without attester authority. 2. duplicates per P-1. 3. term rule per the P-1 decision line. 4. binding via claims (no e-mail matching) |
-| **Membership entry (application)** | 1. a submitted application creates no membership and no belonging (D-2, D-207). 2. no designated body → waits (D-149) |
+| **S3-1d** | 1. T1-5 boundary refusal and GQ-1. 2. `ForumRef` input parsing and the active-unit check (ARB-1 (2)). 3. T1-3, T1-4, T1-6, T1-7(r1). 4. GQ-3; GQ-2 and K-7 if P-2 = C. *(T1-U tests belong to S4's closing path, not S3-1d: only the root unit exists before S4.)* |
+| **S3-1e** | contract test against D-238; `Undetermined` waits |
+| **I-4** | the plan's order: **task 1 `ActingRefTest` first**; `IdentityBindingsAdapterTest` is task 5; design decisions DD-1 … DD-9 (R3-15) |
+| **Import** | 1. refused without the attester's authority. 2. duplicates per P-1. 3. term rule per P-1. 4. the unit from the register, refused if that unit does not exist. 5. account linking by claims only |
+| **Application** | 1. a submitted application creates no membership or belonging (D-2, D-207). 2. the selected unit is kept and named in the admission. 3. no designated body → waits (D-149) |
 
 ---
 
 ## Part 4: process statement
 
-- **Committed:** revision 3 of this file only, under the covering instruction (W-1). The file list is verified after the commit.
-- **Session A's files:** untouched.
-- **Not changed:** the independent review, the consolidated review, the blueprint, plans, guides, session logs, backlog, decision records, status files.
-- **The independent review file** stays uncommitted, as it was saved.
-- **This package is a proposal, not a decision.** The ARB and you must still sign the forms.
-- **No developer guide or administrator instructions** (no code or deployable change). **No story marked done.**
-- **QA-11 applies:** same author as revisions 1 and 2. **A further independent review of revision 3 is required before signing.**
+- **Committed:** revision 4 of this file only.
+- **Session A's files:** untouched, including the decision record, which is why your answers are recorded here as [PA] and not yet as D-numbers.
+- **The two independent-review files** stay uncommitted as saved.
+- **Not changed:** the blueprint, plans, guides, session logs, backlog, status files.
+- **No developer guide or administrator instructions:** no code or deployable change. **No story marked done.**
+- **QA-11:** same author as revisions 1 … 3. **An independent review of revision 4 is required before the ARB signs.**
 
 ---
 
-## Part 5: carried forward, so nothing is lost
+## Part 5: carried forward and F1
 
-| Item | State | Where |
-|---|---|---|
-| X-4 | behaviour decided (D-167); where it is recorded: proposed Deliberation | S5 design; P-5 |
-| RK-4 (joint τ) | open; **before F1 item 7's RED**; referenced by ARB-1 (6) | S5 design; S3-1d plan |
-| BC-2 (no import handler) | verified | P-1 |
-| ARB-1-Q1 (hiding unlawful content) | now P-4 question 5 | counsel |
-| **Not to drop next round** | **the D-145 trigger** (ARB-1 (5), P-11); **archived-forum readership** (P-9); **joint-τ timing** (ARB-1 (6), RK-4); **Q-207** (P-1, P-6); **D-160 cutover gates** (P-1); **S3-1e** (Part 3 step 7) | — |
+**Do not drop next round:**
+- the closing path (ARB-1 (5)(d), P-11);
+- ARB-4 / P-9;
+- RK-4 timing;
+- X-4 as an ARB question;
+- Q-207 (P-12);
+- P-13;
+- D-160 gates;
+- S3-1e;
+- D-336 in S4;
+- BC-2 (import needs a new use case);
+- entering every [PA] into the decision record once Session A has committed it.
 
-**F1 acceptance criteria** (development and test, on a routed organisation database; proposed, not accepted):
-1. a signed-in, bound person is a member, in force (**entry route per P-1**);
-2. they belong to Ward 4 under District 2, as K-4 answers at τ (*revision 2 dropped "by an act or a default"; the default is the root unit, D-114, so Ward 4 requires an act per P-6*);
-3. a competent committee has appointed a moderator for the Ward 4 forum (direct coverage, ARB-1 (3)). **[U] Verify before acceptance how a competent committee exists in release 1** (D-148 founding registrar, D-149, D-167);
+**F1 acceptance criteria** (development and test, on a routed organisation database; proposed):
+1. an imported or admitted member (P-1 [PA]), signed in and bound (I-4), is in force;
+2. they belong to Ward 4 under District 2, as K-4 answers at τ. Ward 4 comes from the register (import) or is named in the admission (P-6 [PA]). **[U]** how a competent placing or admitting body exists in release 1 (D-148, D-149, D-167, D-172);
+3. a competent committee has appointed a moderator for the Ward 4 forum (direct coverage). **[U]** how that committee exists in release 1 (P-13);
 4. they read Ward 4, District 2 and the root forum, and not Ward 5's (D-152);
-5. they post in Ward 4. A suspended member's post is refused and leaves nothing. **A suspended or lapsed member can still read** (D-161);
-6. the moderator hides a post with a reason. An administrator without a tenure cannot. A district moderator cannot moderate in Ward 4 (ARB-1 (3));
-7. **when Organisation cannot answer for τ, reading and posting are denied; when only Governance cannot answer (T-1 `Refused`), posting is denied and reading is unaffected** (blueprint :121). This is the **first end-to-end test**; RK-4 comes before its RED;
-8. **[PD] P-7:** only if unit ending is in F1: after Ward 4 ends, its forum is archived. Moderation there is refused (subject to P-4 question 5). Readership per P-9. The committee's offices end per the D-145 trigger;
-9. all architecture guards pass, **including ARCH-01 and ARCH-02** (PBDIGIT-398); one end-to-end test proves 1 … 8;
-10. guides and evidence exist; an **independent** review and your acceptance close it. **F1 is not production.**
-11. **(new)** a ward forum with **no direct moderator**, while only the district has one, is **read-only** (D-150): the main practical consequence of direct-only coverage;
-12. **(new, only if P-5 puts FOR-06 in F1)** a challenge to a moderation act is recorded and the act stands (D-167, D-71).
+5. they post in Ward 4. A suspended member's post is refused and leaves nothing; **a suspended or lapsed member can still read** (D-161);
+6. the moderator hides a post with a reason. An administrator without a tenure cannot. **A moderator of the District 2 forum cannot moderate in the Ward 4 forum** (T1-7(r1));
+7. **first end-to-end test** (RK-4 before its RED):
+   - Organisation cannot answer for τ → reading and posting are denied;
+   - **T-1 `Refused` or K-7 refused → posting is denied, reading is unaffected** (blueprint :123);
+   - **AuthorityCheck `Unknown` → moderation is refused**;
+8. **only if P-7 = yes:** after Ward 4 is closed, its committee ends with the closing decision (ARB-1 (5)(d)). Its forum is archived. Only those who belonged on the closing day can read it (P-9 [PA], ARB-4). Moderation there is refused (subject to P-4 question 5). A reopened ward is a new unit with a new forum (P-8 [PA]);
+9. all architecture guards pass, including ARCH-01 and ARCH-02 (PBDIGIT-398); **one end-to-end test proves every criterion in F1's scope**;
+10. guides and evidence exist; an independent review and your acceptance close it. **F1 is not production;**
+11. a ward forum with no direct moderator, while only the district has one, is read-only (D-150);
+12. **only if P-5 puts FOR-06 in F1:** a challenge to a moderation act is recorded and the act stands (D-167, D-71).
