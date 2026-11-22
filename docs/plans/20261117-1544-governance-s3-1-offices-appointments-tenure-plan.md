@@ -44,7 +44,7 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 - RemedyApplication;
 - precedence and area rules (D-147);
 - motions from Deliberation;
-- **K-7 participation rule** (S3-2, proposed next);
+- **recording written participation rules** (S3-2). **K-7 `ParticipationRuleAsAt` is in S3-1d (P-2, D-347)**;
 - mandate events to Authorization (S3-2);
 - any HTTP / frontend contract (Session B waits for an accepted read contract, P-14);
 - **any change to the legacy committee code** (that is PBDIGIT-368's fix-or-retire decision).
@@ -67,8 +67,8 @@ This is the prerequisite of every "who may act" answer: Membership admissions (D
 - [x] **S3-1b:** application, **done 2026-11-18** (D-297; guides `04` … `06`; awaiting Principal review):
   - commands `EstablishOrgan`, `CreatePosition`, `StartTenure`, `EndTenure`, `RecordResolution` (registrar, D-148);
   - the recording authority (registrar ≠ decider).
-- [ ] **S3-1c:** persistence: parity migrations (PBDIGIT-359 gate), DecisionLog, `governanceClosedThrough`, routed adapters, organisation isolation (ISO).
-- [ ] **S3-1d:** `AuthorityCheck` and `OfficeCoverageAsAt`, with **GQ-1 … GQ-3, T1-3 … T1-7** on PostgreSQL, including real concurrency for the boundary (T1-5).
+- [x] **S3-1c:** persistence: parity migrations (PBDIGIT-359 gate), DecisionLog, `governanceClosedThrough`, routed adapters, organisation isolation (ISO). **Accepted for development and test 2026-11-21 (D-340;** plan `docs/plans/20261119-0252-…`; commit `cad0a001c`**);** not production readiness.
+- [ ] **S3-1d:** `AuthorityCheck` and `OfficeCoverageAsAt`, with **GQ-1 … GQ-3, T1-3 … T1-7** on PostgreSQL, including real concurrency for the boundary (T1-5); and `ParticipationRuleAsAt` (K-7), answering "platform default (D-161)" when no written rule is recorded (D-168), refused beyond `governanceClosedThrough` (GQ-2) (**P-2, D-347**). **Not authorised.**
 - [ ] **S3-1e:** wire Membership's `AuthorityCheckPort` to the Governance answer (Published Language; no Governance class in Membership), behind the existing D-238 contract.
 
 ## 6. Risks

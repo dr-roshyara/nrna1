@@ -192,3 +192,8 @@ F-02, F-03, F-04, F-05, EG-1, EG-2 of the review; PBDIGIT-397; S3-1d; S3-1e; PBD
 - **F-R3** as designed (A1.9); **F-R5** recorded follow-up (`commit()` outside `decide()` is used only by tests).
 - Regression (2026-11-21): Governance unit 227, Governance PostgreSQL 45, Architecture 395 (4 known Election failures), deptrac 0.
 - **Not committed.** A fresh read-only independent re-review is authorised (D-339). S3-1c not accepted.
+
+### A1.12 Acceptance (2026-11-21, D-340)
+- **S3-1c ACCEPTED for development and test** (D-340). Implementation commit `cad0a001c`. Independent re-review `F01_FOLLOWUPS_CLOSED_WITH_NON_BLOCKING_NOTES` (`docs/publicdigit/architecture/reviews/2026-11-21-governance-s3-1c-f01-follow-ups-independent-re-review.md`).
+- **Not:** production readiness, migrations or deployment; S3-1d and S3-1e stay unauthorised.
+- **Follow-ups:** PBDIGIT-399 (failed COMMIT leaves the transaction level open); `FiledDocuments` production adapter must do no I/O inside the lock.
