@@ -1,6 +1,6 @@
 # PBDIGIT-400: synchronise the project records with the committed code (decision record, status file, backlog labels)
 
-**Status:** NEW (created 2026-11-21 by Session C) · `PLANNED_NOT_AUTHORISED` · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
+**Status:** IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) · **first handover done by Session A:** D-337 … D-349 recorded and committed (`1dbd1c3a5`, with `789f57255`, `4ca6df83c`, `991d878f8`); **second handover (D-Q1, PG-1 … PG-4, PG-13) pending**; **not Done** (Principal acceptance outstanding) · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
 **Found by:** gap audit `docs/publicdigit/architecture/reviews/2026-11-21-publicdigit-architecture-and-development-gap-audit.md` §6 (Records), verified again on 2026-11-21 (post-audit verification).
 
 ## Business problem
@@ -40,6 +40,41 @@ The records that tell every session what is decided and authorised no longer mat
   - **Register row ID-05:** "I-4 plan approved for development and test (P-3a); implementation not authorised".
 - **Not recorded as decisions:** the proposed `SuppliedPlacementInformation` schema; the Organisation pending-request model; ARB recommendations; the unresolved import policies; the earlier Forum answers (P-11 etc.), unless the Principal confirms them.
 - **This story's own status** is updated by Session C from Session A's report, so Session A need not edit Session C's file.
+
+## Second handover to Session A (2026-11-22): D-Q1, PG-1 … PG-4 and PG-13
+
+**Formalise with the next available decision numbers.** Inspect the decision record yourself: **no number is assumed by Session C** (an earlier reading showed "Next free: D-350", which may have changed). Source: the validation report `docs/publicdigit/architecture/reviews/2026-11-22-stakeholder-gap-validation-and-journey-analysis.md` §4.5 (wording) and §12.
+
+**A. A previously accepted decision, still awaiting its number (not part of the PG set):**
+- **D-Q1, Option B.** Decided by the Principal in an **earlier** instruction (2026-11-22, before the PG questions were asked): each organisation defines, by its own written rules, which of its decisions may be challenged and which competent body reviews them.
+
+**B. The four Principal decisions of the later instruction (PG-1 … PG-4), each its own entry:**
+
+- **B1. PG-1, Option B with Option C as the minimum notification:**
+   - the organisation records its review arrangements (challengeable categories, the reviewing body for each, and categories it declares not challengeable);
+   - **an organisation cannot complete onboarding until its review arrangements are recorded (onboarding is blocked)**;
+   - if a named body ceases to exist, or a challenge falls outside the recorded arrangements, the challenge waits, the member is informed of the reason and the organisation is reminded;
+   - PublicDigit appoints no reviewer, sets no categories and gains no review authority.
+- **B2. PG-2, Option A:** a challenge is assessed under the rules in force when the original decision was made (consistent with D-12).
+- **B3. PG-3, Option B:** a member may challenge a rule's legitimacy. The tribunal or arbitration body designated for this by the written rules reviews it; otherwise the rule-making body does.
+- **B4. PG-4, Option B:** a body may review its own decision only where the written rules expressly permit it.
+
+- **B5. PG-13, Option A (third instruction, 2026-11-22):** when a member challenges a rule's legitimacy, no tribunal is designated, and the written rules do not expressly permit the rule-making body to review its own rule, **the challenge waits**: the challenged rule stays in force; the member is informed that no authorised reviewer exists; the challenge waits until the organisation provides a competent reviewer. Principal's words: "My Principal decision for PG-13 is Option A — the challenge waits." Source: validation report §4.5, "PG-13 decided".
+   - **Wording caution:** PG-13 A names the member's information only. Do **not** add an organisation reminder (G-28), a time limit, an escalation, or a rule on reviewers designated later (G-30).
+
+**Do not resolve, and do not record as decided:**
+- **PG-14:** whether and when organisations **already served** must record review arrangements (they are **neither exempt nor immediately blocked** by anything recorded);
+- **PG-15:** whether D-53's moderator recusal survives D-167 as a separate rule;
+- G-24, G-26a, G-26b, G-27, G-28, G-29, **G-30** (whether a reviewer designated, or self-review permitted, after a challenge was made may hear the pending challenge);
+- the related question whether recording **no** challengeable category satisfies the onboarding block (validation report §12a).
+
+**Wording cautions:**
+- **D-53 stays as it is; PG-4 does not override it.**
+- A category the organisation records as **not challengeable** is **not** a missing arrangement (validation report §4.5, situations A and B).
+
+**Notes for Session A's own documents (Session C does not edit them):**
+- **PBDIGIT-395** (rule catalogue discovery): review competence (challengeable categories and reviewers) needs a representation (validation report G-01, G-26). Whether it is a sixth rule type is an ARB question.
+- **PBDIGIT-345 / register PL-08** (founding application): the PG-1 onboarding block belongs to the founding requirements. Where it is enforced is an ARB question (G-27).
 
 ## Expected outcome
 The decision record, the status file and the backlog labels say the same thing as the committed code and the Principal's decisions.
