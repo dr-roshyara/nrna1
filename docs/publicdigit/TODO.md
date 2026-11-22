@@ -4,7 +4,7 @@
 *Sources: `docs/publicdigit/implementation-roadmap.md` (the register: status, owner, dependencies) and `docs/publicdigit/backlog/` (stories).*
 *To change an item, change its source. The register and the decision record win over this view.*
 
-**Register:** 94 rows: 87 open · 7 finished (not listed).
+**Register:** 102 rows: 90 open · 12 finished (not listed).
 **Backlog:** 163 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
@@ -13,29 +13,29 @@
 |---|---|---|---|---|---|
 | ID-02 | Organisation PersonRef (I-1) | Identity | `TESTED_AWAITING_REVIEW` | ID-01 | PBDIGIT-349 |
 | ID-03 | Claims and bindings: issue, replace, revoke (I-2) | Identity | `TESTED_AWAITING_REVIEW` | ID-02, Governance `manage-claims` (D-196) | PBDIGIT-349 |
-| ID-04 | Claim redemption and binding (I-3) | Identity | `TESTED_AWAITING_REVIEW` | ID-03 | PBDIGIT-349 |
+| ID-05 | I-4 and later Identity steps | Identity | `READY_FOR_AUTHORISATION` | ID-04 accepted | PBDIGIT-349 |
 | ID-07 | Social sign-in removal (Google, Facebook) | Identity | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-340 |
 | PL-06 | Production migration baseline: review, production evidence, signature | Platform / Principal | `NEEDS_BUSINESS_DECISION` | PL-05; three production queries | PBDIGIT-359, 386, 387 |
 | PL-07 | Platform Owner authority | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (option B needs a migration) | PBDIGIT-360 |
 | PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | `NEEDS_BUSINESS_DECISION` | PL-01, PL-10 | — |
 | PL-14 | Service-provider roles: the Owner record (D-313), PublicDigit Governance Engineer charter and appointments (D-315), the Administrator model; Geography authority only by a D-84 steward appointment (D-314) | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (migration), Identity person reference | PBDIGIT-360 |
-| MEM-07 | Application journey: draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | `NEEDS_BUSINESS_DECISION` | GOV-*, ORG-*, ID-04 | — |
+| MEM-04 | Admission guard covers the S2 facts | Membership | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-355 (guard gap) |
+| MEM-07 | Application journey: draft, submit, completeness, recommendation, decision, effective date | Membership (steps) + Governance (authority) | `NEEDS_BUSINESS_DECISION` | GOV-*, ORG-*, ID-04 | PBDIGIT-402 |
 | MEM-08 | Procedure configuration and versions | Membership | `NEEDS_BUSINESS_DECISION` | MEM-07 | — |
 | MEM-11 | Former-member read-only history and the ended person's route | Membership | `NEEDS_BUSINESS_DECISION` | MEM-01 | — |
-| MEM-13 | Legacy membership / fee / application code: disposition | Membership (legacy) | `NEEDS_BUSINESS_DECISION` | inventory first | PBDIGIT-322, 386 |
+| MEM-16 | Attested import (history without a term). Option A (Principal ruling 2026-11-21, IR-P-03): registration does not wait for Organisation S4; a supplied unit is kept as unconfirmed placement information, never a placement. Decisions 1–3 (2026-11-21, IR-P-04): no-term history allowed, never invented (it starts lapsed, D-177 §3); hand-over to Organisation by an explicit contract approved in principle; root default kept until a placement act | Membership | `NEEDS_BUSINESS_DECISION` | — (not S4) | P-O-1 row 5c; PBDIGIT-401 |
 | MEM-17 | "Struck off for non-payment" classification | Membership / Finance | `NEEDS_BUSINESS_DECISION` | FIN-01 | — |
 | ORG-03 | `UnitsAsAt` read contract | Organisation | `READY_FOR_AUTHORISATION` | ORG-02 | — |
 | ORG-05 | Placement-change (transfer) requests and authorisation; effective dates; history | Organisation | `NEEDS_BUSINESS_DECISION` | ORG-04 | — |
 | ORG-07 | Member directory projection and visibility | Organisation | `NEEDS_BUSINESS_DECISION` | ORG-06 | — |
-| GOV-02 | S3-1b application: commands, registrar bootstrap (D-148) | Governance | `TESTED_AWAITING_REVIEW` | GOV-01 | PBDIGIT-389 |
-| GOV-03 | S3-1c persistence, DecisionLog, `governanceClosedThrough` | Governance | `READY_FOR_AUTHORISATION` | GOV-02, PL-05 | — |
-| GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3) | Governance | `READY_FOR_AUTHORISATION` | GOV-03 | — |
+| ORG-09 | Registration of a joining organisation's existing unit tree (wards, districts) from evidence. D-148 covers committees and office holders, not units | Organisation | `NEEDS_BUSINESS_DECISION` | ORG-02 | PBDIGIT-403 (S4-c) |
+| GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3), and the K-7 posting-authorisation query `ParticipationRuleAsAt` (P-2 = C, [PA] 2026-11-21): the default rule (D-161, D-168), answered on the same `governanceClosedThrough` as T-1 and AuthorityCheck (GQ-2, GQ-3) | Governance | `READY_FOR_AUTHORISATION` | GOV-03 | PBDIGIT-389 |
 | GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `READY_FOR_AUTHORISATION` | GOV-04 | — |
 | GEO-01 | G-0 … G-8 domain, stream, revisions, notices, importer | Reference Geography | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-346 |
 | GEO-02 | G-M2 read routes (search, history, approval status) | Reference Geography | `REVIEWED_AWAITING_ACCEPTANCE` | GEO-01 | PBDIGIT-369 |
 | GEO-03 | Explorer and G-M2 screens (Session B) | Frontend | `REVIEWED_AWAITING_ACCEPTANCE` | GEO-02 | PBDIGIT-355 (explorer), 370 |
 | GEO-04 | P-1 Platform Owner | Platform | `NEEDS_BUSINESS_DECISION` | PL-07 | PBDIGIT-360 |
-| GEO-05 | P-3 source permissions (CLDR, M49, ISO, Nepal, Germany) | Principal / legal | `NEEDS_BUSINESS_DECISION` | external replies | — |
+| GEO-05 | P-3 source permissions (CLDR, M49, ISO, Nepal, Germany) | Principal / legal | `NEEDS_BUSINESS_DECISION` | external replies | PBDIGIT-407 (G-P3) |
 | FOR-03 | Hybrid forum widening: topics, feed, following, public reading, groups, guest posting, official answers | Deliberation | `NEEDS_BUSINESS_DECISION` | FOR-01 | PBDIGIT-347 |
 | FOR-04 | Forum notifications (routing D-158 §4; recipients, defaults, records) | Communication | `NEEDS_BUSINESS_DECISION` | FOR-01, COM-01 | — |
 | COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | `NEEDS_BUSINESS_DECISION` | counsel | — |
@@ -54,14 +54,13 @@
 | ID | Capability | Owner | Status | Depends on | Backlog |
 |---|---|---|---|---|---|
 | ID-01 | Canonical Person and the platform-context person reference (G-0) | Identity | `IMPLEMENTED_AWAITING_TESTS` | — | PBDIGIT-346 G-0 |
-| MX-03 | Frontend baseline: shell, colours, translations, accessibility | Frontend | `IN_PROGRESS` | — | PBDIGIT-361, 363, 364 |
+| MX-03 | Frontend baseline: shell, colours, translations, accessibility | Frontend | `IN_PROGRESS` | — | PBDIGIT-361, 363, 364, 380 (accepted D-329), 381 (done), 392 (accepted D-334), 393 (implemented), 394 (blocked: needs a backend field; decision), 396 (finding, decision needed) |
 | QA-01 | Legacy security findings (committees, invitations, debug routes) | Platform | `IN_PROGRESS` | — | PBDIGIT-368, 383 |
 
 ## 3. Blocked, or needing analysis or design first
 
 | ID | Capability | Owner | Status | Depends on | Backlog |
 |---|---|---|---|---|---|
-| ID-05 | I-4 and later Identity steps | Identity | `PLANNED_NOT_AUTHORISED` | ID-04 accepted | PBDIGIT-349 |
 | ID-06 | Accounts no longer resolved by matching e-mail (replaced by claims) | Identity | `NEEDS_TACTICAL_DESIGN` | ID-04 | PBDIGIT-341 |
 | ID-08 | Account recovery and authentication security (beyond the legacy login) | Identity | `NOT_ANALYSED` | ID-01 … ID-04 | — |
 | ID-09 | Identity verification (person evidence) | Identity | `NOT_ANALYSED` | ID-04 | — |
@@ -72,22 +71,21 @@
 | PL-10 | Organisation joining, invitations, affiliation (not membership) | Organisation | `NEEDS_TACTICAL_DESIGN` | ID-04 | PBDIGIT-367 (discovery only) |
 | PL-12 | Organisation lifecycle (suspension, closure) | Organisation / Platform | `NOT_ANALYSED` | PL-01 | — |
 | PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | `BLOCKED_BY_DEPENDENCY` | S4 | — |
-| MEM-04 | Admission guard covers the S2 facts | Membership | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-355 (guard gap) |
 | MEM-05 | Real authority answer behind `AuthorityCheckPort` | Governance → Membership | `BLOCKED_BY_DEPENDENCY` | GOV-01 … GOV-04 | — |
 | MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | `BLOCKED_BY_DEPENDENCY` | PL-13 | PBDIGIT-385 P-O-3 |
-| MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3) | Membership + Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04 | — |
+| MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3). Option A: admission itself does not wait for this; it is the later S4 integration step | Membership + Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04 | PBDIGIT-402, PBDIGIT-403 (S4-e) |
 | MEM-10 | Digital membership card | Membership | `NEEDS_TACTICAL_DESIGN` | MEM-07 | — |
 | MEM-12 | Member and administrator read contracts (S2 facts) | Membership | `NEEDS_TACTICAL_DESIGN` | — | PBDIGIT-365 (request) |
 | MEM-14 | Death fact vs membership end | Membership | `NOT_ANALYSED` | — | PBDIGIT-356 |
 | MEM-15 | Void report notification | Membership + Communication | `BLOCKED_BY_DEPENDENCY` | S6 | PBDIGIT-357 |
-| MEM-16 | Attested import (history without a term) | Membership | `NOT_ANALYSED` | — | P-O-1 row 5c |
-| ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | — |
+| ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | PBDIGIT-403 (epic) |
 | ORG-02 | Units, root unit (identity derived from the organisation id), hierarchy, unit lifecycle | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-01 | — |
-| ORG-04 | Belonging and placement; initial placement after admission | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-02, GOV authority | — |
+| ORG-04 | Belonging and placement; initial placement after admission; official placement from unconfirmed supplied information (Option A); read models show two independent dimensions: belonging basis (default / by act) and supplied information (none / unresolved / resolved) (IR-P-04) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-02, GOV authority | PBDIGIT-403 (S4-e) |
 | ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | — |
 | ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | `BLOCKED_BY_DEPENDENCY` | GOV-*, ORG-* | PBDIGIT-383, 384 |
+| ORG-10 | Unit lifecycle events `UnitEstablished` / `UnitEnded` (full state, per-unit sequence) for Deliberation and Communication | Organisation | `NEEDS_ARCHITECTURE_DESIGN` | ORG-02 | PBDIGIT-403 (S4-g) |
 | GOV-06 | Acting responsibility (rule or designation only) | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-04 | — |
-| GOV-07 | S3-2: participation rule K-7, mandate events, delegation | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
+| GOV-07 | S3-2: recording organisation-specific (written) participation rules, mandate events, delegation. *(The K-7 query itself moved to S3-1d, GOV-04, by P-2 = C, [PA] 2026-11-21)* | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
 | GOV-08 | Governance push producer of exclusions and renewals | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
 | GOV-09 | Fee rules on file | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-03 | — |
 | GOV-10 | Governance read contracts (who holds which office) | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-04 | PBDIGIT-378 (frontend readiness) |
@@ -96,18 +94,26 @@
 | MX-01 | Navigation, dashboard, My Membership, My Organisation, My Committees, My Forums, profile | Frontend (Session B) over each context's read contract | `BLOCKED_BY_DEPENDENCY` | MEM-12, ORG-06, GOV-10, FOR-* | — |
 | MX-02 | Administrator and financial experience | Frontend | `BLOCKED_BY_DEPENDENCY` | GOV-*, FIN-* | — |
 | MX-04 | Membership administrator experience (workstream, planned 2026-11-18). Three views, never one "admin sees all": (1) a member's own view; (2) a scoped administrative list: members of units the person has authority for (and subordinate units where permitted); (3) the full register: only for specifically authorised persons. Includes the dashboard, application review, approve or reject, history and status, lifecycle actions (renew, suspend, resign), transfers, a fee view (Finance facts), permissions and audit trail | Membership (read models) + Organisation (scope, K-4) + Governance (AuthorityCheck) + Finance (fee facts) | `BLOCKED_BY_DEPENDENCY` | MEM-07, MEM-12, ORG-06, ORG-07, GOV-04, FIN-02 | — |
-| FOR-01 | Unit forums: read (belonging in the unit or below), post (K-7 or the default), forum open (moderator coverage T-1) | Deliberation | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04, GOV-07 | — |
+| FOR-01 | Unit forums: read (belonging in the unit or below), post (K-7 or the default), forum open (moderator coverage T-1) | Deliberation | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (incl. K-7 per P-2; GOV-07 no longer needed for release 1) | PBDIGIT-405 (epic) |
 | FOR-02 | Moderation (hidden, never deleted; review waits for a named body) | Deliberation | `BLOCKED_BY_DEPENDENCY` | GOV-04 | — |
 | FOR-05 | Access after termination or transfer; contributions preserved | Deliberation | `BLOCKED_BY_DEPENDENCY` | FOR-01, ORG-05 | — |
-| COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (editor) | — |
+| FOR-06 | Where a challenge to a moderation act is recorded (Deliberation or Contestation's intake); it waits for the body the rules name | Deliberation / Contestation | `NEEDS_ARCHITECTURE_DESIGN` | FOR-02 | PBDIGIT-405 (S5-f) |
+| COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | `BLOCKED_BY_DEPENDENCY` | ORG-06, GOV-04 (editor) | PBDIGIT-406 (epic) |
 | COM-02 | Opt-out per series; editors see counts only | Communication | `BLOCKED_BY_DEPENDENCY` | COM-01 | — |
 | FIN-02 | Fee assessments, payments, receipts, balances, waivers, adjustments, member financial view | Finance | `BLOCKED_BY_DEPENDENCY` | FIN-01 | — |
 | QA-02 | Unknown `/api/v1` paths answer 500; entry-test order | Platform | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-382 |
 | QA-03 | Four known Election architecture failures | Election | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-358 |
 | QA-04 | Outbox relay skips events written in the same second | Shared | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-350 |
 | QA-06 | Hook and reminder false signals; documentation number collisions | Tooling | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-379, 374 |
-| QA-09 | Observability, monitoring of stuck executions and clock anomalies | Platform | `NOT_ANALYSED` | — | — |
+| QA-09 | Observability, monitoring of stuck executions and clock anomalies | Platform | `NOT_ANALYSED` | — | PBDIGIT-408 (O-4) |
 | QA-10 | 15 pre-existing `NewsletterAudienceSegmentationTest` failures (e.g. null `actor_user_id` in `newsletter_audit_logs`; constraint errors) | Communication (legacy) | `NOT_ANALYSED` | — | — |
+| QA-12 | Forum-journey boundary guards: a narrow, listed exception for Organisation's C1/C2 consumption (S4 entry); Deliberation and Communication reference neither Membership nor the legacy `members` table, in any layer (S5, S6 entry) | Architecture | `PLANNED_NOT_AUTHORISED` | ORG-01, FOR-01, COM-01 | PBDIGIT-398 |
+| QA-13 | Record synchronisation: commit D-337 … D-340; correct the stale Identity and Governance status rows; correct the PBDIGIT-355 and 340 labels; track or explain the untracked review files; enter the Principal's [PA] answers | Project governance (Session A holds the files) | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-400 |
+| QA-14 | Failed database COMMIT leaves the connection's transaction level open (Governance; Membership to confirm); availability only, integrity safe | Governance + Membership (Infrastructure) | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-399 |
+
+### Rows without a recognised status (fix the register)
+
+- MEM-13: Legacy membership / fee / application code: disposition
 
 ## 4. Open backlog stories
 
@@ -227,7 +233,7 @@
 | PBDIGIT-352 | `SchemaState::Migrating`, unroutable while an organisation is migrated (D-193 B-7, M-8) | OPEN (created 2026-11-15) |
 | PBDIGIT-353 | The database refuses, and alerts on, a locator change outside provisioning (D-193 B-9 scenario 9) | OPEN (created 2026-11-15) |
 | PBDIGIT-354 | Membership lifecycle (release 1, build slice S2 = blueprint G-4) | DONE: ACCEPTED WITH CONDITIONS (2026-11-18, D-287) for the S2 implementation scope |
-| PBDIGIT-355 | The decision-creation guard does not list the S2 facts (Renew, Suspend, Restore) | OPEN (created 2026-11-15) |
+| PBDIGIT-355 | The decision-creation guard does not list the S2 facts (Renew, Suspend, Restore) | IMPLEMENTED AND TESTED 2026-11-18 (working tree, not committed); Principal review pending; NOT DONE (Done needs verification and acceptance; label corrected 2026-11-22 under PBDIGIT-400) (authorised by the Principal, "Option C"; follow-up authorised as Decision B) |
 | PBDIGIT-355 | Frontend M1: read-only Reference Geography explorer | IMPLEMENTED, FIXED (F1–F4) AND AUDITED, awaiting the Principal's acceptance (EP-02); not Done (2026-11-16; this line said "DONE" before the acceptance; corrected) |
 | PBDIGIT-356 | the death of a person versus a Membership End: ownership and naming | Open (found in PBDIGIT-354 S2-4d-Q5, 2026-11-15; not in that story's scope). |
 | PBDIGIT-357 | a dedicated report of a voided membership record to the organisation | Open (created 2026-11-16 from D-243; not in PBDIGIT-354's scope). |
@@ -247,8 +253,6 @@
 | PBDIGIT-372 | Softrew workflow: Invitation → Membership → Geographic committee → Member association (frontend) | Discovery DONE (2026-11-16); implementation BLOCKED on Principal decisions S-1 … S-3 and Session A slices (S4, S3, I-4, admission) |
 | PBDIGIT-374 | Documentation numbering collisions (guide 38 twice; story ID PBDIGIT-355 twice) | OPEN (found 2026-11-16 by Session A during PBDIGIT-373) |
 | PBDIGIT-379 | Two false signals in engineering automation (post-commit R2; guide reminder on `app//*.md`) | OPEN (first filed by mistake under the taken ID PBDIGIT-375 in 434924346 , renumbered here; found 2026-11-16 by Session A during the S2-6c preflight) |
-| PBDIGIT-380 | The Voter Management "Voted" filter is a raw `<select>` and blocks every push | IMPLEMENTED (2026-11-17), not committed (commit not yet authorised) |
-| PBDIGIT-381 | The component-audit push gate fails intermittently (SIGPIPE under `pipefail`) | OPEN (found 2026-11-17 by Session B during PBDIGIT-380) |
 | PBDIGIT-382 | Unknown `/api/v1` paths answer 500; `OrganisationEntryHttpTest` depends on test order | OPEN (found 2026-11-17 by Session A in the PBDIGIT-368 S-8 slice) |
 | PBDIGIT-383 | Security findings found during the D-279 retirement (outside D-279's scope) | Status (current, 2026-11-17): OPEN |
 | PBDIGIT-384 | Member geography screen fails with a TypeError (pre-existing) | OPEN (found 2026-11-17 by Session A during the S-13 verification) |
@@ -257,6 +261,8 @@
 | PBDIGIT-387 | a legacy migration creates a table named `false` (F-2) | Status (2026-11-18, D-289): OPEN |
 | PBDIGIT-389 | Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder | IN PROGRESS (created 2026-11-18) |
 | PBDIGIT-39 | The IP vote limit is applied to demo elections, and has no safe default for real ones | ✅ Defect A (demo exemption) FIXED AND VERIFIED 2026-08-06 — authorised by the Product Owner (*"if this ip restriction is used in Demo, then we need to remove it"*) |
+| PBDIGIT-394 | The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`) | BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition |
+| PBDIGIT-396 | Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip" | OPEN (found 2026-11-19 by Session B while rewriting the vote specs, PBDIGIT-393) |
 | PBDIGIT-40 | The voting completion page has never worked | OPEN — not authorised |
 | PBDIGIT-41 | Demo provisioning has two paths and the documented one is broken | OPEN — not authorised |
 | PBDIGIT-42 | Define the semantics of `overlay_influence_chain` (audit schema) | OPEN — decision required |

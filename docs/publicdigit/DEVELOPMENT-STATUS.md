@@ -52,22 +52,22 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `2567ed431` (2026-11-18): docs(platform): record D-322, D-323 (F-R); roles proposal revision 6, V-10 corrected (PBDIGIT-360) |
-| Commits | 149 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 23 (count only) |
-| Next free decision number | D-327 |
-| Backlog items | 236: open 163 · done 59 · other 14 |
+| HEAD | `0078361ff` (2026-11-22): docs(governance): rule catalogue proposal and PBDIGIT-395 record D-338 (Q-RC-1) and the worked-out competence safeguard gap; PBDIGIT-395 stays open (PBDIGIT-395) |
+| Commits | 196 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 20 (count only) |
+| Next free decision number | D-350 |
+| Backlog items | 254: open 163 · done 62 · other 29 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
 
 | Context | Architecture | Implementation | Accepted | Production | Remaining (register rows) | Depends on |
 |---|---|---|---|---|---|---|
-| **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented | **I-3 not accepted** | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-3 acceptance, I-4, recovery, verification) | — |
+| **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented | **I-3 ACCEPTED (D-327)** for development and test; **I-4 plan approved (D-348)**, implementation not authorised | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-4 go, recovery, verification) | I-4 needs a separate implementation go |
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
-| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b done (D-297)**, awaiting review; no persistence or AuthorityCheck yet | S3-1a yes (D-295) | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1b … e need their own go |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); no AuthorityCheck yet | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340) | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1d (incl. K-7, D-347) and S3-1e need their own go |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
 | **Newsletter (Communication)** | accepted (D-158, D-213) | new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
@@ -80,7 +80,7 @@
 
 | Item | Where it stands | Next |
 |---|---|---|
-| **Governance S3-1b** (PBDIGIT-389) | implemented and tested, including the corrections D-300 … D-302, D-304 … D-309 (150 tests); **self-reviewed only** | **independent review → your acceptance**; then the S3-1c go |
+| **Governance S3-1c** (PBDIGIT-389) | **ACCEPTED for development and test (D-340, 2026-11-21)**; implementation D-335, F-01 correction D-337, D-339 (commit `cad0a001c`); independent re-review closed with non-blocking notes; follow-up PBDIGIT-399. Not production readiness | none for S3-1c; S3-1d needs its own go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
 | **Service-provider roles** (PBDIGIT-360, PL-14) | **all business answers decided: D-311, D-313 … D-326** (roles; the Owner as D-84 platform owner in an append-only record, bootstrap by your signature, succession with a vacancy-only fallback, at most one Owner; the PublicDigit Governance Engineer and Geography eligibility; disputes; a three-valued Owner check); O-6 deferred; **proposal revision 8**, self-authored; **nothing implemented** | the S-1 key question (security review); the initial Owner (only for the real bootstrap); an independent review; then the implementation go |
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
@@ -102,7 +102,7 @@
 ## E. Implementation roadmap (accepted order D-266; not an authorisation)
 
 1. **Membership S2:** lifecycle accepted (D-287). Remaining: proof obligations, read contracts, the admission journey (after your decisions and with S4).
-2. **Governance S3:** S3-1a accepted (D-295). **S3-1b: independent review and acceptance next.** Then S3-1c (persistence, DecisionLog, interim `UnitsAsAt` adapter; migrations), S3-1d (AuthorityCheck), S3-1e (Membership wiring), each with its own go. Later: GOV-07 (participation rule K-7, **mandate events**, delegation).
+2. **Governance S3:** S3-1a accepted (D-295). **S3-1b accepted (D-328).** **S3-1c accepted (D-340).** Next: S3-1d (AuthorityCheck, `OfficeCoverageAsAt`, and the K-7 query `ParticipationRuleAsAt`, D-347), S3-1e (Membership wiring), each with its own go. Later: GOV-07 (recording written participation rules, **mandate events**, delegation).
 3. **Organisation S4:** units, root unit, hierarchy; belonging and placement; transfers and history; K-4 published language (`MembersOfScopeAsAt`); the member directory projection (ORG-07).
 4. **Membership Forum S5:** unit forums and moderation (after ORG-06 and S3-1d); widening and notifications after your decisions (Q-D1 … Q-D5, N-1, N-2).
 5. **Newsletter S6:** series, issues and audience (after ORG-06 and S3-1d); legal basis COM-03 / U-3 first.
@@ -143,12 +143,12 @@
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | **S3-1b: arrange the independent review, then accept** (commits `304fe9512`, `c067ccc12`, `22a763645`, `ec7230777`, `aff4d1597`, `2965ea623`, `989226e88`) | the S3-1c go; GOV-03 … GOV-05; Membership's real authority answer |
+| 1 | ~~S3-1c plan~~ **S3-1c accepted 2026-11-21 (D-340).** Now: **the go for S3-1d** (plan amendment for K-7, D-347) and **the I-4 implementation go** (plan approved, D-348); PBDIGIT-399 fix (a) or close (b) | GOV-04, GOV-05; Membership's real authority answer; ID-05 |
 | 2 | **Legacy newsletter freeze:** accept PBDIGIT-390; per-email stop of an active batch (A stop within one email / B keep the batch check); who may lift the switch (A documented setting / B only in tests) | COM-05, COM-06; the safe deployment |
 | 3 | **Platform roles O-1 … O-7** (first Owner and bootstrap, succession, separate Administrator model, charter narrowing, steward eligibility, capability matrices, self-appointment) | PL-14; P-1 and the Geography roster |
 | 4 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
 | 5 | **P-3 (data sources)** | official Geography |
-| 6 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-355 / 369 / 370, Identity I-3, ID-07 (social sign-in removal)** | closes open records |
+| 6 | **Acceptance: P-O-1 (17 of 18), PBDIGIT-355 / 369 / 370, ID-07 (social sign-in removal, committed `955380667`, `754144edb`)**; Identity I-3 accepted (D-327) | closes open records |
 | 7 | Application journey: A-1, B-1, B-2, C-2, A-3 / Q-207 | MEM-07 … MEM-09 (with S4) |
 | 8 | ~~G1-3 / X-8~~ **decided 2026-11-19: D-331** (new features frozen in the legacy screens). Deletion, migration and retirement are **not** decided | MEM-13 |
 | 9 | B1 (working-organisation routing): record it as a decision | PL-11 |
@@ -156,22 +156,41 @@
 
 ## H. Open defects and record issues
 
-- **Defects:** PBDIGIT-382, 384, 358 (4 Election architecture failures), 379, 350; **15 pre-existing `NewsletterAudienceSegmentationTest` failures** (e.g. a null `actor_user_id` in the audit log; QA-10, no story yet).
+- **Defects:** PBDIGIT-382, 384, 358 (4 pre-existing Architecture failures: 3 Election, 1 legacy GovernanceRuntime `ConstitutionalBoundaryTest`; classified 2026-11-21), 379, 350; **15 pre-existing `NewsletterAudienceSegmentationTest` failures** (e.g. a null `actor_user_id` in the audit log; QA-10, no story yet).
 - **Record issues:**
   - duplicate PBDIGIT-355 (PBDIGIT-374);
   - PBDIGIT-370 says DONE while acceptance is pending;
   - the S3-1 plan title still says PROPOSED;
-  - **PBDIGIT-340 says "not committed" though `754144edb` exists** (register §5).
+  - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
 
+- **2026-11-22 (PBDIGIT-400, record synchronisation, Session A):**
+  - **D-341 … D-349 recorded** from the Principal's [PA] answers: IR-P-04 Option A, Decisions 1–3, OQ-04-1, OQ-04-2 (D-341 … D-346); P-2 K-7 in S3-1d (D-347); P-3a I-4 plan approved for development and test (D-348); P-7 no ward closing in the first Forum release (D-349). D-337 … D-340 committed with them. Next free D-350.
+  - S3-1 plan: K-7 moved into S3-1d (no §3/§5 contradiction); I-4 plan status APPROVED for development and test (not implementation); PBDIGIT-389, 349, 340, 355 labels and register rows ID-05, GOV-03 corrected. Nothing implemented.
+  - **2026-11-21:** S3-1c accepted (D-340), commit `cad0a001c`; PBDIGIT-399 recorded and investigated (Membership not exposed; Governance-only, limited to one request or job attempt).
+
+- **2026-11-20:**
+  - **Geographic Membership Forum delivery and architecture fitness review** (read-only; commit `2e2d8d2ed`): the architecture fits; the implementation is incomplete (AF-01 Organisation S4, AF-02 Governance T-1 / K-5 / K-7, AF-03 Identity I-4, AF-04 no entry path into the ledger). AF-05 filed as **PBDIGIT-398** (register QA-12). **AF-09:** §E starts S5 "after ORG-06 and S3-1d", but FOR-01 and the D-213 audience also need K-7 (GOV-07); your decision P-2. Decisions P-1 … P-6 in the review §11. Guide `architecture/03`. No code changed.
+  - **S3-1c F-01 corrected (D-337):** A2 decision transaction and Option A (no office or term after a recorded committee end, whatever its date). Races RED 6/7 → GREEN 7/7 (forked, three runs); full isolated cluster 671 OK. Uncommitted; independent re-review pending; S3-1c not accepted.
 - **2026-11-19:**
+  - **D-336 (PL-13, option A):** the interim `UnitsAsAt` does not yet refuse days before registration; deferred to Organisation S4, which must implement and verify it (D-280 and plan D-278 §7a stand). S3-1c still awaits independent review.
+  - **Governance S3-1c implemented and tested** (D-335; commits `2aacfe9c8` … step 7): rebuild factories (D-332); PostgreSQL store, one transaction per command; version compare-and-set and database uniqueness (F-1: the RED recorded 4 holders of one exclusive office); DecisionLog + governanceClosedThrough; relay delivery at least once, idempotent by eventId, cases 1–8 (F-2 per D-333, not Audit); interim root-unit UnitsAsAt; N-1 tests. Full isolated cluster 664 OK. Awaiting independent review and acceptance. Open: refusing days before registration (D-280) needs PL-13.
   - **PBDIGIT-394 (Session B): BLOCKED, stopped as instructed.** No server flag for "votes may be cast now" reaches the Management page (`ElectionLifecycleSnapshot::$canVote` exists but is not in the `stateMachine` payload); deriving it in Vue would need the forbidden lifecycle constant. Also found: the countdown uses the browser clock and can show before voting is opened. **Your decision:** (a) add `canVote` to the payload (Session A) then the frontend change, (b) refine the guard, or (c) leave open.
   - **PBDIGIT-393 (Session B): the two stale vote-casting specs rewritten** (tests only; every behavioural assertion kept; 5 mutation probes killed). Vitest 477 / 19 / 3 → **493 / 3 / 3**. **New product finding PBDIGIT-396** (needs your decision): the live ballot shows "select up to N" but enforces exactly N, while the server accepts up to N (F-1); the error message does not say "select or Skip" (F-2).
   - **D-334 (Session B): PBDIGIT-392 accepted** (Election test stabilisation only, not the whole Election suite; PBDIGIT-393 and PBDIGIT-394 stay open, both authorised: 393 rewrite preserving assertions, 394 only via an existing server-supplied flag, else stop and report).
+  - **Correction (documentation only):** S3-1c plan **revision 3** (at-least-once relay, idempotent processing by `event_id`, no exactly-once claim; D-333 unchanged). Stale Governance rows in §C, §D, §E and §G (still "S3-1b awaiting review") corrected to D-328. Generated facts regenerated.
   - **PBDIGIT-392 (Session B): Election frontend test stabilisation done** (tests and test config only; no production code). Five test files load again; the Suspend-button tests encode D-330 (mutants killed). Vitest 444 / 4 / 3 → **477 / 19 / 3**: 3 of the 4 old Election failures fixed; 1 remains (guard finding, PBDIGIT-394); 18 newly *visible* in two stale vote specs (PBDIGIT-393). `verify.sh` green.
+  - **D-332, D-333** recorded (S3-1c Q-C1 rebuild factories; Q-C2 relay delivery, Audit later = PBDIGIT-391); the Principal's text called them D-329/D-330, numbers already used by Session B. S3-1c plan revision 2 awaiting approval. Uncommitted.
   - **D-329 … D-331 recorded (Session B):** PBDIGIT-380 **accepted** (D-329); Election Suspend button stays visible, disabled, with the reason when the server refuses (D-330, option B); **X-8: new features frozen in the legacy Membership, Fee and Newsletter screens**, security and critical fixes allowed; D-310 / D-312 unchanged (D-331, option A).
+  - **D-328: Governance S3-1b accepted for development and test; B-1 closed** (independent re-review: B-1_CLOSED_WITH_NON_BLOCKING_NOTES). PBDIGIT-389 stays in progress; S3-1c not authorised.
+  - **S3-1b independent review** (fresh subagent, same model family): NOT_READY, blocking **B-1** (overlapping unit attachments). **B-1 corrected test-first** under the Principal's Option A: RED 5 → GREEN; Governance domain 75 OK, application 84 OK, guards OK; mutation 676 (650 killed; survivor set unchanged). Re-review pending; uncommitted.
 - **2026-11-18:**
+  - **D-327: Identity I-3 accepted for development and test** (C-1 … C-3 open for production; commit `8c0594da3`). **S3-1b acceptance review** (self-review, disclosed): READY_FOR_PRINCIPAL_ACCEPTANCE; S3-1b 80 OK, S3-1a 70 OK, purity guards OK. **I-4 EP-01 plan** proposed (`docs/plans/20261118-2036-…`), not authorised.
+  - **Identity I-3 review package** prepared: finding READY_FOR_PRINCIPAL_ACCEPTANCE for dev/test (unit 17 OK, Identity PostgreSQL 53 OK on the isolated cluster, guard OK, evidence checksums 29/29); conditions C-1 throttle values, C-2 PI-34/36 load, C-3 PI-17b before production. **Integrated four-area readiness plan** written: no slice is authorised today; critical path S3-1b acceptance → S3-1c … S3-1e → S4. Not accepted; not committed.
+  - **MEM-04 follow-up done:** `Annul`, `VoidFact`, `Correct` guarded too, so all eight Membership facts are covered (RED 6/45 → GREEN 45/45; Architecture 387, 4 known). Review pending; uncommitted. **Identity prerequisite for M-S1 investigated:** R-1 = I-4 (D-244 (2), after I-3 acceptance); production also needs a decision (D-244 (4)) and real members' bindings (claims I-2 need Governance `manage-claims`, D-196).
+  - **MEM-04 done (PBDIGIT-355):** the R7 guard now covers `Renew`, `Suspend`, `Restore` (RED 6/39 → GREEN 39/39; Architecture 381, 4 known). **M-S1 stopped at a dependency:** no trusted signed-in → Membership PersonRef (Identity I-4 / R-1 not authorised, D-244); ~~`SOURCE_NOT_LEDGER` for every organisation~~ **corrected:** in production the gate is `RegistryRoutedLedgerSource` (D-219); only non-routed legacy organisations are refused (D-160). Not committed.
+  - **Membership–geography: the accepted model is confirmed (Principal: "A, keep residence deferred"; no new decision number).** Organisation owns belonging (D-73, D-142, D-114, D-118, D-172); unit coverage references Reference Geography (D-82, D-147, P-5); Membership supplies coverage (CR-01 `CoverageKnownAt`, implemented); residence stays deferred (D-93). Readiness review delivered; no implementation.
   - **D-326 recorded:** a dispute about the Owner personally is resolved by the legal representatives alone (Q-D324 B). Proposal revision 8. **Membership–geography discovery stopped at a conflict with accepted decisions** (D-73, D-142, D-114, D-118, D-79, D-80): put to the Principal. Not committed.
   - **D-324, D-325 recorded:** a dispute is resolved by the Owner and the legal representatives jointly (R-D A); the bootstrap security design as recommended (S-1 … S-5). Proposal revision 7. Question Q-D324 raised. Not committed.
   - **D-322, D-323 recorded (F-R):** the Owner model (bootstrap, succession, at most one Owner with vacancy) and the role rules (separate Administrator, charter narrowing, steward eligibility, self-appointment); O-6 deferred. Proposal revision 6: V-10 corrected. Not committed.
