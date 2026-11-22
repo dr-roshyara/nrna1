@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED — not decided, not authorised.** No aggregate, schema or code is approved by this document. |
+| **Status** | **PROPOSED — not authorised.** Only Q-RC-1 is decided (**D-338**, 2026-11-21: rule-making competence is the fifth type; scope is a property of every rule). No aggregate, schema or code is approved. |
 | **Date** | 2026-11-20 |
 | **Author** | Session A, at the Principal's request (product direction "Option C — Hybrid", 2026-11-20) |
 | **Backlog** | PBDIGIT-395 (Governance discovery: controlled configurability and constitutional rules) |
@@ -17,6 +17,7 @@
 
 ## 1. Where this fits in what already exists
 - **The hook already exists.** In the accepted S3-1a model, a resolution part's competence is `CompetenceEvaluation::workedOut(grantProvision, grantVersion, conditions)`, `asserted(citation…)`, `gapDeclared` or `contradiction`. Under **D-300 only *worked out* or *asserted* authorises.** A **rule provision** is what a *worked-out* evaluation's `grantProvision` / `grantVersion` should name. The catalogue gives those grants a recorded, versioned home, so a "worked out" competence can be checked against a provision instead of being a free string.
+- **Safeguard gap found (reconciliation 2026-11-20; not yet decided):** an *asserted* competence needs a citation with document version and fingerprint, a sitting, the recorder and recording authority, and a covering unit, and `RecordResolutionHandler` checks the document is on file. A *worked-out* competence is two free strings plus conditions, checked against nothing, yet authorises (`BasisResolver`). No production entry point creates one yet. **Design requirement:** *worked out* is valid only when it names a rule provision recorded and in force for that organisation and date; until provisions exist, no production path may create it.
 - *Asserted* stays as it is: a registrar records a citation from the organisation's filed rules document when no structured provision exists yet.
 - **Consequence for sequencing:** S3-1d's AuthorityCheck needs recorded provisions to answer "authorised" for a worked-out competence. The catalogue should be **designed before S3-1d's design**, and built with or before it. The register's S3-2 (K-7 participation rule, mandate events, delegation) overlaps with rule type 3 below.
 - **Boundaries (unchanged):** Governance owns provisions, resolutions, offices, terms and the evaluation. Organisation supplies units, hierarchy and placement (Governance never decides that Ward 7 lies in Kathmandu District; it asks). Identity identifies the actor. Membership supplies membership standing where a rule requires it.
@@ -79,7 +80,7 @@
 Not proposed: a general rules engine, expression language, uploaded logic, or per-organisation code.
 
 ## 5. Questions for the Principal (to be asked one at a time)
-- **Q-RC-1:** Is **type 5 (rule-making competence)** accepted in place of "scope of authority", with scope as a shared part of every provision?
+- **Q-RC-1 — DECIDED (D-338, option A).** Was: is **type 5 (rule-making competence)** accepted in place of "scope of authority", with scope as a shared part of every provision?
 - **Q-RC-2:** Who may **record** a provision in PublicDigit: only the registrar (as for resolutions), or also other officers? Recording is not deciding (D-148).
 - **Q-RC-3:** Approval requirement: is the proposed act **recorded as pending**, or not recorded until approved?
 - **Q-RC-4:** One aggregate **per provision**, or a versioned **rule set** per organisation (atomic amendment of several provisions)? This depends on how organisations amend their rules.

@@ -6,6 +6,8 @@
 ## Principal direction (2026-11-20, product direction only)
 **Option C — Hybrid:** developers define the supported rule types; organisations adopt their own rules; authorised representatives record them through structured forms; Governance evaluates deterministically; no AI interpretation; human verification where legitimacy cannot be established automatically. *Not* an accepted architecture decision and *not* an implementation authorisation. Proposal: `docs/publicdigit/architecture/reviews/2026-11-20-governance-rule-catalogue-proposal.md` (five rule types; questions Q-RC-1 … Q-RC-5).
 
+**Decided since:** **D-338** (2026-11-21, Q-RC-1 option A): rule-making competence is the fifth rule type; scope is a property of every rule. Q-RC-2 … Q-RC-5 open. Discovery stays open (not Done).
+
 ## The idea (as brainstormed, not ratified)
 - PublicDigit defines a **finite, central catalogue** of governance rules and permitted options (e.g. how a district committee is established; committee term; who amends the constitution; delegation).
 - Each organisation adopts options in a **Governance Profile**, versioned and immutable once approved; changes need a formal decision of the body the constitution names (not assumed to be the "highest committee").
