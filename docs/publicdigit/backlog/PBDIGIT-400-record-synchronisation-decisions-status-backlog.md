@@ -1,0 +1,68 @@
+# PBDIGIT-400: synchronise the project records with the committed code (decision record, status file, backlog labels)
+
+**Status:** NEW (created 2026-11-21 by Session C) · `PLANNED_NOT_AUTHORISED` · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
+**Found by:** gap audit `docs/publicdigit/architecture/reviews/2026-11-21-publicdigit-architecture-and-development-gap-audit.md` §6 (Records), verified again on 2026-11-21 (post-audit verification).
+
+## Business problem
+The records that tell every session what is decided and authorised no longer match the committed code. An implementation session could treat an accepted decision as open, or an unauthorised task as authorised.
+
+## Verified inconsistencies (2026-11-21, HEAD `3f8109f24`)
+1. **D-337 … D-340** exist only as an uncommitted edit of the decision record (+35 lines), while their code is committed (`cad0a001c`). D-340 is S3-1c's acceptance.
+2. `DEVELOPMENT-STATUS.md`:
+   - the **Identity** row says "I-3 not accepted", but D-327 accepted it;
+   - the **Governance** rows (§C :70, §D :83) say the S3-1c plan is "awaiting approval", but D-340 accepted S3-1c.
+3. **PBDIGIT-355** is labelled "DONE" while its code is uncommitted and the Principal's review is pending (rule: Done only after verification and acceptance).
+4. **PBDIGIT-340** says "IMPLEMENTED (working tree, not committed)", but commit `754144edb` exists (register §5).
+5. **Four independent-review files are untracked:**
+   - `…/2026-11-20-forum-resolution-package-independent-review.md`;
+   - `…/2026-11-21-forum-resolution-package-revision-3-independent-review.md`;
+   - `…/2026-11-21-forum-resolution-package-revision-5-independent-review.md`;
+   - `…/2026-11-21-governance-s3-1c-f01-follow-ups-independent-re-review.md`.
+6. **The Forum blueprint** `docs/publicdigit/proposals/` is untracked, and its folder placement is unconfirmed.
+7. **The Principal's 2026-11-21 answers** are recorded only as [PA] in the Forum resolution package, not in the decision record.
+
+## Authorisation and numbering (2026-11-21)
+- **The Principal authorised Session A to commit the records** ("Session A may commit the records").
+- **New decision numbers are not assumed:** Session A allocates the next available identifiers after inspecting the current decision record and checking for conflicts with other sessions.
+- **Only these are recorded** (IR-P-04 §13): Option A; Decisions 1–3; OQ-04-1; OQ-04-2; **and (added 2026-11-21) P-2, P-3a, P-7:**
+  - **P-2 (Option C):** the Forum posting-authorisation query K-7 is built in Governance S3-1d. The rule itself is unchanged (D-161, D-168). Organisation-specific posting rules stay in S3-2.
+  - **P-3a (Option 1):** the Identity I-4 plan (`docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md`) is **approved for development and test**. It reads existing links only; no automatic link; no e-mail matching. **Implementation needs a separate explicit go; production stays under D-244.**
+  - **P-7 (Option 1):** **no ward closing in the first Forum release.** Closing is later scope; the earlier closing answers ([PA] P-8, P-9, P-11 (1)–(3)) are kept for that release.
+- **Amendments Session A should apply to its own documents** (Session C did not edit them, because Session A wrote them and holds uncommitted work in PBDIGIT-389 and register row ID-05):
+  - **S3-1 plan** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md`:
+    - in §3 "Out" (line 47), replace "**K-7 participation rule** (S3-2, proposed next)" with "**recording written participation rules** (S3-2). **K-7 `ParticipationRuleAsAt` is in S3-1d (P-2)**";
+    - in §5 S3-1d (line 71), add "`ParticipationRuleAsAt` (K-7), answering 'platform default (D-161)' when no written rule is recorded (D-168), refused beyond `governanceClosedThrough` (GQ-2)".
+
+    This removes the contradiction (K-7 excluded, while GQ-2 and GQ-3 are required). The text matches the decision package Part C, option C.
+  - **I-4 plan:** status line "PROPOSED, awaiting Principal approval" → "**APPROVED for development and test** (P-3a, 2026-11-21, D-nnn); implementation not yet authorised; production under D-244".
+  - **PBDIGIT-389** (S3-1d scope): note P-2.
+  - **PBDIGIT-349:** note P-3a.
+  - **Register row ID-05:** "I-4 plan approved for development and test (P-3a); implementation not authorised".
+- **Not recorded as decisions:** the proposed `SuppliedPlacementInformation` schema; the Organisation pending-request model; ARB recommendations; the unresolved import policies; the earlier Forum answers (P-11 etc.), unless the Principal confirms them.
+- **This story's own status** is updated by Session C from Session A's report, so Session A need not edit Session C's file.
+
+## Expected outcome
+The decision record, the status file and the backlog labels say the same thing as the committed code and the Principal's decisions.
+
+## Scope and exclusions
+- **In:** commit the decision record; correct the stale status rows; correct the labels of PBDIGIT-355 and 340; decide whether to track the review files; enter the [PA] answers as D-numbers, if the Principal confirms them.
+- **Out:** any code change; any change to the content of a decision.
+
+## Acceptance criteria
+- `git diff HEAD` shows no uncommitted lines in the decision record.
+- The Identity and Governance status rows cite D-327 and D-340.
+- The PBDIGIT-355 and 340 status lines match their commits and acceptance state.
+- Each untracked review file is either committed or explicitly left untracked with a reason.
+- Each [PA] answer is either a D-number or explicitly still pending.
+
+## Tests
+None (documentation). Verification is a `git status` / `git diff HEAD` check.
+
+## Definition of done
+All acceptance criteria are met and the Principal accepts.
+
+## Priority
+**Highest of the maintenance items.** It is cheap, and it removes the main risk the audit found.
+
+## Traceability
+Audit §1, §6; post-audit verification §3; register QA-13.

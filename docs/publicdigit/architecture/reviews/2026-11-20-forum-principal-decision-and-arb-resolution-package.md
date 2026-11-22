@@ -42,7 +42,7 @@
 | "**A closed committee can not record decisions.**" | **P-11 (2)** | ☑ **after its end is recorded, a committee records no resolutions, offices or terms** | extends D-337 (offices and terms) to resolutions: a new business rule, recorded here as [PA] |
 | "**Closing decision alone is not enough; someone must click on the closing button.**" | **P-11 (3)** | ☑ **the closing takes effect only through a separate closing act performed by a person**; the decision is its basis | yes; consistent with D-148 ("recording is not deciding"). ARB-1 (5) becomes (d′) |
 
-**Still open from you:** P-2, P-3a (quick); P-7, P-10, the P-1 open lines, Q-207 (P-12), P-5; who may perform the closing act (P-11 (4)); and the counsel commission P-4. **New from your answers:** whether existing committees and office holders are imported too (P-13).
+**Answered 2026-11-21 ([PA]): P-2 = C (K-7 inside S3-1d); P-3a = approve the I-4 plan for development and test (implementation needs a separate go; production under D-244); P-7 = no ward closing in the first Forum release.** **Still open from you:** P-10, the P-1 open lines, Q-207 (P-12), P-5; who may perform the closing act (P-11 (4)); and the counsel commission P-4. **New from your answers:** whether existing committees and office holders are imported too (P-13).
 
 ---
 
@@ -189,14 +189,21 @@ No ARB act is needed while the S4 plan adds a per-consumer check to A-3. A-3 is 
 
 - ☐ A: a separate small step before the Forum.
 - ☐ B: wait for the full S3-2 package.
-- ☐ **C (recommended):** inside S3-1d.
+- ☑ **C: inside S3-1d.** **[PA] Principal, 2026-11-21: "P-2: Option C"**; awaiting formal D-number (PBDIGIT-400).
+  - **Scope of the decision:** *where* the already-established rule is built. The rule itself (D-161, D-168) is unchanged: a member in good standing posts; suspended or lapsed members read only; organisation-specific posting rules are later scope (S3-2).
+  - K-7 is answered with T-1 and AuthorityCheck on one `governanceClosedThrough` (GQ-2, GQ-3).
 
-**In practice (IR-11):** release 1 cannot record an organisation's own posting rule, so posting follows the default (members in good standing). Every ward forum needs its own moderator, or it is read-only.
+**In practice (IR-11):** release 1 cannot record an organisation's own posting rule, so posting follows the default (members in good standing).
+
+*Separate from P-2, and not a consequence of it:* a forum with no covering moderator is read-only (**D-150**). That **each** ward forum needs **its own** moderator holds only if the ARB accepts direct-only coverage (**ARB-1 (3), still a proposal**).
 
 ### P-3a: approve the I-4 plan (sign-in → member)
 
 The plan exists (`docs/plans/20261118-2036-…`, PROPOSED); I-3 was accepted (D-327).
-- ☐ **Yes** · ☐ **With changes:** ________ · ☐ **No.**
+- ☑ **Yes** · ☐ **With changes:** ________ · ☐ **No.** **[PA] Principal, 2026-11-21: "P-3a: Option 1"**; awaiting formal D-number (PBDIGIT-400).
+  - **Boundaries:** the plan is approved **for development and test only**. I-4 reads an already-established account-to-membership link; it never creates one; no e-mail matching; the claim-code process is respected.
+  - **Production stays under D-244.**
+  - **Approving the plan is not the go to implement:** a separate explicit authorisation is needed.
 
 ### P-3b: prepare the S3-1d plan
 
@@ -216,7 +223,9 @@ Waits for the ARB to accept ARB-1 (corrected here) and for P-2.
 ### P-7: is closing a unit in F1?
 
 The "deferrable" label comes from the **PROPOSED blueprint** (`docs/publicdigit/proposals/…:631`), not from the accepted release-1 blueprint (R3-13).
-- ☐ **Yes** (then ARB-1 (5), ARB-4, P-9 and the closure fallback are needed before the S4 plan) · ☐ **No.**
+- ☐ **Yes** (then ARB-1 (5), ARB-4, P-9 and the closure fallback are needed before the S4 plan) · ☑ **No.** **[PA] Principal, 2026-11-21: "P-7: Option 1"**; awaiting formal D-number (PBDIGIT-400).
+  - **Consequence:** the first Forum release creates and uses wards but **never closes one**. ARB-1 (5), ARB-4, the archived-forum mechanics (P-9) and the closure fallback leave F1 and become **later-release scope**. F1 criterion 8 does not apply.
+  - **Kept for later, not reversed:** no back-dated closing; a separate authorised closing act; an archive readable by members on the closing day; a closed committee records no decisions; Organisation–Governance coordination (P-8, P-9, P-11 [PA]). Their open details (P-11 (4)–(5), R5-1 … R5-4, R5-19) stay open.
 
 ### P-8: reopening a closed unit: ☑ **[PA] never reinstated; a new unit and a new forum; the old forum stays archived forever.** Replaces working decision D-14.
 
