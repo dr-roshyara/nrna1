@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Status** | `IMPLEMENTED` (working tree, not committed) · **removal** decided by the Principal (P-I5, 2026-11-09: "remove google sign-in"; Facebook: "also remove it. they are out of date") · RED → GREEN verified |
+| **Status** | `IMPLEMENTED` and **committed**: removal of the Google/Facebook sign-in controllers in `955380667` (2026-11-09), guard test `tests/Feature/Routes/SocialSignInRemovedTest.php` in `754144edb` (2026-11-09); **Principal acceptance not recorded, so not Done** (status corrected 2026-11-22 under PBDIGIT-400) · **removal** decided by the Principal (P-I5, 2026-11-09: "remove google sign-in"; Facebook: "also remove it. they are out of date") · RED → GREEN verified |
 | **Classification** | **observed in code** (static, HEAD `e2051cbbe`); not run |
 | **Analysis** | `docs/publicdigit/architecture/reviews/2026-11-09-identity-participant-access-strategic-discovery.md` §0.2, §4 A-8 |
 

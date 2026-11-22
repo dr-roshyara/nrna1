@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED, awaiting Principal approval.** No I-4 code is authorised (D-244 (2), D-327 (4)). |
+| **Status** | **APPROVED for development and test** (P-3a, 2026-11-21, **D-348**); **implementation not yet authorised** (a separate explicit Principal go is required); production under D-244. Technical scope unchanged. |
 | **Story** | PBDIGIT-349, step I-4 |
 | **Precondition** | I-3 accepted for development and test: **D-327** (2026-11-18) |
 | **Design** | I-TDD-02 rev 12 (D-200) §7 (R-1), §0 AC/AD, PI-4; plan `20261115-1426-identity-claims-and-bindings-pbdigit-349-plan.md` row I-4 |
