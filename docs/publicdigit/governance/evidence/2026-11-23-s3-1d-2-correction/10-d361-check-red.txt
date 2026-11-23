@@ -1,0 +1,34 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............FF..                                               19 / 19 (100%)
+
+Time: 00:00.045, Memory: 14.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_d361_a_part_designating_another_person_series_or_unit_does_not_authorise
+another person
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1479 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1480 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:324
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_d361_a_part_recorded_before_the_rule_without_designation_fields_is_unknown
+never authorised (D-357)
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1478 (Unknown, 'unknown')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1480 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:340
+
+FAILURES!
+Tests: 19, Assertions: 44, Failures: 2.

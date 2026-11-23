@@ -1,0 +1,25 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+DFDDDDD                                                             7 / 7 (100%)
+
+Time: 00:22.243, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_f1_a_district_editor_of_the_same_series_cannot_send_for_the_root_unit
+the series name does not identify the unit (F1)
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #5689 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #5685 (Authorised, 'authorised')
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:98
+
+FAILURES!
+Tests: 7, Assertions: 36, Failures: 1, Deprecations: 1.

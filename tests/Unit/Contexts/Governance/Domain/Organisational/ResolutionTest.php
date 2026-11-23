@@ -10,6 +10,8 @@ use App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation;
 use App\Contexts\Governance\Domain\Organisational\CompetenceKind;
 use App\Contexts\Governance\Domain\Organisational\Correction;
 use App\Contexts\Governance\Domain\Organisational\Day;
+use App\Contexts\Governance\Domain\Organisational\EditorDesignation;
+use App\Contexts\Governance\Domain\Organisational\PositionKind;
 use App\Contexts\Governance\Domain\Organisational\GovernanceRuleViolation;
 use App\Contexts\Governance\Domain\Organisational\Organ;
 use App\Contexts\Governance\Domain\Organisational\OrganId;
@@ -296,5 +298,41 @@ final class ResolutionTest extends TestCase
         $part = Part::of(PartId::fromString('p-1'), PartType::CreateOffice, ['position' => 'treasurer'], Day::of(41), CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', []));
 
         self::assertViolation(Violation::OtherOrganisation, static fn () => self::record([$part], $foreignOrgan));
+    }
+
+    private static function designateEditor(array $content): Part
+    {
+        return Part::of(PartId::fromString('p-ed'), PartType::DesignateEditor, $content, Day::of(41), self::asserted());
+    }
+
+    /** D-361: a designate-editor part states the person, the series and the unit, or it is not recorded. */
+    public function test_d361_a_designate_editor_part_without_person_series_and_unit_is_refused(): void
+    {
+        foreach ([
+            ['decided' => 'yes'],
+            ['person' => 'P-asha', 'series' => 'bulletin'],
+            ['person' => 'P-asha', 'series' => 'bulletin', 'unit' => ' '],
+        ] as $content) {
+            self::assertViolation(Violation::EditorDesignationIncomplete, static fn () => self::record([self::designateEditor($content)]));
+        }
+    }
+
+    public function test_d361_a_complete_designation_is_recorded_and_says_whom_it_designates_to_which_office(): void
+    {
+        $resolution = self::record([self::designateEditor(['person' => 'P-asha', 'series' => 'bulletin', 'unit' => self::ROOT])]);
+        $designation = EditorDesignation::fromPart($resolution->part(PartId::fromString('p-ed')));
+
+        $rootEditor = PositionKind::newsletterEditor('bulletin', self::root());
+        $this->assertNotNull($designation);
+        $this->assertTrue($designation->designates(PersonRef::fromString('P-asha'), $rootEditor));
+        $this->assertFalse($designation->designates(PersonRef::fromString('P-ravi'), $rootEditor), 'another person');
+        $this->assertFalse($designation->designates(PersonRef::fromString('P-asha'), PositionKind::newsletterEditor('youth-letter', self::root())), 'another series');
+        $this->assertFalse($designation->designates(PersonRef::fromString('P-asha'), PositionKind::newsletterEditor('bulletin', UnitRef::of(self::ORG, self::WARD))), 'another unit');
+        $this->assertFalse($designation->designates(PersonRef::fromString('P-asha'), PositionKind::forumModerator('bulletin')), 'not an editor office');
+    }
+
+    public function test_d361_a_part_of_another_type_has_no_editor_designation(): void
+    {
+        $this->assertNull(EditorDesignation::fromPart(self::appoint()));
     }
 }

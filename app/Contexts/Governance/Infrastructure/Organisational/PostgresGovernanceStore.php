@@ -73,11 +73,13 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
         return array_map(fn (object $row): Position => $this->positionFrom($organisation, $row), $rows);
     }
 
-    /** S3-1d-2: the offices of exactly the act's kind and scope (the series of an editor, the forum of a moderator). */
+    /**
+     * S3-1d-2 (D-360): the newsletter editor offices of the act's series (a pre-selection; the Application's
+     * `FunctionalAct::isCoveredBy` decides exactly, including the unit). No forum query here (deferred to the Forum phase).
+     */
     public function officesFor(TenantId $organisation, FunctionalAct $act): array
     {
-        $scopeKey = $act->officeKind() === 'newsletter-editor' ? 'seriesRef' : 'forumRef';
-        $rows = $this->db->select("SELECT * FROM gov_positions WHERE organisation_id = ? AND kind->>'kind' = ? AND kind->>'{$scopeKey}' = ? ORDER BY id",
+        $rows = $this->db->select("SELECT * FROM gov_positions WHERE organisation_id = ? AND kind->>'kind' = ? AND kind->>'seriesRef' = ? ORDER BY id",
             [$organisation->value(), $act->officeKind(), $act->scopeRef]);
 
         return array_map(fn (object $row): Position => $this->positionFrom($organisation, $row), $rows);

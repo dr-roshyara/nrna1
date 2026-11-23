@@ -9,8 +9,8 @@ use App\Contexts\Governance\Domain\Organisational\Position;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 
 /**
- * S3-1d-2: a read port for AuthorityCheck: the offices of this organisation whose kind and scope are exactly the act's
- * (the editor offices of a series, the moderator offices of a forum). Reads only; never inside the decision transaction.
+ * S3-1d-2 (D-360): a read port for AuthorityCheck: the newsletter editor offices of the act's series (an adapter may
+ * return more; the caller decides exactly, unit included). Reads only; never inside the decision transaction.
  */
 interface FunctionalOffices
 {

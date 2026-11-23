@@ -1,0 +1,49 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...........FFFF.                                                  16 / 16 (100%)
+
+Time: 00:00.043, Memory: 14.00 MB
+
+There were 4 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_f1_an_editor_of_another_unit_cannot_send_for_the_root_unit
+a district editor of the same series is not the root-unit editor
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1442 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1443 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:267
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_forum_a_moderator_appointment_never_authorises_newsletter_sending
+no moderation act in the S3-1d-2 contract (deferred to the Forum phase)
+Failed asserting that true is false.
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:280
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_f2_a_part_that_does_not_designate_an_editor_does_not_authorise
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1442 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1443 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:290
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_f2_a_part_not_yet_in_effect_does_not_authorise_and_from_its_effective_day_it_does
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1442 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1443 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:300
+
+FAILURES!
+Tests: 16, Assertions: 37, Failures: 4.

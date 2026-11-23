@@ -156,23 +156,24 @@ final class Position
         return $this->abolishedOn !== null && !$day->isBefore($this->abolishedOn);
     }
 
-    /** @return list<PersonRef> who actually holds the office on the date (G-I4 input) */
     /**
      * S3-1d-2: the term this person holds in this office on this day, if any (with its basis, D-358). The office's own
      * rule only: whether its organ is active is the caller's check (D-145); validity of the basis is AuthorityCheck's.
+     * The same in-force rule as holdersAt (effectiveEnd). The first matching term in recording order is returned.
      */
     public function termHeldBy(PersonRef $holder, Day $day): ?StoredTenure
     {
-        foreach ($this->storedTenures() as $t) {
-            $end = $t->endedOn === null ? $t->until : ($t->until !== null && $t->until->isBefore($t->endedOn) ? $t->until : $t->endedOn);
-            if ($t->holder->equals($holder) && !$day->isBefore($t->from) && ($end === null || $day->isBefore($end))) {
-                return $t;
+        foreach ($this->tenures as $key => $t) {
+            $end = self::effectiveEnd($t);
+            if ($t['holder']->equals($holder) && !$day->isBefore($t['from']) && ($end === null || $day->isBefore($end))) {
+                return new StoredTenure(TenureId::fromString((string) $key), $t['holder'], $t['from'], $t['until'], $t['endedOn'], $t['basis']);
             }
         }
 
         return null;
     }
 
+    /** @return list<PersonRef> who actually holds the office on the date (G-I4 input) */
     public function holdersAt(Day $day): array
     {
         // No tenure starts before the office, and abolition closes every open tenure: the tenures alone decide.

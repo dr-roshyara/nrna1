@@ -42,4 +42,6 @@ enum Violation: string
     // B-1 (independent S3-1b review 2026-11-19; correction authorised by the Principal): one unit, one period at a time
     case DuplicateUnit = 'duplicate_unit';                               // a unit listed twice at establishment
     case AttachmentPeriodOverlaps = 'attachment_period_overlaps';        // a new period would overlap a recorded one
+    // D-361: a designate-editor part names the person, the series and the unit
+    case EditorDesignationIncomplete = 'editor_designation_incomplete';
 }

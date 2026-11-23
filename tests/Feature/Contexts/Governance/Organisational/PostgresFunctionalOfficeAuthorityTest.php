@@ -19,6 +19,7 @@ use App\Contexts\Governance\Application\Organisational\StartTenureHandler;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\PartType;
 use App\Contexts\Governance\Domain\Organisational\PersonRef;
+use App\Contexts\Governance\Domain\Organisational\UnitRef;
 use App\Contexts\Platform\Infrastructure\OrganisationContext;
 use App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
@@ -44,35 +45,64 @@ final class PostgresFunctionalOfficeAuthorityTest extends GovernancePostgresTest
         parent::tearDown();
     }
 
-    private function editorOffice(): void
+    private function editorOffice(string $office = 'editor', string $unit = self::ROOT_A, bool $establish = true): void
     {
-        $s = $this->store(self::A);
-        self::assertRecorded((new EstablishOrganHandler($s, $s, $this->units, $s, $this->authority))
-            ->handle(new EstablishOrgan(self::A, 'cc', [self::ROOT_A], 10, self::evidence(), 'P-registrar', 'registrar', 200, $this->key())));
+        if ($establish) {
+            $s = $this->store(self::A);
+            self::assertRecorded((new EstablishOrganHandler($s, $s, $this->units, $s, $this->authority))
+                ->handle(new EstablishOrgan(self::A, 'cc', [self::ROOT_A], 10, self::evidence(), 'P-registrar', 'registrar', 200, $this->key())));
+        }
         $s = $this->store(self::A);
         self::assertRecorded((new CreatePositionHandler($s, $s, $s, $s, $this->authority))
-            ->handle(new CreatePosition(self::A, 'editor', 'cc', PositionKindInput::newsletterEditor('bulletin', self::ROOT_A), true, 12, self::evidence(), 'P-registrar', 'registrar', 200, $this->key())));
+            ->handle(new CreatePosition(self::A, $office, 'cc', PositionKindInput::newsletterEditor('bulletin', $unit), true, 12, self::evidence(), 'P-registrar', 'registrar', 200, $this->key())));
     }
 
-    private function appoint(string $person, BasisInput $basis): void
+    private function appoint(string $person, BasisInput $basis, string $office = 'editor'): void
     {
         $s = $this->store(self::A);
         self::assertRecorded((new StartTenureHandler($s, $s, $s, $s, $this->authority))
-            ->handle(new StartTenure(self::A, 'editor', 't-' . $person, $person, 20, null, $basis, 'P-registrar', 'registrar', 200, $this->key())));
+            ->handle(new StartTenure(self::A, $office, 't-' . $person, $person, 20, null, $basis, 'P-registrar', 'registrar', 200, $this->key())));
     }
 
+    /** Release 1 asks about the organisation's ROOT unit (D-114, D-351); the act names it (F1, D-360). */
     private function check(string $person, string $series = 'bulletin', string $organisation = self::A): AuthorityAnswer
     {
         $this->app->forgetScopedInstances();
+        $root = UnitRef::of($organisation, $organisation === self::A ? self::ROOT_A : self::ROOT_B);
 
         return $this->app->make(FunctionalOfficeAuthorityCheck::class)
-            ->check(TenantId::fromString($organisation), PersonRef::fromString($person), FunctionalAct::sendNewsletter($series), Day::of(25));
+            ->check(TenantId::fromString($organisation), PersonRef::fromString($person), FunctionalAct::sendNewsletter($series, $root), Day::of(25));
+    }
+
+    /** D-361 on PostgreSQL: the cited part designates Ravi, not Asha: it does not support Asha's term. */
+    public function test_d361_a_part_designating_another_person_does_not_authorise(): void
+    {
+        $this->editorOffice();
+        $this->seedResolution(self::A, $this->organ(self::A), 'res-12', 'p-3', PartType::DesignateEditor, 15, ['person' => 'P-ravi', 'series' => 'bulletin', 'unit' => self::ROOT_A]);
+        $this->appoint('P-asha', BasisInput::resolutionPart('res-12', 'p-3'));
+
+        $a = $this->check('P-asha');
+
+        $this->assertSame(AuthorityVerdict::NotAuthorised, $a->verdict);
+        $this->assertSame('part-designates-another-appointment', $a->reason);
+    }
+
+    public function test_f1_a_district_editor_of_the_same_series_cannot_send_for_the_root_unit(): void
+    {
+        $this->editorOffice();
+        $this->editorOffice('editor-district', self::DISTRICT_A, false);
+        $this->appoint('P-ravi', BasisInput::registrarRecord('evidence:district-minutes'), 'editor-district');
+
+        $a = $this->check('P-ravi');
+
+        $this->assertSame(AuthorityVerdict::NotAuthorised, $a->verdict, 'the series name does not identify the unit (F1)');
+        $this->assertSame('no-valid-term', $a->reason);
     }
 
     public function test_the_editor_appointed_by_a_resolution_is_authorised_with_its_citation(): void
     {
         $this->editorOffice();
-        $this->seedResolution(self::A, $this->organ(self::A), 'res-12', 'p-3', PartType::DesignateEditor, 15);
+        $this->seedResolution(self::A, $this->organ(self::A), 'res-12', 'p-3', PartType::DesignateEditor, 15, ['person' => 'P-asha', 'series' => 'bulletin', 'unit' => self::ROOT_A]);
         $this->appoint('P-asha', BasisInput::resolutionPart('res-12', 'p-3'));
 
         $a = $this->check('P-asha');

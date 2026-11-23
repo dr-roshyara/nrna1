@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEE                                                                 3 / 3 (100%)
+
+Time: 00:00.031, Memory: 14.00 MB
+
+There were 3 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_d361_a_designate_editor_part_without_person_series_and_unit_is_refused
+Error: Undefined constant App\Contexts\Governance\Domain\Organisational\Violation::EditorDesignationIncomplete
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:316
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_d361_a_complete_designation_is_recorded_and_says_whom_it_designates_to_which_office
+Error: Class "App\Contexts\Governance\Domain\Organisational\EditorDesignation" not found
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:323
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_d361_a_part_of_another_type_has_no_editor_designation
+Error: Class "App\Contexts\Governance\Domain\Organisational\EditorDesignation" not found
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:336
+
+ERRORS!
+Tests: 3, Assertions: 0, Errors: 3.

@@ -59,7 +59,7 @@ final class PostgresTenureBasisTest extends GovernancePostgresTestCase
     public function test_a_resolution_part_basis_round_trips_structured(): void
     {
         $this->office();
-        $this->seedResolution(self::A, $this->organ(self::A), 'res/12', 'part/3', PartType::DesignateEditor, 15);
+        $this->seedResolution(self::A, $this->organ(self::A), 'res/12', 'part/3', PartType::DesignateEditor, 15, ['person' => 'P-asha', 'series' => 'bulletin', 'unit' => self::ROOT_A]);
         $this->startTerm('t-1', 'P-asha', 20, BasisInput::resolutionPart('res/12', 'part/3'));
 
         $basis = $this->storedBasis('t-1');

@@ -38,7 +38,7 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 ## 3. Scope
 **In (each its own slice, strict TDD, its own guide, evidence and commit):**
 1. **S3-1d-1: knowledge boundary for queries.** A query port `GovernanceKnowledge` (Application) that **closes, then reads** through `GovernanceDecisionLogCloser`, and returns the boundary with the read. All three queries use it (GQ-3).
-2. **S3-1d-2: AuthorityCheck for functional offices.** Act kinds `send-newsletter(series)` and `moderate(forum)`. Authorised when the actor holds, on day d, a valid term in that office:
+2. **S3-1d-2: AuthorityCheck for functional offices.** *[Superseded in part by D-360 and D-361: newsletter editor only, act `send-newsletter(series, unit)`; moderation deferred to the Forum phase; a designate-editor part must name the person, series and unit and be in effect on the day. Original text kept below.]* Act kinds `send-newsletter(series)` and `moderate(forum)`. Authorised when the actor holds, on day d, a valid term in that office:
    - in term on d;
    - basis worked out or asserted (D-300);
    - organ not ended (D-145);
@@ -63,7 +63,7 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 | S3 | **Close, then read; one boundary per query call, returned in the answer.** Beyond it, Unknown / Refused / refused (G-Q1 (c)). Never NotAuthorised, NotCovered or "no rule" from incomplete knowledge | [AD] G-Q1, A-01 |
 | S4 | Queries do **not** take the decision lock (they read). A close that finds the head busy (NOWAIT) uses the stored boundary (A-01, T1-5 (i)) | [AD] A-01; S3-1c closer |
 | S5 | **Never a holder identity in T-1**; AuthorityCheck reveals only the actor's own term reference | [AD] A-02, PI-4 |
-| S6 | `send-newsletter(series)` is decided by the **actor's** AuthorityCheck. T-1 is not used for editors | [AD] blueprint §4 "editor: not needed" |
+| S6 | *(D-360: `send-newsletter(series, unit)`)* `send-newsletter(series)` is decided by the **actor's** AuthorityCheck. T-1 is not used for editors | [AD] blueprint §4 "editor: not needed" |
 | S7 | Answers carry the competence kind and evidence (citation, decision ref) so the consumer stores them as its act's basis | [AD] thin slice §6.2, D-202 |
 | S8 | K-7 answers the **platform default** with its label while no written rule can exist; organisation-specific rules arrive with S3-2 | [AD] D-168, D-347 |
 
@@ -76,7 +76,7 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 - [x] **S3-1d-2: done 2026-11-23** (D-358 basis stored + AuthorityCheck; guide `18`; evidence `docs/publicdigit/governance/evidence/2026-11-23-s3-1d-2/`):
   - RED unit (pure domain): editor in term → Authorised (asserted); no term → NotAuthorised; term ended yesterday → NotAuthorised (thin slice scenario 5, G-I4); organ ended → NotAuthorised (D-145); basis gap or contradiction → NotAuthorised (D-300); wrong series or scope → NotAuthorised; moderator likewise.
   - RED: τ beyond the boundary → `Unknown(BOUNDARY_NOT_CLOSED)` (GQ-1).
-  - GREEN: domain service, application service, Published Language.
+  - GREEN: domain service, application service, Published Language. *[As built: the rules live in the Application service using Domain rules; no Domain service (review F4). Moderator cases removed by D-360.]*
   - PostgreSQL: the real store.
   - Guide `18_…`.
 - [ ] **S3-1d-3:**
@@ -133,7 +133,9 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 - 2026-11-23: plan written (Session A). Nothing implemented.
 - 2026-11-23: open questions answered (D-355 … D-357). Plan approved; go for S3-1d-1.
 - 2026-11-23: **S3-1d-1 implemented and tested** (unit 8, PostgreSQL 7; Governance unit 235, Governance PostgreSQL 54, Architecture 4 known, deptrac 0); **accepted (D-359)**.
-- 2026-11-23: **S3-1d-2 implemented and tested** (basis stored per D-358, migration `400400`; AuthorityCheck for editor and moderator; unit 12 + domain 3, PostgreSQL 4 + 5; Governance unit 250, PostgreSQL 63, Architecture 4 known, deptrac 0). Not accepted; S3-1d-3 needs its go.
+- 2026-11-23: **S3-1d-2 implemented and tested** (basis stored per D-358, migration `400400`; AuthorityCheck; commit `90bc00b43`). Independent review: **NOT_READY** (F1 unit scope, F2 part linkage).
+- 2026-11-23: **D-360 correction** (separate change; `90bc00b43` unchanged): S3-1d-2 is **newsletter editor only** (forum moderator deferred to the Forum phase); the act names the unit (F1); a resolution part must be designate-editor and in effect on the day (F2). RED 4 of 16 → GREEN; Governance unit 254, PostgreSQL 64, Governance guards 13, Architecture 4 known. The rules live in the Application service, not a Domain service (review F4: this plan's §4 S2 / §5 wording was not followed). deptrac does not analyse Governance (review F5). **Open:** whether a part names this person, series and unit (Principal question, D-360). Not accepted. S3-1d-3 (forum coverage) is **not authorised**; whether it follows the Forum deferral is for the Principal (D-360 defers only moderator authority out of S3-1d-2; correction review note 9).
+- 2026-11-23: **D-361** (a designate-editor part names its person, series and unit; checked at recording; compared by AuthorityCheck; parts without them → Unknown). Implemented test-first in the same correction.
 
 ## 10. Next actions
 1. ~~Answer Q-S3D-1 … 6~~ done (D-355 … D-357).

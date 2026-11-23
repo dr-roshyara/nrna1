@@ -128,12 +128,13 @@ abstract class GovernancePostgresTestCase extends MembershipPostgresTestCase
     }
 
     /** A worked-out Resolution of the organ, recorded directly (RecordResolution's own path is covered in step 2's tests). */
-    protected function seedResolution(string $organisation, Organ $organ, string $resolution, string $part, PartType $type, int $day): Resolution
+    /** @param array<string, string>|null $content what the part decided (a designate-editor part names person, series, unit: D-361) */
+    protected function seedResolution(string $organisation, Organ $organ, string $resolution, string $part, PartType $type, int $day, ?array $content = null): Resolution
     {
         $sitting = SittingRef::of('sitting-' . $resolution, Day::of($day), 'evidence:minutes-' . $resolution);
         $recorded = Resolution::record(ResolutionId::fromString($resolution), TenantId::fromString($organisation), $organ->id(), $sitting, Day::of($day),
             ['evidence:minutes-' . $resolution], PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'),
-            [Part::of(PartId::fromString($part), $type, ['decided' => 'yes'], Day::of($day), CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', ['quorum' => 'met']))], $organ);
+            [Part::of(PartId::fromString($part), $type, $content ?? ['decided' => 'yes'], Day::of($day), CompetenceEvaluation::workedOut('art. 9', 'statutes-v3', ['quorum' => 'met']))], $organ);
         $this->store($organisation)->commit(TenantId::fromString($organisation), IdempotencyKey::fromString('seed-' . $resolution), 'seed', new Changes(resolutions: [$recorded]), null);
 
         return $recorded;

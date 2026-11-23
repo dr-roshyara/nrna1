@@ -62,6 +62,11 @@ final readonly class Resolution
                 throw new GovernanceRuleViolation(Violation::DuplicatePart);
             }
             self::requireConsistentAssertion($part->evaluation, $sitting, $recorder, $organ->attachmentsAt($decisionDate));
+            // D-361: a designate-editor part names the person, the series and the unit (checked at recording only;
+            // reconstitution never re-runs it, so parts recorded before the rule are still readable)
+            if ($part->type === PartType::DesignateEditor && EditorDesignation::fromPart($part) === null) {
+                throw new GovernanceRuleViolation(Violation::EditorDesignationIncomplete);
+            }
             $byId[$part->id->value()] = $part;
         }
 
