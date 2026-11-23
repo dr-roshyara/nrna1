@@ -125,9 +125,37 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
             throw $e;
         }
         $this->deciding = null;
-        $committed ? $this->db->commit() : $this->db->rollBack();
+        if (!$committed) {
+            $this->db->rollBack();
+
+            return $result;
+        }
+        try {
+            $this->db->commit();
+        } catch (\Throwable $commitFailure) {
+            $this->forgetFailedCommit();
+            throw $commitFailure;   // the caller sees the real COMMIT failure; no retry here (a replay by key settles it)
+        }
 
         return $result;
+    }
+
+    /**
+     * PBDIGIT-399: Laravel's manual commit() lowers its transaction count only after PDO::commit() succeeds, so a failed
+     * COMMIT would leave the count at 1 and the F-R2 guard would refuse every later decision on this connection. If the
+     * server rejected the COMMIT it has already ended the transaction (rollBack() then makes no PDO call and the count
+     * returns to 0). If the connection is lost, rollBack() throws; Laravel resets the count to 0 **only when it
+     * recognises that error as a lost connection** (LostConnectionDetector), otherwise the count can stay at 1 until the
+     * connection is purged at the end of the request or job attempt. The rollback's exception is swallowed here so that
+     * it cannot hide the COMMIT failure. Nothing is assumed about whether a lost COMMIT reached the database.
+     */
+    private function forgetFailedCommit(): void
+    {
+        try {
+            $this->db->rollBack();
+        } catch (\Throwable) {
+            // the connection is unusable; the COMMIT failure being rethrown is what matters
+        }
     }
 
     public function commit(TenantId $organisation, IdempotencyKey $key, string $fingerprint, Changes $changes, ?string $recordingEvidence): void

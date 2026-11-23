@@ -2218,4 +2218,12 @@ Explicit Principal answers of 2026-11-21, recorded as [PA] in `docs/publicdigit/
 
 **Unchanged by D-341 … D-349:** D-214 (nine canonical bounded contexts) and D-266 (Membership S2 → Governance S3 → Organisation S4 → Forum S5 → Newsletter S6).
 
-**Next free: D-350.**
+### 11.190 Decision D-350 (PBDIGIT-399: implementation approval for the Governance failed-COMMIT cleanup)
+
+Explicit Principal decisions of 2026-11-22 on the PBDIGIT-399 decision package. **An implementation approval, not a business rule.** Development and test only.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-350 | **(1, Option A) The minimal Governance-only correction is approved, test-first:** after a failed COMMIT, `PostgresGovernanceStore::decide()` cleans up Laravel's transaction state and rethrows the original failure; a cleanup failure never hides it; no automatic retry; atomicity, request-key/fingerprint idempotency, F-R2, locking and D-337 unchanged; no Membership, Platform or shared-component change; no schema change. **(2, Option A)** Session A's PBDIGIT-399 wording is approved, with the qualification that the G2 test (backend terminated **before** COMMIT is sent) does not prove the ambiguous case of a successful COMMIT whose answer is lost. **Not authorised:** commit, push, merge, deployment, production migration; PBDIGIT-399 stays open until independent review and Principal acceptance. D-214, D-266, D-347, D-348 unchanged. **(3) Accepted 2026-11-23** for development and test after two independent reviews (`docs/publicdigit/architecture/reviews/2026-11-23-pbdigit399-independent-review.md`, `…-final-independent-review.md`), with its limitations recorded in PBDIGIT-399; not production readiness. | Principal, 2026-11-22: "Implementation: Option A — implement the minimal Governance-only transaction correction, test-first"; "Documentation: Option A — approve Session A's proposed PBDIGIT-399 wording, with the qualification …" |
+
+**Next free: D-351.**

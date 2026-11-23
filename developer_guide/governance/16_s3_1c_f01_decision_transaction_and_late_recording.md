@@ -103,6 +103,35 @@ if ($this->routed->current()?->value() !== $organisation->value()) {
 ```
 **Administrator note:** none. No configuration, migration or deployment step; a registry status change (e.g. `migration-failed`) still stops the next request or job at routing.
 
+## When COMMIT itself fails (PBDIGIT-399, D-350)
+**Why it needs handling.** Laravel 12's manual `commit()` lowers its transaction count only after `PDO::commit()` succeeds. Without cleanup, a failed COMMIT leaves the count at 1. For the rest of that request or job attempt, the F-R2 guard refuses every later `decide()`, and Laravel stops reconnecting after a lost connection. The connection is purged when the attempt ends, so this never outlives the attempt.
+
+```php
+// PostgresGovernanceStore::decide, after $work
+if (!$committed) { $this->db->rollBack(); return $result; }
+try {
+    $this->db->commit();
+} catch (\Throwable $commitFailure) {
+    $this->forgetFailedCommit();   // rollBack(); its own failure is swallowed
+    throw $commitFailure;          // the caller sees the real COMMIT failure
+}
+```
+- **The database rejected the COMMIT** (for example a deferred constraint): the server has already rolled back, so `rollBack()` makes no PDO call and only resets Laravel's count. The outcome is known: nothing recorded.
+- **The connection was lost:** `rollBack()` throws. Laravel resets the count to 0 **only when it recognises that error as a lost connection** (`LostConnectionDetector`, `ManagesTransactions::handleRollBackException`). An unrecognised message (for example a translated server message) leaves the count at 1 until the connection is purged at the end of the request or job attempt. That residual case is not fixed by D-350. The rollback's exception is swallowed so it cannot replace the COMMIT failure. Whether a COMMIT that was already sent reached the database is **unknown**, and nothing here assumes either answer.
+- **Laravel's own reconnect works again** once the count is 0: a later query or `beginTransaction()` on the same connection reconnects automatically (framework default, `Connection::handleQueryException`, `handleBeginTransactionException`). That is not a retry of the decision.
+- **No automatic retry of the decision.** The caller (request or job) fails; a retry with the **same request key** on a fresh connection either replays the recorded decision or records it once (primary key `(organisation_id, idempotency_key)`).
+
+**Tests** (`PostgresCommitFailureTest`):
+- **G1** proves the rejected-COMMIT case.
+- **G2** proves a connection lost **before** COMMIT is sent (a known rollback; it asserts the killed backend is gone before COMMIT), and a single recording on replay.
+- **Not proven:** a successful COMMIT whose answer is lost.
+
+```bash
+MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
+  bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Governance/Organisational/PostgresCommitFailureTest.php
+```
+Membership is not affected: its writes use Laravel's `transaction()` helper, which already handles a failed commit.
+
 ## Pitfalls
 - Never read Governance state for a decision outside `decide()`; never call another context inside it.
 - Never take a Governance row lock before the head.

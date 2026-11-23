@@ -1,0 +1,26 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FF                                                                  2 / 2 (100%)
+
+Time: 00:09.534, Memory: 24.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresCommitFailureTest::test_g1_a_commit_the_database_rejects_is_rethrown_and_leaves_a_clean_usable_connection
+no transaction is left open after a failed COMMIT
+Failed asserting that 1 is identical to 0.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresCommitFailureTest.php:68
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresCommitFailureTest::test_g2_a_connection_lost_before_commit_is_sent_is_rethrown_and_a_replay_on_a_fresh_connection_records_once
+the old connection keeps no transaction count after the lost COMMIT
+Failed asserting that 1 is identical to 0.
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresCommitFailureTest.php:103
+
+FAILURES!
+Tests: 2, Assertions: 4, Failures: 2, Deprecations: 1.

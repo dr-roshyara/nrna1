@@ -1,0 +1,25 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+DD                                                                  2 / 2 (100%)
+
+Time: 00:16.834, Memory: 24.00 MB
+
+2 tests triggered 1 PHP deprecation:
+
+1) <repo>/config/database.php:66
+Constant PDO::MYSQL_ATTR_SSL_CA is deprecated since 8.5, use Pdo\Mysql::ATTR_SSL_CA instead
+
+Triggered by:
+
+* Tests\Feature\Contexts\Governance\Organisational\PostgresCommitFailureTest::test_g1_a_commit_the_database_rejects_is_rethrown_and_leaves_a_clean_usable_connection
+  <repo>/tests/Feature/Contexts/Governance/Organisational/PostgresCommitFailureTest.php:45
+
+* Tests\Feature\Contexts\Governance\Organisational\PostgresCommitFailureTest::test_g2_a_connection_lost_before_commit_is_sent_is_rethrown_and_a_replay_on_a_fresh_connection_records_once
+  <repo>/tests/Feature/Contexts/Governance/Organisational/PostgresCommitFailureTest.php:78
+
+OK, but there were issues!
+Tests: 2, Assertions: 13, Deprecations: 1.
