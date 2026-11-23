@@ -42,7 +42,7 @@ for each editor office of exactly this series AND unit:                         
       none, or a rule effect → Unknown(basis-not-established)   (D-357, D-358)
 nothing authorises → Unknown if any term's basis could not be established, else NotAuthorised(no-valid-term)
 ```
-- **D-361: a designate-editor part names its person, series and unit** as defined fields (`EditorDesignation::PERSON`, `SERIES`, `UNIT`, a unit id of the organisation). `Resolution::record` refuses one without them (`editor_designation_incomplete`); `EditorDesignation::fromPart($part)->designates($holder, $officeKind)` is what AuthorityCheck compares. Parts recorded before the rule keep working as records (reconstitution never re-checks) but answer Unknown.
+- **D-361: a designate-editor part names its person, series and unit** as defined fields (`EditorDesignation::PERSON`, `SERIES`, `UNIT`; the unit is meant to be a unit id of the organisation, but at recording only "present and not blank" is checked, so a wrong unit is found only when AuthorityCheck answers NotAuthorised; PBDIGIT-411). `Resolution::record` refuses one without them (`editor_designation_incomplete`); `EditorDesignation::fromPart($part)->designates($holder, $officeKind)` is what AuthorityCheck compares. Parts recorded before the rule keep working as records (reconstitution never re-checks) but answer Unknown.
 - **Not general action-type matching:** the F2 type check is the specific approved appointment-evidence check. D-300 option B stays undecided.
 - **No software role is ever consulted.**
 
@@ -97,4 +97,4 @@ php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture --filter 'Gov
 - The recording path for TERMS (`BasisResolver` at StartTenure) does not yet apply the F2/D-361 checks: PBDIGIT-410. (The recording path for RESOLUTIONS does: a designate-editor part without person, series and unit is refused.)
 - When recording a designate-editor part, state `person`, `series` and `unit` (the unit id), or the resolution is refused.
 
-**Traceability:** plan `docs/plans/20261123-0904-…` §3 item 2 · D-58, D-145, D-148, D-202, D-300, D-352, D-357, D-358, D-359, **D-360, D-361** · thin slice §6.2 · reviews `2026-11-23-s3-1d-2-independent-review.md` · PBDIGIT-389, PBDIGIT-410 · original commit `90bc00b43`.
+**Traceability:** plan `docs/plans/20261123-0904-…` §3 item 2 · D-58, D-145, D-148, D-202, D-300, D-352, D-357, D-358, D-359, **D-360, D-361** · thin slice §6.2 · reviews `2026-11-23-s3-1d-2-independent-review.md`, `…-correction-independent-review.md`, `…-d361-supplementary-independent-review.md` · PBDIGIT-389, PBDIGIT-410, PBDIGIT-411 · original commit `90bc00b43`.
