@@ -1,0 +1,53 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+EEEEEEE                                                             7 / 7 (100%)
+
+Time: 00:23.879, Memory: 26.00 MB
+
+There were 7 errors:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_close_then_read_is_closed_and_covers_everything_recorded_before_the_question
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:28
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:53
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_an_organisation_with_no_recording_yet_is_closed_by_the_question
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeState" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:63
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_t1_5_i_a_busy_head_is_not_waited_for_and_the_answer_is_not_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:28
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:69
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_t1_5_ii_a_clock_regression_gives_no_advance_and_the_answer_is_not_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:28
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:95
+
+5) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_an_earlier_knowledge_state_is_refused_on_the_real_database
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeState" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:105
+
+6) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_the_question_is_never_asked_inside_an_open_transaction
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:28
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:113
+
+7) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_production_wiring_answers_for_the_routed_organisation_only
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeState" not found
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:127
+
+ERRORS!
+Tests: 7, Assertions: 4, Errors: 7, Deprecations: 1.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED — all open questions answered (D-355 … D-357, 2026-11-23); awaiting the Principal's final approval and a separate implementation go.** No implementation is authorised. |
+| **Status** | **APPROVED by the Principal 2026-11-23** ("approve the plan"); open questions answered (D-355 … D-357). **Go given for S3-1d-1 only** (2026-11-23); S3-1d-2 … 4 each need their own go. |
 | **Story** | PBDIGIT-389 (Governance S3-1), slice S3-1d; register GOV-04 |
 | **Order** | D-351 step 1 (S3-1d ∥ Identity I-4), amending D-266 |
 | **Preconditions met** | S3-1a (D-295), S3-1b (D-328), S3-1c (D-340), PBDIGIT-399 accepted; K-7 placed in S3-1d (D-347); D-58 kept (D-352) |
@@ -68,7 +68,7 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 | S8 | K-7 answers the **platform default** with its label while no written rule can exist; organisation-specific rules arrive with S3-2 | [AD] D-168, D-347 |
 
 ## 5. Task checklist (strict TDD; RED shown before code; each slice its own commit after approval)
-- [ ] **S3-1d-1:**
+- [x] **S3-1d-1: done 2026-11-23** (RED → GREEN; guide `17`; evidence `docs/publicdigit/governance/evidence/2026-11-23-s3-1d-1/`):
   - RED unit: `GovernanceKnowledge` contract with a double.
   - RED PostgreSQL: close-then-read returns the committed boundary; a busy head (NOWAIT) uses the stored boundary (T1-5 (i)); a clock regression does not advance (T1-5 (ii)).
   - GREEN: Infrastructure adapter over `GovernanceDecisionLogCloser`.
@@ -131,7 +131,8 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 
 ## 9. Progress
 - 2026-11-23: plan written (Session A). Nothing implemented.
-- 2026-11-23: open questions answered (D-355 … D-357). Final approval and the go pending.
+- 2026-11-23: open questions answered (D-355 … D-357). Plan approved; go for S3-1d-1.
+- 2026-11-23: **S3-1d-1 implemented and tested** (unit 8, PostgreSQL 7; Governance unit 235, Governance PostgreSQL 54, Architecture 4 known, deptrac 0). Not accepted; S3-1d-2 needs its go.
 
 ## 10. Next actions
 1. ~~Answer Q-S3D-1 … 6~~ done (D-355 … D-357).

@@ -20,6 +20,7 @@ The new Governance model (D-277) lives in `app/Contexts/Governance/{Domain,Appli
 | 14 | [S3-1c step 5: the outbox, the relay and idempotent receivers](14_s3_1c_5_outbox_relay_and_idempotent_receivers.md) | 2026-11-19, D-333, D-335 |
 | 15 | [S3-1c step 6: the interim root-unit UnitsAsAt, and the N-1 tests](15_s3_1c_6_interim_root_unit_and_n1_tests.md) | 2026-11-19, D-276, D-280, D-335 |
 | 16 | [S3-1c F-01: the decision transaction (A2) and no late office or term (Option A)](16_s3_1c_f01_decision_transaction_and_late_recording.md) | 2026-11-20, D-337 |
+| 17 | [S3-1d-1: the knowledge boundary every Governance query reads](17_s3_1d_1_knowledge_boundary_for_queries.md) | 2026-11-23, D-216 A-01, D-357 |
 
 **Plan:** `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` (approved D-278).
 **Status:** S3-1a **accepted** (D-295). S3-1b **implemented**, corrected under D-300 … D-302, D-304 … D-306 and B-1 (2026-11-19), and **accepted for development and test (D-328, 2026-11-19; B-1 closed after independent re-review)**. **S3-1c (guides 10 … 15) implemented and tested 2026-11-19 (D-335); awaiting independent review and Principal acceptance.** S3-1c … S3-1e are **not authorised**.

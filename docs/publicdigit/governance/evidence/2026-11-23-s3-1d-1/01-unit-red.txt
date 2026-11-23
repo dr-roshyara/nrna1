@@ -1,0 +1,53 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEE                                                            8 / 8 (100%)
+
+Time: 00:00.065, Memory: 14.00 MB
+
+There were 8 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_a_boundary_that_reaches_the_request_moment_is_closed_and_carries_that_boundary
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:50
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_a_boundary_equal_to_the_request_moment_is_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:59
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_an_older_boundary_after_a_busy_head_or_a_clock_regression_is_not_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:64
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_an_organisation_never_closed_is_not_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:73
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_an_earlier_knowledge_state_is_refused_because_governance_keeps_current_state_only
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:81
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_a_knowledge_state_between_the_request_moment_and_the_boundary_is_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQuery" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:89
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_a_knowledge_state_beyond_the_boundary_is_not_closed
+Error: Class "App\Contexts\Governance\Application\Organisational\KnowledgeState" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:97
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\KnowledgeBoundaryQueryTest::test_each_question_closes_once_then_reads
+Error: Interface "App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:27
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/KnowledgeBoundaryQueryTest.php:103
+
+ERRORS!
+Tests: 8, Assertions: 0, Errors: 8.

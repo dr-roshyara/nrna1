@@ -31,6 +31,8 @@ final class GovernanceOrganisationalServiceProvider extends ServiceProvider
         }
         // step 6: the interim root-unit-only answer (D-276 A′, D-280), until Organisation S4 replaces it
         $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\UnitsAsAt::class, InterimRootUnitsAsAt::class);
+        // S3-1d-1: the one knowledge boundary every Governance query reads (close, then read; D-216 A-01 / G-Q1)
+        $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge::class, RoutedGovernanceKnowledge::class);
     }
 
     /** D-333: Governance owns the hydrators of the events it produces (Event Registry, ADR-T3). */

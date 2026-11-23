@@ -1,0 +1,25 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+DDFDDDD                                                             7 / 7 (100%)
+
+Time: 00:26.469, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresGovernanceKnowledgeTest::test_t1_5_i_a_busy_head_is_not_waited_for_and_the_answer_is_not_closed
+the stored boundary is older than the question: never a guess
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\KnowledgeState Enum #5614 (NotClosed, 'boundary-not-closed')
++App\Contexts\Governance\Application\Organisational\KnowledgeState Enum #5619 (Closed, 'closed')
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresGovernanceKnowledgeTest.php:80
+
+FAILURES!
+Tests: 7, Assertions: 18, Failures: 1, Deprecations: 1.
