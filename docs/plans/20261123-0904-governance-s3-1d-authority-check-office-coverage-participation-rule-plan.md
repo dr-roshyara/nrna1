@@ -136,8 +136,8 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 
 ## 10. Next actions
 1. ~~Answer Q-S3D-1 … 6~~ done (D-355 … D-357).
-2. The Principal's final approval of this plan.
-3. A separate go, then S3-1d-1 (test-first).
+2. ~~Final approval~~ given 2026-11-23. ~~S3-1d-1~~ done (`9945aed07`; independent review `S3_1D_1_READY_WITH_NON_BLOCKING_NOTES`).
+3. **Before S3-1d-2:** the Principal's decision on how a term's basis is stored and explained (readiness finding, 2026-11-23), then the go for S3-1d-2.
 4. In parallel and separately: an EP-01 plan for the minimum organisation calendar (D-356).
 
 **Traceability:** D-58, D-60, D-145, D-150, D-157 (thin slice §3, §6), D-161, D-167, D-168, D-171, D-202, D-210 §4, D-216 (blueprint rev 4 §4, §8), D-238, D-291, D-300, D-336, D-337, D-338, D-347, D-350, D-351, D-352; ARB-1; PBDIGIT-389, PBDIGIT-395.

@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-23, Session A): **Order changed (D-351); S3-1c accepted; S3-1d-1 implemented; S3-1d-2 waiting**
+- **Accepted / decided since 2026-11-19:** S3-1c accepted (D-340); PBDIGIT-399 done (commit `18d8b2893`); D-341 … D-349 (IR-P-04, P-2, P-3a, P-7); D-350; **D-351 new order** (S3-1d ∥ I-4 → S3-1e + Membership completion → Newsletter R1 at the root unit → Organisation S4 → Newsletter R2 → Forum); D-352 (D-58 kept); D-353 (counsel brief for U-3 prepared, not sent); D-354 (newsletter address = the organisation's member profile); D-355 … D-357 (S3-1d answers; minimum calendar brought forward). Next free decision: **D-358**.
+- **S3-1d plan approved** (`docs/plans/20261123-0904-…`). **S3-1d-1** (knowledge boundary) implemented and tested, commit `9945aed07`, guide `governance/17`; **not accepted**; independent review in progress.
+- **S3-1d-2 (AuthorityCheck) not started:** readiness found that a term's basis is not stored (only in the `TenureStarted` event), so the contract's citation and decision reference cannot be answered: **a Principal decision is needed** before S3-1d-2.
+- **Not authorised:** S3-1d-2 … 4, S3-1e, I-4, the calendar plan (D-356), Newsletter, S4. Nothing pushed.
+
 ## 📍 UPDATE (2026-11-19, Session A): **Governance S3-1c implemented and tested (D-335); D-336 recorded**
 - S3-1c (PBDIGIT-389) steps 1–7 committed (`2aacfe9c8` … `1370175b8`); guides `governance/10` … `15`; evidence `docs/publicdigit/governance/evidence/2026-11-19-pbdigit389-s3-1c/`. **Not accepted: independent review next.**
 - **D-336 (PL-13, A):** refusing days before registration deferred to Organisation S4 (guide `organisation/01`).

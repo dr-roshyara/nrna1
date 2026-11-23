@@ -20,7 +20,7 @@ No Domain change, no migration, no Laravel in the Application layer.
 | Rule | Why | Source |
 |---|---|---|
 | **Close, then read**, once per question; nothing cached | all three queries asked at one τ read one boundary (GQ-3) | D-216 A-01, G-Q1 (a), (b) |
-| **The clock is read before closing**; closed only if the boundary ≥ that moment | a busy head (NOWAIT) or a clock regression returns an **older** boundary; answering from it would be a guess | G-Q1 (d); T1-5 (i), (ii) |
+| **The clock is read before closing**; closed only if the boundary ≥ that moment | a busy head (NOWAIT) or a clock regression gives **no advance**; the answer is closed only if the stored boundary still reaches the request moment (a boundary set ahead of the clock still does, and is sound under A-01). Answering from an older boundary would be a guess | G-Q1 (d); T1-5 (i), (ii) |
 | An earlier knowledge state is **refused** (`HistoryNotKept`) | Governance stores current state only (no per-fact "known since") | **D-357** (Q-S3D-2 = A) |
 | Never inside an open transaction | a close must commit on its own (S3-1c closer convention) | S3-1c; F-R2 |
 | Every state reports the boundary read | consumers can store it as evidence (D-202) | D-202 |
@@ -37,7 +37,7 @@ public function asKnownNow(TenantId $organisation): KnowledgeBoundary
 }
 // asKnownAt($organisation, $tau): tau < requestedAt → historyNotKept; else closed only if closedThrough ≥ tau
 ```
-Why "boundary ≥ request moment" is enough: every recording holds the decision-log head lock and is refused at or before `closed_through` (S3-1c). After a close at t, nothing can still be recorded at or before t. So the current state *is* the knowledge as at the request moment.
+Why "boundary ≥ request moment" is enough: every recording holds the decision-log head lock and is refused at or before `closed_through` (S3-1c). After a close at t, nothing can still be recorded at or before t. So the current state **contains all knowledge up to the request moment** (and possibly recordings committed after the close). That is never a negative answer from incomplete knowledge (D-357).
 
 ## How the later slices use it (S3-1d-2 … 4)
 | Query | `Closed` | `NotClosed` / `HistoryNotKept` |
@@ -64,6 +64,7 @@ MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6
 - **Evidence:** `docs/publicdigit/governance/evidence/2026-11-23-s3-1d-1/`. RED (classes missing), GREEN, and a mutant (dropping "≥ request moment") caught by 2 unit tests and the busy-head test.
 
 ## Pitfalls
+- **Use `asKnownNow` in the queries** (S3-1d-2 … 4). `asKnownAt` refuses any τ before the request moment, and a caller cannot know that moment in advance; a τ computed by the caller is almost always refused (review F4, 2026-11-23).
 - Don't compute "now" in PHP and compare it with the boundary: use the database clock (`requestedAt`), as the closer does.
 - Don't call it inside the decision transaction (`decide()`): it refuses. Queries are separate from recordings.
 - Don't treat `NotClosed` as "no". Each query has its own indeterminate answer (table above).
