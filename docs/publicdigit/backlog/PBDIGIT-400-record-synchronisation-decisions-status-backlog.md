@@ -1,6 +1,6 @@
 # PBDIGIT-400: synchronise the project records with the committed code (decision record, status file, backlog labels)
 
-**Status:** IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) · **first handover done by Session A:** D-337 … D-349 recorded and committed (`1dbd1c3a5`, with `789f57255`, `4ca6df83c`, `991d878f8`); **second handover (D-Q1, PG-1 … PG-4, PG-13, G-30) pending: none of them has a D-number yet (verified 2026-11-23)**; **not Done** (Principal acceptance outstanding) · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
+**Status:** IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) · **first handover done by Session A:** D-337 … D-349 recorded and committed (`1dbd1c3a5`, with `789f57255`, `4ca6df83c`, `991d878f8`); **second handover (D-Q1, PG-1 … PG-4, PG-13, G-30, G-31, G-32) pending: none of them has a D-number yet (verified 2026-11-23); numbering blocked while D-350 is uncommitted**; **not Done** (Principal acceptance outstanding) · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
 **Found by:** gap audit `docs/publicdigit/architecture/reviews/2026-11-21-publicdigit-architecture-and-development-gap-audit.md` §6 (Records), verified again on 2026-11-21 (post-audit verification).
 
 ## Business problem
@@ -41,7 +41,7 @@ The records that tell every session what is decided and authorised no longer mat
 - **Not recorded as decisions:** the proposed `SuppliedPlacementInformation` schema; the Organisation pending-request model; ARB recommendations; the unresolved import policies; the earlier Forum answers (P-11 etc.), unless the Principal confirms them.
 - **This story's own status** is updated by Session C from Session A's report, so Session A need not edit Session C's file.
 
-## Second handover to Session A (2026-11-22, extended 2026-11-23): D-Q1, PG-1 … PG-4, PG-13 and G-30
+## Second handover to Session A (2026-11-22, extended 2026-11-23): D-Q1, PG-1 … PG-4, PG-13, G-30, G-31 and G-32
 
 **Formalise with the next available decision numbers.** Inspect the decision record yourself: **no number is assumed by Session C** (an earlier reading showed "Next free: D-350", which may have changed). Source: the validation report `docs/publicdigit/architecture/reviews/2026-11-22-stakeholder-gap-validation-and-journey-analysis.md` §4.5 (wording) and §12.
 
@@ -62,21 +62,31 @@ The records that tell every session what is decided and authorised no longer mat
 - **B5. PG-13, Option A (third instruction, 2026-11-22):** when a member challenges a rule's legitimacy, no tribunal is designated, and the written rules do not expressly permit the rule-making body to review its own rule, **the challenge waits**: the challenged rule stays in force; the member is informed that no authorised reviewer exists; the challenge waits until the organisation provides a competent reviewer. Principal's words: "My Principal decision for PG-13 is Option A — the challenge waits." Source: validation report §4.5, "PG-13 decided".
    - **Wording caution:** PG-13 A names the member's information only. Do **not** add an organisation reminder (G-28), a time limit or an escalation. Later reviewers are governed by B6 (G-30), not by PG-13.
 - **B6. G-30, Option B (Principal, 2026-11-23):** a newly appointed, genuinely independent and competent reviewer may hear a challenge already waiting under PG-13; the member need not resubmit it; a rule-making body **cannot** acquire authority to review its own challenged rule by changing its rules after the challenge was submitted; the later appointment does not change the substantive rules applicable to the original decision (PG-2). PG-2, PG-3, PG-4, PG-13, D-53 and D-71 are unchanged. Source: validation report §4.6.
-   - **Wording caution:** do **not** define "independent" (G-31) and do **not** extend G-30 beyond PG-13 challenges (G-32).
+   - **Wording caution:** do **not** define "independent" (G-31 leaves it to the organisation). The scope is extended by B8 (G-32), not by B6 itself.
+- **B7. G-31, Option C (Principal, 2026-11-23):** where the applicable organisation rules are silent about reviewer independence, the challenge **stays waiting** until the organisation's rules define the independence requirement. PublicDigit imposes no default test; a separate body, different membership or no member overlap does not by itself establish independence; PublicDigit never appoints, certifies or selects a reviewer. Source: validation report §4.7.
+   - **Wording caution:** record it in the Principal's words. **Do not resolve G-33** (whether independence is required only of later reviewers, or also of review bodies recorded at onboarding).
+- **B8. G-32, Option A (Principal, 2026-11-23):** the later-reviewer principle applies to **all** waiting challenges, not only PG-13 rule challenges, including PG-1 C cases (outside the recorded arrangements; a named body that ceased to exist). The challenge proceeds without resubmission once a competent, authorised reviewer becomes available; any applicable independence requirement must be met (**G-32 does not override G-31**); D-167 is preserved. Source: validation report §4.7.
 
 **Ready-to-record text (Session C's proposal for the decision-record rows; Session A assigns the numbers):**
 
 | # | Decision | Provenance |
 |---|---|---|
 | D-nnn | **(PG-13, Option A) A rule challenge with no competent reviewer waits.** When a member challenges a rule's legitimacy, no tribunal or other competent reviewer is designated, and the written rules do not expressly permit the rule-making body to review its own rule, the challenge is recorded and **waits**: the rule stays in force (D-71); the member is informed that no authorised reviewer exists; no automatic stay, escalation, deadline or fallback reviewer; PublicDigit appoints no reviewer (D-311). An organisation reminder is **not** part of this decision (G-28 open). | Principal, 2026-11-22 [PA], validation report §4.5 |
-| D-nnn+1 | **(G-30, Option B) A later independent reviewer may hear a pending challenge; no retrospective self-review.** If the organisation later appoints a genuinely independent and competent reviewer, it may hear a challenge waiting under D-nnn without resubmission. A rule-making body cannot acquire authority to review its own challenged rule by a rule change made after the challenge was submitted. The substantive rules remain those at the original decision date (PG-2). "Independent" is not defined by this decision (G-31); its scope beyond PG-13 challenges is open (G-32). D-53 unchanged. | Principal, 2026-11-23 [PA], validation report §4.6 |
+| D-nnn+1 | **(G-30, Option B) A later independent reviewer may hear a pending challenge; no retrospective self-review.** If the organisation later appoints a genuinely independent and competent reviewer, it may hear a challenge waiting under D-nnn without resubmission. A rule-making body cannot acquire authority to review its own challenged rule by a rule change made after the challenge was submitted. The substantive rules remain those at the original decision date (PG-2). "Independent" is defined by the organisation's rules (D-nnn+2); the scope is all waiting challenges (D-nnn+3). D-53 unchanged. | Principal, 2026-11-23 [PA], validation report §4.6 |
+| D-nnn+2 | **(G-31, Option C) Independence is defined by the organisation.** Where the applicable rules are silent about reviewer independence, the challenge stays waiting until the organisation's rules define the requirement. PublicDigit imposes no default test of independence; a separate body, different membership or no member overlap does not by itself establish it; PublicDigit never appoints, certifies or selects a reviewer (D-311, D-166). Waiting may continue until the rules are clarified. Whether independence is also required of review bodies recorded at onboarding is open (G-33). | Principal, 2026-11-23 [PA], validation report §4.7 |
+| D-nnn+3 | **(G-32, Option A) Later reviewer availability applies to all waiting challenges.** D-nnn+1's later-reviewer principle covers every waiting challenge, including those outside the recorded arrangements or whose named reviewing body ceased to exist (PG-1 C). The challenge proceeds without resubmission when a competent, authorised reviewer becomes available; any applicable independence requirement must be met (D-nnn+2 is not overridden). Consistent with D-167. | Principal, 2026-11-23 [PA], validation report §4.7 |
 
-**Numbering observed by Session C on 2026-11-23 (not assumed):** the working tree shows "Next free: D-351", but D-350 is **uncommitted** Session A work, and D-Q1 and PG-1 … PG-4 (A, B1–B4) are also still unnumbered. The order is Session A's to set.
+**Numbering observed by Session C on 2026-11-23 (not assumed), re-checked at the G-31 / G-32 step:**
+- the committed decision record (`1dbd1c3a5`) ends with "Next free: D-350";
+- the working tree adds **uncommitted** D-350 (Session A, PBDIGIT-399) and "Next free: D-351"; `DEVELOPMENT-STATUS.md` (also uncommitted) says the same;
+- D-Q1 and PG-1 … PG-4 (A, B1–B4) are still unnumbered and come **before** B5–B8 in this handover.
+
+**Formal numbering is therefore blocked** until D-350 is committed and the order of A, B1 … B8 is set. Session C did not edit the decision record.
 
 **Do not resolve, and do not record as decided:**
 - **PG-14:** whether and when organisations **already served** must record review arrangements (they are **neither exempt nor immediately blocked** by anything recorded);
 - **PG-15:** whether D-53's moderator recusal survives D-167 as a separate rule;
-- G-24, G-26a, G-26b, G-27, G-28, G-29, **G-31** (what "independent" means when the rules are silent), **G-32** (whether G-30 covers challenges waiting under PG-1 C);
+- G-24, G-26a, G-26b, G-27, G-28, G-29, **G-33** (whether independence is required only of later reviewers, or also of review bodies recorded at onboarding);
 - the related question whether recording **no** challengeable category satisfies the onboarding block (validation report §12a).
 
 **Wording cautions:**
@@ -100,7 +110,7 @@ The decision record, the status file and the backlog labels say the same thing a
 - The PBDIGIT-355 and 340 status lines match their commits and acceptance state.
 - Each untracked review file is either committed or explicitly left untracked with a reason.
 - Each [PA] answer is either a D-number or explicitly still pending.
-- **(added 2026-11-23)** D-Q1, PG-1 … PG-4, PG-13 and G-30 each have a unique D-number in the committed decision record; the validation report, PBDIGIT-405 and this story cite those numbers instead of [PA].
+- **(added 2026-11-23)** D-Q1, PG-1 … PG-4, PG-13, G-30, G-31 and G-32 each have a unique D-number in the committed decision record; the validation report, PBDIGIT-405 and this story cite those numbers instead of [PA].
 
 ## Tests
 None (documentation). Verification is a `git status` / `git diff HEAD` check.

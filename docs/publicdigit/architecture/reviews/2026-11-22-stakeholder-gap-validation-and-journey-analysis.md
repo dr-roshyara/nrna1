@@ -5,10 +5,10 @@
 | **Date** | 2026-11-22 |
 | **Commission** | "Session C — Stakeholder Architecture Gap Validation and End-to-End Journey Analysis" (the Principal) |
 | **Principal clarification (2026-11-22; confirmation of existing direction, not a new decision)** | **D-214 stays: 13 canonical bounded contexts.** The six product areas (Identity, Geography, Organisational, Membership, Membership Forum, Newsletter) are **delivery groupings**, not replacement contexts. **D-266 stays:** Membership S2 → Governance S3 → Organisation S4 → Forum S5 → Newsletter S6. Identity may proceed independently where authorised; Geography prerequisites in parallel where safe and authorised. No accepted decision is reopened; nothing is authorised by this. |
-| **Principal decisions recorded** | **PG-1 … PG-4 [PA], 2026-11-22** (§4.5); awaiting formal D-numbers (Session A, PBDIGIT-400). **PG-13 = Option A [PA], 2026-11-22 (later instruction): the challenge waits** (§4.5, "PG-13 decided"). **G-30 = Option B [PA], 2026-11-23: a later independent reviewer may hear a pending challenge; no retrospective self-review** (§4.6). Both await their D-numbers. |
+| **Principal decisions recorded** | **PG-1 … PG-4 [PA], 2026-11-22** (§4.5); awaiting formal D-numbers (Session A, PBDIGIT-400). **PG-13 = Option A [PA], 2026-11-22 (later instruction): the challenge waits** (§4.5, "PG-13 decided"). **G-30 = Option B [PA], 2026-11-23: a later independent reviewer may hear a pending challenge; no retrospective self-review** (§4.6). **G-31 = Option C and G-32 = Option A [PA], 2026-11-23** (§4.7). All four await their D-numbers. |
 | **Principal direction applied** | **D-Q1 = Option B:** each organisation defines, by its own written rules, which decisions may be challenged and which competent body reviews them (2026-11-22; not yet a D-number) |
 | **Reviewer** | Claude (Opus 5.5), Session C, as Principal DDD architect and requirements analyst. **Self-review** of the earlier stakeholder review (`…/2026-11-22-stakeholder-needs-and-architecture-sufficiency-review.md`). |
-| **Provenance and change history** | **(1) Original analysis (2026-11-22):** read-only; created this report only; no other file changed.<br>**(2) Recording PG-1 … PG-4 (2026-11-22):** added §4.5, PG-13, PG-14 and G-24 … G-28 to this report, and **modified two backlog documents**: `docs/publicdigit/backlog/PBDIGIT-400-…` (second handover to Session A) and `docs/publicdigit/backlog/PBDIGIT-405-…` (story S5-f).<br>**(3) Correction pass (2026-11-22):** corrected this report (provenance; non-challengeable versus uncovered categories; the D-53 / PG-4 relationship; the G-02 history; the G-26 split; the risk list), PBDIGIT-400 (D-Q1 kept separate) and PBDIGIT-405 (scope and D-53).<br>**(4) Final integrity pass (2026-11-22):** this report only (risk 1, single G-29 entry, §12a decision brief, the Principal's clarification). PBDIGIT-400 and PBDIGIT-405 were checked and needed no further change in that phase.<br>**(5) PG-13 recorded and Principal corrections A–D (2026-11-22):** this report (PG-13 = A and its implications, new gap G-30; §12 old rows marked historical; §15 dependency wording; risk 1 split; §1 status counts), PBDIGIT-400 (PG-13 handed over) and PBDIGIT-405 (S5-f dependency). Committed as `1bce2989e`.<br>**(6) G-30 recorded (2026-11-23):** this report (§4.6 decision and consistency review; G-31, G-32), PBDIGIT-400 (B6 and a ready-to-record text), PBDIGIT-405 (S5-f). The formal decision record was **not** edited (Session A's file, holding uncommitted D-350).<br>**Never changed in any phase:** code, migrations, contracts, the decision record, register rows, Git history. **No commit. No test run.** |
+| **Provenance and change history** | **(1) Original analysis (2026-11-22):** read-only; created this report only; no other file changed.<br>**(2) Recording PG-1 … PG-4 (2026-11-22):** added §4.5, PG-13, PG-14 and G-24 … G-28 to this report, and **modified two backlog documents**: `docs/publicdigit/backlog/PBDIGIT-400-…` (second handover to Session A) and `docs/publicdigit/backlog/PBDIGIT-405-…` (story S5-f).<br>**(3) Correction pass (2026-11-22):** corrected this report (provenance; non-challengeable versus uncovered categories; the D-53 / PG-4 relationship; the G-02 history; the G-26 split; the risk list), PBDIGIT-400 (D-Q1 kept separate) and PBDIGIT-405 (scope and D-53).<br>**(4) Final integrity pass (2026-11-22):** this report only (risk 1, single G-29 entry, §12a decision brief, the Principal's clarification). PBDIGIT-400 and PBDIGIT-405 were checked and needed no further change in that phase.<br>**(5) PG-13 recorded and Principal corrections A–D (2026-11-22):** this report (PG-13 = A and its implications, new gap G-30; §12 old rows marked historical; §15 dependency wording; risk 1 split; §1 status counts), PBDIGIT-400 (PG-13 handed over) and PBDIGIT-405 (S5-f dependency). Committed as `1bce2989e`.<br>**(6) G-30 recorded (2026-11-23):** this report (§4.6 decision and consistency review; G-31, G-32), PBDIGIT-400 (B6 and a ready-to-record text), PBDIGIT-405 (S5-f). The formal decision record was **not** edited (Session A's file, holding uncommitted D-350). Committed as `63b758b6d`.<br>**(7) G-31 and G-32 recorded (2026-11-23):** this report (§4.7; G-33), PBDIGIT-400 (B7, B8), PBDIGIT-405 (S5-f). Formal decision record again **not** edited: D-350 still uncommitted (stop condition).<br>**Never changed in any phase:** code, migrations, contracts, the decision record, register rows, Git history. **No commit. No test run.** |
 | **Labels** | [V] verified this session (path:line) · [R] reported by a record · [I] inferred · [P] proposed · **NE** = not evidenced in the reviewed repository · **NFV** = not fully verified, further inspection required |
 | **Knowledge classes** | **Established** (accepted decision or requirement) · **Inferred** (architecture analysis) · **Unvalidated** (needs real stakeholders) |
 
@@ -198,8 +198,9 @@
 | **G-27** | where the onboarding block is **enforced** (Platform's founding application or registry status, D-185; or Governance's rules on file) without Platform gaining organisational authority | PG-1 | Architecture question | ARB |
 | **G-28** | the **notification** in PG-1 (member and organisation) needs a channel and a record; notifications are undecided (N-1, N-2, A-5) | PG-1 | Requirements gap (depends on Principal decisions N-1, N-2) | Principal, then design |
 | **G-30** | a reviewer designated, or self-review permitted, **after** a challenge was made: may it hear the **pending** challenge? (PG-13 A × PG-2) | PG-13, PG-2 | **DECIDED: Option B [PA], 2026-11-23** (§4.6) | — |
-| **G-31** | **what makes a later reviewer "independent"** (G-30 B) when the organisation's rules do not say, e.g. a tribunal whose members are appointed by, or overlap with, the challenged rule-making body | G-30 | **Unresolved Principal decision** (PublicDigit must not invent a constitutional test) | Principal |
-| **G-32** | **scope of G-30:** it was decided for challenges waiting under PG-13 (rule challenges). Does it also govern other waiting challenges (PG-1 C: outside the arrangements, or the named body ceased to exist)? | G-30, PG-1 | **Unresolved Principal decision** | Principal |
+| **G-31** | **what makes a later reviewer "independent"** (G-30 B) when the organisation's rules do not say, e.g. a tribunal whose members are appointed by, or overlap with, the challenged rule-making body | G-30 | **DECIDED (policy): Option C [PA], 2026-11-23**: the challenge waits until the organisation's rules define independence (§4.7). **Design open** (how a definition is recorded: G-26b, ARB) | — (policy); ARB (design) |
+| **G-32** | **scope of G-30:** it was decided for challenges waiting under PG-13 (rule challenges). Does it also govern other waiting challenges (PG-1 C: outside the arrangements, or the named body ceased to exist)? | G-30, PG-1 | **DECIDED (policy): Option A [PA], 2026-11-23**: the later-reviewer principle applies to all waiting challenges (§4.7). **Design open** (Contestation waiting state, G-03) | — (policy); ARB (design) |
+| **G-33** | **when is independence required?** (a) only for a reviewer appointed **later** to hear a waiting challenge (G-30, G-32); or (b) also for the review bodies an organisation **records at onboarding** (PG-1), so that, under G-31, any challenge waits where the rules name a body but say nothing about independence | G-31, G-32, PG-1 | **Unresolved Principal clarification** | Principal |
 | **G-29** | situation A above: **what a member is told when the decision's category is explicitly not challengeable**, and what happens to an attempted challenge | PG-1 | Requirements gap (member-facing behaviour unspecified) | Principal (product) |
 
 ### 4.6 G-30 decided (Option B) and the PG-13 + G-30 architectural consistency review (2026-11-23)
@@ -241,7 +242,37 @@ Awaiting a D-number (PBDIGIT-400, B6). **PG-13 and G-30 are read together.**
 
 **What must not happen in later design:** the waiting state becoming an implicit determination; PublicDigit selecting or validating a reviewer; Contestation deciding independence itself (G-31 belongs to the organisation's rules, and failing them, to the Principal).
 
-**New gaps from G-30 (not decided):** **G-31** (what counts as "independent" when the rules are silent) and **G-32** (whether G-30 also covers challenges waiting under PG-1 C). For moderation challenges, D-167 already accepts a later designation.
+**New gaps from G-30 (not decided):** **G-31** (what counts as "independent" when the rules are silent) and **G-32** (whether G-30 also covers challenges waiting under PG-1 C). For moderation challenges, D-167 already accepts a later designation. *(Both decided 2026-11-23: §4.7.)*
+
+### 4.7 G-31 and G-32 decided (2026-11-23)
+
+**G-31 decided: Option C [PA], 2026-11-23 — independence must be defined by the organisation.** Where the applicable rules are silent about reviewer independence, **the challenge stays waiting until the organisation's rules define the independence requirement.**
+- PublicDigit imposes **no** default constitutional test of independence.
+- A separate body, different membership or no member overlap does **not** by itself establish independence.
+- PublicDigit never appoints, certifies or selects an independent reviewer (D-311, D-166).
+- Waiting may continue until the organisation clarifies its rules: a deliberate consequence of organisational autonomy.
+
+**G-32 decided: Option A [PA], 2026-11-23 — later reviewer availability applies to all waiting challenges.** The later-reviewer principle of G-30 is not limited to rule challenges under PG-13; it covers **every waiting category**, including PG-1 C cases (a challenge outside the recorded arrangements; a named reviewing body that ceased to exist).
+- A waiting challenge proceeds when a competent and authorised reviewer becomes available; **no resubmission**.
+- The reviewer must meet the applicable competence and authorisation requirements, **and any applicable independence requirement: G-32 does not override G-31.**
+- The ban on retrospective self-review (G-30 B, point 3) is part of the principle being extended. *[I] Session C's reading of "the later-reviewer principle"; to be confirmed when formalised.*
+- D-167 (later designation for moderation challenges) is preserved and consistent.
+
+**How the decisions fit together** (Principal's table, 2026-11-23):
+
+| Decision | Principle |
+|---|---|
+| PG-2 | substantive review rules are those at the original decision date |
+| PG-13 | with no authorised reviewer, a rule challenge waits; the rule stays in force |
+| G-30 B | a genuinely independent, competent reviewer appointed later may hear a PG-13 challenge; no retrospective self-review authority |
+| G-31 C | rules silent about independence → the challenge waits until the organisation defines it |
+| G-32 A | the later-reviewer principle applies to all waiting challenges |
+
+**Consistency check:** PG-2 ↔ G-30 consistent (rules fixed at the decision date; only availability changes). PG-13 ↔ G-32 consistent (G-32 generalises PG-13's ending of the wait). D-167 ↔ G-32 consistent (same principle for moderation). D-71 (the act or rule stays effective while waiting), D-53 (PG-15 open), D-214 and D-266: unchanged. **No conflict found.**
+
+**One clarification needed (G-33, not decided):** the Principal's explanatory example for G-31 ("the organisation's rules name a review body but say nothing about reviewer independence … the challenge waits") reaches **beyond later reviewers**: it would also stop challenges heard by a body the organisation recorded at onboarding (PG-1). If that is intended, PG-1's onboarding arrangements would in practice also need an independence definition, or most challenges would wait. If not, independence is required only where the rules or G-30 require it. **Session C has recorded G-31 in the Principal's words and assumes neither reading.**
+
+**Implementation:** none authorised. The challenge state machine, target types, routing and reviewer logic are unchanged (§4.6 review stands).
 
 ---
 
@@ -382,7 +413,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 | ID | Stakeholder | Gap | Class | Knowledge class | Validation | Priority | Existing item | Decision needed |
 |---|---|---|---|---|---|---|---|---|
 | **G-01** | A, C | review-competence rules cannot be recorded (Option B) | Requirements gap | Established need (Option B) | new | **High** | PBDIGIT-395 (discovery) | ARB (representation) |
-| **G-02** (current) | A, C | silent, incomplete or conflicted review rules (§4.3) | **Decided in substance by PG-1 … PG-4 [PA] (§4.5).** **PG-13 decided (A, the challenge waits); G-30 decided (B).** **Still open:** PG-14 (existing organisations), PG-15 (D-53 recusal confirmation); **separate gaps:** G-24 … G-29, G-31, G-32. **No further policy is implied** | Established | new | **High** | — | **Principal** (open items) |
+| **G-02** (current) | A, C | silent, incomplete or conflicted review rules (§4.3) | **Decided in substance by PG-1 … PG-4 [PA] (§4.5).** **PG-13 decided (A, the challenge waits); G-30 (B), G-31 (C), G-32 (A) decided.** **Still open:** PG-14 (existing organisations), PG-15 (D-53 recusal confirmation); **separate gaps:** G-24 … G-29, G-33. **No further policy is implied** | Established | new | **High** | — | **Principal** (open items) |
 
 *G-02 history:* first recorded (original analysis) as "**Unresolved business decision**, Critical, Principal". **Superseded** by the current entry above after PG-1 … PG-4. This is one identifier with one current entry.
 | G-03 | A, C | Challenge target limited to elections | Tactical / contract gap | Established (U-6) | corrects SN-07 | High | — | ARB |
@@ -412,7 +443,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 ## 11. Prioritised risks
 
 1. **High, legitimacy** (Critical before PG-1 … PG-4): onboarding now requires review arrangements (PG-1). Three distinct risks remain (Principal correction C):
-   - **(a) A challenge with no competent reviewer waits indefinitely — decided, accepted consequence:** a challenge outside the recorded arrangements (PG-1 C), or a rule challenge with no tribunal and no permitted self-review (PG-13 = A). A later independent reviewer may hear it (G-30 = B). Open detail: G-31, G-32.
+   - **(a) A challenge with no competent reviewer waits indefinitely — decided, accepted consequence:** a challenge outside the recorded arrangements (PG-1 C), or a rule challenge with no tribunal and no permitted self-review (PG-13 = A). A later independent reviewer may hear it (G-30 = B), for every waiting category (G-32 = A); where the rules do not define independence, it keeps waiting (G-31 = C). Open detail: G-33.
    - **(b) Existing-customer transition risk — undecided (PG-14):** organisations already served have **no recorded review arrangements at all**. This is not a particular challenge case; it is the absence of the arrangements every challenge depends on, for every member of those organisations, until PG-14 is decided.
    - **(c) Moderator-recusal uncertainty — undecided (PG-15):** whether a moderator must step aside even where the rules allow self-review.
 
@@ -431,7 +462,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 | ID | Question | Why it matters | If undecided | Options | Recommendation (analysis) | Can continue meanwhile | Must wait |
 |---|---|---|---|---|---|---|---|
 | *Answered 2026-11-22 [PA]* | **PG-1 = B + C, with a mandatory onboarding block; PG-2 = A; PG-3 = B; PG-4 = B; PG-13 = A** (§4.5). **The PG-1 … PG-4 rows further down are HISTORICAL** (the questions as first asked, with the analysis recommendations of that time). **They are superseded by §4.5 and are not current proposals.** | | | | | | |
-| **PG-13** *(decided: A, §4.5)* | **A rule's legitimacy is challenged, there is no tribunal, and the rule-making body may not review its own rule (PG-3 × PG-4):** who hears it, or does it wait? | — | — | **Decided: the challenge waits** (§4.5) | — | everything | — (G-30 decided B, §4.6; open detail G-31, G-32) |
+| **PG-13** *(decided: A, §4.5)* | **A rule's legitimacy is challenged, there is no tribunal, and the rule-making body may not review its own rule (PG-3 × PG-4):** who hears it, or does it wait? | — | — | **Decided: the challenge waits** (§4.5) | — | everything | — (G-30 B, G-31 C, G-32 A decided, §4.6–4.7; open detail G-33) |
 | **PG-14 (new)** | **G-25:** do organisations **already served** have to record review arrangements, and by when? (Nothing recorded so far exempts them or blocks them) | existing customers would otherwise sit outside PG-1 | inconsistent protection between organisations | to be framed by the Principal | — | everything except the challenge design | the challenge design |
 | **PG-15 (new)** | **Does D-53's recusal of moderators in their own matters survive D-167 as a rule of its own,** i.e. apply even where the rules expressly permit self-review? (§4.5: no conflict with PG-4 is demonstrated; outcomes coincide on the current wording) | moderator accountability | the current reading stands: recusal is D-53's default for silent rules | confirm the reading / recusal always applies | — | everything | the moderation-challenge design (S5-f) |
 | *(decision on G-29; the gap itself is entered once, in §4.5)* | what a member is told when a category is **explicitly not challengeable**: see §12a | honest information | unspecified | §12a | — | everything except the challenge design | the challenge design |
@@ -452,7 +483,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 
 ## 12a. Principal decision brief: six open questions (final integrity pass, 2026-11-22)
 
-**Status:** PG-13 **decided** (Option A, 2026-11-22); G-30 **decided** (Option B, 2026-11-23). **No other option below is approved.** New open questions G-31 and G-32 are at the end of this section. Each remaining item is a question for the Principal, in plain words, with its consequences.
+**Status:** PG-13 **decided** (Option A, 2026-11-22); G-30 **decided** (Option B, 2026-11-23); G-31 **decided** (Option C) and G-32 **decided** (Option A), 2026-11-23. **No other option below is approved.** New open clarification: G-33 (§4.7). Each remaining item is a question for the Principal, in plain words, with its consequences.
 
 ### PG-13: a rule is challenged and nobody may hear it — **DECIDED: Option A, the challenge waits** (§4.5). The table is kept as the brief the Principal decided on.
 *Situation:* a member challenges whether a rule was adopted properly. There is no tribunal, so PG-3 sends it to the body that made the rule, but PG-4 forbids that body from reviewing its own decision unless the rules expressly allow it, and they don't.
@@ -511,7 +542,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 | **Yes for a newly designated other body; no for self-review permitted only after the challenge** | unblocks without letting a body grant itself review power; slightly more complex rule |
 | **No: only arrangements in force at the decision date (extending PG-2 to competence)** | strictly predictable; such challenges may never be heard |
 
-### G-31 (new, from G-30 B): who counts as an "independent" reviewer?
+### G-31 (from G-30 B): who counts as an "independent" reviewer? — **DECIDED: Option C, 2026-11-23** (§4.7). The table is kept as the brief the Principal decided on.
 *Situation:* G-30 lets a **later independent** reviewer hear a waiting challenge. The organisation's rules may not say what "independent" means, e.g. a tribunal whose members the challenged board appoints, or on which a board member sits.
 
 | Option | Consequence |
@@ -520,7 +551,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 | **A minimal PublicDigit floor: no member of the challenged body may sit on the reviewing body** (rules may add more) | protects members; a platform-set constitutional standard, which needs the Principal's express decision (D-311 neutrality) |
 | **Where the rules are silent, the challenge keeps waiting** until the rules define independence | no invented standard; challenges may wait longer |
 
-### G-32 (new, from G-30 B): does G-30 apply to every waiting challenge?
+### G-32 (from G-30 B): does G-30 apply to every waiting challenge? — **DECIDED: Option A, 2026-11-23** (§4.7). The table is kept as the brief the Principal decided on.
 *Situation:* G-30 was decided for **rule challenges** waiting under PG-13. Other challenges also wait (PG-1 C: outside the recorded arrangements, or the named body ceased to exist). For **moderation** challenges, D-167 already accepts a later designation.
 
 | Option | Consequence |
@@ -534,7 +565,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
 
 | Question | Blocks | Does **not** block |
 |---|---|---|
-| PG-15, G-24, G-29, G-31, G-32 (PG-13 and G-30 decided; their behaviour is an input) | the **non-election challenge design** (Contestation / Adjudication); PG-15 also the Forum moderation-challenge story (S5-f) | Membership S2, Governance S3 (incl. S3-1d), Identity I-4, Geography, Organisation S4 |
+| PG-15, G-24, G-29, G-33 (PG-13, G-30, G-31, G-32 decided; their behaviour is an input) | the **non-election challenge design** (Contestation / Adjudication); PG-15 also the Forum moderation-challenge story (S5-f) | Membership S2, Governance S3 (incl. S3-1d), Identity I-4, Geography, Organisation S4 |
 | PG-14, the related "none challengeable" question | the **onboarding design** (where the block is enforced, G-27) and the transition for existing customers | as above |
 | G-26a | the **review-arrangement representation** (G-26b, ARB) and the onboarding form | as above |
 
@@ -581,7 +612,7 @@ Columns: Design · Specified · Authorised · Implemented · Tested · Reviewed 
   - **Organisation S4** (existing ward-tree onboarding, PBDIGIT-403 S4-c) needs **G-06** (P-14) first.
   - **Membership entry** means only the two **entry stories inside S2**: attested register import (**PBDIGIT-401**, MEM-16) and the admission journey for new members (**PBDIGIT-402**, MEM-07). They need **G-07** (the import and admission policies) first. **They do not wait for S4** (D-341, IR-P-04 Option A).
   - **The rest of Membership S2** (lifecycle after admission, accepted D-287; proof obligations; read contracts MEM-12) is **not blocked** by G-06, G-07 or any challenge question in §12a.
-- **The non-election challenge capability (Contestation and Adjudication) is not in D-266's S2 … S6 list.** Under Option B it needs PG-1 … PG-4, PG-13 and G-30 (all decided), the open items PG-14, PG-15, G-24, G-26a, G-29, G-31, G-32, and ARB items 1–4 before design.
+- **The non-election challenge capability (Contestation and Adjudication) is not in D-266's S2 … S6 list.** Under Option B it needs PG-1 … PG-4, PG-13, G-30, G-31 and G-32 (all decided), the open items PG-14, PG-15, G-24, G-26a, G-29, G-33, and ARB items 1–4 before design.
   - **Placing it in the sequence is a Principal decision.** It would be an addition after S5 or alongside S4. **No change is recommended here.**
 - **Operational readiness** (G-10 … G-15) runs in parallel under PBDIGIT-408 once authorised.
 
