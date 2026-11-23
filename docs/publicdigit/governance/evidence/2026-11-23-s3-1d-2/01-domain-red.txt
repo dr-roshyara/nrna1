@@ -1,0 +1,31 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FEE                                                                 3 / 3 (100%)
+
+Time: 00:00.053, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\PositionTest::test_d358_a_registrar_record_basis_has_no_resolution
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Basis::resolutionId()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/PositionTest.php:299
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\PositionTest::test_term_held_by_finds_only_the_actors_own_term_in_force_on_the_day
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\Position::termHeldBy()
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/PositionTest.php:311
+
+--
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\PositionTest::test_d358_a_started_term_keeps_its_basis_and_a_rebuilt_one_too
+null does not match expected type "object".
+
+<repo>/tests/Unit/Contexts/Governance/Domain/Organisational/PositionTest.php:287
+
+ERRORS!
+Tests: 3, Assertions: 1, Errors: 2, Failures: 1, Warnings: 1.

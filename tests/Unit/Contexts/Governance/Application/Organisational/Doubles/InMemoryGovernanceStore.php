@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Contexts\Governance\Application\Organisational\Doubles;
 
+use App\Contexts\Governance\Application\Organisational\FunctionalAct;
 use App\Contexts\Governance\Application\Organisational\IdempotencyKey;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
 use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
+use App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork;
 use App\Contexts\Governance\Application\Organisational\Ports\OrganRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\PositionRepository;
@@ -24,8 +26,21 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * Test double for the S3-1b ports (persistence is S3-1c). Every read returns a copy, so a refused command can never
  * leave a half-changed aggregate behind; only `commit` changes what is stored, all at once, scoped per organisation.
  */
-final class InMemoryGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork
+final class InMemoryGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork, FunctionalOffices
 {
+    /** S3-1d-2: the offices of exactly the act's kind and scope, as copies. */
+    public function officesFor(TenantId $organisation, FunctionalAct $act): array
+    {
+        $out = [];
+        foreach ($this->positions as $key => $position) {
+            if (str_starts_with($key, $organisation->value() . '|') && $act->isCoveredBy($position->kind())) {
+                $out[] = clone $position;
+            }
+        }
+
+        return $out;
+    }
+
     /** @var array<string, Organ> */
     private array $organs = [];
     /** @var array<string, Position> */

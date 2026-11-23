@@ -25,7 +25,7 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 final class Position
 {
-    /** @var array<string, array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day}> */
+    /** @var array<string, array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day, basis: ?Basis}> */
     private array $tenures = [];
     private ?Day $abolishedOn = null;
     /** @var list<object> */
@@ -86,7 +86,7 @@ final class Position
             if (($t->until !== null && !$t->from->isBefore($t->until)) || ($t->endedOn !== null && !$t->from->isBefore($t->endedOn))) {
                 throw $fail('an empty tenure');
             }
-            $record = ['holder' => $t->holder, 'from' => $t->from, 'until' => $t->until, 'endedOn' => $t->endedOn];
+            $record = ['holder' => $t->holder, 'from' => $t->from, 'until' => $t->until, 'endedOn' => $t->endedOn, 'basis' => $t->basis];
             $end = self::effectiveEnd($record);
             if ($abolishedOn !== null && ($end === null || $abolishedOn->isBefore($end))) {
                 throw $fail('a tenure open after abolition');
@@ -125,7 +125,7 @@ final class Position
     {
         $out = [];
         foreach ($this->tenures as $key => $t) {
-            $out[] = new StoredTenure(TenureId::fromString((string) $key), $t['holder'], $t['from'], $t['until'], $t['endedOn']);
+            $out[] = new StoredTenure(TenureId::fromString((string) $key), $t['holder'], $t['from'], $t['until'], $t['endedOn'], $t['basis']);
         }
 
         return $out;
@@ -157,6 +157,22 @@ final class Position
     }
 
     /** @return list<PersonRef> who actually holds the office on the date (G-I4 input) */
+    /**
+     * S3-1d-2: the term this person holds in this office on this day, if any (with its basis, D-358). The office's own
+     * rule only: whether its organ is active is the caller's check (D-145); validity of the basis is AuthorityCheck's.
+     */
+    public function termHeldBy(PersonRef $holder, Day $day): ?StoredTenure
+    {
+        foreach ($this->storedTenures() as $t) {
+            $end = $t->endedOn === null ? $t->until : ($t->until !== null && $t->until->isBefore($t->endedOn) ? $t->until : $t->endedOn);
+            if ($t->holder->equals($holder) && !$day->isBefore($t->from) && ($end === null || $day->isBefore($end))) {
+                return $t;
+            }
+        }
+
+        return null;
+    }
+
     public function holdersAt(Day $day): array
     {
         // No tenure starts before the office, and abolition closes every open tenure: the tenures alone decide.
@@ -192,7 +208,7 @@ final class Position
                 }
             }
         }
-        $this->tenures[$id->value()] = ['holder' => $holder, 'from' => $from, 'until' => $until, 'endedOn' => null];
+        $this->tenures[$id->value()] = ['holder' => $holder, 'from' => $from, 'until' => $until, 'endedOn' => null, 'basis' => $basis];
         $this->events[] = new TenureStarted($this->id, $id, $holder, $from, $until, $basis);
     }
 
@@ -287,7 +303,7 @@ final class Position
         $this->events[] = new TenureEnded($this->id, TenureId::fromString($key), $on, $reason, $basis);
     }
 
-    /** @param array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day} $t */
+    /** @param array{holder: PersonRef, from: Day, until: ?Day, endedOn: ?Day, basis: ?Basis} $t */
     private static function effectiveEnd(array $t): ?Day
     {
         if ($t['endedOn'] === null) {

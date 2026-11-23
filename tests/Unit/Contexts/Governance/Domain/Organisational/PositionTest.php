@@ -276,4 +276,44 @@ final class PositionTest extends TestCase
         self::assertViolation(Violation::OtherOrganisation, static fn () => Position::create(PositionId::fromString('editor'), $foreign, true, Day::of(20), self::decision(), $organ));
         self::assertViolation(Violation::OrganEnded, static fn () => Position::create(PositionId::fromString('chair'), PositionKind::ordinary('Chair'), true, Day::of(20), self::decision(), $organ));
     }
+
+    /** S3-1d-2, D-358: every term keeps its basis, so AuthorityCheck can explain and verify it. */
+    public function test_d358_a_started_term_keeps_its_basis_and_a_rebuilt_one_too(): void
+    {
+        $chair = self::chair();
+        $chair->startTenure(TenureId::fromString('t-1'), self::person('P1'), Day::of(20), self::decision('p-7'), null);
+
+        $stored = $chair->storedTenures()[0];
+        $this->assertEquals(self::decision('p-7'), $stored->basis);
+        $this->assertSame('res-1', $stored->basis?->resolutionId()?->value());
+        $this->assertSame('p-7', $stored->basis?->partId()?->value());
+
+        $rebuilt = Position::reconstitute($chair->id(), $chair->organ(), $chair->organisation(), $chair->kind(), true, $chair->createdOn(), [$stored], null);
+        $this->assertEquals(self::decision('p-7'), $rebuilt->storedTenures()[0]->basis);
+    }
+
+    public function test_d358_a_registrar_record_basis_has_no_resolution(): void
+    {
+        $basis = Basis::registrarRecord('evidence:congress-minutes');
+
+        $this->assertNull($basis->resolutionId());
+        $this->assertNull($basis->partId());
+        $this->assertSame('evidence:congress-minutes', $basis->reference());
+    }
+
+    /** S3-1d-2: the term the actor holds on a day, if any (the office's own rule; the organ is checked by the caller). */
+    public function test_term_held_by_finds_only_the_actors_own_term_in_force_on_the_day(): void
+    {
+        $chair = self::chair(null, false);
+        $chair->startTenure(TenureId::fromString('t-1'), self::person('P1'), Day::of(20), self::decision(), Day::of(30));
+        $chair->startTenure(TenureId::fromString('t-2'), self::person('P2'), Day::of(20), self::decision('p-2'), null);
+
+        $this->assertSame('t-1', $chair->termHeldBy(self::person('P1'), Day::of(25))?->id->value());
+        $this->assertNull($chair->termHeldBy(self::person('P1'), Day::of(19)), 'before the term');
+        $this->assertNull($chair->termHeldBy(self::person('P1'), Day::of(30)), 'on the planned end');
+        $this->assertNull($chair->termHeldBy(self::person('P3'), Day::of(25)), 'someone else');
+        $chair->endTenure(TenureId::fromString('t-2'), Day::of(26), TenureEndReason::VacatedByDecision, self::decision('p-3'));
+        $this->assertNull($chair->termHeldBy(self::person('P2'), Day::of(26)), 'ended by decision');
+        $this->assertSame('t-2', $chair->termHeldBy(self::person('P2'), Day::of(25))?->id->value());
+    }
 }

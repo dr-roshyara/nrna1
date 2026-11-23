@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Contexts\Governance\Infrastructure\Organisational;
 
+use App\Contexts\Governance\Application\Organisational\FunctionalAct;
 use App\Contexts\Governance\Application\Organisational\IdempotencyKey;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
 use App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange;
 use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
+use App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork;
 use App\Contexts\Governance\Application\Organisational\Ports\OrganRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\PositionRepository;
@@ -37,7 +39,7 @@ use Illuminate\Database\QueryException;
  * rolls the whole commit back and raises ConcurrentChange. One store instance per command or request
  * (RoutedGovernanceStore is bound `scoped`), so versions never leak between commands.
  */
-class PostgresGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork
+class PostgresGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork, FunctionalOffices
 {
     /** @var \WeakMap<object, int> the version each loaded committee or office was read at */
     private \WeakMap $versions;
@@ -67,6 +69,16 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
     public function positionsOfOrgan(TenantId $organisation, OrganId $organ): array
     {
         $rows = $this->db->select('SELECT * FROM gov_positions WHERE organisation_id = ? AND organ_id = ? ORDER BY id', [$organisation->value(), $organ->value()]);
+
+        return array_map(fn (object $row): Position => $this->positionFrom($organisation, $row), $rows);
+    }
+
+    /** S3-1d-2: the offices of exactly the act's kind and scope (the series of an editor, the forum of a moderator). */
+    public function officesFor(TenantId $organisation, FunctionalAct $act): array
+    {
+        $scopeKey = $act->officeKind() === 'newsletter-editor' ? 'seriesRef' : 'forumRef';
+        $rows = $this->db->select("SELECT * FROM gov_positions WHERE organisation_id = ? AND kind->>'kind' = ? AND kind->>'{$scopeKey}' = ? ORDER BY id",
+            [$organisation->value(), $act->officeKind(), $act->scopeRef]);
 
         return array_map(fn (object $row): Position => $this->positionFrom($organisation, $row), $rows);
     }
@@ -296,9 +308,12 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
             [$o, $position->id()->value(), $position->organ()->value(), json_encode(GovernanceRecordDecoder::encodeKind($position->kind()), JSON_THROW_ON_ERROR),
                 $position->isExclusive(), $position->createdOn()->ordinal(), $position->abolishedOn()?->ordinal()]);
         foreach ($position->storedTenures() as $i => $t) {
-            $this->db->statement('INSERT INTO gov_tenures (organisation_id, position_id, seq, tenure_id, holder, from_day, until_day, ended_on) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            // D-358: the basis is written with the term and never changed afterwards (only ended_on is updated)
+            $this->db->statement('INSERT INTO gov_tenures (organisation_id, position_id, seq, tenure_id, holder, from_day, until_day, ended_on,
+                    basis_kind, basis_reference, basis_resolution_id, basis_part_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT (organisation_id, position_id, seq) DO UPDATE SET ended_on = EXCLUDED.ended_on',
-                [$o, $position->id()->value(), $i + 1, $t->id->value(), $t->holder->value(), $t->from->ordinal(), $t->until?->ordinal(), $t->endedOn?->ordinal()]);
+                [$o, $position->id()->value(), $i + 1, $t->id->value(), $t->holder->value(), $t->from->ordinal(), $t->until?->ordinal(), $t->endedOn?->ordinal(),
+                    $t->basis?->kind->value, $t->basis?->reference(), $t->basis?->resolutionId()?->value(), $t->basis?->partId()?->value()]);
         }
     }
 

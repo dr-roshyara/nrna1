@@ -33,6 +33,8 @@ final class GovernanceOrganisationalServiceProvider extends ServiceProvider
         $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\UnitsAsAt::class, InterimRootUnitsAsAt::class);
         // S3-1d-1: the one knowledge boundary every Governance query reads (close, then read; D-216 A-01 / G-Q1)
         $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\GovernanceKnowledge::class, RoutedGovernanceKnowledge::class);
+        // S3-1d-2: the read port for AuthorityCheck, on the same scoped routed store as the other ports
+        $this->app->bind(\App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices::class, static fn ($app): RoutedGovernanceStore => $app->make(RoutedGovernanceStore::class));
     }
 
     /** D-333: Governance owns the hydrators of the events it produces (Event Registry, ADR-T3). */

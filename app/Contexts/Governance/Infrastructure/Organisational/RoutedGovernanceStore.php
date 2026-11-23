@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Contexts\Governance\Infrastructure\Organisational;
 
+use App\Contexts\Governance\Application\Organisational\FunctionalAct;
 use App\Contexts\Governance\Application\Organisational\IdempotencyKey;
+use App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices;
 use App\Contexts\Governance\Application\Organisational\Ports\Changes;
 use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\GovernanceUnitOfWork;
@@ -30,7 +32,7 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * PostgresGovernanceStore per organisation for its lifetime: a version read through one port is the version the commit
  * checks through another, and no loaded object or version survives into the next request or job.
  */
-final class RoutedGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork
+final class RoutedGovernanceStore implements OrganRepository, PositionRepository, ResolutionRepository, FoundingRegistrarRepository, GovernanceUnitOfWork, FunctionalOffices
 {
     /** @var array<string, PostgresGovernanceStore> */
     private array $stores = [];
@@ -59,6 +61,11 @@ final class RoutedGovernanceStore implements OrganRepository, PositionRepository
     public function positionsOfOrgan(TenantId $organisation, OrganId $organ): array
     {
         return $this->on($organisation)->positionsOfOrgan($organisation, $organ);
+    }
+
+    public function officesFor(TenantId $organisation, FunctionalAct $act): array
+    {
+        return $this->on($organisation)->officesFor($organisation, $act);
     }
 
     public function findResolution(TenantId $organisation, ResolutionId $id): ?Resolution

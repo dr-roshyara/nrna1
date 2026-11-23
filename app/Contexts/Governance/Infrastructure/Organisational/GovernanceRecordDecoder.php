@@ -8,6 +8,8 @@ use App\Contexts\Governance\Domain\Organisational\CompetenceEvaluation;
 use App\Contexts\Governance\Domain\Organisational\CompetenceKind;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\FoundingRegistrar;
+use App\Contexts\Governance\Domain\Organisational\Basis;
+use App\Contexts\Governance\Domain\Organisational\BasisKind;
 use App\Contexts\Governance\Domain\Organisational\InconsistentStoredRecord;
 use App\Contexts\Governance\Domain\Organisational\Organ;
 use App\Contexts\Governance\Domain\Organisational\OrganId;
@@ -59,9 +61,21 @@ final class GovernanceRecordDecoder
             (bool) $row->exclusive,
             Day::of((int) $row->created_on),
             array_map(static fn (object $t): StoredTenure => new StoredTenure(TenureId::fromString($t->tenure_id), PersonRef::fromString($t->holder),
-                Day::of((int) $t->from_day), self::day($t->until_day), self::day($t->ended_on)), $tenures),
+                Day::of((int) $t->from_day), self::day($t->until_day), self::day($t->ended_on), self::tenureBasis($t)), $tenures),
             self::day($row->abolished_on),
         );
+    }
+
+    /** S3-1d-2 (D-358): the stored basis of a term; null for a term recorded before it was stored (never authorises, D-357). */
+    private static function tenureBasis(object $t): ?Basis
+    {
+        return match ($t->basis_kind ?? null) {
+            null => null,
+            BasisKind::ResolutionPart->value => Basis::resolutionPart(ResolutionId::fromString((string) $t->basis_resolution_id), PartId::fromString((string) $t->basis_part_id)),
+            BasisKind::RegistrarRecord->value => Basis::registrarRecord((string) $t->basis_reference),
+            BasisKind::RuleEffect->value => Basis::ruleEffect((string) $t->basis_reference),
+            default => throw new InconsistentStoredRecord('tenure ' . $t->tenure_id, 'an unknown basis kind'),
+        };
     }
 
     public static function resolution(TenantId $organisation, object $row): Resolution

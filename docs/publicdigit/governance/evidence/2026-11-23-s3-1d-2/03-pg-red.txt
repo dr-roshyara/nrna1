@@ -1,0 +1,52 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+FFED                                                                4 / 4 (100%)
+
+Time: 00:22.795, Memory: 24.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresTenureBasisTest::test_a_term_recorded_before_the_basis_was_stored_rebuilds_without_a_basis
+Illuminate\Database\QueryException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "basis_kind" of relation "gov_tenures" does not exist
+LINE 1: UPDATE gov_tenures SET basis_kind = NULL, basis_reference = ...
+                               ^ (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 41169, Database: platform_pg_org_a, SQL: UPDATE gov_tenures SET basis_kind = NULL, basis_reference = NULL, basis_resolution_id = NULL, basis_part_id = NULL)
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresTenureBasisTest.php:82
+
+Caused by
+PDOException: SQLSTATE[42703]: Undefined column: 7 ERROR:  column "basis_kind" of relation "gov_tenures" does not exist
+LINE 1: UPDATE gov_tenures SET basis_kind = NULL, basis_reference = ...
+                               ^
+
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:609
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<repo>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresTenureBasisTest.php:82
+
+--
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresTenureBasisTest::test_a_resolution_part_basis_round_trips_structured
+ids containing "/" survive
+null does not match expected type "object".
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresTenureBasisTest.php:66
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresTenureBasisTest::test_a_registrar_record_basis_round_trips
+null does not match expected type "object".
+
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresTenureBasisTest.php:75
+
+ERRORS!
+Tests: 4, Assertions: 17, Errors: 1, Failures: 2, Deprecations: 1.

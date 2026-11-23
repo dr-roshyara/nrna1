@@ -1,0 +1,23 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+....F.......                                                      12 / 12 (100%)
+
+Time: 00:00.040, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_a_basis_without_established_competence_is_not_authorised
+D-300: a gap never authorises
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1386 (NotAuthorised, 'not-authorised')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #1387 (Authorised, 'authorised')
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:189
+
+FAILURES!
+Tests: 12, Assertions: 32, Failures: 1.

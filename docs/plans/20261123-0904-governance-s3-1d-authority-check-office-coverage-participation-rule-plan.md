@@ -73,7 +73,7 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
   - RED PostgreSQL: close-then-read returns the committed boundary; a busy head (NOWAIT) uses the stored boundary (T1-5 (i)); a clock regression does not advance (T1-5 (ii)).
   - GREEN: Infrastructure adapter over `GovernanceDecisionLogCloser`.
   - Guide `developer_guide/governance/17_…`.
-- [ ] **S3-1d-2:**
+- [x] **S3-1d-2: done 2026-11-23** (D-358 basis stored + AuthorityCheck; guide `18`; evidence `docs/publicdigit/governance/evidence/2026-11-23-s3-1d-2/`):
   - RED unit (pure domain): editor in term → Authorised (asserted); no term → NotAuthorised; term ended yesterday → NotAuthorised (thin slice scenario 5, G-I4); organ ended → NotAuthorised (D-145); basis gap or contradiction → NotAuthorised (D-300); wrong series or scope → NotAuthorised; moderator likewise.
   - RED: τ beyond the boundary → `Unknown(BOUNDARY_NOT_CLOSED)` (GQ-1).
   - GREEN: domain service, application service, Published Language.
@@ -132,7 +132,8 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 ## 9. Progress
 - 2026-11-23: plan written (Session A). Nothing implemented.
 - 2026-11-23: open questions answered (D-355 … D-357). Plan approved; go for S3-1d-1.
-- 2026-11-23: **S3-1d-1 implemented and tested** (unit 8, PostgreSQL 7; Governance unit 235, Governance PostgreSQL 54, Architecture 4 known, deptrac 0). Not accepted; S3-1d-2 needs its go.
+- 2026-11-23: **S3-1d-1 implemented and tested** (unit 8, PostgreSQL 7; Governance unit 235, Governance PostgreSQL 54, Architecture 4 known, deptrac 0); **accepted (D-359)**.
+- 2026-11-23: **S3-1d-2 implemented and tested** (basis stored per D-358, migration `400400`; AuthorityCheck for editor and moderator; unit 12 + domain 3, PostgreSQL 4 + 5; Governance unit 250, PostgreSQL 63, Architecture 4 known, deptrac 0). Not accepted; S3-1d-3 needs its go.
 
 ## 10. Next actions
 1. ~~Answer Q-S3D-1 … 6~~ done (D-355 … D-357).

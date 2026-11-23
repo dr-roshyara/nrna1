@@ -1,0 +1,72 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEE                                                      12 / 12 (100%)
+
+Time: 00:00.035, Memory: 14.00 MB
+
+There were 12 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_the_designated_editor_is_authorised_and_the_answer_explains_itself
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:138
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_someone_without_a_term_is_not_authorised
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:155
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_outside_the_term_is_not_authorised
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:167
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_an_ended_committee_authorises_no_one_from_its_end
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:178
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_a_basis_without_established_competence_is_not_authorised
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:187
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_q_s3d_4_a_term_without_a_stored_basis_is_unknown_never_authorised
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:200
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_q_s3d_4_a_basis_citing_an_unknown_resolution_is_unknown
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:210
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_q_s3d_4_a_rule_effect_basis_for_a_term_is_unknown
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:217
+
+9) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_a_term_recorded_from_evidence_is_authorised_as_recorded_from_evidence
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:224
+
+10) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_another_series_is_not_authorised
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:236
+
+11) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_a_moderator_covers_only_their_own_forum
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:246
+
+12) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_gq_1_beyond_the_boundary_the_answer_is_unknown_and_nothing_is_evaluated
+Error: Class "App\Contexts\Governance\Application\Organisational\FunctionalAct" not found
+
+<repo>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:257
+
+ERRORS!
+Tests: 12, Assertions: 0, Errors: 12.

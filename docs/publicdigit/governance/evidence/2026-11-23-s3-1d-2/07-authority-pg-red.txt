@@ -1,0 +1,113 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <repo>/phpunit.membership-pg.xml
+
+EEEEF                                                               5 / 5 (100%)
+
+Time: 00:23.994, Memory: 24.00 MB
+
+There were 4 errors:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_the_editor_appointed_by_a_resolution_is_authorised_with_its_citation
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices] is not instantiable while building [App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck].
+
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:68
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:78
+
+2) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_an_editor_recorded_from_evidence_is_authorised_as_such_and_anyone_else_is_not
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices] is not instantiable while building [App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck].
+
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:68
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:93
+
+3) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_a_term_recorded_before_the_basis_was_stored_is_unknown
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices] is not instantiable while building [App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck].
+
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:68
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:104
+
+4) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_gq_1_a_busy_boundary_gives_unknown_never_not_authorised
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices] is not instantiable while building [App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck].
+
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:68
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:114
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresFunctionalOfficeAuthorityTest::test_another_organisation_is_refused
+Failed asserting that exception of type "Illuminate\Contracts\Container\BindingResolutionException" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "Target [App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices] is not instantiable while building [App\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheck]." at
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<repo>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<repo>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:68
+<repo>/tests/Feature/Contexts/Governance/Organisational/PostgresFunctionalOfficeAuthorityTest.php:135
+.
+
+ERRORS!
+Tests: 5, Assertions: 13, Errors: 4, Failures: 1, Deprecations: 1.
