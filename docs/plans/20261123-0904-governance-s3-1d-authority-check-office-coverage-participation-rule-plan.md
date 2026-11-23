@@ -1,0 +1,130 @@
+# Governance S3-1d: AuthorityCheck, office coverage (T-1) and the participation rule (K-7) — EP-01 plan
+
+| | |
+|---|---|
+| **Status** | **PROPOSED — awaiting the Principal's approval.** Writing this plan was authorised on 2026-11-23 ("go for the S3-1d plan"). **No implementation is authorised** until the plan is approved and a separate go is given. |
+| **Story** | PBDIGIT-389 (Governance S3-1), slice S3-1d; register GOV-04 |
+| **Order** | D-351 step 1 (S3-1d ∥ Identity I-4), amending D-266 |
+| **Preconditions met** | S3-1a (D-295), S3-1b (D-328), S3-1c (D-340), PBDIGIT-399 accepted; K-7 placed in S3-1d (D-347); D-58 kept (D-352) |
+| **Parent plan** | `docs/plans/20261117-1544-governance-s3-1-offices-appointments-tenure-plan.md` §5 (S3-1d line) |
+
+## 1. Objective (business)
+Give the other contexts **Governance's answer to "who may act"**, from the party's own recorded offices and decisions, never from software roles:
+- **Newsletter:** "may this person send this series' issue now?" A designated editor yes, anyone else no (D-58, D-60, D-352).
+- **Forum:** "may this person moderate this forum?" and "is this forum covered by a moderator?" Uncovered means read-only (D-150).
+- **Forum and Newsletter:** "which participation rule applies?" The platform default is that members in good standing post and receive newsletters (D-161, D-168, K-7, D-347).
+- **Later (S3-1e):** Membership's admission and other acts (D-149, D-238), **once Q-S3D-1 is decided**.
+
+**The rule this protects:** no authority by default (D-167, D-291). An answer from incomplete knowledge is never a "no" (G-Q1 (d)).
+
+## 2. Background (verified 2026-11-23)
+- **The accepted contracts:**
+  - **AuthorityCheck** (Governance thin slice §6.2, D-157): `AuthorityCheck(organisation, actor PersonRef, act kind, scope, at d, as known at τ)` → `Authorised(tenureRef, competence kind, citation, decisionRef) | NotAuthorised(reason) | Unknown(reason)`.
+  - **OfficeCoverageAsAt (T-1)** (release-1 blueprint rev 4 §4, D-216): Covered / NotCovered / Refused; no holder identities.
+  - **K-7** (D-210 §4): the written rule, else "platform default (D-161)"; no answer means refused.
+  - **One knowledge boundary** for all three (G-Q1 / A-01): close, then read. Beyond the boundary, AuthorityCheck answers `Unknown(BOUNDARY_NOT_CLOSED)`, T-1 answers `Refused`, K-7 is refused.
+  - **Proofs to deliver:** T1-3 … T1-7, GQ-1 … GQ-3 (blueprint §8).
+- **What exists in code:**
+  - `PositionKind::newsletterEditor(seriesRef, unitScope)` and `forumModerator(forumRef)` (`Domain/Organisational/PositionKind.php:27,32`).
+  - Tenures with a Basis; the organ-end rule (D-145, D-337).
+  - Resolution parts `designate-editor` and `designate-moderator` (`PartType.php`).
+  - Competence evaluation per part: only *worked out* or *asserted* authorises (D-300).
+  - `GovernanceDecisionLogCloser::closeOrRead()` returns the committed boundary in epoch microseconds (S3-1c; "consumers close, then read; they are not built here").
+  - The decision transaction (D-337, D-350).
+- **Consumers' ports:** Membership `AuthorityCheckPort::check(TenantId, AuthorityRequest): AuthorityDecision` (D-238). Its acts are Membership act kinds, `at` is a `TimePoint`, and it has no production binding yet (`InterimRoleAuthority` is unbound, blueprint G-3).
+- **Storage fact:** committees, offices and terms are stored as **current state** (an end is written into the row). Only `gov_recordings` (and the DecisionLog) carry a recording time. There is **no per-fact "known since"** (see Q-S3D-2).
+- **Not in the model:** annulling or voiding a Governance basis. That comes from Contestation and Adjudication, which are not built (see Q-S3D-4).
+
+## 3. Scope
+**In (each its own slice, strict TDD, its own guide, evidence and commit):**
+1. **S3-1d-1: knowledge boundary for queries.** A query port `GovernanceKnowledge` (Application) that **closes, then reads** through `GovernanceDecisionLogCloser`, and returns the boundary with the read. All three queries use it (GQ-3).
+2. **S3-1d-2: AuthorityCheck for functional offices.** Act kinds `send-newsletter(series)` and `moderate(forum)`. Authorised when the actor holds, on day d, a valid term in that office:
+   - in term on d;
+   - basis worked out or asserted (D-300);
+   - organ not ended (D-145);
+   - the scope matches: the series and unit, or the forum.
+3. **S3-1d-3: OfficeCoverageAsAt (T-1) for moderators.** Direct coverage only (see Q-S3D-5). Valid terms without holder identities. Overlap is covered while any one term runs (D-171).
+4. **S3-1d-4: ParticipationRuleAsAt (K-7).** Answers "platform default (D-161)" (members in force and not suspended) while no written rule can be recorded (S3-2), on the same boundary.
+5. **Architecture:** a Published Language for the three answers; Domain free of Laravel; deptrac and guard tests; no consumer changed.
+
+**Not in scope:**
+- **Blocked by Q-S3D-1:** AuthorityCheck for Membership acts (`admit-member`, `decide-application`, …).
+- **S3-1e:** wiring Membership's port.
+- **The Newsletter and Forum contexts.**
+- **Recording written participation rules** (S3-2).
+- **Not built yet:** containing-forum coverage (Q-S3D-5), the organisation calendar PL-13 (Q-S3D-3), and annulment or voiding (Q-S3D-4).
+- **Infrastructure:** any migration (unless Q-S3D-2 = B), any HTTP, any production use.
+
+## 4. Design decisions ([AD] accepted · [P] proposed here)
+| # | Decision | Basis |
+|---|---|---|
+| S1 | The three queries are **application services in Governance**, answering in Governance's Published Language (`PublishedLanguage/AuthorityAnswer`, `CoverageAnswer`, `ParticipationRuleAnswer`). Consumers adapt them in their own Infrastructure (as Membership's `AuthorityCheckPort`) | [AD] D-157 §6.2, D-216; [P] names |
+| S2 | **Pure domain evaluation:** a domain service (e.g. `FunctionalOfficeAuthority`) decides from the rebuilt `Position`/`Organ`/`Resolution` aggregates and `Day d`. No clock, no database, no Laravel | [AD] layer rules; [P] name |
+| S3 | **Close, then read; one boundary per query call, returned in the answer.** Beyond it, Unknown / Refused / refused (G-Q1 (c)). Never NotAuthorised, NotCovered or "no rule" from incomplete knowledge | [AD] G-Q1, A-01 |
+| S4 | Queries do **not** take the decision lock (they read). A close that finds the head busy (NOWAIT) uses the stored boundary (A-01, T1-5 (i)) | [AD] A-01; S3-1c closer |
+| S5 | **Never a holder identity in T-1**; AuthorityCheck reveals only the actor's own term reference | [AD] A-02, PI-4 |
+| S6 | `send-newsletter(series)` is decided by the **actor's** AuthorityCheck. T-1 is not used for editors | [AD] blueprint §4 "editor: not needed" |
+| S7 | Answers carry the competence kind and evidence (citation, decision ref) so the consumer stores them as its act's basis | [AD] thin slice §6.2, D-202 |
+| S8 | K-7 answers the **platform default** with its label while no written rule can exist; organisation-specific rules arrive with S3-2 | [AD] D-168, D-347 |
+
+## 5. Task checklist (strict TDD; RED shown before code; each slice its own commit after approval)
+- [ ] **S3-1d-1:**
+  - RED unit: `GovernanceKnowledge` contract with a double.
+  - RED PostgreSQL: close-then-read returns the committed boundary; a busy head (NOWAIT) uses the stored boundary (T1-5 (i)); a clock regression does not advance (T1-5 (ii)).
+  - GREEN: Infrastructure adapter over `GovernanceDecisionLogCloser`.
+  - Guide `developer_guide/governance/17_…`.
+- [ ] **S3-1d-2:**
+  - RED unit (pure domain): editor in term → Authorised (asserted); no term → NotAuthorised; term ended yesterday → NotAuthorised (thin slice scenario 5, G-I4); organ ended → NotAuthorised (D-145); basis gap or contradiction → NotAuthorised (D-300); wrong series or scope → NotAuthorised; moderator likewise.
+  - RED: τ beyond the boundary → `Unknown(BOUNDARY_NOT_CLOSED)` (GQ-1).
+  - GREEN: domain service, application service, Published Language.
+  - PostgreSQL: the real store.
+  - Guide `18_…`.
+- [ ] **S3-1d-3:**
+  - RED: T1-3 (overlap); T1-5 (iii) (concurrent recording → never a false NotCovered; forked race, as the F-01 tests); T1-7 (no holder identity; containing-forum coverage not applied while no rule can say so); boundary → Refused.
+  - GREEN; guide `19_…`.
+- [ ] **S3-1d-4:**
+  - RED: K-7 answers "platform default (D-161)" within the boundary; refused beyond it (GQ-2); **GQ-3**: T-1, AuthorityCheck and K-7 at one τ read one boundary.
+  - GREEN; guide `20_…`.
+- [ ] **Architecture:**
+  - guard: the Domain has no framework imports; the Published Language contains no Governance internals;
+  - deptrac;
+  - Governance unit, Governance PostgreSQL, Architecture (state the 4 known failures);
+  - mutation on the new Domain and Application code;
+  - an independent review.
+- [ ] **Records:** PBDIGIT-389, register GOV-04 (via Session C's row owner), status; evidence folder.
+
+## 6. Acceptance criteria
+- AuthorityCheck (functional offices), T-1 and K-7 answer as specified, with RED → GREEN evidence for every property listed in §5.
+- T1-3, T1-5, T1-7, GQ-1, GQ-2 and GQ-3 are proven on PostgreSQL.
+- T1-4 and T1-6 handled per Q-S3D-4.
+- No consumer changed; no migration (unless Q-S3D-2 = B); deptrac 0; no new Architecture failure.
+- **Administrator instructions:** none expected (no migration, no setting). If Q-S3D-2 = B, a migration is added and administrator steps follow.
+
+## 7. Risks
+- **Historical τ (Q-S3D-2):** if consumers ask about an earlier τ, current-state storage cannot answer truthfully. The plan refuses rather than guess.
+- **Contention:** every query closes the boundary on the head row. NOWAIT keeps queries from blocking recordings, but heavy query load may delay boundary advances. Measure in the PostgreSQL tests.
+- **Calendar (Q-S3D-3):** "today" as a `Day` needs PL-13, now needed before S4 under D-351.
+
+## 8. Open questions for the Principal (asked one at a time; none answered here)
+- **Q-S3D-1 (admission and other Membership acts):** how does an individual office holder get competence for an act kind ("the district secretary may admit")? D-300 forbids action-type matching unless option B is decided.
+  - **A:** each such act is decided by an organ's resolution part (collective), and AuthorityCheck answers from that part's competence. This works now under D-300.
+  - **B:** recorded grants per office and act kind. This decides D-300 option B and needs the rule catalogue (PBDIGIT-395, D-338).
+  - *Leaning (not decided): A for release 1, B with the catalogue.* Blocks S3-1e, not S3-1d-1 … 4.
+- **Q-S3D-2 (as known at τ):**
+  - **A:** answer only for τ = the query moment (close, then read the current state); refuse an earlier τ with a reason.
+  - **B:** add per-fact recording times (a migration) so earlier τ can be answered.
+  - *Leaning: A for release 1; consumers store the answers they act on (thin slice §6.4).*
+- **Q-S3D-3 (organisation calendar):** under D-351, S3-1e and Newsletter R1 come before S4, but the Governance `Day` ↔ calendar mapping (PL-13) was deferred to S4 (D-336). Bring PL-13 forward as a small Organisation capability, or define an interim? *Affects consumers, not S3-1d itself.*
+- **Q-S3D-4 (annulled or voided bases, T1-4 and T1-6):** no annulment exists until Contestation and Adjudication. Prove them later with that capability, or add a contract test now that fails closed on an unknown basis state?
+- **Q-S3D-5 (containing-forum coverage, ARB-1 (3)):** release 1 cannot record the rule that would allow it. Proceed with direct coverage only, without waiting for the ARB?
+- **Q-S3D-6 (branch):** implement on `election-flow-updated`, as S3-1a … c?
+
+## 9. Progress
+- 2026-11-23: plan written (Session A). Nothing implemented.
+
+## 10. Next actions
+1. The Principal reviews this plan and answers Q-S3D-1 … Q-S3D-6. The answers to Q-S3D-2 and Q-S3D-5 shape S3-1d-1 … 4; Q-S3D-1 gates S3-1e.
+2. The plan is approved, possibly amended.
+3. A separate go, then S3-1d-1.
+
+**Traceability:** D-58, D-60, D-145, D-150, D-157 (thin slice §3, §6), D-161, D-167, D-168, D-171, D-202, D-210 §4, D-216 (blueprint rev 4 §4, §8), D-238, D-291, D-300, D-336, D-337, D-338, D-347, D-350, D-351, D-352; ARB-1; PBDIGIT-389, PBDIGIT-395.
