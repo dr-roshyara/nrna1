@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `0078361ff` (2026-11-22): docs(governance): rule catalogue proposal and PBDIGIT-395 record D-338 (Q-RC-1) and the worked-out competence safeguard gap; PBDIGIT-395 stays open (PBDIGIT-395) |
-| Commits | 196 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 20 (count only) |
-| Next free decision number | D-350 |
-| Backlog items | 254: open 163 · done 62 · other 29 |
+| HEAD | `ecb281fa2` (2026-11-23): docs(backlog): record follow-up PBDIGIT-409 (rollback-error diagnostics and the catch-branch rollback in Governance decide()); recorded only, not authorised (PBDIGIT-409) |
+| Commits | 203 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 26 (count only) |
+| Next free decision number | D-355 |
+| Backlog items | 255: open 165 · done 62 · other 28 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -99,13 +99,14 @@
 | 2026-11-18 | migration-approval control (unit / wiring / PostgreSQL) | 65 / 9 / 17 OK |
 | 2026-11-18 | mutation, Membership Domain + Application | run 3: MSI 86 %, 0 skipped |
 
-## E. Implementation roadmap (accepted order D-266; not an authorisation)
+## E. Implementation roadmap (order D-351, amending D-266, 2026-11-23; not an authorisation)
 
-1. **Membership S2:** lifecycle accepted (D-287). Remaining: proof obligations, read contracts, the admission journey (after your decisions and with S4).
-2. **Governance S3:** S3-1a accepted (D-295). **S3-1b accepted (D-328).** **S3-1c accepted (D-340).** Next: S3-1d (AuthorityCheck, `OfficeCoverageAsAt`, and the K-7 query `ParticipationRuleAsAt`, D-347), S3-1e (Membership wiring), each with its own go. Later: GOV-07 (recording written participation rules, **mandate events**, delegation).
-3. **Organisation S4:** units, root unit, hierarchy; belonging and placement; transfers and history; K-4 published language (`MembersOfScopeAsAt`); the member directory projection (ORG-07).
-4. **Membership Forum S5:** unit forums and moderation (after ORG-06 and S3-1d); widening and notifications after your decisions (Q-D1 … Q-D5, N-1, N-2).
-5. **Newsletter S6:** series, issues and audience (after ORG-06 and S3-1d); legal basis COM-03 / U-3 first.
+1. **Governance S3-1d** (AuthorityCheck, `OfficeCoverageAsAt` incl. the newsletter editor office, K-7 `ParticipationRuleAsAt`, D-347) **∥ Identity I-4** (plan approved, D-348). S3-1d needs its EP-01 plan first.
+2. **Governance S3-1e + Membership completion:** Membership's real authority answer; application and admission (MEM-07, PBDIGIT-402), import (PBDIGIT-401), member read contracts and screens (MEM-12), after the open business decisions. S2 lifecycle already accepted (D-287).
+3. **Newsletter Release 1:** root-unit scope (D-114), members in good standing (D-161, D-168, D-213 (1)), editor under D-58 (kept, D-352), opt-out per series (D-151). Production sending only after counsel (D-353, COM-03 / U-3). Delivery address: the organisation's member profile (D-354), read through Organisation's published interface; needs a small Organisation contact-profile and root-audience capability before S4.
+4. **Organisation S4:** units, hierarchy, belonging and placement, K-4 (`MembersOfScopeAsAt`), the member directory projection (ORG-07).
+5. **Newsletter Release 2:** lower-unit scopes and named capacities (D-213 (2)).
+6. **Membership Forum:** unit forums and moderation; widening and notifications after Q-D1 … Q-D5, N-1, N-2.
 
 **In parallel:** Reference Geography production readiness (P-1 … P-5) and the Platform roles (PL-14). **Approving the order authorises no package** (D-266); each needs its own plan (EP-01) and your go. Details: register §2; generated view: `docs/publicdigit/TODO.md`.
 

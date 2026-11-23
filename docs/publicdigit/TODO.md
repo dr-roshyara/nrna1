@@ -5,7 +5,7 @@
 *To change an item, change its source. The register and the decision record win over this view.*
 
 **Register:** 102 rows: 90 open · 12 finished (not listed).
-**Backlog:** 163 open stories.
+**Backlog:** 165 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -263,7 +263,9 @@
 | PBDIGIT-39 | The IP vote limit is applied to demo elections, and has no safe default for real ones | ✅ Defect A (demo exemption) FIXED AND VERIFIED 2026-08-06 — authorised by the Product Owner (*"if this ip restriction is used in Demo, then we need to remove it"*) |
 | PBDIGIT-394 | The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`) | BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition |
 | PBDIGIT-396 | Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip" | OPEN (found 2026-11-19 by Session B while rewriting the vote specs, PBDIGIT-393) |
+| PBDIGIT-399 | a failed database COMMIT leaves Governance's transaction level open for the rest of that request or job attempt | DONE: ACCEPTED by the Principal 2026-11-23 for development and test (with the limitations below), committed together with this text |
 | PBDIGIT-40 | The voting completion page has never worked | OPEN — not authorised |
+| PBDIGIT-400 | synchronise the project records with the committed code (decision record, status file, backlog labels) | IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) |
 | PBDIGIT-41 | Demo provisioning has two paths and the documented one is broken | OPEN — not authorised |
 | PBDIGIT-42 | Define the semantics of `overlay_influence_chain` (audit schema) | OPEN — decision required |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |

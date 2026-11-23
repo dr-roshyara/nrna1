@@ -49,12 +49,14 @@
 
 ## 2. Dependencies and phases (planning only; never permission)
 
-**Accepted order (D-266, with the D-269 exception):**
+**Accepted order: D-351 (2026-11-23, Option C), amending D-266 (with the D-269 exception):**
 
 ```
-Membership S2 (accepted D-287) → Governance S3 (S3-1 may run in parallel, D-269) → Organisation S4 → Membership Forum S5 → Newsletter S6
+Governance S3-1d ∥ Identity I-4 → Governance S3-1e + Membership completion → Newsletter Release 1 (root-unit scope)
+  → Organisation S4 → Newsletter Release 2 (lower units, named capacities) → Membership Forum
 Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel throughout.
 ```
+*(Superseded order, D-266, 2026-11-16: Membership S2 (accepted D-287) → Governance S3 → Organisation S4 → Membership Forum S5 → Newsletter S6.) The order authorises no package; each needs its plan and the Principal's go. The COM-0x and FOR-0x rows (Session C's) still show the old dependencies; Session C to align them.*
 
 **Key dependencies:**
 - **Identity** (Person, PersonRef) → every person-facing capability.
@@ -198,7 +200,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 |---|---|---|---|---|---|---|---|---|---|
 | COM-01 | Series, issues, dispatch, audience by scope (members filtered; named capacities) | Communication | ORG-06, GOV-04 (editor) | D-58, D-151, D-158, D-213, D-216 T-4 | PBDIGIT-406 (epic) | `BLOCKED_BY_DEPENDENCY` (S3, S4) | no | S6 plan | — |
 | COM-02 | Opt-out per series; editors see counts only | Communication | COM-01 | D-151 | — | `BLOCKED_BY_DEPENDENCY` | no | — | — |
-| COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | counsel | D-151 [LQ], D-158; U-3 | — | `NEEDS_BUSINESS_DECISION` (counsel) | no | counsel's answer recorded | — |
+| COM-03 | Legal basis, consent and retention for newsletters | Legal → Principal | counsel | D-151 [LQ], D-158; U-3; **D-353** (commission counsel now) | — | `NEEDS_BUSINESS_DECISION` (counsel; **brief prepared 2026-11-23, not yet sent**; production sending blocked until the answer is recorded) | no | counsel's answer recorded | brief `docs/publicdigit/reviews/2026-11-23-u3-newsletter-legal-review-brief.md` |
 | COM-04 | Legacy newsletter (live): freeze or keep sending? | Communication (legacy) | MEM-13 | D-310, D-312; **D-331** (X-8 feature freeze) | PBDIGIT-362 (footer signup, done) | `NEEDS_BUSINESS_DECISION` (**freeze decided D-310; enforced in code D-312, PBDIGIT-390 done 2026-11-18**; open: resuming or replacing legacy sending, after COM-03) | no | — | — |
 | COM-05 | Legacy newsletter sending freeze enforced in code (frozen by default; sending refused; queued and in-progress batches stop; unsubscribe and transactional mail unaffected) | Communication (legacy) | — | D-310, D-312 | PBDIGIT-390 | `TESTED_AWAITING_REVIEW` (implemented and tested 2026-11-18; not deployed) | yes (D-312) | your acceptance; deployment with `config:cache` + `queue:restart` | `e9f00330d`, `f530b72f2`; guide `newsletter/11` |
 | COM-06 | Freeze follow-ups: stop an actively sending batch per email; who may lift the switch | Communication (legacy) | COM-05 | *D-310* | PBDIGIT-390 | `NEEDS_BUSINESS_DECISION` | no | decided; RED → GREEN if changed | guide `newsletter/11` "Open questions" |
