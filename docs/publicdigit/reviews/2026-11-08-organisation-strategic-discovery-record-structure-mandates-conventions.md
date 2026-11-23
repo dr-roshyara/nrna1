@@ -2279,4 +2279,12 @@ Explicit Principal decision of 2026-11-23 ("option A") on the question D-360 ret
 |---|---|---|
 | D-361 | **(Option A) A designate-editor resolution part states, as defined fields, the person designated, the newsletter series and the unit.** They are **checked when the resolution is recorded** (a designate-editor part without them is refused), and **AuthorityCheck compares them with the term** it is cited for (the term's holder, the editor office's series and unit): a part naming another person, series or unit → not authorised; a part recorded before this rule, without the fields → its support cannot be established → unknown (never authorised, D-357). Closes the open point of D-360 (3). Not general action-type matching (D-300 option B stays undecided); other part types are unchanged. Development and test only. | Principal, 2026-11-23: "option A" |
 
-**Next free: D-362.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.197 Decision D-362 (S3-1d-2 accepted for development and test)
+
+Explicit Principal decision of 2026-11-23, Option A ("Principal decision accepted. S3-1d-2 is now accepted for development and test"), on Session A's report of the D-360/D-361 correction and both of its reviews.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-362 | **Governance S3-1d-2 (AuthorityCheck for the root-unit newsletter editor; every term stores its basis, D-358) is ACCEPTED for development and test.** It comprises:<br>• the original implementation `90bc00b43`, kept unchanged in history;<br>• the D-360/D-361 correction `71e31b1e6`;<br>• the documentation and review follow-up `a9b7d3555`.<br><br>Evidence:<br>• the correction review `2026-11-23-s3-1d-2-correction-independent-review.md`;<br>• the supplementary D-361 review `2026-11-23-s3-1d-2-d361-supplementary-independent-review.md`.<br><br>Both reviews returned READY WITH NON-BLOCKING NOTES. Both are AI subagents of the same model family, not human or external reviews.<br><br>**Not production readiness:** no production migration (migration `400400` stays development and test, D-288), and no newsletter sending (D-310).<br><br>**Stay open and not authorised:**<br>• PBDIGIT-410 (term write-path checks);<br>• PBDIGIT-411 (designation value checks; the unit-ownership rule is a future Principal decision, recommended option A: verify through an Organisation published contract);<br>• the S3-1d-1 follow-ups (D-359);<br>• S3-1d-3, S3-1d-4 and S3-1e.<br><br>PBDIGIT-389 stays in progress. | Principal, 2026-11-23: Option A, "S3-1d-2 is now accepted for development and test" |
+
+**Next free: D-363.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

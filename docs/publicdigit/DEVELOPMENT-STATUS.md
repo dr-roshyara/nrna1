@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ecb281fa2` (2026-11-23): docs(backlog): record follow-up PBDIGIT-409 (rollback-error diagnostics and the catch-branch rollback in Governance decide()); recorded only, not authorised (PBDIGIT-409) |
-| Commits | 203 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 26 (count only) |
-| Next free decision number | D-355 |
-| Backlog items | 255: open 165 · done 62 · other 28 |
+| HEAD | `a9b7d3555` (2026-11-23): docs(governance): S3-1d-2 D-361 supplementary independent review saved (READY WITH NON-BLOCKING NOTES; same-model-family AI, not accepted); guide 18 unit wording corrected; PBDIGIT-411 for recording-time designation value checks (PBDIGIT-389) |
+| Commits | 211 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 22 (count only) |
+| Next free decision number | D-362 |
+| Backlog items | 257: open 165 · done 62 · other 30 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -67,7 +67,7 @@
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
-| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); no AuthorityCheck yet | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340) | no | GOV-01 … GOV-10 (PBDIGIT-389) | S3-1d (incl. K-7, D-347) and S3-1e need their own go |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); **S3-1d-1 ACCEPTED (D-359)** (knowledge boundary); **S3-1d-2 ACCEPTED (D-362)** for development and test (AuthorityCheck for the root-unit newsletter editor; term basis stored; `90bc00b43` + correction `71e31b1e6`, D-360, D-361) | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340); S3-1d-1 yes (D-359); S3-1d-2 yes (D-362) | no | GOV-01 … GOV-10 (PBDIGIT-389); PBDIGIT-410, 411 | S3-1d-3, S3-1d-4 (incl. K-7, D-347) and S3-1e need their own go |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
 | **Newsletter (Communication)** | accepted (D-158, D-213) | new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
@@ -80,6 +80,7 @@
 
 | Item | Where it stands | Next |
 |---|---|---|
+| **Governance S3-1d-2** (PBDIGIT-389) | **ACCEPTED for development and test (D-362, 2026-11-23)**: AuthorityCheck answers whether a person holds the root-unit newsletter editor office for a series on a day, citing the appointing decision. Two AI reviews (same model family, not human), both READY WITH NON-BLOCKING NOTES. **Not production:** no production migration, no newsletter sending | PBDIGIT-410, PBDIGIT-411 (not authorised); S3-1d-3, S3-1d-4, S3-1e need their own go; read-only root-unit delivery dependency review |
 | **Governance S3-1c** (PBDIGIT-389) | **ACCEPTED for development and test (D-340, 2026-11-21)**; implementation D-335, F-01 correction D-337, D-339 (commit `cad0a001c`); independent re-review closed with non-blocking notes; follow-up PBDIGIT-399. Not production readiness | none for S3-1c; S3-1d needs its own go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
 | **Service-provider roles** (PBDIGIT-360, PL-14) | **all business answers decided: D-311, D-313 … D-326** (roles; the Owner as D-84 platform owner in an append-only record, bootstrap by your signature, succession with a vacancy-only fallback, at most one Owner; the PublicDigit Governance Engineer and Geography eligibility; disputes; a three-valued Owner check); O-6 deferred; **proposal revision 8**, self-authored; **nothing implemented** | the S-1 key question (security review); the initial Owner (only for the real bootstrap); an independent review; then the implementation go |
@@ -165,6 +166,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-23 (PBDIGIT-389, Session A):** **D-362: S3-1d-2 accepted for development and test.** The original `90bc00b43` is unchanged. The D-360/D-361 correction is `71e31b1e6`; the review follow-up is `a9b7d3555`. Production is not authorised. PBDIGIT-410 and PBDIGIT-411 are open and not authorised. Next free D-363.
 
 - **2026-11-22 (PBDIGIT-400, record synchronisation, Session A):**
   - **D-341 … D-349 recorded** from the Principal's [PA] answers: IR-P-04 Option A, Decisions 1–3, OQ-04-1, OQ-04-2 (D-341 … D-346); P-2 K-7 in S3-1d (D-347); P-3a I-4 plan approved for development and test (D-348); P-7 no ward closing in the first Forum release (D-349). D-337 … D-340 committed with them. Next free D-350.
