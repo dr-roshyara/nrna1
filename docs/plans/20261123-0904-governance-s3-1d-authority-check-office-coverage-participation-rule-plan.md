@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED — awaiting the Principal's approval.** Writing this plan was authorised on 2026-11-23 ("go for the S3-1d plan"). **No implementation is authorised** until the plan is approved and a separate go is given. |
+| **Status** | **PROPOSED — all open questions answered (D-355 … D-357, 2026-11-23); awaiting the Principal's final approval and a separate implementation go.** No implementation is authorised. |
 | **Story** | PBDIGIT-389 (Governance S3-1), slice S3-1d; register GOV-04 |
 | **Order** | D-351 step 1 (S3-1d ∥ Identity I-4), amending D-266 |
 | **Preconditions met** | S3-1a (D-295), S3-1b (D-328), S3-1c (D-340), PBDIGIT-399 accepted; K-7 placed in S3-1d (D-347); D-58 kept (D-352) |
@@ -119,12 +119,24 @@ Give the other contexts **Governance's answer to "who may act"**, from the party
 - **Q-S3D-5 (containing-forum coverage, ARB-1 (3)):** release 1 cannot record the rule that would allow it. Proceed with direct coverage only, without waiting for the ARB?
 - **Q-S3D-6 (branch):** implement on `election-flow-updated`, as S3-1a … c?
 
+## 8a. Principal answers (2026-11-23)
+| Question | Answer | Effect on this plan |
+|---|---|---|
+| Q-S3D-1 | **A** (D-355): admissions are decided by an organ's resolution part; AuthorityCheck answers from its competence. Delegation to an officer is later (GOV-07) | S3-1e adds an "admit member" part kind; not in S3-1d-1 … 4 |
+| Q-S3D-2 | **A** (D-357): τ = the query moment only; an earlier τ is refused with a reason | S3-1d-1 … 4: answers carry the boundary read now; RED tests for the refusal of an earlier τ; **no migration** |
+| Q-S3D-3 | **Bring forward the minimum calendar** (D-356) | a separate small Organisation plan (PL-13) before S3-1e and Newsletter R1; S3-1d answers for a given `Day` |
+| Q-S3D-4 | **Fail-closed test** (D-357) | S3-1d-2 and S3-1d-3 add: a basis whose validity cannot be established never gives `Authorised` / `Covered`. T1-4, T1-6 later |
+| Q-S3D-5 | **Direct coverage only** (D-357) | S3-1d-3: no containing-forum path; T1-7 asserts it |
+| Q-S3D-6 | `election-flow-updated` (D-357) | verified at each step |
+
 ## 9. Progress
 - 2026-11-23: plan written (Session A). Nothing implemented.
+- 2026-11-23: open questions answered (D-355 … D-357). Final approval and the go pending.
 
 ## 10. Next actions
-1. The Principal reviews this plan and answers Q-S3D-1 … Q-S3D-6. The answers to Q-S3D-2 and Q-S3D-5 shape S3-1d-1 … 4; Q-S3D-1 gates S3-1e.
-2. The plan is approved, possibly amended.
-3. A separate go, then S3-1d-1.
+1. ~~Answer Q-S3D-1 … 6~~ done (D-355 … D-357).
+2. The Principal's final approval of this plan.
+3. A separate go, then S3-1d-1 (test-first).
+4. In parallel and separately: an EP-01 plan for the minimum organisation calendar (D-356).
 
 **Traceability:** D-58, D-60, D-145, D-150, D-157 (thin slice §3, §6), D-161, D-167, D-168, D-171, D-202, D-210 §4, D-216 (blueprint rev 4 §4, §8), D-238, D-291, D-300, D-336, D-337, D-338, D-347, D-350, D-351, D-352; ARB-1; PBDIGIT-389, PBDIGIT-395.

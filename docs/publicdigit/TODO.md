@@ -70,7 +70,7 @@
 | PL-09 | PublicDigit operator organisation vs customer organisations; bootstrap rules | Platform | `NOT_ANALYSED` | PL-01, PL-07 | — |
 | PL-10 | Organisation joining, invitations, affiliation (not membership) | Organisation | `NEEDS_TACTICAL_DESIGN` | ID-04 | PBDIGIT-367 (discovery only) |
 | PL-12 | Organisation lifecycle (suspension, closure) | Organisation / Platform | `NOT_ANALYSED` | PL-01 | — |
-| PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | `BLOCKED_BY_DEPENDENCY` | S4 | — |
+| PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | `NEEDS_TACTICAL_DESIGN` | — (brought forward by D-356: before S3-1e and Newsletter R1) | — |
 | MEM-05 | Real authority answer behind `AuthorityCheckPort` | Governance → Membership | `BLOCKED_BY_DEPENDENCY` | GOV-01 … GOV-04 | — |
 | MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | `BLOCKED_BY_DEPENDENCY` | PL-13 | PBDIGIT-385 P-O-3 |
 | MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3). Option A: admission itself does not wait for this; it is the later S4 integration step | Membership + Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04 | PBDIGIT-402, PBDIGIT-403 (S4-e) |
