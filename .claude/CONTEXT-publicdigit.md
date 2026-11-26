@@ -9,7 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-11-26, Session A): **Identity I-4 implemented and tested on its own branch; awaiting review**
+## 📍 UPDATE (2026-11-26, later, Session A): **Identity I-4 ACCEPTED (D-365) and MERGED**
+- **D-365:** I-4 accepted for development and test; merged into `election-flow-updated` as `b8f9ff667` (no conflicts; no push). OBS-8 resolved in the worktree (generated provider cache discarded; never part of the merge). Post-merge: unit 215; full Architecture suite 399 with only the 4 known failures.
+- Follow-up **PBDIGIT-412** (MIN-1 … MIN-3, OBS-1, OBS-3), recorded only, not authorised. PI-17b open. Next free decision: **D-366**.
+- **Next (D-351 step 2), each needs a go:** S3-1e + Membership completion (R-1 now exists for M-S1); in parallel the PL-13 calendar plan and the D-354 member-contact item.
+- The worktree `../nrna1-identity-i4` and branch `identity/pbdigit-349-i4` are kept; removing them is the Principal's call.
+
+## 📍 UPDATE (2026-11-26, Session A): **Identity I-4 implemented and tested on its own branch; awaiting review** *(superseded by the entry above)*
 - **D-362:** S3-1d-2 accepted for development and test (2026-11-23). **D-363** (I-4 plan corrections: R-1 answers `SessionActorRefs`; merged-Person bindings; account-based Platform adapter in Platform Infrastructure; own branch) and **D-364** (I-4 go, development and test) recorded, commit `05e1de3cf`.
 - **I-4 done on branch `identity/pbdigit-349-i4`**, worktree `../nrna1-identity-i4`, 10 commits `97e61771e` … `c8e50741b`, **not merged, not pushed**. Results: unit Identity and Platform 215; Identity PostgreSQL 61; Platform PostgreSQL 138 (T-1, T-15 on real bindings); guards 25. Not run there: 72 database-backed Architecture tests (no `.env` in the worktree).
 - **Next:** an independent review of the branch → the Principal's acceptance → the Principal merges. Then (D-351 step 2) S3-1e + Membership completion; in parallel the PL-13 calendar plan and the D-354 member-contact item (both need a go).

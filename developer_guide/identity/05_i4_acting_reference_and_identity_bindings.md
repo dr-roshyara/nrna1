@@ -1,6 +1,6 @@
 # 05. I-4: the acting reference R-1 and Platform's bindings check
 
-**Story:** `PBDIGIT-349` step I-4 · **Status:** **implemented and tested** (steps 0 … 9, 2026-11-26) on branch `identity/pbdigit-349-i4` (separate worktree); **not independently reviewed, not accepted, not merged** · **Design:** I-TDD-02 revision 12 (D-200) §7 (R-1), §18 (merges), PI-4 · **Plan:** `docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md` (approved D-348, amended §4a per **D-363**) · **Go:** **D-364** (development and test only).
+**Story:** `PBDIGIT-349` step I-4 · **Status:** **implemented and tested** (steps 0 … 9, 2026-11-26); independent review READY WITH NON-BLOCKING NOTES (`docs/publicdigit/architecture/reviews/2026-11-26-pbdigit-349-i4-independent-review.md`; follow-up PBDIGIT-412); **ACCEPTED for development and test (D-365)** and merged into `election-flow-updated` (`b8f9ff667`). Not production (PI-17b open) · **Design:** I-TDD-02 revision 12 (D-200) §7 (R-1), §18 (merges), PI-4 · **Plan:** `docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md` (approved D-348, amended §4a per **D-363**) · **Go:** **D-364** (development and test only).
 
 ## Purpose (business)
 A person who redeemed their organisation's claim code (I-3) is **bound**: "this organisation's `PersonRef` R is this Person". Until I-4, nothing used that binding. I-4 makes it usable:
