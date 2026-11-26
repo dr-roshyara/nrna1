@@ -1,6 +1,6 @@
 # PBDIGIT-400: synchronise the project records with the committed code (decision record, status file, backlog labels)
 
-**Status:** IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) · **first handover done by Session A:** D-337 … D-349 recorded and committed (`1dbd1c3a5`, with `789f57255`, `4ca6df83c`, `991d878f8`); **second handover (D-Q1, PG-1 … PG-4, PG-13, G-30, G-31, G-32, G-33, G-34) pending: none of them has a D-number yet (verified 2026-11-23); numbering blocked while D-350 is uncommitted**; **not Done** (Principal acceptance outstanding) · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
+**Status:** IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) · **first handover done by Session A:** D-337 … D-349 recorded and committed (`1dbd1c3a5`, with `789f57255`, `4ca6df83c`, `991d878f8`); **second handover (D-Q1, PG-1 … PG-4, PG-13, G-30, G-31, G-32, G-33, G-34, G-26a) pending: none of them has a D-number yet (verified 2026-11-26); the D-350 blocker is gone (D-350 … D-362 committed by `b7203441f`; the register shows "Next free: D-363")**; **not Done** (Principal acceptance outstanding) · **Context:** project governance (all contexts) · **Kind:** record maintenance · **D-266 phase:** independent, before the next implementation slice · **Owner:** Session A (it holds the files), with the Principal's go to commit.
 **Found by:** gap audit `docs/publicdigit/architecture/reviews/2026-11-21-publicdigit-architecture-and-development-gap-audit.md` §6 (Records), verified again on 2026-11-21 (post-audit verification).
 
 ## Business problem
@@ -41,7 +41,7 @@ The records that tell every session what is decided and authorised no longer mat
 - **Not recorded as decisions:** the proposed `SuppliedPlacementInformation` schema; the Organisation pending-request model; ARB recommendations; the unresolved import policies; the earlier Forum answers (P-11 etc.), unless the Principal confirms them.
 - **This story's own status** is updated by Session C from Session A's report, so Session A need not edit Session C's file.
 
-## Second handover to Session A (2026-11-22, extended 2026-11-23): D-Q1, PG-1 … PG-4, PG-13, G-30, G-31, G-32, G-33 and G-34
+## Second handover to Session A (2026-11-22, extended 2026-11-23 and 2026-11-26): D-Q1, PG-1 … PG-4, PG-13, G-30, G-31, G-32, G-33, G-34 and G-26a
 
 **Formalise with the next available decision numbers.** Inspect the decision record yourself: **no number is assumed by Session C** (an earlier reading showed "Next free: D-350", which may have changed). Source: the validation report `docs/publicdigit/architecture/reviews/2026-11-22-stakeholder-gap-validation-and-journey-analysis.md` §4.5 (wording) and §12.
 
@@ -70,6 +70,8 @@ The records that tell every session what is decided and authorised no longer mat
    - **Wording caution:** being recorded at onboarding does **not** prove independence; B9 only removes the separate independence definition as a precondition for such a body. Do not apply the later-reviewer waiting requirement to onboarding bodies.
 - **B10. G-34, Option A (Principal, 2026-11-23):** the prohibition on retrospective self-review (B6, G-30) applies to **every challenge category**. A body that made the challenged decision cannot obtain authority to review that challenge through a rule adopted after the challenge was submitted. A later-authorised reviewer from another body may hear it, subject to the competence and independence requirements of B6–B9. Business reason: an organisation cannot change its rules after a dispute has begun to make the challenged body the judge of its own decision. This is an accepted restriction on organisational autonomy beyond rule challenges. Source: validation report §4.8.
    - **Wording caution:** competence that existed under rules adopted **before** the challenge was submitted is not affected by B10 (PG-4 still requires express permission for self-review).
+- **B11. G-26a, hybrid vocabulary (Principal, 2026-11-26):** the categories of decisions in an organisation's review arrangements come from a small standard PublicDigit vocabulary, to which the organisation may add its own categories. Candidate standard categories: admission, suspension, exclusion, placement, moderation act, election matter. Business reason: consistent words for members across organisations, while unusual statutes still fit. Source: validation report §4.9.
+   - **Wording caution:** the vocabulary names categories only. **Which** categories are challengeable and **who** reviews them stays the organisation's rule (A, B1). A standard category is **not** a minimum review right. The final list wording and the representation are G-26b (ARB), not part of this decision.
 
 **Ready-to-record text (Session C's proposal for the decision-record rows; Session A assigns the numbers):**
 
@@ -81,19 +83,21 @@ The records that tell every session what is decided and authorised no longer mat
 | D-nnn+3 | **(G-32, Option A) Later reviewer availability applies to all waiting challenges.** D-nnn+1's later-reviewer principle covers every waiting challenge, including those outside the recorded arrangements or whose named reviewing body ceased to exist (PG-1 C). The challenge proceeds without resubmission when a competent, authorised reviewer becomes available; any applicable independence requirement must be met (D-nnn+2 is not overridden). Consistent with D-167. D-nnn+1's ban on retrospective self-review extends to these categories (D-nnn+5, G-34). | Principal, 2026-11-23 [PA], validation report §4.7 |
 | D-nnn+4 | **(G-33, Option B) The independence waiting requirement applies to later reviewers only.** The special independence requirement of D-nnn+2 applies to reviewers who become available after a challenge exists. It imposes no additional independence-definition requirement on review bodies already recorded by the organisation at onboarding: such a competent body may hear a challenge even if the organisation's rules do not separately define reviewer independence. Recording at onboarding does not by itself establish independence. PG-4 is unchanged: a body may not review its own decision unless the applicable rules expressly permit it. Reason: organisations can use review arrangements established in advance; the stronger safeguard remains for reviewers appointed after a dispute arises. | Principal, 2026-11-23 [PA], validation report §4.8 |
 | D-nnn+5 | **(G-34, Option A) No retrospective self-review in any challenge category.** The ban of D-nnn+1 applies to every challenge category: a body that made the challenged decision cannot obtain authority to review that challenge through a rule adopted after the challenge was submitted. A later-authorised reviewer from another body may hear the challenge, subject to D-nnn+1 … D-nnn+4. Reason: an organisation cannot change its rules after a dispute has begun to make the challenged body the judge of its own decision. Accepted as a restriction on organisational autonomy beyond rule challenges. PG-4 is unchanged for competence under rules adopted before submission. | Principal, 2026-11-23 [PA], validation report §4.8 |
+| D-nnn+6 | **(G-26a, hybrid) Challengeable-category vocabulary.** The categories of decisions in an organisation's review arrangements (PG-1) come from a small standard PublicDigit vocabulary, to which the organisation may add its own categories. Candidate standard categories: admission, suspension, exclusion, placement, moderation act, election matter; final wording with G-26b. Which categories are challengeable and who reviews them remains the organisation's rule (D-Q1); a standard category is not a minimum review right (D-311). Reason: consistent member-facing words; unusual statutes still fit. | Principal, 2026-11-26 [PA], validation report §4.9 |
 
 **Numbering observed by Session C on 2026-11-23 (not assumed), re-checked at the G-31 / G-32 step:**
 - the committed decision record (`1dbd1c3a5`) ends with "Next free: D-350";
 - the working tree adds **uncommitted** D-350 (Session A, PBDIGIT-399) and "Next free: D-351"; `DEVELOPMENT-STATUS.md` (also uncommitted) says the same;
 - D-Q1 and PG-1 … PG-4 (A, B1–B4) are still unnumbered and come **before** B5–B10 in this handover.
 - re-checked at the G-33 / G-34 step (2026-11-23, HEAD `25fa09330`): unchanged; D-350 still uncommitted.
+- **re-checked at the G-26a step (2026-11-26, HEAD `e7611ef0a`): D-350 … D-362 are committed (`b7203441f`); the register shows "Next free: D-363"; none of A, B1 … B11 is in the register.**
 
-**Formal numbering is therefore blocked** until D-350 is committed and the order of A, B1 … B10 is set. Session C did not edit the decision record.
+**Formal numbering is no longer blocked by D-350.** Session A assigns the numbers (A, B1 … B11, in this order unless it finds a reason to change it) after inspecting the register itself. Session C did not edit the decision record.
 
 **Do not resolve, and do not record as decided:**
 - **PG-14:** whether and when organisations **already served** must record review arrangements (they are **neither exempt nor immediately blocked** by anything recorded);
 - **PG-15:** whether D-53's moderator recusal survives D-167 as a separate rule;
-- G-24, G-26a, G-26b, G-27, G-28, G-29 (G-33 and G-34 are decided: B9, B10);
+- G-24, G-26b, G-27, G-28, G-29 (G-33, G-34 and G-26a are decided: B9, B10, B11);
 - the related question whether recording **no** challengeable category satisfies the onboarding block (validation report §12a).
 
 **Wording cautions:**

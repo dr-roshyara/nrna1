@@ -10,6 +10,7 @@
 | **Labels** | [V] verified in code or record (path:line) · [R] reported by a record · [I] inferred · [P] proposed · **PA** = Principal answer not yet numbered |
 | **Changed by this review** | this file (new); validation report §4.6 corrected (§9). No code, test, migration, contract, decision record or Session A file touched. **Nothing staged or committed.** |
 | **Revision 2 (2026-11-23, Principal instruction "Architecture Preparation and Evidence Clarification")** | Evidence re-verified in code. **Corrections:** (1) T-3 is a **documented, deferred** persistence requirement, not an accidental defect, and there is **no production path that raises a challenge** today (§12); (2) routing does **not** transfer the contested outcome to Adjudication, and the earlier T-3 wording implying it did was wrong (§14); (3) event terms made precise (§13); (4) G-33 and G-34 briefs reassessed (§6, revised). **Added:** §12–§15. The ARB evidence package, visibility requirements, revised readiness matrix and backlog proposals are in `2026-11-23-contestation-adjudication-arb-evidence-package.md`. HEAD `25fa09330`; a new untracked `docs/publicdigit/backlog/PBDIGIT-409-…` (another session) noted, not touched. |
+| **Revision 4 (2026-11-26, Principal decision G-26a)** | **G-26a = hybrid vocabulary ACCEPTED [PA], 2026-11-26** (validation report §4.9; PBDIGIT-400 B11). Updated only §2, §5 C, §6.3, §7, §8. **No implementation authorised.** |
 | **Revision 3 (2026-11-23, Principal instruction "Record Principal Decisions G-33 and G-34")** | **G-33 = Option B and G-34 = Option A ACCEPTED [PA], 2026-11-23** (recorded in validation report §4.8 and PBDIGIT-400 B9, B10; no D-number yet, D-350 still uncommitted). Updated only: §1 item 3, §2, §4 (T-2, T-5, T-7), §5 A/B, §6.1/§6.2 status, §7, §8. The briefs are kept as the text decided on. **No implementation authorised.** |
 
 ---
@@ -36,7 +37,7 @@
 | **Accepted Principal answers, not yet numbered (PA)** | D-Q1 = B; PG-1 = B + C with a mandatory onboarding block; PG-2 = A; PG-3 = B; PG-4 = B; PG-13 = A; G-30 = B; G-31 = C; G-32 = A; **G-33 = B; G-34 = A** (revision 3) [R: validation report §4.5–4.8; PBDIGIT-400 A, B1–B10] |
 | **Approved architecture** | 13 contexts (D-214): **Contestation** raises and carries a challenge and routes it; **Adjudication** issues the independent determination; Governance owns organisational authority [V: baseline :91-92] |
 | **Unresolved architecture (baseline)** | **U-1** storage of Contestation and Adjudication data; **U-6** the challenge is scoped to one Election, while accepted decisions require more [V: baseline :228, :230] |
-| **Unresolved business questions** | PG-14, PG-15, G-24, G-26a, G-28 (with N-1, N-2), G-29, "no challengeable category" [R: validation report §12a] |
+| **Unresolved business questions** | PG-14, PG-15, G-24, G-28 (with N-1, N-2), G-29, "no challengeable category" (G-26a decided 2026-11-26) [R: validation report §12a] |
 | **Proposals only (not accepted)** | the Governance rule catalogue (five types; type 5 accepted by D-338, the rest a proposal) [V: `2026-11-20-governance-rule-catalogue-proposal.md:1`]; X-4 (where a forum challenge is recorded) |
 | **Implementation authorisation** | **none** for non-election Contestation or Adjudication; **none** for S3-1d yet (DEVELOPMENT-STATUS §F item 1) |
 | **Implemented and verified** | the election challenge path: raise → admit → route; `ChallengeRouted` published; Adjudication process with horizon and expiry; determination issuance [V: code; R: developer_guide/contestation, /adjudication] |
@@ -98,7 +99,7 @@ See §6.2. **Lifecycle consequence:** Governance's answer about a reviewer must 
 - **Authoritative source:** a recorded provision with the catalogue's shared parts `RuleScope`, `RuleValidity` (`effectiveFrom`, `effectiveUntil`, `recordedAt`) and `RuleSource` [V: rule catalogue proposal §2]. These already give **versioning** (PG-2) and **adoption date** (G-30).
 - **Query direction:** Contestation → Governance (published language, ARB question 4), answered **as at a date**, refused beyond `governanceClosedThrough` as the S3-1 plan specifies for S3-1d queries [R: GQ-2, D-347; not implemented].
 - **Representation options (G-26b, ARB):** a form of an existing rule type (appointment, type 1; delegation, type 3), or a new type. **No sixth rule type is created here.** That needs an architecture decision (PBDIGIT-395 / D-338 line).
-- **Vocabulary (G-26a, Principal):** organisation-specific, platform-defined, or hybrid. **Recommendation [P]: hybrid**, consistent with PBDIGIT-395 Option C (developers define the types; organisations adopt their own rules).
+- **Vocabulary (G-26a, Principal):** **DECIDED 2026-11-26: hybrid** (a small standard PublicDigit vocabulary plus organisation additions; revision 4). The recommendation was hybrid, consistent with PBDIGIT-395 Option C (developers define the types; organisations adopt their own rules).
 
 ### D. G-27: onboarding enforcement
 - **Platform** owns the registry status (`pending` → `provisioning` → operational, D-185) and the founding application.
@@ -187,7 +188,7 @@ See §6.2. **Lifecycle consequence:** Governance's answer about a reviewer must 
 
 | Question | Recommendation [P] | Why |
 |---|---|---|
-| G-26a categories | hybrid vocabulary | matches PBDIGIT-395 Option C |
+| G-26a categories | hybrid vocabulary: **decided as recommended, 2026-11-26** | matches PBDIGIT-395 Option C |
 | G-27 enforcement | Platform receives a flag from Governance | Platform gains no review competence (ARB to confirm) |
 | G-28 minimum | pull status only, until N-1, N-2 | PG-13 requires informing; no channel decided |
 | G-29 | transparent refusal showing the recorded basis | honest; implies no review right |
@@ -204,15 +205,15 @@ See §6.2. **Lifecycle consequence:** Governance's answer about a reviewer must 
 |---|---|---|---|---|---|---|---|---|
 | G-33 | independence at onboarding | Governance (content) | none | "onboarding body or later reviewer" and, for later reviewers, independence defined, in the competence answer | ARB question 4, G-26b | design | yes | **decided: B** (rev. 3) |
 | G-34 | self-review ban scope | Contestation guard; Governance date | none | adoption date and "same body as the decider" in the competence answer | ARB question 4; submission time (PBDIGIT-181) | design | yes | **decided: A** (rev. 3) |
-| G-26a | category meaning | Governance | proposal only | vocabulary | — | design | yes | vocabulary model |
-| G-26b / G-01 | representation | Governance | rule catalogue proposal | provision form | G-26a, ARB | design | **yes (ARB package)** | none (ARB) |
+| G-26a | category meaning | Governance | proposal only | final list wording (with G-26b) | — | design | yes | **decided: hybrid** (rev. 4) |
+| G-26b / G-01 | representation | Governance | rule catalogue proposal | provision form | ARB (G-26a decided) | design | **yes (ARB package)** | none (ARB) |
 | G-27 | onboarding enforcement | Platform ↔ Governance | `PlatformStatus` | flag event or query | PG-14, ARB | implementation | yes (ARB package) | PG-14 |
 | G-28 | communication | Contestation read model; Communication | none | status contract | N-1, N-2 | production | yes (status contract) | N-1, N-2 |
-| G-29 | non-challengeable | Contestation | none | refusal contract | G-26a | design | yes | option |
+| G-29 | non-challengeable | Contestation | none | refusal contract | — (G-26a decided) | design | yes | option |
 | PG-14 | existing organisations | Platform / Principal | none | — | — | production | no | **yes** |
 | PG-15 | recusal | Governance / Deliberation | D-53 | — | — | S5-f design | no | **yes** |
 | G-24 | missing historical rules | Governance | `RuleValidity` (proposal) | "version unknown" answer | — | design | yes | option |
-| T-1 / U-6 | non-election target | Contestation | `TargetType.php` | ADR-UL | G-26a | design | **yes (ADR-UL draft)** | none (ARB) |
+| T-1 / U-6 | non-election target | Contestation | `TargetType.php` | ADR-UL | ARB (G-26a decided; category ≠ target type) | design | **yes (ADR-UL draft)** | none (ARB) |
 | T-2, T-7 | waiting / resume | Contestation | `ChallengeState.php` | state and transitions | U-6, ARB question 4 (G-34 decided) | design | partly | none (policy settled) |
 | T-3 | raise facts not persisted | Contestation | `ChallengeMapper.php:28-35` | mapper extension | — | correctness (also election) | **yes (story)** | authorisation only |
 | T-4 | decision date / version | Contestation, Adjudication | none | fields | G-24, G-26b | design | yes | — |
@@ -224,7 +225,7 @@ See §6.2. **Lifecycle consequence:** Governance's answer about a reviewer must 
 **Grouped:**
 - **Prepare now (no new Principal decision):** an ARB package covering U-1, U-6 / ADR-UL, G-26b, G-27 direction, ARB question 4 (the Governance competence query with adoption date) and T-10; a backlog story for T-3; draft member-status and organisation-view contracts (read-only).
 - **Waited for G-33 / G-34 (decided 2026-11-23, revision 3):** the waiting/resume state design (T-2, T-7) and the reviewer-competence answer's shape (T-5) are **unblocked at policy level**; they still wait for the ARB (U-1, U-6, G-26b, ARB question 4).
-- **Wait for other open questions:** G-26a (vocabulary); PG-14 and "no challengeable category" (onboarding); PG-15 (S5-f); G-24; G-28 with N-1, N-2 (notifications); G-29.
+- **Wait for other open questions:** ~~G-26a (vocabulary)~~ (decided 2026-11-26); PG-14 and "no challengeable category" (onboarding); PG-15 (S5-f); G-24; G-28 with N-1, N-2 (notifications); G-29.
 - **Unrelated, must not be delayed:** Membership S2 acceptance items and MEM-12; **Governance S3-1d** (its go is pending with the Principal); Identity I-4; Reference Geography readiness; Organisation S4 (G-06); Forum S5 except S5-f; Newsletter S6; election challenge behaviour.
 
 **D-214 / D-266:** not affected. Ownership stays: Contestation routes, Adjudication determines, Governance owns authority. The non-election challenge capability is not in D-266's S2 … S6; **placing it is a Principal decision** (validation report §15).
@@ -235,7 +236,7 @@ See §6.2. **Lifecycle consequence:** Governance's answer about a reviewer must 
 
 | | Recommendation |
 |---|---|
-| **Non-election Contestation and Adjudication tactical design** | **STOP** until: ~~G-33 and G-34 are decided~~ (done, 2026-11-23); G-26a is decided; ARB has settled U-1, U-6 (ADR-UL), G-26b and ARB question 4; S3-1d provides the AuthorityCheck foundation |
+| **Non-election Contestation and Adjudication tactical design** | **STOP** until: ~~G-33 and G-34 are decided~~ (done, 2026-11-23); ~~G-26a is decided~~ (done, 2026-11-26); ARB has settled U-1, U-6 (ADR-UL), G-26b and ARB question 4; S3-1d provides the AuthorityCheck foundation |
 | **Implementation** | **STOP** (not authorised; needs EP-01 plans and the Principal's go after the design) |
 | **Preparation** | **GO** for: the ARB package (§7, "prepare now"); read-only contract drafts; Principal briefs (§6). All of it is Session C work, proposals only |
 | **T-3 (raise facts not persisted)** | **Raise a backlog story** (Contestation; documented deferred work, §12; applies to election challenges too once a raise path exists); needs its own authorisation; not part of this track. *Proposal: ARB evidence package §8.* |

@@ -6,6 +6,7 @@
 | **Commission** | "Session C — Principal DDD Architect: Decision-Gate Review and ARB Package Quality Assurance" |
 | **Status** | **Evidence review and decision preparation. Not a design, not a contract, not an implementation authorisation.** Partly a **self-review**: it checks Session C's own readiness review and ARB package. |
 | **Reviewed** | `2026-11-23-contestation-adjudication-readiness-review.md` (revision 2); `2026-11-23-contestation-adjudication-arb-evidence-package.md` (read in full); `2026-11-22-stakeholder-gap-validation-and-journey-analysis.md` |
+| **Update (2026-11-26, Principal decision G-26a)** | **G-26a = hybrid vocabulary ACCEPTED [PA], 2026-11-26** (validation report §4.9; PBDIGIT-400 B11). Updated §8, §9, §12 only. |
 | **Update (2026-11-23, "Record Principal Decisions G-33 and G-34")** | **G-33 = Option B and G-34 = Option A ACCEPTED [PA], 2026-11-23** (validation report §4.8; PBDIGIT-400 B9, B10; not yet numbered). Updated §7 status, §8, §9, §12 only; §7 briefs kept as the text decided on. |
 | **Labels** | [V] verified in code or record (path:line) · [R] reported by another record · [I] inferred · [P] proposed · **NOT VERIFIED** · statuses: ACCEPTED · OPEN · PROPOSED · PREPARED · BLOCKED · NOT AUTHORISED · IMPLEMENTED AND VERIFIED |
 
@@ -169,7 +170,7 @@ The readiness review §13 table stands. QA added:
 | ~~1~~ | **G-34** — **DECIDED A, 2026-11-23** | Principal | may a challenged body give itself review power later, in every category? | shapes the resume rule for all waiting challenges | — (resolved) | — |
 | ~~2~~ | **G-33** — **DECIDED B, 2026-11-23** | Principal | do onboarding reviewers need an independence definition? | decides whether arrangements carry an independence provision | — (resolved) | — |
 | **3** | **PBDIGIT-181 contradiction** (R-75 vs ADR-UL / ADR-PL) | **ARB** (already its own record; BLOCKED) | how raise facts reach Adjudication | prerequisite for any filing path (196) and for T-3 | raise-fact persistence; any raise path | non-election policy work |
-| **4** | **G-26a** | Principal | which vocabulary for challengeable categories? | fixes what Governance stores and members see | G-26b; ADR-UL scope | ARB on U-1 |
+| ~~4~~ | **G-26a** — **DECIDED hybrid, 2026-11-26** | Principal | which vocabulary for challengeable categories? | fixes what Governance stores and members see | G-26b; ADR-UL scope | ARB on U-1 |
 | 5 | **U-6 / ADR-UL**, **U-1**, **G-26b**, Governance query (ARB Q4), audit ownership and non-election evidence window | **ARB** | target language; storage; representation; query; history | design foundation | tactical design | — |
 | 6 | **PG-14**, "may an organisation declare no category challengeable?" | Principal | existing customers; minimum route | onboarding | G-27 (then ARB) | items 1–5 |
 | 7 | **G-29**, **G-28** with **N-1 / N-2**, **G-24** | Principal | member-facing handling; notifications; missing historical rules | member experience, production | member-facing design and production | items 1–6 |
@@ -182,12 +183,13 @@ The readiness review §13 table stands. QA added:
 | Item | Status | Blocked by | Note |
 |---|---|---|---|
 | Challenge policy PG-1…PG-4, PG-13, G-30, G-31, G-32, **G-33 (B), G-34 (A)** | **ACCEPTED** (not yet numbered) | — | PBDIGIT-400 B1–B10 |
-| G-26a, PG-14, PG-15, G-24, G-28, G-29 | **OPEN** | Principal | — |
+| G-26a (hybrid) | **ACCEPTED** (not yet numbered) | — | PBDIGIT-400 B11 |
+| PG-14, PG-15, G-24, G-28, G-29 | **OPEN** | Principal | — |
 | ARB package | **PREPARED** | items 3–4 | not approved as a baseline |
 | Readiness review, QA, briefs | **PREPARED** | — | this document |
 | Waiting / resume lifecycle design | **BLOCKED** (policy settled; ARB open) | U-6, ARB Q4, PBDIGIT-181 (submission time) | — |
-| Reviewer-competence answer (ARB Q4) | **BLOCKED** (policy settled; ARB open) | G-26a, G-26b, ARB; S3-1d go | must carry adoption date, same-body indicator, onboarding-or-later, independence defined |
-| Non-election targets (ADR-UL) | **BLOCKED** | G-26a, ARB | — |
+| Reviewer-competence answer (ARB Q4) | **BLOCKED** (policy settled; ARB open) | G-26b, ARB; S3-1d go (G-26a decided) | must carry adoption date, same-body indicator, onboarding-or-later, independence defined |
+| Non-election targets (ADR-UL) | **BLOCKED** | ARB (G-26a decided) | category ≠ target type |
 | Raise-fact persistence (PBDIGIT-181) | **BLOCKED** (its own contradictory record) | ARB ruling | — |
 | Filing entry point (PBDIGIT-196) | **OPEN**, PO contract first | 181 | — |
 | Election challenge path | **IMPLEMENTED AND VERIFIED** (raise → admit → route; Adjudication process) [R: guides; tests not run in this assignment] | — | must not change without authorisation |
@@ -234,7 +236,7 @@ The readiness review §13 table stands. QA added:
 
 ## 12. Outstanding decisions and implementation gates
 
-- **Principal:** ~~G-34, G-33~~ (decided 2026-11-23); G-26a; then PG-14 and the "no challengeable category" question; G-29, G-28 (N-1, N-2), G-24; PG-15.
+- **Principal:** ~~G-34, G-33~~ (decided 2026-11-23); ~~G-26a~~ (decided 2026-11-26); then PG-14 and the "no challengeable category" question; G-29, G-28 (N-1, N-2), G-24; PG-15.
 - **ARB:** PBDIGIT-181; U-6 / ADR-UL; U-1; G-26b; ARB Q4; audit ownership and the non-election evidence window; T-10.
 - **Implementation gates (all closed):** non-election Contestation and Adjudication; PBDIGIT-181 / 196; S3-1d; I-4; MEM-12; Geography production.
 - **Evidence still missing:**

@@ -8,6 +8,7 @@
 | **Companion** | `2026-11-23-contestation-adjudication-readiness-review.md` (revision 2): code evidence (§3, §4, §12–§15) and the G-33 / G-34 briefs (§6) |
 | **Labels** | [V] verified in code or record · [R] reported by another record · [I] inferred · [P] proposed · **[PDP]** Principal decision pending |
 | **Repository** | `election-flow-updated`, HEAD `25fa09330`; nothing staged; no Session A or other-session file touched; decision register and PBDIGIT-400 untouched |
+| **Update (2026-11-26, Principal decision G-26a)** | **G-26a = hybrid vocabulary ACCEPTED [PA], 2026-11-26** (validation report §4.9; PBDIGIT-400 B11). Updated §4, §9, §10.2, §11 only. G-26b remains an ARB question. |
 | **Update (2026-11-23, "Record Principal Decisions G-33 and G-34")** | **G-33 = Option B and G-34 = Option A ACCEPTED [PA], 2026-11-23** (validation report §4.8; PBDIGIT-400 B9, B10; not yet numbered). Updated §1, §4, §6 (Q4, Q6, Q7), §9, §10.2, §11 only. The ARB subjects themselves remain **undecided**. |
 
 ---
@@ -83,10 +84,10 @@ This package prepares six subjects for the Architecture Review Board, so that it
 | | **Business vocabulary (G-26a)** | **Technical representation (G-26b)** |
 |---|---|---|
 | Question | which decisions are challengeable, by whom reviewed, in what words | how these organisational rules are stored, versioned and queried |
-| Decider | **Principal** [PDP] | **ARB**, after G-26a |
+| Decider | **Principal**: **decided 2026-11-26, hybrid** | **ARB** (G-26a now decided) |
 | Owner | the organisation's rules (D-Q1 = B) | **Governance** (it owns organisational rules) [I from baseline :91-92 and D-Q1] |
 
-**Vocabulary alternatives (G-26a):**
+**Vocabulary alternatives (G-26a)** (*decided 2026-11-26: hybrid; kept as the options decided on*):
 
 | Option | For | Against |
 |---|---|---|
@@ -183,10 +184,10 @@ The answer, for **one challenge** about **one decision** in **one organisation**
 | Item | Accepted Principal decision | Open Principal decision | Existing architecture decision required | ARB clarification required | External context dependency | Implementation authorisation | Evidence still missing | Prepare now | Must stay stopped |
 |---|---|---|---|---|---|---|---|---|---|
 | Waiting / resume lifecycle (T-2, T-7) | PG-13, G-30, G-32, **G-33 (B), G-34 (A)** | — (policy settled 2026-11-23) | U-6 / ADR-UL | audit mechanism (§13 of readiness) | Governance answer (§6) | none | — | state requirements in business terms | tactical design |
-| Reviewer competence answer (T-5, T-6) | PG-3, PG-4, G-30, G-31, **G-33 (B), G-34 (A)** | G-26a (vocabulary) | — | ARB question 4; G-26b | Governance S3-1d | none (S3-1d needs its own go) | — | business questions (§6, done) | contract |
-| Non-election targets (T-1, U-6) | PG-3, D-Q1 | G-26a | **ADR-UL** evolution | versioning | Governance, Membership, Deliberation vocabularies | none | — | ADR-UL question list (§3, done) | target types |
+| Reviewer competence answer (T-5, T-6) | PG-3, PG-4, G-30, G-31, **G-33 (B), G-34 (A)**, **G-26a (hybrid)** | — | — | ARB question 4; G-26b | Governance S3-1d | none (S3-1d needs its own go) | — | business questions (§6, done) | contract |
+| Non-election targets (T-1, U-6) | PG-3, D-Q1, G-26a (hybrid) | — | **ADR-UL** evolution (category ≠ target type) | versioning | Governance, Membership, Deliberation vocabularies | none | — | ADR-UL question list (§3, done) | target types |
 | Storage (U-1) | — | — | **D-212 change request** | central vs organisation-scoped | Platform | none | outbox rows kept indefinitely by default, no retention policy (QA); non-election evidence window undefined | options (§2, done) | migrations |
-| Categories / arrangements (G-26a/b) | D-Q1, PG-1 | **G-26a** | rule type: needs decision (D-338 line) | representation | Governance | none | stakeholder vocabulary evidence | options (§4, done) | rule type |
+| Categories / arrangements (G-26a/b) | D-Q1, PG-1, **G-26a (hybrid)** | — | rule type: needs decision (D-338 line) | representation | Governance | none | stakeholder vocabulary evidence | options (§4, done) | rule type |
 | Onboarding enforcement (G-27) | PG-1 | **PG-14**, "no challengeable category" | — | flow direction | Platform, Governance | none | founding-application design (PBDIGIT-345) | options (§5, done) | flags, events |
 | Submission persistence (T-3) | — | — | — | none | — | **needs a story and the Principal's go** | RED reload test | backlog proposal (§10.1) | code |
 | Remedies (T-10) | D-71, D-212 | — | D-212 change request | verdict and effects | Governance, Membership | none | — | questions (§7, done) | remedy design |
@@ -228,8 +229,8 @@ The answer, for **one challenge** about **one decision** in **one organisation**
 
 - **Business problem:** the decided challenge policy cannot be designed until the ARB settles storage, targets, representation, onboarding flow, the Governance competence query and remedies.
 - **Scope:** take this evidence package to the ARB; record the ARB's outcomes on U-1, U-6 (ADR-UL), G-26b, G-27 flow, ARB question 4, T-10.
-- **Out of scope:** any Principal policy decision (G-26a, G-28, G-29, PG-14, PG-15, G-24; G-33 and G-34 are decided); any code; S3-1d itself.
-- **Dependencies:** G-33 and G-34 first (they shape §4 and §6): **met 2026-11-23**; G-26a before G-26b; PG-14 before G-27.
+- **Out of scope:** any Principal policy decision (G-28, G-29, PG-14, PG-15, G-24; G-33, G-34 and G-26a are decided); any code; S3-1d itself.
+- **Dependencies:** G-33 and G-34 first (they shape §4 and §6): **met 2026-11-23**; G-26a before G-26b (**met 2026-11-26**); PG-14 before G-27.
 - **Acceptance criteria:**
   1. each of the six subjects has an ARB outcome or an explicit deferral with a reason;
   2. no outcome contradicts an accepted Principal decision;
@@ -242,7 +243,7 @@ The answer, for **one challenge** about **one decision** in **one organisation**
 ## 11. Outstanding Principal decisions (in suggested order)
 
 1. ~~**G-33** and **G-34**~~: **decided 2026-11-23** (G-33 = B, G-34 = A).
-2. **G-26a** (vocabulary), then the ARB on G-26b.
+2. ~~**G-26a** (vocabulary)~~: **decided 2026-11-26 (hybrid)**; next the ARB on G-26b.
 3. **PG-14** and "may an organisation declare no category challengeable?" (onboarding).
 4. **G-29**, **G-28** (with N-1, N-2), **G-24**.
 5. **PG-15** (moderation; S5-f only).
