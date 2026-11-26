@@ -44,4 +44,6 @@ enum Violation: string
     case AttachmentPeriodOverlaps = 'attachment_period_overlaps';        // a new period would overlap a recorded one
     // D-361: a designate-editor part names the person, the series and the unit
     case EditorDesignationIncomplete = 'editor_designation_incomplete';
+    // S-2a-1 (D-400, D-398): an attest-register-package part states all six attestation fields, well formed
+    case RegisterAttestationIncomplete = 'register_attestation_incomplete';
 }

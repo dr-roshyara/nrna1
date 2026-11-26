@@ -12,4 +12,7 @@ enum PartType: string
     case EndTerm = 'end-term';
     case DesignateEditor = 'designate-editor';
     case DesignateModerator = 'designate-moderator';
+    // First-working-journey S-2a-1 (D-400; D-387): the competent organ attests one exact register package and its
+    // validation snapshot (RegisterAttestation). Recording only: no lookup, selection or supersession (D-396, D-397)
+    case AttestRegisterPackage = 'attest-register-package';
 }

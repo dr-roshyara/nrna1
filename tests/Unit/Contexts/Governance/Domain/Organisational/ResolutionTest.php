@@ -335,4 +335,61 @@ final class ResolutionTest extends TestCase
     {
         $this->assertNull(EditorDesignation::fromPart(self::appoint()));
     }
+
+    /** @return array<string, string> S-2a-1 (D-398): the six fields of a complete attestation */
+    private static function attestationContent(): array
+    {
+        return [
+            'package' => 'pkg-001',
+            'packageFingerprint' => 'sha256:' . str_repeat('ab', 32),
+            'referenceDate' => '2026-11-01',
+            'snapshot' => 'snap-001',
+            'snapshotFingerprint' => 'sha256:' . str_repeat('cd', 32),
+            'validationVersion' => 'v1',
+        ];
+    }
+
+    /** @param array<string, string> $content */
+    private static function attest(array $content, string $id = 'p-att'): Part
+    {
+        return Part::of(PartId::fromString($id), PartType::AttestRegisterPackage, $content, Day::of(41), self::asserted());
+    }
+
+    /** S-2a-1 (D-400): an attest-register-package part with an incomplete or malformed attestation refuses the whole resolution. */
+    public function test_s2a1_an_incomplete_attestation_refuses_the_whole_resolution(): void
+    {
+        $missing = self::attestationContent();
+        unset($missing['snapshotFingerprint']);
+        $malformed = self::attestationContent();
+        $malformed['packageFingerprint'] = 'sha256:ABC';
+
+        foreach ([['decided' => 'yes'], $missing, $malformed] as $content) {
+            self::assertViolation(Violation::RegisterAttestationIncomplete, static fn () => self::record([self::appoint(), self::attest($content)]));
+        }
+    }
+
+    public function test_s2a1_a_complete_attestation_is_recorded_and_reads_back(): void
+    {
+        $resolution = self::record([self::attest(self::attestationContent())]);
+        $attestation = \App\Contexts\Governance\Domain\Organisational\RegisterAttestation::fromPart($resolution->part(PartId::fromString('p-att')));
+
+        $this->assertNotNull($attestation);
+        $this->assertSame('pkg-001', $attestation->package);
+        $this->assertSame('snap-001', $attestation->snapshot);
+    }
+
+    public function test_s2a1_reconstitution_restores_a_stored_attest_part_without_re_checking_it(): void
+    {
+        // a part stored without the six fields (as a record from before this rule would be): history is restored, not judged
+        $restored = Resolution::reconstitute(ResolutionId::fromString('res-old'), TenantId::fromString(self::ORG), OrganId::fromString('central-committee'),
+            self::sitting(), Day::of(40), ['evidence:minutes-7'], self::recorder(), PositionId::fromString('registrar'), [self::attest(['decided' => 'yes'])]);
+
+        $this->assertSame(PartType::AttestRegisterPackage, $restored->part(PartId::fromString('p-att'))->type);
+        $this->assertNull(\App\Contexts\Governance\Domain\Organisational\RegisterAttestation::fromPart($restored->part(PartId::fromString('p-att'))));
+    }
+
+    public function test_s2a1_other_part_types_are_not_subject_to_the_attestation_check(): void
+    {
+        $this->assertCount(1, self::record([self::appoint()])->parts());
+    }
 }

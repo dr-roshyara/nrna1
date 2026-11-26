@@ -10,7 +10,7 @@ final readonly class PartInput
     /** @param array<string, string> $content */
     public function __construct(
         public string $partId,
-        /** a PartType value: create-office, appoint, end-term, designate-editor, designate-moderator */
+        /** a PartType value: create-office, appoint, end-term, designate-editor, designate-moderator, attest-register-package */
         public string $type,
         public array $content,
         public int $effectiveOn,

@@ -46,6 +46,34 @@ final class PostgresGovernanceStoreTest extends GovernancePostgresTestCase
             ->handle(new EstablishOrgan($org, 'cc', $units, 10, self::evidence(), 'P-registrar', 'registrar', 200, $key ?? $this->key()));
     }
 
+    /** S-2a-1 (D-400): an attest-register-package part is stored in the existing parts column and rebuilt exactly; no migration. */
+    public function test_s2a1_an_attestation_part_round_trips_unchanged_through_postgresql(): void
+    {
+        self::assertRecorded($this->establish(self::A, [self::ROOT_A]));
+        $content = [
+            'package' => 'pkg-001',
+            'packageFingerprint' => 'sha256:' . str_repeat('ab', 32),
+            'referenceDate' => '2026-11-01',
+            'snapshot' => 'snap-001',
+            'snapshotFingerprint' => 'sha256:' . str_repeat('cd', 32),
+            'validationVersion' => 'v1',
+        ];
+        $recorded = $this->seedResolution(self::A, $this->organ(self::A), 'r-att', 'p-att', PartType::AttestRegisterPackage, 40, $content);
+
+        $fresh = $this->store(self::A)->findResolution(TenantId::fromString(self::A), ResolutionId::fromString('r-att'));
+        $this->assertEquals($recorded, $fresh, 'stored and rebuilt exactly');
+        $part = $fresh?->part(\App\Contexts\Governance\Domain\Organisational\PartId::fromString('p-att'));
+        $this->assertSame(PartType::AttestRegisterPackage, $part?->type);
+        // jsonb stores object keys in its own order (as for every part); the fields and values are unchanged
+        $stored = $part?->content ?? [];
+        ksort($stored);
+        $expected = $content;
+        ksort($expected);
+        $this->assertSame($expected, $stored);
+        $this->assertNotNull(\App\Contexts\Governance\Domain\Organisational\RegisterAttestation::fromPart($part));
+        $this->assertNull($this->store(self::B)->findResolution(TenantId::fromString(self::B), ResolutionId::fromString('r-att')), 'organisation isolation');
+    }
+
     private function withChair(string $org): void
     {
         $s = $this->store($org);

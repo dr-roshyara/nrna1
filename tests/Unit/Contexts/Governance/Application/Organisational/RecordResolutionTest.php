@@ -20,7 +20,11 @@ use App\Contexts\Governance\Application\Organisational\RecordResolution;
 use App\Contexts\Governance\Application\Organisational\RecordResolutionHandler;
 use App\Contexts\Governance\Application\Organisational\StartTenure;
 use App\Contexts\Governance\Application\Organisational\StartTenureHandler;
+use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
 use App\Contexts\Governance\Domain\Organisational\CompetenceKind;
+use App\Contexts\Governance\Domain\Organisational\FoundingRegistrar;
+use App\Contexts\Governance\Domain\Organisational\PersonRef;
+use App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\PartId;
 use App\Contexts\Governance\Domain\Organisational\PartType;
@@ -161,5 +165,108 @@ final class RecordResolutionTest extends CommandTestCase
         $this->assertSame($make([self::appoint()], 'a')->fingerprint(), $make([self::appoint()], 'b')->fingerprint());
         $this->assertNotSame($make([self::appoint()], 'a')->fingerprint(), $make([self::appoint('p-1', self::asserted(self::DISTRICT))], 'a')->fingerprint());
         $this->assertStringStartsWith('record-resolution:', $make([], 'a')->fingerprint());
+    }
+
+    /** @return array<string, string> S-2a-1 (D-398): a complete attestation's six fields */
+    private static function attestation(): array
+    {
+        return [
+            'package' => 'pkg-001',
+            'packageFingerprint' => 'sha256:' . str_repeat('ab', 32),
+            'referenceDate' => '2026-11-01',
+            'snapshot' => 'snap-001',
+            'snapshotFingerprint' => 'sha256:' . str_repeat('cd', 32),
+            'validationVersion' => 'v1',
+        ];
+    }
+
+    /** @param array<string, string> $content */
+    private static function attestPart(array $content, string $id = 'p-att'): PartInput
+    {
+        return new PartInput($id, 'attest-register-package', $content, 41, self::asserted());
+    }
+
+    /** S-2a-1 (D-400): the registrar records the organ's attestation of one exact package and snapshot as a resolution part. */
+    public function test_s2a1_a_complete_attestation_is_recorded_through_the_handler(): void
+    {
+        self::assertRecorded($this->record([self::attestPart(self::attestation())]));
+
+        $part = $this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-1'))?->part(PartId::fromString('p-att'));
+        $this->assertSame(PartType::AttestRegisterPackage, $part?->type);
+        $this->assertSame(self::attestation(), $part?->content);
+    }
+
+    public function test_s2a1_an_incomplete_attestation_refuses_the_resolution_and_records_nothing(): void
+    {
+        $content = self::attestation();
+        unset($content['referenceDate']);
+
+        self::assertRefusedBy(Violation::RegisterAttestationIncomplete, $this->record([self::appoint(), self::attestPart($content)]));
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-1')), 'no partial resolution');
+    }
+
+    public function test_s2a1_with_g1_the_founding_registrar_records_another_person_is_refused_and_unfiled_documents_wait(): void
+    {
+        $registrars = new class(self::ORG) implements FoundingRegistrarRepository {
+            public function __construct(private readonly string $org)
+            {
+            }
+
+            public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
+            {
+                return $organisation->value() === $this->org
+                    ? FoundingRegistrar::recordFromEvidence($organisation, PositionId::fromString('registrar'), PersonRef::fromString('P-registrar'), Day::of(1), 'statutes-v3', 'naming-decision')
+                    : null;
+            }
+        };
+        $this->documents->file(TenantId::fromString(self::ORG), 'naming-decision');
+        $run = fn (string $id, string $recorder, InMemoryFiledDocuments $founding) => (new RecordResolutionHandler($this->store, $this->store, $this->documents, $this->store,
+            new FoundingRegistrarRecordingAuthority($registrars, $founding)))
+            ->handle(new RecordResolution(self::ORG, $id, 'central-committee', 'sitting-7', 40, 'evidence:minutes-7', 40, ['evidence:minutes-7'],
+                [self::attestPart(self::attestation())], $recorder, 'registrar', 200, $this->key()));
+
+        $this->assertSame(OutcomeKind::Recorded, $run('r-ok', 'P-registrar', $this->documents)->kind, 'authorised by G-1');
+        // F-3: the refusal and the wait must come from G-1's own answers, not from anywhere else in the pipeline
+        $refused = $run('r-no', 'P-other', $this->documents);
+        $this->assertSame(OutcomeKind::Refused, $refused->kind, 'another person is refused');
+        $this->assertSame(ApplicationRefusal::RecordingNotAuthorised, $refused->refusal);
+        $this->assertSame('the recorder is not the founding registrar', $refused->detail);
+        $waiting = $run('r-wait', 'P-registrar', new InMemoryFiledDocuments());
+        $this->assertSame(OutcomeKind::Waiting, $waiting->kind, 'unfiled founding documents: undetermined, waits');
+        $this->assertSame('the founding document statutes-v3 is not filed for this organisation', $waiting->detail);
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-no')));
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-wait')));
+    }
+
+    /**
+     * F-2: text PostgreSQL jsonb would reject. (Invalid UTF-8 never reaches the domain through the handler: the command
+     * fingerprint's json_encode throws first, for every Governance command and field; pre-existing, PBDIGIT-413.
+     * The domain rule itself refuses invalid UTF-8: RegisterAttestationTest.)
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function textStorageWouldReject(): iterable
+    {
+        yield 'NUL in the package id' => ['package', "pkg\x00001"];
+        yield 'NUL in the snapshot id' => ['snapshot', "snap\x001"];
+        yield 'NUL in the validation version' => ['validationVersion', "v\x001"];
+    }
+
+    /** F-2: refused by the domain rule (RegisterAttestationIncomplete), never left to fail later in JSON or PostgreSQL. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('textStorageWouldReject')]
+    public function test_s2a1_text_storage_would_reject_is_refused_by_the_domain_rule_and_records_nothing(string $field, string $value): void
+    {
+        $content = self::attestation();
+        $content[$field] = $value;
+
+        self::assertRefusedBy(Violation::RegisterAttestationIncomplete, $this->record([self::attestPart($content)]));
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-1')));
+    }
+
+    public function test_s2a1_another_organisation_never_sees_the_attestation(): void
+    {
+        self::assertRecorded($this->record([self::attestPart(self::attestation())]));
+
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::OTHER), ResolutionId::fromString('r-1')));
     }
 }
