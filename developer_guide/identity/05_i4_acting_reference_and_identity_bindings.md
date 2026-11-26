@@ -160,6 +160,20 @@ $ids = $myOrganisations->forSession();   // list<TenantId>: ids only; Platform s
 - **The only input is the session:** nobody can ask for another person's organisations (checked by the test).
 - **No consumer yet:** Platform has no organisation-picker port. Wiring one is a later Platform step, not I-4.
 
+## Step 8: the R-1 guard (`IdentityActingRefGuardTest`)
+**File:** `tests/Architecture/IdentityActingRefGuardTest.php`. It checks **properties** of every class I-4 added (the source, comments stripped), so a later edit cannot quietly break them:
+
+| Property | Check |
+|---|---|
+| no e-mail as an identity key (DD-2) | no `email` / `e-mail` in the code |
+| never mints (DD-1) | no `ContextPersonRefs`, `refFor`, `IssuedReferences`, `ActingContextRef` |
+| read only, no cache (DD-1, DD-4, DD-9) | no `INSERT`/`UPDATE`/`DELETE`/…, no `->insert(`…, no `Cache` |
+| Application layer framework-free | no `Illuminate\` in the Application files |
+
+**Does it bite?** The guard was written after the code it guards, so there is no RED to show. Instead two deliberate faults were planted by hand and both were caught: an `$emailFallback` variable in `ActingRef` (the e-mail check), and a `Cache` facade import in `BindingResolution` (the cache and framework checks). They were reverted by hand, and the checksums match the committed files.
+
+When you add a class to the R-1 path, **add it to `PATH`** in the guard.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
