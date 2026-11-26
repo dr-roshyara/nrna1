@@ -1,0 +1,138 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEEEEEEEFF                                              20 / 20 (100%)
+
+Time: 00:00.015, Memory: 12.00 MB
+
+There were 18 errors:
+
+1) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_the_founding_registrar_may_record_on_the_commencement_day_and_the_evidence_names_the_basis
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:83
+
+2) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_the_founding_registrar_may_record_after_the_commencement_day
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:93
+
+3) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "establish-organ" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (EstablishOrgan, 'establish-organ'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+4) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "attach-unit" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (AttachUnit, 'attach-unit'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+5) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "detach-unit" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (DetachUnit, 'detach-unit'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+6) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "end-organ" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (EndOrgan, 'end-organ'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+7) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "create-position" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (CreatePosition, 'create-position'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+8) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "start-tenure" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (StartTenure, 'start-tenure'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+9) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "end-tenure" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (EndTenure, 'end-tenure'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+10) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_every_recording_act_is_answered_by_the_same_registrar_rule with data set "record-resolution" (App\Contexts\Governance\Application\Organisational\Ports\RecordingAct Enum (RecordResolution, 'record-resolution'))
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:107
+
+11) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_a_day_before_the_commencement_day_is_refused
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:113
+
+12) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_another_person_is_refused
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:121
+
+13) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_another_office_is_refused
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:126
+
+14) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_an_organisation_without_a_founding_registrar_is_undetermined_and_only_that_organisation_is_asked
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:131
+
+15) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_unfiled_statutes_make_the_answer_undetermined
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:142
+
+16) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_an_unfiled_naming_decision_makes_the_answer_undetermined
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:153
+
+17) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_documents_filed_for_another_organisation_do_not_count
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:165
+
+18) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_through_the_recording_pipeline_authorised_records_refused_records_nothing_and_undetermined_waits
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthority" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:73
+<worktree>/tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php:171
+
+--
+
+There were 2 failures:
+
+1) Tests\Architecture\GovernanceRecordingAuthorityBoundaryTest::test_the_adapter_imports_only_governance_and_the_shared_kernel
+G-1 adapter missing
+Failed asserting that file "<worktree>/app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php" exists.
+
+<worktree>/tests/Architecture/GovernanceRecordingAuthorityBoundaryTest.php:24
+<worktree>/tests/Architecture/GovernanceRecordingAuthorityBoundaryTest.php:38
+
+2) Tests\Architecture\GovernanceRecordingAuthorityBoundaryTest::test_the_adapter_never_consults_identity_platform_or_a_bootstrap_claim
+G-1 adapter missing
+Failed asserting that file "<worktree>/app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php" exists.
+
+<worktree>/tests/Architecture/GovernanceRecordingAuthorityBoundaryTest.php:24
+<worktree>/tests/Architecture/GovernanceRecordingAuthorityBoundaryTest.php:47
+
+ERRORS!
+Tests: 20, Assertions: 2, Errors: 18, Failures: 2.
