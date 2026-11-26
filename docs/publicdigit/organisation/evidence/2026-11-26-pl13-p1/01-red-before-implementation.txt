@@ -1,0 +1,353 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEF.         57 / 57 (100%)
+
+Time: 00:00.234, Memory: 16.00 MB
+
+There was 1 PHPUnit error:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_an_invalid_shape_is_refused_and_nothing_is_written
+The data provider specified for Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_an_invalid_shape_is_refused_and_nothing_is_written is invalid
+Class "App\Contexts\Organisation\Application\Calendar\RecordEstablishedExistence" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:90
+
+--
+
+There were 55 errors:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_the_clock_is_read_exactly_once_and_that_instant_is_both_effective_from_and_recorded_at
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+2) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_establishing_twice_is_refused_and_the_first_history_is_kept
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+3) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_identical_retry_is_refused_as_already_established
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+4) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_unknown_zone_is_refused_and_nothing_is_written
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+5) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_empty_zone_is_an_invalid_shape
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+6) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_a_denied_actor_is_refused_without_any_repository_call_and_the_question_was_asked
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+7) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_a_concurrent_establishment_that_wins_after_find_is_refused_by_the_port_not_by_find
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+8) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_unavailable_store_on_find_returns_unavailable_and_attempts_no_write
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+9) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_unavailable_store_on_save_returns_unavailable_and_nothing_is_stored
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/EstablishTimeZoneHandlerTest.php:26
+
+10) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_existence_established_is_recorded_with_its_basis_and_one_captured_instant
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+11) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_founding_established_is_recorded_with_its_own_basis
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+12) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_both_conflict_declarations_are_stored_exactly_as_declared
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+13) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_conflicting_references_given_with_none_known_are_an_invalid_shape
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+14) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_a_second_recording_and_an_identical_retry_are_refused_as_already_recorded
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+15) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_a_denied_actor_is_refused_without_any_repository_call
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+16) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_a_concurrent_recording_that_wins_after_find_is_refused_by_the_port_and_not_overwritten
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+17) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_an_unavailable_store_on_find_returns_unavailable_and_attempts_no_write
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+18) Tests\Unit\Contexts\Organisation\Calendar\Application\RecordEstablishedExistenceHandlerTest::test_an_unavailable_store_on_add_returns_unavailable_and_nothing_is_stored
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RecordEstablishedExistenceHandlerTest.php:32
+
+19) Tests\Unit\Contexts\Organisation\Calendar\Application\RepositoryContractTest::test_time_zone_create_then_versioned_update_increments_the_version
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RepositoryContractTest.php:39
+
+20) Tests\Unit\Contexts\Organisation\Calendar\Application\RepositoryContractTest::test_time_zone_create_when_one_exists_is_a_concurrent_change
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RepositoryContractTest.php:51
+
+21) Tests\Unit\Contexts\Organisation\Calendar\Application\RepositoryContractTest::test_time_zone_save_with_a_stale_version_is_a_concurrent_change_and_keeps_the_stored_history
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RepositoryContractTest.php:60
+
+22) Tests\Unit\Contexts\Organisation\Calendar\Application\RepositoryContractTest::test_existence_add_when_a_record_exists_is_already_recorded_and_never_overwrites
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryEstablishedExistenceRepository.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Application/RepositoryContractTest.php:75
+
+23) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_instant_is_an_integer_of_microseconds_and_compares_by_value
+Error: Class "App\Contexts\Organisation\Domain\Calendar\Instant" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:21
+
+24) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_a_valid_calendar_date_keeps_its_parts_and_compares_lexicographically
+Error: Class "App\Contexts\Organisation\Domain\Calendar\CalendarDate" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:33
+
+25) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_invalid_date_or_one_outside_the_representation_bound_is_refused with data set "not a leap year" (2023, 2, 29)
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+26) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_invalid_date_or_one_outside_the_representation_bound_is_refused with data set "month 13" (2024, 13, 1)
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+27) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_invalid_date_or_one_outside_the_representation_bound_is_refused with data set "day 0" (2024, 1, 0)
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+28) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_invalid_date_or_one_outside_the_representation_bound_is_refused with data set "year 0 (D-375 bound)" (0, 1, 1)
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+29) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_invalid_date_or_one_outside_the_representation_bound_is_refused with data set "year 10000 (D-375 bound)" (10000, 1, 1)
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+30) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_the_representation_bound_includes_years_1_and_9999
+Error: Class "App\Contexts\Organisation\Domain\Calendar\CalendarDate" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:61
+
+31) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_empty_zone_id_is_refused_and_a_zone_id_is_trimmed
+Error: Class "App\Contexts\Organisation\Domain\Calendar\ZoneId" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:67
+
+32) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_an_empty_evidence_reference_is_refused
+Error: Class "App\Contexts\Organisation\Domain\Calendar\EvidenceRef" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:74
+
+33) Tests\Unit\Contexts\Organisation\Calendar\Domain\CalendarValuesTest::test_a_known_conflict_must_reference_the_conflicting_evidence
+Error: Class "App\Contexts\Organisation\Domain\Calendar\ConflictDeclaration" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/CalendarValuesTest.php:81
+
+34) Tests\Unit\Contexts\Organisation\Calendar\Domain\EstablishedExistenceTest::test_it_records_the_date_basis_references_declaration_actor_and_instant_as_given
+Error: Class "App\Contexts\Organisation\Domain\Calendar\EstablishedExistence" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/EstablishedExistenceTest.php:21
+
+35) Tests\Unit\Contexts\Organisation\Calendar\Domain\EstablishedExistenceTest::test_the_founding_basis_is_kept_distinct
+Error: Class "App\Contexts\Organisation\Domain\Calendar\EstablishedExistence" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/EstablishedExistenceTest.php:42
+
+36) Tests\Unit\Contexts\Organisation\Calendar\Domain\EstablishedExistenceTest::test_without_a_supporting_reference_nothing_is_recorded
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\InvalidCalendarValue" does not exist
+
+37) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_the_first_setting_is_effective_from_its_establishment_instant
+Error: Class "App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:23
+
+38) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_no_setting_applies_before_the_establishment_instant_and_the_boundary_is_inclusive
+Error: Class "App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:35
+
+39) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_a_later_setting_applies_from_its_effective_instant_and_earlier_answers_keep_the_first
+Error: Class "App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:44
+
+40) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_change_returns_a_new_history_and_leaves_the_original_untouched
+Error: Class "App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:57
+
+41) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_a_back_dated_change_is_refused
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+42) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_a_change_without_a_reason_is_refused
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+43) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_a_change_effective_exactly_at_the_last_setting_is_refused
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\Calendar\TimeZoneChangeRefused" does not exist
+
+44) Tests\Unit\Contexts\Organisation\Calendar\Domain\OrganisationTimeZoneTest::test_a_change_effective_before_the_last_setting_is_refused
+Error: Class "App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:18
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Domain/OrganisationTimeZoneTest.php:84
+
+45) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_neither_fact_gives_not_established_for_both_methods
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+46) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_only_the_time_zone_gives_a_date_and_existence_not_established
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+47) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_only_existence_gives_its_date_and_basis_and_no_local_date
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+48) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_the_founding_basis_is_published_as_founding_established
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+49) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_an_unavailable_time_zone_store_affects_only_local_date
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+50) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_an_unavailable_existence_store_affects_only_established_existence
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+51) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_before_the_establishment_instant_is_before_calendar_and_at_it_is_a_date
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+52) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_the_transition_selects_the_setting_in_force_and_the_dates_differ_at_the_boundary
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+53) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_the_local_date_is_not_the_utc_date_when_the_offset_rolls_past_midnight
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+54) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_two_organisations_never_see_each_others_calendar
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+55) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarQueryTest::test_the_answers_are_published_types_that_expose_no_zone_evidence_or_actor
+Error: Interface "App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository" not found
+
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Doubles/InMemoryOrganisationTimeZoneRepository.php:19
+<worktree>/tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php:34
+
+--
+
+There was 1 failure:
+
+1) Tests\Architecture\OrganisationCalendarAuthorityAbsenceTest::test_the_authority_port_exists
+Failed asserting that file "<worktree>/app/Contexts/Organisation/Application/Calendar/Ports/CalendarAuthority.php" exists.
+
+<worktree>/tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php:24
+
+ERRORS!
+Tests: 57, Assertions: 2, Errors: 56, Failures: 1.
