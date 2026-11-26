@@ -1,7 +1,13 @@
 # First working journey S-2a-1: G-4 register-package attestation recording (implementation plan)
 
 ## 1. Status
-**CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION.**
+**COMPLETE — S-2a-1 ACCEPTED AND MERGED (D-402, merge `18da41b08` into `election-flow-updated`).**
+- **History:**
+  - plan accepted and implementation go: D-400;
+  - implementation `8d51e362d`; independent review `11627a4ed`;
+  - corrective follow-up `695fdb656` (character set D-401, plus F-3).
+- **Open, not authorised:** PBDIGIT-413 (invalid UTF-8 in the command fingerprint, across all commands).
+- **The table below is historical, as it stood at rev 3:** the candidate state before D-400.
 - **Rev 3 (2026-11-26):** U-1 … U-4 were **ratified by the Principal and recorded as D-396 … D-399** (register §11.210). The parent plan's slicing is amended (rev 3).
 - **Rev 2:** incorporated the proposed resolutions (decision brief `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-g4-scope-and-contract-decision-brief.md`).
 - **Rev 1:** the earlier draft (superseded in place).

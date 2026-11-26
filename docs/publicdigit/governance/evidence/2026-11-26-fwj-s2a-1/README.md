@@ -42,4 +42,15 @@
 
 **Not run:** the database-backed Architecture tests in the worktree (no `.env`; do not copy it in).
 
+## Post-merge verification (main tree, `election-flow-updated` at merge `18da41b08`, `--no-ff`)
+**Authority:** D-402; the Principal chose "Merge now; PBDIGIT-413 separate".
+
+| File | Command | Result |
+|---|---|---|
+| `17-post-merge-full-architecture-main-tree.txt` | `php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture` | **403 tests, 2740 assertions, 4 failures, 0 errors.** The 4 are exactly the known PBDIGIT-358 baseline: ElectionLifecycleStateConsistency, ElectionStateMachineConsistency, GovernanceRuntime ConstitutionalBoundary and Phase_C25. **No new failure; no connection error** (a real database-backed run). **This closes F-7.** |
+| `18-post-merge-governance-organisational-unit.txt` | all Governance Organisational unit tests | **361 tests, 1114 assertions, OK** |
+| `19-post-merge-postgresql-harness.txt`, `20-post-merge-postgresql-harness-run.txt` | the isolated harness, `tests/Feature/Contexts/Governance/Organisational`, at commit `18da41b08` | **70 tests, 346 assertions, OK** (exit 0; the same 1 deprecation as before) |
+
+**Limitation:** the main tree holds other sessions' uncommitted changes, including `tests/Architecture/MembershipDecisionCreationTest.php`, and the Architecture run included them as they stand. None of them is Governance code, and the result equals the known baseline.
+
 `SHA256SUMS` covers every file here except itself.
