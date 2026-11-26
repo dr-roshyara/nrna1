@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **DECISION BRIEF. Decides nothing, allocates no number, authorises no implementation** |
+| **Status** | **DECISION BRIEF.** The brief's text decides nothing; its decisions are in the register.<br>**A-1 … A-5 APPROVED by the Principal on 2026-11-26 and recorded as D-387 … D-391** (register `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md` §11.206): A-1 → D-387, A-2 → D-388, A-3 → D-389, A-4 → D-390, A-5 → D-391.<br>**Still open:** the implementation-contract candidates (§9 B, incl. the row-to-membership correspondence mechanism) and **C-1**. **No implementation is authorised** |
 | **Author** | Session A, read-only; **not an independent review**. Builds on Session A's DM-1 … DM-8 brief §3, Session C's first-journey brief, D-383 … D-386 and the advisory-review provenance record (2026-11-26) |
 | **Labels** | **ACCEPTED** · **PDR** (Principal decision required) · **REC** (recommendation) · **ICC** (implementation contract candidate, for the plan) · **NOT AUTHORISED** |
 

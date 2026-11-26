@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `81499b0d0` (2026-11-26): docs(architecture): record D-375 … D-382 (PL-13 P1 prerequisites; plan v4.1 ACCEPTED for P1 only) and D-383 … D-386 (first working journey: DM-4 own register = joining, never legacy migration; DM-1 attested import, not admission; I-6 and DM-6 in principle only, no pilot risk acceptance, no go); PL-13 v4/v4.1 plans and review/report trail; DM brief status annotation; next free D-387 |
-| Commits | 245 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
-| Next free decision number | D-392 |
+| HEAD | `26c054a70` (2026-11-26): docs(architecture): record D-387 … D-391 (first working journey: A-1 attestation of one exact package + validation snapshot; A-2 import only adds, never changes recorded memberships; A-3 Organisation coordinates, each context owns its facts; A-4 statute determination with explicit cohort; A-5 registrar may record a self-designating resolution under safeguards); decision brief rev 4; advisory-review provenance record and F-1 … F-6 correction notes; independent verification of D-383 … D-386; next free D-392 |
+| Commits | 246 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
+| Next free decision number | D-393 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
 
@@ -81,6 +81,8 @@
 | Item | Where it stands | Next |
 |---|---|---|
 | **Identity I-4** (PBDIGIT-349) | **ACCEPTED for development and test (D-365, 2026-11-26) and merged** (`b8f9ff667`): a signed-in person bound to an organisation can enter it and acts there under that organisation's own reference (R-1); merged-Person bindings; Platform's real bindings check; `MyOrganisations`. One AI review (same model family, not human): READY WITH NON-BLOCKING NOTES. **Not production** (PI-17b open; D-244 (4), D-327 C-1 … C-3) | PBDIGIT-412 test hardening (not authorised); later Identity steps (I-5 … I-7, PI gates) need a plan and a go; R-1 consumers (Membership M-S1) belong to D-351 step 2 |
+| **Organisation calendar PL-13 P1** | **implemented and tested** on branch `organisation/pl-13-p1-calendar` (`4a1d60008`; plan v4.1 accepted, D-382). Independent AI review (same model family, not human): **ACCEPTABLE WITH NON-BLOCKING FINDINGS** (saved on the branch, uncommitted). **Principal acceptance pending.** Open: the database-backed Architecture gate (72 tests not run in the worktree), test fixes R-2 and R-3 | your acceptance; P2 and P3 **not authorised** |
+| **First working journey: decisions** | **D-383 … D-386** (DM-4, DM-1; I-6 and DM-6 in principle) and **D-387 … D-391** (A-1 … A-5: attestation scope; import only adds; Organisation coordinates; statute determination; registrar self-designation under safeguards) and **D-392** (PDR-1: the member number is an organisation-local attribute of Organisation's person record; held when unreliable; no merging) **recorded**. Technical contract and minimal execution plan (S-1 … S-7) are **candidates**. **Nothing implemented or authorised** | the member-number uniqueness and reuse policy and the held-row resolver (before S-3 and S-5); plan approval, then a go for **S-1** (G-1 (recording adapter), the import, Organisation's person profile and contacts; **C-1** (pilot and its risk acceptance) before I-6 |
 | **Governance S3-1d-2** (PBDIGIT-389) | **ACCEPTED for development and test (D-362, 2026-11-23)**: AuthorityCheck answers whether a person holds the root-unit newsletter editor office for a series on a day, citing the appointing decision. Two AI reviews (same model family, not human), both READY WITH NON-BLOCKING NOTES. **Not production:** no production migration, no newsletter sending | PBDIGIT-410, PBDIGIT-411 (not authorised); S3-1d-3, S3-1d-4, S3-1e need their own go; read-only root-unit delivery dependency review |
 | **Governance S3-1c** (PBDIGIT-389) | **ACCEPTED for development and test (D-340, 2026-11-21)**; implementation D-335, F-01 correction D-337, D-339 (commit `cad0a001c`); independent re-review closed with non-blocking notes; follow-up PBDIGIT-399. Not production readiness | none for S3-1c; S3-1d needs its own go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
@@ -150,7 +152,7 @@
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | ~~S3-1d go; I-4 go~~ **done:** S3-1d-2 accepted (D-362), I-4 accepted and merged (D-365). ~~the go for S3-1d-4~~ **S3-1d-4 accepted (D-368).** **Now (D-351 step 2):** DM-1 … DM-8 (first value increment, v2 candidate); the go for **S3-1e** (Membership's real authority answer; needs the "admit member" decision type, D-355); **PL-13** calendar plan; a backlog item and plan for the **D-354 member-contact** capability; PBDIGIT-410, 411, 412 (recorded, not authorised); confirm S3-1d-3 stays deferred to the Forum phase | GOV-04, GOV-05; M-S1, MEM-07; Newsletter R1 |
+| 1 | ~~S3-1d go; I-4 go~~ **done:** S3-1d-2 accepted (D-362), I-4 accepted and merged (D-365). ~~the go for S3-1d-4~~ **S3-1d-4 accepted (D-368).** **Now (D-351 step 2):** ~~DM-1, DM-4, DM-7, DM-8~~ **decided** (D-384, D-383, D-369, D-370); I-6 and DM-6 in principle (D-385, D-386); first-journey A-1 … A-5 **decided** (D-387 … D-391). **Still open:** DM-9; **C-1** (name the pilot organisation and accept its risk, then an I-6 go); **PL-13 P1 acceptance**; plans and goes for G-1, the import, the contact profile; the go for **S3-1e** (Membership's real authority answer; needs the "admit member" decision type, D-355); **PL-13** calendar plan; a backlog item and plan for the **D-354 member-contact** capability; PBDIGIT-410, 411, 412 (recorded, not authorised); confirm S3-1d-3 stays deferred to the Forum phase | GOV-04, GOV-05; M-S1, MEM-07; Newsletter R1 |
 | 2 | **Legacy newsletter freeze:** accept PBDIGIT-390; per-email stop of an active batch (A stop within one email / B keep the batch check); who may lift the switch (A documented setting / B only in tests) | COM-05, COM-06; the safe deployment |
 | 3 | **Platform roles O-1 … O-7** (first Owner and bootstrap, succession, separate Administrator model, charter narrowing, steward eligibility, capability matrices, self-appointment) | PL-14; P-1 and the Geography roster |
 | 4 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
@@ -171,6 +173,18 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-26 (no story; Session A): first-working-journey decisions D-383 … D-391 recorded; PL-13 decisions D-369 … D-382 recorded; PL-13 P1 implemented.**
+  - **D-383 … D-386:** an organisation's own register = joining, never legacy migration; attested import ≠ admission; I-6 and DM-6 in principle only (no go, no pilot risk acceptance). Independent verification: ACCEPTABLE WITH NON-BLOCKING FINDINGS; corrections F-1 … F-6 applied.
+  - **D-387 … D-391 (A-1 … A-5):**
+    - the organ attests one exact package and its validation snapshot (fewer rows may be imported, never more or different ones);
+    - an import only adds and never changes recorded memberships; corrections come in a new attested package;
+    - Organisation coordinates, and each context owns its own facts;
+    - open-ended standing only through a recorded statute determination with an explicit cohort;
+    - the founding registrar may record an adopted resolution designating themselves, under safeguards 1–5.
+  - **PL-13:** D-369 … D-374 (time zone; established existence; calendar from establishment); D-375 … D-382 (P1 prerequisites; plan v4.1 accepted for P1). **P1 implemented** (`4a1d60008`, branch), independently reviewed, **acceptance pending**.
+  - **Not authorised:** the import, I-6, Platform step 6, Governance G-1 … G-5, PL-13 P2/P3, pilot selection, any production work. **D-351 and D-356 unchanged.**
+  - **Commits:** `9cfd8d857`, `81499b0d0`, `26c054a70`.
 
 - **2026-11-26 (PBDIGIT-389, Session A): D-366 … D-368 recorded.**
   - **D-366:** GQ-3 reconciled with D-357 (one per-organisation boundary mechanism; identical values not required; T-1 part open).
