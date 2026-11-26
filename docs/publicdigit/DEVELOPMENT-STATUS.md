@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `26c054a70` (2026-11-26): docs(architecture): record D-387 … D-391 (first working journey: A-1 attestation of one exact package + validation snapshot; A-2 import only adds, never changes recorded memberships; A-3 Organisation coordinates, each context owns its facts; A-4 statute determination with explicit cohort; A-5 registrar may record a self-designating resolution under safeguards); decision brief rev 4; advisory-review provenance record and F-1 … F-6 correction notes; independent verification of D-383 … D-386; next free D-392 |
-| Commits | 246 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
-| Next free decision number | D-393 |
+| HEAD | `cf02f7b22` (2026-11-26): docs(architecture): record D-392 (PDR-1: member number = organisation-local attribute of Organisation's person record; held when unreliable; no merging) and D-393 (first-working-journey plan APPROVED; S-1 G-1 recording-authority adapter authorised for development and test only); technical contract rev 2 (G-4/G-5 separated; typed basis reference); plan rev 2; brief status; status reconciled; next free D-394 |
+| Commits | 247 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 20 (count only) |
+| Next free decision number | D-394 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
 
@@ -81,8 +81,8 @@
 | Item | Where it stands | Next |
 |---|---|---|
 | **Identity I-4** (PBDIGIT-349) | **ACCEPTED for development and test (D-365, 2026-11-26) and merged** (`b8f9ff667`): a signed-in person bound to an organisation can enter it and acts there under that organisation's own reference (R-1); merged-Person bindings; Platform's real bindings check; `MyOrganisations`. One AI review (same model family, not human): READY WITH NON-BLOCKING NOTES. **Not production** (PI-17b open; D-244 (4), D-327 C-1 … C-3) | PBDIGIT-412 test hardening (not authorised); later Identity steps (I-5 … I-7, PI gates) need a plan and a go; R-1 consumers (Membership M-S1) belong to D-351 step 2 |
-| **Organisation calendar PL-13 P1** | **implemented and tested** on branch `organisation/pl-13-p1-calendar` (`4a1d60008`; plan v4.1 accepted, D-382). Independent AI review (same model family, not human): **ACCEPTABLE WITH NON-BLOCKING FINDINGS** (saved on the branch, uncommitted). **Principal acceptance pending.** Open: the database-backed Architecture gate (72 tests not run in the worktree), test fixes R-2 and R-3 | your acceptance; P2 and P3 **not authorised** |
-| **First working journey: decisions** | **D-383 … D-386** (DM-4, DM-1; I-6 and DM-6 in principle) and **D-387 … D-391** (A-1 … A-5: attestation scope; import only adds; Organisation coordinates; statute determination; registrar self-designation under safeguards) and **D-392** (PDR-1: the member number is an organisation-local attribute of Organisation's person record; held when unreliable; no merging) **recorded**. Technical contract and minimal execution plan (S-1 … S-7) are **candidates**. **Nothing implemented or authorised** | the member-number uniqueness and reuse policy and the held-row resolver (before S-3 and S-5); plan approval, then a go for **S-1** (G-1 (recording adapter), the import, Organisation's person profile and contacts; **C-1** (pilot and its risk acceptance) before I-6 |
+| **Organisation calendar PL-13 P1** | **ACCEPTED for development and test (D-394) and merged** (`bef21b3a6`; implementation `4a1d60008`, review `73ccca30a`). After the merge: full Architecture suite 401, **only the 4 known failures**, the 72 database-backed tests included. Not production | follow-ups R-2, R-3; P2 and P3 **not authorised** |
+| **First working journey: decisions** | **D-383 … D-386** (DM-4, DM-1; I-6 and DM-6 in principle) and **D-387 … D-391** (A-1 … A-5: attestation scope; import only adds; Organisation coordinates; statute determination; registrar self-designation under safeguards) and **D-392** (PDR-1: the member number is an organisation-local attribute of Organisation's person record; held when unreliable; no merging) **recorded**. **Plan approved, S-1 go (D-393).** **S-1 (G-1, the founding-registrar recording-authority adapter) ACCEPTED for development and test (D-395) and merged** (`8eb3aab7b`; commits `a309af40a`, `85da16815`; not bound; guide `governance/21`). After the merge: Architecture 403, **only the 4 known failures**; Governance Organisational and S-1 149 OK. S-2a … S-7 are not authorised | follow-ups F-4, F-5, F-6; the member-number uniqueness and reuse policy and the held-row resolver (before S-3 and S-5); **C-1** (pilot and its risk acceptance) before I-6; the next slice's go |
 | **Governance S3-1d-2** (PBDIGIT-389) | **ACCEPTED for development and test (D-362, 2026-11-23)**: AuthorityCheck answers whether a person holds the root-unit newsletter editor office for a series on a day, citing the appointing decision. Two AI reviews (same model family, not human), both READY WITH NON-BLOCKING NOTES. **Not production:** no production migration, no newsletter sending | PBDIGIT-410, PBDIGIT-411 (not authorised); S3-1d-3, S3-1d-4, S3-1e need their own go; read-only root-unit delivery dependency review |
 | **Governance S3-1c** (PBDIGIT-389) | **ACCEPTED for development and test (D-340, 2026-11-21)**; implementation D-335, F-01 correction D-337, D-339 (commit `cad0a001c`); independent re-review closed with non-blocking notes; follow-up PBDIGIT-399. Not production readiness | none for S3-1c; S3-1d needs its own go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
@@ -173,6 +173,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-26 (no story; Session A): PL-13 P1 and first-journey S-1 accepted (D-394, D-395) and merged into `election-flow-updated`.**
+  - **P1:** review committed (`73ccca30a`); merge `bef21b3a6`; post-merge Architecture 401 with only the 4 known failures (the 72 database-backed tests ran); Organisation unit 65 OK.
+  - **S-1:** merge `8eb3aab7b`; post-merge Architecture 403 with only the 4 known failures; Governance Organisational and S-1 149 OK.
+  - **Follow-ups:** R-2, R-3 (P1); F-4, F-5, F-6 (S-1).
+  - **Not pushed. Worktrees kept. No next slice started.**
 
 - **2026-11-26 (no story; Session A): first-working-journey decisions D-383 … D-391 recorded; PL-13 decisions D-369 … D-382 recorded; PL-13 P1 implemented.**
   - **D-383 … D-386:** an organisation's own register = joining, never legacy migration; attested import ≠ admission; I-6 and DM-6 in principle only (no go, no pilot risk acceptance). Independent verification: ACCEPTABLE WITH NON-BLOCKING FINDINGS; corrections F-1 … F-6 applied.
