@@ -24,12 +24,12 @@
 ## The part's content: exactly six fields (D-398)
 ```php
 new PartInput('p-att', 'attest-register-package', [
-    'package'             => 'pkg-001',                                  // Organisation's id; 1–128 chars, no whitespace
+    'package'             => 'pkg-001',                                  // Organisation's id; 1–128 printable ASCII (0x21–0x7E)
     'packageFingerprint'  => 'sha256:' . $sixtyFourLowercaseHex,         // computed by Organisation (TD-1)
     'referenceDate'       => '2026-11-01',                               // ISO civil date, a real date (TD-2)
     'snapshot'            => 'snap-001',                                 // Organisation's validation-snapshot id
     'snapshotFingerprint' => 'sha256:' . $sixtyFourLowercaseHex,
-    'validationVersion'   => 'v1',                                       // non-empty, no whitespace
+    'validationVersion'   => 'v1',                                       // non-empty printable ASCII, no maximum length
 ], $effectiveOn, $evaluation);
 
 $attestation = RegisterAttestation::fromPart($part);   // null for another part type or any missing or malformed field
@@ -37,6 +37,16 @@ $attestation = RegisterAttestation::fromPart($part);   // null for another part 
 - **A missing or malformed field refuses the whole resolution:** `Violation::RegisterAttestationIncomplete`. Nothing is recorded.
 - **Reconstitution of stored records does not re-check** (the D-361 rule).
 - **No trailing newline** is accepted in any field (the patterns use PHP's `D` modifier).
+- **Character set (F-1, Principal decision 2026-11-26):**
+  - **The rule:** `package`, `snapshot` and `validationVersion` are **printable ASCII 0x21–0x7E only**.
+  - **What it refuses:** spaces, Unicode whitespace (NBSP, EM SPACE, NEL), control characters, NUL, DEL, non-ASCII letters and invalid UTF-8.
+  - **Why:** they are opaque cross-context references, not names. This also stops NUL and invalid text from failing later in `json_encode` or `jsonb` (F-2).
+  - **Length:** characters and bytes are the same here, so 128 means 128 bytes.
+
+**Pitfall: invalid UTF-8 through a command (PBDIGIT-413, pre-existing).**
+- **What happens:** `Recording::fingerprint()` JSON-encodes the whole command before the pipeline runs. A command carrying invalid UTF-8 in **any** field therefore throws `JsonException` before this rule is reached.
+- **Effect:** nothing is recorded, but the caller gets an exception, not a refusal.
+- **Status:** that is a cross-command defect, not part of S-2a-1; the Principal decides its fix. NUL is valid UTF-8, so it does reach the rule and is refused.
 
 ## Design decisions
 - **Governance checks the shape only** (D-398):

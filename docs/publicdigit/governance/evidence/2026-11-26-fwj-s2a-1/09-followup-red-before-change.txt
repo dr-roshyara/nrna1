@@ -1,0 +1,356 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+......................................FFFFFFFFFFFFFFFFFFFFFFFFF  63 / 107 ( 58%)
+........................................FEF.                    107 / 107 (100%)
+
+Time: 00:00.040, Memory: 12.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_text_storage_would_reject_is_refused_by_the_domain_rule_and_records_nothing with data set "invalid UTF-8 in the snapshot id" ('snapshot', 'snap��')
+JsonException: Malformed UTF-8 characters, possibly incorrectly encoded
+
+<worktree>/app/Contexts/Governance/Application/Organisational/Recording.php:28
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolution.php:33
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:45
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:64
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:256
+
+--
+
+There were 27 failures:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with a NUL byte" ('package', Binary String: 0x69640078)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #374 (
+    'package' => Binary String: 0x69640078,
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with invalid UTF-8" ('package', 'id��')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #154 (
+    'package' => 'id��',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with a no-break space (U+00A0)" ('package', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #191 (
+    'package' => 'id x',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with an em space (U+2003)" ('package', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #234 (
+    'package' => 'id x',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+5) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with a next-line character (U+0085)" ('package', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #225 (
+    'package' => 'idx',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+6) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with a control character (0x01)" ('package', Binary String: 0x69640178)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #268 (
+    'package' => Binary String: 0x69640178,
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+7) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with DEL (0x7F)" ('package', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #84 (
+    'package' => 'idx',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+8) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package with a non-ASCII letter" ('package', 'pkg-é')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #333 (
+    'package' => 'pkg-é',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+9) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with a NUL byte" ('snapshot', Binary String: 0x69640078)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #381 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => Binary String: 0x69640078,
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+10) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with invalid UTF-8" ('snapshot', 'id��')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #413 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'id��',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+11) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with a no-break space (U+00A0)" ('snapshot', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1385 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'id x',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+12) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with an em space (U+2003)" ('snapshot', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1381 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'id x',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+13) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with a next-line character (U+0085)" ('snapshot', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1369 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'idx',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+14) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with a control character (0x01)" ('snapshot', Binary String: 0x69640178)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1359 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => Binary String: 0x69640178,
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+15) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with DEL (0x7F)" ('snapshot', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1349 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'idx',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+16) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot with a non-ASCII letter" ('snapshot', 'pkg-é')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1339 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'pkg-é',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+17) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with a NUL byte" ('validationVersion', Binary String: 0x69640078)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1329 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => Binary String: 0x69640078,
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+18) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with invalid UTF-8" ('validationVersion', 'id��')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1319 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'id��',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+19) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with a no-break space (U+00A0)" ('validationVersion', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1309 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'id x',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+20) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with an em space (U+2003)" ('validationVersion', 'id x')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1299 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'id x',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+21) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with a next-line character (U+0085)" ('validationVersion', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1289 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'idx',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+22) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with a control character (0x01)" ('validationVersion', Binary String: 0x69640178)
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1279 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => Binary String: 0x69640178,
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+23) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with DEL (0x7F)" ('validationVersion', 'idx')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1269 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'idx',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+24) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validationVersion with a non-ASCII letter" ('validationVersion', 'pkg-é')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1259 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'pkg-é',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+25) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package id of 64 two-byte characters (128 bytes)" ('package', 'ééééééééééééééééééééééééééééé...éééééé')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #1249 (
+    'package' => 'éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:149
+
+26) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_text_storage_would_reject_is_refused_by_the_domain_rule_and_records_nothing with data set "NUL in the package id" ('package', Binary String: 0x706b6700303031)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1190 (Refused, 'refused'),
+-    1 => App\Contexts\Governance\Domain\Organisational\Violation Enum #1242 (RegisterAttestationIncomplete, 'register_attestation_incomplete'),
++    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1192 (Recorded, 'recorded'),
++    1 => null,
+ ]
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/CommandTestCase.php:75
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:256
+
+27) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_text_storage_would_reject_is_refused_by_the_domain_rule_and_records_nothing with data set "NUL in the validation version" ('validationVersion', Binary String: 0x760031)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1190 (Refused, 'refused'),
+-    1 => App\Contexts\Governance\Domain\Organisational\Violation Enum #1242 (RegisterAttestationIncomplete, 'register_attestation_incomplete'),
++    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #1192 (Recorded, 'recorded'),
++    1 => null,
+ ]
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/CommandTestCase.php:75
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:256
+
+ERRORS!
+Tests: 107, Assertions: 246, Errors: 1, Failures: 27.

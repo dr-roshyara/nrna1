@@ -9,12 +9,12 @@ namespace App\Contexts\Governance\Domain\Organisational;
  * as six defined fields of its content (the D-361 EditorDesignation pattern).
  *
  * - `package`, `snapshot`: Organisation's ids of the immutable register package and its validation snapshot
- *   (1–128 characters, no whitespace).
+ *   (1–128 printable ASCII characters 0x21–0x7E: no whitespace, no control or non-ASCII byte; F-1).
  * - `packageFingerprint`, `snapshotFingerprint`: `sha256:` + 64 lowercase hex (D-398 TD-1). **Governance checks the
  *   format only**: Organisation defines the canonical serialisation and computes both; S-5 recomputes and verifies.
  * - `referenceDate`: ISO `YYYY-MM-DD`, a real calendar date: the date as of which the Organisation declares the
  *   register true (D-398 TD-2). No time zone, no calendar conversion, no comparison with the decision date.
- * - `validationVersion`: the validation rules version (non-empty, no whitespace).
+ * - `validationVersion`: the validation rules version (non-empty printable ASCII 0x21–0x7E; no maximum length; F-1).
  *
  * Governance holds **no package rows, contacts, member numbers or other personal data** (D-389, D-392). An attest part
  * without all six well-formed fields is refused when recorded (Resolution::record); `fromPart` returns null for it.
@@ -29,11 +29,13 @@ final readonly class RegisterAttestation
     public const SNAPSHOT_FINGERPRINT = 'snapshotFingerprint';
     public const VALIDATION_VERSION = 'validationVersion';
 
-    // `D`: `$` is the end of the string, never "before a trailing newline"
-    private const IDENTIFIER = '/^\S{1,128}$/D';
+    // `D`: `$` is the end of the string, never "before a trailing newline".
+    // F-1 (Principal decision 2026-11-26): identifiers and the version are printable ASCII 0x21–0x7E only: no space,
+    // no control character, no NUL, no non-ASCII byte (so no Unicode whitespace and no invalid UTF-8); 128 = characters = bytes
+    private const IDENTIFIER = '/^[\x21-\x7E]{1,128}$/D';
     private const FINGERPRINT = '/^sha256:[0-9a-f]{64}$/D';
     private const ISO_DATE = '/^(\d{4})-(\d{2})-(\d{2})$/D';
-    private const VERSION = '/^\S+$/D';
+    private const VERSION = '/^[\x21-\x7E]+$/D';
 
     private function __construct(
         public string $package,

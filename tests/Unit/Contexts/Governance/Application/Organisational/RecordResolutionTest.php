@@ -207,10 +207,14 @@ final class RecordResolutionTest extends CommandTestCase
 
     public function test_s2a1_with_g1_the_founding_registrar_records_another_person_is_refused_and_unfiled_documents_wait(): void
     {
-        $registrars = new class implements FoundingRegistrarRepository {
+        $registrars = new class(self::ORG) implements FoundingRegistrarRepository {
+            public function __construct(private readonly string $org)
+            {
+            }
+
             public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
             {
-                return $organisation->value() === 'aaaaaaaa-1111-4111-8111-111111111111'
+                return $organisation->value() === $this->org
                     ? FoundingRegistrar::recordFromEvidence($organisation, PositionId::fromString('registrar'), PersonRef::fromString('P-registrar'), Day::of(1), 'statutes-v3', 'naming-decision')
                     : null;
             }
@@ -222,10 +226,41 @@ final class RecordResolutionTest extends CommandTestCase
                 [self::attestPart(self::attestation())], $recorder, 'registrar', 200, $this->key()));
 
         $this->assertSame(OutcomeKind::Recorded, $run('r-ok', 'P-registrar', $this->documents)->kind, 'authorised by G-1');
-        $this->assertSame(OutcomeKind::Refused, $run('r-no', 'P-other', $this->documents)->kind, 'another person is refused');
-        $this->assertSame(OutcomeKind::Waiting, $run('r-wait', 'P-registrar', new InMemoryFiledDocuments())->kind, 'unfiled founding documents: undetermined, waits');
+        // F-3: the refusal and the wait must come from G-1's own answers, not from anywhere else in the pipeline
+        $refused = $run('r-no', 'P-other', $this->documents);
+        $this->assertSame(OutcomeKind::Refused, $refused->kind, 'another person is refused');
+        $this->assertSame(ApplicationRefusal::RecordingNotAuthorised, $refused->refusal);
+        $this->assertSame('the recorder is not the founding registrar', $refused->detail);
+        $waiting = $run('r-wait', 'P-registrar', new InMemoryFiledDocuments());
+        $this->assertSame(OutcomeKind::Waiting, $waiting->kind, 'unfiled founding documents: undetermined, waits');
+        $this->assertSame('the founding document statutes-v3 is not filed for this organisation', $waiting->detail);
         $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-no')));
         $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-wait')));
+    }
+
+    /**
+     * F-2: text PostgreSQL jsonb would reject. (Invalid UTF-8 never reaches the domain through the handler: the command
+     * fingerprint's json_encode throws first, for every Governance command and field; pre-existing, PBDIGIT-413.
+     * The domain rule itself refuses invalid UTF-8: RegisterAttestationTest.)
+     *
+     * @return iterable<string, array{string, string}>
+     */
+    public static function textStorageWouldReject(): iterable
+    {
+        yield 'NUL in the package id' => ['package', "pkg\x00001"];
+        yield 'NUL in the snapshot id' => ['snapshot', "snap\x001"];
+        yield 'NUL in the validation version' => ['validationVersion', "v\x001"];
+    }
+
+    /** F-2: refused by the domain rule (RegisterAttestationIncomplete), never left to fail later in JSON or PostgreSQL. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('textStorageWouldReject')]
+    public function test_s2a1_text_storage_would_reject_is_refused_by_the_domain_rule_and_records_nothing(string $field, string $value): void
+    {
+        $content = self::attestation();
+        $content[$field] = $value;
+
+        self::assertRefusedBy(Violation::RegisterAttestationIncomplete, $this->record([self::attestPart($content)]));
+        $this->assertNull($this->store->findResolution(TenantId::fromString(self::ORG), ResolutionId::fromString('r-1')));
     }
 
     public function test_s2a1_another_organisation_never_sees_the_attestation(): void

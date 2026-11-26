@@ -108,6 +108,36 @@ final class RegisterAttestationTest extends TestCase
         yield 'fingerprint with a trailing newline' => ['packageFingerprint', 'sha256:' . $hex64 . "\n"];
         yield 'reference date with a trailing newline' => ['referenceDate', "2026-11-01\n"];
         yield 'validation version with a trailing newline' => ['validationVersion', "v1\n"];
+        // F-1 / F-2 (Principal decision 2026-11-26): identifiers and the version are printable ASCII (0x21–0x7E) only
+        foreach (['package', 'snapshot', 'validationVersion'] as $field) {
+            yield "{$field} with a NUL byte" => [$field, "id\x00x"];
+            yield "{$field} with invalid UTF-8" => [$field, "id\xff\xfe"];
+            yield "{$field} with a no-break space (U+00A0)" => [$field, "id\u{00A0}x"];
+            yield "{$field} with an em space (U+2003)" => [$field, "id\u{2003}x"];
+            yield "{$field} with a next-line character (U+0085)" => [$field, "id\u{0085}x"];
+            yield "{$field} with a control character (0x01)" => [$field, "id\x01x"];
+            yield "{$field} with DEL (0x7F)" => [$field, "id\x7Fx"];
+            yield "{$field} with a non-ASCII letter" => [$field, 'pkg-é'];
+        }
+        yield 'package id of 64 two-byte characters (128 bytes)' => ['package', str_repeat('é', 64)];
+    }
+
+    public function test_printable_ascii_identifiers_and_versions_are_accepted(): void
+    {
+        $content = self::complete();
+        $content['package'] = '!pkg/2026:11#26~';
+        $content['snapshot'] = 'snap_001.v2@org';
+        $content['validationVersion'] = 'import-validation~v1.2+build.7';
+
+        $this->assertNotNull(RegisterAttestation::fromPart(self::part($content)));
+    }
+
+    public function test_the_validation_version_has_no_approved_maximum_length(): void
+    {
+        $content = self::complete();
+        $content['validationVersion'] = str_repeat('v', 300);
+
+        $this->assertNotNull(RegisterAttestation::fromPart(self::part($content)), 'F-1 decision: no maximum length for validationVersion was approved');
     }
 
     #[DataProvider('malformed')]
