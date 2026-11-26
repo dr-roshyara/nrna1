@@ -8,3 +8,4 @@ The Identity context (I-TDD-02, D-200) is being built **in minimal steps, only a
 | 02 | [I-1: organisation person references (`PersonRef`)](02_i1_organisation_person_references.md) | `PBDIGIT-349` I-1 | implemented 2026-11-15 |
 | 03 | [I-2: ordinary claim codes (issue, replace, revoke)](03_i2_ordinary_claim_codes.md) | `PBDIGIT-349` I-2 | implemented 2026-11-15; production refuses until I-4 |
 | 04 | [I-3: redeeming a claim code (binding)](04_i3_redemption_and_binding.md) | `PBDIGIT-349` I-3 | implemented 2026-11-15; events wait in Identity's outbox (no relay yet) |
+| 05 | [I-4: the acting reference R-1 and Platform's bindings check](05_i4_acting_reference_and_identity_bindings.md) | `PBDIGIT-349` I-4 | in progress on branch `identity/pbdigit-349-i4` (D-364); not accepted |

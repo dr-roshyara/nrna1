@@ -1,0 +1,56 @@
+# 05. I-4: the acting reference R-1 and Platform's bindings check
+
+**Story:** `PBDIGIT-349` step I-4 · **Status:** in progress on branch `identity/pbdigit-349-i4` (separate worktree): **implemented and tested step by step; not reviewed, not accepted, not merged** · **Design:** I-TDD-02 revision 12 (D-200) §7 (R-1), §18 (merges), PI-4 · **Plan:** `docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md` (approved D-348, amended §4a per **D-363**) · **Go:** **D-364** (development and test only).
+
+## Purpose (business)
+A person who redeemed their organisation's claim code (I-3) is **bound**: "this organisation's `PersonRef` R is this Person". Until I-4, nothing used that binding. I-4 makes it usable:
+
+1. **Entering the organisation:** Platform asks on every request "is this account bound to this organisation?" Identity now answers truthfully (it used to say "no" to everyone).
+2. **Acting as oneself (R-1):** inside an organisation, the signed-in person gets **that organisation's own R**, and nothing else. Later consumers use it: Membership (applicant, member, resignation), Forum (author), Newsletter (editor, opt-out), officer acts.
+
+**A binding grants nothing by itself:** no membership, office, vote, forum or newsletter right. Authority stays with Governance (AuthorityCheck) and the facts with Membership.
+
+## What works now and what doesn't
+| | Status |
+|---|---|
+| Step 1: the one binding rule (`BindingResolution`) | **implemented and tested** (unit) |
+| Steps 2 … 9 | see the sections below as they land |
+| **Production** | **not authorised** (D-244 (4); D-327 C-1 … C-3 open) |
+
+## Where it fits (hexagonal)
+```
+Identity Application
+  Ports/OrganisationBindings     refsOf(PersonId, TenantId): list<OrganisationPersonRef>; organisationsOf(PersonId)
+  BindingResolution              forPerson(PersonId, TenantId): BindingAnswer   ← THE rule, used by both paths below
+  ActingRef (R-1)                session → active Account → Person → BindingResolution          (step 2)
+Identity Infrastructure
+  PostgresOrganisationBindings   read only, incl. Persons merged into the Person                (step 4)
+  R1SessionActorRefs             answers the I-2 port SessionActorRefs through ActingRef         (step 3)
+Platform Infrastructure
+  IdentityBindingsAdapter        Platform's IdentityBindings, through AccountDirectory + BindingResolution (step 5)
+```
+
+## Step 1: the one rule (`BindingResolution`)
+**Files:** `app/Contexts/Identity/Application/Ports/OrganisationBindings.php`, `BindingResolution.php`, `BindingAnswer.php`, `BindingState.php`; test `tests/Unit/Contexts/Identity/BindingResolutionTest.php`.
+
+```php
+$answer = (new BindingResolution($bindings))->forPerson($person, $organisation);
+// BindingState::Bound       → $answer->ref() is O's R
+// BindingState::NotBound    → no binding in O
+// BindingState::Ambiguous   → 2 or more of O's references resolve to this Person: REFUSED, never one picked (DD-6, D-363 (2))
+// BindingState::Unavailable → the bindings could not be read: REFUSED, no fallback (DD-5)
+```
+- **Why one rule:** R-1 (the session) and Platform's account check must never disagree about whether a person is bound. Both call `BindingResolution`.
+- **Why `Ambiguous` exists although it can't happen today:** the database allows one reference per Person per organisation. Only a future merge of two Persons can produce two (I-TDD-02 §18). Consumers handle it from day one, so merging can come later without changing the contract.
+- `ref()` on anything but Bound throws `LogicException`: a refused answer has nothing to read.
+- **Design decisions:** D-363 (2), (3); DD-3, DD-5, DD-6.
+
+## Testing
+```bash
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
+```
+
+## Administrator instructions
+**None.** No migration, no setting, no deployment (development and test only).
+
+**Traceability:** PBDIGIT-349 I-4 · D-200, D-244, D-327, D-348, D-363, D-364 · I-TDD-02 §7, §18, PI-4 · plan §4a, §5.
