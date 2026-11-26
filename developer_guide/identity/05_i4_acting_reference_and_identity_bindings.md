@@ -82,6 +82,29 @@ I-2 already asked "which R does the signed-in session hold in O?" through the po
 
 **Wiring:** `IdentityServiceProvider` still binds `NoActingRefYet` after this step; the switch happens in step 6, together with Platform's adapter, once the PostgreSQL reader (step 4) exists. **No route calls the claim operations today**, so the switch changes no live endpoint.
 
+## Step 4: reading the bindings from PostgreSQL (`PostgresOrganisationBindings`)
+**Files:** `app/Contexts/Identity/Infrastructure/PostgresOrganisationBindings.php`; test `tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php` (isolated PostgreSQL harness).
+
+**What "a person's bindings" means (D-363 (2); I-TDD-02 §18):** the bindings of the canonical Person **and of every Person merged into it**. Merging two Person records is not a feature yet (P-I3), but the rule is fixed now so that merging can come later without changing any answer's meaning.
+
+```
+identity_persons:  P3 ──merged_into──▶ P2 ──merged_into──▶ P1 (canonical: merged_into IS NULL)
+identity_bindings: (O, R1, P1) (O, R2, P2) (O, R3, P3)
+refsOf(P1, O) = [R1, R2, R3]  →  BindingResolution: Ambiguous (refused until the organisation resolves it)
+```
+| Case | Answer | Governed by |
+|---|---|---|
+| a predecessor's binding | belongs to the survivor | I-TDD-02 §18 |
+| survivor and predecessors bound in O | all their references: 2 or more → Ambiguous | DD-6 |
+| a predecessor more than 15 hops away | `IdentityUnavailable` (fail closed, never a partial list) | the existing 16-hop bound of `PostgresAccountDirectory`; the test proves both walks agree (15 hops resolve, 16 don't) |
+| the Person passed is itself merged, or unknown | `IdentityUnavailable` | the port takes the canonical Person, which `AccountDirectory::activePersonOf` always returns |
+| a missing predecessor record, several survivors | impossible | `merged_into` is a foreign key, one per Person, never itself |
+
+- **Read only:** two `SELECT`s (a recursive walk over `identity_persons`, then `identity_bindings`); the test checks that bindings, references and Persons are unchanged after a read (DD-1).
+- **Only O's references** (PI-4): the test binds one account in two organisations and asks each.
+- **No de-duplication is needed:** a reference is bound in O to one Person only (primary key `(organisation_id, person_ref)`).
+- `organisationsOf(PersonId)` lists the organisation ids with at least one binding (used by `MyOrganisations`, step 7).
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
