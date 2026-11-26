@@ -1,19 +1,21 @@
-# PublicDigit Architecture Reference: CANDIDATE
+# PublicDigit Architecture Reference
 
 ## 1. Status, purpose and authority
 
 | | |
 |---|---|
-| **Status** | **CANDIDATE — NOT ACCEPTED — NOT AN AUTHORITY.** It is derived from accepted architecture, and **Principal acceptance is required** before anyone may use it as the reference. **It introduces no new architectural rule.** The decisions it cites stay authoritative; where this text and a source differ, **the source wins**. **It is not an implementation gate.** Unresolved questions stay unresolved until the Principal decides them. |
+| **Status** | **ACCEPTED — NAVIGATIONAL AND EXPLANATORY REFERENCE** (Principal, 2026-11-26). **Subordinate** to accepted Principal decisions and the register, D-214, accepted context designs, accepted engineering baselines and accepted ADRs; **it does not supersede any of them, and where a conflict exists the authoritative source wins.** **It introduces no new architectural rule. It is not an implementation gate.** Open questions stay open until the Principal decides them. **Acceptance covers this document's role and content as reviewed. It does not imply implementation, test, CI, enforcement or production verification**, nor acceptance of any implementation, guard or unresolved issue described in it. |
+| **Acceptance** | Principal decision of 2026-11-26: "ACCEPTED — SUBORDINATE ARCHITECTURE REFERENCE". The file path keeps its historical `-candidate` name; renaming it was not authorised. Not recorded in the register (the Principal decides whether and how). |
 | **Revision** | **Revision 2 (2026-11-26): critical validation.** The cited register rows were re-read directly, and six material corrections were made (validation note in §26). |
 | **Purpose** | One coherent, traceable place where a developer or AI session can learn PublicDigit's accepted architecture: principles, the 13 contexts, ownership, integration, data and authority, enforcement, and what is unresolved. **No rule in it is new.** |
 | **Not** | not a baseline (D-214 stays the ratified strategic baseline; the hexagonal baseline stays the engineering baseline); not the register; not DEVELOPMENT-STATUS; not an implementation gate |
+| **Evidence documents** | the *Architecture Conformance and Traceability Review* (`docs/publicdigit/architecture/reviews/2026-11-26-architecture-conformance-and-traceability-review.md`) and the *enforcement inventory* (`docs/publicdigit/architecture/reviews/2026-11-26-architecture-baseline-enforcement.md`): evidence, not rules. The superseded first draft is archived at `docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`. |
 | **Prepared** | 2026-11-26 · Claude (Opus 5.5), Session C, consolidating the *Architecture Conformance and Traceability Review* (`docs/publicdigit/architecture/reviews/2026-11-26-architecture-conformance-and-traceability-review.md`, "the conformance review") and its enforcement inventory. Repository `election-flow-updated` @ `b2dbb6f6e`. **Self-prepared and self-validated; no independent review.** |
 | **Labels** | **ACCEPTED RULE** (accepted source cited) · **IMPLEMENTED** · **GUARD EXISTS** · **CI-WIRED** · **CI-RESULT VERIFIED** · **LOCAL TEST VERIFIED** · **PARTIALLY ENFORCED** · **NOT ENFORCED** · **NOT VERIFIED** · **UNRESOLVED** · **NO ACCEPTED SOURCE FOUND** (stated in proposals or practice, but in no accepted decision). In this candidate **no row is LOCAL TEST VERIFIED or CI-RESULT VERIFIED**: no test was executed and no CI result was inspected. |
 
 ### 1.1 Disagreements and observations (written first)
 
-1. **Three overlapping Session C documents.** This reference, the conformance review and the uncommitted, superseded `publicdigit-architecture-baseline-v1.0-candidate.md` cover much of the same ground. **Recommendation:** once this reference is accepted, keep the conformance review as its evidence record, and archive the old candidate (Principal direction Q-3: archive later, separately authorised, content preserved). Otherwise three texts compete, which is the very risk this commission targets.
+1. **Three overlapping Session C documents.** This reference, the conformance review and the superseded `publicdigit-architecture-baseline-v1.0-candidate.md` (now archived at `docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`) cover much of the same ground. **Recommendation:** once this reference is accepted, keep the conformance review as its evidence record, and archive the old candidate (Principal direction Q-3: archived 2026-11-26, content preserved). Otherwise three texts compete, which is the very risk this commission targets.
 2. **No commit and no session-log entry,** as instructed. Both override the standing "commit at each step" and session-log rules.
 3. **Observation only (not for Session C to resolve): the S3-1d-4 go is not yet traceable in the repository.** The Principal states that Session A holds a bounded development/test go for Governance S3-1d-4 (`ParticipationRuleAsAt`). The repository records still read "S3-1d-3, S3-1d-4 not authorised" (`docs/plans/20261123-0904-governance-s3-1d-…-plan.md:139`; `.claude/CONTEXT-publicdigit.md:22`), and the register's next free number is D-366. Session A's S3-1d-4 files exist uncommitted in the shared tree; they were not touched. **This reference does not depend on, gate or alter S3-1d-4.**
 
@@ -279,7 +281,7 @@ For each rule, seven questions are kept apart:
 6. Does it detect the intended violation?
 7. Is it comprehensive?
 
-**In this candidate, (4), (5) and (6) were not established by Session C for any rule.**
+**In this reference, (4), (5) and (6) were not established by Session C for any rule.**
 
 | Rule | Source | Guard exists | CI-wired (trigger) | Scope known | Executed / result inspected | Detects the violation? | Comprehensive? | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -350,15 +352,15 @@ The Principal's working interpretation from the Architecture for Flow review is 
 | business case (`docs/publicdigit/business_case/*`) | 2026-10-19 | voting-platform positioning | **outdated documentation** | document owner |
 | DEVELOPMENT-STATUS §B context list | living | 9 contexts as pointers | **outdated documentation** (minor) | document owner |
 | Revision 1.3; superseded revisions; old context map | working reference / historical | — | **no action justified** | — |
-| **Session C's `publicdigit-architecture-baseline-v1.0-candidate.md`** | uncommitted; superseded | competing baseline name | **historical document requiring contextual annotation** (Principal direction Q-3: archive later) | separately authorised reconciliation |
+| **Session C's `publicdigit-architecture-baseline-v1.0-candidate.md`** | superseded; **archived 2026-11-26** (`docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`) | competing baseline name | **historical document requiring contextual annotation** (archived 2026-11-26) | separately authorised reconciliation |
 
 ## 23. Unresolved architectural matters (questions only the Principal can answer)
 
-**Principal direction of 2026-11-26** (recorded here for traceability; **this candidate stays a CANDIDATE until the Principal's final acceptance**):
+**Principal direction of 2026-11-26** (recorded here for traceability; **final acceptance followed on 2026-11-26**, see §1):
 
-1. **Q-1 Acceptance: accepted in principle** as a navigational and explanatory reference, subordinate to the register, D-214, accepted context designs, ADRs and engineering baselines. It is not an implementation gate. **Final acceptance follows the Principal's review of this exact file.** Whether and how to record it in the register is the Principal's decision.
+1. **Q-1 Acceptance: accepted in principle, then ACCEPTED (2026-11-26) as a subordinate navigational reference** as a navigational and explanatory reference, subordinate to the register, D-214, accepted context designs, ADRs and engineering baselines. It is not an implementation gate. **Final acceptance follows the Principal's review of this exact file.** Whether and how to record it in the register is the Principal's decision.
 2. **Q-2 Modular monolith: no new formal decision.** It is described as **current architectural practice and implementation** (P-13, §17), not as an accepted binding rule, and it is not attributed to D-173 or D-214.
-3. **Q-3 Superseded candidate: archive later, under separate authorisation**: preserve its content, mark it as superseded or withdrawn, and point to this reference. It was not deleted, archived or modified here.
+3. **Q-3 Superseded candidate: archived 2026-11-26 on the Principal's authorisation**: preserve its content, mark it as superseded or withdrawn, and point to this reference. Done: original content preserved, archive notice added.
 
 *Withdrawn from revision 1:* the question on the Shared identifier types, which the accepted hexagonal baseline §6 already classifies (§8).
 
@@ -385,7 +387,7 @@ The Principal's working interpretation from the Architecture for Flow review is 
   - facts are taken from the conformance review, which states which claims it re-checked directly;
   - newly checked for this reference: repository status, HEAD and worktrees; the S3-1d-4 record state; the DM-1 … DM-8 source; the M-S1 status;
   - the frontend baseline's standing is not re-verified.
-- **For final acceptance:** the Principal reviews this exact file (Q-1 is accepted in principle). Q-2 and Q-3 already have Principal direction (§23).
+- **Acceptance:** accepted by the Principal on 2026-11-26 as a subordinate navigational reference (§1). Q-2 and Q-3 have Principal direction (§23).
 
   Document corrections (§22) need **separate** authorisation after acceptance.
 - **Not done:** no code, test, guard, CI, migration, tenancy, configuration, credential, ticket, backlog, register, ADR, DEVELOPMENT-STATUS, CLAUDE.md, session-log or other-session change. No staging, commit, push or merge. Session A's S3-1d-4 work, worktree and branch were not touched.

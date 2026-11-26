@@ -2,6 +2,7 @@
 
 | | |
 |---|---|
+| **Cross-reference (2026-11-26)** | Now supporting evidence for the accepted *PublicDigit Architecture Reference* (`docs/publicdigit/architecture/publicdigit-architecture-reference-candidate.md`, §18) and the conformance review (`…/reviews/2026-11-26-architecture-conformance-and-traceability-review.md`, §18–§19). The candidate named in the next row is archived at `docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`. Read "ENFORCED" here as "configured to run" (reference §18). Findings unchanged. |
 | **Status** | Supporting evidence for `docs/publicdigit/architecture/publicdigit-architecture-baseline-v1.0-candidate.md` §19. **Decides nothing; not accepted.** The candidate governs; this file only holds detail. |
 | **Date / author** | 2026-11-26 · Claude (Opus 5.5), Session C, from a read-only inventory by a same-model-family sub-agent, with key paths re-checked (deptrac paths, test count, ratchet classes) |
 | **Limits** | **No test was run.** "ENFORCED" means "a check exists and is wired as stated"; it does not mean the check passes today. |

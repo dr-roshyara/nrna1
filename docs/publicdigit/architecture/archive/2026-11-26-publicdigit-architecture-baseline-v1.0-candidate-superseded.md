@@ -1,3 +1,7 @@
+> **ARCHIVED — SUPERSEDED — NEVER ACCEPTED (2026-11-26).** This was Session C's first draft of an "Architecture Baseline v1.0 candidate". It was **never accepted** and **never an architectural authority**; it is **not** a second architecture baseline. Its navigational successor is the accepted *PublicDigit Architecture Reference* (`docs/publicdigit/architecture/publicdigit-architecture-reference-candidate.md`), with its evidence in the conformance review (`docs/publicdigit/architecture/reviews/2026-11-26-architecture-conformance-and-traceability-review.md`). Several statements below were later corrected there (e.g. the shared-kernel contradiction, the Membership authority wiring, the storage finding). Archived on the Principal's authorisation; the original text below is **unchanged** (it was first committed at this path, then this notice was added).
+
+---
+
 # PublicDigit Architecture Baseline v1.0: CANDIDATE
 
 ## 1. Status, purpose and authority
