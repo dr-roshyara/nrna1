@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `df07af749` (2026-11-26): docs(architecture): Session C independent S3-1d-4 / GQ-3 review (ACCEPTABLE WITH NON-BLOCKING FINDINGS; conforms to D-366, D-367, D-368; new S-1 … S-7 before the first consumer) and the first-working-journey Principal decision brief (DM-4, DM-1, I-6, DM-6; advisory, decides nothing, no implementation authorised); no story applies |
-| Commits | 244 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 29 (count only) |
-| Next free decision number | D-387 |
+| HEAD | `81499b0d0` (2026-11-26): docs(architecture): record D-375 … D-382 (PL-13 P1 prerequisites; plan v4.1 ACCEPTED for P1 only) and D-383 … D-386 (first working journey: DM-4 own register = joining, never legacy migration; DM-1 attested import, not admission; I-6 and DM-6 in principle only, no pilot risk acceptance, no go); PL-13 v4/v4.1 plans and review/report trail; DM brief status annotation; next free D-387 |
+| Commits | 245 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 25 (count only) |
+| Next free decision number | D-392 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
 
