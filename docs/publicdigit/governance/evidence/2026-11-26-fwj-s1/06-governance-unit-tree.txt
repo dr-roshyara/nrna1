@@ -1,0 +1,7 @@
+Governance unit tree in the worktree (php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance)
+Tests: 606, Assertions: 1748, Errors: 13, Deprecations: 4.
+errors by test class:
+      6 Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest
+      7 Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest
+cause (first error):
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is '
