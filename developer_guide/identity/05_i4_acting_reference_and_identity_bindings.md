@@ -67,6 +67,21 @@ else                           { /* $answer->binding: NotBound, Ambiguous or Una
 - **Note N-1:** `AccountDirectory::activePersonOf` creates the Identity Person record the first time an account is used (D-226). That is not an organisation reference and not a binding.
 - **Design decisions:** DD-1 … DD-7; D-363.
 
+## Step 3: R-1 answers the I-2 port (`R1SessionActorRefs`)
+**Files:** `app/Contexts/Identity/Infrastructure/R1SessionActorRefs.php`; test `tests/Unit/Contexts/Identity/R1SessionActorRefsTest.php`.
+
+I-2 already asked "which R does the signed-in session hold in O?" through the port `SessionActorRefs`. Until now it was answered by `NoActingRefYet`, which refuses everything. **D-363 (1):** R-1 answers that same port; there is one R-1, not two.
+
+| R-1 answer | `SessionActorRefs::actingRef()` | Claim operation |
+|---|---|---|
+| Bound(R) | R | continues to the `manage-claims` evidence check |
+| NotBound, Ambiguous, not signed in, account not active | `null` | refused `NotActing` |
+| Unavailable | throws `IdentityUnavailable` | refused (no fallback) |
+
+**A binding never authorises a claim operation.** `IssueClaim`, `ReplaceClaim` and `RevokeClaim` always run `AuthorityEvidenceCheck` for `manage-claims` after R-1: the evidence must be Governance's `authorised` answer, for this organisation and **this** actor (R), dated today and fresh. The test proves, for all three operations, that a bound officer with "not authorised" evidence, or with another actor's evidence, writes nothing.
+
+**Wiring:** `IdentityServiceProvider` still binds `NoActingRefYet` after this step; the switch happens in step 6, together with Platform's adapter, once the PostgreSQL reader (step 4) exists. **No route calls the claim operations today**, so the switch changes no live endpoint.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
