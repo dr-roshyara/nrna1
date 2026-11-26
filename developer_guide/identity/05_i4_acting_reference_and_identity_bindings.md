@@ -45,6 +45,28 @@ $answer = (new BindingResolution($bindings))->forPerson($person, $organisation);
 - `ref()` on anything but Bound throws `LogicException`: a refused answer has nothing to read.
 - **Design decisions:** D-363 (2), (3); DD-3, DD-5, DD-6.
 
+## Step 2: R-1, the signed-in person's own reference (`ActingRef`)
+**Files:** `app/Contexts/Identity/Application/ActingRef.php`, `ActingRefAnswer.php`, `ActingRefRefusal.php`; test `tests/Unit/Contexts/Identity/ActingRefTest.php`.
+
+```php
+$answer = $actingRef->for($organisation);     // the ONLY input: the person comes from the session
+if ($answer->refusal !== null) { /* NotSignedIn or AccountNotActive: the session itself is refused */ }
+elseif ($answer->isBound())    { $r = $answer->ref(); /* O's own R */ }
+else                           { /* $answer->binding: NotBound, Ambiguous or Unavailable: refuse */ }
+```
+| Situation | Answer |
+|---|---|
+| nobody signed in | refusal `NotSignedIn`; no binding is read |
+| account deleted, or e-mail not verified | refusal `AccountNotActive` (DD-7: the binding stays untouched) |
+| one binding in O | `Bound`, with O's R |
+| no binding in O | `NotBound` |
+| two or more of O's references for the Person (only after a merge) | `Ambiguous`: refused |
+| Identity's store unreadable (account directory or bindings) | `Unavailable`: refused, no fallback |
+
+- **Never mints (DD-1):** `ActingRef` has no port that creates references (`ContextPersonRefs`, `IssuedReferences`); the test checks its constructor. **Don't confuse it with `ActingContextRef`**, which serves platform contexts (Reference Geography) and DOES create a context reference on first use.
+- **Note N-1:** `AccountDirectory::activePersonOf` creates the Identity Person record the first time an account is used (D-226). That is not an organisation reference and not a binding.
+- **Design decisions:** DD-1 … DD-7; D-363.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
