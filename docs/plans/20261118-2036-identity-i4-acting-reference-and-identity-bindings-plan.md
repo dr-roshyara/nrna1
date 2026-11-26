@@ -110,9 +110,10 @@ The readiness review (Session A, 2026-11-23, read-only) compared this plan with 
 - 2026-11-21: plan approved for development and test (D-348).
 - 2026-11-23: readiness review (read-only): C-1 … C-3, N-1 … N-3.
 - 2026-11-26: Principal decisions (Decision 1 A, Decision 2 A, separate branch and worktree, production blocked); amendment §4a; **implementation GO**. Q-I4-1 answered: own branch `identity/pbdigit-349-i4`, worktree `../nrna1-identity-i4`.
+- 2026-11-26: **steps 0 … 9 implemented and tested**, one commit each (step 0 `97e61771e` … step 8 `8da6c06ed`, step 9 this commit). Final: unit Identity and Platform 215, Identity PostgreSQL 61, Platform PostgreSQL 138 (T-1, T-15 with real bindings), guards 25; full unit tree: nothing fails only in the worktree. **Deviations from §5:** the boundary and ratchet records moved from step 8 into step 5, so no guard was committed red; one I-2 test (`test_production_refuses_until_r1_exists`) was replaced by its real successor, as D-363 (1) intends; T-15 "binding revoked after selection" is not repeated with real bindings (no unbinding exists). **Not run:** the 72 database-backed Architecture tests (no `.env` in the worktree). Evidence `docs/publicdigit/identity/evidence/2026-11-26-pbdigit349-i4/`.
 
 ## 10. Next actions
-Steps 1 … 9 (§5), test-first, one commit each. Then an independent review and the Principal's acceptance decision; the Principal merges.
+An independent review of the branch; then the Principal's acceptance decision; the Principal merges. Not authorised: production (D-244 (4); D-327 C-1 … C-3).
 
 ## Traceability
 D-178 (ISO-3, L-10), D-195, D-200, D-244, D-327 · I-TDD-02 rev 12 §7, §18, PI-4 · PBDIGIT-345 T-1, T-15.

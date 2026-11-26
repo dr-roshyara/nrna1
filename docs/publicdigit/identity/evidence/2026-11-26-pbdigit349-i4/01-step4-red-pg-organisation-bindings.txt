@@ -1,0 +1,60 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEEFEF                                                             7 / 7 (100%)
+
+Time: 00:10.272, Memory: 26.00 MB
+
+There were 5 errors:
+
+1) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_a_binding_from_a_real_redemption_is_found_and_only_os
+Error: Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found
+
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:109
+
+2) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_a_person_without_bindings_gets_nothing_and_the_reader_writes_nothing
+Error: Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found
+
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:119
+
+3) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_d363_2_a_predecessors_binding_resolves_to_the_survivor
+Error: Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found
+
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:135
+
+4) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_d363_2_survivor_and_predecessor_bound_in_o_give_two_references_and_ambiguous
+Error: Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found
+
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:150
+
+5) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_a_merge_chain_within_the_bound_is_read
+Error: Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found
+
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:187
+
+--
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_a_merge_chain_beyond_the_existing_bound_is_unavailable
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Identity\Application\IdentityUnavailable". Message was: "Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found" at
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:169
+.
+
+2) Tests\Feature\Contexts\Identity\PostgresOrganisationBindingsTest::test_a_person_that_is_itself_merged_is_refused_not_answered_partly
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Identity\Application\IdentityUnavailable". Message was: "Class "App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings" not found" at
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:39
+<worktree>/tests/Feature/Contexts/Identity/PostgresOrganisationBindingsTest.php:199
+.
+
+ERRORS!
+Tests: 7, Assertions: 10, Errors: 5, Failures: 2, Deprecations: 1.

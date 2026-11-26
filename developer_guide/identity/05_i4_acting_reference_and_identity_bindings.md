@@ -1,6 +1,6 @@
 # 05. I-4: the acting reference R-1 and Platform's bindings check
 
-**Story:** `PBDIGIT-349` step I-4 · **Status:** in progress on branch `identity/pbdigit-349-i4` (separate worktree): **implemented and tested step by step; not reviewed, not accepted, not merged** · **Design:** I-TDD-02 revision 12 (D-200) §7 (R-1), §18 (merges), PI-4 · **Plan:** `docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md` (approved D-348, amended §4a per **D-363**) · **Go:** **D-364** (development and test only).
+**Story:** `PBDIGIT-349` step I-4 · **Status:** **implemented and tested** (steps 0 … 9, 2026-11-26) on branch `identity/pbdigit-349-i4` (separate worktree); **not independently reviewed, not accepted, not merged** · **Design:** I-TDD-02 revision 12 (D-200) §7 (R-1), §18 (merges), PI-4 · **Plan:** `docs/plans/20261118-2036-identity-i4-acting-reference-and-identity-bindings-plan.md` (approved D-348, amended §4a per **D-363**) · **Go:** **D-364** (development and test only).
 
 ## Purpose (business)
 A person who redeemed their organisation's claim code (I-3) is **bound**: "this organisation's `PersonRef` R is this Person". Until I-4, nothing used that binding. I-4 makes it usable:
@@ -13,8 +13,12 @@ A person who redeemed their organisation's claim code (I-3) is **bound**: "this 
 ## What works now and what doesn't
 | | Status |
 |---|---|
-| Step 1: the one binding rule (`BindingResolution`) | **implemented and tested** (unit) |
-| Steps 2 … 9 | see the sections below as they land |
+| The one binding rule; R-1 (`ActingRef`); R-1 answering the I-2 port; the PostgreSQL reader incl. merged Persons; Platform's adapter; production wiring; `MyOrganisations`; the R-1 guard | **implemented and tested** (unit, isolated PostgreSQL, Architecture guards) |
+| Entering a registry organisation with a real binding (T-1, T-15) | **tested over HTTP with real bindings** |
+| Claim operations with a real R | reach the `manage-claims` evidence check; **no route calls them yet** |
+| `MyOrganisations` in a picker | **no consumer yet** (no Platform picker port) |
+| Consumers of R-1 (Membership, Forum, Newsletter) | **not wired**: out of I-4's scope |
+| Ending a binding (unbinding), merging Persons | not built (later Identity steps) |
 | **Production** | **not authorised** (D-244 (4); D-327 C-1 … C-3 open) |
 
 ## Where it fits (hexagonal)
@@ -176,8 +180,28 @@ When you add a class to the R-1 path, **add it to `PATH`** in the guard.
 
 ## Testing
 ```bash
-php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
+# unit (database-free)
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity tests/Unit/Contexts/Platform
+# PostgreSQL, isolated harness (throwaway container; never the development database)
+export MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Identity
+bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Platform
+# architecture guards
+php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture --filter 'PlatformIdentityBoundary|ArchitectureRatchet|IdentityActingRefGuard'
 ```
+**Results (2026-11-26; evidence `docs/publicdigit/identity/evidence/2026-11-26-pbdigit349-i4/`):**
+- unit Identity and Platform: 215 OK;
+- Identity PostgreSQL: 61 OK; Platform PostgreSQL: 138 OK (1 known deprecation);
+- guards: 25 OK.
+
+**Full database-free unit tree:** no test fails in the worktree that passes in the shared tree. **Full Architecture suite in the worktree:** 315 pass; the 72 database-backed tests could not connect (no `.env` in the worktree, by design), so they were not run. They include the four known failures.
+
+**Pitfalls**
+- Don't use `ActingContextRef` for an organisation: it creates platform-context references; R-1 never creates anything.
+- Don't treat `Ambiguous` as "bound to the first one": it is refused.
+- Don't cache R-1 answers across requests (DD-4); bindings are read at the start of each operation.
+- Don't read `identity_bindings` from another context: Platform goes through `IdentityBindingsAdapter`; later consumers go through `ActingRef`.
+- A test that needs a merged Person sets `identity_persons.merged_into` directly; there is no merge feature.
 
 ## Administrator instructions
 **None.** No migration, no setting, no deployment (development and test only).
