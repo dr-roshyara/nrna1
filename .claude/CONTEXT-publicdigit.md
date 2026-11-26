@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-26, Session A): **Identity I-4 implemented and tested on its own branch; awaiting review**
+- **D-362:** S3-1d-2 accepted for development and test (2026-11-23). **D-363** (I-4 plan corrections: R-1 answers `SessionActorRefs`; merged-Person bindings; account-based Platform adapter in Platform Infrastructure; own branch) and **D-364** (I-4 go, development and test) recorded, commit `05e1de3cf`.
+- **I-4 done on branch `identity/pbdigit-349-i4`**, worktree `../nrna1-identity-i4`, 10 commits `97e61771e` … `c8e50741b`, **not merged, not pushed**. Results: unit Identity and Platform 215; Identity PostgreSQL 61; Platform PostgreSQL 138 (T-1, T-15 on real bindings); guards 25. Not run there: 72 database-backed Architecture tests (no `.env` in the worktree).
+- **Next:** an independent review of the branch → the Principal's acceptance → the Principal merges. Then (D-351 step 2) S3-1e + Membership completion; in parallel the PL-13 calendar plan and the D-354 member-contact item (both need a go).
+- **Not authorised:** production; S3-1d-3, S3-1d-4, S3-1e; PBDIGIT-410, 411; PL-13; Newsletter; S4. Next free decision: **D-365**.
+
 ## 📍 UPDATE (2026-11-23, Session A): **Order changed (D-351); S3-1c accepted; S3-1d-1 implemented; S3-1d-2 waiting**
 - **Accepted / decided since 2026-11-19:** S3-1c accepted (D-340); PBDIGIT-399 done (commit `18d8b2893`); D-341 … D-349 (IR-P-04, P-2, P-3a, P-7); D-350; **D-351 new order** (S3-1d ∥ I-4 → S3-1e + Membership completion → Newsletter R1 at the root unit → Organisation S4 → Newsletter R2 → Forum); D-352 (D-58 kept); D-353 (counsel brief for U-3 prepared, not sent); D-354 (newsletter address = the organisation's member profile); D-355 … D-357 (S3-1d answers; minimum calendar brought forward). Next free decision: **D-358**.
 - **S3-1d plan approved** (`docs/plans/20261123-0904-…`). **S3-1d-1** (knowledge boundary) implemented and tested, commit `9945aed07`, guide `governance/17`; **not accepted**; independent review in progress.

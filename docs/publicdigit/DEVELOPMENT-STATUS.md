@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `a9b7d3555` (2026-11-23): docs(governance): S3-1d-2 D-361 supplementary independent review saved (READY WITH NON-BLOCKING NOTES; same-model-family AI, not accepted); guide 18 unit wording corrected; PBDIGIT-411 for recording-time designation value checks (PBDIGIT-389) |
-| Commits | 211 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 22 (count only) |
-| Next free decision number | D-362 |
+| HEAD | `fa4892033` (2026-11-26): docs(architecture): Architecture for Flow review Round 1, purpose and user value (personas, envisioned and as-is value chains, value streams VS-1 to VS-9, findings R1-1 to R1-7, Round 2 inputs); no decision, no backlog item |
+| Commits | 216 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 17 (count only) |
+| Next free decision number | D-365 |
 | Backlog items | 257: open 165 · done 62 · other 30 |
 <!-- AUTO-STATUS:END -->
 
@@ -63,7 +63,7 @@
 
 | Context | Architecture | Implementation | Accepted | Production | Remaining (register rows) | Depends on |
 |---|---|---|---|---|---|---|
-| **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented | **I-3 ACCEPTED (D-327)** for development and test; **I-4 plan approved (D-348)**, implementation not authorised | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-4 go, recovery, verification) | I-4 needs a separate implementation go |
+| **Identity** | accepted (XD-3a, D-200) | G-0, I-1, I-2 done; I-3 implemented; **I-4 implemented and tested 2026-11-26** (branch `identity/pbdigit-349-i4`, unmerged; D-363, D-364) | **I-3 ACCEPTED (D-327)** for development and test; I-4 **not reviewed, not accepted** | **no** (D-244: dev/test only) | ID-01 … ID-09 (I-4 review and acceptance, recovery, verification) | I-4: independent review, your acceptance, your merge |
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
@@ -166,6 +166,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-26 (PBDIGIT-349, Session A):** **D-363, D-364 recorded** (I-4 plan corrections; I-4 go for development and test). **Identity I-4 implemented and tested** on branch `identity/pbdigit-349-i4` (unmerged): R-1, R-1 for the I-2 claim port, merged-Person bindings, Platform's real `IdentityBindings`, `MyOrganisations`, R-1 guard. Unit 215, Identity PG 61, Platform PG 138 (T-1, T-15 on real bindings), guards 25. Not reviewed, not accepted; production not authorised.
 
 - **2026-11-23 (PBDIGIT-389, Session A):** **D-362: S3-1d-2 accepted for development and test.** The original `90bc00b43` is unchanged. The D-360/D-361 correction is `71e31b1e6`; the review follow-up is `a9b7d3555`. Production is not authorised. PBDIGIT-410 and PBDIGIT-411 are open and not authorised. Next free D-363.
 
