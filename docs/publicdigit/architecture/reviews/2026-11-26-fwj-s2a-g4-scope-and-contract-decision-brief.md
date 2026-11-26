@@ -6,7 +6,7 @@
 | **Author** | Session A (read-only; same model family as the plan's author: **not an independent review**) |
 | **Subject** | candidate `docs/plans/20261126-2106-first-working-journey-s2a-g4-register-package-attestation-plan.md` (unchanged apart from a status pointer); parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md` (approved, D-393; unchanged) |
 | **Baseline** | `election-flow-updated` at `68428d655`, verified |
-| **Resolution status (proposed, 2026-11-26)** | The Principal proposed:<br>• **U-4 = B;**<br>• **U-1 = (a);**<br>• **U-2 = TD-1 and TD-2;**<br>• **U-3 = defer, challengeability preserved.**<br>These are incorporated in the candidate plan (rev 2). **Not yet recorded as decisions;** the parent plan is unchanged |
+| **Resolution status (2026-11-26)** | **RESOLVED and recorded**, so U-1 … U-4 are no longer open:<br>• **U-4 = B → D-396**;<br>• **U-1 = (a) → D-397**;<br>• **U-2 = TD-1 and TD-2 → D-398**;<br>• **U-3 = defer, challengeability preserved → D-399**.<br>Register §11.210; parent plan rev 3; candidate plan rev 3.<br>The analysis below is kept as the decision record's basis. **S-2a-1 is still NOT AUTHORISED** |
 
 **Corrections and disagreements, stated first:**
 1. **The published lookup was never in the approved S-2a bundle.** The parent plan's S-2a row is:

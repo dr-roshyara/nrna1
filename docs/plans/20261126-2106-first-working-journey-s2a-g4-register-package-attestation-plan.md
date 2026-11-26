@@ -2,21 +2,21 @@
 
 ## 1. Status
 **CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION.**
-- **Rev 2 (2026-11-26):** it incorporates the Principal's **proposed** resolutions of U-1 … U-4 (decision brief `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-g4-scope-and-contract-decision-brief.md`).
-  - **They are not yet recorded as decisions**, and the parent plan's slicing is unchanged until they are (§22).
-- **Rev 1:** the earlier draft of this file (uncommitted; superseded in place).
+- **Rev 3 (2026-11-26):** U-1 … U-4 were **ratified by the Principal and recorded as D-396 … D-399** (register §11.210). The parent plan's slicing is amended (rev 3).
+- **Rev 2:** incorporated the proposed resolutions (decision brief `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-g4-scope-and-contract-decision-brief.md`).
+- **Rev 1:** the earlier draft (superseded in place).
 
 **Decision status (three separate things):**
 
 | | Status |
 |---|---|
-| **(1) Principal's proposed resolutions** (U-1 (a), U-2 TD-1/TD-2, U-3 defer, U-4 B) | **used as working assumptions** for this candidate only |
-| **(2) Formal decision records** for U-1 … U-4 and the parent-plan slicing change | **NOT recorded**; the canonical register is unchanged; **nothing here is ratified** |
-| **(3) Implementation authorisation** | **absent** |
+| **(1) Principal decisions** U-4 (D-396), U-1 (D-397), U-2 TD-1/TD-2 (D-398), U-3 (D-399) | **approved and recorded** |
+| **(2) This plan** | **CANDIDATE, awaiting Principal acceptance** |
+| **(3) Implementation authorisation** | **absent**: recording the decisions grants none |
 
 ## 2. Authorisation
 **S-2a-1 is not authorised.** It needs:
-- (1) U-1 … U-4 and the slicing change recorded;
+- ~~(1) U-1 … U-4 and the slicing change recorded~~ **done: D-396 … D-399**;
 - (2) this plan accepted;
 - (3) an explicit implementation go.
 
@@ -110,7 +110,7 @@ There is no code, branch or worktree before then.
 A PostgreSQL round-trip test proves this; it is not assumed.
 
 ## 12. Integrity contract
-**TD-1, fingerprint format `sha256:<64 lowercase hex>` (a proposed technical contract decision; not ratified):**
+**TD-1, fingerprint format `sha256:<64 lowercase hex>` (approved: D-398):**
 
 | | Package fingerprint | Snapshot fingerprint |
 |---|---|---|
@@ -123,7 +123,7 @@ A PostgreSQL round-trip test proves this; it is not assumed.
 - Governance **never receives or retains package rows, personal data or member numbers**.
 - A format check proves nothing about content, and that is deliberate.
 
-**TD-2, reference date ISO `YYYY-MM-DD` (a proposed technical contract decision; not ratified):**
+**TD-2, reference date ISO `YYYY-MM-DD` (approved: D-398):**
 - **Meaning:** the date as of which the Organisation declares the register true (D-387 register truth).
 - **Validation:** format and a real calendar date; **no time zone, no PL-13 conversion**.
 - **Not compared with the resolution's decision date in S-2a-1:** that `Day` value's origin (PQ-2) is approved but unrecorded, so a comparison would rest on an unrecorded rule. The comparison is a candidate for S-2a-2 or S-5 once PQ-2 is recorded.
@@ -147,7 +147,7 @@ A PostgreSQL round-trip test proves this; it is not assumed.
 | recording authority undetermined or refused | waits or refused (G-1) |
 | asserted competence with unfiled rules | `DocumentNotFiled` |
 
-**U-3 boundary (verbatim):** *"S-2a-1 records the attestation as an immutable resolution part. It does not implement withdrawal, supersession or challenge, and does not remove them: challenge stays available through the organisation's processes (D-148), and any platform mechanism for annulment or supersession is outside this slice."*
+**U-3 boundary (D-399; verbatim):** *"S-2a-1 records the attestation as an immutable resolution part. It does not implement withdrawal, supersession or challenge, and does not remove them: challenge stays available through the organisation's processes (D-148), and any platform mechanism for annulment or supersession is outside this slice."*
 
 ## 15. Test-first plan (RED, then GREEN; nothing is run in this planning task)
 - **`RegisterAttestationTest`** (new):
@@ -199,7 +199,7 @@ A PostgreSQL round-trip test proves this; it is not assumed.
 ## 20. Dependencies
 **S-2a-1 needs only the merged baseline** (G-1 for the authority-path tests).
 
-## 21. Follow-on slices (each needs its own plan and go)
+## 21. Follow-on slices (each needs its own plan and go; slicing D-396; consumption requirements D-397)
 | Slice | Content | Consumption requirements carried from U-1 |
 |---|---|---|
 | **S-2a-2**, the G-4 read side | the published read contract to retrieve a recorded attestation, and **the attestation-based authority answer** (`record-attested-membership`). Governance owns both; the D-357 / D-366 query boundary; organisation isolation; own tests | answers cite **exactly one part** (resolution id + part id) |
@@ -217,7 +217,7 @@ G-2 is independent.
 ```
 
 ## 22. Authorisation gates
-1. **Record** U-1 … U-4 and the parent-plan slicing change as decisions (a future documentation step, next free number to be verified).
+1. ~~**Record** U-1 … U-4 and the parent-plan slicing change as decisions.~~ **Done: D-396 … D-399; parent plan rev 3.**
 2. **Accept** this plan.
 3. **Go for S-2a-1:** one dedicated worktree and branch (one worktree at a time); D-380 gates A–F; one commit; independent review; Principal acceptance; then merge.
 4. **Each follow-on slice** in §21 needs its own go.

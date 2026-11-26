@@ -1,82 +1,73 @@
-# Plan: revise the S-2a-1 (G-4) candidate plan to the Principal's proposed resolutions (documentation only)
+# Plan: record the Principal's ratified U-1 … U-4 and reconcile the S-2a planning documents (documentation only)
 
 ## Context
-- **What happened:** the Principal reviewed the S-2a decision brief and proposed resolutions:
-  - **U-4 = B:** S-2a-1 recording; S-2a-2 read side plus the attestation-based authority answer; G-2 safeguards separate; S-4 and S-5 consumers;
-  - **U-1 = (a):** immutable facts, no uniqueness, consumers cite exactly one part;
-  - **U-2:** TD-1 and TD-2 accepted;
-  - **U-3:** deferred, with challengeability preserved.
-- **The task:** fold these into the candidate plan and brief, so the plan is internally consistent and ready for Principal review.
-- **Planning and documentation only:** no code, no register change, no branch or worktree, no stage or commit (the task forbids a commit; the standing "commit each step" is overridden by it).
+- **What happened:** the Principal ratified:
+  - **U-4 = B** (split S-2a);
+  - **U-1 = (a)** (immutable attestations as facts; consumers cite one part);
+  - **U-2 TD-1** (`sha256:<64 lowercase hex>`) and **TD-2** (ISO `YYYY-MM-DD`);
+  - **U-3** (defer withdrawal and supersession; challengeability preserved).
+- **The task:** record them in the canonical register and make the parent plan, the S-2a-1 candidate and the brief consistent with them.
+- **Documentation only. S-2a-1 stays NOT AUTHORISED.** No code, tests, staging or commits: the task forbids commits, overriding the standing "commit each step".
 
-## Verified baseline (read-only, done)
-- **Branch and HEAD:** `election-flow-updated`, HEAD `68428d655`; merges `bef21b3a6` and `8eb3aab7b` are ancestors.
-- **Documents:** the candidate plan `docs/plans/20261126-2106-…-s2a-g4-register-package-attestation-plan.md` and the brief `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-g4-scope-and-contract-decision-brief.md` exist (untracked, mine).
-- **Others' changes:** the other sessions' uncommitted files (incl. `tests/Architecture/MembershipDecisionCreationTest.php`) are present and will not be touched.
-- **File map** re-verified:
-  - `ResolutionTest.php`, `RecordResolutionTest.php` and `PostgresGovernanceStoreTest.php` exist;
-  - `Violation::EditorDesignationIncomplete` is the precedent (`Violation.php:46`);
-  - `Resolution::record`'s D-361 check is at `Resolution.php:65-69`;
-  - `EditorDesignation::fromPart` is the pattern;
-  - the decoder uses `PartType::from` (`GovernanceRecordDecoder.php:193`);
-  - `gov_resolutions.parts` is `jsonb` with no type constraint.
+## Baseline (verified read-only)
+- **Branch:** `election-flow-updated`.
+- **HEAD is `02d7d5a63`, not `68428d655`.** The two newer commits are my own, authorised documentation commits:
+  - `2b759329e`: the S-2a-1 plan rev 2 and brief;
+  - `02d7d5a63`: the plan-mode file.
 
-## Disagreement to state in the deliverable
-**None of substance.** One precision carried forward: the published lookup was never in the parent S-2a row. It enters only through the proposed S-2a-2.
+  No other change. **This is the expected difference, reported here before any edit.**
+- **Next free decision number: D-396** (the register's last "Next free" line; no D-396 row exists).
+- **Unrelated uncommitted files** of other sessions (21 entries, incl. `tests/Architecture/MembershipDecisionCreationTest.php`) stay untouched.
 
-The parent plan (D-393) and the register stay unchanged. **Recording U-1 … U-4 (and the parent-plan slicing change) as decisions is listed as a future step.**
+## Disagreement
+**None.** One clarification: the published lookup was never in the parent S-2a row. U-4 adds it to S-2a-2, and the parent-plan edit will say so.
 
-## Changes (two files only)
-1. **Candidate plan, revised in place** (rev 2), with its status line:
-   > **CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION; proposed resolutions incorporated, not yet recorded as decisions**
+## Edits (four files)
+1. **Decision register** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`): a new **§11.210**, "Decisions D-396 … D-399":
+   - **D-396 (U-4):** the S-2a decomposition:
+     - S-2a-1: recording only;
+     - S-2a-2: the read side, the published lookup and `record-attested-membership`, under D-357 / D-366, with organisation isolation;
+     - G-2: the D-391 citation and notice;
+     - S-4: consumption;
+     - S-5: execution and fingerprint verification.
 
-   It is rewritten into the 22 required sections:
-   1. status;
-   2. not authorised;
-   3. verified baseline;
-   4. parent plan;
-   5. canonical sources;
-   6. accepted decisions (D-148, D-167, D-355, D-357, D-361, D-366, D-383 … D-395);
-   7. exact S-2a-1 scope (`PartType::AttestRegisterPackage`, the `RegisterAttestation` VO, the check in `Resolution::record`, `Violation::RegisterAttestationIncomplete`, the `PartInput` docblock, tests, guide, evidence);
-   8. exclusions (S-2a-2, G-2/D-391, S-2b, S-4, S-5, binding, production, other contexts, a uniqueness or supersession rule);
-   9. domain model (the six fields and rules);
-   10. recording workflow (unchanged handler and pipeline; G-1 or stub);
-   11. persistence (no migration; why);
-   12. integrity contract (TD-1 package vs snapshot fingerprint; canonicalisation **required in S-5's contract**, not invented here; Governance validates format only; TD-2 meaning, validation, no time zone, no PL-13, no decision-date comparison and why);
-   13. privacy and security (no rows or personal data or member number in Governance; risk table);
-   14. failure handling;
-   15. test-first plan (the brief's §H list);
-   16. architecture guards (the six-field reflection guard; reuse purity and ratchet);
-   17. file map;
-   18. regression (Governance Organisational suite, RecordingPipeline, G-1, ratchet, full Architecture in the main tree after merge: 4 known failures);
-   19. complexity and risk;
-   20. dependencies;
-   21. **follow-on slices**: S-2a-2, G-2, S-2b, S-4, S-5 with their consumption requirements, incl. U-1's "cite exactly one part; refuse conflicting fingerprints; no automatic supersession";
-   22. authorisation gates (each a separate go; D-380 A–F; one worktree at a time).
-
-   **The U-3 boundary wording goes in verbatim.**
-2. **Decision brief:** a short **"Resolution status (proposed)"** row at the top: U-1 (a), U-2 TD-1/TD-2, U-3 defer, U-4 B proposed by the Principal and incorporated in plan rev 2, not recorded. No other edit.
+     **It amends the slicing of D-393's plan only; no other sequence or decision changes.**
+   - **D-397 (U-1):**
+     - attestations are immutable facts;
+     - in S-2a-1: no uniqueness, supersession, selection or conflict interpretation;
+     - consumers cite exactly one part (resolution id + part id), refuse conflicting fingerprints, and never choose silently;
+     - snapshot, reference-date and contradiction semantics stay a downstream decision.
+   - **D-398 (U-2):**
+     - **TD-1:** Organisation owns canonicalisation and computes both fingerprints; Governance validates the format only and receives no rows or personal data; S-5 recomputes; the canonicalisation is a required S-5 contract item;
+     - **TD-2:** an ISO civil date meaning "the Organisation declares the register true as of"; no time zone, no PL-13 conversion, no comparison with the decision date in S-2a-1, no `Day`-origin rule.
+   - **D-399 (U-3):** no withdrawal, supersession or annulment in S-2a-1; challengeability preserved (D-148).
+   - **Explicitly: none of these authorises S-2a-1 implementation.** The next free number becomes **D-400**.
+2. **Parent plan** (`docs/plans/20261126-2036-…`):
+   - a rev 3 row;
+   - the S-2a-a row replaced with S-2a-1 / S-2a-2 / G-2 rows (S-2b, S-4 and S-5 unchanged in sequence);
+   - next actions and traceability updated to cite D-396 … D-399.
+3. **S-2a-1 candidate** (`docs/plans/20261126-2106-…`):
+   - decision status: U-1 … U-4 **recorded as D-396 … D-399**; the plan is a **CANDIDATE awaiting acceptance**; implementation **not authorised**;
+   - §12 TD-1 and TD-2 cite D-398;
+   - §21 cites D-396 and D-397;
+   - §22 gate 1 is marked done.
+4. **Decision brief:** its resolution row now says recorded as D-396 … D-399, so it no longer presents U-1 … U-4 as open.
 
 ## Not changed
-- the parent plan (`20261126-2036-…`);
-- the decision register;
-- DEVELOPMENT-STATUS;
+- DEVELOPMENT-STATUS (§0 is regenerated by its hook from the register; no other status change is required for decision recording);
 - session logs;
-- code and tests;
-- other worktrees.
+- code, tests, other worktrees, other documents.
 
 ## Verification
-- `git status`: only the two documents changed; the other sessions' files untouched; nothing staged.
-- A grep for personal paths in both files.
-- A consistency check:
-  - every exclusion matches §21;
-  - TD-1 and TD-2 wording matches the brief;
-  - no sentence implies a go or a recorded decision.
+- **The register:** D-396 … D-399 present, contiguous; next free D-400; D-393 text unchanged.
+- **Cross-references:** the parent plan and the candidate cite the decisions; the brief has no open U-items; no sentence says S-2a-1 is authorised.
+- **Personal paths:** a grep over the four files finds none.
+- **`git status`:** only these four files changed; nothing staged.
 
-## Final report (after edits)
-- A: the revised plan path and status;
-- B: the decision-resolution summary;
-- C: the scope and dependency map (S-2a-1 → S-2a-2 → S-4/S-5; G-2 separate; S-2b cites G-4);
-- D: files changed and not changed, baseline, working tree, risks, remaining decisions (formal recording of U-1 … U-4 and the slicing change), readiness for Principal review.
+## Report and developer guide (in the reply, no file)
+- **Files and purpose:** each of the four files, and what it now does.
+- **Decision links:** D-393 → D-396 (slicing amendment); D-397 and D-398 → S-2a-2 and S-5 contracts; D-399 → U-3.
+- **Commands used to verify:** `grep` and `git diff --stat`.
+- **The statement:** "S-2a-1 implementation remains NOT AUTHORISED …".
 
-**Then STOP. S-2a-1 remains NOT AUTHORISED.**
+**Then STOP.**
