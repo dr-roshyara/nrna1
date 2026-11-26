@@ -149,6 +149,17 @@ $this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);      
 
 **`NoActingRefYet` and `NoIdentityBindingsYet` stay in the code base**, unbound (and `NoIdentityBindingsYet` keeps its own unit test). Removing them is a separate clean-up, not part of I-4.
 
+## Step 7: the organisations I can pick (`MyOrganisations`)
+**Files:** `app/Contexts/Identity/Application/MyOrganisations.php`; test `tests/Unit/Contexts/Identity/MyOrganisationsTest.php` (the PostgreSQL side, `organisationsOf` with merged Persons, is in step 4's test).
+
+```php
+$ids = $myOrganisations->forSession();   // list<TenantId>: ids only; Platform shows the names
+```
+- **Only where the one rule answers Bound:** an organisation where the person's references are Ambiguous is **not offered**, because entering it would be refused. The list and the entry check never disagree.
+- Not signed in, or an inactive account → `[]`. Bindings unreadable → `IdentityUnavailable` (never an empty list that looks like "bound nowhere").
+- **The only input is the session:** nobody can ask for another person's organisations (checked by the test).
+- **No consumer yet:** Platform has no organisation-picker port. Wiring one is a later Platform step, not I-4.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity
