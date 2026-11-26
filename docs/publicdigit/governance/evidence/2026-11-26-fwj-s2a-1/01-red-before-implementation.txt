@@ -1,0 +1,243 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....................EEE....... 65 / 73 ( 89%)
+....EEEE                                                          73 / 73 (100%)
+
+Time: 00:00.030, Memory: 12.00 MB
+
+There were 42 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_complete_part_is_read_back_field_by_field
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:47
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "package" ('package')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "packageFingerprint" ('packageFingerprint')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "referenceDate" ('referenceDate')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+5) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "snapshot" ('snapshot')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+6) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "snapshotFingerprint" ('snapshotFingerprint')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+7) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_missing_field_means_no_attestation with data set "validationVersion" ('validationVersion')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:72
+
+8) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "package" ('package')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+9) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "packageFingerprint" ('packageFingerprint')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+10) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "referenceDate" ('referenceDate')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+11) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "snapshot" ('snapshot')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+12) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "snapshotFingerprint" ('snapshotFingerprint')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+13) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_each_blank_field_means_no_attestation with data set "validationVersion" ('validationVersion')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:81
+
+14) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint uppercase hex" ('packageFingerprint', 'sha256:ABABABABABABABABABABAB...ABABAB')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+15) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint short hex" ('packageFingerprint', 'sha256:ababababababababababab...bababa')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+16) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint long hex" ('packageFingerprint', 'sha256:ababababababababababab...bababa')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+17) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint another algorithm" ('packageFingerprint', 'md5:ababababababababababababa...ababab')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+18) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint no prefix" ('packageFingerprint', 'ababababababababababababababa...ababab')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+19) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package fingerprint non-hex" ('packageFingerprint', 'sha256:zzzzzzzzzzzzzzzzzzzzzz...zzzzzz')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+20) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot fingerprint uppercase prefix" ('snapshotFingerprint', 'SHA256:ababababababababababab...ababab')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+21) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot fingerprint short" ('snapshotFingerprint', 'sha256:abc')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+22) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date not a calendar date" ('referenceDate', '2023-02-29')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+23) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date month 13" ('referenceDate', '2024-13-01')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+24) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date day 0" ('referenceDate', '2024-01-00')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+25) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date not ISO" ('referenceDate', '01.11.2026')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+26) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date with a time" ('referenceDate', '2026-11-01T00:00:00Z')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+27) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date with a time zone suffix" ('referenceDate', '2026-11-01+01:00')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+28) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package id with whitespace" ('package', 'pkg 001')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+29) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package id over 128 characters" ('package', 'ppppppppppppppppppppppppppppp...pppppp')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+30) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot id with whitespace" ('snapshot', 'snap	1')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+31) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "snapshot id over 128 characters" ('snapshot', 'sssssssssssssssssssssssssssss...ssssss')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+32) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validation version with whitespace" ('validationVersion', 'v 1')
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:115
+
+33) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_identifiers_of_exactly_128_characters_and_the_leap_day_are_accepted
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:125
+
+34) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_part_of_another_type_has_no_register_attestation
+Error: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:130
+
+35) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_it_declares_exactly_the_six_approved_fields_and_nothing_personal
+ReflectionException: Class "App\Contexts\Governance\Domain\Organisational\RegisterAttestation" does not exist
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:135
+
+36) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_s2a1_an_incomplete_attestation_refuses_the_whole_resolution
+Error: Undefined constant App\Contexts\Governance\Domain\Organisational\Violation::RegisterAttestationIncomplete
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:367
+
+37) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_s2a1_a_complete_attestation_is_recorded_and_reads_back
+Error: Undefined constant App\Contexts\Governance\Domain\Organisational\PartType::AttestRegisterPackage
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:355
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:373
+
+38) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_s2a1_reconstitution_restores_a_stored_attest_part_without_re_checking_it
+Error: Undefined constant App\Contexts\Governance\Domain\Organisational\PartType::AttestRegisterPackage
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:355
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:385
+
+39) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_a_complete_attestation_is_recorded_through_the_handler
+InvalidArgumentException: Unknown part type: attest-register-package
+
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:64
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:59
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/Doubles/InMemoryGovernanceStore.php:103
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:53
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:45
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:64
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:192
+
+40) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_an_incomplete_attestation_refuses_the_resolution_and_records_nothing
+Error: Undefined constant App\Contexts\Governance\Domain\Organisational\Violation::RegisterAttestationIncomplete
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:204
+
+41) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_with_g1_the_founding_registrar_records_another_person_is_refused_and_unfiled_documents_wait
+InvalidArgumentException: Unknown part type: attest-register-package
+
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:64
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:59
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/Doubles/InMemoryGovernanceStore.php:103
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:53
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:45
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:221
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:224
+
+42) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_another_organisation_never_sees_the_attestation
+InvalidArgumentException: Unknown part type: attest-register-package
+
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:64
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:59
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/Doubles/InMemoryGovernanceStore.php:103
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordingPipeline.php:53
+<worktree>/app/Contexts/Governance/Application/Organisational/RecordResolutionHandler.php:45
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:64
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:233
+
+ERRORS!
+Tests: 73, Assertions: 144, Errors: 42.

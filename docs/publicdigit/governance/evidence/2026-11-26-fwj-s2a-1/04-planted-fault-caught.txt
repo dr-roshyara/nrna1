@@ -1,0 +1,33 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+....................F..............F..                            38 / 38 (100%)
+
+Time: 00:00.044, Memory: 12.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\ResolutionTest::test_s2a1_an_incomplete_attestation_refuses_the_whole_resolution
+expected register_attestation_incomplete
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:103
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/ResolutionTest.php:367
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\RecordResolutionTest::test_s2a1_an_incomplete_attestation_refuses_the_resolution_and_records_nothing
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #914 (Refused, 'refused'),
+-    1 => App\Contexts\Governance\Domain\Organisational\Violation Enum #860 (RegisterAttestationIncomplete, 'register_attestation_incomplete'),
++    0 => App\Contexts\Governance\Application\Organisational\OutcomeKind Enum #916 (Recorded, 'recorded'),
++    1 => null,
+ ]
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/CommandTestCase.php:75
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RecordResolutionTest.php:204
+
+FAILURES!
+Tests: 38, Assertions: 161, Failures: 2.

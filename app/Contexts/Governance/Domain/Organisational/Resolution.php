@@ -67,6 +67,11 @@ final readonly class Resolution
             if ($part->type === PartType::DesignateEditor && EditorDesignation::fromPart($part) === null) {
                 throw new GovernanceRuleViolation(Violation::EditorDesignationIncomplete);
             }
+            // S-2a-1 (D-400, D-398): an attest-register-package part states the six attestation fields, well formed
+            // (checked at recording only, as D-361; reconstitution never re-runs it)
+            if ($part->type === PartType::AttestRegisterPackage && RegisterAttestation::fromPart($part) === null) {
+                throw new GovernanceRuleViolation(Violation::RegisterAttestationIncomplete);
+            }
             $byId[$part->id->value()] = $part;
         }
 

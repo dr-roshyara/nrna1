@@ -1,0 +1,64 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................................FFFF...                           39 / 39 (100%)
+
+Time: 00:00.017, Memory: 12.00 MB
+
+There were 4 failures:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "package id with a trailing newline" ('package', 'pkg-001\n')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #328 (
+    'package' => 'pkg-001\n
+',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:119
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "fingerprint with a trailing newline" ('packageFingerprint', 'sha256:ababababababababababab...abab\n')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #198 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:abababababababababababababababababababababababababababababababab\n
+',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:119
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "reference date with a trailing newline" ('referenceDate', '2026-11-01\n')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #234 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01\n
+',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'import-validation-v1',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:119
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_a_malformed_field_means_no_attestation with data set "validation version with a trailing newline" ('validationVersion', 'v1\n')
+Failed asserting that App\Contexts\Governance\Domain\Organisational\RegisterAttestation Object #282 (
+    'package' => 'pkg-2026-11-26-001',
+    'packageFingerprint' => 'sha256:a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90',
+    'referenceDate' => '2026-11-01',
+    'snapshot' => 'snap-001',
+    'snapshotFingerprint' => 'sha256:0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0',
+    'validationVersion' => 'v1\n
+',
+) is null.
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:119
+
+FAILURES!
+Tests: 39, Assertions: 47, Failures: 4.
