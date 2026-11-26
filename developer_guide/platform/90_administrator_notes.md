@@ -67,7 +67,11 @@
 - **Route cache:** after deploying, rebuild it (`php artisan route:cache`) or clear it (`php artisan route:clear`). A stale cache hides new routes.
   - **On the development machine, `bootstrap/cache/routes-v7.php` dates from 19 October 2026 and is stale.** It still names `SocialController`, which no route file uses any more, and `php artisan route:list` fails on it.
   - Clearing it is the developer's call (`php artisan route:clear`). The isolated test harness ignores it.
-- **Production effect today: no registry organisation is reachable over HTTP.** Identity's bindings are not built (PBDIGIT-349), and `NoIdentityBindingsYet` refuses everyone. Never "fix" this by pointing it at the legacy user-organisation tables.
+- **Update 2026-11-26 (PBDIGIT-349 I-4, D-365; development and test only):** Platform now asks Identity's real bindings (`IdentityBindingsAdapter`). An account that redeemed its organisation's claim code can enter that registry organisation; everyone else is still refused.
+  - **No administrator action:** no migration, no setting. **Production is not authorised** (D-244 (4); D-327 C-1 … C-3; PI-17b open).
+  - **Where the Identity tables are missing**, selecting a registry organisation now answers **503** (`BindingsUnavailable`) instead of 403. Both refuse entry (review OBS-4, accepted by D-365).
+  - Never "fix" a refusal by pointing the check at the legacy user-organisation tables (D-160).
+  - *History:* before I-4, no registry organisation was reachable over HTTP (`NoIdentityBindingsYet` refused everyone).
 
 ## Task 7: the organisation queue (2026-11-14)
 

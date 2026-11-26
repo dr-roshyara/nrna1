@@ -20,7 +20,7 @@
 | B-7: no `SchemaState::Migrating` | **PBDIGIT-352** | add any command that migrates **operational** organisations before it exists |
 | B-9 scenario 9: the database does not refuse or alert on a locator change | **PBDIGIT-353** | write `locator_*` anywhere but founding step 3; edit the registry by hand |
 | B-10 / D-166: unencrypted, non-expiring drill copies; manual in-place restore | **PBDIGIT-351** | use `restore-drill` or the in-place recovery on production data |
-| E-7 (X-2) | **PBDIGIT-349** | bypass `NoIdentityBindingsYet` (E-1 fails closed until Identity's bindings exist) |
+| E-7 (X-2) | **PBDIGIT-349** | bypass `NoIdentityBindingsYet` (E-1 fails closed until Identity's bindings exist). **Closed for development and test by I-4 (D-365):** `IdentityBindingsAdapter` is bound; T-1 and T-15 pass with real bindings (`OrganisationEntryRealBindingsTest`). Production stays under D-244 (4), D-327 C-1 … C-3 |
 
 ## Continuing the account in a later slice
 

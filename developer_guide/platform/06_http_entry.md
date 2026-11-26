@@ -25,7 +25,7 @@ PublicDigit runs on **one shared hostname**, so the person has to say which orga
 | Infrastructure (delivery) | `Http\OrganisationEntry` (alias `organisation.entry`) | per-request middleware |
 | Infrastructure (delivery) | `Http\SelectOrganisationController` | `POST /platform/organisations/select` (`platform.organisations.select`), body `organisation_id` |
 | Infrastructure | `IdentitySignedInAccount` | `SignedInAccount` over Identity's `CurrentAccount` (the second, recorded Platform→Identity adapter) |
-| Infrastructure | `NoIdentityBindingsYet` | **production** answer to `IdentityBindings` until Identity's binding store exists (PBDIGIT-349): **nobody is bound** |
+| Infrastructure | `IdentityBindingsAdapter` | **since PBDIGIT-349 I-4 (D-363, accepted D-365):** `IdentityBindings` answered by Identity's `AccountDirectory` and its one binding rule (`BindingResolution`): exactly one binding in O → bound; none, two or more, unknown or inactive account → not bound; Identity unavailable or a malformed id → `BindingsUnavailable`. The third recorded Platform→Identity adapter. *(Was `NoIdentityBindingsYet`, "nobody is bound"; that class remains, unbound, PBDIGIT-412.)* |
 
 ## Flow (`enter`, on every organisation request)
 
@@ -70,9 +70,10 @@ Route::middleware(['web', 'auth', 'organisation.entry'])->group(function () {
 
 ## Why production refuses everyone today
 
-**Bindings are Identity's** (I-TDD-02, accepted as D-200): created by claim redemption, which is not built.
-- `NoIdentityBindingsYet` answers "not bound" for everyone, so no registry organisation is reachable over HTTP. This is fail closed by construction.
-- **PBDIGIT-349** replaces it with Identity's adapter.
+**Bindings are Identity's** (I-TDD-02, accepted as D-200): created only by claim redemption (I-3).
+- **Since I-4 (2026-11-26, D-365):** `IdentityBindingsAdapter` answers truthfully, so an account bound to a registry organisation can enter it; every other account is still refused. Guide `developer_guide/identity/05_…`; T-1 and T-15 with real bindings: `tests/Feature/Contexts/Platform/OrganisationEntryRealBindingsTest.php`.
+- Where the Identity tables are missing, the check fails as `BindingsUnavailable` → **503** (it used to be a 403 from `NoIdentityBindingsYet`); both refuse (review OBS-4, accepted by D-365).
+- *History:* before I-4, `NoIdentityBindingsYet` answered "not bound" for everyone, so no registry organisation was reachable over HTTP.
 - **It must never be replaced by a lookup in the legacy `user_organisation_roles`** (D-160).
 
 **The legacy path is unchanged.** Its `X-Tenant-Id` trust is a known legacy defect (PBDIGIT-266 item 5). The registry entry treats that header only as a conflicting id.

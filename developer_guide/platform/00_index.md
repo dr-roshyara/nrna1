@@ -12,7 +12,7 @@
 | 03 | [`OrganisationContext` and one connection per organisation](03_organisation_context_and_connections.md) | task 3 | implemented 2026-11-13 |
 | 04 | [The organisation migration set](04_organisation_migration_set.md): organisation_identity, F-13, the two sets kept apart (T-8, T-10 part 2) | task 4 | implemented 2026-11-14 |
 | 05 | [Founding an organisation (F-1)](05_founding_an_organisation.md): steps 1–2 (5a), 3 in its own process (5b), 5 with L-1 (5c); step 4 outside the slice | task 5 | implemented 2026-11-14 |
-| 06 | [HTTP entry E-1](06_http_entry.md): selecting and entering an organisation | task 6 | implemented 2026-11-14 |
+| 06 | [HTTP entry E-1](06_http_entry.md): selecting and entering an organisation | task 6 | implemented 2026-11-14; **real Identity bindings since 2026-11-26** (PBDIGIT-349 I-4, D-365) |
 | 07 | [The organisation queue E-2](07_organisation_queue.md): background work in the right organisation | task 7 | implemented 2026-11-14 |
 | 08 | [Fan-out E-3](08_organisation_fan_out.md): one scheduled operation, every organisation | task 8 | implemented 2026-11-14 |
 | 09 | [The per-organisation outbox relay E-5](09_organisation_outbox_relay.md) | task 9 | implemented 2026-11-14 |
