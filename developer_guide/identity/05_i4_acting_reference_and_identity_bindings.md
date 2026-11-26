@@ -105,6 +105,24 @@ refsOf(P1, O) = [R1, R2, R3]  →  BindingResolution: Ambiguous (refused until t
 - **No de-duplication is needed:** a reference is bound in O to one Person only (primary key `(organisation_id, person_ref)`).
 - `organisationsOf(PersonId)` lists the organisation ids with at least one binding (used by `MyOrganisations`, step 7).
 
+## Step 5: Platform's bindings check (`IdentityBindingsAdapter`, Platform Infrastructure)
+**Files:** `app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php`; test `tests/Unit/Contexts/Platform/Infrastructure/IdentityBindingsAdapterTest.php`; guards `tests/Architecture/PlatformIdentityBoundaryTest.php`, `tests/Architecture/ArchitectureRatchetTest.php` (ceilings), `tests/Architecture/baselines/architecture-ratchet.json`, `docs/publicdigit/architecture/publicdigit-architecture-deviation-inventory.md` (generated).
+
+Platform asks `isBound(string $accountId, TenantId $organisation)` for a **given account** (`EnterOrganisation.php`), not for the session. So the adapter does not call R-1; it takes the same steps R-1 takes from the account onwards, and uses **the same rule**:
+
+| Identity | `isBound` |
+|---|---|
+| exactly one reference in O | `true` |
+| no reference; two or more (Ambiguous); unknown or inactive account | `false` |
+| Identity unavailable (directory or bindings) | throws `BindingsUnavailable` (the request is refused, D-178 §13.6) |
+| a malformed account id | throws `BindingsUnavailable` (as `IdentityContactAccounts`; either way entry is refused) |
+
+**Why in Platform Infrastructure (D-363 (4), C-3):** Platform owns the port and adapts Identity to it, as it already does with `IdentityContactAccounts` and `IdentitySignedInAccount`. Identity imports nothing from Platform, and Platform reads no Identity table.
+
+**Architecture records (an architecture change, made visibly):**
+- `PlatformIdentityBoundaryTest` lists the adapter's five Identity imports (`BindingResolution`, `BindingState`, `IdentityUnavailable`, `Ports\AccountDirectory`, `Domain\AccountId`). Before this, the guard was RED on exactly those five.
+- The ratchet baseline records them (decision D-363), and its ceilings move 201 → 206 entries and 268 → 273 occurrences, with a history line, as for the two earlier adapters (+3, +1). The deviation inventory is regenerated with the command the test prints.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity

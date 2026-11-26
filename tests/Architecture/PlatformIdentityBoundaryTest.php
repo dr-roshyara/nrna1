@@ -11,6 +11,7 @@ use PHPUnit\Framework\TestCase;
  * through IdentityContactAccounts (Infrastructure), behind Platform's own ContactAccounts port, and (task 6) through
  * IdentitySignedInAccount, behind its SignedInAccount port (CurrentAccount only). Platform's Domain and
  * Application import nothing of Identity; the adapter imports only AccountDirectory, AccountId and IdentityUnavailable. The same imports are recorded one by one in the architecture-ratchet baseline.
+ * PBDIGIT-349 I-4: and through IdentityBindingsAdapter, behind its IdentityBindings port (see BINDINGS_ALLOWED).
  */
 final class PlatformIdentityBoundaryTest extends TestCase
 {
@@ -48,11 +49,25 @@ final class PlatformIdentityBoundaryTest extends TestCase
     /** task 6 (E-1): the second adapter, Platform's SignedInAccount port answered by Identity's CurrentAccount */
     private const SIGNED_IN_ADAPTER = 'app/Contexts/Platform/Infrastructure/IdentitySignedInAccount.php';
 
+    /**
+     * PBDIGIT-349 I-4 (D-363 (3), (4)): the third adapter, Platform's IdentityBindings port answered by Identity's
+     * AccountDirectory and its one binding rule (BindingResolution). It reads no Identity table itself.
+     */
+    private const BINDINGS_ADAPTER = 'app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php';
+    private const BINDINGS_ALLOWED = [
+        'App\\Contexts\\Identity\\Application\\BindingResolution',
+        'App\\Contexts\\Identity\\Application\\BindingState',
+        'App\\Contexts\\Identity\\Application\\IdentityUnavailable',
+        'App\\Contexts\\Identity\\Application\\Ports\\AccountDirectory',
+        'App\\Contexts\\Identity\\Domain\\AccountId',
+    ];
+
     public function test_platform_reaches_identity_only_through_its_adapters(): void
     {
         $expected = [
             ...array_map(static fn (string $c): string => self::ADAPTER . ': ' . $c, self::ALLOWED),
             self::SIGNED_IN_ADAPTER . ': App\\Contexts\\Identity\\Application\\Ports\\CurrentAccount',
+            ...array_map(static fn (string $c): string => self::BINDINGS_ADAPTER . ': ' . $c, self::BINDINGS_ALLOWED),
         ];
         sort($expected);
         $this->assertSame($expected, self::identityReferences());
