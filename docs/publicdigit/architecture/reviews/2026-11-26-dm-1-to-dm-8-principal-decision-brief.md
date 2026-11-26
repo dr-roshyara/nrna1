@@ -5,6 +5,7 @@
 | **Status** | **DECISION BRIEF. Decides nothing.** Recommendations are advisory; no D-number is assigned |
 | **Author** | Session A (read-only; same model family as earlier analyses; **not an independent review**) |
 | **Basis** | v2 candidate `2026-11-26-first-value-increment-implementation-path-reconciliation-review-v2-candidate.md` §19, re-verified against the sources below. **Two corrections to v2** are stated in §1 |
+| **Decision status (annotation, 2026-11-26)** | The brief's text below is unchanged; this row records what has since been decided:<br>• **DM-7 → D-369; DM-8 → D-370** (refined by D-371).<br>• **DM-4 → D-383; DM-1 → D-384**, option (a). **This brief's fallback (c) for DM-1 is NOT adopted**: existing members are not re-admitted (Session C's correction).<br>• **DM-10 = I-6 → D-385, in principle only**: no go, and **no pilot risk acceptance** (no pilot organisation named).<br>• **DM-6 → D-386, in principle**: the first designation may name the founding registrar; the bootstrap grants no `manage-claims`.<br>• **Still open:** DM-2, DM-3, DM-5, DM-9; the D-346 basis design |
 
 **Source hierarchy:**
 1. Accepted Principal decisions (register `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`).

@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `be3b43ffe` (2026-11-26): docs(architecture): rename the accepted Architecture Reference to publicdigit-architecture-reference.md (git mv, history kept) and update its three cross-references |
-| Commits | 241 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 28 (count only) |
-| Next free decision number | D-369 |
+| HEAD | `df07af749` (2026-11-26): docs(architecture): Session C independent S3-1d-4 / GQ-3 review (ACCEPTABLE WITH NON-BLOCKING FINDINGS; conforms to D-366, D-367, D-368; new S-1 … S-7 before the first consumer) and the first-working-journey Principal decision brief (DM-4, DM-1, I-6, DM-6; advisory, decides nothing, no implementation authorised); no story applies |
+| Commits | 244 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 29 (count only) |
+| Next free decision number | D-387 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
 
