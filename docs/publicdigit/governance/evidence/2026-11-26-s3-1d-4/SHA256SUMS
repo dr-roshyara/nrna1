@@ -1,0 +1,7 @@
+ecd5bc2e60b4ea8d20879d5275f6a6c3c0d18eff59590345e643e5e2250a4976  01-pg-first-run-gq3-assertion-failed.txt
+63551fb9d5868e3ea20d07459aea6939a299cb97633ecf5822ba55f758b275e8  02-pg-s3-1d-4-green.txt
+71411b6571aeda74fcd8b0ffc4ad914355c682e14f5868efc868e3e8fe7e274d  03-governance-postgres-suite.txt
+ad175b743d6b40ae403ea45690506b7c8d6adf02e18061017d5569d7a0feb22a  04-governance-unit-organisational.txt
+bd15129d88ad956fd38f98aaf125cabf176e932f1b96ffccb615725189b8e446  05-architecture-suite.txt
+1c92afeae671dc4710fb7ce0dd35fe262c321acc2203002b956828c8e9016349  06-mutant-m1-gq2-refusal-removed.txt
+0c7365d060c5d624bc47b1f5daf795e1006eb95151e2a60e1c940c5a77fd441e  README.md
