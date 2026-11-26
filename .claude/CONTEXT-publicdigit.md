@@ -9,6 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-26, latest, Session A): **S3-1d-4 ACCEPTED (D-368); GQ-3 reconciled (D-366); Newsletter R1 temporal contract (D-367)**
+- **S3-1d-4** (`ParticipationRuleAsAt`, K-7; commit `3659a0785`): go recorded and **accepted for development and test** (D-368). F5 and F6 before the first consumer; F2, F3, F7 in a later follow-up. Not production.
+- **D-366:** GQ-3 = one per-organisation boundary mechanism under D-357; identical values not required; **T-1 part open** (S3-1d-3).
+- **D-367:** newsletter send: AuthorityCheck re-checked at send time; K-4 and K-7 at the send's τ; **S3-2 must not make written rules recordable until K-7 can meet that.** No shared-τ API authorised.
+- **Still not authorised:** S3-1d-3, S3-1e, S3-2, PL-13, Newsletter, S4, production. Next free decision: **D-369**.
+- Planning candidate v2 for the first value increment awaits DM-1 … DM-8.
+
 ## 📍 UPDATE (2026-11-26, later, Session A): **Identity I-4 ACCEPTED (D-365) and MERGED**
 - **D-365:** I-4 accepted for development and test; merged into `election-flow-updated` as `b8f9ff667` (no conflicts; no push). OBS-8 resolved in the worktree (generated provider cache discarded; never part of the merge). Post-merge: unit 215; full Architecture suite 399 with only the 4 known failures.
 - Follow-up **PBDIGIT-412** (MIN-1 … MIN-3, OBS-1, OBS-3), recorded only, not authorised. PI-17b open. Next free decision: **D-366**.
@@ -19,7 +26,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **D-362:** S3-1d-2 accepted for development and test (2026-11-23). **D-363** (I-4 plan corrections: R-1 answers `SessionActorRefs`; merged-Person bindings; account-based Platform adapter in Platform Infrastructure; own branch) and **D-364** (I-4 go, development and test) recorded, commit `05e1de3cf`.
 - **I-4 done on branch `identity/pbdigit-349-i4`**, worktree `../nrna1-identity-i4`, 10 commits `97e61771e` … `c8e50741b`, **not merged, not pushed**. Results: unit Identity and Platform 215; Identity PostgreSQL 61; Platform PostgreSQL 138 (T-1, T-15 on real bindings); guards 25. Not run there: 72 database-backed Architecture tests (no `.env` in the worktree).
 - **Next:** an independent review of the branch → the Principal's acceptance → the Principal merges. Then (D-351 step 2) S3-1e + Membership completion; in parallel the PL-13 calendar plan and the D-354 member-contact item (both need a go).
-- **Not authorised:** production; S3-1d-3, S3-1d-4, S3-1e; PBDIGIT-410, 411; PL-13; Newsletter; S4. Next free decision: **D-365**.
+- **Not authorised:** production; S3-1d-3, S3-1d-4, S3-1e; PBDIGIT-410, 411; PL-13; Newsletter; S4. Next free decision: **D-365**. *(S3-1d-4: authorised and accepted later on 2026-11-26, D-368.)*
 
 ## 📍 UPDATE (2026-11-23, Session A): **Order changed (D-351); S3-1c accepted; S3-1d-1 implemented; S3-1d-2 waiting**
 - **Accepted / decided since 2026-11-19:** S3-1c accepted (D-340); PBDIGIT-399 done (commit `18d8b2893`); D-341 … D-349 (IR-P-04, P-2, P-3a, P-7); D-350; **D-351 new order** (S3-1d ∥ I-4 → S3-1e + Membership completion → Newsletter R1 at the root unit → Organisation S4 → Newsletter R2 → Forum); D-352 (D-58 kept); D-353 (counsel brief for U-3 prepared, not sent); D-354 (newsletter address = the organisation's member profile); D-355 … D-357 (S3-1d answers; minimum calendar brought forward). Next free decision: **D-358**.

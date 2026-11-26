@@ -1,6 +1,6 @@
 # 20. S3-1d-4: ParticipationRuleAsAt (K-7), which participation rule applies
 
-**Status:** implemented and tested 2026-11-26 (Principal's implementation go for S3-1d-4); **not reviewed, not accepted, not committed** · **Plan:** `docs/plans/20261123-0904-governance-s3-1d-authority-check-office-coverage-participation-rule-plan.md` §3 item 4, §5 · **Decisions:** D-161, D-168, D-347, D-357; K-7 as specified in M-TDD-01 rev 4 (:64); GQ-2, GQ-3 (IR-R1C-01-R2).
+**Status:** implemented and tested 2026-11-26 (commit `3659a0785`); independently reviewed (`docs/publicdigit/architecture/reviews/2026-11-26-s3-1d-4-independent-review.md`); **ACCEPTED for development and test (D-368)**, the go recorded in D-368 (1); GQ-3 read under **D-366** (its T-1 part open); the Newsletter R1 temporal contract is **D-367**. Before the first consumer: F5 (an explicit refusal verdict) and F6 (standing versus belonging). Not production · **Plan:** `docs/plans/20261123-0904-governance-s3-1d-authority-check-office-coverage-participation-rule-plan.md` §3 item 4, §5 · **Decisions:** D-161, D-168, D-347, D-357; K-7 as specified in M-TDD-01 rev 4 (:64); GQ-2, GQ-3 (IR-R1C-01-R2).
 
 ## Purpose (business)
 Before a newsletter goes out, and whenever a member wants to post in a forum, someone must know **which rule decides who may take part**. Governance answers that question; it does not decide who is a member (Membership) or where they belong (Organisation).

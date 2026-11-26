@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `1c7946206` (2026-11-26): docs(membership): M-S1 readiness review saved (read-only self-review): NOT READY, Principal decision required; corrects the record error that M-S1 was authorised; decisions on scope (read-only), today (PL-13), R-1 port (G-1), contract, record correction (PBDIGIT-365) |
-| Commits | 234 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 27 (count only) |
-| Next free decision number | D-366 |
+| HEAD | `be3b43ffe` (2026-11-26): docs(architecture): rename the accepted Architecture Reference to publicdigit-architecture-reference.md (git mv, history kept) and update its three cross-references |
+| Commits | 241 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 28 (count only) |
+| Next free decision number | D-369 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
 
@@ -67,7 +67,7 @@
 | **Platform** | accepted (D-193, D-222) | routing and isolation (D-235); migration control (D-288) | yes (both) | **no**: baseline unsigned; restore drills (PBDIGIT-351) | PL-02 … PL-14 (**roles: D-311, D-313 … D-315 decided; design rev 2, O-1 … O-7 open; not authorised**) | your production evidence |
 | **Membership** | accepted (D-177, M-TDD-01) | **S2 done** (lifecycle after admission); PBDIGIT-388 done | **S2 yes, with conditions (D-287)**; P-O-4 yes (D-292) | **no** | MEM-02 … MEM-17; **the application journey is not designed (MEM-07); no route reaches the new ledger** | Identity, Governance S3, Organisation S4 |
 | **Organisation** | partly (D-142, D-156, §49–§51) | **none** (interim root unit planned inside S3-1) | — | no | ORG-01 … ORG-08 | S3 |
-| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); **S3-1d-1 ACCEPTED (D-359)** (knowledge boundary); **S3-1d-2 ACCEPTED (D-362)** for development and test (AuthorityCheck for the root-unit newsletter editor; term basis stored; `90bc00b43` + correction `71e31b1e6`, D-360, D-361) | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340); S3-1d-1 yes (D-359); S3-1d-2 yes (D-362) | no | GOV-01 … GOV-10 (PBDIGIT-389); PBDIGIT-410, 411 | S3-1d-3, S3-1d-4 (incl. K-7, D-347) and S3-1e need their own go |
+| **Governance** | accepted (D-157, D-216); **S3-1 plan approved (D-278)** | **S3-1a ACCEPTED (D-295):** domain model; **S3-1b ACCEPTED (D-328)** for development and test, B-1 closed; **S3-1c ACCEPTED (D-340)** for development and test (persistence, DecisionLog, relay; F-01 corrected, D-337, D-339; commit `cad0a001c`); **S3-1d-1 ACCEPTED (D-359)** (knowledge boundary); **S3-1d-2 ACCEPTED (D-362)** for development and test (AuthorityCheck for the root-unit newsletter editor; term basis stored; `90bc00b43` + correction `71e31b1e6`, D-360, D-361); **S3-1d-4 ACCEPTED (D-368)** for development and test (K-7 `ParticipationRuleAsAt`, the platform default D-161; `3659a0785`; GQ-3 read under D-366, its T-1 part open) | S3-1a yes (D-295); S3-1b yes (D-328); S3-1c yes (D-340); S3-1d-1 yes (D-359); S3-1d-2 yes (D-362); S3-1d-4 yes (D-368) | no | GOV-01 … GOV-10 (PBDIGIT-389); PBDIGIT-410, 411 | S3-1d-3 and S3-1e need their own go; S3-2 constrained by D-367 |
 | **Reference Geography** | **accepted; design gate closed (D-267)** | G-0 … G-8, G-M2 | stages yes; PBDIGIT-355, 369, 370 awaiting | **no**: P-1, P-3 open; no data loaded | GEO-01 … GEO-07 | P-1, P-3, signed baseline |
 | **Forum (Deliberation)** | accepted (D-158, D-150 … D-153) | none | — | no | FOR-01 … FOR-05 (widening Q-D1 … Q-D5) | S3, S4 |
 | **Newsletter (Communication)** | accepted (D-158, D-213) | new context: none. **Legacy newsletter: sending FROZEN in code** (D-310, D-312; PBDIGIT-390; deploy needs `queue:restart`) | freeze: awaiting your acceptance | no; legal U-3 | COM-01 … COM-06 | S3, S4, counsel |
@@ -107,7 +107,7 @@
 
 ## E. Implementation roadmap (order D-351, amending D-266, 2026-11-23; not an authorisation)
 
-1. **Governance S3-1d** (AuthorityCheck, `OfficeCoverageAsAt` incl. the newsletter editor office, K-7 `ParticipationRuleAsAt`, D-347) **∥ Identity I-4**. **Status 2026-11-26:** S3-1d-1 accepted (D-359); S3-1d-2 accepted (D-362, newsletter editor, root unit); **I-4 accepted and merged (D-365)**. **Open in step 1:** S3-1d-3 (moderator coverage; deferred to the Forum phase by D-360) and S3-1d-4 (K-7, needed for the newsletter audience); each needs its go.
+1. **Governance S3-1d** (AuthorityCheck, `OfficeCoverageAsAt` incl. the newsletter editor office, K-7 `ParticipationRuleAsAt`, D-347) **∥ Identity I-4**. **Status 2026-11-26:** S3-1d-1 accepted (D-359); S3-1d-2 accepted (D-362, newsletter editor, root unit); **I-4 accepted and merged (D-365)**. **S3-1d-4 (K-7) accepted (D-368).** **Open in step 1:** S3-1d-3 (moderator coverage; deferred to the Forum phase by D-360; needs its go; GQ-3's T-1 part waits for it, D-366).
 2. **Governance S3-1e + Membership completion:** Membership's real authority answer; application and admission (MEM-07, PBDIGIT-402), import (PBDIGIT-401), member read contracts and screens (MEM-12), after the open business decisions. S2 lifecycle already accepted (D-287).
 3. **Newsletter Release 1:** root-unit scope (D-114), members in good standing (D-161, D-168, D-213 (1)), editor under D-58 (kept, D-352), opt-out per series (D-151). Production sending only after counsel (D-353, COM-03 / U-3). Delivery address: the organisation's member profile (D-354), read through Organisation's published interface; needs a small Organisation contact-profile and root-audience capability before S4.
 4. **Organisation S4:** units, hierarchy, belonging and placement, K-4 (`MembersOfScopeAsAt`), the member directory projection (ORG-07).
@@ -150,7 +150,7 @@
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | ~~S3-1d go; I-4 go~~ **done:** S3-1d-2 accepted (D-362), I-4 accepted and merged (D-365). **Now (D-351 step 2):** the go for **S3-1d-4** (K-7) and for **S3-1e** (Membership's real authority answer; needs the "admit member" decision type, D-355); **PL-13** calendar plan; a backlog item and plan for the **D-354 member-contact** capability; PBDIGIT-410, 411, 412 (recorded, not authorised); confirm S3-1d-3 stays deferred to the Forum phase | GOV-04, GOV-05; M-S1, MEM-07; Newsletter R1 |
+| 1 | ~~S3-1d go; I-4 go~~ **done:** S3-1d-2 accepted (D-362), I-4 accepted and merged (D-365). ~~the go for S3-1d-4~~ **S3-1d-4 accepted (D-368).** **Now (D-351 step 2):** DM-1 … DM-8 (first value increment, v2 candidate); the go for **S3-1e** (Membership's real authority answer; needs the "admit member" decision type, D-355); **PL-13** calendar plan; a backlog item and plan for the **D-354 member-contact** capability; PBDIGIT-410, 411, 412 (recorded, not authorised); confirm S3-1d-3 stays deferred to the Forum phase | GOV-04, GOV-05; M-S1, MEM-07; Newsletter R1 |
 | 2 | **Legacy newsletter freeze:** accept PBDIGIT-390; per-email stop of an active batch (A stop within one email / B keep the batch check); who may lift the switch (A documented setting / B only in tests) | COM-05, COM-06; the safe deployment |
 | 3 | **Platform roles O-1 … O-7** (first Owner and bootstrap, succession, separate Administrator model, charter narrowing, steward eligibility, capability matrices, self-appointment) | PL-14; P-1 and the Geography roster |
 | 4 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
@@ -171,6 +171,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-26 (PBDIGIT-389, Session A): D-366 … D-368 recorded.**
+  - **D-366:** GQ-3 reconciled with D-357 (one per-organisation boundary mechanism; identical values not required; T-1 part open).
+  - **D-367:** the Newsletter R1 temporal contract; S3-2 must not make written rules recordable until K-7 can answer for the send's τ.
+  - **D-368:** the S3-1d-4 go recorded, and **S3-1d-4 accepted for development and test**. F5 and F6 before the first consumer; F2, F3, F7 later.
+  - Sources: the independent review and the decision brief (`docs/publicdigit/architecture/reviews/2026-11-26-s3-1d-4-*`).
 
 - **2026-11-26 (PBDIGIT-365, Session A): M-S1 record correction and contract draft.**
   - **Correction:** roadmap row MEM-12 said "M-S1 authorised 2026-11-18 (Option C)". **That was a record error** (introduced in `991d878f8`, repeated on 2026-11-26). M-S1 was never authorised (D-327 (4); session log 2026-11-18; readiness plan 2026-11-18 row 7). Evidence: readiness review `2026-11-26-m-s1-my-membership-readiness-review.md`.
