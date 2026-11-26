@@ -1,6 +1,6 @@
 # PublicDigit Architecture Conformance and Traceability Review (Session C)
 
-> **Cross-reference (2026-11-26):** this review is the **evidence record** behind the accepted *PublicDigit Architecture Reference* (`docs/publicdigit/architecture/publicdigit-architecture-reference-candidate.md`, accepted by the Principal as a subordinate navigational reference). The Baseline v1.0 candidate it mentions is archived at `docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`. The review's content is unchanged.
+> **Cross-reference (2026-11-26):** this review is the **evidence record** behind the accepted *PublicDigit Architecture Reference* (`docs/publicdigit/architecture/publicdigit-architecture-reference.md`, accepted by the Principal as a subordinate navigational reference). The Baseline v1.0 candidate it mentions is archived at `docs/publicdigit/architecture/archive/2026-11-26-publicdigit-architecture-baseline-v1.0-candidate-superseded.md`. The review's content is unchanged.
 
 ## 1. Executive assessment
 
