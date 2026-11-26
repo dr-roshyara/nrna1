@@ -123,6 +123,32 @@ Platform asks `isBound(string $accountId, TenantId $organisation)` for a **given
 - `PlatformIdentityBoundaryTest` lists the adapter's five Identity imports (`BindingResolution`, `BindingState`, `IdentityUnavailable`, `Ports\AccountDirectory`, `Domain\AccountId`). Before this, the guard was RED on exactly those five.
 - The ratchet baseline records them (decision D-363), and its ceilings move 201 → 206 entries and 268 → 273 occurrences, with a history line, as for the two earlier adapters (+3, +1). The deviation inventory is regenerated with the command the test prints.
 
+## Step 6: production wiring, and T-1 / T-15 with real bindings
+**Files:** `app/Contexts/Identity/Infrastructure/Providers/IdentityServiceProvider.php`, `app/Contexts/Platform/Infrastructure/Providers/PlatformServiceProvider.php`; test `tests/Feature/Contexts/Platform/OrganisationEntryRealBindingsTest.php`; changed test `tests/Feature/Contexts/Identity/OrdinaryClaimsTest.php`.
+
+```php
+// IdentityServiceProvider
+$this->app->bind(SessionActorRefs::class, R1SessionActorRefs::class);                 // was NoActingRefYet
+$this->app->bind(OrganisationBindings::class, static fn (): PostgresOrganisationBindings => new PostgresOrganisationBindings(DB::connection()));
+// PlatformServiceProvider
+$this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);           // was NoIdentityBindingsYet
+```
+`ActingRef`, `BindingResolution` and the adapter are autowired. Bindings are central data, so the reader uses the default (central) connection, like every Identity store (D-222).
+
+**T-1 and T-15 with real bindings (PBDIGIT-345):** `OrganisationEntryRealBindingsTest` has no fake for `IdentityBindings`. The account is a real active `users` row, bound to organisations A and B only through the real I-3 redemption. It proves:
+- each request sees only the selected organisation, and switching the id is refused (T-1);
+- an account bound nowhere, or not bound to the selected organisation, is refused (T-15);
+- another account presenting the same session, and a forged session value, are refused (T-15);
+- production wiring resolves the real adapters.
+
+**Not repeated with real bindings:** T-15 "a binding revoked after selection". Bindings are immutable and Identity has no unbinding yet (out of I-4's scope), so that case stays covered by the fake in `OrganisationEntryHttpTest`.
+
+**One I-2 test changed on purpose (D-363 (1)):** `OrdinaryClaimsTest::test_production_refuses_until_r1_exists` expected the placeholder to throw. Its successor, `test_production_refuses_a_session_holding_no_r_in_the_organisation`, expects the real behaviour: a session holding no R is refused `NotActing`, and nothing is issued.
+
+**What changes in development (N-3):** before I-4, nobody could enter a registry organisation (`NoIdentityBindingsYet` said "no" to everyone). Now an account with a binding can; everyone else is still refused. The claim operations now get the real R, and still need `manage-claims` evidence.
+
+**`NoActingRefYet` and `NoIdentityBindingsYet` stay in the code base**, unbound (and `NoIdentityBindingsYet` keeps its own unit test). Removing them is a separate clean-up, not part of I-4.
+
 ## Testing
 ```bash
 php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity

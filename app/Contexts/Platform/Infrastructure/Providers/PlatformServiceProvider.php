@@ -26,7 +26,7 @@ use App\Contexts\Platform\Application\Ports\IdentityBindings;
 use App\Contexts\Platform\Application\Ports\SignedInAccount;
 use App\Contexts\Platform\Infrastructure\Http\OrganisationEntry;
 use App\Contexts\Platform\Infrastructure\IdentitySignedInAccount;
-use App\Contexts\Platform\Infrastructure\NoIdentityBindingsYet;
+use App\Contexts\Platform\Infrastructure\IdentityBindingsAdapter;
 use Illuminate\Routing\Router;
 use App\Contexts\Platform\Application\Ports\OrganisationProvisioner;
 use App\Contexts\Platform\Application\Ports\OrganisationReadinessProbe;
@@ -92,9 +92,10 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->bind(RoutedOrganisationConnection::class, ContainerRoutedOrganisation::class);
         // task 8 (E-3): the registry listing the fan-out walks (central database)
         $this->app->bind(RegisteredOrganisations::class, static fn (): PostgresRegisteredOrganisations => new PostgresRegisteredOrganisations(DB::connection()));
-        // task 6 (E-1): who is signed in (Identity), and Identity's bindings: NONE until its store exists (PBDIGIT-349)
+        // task 6 (E-1): who is signed in (Identity), and Identity's bindings (PBDIGIT-349 I-4, D-363 (4): the real
+        // adapter replaces NoIdentityBindingsYet; autowired from Identity's AccountDirectory and BindingResolution)
         $this->app->bind(SignedInAccount::class, IdentitySignedInAccount::class);
-        $this->app->bind(IdentityBindings::class, NoIdentityBindingsYet::class);
+        $this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);
     }
 
     public function boot(): void
