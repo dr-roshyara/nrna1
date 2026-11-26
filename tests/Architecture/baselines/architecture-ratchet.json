@@ -1182,6 +1182,41 @@
         "remediation": "replace with Reference Geography read models (G-5; D-147)",
         "decision": "none"
     },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php|App\\Contexts\\Identity\\Application\\BindingResolution": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-349 I-4: Platform's IdentityBindings port answered by Identity's one binding rule and AccountDirectory (D-363 (3), (4)); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-363"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php|App\\Contexts\\Identity\\Application\\BindingState": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-349 I-4: Platform's IdentityBindings port answered by Identity's one binding rule and AccountDirectory (D-363 (3), (4)); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-363"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php|App\\Contexts\\Identity\\Application\\IdentityUnavailable": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-349 I-4: Platform's IdentityBindings port answered by Identity's one binding rule and AccountDirectory (D-363 (3), (4)); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-363"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php|App\\Contexts\\Identity\\Application\\Ports\\AccountDirectory": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-349 I-4: Platform's IdentityBindings port answered by Identity's one binding rule and AccountDirectory (D-363 (3), (4)); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-363"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityBindingsAdapter.php|App\\Contexts\\Identity\\Domain\\AccountId": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-349 I-4: Platform's IdentityBindings port answered by Identity's one binding rule and AccountDirectory (D-363 (3), (4)); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-363"
+    },
     "A-3|app/Contexts/Platform/Infrastructure/IdentityContactAccounts.php|App\\Contexts\\Identity\\Application\\IdentityUnavailable": {
         "count": 1,
         "class": "legitimate (consumer-owned port)",

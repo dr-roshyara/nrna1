@@ -18,7 +18,9 @@ use App\Contexts\Identity\Infrastructure\Outbox\BindingRefusedHydrator;
 use App\Contexts\Identity\Infrastructure\Outbox\ClaimRedeemedHydrator;
 use App\Contexts\Identity\Infrastructure\PostgresRedemptionThrottle;
 use App\Contexts\Shared\Infrastructure\Outbox\EventHydratorRegistry;
-use App\Contexts\Identity\Infrastructure\NoActingRefYet;
+use App\Contexts\Identity\Application\Ports\OrganisationBindings;
+use App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings;
+use App\Contexts\Identity\Infrastructure\R1SessionActorRefs;
 use App\Contexts\Identity\Infrastructure\PostgresClaims;
 use App\Contexts\Identity\Infrastructure\PostgresIssuedReferences;
 use App\Contexts\Identity\Infrastructure\RandomClaimCodes;
@@ -42,12 +44,15 @@ final class IdentityServiceProvider extends ServiceProvider
         $this->app->bind(ContextPersonRefs::class, static fn (): PostgresContextPersonRefs => new PostgresContextPersonRefs(DB::connection()));
         // PBDIGIT-349 I-1 (I-TDD-02 §4; P-I2 = L1)
         $this->app->bind(IssuedReferences::class, static fn (): PostgresIssuedReferences => new PostgresIssuedReferences(DB::connection()));
-        // PBDIGIT-349 I-2 (I-TDD-02 §6.2, §10.1). R-1 does not exist before I-4: NoActingRefYet refuses every claim
-        // operation in production (fail closed). Replace that ONE binding with Identity's R-1 adapter in I-4.
+        // PBDIGIT-349 I-2 (I-TDD-02 §6.2, §10.1). Since I-4 (D-363 (1)) the session's own R comes from R-1
+        // (R1SessionActorRefs → ActingRef → BindingResolution), replacing NoActingRefYet. A reference authorises
+        // nothing: every claim operation still checks Governance's manage-claims evidence.
         $this->app->bind(ClaimStore::class, static fn (): PostgresClaims => new PostgresClaims(DB::connection()));
         $this->app->bind(ClaimCodes::class, RandomClaimCodes::class);
         $this->app->bind(RequestTime::class, SystemRequestTime::class);
-        $this->app->bind(SessionActorRefs::class, NoActingRefYet::class);
+        $this->app->bind(SessionActorRefs::class, R1SessionActorRefs::class);
+        // PBDIGIT-349 I-4 (I-TDD-02 §7, §18; D-363 (2)): Identity's read of its own bindings, incl. merged Persons
+        $this->app->bind(OrganisationBindings::class, static fn (): PostgresOrganisationBindings => new PostgresOrganisationBindings(DB::connection()));
         // PBDIGIT-349 I-3 (I-TDD-02 §14, INV-ID-9). Limits from config/identity.php (values [TU], to be confirmed).
         $this->app->bind(RedemptionThrottle::class, static fn (): PostgresRedemptionThrottle => new PostgresRedemptionThrottle(DB::connection(),
             (int) config('identity.redemption_throttle.per_code'), (int) config('identity.redemption_throttle.per_client'),

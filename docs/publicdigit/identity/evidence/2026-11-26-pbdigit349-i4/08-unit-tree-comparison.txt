@@ -1,0 +1,15 @@
+Full tests/Unit, database-free, run in both trees on 2026-11-26 (same command).
+shared tree (election-flow-updated): Tests: 5694, Assertions: 683516, Errors: 1205, Failures: 19, Deprecations: 1, PHPUnit Deprecations: 703, Incomplete: 12, Risky: 211.
+I-4 worktree:                       Tests: 5719, Assertions: 683627, Errors: 1205, Failures: 14, Deprecations: 1, PHPUnit Deprecations: 703, Incomplete: 12, Risky: 209.
+
+Tests failing ONLY in the I-4 worktree:
+(none)
+
+Tests failing only in the shared tree (environment: its .env; not I-4):
+Tests\Unit\Application\Election\Security\TrustPolicyAttestationEvidenceTest::test_the_database_adapter_does_not_swallow_a_read_failure
+Tests\Unit\Testing\DatabaseFreeBootTest::test_every_connection_is_at_the_markers_socket
+Tests\Unit\Testing\PreProviderHookTest::test_an_unsafe_configuration_is_refused_before_any_provider_is_registered with data set "default connection not pgsql" (['pgsql_audit'], 'default connection')
+Tests\Unit\Testing\PreProviderHookTest::test_an_unsafe_configuration_is_refused_before_any_provider_is_registered with data set "default connection not pgsql" (['pgsql_audit'], 'default connection')
+Tests\Unit\Testing\PreProviderHookTest::test_an_unsafe_configuration_is_refused_before_any_provider_is_registered with data set "default database not approved" (['publicdigit'], ''pgsql'')
+Tests\Unit\Testing\PreProviderHookTest::test_an_unsafe_configuration_is_refused_before_any_provider_is_registered with data set "default database not approved" (['publicdigit'], ''pgsql'')
+Tests\Unit\Testing\PreProviderHookTest::test_a_safe_configuration_boots

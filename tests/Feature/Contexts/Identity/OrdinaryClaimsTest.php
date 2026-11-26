@@ -8,7 +8,6 @@ use App\Contexts\Identity\Application\AuthorityEvidence;
 use App\Contexts\Identity\Application\AuthorityEvidenceCheck;
 use App\Contexts\Identity\Application\ClaimOutcome;
 use App\Contexts\Identity\Application\ClaimRefusal;
-use App\Contexts\Identity\Application\IdentityUnavailable;
 use App\Contexts\Identity\Application\IssueClaim;
 use App\Contexts\Identity\Application\IssueClaimCommand;
 use App\Contexts\Identity\Application\Ports\RequestTime;
@@ -267,11 +266,20 @@ final class OrdinaryClaimsTest extends MembershipPostgresTestCase
         $this->assertStringContainsString('clock_timestamp()', $source);
     }
 
-    public function test_production_refuses_until_r1_exists(): void
+    /**
+     * Until I-4 this was `test_production_refuses_until_r1_exists` (NoActingRefYet threw IdentityUnavailable). Since
+     * I-4 (D-363 (1)) production answers with the real R-1: a session holding no R in O (here: nobody signed in) is
+     * refused as NotActing, and nothing is issued. The binding-plus-evidence cases are in R1SessionActorRefsTest.
+     */
+    public function test_production_refuses_a_session_holding_no_r_in_the_organisation(): void
     {
-        $this->expectException(IdentityUnavailable::class);
         $subject = ['entryRef' => $this->entry->value(), 'personRef' => $this->person->value(), 'issuanceId' => 'iss-p'];
-        app(IssueClaim::class)->issue(new IssueClaimCommand($this->o, $this->entry, 'iss-p', null, $this->evidence($subject)));
+        $before = DB::table('identity_claims')->count();
+
+        $out = app(IssueClaim::class)->issue(new IssueClaimCommand($this->o, $this->entry, 'iss-p', null, $this->evidence($subject)));
+
+        $this->assertSame(ClaimRefusal::NotActing, $out->refusal);
+        $this->assertSame($before, DB::table('identity_claims')->count(), 'nothing issued');
     }
 
     // ---- concurrency (forked holder; PI-18, PI-23, PI-35) ----

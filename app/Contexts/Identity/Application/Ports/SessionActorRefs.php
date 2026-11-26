@@ -10,8 +10,8 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 
 /**
  * I-TDD-02 §7 R-1, as I-2 needs it: the signed-in session's own R in organisation O. The SEAM of plan step I-2: the
- * real answer comes from bindings (I-3) and R-1 (I-4). Until then production binds NoActingRefYet, which refuses
- * (fail closed); tests use doubles. Never answered from e-mail or the legacy user-organisation tables (D-160).
+ * real answer comes from bindings (I-3) and R-1 (I-4). Since I-4 production binds R1SessionActorRefs (R-1, D-363 (1));
+ * NoActingRefYet is no longer bound. Never answered from e-mail or the legacy user-organisation tables (D-160).
  */
 interface SessionActorRefs
 {

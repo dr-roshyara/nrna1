@@ -1,0 +1,1 @@
+e7611ef0a8fc26a878c4c3f0e3e7dfa1ae51a2c8 docs(architecture): G-33 = B (independence waiting rule applies to later reviewers only) and G-34 = A (no retrospective self-review in any category) recorded; PBDIGIT-400 B9, B10 ready-to-record rows; Contestation/Adjudication readiness review rev 3, ARB evidence package, QA and decision docket (PBDIGIT-400)
