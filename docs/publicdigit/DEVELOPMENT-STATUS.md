@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `9959e4afd` (2026-11-26): docs(identity): record D-365 (I-4 accepted for development and test; merge authorised, done as b8f9ff667); PBDIGIT-412 test-hardening follow-up recorded (not authorised); PBDIGIT-349 stays in progress (I-6, I-7, PI gates, PI-17b); roadmap ID-05 ACCEPTED, status, CONTEXT and guide 05 updated (PBDIGIT-349) |
-| Commits | 231 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 22 (count only) |
+| HEAD | `1c7946206` (2026-11-26): docs(membership): M-S1 readiness review saved (read-only self-review): NOT READY, Principal decision required; corrects the record error that M-S1 was authorised; decisions on scope (read-only), today (PL-13), R-1 port (G-1), contract, record correction (PBDIGIT-365) |
+| Commits | 234 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 27 (count only) |
 | Next free decision number | D-366 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
@@ -171,6 +171,10 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-26 (PBDIGIT-365, Session A): M-S1 record correction and contract draft.**
+  - **Correction:** roadmap row MEM-12 said "M-S1 authorised 2026-11-18 (Option C)". **That was a record error** (introduced in `991d878f8`, repeated on 2026-11-26). M-S1 was never authorised (D-327 (4); session log 2026-11-18; readiness plan 2026-11-18 row 7). Evidence: readiness review `2026-11-26-m-s1-my-membership-readiness-review.md`.
+  - **Draft:** the M-S1 read-contract candidate `docs/publicdigit/membership/architecture/2026-11-26-m-s1-my-membership-read-contract.md`, per the Principal's directions of 2026-11-26 (read-only; acts deferred to S3-1e; no "today" judgement before PL-13; a Membership-owned port over Identity's `ActingRef`). **PROPOSED, not accepted; no implementation authorised; directions not yet given a decision number.**
 
 - **2026-11-26 (PBDIGIT-349, Session A):** **D-365: Identity I-4 accepted for development and test; merged** into `election-flow-updated` (`b8f9ff667`, no conflicts, no push). Post-merge in the shared tree:
   - unit Identity and Platform: 215 OK;
