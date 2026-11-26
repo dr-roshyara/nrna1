@@ -20,3 +20,5 @@
 **Test-run artefact:** `bootstrap/cache/services.php` was rewritten by the Laravel boot. It is not committed.
 
 `SHA256SUMS` covers every file here except itself.
+
+**Follow-up (same day):** a test "the registrar of one organisation is refused for another organisation" was added (organisation C has its own registrar; A's registrar is Refused for C, and C's own registrar is Authorised). **It passed at once:** it adds coverage for existing behaviour, so it has no RED phase. `07-green-with-cross-organisation-refusal.txt`: 31 tests, 73 assertions, OK.

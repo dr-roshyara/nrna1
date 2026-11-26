@@ -33,6 +33,7 @@ final class FoundingRegistrarRecordingAuthorityTest extends TestCase
 {
     private const ORG_A = 'aaaaaaaa-1111-4111-8111-111111111111';
     private const ORG_B = 'bbbbbbbb-2222-4222-8222-222222222222';
+    private const ORG_C = 'cccccccc-3333-4333-8333-333333333333';
 
     private InMemoryFiledDocuments $filed;
 
@@ -59,11 +60,13 @@ final class FoundingRegistrarRecordingAuthorityTest extends TestCase
             public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
             {
                 $this->asked[] = $organisation->value();
-                if ($organisation->value() !== 'aaaaaaaa-1111-4111-8111-111111111111') {
-                    return null;
-                }
 
-                return FoundingRegistrar::recordFromEvidence($organisation, PositionId::fromString('registrar-office'), PersonRef::fromString('P-registrar'), Day::of(100), 'statutes-2019', 'naming-decision-2026');
+                return match ($organisation->value()) {
+                    'aaaaaaaa-1111-4111-8111-111111111111' => FoundingRegistrar::recordFromEvidence($organisation, PositionId::fromString('registrar-office'), PersonRef::fromString('P-registrar'), Day::of(100), 'statutes-2019', 'naming-decision-2026'),
+                    // organisation C has its own, different founding registrar
+                    'cccccccc-3333-4333-8333-333333333333' => FoundingRegistrar::recordFromEvidence($organisation, PositionId::fromString('registrar-office'), PersonRef::fromString('P-c-registrar'), Day::of(100), 'statutes-c', 'naming-decision-c'),
+                    default => null,
+                };
             }
         };
     }
@@ -132,6 +135,19 @@ final class FoundingRegistrarRecordingAuthorityTest extends TestCase
 
         $this->assertSame(AnswerKind::Undetermined, $answer->kind);
         $this->assertSame([self::ORG_B], $this->asked, 'the registrar of another organisation is never consulted');
+    }
+
+    public function test_the_registrar_of_one_organisation_is_refused_for_another_organisation(): void
+    {
+        $orgC = TenantId::fromString(self::ORG_C);
+        $this->filed->file($orgC, 'statutes-c');
+        $this->filed->file($orgC, 'naming-decision-c');
+
+        $answer = $this->adapter()->check(self::request(org: self::ORG_C));   // A's registrar asks to record for C
+
+        $this->assertSame(AnswerKind::Refused, $answer->kind);
+        $this->assertSame([self::ORG_C], $this->asked, 'only organisation C is consulted');
+        $this->assertSame(AnswerKind::Authorised, $this->adapter()->check(self::request(org: self::ORG_C, person: 'P-c-registrar'))->kind, "C's own registrar may record for C");
     }
 
     public function test_unfiled_statutes_make_the_answer_undetermined(): void
