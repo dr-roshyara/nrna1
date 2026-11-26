@@ -1,0 +1,13 @@
+Whole database-free unit tree in the worktree (php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit)
+Tests: 5787, Assertions: 683853, Errors: 1205, Failures: 14, Deprecations: 1, PHPUnit Deprecations: 703, Incomplete: 12, Risky: 209.
+failing or erroring tests in the Organisation namespace: 0
+lines mentioning the new calendar classes: 0
+failures by area (top):
+    216 Application\Election
+     91 Services\Voting
+     69 Contexts\Membership
+     65 Domain\Committee
+     38 Domain\Election
+     34 Http\Middleware
+     33 Models\ElectionIpWhitelistTest
+     28 Models\Demo
