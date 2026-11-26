@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `b8f9ff667` (2026-11-26): merge(identity): I-4 (PBDIGIT-349) into election-flow-updated, accepted for development and test by the Principal (2026-11-26); reviewed commits 97e61771e..9915b6c8f, independent review READY WITH NON-BLOCKING NOTES; OBS-8 resolved in the worktree (generated provider cache discarded, not part of the merge); no push, no production (PBDIGIT-349) |
-| Commits | 230 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 29 (count only) |
+| HEAD | `9959e4afd` (2026-11-26): docs(identity): record D-365 (I-4 accepted for development and test; merge authorised, done as b8f9ff667); PBDIGIT-412 test-hardening follow-up recorded (not authorised); PBDIGIT-349 stays in progress (I-6, I-7, PI gates, PI-17b); roadmap ID-05 ACCEPTED, status, CONTEXT and guide 05 updated (PBDIGIT-349) |
+| Commits | 231 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 22 (count only) |
 | Next free decision number | D-366 |
 | Backlog items | 258: open 165 · done 62 · other 31 |
 <!-- AUTO-STATUS:END -->
@@ -80,6 +80,7 @@
 
 | Item | Where it stands | Next |
 |---|---|---|
+| **Identity I-4** (PBDIGIT-349) | **ACCEPTED for development and test (D-365, 2026-11-26) and merged** (`b8f9ff667`): a signed-in person bound to an organisation can enter it and acts there under that organisation's own reference (R-1); merged-Person bindings; Platform's real bindings check; `MyOrganisations`. One AI review (same model family, not human): READY WITH NON-BLOCKING NOTES. **Not production** (PI-17b open; D-244 (4), D-327 C-1 … C-3) | PBDIGIT-412 test hardening (not authorised); later Identity steps (I-5 … I-7, PI gates) need a plan and a go; R-1 consumers (Membership M-S1) belong to D-351 step 2 |
 | **Governance S3-1d-2** (PBDIGIT-389) | **ACCEPTED for development and test (D-362, 2026-11-23)**: AuthorityCheck answers whether a person holds the root-unit newsletter editor office for a series on a day, citing the appointing decision. Two AI reviews (same model family, not human), both READY WITH NON-BLOCKING NOTES. **Not production:** no production migration, no newsletter sending | PBDIGIT-410, PBDIGIT-411 (not authorised); S3-1d-3, S3-1d-4, S3-1e need their own go; read-only root-unit delivery dependency review |
 | **Governance S3-1c** (PBDIGIT-389) | **ACCEPTED for development and test (D-340, 2026-11-21)**; implementation D-335, F-01 correction D-337, D-339 (commit `cad0a001c`); independent re-review closed with non-blocking notes; follow-up PBDIGIT-399. Not production readiness | none for S3-1c; S3-1d needs its own go |
 | **Legacy newsletter freeze** (PBDIGIT-390) | **implemented and tested** (D-310, D-312; 7 freeze tests; 72 newsletter tests, only the 15 pre-existing failures); not deployed | your acceptance; the deployment needs `config:cache` + `queue:restart`; **open:** per-email stop of an active batch, who may lift the switch (COM-06) |
@@ -92,6 +93,10 @@
 
 | Date | Suite | Result |
 |---|---|---|
+| 2026-11-26 | Architecture (full, after the I-4 merge) | 399; **only the 4 known failures** (2 Election, `ConstitutionalBoundaryTest`, `Phase_C25…`) |
+| 2026-11-26 | Identity and Platform unit | 215 OK |
+| 2026-11-26 | Identity / Platform PostgreSQL (isolated harness) | 61 / 138 OK |
+| 2026-11-23 | Governance Organisational unit / PostgreSQL (S3-1d-2) | 260 / 65 OK |
 | 2026-11-18 | database-free set | **1,266 OK** |
 | 2026-11-18 | Membership Organisational unit (coverage run) | 643 OK |
 | 2026-11-18 | Architecture | 370; **4 failures, the known Election ones (PBDIGIT-358)** |
@@ -102,7 +107,7 @@
 
 ## E. Implementation roadmap (order D-351, amending D-266, 2026-11-23; not an authorisation)
 
-1. **Governance S3-1d** (AuthorityCheck, `OfficeCoverageAsAt` incl. the newsletter editor office, K-7 `ParticipationRuleAsAt`, D-347) **∥ Identity I-4** (plan approved, D-348). S3-1d needs its EP-01 plan first.
+1. **Governance S3-1d** (AuthorityCheck, `OfficeCoverageAsAt` incl. the newsletter editor office, K-7 `ParticipationRuleAsAt`, D-347) **∥ Identity I-4**. **Status 2026-11-26:** S3-1d-1 accepted (D-359); S3-1d-2 accepted (D-362, newsletter editor, root unit); **I-4 accepted and merged (D-365)**. **Open in step 1:** S3-1d-3 (moderator coverage; deferred to the Forum phase by D-360) and S3-1d-4 (K-7, needed for the newsletter audience); each needs its go.
 2. **Governance S3-1e + Membership completion:** Membership's real authority answer; application and admission (MEM-07, PBDIGIT-402), import (PBDIGIT-401), member read contracts and screens (MEM-12), after the open business decisions. S2 lifecycle already accepted (D-287).
 3. **Newsletter Release 1:** root-unit scope (D-114), members in good standing (D-161, D-168, D-213 (1)), editor under D-58 (kept, D-352), opt-out per series (D-151). Production sending only after counsel (D-353, COM-03 / U-3). Delivery address: the organisation's member profile (D-354), read through Organisation's published interface; needs a small Organisation contact-profile and root-audience capability before S4.
 4. **Organisation S4:** units, hierarchy, belonging and placement, K-4 (`MembersOfScopeAsAt`), the member directory projection (ORG-07).
@@ -125,7 +130,7 @@
   - the Owner established (O-1);
   - the signed migration baseline (D-288);
   - Geography permissions and data;
-  - the Identity blockers resolved (I-3 acceptance, I-4, social sign-in removal ID-07 accepted);
+  - the Identity blockers resolved (I-3 acceptance ✓ D-327, I-4 ✓ D-365 for development and test; their production conditions C-1 … C-3 and PI-17b still open; social sign-in removal ID-07 accepted);
   - production migrations authorised;
   - tenancy, audit, monitoring, backup and recovery verified (PBDIGIT-351, QA-09);
   - the final production-readiness review and your approval.
@@ -145,7 +150,7 @@
 
 | # | Decision | Unblocks |
 |---|---|---|
-| 1 | ~~S3-1c plan~~ **S3-1c accepted 2026-11-21 (D-340).** Now: **the go for S3-1d** (plan amendment for K-7, D-347) and **the I-4 implementation go** (plan approved, D-348); PBDIGIT-399 fix (a) or close (b) | GOV-04, GOV-05; Membership's real authority answer; ID-05 |
+| 1 | ~~S3-1d go; I-4 go~~ **done:** S3-1d-2 accepted (D-362), I-4 accepted and merged (D-365). **Now (D-351 step 2):** the go for **S3-1d-4** (K-7) and for **S3-1e** (Membership's real authority answer; needs the "admit member" decision type, D-355); **PL-13** calendar plan; a backlog item and plan for the **D-354 member-contact** capability; PBDIGIT-410, 411, 412 (recorded, not authorised); confirm S3-1d-3 stays deferred to the Forum phase | GOV-04, GOV-05; M-S1, MEM-07; Newsletter R1 |
 | 2 | **Legacy newsletter freeze:** accept PBDIGIT-390; per-email stop of an active batch (A stop within one email / B keep the batch check); who may lift the switch (A documented setting / B only in tests) | COM-05, COM-06; the safe deployment |
 | 3 | **Platform roles O-1 … O-7** (first Owner and bootstrap, succession, separate Administrator model, charter narrowing, steward eligibility, capability matrices, self-appointment) | PL-14; P-1 and the Geography roster |
 | 4 | **Production evidence (three read-only queries), then F-1 / F-2 changes, then the signing scope** | PL-06; every production migration |
@@ -173,6 +178,14 @@
   - PostgreSQL (isolated harness): Identity 61 OK, Platform 138 OK.
 
   Follow-up **PBDIGIT-412** recorded (not authorised). PI-17b open; production not authorised.
+  - **Register refreshed:**
+    - ID-05 narrowed to I-4 (`ACCEPTED`); the later Identity steps split into a new row ID-10, so they stay on the open list;
+    - new rows ID-11 (PBDIGIT-412), GOV-11 (PBDIGIT-410), GOV-12 (PBDIGIT-411; needs your unit-rule decision);
+    - GOV-04 records S3-1d-1 and S3-1d-2 as accepted;
+    - **GOV-05 corrected to `NEEDS_TACTICAL_DESIGN`** (D-355's "admit member" decision type is not designed yet);
+    - MEM-12: the I-4 blocker of M-S1 is resolved.
+
+    §D, §E, §G and the test-evidence table updated; `TODO.md` regenerated.
 
 - **2026-11-26 (PBDIGIT-349, Session A):** **D-363, D-364 recorded** (I-4 plan corrections; I-4 go for development and test). **Identity I-4 implemented and tested** on branch `identity/pbdigit-349-i4` (unmerged): R-1, R-1 for the I-2 claim port, merged-Person bindings, Platform's real `IdentityBindings`, `MyOrganisations`, R-1 guard. Unit 215, Identity PG 61, Platform PG 138 (T-1, T-15 on real bindings), guards 25. Not reviewed, not accepted; production not authorised.
 

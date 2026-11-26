@@ -4,7 +4,7 @@
 *Sources: `docs/publicdigit/implementation-roadmap.md` (the register: status, owner, dependencies) and `docs/publicdigit/backlog/` (stories).*
 *To change an item, change its source. The register and the decision record win over this view.*
 
-**Register:** 102 rows: 90 open · 12 finished (not listed).
+**Register:** 106 rows: 93 open · 13 finished (not listed).
 **Backlog:** 165 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
@@ -13,7 +13,6 @@
 |---|---|---|---|---|---|
 | ID-02 | Organisation PersonRef (I-1) | Identity | `TESTED_AWAITING_REVIEW` | ID-01 | PBDIGIT-349 |
 | ID-03 | Claims and bindings: issue, replace, revoke (I-2) | Identity | `TESTED_AWAITING_REVIEW` | ID-02, Governance `manage-claims` (D-196) | PBDIGIT-349 |
-| ID-05 | I-4 and later Identity steps | Identity | `READY_FOR_AUTHORISATION` | ID-04 accepted | PBDIGIT-349 |
 | ID-07 | Social sign-in removal (Google, Facebook) | Identity | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-340 |
 | PL-06 | Production migration baseline: review, production evidence, signature | Platform / Principal | `NEEDS_BUSINESS_DECISION` | PL-05; three production queries | PBDIGIT-359, 386, 387 |
 | PL-07 | Platform Owner authority | Platform | `NEEDS_BUSINESS_DECISION` | PL-06 (option B needs a migration) | PBDIGIT-360 |
@@ -30,7 +29,7 @@
 | ORG-07 | Member directory projection and visibility | Organisation | `NEEDS_BUSINESS_DECISION` | ORG-06 | — |
 | ORG-09 | Registration of a joining organisation's existing unit tree (wards, districts) from evidence. D-148 covers committees and office holders, not units | Organisation | `NEEDS_BUSINESS_DECISION` | ORG-02 | PBDIGIT-403 (S4-c) |
 | GOV-04 | S3-1d AuthorityCheck and `OfficeCoverageAsAt` (T-1, GQ-1 … GQ-3), and the K-7 posting-authorisation query `ParticipationRuleAsAt` (P-2 = C, [PA] 2026-11-21): the default rule (D-161, D-168), answered on the same `governanceClosedThrough` as T-1 and AuthorityCheck (GQ-2, GQ-3) | Governance | `READY_FOR_AUTHORISATION` | GOV-03 | PBDIGIT-389 |
-| GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `READY_FOR_AUTHORISATION` | GOV-04 | — |
+| GOV-12 | Editor-designation value checks when a resolution is recorded (unit belongs to the organisation; non-string values refused) | Governance | `NEEDS_BUSINESS_DECISION` | GOV-04 (S3-1d-2); for unit ownership beyond the root: ORG-02/03 (S4) | PBDIGIT-411 |
 | GEO-01 | G-0 … G-8 domain, stream, revisions, notices, importer | Reference Geography | `TESTED_AWAITING_REVIEW` | — | PBDIGIT-346 |
 | GEO-02 | G-M2 read routes (search, history, approval status) | Reference Geography | `REVIEWED_AWAITING_ACCEPTANCE` | GEO-01 | PBDIGIT-369 |
 | GEO-03 | Explorer and G-M2 screens (Session B) | Frontend | `REVIEWED_AWAITING_ACCEPTANCE` | GEO-02 | PBDIGIT-355 (explorer), 370 |
@@ -64,6 +63,8 @@
 | ID-06 | Accounts no longer resolved by matching e-mail (replaced by claims) | Identity | `NEEDS_TACTICAL_DESIGN` | ID-04 | PBDIGIT-341 |
 | ID-08 | Account recovery and authentication security (beyond the legacy login) | Identity | `NOT_ANALYSED` | ID-01 … ID-04 | — |
 | ID-09 | Identity verification (person evidence) | Identity | `NOT_ANALYSED` | ID-04 | — |
+| ID-10 | Later Identity steps of PBDIGIT-349: R-2 for jobs (I-5), bootstrap claims (I-6), claim-first registration (I-7); the build gates PI-1 … PI-48 with evidence; the security assessment PI-17b | Identity | `PLANNED_NOT_AUTHORISED` | ID-05 accepted | PBDIGIT-349 |
+| ID-11 | I-4 test hardening: R-1 guard completeness (MIN-1), a discriminating T-15 assertion (MIN-2), a PostgreSQL failure → `IdentityUnavailable` test (MIN-3), kept mutation evidence (OBS-1), the unbound placeholders (OBS-3) | Identity | `PLANNED_NOT_AUTHORISED` | ID-05 | PBDIGIT-412 |
 | PL-02 | Restore drills and backup-copy protections (go-live blocker) | Platform | `PLANNED_NOT_AUTHORISED` | PL-01 | PBDIGIT-351 |
 | PL-03 | `SchemaState::Migrating` unroutable | Platform | `PLANNED_NOT_AUTHORISED` | PL-01 | PBDIGIT-352 |
 | PL-04 | Locator immutability at the database | Platform | `PLANNED_NOT_AUTHORISED` | PL-01 | PBDIGIT-353 |
@@ -75,7 +76,7 @@
 | MEM-06 | Executors wired: scheduled resignation, held exclusion | Membership + Organisation | `BLOCKED_BY_DEPENDENCY` | PL-13 | PBDIGIT-385 P-O-3 |
 | MEM-09 | Admission → initial placement (D-210 §6 mechanism; requested-unit retention G-3). Option A: admission itself does not wait for this; it is the later S4 integration step | Membership + Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04 | PBDIGIT-402, PBDIGIT-403 (S4-e) |
 | MEM-10 | Digital membership card | Membership | `NEEDS_TACTICAL_DESIGN` | MEM-07 | — |
-| MEM-12 | Member and administrator read contracts (S2 facts) | Membership | `NEEDS_TACTICAL_DESIGN` | — | PBDIGIT-365 (request) |
+| MEM-12 | Member and administrator read contracts (S2 facts) | Membership | `NEEDS_TACTICAL_DESIGN` | ID-05 (R-1, accepted D-365) | PBDIGIT-365 (request) |
 | MEM-14 | Death fact vs membership end | Membership | `NOT_ANALYSED` | — | PBDIGIT-356 |
 | MEM-15 | Void report notification | Membership + Communication | `BLOCKED_BY_DEPENDENCY` | S6 | PBDIGIT-357 |
 | ORG-01 | Organisation bounded context (S4) | Organisation | `NEEDS_TACTICAL_DESIGN` | S3 | PBDIGIT-403 (epic) |
@@ -84,11 +85,13 @@
 | ORG-06 | K-4 / T-2 published language (belonging; forwarded membership intervals) | Organisation | `NEEDS_TACTICAL_DESIGN` | ORG-04, MEM-01 | — |
 | ORG-08 | Legacy committee screens: retire when S3/S4 replace them | Organisation / Governance | `BLOCKED_BY_DEPENDENCY` | GOV-*, ORG-* | PBDIGIT-383, 384 |
 | ORG-10 | Unit lifecycle events `UnitEstablished` / `UnitEnded` (full state, per-unit sequence) for Deliberation and Communication | Organisation | `NEEDS_ARCHITECTURE_DESIGN` | ORG-02 | PBDIGIT-403 (S4-g) |
+| GOV-05 | S3-1e: Membership's `AuthorityCheckPort` wired to Governance | Governance → Membership | `NEEDS_TACTICAL_DESIGN` | GOV-04; PL-13 (D-356) | — |
 | GOV-06 | Acting responsibility (rule or designation only) | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-04 | — |
 | GOV-07 | S3-2: recording organisation-specific (written) participation rules, mandate events, delegation. *(The K-7 query itself moved to S3-1d, GOV-04, by P-2 = C, [PA] 2026-11-21)* | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
 | GOV-08 | Governance push producer of exclusions and renewals | Governance | `PLANNED_NOT_AUTHORISED` | GOV-05 | — |
 | GOV-09 | Fee rules on file | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-03 | — |
 | GOV-10 | Governance read contracts (who holds which office) | Governance | `NEEDS_TACTICAL_DESIGN` | GOV-04 | PBDIGIT-378 (frontend readiness) |
+| GOV-11 | StartTenure: apply the appointment-evidence checks when a term is recorded (designate-editor part, in effect, naming this holder, series and unit) | Governance | `PLANNED_NOT_AUTHORISED` | GOV-04 (S3-1d-2) | PBDIGIT-410 |
 | GEO-06 | Reference data load and first official publication | Reference Geography | `BLOCKED_BY_DEPENDENCY` | GEO-04, GEO-05, PL-06 | PBDIGIT-346 G-8 |
 | GEO-07 | P-4 first consumer checkpoint; P-5 Organisation integration (coverage references) | Organisation | `BLOCKED_BY_DEPENDENCY` | ORG-* | — |
 | MX-01 | Navigation, dashboard, My Membership, My Organisation, My Committees, My Forums, profile | Frontend (Session B) over each context's read contract | `BLOCKED_BY_DEPENDENCY` | MEM-12, ORG-06, GOV-10, FOR-* | — |
