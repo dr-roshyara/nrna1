@@ -2,7 +2,51 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** PLANNED · **NOT AUTHORISED.** **The L1 change to `.claude/CLAUDE.md` requires a separate Principal authorisation** (D-S3-5). L2 and L3 are not authorised
+**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
+- **Dependency waiver:** EKS-84 is **waived as a prerequisite for sequencing only**. EKS-84 stays planned and NOT authorised; its scope is unchanged. EKS-85 does not touch the classifier or risk tiers.
+- **Approval gate (D-S3-5):** the exact `.claude/CLAUDE.md` text is presented to the Principal **before** it is written.
+- **Not authorised:** L2, L3, EKS-86, EKS-87.
+- *Superseded:* PLANNED · NOT AUTHORISED.
+
+**Baseline:** `6a878f553`; EKS files, `.claude/CLAUDE.md` and `.claude/settings.json` are clean (unrelated files of other sessions are modified). The repository observation log `engineering/verification/observations/briefing.jsonl` does not exist yet: the briefing has never been used outside tests.
+
+**Risk tier (`npm run engineering-path:classify`): R2 (EP-01 plan required).**
+- **Paths assessed:**
+  - `.claude/CLAUDE.md` and `.claude/settings.json` (R2, the AI runtime binding: **gate only, not changed in this slice**);
+  - `scripts/knowledgeos/governance/engineering_path/**` new domain, application and adapter modules plus tests (R1);
+  - `developer_guide/eks_briefing/04_agent_integration.md` (R0).
+- **The plan** is this story, together with the Principal's commission (the convention of the S3 slices).
+
+**Clarifications stated before implementation (agreed with the commission's intent):**
+1. **The hook is built only as a real check, not a generic nudge.** At plan submission (plan-mode exit, or writing a plan file matching a product-supplied glob), it reports:
+   - a missing briefing reference;
+   - a skip without a reason;
+   - a `briefing_id` absent from the observation log (an invented reference);
+   - a referenced refusal.
+
+   It is silent when the reference is in order, always exits 0, and reads the log without writing it. It states that a reference shows a briefing was *prepared*, not read.
+2. **The hook registration in `.claude/settings.json` is presented at the same gate as the `CLAUDE.md` text.** Both are classified R2 (runtime binding), and registration affects every concurrent session. It is built and tested here, **not activated**.
+3. **The logic lives in EKS, product-independent:**
+   - domain `plan_briefing.py`: parses the plan's `Engineering briefing:` line;
+   - application `plan_briefing.py`: derives the reminders;
+   - adapter `briefing_reminder.py`: hook input and output.
+
+   The briefing's own domain and application contract is unchanged. **The reminder subcommand never exits 2**, because Claude Code treats exit 2 from a PreToolUse hook as a block. This includes argument errors.
+
+**Plan line convention (what the instruction will ask for):**
+- `Engineering briefing: <briefing_id> (<outcome>; scope: <the --path/--context/--ref used>)`;
+- or `Engineering briefing: skipped — <reason>`.
+
+A briefing id is the CLI's 32-hex `briefing_id`.
+
+**RED composition** (`tests/test_briefing_reminder.py`; checked: every xfail fails on an ImportError of the missing modules or on the missing `briefing-reminder` subcommand, exit 2):
+- **37 strict-xfail cases:**
+  - domain ×15: reference forms, several references, skip with a reason, incomplete lines, missing;
+  - application ×7: missing, incomplete, silent when recorded or skipped, unknown id, referenced refusal, each reference checked;
+  - hook adapter via real subprocesses ×15: remind and exit 0; silent; invented id; refusal; plan-file glob; other tools and files ignored; `EKS_BRIEFING_HOOK=off`; unexpected input ×5; bad arguments ×3 never exit 2; missing log.
+- **2 unmarked tests:**
+  - the hook never writes the observation log (already true at RED; a property, not a manufactured RED);
+  - other CLI usage errors still exit 2 (regression).
 
 ## Purpose
 The agent obtains and applies a briefing at planning, extending the EKS-77 planning step (DEC-1 §10, L1).
