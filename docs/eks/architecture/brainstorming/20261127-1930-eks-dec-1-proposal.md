@@ -145,7 +145,12 @@ The contract **must not require** the agent to know all contexts or paths before
 **Ambiguity policy, v1: fail closed** (revision 3, from DeepSeek Amendment 1, refined to stay within §7.2):
 - **The task description is recorded and returned, not interpreted.** In v1 the tool identifies contexts **only** from supplied contexts, from paths (via the product's path → context mapping) and from references (decision or story → context).
 - **None of these resolves a context:** the briefing **refuses** and returns the product's catalogue of contexts (name plus one-line scope). The agent must choose and re-request. The refusal is itself recorded as a gap (§7.5).
-- **Supplied contexts and paths disagree** (a path outside the named contexts): the briefing covers the named contexts and **reports the mismatch** explicitly. It never silently widens or narrows the scope.
+- **Supplied contexts and paths disagree** (a path outside the named contexts): this is **unresolved scope**, so the briefing fails closed. It returns the named contexts **and** the contexts the stray paths belong to, as candidates. It never silently widens or narrows the scope.
+- **In every fail-closed case** (revision 3.1, from the DEC-1 revision 3 commission):
+  - **no authoritative briefing is issued** until the scope is resolved;
+  - the response is **informative, not a bare error**: it states the ambiguity and the deterministically identifiable candidates;
+  - **the agent or the Principal** resolves the scope.
+  - The tool never selects a context by probabilistic inference.
 - **v2 candidate:** a best-guess with stated basis. It is only admissible if it stays deterministic (e.g. a product-declared keyword → context mapping); never NLP.
 
 ### 7.4 Minimum briefing v1 (conceptual)
@@ -176,6 +181,14 @@ It is compact and does **not** replace the source records.
 - **Extract** = the operative clause **verbatim**, plus a pointer to the full decision.
 - **Why declared in PKS, not judged by the tool:** a deterministic tool cannot judge "likely to face". The marking is product knowledge, maintained through EP-02 item (6) (§9).
 - **It is a package-building rule, scoped to the task through the package's context: no registry, no criticality framework.** The marking lives in the context's package and is applied when the package is built.
+- **Task-scoped formulation** (revision 3.1, the commission's wording, made operational). A governing decision qualifies for an operative extract when:
+  1. it constrains a choice, behaviour or implementation decision **likely to be encountered within the identified task scope**;
+  2. its operative clause can be reproduced briefly and accurately, without distortion or loss of essential meaning.
+- **How (1) is decided without run-time judgement:**
+  - the *identified task scope* is the set of contexts resolved for the task (§7.3);
+  - *likely to be encountered* is what the product's package for each such context declares as its binding constraints, the marking above.
+- So the commission's rule and the PKS-declared marking are **one rule**, stated from the task's side and from the package's side.
+- **The extract is never authoritative:** it is the operative clause reproduced faithfully, plus a reference to the full decision. The full decision is never duplicated.
 - **Amendment E (approved):** references plus extracts are the **initial hypothesis**, not a permanent output requirement. The pilot measures correct recall and interpretation. If references alone do as well, the output is simplified.
 - A binding decision whose clause is too long is shown as reference only, flagged "read in full".
 - **Falsifier:** if, in S3, misreadings or misses occur on decisions *not* marked critical, the marking rule is wrong and must be revised.
@@ -206,6 +219,7 @@ Possible outcomes: investigation · documentation · decision · escalation · w
 | Conflict | reported with both references; never resolved |
 | Missing knowledge | reported explicitly |
 | Verification | references to relevant fitness tests and checks |
+| Provenance | where each item comes from (source record, its location and its date or commit where available); no artificial dates (revision 3.1) |
 | Ownership | the product owns content; maintenance via EP-02 (§9) |
 | Lifecycle | the existing engineering process (§9), no new workflow |
 | Consumer | agent and human: read the briefing, consult sources for critical items, record gaps in the plan |
@@ -339,12 +353,30 @@ On approval, each of S0–S2 becomes one EKS story, delivered and committed one 
 - **S2** starts only after S1 is reviewed.
 
 **S2 acceptance** (revision 3, Condition 2). S2 is accepted only when:
-1. contract v1 covers **all eleven §8 elements** with v1/v2 splits;
+1. contract v1 covers **all twelve §8 elements** (including provenance, revision 3.1) with v1/v2 splits;
 2. the format decision is made, with reuse tested first (§8 expectation);
 3. the ambiguity policy (§7.3) and the "critical" rule (§7.4) are confirmed or revised, with reasons;
 4. a **Membership pilot package** is drafted against the contract and reviewed (documents only; nothing reads it yet).
 
 **S3 is not proposed until all four are met.**
+
+The S2 report **evaluates each criterion explicitly**. If any criterion is incomplete or unresolved, S2 is reported as **incomplete**, not accepted (revision 3.1).
+
+**S3 gate.** S3 is not proposed until **all** of these hold:
+- S2 is completed;
+- the Principal has reviewed the S2 results;
+- the Principal has accepted S2 against the criteria above;
+- a separate decision authorises S3.
+
+No S3 stories, plans or artefacts exist before then.
+
+**S2 reuse rule** (revision 3.1):
+- S2 assesses each existing structure against every §8 element.
+- Where a structure satisfies the contract, reuse it.
+- Where it does not:
+  - explain the deficiency with evidence;
+  - propose the smallest suitable structure, referencing authoritative records rather than copying them;
+  - say why the existing structures cannot serve.
 
 ## 15. Explicitly unauthorised work
 
@@ -417,8 +449,9 @@ Whatever is approved here, the following stay unauthorised:
 | Amendment 2: define "critical" | §7.4 | the proposed run-time test ("likely to face") replaced by a **PKS-declared** marking (binding constraint for the context) plus the clause-length limit. A deterministic tool cannot judge likelihood |
 | Amendment 3: state the expected outcome of the S2 inventory | §8 | adopted; **the burden of proof stays with any new structure** (R-37/R-38), not reversed. The inventory discharges it |
 | Condition 1: S0 ends in a recommendation | §14 S0 | adopted as written |
-| Condition 2: S2 acceptance before S3 | §14 | adopted; "ten elements" corrected to the **eleven** of §8 |
+| Condition 2: S2 acceptance before S3 | §14 | adopted; "ten elements" corrected to the **eleven** of §8 (twelve since revision 3.1 added provenance) |
 | P-1…P-11 | unchanged in substance | P-4, P-11 and §17 wording updated to reference the amendments |
 | **Principal DDD Architect review of revision 2 (Amendments A–E)** | §6 (A), §9 (B), §14 (C, D), §7.4 (E) | adopted as written |
 | **Principal DDD Architect commentary on DeepSeek** | §7.4 (the "critical" rule worded as a package-building rule, no registry); §8 ("unlikely" softened to a hypothesis tested by contract fitness) | adopted |
+| **Commission "DEC-1 Revision 3" (received after ratification and S0)** | §7.3 (fail-closed response is informative; agent **or Principal** resolves; mismatch = unresolved scope); §7.4 (task-scoped extract rule, mapped to the PKS-declared marking; extract never authoritative); §8 (**provenance** added, twelve elements); §14 (S2 "incomplete" rule; explicit S3 gate; reuse rule) | **revision 3.1: precision only, no P-row changed.** The commission's request to keep the document "pending ratification" and not to run S0 was **not applied**: ratification (`6e775b325`) and S0 (`a8c05695a`) had already happened on the Principal's instruction |
 | **Ratification** | header; §16; §17 | the Principal accepted the recommendations ("I accept the recommendations written in the document"; "continue"), 2026-11-27 |
