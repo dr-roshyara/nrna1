@@ -68,6 +68,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-75](EKS-75-classifier-absolute-paths-fail-open.md) | The risk classifier fails open on absolute paths (R1 instead of R3) | **DONE** 2026-11-27 (Stage 1 + Stage 2) | engineering-path defect (TDD) |
 | [EKS-76](EKS-76-operational-gap-investigation.md) | EKS operational-gap investigation: what actually runs during real engineering work (gap register OG-1…OG-8) | **DONE** 2026-11-27 · corrective actions await the Principal | investigation (read-only) |
 | [EKS-77](EKS-77-og1-classifier-in-operating-instructions.md) | OG-1 corrective action 1: the risk classifier in the agent's planning instructions (`.claude/CLAUDE.md` + plan contents) | **DONE** 2026-11-27 (instruction level) · observation step not authorised | instruction integration (docs) |
+| [EKS-78](EKS-78-s0-operational-branch-review.md) | S0: operational branch, backlog and delivery-risk review (DEC-1, read-only) | **DONE** 2026-11-27 · Principal review pending | operational assessment |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 

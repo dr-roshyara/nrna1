@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): DEC-1 approved (rev 3, amendments A–E); S0 (EKS-78) DONE
+
+- **DEC-1:** `docs/eks/architecture/brainstorming/20261127-1930-eks-dec-1-proposal.md` (`6e775b325`). S1, S2 sequential, each after review.
+- **S0:** 326 commits ahead of the last-known upstream (fast-forward, own identity, 6 merges, no secrets, no deploy config). **A push triggers only 1 of 8 CI workflows**; `main` unchanged since 2026-08-05. Recommendation: push after a local verification run; inform Session A; consider a PR to `main` separately.
+- **Next (Principal):** push decision; authorise S1 (baseline).
+
 ## 📍 UPDATE (2026-11-27, EKS): DEC-1 drafted as a PROPOSAL; awaiting the Principal's row-by-row approval
 
 - **Proposal:** `docs/eks/architecture/brainstorming/20261127-1930-eks-dec-1-proposal.md` (D-1…D-16, slices S0…S2; nothing decided).
