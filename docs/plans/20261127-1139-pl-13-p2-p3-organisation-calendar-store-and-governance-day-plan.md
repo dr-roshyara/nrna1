@@ -3,7 +3,7 @@
 ## 1. Status
 **ACCEPTED (Rev 2.3; D-421, 2026-11-27) — IMPLEMENTATION NOT AUTHORISED.**
 - The two-phase `UnitsAsAt` contract is decision **D-420**.
-- **P3a:** go given 2026-11-27; implemented and tested in worktree branch `governance/pl13-p3a-governance-days`; independent review ACCEPT WITH CHANGES, with its findings addressed; **ACCEPTED for development and test (D-422); merge NOT authorised (a separate go).**
+- **P3a:** go given 2026-11-27; implemented and tested in worktree branch `governance/pl13-p3a-governance-days`; independent review ACCEPT WITH CHANGES, with its findings addressed; **ACCEPTED for development and test (D-422); MERGED into `election-flow-updated` (`3ef8b165b`) and verified in the main tree (Architecture: only the 4 known PBDIGIT-358 failures).**
 - **P2 and P3b: not authorised; each needs its own GO.**
 - *(Note from the review follow-up, P3a-2: I-2's exemption for `DateOrdinal` is not used. That file contains nothing the guard forbids, so the guard scans it; an exemption is a permission, not an obligation.)*
 

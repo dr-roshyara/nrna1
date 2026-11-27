@@ -145,7 +145,10 @@
 - [x] **P3a go** (2026-11-27). `GovernanceDays` is **implemented and tested in a worktree** (branch `governance/pl13-p3a-governance-days`; guide `governance/24`).
 - [x] **P3a independent review:** ACCEPT WITH CHANGES, no blocker or major; findings P3a-1 … P3a-7 fixed in the worktree
 - [x] **P3a ACCEPTED for development and test (D-422)**, as of `62cf6214e`
-- [ ] **P3a merge** (a separate go; base check, then the main-tree Architecture run). P2 and P3b NOT authorised
+- [x] **P3a MERGED** (`3ef8b165b`, `--no-ff` of `1f9dd7291`) and verified in the main tree:
+  - Architecture: 413 tests, only the 4 known PBDIGIT-358 failures;
+  - P3a set: 42 OK; Governance regression: 621 OK.
+- [ ] **Next: a P2 go** (the Organisation calendar store). P2 and P3b NOT authorised
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
@@ -237,6 +240,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): P3a MERGED** into `election-flow-updated`.
+  - **The merge:** `--no-ff` of `1f9dd7291` → `3ef8b165b`; no conflict. The hook-generated §0 block was committed first (`60e20e12b`).
+  - **Main-tree verification:** Architecture 413 tests, only the 4 known PBDIGIT-358 failures; P3a set 42 OK; Governance regression 621 OK. Evidence `docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/17-…`.
+  - **Not done:** push, deploy, worktree or branch cleanup.
+  - **Next:** a P2 go.
 
 - **2026-11-27 (PBDIGIT-416; Session A): P3a review follow-up and acceptance.**
   - **Review follow-up** `62cf6214e`: P3a-1 … P3a-7 fixed (the guard widened test-first; production code unchanged).

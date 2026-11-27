@@ -42,7 +42,9 @@
 - [x] P3a go (the Principal, 2026-11-27) → **implemented and tested in worktree branch `governance/pl13-p3a-governance-days`** (guide `governance/24`; evidence `docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/`)
 - [x] P3a independent review: ACCEPT WITH CHANGES; P3a-1 … P3a-7 fixed in the worktree (guard widened test-first; production code unchanged)
 - [x] P3a **accepted for development and test (D-422**, 2026-11-27, as of `62cf6214e`; the follow-up was self-verified, not re-reviewed)
-- [ ] P3a merge (a separate go; base check, then the main-tree Architecture run)
+- [x] P3a **merged** (the Principal's go, 2026-11-27): `git merge --no-ff 1f9dd7291` → `3ef8b165b`, no conflict.
+  - **Main tree:** Architecture 413 tests, only the 4 known PBDIGIT-358 failures; P3a set 42 OK; Governance regression 621 OK (evidence `17`).
+  - **P3a is DONE**; the story stays open for P2 and P3b.
 - [ ] P2 go → accepted
 - [ ] P3b go → accepted
 

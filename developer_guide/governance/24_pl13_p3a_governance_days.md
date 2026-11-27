@@ -1,7 +1,7 @@
 # 24 — PL-13 P3a: `GovernanceDays`, the one conversion between a calendar date and a Governance Day
 
 **Status:** implemented and committed in worktree branch `governance/pl13-p3a-governance-days` (2026-11-27).
-**Independent review done (ACCEPT WITH CHANGES; findings fixed in `62cf6214e`) · ACCEPTED for development and test (D-422) · merge NOT authorised (a separate go).** Story PBDIGIT-416, gate GB-3.
+**Independent review done (ACCEPT WITH CHANGES; findings fixed in `62cf6214e`) · ACCEPTED for development and test (D-422) · **MERGED** into `election-flow-updated` (`3ef8b165b`) and verified in the main tree (evidence `17`).** Story PBDIGIT-416, gate GB-3.
 
 ## 1. Purpose
 - **Governance records acts on organisation-local days, stored as a day ordinal** (`Domain\Organisational\Day`, D-294).

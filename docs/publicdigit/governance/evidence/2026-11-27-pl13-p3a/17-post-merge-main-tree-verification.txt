@@ -1,0 +1,22 @@
+Post-merge verification in the MAIN tree (authoritative; test database available), 2026-11-27.
+Merge: 3ef8b165b = git merge --no-ff 1f9dd7291 into election-flow-updated (first parent 60e20e12b); no conflict.
+Pre-merge: merge-base 4c1044dd7; 4 newer commits on the target; no file changed on both sides;
+  the only local collision was the hook-generated DEVELOPMENT-STATUS §0 block, committed first as 60e20e12b (Principal's choice).
+
+1) Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   (exit 1, expected)
+Tests: 413, Assertions: 2776, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+   Failures (exactly the 4 known PBDIGIT-358 failures):
+   1) Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest::test_lifecycle_engine_computes_voting_active_state_when_voting_window_is_open
+   2) Tests\Architecture\ElectionStateMachineConsistencyTest::test_engine_uses_election_clock_service_for_voting_window
+   3) Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest::test_code_creation_is_preparatory_allowed_during_setup
+   4) Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest::no_new_denial_reason_hardcoding
+   GovernanceDayConversionGuardTest failures or errors: 0
+
+2) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php tests/Architecture/GovernanceDayConversionGuardTest.php tests/Architecture/GovernanceOrganisationalPurityTest.php   (exit 0)
+   OK (42 tests, 11502 assertions)
+
+3) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational tests/Unit/Contexts/Governance/Domain tests/Unit/Contexts/Governance/Infrastructure/Organisational   (exit 0)
+   OK (621 tests, 13498 assertions)
+
+Tested-code hash of the merged slice (unchanged from the branch):
+   81a2b06395687dfa4ee06c97bfeaf76463a9e234d3ea46c2c10223d8c3176f7b  -

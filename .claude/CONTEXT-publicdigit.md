@@ -9,7 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P3a ACCEPTED for development and test (D-422); merge pending (PBDIGIT-416)**
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P3a MERGED (`3ef8b165b`) and verified in the main tree (PBDIGIT-416)**
+- **The merge:** `--no-ff` of `1f9dd7291`, after the hook-generated §0 block was committed (`60e20e12b`); no conflict.
+- **Main-tree Architecture:** 413 tests, only the 4 known PBDIGIT-358 failures; P3a set 42 OK; Governance regression 621 OK.
+- **Kept, pending a cleanup go:** the worktree `../nrna1-pl13-p3a` and the branch `governance/pl13-p3a-governance-days`.
+- **Next:** a **P2 go** (the Organisation calendar store). P3b NOT authorised. DB-4 still open. Next free: D-423 and PBDIGIT-417.
+
+### Earlier the same day: P3a accepted (D-422)
 - **Branch:** `governance/pl13-p3a-governance-days` (worktree `../nrna1-pl13-p3a`).
   - **Commits:** implementation `5cf82b87e`; review `767143294`; follow-up `62cf6214e`.
 - **What:** `GovernanceDays::dayOf` / `dateOf` (D-412, D-415) and the I-2 guard; guide `governance/24`; evidence `docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/`.
