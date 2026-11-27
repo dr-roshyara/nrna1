@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-73 contextual-guidance experiment PREPARED; EKS-74 DEFERRED
+
+- **Protocol:** `docs/eks/architecture/brainstorming/20261127-1406-contextual-engineering-guidance-experiment-protocol.md` (the Principal DDD Architect's *APPROVE WITH REVISIONS*).
+- **Recommended task:** D-411 slice **S-3** (alternative S-2b); plan-only arms in fresh sessions; Principal scores blind.
+- **Waiting for the Principal:** task (and Session A ownership), two or three arms, blind comparison. **No EKS increment, no tooling; LCOM4 work deferred (EKS-74).**
+
 ## 📍 UPDATE (2026-11-27, EKS mandatory engineering path): EKS-57/58/59 committed; audit EKS-66 delivered; EKS-60+ PAUSED for Principal acceptance
 *Written by Claude on the Principal's instructions of 2026-11-27. State only; it creates no authority. Additive.*
 - **Plan:** `docs/eks/architecture/brainstorming/20261127-0924-eks-architecture-harness-mandatory-path-plan.md` (rev 2) · backlog `docs/knowledgeos/backlog/EKS-57…69` · code `scripts/knowledgeos/governance/engineering_path/` (Python, hexagonal, advisory only) · guides `developer_guide/engineering_path/`.
