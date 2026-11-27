@@ -85,7 +85,8 @@
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [x] S-6d implemented test-first (plan §15; branch `identity/s6d-redeem-claim-page`, `91463fe1c`; evidence `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6d/` 01–09; tested-code hash `57db6d53…` = committed)
-- [ ] S-6d independent review (running) → acceptance (D-435) → merge → main-tree verification
+- [x] S-6d independent review: **ACCEPT WITH CHANGES**, no blocker (8 minor, 3 nits, 6 observations). Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6d-independent-implementation-review.md`. The reviewer agrees with §15.3 (one neutral message). Observations S6d-14 (timing header) and S6d-15 (client key behind a proxy) moved to **PBDIGIT-423**.
+- [ ] S-6d findings fixed (needs the Principal's go) → acceptance (D-435) → merge → main-tree verification
 - [ ] Implementation (needs the approved plan)
 
 **Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.
