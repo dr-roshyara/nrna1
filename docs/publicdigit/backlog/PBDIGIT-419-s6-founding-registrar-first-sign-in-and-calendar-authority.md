@@ -42,7 +42,14 @@
   - tested-code hash `01a3b4b1…`, matching the committed code;
   - guide `identity/06`; evidence `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6a/`.
 - [x] S-6a independent review: **ACCEPT WITH CHANGES**, no blocker; 2 major findings (S6a-1: the production-lock guard is too weak; S6a-2: the races do not isolate `BootstrapSlot`), 6 minor and 4 nits. Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6a-independent-implementation-review.md`
-- [ ] S-6a findings fixed (needs the Principal's go) → acceptance → merge
+- [x] S-6a findings followed up (the Principal's go, 2026-11-27) in commit `8bda23ab8`:
+  - **S6a-1:** the guard scans every direct store call and every second binding, with planted-bypass fixtures;
+  - **S6a-2:** races with another reference plus an `$afterLocks` seam. Planted faults F3b (a second bootstrap claim) and F4 (a `40P01` deadlock) are now caught;
+  - **S6a-5:** the refused-reissue test; **S6a-9:** the 14-day window is pinned;
+  - **S6a-3, -4, -6, -8, -10 … -12** are recorded.
+
+  Identity PostgreSQL 81 OK; unit + guards 49 OK; worktree Architecture shows only the 72 baseline connection errors.
+- [ ] S-6a acceptance (Principal) → merge → main-tree verification (S6a-7)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
 - [ ] Implementation (needs the approved plan)

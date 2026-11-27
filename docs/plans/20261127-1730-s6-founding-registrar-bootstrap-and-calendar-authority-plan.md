@@ -75,7 +75,7 @@ Make the first working journey's founding step work in development and test, for
 | **S-6a** | **I-6 in Identity:**<br>• migration: `kind` admits `'bootstrap'`; a `identity_bootstrap_slots` table with a permanent `redeemed_at`;<br>• `IssueBootstrapClaim` plus reissue;<br>• Replace and Revoke refuse bootstrap claims;<br>• `RedeemClaim` sets the slot on a bootstrap redemption;<br>• `BootstrapClaimsPermitted` (DD-5 (1)) | Identity | none | **yes (proposed)** |
 | **S-6d** | **The redemption entry point:** route, controller and `RedeemClaim.vue` over the existing I-3 `RedeemClaim`; works for ordinary and bootstrap claims | Identity (HTTP) | none (I-3 merged) | **yes (proposed)** |
 | GB-1 | the `FiledDocuments` adapter and a dev/test binding (master plan §4) | Governance | S-1 | **no:** its own plan or go (Q-3) |
-| **S-6c** | **Founding step 6 (6a–6d) for the synthetic pilot:**<br>• category A and B submission through the messenger; fingerprints checked;<br>• documents filed;<br>• `BootstrapFoundingRegistrar`;<br>• local entry → `IssueReference` → `IssueBootstrapClaim`;<br>• `RegistrarCodeDelivery` (DD-5 (2));<br>• the console command (DD-6);<br>• administrator instructions | Platform, Governance, Identity | S-6a, GB-1 | **no:** a Rev 2 of this plan after GB-1 |
+| **S-6c** | **Founding step 6 (6a–6d) for the synthetic pilot:**<br>• category A and B submission through the messenger; fingerprints checked;<br>• documents filed;<br>• `BootstrapFoundingRegistrar`;<br>• local entry → `IssueReference` → `IssueBootstrapClaim`;<br>• `RegistrarCodeDelivery` (DD-5 (2));<br>• the console command (DD-6);<br>• administrator instructions.<br>**Acceptance criterion from the S-6a review (S6a-6):** provisioning refuses to issue a bootstrap claim when O is not in `provisioning`, or when O is not the synthetic pilot (D-427). Each gets its own test. Identity cannot check either rule; they belong to the caller | Platform, Governance, Identity | S-6a, GB-1 | **no:** a Rev 2 of this plan after GB-1 |
 | **S-6e** | **D-416, `CalendarAuthority`:** its adapter and binding; the absence guard replaced by a "bound only to the decided adapter" guard | Organisation (+ the Q-1 answer) | S-6c, Q-1 | **no:** Rev 2 after the Q-1 decision |
 
 **Order:** S-6a and S-6d first (independent of each other and of GB-1). Then GB-1, S-6c and S-6e.
@@ -137,7 +137,9 @@ Make the first working journey's founding step work in development and test, for
 ## 10. Task checklist
 - [x] EP-03 discovery (§2); risk tier R2 (§4)
 - [x] Plan approved (D-429): Q-2 = S-6a and S-6d authorised; Q-3 = plan GB-1 next; Q-1 deferred to Rev 2
-- [ ] S-6a RED → GREEN → review → acceptance → merge
+- [x] S-6a RED → GREEN (`2417ce763`) → independent review: ACCEPT WITH CHANGES → follow-up (`8bda23ab8`)
+- [ ] S-6a acceptance → merge → main-tree verification (incl. Architecture against a database, S6a-7)
+- **Deviation recorded (S6a-12):** §7 items 1–5 were written as PostgreSQL tests rather than unit tests with fakes, which is equivalent or stronger. The refusal is named `BootstrapRedeemed`, not `BootstrapAlreadyRedeemed`. A second test seam (`$afterLocks`) was added to prove the lock order (S6a-2)
 - [ ] S-6d RED → GREEN → review → acceptance → merge
 - [ ] GB-1 plan (if Q-3 = yes)
 - [ ] Rev 2: S-6c and S-6e in detail
