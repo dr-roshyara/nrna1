@@ -26,3 +26,4 @@ d25708f333105a7373b3191a9ff32aa833f1822b5a90692d32bd3c2caa2e9a6e  22-risk-tier-c
 8f41302055f8e4fceda9587d7ef150b430e6f8c62527cc843e3d13f6477379b7  23-proposed-manifest-entry-after-review.txt
 57cb867e1222b5eb7e749021f1a587aaf63f6030f934cdc52e8938c45fbe0877  24-tested-code-hash-after-review.txt
 8bf950ec27bf0c774dcb382b3d7facead7e241db9d28f1a81932953f6a13293c  tested-diff-hash.sh
+2f355e01250085b46d94776fe2efd580e5c7a95d49d56dfef423815572856316  25-post-merge-main-tree-verification.txt

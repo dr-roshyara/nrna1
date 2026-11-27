@@ -47,8 +47,9 @@
   - **P3a is DONE**; the story stays open for P2 and P3b.
 - [x] P2 go (the Principal, 2026-11-27) → **implemented and tested in worktree branch `organisation/pl13-p2-calendar-store`** (guide `organisation/03`; evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/`)
 - [x] P2 independent review: ACCEPT WITH CHANGES; P2-1 … P2-10 fixed in the worktree (TRUNCATE refused; exact-rule schema tests; clock planted fault; narrowed error classes)
-- [ ] P2 Principal acceptance → merge (each separately; **merge NOT authorised**)
-- [ ] P3b go → accepted
+- [x] P2 **accepted (D-424)** and **merged** (`c18cdf2e1`); main-tree verification: Architecture only the 4 known failures; PostgreSQL P2 + Governance 117, Membership 256 OK (evidence `25`). **P2 is DONE.**
+- [ ] **P3b-1** (Governance `OrganisationDays.today`; D-425 splits P3b): go given 2026-11-27 → implemented → accepted → merged
+- **P3b-2** (the two-phase `UnitsAsAt` existence boundary, D-420): **DEFERRED by D-425**. Not in the minimum target (D-423); it needs its own later go. The story can close once P3b-1 is done, with P3b-2 moved to its own backlog item
 
 **Not in scope:**
 - the manifest update (PBDIGIT-414);

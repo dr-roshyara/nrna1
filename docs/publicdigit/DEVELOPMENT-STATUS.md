@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3e2f8ae32` (2026-11-27): docs(governance): record D-424 — PL-13 P2 (organisation calendar store) ACCEPTED for development and test as of 28fd4624e, after verification; follow-up self-verified, not re-reviewed; merge pending (PBDIGIT-416) |
-| Commits | 325 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
+| HEAD | `8ad918cf6` (2026-11-27): docs(eks): DEC-1 revision 3.2 records the Principal DDD Architect's residual concerns: effective primary input for v1 resolution, rule vs maintenance failure in the critical-extract falsifier, Membership pilot as a draft validation instance, EP-02 ownership before S2, commission/ratification process observation; standing integration check (extends P-9); decision form as practice, not a standard |
+| Commits | 335 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-425 |
 | Backlog items | 263: open 167 · done 63 · other 33 |
 <!-- AUTO-STATUS:END -->
@@ -150,7 +150,11 @@
   - P3a set: 42 OK; Governance regression: 621 OK.
 - [x] **P2 go** (2026-11-27). The Organisation calendar store is **implemented and tested in a worktree** (branch `organisation/pl13-p2-calendar-store`; guide `organisation/03`)
 - [x] **P2 independent review:** ACCEPT WITH CHANGES; findings P2-1 … P2-10 fixed in the worktree
-- [ ] **P2:** Principal acceptance → merge (**merge NOT authorised**). P3b NOT authorised
+- [x] **P2 ACCEPTED (D-424) and MERGED** (`c18cdf2e1`) and verified in the main tree:
+  - Architecture: 415 tests, only the 4 known PBDIGIT-358 failures;
+  - Organisation unit 88 OK; Governance unit 621 OK;
+  - PostgreSQL: P2 + Governance 117 OK, Membership 256 OK.
+- [ ] **P3b-1** (Governance `OrganisationDays.today`; D-425): go given 2026-11-27, in progress. **P3b-2 (the `UnitsAsAt` existence boundary) deferred**
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**

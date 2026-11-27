@@ -1,7 +1,6 @@
 # 03 — PL-13 P2: the organisation calendar store, real zone rules, the database clock and `today()`
 
-**Status:** implemented and committed in worktree branch `organisation/pl13-p2-calendar-store` (2026-11-27).
-**Independent review done (ACCEPT WITH CHANGES); findings P2-1 … P2-10 fixed in the follow-up commit · Principal acceptance pending · merge NOT authorised.** Story PBDIGIT-416, gate GB-3. P3b NOT authorised.
+**Status:** implemented on branch `organisation/pl13-p2-calendar-store` (2026-11-27). The independent review was ACCEPT WITH CHANGES, and findings P2-1 … P2-10 were fixed (self-verified). **ACCEPTED for development and test (D-424) and MERGED (`c18cdf2e1`)**, then verified in the main tree (evidence `25`). Story PBDIGIT-416, gate GB-3. P3b-1 in progress (D-425); P3b-2 deferred.
 
 ## 1. Purpose
 - **P1 gave the calendar a domain and application core with no runtime path.** It covered an organisation's time-zone history, its established existence (D-369, D-371), and a published query.

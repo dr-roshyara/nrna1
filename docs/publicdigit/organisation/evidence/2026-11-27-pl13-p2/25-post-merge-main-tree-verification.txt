@@ -1,0 +1,36 @@
+Post-merge verification in the MAIN tree (authoritative), 2026-11-27.
+Merge: c18cdf2e1 = git merge --no-ff 28fd4624e into election-flow-updated. One conflict, in .claude/CONTEXT-publicdigit.md only (both
+branches added a top block); resolved by the Principal's choice: both blocks kept, nothing deleted. Before the merge the hook-generated
+DEVELOPMENT-STATUS §0 block was committed. Acceptance: D-424 (recorded before the merge, 3e2f8ae32).
+Later commits on the branch by another session (EKS documents only, no code) do not affect this verification.
+
+1) Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   (exit 1, expected)
+Tests: 415, Assertions: 2785, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+   Failures — exactly the 4 known PBDIGIT-358 failures:
+   1) Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest::test_lifecycle_engine_computes_voting_active_state_when_voting_window_is_open
+   2) Tests\Architecture\ElectionStateMachineConsistencyTest::test_engine_uses_election_clock_service_for_voting_window
+   3) Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest::test_code_creation_is_preparatory_allowed_during_setup
+   4) Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest::no_new_denial_reason_hardcoding
+
+2) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation   (exit 0)
+   OK (88 tests, 256 assertions)
+3) Governance new-model unit (Application/Organisational, Domain, Infrastructure/Organisational)   (exit 0)
+   OK (621 tests, 13498 assertions)
+
+4) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar tests/Feature/Contexts/Governance/Organisational   (exit 0)
+Tests: 117, Assertions: 495, Deprecations: 1.
+5) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Membership/Organisational   (exit 0)
+Tests: 256, Assertions: 17406, Deprecations: 1.
+
+Harness record of run 4 (credentials never written):
+commit: a8c05695a63d527077048ac3bd3eb961327f88e9
+image: docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+image_digest: sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+server_version: 15.19 (Debian 15.19-1.pgdg13+2)
+system_identifier: 7712878085904580642
+platform_databases: platform_pg_central,platform_pg_org_a,platform_pg_org_b,platform_pg_org_c
+host: 127.0.0.1 (port published at random)
+started: 2026-11-27T16:46:14+01:00
+
+Tested-code hash of the merged slice (unchanged): ef409a1563b2436600f29ee82d65f796daa3493f0f4668fc18769ca11c7577a7  -
+manifest.json changed by the merge: 0 files

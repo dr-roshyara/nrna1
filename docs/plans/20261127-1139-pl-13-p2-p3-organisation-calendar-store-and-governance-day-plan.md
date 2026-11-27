@@ -4,8 +4,11 @@
 **ACCEPTED (Rev 2.3; D-421, 2026-11-27) — IMPLEMENTATION NOT AUTHORISED.**
 - The two-phase `UnitsAsAt` contract is decision **D-420**.
 - **P3a:** go given 2026-11-27; implemented and tested in worktree branch `governance/pl13-p3a-governance-days`; independent review ACCEPT WITH CHANGES, with its findings addressed; **ACCEPTED for development and test (D-422); MERGED into `election-flow-updated` (`3ef8b165b`) and verified in the main tree (Architecture: only the 4 known PBDIGIT-358 failures).**
-- **P2:** go given 2026-11-27; implemented and tested in worktree branch `organisation/pl13-p2-calendar-store` (guide `organisation/03`); **independent review and Principal acceptance pending; merge NOT authorised.**
-- **P3b: not authorised; it needs its own GO.**
+- **P2:** go given 2026-11-27; implemented and tested in worktree branch `organisation/pl13-p2-calendar-store` (guide `organisation/03`); independent review ACCEPT WITH CHANGES, findings fixed (self-verified); **ACCEPTED for development and test (D-424); MERGED into `election-flow-updated` (`c18cdf2e1`) and verified in the main tree (Architecture: only the 4 known PBDIGIT-358 failures; evidence `25`).**
+- **P3b is split by D-425 (2026-11-27), amending this plan:**
+  - **P3b-1:** Governance's `OrganisationDays::today` only (port, adapter over `OrganisationCalendarQuery::today()` and `GovernanceDays`, binding, baseline). **Authorised for development and test.**
+  - **P3b-2:** the two-phase `UnitsAsAt` (§3 P3b), `existenceStart`, and the refusals `ExistenceNotEstablished` / `BeforeEstablishedExistence`. **DEFERRED; not in the minimum target (D-423).** The §3 P3b text below stays as the design for P3b-2.
+  - **Until P3b-2:** D-336's restriction stays unenforced by the interim adapter, as D-336 (2) documents.
 - *(Note from the review follow-up, P3a-2: I-2's exemption for `DateOrdinal` is not used. That file contains nothing the guard forbids, so the guard scans it; an exemption is a permission, not an obligation.)*
 
 *(Until 2026-11-27 this plan was a candidate: "CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED".)*
@@ -520,8 +523,10 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
   - **Notes from the follow-up:**
     - **I-3's "nothing is rewritten"** is enforced by the database (append-only, TRUNCATE included). **The version / settings coupling is enforced by the repository only** (P2-3).
     - **The repository does not itself check a non-increasing `effective_from`:** the domain's `change()` refuses it before, and the trigger after (P2-9).
-- [ ] P2: Principal acceptance → merge (each a separate go)
-- [ ] P3b go
+- [x] P2 accepted (**D-424**, 3e2f8ae32) and merged (`c18cdf2e1`, `--no-ff` of `28fd4624e`; conflict only in `.claude/CONTEXT-publicdigit.md`, both entries kept); main-tree verification in evidence `25`
+- [x] P3b split (**D-425**): P3b-1 go given 2026-11-27; P3b-2 deferred
+- [ ] P3b-1 implemented → reviewed → accepted → merged
+- [ ] P3b-2 (deferred; needs its own go)
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
 | Finding | Resolution | Where |

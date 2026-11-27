@@ -9,7 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2 implemented in a worktree (PBDIGIT-416)**
+## 📍 UPDATE (2026-11-27, latest, Session A): **D-423 minimum target; P2 ACCEPTED (D-424) and MERGED (`c18cdf2e1`); P3b split (D-425), P3b-1 in progress**
+- **D-423:** the minimum target is Membership → Newsletter → a root-level knowledge-sharing Forum (amends D-411 §8 and D-351's order). Source: the minimum target dependency audit.
+- **P2:** accepted, merged and verified in the main tree (Architecture only the 4 known failures; PostgreSQL 117 + 256 OK).
+- **D-425:** P3b-1 (Governance `OrganisationDays.today`) authorised; P3b-2 (the `UnitsAsAt` existence boundary) deferred.
+- **Next after P3b-1:** DB-4 (the root blocker); then D-416 with S-6. **Next free: D-426, PBDIGIT-418.**
+
+### Earlier: PL-13 P2 implemented in a worktree (PBDIGIT-416)
 - **Branch:** `organisation/pl13-p2-calendar-store` (worktree `../nrna1-pl13-p2`), base `b64cace64`.
 - **What:** the Organisation calendar store (migration `…_500100`), IANA rules, the database clock, `today()`, `OrganisationServiceProvider`; guide `organisation/03`; evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/`.
 - **Next (each a separate go):**
