@@ -276,3 +276,41 @@ Make the first working journey's founding step work in development and test, for
 4. **A separate decision gate for S-6c-2** (the administrator command for the synthetic pilot). Not started; needs its own go.
 
 **Traceability (Rev 2):** D-113, D-148, D-166, D-175, D-176, D-179, D-233, D-244, D-288, D-363, D-376, D-381, D-391, D-392, D-413, D-416, D-427 … D-432 · I-TDD-02 §9.2–9.4 · Platform design F-02, F-03 · story PBDIGIT-419.
+
+## 15. S-6d in detail (2026-11-27, Session A; within the scope authorised by D-429; started on the Principal's "Start S-6d (Recommended)")
+
+### 15.1 Objective (business)
+The founding registrar of a new party or association has received a one-time code (S-6c-1). **S-6d gives them the page where they type it, while signed in**, so their account becomes "R of O" (the I-3 binding) and the minimum journey's A-2 ("the registrar can sign in") is met. The same page serves every claim code (ordinary and bootstrap). **The binding grants nothing by itself** (I-3; D-148): authority comes from the recorded founding decision.
+
+### 15.2 Strategic DDD
+- **Owner:** Identity (claims, redemption, binding). S-6d is Identity's **HTTP adapter** over its existing application service `RedeemClaim` (I-3, accepted D-327). No other context is touched; no published language changes; no ownership or context-map change.
+- **Canonical discovery:** `RedeemClaim`, `RedemptionOutcome`, `RedemptionRefusal::publicMessage()` (PI-8), `CurrentAccount` → `LaravelCurrentAccount`, `RedemptionThrottle` → `PostgresRedemptionThrottle` (bound, config `identity.redemption_throttle.*`), the canonical components `Button`, `Card`, `Input`, `PublicDigitLayout`. Nothing new is modelled: no aggregate, value object or port in Domain/Application.
+
+### 15.3 Disagreement recorded (§8 wording vs. PI-8) and the resolution taken
+§8 says messages name what failed ("wrong code, expired, already used") *without revealing whether a code exists for someone else*. The two halves conflict: "expired" or "already used" can only be said of an existing code. **I-3's accepted design (PI-8) gives one neutral message for every refusal; S-6d keeps it.** The page shows one plain-words message that names no case. Conditions about the person's **own** account are handled before any code is looked at: not signed in → sign-in (`auth`); e-mail not verified → the verification notice (`verified`). **The Principal may override this at acceptance.**
+
+### 15.4 Design (Infrastructure only)
+- `app/Contexts/Identity/Infrastructure/Http/routes.php`, loaded by `IdentityServiceProvider::boot` via `loadRoutesFrom` (route:cache compatible, as Platform's): `GET /identity/claims/redeem` → the page; `POST /identity/claims/redeem` → redeem. Middleware `web`, `auth`, `verified`; names `identity.claims.redeem` / `identity.claims.redeem.store`.
+- `RedeemClaimController` (Infrastructure/Http): builds `RedeemClaimCommand(typed code, client key = request IP)`, calls `RedeemClaim`, and
+  - `bound` / `already-bound` → redirect back with a flash success (no organisation name or id shown: the outcome's id is not rendered);
+  - `refused` → redirect back with one validation error on `code` = `RedemptionRefusal::publicMessage()` — identical for every reason, `Throttled` included;
+  - `IdentityUnavailable` → redirect back with a neutral "try again later" error (fail closed, never a guess).
+  - Validation: `code` required string, max 64; a malformed code goes to `RedeemClaim` (which counts it against the throttle), never answered differently.
+  - The typed code is never logged, flashed back or put in the session (`dontFlash`).
+- **Production lock (D-244, D-327: I-3 is development and test only):** `RedemptionEntryPermitted` in Identity Infrastructure: open only when the environment is `local`/`testing` **and** `identity.redemption_entry.enabled` is true; otherwise both routes answer **404**. An architecture test proves the production answer is "no" (with a planted fault).
+- `resources/js/Pages/Identity/RedeemClaim.vue`: `PublicDigitLayout`, `Card`, `Input`, `Button`; Inertia 2 `useForm` + `form.post(route(...), { preserveScroll, onSuccess, onError, onFinish })`; semantic tokens only; the error in `role="alert"`; `aria-busy` while posting; `autocomplete="one-time-code"`; locales `en`, `de`, `np` under `resources/js/locales/pages/identity-redeem/`.
+
+### 15.5 Tests (RED first)
+- **Feature, PostgreSQL harness** (`tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php`): a guest is redirected to sign-in; the page renders `Identity/RedeemClaim`; a valid bootstrap code binds R (slot marker set) and redirects with success; a valid ordinary code binds; a wrong, a malformed, an expired and an already-used code each give the **same** error text; after the throttle limit the error text is still the same and no binding happens; the code is not in the session or flash; the route is in the `web` group (CSRF); with the lock closed both routes answer 404.
+- **Architecture** (`tests/Architecture/IdentityRedeemEntryTest.php`): the lock's production answer is "no" whatever the flag; the controller calls only `RedeemClaim` (no Identity table, no `DB::`); planted faults.
+- **Vue unit** (`RedeemClaim.spec.js`): one `h1`; label bound to the input; submit posts through Inertia's form to the named route; the server's error is shown in `role="alert"`; the success flash is shown; busy state; the three locales have the same keys.
+- **`npm run design-check`**: no new violations.
+
+### 15.6 Risk tier
+`npm run engineering-path:classify` on the intended paths: **R2** (plan required) — the new `tests/Architecture` guard; the rest R1/R0. Covered by D-429 and this section.
+
+### 15.7 Acceptance
+Unit, Vue and PostgreSQL green; Architecture only the 4 PBDIGIT-358 failures (main tree); design-check clean; an independent review; the Principal's acceptance (a D-number); merge; main-tree verification. **Guide:** `developer_guide/identity/<next>_s6d_redeem_claim_page.md` with administrator instructions (how to switch the page on in development, what the registrar sees).
+
+### 15.8 Not in S-6d
+S-6c-2 (the administrator command), S-6e, PBDIGIT-422, production, any message distinguishing refusal reasons.
