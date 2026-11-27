@@ -20,6 +20,12 @@ enum ApplicationRefusal: string
     case ReasonIsARuleEffect = 'reason_is_a_rule_effect';
     /** D-300: the cited resolution part's competence is neither worked out nor asserted (a gap or a contradiction) */
     case CompetenceNotEstablished = 'competence_not_established';
+    /** PBDIGIT-420 GB-1: a founding document's reference, media type, size or expected fingerprint is malformed */
+    case InvalidDocument = 'invalid_document';
+    /** PBDIGIT-420 GB-1: the fingerprint computed from the bytes differs from the expected one (I-TDD-02 §9.4) */
+    case FingerprintMismatch = 'fingerprint_mismatch';
+    /** PBDIGIT-420 GB-1: the reference is already filed with other content (append-only; nothing replaced) */
+    case DocumentConflict = 'document_conflict';
     /** D-301: a joint committee is detached from a unit, or ended, only on a resolution part, never on evidence alone */
     case JointCommitteeNeedsAResolution = 'joint_committee_needs_a_resolution';
 }

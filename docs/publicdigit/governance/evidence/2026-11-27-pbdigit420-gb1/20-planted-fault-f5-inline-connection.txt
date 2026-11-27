@@ -1,0 +1,50 @@
+Planted fault F5 (GB1-4): RoutedFiledDocuments::isFiled on an inline \Illuminate\Support\Facades\DB::connection(). Expected: the guard fails. Restored from backup.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F..                                                                4 / 4 (100%)
+
+Time: 00:00.660, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\GovernanceFiledDocumentsGuardTest::test_the_adapters_use_only_the_organisation_database_and_no_external_io
+app/Contexts/Governance/Infrastructure/Organisational/RoutedFiledDocuments.php: external I/O
+Failed asserting that '<?php\n
+\n
+declare(strict_types=1);\n
+\n
+namespace App\Contexts\Governance\Infrastructure\Organisational;\n
+\n
+use App\Contexts\Governance\Application\Organisational\Ports\FiledDocuments;\n
+use App\Contexts\Governance\Application\Organisational\Ports\FiledDocumentsRecorder;\n
+use App\Contexts\Governance\Application\Organisational\Ports\FilingResult;\n
+use App\Contexts\Governance\Domain\Organisational\FoundingDocument;\n
+use App\Contexts\Platform\Infrastructure\Published\RoutedOrganisationConnection;\n
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;\n
+\n
+\n
+final class RoutedFiledDocuments implements FiledDocuments, FiledDocumentsRecorder\n
+{\n
+    public function __construct(private readonly RoutedOrganisationConnection $connections)\n
+    {\n
+    }\n
+\n
+    public function isFiled(TenantId $organisation, string $documentRef): bool\n
+    {\n
+        return (new PostgresFiledDocuments(\Illuminate\Support\Facades\DB::connection()))->isFiled($organisation, $documentRef);   \n
+    }\n
+\n
+    public function file(FoundingDocument $document): FilingResult\n
+    {\n
+        return (new PostgresFiledDocuments($this->connections->connectionFor($document->organisation)))->file($document);\n
+    }\n
+}\n
+' does not match PCRE pattern "/\b(Http|Storage|File|Process|Cache|Log|DB)::|\bPDO\b|\b(app|resolve)\s*\(|->\s*connection\s*\(|\b(file_get_contents|file_put_contents|fopen|fsockopen|curl_\w+|stream_socket_client|exec|shell_exec|proc_open)\s*\(|Guzzle/".
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsGuardTest.php:82
+
+FAILURES!
+Tests: 4, Assertions: 38, Failures: 1.

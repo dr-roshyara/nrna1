@@ -1,0 +1,37 @@
+Planted faults in ONE run, each breaking a different test: F1 the fingerprint CHECK removed (schema test: 'fingerprint of other bytes accepted'); F2 re-filing ignores the media type (idempotency test: 'same bytes, other media type'); F4 no TRUNCATE trigger (append-only test: 'truncate succeeded'). Restored from backup afterwards.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDFFFDDDDD                                                       11 / 11 (100%)
+
+Time: 00:26.655, Memory: 26.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_identical_refiling_changes_nothing_and_different_content_is_refused
+same bytes, other media type: not the same filing
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\Ports\FilingResult Enum #5673 (ConflictingContent, 'conflicting-content')
++App\Contexts\Governance\Application\Organisational\Ports\FilingResult Enum #568 (AlreadyFiled, 'already-filed')
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:119
+
+2) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_filed_document_is_never_changed_deleted_or_truncated
+truncate succeeded
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:138
+
+3) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_the_schema_refuses_a_fingerprint_or_length_that_does_not_match_the_stored_bytes
+fingerprint of other bytes accepted
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:162
+
+FAILURES!
+Tests: 11, Assertions: 30, Failures: 3, Deprecations: 1.

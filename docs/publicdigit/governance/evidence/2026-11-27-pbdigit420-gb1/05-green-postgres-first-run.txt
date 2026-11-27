@@ -1,0 +1,28 @@
+GB-1 first GREEN run (PostgreSQL, all Governance feature tests): 1 failure from a TEST defect (the schema test's parameter order: $over + $defaults put the override first -> SQLSTATE 22P02). Fixed with array_replace; production code unchanged.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDFDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 65 / 88 ( 73%)
+DDDDDDDDDDDDDDDDDDDDDDD                                           88 / 88 (100%)
+
+Time: 02:36.771, Memory: 28.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_the_schema_refuses_a_fingerprint_or_length_that_does_not_match_the_stored_bytes
+fingerprint of other bytes
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'23514'
++'22P02'
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:164
+
+FAILURES!
+Tests: 88, Assertions: 404, Failures: 1, Deprecations: 1.

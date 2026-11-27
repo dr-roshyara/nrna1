@@ -1,0 +1,68 @@
+Review follow-up RED (PostgreSQL), before the fixes: GB1-1 (the QueryException escapes; note its message prints 'Failing row contains …'), GB1-2 end to end (a 500-class QueryException instead of InvalidDocument), GB1-3 (filed inside a caller's transaction). The concurrency, command and no-routing tests pass on the correct code (their bite: F8 in 21).
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDFFDEDDDDD                                                 17 / 17 (100%)
+
+Time: 00:34.961, Memory: 26.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_input_the_database_would_refuse_is_refused_by_the_command_and_never_reaches_it
+Illuminate\Database\QueryException: SQLSTATE[23514]: Check violation: 7 ERROR:  new row for relation "gov_filed_documents" violates check constraint "gov_filed_documents_document_ref_check"
+DETAIL:  Failing row contains (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, doc:statutes
+, application/pdf, \x255044462d312e370a252073796e746865746963207374617475746573206f..., 80, sha256:980f70e64b2b7d165b6844bd902a27c3bd02b7c6e6f1396a169e1b624..., 2026-11-27 18:25:17.456923+00). (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 37927, Database: platform_pg_org_a, SQL: INSERT INTO gov_filed_documents (organisation_id, document_ref, media_type, content, byte_length, fingerprint)
+                 SELECT 0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, doc:statutes
+, application/pdf, doc.content, octet_length(doc.content), 'sha256:' || encode(sha256(doc.content), 'hex')
+                   FROM (SELECT decode(255044462d312e370a252073796e746865746963207374617475746573206f6620746865205075626c696344696769742053796e7468657469632050696c6f742028666963746974696f7573290a00ff, 'hex') AS content) AS doc
+                 ON CONFLICT (organisation_id, document_ref) DO NOTHING
+                 RETURNING fingerprint)
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php:42
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php:40
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/RoutedFiledDocuments.php:34
+<worktree>/app/Contexts/Governance/Application/Organisational/FileFoundingDocumentHandler.php:40
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:259
+
+Caused by
+PDOException: SQLSTATE[23514]: Check violation: 7 ERROR:  new row for relation "gov_filed_documents" violates check constraint "gov_filed_documents_document_ref_check"
+DETAIL:  Failing row contains (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, doc:statutes
+, application/pdf, \x255044462d312e370a252073796e746865746963207374617475746573206f..., 80, sha256:980f70e64b2b7d165b6844bd902a27c3bd02b7c6e6f1396a169e1b624..., 2026-11-27 18:25:17.456923+00).
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php:42
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php:40
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/RoutedFiledDocuments.php:34
+<worktree>/app/Contexts/Governance/Application/Organisational/FileFoundingDocumentHandler.php:40
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:259
+
+--
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_failed_filing_never_carries_the_documents_bytes_in_its_error
+Failed asserting that an instance of class Illuminate\Database\QueryException is not an instance of class Illuminate\Database\QueryException.
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:214
+
+2) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_filing_never_runs_inside_a_callers_transaction
+filed inside a caller's transaction
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:231
+
+ERRORS!
+Tests: 17, Assertions: 52, Errors: 1, Failures: 2, Deprecations: 1.

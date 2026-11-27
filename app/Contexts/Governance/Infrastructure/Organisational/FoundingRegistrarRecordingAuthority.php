@@ -27,8 +27,9 @@ use App\Contexts\Governance\Application\Organisational\Ports\RecordingRequest;
  * `tests/Architecture/GovernanceRecordingAuthorityBoundaryTest.php`).
  *
  * Limits (S-1): every `RecordingAct` is answered by the same registrar rule (no accepted decision limits the founding
- * registrar's recording acts or period yet). **Not bound in any provider:** `FiledDocuments` has no adapter yet, and
- * D-393 authorises no wiring.
+ * registrar's recording acts or period yet). **Bound since GB-1** (PBDIGIT-420, D-431 G-3) in
+ * GovernanceOrganisationalServiceProvider, with `FiledDocuments` read from the organisation's own database;
+ * development and test only (D-288).
  */
 final class FoundingRegistrarRecordingAuthority implements RecordingAuthorityPort
 {

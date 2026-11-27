@@ -1,0 +1,28 @@
+Planted fault F3: a second binding of FiledDocuments::class in the provider. Expected: the binding guard fails. Restored from backup afterwards.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...F                                                                4 / 4 (100%)
+
+Time: 00:00.570, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\GovernanceFiledDocumentsGuardTest::test_each_port_is_bound_exactly_once_in_the_governance_provider
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => 'FiledDocuments: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
++    0 => 'FiledDocuments: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (2)',
+     1 => 'FiledDocumentsRecorder: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
+     2 => 'RecordingAuthorityPort: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
+ ]
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsGuardTest.php:114
+
+FAILURES!
+Tests: 4, Assertions: 37, Failures: 1.

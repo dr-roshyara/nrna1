@@ -1,0 +1,236 @@
+Regression: Governance + Platform unit and the two GB-1 guards (no configuration). 13 errors in GeoUnitQueryFilterTest / GovernanceGeoUnitResponseTest are PRE-EXISTING: the same 13 error identically on the untouched main tree (PBDIGIT-283: those legacy tests boot Laravel). All other tests OK.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..........DDDDDDD..............................................  63 / 942 (  6%)
+................................EEEEEEEEEEEEED................. 126 / 942 ( 13%)
+............................................................... 189 / 942 ( 20%)
+............................................................... 252 / 942 ( 26%)
+............................................................... 315 / 942 ( 33%)
+...D........................................................... 378 / 942 ( 40%)
+............................................................... 441 / 942 ( 46%)
+............................................................... 504 / 942 ( 53%)
+............................................................... 567 / 942 ( 60%)
+............................................................... 630 / 942 ( 66%)
+............................................................... 693 / 942 ( 73%)
+............................................................... 756 / 942 ( 80%)
+............................................................... 819 / 942 ( 86%)
+............................................................... 882 / 942 ( 93%)
+............................................................    942 / 942 (100%)
+
+Time: 00:00.962, Memory: 28.00 MB
+
+There were 13 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_parses_all_parameters
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+2) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_handles_empty_strings_as_null
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+3) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_handles_missing_keys_as_null
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+4) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::to_criteria_returns_only_non_null_values
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+5) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::has_filters_returns_false_when_all_null
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+6) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::has_filters_returns_true_when_any_set
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+7) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::from_eloquent_row_sets_all_properties
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+8) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::depth_calculated_from_path_segments
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+9) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::depth_is_zero_when_path_is_null
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+10) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::json_serialize_uses_snake_case_keys
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+11) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::has_children_returns_false_when_children_null
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+12) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::has_children_returns_true_when_children_not_empty
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+13) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::with_children_creates_new_instance_without_mutating_original
+RuntimeException: PBDIGIT-283: refusing to boot Laravel for a test before any service provider is registered; nothing was connected. APP_ENV is 'production', not 'testing'. The default connection is 'mysql', not 'pgsql'. Connection 'pgsql' targets 'forge', which is not approved. Connection 'pgsql_audit' targets 'forge', which is not approved. Connection 'pgsql_geo' targets 'publicdigit', which is not approved. Run through phpunit.xml, or mark a database-free test with Tests\Support\DatabaseFreeTest.
+
+<worktree>/tests/Support/TestDatabaseSafety.php:56
+<worktree>/tests/CreatesApplication.php:34
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:492
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:319
+<worktree>/vendor/laravel/framework/src/Illuminate/Events/Dispatcher.php:299
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:344
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:507
+<worktree>/tests/CreatesApplication.php:43
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:73
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithTestCaseLifecycle.php:96
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Testing/TestCase.php:63
+<worktree>/tests/TestCase.php:73
+
+ERRORS!
+Tests: 942, Assertions: 14385, Errors: 13, Deprecations: 4.

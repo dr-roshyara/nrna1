@@ -1,0 +1,3 @@
+After the planted faults: no PLANTED marker remains under app/Contexts/Governance (count must be 0).
+
+PLANTED markers under app/Contexts/Governance: 0

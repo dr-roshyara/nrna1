@@ -1,0 +1,106 @@
+GB-1 RED (unit + the two architecture guards), before any production code. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php <the 4 new test files>
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEE.FFFF.EE                                                  16 / 16 (100%)
+
+Time: 00:00.589, Memory: 18.00 MB
+
+There were 10 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_the_fingerprint_is_computed_from_the_bytes_in_the_td_1_format
+Error: Class "App\Contexts\Governance\Domain\Organisational\FoundingDocument" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:25
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:31
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_a_fingerprint_string_must_be_td_1
+Error: Class "App\Contexts\Governance\Domain\Organisational\DocumentFingerprint" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:43
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_the_size_limit_is_five_megabytes_and_a_document_is_never_empty
+Error: Class "App\Contexts\Governance\Domain\Organisational\FoundingDocument" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:56
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_references_and_media_types_are_checked_for_shape_only
+Error: Class "App\Contexts\Governance\Domain\Organisational\FoundingDocument" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:25
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:69
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\FileFoundingDocumentTest::test_a_valid_document_with_the_matching_fingerprint_is_filed
+Error: Class "App\Contexts\Governance\Application\Organisational\Ports\FilingResult" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:27
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:53
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\FileFoundingDocumentTest::test_an_expected_fingerprint_that_differs_from_the_bytes_is_refused_and_nothing_is_filed
+Error: Class "App\Contexts\Governance\Application\Organisational\Ports\FilingResult" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:27
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:65
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\FileFoundingDocumentTest::test_a_malformed_document_or_expected_fingerprint_is_refused_and_nothing_is_filed
+Error: Class "App\Contexts\Governance\Application\Organisational\FileFoundingDocument" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:48
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:75
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\FileFoundingDocumentTest::test_the_stores_answers_map_to_replayed_and_a_named_conflict
+Error: Class "App\Contexts\Governance\Application\Organisational\FileFoundingDocumentHandler" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:90
+
+9) Tests\Architecture\GovernanceFiledDocumentsProductionLockTest::test_the_real_signed_manifest_does_not_list_gb1_so_a_protected_target_refuses_it
+TypeError: App\Contexts\Platform\Application\MigrationApproval\PendingMigration::__construct(): Argument #2 ($sha256) must be of type ?string, false given, called in <worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php on line 43
+
+<worktree>/app/Contexts/Platform/Application/MigrationApproval/PendingMigration.php:10
+<worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php:43
+<worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php:70
+
+10) Tests\Architecture\GovernanceFiledDocumentsProductionLockTest::test_counter_case_the_same_migration_listed_for_organisations_would_pass
+TypeError: App\Contexts\Platform\Application\MigrationApproval\PendingMigration::__construct(): Argument #2 ($sha256) must be of type ?string, false given, called in <worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php on line 43
+
+<worktree>/app/Contexts/Platform/Application/MigrationApproval/PendingMigration.php:10
+<worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php:43
+<worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php:78
+
+--
+
+There were 4 failures:
+
+1) Tests\Architecture\GovernanceFiledDocumentsGuardTest::test_the_adapters_use_only_the_organisation_database_and_no_external_io
+Failed asserting that file "<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php" exists.
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsGuardTest.php:76
+
+2) Tests\Architecture\GovernanceFiledDocumentsGuardTest::test_the_new_domain_and_application_files_are_framework_free
+Failed asserting that file "<worktree>/app/Contexts/Governance/Domain/Organisational/FoundingDocument.php" exists.
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsGuardTest.php:87
+
+3) Tests\Architecture\GovernanceFiledDocumentsGuardTest::test_each_port_is_bound_exactly_once_in_the_governance_provider
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'FiledDocuments: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
+-    1 => 'FiledDocumentsRecorder: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
+-    2 => 'RecordingAuthorityPort: app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php (1)',
+-]
++Array &0 []
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsGuardTest.php:114
+
+4) Tests\Architecture\GovernanceFiledDocumentsProductionLockTest::test_the_migration_belongs_to_the_organisation_set_applied_only_through_the_guarded_migrator
+Failed asserting that file "<worktree>/app/Contexts/Governance/Infrastructure/Database/OrganisationMigrations/2026_11_27_400500_create_governance_filed_documents.php" exists.
+
+<worktree>/tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php:48
+
+ERRORS!
+Tests: 16, Assertions: 10, Errors: 10, Failures: 4, Warnings: 1.

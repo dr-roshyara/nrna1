@@ -1,0 +1,11 @@
+GB-1 GREEN (unit + architecture guards).
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................                                                  16 / 16 (100%)
+
+Time: 00:00.620, Memory: 18.00 MB
+
+OK (16 tests, 94 assertions)
