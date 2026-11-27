@@ -104,6 +104,37 @@ A briefing id is the CLI's 32-hex `briefing_id`.
 - **Activation decisions (NF85-6, NF85-8):** live verification of R-85a; whether `.claude/plans/*.md` is in scope; whether the tracked `briefing.jsonl` is committed per story or ignored by git.
 - **R-85e (the PKS gap):** only the non-authoritative Membership pilot exists, so for every other context the instructed agent will receive refusals until real packages exist (Q1 unresolved).
 
+## Activation commission, Stage 1: live payload verification (2026-11-27)
+
+**Commission:** "Principal DDD Architect Commission — EKS-85 Activation". It approves A′, approves B conditionally on a live payload check, includes `.claude/plans/*.md`, ignores the local log, and defers EKS-96. **Stage 2 runs only if Stage 1 confirms the contract.**
+
+**Method:**
+- Two disposable, non-interactive Claude Code sessions (CLI 2.1.332, `claude -p --permission-mode plan --setting-sources project --model haiku`).
+- Each ran in a scratch directory outside the repository, with its own `.claude/settings.json`; the repository's settings were not loaded or changed.
+- Only minimal facts were recorded: event, tool, key names, types, lengths, and whether markers were present. No raw payload was stored.
+- Cost: about USD 0.13 in total.
+
+**Run 1 (capture hook):**
+- Plan mode saved the plan with **`Write`** to `.claude/plans/<generated-name>.md`.
+- Payload keys: `cwd, effort, hook_event_name, permission_mode, prompt_id, session_id, tool_input, tool_name, tool_use_id, transcript_path`; `tool_input` keys: `content, file_path`.
+- `tool_input.content` held the plan, including the briefing line.
+- The reminder received the real payload, exited 0, and stayed silent: correct for a skip with a reason.
+
+**Run 2 (the actual proposal B command, with the `.claude/plans/*.md` glob added):**
+- The plan, without a briefing line, was saved with `Write`. The hook fired, and the **model reported the reminder text verbatim** ("PreToolUse:Write hook … This plan names no Engineering Briefing …").
+- The plan file **was written**, so the hook did not block. No log file was created, so the hook did not write one.
+
+**Not confirmed:** `ExitPlanMode` is **not available in a non-interactive session**. The model reported that it was absent and that ToolSearch found nothing. So the assumed `ExitPlanMode.tool_input.plan` contract (R-85a) **could not be verified** this way.
+
+**Gate result: NOT PASSED as worded.**
+- The commission's contract names `tool_input.plan` on ExitPlanMode, and that is unconfirmed. Per §3 and §9 (1): **STOPPED.**
+- `.claude/CLAUDE.md`, `.claude/settings.json` and `.gitignore` are unchanged.
+- The plan-file route, which the Principal required (`.claude/plans/*.md`), **is confirmed live end to end.**
+
+**Smallest corrective action (proposed, not taken), one of:**
+- **(a)** The Principal runs a 2-minute *interactive* disposable session with the capture hook, which confirms or refutes `ExitPlanMode.tool_input.plan`. Then Stage 2.
+- **(b)** The Principal accepts the confirmed `Write → .claude/plans/*.md` route as the live contract. Stage 2 activates with it; ExitPlanMode coverage stays as unverified best effort (silent if the shape differs, never blocking; R-85a stays open).
+
 ## Purpose
 The agent obtains and applies a briefing at planning, extending the EKS-77 planning step (DEC-1 §10, L1).
 
