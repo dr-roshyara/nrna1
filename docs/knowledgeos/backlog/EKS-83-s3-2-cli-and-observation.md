@@ -50,3 +50,10 @@ Make the briefing callable, and record every request as evaluation evidence.
 - **LCOM4 implementations are unchanged during S3.0–S3.4** (D-S3-4).
 - **`.claude/CLAUDE.md` is unchanged** until S3.4 is separately authorised (D-S3-5). L2 and L3 are not authorised.
 - **Documentation:** developer guide `developer_guide/eks_briefing/NN_*.md` for each implementation slice; administrator instructions whenever hooks, settings, scripts or operational configuration change.
+
+## Requirements carried from the S3.1 review §6 (2026-11-27). Planning only; EKS-83 is not authorised
+
+- **(a)** The observation needs a **briefing ID** and the **HEAD commit** (the briefing currently carries only the package's `reviewed_at_commit`), plus the package file path(s): "the output names its sources and commit".
+- **(b)** Capture **which items or sources the agent opened** (source reading versus extract consumption; S3.0 §2), so that S3.6 can tell them apart.
+- **(c)** The CLI builds `ScopeRequest`s. Malformed input is already refused as `INVALID_REQUEST` (EKS-88); the CLI must pass lists, never bare strings.
+- **Output-shape note:** since EKS-88, refusal candidates are `{context, scope}` objects.

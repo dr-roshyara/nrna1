@@ -78,7 +78,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-85](EKS-85-s3-4-agent-integration-l1.md) | S3.4: agent integration at L1 | PLANNED · not authorised (L1 change needs separate authorisation) | S3 |
 | [EKS-86](EKS-86-s3-5-lcom4-in-briefing.md) | S3.5: LCOM4 in the briefing | PLANNED · DEFERRED (canonical LCOM4 decision) | S3 |
 | [EKS-87](EKS-87-s3-6-evaluation.md) | S3.6: evaluation of the briefing | PLANNED · execution not authorised; evaluation inputs (arms A 16/16, B 15/16 [INFERRED], C 12/16 unsupported) confirmed | S3 |
-| [EKS-88](EKS-88-s3-1-review-follow-up.md) | S3.1 review follow-up: briefing fidelity (RV-1 MAJOR) and fail-closed edges | PLANNED · not authorised | S3 |
+| [EKS-88](EKS-88-s3-1-review-follow-up.md) | S3.1 review follow-up: briefing fidelity (RV-1 MAJOR) and fail-closed edges | **DONE** 2026-11-27 · RV-1…RV-11 resolved or recorded; 172 tests; mutation 18/18; awaiting Principal review | S3 |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 

@@ -48,3 +48,7 @@ The briefing states the risk tier and the required process for the resolved path
 - **LCOM4 implementations are unchanged during S3.0–S3.4** (D-S3-4).
 - **`.claude/CLAUDE.md` is unchanged** until S3.4 is separately authorised (D-S3-5). L2 and L3 are not authorised.
 - **Documentation:** developer guide `developer_guide/eks_briefing/NN_*.md` for each implementation slice; administrator instructions whenever hooks, settings, scripts or operational configuration change.
+
+## Added 2026-11-27 (EKS-88, review RV-8)
+
+The **process placeholder** originally in EKS-82's scope moves here: the briefing's process section belongs with the risk tier.

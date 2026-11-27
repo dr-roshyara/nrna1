@@ -117,3 +117,11 @@ A deterministic briefing use case: scope request → scope resolution → packag
 **Other findings:** minor (RV-2 … RV-9) and nits.
 
 **Follow-up:** EKS-88 (not authorised). The story stays DONE as delivered, with this correction of its claim.
+
+## Deviations (RV-8, recorded by EKS-88, 2026-11-27)
+
+- **Story references** (scope: "decision or story references") are **not delivered**: only decision IDs resolve, and a story ID gives `UNRESOLVED_REFERENCE`.
+  - Reason: the package contract carries no story list, so resolving story → context needs a contract decision first.
+  - **Deferred** to a future Principal decision; not assigned to a slice.
+- **The process placeholder** is **not delivered**. It belongs with the risk tier and required process: **moved to EKS-84** (S3.3).
+- **RV-1 and the other review findings** are corrected by **EKS-88** (`70396784c`, `eff3707af`). "Carried unchanged" now holds for every package and item field.

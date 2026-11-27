@@ -1,9 +1,8 @@
 # EKS-88 — S3.1 review follow-up: briefing fidelity and fail-closed edges
 
 **Raised:** 2026-11-27 · **Source:** the independent review of EKS-82, `docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md` (verdict ACCEPT WITH CHANGES; RV-1 MAJOR) · **Class:** S3 slice follow-up (correction of EKS-82)
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-27 by "Principal DDD Architect Commission — Authorise EKS-88 (Corrective Work for EKS-82)". EKS-83 remains NOT AUTHORISED.
-- **Stage A (RED):** committed.
-- *Superseded:* PLANNED, not authorised.
+**Status:** **DONE** 2026-11-27. Awaiting Principal review. **EKS-83 was NOT implemented and remains NOT AUTHORISED.**
+- *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-27 by "Principal DDD Architect Commission — Authorise EKS-88 (Corrective Work for EKS-82)").
 
 **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
 - **Paths assessed:**
@@ -69,3 +68,73 @@ Make EKS-82's claim "the package is carried unchanged" true, and close the fail-
 
 ## Rollback
 - Revert the two commits. The core is not wired.
+
+## Result (2026-11-27)
+
+**Commits:**
+- RED `70396784c`: 24 strict-xfail defect tests, plus 8 unmarked regression tests; 148 passed, 24 xfailed.
+- GREEN `eff3707af`: code, tests and guide; **172 passed**.
+- Records: this commit.
+
+**Disposition:**
+
+| Finding | Disposition |
+|---|---|
+| RV-1 MAJOR, fidelity | **fixed.** Every package field (except `decisions`) and every item field is carried unchanged; extracts are normalised to `{label, text}`. Tests: `test_every_package_key_is_carried`, `test_every_item_key_is_carried`, `test_pilot_every_key_is_carried`. **No omissions remain, so no omission list is needed** |
+| RV-2 aliasing | **fixed.** A structural copy is made on parse and on output (`_copy`, stdlib only; the domain stays pure) |
+| RV-3 escaping errors | **fixed.** `UnicodeDecodeError` becomes `SourceError` in both adapters. Interpretation as stated at RED: other loader exceptions are programming errors and propagate (no briefing; loud) |
+| RV-4 malformed requests | **fixed.** New refusal reason `INVALID_REQUEST`; `ScopeRequest.problems()`; the refusal stays serialisable |
+| RV-5 holder candidates | **fixed**, per DEC-1 §7.3 (inputs that disagree are unresolved scope): `CONFLICTING_SCOPE` naming both contexts; `UNRESOLVED_REFERENCE` only when no package holds the reference |
+| RV-6 catalogue | **fixed.** Every context with its one-line scope (the schema's `description`), sorted |
+| RV-7 test gaps | **fixed.** 8 regression tests (union, nested prefix, duplicate IDs, unknown-context package, backslash, trailing slash, duplicate inputs, package-loader `SourceError`). The reviewer's survivors M1–M4 and M6 are now killed |
+| RV-8 story deviations | **recorded, not implemented** (no feature expansion): see EKS-82 "Deviations (RV-8)". The process placeholder moved to EKS-84; story references deferred |
+| RV-9 provenance | **fixed.** Commits must be text; a boolean `line` is refused |
+| RV-10 guide snippet | **fixed.** `repo` is defined; the snippet was run as written and works |
+| RV-11 path forms | **fixed by refusal.** `./`, empty segments, `..`, backslash and leading `/` give `INVALID_PATH` (requests) or `SourceError` (schema `code_path`). No normalisation |
+
+**Recorded mutation run** (scratch copy; `tests/test_briefing.py` and `tests/test_architecture.py`):
+
+| Mutant | File | Result | Run |
+|---|---|---|---|
+| CONTROL (unmutated) | `domain/briefing.py` | PASS | 79 passed in 0.67s |
+| M1 multi-ref union | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.73s |
+| M2 longest prefix | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.78s |
+| M3 duplicate ids | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.74s |
+| M4 unknown-context package | `application/briefing.py` | KILLED | 1 failed, 78 passed in 0.73s |
+| M6 backslash | `domain/briefing.py` | KILLED | 2 failed, 77 passed in 0.70s |
+| A1 prefix widening | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.69s |
+| A2 two contexts | `domain/briefing.py` | KILLED | 3 failed, 76 passed in 0.70s |
+| A3 path segments | `domain/briefing.py` | KILLED | 5 failed, 74 passed in 0.79s |
+| A4 ambiguous refs | `domain/briefing.py` | KILLED | 2 failed, 77 passed in 0.71s |
+| A5 unresolved ref | `domain/briefing.py` | KILLED | 2 failed, 77 passed in 0.68s |
+| A6 clause cap | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.69s |
+| N1 RV-1 drop item fields | `domain/briefing.py` | KILLED | 3 failed, 76 passed in 0.78s |
+| N2 RV-2 no copy | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.74s |
+| N3 RV-3 decode error | `adapters/package_files.py` | KILLED | 2 failed, 77 passed in 0.76s |
+| N4 RV-4 no validation | `domain/briefing.py` | KILLED | 6 failed, 73 passed in 0.75s |
+| N5 RV-5 elsewhere | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.67s |
+| N6 RV-9 bool line | `domain/briefing.py` | KILLED | 1 failed, 78 passed in 0.73s |
+| N7 RV-6 catalogue | `domain/briefing.py` | KILLED | 3 failed, 76 passed in 0.77s |
+
+**Architecture impact:**
+- No new module, port or dependency.
+- The domain stays stdlib-only (`pathlib` is no longer needed). The guards pass.
+- The public names are unchanged. Added:
+  - `RefusalReason.INVALID_REQUEST`;
+  - `ScopeRequest.problems()`;
+  - `ContextEntry`;
+  - `Refusal.scopes`;
+  - `Item.fields` and `Package.fields`.
+- **Changed output shapes:**
+  - `Refusal.to_dict()["candidates"]` is a list of `{context, scope}`;
+  - the briefing's `package` section is the whole package record (except `decisions`).
+
+**Documentation:**
+- `developer_guide/eks_briefing/01_briefing_core.md` updated (design decisions, how it works, snippet, testing, pitfalls).
+- **No administrator instructions:** no hook, setting, script or configuration changed.
+
+**Remaining risks:**
+- The pilot keeps residuals R-1 … R-9 in narrative only (a contract question).
+- Non-`SourceError` loader exceptions propagate by design.
+- PostgreSQL gates are untouched and not relevant here.
+- The mutation run is a sample of 18 targeted mutants, not exhaustive.

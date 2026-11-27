@@ -1,6 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S3.1 (EKS-82) DONE, the Engineering Briefing core; EKS-83 awaits authorisation (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): EKS-88 DONE, the briefing core corrected after review; EKS-83 NOT authorised (CURRENT)
+
+- **Independent review of EKS-82:** ACCEPT WITH CHANGES (RV-1 MAJOR: package fields dropped).
+- **EKS-88 (authorised):**
+  - RED `70396784c` → GREEN `eff3707af`;
+  - every package and item field is carried unchanged; no aliasing; non-UTF-8 sources refused;
+  - `INVALID_REQUEST`; catalogue with scope lines; exact provenance; `./` refused;
+  - 172 tests pass; recorded mutation run 18/18 killed.
+- **Deviations recorded:** story references deferred; the process placeholder moved to EKS-84.
+- **Next (Principal):** review EKS-88; then decide on EKS-83 (CLI and observation, with the review §6 requirements recorded in the story).
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S3.1 (EKS-82) DONE, the Engineering Briefing core
 
 - **Briefing core in Python** (`engineering_path` domain, application and adapter):
   - scope request → resolution through `code_path`, contexts and refs → briefing, or a fail-closed refusal (9 reasons);
