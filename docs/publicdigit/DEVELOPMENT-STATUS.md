@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3f245b72c` (2026-11-27): docs(eks): EKS engineering operating architecture synthesis (read-only; recommends stage-bound grounding and challenge; placement PENDING) |
-| Commits | 301 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 23 (count only) |
-| Next free decision number | D-423 |
-| Backlog items | 262: open 166 · done 63 · other 33 |
+| HEAD | `3e2f8ae32` (2026-11-27): docs(governance): record D-424 — PL-13 P2 (organisation calendar store) ACCEPTED for development and test as of 28fd4624e, after verification; follow-up self-verified, not re-reviewed; merge pending (PBDIGIT-416) |
+| Commits | 325 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 25 (count only) |
+| Next free decision number | D-425 |
+| Backlog items | 263: open 167 · done 63 · other 33 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
