@@ -26,6 +26,8 @@ def read_package_file(path: Path) -> Any:
     p = Path(path)
     try:
         text = p.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:  # a ValueError, not an OSError (EKS-88, RV-3)
+        raise SourceError(f"{p}: not valid UTF-8 text ({exc.reason} at byte {exc.start})") from exc
     except OSError as exc:
         raise SourceError(f"cannot read package file {p}: {exc.strerror or exc}") from exc
     if p.suffix == ".md":
@@ -53,7 +55,7 @@ def context_map_loader(path: Path) -> Callable[[], Any]:
         try:
             with schema.open(encoding="utf-8") as fh:
                 return yaml.safe_load(fh)
-        except (OSError, yaml.YAMLError) as exc:
+        except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:  # RV-3: decoding errors too
             raise SourceError(f"cannot read context schema {schema}: {exc}") from exc
 
     return load

@@ -1,4 +1,4 @@
-# 01 — The Engineering Briefing core (EKS-82, S3.1)
+# 01 — The Engineering Briefing core (EKS-82, S3.1; corrected by EKS-88)
 
 ## Purpose
 
@@ -23,7 +23,7 @@ scripts/knowledgeos/governance/engineering_path/
                                Briefing; parse_context_map, parse_package, resolve_scope, build_briefing
   application/briefing.py      use case prepare_briefing(request, load_contexts, load_packages)
   adapters/package_files.py    file I/O: read_package_file, package_loader, context_map_loader
-  tests/test_briefing.py       40 behaviour tests
+  tests/test_briefing.py       70 behaviour tests (40 from EKS-82, 30 from EKS-88)
   tests/test_architecture.py   existing guards; they scan the new files automatically
 ```
 
@@ -43,19 +43,27 @@ scripts/knowledgeos/governance/engineering_path/
 | Paths resolve through the bounded-context schema's `code_path`, by **longest whole-segment prefix** (`src/Alpha` matches `src/Alpha/x`, never `src/AlphaX/x`) | S2 §1, element 2 (reuse of `bounded-contexts.yaml`) |
 | **One context per briefing.** Inputs resolving to two contexts are refused, not merged | DEC-1 §8 ("one context per package in v1") |
 | Fail closed on every ambiguity. Never a partial briefing presented as complete | S2 contract §2.2, §2.4 |
-| Content is carried unchanged: extracts (1–3 verbatim clauses with labels), authority, provenance, conflicts, gaps, `criticality_depends_on`, `external_dependencies`, `residuals_note` | S2 contract §2.3–§2.5 |
+| Content is carried unchanged: **every** package field (except the decision list, which becomes `critical` / `by_reference`) and **every** item field. The only normalisation is extract clauses, as `{label, text}`. *EKS-82 had carried only a subset; the review found it (RV-1) and EKS-88 fixed it* | S2 contract §2.3–§2.5; review RV-1 |
+| The output is a structural **copy**: changing a returned briefing never changes the package or the loader's data | review RV-2 |
+| Every refusal returns the **catalogue**: every context (including those without code, e.g. `global`) with its one-line scope | DEC-1 §7.3; review RV-6 |
+| A reference that belongs to **another** context's package is a scope disagreement (`CONFLICTING_SCOPE`, both contexts named), not a missing reference | DEC-1 §7.3, inputs that disagree; review RV-5 |
+| Unsupported path forms are **refused, never normalised**: leading `/`, `./`, `..`, empty segments, backslashes. This applies to request paths and to schema `code_path`s alike. A single trailing `/` is allowed | review RV-11 |
+| Provenance is exact: `reviewed_at_commit` and item `commit` must be text; `line` must be an integer and not a boolean | review RV-9 |
 | Four consumer notices in every briefing | S2 contract §2.4 |
 | A package is YAML, or Markdown holding exactly one fenced `yaml` block (the pilot's form) | the S2 pilot form; the location (Q1) is still open |
 
 ## How it works
 
-**1. Request.** `ScopeRequest(task_text, contexts, paths, refs)`. Every field is optional, but at least one of `contexts`, `paths` or `refs` is needed.
+**1. Request.** `ScopeRequest(task_text, contexts, paths, refs)`.
+- Every field is optional, but at least one of `contexts`, `paths` or `refs` is needed.
+- `task_text` must be text. The other three must be lists or tuples of text.
+- A bare string such as `contexts="membership"`, or a non-text element, is refused as `INVALID_REQUEST` (`ScopeRequest.problems()` names the defect). It is never iterated letter by letter, and never raises.
 
 **2. Sources** (application, `prepare_briefing`):
-- the context schema is parsed into `{key: code_path | None}`;
+- the context schema is parsed into `{key: ContextEntry(code_path | None, scope)}`. The scope is the schema's `description`. An unnormalised `code_path` is a `SourceError`;
 - every package is parsed into a `Package`.
 - Failures become refusals:
-  - an unreadable source → `SOURCE_UNAVAILABLE`;
+  - an unreadable source → `SOURCE_UNAVAILABLE`. This covers I/O errors, **non-UTF-8 bytes** and invalid YAML, all of which the adapters turn into `SourceError`. Any *other* exception from a loader is a programming error and propagates: there is no briefing (fail closed), and the failure is loud;
   - a package missing a required field, or with a critical item lacking 1–3 clauses → `MALFORMED_PACKAGE`;
   - a package naming an unknown context, or two packages for one context → `MALFORMED_PACKAGE`.
 
@@ -63,12 +71,14 @@ scripts/knowledgeos/governance/engineering_path/
 
 | Condition | Refusal |
 |---|---|
-| no context, path or reference | `NOTHING_SUPPLIED`, candidates = the contexts that have code |
+| malformed request (types) | `INVALID_REQUEST`, candidates = the full catalogue |
+| no context, path or reference | `NOTHING_SUPPLIED`, candidates = the full catalogue |
 | a context key not in the schema | `UNKNOWN_CONTEXT` |
-| empty, absolute, backslash or `..` path | `INVALID_PATH` |
+| empty, absolute, `./`, `..`, empty-segment or backslash path | `INVALID_PATH` |
 | path under no `code_path` (e.g. legacy `app/Models/Member.php`, pilot gap G-5) | `UNRESOLVED_PATH` |
 | contexts and paths resolve to more than one context | `CONFLICTING_SCOPE`, candidates = those contexts |
-| a reference not in the resolved context's package | `UNRESOLVED_REFERENCE` |
+| a reference not in the resolved context's package but held by another package | `CONFLICTING_SCOPE`, candidates = both contexts |
+| a reference held by no package | `UNRESOLVED_REFERENCE` |
 | references alone: one held by no package, or by two packages | `UNRESOLVED_REFERENCE` / `CONFLICTING_SCOPE` |
 | resolved context has no package | `MISSING_PACKAGE` |
 
@@ -78,11 +88,9 @@ Every successful step adds a line to the `resolution` trace, e.g. `app/Contexts/
 
 ```
 request, context, resolution, requested_refs, notices,
-package {package, knowledge_id, status, context, reviewed_at_commit, consumer_contract, test_refs},
-critical [ {id, kind, applicability, authority, status_basis, superseded_by, source,
-            provenance{file,line,commit,capacity_date}, extract[{label,text}],
-            criticality_justification, selection_basis} ],
-by_reference [ {... exclusion_basis ...} ],
+package { …every top-level package field except `decisions`, unchanged… },
+critical [ { …every item field, unchanged…, extract[{label, text}] } ],
+by_reference [ { …every item field, unchanged… } ],
 conflicts, gaps, criticality_depends_on, external_dependencies, residuals_note
 ```
 
@@ -97,17 +105,20 @@ conflicts, gaps, criticality_depends_on, external_dependencies, residuals_note
 There is no command yet (S3.2). From Python:
 
 ```python
+from pathlib import Path
+
 from engineering_path.domain.briefing import ScopeRequest, Refusal
 from engineering_path.application.briefing import prepare_briefing
 from engineering_path.adapters.package_files import context_map_loader, package_loader
 
+repo = Path("../../..").resolve()   # the repository root, when run from scripts/knowledgeos/governance/
 result = prepare_briefing(
     ScopeRequest(task_text="…", paths=("app/Contexts/Membership/Domain/Organisational/Member.php",)),
     context_map_loader(repo / "docs/knowledge/schema/bounded-contexts.yaml"),
     package_loader([repo / "docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md"]),
 )
 if isinstance(result, Refusal):
-    print(result.reason.value, result.message, result.candidates)
+    print(result.reason.value, result.message, result.to_dict()["candidates"])
 else:
     briefing = result.to_dict()
 ```
@@ -130,7 +141,7 @@ Run from `scripts/knowledgeos/governance/`, so that `engineering_path` is import
 
 ```bash
 cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
-# 142 passed (100 before EKS-82 + 40 briefing tests + 2 architecture-guard instances for the new files)
+# 172 passed (100 before EKS-82 + 70 briefing tests + 2 architecture-guard instances for the new files)
 ```
 
 - **Test-first** (EKS-75 convention):
@@ -141,6 +152,14 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
   - five were caught at once;
   - **`path.startswith(code_path)`** (prefix widening) **survived**: the longest-prefix rule hid it for `src/AlphaBet`;
   - the added test `test_prefix_lookalike_without_its_own_context_is_unresolved_not_widened` now catches it. All six are caught.
+- **EKS-88 (review follow-up):**
+  - stage A (`70396784c`) added 24 strict-`xfail` tests reproducing the review findings, and 8 unmarked regression tests for behaviour that was already correct (never marked RED, so no failure was manufactured);
+  - stage B fixed the defects and removed the markers.
+- **Recorded mutation run (EKS-88).** It ran on a scratch copy, against `test_briefing.py` and `test_architecture.py`. The unmutated control passed 79 tests, and **all 18 mutants were caught**:
+  - the reviewer's survivors M1–M4 and M6 (multi-reference union, longest prefix, duplicate IDs, unknown-context package, backslash);
+  - the six EKS-82 mutants;
+  - seven new ones (dropped item fields, no copy, non-UTF-8 handling, no request validation, reference held elsewhere, boolean line, catalogue).
+  - The list is in the EKS-88 story.
 - **The pilot tests read the real pilot file.** They compare the briefing with the file's own YAML, not with hard-coded counts, so they stay correct if the fixture is ever revised.
 
 ## Pitfalls
@@ -148,13 +167,15 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
 - **Do not interpret the task text.** It is carried so that S3.6 can see what the agent asked. Using it for resolution would bring in the guessing that DEC-1 excludes.
 - **Do not "help" by widening scope.** A path outside every `code_path` is refused. Mapping it to the nearest context would hide pilot gap G-5 (legacy code outside `app/Contexts/Membership`).
 - **Do not rewrite package content.** Not even to tidy it: authority texts, K-1 evidence and extracts are the product's statements.
+- **Do not drop fields "because nobody reads them".** The test `test_pilot_every_key_is_carried` fails if any pilot field goes missing. Add a field to the domain model only if code needs it; the briefing still carries everything.
 - **Residuals are a note, not a list.** In the pilot, residuals R-1 … R-9 live in the document's narrative; the YAML carries only `residuals_note`. The briefing passes the note through. A structured residual field is a contract question, not a briefing fix.
 - **A briefing is not evidence of effectiveness.** Never report "briefing generated" as "knowledge applied".
 
 ## Traceability
 
 - **Story:** EKS-82 (S3.1). Authorised 2026-11-27 by "Authorize EKS-82 S3.1 and Confirm S3.6 Evaluation Input". Risk tier R1 (EP-01-Light).
-- **Commits:** RED `ee9bd7d02`; GREEN, see EKS-82.
+- **Commits:** EKS-82 RED `ee9bd7d02`, GREEN `27ca1f058`; EKS-88 RED `70396784c`, GREEN, see EKS-88.
+- **Review:** `docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md` (RV-1 … RV-11).
 - **Basis:**
   - DEC-1 §7.2–§7.4, §8;
   - S2 contract v1 rev 3.5 §2.2–§2.5;

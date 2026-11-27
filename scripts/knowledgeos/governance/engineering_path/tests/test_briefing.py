@@ -58,9 +58,9 @@ CONTEXTS = {
 }
 ALL_CONTEXTS = ("alpha", "alphabet", "beta", "global")
 
-# EKS-88 (review follow-up) RED marker: tests for the reviewed DEFECTS (RV-1 … RV-11).
-# Regression tests that protect behaviour already correct (RV-7) carry no marker.
-RED88 = pytest.mark.xfail(strict=True, reason="EKS-88 RED: review finding not yet fixed")
+# EKS-88 (review follow-up): stage A (RED, 70396784c) marked the tests for the reviewed
+# DEFECTS (RV-1 … RV-11) strict xfail; stage B removed the marker once all passed.
+# Regression tests that protect behaviour already correct (RV-7) were never marked.
 
 
 def _item(did, critical=True):
@@ -127,7 +127,7 @@ def _refusal(result, reason):
 
 # --- refusals: fail closed, never guess ---------------------------------------------
 
-@RED88  # RV-6: the catalogue is every context (DEC-1 §7.3), not only those with code
+# RV-6: the catalogue is every context (DEC-1 §7.3), not only those with code
 def test_nothing_supplied_is_refused_with_candidate_contexts():
     r = _refusal(_prepare(_req(task_text="do something")), "NOTHING_SUPPLIED")
     assert r.candidates == ALL_CONTEXTS
@@ -143,7 +143,7 @@ def test_absolute_traversal_or_empty_path_is_refused(path):
     _refusal(_prepare(_req(paths=(path,))), "INVALID_PATH")
 
 
-@RED88  # RV-6
+# RV-6
 def test_path_outside_every_code_path_is_refused():
     r = _refusal(_prepare(_req(paths=("src/Gamma/X.php",))), "UNRESOLVED_PATH")
     assert r.candidates == ALL_CONTEXTS
@@ -396,7 +396,6 @@ def _rich_package():
 
 # --- RV-1: nothing in the package is silently dropped -------------------------------
 
-@RED88
 def test_every_package_key_is_carried():
     raw = _rich_package()
     d = _prepare(_req(contexts=("alpha",)), packages=[raw]).to_dict()
@@ -406,7 +405,6 @@ def test_every_package_key_is_carried():
         assert d["package"].get(key) == value, f"package key {key!r} not carried unchanged"
 
 
-@RED88
 def test_every_item_key_is_carried():
     raw = _rich_package()
     d = _prepare(_req(contexts=("alpha",)), packages=[raw]).to_dict()
@@ -419,7 +417,6 @@ def test_every_item_key_is_carried():
             assert out.get(key) == value, f"{raw_item['id']}: key {key!r} not carried unchanged"
 
 
-@RED88
 def test_pilot_every_key_is_carried():
     raw = _pilot_raw()
     d = _pilot_briefing(contexts=(raw["scope"]["context"],)).to_dict()
@@ -433,7 +430,6 @@ def test_pilot_every_key_is_carried():
 
 # --- RV-2: no aliasing ----------------------------------------------------------------
 
-@RED88
 def test_output_does_not_alias_package_or_loader_data():
     raw = _rich_package()
     app = _application()
@@ -449,7 +445,6 @@ def test_output_does_not_alias_package_or_loader_data():
 
 # --- RV-3: unreadable sources become refusals ----------------------------------------
 
-@RED88
 @pytest.mark.parametrize("suffix", [".yaml", ".md"])
 def test_non_utf8_package_file_is_a_source_error(tmp_path, suffix):
     f = tmp_path / f"p{suffix}"
@@ -458,7 +453,6 @@ def test_non_utf8_package_file_is_a_source_error(tmp_path, suffix):
         _adapter().read_package_file(f)
 
 
-@RED88
 def test_non_utf8_context_schema_is_a_source_error(tmp_path):
     f = tmp_path / "contexts.yaml"
     f.write_bytes(b"\xff\xfe\x00")
@@ -477,7 +471,6 @@ def test_source_error_from_the_package_loader_is_refused():  # RV-7 regression
 
 # --- RV-4: malformed requests are refused, not crashed or mis-iterated --------------
 
-@RED88
 @pytest.mark.parametrize("kwargs", [
     {"contexts": "alpha"},                 # bare string, would iterate letter by letter
     {"paths": "src/Alpha/X.php"},
@@ -493,7 +486,6 @@ def test_malformed_request_is_refused_as_invalid_request(kwargs):
 
 # --- RV-5: a reference held by another context's package is a scope disagreement ----
 
-@RED88
 def test_reference_held_by_another_package_is_conflicting_scope_naming_both():
     pkgs = [_package("alpha"), _package("beta", items=[_item("D-3")])]
     r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3",)), packages=pkgs), "CONFLICTING_SCOPE")
@@ -502,7 +494,6 @@ def test_reference_held_by_another_package_is_conflicting_scope_naming_both():
 
 # --- RV-6: the refusal returns the catalogue: name plus one-line scope (DEC-1 §7.3) -
 
-@RED88
 def test_refusal_catalogue_gives_name_and_scope_for_every_candidate():
     r = _refusal(_prepare(_req(task_text="anything")), "NOTHING_SUPPLIED")
     d = r.to_dict()
@@ -555,14 +546,12 @@ def test_duplicate_inputs_resolve_deterministically():
 
 # --- RV-9: provenance is never silently transformed ----------------------------------
 
-@RED88
 def test_numeric_reviewed_at_commit_is_malformed():
     bad = _package()
     bad["reviewed_at_commit"] = 123456  # e.g. YAML reading an unquoted all-digit (or octal) hash
     _refusal(_prepare(_req(contexts=("alpha",)), packages=[bad]), "MALFORMED_PACKAGE")
 
 
-@RED88
 def test_boolean_line_number_is_malformed():
     item = _item("D-1")
     item["provenance"]["line"] = True
@@ -571,12 +560,10 @@ def test_boolean_line_number_is_malformed():
 
 # --- RV-11: unsupported path forms are refused, never normalised permissively -------
 
-@RED88
 def test_dot_slash_request_path_is_invalid():
     _refusal(_prepare(_req(paths=("./src/Alpha/X.php",))), "INVALID_PATH")
 
 
-@RED88
 @pytest.mark.parametrize("code_path", ["./src/Alpha", "/src/Alpha", "src/../Alpha", "src\\Alpha"])
 def test_unnormalised_schema_code_path_is_a_source_error(code_path):
     schema = {"contexts": {"alpha": {"code_path": code_path, "description": "a"}}}
