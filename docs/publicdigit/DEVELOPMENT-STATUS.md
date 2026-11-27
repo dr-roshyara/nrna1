@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `0e22de394` (2026-11-27): docs(governance): GB-1 post-merge main-tree verification (Architecture with database: only the 4 known failures; PostgreSQL 547 and unit 947 with only the pre-existing legacy failures, identical to baseline); PBDIGIT-420 DONE (D-432, merge ff7adc131); guide, plan, status, roadmap, context and session log updated (PBDIGIT-420) |
-| Commits | 375 ahead of `origin/election-flow-updated` |
+| HEAD | `2b1766020` (2026-11-27): docs(eks): EKS-83 DONE — risk tier R2 (package.json; commission as EP-01 plan), disposition of GF-1/2/3, NF-9, NF-12, EF-5, EF-8 and review §6 (a)-(c) (sources-opened deferred to EKS-85, not observable here), end-to-end evidence, recorded mutation run (control 134 passed; 11/11 killed; exact changes), residual risks; EKS-85 carries the agent-use note; index, context and session log (EKS-83) |
+| Commits | 389 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
-| Next free decision number | D-433 |
+| Next free decision number | D-434 |
 | Backlog items | 267: open 166 · done 65 · other 36 |
 <!-- AUTO-STATUS:END -->
 
@@ -117,7 +117,9 @@
 - [x] GB-1 independent review: ACCEPT WITH CHANGES (2 major, 5 minor, 3 nits) → **follow-up done** (`26c0f717a`; planted faults F5 … F8 caught)
 - [x] **GB-1 ACCEPTED (D-432), MERGED (`ff7adc131`) and verified in the main tree** (Architecture: only the 4 known failures; PostgreSQL 547 and unit 947, with only the pre-existing legacy failures). **PBDIGIT-420 DONE**
 - [x] **S-6 plan Rev 2 written** (plan §14): S-6c-1, S-6c-2, S-6e-1, S-6e-2; Principal decisions Q-1, Q-4 … Q-8 pending
-- [ ] Rev 2 approved → S-6c-1 (founding step 6) first
+- [x] Rev 2 **approved (D-433)**
+- [x] **S-6c-1 (founding step 6) implemented test-first** in worktree `../nrna1-s6c1` (`64dcb8e03`, evidence `9b64e6a57`): end-to-end 4 and PostgreSQL regression 323 OK; planted faults F1 … F7 caught
+- [ ] S-6c-1 independent review → acceptance → merge
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -308,6 +310,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): D-433 (S-6 Rev 2 approved). S-6c-1, founding step 6, implemented test-first in a worktree** (branch `platform/s6c1-founding-step-6`, 5 commits + evidence `9b64e6a57`).
+  - **What:** provisioning files the founding documents (GB-1), gets the registrar's reference R, records the founding registrar as R, logs the op id, issues and delivers the one-time code (development file delivery, `.test` only).
+  - **How:** it runs in the dedicated provisioning process, routed to its one organisation, with the submission on standard input only.
+  - **Locks:** four (environment + allow-list, provisioning, delivery, Identity).
+  - **Guards:** 11 cross-context import exceptions recorded under D-433.
+  - **Tests:** end-to-end 4, regression 323 PostgreSQL; planted faults F1 … F7 caught.
+  - **Status:** independent review and acceptance pending; merge NOT authorised.
 
 - **2026-11-27 (PBDIGIT-420 → DONE; Session A): D-432 — GB-1 accepted for development and test, MERGED (`ff7adc131`) and verified in the main tree.**
   - **Architecture against the database:** 431, only the 4 known PBDIGIT-358 failures.

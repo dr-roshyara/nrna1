@@ -69,7 +69,8 @@
   - end-to-end 4 OK; regression Platform + Identity + Governance PostgreSQL 323 OK;
   - unit 630 OK; worktree Architecture: no failures;
   - planted faults F1 … F7 caught.
-- [ ] S-6c-1 sub-step 5 (evidence, close-out) → independent review → acceptance → merge
+- [x] S-6c-1 sub-step 5: evidence `docs/publicdigit/platform/evidence/2026-11-27-pbdigit419-s6c1/` (commit `9b64e6a57`; tested-code hash `bfe48b8c…`); plan, status, roadmap and session log updated
+- [ ] S-6c-1 independent review → acceptance → merge → main-tree verification
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged

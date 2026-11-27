@@ -246,6 +246,19 @@ Make the first working journey's founding step work in development and test, for
 - **R-8:** Q-5's fixed entry later conflicts with S-3. Mitigation: S-3's plan must adopt `founding:registrar`; recorded as an S-3 dependency.
 - **R-9:** the published query widens Governance's published language. Mitigation: one query and one answer, named in the baseline, with a test.
 
+### 14.6a Progress (Rev 2)
+- [x] D-433: Rev 2 approved; S-6c-1 authorised.
+- [x] **S-6c-1 implemented test-first** on branch `platform/s6c1-founding-step-6` (base `7cacda7e2`):
+  - **commits:** `6e0522d9d`, `7bb568f24`, `c984e6774`, `e81743258`, `64dcb8e03`; evidence `9b64e6a57`;
+  - **tests:** end-to-end 4, regression 323 PostgreSQL, unit 630; worktree Architecture: no failures; planted faults F1 … F7 caught;
+  - **tested-code hash:** `bfe48b8c…`.
+- **Recorded design detail (within Q-4, not a new decision):**
+  - the submission reaches the dedicated process on its **standard input** only;
+  - founding step 6 is a **mode of the existing** `platform:prepare-organisation-database` command, so the "only this command is the dedicated process" guard stays intact;
+  - the Governance and Identity adapters are **one class each** (two in all), to keep the import exceptions to 11.
+- [ ] S-6c-1 independent review → acceptance → merge → main-tree verification.
+- [ ] S-6c-2, S-6e-1, S-6e-2: each needs its own go.
+
 ### 14.7 Next actions
 1. **The Principal decides Q-1 and Q-4 … Q-8**, and approves Rev 2 or asks for changes.
 2. On approval: S-6c-1 in its own worktree, RED first.
