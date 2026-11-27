@@ -568,3 +568,112 @@ def test_dot_slash_request_path_is_invalid():
 def test_unnormalised_schema_code_path_is_a_source_error(code_path):
     schema = {"contexts": {"alpha": {"code_path": code_path, "description": "a"}}}
     _refusal(_prepare(_req(contexts=("alpha",)), contexts=schema), "SOURCE_UNAVAILABLE")
+
+
+# =====================================================================================
+# EKS-89: EKS-88 review follow-up (docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md)
+# Defects carry RED89 (strict xfail); regression tests for correct behaviour carry no marker.
+# =====================================================================================
+
+RED89 = pytest.mark.xfail(strict=True, reason="EKS-89 RED: review finding not yet fixed")
+
+
+def _two_packages():
+    return [_package("alpha"), _package("beta", items=[_item("D-3")])]  # alpha holds D-1, D-2; beta holds D-3
+
+
+# --- NF-1: the refusal echo is always serialisable, deterministic and never aliases ---
+
+@RED89
+@pytest.mark.parametrize("kwargs", [
+    {"contexts": {"beta", "alpha"}},             # a set: unordered and not JSON
+    {"paths": frozenset({"src/Alpha/X.php"})},
+    {"refs": ({"D-1"},)},                         # a set inside a list
+    {"contexts": ("alpha", object())},            # an arbitrary object
+])
+def test_invalid_request_echo_is_serialisable_and_deterministic(kwargs):
+    first = _refusal(_prepare(_req(**kwargs)), "INVALID_REQUEST")
+    text = json.dumps(first.to_dict(), sort_keys=True)          # must not raise
+    again = json.dumps(_refusal(_prepare(_req(**kwargs)), "INVALID_REQUEST").to_dict(), sort_keys=True)
+    assert text == again
+
+
+@RED89
+def test_invalid_request_echo_does_not_alias_the_caller_object():
+    caller = {"alpha"}
+    echoed = _refusal(_prepare(_req(contexts=caller)), "INVALID_REQUEST").to_dict()["request"]["contexts"]
+    assert echoed is not caller
+    assert echoed == {"type": "set", "items": ["alpha"]}
+
+
+def test_valid_request_echo_is_unchanged():  # regression: valid lists echo as plain lists
+    d = _prepare(_req(task_text="t", contexts=("alpha",), refs=("D-1",))).to_dict()["request"]
+    assert d == {"task_text": "t", "contexts": ["alpha"], "paths": [], "refs": ["D-1"]}
+
+
+# --- NF-2: "held by another package" and "held by no package" are never conflated ----
+# Precedence (both branches): a reference held by NO package wins -> UNRESOLVED_REFERENCE,
+# because it cannot be resolved by choosing any context (DEC-1 §7.3); the message still
+# names every reference with its true state.
+
+@RED89
+def test_with_context_a_reference_held_nowhere_wins_and_both_states_are_named():
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3", "D-99")), packages=_two_packages()),
+                 "UNRESOLVED_REFERENCE")
+    assert "D-99" in r.message and "no package" in r.message
+    assert "D-3" in r.message and "beta" in r.message
+    assert set(r.candidates) == {"alpha", "beta"}
+
+
+@RED89
+def test_refs_only_a_reference_held_nowhere_wins_and_both_states_are_named():
+    r = _refusal(_prepare(_req(refs=("D-3", "D-99")), packages=_two_packages()), "UNRESOLVED_REFERENCE")
+    assert "D-99" in r.message and "no package" in r.message
+    assert "D-3" in r.message and "beta" in r.message
+
+
+@RED89
+def test_every_reference_held_nowhere_is_named_not_only_the_first():
+    r = _refusal(_prepare(_req(refs=("D-98", "D-99")), packages=_two_packages()), "UNRESOLVED_REFERENCE")
+    assert "D-98" in r.message and "D-99" in r.message
+
+
+def test_reference_held_only_elsewhere_stays_conflicting_scope():  # regression (RV-5)
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-1", "D-3")), packages=_two_packages()),
+                 "CONFLICTING_SCOPE")
+    assert set(r.candidates) == {"alpha", "beta"} and "D-3" in r.message and "D-1" not in r.message.split("(")[0]
+
+
+# --- NF-8: regression tests for paths the review's probes showed untested -------------
+
+def test_schema_code_path_with_trailing_slash_resolves():  # P2
+    schema = {"contexts": {"alpha": {"code_path": "src/Alpha/", "description": "a"}}}
+    b = _prepare(_req(paths=("src/Alpha/X.php",)), contexts=schema)
+    assert b.context == "alpha" and "code_path src/Alpha)" in b.resolution[0]
+
+
+def test_item_commit_must_be_text():  # P3
+    item = _item("D-1")
+    item["provenance"]["commit"] = 1234567
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[_package(items=[item])]), "MALFORMED_PACKAGE")
+
+
+def test_scope_line_prefers_description_over_label():  # P7
+    schema = {"contexts": {"alpha": {"code_path": "src/Alpha", "label": "Alpha", "description": "Alpha things."}}}
+    r = _refusal(_prepare(_req(task_text="x"), contexts=schema), "NOTHING_SUPPLIED")
+    assert r.to_dict()["candidates"] == [{"context": "alpha", "scope": "Alpha things."}]
+
+
+def test_refs_only_unresolved_reference_offers_the_contexts_that_have_packages():  # P9
+    r = _refusal(_prepare(_req(refs=("D-99",)), packages=_two_packages()), "UNRESOLVED_REFERENCE")
+    assert r.candidates == ("alpha", "beta")
+
+
+# --- NF-7: provenance line numbers start at 1 ---------------------------------------
+
+@RED89
+@pytest.mark.parametrize("line", [0, -5])
+def test_provenance_line_below_one_is_malformed(line):
+    item = _item("D-1")
+    item["provenance"]["line"] = line
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[_package(items=[item])]), "MALFORMED_PACKAGE")
