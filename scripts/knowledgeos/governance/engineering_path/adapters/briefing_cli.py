@@ -252,11 +252,16 @@ def run(args: argparse.Namespace) -> int:
     except Exception:  # noqa: BLE001 — reported, not swallowed (EKS-91, HF-2/HF-9)
         return _internal_error()
 
-    # DELIVERY BOUNDARY (EKS-92, JF-1). Order: encode for the real stdout -> record "prepared"
-    # -> write output -> on write failure, record "output_failed". Not transactional.
+    # DELIVERY BOUNDARY (EKS-92, JF-1; EKS-93). Order: stdout available -> encode for the real
+    # stdout -> record "prepared" -> write + flush -> on failure, record "output_failed" and
+    # discard the buffered output. Not transactional.
+    if sys.stdout is None:   # EKS-93, KF-2: started with fd 1 closed; detected before recording
+        print("error: standard output is closed or unavailable (no briefing, no observation)", file=sys.stderr)
+        return 2
     encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    errors = getattr(sys.stdout, "errors", None) or "strict"   # EKS-93, KF-8: the stream's own error mode
     try:
-        output.encode(encoding)
+        output.encode(encoding, errors)
     except (UnicodeEncodeError, LookupError):
         print(f"error: the result cannot be represented in this output's encoding ({encoding}); "
               "set PYTHONIOENCODING=utf-8 (no briefing, no observation)", file=sys.stderr)
@@ -273,24 +278,47 @@ def run(args: argparse.Namespace) -> int:
         sys.stdout.write(output)
         sys.stdout.flush()
     except (OSError, ValueError) as exc:   # e.g. disk full, broken pipe, closed stream
-        _record_output_failed(args.observations, briefing_id, head, result, exc)
-        print(f"error: the result could not be written to standard output ({exc}); "
-              "the observation records event 'output_failed'", file=sys.stderr)
+        recorded = _record_output_failed(args.observations, briefing_id, head, result, exc)
+        _discard_buffered_stdout()   # EKS-93, KF-1: no second failure at interpreter shutdown (exit 120)
+        print(f"error: the result could not be written to standard output ({exc})"
+              + ("; the observation records event 'output_failed'" if recorded else ""), file=sys.stderr)
         return 2
     return 1 if isinstance(result, Refusal) else 0
 
 
+def _discard_buffered_stdout() -> None:
+    """After a failed write or flush, output may remain in sys.stdout's buffer, and the
+    interpreter's own flush at shutdown would fail again and force exit 120 (EKS-93, KF-1).
+    Python's documented remedy (the SIGPIPE note in the `signal` docs): point fd 1 at
+    os.devnull, so that remaining flush succeeds harmlessly. Streams without a file
+    descriptor (test doubles) need nothing; any failure here leaves the earlier exit code."""
+    try:
+        fd = sys.stdout.fileno()
+    except (AttributeError, OSError, ValueError):
+        return
+    try:
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        try:
+            os.dup2(devnull, fd)
+        finally:
+            os.close(devnull)
+    except OSError:
+        return
+
+
 def _record_output_failed(path: Path, briefing_id: str, head: str, result: Briefing | Refusal,
-                          exc: BaseException) -> None:
+                          exc: BaseException) -> bool:
     record = {"schema": OBSERVATION_SCHEMA, "event": "output_failed", "briefing_id": briefing_id,
               "observed_at": _now(), "head_commit": head, "agent_use": AGENT_USE,
               "outcome": "refusal" if isinstance(result, Refusal) else "briefing",
               "error": type(exc).__name__}
     try:
         _append_line(path, _encode_line(record))
-    except Exception:  # noqa: BLE001 — best effort; stated on stderr, never silent
+        return True
+    except Exception:  # noqa: BLE001 — best effort; stated on stderr, never silent (EKS-93, KF-6)
         print("error: the 'output_failed' record could not be written either; the log's 'prepared' "
               "line for this briefing_id is NOT followed by a delivery-failure record", file=sys.stderr)
+        return False
 
 
 def _internal_error() -> int:

@@ -609,13 +609,11 @@ def test_undecodable_path_options_are_usage_errors(capsys, env, option):  # regr
 # EKS-93: EKS-92 review follow-up (docs/eks/architecture/brainstorming/20261128-0500-eks-92-independent-review.md)
 # KF-1/KF-2 are verified with REAL SUBPROCESSES (an in-process stdout stand-in cannot model
 # Python's buffered stdout and its flush at interpreter shutdown, which is how KF-1 escaped).
-# Defect tests carry RED93 (strict xfail) until fixed; regression tests carry no marker.
+# Stage B (RED, 67fbadcb1) marked the defect tests strict xfail; stage C (GREEN) removed it.
 # =====================================================================================
 
 import os as _os  # noqa: E402
 import subprocess as _subprocess  # noqa: E402
-
-RED93 = pytest.mark.xfail(strict=True, reason="EKS-93 RED: review finding not yet fixed")
 LAUNCHER = Path(__file__).resolve().parents[1] / "eks_path.py"
 needs_dev_full = pytest.mark.skipif(not _os.path.exists("/dev/full"), reason="/dev/full is Linux-specific")
 
@@ -631,7 +629,6 @@ def _subprocess_run(env, *extra, stdout=None, preexec_fn=None):
 
 # --- KF-1: output failure exits 2, also when the output is small (buffered) ------------
 
-@RED93
 @needs_dev_full
 def test_small_refusal_to_a_full_disk_exits_2_and_records_output_failed(env):
     with open("/dev/full", "w") as full:
@@ -642,7 +639,6 @@ def test_small_refusal_to_a_full_disk_exits_2_and_records_output_failed(env):
         ("prepared", "refusal"), ("output_failed", "refusal")]
 
 
-@RED93
 @needs_dev_full
 def test_small_briefing_to_a_full_disk_exits_2(env):
     with open("/dev/full", "w") as full:
@@ -668,7 +664,6 @@ def test_successful_subprocess_briefing_exits_0_with_one_line(env):  # regressio
 
 # --- KF-2: closed stdout is a boundary error, detected before anything is recorded ------
 
-@RED93
 def test_closed_stdout_is_a_boundary_error_without_observation(env):
     proc = _subprocess_run(env, "--context", "alpha", preexec_fn=lambda: _os.close(1))
     assert proc.returncode == 2, proc.stderr
@@ -678,7 +673,6 @@ def test_closed_stdout_is_a_boundary_error_without_observation(env):
 
 # --- KF-4: Markdown never drops content of described mappings ------------------------
 
-@RED93
 def test_markdown_renders_a_decision_with_a_non_string_key_faithfully(capsys, env):
     (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n  1: extra\n"),
                                       encoding="utf-8")
@@ -686,9 +680,9 @@ def test_markdown_renders_a_decision_with_a_non_string_key_faithfully(capsys, en
     assert rc == 0
     assert "### D-1 (invariant)" in out and "Clause of D-1." in out
     assert "`docs/record.md:1` at `abc1234`" in out and "None" not in out
+    assert "non-text keys (see the JSON output): 1 (int)" in out   # surfaced, not dropped (added at GREEN)
 
 
-@RED93
 def test_markdown_renders_a_conflict_with_a_non_string_key_faithfully(capsys, env):
     (env / "package.yaml").write_text(
         PACKAGE.replace("conflicts: []", "conflicts:\n- {id: C-1, status: UNRESOLVED, text: two rulings disagree, 2: x}"),
@@ -715,7 +709,6 @@ def test_markdown_shows_ordinary_conflict_text(capsys, env):  # regression (revi
 
 # --- KF-6: stderr never claims a record that could not be written ---------------------
 
-@RED93
 def test_unwritable_output_failed_record_is_not_claimed_on_stderr(capsys, env, monkeypatch):
     from knowledgeos.governance.engineering_path.adapters import briefing_cli
     calls = {"n": 0}
@@ -760,7 +753,6 @@ def test_closed_stream_value_error_on_write_records_output_failed(capsys, env, m
 
 # --- KF-8: the stdout's own error mode is respected ----------------------------------
 
-@RED93
 def test_lossy_stdout_error_mode_chosen_by_the_caller_is_respected(capsys, env, monkeypatch):
     (env / "package.yaml").write_text(PACKAGE + "note: café\n", encoding="utf-8")
     fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii", errors="replace")

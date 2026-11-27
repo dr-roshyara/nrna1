@@ -73,10 +73,28 @@ def _entries(value: Any) -> list[Any]:
     return [] if value is None else [value]
 
 
+def _view(value: Any) -> Any:
+    """EKS-93, KF-4: a DISPLAY view of a described mapping ({"type": "mapping", "entries": ...},
+    produced for mappings with a non-string key). Text keys read as themselves; other keys
+    as e.g. "1 (int)", so `id`, `provenance` and `extract` are found again instead of rendering
+    as None. Display only: the JSON keeps the described form (canonical)."""
+    if isinstance(value, Mapping) and value.get("type") == "mapping" and isinstance(value.get("entries"), list):
+        return {(e.get("key") if e.get("key_type") == "str" else f"{e.get('key')} ({e.get('key_type')})"): e.get("value")
+                for e in value["entries"] if isinstance(e, Mapping)}
+    return value
+
+
+def _non_text_keys(value: Any) -> list[str]:
+    if isinstance(value, Mapping) and value.get("type") == "mapping" and isinstance(value.get("entries"), list):
+        return [f"{e.get('key')} ({e.get('key_type')})" for e in value["entries"]
+                if isinstance(e, Mapping) and e.get("key_type") != "str"]
+    return []
+
+
 def _clauses(item: Mapping[str, Any]) -> list[str]:
     lines = []
     for clause in item.get("extract") or []:
-        lines.append(f"> {clause.get('text')}")
+        lines.append(f"> {_view(clause).get('text') if isinstance(_view(clause), Mapping) else clause}")
     return lines
 
 
@@ -102,14 +120,18 @@ def render_markdown(document: Mapping[str, Any]) -> str:
              "## Notices", "", *[f"- {n}" for n in result["notices"]], "",
              "## Resolution", "", *[f"- {r}" for r in result["resolution"]], "",
              f"## Critical items ({len(result['critical'])})", ""]
-    for item in result["critical"]:
-        prov = item.get("provenance") or {}
+    for raw_item in result["critical"]:
+        item = _view(raw_item)
+        prov = _view(item.get("provenance") or {})
         lines += [f"### {item.get('id')} ({item.get('kind')})", "",
                   f"Source: `{prov.get('file')}:{prov.get('line')}` at `{prov.get('commit')}`", "",
                   *_clauses(item), "", f"Authority: {item.get('authority')}", ""]
+        if _non_text_keys(raw_item):   # surfaced, never dropped silently (EKS-93, KF-4)
+            lines += [f"_Fields with non-text keys (see the JSON output): {', '.join(_non_text_keys(raw_item))}_", ""]
     lines += [f"## By reference ({len(result['by_reference'])})", ""]
-    lines += [f"- {i.get('id')}: `{i.get('source')}`" for i in result["by_reference"]] or ["- (none)"]
-    conflicts, gaps = _entries(result.get("conflicts")), _entries(result.get("gaps"))
+    lines += [f"- {_view(i).get('id')}: `{_view(i).get('source')}`" for i in result["by_reference"]] or ["- (none)"]
+    conflicts = [_view(c) for c in _entries(result.get("conflicts"))]
+    gaps = [_view(g) for g in _entries(result.get("gaps"))]
     lines += ["", f"## Conflicts ({len(conflicts)})", ""]
     lines += [f"- {c.get('id', '?')}: {c.get('status', '')} {c.get('text', '')}".rstrip()
               if isinstance(c, Mapping) else f"- {c}" for c in conflicts] or ["- (none)"]
