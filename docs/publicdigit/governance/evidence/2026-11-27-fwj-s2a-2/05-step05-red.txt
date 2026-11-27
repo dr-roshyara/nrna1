@@ -1,0 +1,19 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.E                                                                  2 / 2 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterAttestationLookupTest::test_s2a2_every_not_found_cause_gives_no_such_attestation
+LogicException: S-2a-2: not yet specified (plan step 5)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/RegisterAttestationLookup.php:36
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:19
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:41
+
+ERRORS!
+Tests: 2, Assertions: 4, Errors: 1.

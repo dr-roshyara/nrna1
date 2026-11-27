@@ -1,0 +1,48 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................................................................. 65 / 73 ( 89%)
+EEEEEEE.                                                          73 / 73 (100%)
+
+Time: 00:00.038, Memory: 14.00 MB
+
+There were 7 errors:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_it_attests_exactly_the_same_package_snapshot_and_fingerprints
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:172
+
+2) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "another package" ('pkg-2026-11-26-002', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90', 'snap-001', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+3) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "another package fingerprint" ('pkg-2026-11-26-001', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0', 'snap-001', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+4) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "another snapshot" ('pkg-2026-11-26-001', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90', 'snap-002', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+5) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "another snapshot fingerprint" ('pkg-2026-11-26-001', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90', 'snap-001', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+6) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "package id in another case" ('PKG-2026-11-26-001', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90', 'snap-001', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+7) Tests\Unit\Contexts\Governance\Domain\Organisational\RegisterAttestationTest::test_s2a2_any_single_difference_means_it_does_not_attest with data set "snapshot id in another case" ('pkg-2026-11-26-001', 'sha256:a1b2c3d4e5f60718293a4b...7e8f90', 'SNAP-001', 'sha256:0f1e2d3c4b5a69788796a5...d2e1f0')
+Error: Call to undefined method App\Contexts\Governance\Domain\Organisational\RegisterAttestation::attests()
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/RegisterAttestationTest.php:191
+
+ERRORS!
+Tests: 73, Assertions: 74, Errors: 7.

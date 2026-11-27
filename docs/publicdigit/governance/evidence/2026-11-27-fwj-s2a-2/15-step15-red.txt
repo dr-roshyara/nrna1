@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..........F                                                       11 / 11 (100%)
+
+Time: 00:00.027, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_an_authorised_answer_carries_the_organ_part_fields_and_echoes_the_day
+Failed asserting that null is identical to 'board'.
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:163
+
+FAILURES!
+Tests: 11, Assertions: 58, Failures: 1, Warnings: 1.

@@ -1,0 +1,19 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...........E                                                      12 / 12 (100%)
+
+Time: 00:00.026, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_unreadable_stored_attestation_content_gives_unknown
+LogicException: S-2a-2: not yet specified (plan step 16)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:41
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:179
+
+ERRORS!
+Tests: 12, Assertions: 245, Errors: 1.

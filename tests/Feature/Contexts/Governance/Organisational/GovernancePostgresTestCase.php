@@ -140,6 +140,25 @@ abstract class GovernancePostgresTestCase extends MembershipPostgresTestCase
         return $recorded;
     }
 
+    /**
+     * S-2a-2 (plan rev 6 §4): a register-attestation part with ANY competence evaluation, an asserted one included
+     * (seedResolution seeds worked-out parts only). The sitting is the resolution's own, as an asserted part requires.
+     *
+     * @param \Closure(SittingRef): CompetenceEvaluation $evaluation
+     * @param array<string, string> $content the six attested fields
+     */
+    protected function seedAttestation(string $organisation, Organ $organ, string $resolution, string $part, int $decisionDay, int $effectiveOn,
+        \Closure $evaluation, array $content): Resolution
+    {
+        $sitting = SittingRef::of('sitting-' . $resolution, Day::of($decisionDay), 'evidence:minutes-' . $resolution);
+        $recorded = Resolution::record(ResolutionId::fromString($resolution), TenantId::fromString($organisation), $organ->id(), $sitting, Day::of($decisionDay),
+            ['evidence:procedure-' . $resolution], PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'),
+            [Part::of(PartId::fromString($part), PartType::AttestRegisterPackage, $content, Day::of($effectiveOn), $evaluation($sitting))], $organ);
+        $this->store($organisation)->commit(TenantId::fromString($organisation), IdempotencyKey::fromString('seed-' . $resolution), 'seed', new Changes(resolutions: [$recorded]), null);
+
+        return $recorded;
+    }
+
     protected function organ(string $organisation, string $id = 'cc'): Organ
     {
         return $this->store($organisation)->findOrgan(TenantId::fromString($organisation), OrganId::fromString($id)) ?? throw new \LogicException('no organ ' . $id);

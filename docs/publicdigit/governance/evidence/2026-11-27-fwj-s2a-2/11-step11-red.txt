@@ -1,0 +1,40 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..EEEE                                                              6 / 6 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There were 4 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_a_mismatch_in_any_supplied_value_is_not_authorised with data set "package" (['pkg-002'])
+LogicException: S-2a-2: not yet specified (plan step 11)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:47
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:75
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_a_mismatch_in_any_supplied_value_is_not_authorised with data set "package fingerprint" (['sha256:bbbbbbbbbbbbbbbbbbbbbb...bbbbbb'])
+LogicException: S-2a-2: not yet specified (plan step 11)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:47
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:75
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_a_mismatch_in_any_supplied_value_is_not_authorised with data set "snapshot" (['snap-002'])
+LogicException: S-2a-2: not yet specified (plan step 11)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:47
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:75
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_a_mismatch_in_any_supplied_value_is_not_authorised with data set "snapshot fingerprint" (['sha256:aaaaaaaaaaaaaaaaaaaaaa...aaaaaa'])
+LogicException: S-2a-2: not yet specified (plan step 11)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:47
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:75
+
+ERRORS!
+Tests: 6, Assertions: 20, Errors: 4.

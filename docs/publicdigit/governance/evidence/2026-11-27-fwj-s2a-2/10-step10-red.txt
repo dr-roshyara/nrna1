@@ -1,0 +1,19 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.E                                                                  2 / 2 (100%)
+
+Time: 00:00.024, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_every_not_found_cause_gives_not_authorised_no_such_attestation
+LogicException: S-2a-2: not yet specified (plan step 10)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:40
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:44
+
+ERRORS!
+Tests: 2, Assertions: 4, Errors: 1.

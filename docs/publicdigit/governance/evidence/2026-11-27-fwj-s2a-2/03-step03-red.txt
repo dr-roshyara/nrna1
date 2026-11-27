@@ -1,0 +1,32 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..EEEE                                                              6 / 6 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There were 4 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_a_malformed_request_is_refused_before_any_read with data set "empty resolution ref" ('', 'p-att', 41)
+Error: Call to undefined method App\Contexts\Governance\Application\Organisational\RegisterAttestationLookup::find()
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:59
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_a_malformed_request_is_refused_before_any_read with data set "blank resolution ref" ('   ', 'p-att', 41)
+Error: Call to undefined method App\Contexts\Governance\Application\Organisational\RegisterAttestationLookup::find()
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:59
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_a_malformed_request_is_refused_before_any_read with data set "empty part ref" ('res-1', '', 41)
+Error: Call to undefined method App\Contexts\Governance\Application\Organisational\RegisterAttestationLookup::find()
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:59
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_a_malformed_request_is_refused_before_any_read with data set "negative day" ('res-1', 'p-att', -1)
+Error: Call to undefined method App\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheck::check()
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:65
+
+ERRORS!
+Tests: 6, Assertions: 6, Errors: 4.

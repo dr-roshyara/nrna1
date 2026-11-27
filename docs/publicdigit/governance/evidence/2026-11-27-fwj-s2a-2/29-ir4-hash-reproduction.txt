@@ -1,0 +1,5 @@
+IR-4 reproduction of 28-tested-code-diff.sha256, before any remediation change (2026-11-27):
+command: bash docs/publicdigit/governance/evidence/2026-11-27-fwj-s2a-2/tested-diff-hash.sh en_US.UTF-8   (from the worktree root)
+result:   b4120b6e52ca4390ad937ede28a4bc4c62bbd012e7b00096921bc2af94aeb4e9  -
+original: b4120b6e52ca4390ad937ede28a4bc4c62bbd012e7b00096921bc2af94aeb4e9  -
+LC_ALL=C (for contrast, a different collation): be5c402ebdf39821c4109c57cc17d6e449203b51fd7e9ea69d4454e08d1a8b99  -

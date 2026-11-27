@@ -1,0 +1,20 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDED                                                             7 / 7 (100%)
+
+Time: 00:19.416, Memory: 26.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresRegisterAttestationReadSideTest::test_s2a2_reading_records_no_governance_fact
+TypeError: Tests\Feature\Contexts\Governance\Organisational\PostgresRegisterAttestationReadSideTest::check(): Argument #1 ($organisation) must be of type string, int given, called in <worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresRegisterAttestationReadSideTest.php on line 176
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresRegisterAttestationReadSideTest.php:88
+<worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresRegisterAttestationReadSideTest.php:176
+
+ERRORS!
+Tests: 7, Assertions: 24, Errors: 1, Deprecations: 1.

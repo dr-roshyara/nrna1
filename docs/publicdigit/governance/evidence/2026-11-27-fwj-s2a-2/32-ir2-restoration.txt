@@ -1,0 +1,6 @@
+IR-2 regression-sensitivity check (planted by hand, then restored by hand):
+fault: decisionDay built from $resolution->sitting()->date instead of $resolution->decisionDate(), in RegisterAttestationLookup.php:54 and AttestedMembershipAuthorityCheck.php:102
+with the fault: exactly the 2 new IR-2 tests fail (31-ir2-planted-sitting-date-regression.txt); all 25 earlier tests in those files pass, which is the gap IR-2 found
+file hashes (first 16 hex) before: fe550284491a1fbf 5ac183bfee3e9563
+file hashes (first 16 hex) after:  fe550284491a1fbf 5ac183bfee3e9563  -> identical
+residue: app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:0 app/Contexts/Governance/Application/Organisational/RegisterAttestationLookup.php:0 

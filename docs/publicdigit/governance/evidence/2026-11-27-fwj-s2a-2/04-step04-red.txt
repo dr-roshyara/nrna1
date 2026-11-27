@@ -1,0 +1,19 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+E                                                                   1 / 1 (100%)
+
+Time: 00:00.024, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterAttestationLookupTest::test_s2a2_an_unclosed_boundary_gives_unknown_and_reads_nothing
+LogicException: S-2a-2: not yet specified (plan step 4)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/RegisterAttestationLookup.php:31
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:19
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:28
+
+ERRORS!
+Tests: 1, Assertions: 0, Errors: 1.

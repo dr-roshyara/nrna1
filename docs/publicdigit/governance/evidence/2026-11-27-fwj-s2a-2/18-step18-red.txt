@@ -1,0 +1,25 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F..F........F.........                                            22 / 22 (100%)
+
+Time: 00:00.029, Memory: 14.00 MB
+
+There were 3 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AuthorityAnswerBasisKindTest::test_s2a2_the_tenure_shaped_factory_refuses_the_organ_part_kind
+Failed asserting that exception of type "InvalidArgumentException" is thrown.
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_the_designated_root_unit_editor_is_authorised_and_the_answer_explains_itself
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityBasisKind".
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:168
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FunctionalOfficeAuthorityCheckTest::test_a_term_recorded_from_evidence_is_authorised_as_recorded_from_evidence
+Failed asserting that null is identical to an object of class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityBasisKind".
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FunctionalOfficeAuthorityCheckTest.php:262
+
+FAILURES!
+Tests: 22, Assertions: 56, Failures: 3.
