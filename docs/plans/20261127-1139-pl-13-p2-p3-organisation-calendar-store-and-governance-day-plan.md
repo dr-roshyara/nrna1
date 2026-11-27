@@ -516,6 +516,11 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 - [x] P2 go (the Principal, 2026-11-27) → implemented and tested in worktree branch `organisation/pl13-p2-calendar-store` (guide `organisation/03`); independent review and acceptance pending; merge NOT authorised.
   - **Implementation note, a deviation from §3 P2 forced by the code:** one `RoutedOrganisationCalendarStore` is impossible, because both P1 ports declare `find(TenantId)` with different return types. There are two routed adapters instead (`RoutedOrganisationTimeZoneRepository`, `RoutedEstablishedExistenceRepository`), with the same routing rule.
   - **Also:** both writes run in a transaction, because of Laravel's reconnect-and-retry outside one (evidence `05`).
+  - **Independent review of P2** (`6ac6b07a7`): ACCEPT WITH CHANGES; P2-1 (TRUNCATE) major, P2-2 … P2-10 minor or nit. All fixed in the worktree follow-up, test-first. The clock planted fault of §7 P2-8 is now recorded (evidence `19`, `20`). The follow-up's paths are tier R1.
+  - **Notes from the follow-up:**
+    - **I-3's "nothing is rewritten"** is enforced by the database (append-only, TRUNCATE included). **The version / settings coupling is enforced by the repository only** (P2-3).
+    - **The repository does not itself check a non-increasing `effective_from`:** the domain's `change()` refuses it before, and the trigger after (P2-9).
+- [ ] P2: Principal acceptance → merge (each a separate go)
 - [ ] P3b go
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)

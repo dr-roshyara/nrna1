@@ -15,7 +15,9 @@ use Psr\Log\LoggerInterface;
  * PL-13 P2 (plan Rev 2.3 §3 P2, §6 A; D-239, D-375, R2-3): the time-zone rules from PHP's installed IANA tzdb.
  *
  * - A zone is known when its identifier is one the installed tzdb lists (exact text; deprecated links included).
- *   Offset texts ("+02:00") and made-up names are not zones. No default zone, no UTC substitute.
+ *   Offset texts ("+02:00") and made-up names are not zones. No default zone, no UTC substitute. Note (review P2-10 b):
+ *   the tzdb itself lists some fixed-offset zones (e.g. `Etc/GMT+2`, `EST`); they are valid IANA identifiers and are
+ *   accepted as such — choosing one is the recorder's decision, not a default.
  * - `localDateOf` throws `ZoneRulesUnusable` (and writes ONE operator warning, here in Infrastructure) when the zone is
  *   no longer in the installed tzdb (e.g. removed by an upgrade) or the local year falls outside 1 … 9999.
  *   `isKnown` never warns: a mistyped id at the establish step is an ordinary refusal, not an operational fault.

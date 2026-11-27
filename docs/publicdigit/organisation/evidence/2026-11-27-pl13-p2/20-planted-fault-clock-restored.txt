@@ -1,0 +1,4 @@
+Restoration (manual edit back to the database reading). Hash check against the pre-fault hash:
+app/Contexts/Organisation/Infrastructure/Calendar/OrganisationDatabaseClock.php: OK
+microtime in code: 0
+OK (88 tests, 256 assertions)

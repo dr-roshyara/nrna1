@@ -12,12 +12,17 @@ use Illuminate\Support\Facades\DB;
  * - Every row belongs to this database's ONE organisation: organisation_id references organisation_identity
  *   (another organisation's calendar cannot be written here, as for the Membership and Governance tables).
  * - org_calendar_time_zones: one history per organisation with its optimistic version; the version only moves forward
- *   by exactly one, and a history is never deleted.
- * - org_calendar_time_zone_settings: append-only (no UPDATE, no DELETE); numbered 1, 2, 3 … per organisation; each
- *   later setting takes effect strictly after the previous one, no earlier than it is recorded, with a reason; the
+ *   by exactly one, and a history is never deleted or truncated.
+ * - org_calendar_time_zone_settings: append-only (no UPDATE, DELETE or TRUNCATE); numbered 1, 2, 3 … per organisation;
+ *   each later setting takes effect strictly after the previous one, no earlier than it is recorded, with a reason; the
  *   first takes effect when it is recorded (D-374) and has no reason.
- * - org_calendar_established_existence: at most one per organisation (primary key: D-378), never changed or deleted;
- *   at least one supporting reference (D-371); the basis is one of the two decided values.
+ * - **Not enforced here (review P2-3):** that the version equals the number of settings, and that a head has at least
+ *   one setting. The repository keeps them in step in one transaction (version compare-and-set + appended settings),
+ *   and `find()` fails closed on a history it cannot rebuild. A direct SQL write that bypasses the repository is not
+ *   prevented from bumping the version alone.
+ * - org_calendar_established_existence: at most one per organisation (primary key), and not changed, deleted or
+ *   truncated — in EP-01, **until a correction or challenge procedure exists** (D-378: an EP-01 restriction, not a
+ *   permanent invariant; D-371); at least one supporting reference (D-371); the basis is one of the two decided values.
  * - Instants are microseconds since 1970-01-01T00:00:00Z (bigint), the domain's `Instant`.
  * - Development and test only: production is locked (D-288, PL-06). This migration is NOT in the approval manifest;
  *   adding it belongs to PBDIGIT-414 or a successor, and signing to the Human Arb Chief (plan Rev 2.3 §8, N-2).
@@ -97,6 +102,11 @@ return new class extends Migration
             END $$
             SQL);
 
+        // Review P2-1: TRUNCATE bypasses row triggers, so each table also refuses it at statement level (as the Membership
+        // and Platform organisation tables do).
+        foreach (['org_calendar_time_zones', 'org_calendar_time_zone_settings', 'org_calendar_established_existence'] as $table) {
+            DB::statement("CREATE TRIGGER {$table}_no_truncate BEFORE TRUNCATE ON {$table} FOR EACH STATEMENT EXECUTE FUNCTION org_calendar_recorded_once()");
+        }
         DB::statement('CREATE TRIGGER org_calendar_time_zones_no_delete BEFORE DELETE ON org_calendar_time_zones FOR EACH ROW EXECUTE FUNCTION org_calendar_recorded_once()');
         DB::statement('CREATE TRIGGER org_calendar_time_zones_version_forward BEFORE UPDATE ON org_calendar_time_zones FOR EACH ROW EXECUTE FUNCTION org_calendar_version_forward()');
         DB::statement('CREATE TRIGGER org_calendar_time_zone_settings_appended BEFORE INSERT ON org_calendar_time_zone_settings FOR EACH ROW EXECUTE FUNCTION org_calendar_setting_appended()');

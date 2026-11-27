@@ -19,7 +19,8 @@ use Illuminate\Support\ServiceProvider;
  *
  * - The calendar ports → the ROUTED PostgreSQL adapters (the routed organisation's own database only; D-233, D-339),
  *   PHP's IANA zone rules, and the organisation DATABASE's clock (D-418).
- * - `OrganisationCalendarQuery` (published) resolves from these bindings.
+ * - `OrganisationCalendarQuery` (published) is not bound explicitly: the container autowires it from these bindings
+ *   (review P2-10 a; the provider test proves it resolves).
  * - **`CalendarAuthority` is NOT bound** (D-376, D-416): the calendar commands cannot be wired outside tests until the
  *   calendar-recording authority (planned with S-6) is decided and built.
  * - Development and test only (D-288), like the Governance organisational provider; production is locked.

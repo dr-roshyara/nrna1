@@ -1,0 +1,15 @@
+Review follow-up RED (P2-1, P2-2, P2-5, P2-6).
+(a) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\CalendarAdapterErrorClassesTest::test_a_programming_error_in_the_time_zone_repository_propagates
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\CalendarAdapterErrorClassesTest::test_a_programming_error_in_the_existence_repository_propagates
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\CalendarAdapterErrorClassesTest::test_a_programming_error_in_the_database_clock_propagates
+Tests: 88, Assertions: 257, Failures: 3.
+
+(b) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar
+Tests: 40, Assertions: 116, Failures: 2, Deprecations: 1.
+1) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarSchemaTest::test_no_calendar_table_can_be_truncated
+the database accepted: TRUNCATE org_calendar_time_zone_settings
+
+2) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarSchemaTest::test_the_setting_number_is_unique_by_the_primary_key_itself
+expected SQLSTATE 23505, got 23514: SQLSTATE[23514]: Check violation: 7 ERROR:  new row for relation "org_calendar_time_zone_settings" violates check constraint "org_calendar_time_zone_setti
+DETAIL:  Failing row contains (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, 1, Asia/Kathmandu, 1768046400000010, dup, actor, 1768046400000005). (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Ho

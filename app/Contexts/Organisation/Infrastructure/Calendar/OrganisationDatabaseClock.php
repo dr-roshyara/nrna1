@@ -10,6 +10,7 @@ use App\Contexts\Organisation\Domain\Calendar\Instant;
 use App\Contexts\Platform\Application\Published\RoutedOrganisation;
 use App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation;
 use App\Contexts\Platform\Infrastructure\Published\RoutedOrganisationConnection;
+use Illuminate\Database\QueryException;
 
 /**
  * PL-13 P2 (plan Rev 2.3 §3 P2, I-12; D-418): the organisation's "now" is ITS OWN DATABASE's clock —
@@ -36,7 +37,7 @@ final class OrganisationDatabaseClock implements OrganisationClock
 
         try {
             $row = $connection->selectOne('SELECT floor(extract(epoch FROM clock_timestamp()) * 1000000)::bigint AS us');
-        } catch (\Throwable $e) {
+        } catch (QueryException|\PDOException $e) {   // a database failure only; a programming error propagates (review P2-6)
             throw new CalendarStoreUnavailable('The organisation database clock cannot be read.', 0, $e);
         }
         if ($row === null || !is_numeric($row->us ?? null)) {

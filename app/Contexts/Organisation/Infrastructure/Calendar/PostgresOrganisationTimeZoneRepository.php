@@ -24,11 +24,17 @@ use Illuminate\Database\QueryException;
  * - `save($tz, null)` creates (version 1); a history that already exists → ConcurrentChange (primary key).
  * - `save($tz, $v)` advances the version from $v to $v+1 by compare-and-set; a stale $v → ConcurrentChange. Only the
  *   settings beyond the stored ones are inserted, and only when the stored ones are exactly the aggregate's first ones;
- *   otherwise ConcurrentChange and nothing is written (nothing is ever rewritten; the database refuses it too).
- * - `find` rebuilds the aggregate by replaying its own factories (`establish`, then `change` per later setting), so the
- *   domain's rules re-check every stored row; a stored history they reject is reported as `CalendarStoreUnavailable`
- *   (fail closed), never repaired or defaulted.
- * - Any other database failure → `CalendarStoreUnavailable`; a write runs in one transaction, so nothing partial stays.
+ *   otherwise ConcurrentChange and nothing is written (nothing is ever rewritten; the database refuses it too). The
+ *   version and the settings are kept in step HERE, in one transaction; the database does not tie them (review P2-3).
+ *   A non-increasing `effective_from` cannot reach this method: the domain's `change()` refuses it, and the database
+ *   trigger refuses it again after (review P2-9).
+ * - `find` reads the head and its settings in ONE statement, so in one snapshot (review P2-7), and rebuilds the
+ *   aggregate by replaying its own factories (`establish`, then `change`), so the domain's rules re-check every stored
+ *   row; a stored history they reject is `CalendarStoreUnavailable` (fail closed), never repaired or defaulted.
+ * - Error classes (review P2-6): a database failure (QueryException, PDOException) → `CalendarStoreUnavailable`; a
+ *   stored history the rules reject → `CalendarStoreUnavailable`; anything else is a programming error and propagates.
+ * - Both writes run in a transaction: outside one, Laravel silently reconnects and retries some refused statements on a
+ *   new session (evidence 05).
  */
 final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZoneRepository
 {
@@ -39,16 +45,24 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
     public function find(TenantId $organisation): ?VersionedTimeZone
     {
         try {
-            $head = $this->db->selectOne('SELECT version FROM org_calendar_time_zones WHERE organisation_id = ?', [$organisation->value()]);
-            if ($head === null) {
-                return null;
-            }
-            $rows = $this->settingRows($organisation);
-        } catch (\Throwable $e) {
+            $rows = $this->db->select(
+                'SELECT h.version, s.seq, s.zone_id, s.effective_from_us, s.reason, s.recorded_by, s.recorded_at_us
+                   FROM org_calendar_time_zones h
+                   LEFT JOIN org_calendar_time_zone_settings s ON s.organisation_id = h.organisation_id
+                  WHERE h.organisation_id = ?
+                  ORDER BY s.seq',
+                [$organisation->value()],
+            );
+        } catch (QueryException|\PDOException $e) {
             throw new CalendarStoreUnavailable('The time-zone store cannot be read.', 0, $e);
         }
+        if ($rows === []) {
+            return null;
+        }
 
-        return new VersionedTimeZone($this->rebuild($organisation, $rows), (int) $head->version);
+        $settings = array_values(array_filter($rows, static fn (object $row): bool => $row->seq !== null));
+
+        return new VersionedTimeZone($this->rebuild($organisation, $settings), (int) $rows[0]->version);
     }
 
     public function save(OrganisationTimeZone $timeZone, ?int $expectedVersion): void
@@ -69,7 +83,10 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
                 if ($advanced !== 1) {
                     throw new ConcurrentChange('stale version: the time-zone history changed since it was read');
                 }
-                $stored = $this->settingRows($timeZone->organisation());
+                $stored = $this->db->select(
+                    'SELECT seq, zone_id, effective_from_us, reason, recorded_by, recorded_at_us FROM org_calendar_time_zone_settings WHERE organisation_id = ? ORDER BY seq',
+                    [$organisation],
+                );
                 $settings = $timeZone->settings();
                 if (count($stored) > count($settings)) {
                     throw new ConcurrentChange('the stored history is longer than the one being saved');
@@ -81,25 +98,14 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
                 }
                 $this->insertSettings($organisation, $settings, count($stored));
             });
-        } catch (ConcurrentChange $e) {
-            throw $e;
         } catch (QueryException $e) {
-            if (self::state($e) === '23505') {
+            if ((string) ($e->errorInfo[0] ?? $e->getCode()) === '23505') {
                 throw new ConcurrentChange('a time-zone history already exists for this organisation', 0, $e);
             }
             throw new CalendarStoreUnavailable('The time-zone store cannot be written.', 0, $e);
-        } catch (\Throwable $e) {
+        } catch (\PDOException $e) {
             throw new CalendarStoreUnavailable('The time-zone store cannot be written.', 0, $e);
         }
-    }
-
-    /** @return list<object> */
-    private function settingRows(TenantId $organisation): array
-    {
-        return $this->db->select(
-            'SELECT seq, zone_id, effective_from_us, reason, recorded_by, recorded_at_us FROM org_calendar_time_zone_settings WHERE organisation_id = ? ORDER BY seq',
-            [$organisation->value()],
-        );
     }
 
     /** @param list<TimeZoneSetting> $settings */
@@ -113,7 +119,7 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
         }
     }
 
-    /** @param list<object> $rows */
+    /** @param list<object> $rows the settings, in seq order */
     private function rebuild(TenantId $organisation, array $rows): OrganisationTimeZone
     {
         try {
@@ -124,19 +130,19 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
             if ((int) $first->seq !== 1 || $first->reason !== null || (int) $first->effective_from_us !== (int) $first->recorded_at_us) {
                 throw new \UnexpectedValueException('the first stored setting is not an establishment');
             }
-            $tz = OrganisationTimeZone::establish($organisation, ZoneId::fromString($first->zone_id), ActorId::fromString($first->recorded_by), Instant::fromEpochMicros((int) $first->recorded_at_us));
+            $tz = OrganisationTimeZone::establish($organisation, ZoneId::fromString((string) $first->zone_id), ActorId::fromString((string) $first->recorded_by), Instant::fromEpochMicros((int) $first->recorded_at_us));
             foreach ($rows as $row) {
                 $tz = $tz->change(
-                    ZoneId::fromString($row->zone_id),
+                    ZoneId::fromString((string) $row->zone_id),
                     Instant::fromEpochMicros((int) $row->effective_from_us),
                     (string) $row->reason,
-                    ActorId::fromString($row->recorded_by),
+                    ActorId::fromString((string) $row->recorded_by),
                     Instant::fromEpochMicros((int) $row->recorded_at_us),
                 );
             }
 
             return $tz;
-        } catch (\Throwable $e) {
+        } catch (\UnexpectedValueException|\DomainException|\InvalidArgumentException $e) {   // InvalidCalendarValue, TimeZoneChangeRefused and ActorId's refusal are DomainExceptions
             throw new CalendarStoreUnavailable('The stored time-zone history does not satisfy the calendar rules.', 0, $e);
         }
     }
@@ -148,10 +154,5 @@ final class PostgresOrganisationTimeZoneRepository implements OrganisationTimeZo
             && $row->reason === $s->reason
             && $row->recorded_by === $s->recordedBy->value()
             && (int) $row->recorded_at_us === $s->recordedAt->epochMicros();
-    }
-
-    private static function state(QueryException $e): string
-    {
-        return (string) ($e->errorInfo[0] ?? $e->getCode());
     }
 }

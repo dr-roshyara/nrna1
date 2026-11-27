@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Contexts\Organisation\Calendar\Published;
 
-use App\Contexts\Organisation\Application\Calendar\CalendarStoreUnavailable;
 use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository;
 use App\Contexts\Organisation\Application\Calendar\Ports\VersionedTimeZone;
 use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRules;
@@ -153,6 +152,5 @@ final class OrganisationCalendarTodayTest extends TestCase
         $answer = $this->query($this->zones, new IncrementingClock(0))->localDateAt(F::orgA(), 0);
 
         self::assertSame(CalendarRefusal::Unavailable, $answer->refusal());
-        self::assertTrue(class_exists(CalendarStoreUnavailable::class));
     }
 }

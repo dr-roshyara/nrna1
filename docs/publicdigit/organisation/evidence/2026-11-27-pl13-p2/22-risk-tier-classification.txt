@@ -1,0 +1,16 @@
+Risk tier of the review follow-up's paths (CLAUDE.md 'Risk tier before planning', EKS-77, 2026-11-27).
+The follow-up stays inside the accepted plan Rev 2.3 (D-421) and the Principal's P2 go; this records the tier for the paths changed.
+Command: npm run engineering-path:classify -- <paths>   (run as: python3 scripts/knowledgeos/governance/engineering_path/eks_path.py classify --rules pks/engineering-path/risk_rules.yaml <paths>)
+Risk tier: R1 (EP-01-Light)
+  R1  app/Contexts/Organisation/Infrastructure/Calendar/OrganisationDatabaseClock.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/Calendar/PostgresEstablishedExistenceRepository.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/Calendar/PostgresOrganisationTimeZoneRepository.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_27_500100_create_organisation_calendar.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php  ← local production or tooling change  [app/**]
+  R0  tests/Feature/Contexts/Organisation/Calendar/OrganisationCalendarPostgresTestCase.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarFailureAndRoutingTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarSchemaTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Organisation/Calendar/Infrastructure/CalendarAdapterErrorClassesTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarTodayTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]

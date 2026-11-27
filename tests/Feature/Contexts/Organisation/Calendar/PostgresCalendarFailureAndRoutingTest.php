@@ -10,8 +10,6 @@ use App\Contexts\Organisation\Infrastructure\Calendar\PostgresOrganisationTimeZo
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedEstablishedExistenceRepository;
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedOrganisationTimeZoneRepository;
 use App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation;
-use Illuminate\Database\Connection;
-use Illuminate\Support\Facades\DB;
 
 /**
  * PL-13 P2 (plan Rev 2.3 §6 A, I-5, I-6, §7 P2-4, P2-6; F-9):
@@ -22,20 +20,10 @@ use Illuminate\Support\Facades\DB;
  */
 final class PostgresCalendarFailureAndRoutingTest extends OrganisationCalendarPostgresTestCase
 {
-    /** A connection to a port where no database listens (127.0.0.1:1): every query fails. */
-    private function unreachable(): Connection
-    {
-        $config = $this->db(self::A)->getConfig();
-        $config['port'] = 1;
-        $config['name'] = 'pl13-p2-unreachable';
-
-        return DB::connectUsing('pl13-p2-unreachable', $config, true);
-    }
-
     public function test_an_unreachable_store_is_unavailable_for_every_method(): void
     {
-        $zones = new PostgresOrganisationTimeZoneRepository($this->unreachable());
-        $existences = new PostgresEstablishedExistenceRepository($this->unreachable());
+        $zones = new PostgresOrganisationTimeZoneRepository($this->unreachable('pl13-p2-unreachable'));
+        $existences = new PostgresEstablishedExistenceRepository($this->unreachable('pl13-p2-unreachable'));
 
         foreach ([
             fn () => $zones->find(self::org(self::A)),
@@ -79,6 +67,34 @@ final class PostgresCalendarFailureAndRoutingTest extends OrganisationCalendarPo
         self::assertSame(0, (int) $db->selectOne('SELECT count(*) AS n FROM org_calendar_time_zones')->n);
         self::assertSame(0, (int) $db->selectOne('SELECT count(*) AS n FROM org_calendar_time_zone_settings')->n);
         self::assertSame(0, (int) $db->selectOne('SELECT count(*) AS n FROM org_calendar_established_existence')->n);
+    }
+
+    /**
+     * Review P2-6: stored data the database accepts but the domain rejects (here a reference list of `[1, null]`) is a
+     * fail-closed `CalendarStoreUnavailable` — the rebuild checks the stored types itself instead of letting a TypeError
+     * pass for an outage.
+     */
+    public function test_stored_existence_with_malformed_references_fails_closed(): void
+    {
+        $db = $this->db(self::A);
+        $db->insert(
+            "INSERT INTO org_calendar_established_existence (organisation_id, established_on, basis, supporting_refs, conflicting_refs, recorded_by, recorded_at_us)
+             VALUES (?, '1990-05-17', 'existence-established', '[1, null]', '[]', 'actor', 1)",
+            [self::A],
+        );
+
+        $this->expectException(CalendarStoreUnavailable::class);
+        (new PostgresEstablishedExistenceRepository($db))->find(self::org(self::A));
+    }
+
+    /** Review P2-6: a history head without any setting cannot be rebuilt: fail closed. */
+    public function test_a_stored_history_without_settings_fails_closed(): void
+    {
+        $db = $this->db(self::A);
+        $db->insert('INSERT INTO org_calendar_time_zones (organisation_id, version) VALUES (?, 1)', [self::A]);
+
+        $this->expectException(CalendarStoreUnavailable::class);
+        (new PostgresOrganisationTimeZoneRepository($db))->find(self::org(self::A));
     }
 
     public function test_routed_to_b_every_call_for_a_is_refused_and_b_is_unchanged(): void

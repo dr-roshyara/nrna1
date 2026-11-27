@@ -149,7 +149,8 @@
   - Architecture: 413 tests, only the 4 known PBDIGIT-358 failures;
   - P3a set: 42 OK; Governance regression: 621 OK.
 - [x] **P2 go** (2026-11-27). The Organisation calendar store is **implemented and tested in a worktree** (branch `organisation/pl13-p2-calendar-store`; guide `organisation/03`)
-- [ ] **P2:** independent review → Principal acceptance → merge (**merge NOT authorised**). P3b NOT authorised
+- [x] **P2 independent review:** ACCEPT WITH CHANGES; findings P2-1 … P2-10 fixed in the worktree
+- [ ] **P2:** Principal acceptance → merge (**merge NOT authorised**). P3b NOT authorised
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**

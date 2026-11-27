@@ -13,6 +13,7 @@ use App\Contexts\Organisation\Infrastructure\Calendar\RoutedEstablishedExistence
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedOrganisationTimeZoneRepository;
 use App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation;
 use Psr\Log\NullLogger;
+use Tests\Unit\Contexts\Organisation\Calendar\Doubles\SpyLogger;
 
 /**
  * PL-13 P2 (plan Rev 2.3 §6 A, §7 P2-7, P2-8; D-369, D-371, D-374, D-418): the published query end to end on
@@ -99,5 +100,41 @@ final class PostgresOrganisationCalendarQueryTest extends OrganisationCalendarPo
     {
         $this->expectException(NotTheRoutedOrganisation::class);
         $this->query()->today(self::org(self::B));
+    }
+
+    /**
+     * Review P2-5 (plan §6 A, §7 P2-7; R2-3): a stored zone the installed tzdb no longer knows (written here as if a
+     * tzdb upgrade had removed it) is `Unavailable`, with exactly ONE operator warning, through the real adapters.
+     */
+    public function test_a_stored_zone_the_installed_tzdb_no_longer_knows_is_unavailable_with_one_warning(): void
+    {
+        (new RoutedOrganisationTimeZoneRepository($this->routing))->save(self::timeZone(self::A, 'Europe/Atlantis', '2026-01-10T12:00:00Z'), null);
+        $log = new SpyLogger();
+        $query = new OrganisationCalendarQuery(
+            new RoutedOrganisationTimeZoneRepository($this->routing),
+            new RoutedEstablishedExistenceRepository($this->routing),
+            new PhpIanaZoneRules($log),
+            new OrganisationDatabaseClock($this->routing, $this->routing),
+        );
+
+        self::assertSame(CalendarRefusal::Unavailable, $query->localDateAt(self::org(self::A), self::at('2026-01-14T12:00:00Z')->epochMicros())->refusal());
+        self::assertCount(1, $log->records);
+        self::assertSame('Europe/Atlantis', $log->records[0][2]['zone_id'] ?? null);
+    }
+
+    /** Review P2-5: a store that cannot be reached is `Unavailable` through the published query, for every method. */
+    public function test_an_unreachable_store_is_unavailable_through_the_query(): void
+    {
+        $routing = new TestRouting([self::A => $this->unreachable('pl13-p2-unreachable-q')], self::A);
+        $query = new OrganisationCalendarQuery(
+            new RoutedOrganisationTimeZoneRepository($routing),
+            new RoutedEstablishedExistenceRepository($routing),
+            new PhpIanaZoneRules(new NullLogger()),
+            new OrganisationDatabaseClock($routing, $routing),
+        );
+
+        self::assertSame(CalendarRefusal::Unavailable, $query->today(self::org(self::A))->refusal());
+        self::assertSame(CalendarRefusal::Unavailable, $query->localDateAt(self::org(self::A), 0)->refusal());
+        self::assertSame(CalendarRefusal::Unavailable, $query->establishedExistence(self::org(self::A))->refusal());
     }
 }

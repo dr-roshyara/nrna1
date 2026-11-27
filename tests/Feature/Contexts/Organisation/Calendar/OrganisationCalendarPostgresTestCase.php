@@ -79,6 +79,23 @@ abstract class OrganisationCalendarPostgresTestCase extends MembershipPostgresTe
         return DB::connection($this->contexts[$organisation]->connection->getName());
     }
 
+    /**
+     * A CONFIGURED connection to a port where no database listens (127.0.0.1:1): every query is refused by the network,
+     * and Laravel's reconnect attempt (it treats "connection refused" as a lost connection) finds the configuration and
+     * is refused again. (An unconfigured `DB::connectUsing` connection would instead fail Laravel's reconnect with
+     * "not configured" — a configuration error, not an outage; review follow-up evidence 18.)
+     */
+    protected function unreachable(string $name): Connection
+    {
+        $config = $this->db(self::A)->getConfig();
+        $config['port'] = 1;
+        unset($config['name']);
+        config(["database.connections.{$name}" => $config]);
+        DB::purge($name);
+
+        return DB::connection($name);
+    }
+
     protected static function org(string $id): TenantId
     {
         return TenantId::fromString($id);
@@ -113,20 +130,21 @@ abstract class OrganisationCalendarPostgresTestCase extends MembershipPostgresTe
     }
 
     /**
-     * Asserts that $sql is refused by a RULE of the database: an integrity constraint (SQLSTATE class 23: check,
-     * unique, foreign key, not null) or a trigger's RAISE (P0001). Any other error — a missing table (42P01), a syntax
-     * error, a lost connection — fails the assertion, so a refusal is never "proven" by a schema that does not exist.
+     * Asserts that $sql is refused by THE rule named: the exact SQLSTATE (P0001 a trigger's RAISE; 23505 unique /
+     * primary key; 23503 foreign key; 23514 check) and, when given, a fragment of the message that identifies which
+     * trigger or constraint fired (review P2-2). A refusal by any other rule, a missing table (42P01) or a lost
+     * connection fails the assertion, so a test cannot pass because a DIFFERENT rule happened to refuse.
      */
-    protected function assertRefusedByDatabase(Connection $db, string $sql, array $bindings = []): void
+    protected function assertRefusedByDatabase(Connection $db, string $sql, array $bindings, string $state, ?string $messageContains = null): void
     {
         try {
             $db->statement($sql, $bindings);
         } catch (\Illuminate\Database\QueryException $e) {
-            $state = (string) ($e->errorInfo[0] ?? $e->getCode());
-            self::assertTrue(
-                str_starts_with($state, '23') || $state === 'P0001',
-                "expected a constraint or trigger refusal, got SQLSTATE {$state}: {$e->getMessage()}",
-            );
+            $actual = (string) ($e->errorInfo[0] ?? $e->getCode());
+            self::assertSame($state, $actual, "expected SQLSTATE {$state}, got {$actual}: {$e->getMessage()}");
+            if ($messageContains !== null) {
+                self::assertStringContainsString($messageContains, $e->getMessage());
+            }
 
             return;
         }

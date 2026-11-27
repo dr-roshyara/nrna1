@@ -1,7 +1,7 @@
 # 03 — PL-13 P2: the organisation calendar store, real zone rules, the database clock and `today()`
 
 **Status:** implemented and committed in worktree branch `organisation/pl13-p2-calendar-store` (2026-11-27).
-**Independent review pending · Principal acceptance pending · merge NOT authorised.** Story PBDIGIT-416, gate GB-3. P3b NOT authorised.
+**Independent review done (ACCEPT WITH CHANGES); findings P2-1 … P2-10 fixed in the follow-up commit · Principal acceptance pending · merge NOT authorised.** Story PBDIGIT-416, gate GB-3. P3b NOT authorised.
 
 ## 1. Purpose
 - **P1 gave the calendar a domain and application core with no runtime path.** It covered an organisation's time-zone history, its established existence (D-369, D-371), and a published query.
@@ -52,22 +52,29 @@
 ## 4. The tables (in each organisation's own database)
 - **`org_calendar_time_zones`:** `organisation_id` (PK, FK `organisation_identity`) and `version`.
   - The version only moves forward, by exactly one (trigger).
-  - A row is never deleted.
+  - A row is never deleted or truncated.
 - **`org_calendar_time_zone_settings`:** `(organisation_id, seq)` PK; `zone_id`, `effective_from_us`, `reason`, `recorded_by`, `recorded_at_us`.
-  - **No UPDATE or DELETE.**
-  - Numbered 1, 2, 3 … without gaps.
-  - Each setting takes effect strictly after the previous one (trigger).
+  - **No UPDATE, DELETE or TRUNCATE** (row triggers, plus statement-level TRUNCATE triggers; review P2-1).
+  - Numbered 1, 2, 3 … without gaps (trigger), and unique (the primary key, which also makes parallel inserts safe).
+  - Each setting takes effect strictly after the previous one (trigger). The domain's `change()` already refuses it before the repository is reached; the trigger refuses it again for a direct SQL write (review P2-9).
   - The first takes effect when recorded and has no reason; a later one has a reason and takes effect no earlier than it is recorded (checks).
-- **`org_calendar_established_existence`:** `organisation_id` PK (at most once, D-378); `established_on` date (years 1 … 9999); `basis` (two values); `supporting_refs` jsonb (at least one); `conflicting_refs` jsonb; `recorded_by`; `recorded_at_us`. **No UPDATE or DELETE.**
+- **`org_calendar_established_existence`:** `organisation_id` PK (at most once, D-378); `established_on` date (years 1 … 9999); `basis` (two values); `supporting_refs` jsonb (at least one); `conflicting_refs` jsonb; `recorded_by`; `recorded_at_us`. **No UPDATE, DELETE or TRUNCATE.**
+  - **This is an EP-01 restriction, not a permanent invariant:** it holds **until a correction or challenge procedure exists** (D-378, D-371; review P2-8).
+- **Not enforced by the database** (review P2-3): that the version equals the number of settings, and that a history has at least one setting.
+  - The repository keeps them in step in one transaction.
+  - `find()` fails closed on a history it cannot rebuild.
+  - A direct SQL write that bypasses the repository can still bump the version alone.
 - **Instants** are microseconds since 1970 (`bigint`), the domain's `Instant`.
 
 ## 5. How the adapters behave (plan §6 A)
 | Situation | Outcome |
 |---|---|
-| connection or query failure | `CalendarStoreUnavailable`; a write runs in one transaction, so nothing partial stays |
+| connection or query failure (`QueryException`, `PDOException`) | `CalendarStoreUnavailable`; a write runs in one transaction, so nothing partial stays |
+| any other exception (a programming error, a misconfiguration) | **propagates**; never disguised as an outage (review P2-6) |
 | create when a history exists; a stale version; a stored history that differs from the one saved | `ConcurrentChange`; nothing written |
 | a second existence | `AlreadyRecorded`; never overwritten |
-| a stored row the domain rules reject | `CalendarStoreUnavailable` (fail closed; never repaired) |
+| a stored row the domain rules or types reject (e.g. references `[1, null]`, a history with no setting) | `CalendarStoreUnavailable` (fail closed; never repaired) |
+| reading a history | one statement, so one snapshot of the version and its settings (review P2-7) |
 | organisation ≠ the routed one, or no routed operation | `NotTheRoutedOrganisation` propagates (Platform's published exception) |
 | the zone is not in the installed tzdb, or the local year is outside 1 … 9999 | `ZoneRulesUnusable` → the query answers `Unavailable`; one `warning` log, `organisation.calendar.zone_rules_unusable`, with the zone id and the tzdb version |
 | the database clock cannot be read | `CalendarStoreUnavailable` → `Unavailable` (query) or `CalendarCommandOutcome::Unavailable` (commands) |
@@ -128,10 +135,22 @@ php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
 | **Planted fault** (`09`, `10`) | version check disabled → the stale-version test fails; restored by hash; GREEN |
 | **Regression** (`11`–`13`) | Organisation unit 84 OK; Governance new-model unit 621 OK<br>Architecture 403, the same 72 errors as the baseline, with no new failure, after one fix: `OrganisationMigrationSetTest` read `extract(year FROM …)` as a table reference, so the migration's CHECK was rewritten without `FROM`<br>PostgreSQL: P2 + Governance **110 OK**; Membership **256 OK** |
 | **Manifest** (`14`) | the proposed entry (path, SHA-256) only; `manifest.json` unchanged |
-| **Tested code** (`15`) | `57505b63…673fea7d` (pre-commit recipe; `tested-diff-hash.sh <base> <commit>` after the commit) |
+| **Tested code** (`15`) | `57505b63…673fea7d` for `6ac6b07a7` (pre-commit recipe; reproduced after the commit with `tested-diff-hash.sh b64cace64 6ac6b07a7`) |
+| **Independent review** | ACCEPT WITH CHANGES; 1 major finding (P2-1, TRUNCATE) and 9 minor or nit (`docs/publicdigit/architecture/reviews/2026-11-27-pl13-p2-independent-implementation-review.md`) |
+| **Review follow-up RED** (`17`) | TRUNCATE accepted (P2-1); 3 programming-error tests failed (P2-6).<br>**Passed at once (coverage, P2-5):** the stored unknown zone, the unreachable store through the query, the two fail-closed rebuilds, and the unknown zone at the establish step |
+| **Review follow-up GREEN** (`18`) | unit 88 OK; PostgreSQL 40 OK.<br>**Two test corrections are recorded there.** The primary-key test's row now uses valid first-setting data. The unreachable store is now a *configured* connection: the narrowed catch showed that the old test had passed through a configuration error |
+| **Clock planted fault** (`19`, `20`, P2-4) | the server's clock (`microtime`) substituted → the clock unit test fails; restored by hash |
+| **Regression** (`21`) | Governance unit 621 OK; Architecture identical to the baseline; PostgreSQL: P2 + Governance **117 OK**, Membership **256 OK** |
+| **Risk tier** (`22`) | the follow-up's paths are R1 (EP-01-Light), inside the accepted plan |
+| **Manifest after the review** (`23`) | the proposed entry re-recorded (migration SHA-256 `40d663c4…2805021`); `manifest.json` unchanged |
+
+**How the evidence ties to a commit (review P2-10 d):**
+- A harness record shows the commit **checked out** when it ran (for example `b64cace64` in `06` and `13`), because the slice was still uncommitted then.
+- **The bridge to the committed code is the tested-code hash.** Recompute it with `tested-diff-hash.sh <base> <commit>` and compare.
 
 ## 10. Pitfalls
 - **Keep writes in a transaction** (§5).
+- **Catch only database and domain errors in adapters** (review P2-6). Never `\Throwable`: it turns bugs and misconfigurations into "unavailable, wait".
 - **Never read `organisations.timezone`** (D-239; the guard covers Organisation and Governance's Organisational Infrastructure).
 - **Never default a zone, and never use the application server's clock** (D-418).
 - **Do not log from Application code.** Operator warnings belong to the adapter that knows the cause (`PhpIanaZoneRules`).

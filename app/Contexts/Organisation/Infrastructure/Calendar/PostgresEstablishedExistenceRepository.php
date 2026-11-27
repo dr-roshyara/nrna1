@@ -24,9 +24,14 @@ use Illuminate\Database\QueryException;
  *
  * - `add` refuses ATOMICALLY with AlreadyRecorded when a record exists (the primary key, D-378) and never overwrites.
  * - `find` rebuilds the record through the domain's own factory (`EstablishedExistence::record`), so its rules re-check
- *   the stored row; a row they reject is `CalendarStoreUnavailable` (fail closed). The date is read as text
- *   (`to_char(…, 'YYYY-MM-DD')`), independent of the session's DateStyle.
- * - Any other database failure → `CalendarStoreUnavailable`.
+ *   the stored row; a row they reject — or whose stored values have the wrong type (e.g. references `[1, null]`) — is
+ *   `CalendarStoreUnavailable` (fail closed). The date is read as text (`to_char(…, 'YYYY-MM-DD')`), independent of
+ *   the session's DateStyle.
+ * - Error classes (review P2-6): a database failure (QueryException, PDOException) → `CalendarStoreUnavailable`; a
+ *   stored row the rules or types reject → `CalendarStoreUnavailable`; anything else is a programming error and
+ *   propagates (never disguised as an outage).
+ * - `add` runs in a transaction: outside one, Laravel silently reconnects and retries some refused statements on a new
+ *   session (evidence 05).
  */
 final class PostgresEstablishedExistenceRepository implements EstablishedExistenceRepository
 {
@@ -43,7 +48,7 @@ final class PostgresEstablishedExistenceRepository implements EstablishedExisten
                    FROM org_calendar_established_existence WHERE organisation_id = ?",
                 [$organisation->value()],
             );
-        } catch (\Throwable $e) {
+        } catch (QueryException|\PDOException $e) {
             throw new CalendarStoreUnavailable('The established-existence store cannot be read.', 0, $e);
         }
         if ($row === null) {
@@ -52,10 +57,20 @@ final class PostgresEstablishedExistenceRepository implements EstablishedExisten
 
         try {
             [$year, $month, $day] = array_map('intval', explode('-', (string) $row->established_on));
-            $refs = static fn (string $json): array => array_map(
-                static fn (string $ref): EvidenceRef => EvidenceRef::fromString($ref),
-                json_decode($json, true, 4, JSON_THROW_ON_ERROR),
-            );
+            $refs = static function (string $json): array {
+                $values = json_decode($json, true, 4, JSON_THROW_ON_ERROR);
+                if (!is_array($values) || !array_is_list($values)) {
+                    throw new \UnexpectedValueException('stored references are not a list');
+                }
+
+                return array_map(static function (mixed $ref): EvidenceRef {
+                    if (!is_string($ref)) {
+                        throw new \UnexpectedValueException('a stored reference is not text');
+                    }
+
+                    return EvidenceRef::fromString($ref);
+                }, $values);
+            };
             $conflicting = $refs((string) $row->conflicting_refs);
 
             return EstablishedExistence::record(
@@ -67,7 +82,8 @@ final class PostgresEstablishedExistenceRepository implements EstablishedExisten
                 ActorId::fromString((string) $row->recorded_by),
                 Instant::fromEpochMicros((int) $row->recorded_at_us),
             );
-        } catch (\Throwable $e) {
+        } catch (\UnexpectedValueException|\JsonException|\ValueError|\DomainException|\InvalidArgumentException $e) {
+            // ValueError: an unknown basis; DomainException: the calendar's value rules and ActorId's refusal
             throw new CalendarStoreUnavailable('The stored established existence does not satisfy the calendar rules.', 0, $e);
         }
     }
@@ -78,9 +94,7 @@ final class PostgresEstablishedExistenceRepository implements EstablishedExisten
         $values = static fn (array $refs): string => json_encode(array_map(static fn (EvidenceRef $r): string => $r->value(), $refs), JSON_THROW_ON_ERROR);
 
         try {
-            // In a transaction on purpose: outside one, Laravel treats some refusals (e.g. SQLSTATE 25006, read-only) as
-            // a lost connection and silently reconnects and RETRIES the statement on a new session. Inside one it never
-            // does, so an operational refusal is reported as CalendarStoreUnavailable (evidence 05, PL-13 P2).
+            // In a transaction on purpose (evidence 05): no silent reconnect-and-retry on a new session.
             $this->db->transaction(fn () => $this->db->insert(
                 'INSERT INTO org_calendar_established_existence (organisation_id, established_on, basis, supporting_refs, conflicting_refs, recorded_by, recorded_at_us)
                  VALUES (?, ?::date, ?, ?::jsonb, ?::jsonb, ?, ?)',
@@ -99,7 +113,7 @@ final class PostgresEstablishedExistenceRepository implements EstablishedExisten
                 throw new AlreadyRecorded('established existence is already recorded for this organisation', 0, $e);
             }
             throw new CalendarStoreUnavailable('The established-existence store cannot be written.', 0, $e);
-        } catch (\Throwable $e) {
+        } catch (\PDOException $e) {
             throw new CalendarStoreUnavailable('The established-existence store cannot be written.', 0, $e);
         }
     }
