@@ -1,0 +1,39 @@
+Planted fault F3b (full): issuance neither inserts nor locks BootstrapSlot (plain read). CAUGHT: 3 failures, incl. the new different-R race, where the reissue for R2 was issued (a second bootstrap claim; INV-CLM-2).
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+FDDDDDDDDDDDDDFDDFD                                               19 / 19 (100%)
+
+Time: 00:12.610, Memory: 26.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_first_bootstrap_issuance_creates_one_claim_with_the_platform_default_window_and_no_governance_evidence
+BootstrapSlot (O) created if absent
+Failed asserting that null is not null.
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:133
+
+2) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_waiting_behind_the_bootstrap_redemption_sees_the_marker_and_is_refused
+INV-CLM-2 under READ COMMITTED
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'bootstrap-redeemed'
++'reference-bound'
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:335
+
+3) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_for_another_reference_waits_behind_the_bootstrap_redemption_and_is_refused
+INV-CLM-2 across references
+Failed asserting that null is identical to 'bootstrap-redeemed'.
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:388
+
+FAILURES!
+Tests: 19, Assertions: 69, Failures: 3, Deprecations: 1.

@@ -80,6 +80,77 @@ final class IdentityBootstrapProductionLockTest extends TestCase
         $this->assertFalse((new EnvironmentBootstrapClaimsPermitted('local', false))->permitted());
     }
 
+    /**
+     * Review S6a-1: who may reach the bootstrap store and the lock. Rule => [pattern, the only allowed file].
+     * B1 a direct store call (skipping the lock); B2 a binding of the lock port; B3 constructing the lock; B4 a
+     * binding of the store port.
+     */
+    private const BYPASS_RULES = [
+        'B1 direct bootstrap store call' => ['/->\s*issueBootstrap\s*\(/', self::SERVICE],
+        'B2 lock port binding' => ['/\bBootstrapClaimsPermitted::class\b/', self::PROVIDER],
+        'B3 lock construction' => ['/\bnew\s+EnvironmentBootstrapClaimsPermitted\s*\(/', self::PROVIDER],
+        'B4 store port binding' => ['/\bBootstrapClaimStore::class\b/', self::PROVIDER],
+    ];
+
+    /** @return list<string> "rule: relative path (count)" for every file under app/, config/, routes/, bootstrap/ (not cache) */
+    private static function bypassFindings(string $root, string $suffix): array
+    {
+        $out = [];
+        foreach (['app', 'config', 'routes', 'bootstrap'] as $top) {
+            if (!is_dir("$root/$top")) {
+                continue;
+            }
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/$top", \FilesystemIterator::SKIP_DOTS)) as $file) {
+                $relative = substr($file->getPathname(), strlen($root) + 1);
+                if (!str_ends_with($file->getFilename(), $suffix) || str_starts_with($relative, 'bootstrap/cache/')) {
+                    continue;
+                }
+                $code = self::stripComments((string) file_get_contents($file->getPathname()));
+                foreach (self::BYPASS_RULES as $rule => [$pattern]) {
+                    $n = preg_match_all($pattern, $code);
+                    if ($n > 0) {
+                        $out[] = "{$rule}: {$relative} ({$n})";
+                    }
+                }
+            }
+        }
+        sort($out);
+
+        return $out;
+    }
+
+    private static function stripComments(string $source): string
+    {
+        $out = '';
+        foreach (token_get_all($source) as $t) {
+            $out .= is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t;
+        }
+
+        return $out;
+    }
+
+    public function test_only_the_service_calls_the_store_and_only_the_provider_binds_or_builds_the_lock_once(): void
+    {
+        $expected = [];
+        foreach (self::BYPASS_RULES as $rule => [, $allowed]) {
+            $expected[] = "{$rule}: {$allowed} (1)";
+        }
+        sort($expected);
+
+        $this->assertSame($expected, self::bypassFindings(self::root(), '.php'),
+            'S6a-1: the store is reached only through IssueBootstrapClaim, and the lock and the store are bound and built exactly once, in IdentityServiceProvider');
+    }
+
+    public function test_the_guard_finds_a_planted_bypass_of_every_rule(): void
+    {
+        $findings = self::bypassFindings(dirname(__DIR__) . '/Fixtures/IdentityBootstrapBypass', '.php.fixture');
+
+        foreach (array_keys(self::BYPASS_RULES) as $rule) {
+            $this->assertNotEmpty(array_filter($findings, static fn (string $f): bool => str_starts_with($f, "{$rule}: ")), "no planted bypass of '{$rule}' was found");
+        }
+        $this->assertContains('B1 direct bootstrap store call: app/Services/RogueBootstrapIssuer.php.fixture (1)', $findings, 'a call split over two lines');
+    }
+
     public function test_the_service_asks_the_lock_before_the_store(): void
     {
         $service = self::code(self::SERVICE);

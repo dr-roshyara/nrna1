@@ -1,0 +1,22 @@
+RED for the new afterLocks seam test (pause a redemption after its locks, before any decision): the seam did not exist yet, the holder never paused, so the reissue did not wait (17 ms).
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:06.309, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_for_another_reference_arriving_while_a_redemption_holds_only_its_locks_waits_and_is_refused
+the reissue waited on BootstrapSlot (O), taken first by the redemption
+Failed asserting that 17 is greater than 400.
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:430
+
+FAILURES!
+Tests: 1, Assertions: 1, Failures: 1, Deprecations: 1.

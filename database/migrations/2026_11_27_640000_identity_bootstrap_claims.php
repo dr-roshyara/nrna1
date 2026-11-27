@@ -14,9 +14,14 @@ use Illuminate\Support\Facades\DB;
  *    written once by the bootstrap redemption and never cleared, changed or deleted while O exists (a trigger refuses
  *    UPDATE except null → set, DELETE and TRUNCATE). No code, address, person, document or other data (§5).
  *    redeemed_claim_id is a plain provenance identifier, not a foreign key: claim rows may be cleaned up (§15).
+ *    A slot row is created by the FIRST bootstrap operation for O, even one that is then refused (review S6a-4), so a
+ *    slot may exist without any bootstrap claim; it carries no data. KNOWN FOLLOW-UP (review S6a-8): I-TDD-02 §5 ends
+ *    the marker only with O's closure process (a later release); that process will need its own migration to change
+ *    this trigger. Until then no path deletes a slot.
  * 2. identity_claims admits kind 'bootstrap':
  *    - a bootstrap row consumes no Governance authority request (D-196) and carries the founding decision reference
- *      instead; its window is the platform default (D-199), never capped; it replaces nothing (reissue revokes);
+ *      instead; its window is the platform default of exactly 14 days (D-199), never capped; it replaces nothing
+ *      (reissue revokes);
  *    - an ordinary row keeps its authority request and has no founding decision reference;
  *    - at most one bootstrap row per O is `issued` (INV-CLM-4), by a partial unique index.
  *
@@ -67,7 +72,7 @@ return new class extends Migration
             ALTER TABLE identity_claims ADD CONSTRAINT identity_claims_kind_basis CHECK (
               (kind = 'ordinary' AND authority_request_id IS NOT NULL AND founding_decision_ref IS NULL)
               OR (kind = 'bootstrap' AND authority_request_id IS NULL AND founding_decision_ref IS NOT NULL
-                  AND window_source = 'platform-default' AND NOT window_capped AND replaces_claim_id IS NULL)
+                  AND window_days = 14 AND window_source = 'platform-default' AND NOT window_capped AND replaces_claim_id IS NULL)
             )
             SQL);
         DB::statement("CREATE UNIQUE INDEX identity_claims_one_issued_bootstrap ON identity_claims (organisation_id) WHERE kind = 'bootstrap' AND state = 'issued'");

@@ -1,0 +1,11 @@
+Review follow-up tested-code hash (pre-commit recipe; base = the slice commit 2417ce763, follow-up uncommitted; roots app/ tests/ config/ database/):
+a31cd727c25a5280be4e39c68813296f0417026c8c7e8decf9272b985d47fc3a  -
+
+Files in the stream:
+app/Contexts/Identity/Infrastructure/PostgresClaims.php
+database/migrations/2026_11_27_640000_identity_bootstrap_claims.php
+tests/Architecture/IdentityBootstrapProductionLockTest.php
+tests/Feature/Contexts/Identity/BootstrapClaimsTest.php
+tests/Fixtures/IdentityBootstrapBypass/app/Providers/RogueBootstrapProvider.php.fixture
+tests/Fixtures/IdentityBootstrapBypass/app/Services/RogueBootstrapIssuer.php.fixture
+tests/Fixtures/IdentityBootstrapBypass/README.md

@@ -1,0 +1,21 @@
+Review follow-up BEFORE the fixes (PostgreSQL): only the S6a-9 schema case fails (a 20-day bootstrap window was accepted). The new different-R races (S6a-2) and the refused-reissue test (S6a-5) pass on the correct code.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDFDDDDD                                               19 / 19 (100%)
+
+Time: 00:14.554, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_schema_admits_only_well_formed_bootstrap_rows_and_at_most_one_issued_per_organisation
+bootstrap with another window length was accepted
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:313
+
+FAILURES!
+Tests: 19, Assertions: 68, Failures: 1, Deprecations: 1.

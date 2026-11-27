@@ -223,6 +223,20 @@ final class BootstrapClaimsTest extends MembershipPostgresTestCase
         $this->assertSame('issued', DB::selectOne('SELECT state FROM identity_claims WHERE claim_id = ?', [$ordinary->claimId])->state);
     }
 
+    public function test_a_refused_reissue_leaves_the_existing_issued_bootstrap_claim_untouched(): void
+    {
+        // review S6a-5: an expired-but-issued bootstrap claim, then an active ordinary claim for R (reachable: the expired
+        // bootstrap claim is not active), then a reissue → refused, and the earlier bootstrap row must stay `issued`
+        $first = $this->bootstrap('op-1');
+        DB::update("UPDATE identity_claims SET issued_at = clock_timestamp() - interval '15 days', expires_at = clock_timestamp() - interval '1 second' WHERE claim_id = ?", [$first->claimId]);
+        $ordinary = self::store()->issue($this->o, $this->r, 'iss-' . Str::uuid(), (new RandomClaimCodes())->generate(), ClaimWindow::fromRules(null), 'req-' . Str::uuid());
+        $this->assertSame('issued', $ordinary->status);
+
+        $this->assertSame('active-claim-exists', $this->bootstrap('op-2')->refusal?->value);
+        $this->assertSame('issued', DB::selectOne('SELECT state FROM identity_claims WHERE claim_id = ?', [$first->claimId])->state, 'nothing was revoked by the refused reissue');
+        $this->assertCount(1, $this->bootstrapRows());
+    }
+
     public function test_a_reference_of_another_organisation_is_refused(): void
     {
         $foreign = (new PostgresIssuedReferences(DB::connection()))->issue(TenantId::fromString((string) Str::uuid()), LocalEntryRef::fromString('x-' . Str::random(8)));
@@ -287,6 +301,10 @@ final class BootstrapClaimsTest extends MembershipPostgresTestCase
             'bootstrap with authority request' => [['authority_request_id' => 'req-1'], '23514'],
             'bootstrap without decision reference' => [['founding_decision_ref' => null], '23514'],
             'bootstrap with a rules window' => [['window_source' => 'rules'], '23514'],
+            // review S6a-9: D-199's 14 days, never capped, replacing nothing
+            'bootstrap with another window length' => [['window_days' => 20, 'expires_at' => now()->addDays(20)], '23514'],
+            'bootstrap with a capped window' => [['window_capped' => true], '23514'],
+            'bootstrap replacing a claim' => [['replaces_claim_id' => (string) Str::uuid()], '23514'],
             'ordinary with decision reference' => [['kind' => 'ordinary', 'authority_request_id' => 'req-2'], '23514'],
         ];
         foreach ($cases as $what => [$over, $sqlstate]) {
@@ -338,16 +356,89 @@ final class BootstrapClaimsTest extends MembershipPostgresTestCase
     {
         $this->bootstrap('op-1');
 
-        [$second] = $this->whileHolding(
+        [$second, $waited] = $this->whileHolding(
             function (string $dir): void {
                 $this->bootstrap('op-2', self::holdingStore($dir, 800));
             },
             fn (): ClaimOutcome => $this->bootstrap('op-3'),
         );
 
+        $this->assertGreaterThan(400, $waited, 'review S6a-2: the second reissue waited');
         $this->assertSame('issued', $second->status);
         $this->assertSame(1, DB::table('identity_claims')->where('organisation_id', $this->o->value())->where('kind', 'bootstrap')->where('state', 'issued')->count(), 'INV-CLM-4');
         $this->assertCount(3, $this->bootstrapRows());
+    }
+
+    // Review S6a-2: holder and contender use DIFFERENT references (R1 ≠ R2), so ClaimSlot (O, R) cannot serialise them:
+    // only BootstrapSlot (O) can. Without it, a reissue for R2 would read a null marker, wait on R1's claim row, skip it
+    // once redeemed, and create a second bootstrap claim (INV-CLM-2 broken).
+
+    public function test_a_reissue_for_another_reference_waits_behind_the_bootstrap_redemption_and_is_refused(): void
+    {
+        $out = $this->bootstrap('op-1');
+        $account = self::account();
+        $r2 = (new PostgresIssuedReferences(DB::connection()))->issue($this->o, LocalEntryRef::fromString('registrar-2-' . Str::random(8)));
+
+        [$reissue, $waited] = $this->whileHolding(
+            fn (string $dir) => $this->redeem($account, $out->code, self::holdingStore($dir, 800)),
+            fn (): ClaimOutcome => $this->bootstrap('op-2', null, $r2),
+        );
+
+        $this->assertGreaterThan(400, $waited, 'the reissue for R2 waited on BootstrapSlot (O)');
+        $this->assertSame('bootstrap-redeemed', $reissue->refusal?->value, 'INV-CLM-2 across references');
+        $this->assertSame(0, DB::table('identity_claims')->where('organisation_id', $this->o->value())->where('kind', 'bootstrap')->where('state', 'issued')->count());
+    }
+
+    public function test_a_redemption_waits_behind_a_reissue_for_another_reference_and_finds_its_code_revoked(): void
+    {
+        $out = $this->bootstrap('op-1');
+        $account = self::account();
+        $r2 = (new PostgresIssuedReferences(DB::connection()))->issue($this->o, LocalEntryRef::fromString('registrar-2-' . Str::random(8)));
+
+        [$late, $waited] = $this->whileHolding(
+            function (string $dir) use ($r2): void {
+                $this->bootstrap('op-2', self::holdingStore($dir, 800), $r2);
+            },
+            fn (): RedemptionOutcome => $this->redeem($account, $out->code),
+        );
+
+        $this->assertGreaterThan(400, $waited, 'the redemption of R1\'s code waited on BootstrapSlot (O)');
+        $this->assertSame(RedemptionRefusal::NotRedeemable, $late->refusal);
+        $this->assertNull($this->slot()->redeemed_at);
+        $this->assertSame(0, DB::table('identity_bindings')->where('organisation_id', $this->o->value())->count());
+    }
+
+    public function test_a_reissue_for_another_reference_arriving_while_a_redemption_holds_only_its_locks_waits_and_is_refused(): void
+    {
+        // review S6a-2, the window BootstrapSlot protects on the REDEMPTION side: the redemption holds its locks but has
+        // not yet written the marker. Without BootstrapSlot in the redemption, the reissue would take it, read a null
+        // marker, wait on R1's claim row, and the redemption's marker write would then wait on the reissue: a deadlock.
+        $out = $this->bootstrap('op-1');
+        $account = self::account();
+        $r2 = (new PostgresIssuedReferences(DB::connection()))->issue($this->o, LocalEntryRef::fromString('registrar-2-' . Str::random(8)));
+
+        [$reissue, $waited] = $this->whileHolding(
+            function (string $dir) use ($account, $out): void {
+                $redeemed = $this->redeem($account, $out->code, self::holdingAfterLocks($dir, 800));
+                if ($redeemed->status !== 'bound') {
+                    throw new \RuntimeException('the holder did not redeem: ' . $redeemed->refusal?->name);
+                }
+            },
+            fn (): ClaimOutcome => $this->bootstrap('op-2', null, $r2),
+        );
+
+        $this->assertGreaterThan(400, $waited, 'the reissue waited on BootstrapSlot (O), taken first by the redemption');
+        $this->assertSame('bootstrap-redeemed', $reissue->refusal?->value);
+        $this->assertNotNull($this->slot()->redeemed_at);
+    }
+
+    /** A store that pauses right after its locks are taken, before any decision (the `$afterLocks` seam). */
+    private static function holdingAfterLocks(string $dir, int $ms): PostgresClaims
+    {
+        return new PostgresClaims(DB::connection(), null, static function () use ($dir, $ms): void {
+            touch("$dir/holding");
+            usleep($ms * 1000);
+        });
     }
 
     /** @return array{0: mixed, 1: int} */

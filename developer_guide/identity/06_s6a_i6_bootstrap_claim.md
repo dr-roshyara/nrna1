@@ -1,6 +1,6 @@
 # 06. S-6a (I-6): the founding registrar's bootstrap claim
 
-**Story:** `PBDIGIT-419` slice S-6a · **Status:** implemented and tested in worktree branch `identity/s6a-i6-bootstrap-claim`; **awaiting independent review and the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §7 (approved, D-429) · **Design:** I-TDD-02 revision 12 (D-200) §4 INV-CLM-2 … -6, §5 (BootstrapSlot, Claim), §6.2 (bootstrap row), §9 · **Decisions:** D-196, D-198, D-199, D-244 (4), D-385, D-427, D-428, D-429.
+**Story:** `PBDIGIT-419` slice S-6a · **Status:** implemented and tested in worktree branch `identity/s6a-i6-bootstrap-claim`. The independent review (ACCEPT WITH CHANGES) has been followed up (see "Design notes recorded after the independent review"). **Awaiting the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §7 (approved, D-429) · **Design:** I-TDD-02 revision 12 (D-200) §4 INV-CLM-2 … -6, §5 (BootstrapSlot, Claim), §6.2 (bootstrap row), §9 · **Decisions:** D-196, D-198, D-199, D-244 (4), D-385, D-427, D-428, D-429.
 
 ## Purpose (business)
 To found a party or association on PublicDigit, its **founding registrar** must be able to sign in for the first time and be recognised as the person the founding decision named.
@@ -39,7 +39,7 @@ To found a party or association on PublicDigit, its **founding registrar** must 
    3. every bootstrap row of O in state `issued`, active **or expired**, by claim id.
 3. **Idempotency on (O, `bootstrapOpId`):** the same id returns `already-issued` with **no code** (INV-CLM-5). The id of an *ordinary* claim → `operation-id-reused`. It is never answered as a retry.
 4. **One `t_check`** = `clock_timestamp()`.
-5. **Refusals**, all decided **before** anything changes, so a refused reissue never revokes the claim it would replace:
+5. **Refusals**, all decided before any **claim row** changes, so a refused reissue never revokes the claim it would replace. The only rows a refusal leaves behind are the data-free slot rows created by the locking. **`BootstrapSlot` is permanent, so a slot can exist without any bootstrap claim** (review S6a-4):
    - `BootstrapSlot.redeemedAt` is set → `bootstrap-redeemed` (INV-CLM-2);
    - R bound → `reference-bound` (INV-ID-6);
    - an active ordinary claim for R → `active-claim-exists` (INV-CLM-1).
@@ -85,7 +85,7 @@ $outcome = app(IssueBootstrapClaim::class)->issue(new IssueBootstrapClaimCommand
 ## Testing
 - **Unit:** `tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php`. Covers the lock before the store, the window, command validation, and the environment table.
 - **Architecture:** `tests/Architecture/IdentityBootstrapProductionLockTest.php`. Checks that only the environment adapter implements the port, the provider binding, that production is always refused, and that the lock is consulted before the store.
-- **PostgreSQL** (isolated harness): `tests/Feature/Contexts/Identity/BootstrapClaimsTest.php`. 16 tests:
+- **PostgreSQL** (isolated harness): `tests/Feature/Contexts/Identity/BootstrapClaimsTest.php`. 16 tests at first; **20 after the review follow-up** (three races with another R, using the `$afterLocks` seam; the refused-reissue test). The first 16:
   - issue, retry and reissue, including an expired claim;
   - redemption and the marker, also after claim-row cleanup;
   - the refusals;
@@ -96,6 +96,24 @@ $outcome = app(IssueBootstrapClaim::class)->issue(new IssueBootstrapClaimCommand
   MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534… MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Identity
   ```
 - **Evidence:** `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6a/`. It holds RED, GREEN, two planted faults, the Architecture suite, the risk tier, `SHA256SUMS` and the tested-code hash.
+
+## Design notes recorded after the independent review (2026-11-27)
+Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6a-independent-implementation-review.md`, verdict ACCEPT WITH CHANGES. Follow-up done in the worktree.
+
+| Finding | What was done |
+|---|---|
+| **S6a-1** (major): the production lock could be bypassed by calling the store directly or binding the lock twice | **Fixed (guard).** `IdentityBootstrapProductionLockTest` now scans `app/`, `config/`, `routes/` and `bootstrap/` (not `cache/`):<br>• `->issueBootstrap(` appears only in `IssueBootstrapClaim`;<br>• `BootstrapClaimsPermitted::class`, `BootstrapClaimStore::class` and `new EnvironmentBootstrapClaimsPermitted(` appear exactly once each, in `IdentityServiceProvider`.<br>Planted bypasses in `tests/Fixtures/IdentityBootstrapBypass/` prove each rule bites |
+| **S6a-2** (major): the races used the same R, so `BootstrapSlot` was not isolated | **Fixed (tests and a seam).**<br>• Three races with R2 ≠ R1 were added, and race 3 now asserts that it waited.<br>• A second test seam, `$afterLocks`, pauses a bootstrap issuance or a redemption once it holds all its locks, before any decision.<br>• **Planted faults:**<br>– F3b: issuance without `BootstrapSlot` lets a reissue for R2 create a second claim (INV-CLM-2), and 3 tests fail;<br>– F4: redemption without `BootstrapSlot` gives a lock-order deadlock (`40P01`), and the new seam test fails.<br>• **Learned:** an `INSERT … ON CONFLICT DO NOTHING` waits for an in-flight UPDATE of the conflicting row, so a half-removed lock (F3: insert kept, lock removed) is still serialised in some interleavings. Only the full removal (F3b) exposes the hole |
+| **S6a-3:** two refusals beyond §6.2's bootstrap row | **Recorded here as design additions** (no behaviour change):<br>• `unknown-reference`: INV-REF-1, checked before any lock; references are immutable;<br>• `active-claim-exists`: an active **ordinary** claim of R; INV-CLM-1 |
+| **S6a-4:** "nothing changes before a refusal" was overstated | **Wording corrected** in the code and in this guide (step 5 above) |
+| **S6a-5:** no test that a refused reissue leaves the issued bootstrap row alone | **Test added** (expired-but-issued bootstrap row, an active ordinary claim, a refused reissue, the row still `issued`) |
+| **S6a-6:** "O is in `provisioning`" and "synthetic organisation only" are not enforced in Identity | **Ownership recorded:** they are the provisioning caller's. They are an **acceptance criterion of S-6c**, with a test that issuance is refused outside `provisioning` and for any non-synthetic organisation (plan, S-6c row) |
+| **S6a-7:** the Architecture suite never ran against a database in the worktree | **Deferred to the main-tree verification after the merge**, as for P2 |
+| **S6a-8:** organisation closure will need the trigger changed | **Noted in the migration header** as a known follow-up |
+| **S6a-9:** `window_days = 14` not pinned | **Fixed:** the schema CHECK now pins 14 days; the schema test covers a different length, a capped window and `replaces_claim_id` |
+| **S6a-10** (nit): Replace or Revoke of a bootstrap claim is audited as `unknown-claim` with no claim id | **Accepted as is:** a bootstrap claim id is deliberately invisible to the ordinary operations |
+| **S6a-11** (nit): a retry with the same op id but a different R or decision gets `already-issued`; a concurrent ordinary issuance with the same id gives `IdentityUnavailable` | **Accepted as is.** It matches the ordinary-claim behaviour. Provisioning's op ids are its own and never shared with ordinary issuance ids |
+| **S6a-12** (nit): the plan's `BootstrapAlreadyRedeemed` is `BootstrapRedeemed` in code; plan items 1–5 are PostgreSQL tests rather than unit tests with fakes | **Recorded as a deviation from the approved test list.** Coverage is equivalent or stronger; listed for the EP-02 completion record |
 
 ## Pitfalls
 - **Never log or store the code.** Only its hash is stored (INV-ID-7). A retry deliberately returns no code.

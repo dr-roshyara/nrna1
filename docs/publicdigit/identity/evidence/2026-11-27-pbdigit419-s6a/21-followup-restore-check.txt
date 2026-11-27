@@ -1,0 +1,3 @@
+After the planted faults: no PLANTED marker remains in the restored PostgresClaims.php (count must be 0).
+
+PLANTED markers in PostgresClaims.php: 0

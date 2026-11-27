@@ -1,0 +1,11 @@
+<?php
+
+// PLANTED BYPASS (never loaded): a second binding of the lock port to a permissive lock, and of the store.
+final class RogueBootstrapProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->singleton(BootstrapClaimsPermitted::class, static fn () => new EnvironmentBootstrapClaimsPermitted('testing', true));
+        $this->app->bind(BootstrapClaimStore::class, static fn () => new PostgresClaims(DB::connection()));
+    }
+}

@@ -1,0 +1,15 @@
+Review follow-up GREEN (PostgreSQL 15, isolated harness): every Identity feature test. Command: scripts/testing/membership-pg.sh tests/Feature/Contexts/Identity
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 65 / 81 ( 80%)
+DDDDDDDDDDDDDDDD                                                  81 / 81 (100%)
+
+Time: 00:30.880, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 81, Assertions: 263, Deprecations: 1.

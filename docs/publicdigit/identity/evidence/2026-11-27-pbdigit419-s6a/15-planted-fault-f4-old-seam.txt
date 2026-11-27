@@ -1,0 +1,14 @@
+Planted fault F4: the redemption reads BootstrapSlot without locking it. NOT caught with the existing afterDecision seam only (it pauses after the marker write, which itself serialises a later issuance).
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDD                                               19 / 19 (100%)
+
+Time: 00:11.136, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 19, Assertions: 72, Deprecations: 1.

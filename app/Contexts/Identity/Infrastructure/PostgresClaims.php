@@ -36,7 +36,11 @@ use Illuminate\Support\Str;
  */
 final class PostgresClaims implements ClaimStore, BootstrapClaimStore
 {
-    public function __construct(private readonly Connection $db, private readonly ?\Closure $afterDecision = null)
+    /**
+     * `$afterLocks` (S-6a review S6a-2) is a second test seam: it runs once a bootstrap issuance or a redemption holds
+     * all its locks, BEFORE any decision or write, so a test can prove which locks serialise which operations.
+     */
+    public function __construct(private readonly Connection $db, private readonly ?\Closure $afterDecision = null, private readonly ?\Closure $afterLocks = null)
     {
     }
 
@@ -44,8 +48,12 @@ final class PostgresClaims implements ClaimStore, BootstrapClaimStore
      * PBDIGIT-419 S-6a, I-6 (I-TDD-02 §6.2 bootstrap row, exact sequence of revision 10 (1)): BootstrapSlot (O) →
      * ClaimSlot (O, R) → every bootstrap row of O in state `issued` (no expiry filter), by claim id, FOR UPDATE →
      * idempotency → one t_check → the permanent marker → R unbound → no active ordinary claim → revoke the locked
-     * bootstrap rows and create the new one. Every refusal is decided BEFORE anything is changed, so a refused
-     * reissue never revokes the claim it would have replaced.
+     * bootstrap rows and create the new one. Every refusal is decided before any CLAIM row is changed, so a refused
+     * reissue never revokes the claim it would have replaced. The only rows a refusal leaves behind are the data-free
+     * slot rows created by the locking (BootstrapSlot is permanent, review S6a-4).
+     * Two refusals go beyond §6.2's bootstrap row (review S6a-3, recorded in guide identity/06): `unknown-reference`
+     * (INV-REF-1, checked before any lock; references are immutable) and `active-claim-exists` for an active ORDINARY
+     * claim of R (INV-CLM-1).
      */
     public function issueBootstrap(TenantId $organisation, OrganisationPersonRef $ref, string $foundingDecisionRef, string $bootstrapOpId, ClaimCode $code, ClaimWindow $window): ClaimOutcome
     {
@@ -60,6 +68,7 @@ final class PostgresClaims implements ClaimStore, BootstrapClaimStore
             $slot = $this->lockBootstrapSlot($o);
             $this->lockSlot($o, $r);
             $issued = $this->db->select("SELECT claim_id FROM identity_claims WHERE organisation_id = ? AND kind = 'bootstrap' AND state = 'issued' ORDER BY claim_id FOR UPDATE", [$o]);
+            $this->locked();
             $existing = $this->db->selectOne('SELECT claim_id, kind FROM identity_claims WHERE organisation_id = ? AND issuance_id = ?', [$o, $bootstrapOpId]);
             if ($existing !== null) {
                 return $existing->kind === 'bootstrap'
@@ -222,6 +231,7 @@ final class PostgresClaims implements ClaimStore, BootstrapClaimStore
                 if ($claim === null) {
                     return RedemptionOutcome::refused(RedemptionRefusal::NotRedeemable);
                 }
+                $this->locked();
                 $t = $this->tCheck();
                 $binding = $this->db->selectOne('SELECT person_id, claim_id FROM identity_bindings WHERE organisation_id = ? AND person_ref = ?', [$o, $r]);
                 if ($claim->state === 'redeemed') {
@@ -392,6 +402,13 @@ final class PostgresClaims implements ClaimStore, BootstrapClaimStore
     private function audit(string $event, string $o, ?string $claimId, ?string $reason): void
     {
         $this->db->insert('INSERT INTO identity_claim_audit (event, organisation_id, claim_id, reason) VALUES (?, ?, ?, ?)', [$event, $o, $claimId, $reason]);
+    }
+
+    private function locked(): void
+    {
+        if ($this->afterLocks !== null) {
+            ($this->afterLocks)();
+        }
     }
 
     private function decided(): void
