@@ -144,7 +144,8 @@
 - [x] **The Principal accepted the plan (D-421) and recorded the two-phase `UnitsAsAt` contract (D-420)**, 2026-11-27
 - [x] **P3a go** (2026-11-27). `GovernanceDays` is **implemented and tested in a worktree** (branch `governance/pl13-p3a-governance-days`; guide `governance/24`).
 - [x] **P3a independent review:** ACCEPT WITH CHANGES, no blocker or major; findings P3a-1 … P3a-7 fixed in the worktree
-- [ ] **P3a:** Principal acceptance → merge (**merge NOT authorised**). P2 and P3b NOT authorised
+- [x] **P3a ACCEPTED for development and test (D-422)**, as of `62cf6214e`
+- [ ] **P3a merge** (a separate go; base check, then the main-tree Architecture run). P2 and P3b NOT authorised
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
@@ -236,6 +237,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): P3a review follow-up and acceptance.**
+  - **Review follow-up** `62cf6214e`: P3a-1 … P3a-7 fixed (the guard widened test-first; production code unchanged).
+  - **D-422:** P3a ACCEPTED for development and test (recorded on `election-flow-updated`, `53e9f16ce`).
+  - **Not authorised:** the merge (a separate go); P2 and P3b.
 
 - **2026-11-27 (PBDIGIT-416; Session A): PL-13 P3a implemented test-first in a worktree** (branch `governance/pl13-p3a-governance-days`).
   - **What:** `GovernanceDays::dayOf` / `dateOf` in Governance Application/PublishedLanguage (D-412, D-415), plus the I-2 guard.
