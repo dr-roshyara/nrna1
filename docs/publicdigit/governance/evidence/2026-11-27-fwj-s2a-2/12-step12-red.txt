@@ -1,0 +1,26 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+......EE                                                            8 / 8 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_the_day_must_be_on_or_after_the_effective_day_and_the_decision_day
+LogicException: S-2a-2: not yet specified (plan step 12)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:52
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:86
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_no_upper_bound_and_repeated_questions_are_authorised_again
+LogicException: S-2a-2: not yet specified (plan step 12)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php:52
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:22
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:100
+
+ERRORS!
+Tests: 8, Assertions: 32, Errors: 2.

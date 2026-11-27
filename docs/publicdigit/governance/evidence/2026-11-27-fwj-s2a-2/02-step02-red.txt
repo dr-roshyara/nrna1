@@ -1,0 +1,22 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EE                                                                  2 / 2 (100%)
+
+Time: 00:00.022, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_each_read_side_class_depends_only_on_the_knowledge_boundary_and_the_resolution_read with data set "C-1 lookup" ('App\Contexts\Governance\Appli...Lookup')
+ReflectionException: Class "App\Contexts\Governance\Application\Organisational\RegisterAttestationLookup" does not exist
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:32
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\AttestationReadSideTest::test_s2a2_each_read_side_class_depends_only_on_the_knowledge_boundary_and_the_resolution_read with data set "C-2 authority check" ('App\Contexts\Governance\Appli...yCheck')
+ReflectionException: Class "App\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheck" does not exist
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTest.php:32
+
+ERRORS!
+Tests: 2, Assertions: 0, Errors: 2.

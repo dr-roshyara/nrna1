@@ -1,0 +1,28 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..EE                                                                4 / 4 (100%)
+
+Time: 00:00.025, Memory: 14.00 MB
+
+There were 2 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterAttestationLookupTest::test_s2a2_an_asserted_attestation_is_found_with_its_permitted_fields
+LogicException: S-2a-2: not yet specified (plan step 6)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestationCitationReader.php:44
+<worktree>/app/Contexts/Governance/Application/Organisational/RegisterAttestationLookup.php:31
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:19
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:61
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterAttestationLookupTest::test_s2a2_a_worked_out_attestation_is_found_without_a_rules_document_fingerprint
+LogicException: S-2a-2: not yet specified (plan step 6)
+
+<worktree>/app/Contexts/Governance/Application/Organisational/AttestationCitationReader.php:44
+<worktree>/app/Contexts/Governance/Application/Organisational/RegisterAttestationLookup.php:31
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:19
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:80
+
+ERRORS!
+Tests: 4, Assertions: 16, Errors: 2.

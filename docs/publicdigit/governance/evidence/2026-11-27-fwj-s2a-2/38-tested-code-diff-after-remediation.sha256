@@ -1,0 +1,3 @@
+tested-code hash AFTER the IR-1 … IR-6 remediation (same method, tested-diff-hash.sh, LANG en_US.UTF-8):
+44d0fcf766fe61475d2b48444bf887094935753dbf4d4e0341860da1c842efad  -
+(the original pre-remediation hash, 28-tested-code-diff.sha256, is reproduced in 29-ir4-hash-reproduction.txt)

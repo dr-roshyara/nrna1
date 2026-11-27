@@ -1,7 +1,12 @@
 # First working journey S-2a-2: G-4 read side (lookup and `record-attested-membership` authority answer), implementation plan
 
 ## 1. Status
-**CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.**
+**ACCEPTED (rev 6), and IMPLEMENTED for development and test (D-409, 2026-11-27).** Implementation was authorised for S-2a-2 only, within §4.
+- **Implemented** on branch `governance/fwj-s2a-2-g4-read-side`, test-first, in all 24 steps.
+- **Independent implementation review:** `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-implementation-independent-review.md` (ACCEPTABLE WITH NON-BLOCKING FINDINGS). IR-1 … IR-6 were remediated.
+- **Still to come:** commit, merge, push and deployment, each by its own authorisation (D-409 (3)). Then the post-merge database-backed Architecture run in the main tree.
+
+*Status history, kept (ES-004.3): until 2026-11-27 this section read "CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION". The Principal's acceptance and GO were given in conversation on 2026-11-27 and recorded as D-409.*
 
 **Revisions:**
 - **Rev 6 (2026-11-27):** a documentation correction for the independent verification of rev 5 (`docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev5-independent-verification.md`, READY WITH NON-BLOCKING FINDINGS): V5-1 … V5-6 addressed (discovery §17). **No decision is changed.**
@@ -229,14 +234,14 @@ As in discovery §5.
 1. ~~The Principal's decisions PD-1 … PD-6~~ (done, 2026-11-27).
 2. ~~Recording them in the register~~ (done: D-403 … D-408).
 3. ~~A fresh delta review of rev 4~~ (done, `fb3b83388`) → rev 5.
-4. An independent verification of rev 5 (recommended by the Principal).
-5. Plan acceptance; a separate, explicit implementation GO.
-6. Steps 1–18 (unit).
-7. Steps 19–23 (PostgreSQL).
-8. Step 24 (planted fault).
-9. Guide and evidence.
-10. Independent implementation review.
-11. Acceptance, merge, post-merge gate.
+4. ~~An independent verification of rev 5~~ (done; corrected in rev 6, `7413de5f7`).
+5. ~~Plan acceptance; a separate, explicit implementation GO~~ (done: D-409).
+6. ~~Steps 1–18 (unit)~~ (done).
+7. ~~Steps 19–23 (PostgreSQL)~~ (done).
+8. ~~Step 24 (planted fault)~~ (done).
+9. ~~Guide and evidence~~ (done: guide 23; evidence `docs/publicdigit/governance/evidence/2026-11-27-fwj-s2a-2/`).
+10. ~~Independent implementation review~~ (done: ACCEPTABLE WITH NON-BLOCKING FINDINGS) → remediation IR-1 … IR-6 (done).
+11. **Next:** the Principal's commit authorisation; then merge authorisation; then the post-merge database-backed Architecture run.
 
 ## 19. Progress
 - [x] Discovery (rev 1)
@@ -245,8 +250,12 @@ As in discovery §5.
 - [x] PD-1 … PD-6 decided by the Principal (2026-11-27) → rev 4
 - [x] PD-1 … PD-6 recorded in the register (D-403 … D-408)
 - [x] Delta review of rev 4 (`fb3b83388`) → rev 5 (R4-1 … R4-11)
-- [ ] Independent verification of rev 5
-- [ ] Plan accepted
-- [ ] Implementation GO
+- [x] Independent verification of rev 5 → rev 6 (`7413de5f7`)
+- [x] Plan accepted (D-409)
+- [x] Implementation GO (D-409), S-2a-2 only
+- [x] Implemented test-first, steps 1–24 (evidence `2026-11-27-fwj-s2a-2/`)
+- [x] Independent implementation review → IR-1 … IR-6 remediated
+- [ ] Commit (needs authorisation)
+- [ ] Merge and post-merge Architecture run (need authorisation)
 
-**Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · U-1 brief · TC-9 · discovery report **rev 6** · reviews `f3489aff3`, `60d6981f8`, **`fb3b83388`** and the rev 5 verification (`2026-11-27-fwj-s2a-2-rev5-independent-verification.md`) · revisions `46d9b21cd` (rev 3 and rev 4; D-403 … D-408), **`89485d49a` (rev 5)** · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.
+**Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · **D-409 (plan accepted; implementation go)** · the implementation review `2026-11-27-fwj-s2a-2-implementation-independent-review.md` · U-1 brief · TC-9 · discovery report **rev 6** · reviews `f3489aff3`, `60d6981f8`, **`fb3b83388`** and the rev 5 verification (`2026-11-27-fwj-s2a-2-rev5-independent-verification.md`) · revisions `46d9b21cd` (rev 3 and rev 4; D-403 … D-408), **`89485d49a` (rev 5)** · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.

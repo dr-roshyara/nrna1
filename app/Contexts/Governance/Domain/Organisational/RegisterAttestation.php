@@ -71,6 +71,19 @@ final readonly class RegisterAttestation
         return new self($package, $packageFingerprint, $referenceDate, $snapshot, $snapshotFingerprint, $validationVersion);
     }
 
+    /**
+     * S-2a-2 (D-397, D-398): whether this attestation is of exactly this package and snapshot with exactly these
+     * fingerprints. Exact string equality only: Governance never computes or normalises a fingerprint, and the
+     * reference date is not part of the comparison (TD-2).
+     */
+    public function attests(string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint): bool
+    {
+        return $this->package === $package
+            && $this->packageFingerprint === $packageFingerprint
+            && $this->snapshot === $snapshot
+            && $this->snapshotFingerprint === $snapshotFingerprint;
+    }
+
     private static function isCalendarDate(string $value): bool
     {
         if (preg_match(self::ISO_DATE, $value, $m) !== 1) {

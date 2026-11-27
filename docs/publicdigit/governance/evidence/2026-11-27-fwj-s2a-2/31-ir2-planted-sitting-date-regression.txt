@@ -1,0 +1,22 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.....F............F........                                       27 / 27 (100%)
+
+Time: 00:00.032, Memory: 14.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterAttestationLookupTest::test_s2a2_the_lookup_reports_the_decision_day_never_the_sitting_date
+Failed asserting that 38 is identical to 40.
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterAttestationLookupTest.php:113
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheckTest::test_s2a2_the_authority_answer_reports_the_decision_day_never_the_sitting_date
+Failed asserting that 38 is identical to 40.
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheckTest.php:185
+
+FAILURES!
+Tests: 27, Assertions: 523, Failures: 2.

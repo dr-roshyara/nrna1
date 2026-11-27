@@ -164,6 +164,33 @@ final class RegisterAttestationTest extends TestCase
         $this->assertNull(RegisterAttestation::fromPart(self::part(self::complete(), PartType::DesignateEditor)));
     }
 
+    /** S-2a-2 step 1 (I-5; D-397, D-398): the attestation matches exactly the caller's four values; nothing is computed. */
+    public function test_s2a2_it_attests_exactly_the_same_package_snapshot_and_fingerprints(): void
+    {
+        $a = RegisterAttestation::fromPart(self::part(self::complete()));
+
+        $this->assertTrue($a?->attests('pkg-2026-11-26-001', self::PACKAGE_FP, 'snap-001', self::SNAPSHOT_FP));
+    }
+
+    /** @return iterable<string, array{string, string, string, string}> one value differs at a time */
+    public static function oneValueDiffers(): iterable
+    {
+        yield 'another package' => ['pkg-2026-11-26-002', self::PACKAGE_FP, 'snap-001', self::SNAPSHOT_FP];
+        yield 'another package fingerprint' => ['pkg-2026-11-26-001', self::SNAPSHOT_FP, 'snap-001', self::SNAPSHOT_FP];
+        yield 'another snapshot' => ['pkg-2026-11-26-001', self::PACKAGE_FP, 'snap-002', self::SNAPSHOT_FP];
+        yield 'another snapshot fingerprint' => ['pkg-2026-11-26-001', self::PACKAGE_FP, 'snap-001', self::PACKAGE_FP];
+        yield 'package id in another case' => ['PKG-2026-11-26-001', self::PACKAGE_FP, 'snap-001', self::SNAPSHOT_FP];
+        yield 'snapshot id in another case' => ['pkg-2026-11-26-001', self::PACKAGE_FP, 'SNAP-001', self::SNAPSHOT_FP];
+    }
+
+    #[DataProvider('oneValueDiffers')]
+    public function test_s2a2_any_single_difference_means_it_does_not_attest(string $package, string $packageFp, string $snapshot, string $snapshotFp): void
+    {
+        $a = RegisterAttestation::fromPart(self::part(self::complete()));
+
+        $this->assertFalse($a?->attests($package, $packageFp, $snapshot, $snapshotFp));
+    }
+
     public function test_it_declares_exactly_the_six_approved_fields_and_nothing_personal(): void
     {
         $names = array_map(static fn (\ReflectionProperty $p): string => $p->getName(), (new \ReflectionClass(RegisterAttestation::class))->getProperties());

@@ -8,6 +8,7 @@ use App\Contexts\Governance\Application\Organisational\Ports\FunctionalOffices;
 use App\Contexts\Governance\Application\Organisational\Ports\OrganRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\ResolutionRepository;
 use App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityAnswer;
+use App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityBasisKind;
 use App\Contexts\Governance\Domain\Organisational\BasisKind;
 use App\Contexts\Governance\Domain\Organisational\Day;
 use App\Contexts\Governance\Domain\Organisational\EditorDesignation;
@@ -88,7 +89,8 @@ final readonly class FunctionalOfficeAuthorityCheck
     {
         $basis = $term->basis;
         if ($basis?->kind === BasisKind::RegistrarRecord) {
-            return AuthorityAnswer::authorised($through, $term->id->value(), $positionRef, 'recorded-from-evidence', $basis->reference(), null, null);
+            return AuthorityAnswer::authorised($through, $term->id->value(), $positionRef, 'recorded-from-evidence', $basis->reference(), null, null,
+                AuthorityBasisKind::RegistrarRecord);
         }
         if ($basis?->kind !== BasisKind::ResolutionPart || $basis->resolutionId() === null || $basis->partId() === null) {
             return 'basis-not-established';
@@ -122,6 +124,7 @@ final readonly class FunctionalOfficeAuthorityCheck
         }
 
         return AuthorityAnswer::authorised($through, $term->id->value(), $positionRef, $evaluation->kind->value,
-            $evaluation->ruleRef() . ' (' . $evaluation->policyVersion() . ')', $basis->resolutionId()->value(), $basis->partId()->value());
+            $evaluation->ruleRef() . ' (' . $evaluation->policyVersion() . ')', $basis->resolutionId()->value(), $basis->partId()->value(),
+            AuthorityBasisKind::Tenure);
     }
 }

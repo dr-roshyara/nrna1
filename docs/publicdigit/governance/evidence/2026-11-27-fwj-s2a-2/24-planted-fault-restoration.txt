@@ -1,0 +1,4 @@
+planted fault (step 24): AttestedMembershipAuthorityCheck.php line 77, the match condition prefixed with 'false &&' by hand, then removed by hand.
+file sha256 (first 16 hex) before the fault: 5ac183bfee3e9563
+file sha256 (first 16 hex) after restoration: 5ac183bfee3e9563
+residue search (PLANTED|false &&) in this slice's own changes (git diff of app/ and tests/ plus the new untracked files): 0 hits. A repository-wide search finds 30 hits, all in files this slice does not touch (pre-existing).

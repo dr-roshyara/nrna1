@@ -164,6 +164,10 @@ final class FunctionalOfficeAuthorityCheckTest extends TestCase
         $this->assertSame('res-12', $a->resolutionRef);
         $this->assertSame('p-3', $a->partRef);
         $this->assertSame(1_005, $a->closedThrough, 'the boundary the answer was read at');
+        // S-2a-2 step 18 (D-404): the explicit basis kind; the organ-part fields stay empty on a tenure answer
+        $this->assertSame(\App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityBasisKind::Tenure, $a->basisKind);
+        $this->assertSame([null, null, null, null, null, null, null, null],
+            [$a->organRef, $a->ruleRef, $a->policyVersion, $a->ruleDocumentFingerprint, $a->sittingRef, $a->day, $a->decisionDay, $a->effectiveDay]);
     }
 
     public function test_someone_without_a_term_is_not_authorised(): void
@@ -254,6 +258,12 @@ final class FunctionalOfficeAuthorityCheckTest extends TestCase
         $this->assertSame('recorded-from-evidence', $a->competenceKind);
         $this->assertSame('evidence:congress-minutes', $a->citation);
         $this->assertNull($a->resolutionRef);
+        // S-2a-2 step 18 (D-404): a term recorded from evidence answers registrar-record, and still carries its tenureRef
+        $this->assertSame(\App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityBasisKind::RegistrarRecord, $a->basisKind);
+        $this->assertSame('t-asha', $a->tenureRef);
+        // IR-6: the organ-part fields stay empty on a registrar-record answer too
+        $this->assertSame([null, null, null, null, null, null, null, null],
+            [$a->organRef, $a->ruleRef, $a->policyVersion, $a->ruleDocumentFingerprint, $a->sittingRef, $a->day, $a->decisionDay, $a->effectiveDay]);
     }
 
     public function test_another_series_is_not_authorised(): void
