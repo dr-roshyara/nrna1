@@ -1,7 +1,7 @@
 # EKS-59 — Change risk tier and task classification (config-driven)
 
 **Raised:** 2026-11-27 · **Source:** plan rev 2 REQ-03/04 · DD-7
-**Status:** BACKLOG · **Class:** engineering capability (advisory, Problem B)
+**Status:** DONE (2026-11-27) · **Class:** engineering capability (advisory, Problem B)
 **Authorised by:** the Principal, 2026-11-27 (advisory increments, strict TDD)
 
 ## The problem, in business terms
@@ -17,10 +17,14 @@ The process already says "non-trivial work needs a plan" (EP-01). But nothing re
 
 ## Acceptance criteria
 
-- [ ] RED tests first: glob semantics (`**`, `*`, exact); highest-wins; unmatched path → default tier; empty change set → R0; reasons per path; invalid config rejected.
-- [ ] GREEN: real rules cover the PublicDigit paths listed in plan rev 2 §6 (vote/result/code/voter-slug models and tenant isolation → R3; domain, ports, migrations, routes, config and architecture tests → R2).
-- [ ] CLI `classify <paths…>` prints the tier and reasons.
-- [ ] Developer guide step written.
+- [x] RED tests first: glob semantics (`**`, `*`, exact); highest-wins; unmatched path → default tier; empty change set → R0; reasons per path; invalid config rejected (`tests/test_classification.py`, `tests/test_cli_classify.py`).
+- [x] GREEN: real rules cover the PublicDigit paths listed in plan rev 2 §6 (20 real paths pinned).
+- [x] CLI `classify <paths…>` prints the tier and reasons (`--json` available).
+- [x] Developer guide step written: `developer_guide/engineering_path/02_risk_tier_classification.md`.
+
+## Evidence
+
+85 tests pass. Registry row #32 moved from planned to covered.
 
 ## Claim boundary
 

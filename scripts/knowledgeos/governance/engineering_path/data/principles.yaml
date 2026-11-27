@@ -264,8 +264,8 @@ principles:
   title: Give Developers Autonomy
   primary: HEUR
   secondary: []
-  home: docs/knowledgeos/backlog/EKS-59-change-risk-and-task-classification.md
-  coverage: planned
+  home: scripts/knowledgeos/governance/engineering_path/data/risk_rules.yaml
+  coverage: covered
   rationale: Risk tiers keep R0/R1 ceremony minimal, giving developers autonomy.
 - id: 33
   title: Time Changes Everything

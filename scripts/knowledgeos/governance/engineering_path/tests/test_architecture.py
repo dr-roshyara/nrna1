@@ -14,7 +14,7 @@ import pytest
 
 PKG = Path(__file__).resolve().parents[1]
 
-DOMAIN_ALLOWED = {"__future__", "collections", "dataclasses", "enum", "typing", "re", "pathlib"}
+DOMAIN_ALLOWED = {"__future__", "collections", "dataclasses", "enum", "functools", "typing", "re", "pathlib"}
 APPLICATION_ALLOWED = DOMAIN_ALLOWED | {"json"}
 FORBIDDEN_CALLS = {"open"}
 

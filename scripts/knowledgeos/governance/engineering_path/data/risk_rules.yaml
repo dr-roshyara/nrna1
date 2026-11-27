@@ -1,0 +1,120 @@
+# Risk-tier rules for PublicDigit changes (EKS-59).
+#
+# How a tier is derived: every changed path is matched against every pattern;
+# a path takes the HIGHEST tier of the rules it matches (else default_tier);
+# the change takes the highest tier of its paths. R2/R3 need a change contract.
+# Glob semantics: scripts/knowledgeos/governance/engineering_path/domain/paths.py
+#
+# This file is itself governance-sensitive (it decides what needs a contract),
+# so a change to it is R3. Changing a tier here is an architectural decision:
+# record why in the commit and in developer_guide/engineering_path/02_*.md.
+#
+# CLAIM BOUNDARY: paths say WHERE a change happened, never WHAT it does.
+
+default_tier: R1
+
+rules:
+  - tier: R0
+    reason: documentation, plans and session records
+    patterns:
+      - "docs/**"
+      - "developer_guide/**"
+      - "**/*.md"
+      - ".claude/sessions/**"
+      - ".claude/plans/**"
+
+  - tier: R0
+    reason: ordinary tests (no fitness function, no invariant guard)
+    patterns:
+      - "tests/**"
+      - "scripts/**/tests/**"
+
+  - tier: R1
+    reason: local production or tooling change
+    patterns:
+      - "app/**"
+      - "resources/**"
+      - "scripts/**"
+      - ".claude/scripts/**"
+      - ".claude/skills/**"
+      - ".claude/agents/**"
+      - "database/seeders/**"
+      - "database/factories/**"
+
+  - tier: R2
+    reason: domain or application layer of a bounded context
+    patterns:
+      - "app/Domain/**"
+      - "app/Contexts/*/Domain/**"
+      - "app/Contexts/*/Application/**"
+      - "app/Application/**"
+
+  - tier: R2
+    reason: contract, port or published interface
+    patterns:
+      - "app/Contracts/**"
+      - "app/Interfaces/**"
+      - "app/**/Ports/**"
+
+  - tier: R2
+    reason: data structure (migration)
+    patterns:
+      - "database/migrations/**"
+      - "app/Contexts/*/Infrastructure/Database/Migrations/**"
+
+  - tier: R2
+    reason: routes, configuration and dependency manifests
+    patterns:
+      - "routes/**"
+      - "config/**"
+      - "bootstrap/app.php"
+      - "composer.json"
+      - "package.json"
+
+  - tier: R2
+    reason: architecture fitness functions and invariant guards
+    patterns:
+      - "tests/Architecture/**"
+      - "tests/**/*Tenant*"
+
+  - tier: R2
+    reason: engineering governance and the AI runtime binding
+    patterns:
+      - "engineering/governance/**"
+      - "CLAUDE.md"
+      - ".claude/CLAUDE.md"
+      - ".claude/settings.json"
+
+  - tier: R3
+    reason: vote anonymity and the voting record (ADR-T11)
+    patterns:
+      - "app/Models/*Vote*.php"
+      - "app/Models/*Result*.php"
+      - "app/Models/*Code*.php"
+      - "app/Models/Demo/*Code*.php"
+      - "app/Models/*VoterSlug*.php"
+      - "app/Domain/Voting/**"
+      - "app/Services/Voting/**"
+      - "tests/**/*Anonymity*"
+
+  - tier: R3
+    reason: tenant isolation
+    patterns:
+      - "app/Traits/BelongsToTenant.php"
+      - "app/**/TenantContext*.php"
+
+  - tier: R3
+    reason: authentication, authorisation and permissions
+    patterns:
+      - "app/Policies/**"
+      - "config/auth.php"
+      - "config/permission.php"
+      - "config/sanctum.php"
+
+  - tier: R3
+    reason: enforcement points and secrets (CI, git hooks, this rule file)
+    patterns:
+      - ".github/workflows/**"
+      - ".husky/**"
+      - "scripts/knowledgeos/governance/engineering_path/data/risk_rules.yaml"
+      - ".env*"
