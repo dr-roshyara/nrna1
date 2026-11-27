@@ -22,9 +22,12 @@ FAIL CLOSED
     A malformed request, nothing supplied, an unknown context, an invalid or
     unresolved path, inputs that disagree, an unresolved or ambiguous
     reference, a missing or malformed package, or an unreadable source: each
-    gives a Refusal with a reason and the catalogue of candidates (name plus
-    one-line scope, DEC-1 §7.3). Never a partial briefing presented as
-    complete, never a silently wider scope, never a permissively normalised path.
+    gives a Refusal with a reason. Resolution refusals name their candidates
+    with a one-line scope (DEC-1 §7.3): the full catalogue where a context must
+    be chosen, otherwise the relevant subset. Application-level refusals
+    (SOURCE_UNAVAILABLE, MALFORMED_PACKAGE) carry no catalogue (EKS-90, EF-6).
+    Never a partial briefing presented as complete, never a silently wider
+    scope, never a permissively normalised path.
 
 Pure domain: stdlib value types only. Reading files is an adapter's job.
 """
@@ -82,6 +85,9 @@ def _echo(value: Any) -> Any:
     """Echo request input safely (EKS-89, NF-1): JSON-serialisable, deterministic and
     never aliasing the caller's objects. Valid input (text, lists of text) echoes as
     itself; anything else is DESCRIBED, never converted into a valid request."""
+    if isinstance(value, float) and (value != value or value in (float("inf"), float("-inf"))):
+        # NaN and infinities are not strict JSON (EKS-90, EF-2): describe them
+        return {"type": "float", "value": "nan" if value != value else ("inf" if value > 0 else "-inf")}
     if value is None or isinstance(value, (str, int, float, bool)):
         return value
     if isinstance(value, (list, tuple)):

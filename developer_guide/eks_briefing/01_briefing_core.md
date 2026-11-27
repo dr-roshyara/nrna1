@@ -1,4 +1,4 @@
-# 01 — The Engineering Briefing core (EKS-82, S3.1; corrected by EKS-88 and EKS-89)
+# 01 — The Engineering Briefing core (EKS-82, S3.1; corrected by EKS-88, EKS-89 and EKS-90)
 
 ## Purpose
 
@@ -23,7 +23,7 @@ scripts/knowledgeos/governance/engineering_path/
                                Briefing; parse_context_map, parse_package, resolve_scope, build_briefing
   application/briefing.py      use case prepare_briefing(request, load_contexts, load_packages)
   adapters/package_files.py    file I/O: read_package_file, package_loader, context_map_loader
-  tests/test_briefing.py       86 behaviour tests (40 from EKS-82, 30 from EKS-88, 16 from EKS-89)
+  tests/test_briefing.py       97 behaviour tests (40 from EKS-82, 30 from EKS-88, 16 from EKS-89, 11 from EKS-90)
   tests/test_architecture.py   existing guards; they scan the new files automatically
 ```
 
@@ -46,8 +46,8 @@ scripts/knowledgeos/governance/engineering_path/
 | Content is carried unchanged: **every** package field (except the decision list, which becomes `critical` / `by_reference`) and **every** item field. The only normalisation is extract clauses, as `{label, text}`. *EKS-82 had carried only a subset; the review found it (RV-1) and EKS-88 fixed it* | S2 contract §2.3–§2.5; review RV-1 |
 | The output is a structural **copy**: changing a returned briefing never changes the package or the loader's data | review RV-2 |
 | **Every resolution refusal names its candidates with their one-line scope** (`{context, scope}`). Refusals that need a choice of context carry the **full catalogue**: every context, including those without code such as `global`. Those are `INVALID_REQUEST`, `NOTHING_SUPPLIED`, `UNKNOWN_CONTEXT`, `INVALID_PATH` and `UNRESOLVED_PATH`. Narrower refusals carry the relevant subset. **Application-level refusals do not carry the catalogue** (*corrected by EKS-89, NF-4*):<br>• `SOURCE_UNAVAILABLE`: no candidates;<br>• `MALFORMED_PACKAGE`: none, or the one context two packages claim, without a scope | DEC-1 §7.3; reviews RV-6, NF-4 |
-| **Reference states are never conflated.** "Held by another package" and "held by no package" are named separately in the message. **Precedence, the same with or without a context:** a reference held by no package wins (`UNRESOLVED_REFERENCE`), because no choice of context can resolve it. Only references held elsewhere give `CONFLICTING_SCOPE` | DEC-1 §7.3; review NF-2 |
-| The request echo in a refusal is always JSON-serialisable, deterministic and never shares the caller's objects. Invalid values are **described**, e.g. `{"type": "set", "items": [...sorted]}`, never converted into a valid request | review NF-1 |
+| **Reference states are never conflated.** "Held by another package" and "held by no package" are named separately in the message. **Precedence among reference refusals only, the same with or without a context:** a reference held by no package wins (`UNRESOLVED_REFERENCE`), because no choice of context can resolve it. Only references held elsewhere give `CONFLICTING_SCOPE`.<br>• Earlier checks still come first: contexts or paths that disagree (`CONFLICTING_SCOPE`), and a resolved context without a package (`MISSING_PACKAGE`). For example, `contexts=global, refs=D-99` gives `MISSING_PACKAGE` (*EKS-90, EF-4*).<br>• A reference held by **several** other packages is held elsewhere, and every holder is a candidate (*EKS-90, EF-1*) | DEC-1 §7.3; review NF-2 |
+| The request echo in a refusal is always JSON-serialisable, deterministic and never shares the caller's objects. Invalid values are **described**, never converted into a valid request:<br>• `{"type": "set", "items": [...sorted]}`;<br>• NaN and ±infinity become `{"type": "float", "value": "nan" \| "inf" \| "-inf"}`, so **strict** JSON (`allow_nan=False`) succeeds (*EKS-90, EF-2*) | reviews NF-1, EF-2 |
 | A reference that belongs to **another** context's package is a scope disagreement (`CONFLICTING_SCOPE`, both contexts named), not a missing reference | DEC-1 §7.3, inputs that disagree; review RV-5 |
 | Unsupported path forms are **refused, never normalised**: leading `/`, `./`, `..`, empty segments, backslashes. This applies to request paths and to schema `code_path`s alike. A single trailing `/` is allowed | review RV-11 |
 | Provenance is exact: `reviewed_at_commit` and item `commit` must be text; `line` must be an integer of at least 1 and not a boolean (NF-7) | review RV-9 |
@@ -79,7 +79,7 @@ scripts/knowledgeos/governance/engineering_path/
 | empty, absolute, `./`, `..`, empty-segment or backslash path | `INVALID_PATH` |
 | path under no `code_path` (e.g. legacy `app/Models/Member.php`, pilot gap G-5) | `UNRESOLVED_PATH` |
 | contexts and paths resolve to more than one context | `CONFLICTING_SCOPE`, candidates = those contexts |
-| any reference held by no package (this takes precedence, with or without a context) | `UNRESOLVED_REFERENCE`. The message names each reference's state, e.g. `reference(s) D-99 held by no package; D-3 held by beta, not by 'alpha'` |
+| any reference held by no package (this takes precedence among reference refusals, with or without a context) | `UNRESOLVED_REFERENCE`. The message names each reference's state, e.g. `reference(s) D-99 held by no package; D-3 held by beta, not by 'alpha'` |
 | otherwise, a reference not in the resolved context's package but held by another package | `CONFLICTING_SCOPE`, candidates = the resolved context plus the holders |
 | references alone, all held, but by two packages | `CONFLICTING_SCOPE` |
 | resolved context has no package | `MISSING_PACKAGE` |
@@ -143,7 +143,7 @@ Run from `scripts/knowledgeos/governance/`, so that `engineering_path` is import
 
 ```bash
 cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
-# 188 passed (100 before EKS-82 + 86 briefing tests + 2 architecture-guard instances for the new files)
+# 199 passed (100 before EKS-82 + 97 briefing tests + 2 architecture-guard instances for the new files)
 ```
 
 - **Test-first** (EKS-75 convention):
@@ -169,6 +169,13 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
   - the unmutated control passes 95 tests, and all 10 mutants are killed;
   - they include the review's surviving probes P2, P3, P7 and P9;
   - P4's target code was replaced by the NF-2 rewrite, so it is covered by mutant NF-2a.
+- **EKS-90 (third review follow-up):**
+  - RED `4783ae728`: 4 strict-`xfail` tests for EF-2, plus 7 regression tests, unmarked;
+  - GREEN: the markers removed.
+- **Recorded mutation run (EKS-90)**, with exact changes in the EKS-90 story:
+  - the unmutated control passes 106 tests, and all 6 mutants are killed;
+  - they are R6 (multi-holder references), both P4 analogues (first holder only; the intersection of holders), R4 (unsorted set echo), the EF-2 fix, and the EF-7 wording.
+  - This corrects EKS-89's claim that P4 was covered by NF-2a, which was not true.
 - **The pilot tests read the real pilot file.** They compare the briefing with the file's own YAML, not with hard-coded counts, so they stay correct if the fixture is ever revised.
 
 ## Pitfalls
@@ -183,8 +190,8 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
 ## Traceability
 
 - **Story:** EKS-82 (S3.1). Authorised 2026-11-27 by "Authorize EKS-82 S3.1 and Confirm S3.6 Evaluation Input". Risk tier R1 (EP-01-Light).
-- **Commits:** EKS-82 RED `ee9bd7d02`, GREEN `27ca1f058`; EKS-88 RED `70396784c`, GREEN `eff3707af`; EKS-89 RED `9ae3d750e`, GREEN, see EKS-89.
-- **Reviews:** `docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md` (RV-1 … RV-11); `docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md` (NF-1 … NF-12).
+- **Commits:** EKS-82 RED `ee9bd7d02`, GREEN `27ca1f058`; EKS-88 RED `70396784c`, GREEN `eff3707af`; EKS-89 RED `9ae3d750e`, GREEN `f63448ea5`; EKS-90 RED `4783ae728`, GREEN, see EKS-90.
+- **Reviews:** `docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md` (RV-1 … RV-11); `docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md` (NF-1 … NF-12); `docs/eks/architecture/brainstorming/20261128-0100-eks-89-independent-review.md` (EF-1 … EF-8).
 - **Basis:**
   - DEC-1 §7.2–§7.4, §8;
   - S2 contract v1 rev 3.5 §2.2–§2.5;

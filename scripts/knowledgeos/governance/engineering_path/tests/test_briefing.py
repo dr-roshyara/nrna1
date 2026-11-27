@@ -675,10 +675,8 @@ def test_provenance_line_below_one_is_malformed(line):
 # =====================================================================================
 # EKS-90: EKS-89 review follow-up (docs/eks/architecture/brainstorming/20261128-0100-eks-89-independent-review.md)
 # EF-1, EF-3 and EF-7 protect behaviour that is already correct (regression tests, unmarked).
-# EF-2 is a defect: its tests carry RED90 (strict xfail) until fixed.
+# EF-2 was a defect: its tests were strict xfail at RED (4783ae728); the marker was removed at GREEN.
 # =====================================================================================
-
-RED90 = pytest.mark.xfail(strict=True, reason="EKS-90 RED: non-finite floats are not strict JSON yet")
 
 
 def _three_packages():
@@ -731,7 +729,6 @@ def test_reference_held_elsewhere_names_the_context_it_is_not_held_by():
 
 # --- EF-2: non-finite floats are described, so strict JSON succeeds ------------------
 
-@RED90
 @pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
 def test_non_finite_float_echo_is_strict_json(bad):
     r = _refusal(_prepare(_req(contexts=("alpha", bad))), "INVALID_REQUEST")
@@ -739,7 +736,6 @@ def test_non_finite_float_echo_is_strict_json(bad):
     assert r.to_dict()["request"]["contexts"][1]["type"] == "float"
 
 
-@RED90
 def test_non_finite_task_text_echo_is_strict_json():
     r = _refusal(_prepare(_req(task_text=float("nan"), contexts=("alpha",))), "INVALID_REQUEST")
     json.dumps(r.to_dict(), allow_nan=False)
