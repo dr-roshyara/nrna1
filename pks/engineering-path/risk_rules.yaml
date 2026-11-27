@@ -1,0 +1,259 @@
+# PublicDigit risk-tier rules: PKS-owned product knowledge.
+#
+# OWNERSHIP (EKS-71 boundary correction, 2026-11-27): EKS is product-independent
+# and ships NO product rules. This file is PublicDigit's knowledge; the generic
+# EKS engine reads it only when a caller passes it with --rules.
+# Dependency direction: PKS → EKS. Never EKS → PublicDigit.
+#
+# How EKS derives a tier: every changed path is matched against every pattern;
+# a path takes the HIGHEST tier of the rules it matches (else default_tier);
+# the change takes the highest tier of its paths. R2+ needs an EP-01 plan.
+# Glob semantics: scripts/knowledgeos/governance/engineering_path/domain/paths.py
+#
+# This file is itself governance-sensitive (it decides what needs a plan), so a
+# change to it is R3. Changing a tier here is an architectural decision: record
+# why in the commit, and keep the `calibration:` evidence at the end in step.
+# Check: python3 scripts/knowledgeos/governance/engineering_path/eks_path.py \
+#          rules check --rules pks/engineering-path/risk_rules.yaml
+#
+# CLAIM BOUNDARY: paths say WHERE a change happened, never WHAT it does.
+
+default_tier: R1
+
+rules:
+  - tier: R0
+    reason: documentation, plans and session records
+    patterns:
+      - "docs/**"
+      - "developer_guide/**"
+      - "**/*.md"
+      - ".claude/sessions/**"
+      - ".claude/plans/**"
+
+  - tier: R0
+    reason: ordinary tests (no fitness function, no invariant guard)
+    patterns:
+      - "tests/**"
+    # (EKS-71) "scripts/**/tests/**" removed: "scripts/**" (R1) always won, so it never decided a tier.
+
+  - tier: R1
+    reason: local production or tooling change
+    patterns:
+      - "app/**"
+      - "resources/**"
+      - "scripts/**"
+      - ".claude/scripts/**"
+      - ".claude/skills/**"
+      - ".claude/agents/**"
+      - "database/seeders/**"
+      - "database/factories/**"
+
+  - tier: R2
+    reason: domain or application layer of a bounded context
+    patterns:
+      - "app/Domain/**"
+      - "app/Contexts/*/Domain/**"
+      - "app/Contexts/*/Application/**"
+      - "app/Application/**"
+
+  - tier: R2
+    reason: contract, port or published interface
+    patterns:
+      - "app/Contracts/**"
+      - "app/Interfaces/**"
+      - "app/**/Ports/**"
+
+  - tier: R2
+    reason: data structure (migration)
+    patterns:
+      - "database/migrations/**"
+      - "app/Contexts/*/Infrastructure/Database/Migrations/**"
+
+  - tier: R2
+    reason: routes, configuration and dependency manifests
+    patterns:
+      - "routes/**"
+      - "config/**"
+      - "bootstrap/app.php"
+      - "composer.json"
+      - "package.json"
+
+  - tier: R2
+    reason: architecture fitness functions and invariant guards
+    patterns:
+      - "tests/Architecture/**"
+      - "tests/**/*Tenant*"
+      - "scripts/**/tests/test_architecture.py"   # EKS's own layering guard (EKS-71)
+
+  # (EKS-71) Tests that protect voting, codes, results, eligibility, voter slugs,
+  # security and tenant isolation. Weakening or deleting them is as risky as
+  # changing the code they guard. Selected by directory and by the subject at the
+  # START of the file name, never by any name merely containing "Vot":
+  # demo-path tests (DemoVoteController…) and voter import/invitation tests stay R0.
+  - tier: R2
+    reason: tests guarding voting, codes, eligibility, security or tenant isolation
+    patterns:
+      - "tests/Feature/Characterization/**"
+      - "tests/Feature/Voting/**"
+      - "tests/Unit/Services/Voting/**"
+      - "tests/**/Security/**"
+      - "tests/Feature/Vote*Test.php"
+      - "tests/**/VoteController*Test.php"
+      - "tests/**/CodeController*Test.php"
+      - "tests/Feature/Result*Test.php"
+      - "tests/**/*Eligibility*Test.php"
+      - "tests/**/VoterSlug*Test.php"
+      - "tests/**/OrganisationIsolation*Test.php"   # tenant tests are already R2 via *Tenant*
+      - "tests/**/*VoteIsolation*Test.php"         # demo/real vote separation
+      - "tests/Frontend/*Voting*.spec.js"
+
+  - tier: R2
+    reason: engineering governance and the AI runtime binding
+    patterns:
+      - "engineering/governance/**"
+      - "CLAUDE.md"
+      - ".claude/CLAUDE.md"
+      - ".claude/settings.json"
+
+  - tier: R3
+    reason: vote anonymity and the voting record (ADR-T11)
+    patterns:
+      - "app/Models/*Vote*.php"
+      - "app/Models/*Result*.php"
+      - "app/Models/*Code*.php"
+      - "app/Models/Demo/*Code*.php"
+      - "app/Models/*VoterSlug*.php"
+      - "app/Domain/Voting/**"
+      - "app/Services/Voting/**"
+      - "tests/**/*Anonymity*"
+
+  # (EKS-71) The legacy (non-context) voting path, which holds vote submission,
+  # code hashing (two-code system) and results, was R1 before EKS-71.
+  # The demo path (Demo/*, DemoVotingService) is deliberately NOT here: it has no
+  # real-election impact.
+  - tier: R3
+    reason: legacy vote casting, code handling and results (anonymity, two-code system)
+    patterns:
+      - "app/Http/Controllers/VoteController.php"
+      - "app/Http/Controllers/CodeController.php"
+      - "app/Http/Controllers/DeligateVoteController.php"
+      - "app/Http/Controllers/DeligateCodeController.php"
+      - "app/Http/Controllers/ElectionVotingController.php"
+      - "app/Http/Controllers/HasVotedController.php"
+      - "app/Http/Controllers/ResultController.php"
+      - "app/Http/Controllers/VotingReceiptController.php"
+      - "app/Services/RealVotingService.php"
+      - "app/Services/VotingService.php"
+      - "app/Services/VotingServiceFactory.php"
+      - "app/Services/VotingSecurityService.php"
+
+  - tier: R3
+    reason: voter eligibility and voting-session guards
+    patterns:
+      - "app/Services/VoterEligibilityService.php"
+      - "app/Http/Middleware/*Vot*.php"
+
+  - tier: R3
+    reason: tenant isolation
+    patterns:
+      - "app/Traits/BelongsToTenant.php"
+      - "app/**/TenantContext*.php"
+      - "app/Http/Middleware/EnsureBoundModelsBelongToOrganisation.php"   # EKS-71
+      - "app/Http/Middleware/IdentifyTenantFromHeader.php"                # EKS-71
+      - "app/Http/Middleware/EnsureOrganisationMember.php"                # EKS-71
+
+  - tier: R3
+    reason: authentication, authorisation and permissions
+    patterns:
+      - "app/Policies/**"
+      - "config/auth.php"
+      - "config/permission.php"
+      - "config/sanctum.php"
+
+  - tier: R3
+    reason: enforcement points and secrets (CI, git hooks, this rule file)
+    patterns:
+      - ".github/workflows/**"
+      - ".husky/**"
+      - "pks/engineering-path/risk_rules.yaml"
+      - ".env*"
+
+# ── Calibration evidence (PKS-owned) ──────────────────────────────────────
+# Real repository paths with the tier they MUST get. Checked by the generic EKS
+# command:  eks_path.py rules check --rules pks/engineering-path/risk_rules.yaml
+# `tier` = exact · `min_tier` = at least. Every path must exist in the repository.
+# Moved here from EKS's own tests on 2026-11-27 (EKS-71 boundary correction):
+# EKS tests the mechanism with synthetic rules; PublicDigit owns this evidence.
+calibration:
+  # original EKS-59 pins (5 replaced by real files with the same intent: the originals never existed)
+  - {path: "docs/publicdigit/DEVELOPMENT-STATUS.md", tier: R0}
+  - {path: "tests/Feature/ElectionIdPositionOrderTest.php", tier: R0}
+  - {path: "app/Http/Controllers/Election/ElectionManagementController.php", tier: R1}
+  - {path: "resources/js/Pages/Welcome.vue", tier: R1}
+  - {path: "app/Contexts/Membership/Domain/Organisational/Member.php", tier: R2}
+  - {path: "app/Contexts/Membership/Application/DTOs/CsvImportPreviewDto.php", tier: R2}
+  - {path: "database/migrations/organisation/2026_11_16_300500_create_platform_migration_executions.php", tier: R2}
+  - {path: "app/Contexts/Geography/Infrastructure/Database/Migrations/Tenant/2025_01_01_000001_create_geo_administrative_units_table.php", tier: R2}
+  - {path: "routes/web.php", tier: R2}
+  - {path: "tests/Architecture/TenantIdEnforcementTest.php", tier: R2}
+  - {path: "tests/Feature/VoteAnonymityTest.php", tier: R3}
+  - {path: "app/Models/Vote.php", tier: R3}
+  - {path: "app/Models/DemoResult.php", tier: R3}
+  - {path: "app/Models/Code.php", tier: R3}
+  - {path: "app/Models/VoterSlug.php", tier: R3}
+  - {path: "app/Traits/BelongsToTenant.php", tier: R3}
+  - {path: "app/Http/Middleware/TenantContext.php", tier: R3}
+  - {path: "app/Policies/ElectionPolicy.php", tier: R3}
+  - {path: ".github/workflows/architecture-ratchet.yml", tier: R3}
+  - {path: "pks/engineering-path/risk_rules.yaml", tier: R3}
+  # EKS-71: legacy voting path, eligibility and tenancy guards (EKS-70 finding E59-1)
+  - {path: "app/Http/Controllers/VoteController.php", tier: R3}
+  - {path: "app/Http/Controllers/CodeController.php", tier: R3}
+  - {path: "app/Http/Controllers/DeligateVoteController.php", tier: R3}
+  - {path: "app/Http/Controllers/DeligateCodeController.php", tier: R3}
+  - {path: "app/Http/Controllers/ElectionVotingController.php", tier: R3}
+  - {path: "app/Http/Controllers/HasVotedController.php", tier: R3}
+  - {path: "app/Http/Controllers/ResultController.php", tier: R3}
+  - {path: "app/Http/Controllers/VotingReceiptController.php", tier: R3}
+  - {path: "app/Services/RealVotingService.php", tier: R3}
+  - {path: "app/Services/VotingService.php", tier: R3}
+  - {path: "app/Services/VotingServiceFactory.php", tier: R3}
+  - {path: "app/Services/VotingSecurityService.php", tier: R3}
+  - {path: "app/Services/VoterEligibilityService.php", tier: R3}
+  - {path: "app/Http/Middleware/VoteEligibility.php", tier: R3}
+  - {path: "app/Http/Middleware/EnsureElectionVoter.php", tier: R3}
+  - {path: "app/Http/Middleware/VerifyVoterSlug.php", tier: R3}
+  - {path: "app/Http/Middleware/EnsureVotingActive.php", tier: R3}
+  - {path: "app/Http/Middleware/ValidateVotingIp.php", tier: R3}
+  - {path: "app/Http/Middleware/EnsureBoundModelsBelongToOrganisation.php", tier: R3}
+  - {path: "app/Http/Middleware/IdentifyTenantFromHeader.php", tier: R3}
+  - {path: "app/Http/Middleware/EnsureOrganisationMember.php", tier: R3}
+  # EKS-71: tests protecting those behaviours must not be routine
+  - {path: "tests/Feature/Characterization/Phase1/VotingIntegrityCharacterizationTest.php", min_tier: R2}
+  - {path: "tests/Feature/CodeControllerTest.php", min_tier: R2}
+  - {path: "tests/Feature/VoteVerifyTest.php", min_tier: R2}
+  - {path: "tests/Feature/Audit/VoteControllerAuditTest.php", min_tier: R2}
+  - {path: "tests/Feature/Security/DebugRoutesRemovedTest.php", min_tier: R2}
+  - {path: "tests/Unit/Application/Election/Security/IpEvidenceDeterminismTest.php", min_tier: R2}
+  - {path: "tests/Feature/Election/VoterEligibilityTest.php", min_tier: R2}
+  - {path: "tests/Feature/Routes/VoterSlugRouteBindingTest.php", min_tier: R2}
+  - {path: "tests/Feature/OrganisationIsolationTest.php", min_tier: R2}
+  - {path: "tests/Frontend/CreateVotingPage.spec.js", min_tier: R2}
+  - {path: "tests/Unit/Services/Voting/IpVoteLimitTest.php", min_tier: R2}
+  - {path: "tests/Feature/VoteAnonymityTest.php", tier: R3}
+  # EKS-71: unrelated or low-consequence paths must NOT be escalated
+  - {path: "docs/publicdigit/DEVELOPMENT-STATUS.md", tier: R0}
+  - {path: "resources/js/Components/Jetstream/PublicDigitHeader.vue", tier: R1}
+  - {path: "app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php", tier: R1}
+  - {path: "app/Http/Controllers/Election/VoterImportController.php", tier: R1}
+  - {path: "app/Http/Controllers/VoterDashboardController.php", tier: R1}
+  - {path: "app/Http/Controllers/Demo/DemoVoteController.php", tier: R1}
+  - {path: "app/Services/DemoVotingService.php", tier: R1}
+  - {path: "tests/Feature/Demo/DemoVoteControllerCreateTest.php", tier: R0}
+  - {path: "tests/Feature/Election/CsvVoterImportTest.php", tier: R0}
+  - {path: "tests/Feature/Auth/VoterInvitationSetPasswordTest.php", tier: R0}
+  - {path: "tests/Unit/Models/OrganisationTest.php", tier: R0}
+  - {path: "tests/Feature/AuditEventTransactionIsolationTest.php", tier: R0}
+  - {path: "tests/Feature/Outbox/EventDispatchIsolationTest.php", tier: R0}
+  # EKS-71: EKS's own layering guard, protected in THIS repository's rules
+  - {path: "scripts/knowledgeos/governance/engineering_path/tests/test_architecture.py", tier: R2}

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum, IntEnum
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
 
 from .paths import glob_matches, normalise
 
@@ -121,3 +121,68 @@ def classify(paths: Iterable[str], rules: RuleSet) -> TierDecision:
     per_path = tuple(_classify_path(normalise(p), rules) for p in paths if normalise(p))
     tier = max((p.tier for p in per_path), default=RiskTier.R0)
     return TierDecision(tier, per_path)
+
+
+# ── Calibration (EKS-71) ─────────────────────────────────────────────────────
+# A product supplies, in its OWN rules file, real paths and the tier each must
+# get. EKS only checks that evidence; it never contains a product's paths.
+
+
+@dataclass(frozen=True)
+class CalibrationCase:
+    path: str
+    tier: RiskTier | None       # exact expectation
+    min_tier: RiskTier | None   # "at least" expectation
+
+
+@dataclass(frozen=True)
+class CalibrationFailure:
+    path: str
+    expected: str
+    actual: str
+    reason: str
+
+
+def parse_calibration(raw: Mapping[str, Any]) -> tuple[CalibrationCase, ...]:
+    """Optional `calibration:` list. Each case has a path and exactly one of
+    `tier` / `min_tier`. Absent section → no cases."""
+    rows = raw.get("calibration") if isinstance(raw, Mapping) else None
+    if rows is None:
+        return ()
+    if not isinstance(rows, list):
+        raise ValueError("calibration must be a list")
+    cases = []
+    for i, r in enumerate(rows):
+        if not isinstance(r, Mapping):
+            raise ValueError(f"calibration[{i}] is not a mapping")
+        path = r.get("path")
+        if not isinstance(path, str) or not normalise(path):
+            raise ValueError(f"calibration[{i}]: path is required")
+        has_exact, has_min = "tier" in r, "min_tier" in r
+        if has_exact == has_min:
+            raise ValueError(f"calibration[{i}] ({path}): give exactly one of tier / min_tier")
+        cases.append(CalibrationCase(
+            normalise(path),
+            RiskTier.parse(r["tier"]) if has_exact else None,
+            RiskTier.parse(r["min_tier"]) if has_min else None,
+        ))
+    return tuple(cases)
+
+
+def check_calibration(
+    cases: Iterable[CalibrationCase],
+    rules: RuleSet,
+    path_exists: Callable[[str], bool],
+) -> list[CalibrationFailure]:
+    """Every case must name an existing path and get the expected tier."""
+    failures = []
+    for c in cases:
+        expected = c.tier.name if c.tier is not None else f">={c.min_tier.name}"
+        if not path_exists(c.path):
+            failures.append(CalibrationFailure(c.path, expected, "-", "path does not exist"))
+            continue
+        actual = classify([c.path], rules).tier
+        ok = actual is c.tier if c.tier is not None else actual >= c.min_tier
+        if not ok:
+            failures.append(CalibrationFailure(c.path, expected, actual.name, "tier mismatch"))
+    return failures

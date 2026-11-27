@@ -2,11 +2,10 @@
 
 The registry maps the 97 lessons of *97 Things Every Software Architect
 Should Know* once, to the EKS control that handles each one. These tests pin
-the structural rules; the real registry is checked at the end."""
+the structural rules with synthetic data only (EKS-71: no product registry)."""
 from __future__ import annotations
 
 import copy
-from pathlib import Path
 
 import pytest
 
@@ -18,9 +17,6 @@ from knowledgeos.governance.engineering_path.domain.principles import (
     parse_registry,
     validate_registry,
 )
-
-REPO_ROOT = Path(__file__).resolve().parents[5]
-REAL_REGISTRY = Path(__file__).resolve().parents[1] / "data" / "principles.yaml"
 
 
 def _always(_home: str) -> bool:
@@ -177,28 +173,6 @@ class TestMalformedInput:
         with pytest.raises(ValueError):
             parse_registry(raw)
 
-
-class TestRealRegistry:
-    """The committed registry: 97 rows, totals per review §5, homes resolve."""
-
-    def test_real_registry_is_valid_and_homes_resolve(self):
-        from knowledgeos.governance.engineering_path.adapters.yaml_files import (
-            filesystem_home_resolver,
-            load_yaml,
-        )
-
-        raw = load_yaml(REAL_REGISTRY)
-        violations = validate_registry(raw, filesystem_home_resolver(REPO_ROOT))
-        assert violations == [], "\n".join(f"{v.code}: {v.message}" for v in violations)
-
-    def test_real_registry_totals_match_review(self):
-        from knowledgeos.governance.engineering_path.adapters.yaml_files import load_yaml
-
-        reg = parse_registry(load_yaml(REAL_REGISTRY))
-        assert reg.count_by_primary() == {
-            ControlClass.INV: 7,
-            ControlClass.GATE: 31,
-            ControlClass.HEUR: 20,
-            ControlClass.REV: 27,
-            ControlClass.NONE: 12,
-        }
+# (EKS-71) TestRealRegistry removed: it validated one product's registry data,
+# which that product owns. A product checks its own data with
+# `eks_path.py principles validate --registry …`.

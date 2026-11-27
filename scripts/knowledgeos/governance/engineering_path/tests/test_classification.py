@@ -14,9 +14,6 @@ from knowledgeos.governance.engineering_path.domain.classification import (
 )
 from knowledgeos.governance.engineering_path.domain.paths import glob_matches
 
-REAL_RULES = Path(__file__).resolve().parents[1] / "data" / "risk_rules.yaml"
-
-
 def _rules(**over):
     raw = {
         "default_tier": "R1",
@@ -117,36 +114,59 @@ class TestTaskClass:
             parse_task_class("vibe-coding")
 
 
-@pytest.fixture(scope="module")
-def rules():
-    from knowledgeos.governance.engineering_path.adapters.yaml_files import load_yaml
-    return parse_rules(load_yaml(REAL_RULES))
+class TestCalibration:
+    """EKS-71 boundary correction: a PRODUCT supplies calibration evidence (real
+    paths and the tier they must get) inside its own rules file; EKS only checks
+    it. Synthetic data only: EKS tests must not know any product's paths."""
 
+    def _raw(self, calibration):
+        return {
+            "default_tier": "R1",
+            "rules": [
+                {"tier": "R0", "reason": "docs", "patterns": ["docs/**"]},
+                {"tier": "R3", "reason": "payments", "patterns": ["src/Payments/**"]},
+            ],
+            "calibration": calibration,
+        }
 
-class TestRealPublicDigitRules:
-    """The committed rules, spot-checked against real repository paths."""
+    def _check(self, calibration, exists=lambda p: True):
+        from knowledgeos.governance.engineering_path.domain.classification import (
+            check_calibration, parse_calibration,
+        )
+        raw = self._raw(calibration)
+        return check_calibration(parse_calibration(raw), parse_rules(raw), exists)
 
-    @pytest.mark.parametrize("path,tier", [
-        ("docs/publicdigit/DEVELOPMENT-STATUS.md", "R0"),
-        ("tests/Feature/ElectionIdPositionOrderTest.php", "R0"),
-        ("app/Http/Controllers/Election/ElectionController.php", "R1"),
-        ("resources/js/Pages/Welcome.vue", "R1"),
-        ("app/Contexts/Membership/Domain/Model/Member.php", "R2"),
-        ("app/Contexts/Membership/Application/DTOs/X.php", "R2"),
-        ("database/migrations/2026_01_01_000000_x.php", "R2"),
-        ("app/Contexts/Geography/Infrastructure/Database/Migrations/Tenant/x.php", "R2"),
-        ("routes/web.php", "R2"),
-        ("tests/Architecture/TenantIdEnforcementTest.php", "R2"),
-        ("tests/Feature/VoteAnonymityTest.php", "R3"),
-        ("app/Models/Vote.php", "R3"),
-        ("app/Models/DemoResult.php", "R3"),
-        ("app/Models/Code.php", "R3"),
-        ("app/Models/VoterSlug.php", "R3"),
-        ("app/Traits/BelongsToTenant.php", "R3"),
-        ("app/Http/Middleware/TenantContext.php", "R3"),
-        ("app/Policies/ElectionPolicy.php", "R3"),
-        (".github/workflows/architecture-ratchet.yml", "R3"),
-        ("scripts/knowledgeos/governance/engineering_path/data/risk_rules.yaml", "R3"),
+    def test_exact_and_minimum_expectations_pass(self):
+        assert self._check([
+            {"path": "docs/a.md", "tier": "R0"},
+            {"path": "src/Payments/Pay.php", "min_tier": "R2"},
+        ]) == []
+
+    def test_exact_mismatch_is_reported(self):
+        failures = self._check([{"path": "src/Payments/Pay.php", "tier": "R1"}])
+        assert [(f.path, f.expected, f.actual) for f in failures] == [
+            ("src/Payments/Pay.php", "R1", "R3")]
+
+    def test_below_minimum_is_reported(self):
+        failures = self._check([{"path": "src/Other.php", "min_tier": "R2"}])
+        assert failures[0].expected == ">=R2" and failures[0].actual == "R1"
+
+    def test_missing_path_is_reported(self):
+        failures = self._check([{"path": "src/Ghost.php", "tier": "R1"}], exists=lambda p: False)
+        assert failures[0].reason == "path does not exist"
+
+    def test_no_calibration_section_is_allowed(self):
+        from knowledgeos.governance.engineering_path.domain.classification import parse_calibration
+        assert parse_calibration({"default_tier": "R1", "rules": []}) == ()
+
+    @pytest.mark.parametrize("bad", [
+        [{"path": "x", "tier": "R1", "min_tier": "R1"}],   # both
+        [{"path": "x"}],                                  # neither
+        [{"path": "", "tier": "R1"}],                     # empty path
+        [{"path": "x", "tier": "R7"}],                    # unknown tier
+        "nope",                                           # not a list
     ])
-    def test_real_rule_tiers(self, rules, path, tier):
-        assert classify([path], rules).tier is RiskTier[tier], classify([path], rules).paths
+    def test_invalid_calibration_is_refused(self, bad):
+        from knowledgeos.governance.engineering_path.domain.classification import parse_calibration
+        with pytest.raises(ValueError):
+            parse_calibration(self._raw(bad))

@@ -17,8 +17,8 @@ The engineering process applies more ceremony to riskier changes, so it first ne
 
 - `domain/paths.py`: repository-path glob matching (pure).
 - `domain/classification.py`: `RiskTier`, `TaskClass`, `parse_rules`, `classify` (pure).
-- `data/risk_rules.yaml`: **the PublicDigit rules** (single home).
-- `adapters/cli.py`: the `classify` command.
+- **Rules are supplied by the product, not by EKS** (EKS-71, guide 03). PublicDigit's rules live in PKS: `pks/engineering-path/risk_rules.yaml`.
+- `adapters/cli.py`: the `classify` and `rules check` commands.
 
 ## Design decisions
 
@@ -35,21 +35,25 @@ The engineering process applies more ceremony to riskier changes, so it first ne
 
 ```bash
 EKS=scripts/knowledgeos/governance/engineering_path/eks_path.py
-python3 $EKS classify app/Models/Vote.php docs/a.md
-# Risk tier: R3 (change contract REQUIRED)
+RULES=pks/engineering-path/risk_rules.yaml          # PublicDigit's rules (PKS)
+python3 $EKS classify --rules $RULES app/Models/Vote.php docs/a.md
+# Risk tier: R3 (plan required (EP-01); change contract not yet available (EKS-60))
 #   R3  app/Models/Vote.php  ← vote anonymity and the voting record (ADR-T11)  [app/Models/*Vote*.php]
 #   R0  docs/a.md  ← documentation, plans and session records  [docs/**]
 
-python3 $EKS classify --json $(git diff --name-only main...HEAD)
+# a branch's changes: --no-renames lists BOTH sides of a rename (EKS-71);
+# plain --name-only lists only the destination, so moving a guard test out of
+# tests/Architecture/ would look like R0.
+python3 $EKS classify --rules $RULES --json $(git diff --name-only --no-renames main...HEAD)
 ```
 
-Exit codes: `0` classified (always, even for R3; classifying is not judging) · `1` invalid rule file · `2` usage error.
+Exit codes: `0` classified (always, even for R3; classifying is not judging) · `1` invalid rule file · `2` usage error, **including no `--rules` given** (EKS ships no rules).
 
 ## How to change the rules
 
-1. Edit `data/risk_rules.yaml`. **This is an R3 change.** Say why in the commit.
-2. Add or adjust a row in `TestRealPublicDigitRules` (`tests/test_classification.py`) for every path whose tier you intend to change. The test pins real paths to tiers.
-3. Run the tests.
+1. Edit the product's rules file (PublicDigit: `pks/engineering-path/risk_rules.yaml`). **This is an R3 change.** Say why in the commit.
+2. Add or adjust an entry in that file's `calibration:` section for every real path whose tier you intend to change (`tier:` exact, `min_tier:` at least).
+3. Run `python3 $EKS rules check --rules $RULES`. It must print `calibration: N/N as expected`.
 
 ## Testing
 
@@ -63,6 +67,6 @@ The tests were written RED first: glob semantics (13 cases), tier order, highest
 
 - **A tier is not a verdict.** R3 does not mean "bad". It means "needs a contract and a human".
 - **Tests are R0 unless they are guards.** Fitness functions (`tests/Architecture/**`), tenant tests and anonymity tests are R2/R3, because weakening a guard is an architectural change.
-- **Renamed files:** classify both old and new paths. The git adapter (EKS-61) passes both.
+- **Renamed files:** use `git diff --name-only --no-renames` so both old and new paths are classified (verified on rename commit `51fdbfb8b`).
 
-**Traceability:** EKS-59 · plan rev 2 REQ-03/04, DD-7 · registry row #32 is now `covered` (home: `data/risk_rules.yaml`).
+**Traceability:** EKS-59 · plan rev 2 REQ-03/04, DD-7 · corrected by EKS-71 (rules moved to PKS; truthful output; rename-safe example), see guide 03.

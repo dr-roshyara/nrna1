@@ -19,8 +19,10 @@ scripts/knowledgeos/governance/engineering_path/
 ├── adapters/yaml_files.py         YAML loading, file-system home resolver
 ├── adapters/cli.py                command line (argparse)
 ├── eks_path.py                    launcher, runs from any directory
-├── data/principles.yaml           THE registry (single canonical home)
-└── tests/                         pytest; test_architecture.py guards the layering
+└── tests/                         pytest, synthetic data only; test_architecture.py guards the layering
+                                   AND the product boundary (EKS-71)
+
+pks/engineering-path/principles.yaml   PublicDigit's registry: PKS-owned (moved here by EKS-71)
 ```
 
 The layering follows `scripts/knowledgeos/governance/commit_rule/` (the existing hexagonal precedent) and `.claude/CLAUDE.md` → *Backend Architecture* (domain pure, application limited, infrastructure free). `tests/test_architecture.py` **enforces** it by parsing imports. A domain file that imports `yaml`, or calls `open()`, fails the build.
@@ -35,7 +37,7 @@ The layering follows `scripts/knowledgeos/governance/commit_rule/` (the existing
 | `home` is a repository path (optional `#anchor`) and must exist | Traceability that a machine can check. Rule ids alone could not be resolved. |
 | REV rows carry a `dimension` from `review_dimensions` | The 16 review dimensions are listed once and used by the EP-02 review (EKS-61 skill). |
 | Review §5 reclassifications applied | #11 → HEUR, #20 → GATE, #71 → GATE, #88 → HEUR, giving totals **INV 7 · GATE 31 · HEUR 20 · REV 27 · NONE 12**. |
-| File placement **PENDING** | `doc-placement.php` gives exit 2 for cross-product research. The file stays next to its validator until the ARB places it. |
+| File placement: **PENDING** at EKS-58; resolved by **R-101** (2026-11-27) | At EKS-58, `doc-placement.php` gave exit 2 (cross-product research), so the file sat next to its validator. EKS-71 found it was product knowledge, and ruling R-101 placed it in `pks/engineering-path/`. |
 
 ## How it works
 
@@ -54,19 +56,24 @@ Violation codes: `R-SHAPE R-COUNT R-ID-GAP R-ID-DUP R-ID-RANGE R-TITLE R-CLASS R
 ## How to use
 
 ```bash
-python3 scripts/knowledgeos/governance/engineering_path/eks_path.py principles validate
-python3 scripts/knowledgeos/governance/engineering_path/eks_path.py principles summary
+EKS=scripts/knowledgeos/governance/engineering_path/eks_path.py
+REG=pks/engineering-path/principles.yaml          # PublicDigit's registry (PKS)
+python3 $EKS principles validate --registry $REG       # homes resolve against --repo-root (default: cwd)
+# Principle registry STRUCTURALLY VALID: 97 principles, every home path exists.
+python3 $EKS principles summary --registry $REG
 # Primary class: INV 7 · GATE 31 · HEUR 20 · REV 27 · NONE 12
-# Coverage:      covered 34 · planned 51 · none 12
+# Home status:   home exists 35 · planned 50 · none 12
 ```
 
-Exit codes: `0` valid · `1` invalid (violations printed) · `2` usage error.
+Exit codes: `0` valid · `1` invalid (violations printed) · `2` usage error, **including no `--registry` given** (EKS ships none).
+
+**Read the output honestly** (EKS-71): *STRUCTURALLY VALID* and *home exists* mean only that the file is well-formed and that each referenced file exists. They never mean that a principle is implemented, adopted or enforced. (The YAML field is still called `coverage: covered`; renaming it is part of the deferred registry remodel, EKS-67.)
 
 ## How to change a mapping
 
-1. Edit the row in `data/principles.yaml`: `primary`, `home`, `coverage`, `rationale`, and `dimension` for REV rows.
+1. Edit the row in the product's registry (PublicDigit: `pks/engineering-path/principles.yaml`): `primary`, `home`, `coverage`, `rationale`, and `dimension` for REV rows.
 2. When a planned control is delivered, change `coverage: planned` to `covered` **and** point `home` at the real artifact (no longer the backlog story).
-3. Run the tests. The real-registry test checks every home and the class totals. **If you reclassify a row, update the totals in `tests/test_principles.py` in the same commit, and record why.** A reclassification is an architectural decision, not a typo fix.
+3. Run `principles validate --registry …`. A reclassification is an architectural decision, not a typo fix: record why in the commit.
 
 ## Testing
 
