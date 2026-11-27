@@ -4,7 +4,8 @@
 **CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.**
 
 **Revisions:**
-- **Rev 5 (2026-11-27):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed, under the Principal's Rev 5 instruction:
+- **Rev 6 (2026-11-27):** a documentation correction for the independent verification of rev 5 (`docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev5-independent-verification.md`, READY WITH NON-BLOCKING FINDINGS): V5-1 … V5-6 addressed (discovery §17). **No decision is changed.**
+- **Rev 5 (2026-11-27, `89485d49a`):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed, under the Principal's Rev 5 instruction:
   - R4-1 … R4-7 fixed; R4-8 … R4-11 documented (discovery §15);
   - **the Principal confirmed R4-2:** `basisKind` is non-null on every `Authorised` answer, and null on `Unknown` and `NotAuthorised`, with no inference and no default;
   - R4-3 safeguard: Approach A.
@@ -15,13 +16,15 @@
 
 **Author:** Session A.
 
-**Basis:** discovery report `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-g4-read-side-discovery-and-contract.md` (rev 4), which holds the facts, the contract, the decided PD-1 … PD-6 (§9.1) and the self-challenge (§14).
+**Basis:** discovery report `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-g4-read-side-discovery-and-contract.md` (**rev 6**), which holds the facts, the contract, the decided PD-1 … PD-6 (§9.1), the rev 5 self-challenge (**§16**) and the rev 6 finding map (**§17**). §14 is the historical rev 4 self-challenge.
 
 **Needed before any GO:**
 - plan acceptance;
 - an explicit implementation go.
 
-**Optional first:** a fresh delta review of rev 4.
+**Reviews already done:**
+- the delta review of rev 4 (`fb3b83388`);
+- the independent verification of rev 5 (READY WITH NON-BLOCKING FINDINGS; corrected in rev 6).
 
 **Decided by the Principal (2026-11-27) and recorded as D-403 … D-408:** PD-1 **A′** (D-403), PD-2 **I-b** (D-404), PD-3 **A** (D-405), PD-4 **rules 1–9** (D-406), PD-5 **A** (D-407), PD-6 **B** (D-408). See discovery §9.1. **There are no open design decisions in this slice.**
 
@@ -84,7 +87,7 @@ Governance answers two published, read-only questions about a recorded register-
 | **I-12** | A malformed request (an empty id or a negative day) throws `InvalidArgumentException` before any read; it is never answered "not found" | F-D |
 | **I-13** | C-1 and C-2 classify the same citation identically (found, not found, malformed content) | PAF-7 |
 | **I-14** | **An `organ-part` answer can only come from `authorisedByPart()`.** `authorised()` refuses `OrganPart`, so no tenure-shaped answer is ever labelled `organ-part` | D-404, R4-3 |
-| **I-15** | **No Governance upper bound, and repeats allowed:** a far-future d still authorises when the part otherwise qualifies, and an identical repeated question answers identically | D-406 (5), (8) |
+| **I-15** | **No Governance upper bound, and repeats allowed:** a far-future d still authorises when the part otherwise qualifies. **An identical repeated qualifying question answers `Authorised` again, with the same fields apart from `closedThrough`**, which may differ because the knowledge boundary is read afresh on each question | D-406 (5), (8) |
 
 ## 7. Contract
 As in discovery §5.
@@ -121,7 +124,7 @@ As in discovery §5.
 | 15 | Authority | Authorised carries `basisKind` `organ-part`, `organRef`, `ruleRef`, `policyVersion`, `sittingRef`, **`day` = d**, `decisionDay`, `effectiveDay`, r, p, `closedThrough`, and `citation` = `ruleRef (policyVersion)`; `tenureRef` and `positionRef` are null. **A value guard as in step 7** | I-11, I-9 |
 | 16 | Authority | malformed stored content gives Unknown `basis-not-established` | I-4 |
 | 17 | Application | the same set of citations through C-1 and C-2: Found ⇔ not `no-such-attestation`; malformed content ⇔ `basis-not-established` in both | I-13 |
-| 18 | Regression | *Given* the existing editor-check scenarios. *When* they run after the two call sites pass their kind. *Then*:<br>• the resolution-part term gives `basisKind` `tenure`;<br>• the registrar-record term gives `registrar-record`;<br>• every existing asserted value is unchanged (`competenceKind`, `citation`, `resolutionRef`, …);<br>• the new nullable properties are null;<br>• `unknown()` and `notAuthorised()` answers have `basisKind` null.<br>**Added in rev 5 (R4-3):** *When* `AuthorityAnswer::authorised(…, AuthorityBasisKind::OrganPart)` is called, *Then* `\InvalidArgumentException`; and *When* `authorisedByPart(...)` is called, *Then* `basisKind` = `organ-part`.<br>**RED first:** add the `basisKind` assertions and the refusal test before the factory change | PD-2 compatibility, I-14 |
+| 18 | Regression | *Given* the existing editor-check scenarios. *When* they run after the two call sites pass their kind. *Then*:<br>• the resolution-part term gives `basisKind` `tenure`;<br>• the registrar-record term gives `registrar-record`;<br>• every existing asserted value is unchanged (`competenceKind`, `citation`, `resolutionRef`, …);<br>• the new nullable properties are null;<br>• `unknown()` and `notAuthorised()` answers have `basisKind` null.<br>**Added in rev 5 (R4-3):** *When* `AuthorityAnswer::authorised(…, AuthorityBasisKind::OrganPart)` is called, *Then* `\InvalidArgumentException`.<br>**The genuine RED of this step (V5-6)**, written before the `authorised()` change:<br>• the `basisKind` assertions on the **existing** editor answers (`tenure`, `registrar-record`);<br>• the **`OrganPart` refusal** test.<br>Both fail until `authorised()` takes and guards the kind.<br>**A re-check, not a RED:** "`authorisedByPart(...)` gives `basisKind` = `organ-part`" is already green from step 15. It is repeated here only to pin I-14 next to the refusal | PD-2 compatibility, I-14 |
 | 19 | PostgreSQL | (a) a worked-out part Found and Authorised in A; (b) **an asserted part round trip** (new seed helper): `ruleDocumentFingerprint` survives jsonb | I-11 |
 | 20 | PostgreSQL | (a) **routed to B** (`$this->contexts[self::B]`), asking with B's id for A's (r, p): `no-such-attestation`; (b) asking with O = B while A is routed: `NotTheRoutedOrganisation` (as `PostgresFunctionalOfficeAuthorityTest::test_another_organisation_is_refused`) | I-2 |
 | 21 | PostgreSQL | a held head (the existing technique): Unknown | I-3 |
@@ -211,8 +214,8 @@ As in discovery §5.
 | PD-3 A diverges from the editor check | an observation; S3-1d-2 unchanged except for the two call sites |
 | A consumer misreads `Unknown` | the published reason set marks transient and permanent; the guide |
 | Corrections are persisted later | a constraint in the guide (stored answers remain as historic evidence) |
-| The ordinal origin is unrecorded (PQ-2) | it does not affect S-2a-2 (comparison only); the STOP condition (§15); recording it is a prerequisite of P3 and S-4 |
-| The S-5 prerequisite (PD-1 A′) is lost before S-5 is planned | **record it in the register** with PD-1 … PD-6; this plan and the discovery §6 state it |
+| The ordinal origin is unrecorded (PQ-2) | **It does not affect S-2a-2** (comparison only); the STOP condition (§15).<br>**Recording PQ-2 is a prerequisite of P3. S-4 requires P3 to be *delivered*;** recording PQ-2 alone does not satisfy S-4's dependency |
+| The S-5 prerequisite (D-403) is lost before S-5 is planned | **Done:** recorded in the register as D-403. This plan (§11, §17) and the discovery report (§6, §9.1) also state it |
 
 ## 17. Open decisions
 **None in this slice** (PD-1 … PD-6 decided, discovery §9.1).
@@ -246,4 +249,4 @@ As in discovery §5.
 - [ ] Plan accepted
 - [ ] Implementation GO
 
-**Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · U-1 brief · TC-9 · discovery report rev 4 · reviews `f3489aff3`, `60d6981f8` · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.
+**Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · U-1 brief · TC-9 · discovery report **rev 6** · reviews `f3489aff3`, `60d6981f8`, **`fb3b83388`** and the rev 5 verification (`2026-11-27-fwj-s2a-2-rev5-independent-verification.md`) · revisions `46d9b21cd` (rev 3 and rev 4; D-403 … D-408), **`89485d49a` (rev 5)** · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.

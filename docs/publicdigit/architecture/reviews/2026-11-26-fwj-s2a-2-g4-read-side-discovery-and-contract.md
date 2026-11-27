@@ -3,15 +3,15 @@
 | | |
 |---|---|
 | **Status** | **DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.** Authorises nothing. **PD-1 … PD-6 were decided by the Principal on 2026-11-27 and are recorded as D-403 … D-408 (§9.1)** |
-| **Revision** | **Rev 5 (2026-11-27):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed: R4-1 … R4-7 are fixed and R4-8 … R4-11 documented, under the Principal's Rev 5 instruction. The Principal confirmed the R4-2 interpretation. §15 maps each finding.<br>**Rev 4 (2026-11-27):** the Principal decision round is incorporated:<br>• PD-1 A′; PD-2 I-b; PD-3 A; PD-4 rules 1–9; PD-5 A; PD-6 B;<br>• PQ-2 (the day-ordinal origin) is verified;<br>• `basisKind` compatibility is specified;<br>• §14 holds the self-challenge.<br>**Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND). Every PAF-1 … PAF-7 and F-A … F-L item is addressed; §13 maps them.<br>**Rev 2 (2026-11-26):** the first review `…-fwj-s2a-2-plan-independent-review.md` (`f3489aff3`, F-1 … F-16) addressed.<br>**Rev 1:** the initial discovery. Earlier revisions are superseded in place |
+| **Revision** | **Rev 6 (2026-11-27):** a documentation correction for the independent verification `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev5-independent-verification.md` (of rev 5, `89485d49a`): V5-1 … V5-6 addressed (§17), under the Principal's Rev 6 instruction. **No decision is changed.**<br>**Rev 5 (2026-11-27):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed: R4-1 … R4-7 are fixed and R4-8 … R4-11 documented, under the Principal's Rev 5 instruction. The Principal confirmed the R4-2 interpretation. §15 maps each finding.<br>**Rev 4 (2026-11-27):** the Principal decision round is incorporated:<br>• PD-1 A′; PD-2 I-b; PD-3 A; PD-4 rules 1–9; PD-5 A; PD-6 B;<br>• PQ-2 (the day-ordinal origin) is verified;<br>• `basisKind` compatibility is specified;<br>• §14 holds the self-challenge.<br>**Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND). Every PAF-1 … PAF-7 and F-A … F-L item is addressed; §13 maps them.<br>**Rev 2 (2026-11-26):** the first review `…-fwj-s2a-2-plan-independent-review.md` (`f3489aff3`, F-1 … F-16) addressed.<br>**Rev 1:** the initial discovery. Earlier revisions are superseded in place |
 | **Author** | Session A. **Not an independent review** |
 | **Commission** | the Principal's S-2a-2 discovery and design instruction (2026-11-26); rev 3 by the Principal's instruction of 2026-11-27 |
-| **Candidate plan** | `docs/plans/20261126-2255-first-working-journey-s2a-2-g4-read-side-plan.md` (rev 5, CANDIDATE) |
-| **Baseline** | **Rev 5 is authored on** `election-flow-updated` at `fb3b83388` (verified 2026-11-27). Rev 3 and rev 4 are committed in `46d9b21cd`; rev 5 is uncommitted. S-2a-1 merged `18da41b08` (D-402); D-403 … D-408 recorded (`46d9b21cd`). **Rev 1–3 were authored at `92fac7951`, `b472495ca` and `60d6981f8` respectively (historical)** |
+| **Candidate plan** | `docs/plans/20261126-2255-first-working-journey-s2a-2-g4-read-side-plan.md` (rev 6, CANDIDATE) |
+| **Baseline** | **Rev 6 is authored on** `election-flow-updated` at `89485d49a` (verified 2026-11-27); rev 6 is uncommitted. Rev 5 is committed in `89485d49a`, rev 3 and rev 4 in `46d9b21cd`. Rev 5 was authored at `fb3b83388`. S-2a-1 merged `18da41b08` (D-402); D-403 … D-408 recorded (`46d9b21cd`). **Rev 1–3 were authored at `92fac7951`, `b472495ca` and `60d6981f8` respectively (historical)** |
 | **Labels** | **VERIFIED** (read in the repository) · **DECIDED** (a recorded decision) · **PROPOSED** (this design) · **PD** (needs a Principal decision) |
 
-## 1. Repository state (VERIFIED at rev 5 authoring, 2026-11-27)
-- **Branch and head:** `election-flow-updated`, head `fb3b83388`.
+## 1. Repository state (VERIFIED at rev 6 authoring, 2026-11-27)
+- **Branch and head:** `election-flow-updated`, head `89485d49a` (rev 5).
 - **Other sessions' work:** 13 tracked files and several untracked ones are uncommitted and untouched.
 - **S-2a-1 worktree:** `nrna1-gov-s2a1` and its branch still exist.
 - **Next free numbers:** decision **D-409** (register §11.213 holds D-403 … D-408); backlog PBDIGIT-414.
@@ -176,7 +176,16 @@
 - **Governance does not enforce, and does not claim to enforce, any downstream temporal rule.**
 
 **C-2's own closed reason set** (R4-10): this set belongs to **`AttestedMembershipAuthorityCheck` only**.
-- The shared `AuthorityAnswer` type carries other questions' reasons too: the editor check's (`no-valid-term`, `part-does-not-designate-an-editor`, `part-designates-another-appointment`, `competence-not-established`, `basis-not-established`, `boundary-not-closed`).
+- **The shared `AuthorityAnswer` type carries other questions' reasons too.** The editor check (`FunctionalOfficeAuthorityCheck`, verified rev 6) returns:
+  - `no-valid-term` (`:59`);
+  - `basis-not-established` (`:94`, `:98`, `:103`, `:114`);
+  - `part-does-not-designate-an-editor` (`:106`);
+  - **`part-not-yet-in-effect` (`:109`)**;
+  - `part-designates-another-appointment` (`:117`);
+  - `competence-not-established` (`:121`);
+  - `boundary-not-closed` (the boundary state, via `asKnownNow`, `:53`).
+- **`history-not-kept`** is listed in the `AuthorityAnswer` docblock (`:13-14`) and exists in `KnowledgeState` (`:18`). **It cannot be reached through the editor check**, which asks only `asKnownNow`; it comes only from `asKnownAt` (P-3).
+- **A reason string means something only within the question that produced it.** The editor check and C-2 share the strings `part-not-yet-in-effect`, `basis-not-established`, `boundary-not-closed` and `competence-not-established`. **Shared strings do not imply shared semantics or one universal reason set.**
 - **The editor set is not changed or re-documented by S-2a-2.**
 - C-2's set is documented in the C-2 docblock, not as one universal set on the shared type.
 
@@ -260,7 +269,8 @@
 
 ## 6. Ownership, dependency direction and downstream constraints
 ```
-Organisation S-5 ──(published C-1 [+ by-package read: PD-1])──▶ Governance
+Organisation S-5 ──(published C-1)──▶ Governance
+Organisation S-5 ──(by-package read: NOT S-2a-2; a separate Governance slice, a prerequisite of S-5, D-403)──▶ Governance
 Membership S-4 pull adapter ──(published C-2)──▶ Governance
 Governance ──▶ its own ports only
 ```
@@ -304,7 +314,7 @@ Governance ──▶ its own ports only
 | 10 | inside an open transaction | `LogicException` | `LogicException` |
 | 11 | two attestations of P, same fingerprints | the cited one | Authorised (cited part only; **no conflict check**, D-403) |
 | 12 | **two attestations of P, different fingerprints** | the cited one only | Authorised if the cited part qualifies. **The conflict is not detected in S-2a-2** (D-403); **detecting it is the by-package prerequisite of S-5** |
-| 13 | a conflict recorded after the boundary closed | not seen | not seen. **A race under any option**; S-5 should re-ask at execution |
+| 13 | a conflict recorded after the boundary closed | not seen | not seen (S-2a-2 detects no conflicts at all, D-403). **A race that exists regardless of conflict detection:** even the future by-package slice reads as known at its own moment, so S-5 should re-ask at execution |
 | 14 | declared gap | Found (kind shown) | Unknown `competence-undetermined` |
 | 15 | contradiction | Found | NotAuthorised `competence-not-established` |
 | 16 | d before `effectiveOn` | Found | NotAuthorised `part-not-yet-in-effect` |
@@ -353,12 +363,16 @@ D-404 itself is unchanged (§5.4).
 
 ## 10. Limitations
 - **No runtime path:** no "today" (PL-13 P3) and no binding. Tests use ordinals.
-- **PQ-2 is approved (option A) but unrecorded** (P-17). It does not affect S-2a-2's comparisons; it must be recorded before P3 and S-4.
+- **PQ-2 is approved but unrecorded** (P-17). It does not affect S-2a-2's comparisons.
+- **PQ-2 must be recorded before P3.**
+- **S-4 requires PL-13 P3 to be *delivered*** (the calendar-date → Governance `Day` conversion, D-356). **Recording PQ-2 alone does not satisfy that dependency** (§6 item 6).
 - **Corrections:** once persisted, the rule ref and sitting may change "as known now". Stored answers remain as historic evidence (D-357). **The attestation fields themselves are not correctable** (`Resolution::correct` covers the sitting and citation only).
 - **No tests run;** the author is not independent.
 
-## 11. Final recommendation (rev 5)
+## 11. Final recommendation (rev 6)
 **Verdict: READY FOR PRINCIPAL PLAN ACCEPTANCE.** This is a readiness verdict. **It is neither plan acceptance nor implementation authorisation.**
+- **The rev 5 verification:** it found READY WITH NON-BLOCKING FINDINGS. Rev 6 corrects V5-1 … V5-6 (§17).
+- **What rev 5 said** (kept below).
 - **The delta review:** R4-1 … R4-7 are fixed, and R4-8 … R4-11 are documented (§15).
 - **R4-2:** the interpretation is confirmed by the Principal and recorded (§9.1, §5.4).
 - **No blocker remains in this slice.**
@@ -456,4 +470,16 @@ They are kept as written, for the record.
 | **Scope of rev 5's changes** | **Only the two S-2a-2 documents** (this report and the plan). **The register is not changed in rev 5.** Rev 3 and rev 4 (in `46d9b21cd`) also changed the register |
 | **No implementation; no tests run; unrelated work untouched** | **Yes.** No code or test file changed. The assertion-level claims about existing tests rest on the delta review's reading and its one read-only unit run (19 tests OK), not on a run by this author |
 
-**Traceability:** D-12, D-148, D-167, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-358, D-360, D-366, D-383 … D-392, D-396 … D-408 · U-1 brief · TC-3, TC-7, TC-9 · reviews `f3489aff3`, `60d6981f8`, `fb3b83388`.
+**Traceability:** D-12, D-148, D-167, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-358, D-360, D-366, D-383 … D-392, D-396 … D-408 · U-1 brief · TC-3, TC-7, TC-9 · reviews `f3489aff3`, `60d6981f8`, `fb3b83388`, and the rev 5 verification (`2026-11-27-fwj-s2a-2-rev5-independent-verification.md`) · revisions `46d9b21cd` (rev 3 and rev 4), `89485d49a` (rev 5).
+
+## 17. Rev 6: where each verification finding is addressed (author's check; not independent; no tests run)
+| Finding | Disposition | Where |
+|---|---|---|
+| V5-1 | **Fixed in the plan:**<br>• the basis now names the discovery report rev 6 and the self-challenge §16 (with §17);<br>• the "optional delta review of rev 4" is marked done;<br>• the risk mitigation "record it in the register" is marked done (D-403);<br>• the traceability adds `fb3b83388`, `89485d49a` and D-403 … D-408 | plan §1, §16, traceability |
+| V5-2 | **Fixed.** The editor-check reasons, verified in the source:<br>• the list now includes `part-not-yet-in-effect` (`:109`);<br>• `history-not-kept` is noted as present in the docblock but unreachable through `asKnownNow`;<br>• **reason strings are scoped to the question that produced them; a shared string implies no shared semantics** | §5.3 |
+| V5-3 | **Fixed:** I-15 now says "Authorised again, with the same fields apart from `closedThrough`, which is read afresh" | plan I-15 |
+| V5-4 | **Fixed:**<br>• the §6 diagram separates the by-package read as "NOT S-2a-2; a separate Governance slice, a prerequisite of S-5, D-403";<br>• §7 row 13 now says "a race that exists regardless of conflict detection".<br>**The historical §9.2, §13 and §14 are unchanged and labelled** | §6, §7 |
+| V5-5 | **Fixed:** "S-4 requires PL-13 P3 *delivered*; recording PQ-2 alone does not satisfy it" | §10; plan §16 |
+| V5-6 | **Fixed:**<br>• step 18 names its genuine RED: the `basisKind` assertions on the existing editor answers, and the `OrganPart` refusal;<br>• the `authorisedByPart` → `organ-part` assertion is marked as a re-check of step 15, already green | plan step 18 |
+
+**Decisions:** D-403 … D-408 are unchanged; the register is not edited in rev 6.
