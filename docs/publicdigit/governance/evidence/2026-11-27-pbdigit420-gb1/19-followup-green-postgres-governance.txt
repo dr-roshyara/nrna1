@@ -1,0 +1,15 @@
+Review follow-up GREEN (PostgreSQL 15, isolated harness): every Governance feature test; GB-1 now has 17 (11 + 6). Correction (review GB1-8): evidence 06's header says 'the 12 new'; it was 11.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 65 / 94 ( 69%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDD                                     94 / 94 (100%)
+
+Time: 02:37.661, Memory: 28.00 MB
+
+OK, but there were issues!
+Tests: 94, Assertions: 431, Deprecations: 1.

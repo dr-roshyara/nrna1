@@ -17,9 +17,10 @@ use Illuminate\Support\Facades\DB;
  * - media_type: a lowercase `type/subtype` (shape only);
  * - filed once and never changed, deleted or truncated (gov_recorded_once(), from 400100; TRUNCATE at statement level).
  *
- * Development and test only: production is locked (D-288, PL-06). This migration is NOT in the approval manifest, so a
- * protected target refuses it (MA-UNLISTED; tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php).
- * Adding it is the Human Arb Chief's signing act alone. Forward-only: down() refuses.
+ * Development and test only: production is locked (D-288, PL-06). On a protected target the approval gate refuses it:
+ * the repository's manifest is unsigned (MA-SIGNATURE), and it does not list this migration either (MA-UNLISTED)
+ * (tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php). Listing and signing are the Human Arb Chief's
+ * acts alone (PBDIGIT-414). Forward-only: down() refuses.
  */
 return new class extends Migration
 {

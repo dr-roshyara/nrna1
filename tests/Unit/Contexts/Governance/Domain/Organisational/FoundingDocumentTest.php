@@ -64,6 +64,32 @@ final class FoundingDocumentTest extends TestCase
         }
     }
 
+    public function test_the_shape_rules_agree_with_the_database_on_line_ends_nul_and_utf_8(): void
+    {
+        // review GB1-2: PHP's `$` also matches before a final "\n", PostgreSQL's does not; a NUL or invalid UTF-8 cannot be
+        // stored in a `text` column. Each must be refused HERE (InvalidDocument), never reach the database (a 500).
+        foreach ([
+            'reference with a trailing newline' => ["doc:x\n", 'application/pdf'],
+            'reference with a NUL' => ["doc:\0x", 'application/pdf'],
+            'reference that is not UTF-8' => ["doc:\xff\xfe", 'application/pdf'],
+            'media type with a trailing newline' => ['doc:x', "text/plain\n"],
+        ] as $what => [$ref, $type]) {
+            try {
+                self::document($ref, $type);
+                $this->fail("{$what} accepted");
+            } catch (\InvalidArgumentException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+    }
+
+    public function test_a_reference_counts_characters_not_bytes(): void
+    {
+        $this->assertSame(128, mb_strlen(self::document(ref: str_repeat('ä', 128))->ref), 'like PostgreSQL\'s {1,128} on text');
+        $this->expectException(\InvalidArgumentException::class);
+        self::document(ref: str_repeat('ä', 129));
+    }
+
     public function test_references_and_media_types_are_checked_for_shape_only(): void
     {
         $this->assertSame('doc:statutes-v3', self::document(ref: 'doc:statutes-v3')->ref);

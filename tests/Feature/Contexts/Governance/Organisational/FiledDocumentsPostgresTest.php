@@ -184,10 +184,13 @@ final class FiledDocumentsPostgresTest extends GovernancePostgresTestCase
 
     public function test_is_filed_runs_on_the_organisation_connection_and_sees_the_open_transaction(): void
     {
+        // a row written in the open transaction (directly: since GB1-3 a filing never runs inside a caller's transaction)
         $db = $this->contexts[self::A]->connection;
         $db->beginTransaction();
         try {
-            $this->filedDocuments(self::A)->file(self::document(self::A, 'doc:statutes', self::STATUTES));
+            $db->insert("INSERT INTO gov_filed_documents (organisation_id, document_ref, media_type, content, byte_length, fingerprint)
+                SELECT ?, 'doc:statutes', 'application/pdf', c, octet_length(c), 'sha256:' || encode(sha256(c), 'hex') FROM (SELECT decode(?, 'hex') AS c) AS d",
+                [self::A, bin2hex(self::STATUTES)]);
             $this->routedTo(self::A);
             $this->assertTrue($this->app->make(FiledDocuments::class)->isFiled(TenantId::fromString(self::A), 'doc:statutes'),
                 'D-340: the routed read port uses the routed connection itself, so it sees the uncommitted filing (no second connection, no external I/O)');
@@ -195,6 +198,149 @@ final class FiledDocumentsPostgresTest extends GovernancePostgresTestCase
             $db->rollBack();
         }
         $this->assertNull($this->row(self::A, 'doc:statutes'), 'rolled back with the surrounding transaction');
+    }
+
+    // ---- review follow-up ----
+
+    public function test_a_failed_filing_never_carries_the_documents_bytes_in_its_error(): void
+    {
+        // review GB1-1: Laravel's QueryException message contains every binding (here, the bytes as hex). A database
+        // failure must surface without them. Provoked by a foreign-key violation: B's document in A's database.
+        $bytes = "secret synthetic content \0\xff " . str_repeat('Z', 64);
+        try {
+            $this->filedDocuments(self::A)->file(self::document(self::B, 'doc:statutes', $bytes));
+            $this->fail('the foreign-key violation was not reported');
+        } catch (\RuntimeException $e) {
+            $this->assertNotInstanceOf(QueryException::class, $e);
+            $this->assertNull($e->getPrevious(), 'the QueryException (and its bindings) is not chained');
+            $this->assertStringContainsString('23503', $e->getMessage());
+            $this->assertStringContainsString('doc:statutes', $e->getMessage());
+            $this->assertStringNotContainsString(bin2hex($bytes), $e->getMessage());
+            $this->assertStringNotContainsString(substr(bin2hex($bytes), 0, 16), $e->getMessage());
+        }
+    }
+
+    public function test_a_filing_never_runs_inside_a_callers_transaction(): void
+    {
+        // review GB1-3: inside an open transaction, "Filed" could still be rolled back by the caller. Refused, like
+        // PostgresGovernanceStore::decide (F-R2); nothing is written.
+        $db = $this->contexts[self::A]->connection;
+        $db->beginTransaction();
+        try {
+            $this->filedDocuments(self::A)->file(self::document(self::A, 'doc:statutes', self::STATUTES));
+            $this->fail('filed inside a caller\'s transaction');
+        } catch (\LogicException) {
+            $this->addToAssertionCount(1);
+        } finally {
+            $db->rollBack();
+        }
+        $this->assertNull($this->row(self::A, 'doc:statutes'));
+    }
+
+    public function test_through_the_command_an_identical_refiling_is_replayed_and_other_content_is_a_named_conflict(): void
+    {
+        // review GB1-7: the AlreadyFiled and DocumentConflict paths end to end on PostgreSQL
+        $this->routedTo(self::A);
+        $file = fn (string $bytes) => $this->app->make(FileFoundingDocumentHandler::class)
+            ->handle(new FileFoundingDocument(self::A, 'doc:statutes', 'application/pdf', $bytes, 'sha256:' . hash('sha256', $bytes)));
+
+        $this->assertSame(OutcomeKind::Recorded, $file(self::STATUTES)->kind);
+        $this->assertSame(OutcomeKind::Replayed, $file(self::STATUTES)->kind);
+        $conflict = $file(self::NAMING);
+        $this->assertSame(ApplicationRefusal::DocumentConflict, $conflict->refusal);
+        $this->assertSame(bin2hex(self::STATUTES), $this->row(self::A, 'doc:statutes')->hex, 'the first filing stands');
+    }
+
+    public function test_input_the_database_would_refuse_is_refused_by_the_command_and_never_reaches_it(): void
+    {
+        // review GB1-2, end to end: a trailing newline in the reference passes PHP's `$` but not PostgreSQL's
+        $this->routedTo(self::A);
+        $outcome = $this->app->make(FileFoundingDocumentHandler::class)
+            ->handle(new FileFoundingDocument(self::A, "doc:statutes\n", 'application/pdf', self::STATUTES, 'sha256:' . hash('sha256', self::STATUTES)));
+
+        $this->assertSame(ApplicationRefusal::InvalidDocument, $outcome->refusal);
+        $this->assertSame(0, (int) $this->contexts[self::A]->connection->selectOne('SELECT count(*) AS n FROM gov_filed_documents')->n);
+    }
+
+    public function test_a_filing_outside_a_routed_operation_is_refused_before_anything_is_written(): void
+    {
+        // review GB1-7: no OrganisationContext at all
+        $this->app->forgetScopedInstances();
+        $this->app->forgetInstance(OrganisationContext::class);
+
+        try {
+            $this->app->make(FileFoundingDocumentHandler::class)
+                ->handle(new FileFoundingDocument(self::A, 'doc:statutes', 'application/pdf', self::STATUTES, 'sha256:' . hash('sha256', self::STATUTES)));
+            $this->fail('filed outside a routed operation');
+        } catch (NotTheRoutedOrganisation) {
+            $this->addToAssertionCount(1);
+        }
+        $this->assertNull($this->row(self::A, 'doc:statutes'));
+    }
+
+    public function test_concurrent_identical_and_conflicting_filings_wait_and_are_answered_from_the_first(): void
+    {
+        // review GB1-7: a second session holds an uncommitted filing of the same reference; ours waits on the primary key,
+        // then answers from the committed row
+        foreach (['identical' => [self::STATUTES, FilingResult::AlreadyFiled], 'conflicting' => [self::NAMING, FilingResult::ConflictingContent]] as $case => [$ours, $expected]) {
+            $ref = "doc:race-{$case}";
+            [$result, $waited] = $this->whileAnotherSessionHolds($ref, self::STATUTES,
+                fn (): FilingResult => $this->filedDocuments(self::A)->file(self::document(self::A, $ref, $ours)));
+            $this->assertGreaterThan(400, $waited, "{$case}: waited for the other session");
+            $this->assertSame($expected, $result, $case);
+            $this->assertSame(bin2hex(self::STATUTES), $this->row(self::A, $ref)->hex, "{$case}: the first filing stands");
+        }
+    }
+
+    /**
+     * A forked child opens its OWN connection to organisation A's database (never the inherited one), files $bytes under
+     * $ref in an open transaction, holds it for 800 ms, commits, and is killed; the parent then runs $contender.
+     *
+     * @return array{0: mixed, 1: int}
+     */
+    private function whileAnotherSessionHolds(string $ref, string $bytes, \Closure $contender): array
+    {
+        $c = $this->contexts[self::A]->connection->getConfig();
+        $dir = sys_get_temp_dir() . '/pbdigit420-gb1-' . bin2hex(random_bytes(5));
+        mkdir($dir);
+        $pid = pcntl_fork();
+        if ($pid === 0) {
+            try {
+                $pdo = new \PDO("pgsql:host={$c['host']};port={$c['port']};dbname={$c['database']}", $c['username'], $c['password']);
+                $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+                $pdo->beginTransaction();
+                $pdo->prepare("INSERT INTO gov_filed_documents (organisation_id, document_ref, media_type, content, byte_length, fingerprint)
+                    SELECT ?, ?, 'application/pdf', d.c, octet_length(d.c), 'sha256:' || encode(sha256(d.c), 'hex') FROM (SELECT decode(?, 'hex') AS c) AS d")
+                    ->execute([self::A, $ref, bin2hex($bytes)]);
+                touch("$dir/holding");
+                usleep(800_000);
+                $pdo->commit();
+            } catch (\Throwable $e) {
+                file_put_contents("$dir/holder-error", $e::class . ': ' . $e->getMessage());
+            } finally {
+                touch("$dir/holding");
+                posix_kill(posix_getpid(), SIGKILL);
+            }
+        }
+        $deadline = hrtime(true) + 60_000_000_000;
+        while (!file_exists("$dir/holding")) {
+            if (hrtime(true) > $deadline) {
+                posix_kill($pid, SIGKILL);
+                pcntl_waitpid($pid, $status);
+                throw new \RuntimeException('the other session never started within 60 s');
+            }
+            usleep(1000);
+        }
+        usleep(100_000);
+        $start = hrtime(true);
+        $result = $contender();
+        $waited = (int) ((hrtime(true) - $start) / 1_000_000);
+        pcntl_waitpid($pid, $status);
+        if (file_exists("$dir/holder-error")) {
+            throw new \RuntimeException('the other session failed: ' . file_get_contents("$dir/holder-error"));
+        }
+
+        return [$result, $waited];
     }
 
     // ---- G-3: the production wiring ----

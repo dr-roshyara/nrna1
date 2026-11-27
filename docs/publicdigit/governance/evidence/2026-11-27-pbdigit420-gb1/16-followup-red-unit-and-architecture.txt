@@ -1,0 +1,36 @@
+Review follow-up RED (unit + guards), before the fixes: GB1-2 (trailing newline accepted; 128 multibyte characters refused as bytes) and GB1-9 fail. The new GB1-4 / GB1-5 / GB1-10 guard tests pass on the correct code (their bite: F5 in 20; the gate test asserts the actual refusal code).
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...FE....F...........                                             21 / 21 (100%)
+
+Time: 00:00.640, Memory: 18.00 MB
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_a_reference_counts_characters_not_bytes
+InvalidArgumentException: A document reference is 1 to 128 non-space characters.
+
+<worktree>/app/Contexts/Governance/Domain/Organisational/FoundingDocument.php:30
+<worktree>/app/Contexts/Governance/Domain/Organisational/FoundingDocument.php:43
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:25
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:88
+
+--
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Governance\Domain\Organisational\FoundingDocumentTest::test_the_shape_rules_agree_with_the_database_on_line_ends_nul_and_utf_8
+reference with a trailing newline accepted
+
+<worktree>/tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php:79
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FileFoundingDocumentTest::test_a_malformed_organisation_id_is_a_programming_error_not_an_invalid_document
+accepted an empty organisation id
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php:95
+
+ERRORS!
+Tests: 21, Assertions: 98, Errors: 1, Failures: 2.

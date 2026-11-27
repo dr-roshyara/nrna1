@@ -27,8 +27,10 @@ final readonly class FileFoundingDocumentHandler
 
     public function handle(FileFoundingDocument $command): GovernanceOutcome
     {
+        // review GB1-9: the organisation id is not part of the document; a malformed one throws, as in every handler
+        $organisation = TenantId::fromString($command->tenantId);
         try {
-            $document = FoundingDocument::of(TenantId::fromString($command->tenantId), $command->documentRef, $command->mediaType, $command->bytes);
+            $document = FoundingDocument::of($organisation, $command->documentRef, $command->mediaType, $command->bytes);
             $expected = DocumentFingerprint::fromString($command->expectedFingerprint);
         } catch (\InvalidArgumentException $e) {
             return GovernanceOutcome::refused(ApplicationRefusal::InvalidDocument, $e->getMessage());

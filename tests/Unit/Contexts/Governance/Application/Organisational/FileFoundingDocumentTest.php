@@ -85,6 +85,19 @@ final class FileFoundingDocumentTest extends TestCase
         }
     }
 
+    public function test_a_malformed_organisation_id_is_a_programming_error_not_an_invalid_document(): void
+    {
+        // review GB1-9: as in every Governance handler (e.g. BootstrapFoundingRegistrarHandler), the tenant id is not
+        // part of the document; an empty or malformed one throws instead of being reported as InvalidDocument
+        $recorder = self::recorder();
+        try {
+            (new FileFoundingDocumentHandler($recorder))->handle(new FileFoundingDocument('', 'doc:x', 'application/pdf', self::BYTES, 'sha256:' . hash('sha256', self::BYTES)));
+            $this->fail('accepted an empty organisation id');
+        } catch (\InvalidArgumentException) {
+            $this->assertSame([], $recorder->filed);
+        }
+    }
+
     public function test_the_stores_answers_map_to_replayed_and_a_named_conflict(): void
     {
         $this->assertSame(OutcomeKind::Replayed, (new FileFoundingDocumentHandler(self::recorder(FilingResult::AlreadyFiled)))->handle(self::command())->kind);

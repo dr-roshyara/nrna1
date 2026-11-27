@@ -1,6 +1,6 @@
 # 25. GB-1: the filed founding documents (`FiledDocuments`, `FiledDocumentsRecorder`) and the recording-authority binding
 
-**Story:** `PBDIGIT-420` (gate GB-1 of the first working journey) · **Status:** implemented and tested in worktree branch `governance/gb1-filed-documents`; **awaiting independent review and the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (approved, **D-431**) · **Decisions:** D-101, D-148, D-288, D-340, D-393, D-395, D-398 TD-1, D-427, D-428, D-431.
+**Story:** `PBDIGIT-420` (gate GB-1 of the first working journey) · **Status:** implemented and tested in worktree branch `governance/gb1-filed-documents`. The independent review (ACCEPT WITH CHANGES) has been **followed up** (see "Review follow-up"). **Awaiting the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (approved, **D-431**) · **Decisions:** D-101, D-148, D-288, D-340, D-393, D-395, D-398 TD-1, D-427, D-428, D-431.
 
 ## Purpose (business)
 A party or association is founded on two documents: its **statutes**, and the **decision of its competent body naming the founding registrar** (D-148).
@@ -19,7 +19,7 @@ GB-1 adds:
 |---|---|
 | Filing a founding document (bytes, reference, media type, length, fingerprint, time) in the organisation's own database; `isFiled`; identical re-filing; conflict refusal; append-only | **implemented and tested** on PostgreSQL 15 (isolated harness, two real organisation databases) |
 | `BootstrapFoundingRegistrar` and `FoundingRegistrarRecordingAuthority` through the container, outside test doubles | **implemented and tested** (the founding registrar is recorded once both documents are filed, and is then recognised) |
-| **Production** | **locked by the existing D-288 mechanism:** the migration is not in the signed manifest, so a protected database refuses it (G-4; see below) |
+| **Production** | **locked by the existing D-288 mechanism:** on a protected database the approval gate refuses the migration, because the manifest is unsigned and does not list it (G-4; see below) |
 | Who files | **nobody yet.** Founding step 6b (S-6c, plan Rev 2) will call `FileFoundingDocument` from provisioning |
 | Uploading documents (HTTP, UI, streaming, PI-16), S-2 resolution documents, reading a document's bytes back | **not built** (out of scope, D-431) |
 
@@ -29,7 +29,7 @@ GB-1 adds:
 | Domain | `Domain/Organisational/FoundingDocument` | the filed document: `ref` (1–128 non-space characters), `mediaType` (lowercase `type/subtype`), `bytes` (1 byte – 5 MB), `fingerprint` computed from the bytes |
 | Domain | `Domain/Organisational/DocumentFingerprint` | D-398 TD-1, `sha256:` + 64 lowercase hex. `ofBytes` computes; `fromString` parses a value that is only ever **compared** |
 | Application | `FileFoundingDocument` + `FileFoundingDocumentHandler` | the command. Order: shape and expected-fingerprint format → computed = expected → the store |
-| Application | `Ports/FiledDocuments` (**read**, unchanged: `isFiled`) | used inside the decision lock by `BootstrapFoundingRegistrarHandler`, `RecordResolutionHandler` and `FoundingRegistrarRecordingAuthority` |
+| Application | `Ports/FiledDocuments` (**read**, unchanged: `isFiled`) | called **inside** the decision lock by `BootstrapFoundingRegistrarHandler` and `RecordResolutionHandler`, and **before** it by `FoundingRegistrarRecordingAuthority` (`RecordingPipeline` asks the authority outside the lock; review GB1-6) |
 | Application | `Ports/FiledDocumentsRecorder` (**write**) + `Ports/FilingResult` | kept apart from the read port, so readers in the lock never gain a write method |
 | Application | `ApplicationRefusal`: `InvalidDocument`, `FingerprintMismatch`, `DocumentConflict` | the new named refusals |
 | Infrastructure | `Organisational/PostgresFiledDocuments` | both ports on ONE organisation database |
@@ -71,8 +71,12 @@ RETURNING fingerprint
 ## The production lock (D-431 G-4): the existing D-288 mechanism, verified
 `tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php` checks each link against the real code:
 1. **Only through the guarded migrator:** the migration is in the organisation set (`config/organisation_routing.php`), applied only by `OrganisationMigrations` through the approval-guarded `ApprovedMigrator`.
-2. **Every non-dev environment is protected:** any environment except exactly `local` or `testing`, including an unset `APP_ENV`, is protected, without even probing the database (`EnvironmentAndMarkerClassifier`).
-3. **The manifest refuses it:** the **real** signed manifest (`database/migration-approvals/manifest.json`) does not list the migration, so the policy refuses it (`MA-UNLISTED`). A counter-case shows the same migration, listed with its true hash for organisations, would pass, so the refusal comes from the missing entry.
+2. **Every non-dev environment is protected:** any environment except exactly `local` or `testing` is protected, without even probing the database (`EnvironmentAndMarkerClassifier`). An unset `APP_ENV` is `production` by the default in `config/app.php`, which a test checks.
+3. **The gate refuses it, at two independent points:**
+   - **At loading:** the approval gate as production wires it (`SignedJsonManifestSource` over the repository's paths, a protected classifier) refuses at load time. The repository's manifest is **unsigned** (D-288) and no verification key is deployed (`MA-SIGNATURE`).
+   - **In the policy:** even a signed copy of today's manifest would still refuse, because it does not list the migration (`MA-UNLISTED`). A counter-case shows that the same migration, listed with its true hash for organisations, would pass.
+
+   *(Review GB1-5 corrected an earlier "signed manifest" wording.)*
 4. **No table, no answer:** where the set never ran, the store fails (`42P01`) and never answers "filed" (PostgreSQL test).
 
 **No new security mechanism was added.** Listing the migration in the manifest is the Human Arb Chief's signing act alone. The existing story for signing Governance organisation migrations is **PBDIGIT-414**; GB-1's migration belongs to it.
@@ -104,19 +108,41 @@ Then `BootstrapFoundingRegistrar(…, statutesRef: 'doc:statutes', namingDecisio
 - **Architecture:**
   - `tests/Architecture/GovernanceFiledDocumentsGuardTest.php`: the read port stays read-only; the adapters do no external I/O; the new Domain and Application files are framework-free; each port is bound exactly once;
   - `tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php`: G-4.
-- **PostgreSQL** (isolated harness): `tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php`, 12 tests:
+- **PostgreSQL** (isolated harness): `tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php`. **17 tests:** 11 at first (an earlier text said 12; review GB1-8), plus 6 from the review follow-up:
   ```
   MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534… MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Governance
   ```
-- **Results:**
-  - Governance PostgreSQL: 88 OK;
+- **Results** (after the review follow-up):
+  - Governance PostgreSQL: 94 OK;
+  - unit and the two guards: 21 OK;
   - Platform + Organisation + Membership PostgreSQL: 453, of which **17 legacy committee tests fail identically on the untouched main tree** (pre-existing; PBDIGIT-421);
-  - Governance + Platform unit: 942, of which 13 legacy tests error identically on the main tree (they need a booted Laravel).
-- **Evidence:** `docs/publicdigit/governance/evidence/2026-11-27-pbdigit420-gb1/` (RED, GREEN, planted faults F1 … F4, regression with the baseline comparison `11b`, Architecture, `SHA256SUMS`, tested-code hash).
+  - Governance + Platform unit: 947, of which **13 legacy tests error identically on the main tree** (they need a booted Laravel; baseline file `15`).
+- **Evidence:** `docs/publicdigit/governance/evidence/2026-11-27-pbdigit420-gb1/`. It holds RED, GREEN, planted faults F1 … F8, regression with the baseline comparisons `11b` and `15`, Architecture, `SHA256SUMS` and the tested-code hashes.
+
+## Review follow-up (2026-11-27)
+Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit420-gb1-independent-implementation-review.md`, verdict ACCEPT WITH CHANGES. Every finding was handled test-first:
+
+| Finding | What was done |
+|---|---|
+| **GB1-1** (major): bytes could reach exception messages and logs | `file()` catches `QueryException` and throws a `RuntimeException` carrying only the reference and the SQLSTATE, **not chained**. A PostgreSQL test (a foreign-key failure) asserts the hex is absent. Planted fault F6 (the exception escaping) is caught |
+| **GB1-2** (major): PHP and SQL shape rules disagreed | the rules use the `D` modifier (no final-newline match) and `/u` (UTF-8, character count), and a NUL is refused. Unit cases cover a trailing newline, NUL, invalid UTF-8 and 128 / 129 multibyte characters. A PostgreSQL test shows the command refuses such input before the database |
+| **GB1-3:** "Filed" inside a caller's transaction | **refused** (`LogicException`, like `PostgresGovernanceStore::decide`, F-R2), with a test; planted fault F7 is caught. The D-340 test now writes its uncommitted row directly |
+| **GB1-4:** the guard could be bypassed | it now forbids `DB::`, `PDO`, `app(`, `resolve(` and `->connection(` in the adapters; planted fault F5 (an inline `DB::connection()`) is caught |
+| **GB1-5:** "signed manifest" | wording corrected (unsigned draft); a **gate-level** test added (`MA-SIGNATURE`) |
+| **GB1-6:** "all callers inside the lock" | corrected in the port docblock and this guide |
+| **GB1-7:** missing tests | added: two sessions filing concurrently (identical → `AlreadyFiled`, other content → `ConflictingContent`, each waiting on the primary key); replay and conflict through the command; no routing context. Planted fault F8 (no `ON CONFLICT`) is caught by 3 tests |
+| **GB1-8** (nit): "12 tests" | corrected (11, now 17) |
+| **GB1-9** (nit): an empty organisation id reported as `InvalidDocument` | now throws, as in every Governance handler; unit test |
+| **GB1-10** (nit): "APP_ENV unset" tested with `''` | a test checks the `config/app.php` default instead |
+| reviewer's note: no baseline for the 13 unit errors | baseline file `15`: the identical 13 on the untouched main tree |
+
+**Not verified (stated):** whether PostgreSQL's `\S` and PCRE treat Unicode spaces such as NBSP the same way (it depends on locale). The two rules agree on ASCII whitespace, a trailing newline, NUL and invalid UTF-8.
 
 ## Pitfalls
 - **Never trust a supplied fingerprint.** Compare it with `DocumentFingerprint::ofBytes`.
-- **Do not add a write method to `FiledDocuments`.** Its callers run inside the decision lock. Use `FiledDocumentsRecorder`.
+- **Do not add a write method to `FiledDocuments`.** Two of its callers run inside the decision lock. Use `FiledDocumentsRecorder`.
+- **Never call `file()` inside your own transaction.** It refuses: its "Filed" must be final.
+- **Never log a `QueryException` from a filing.** The adapter already turns it into a message without the bytes; do not re-raise the original.
 - **Do not bind the ports anywhere else.** The guard fails on purpose.
 - **Do not read the bytes inside the decision lock;** `isFiled` reads metadata only.
 - **Filing is not a decision:** it does not run in the decision log. The founding registrar is recorded afterwards.

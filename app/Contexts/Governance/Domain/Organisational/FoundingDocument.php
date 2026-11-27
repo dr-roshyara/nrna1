@@ -19,15 +19,18 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 final readonly class FoundingDocument
 {
     public const MAX_BYTES = 5_242_880;
-    private const REF = '/^\S{1,128}$/';
-    private const MEDIA_TYPE = '#^[a-z0-9][a-z0-9!\#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!\#$&^_.+-]{0,126}$#';
+    // review GB1-2: the same rules as the database's CHECKs. `D` (dollar-end-only): PHP's `$` would otherwise also match
+    // before a final "\n", PostgreSQL's does not; `u`: the reference is UTF-8 and {1,128} counts characters, like `text`.
+    private const REF = '/^\S{1,128}$/uD';
+    private const MEDIA_TYPE = '#^[a-z0-9][a-z0-9!\#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!\#$&^_.+-]{0,126}$#D';
 
     public DocumentFingerprint $fingerprint;
 
     private function __construct(public TenantId $organisation, public string $ref, public string $mediaType, public string $bytes)
     {
-        if (preg_match(self::REF, $ref) !== 1) {
-            throw new \InvalidArgumentException('A document reference is 1 to 128 non-space characters.');
+        // a NUL cannot be stored in `text`; invalid UTF-8 makes preg_match with /u fail (false), which is refused too
+        if (str_contains($ref, "\0") || preg_match(self::REF, $ref) !== 1) {
+            throw new \InvalidArgumentException('A document reference is 1 to 128 non-space UTF-8 characters.');
         }
         if (preg_match(self::MEDIA_TYPE, $mediaType) !== 1) {
             throw new \InvalidArgumentException('A media type is a lowercase "type/subtype", without parameters.');

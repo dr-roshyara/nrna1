@@ -14,8 +14,9 @@ use PHPUnit\Framework\TestCase;
  * 1. the read port `FiledDocuments` stays read-only (`isFiled` only): the readers inside the decision lock never gain a
  *    write method (read / write separation);
  * 2. the adapters import only Governance, Shared, Platform's PUBLISHED routing and Laravel's database layer, and do no
- *    HTTP, file-system, process or network I/O (D-340: no external I/O inside the decision lock; no central or external
- *    document storage);
+ *    HTTP, file-system, process or network I/O, and reach no second connection inline (no `DB::`, `PDO`, `app(`,
+ *    `resolve(`, `->connection(`; review GB1-4) (D-340: no external I/O inside the decision lock; no central or
+ *    external document storage);
  * 3. the new Domain and Application files import no framework code;
  * 4. `FiledDocuments::class`, `FiledDocumentsRecorder::class` and `RecordingAuthorityPort::class` are bound exactly once,
  *    in GovernanceOrganisationalServiceProvider (no second, bypassing binding).
@@ -71,7 +72,8 @@ final class GovernanceFiledDocumentsGuardTest extends TestCase
     public function test_the_adapters_use_only_the_organisation_database_and_no_external_io(): void
     {
         $allowed = '/^(App\\\\Contexts\\\\Governance\\\\|App\\\\Contexts\\\\Shared\\\\|App\\\\Contexts\\\\Platform\\\\Infrastructure\\\\Published\\\\|Illuminate\\\\Database\\\\)/';
-        $forbidden = '/\b(Http|Storage|File|Process|Cache|Log)::|\b(file_get_contents|file_put_contents|fopen|fsockopen|curl_\w+|stream_socket_client|exec|shell_exec|proc_open)\s*\(|Guzzle/';
+        // review GB1-4: also no inline facade, container or second-connection access (DB::, PDO, app(), resolve(), ->connection())
+        $forbidden = '/\b(Http|Storage|File|Process|Cache|Log|DB)::|\bPDO\b|\b(app|resolve)\s*\(|->\s*connection\s*\(|\b(file_get_contents|file_put_contents|fopen|fsockopen|curl_\w+|stream_socket_client|exec|shell_exec|proc_open)\s*\(|Guzzle/';
         foreach (self::ADAPTERS as $adapter) {
             $this->assertFileExists(self::root() . '/' . $adapter);
             foreach (self::imports($adapter) as $import) {
