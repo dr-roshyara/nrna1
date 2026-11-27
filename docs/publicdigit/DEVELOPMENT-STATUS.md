@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `c9f4c25b3` (2026-11-27): docs(eks): independent review of EKS-88 — ACCEPT WITH CHANGES, no blocker or major: RV-1..RV-11 verified fixed or recorded (RV-1 fidelity confirmed); new minor findings NF-2 (combined-reference refusal message misstates facts, precedence differs), NF-1 (set in request echo aliases and breaks JSON), NF-4 (guide over-claims catalogue), NF-8 (untested branches, 5 surviving probes), plus nits; NF-1/2/4 reproduced by the author; follow-up EKS-89 created, not authorised; notes for EKS-83 and EKS-88 (EKS-88) |
-| Commits | 374 ahead of `origin/election-flow-updated` |
+| HEAD | `0e22de394` (2026-11-27): docs(governance): GB-1 post-merge main-tree verification (Architecture with database: only the 4 known failures; PostgreSQL 547 and unit 947 with only the pre-existing legacy failures, identical to baseline); PBDIGIT-420 DONE (D-432, merge ff7adc131); guide, plan, status, roadmap, context and session log updated (PBDIGIT-420) |
+| Commits | 375 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
 | Next free decision number | D-433 |
-| Backlog items | 267: open 167 · done 64 · other 36 |
+| Backlog items | 267: open 166 · done 65 · other 36 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -116,7 +116,8 @@
 - [x] **GB-1 implemented test-first** (worktree `333d6ac15`; Governance PostgreSQL 88 OK; G-4 verified)
 - [x] GB-1 independent review: ACCEPT WITH CHANGES (2 major, 5 minor, 3 nits) → **follow-up done** (`26c0f717a`; planted faults F5 … F8 caught)
 - [x] **GB-1 ACCEPTED (D-432), MERGED (`ff7adc131`) and verified in the main tree** (Architecture: only the 4 known failures; PostgreSQL 547 and unit 947, with only the pre-existing legacy failures). **PBDIGIT-420 DONE**
-- [ ] **Next: S-6 plan Rev 2** (S-6c founding step 6, S-6e calendar authority with Q-1), for approval before code
+- [x] **S-6 plan Rev 2 written** (plan §14): S-6c-1, S-6c-2, S-6e-1, S-6e-2; Principal decisions Q-1, Q-4 … Q-8 pending
+- [ ] Rev 2 approved → S-6c-1 (founding step 6) first
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 

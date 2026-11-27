@@ -1,6 +1,8 @@
 # Plan: S-6 — the founding registrar's first sign-in (I-6 bootstrap) and the calendar-recording authority (D-416), for the synthetic pilot organisation
 
-**Status:** Rev 1 **APPROVED (D-429, 2026-11-27)**. **S-6a and S-6d are authorised** for dev/test, test-first. GB-1 planning is authorised. S-6c, S-6e and Q-1 return in Rev 2.
+**Status:**
+- **Rev 1 APPROVED (D-429, 2026-11-27).** S-6a accepted and merged (D-430); GB-1 accepted and merged (D-432); S-6d authorised, not started.
+- **Rev 2 (2026-11-27, §14 below): CANDIDATE, NOT APPROVED.** It plans S-6c and S-6e and asks the Principal Q-1 and Q-4 … Q-8. **No S-6c or S-6e code is authorised.**
 **Story:** PBDIGIT-419 · **Master plan:** rev 4 (D-411) slice S-6, amended by D-423 (minimum target), D-427 and D-428 (DB-4 resolved) · **Register row:** FWJ-S6
 
 ## 1. Objective
@@ -161,3 +163,91 @@ Make the first working journey's founding step work in development and test, for
 2. On approval: an S-6a worktree, RED first.
 
 **Traceability:** D-148, D-166, D-191, D-193, D-196, D-198 … D-200, D-239, D-244, D-365, D-376, D-385, D-391, D-411, D-416, D-418, D-423, D-427, D-428 · I-TDD-02 rev 12 §6.2, §9 · story PBDIGIT-419 · master plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md` §S-6, GB-1.
+
+---
+
+## 14. Rev 2 (2026-11-27, Session A): S-6c (founding step 6) and S-6e (the calendar-recording authority), CANDIDATE
+
+### 14.1 Where we stand
+- **Done:** S-6a (D-430, merged `98256ccb8`) and GB-1 (D-432, merged `ff7adc131`). Authorised and not started: S-6d (the redemption page).
+- **Still missing for the registrar's first sign-in (A-2) and the organisation's first "today":**
+  - founding step 6 (S-6c), which is not implemented: `FoundOrganisation` has no hook between `provision` and `markOperational`;
+  - the calendar-recording authority (S-6e), which has no implementation, by design (D-376, D-416).
+
+### 14.2 Discovery (read-only, 2026-11-27, at `0e22de394`)
+| # | Fact | Source |
+|---|---|---|
+| F1 | Founding steps today:<br>• `register` (pending); 2a `verifyCounterparty`; 2b grant; 2c `startProvisioning`;<br>• **3 `provision`**: a dedicated child process, `platform:prepare-organisation-database`, inside `DedicatedProvisioningProcess`; it establishes an `OrganisationContext`, migrates, writes `organisation_identity`, and releases the context;<br>• **5 `markOperational`**: needs a current schema, the probe, and an active initial-contact account.<br>**No step 6 and no hook.** | `Platform/Application/FoundOrganisation.php`, `OrganisationDatabasePreparer.php` |
+| F2 | The design says step 6 writes the founding records **before `operational`**: documents (6a, 6b), the local entries E of the registrar and initial contacts, `IssueReference(O, E)` → R and `IssueBootstrapClaim` (6c), the code sent once (6d). `bootstrapOpId` is recorded in **provisioning's own step log before the call** (§9.3); no address is kept or read back | Platform design F-02, F-03; I-TDD-02 §9.2–9.4 |
+| F3 | **Routing starts only at `operational`**, so before it `RoutedOrganisationConnection` refuses. GB-1's and the Governance store's routed adapters therefore do not work during step 6, unless the dedicated process is made a routed operation for its one organisation (the tests do this by binding the `OrganisationContext` instance) | `ResolutionService.php:35-36`; `RoutedGovernanceStoreTest` |
+| F4 | **No organisation-local person or entry table exists** (S-3 is not built). `LocalEntryRef` is opaque, 1–128 non-space characters. `IssueReference` has no production caller | Identity `LocalEntryRef`, `IssueReference` |
+| F5 | Governance `PersonRef` and `PositionId` are opaque non-empty strings; Identity's R is 32 hex. **No decision maps Governance's `PersonRef` to Identity's R.** `BootstrapFoundingRegistrar` needs no existing position | Governance Domain; register (D-113, D-244 (3)) |
+| F6 | No code-delivery port exists. The `EnvironmentBootstrapClaimsPermitted` lock is the precedent. DD-5 (2) (approved, D-429) specifies `RegistrarCodeDelivery` | Identity; plan §5 |
+| F7 | `CalendarAuthority::mayRecord(TenantId, ActorId, CalendarAct)` takes the Shared `ActorId`, any non-empty string. **There is no Governance published query "is X the founding registrar?"**, and no Governance type in `published-language.json` (A-3). Cross-context adapters follow one pattern: a consumer-owned port, with the adapter in the consumer's Infrastructure importing the provider's Application, baselined (Platform → Identity ×5) | D-376, D-381, D-416; `ArchitectureRatchet` |
+| F8 | **Nothing turns a session into an `ActorId`;** Identity gives the session's R via `SessionActorRefs`. **No command or page invokes the calendar commands** | Identity I-4; Organisation |
+| F9 | Nothing runs `FoundOrganisation` outside tests. The provisioning test shows what a run needs: a cluster, `env:` login, the child-process environment, and stubs for the legacy register and contact accounts | `OrganisationProvisioningTest.php` |
+
+### 14.3 Risk tier
+`npm run engineering-path:classify` gives **R2** (EP-01 plan required); **no R3 path is intended**. Paths assessed:
+- **Platform Application and Domain:** `FoundOrganisation`, ports `FoundingRecords`, `RegistrarCodeDelivery`, `FoundingStepLog`, `Domain/FoundingSubmission`;
+- **Governance:** `PublishedLanguage/FoundingRegistrarQuery`;
+- **Shared and configuration:** a central migration (the step log), `config/platform.php` (new), `routes/web.php`, `tests/Architecture/baselines/published-language.json`, `OrganisationCalendarAuthorityAbsenceTest`;
+- **Infrastructure (R1):** Platform `GovernanceFoundingRecords`, `DevelopmentFileRegistrarCodeDelivery`, `RefusingRegistrarCodeDelivery`, `Console/FoundSyntheticPilotCommand`; Organisation `Calendar/GovernanceFoundingRegistrarCalendarAuthority` and `OrganisationServiceProvider`.
+
+### 14.4 Decisions needed (the Principal; each with my recommendation)
+- **Q-4: how step 6 writes into the organisation before `operational`.**
+  - **(a, recommended)** The dedicated provisioning process (F1), after migrating, **binds its own `OrganisationContext`** so that it is a routed operation for exactly that organisation and no other. Governance, Identity and GB-1 run unchanged through their normal ports.
+    - Platform calls them through a Platform-owned port `FoundingRecords`, whose adapter sits in Platform Infrastructure: the existing Platform → Identity pattern, baselined.
+    - Routing for every other process stays as it is: only at `operational`.
+  - (b) Governance exposes a "provisioning-scope" factory over a raw connection. Rejected: it duplicates the routing rule inside Governance.
+- **Q-5: the registrar's local entry E** (S-3 is not built).
+  - **(a, recommended)** A fixed, opaque entry reference **`founding:registrar`** per organisation. `IssueReference(O, E)` is idempotent on (O, E), so a retry gets the same R. S-3, when built, adopts this entry rather than creating a second one.
+  - **Category-A data (name, address):** in this slice the registrar's name is not stored anywhere (no S-3 table exists). The `.test` address is used only to deliver the code and is never stored (D-166, B2).
+  - (b) Build a minimal S-3 person record first. Rejected for the minimum journey: it pulls S-3's member-number decisions (D-392, D-413) forward.
+- **Q-6: the registrar's Governance `PersonRef`.**
+  - **(a, recommended)** The founding registrar's Governance `PersonRef` **is Identity's R** (its 32-hex value). D-113 says Identity issues the organisation's opaque `PersonRef`; this records that, for this path, they are one value.
+  - This is what lets S-6e recognise a signed-in registrar.
+- **Q-7: the initial contacts' local entries and `PersonRef`s** (F-02 step 6).
+  - **(a, recommended)** **Deferred.** They are not needed for the registrar's sign-in or the calendar; their D-179 notices wait for Platform D-7 anyway. `markOperational`'s existing contact-account check is unchanged.
+- **Q-8: "synthetic pilot only" (D-427, D-430 (2)).**
+  - **(a, recommended)** Step 6 refuses unless:
+    - the environment is `local` or `testing`;
+    - the organisation's id is in a configuration allow-list `platform.synthetic_pilots` (empty by default);
+    - the organisation is in `provisioning`.
+  - These are three independent checks, each tested. The Identity bootstrap lock (S-6a) remains the fourth.
+- **Q-1 (from Rev 1): what the calendar authority checks, and where it sits** (D-416 requires this decision).
+  - **(A, recommended)** **A new Governance published query** `FoundingRegistrarQuery::isFoundingRegistrar(TenantId, string $personRef, int $day): bool`:
+    - "a founding registrar is recorded; this is its holder; the day is not before its start; its documents are filed" (the same rule as `FoundingRegistrarRecordingAuthority`);
+    - its implementation reuses that rule;
+    - the query type is added to `published-language.json`.
+
+    **The Organisation adapter** `GovernanceFoundingRegistrarCalendarAuthority` sits in Organisation Infrastructure and calls it. Organisation's Domain and Application import nothing new (D-376 holds). **The `ActorId`** carries the registrar's `PersonRef` (= R, Q-6), produced at the HTTP edge from `SessionActorRefs`. **The bootstrap binding is never cited as authority** (D-391 (5)): R comes from the binding, but the authority comes from Governance's founding-registrar record.
+  - (B) The same adapter importing Governance Application directly, as a baselined exception. Workable, but it widens the baseline ceilings.
+  - (C) Governance implements Organisation's port. Rejected: it reverses the dependency and needs Organisation's port published.
+
+### 14.5 Slices (each: own worktree, RED → GREEN, independent review, the Principal's acceptance, merge, main-tree verification)
+| Slice | What | Depends on |
+|---|---|---|
+| **S-6c-1** | **Founding step 6 in Platform:**<br>• `FoundOrganisation::recordFoundingRecords(TenantId, FoundingSubmission)`, allowed only in `provisioning`;<br>• `FoundingSubmission` (documents with their expected fingerprints, the registrar's `.test` address, the founding-decision reference) is **in memory only**;<br>• `FoundingStepLog`: a central table holding `bootstrapOpId`s and step outcomes, **no address or code** (§9.3);<br>• `FoundingRecords` port + adapter, run inside the dedicated process routed to its organisation (Q-4): file both documents (GB-1) → `IssueReference(O, 'founding:registrar')` (Q-5) → `BootstrapFoundingRegistrar` with person = R (Q-6) → log the op id → `IssueBootstrapClaim` → deliver the code once;<br>• **retry:** `AlreadyIssued` leads to a deliberate reissue under a new op id;<br>• `RegistrarCodeDelivery` with a **refusing default** and a **development adapter** (DD-5 (2): constructor throws in production, `.test` only, a dedicated file under `storage/`);<br>• the Q-8 gates | Q-4 … Q-8 |
+| **S-6c-2** | **Administrator command** `platform:found-synthetic-pilot`. In development and test only, it walks `register` → `verifyCounterparty` → grant → `startProvisioning` → `provision` → step 6 → `markOperational` for one allow-listed synthetic organisation:<br>• **inputs:** existing synthetic accounts (registrar and contact, made with `.test` e-mails through ordinary registration) and fixture documents;<br>• **administrator instructions:** how to set up the cluster, the allow-list and the flags, and where the code appears | S-6c-1 |
+| **S-6d** | (authorised by D-429) the "Redeem your invitation code" page over the existing `RedeemClaim` | — |
+| **S-6e-1** | **Q-1 (A):**<br>• the Governance `FoundingRegistrarQuery` (published);<br>• the Organisation adapter;<br>• binding `CalendarAuthority`;<br>• **`OrganisationCalendarAuthorityAbsenceTest` replaced** by a guard that requires **exactly this one** implementation (R-4: never deleted without replacement) | Q-1, Q-6 |
+| **S-6e-2** | **A minimal signed-in page** where the founding registrar establishes the time zone and records the established existence:<br>• session → `SessionActorRefs` → `ActorId(R)` → the calendar commands;<br>• built on Inertia 2 and the design system;<br>• **after it, `OrganisationCalendarQuery::today()` answers** | S-6e-1, S-6d (sign-in) |
+
+**Order:**
+1. S-6c-1 → S-6c-2. S-6d alongside or right after; it is needed for A-2.
+2. S-6e-1 → S-6e-2.
+
+**Milestone:** the synthetic registrar signs in, redeems the code, and records the calendar. The organisation then has a "today". That is the founding journey the newsletter (S-7) and the root forum build on.
+
+### 14.6 Risks
+- **R-6:** "routed during provisioning" must not leak to other processes. Mitigation: bind it only inside `DedicatedProvisioningProcess` for its own organisation, with an architecture test.
+- **R-7:** the code reaches a log. Mitigation: DD-5 (2) and the GB1-1 lesson (no bindings in exceptions); a test that the code appears only in the dedicated file.
+- **R-8:** Q-5's fixed entry later conflicts with S-3. Mitigation: S-3's plan must adopt `founding:registrar`; recorded as an S-3 dependency.
+- **R-9:** the published query widens Governance's published language. Mitigation: one query and one answer, named in the baseline, with a test.
+
+### 14.7 Next actions
+1. **The Principal decides Q-1 and Q-4 … Q-8**, and approves Rev 2 or asks for changes.
+2. On approval: S-6c-1 in its own worktree, RED first.
+
+**Traceability (Rev 2):** D-113, D-148, D-166, D-175, D-176, D-179, D-233, D-244, D-288, D-363, D-376, D-381, D-391, D-392, D-413, D-416, D-427 … D-432 · I-TDD-02 §9.2–9.4 · Platform design F-02, F-03 · story PBDIGIT-419.
