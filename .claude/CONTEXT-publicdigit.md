@@ -9,6 +9,14 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **Phase 1 master plan accepted (D-411); DB-1 … DB-3 decided (D-412 … D-414); DB-4 open**
+- **The master execution plan:** `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, rev 4 (D-411).
+  - **Use the D-393 slice ids only;** the brainstorm's labels are superseded.
+  - **Four states:** DONE, ACTIVE, BLOCKED BY DECISION, NOT AUTHORISED.
+- **D-412 (PQ-2 recorded):** `Day` counts from 0001-01-01. **D-413:** a member number is never reused as identity. **D-414:** held rows are resolved by cause (data → a new attested package; correspondence → the registrar's audited decision).
+- **DB-4 (C-1) is OPEN:** the Principal must name the pilot organisation. It blocks S-6, and so the sign-in and the newsletter.
+- **Next (needs a go):** PL-13 P2/P3 discovery (gate GB-3). Nothing is ACTIVE. **Next free decision: D-415.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **First working journey S-2a-2 (the G-4 read side) ACCEPTED (D-410) and MERGED**
 - **What it is:** S-2a-2 is the citation-specific `RegisterAttestationLookup` (C-1) and `AttestedMembershipAuthorityCheck` (C-2, the `record-attested-membership` answer), with `AuthorityAnswer.basisKind`.
 - **Decisions:** D-403 … D-408 (PD-1 … PD-6); D-409 (plan rev 6 accepted; implementation go); D-410 (accepted and merged).
