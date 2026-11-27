@@ -1056,3 +1056,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Principal (verbatim, to the Governance Engineer):** "sent" — for the two-item message (Question O (c); theory turn 2), unchanged.
 - **In force for the Professor from receipt. Theory turn 2 is issued.**
+
+## Addendum 2026-11-27T20:09:13Z: Req's call identity per state, as reported in the book (recorded by the Governance Engineer; awaiting the Principal's confirmation)
+
+- **Reported [R]** (the Professor's commit `82ec6bdab`, 2026-11-27, §9.22.6): "Decided (the Principal, 2026-11-27): \"Req's call identity: (b) per state.\""
+- **Not yet confirmed to the Governance Engineer** in the Principal's own words; recorded as reported. On confirmation, this addendum is marked confirmed.
+- **Consequence as stated in the book (Ded, by L-mono):** laws 7, 8, 10a and law 6's edit ban are not forced by Req; they stay axioms of P (A_T), held as premises.
