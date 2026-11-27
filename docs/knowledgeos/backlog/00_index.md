@@ -75,7 +75,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-82](EKS-82-s3-1-briefing-core.md) | S3.1: Engineering Briefing core (Python) | **DONE** 2026-11-27 · 142 tests pass; guide `developer_guide/eks_briefing/01`; awaiting Principal review | S3 |
 | [EKS-83](EKS-83-s3-2-cli-and-observation.md) | S3.2: briefing CLI and observation | **DONE** 2026-11-28 · `npm run eks:briefing`; strict JSON; one observation per call; 227 tests; mutation 11/11; awaiting Principal review | S3 |
 | [EKS-84](EKS-84-s3-3-risk-tier-and-process.md) | S3.3: risk tier and process in the briefing | PLANNED · not authorised | S3 |
-| [EKS-85](EKS-85-s3-4-agent-integration-l1.md) | S3.4: agent integration at L1 | **DONE** (RED `c816ed2f0`, GREEN `70767cec1`; EKS-84 waived for sequencing); **ACTIVE AT L1** (2026-11-27; A′ and B with `.claude/plans/*.md`; local log git-ignored); activation review pending | S3 |
+| [EKS-85](EKS-85-s3-4-agent-integration-l1.md) | S3.4: agent integration at L1 | **DONE** (RED `c816ed2f0`, GREEN `70767cec1`; EKS-84 waived for sequencing); **ACTIVE AT L1** (2026-11-27; A′ and B with `.claude/plans/*.md`; local log git-ignored); activation review ACCEPT WITH CHANGES (docs only → EKS-97) | S3 |
 | [EKS-86](EKS-86-s3-5-lcom4-in-briefing.md) | S3.5: LCOM4 in the briefing | PLANNED · DEFERRED (canonical LCOM4 decision) | S3 |
 | [EKS-87](EKS-87-s3-6-evaluation.md) | S3.6: evaluation of the briefing | PLANNED · execution not authorised; evaluation inputs (arms A 16/16, B 15/16 [INFERRED], C 12/16 unsupported) confirmed | S3 |
 | [EKS-88](EKS-88-s3-1-review-follow-up.md) | S3.1 review follow-up: briefing fidelity (RV-1 MAJOR) and fail-closed edges | **DONE** 2026-11-27 · RV-1…RV-11 resolved or recorded; 172 tests; mutation 18/18; awaiting Principal review | S3 |
@@ -87,6 +87,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-94](EKS-94-eks-93-review-follow-up.md) | EKS-93 review follow-up: Markdown display view can be spoofed by a package mapping with `type`/`entries` keys (LF-1 MAJOR); LF-2 lossy stdout error modes | **DONE** (RED `865edea71`, GREEN `ebd8d9bf1`; LF-1 + LF-2 authorised); review ACCEPT (MF-1, MF-2 minor → EKS-95) | S3 |
 | [EKS-95](EKS-95-display-view-shape-check-tightening.md) | Display view accepts only shapes the JSON encoder can produce: a crash on list or mapping keys (MF-1), duplicate keys (MF-2) | PLANNED · NOT authorised (stop rule: recorded risks R-94c, R-94d) | S3 |
 | [EKS-96](EKS-96-briefing-reminder-precision.md) | Briefing reminder: precise UNKNOWN_ID wording, Markdown forms of the line, honest limits in the guide (NF85-3, NF85-4, NF85-5) | PLANNED · NOT authorised (stop rule: recorded risks R-85d, R-85f, R-85g) | S3 |
+| [EKS-97](EKS-97-guide-04-alignment-with-active-a-prime.md) | Guide 04 aligned with the active A′ instruction; a safe rollback for the git-ignored briefing log (AF-1 … AF-4); documentation only | PLANNED · NOT authorised | S3 |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
