@@ -160,4 +160,13 @@ enum RefusalReason: string
 
     /** Command boundary (D-237, S2-5b): a Correct states its value: a date, or open-ended; exactly one. */
     case CorrectedValueRequired = 'corrected_value_required';
+
+    /** Command boundary (S-4, D-439 T-3): a register true as of a day cannot attest a membership that began after it. */
+    case EffectiveDateAfterRegisterReferenceDate = 'effective_date_after_register_reference_date';
+
+    /** Command boundary (S-4, D-390, D-439 T-5): an open-ended attested term needs a recorded determination (S-2b). */
+    case OpenEndedTermNeedsDetermination = 'open_ended_term_needs_determination';
+
+    /** Command boundary (S-4, D-388, D-439 T-4): the holder already has a recorded membership; add-only, nothing overwritten. */
+    case MembershipAlreadyRecorded = 'membership_already_recorded';
 }

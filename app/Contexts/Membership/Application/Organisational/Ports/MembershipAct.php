@@ -29,4 +29,6 @@ enum MembershipAct: string
     case ExcludeMember = 'exclude-member';
     /** D-208 §2.5 (S2-6, D-206, D-258): annul a membership act, route 1 or 2; PUSH only. */
     case AnnulMembershipAct = 'annul-membership-act';
+    /** FWJ S-4 (D-384, D-396, D-439): record a membership from an attested register part; Governance's act name. */
+    case RecordAttested = 'record-attested-membership';
 }

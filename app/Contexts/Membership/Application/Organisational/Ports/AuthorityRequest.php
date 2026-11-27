@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Contexts\Membership\Application\Organisational\Ports;
 
+use App\Contexts\Membership\Domain\Organisational\AttestedCitation;
 use App\Contexts\Membership\Domain\Organisational\PeriodId;
 use App\Contexts\Membership\Domain\Organisational\PersonRef;
 use App\Contexts\Membership\Domain\Organisational\TimePoint;
@@ -26,6 +27,8 @@ use App\Contexts\Membership\Domain\Organisational\TimePoint;
  *   shape). Added in S2-4b, additively.
  * - `factRef`, `correctedValue` (S2-5a, additive; D-208 §2): `correct-membership-record` = (fact ref, corrected value,
  *   evidence ref); `void-membership-record` = (fact ref, evidence ref). Both require `evidenceRef` (D-206, GC-14).
+ * - `citation` (FWJ S-4, additive; D-397, D-439): the ONE attested register part, for `record-attested-membership`
+ *   only and always there. Its part reference travels inside the citation; `partRef` stays the pushed acts' field.
  * - `partRef` (S2-6, additive; D-208 §2.2, §2.5; D-257): the Resolution part, for the two PUSHED acts only and always
  *   there: `exclude-member` = (person, period, part ref); `annul-membership-act` = (fact ref, part ref). Their evidence
  *   is the part's own evaluation, not an evidence reference.
@@ -46,7 +49,11 @@ final readonly class AuthorityRequest
         public ?string $factRef = null,
         public ?TimePoint $correctedValue = null,
         public ?string $partRef = null,
+        public ?AttestedCitation $citation = null,
     ) {
+        if (($act === MembershipAct::RecordAttested) !== ($citation !== null)) {
+            throw new \InvalidArgumentException('Only recording an attested membership cites an attested part, and it always does (D-397).');
+        }
         $correcting = $act === MembershipAct::CorrectMembershipRecord || $act === MembershipAct::VoidMembershipRecord;
         if (($correcting || $act === MembershipAct::AnnulMembershipAct) !== ($factRef !== null && trim($factRef) !== '')) {
             throw new \InvalidArgumentException('A Correct, a Void or an annulment names the fact it acts on; no other act does (D-208 §2).');
