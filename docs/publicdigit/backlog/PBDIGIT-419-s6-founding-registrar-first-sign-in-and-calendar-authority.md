@@ -41,7 +41,8 @@
   - 16 PostgreSQL tests (77 Identity PostgreSQL tests in total) plus unit and architecture tests; two planted faults caught;
   - tested-code hash `01a3b4b1…`, matching the committed code;
   - guide `identity/06`; evidence `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6a/`.
-- [ ] S-6a independent review → acceptance → merge
+- [x] S-6a independent review: **ACCEPT WITH CHANGES**, no blocker; 2 major findings (S6a-1: the production-lock guard is too weak; S6a-2: the races do not isolate `BootstrapSlot`), 6 minor and 4 nits. Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6a-independent-implementation-review.md`
+- [ ] S-6a findings fixed (needs the Principal's go) → acceptance → merge
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
 - [ ] Implementation (needs the approved plan)
