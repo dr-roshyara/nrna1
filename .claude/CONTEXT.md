@@ -1,5 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) delivered, INCOMPLETE pending the Principal
+
+- **Contract v1 + assessment:** `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`; **pilot (draft, rev 2):** `…-2130-eks-s2-membership-pilot-package-draft.md`.
+- Reuse found: `bounded-contexts.yaml` (`code_path`), package-manifest form, card fields, `test_refs`, EP-02 lifecycle. Deficient: decision rows have no status or supersession data; no conflict or gap representation; manifests lack scope, decisions, critical, provenance, owner. Format = extended manifest; **location open** (R-101 vs EKP packages).
+- Consistency review: consistent with notes → fixed (one operative-clause method; added D-75, D-111, D-143, D-162, D-177, D-210; D-160 prohibition clause critical). 12 of 16 decisions critical (compactness to test in S3).
+- **Next (Principal):** decide R-a (add "scope rule" kind) and R-b (clause selection), package location, optional re-review of pilot rev 2; then accept or return S2. S3 held.
+
 ## 📍 UPDATE (2026-11-27, EKS): S1 baseline (EKS-79) DONE
 
 - **Baseline:** `docs/eks/architecture/brainstorming/20261127-2100-eks-s1-measurement-baseline.md` at HEAD `8ad918cf6`.
