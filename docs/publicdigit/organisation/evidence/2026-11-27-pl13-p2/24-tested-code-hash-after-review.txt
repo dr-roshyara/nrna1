@@ -1,0 +1,7 @@
+Tested-code hash of P2 after the review follow-up (review P2-10 d: the bridge from the evidence to the commit).
+Command: bash docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/tested-diff-hash.sh b64cace64 f9fbe620f
+ef409a1563b2436600f29ee82d65f796daa3493f0f4668fc18769ca11c7577a7  -
+Reproduced:
+ef409a1563b2436600f29ee82d65f796daa3493f0f4668fc18769ca11c7577a7  -
+(The first commit 6ac6b07a7 hashes to 57505b63…673fea7d, evidence 15. The harness records 21 shows the checked-out commit 42ac0bd19 + the uncommitted follow-up;
+ this hash ties the tested code to f9fbe620f.)
