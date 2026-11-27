@@ -1,0 +1,43 @@
+Planted fault F7: the dedicated process does not bind the OrganisationContext. Expected: Governance's routed ports refuse (NotTheRoutedOrganisation). Restored.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EDEE                                                                4 / 4 (100%)
+
+Time: 00:16.288, Memory: 24.00 MB
+
+There were 3 errors:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_step_6_files_the_documents_records_the_registrar_as_r_and_delivers_the_bootstrap_code_once
+App\Contexts\Platform\Application\ProvisioningFailed: Preparing organisation 380f591e-5df3-44eb-baf1-4af6fcdd379a's database failed (exit 1): App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation: A connection is given only for the organisation this operation is routed to.
+
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:74
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:53
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:40
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:157
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:176
+
+2) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_refused_document_stops_the_step_before_the_registrar_the_reference_and_the_code
+App\Contexts\Platform\Application\ProvisioningFailed: Preparing organisation cb4ec71c-f344-44de-a1a5-787c54c8493f's database failed (exit 1): App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation: A connection is given only for the organisation this operation is routed to.
+
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:74
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:53
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:40
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:157
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:227
+
+3) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_without_the_development_delivery_the_code_is_not_sent_and_the_next_run_reissues
+App\Contexts\Platform\Application\ProvisioningFailed: Preparing organisation 394bbdae-0583-448a-bf48-230d66a88303's database failed (exit 1): App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation: A connection is given only for the organisation this operation is routed to.
+
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:74
+<worktree>/app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php:53
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:40
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:157
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:249
+
+ERRORS!
+Tests: 4, Assertions: 5, Errors: 3, Deprecations: 1.

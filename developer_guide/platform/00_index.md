@@ -22,6 +22,7 @@
 | 13 | [Proof obligations and evidence](13_proof_obligations_and_evidence.md): D-193's 53 accounted for; T-1 … T-26; open parts → PBDIGIT-351, 352, 353 | task 13 | 2026-11-15; awaiting the Principal's review |
 | 14 | [The migration-approval control](14_migration_approval_control_design.md): manifest, signature, `ApprovedMigrator`, central and organisation paths (implemented) | PBDIGIT-359 | 2026-11-16; design approved (D-251 … D-256); implemented; awaiting the Principal's acceptance |
 | 15 | [Service-provider roles (**PROPOSED, NOT IMPLEMENTED**)](15_service_provider_roles_proposed.md) | PBDIGIT-360, PL-14 | 2026-11-18; design revision 8 (D-316 … D-326), awaiting independent review |
+| 16 | [Founding step 6: the founding records](16_founding_step_6_founding_records.md): documents (GB-1), registrar R, bootstrap code, development delivery, the dedicated process (with administrator instructions) | PBDIGIT-419 S-6c-1 | 2026-11-27; implemented on branch `platform/s6c1-founding-step-6`; independently reviewed, review findings fixed (one run per organisation, settles after redemption); awaiting the Principal's acceptance; development and test only |
 | 90 | [Administrator notes](90_administrator_notes.md) (living page) | from task 2 | 2026-11-15 |
 
 *(Not to be confused with `developer_guide/platform_context/`, an older, unrelated area.)*

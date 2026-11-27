@@ -1,0 +1,38 @@
+# 34 regression after the review fixes
+## unit: tests/Unit/Contexts/Platform, Identity, Governance (--no-configuration)
+Tests: 1002, Assertions: 14571, Errors: 13, Deprecations: 4.
+## the 13 errors: GeoUnitQueryFilterTest (6) and GovernanceGeoUnitResponseTest (7) boot Laravel and need the development test database, absent in the worktree (SQLSTATE 08006 with phpunit.xml; PBDIGIT-283 guard without it). Governance is untouched by this change (git diff --quiet).
+1) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_parses_all_parameters
+2) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_handles_empty_strings_as_null
+3) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::from_request_handles_missing_keys_as_null
+4) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::to_criteria_returns_only_non_null_values
+5) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::has_filters_returns_false_when_all_null
+6) Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest::has_filters_returns_true_when_any_set
+7) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::from_eloquent_row_sets_all_properties
+8) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::depth_calculated_from_path_segments
+9) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::depth_is_zero_when_path_is_null
+10) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::json_serialize_uses_snake_case_keys
+11) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::has_children_returns_false_when_children_null
+12) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::has_children_returns_true_when_children_not_empty
+13) Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest::with_children_creates_new_instance_without_mutating_original
+## Architecture suite
+Tests: 427, Assertions: 2545, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+## all 72 errors are the worktree baseline connection errors (SQLSTATE 08006); no failures
+## PostgreSQL (isolated harness): tests/Feature/Contexts/Platform tests/Feature/Contexts/Identity tests/Feature/Contexts/Governance
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDD..DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 330 ( 19%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 126 / 330 ( 38%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 330 ( 57%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 252 / 330 ( 76%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 315 / 330 ( 95%)
+DDDDDDDDDDDDDDD                                                 330 / 330 (100%)
+
+Time: 06:10.898, Memory: 34.00 MB
+
+OK, but there were issues!
+Tests: 330, Assertions: 1566, Deprecations: 1.

@@ -406,3 +406,17 @@ The table is append-only. Read it with `SELECT * FROM platform_migration_executi
    - `membership.push.outcome` log lines record each part's outcome;
    - a pushed-part outbox row in `failed` was unidentifiable, or deferred (future parts and renewals until S2-6b / c). Investigate it; never edit receipts.
 5. **No producer exists before Governance S3:** in production nothing arrives.
+
+## Founding step 6, the founding records (2026-11-27, PBDIGIT-419 S-6c-1; development and test only)
+**Full instructions:** `16_founding_step_6_founding_records.md` § "Administrator instructions".
+
+- **Settings:**
+  - `PLATFORM_SYNTHETIC_PILOTS` (allow-list, empty by default);
+  - `IDENTITY_BOOTSTRAP_CLAIMS_ENABLED`;
+  - `PLATFORM_DEV_REGISTRAR_CODE_DELIVERY`;
+  - `PLATFORM_DEV_REGISTRAR_CODE_DIRECTORY` (default `storage/app/private/dev-registrar-codes`, git-ignored).
+- **Central migration:** `2026_11_27_650000_create_platform_founding_step_log` (forward-only; production locked, D-288).
+- **Refused in production by four independent locks.** Never configure them there.
+- **The registrar's code** is written owner-only to `<directory>/<organisation uuid>.txt` (organisation and code only, no address). Never commit or share it. The directory must belong to the user running the process.
+- **One run per organisation at a time:** a second run is refused with "Another founding run for this organisation is in progress"; wait, then repeat.
+- **Without the delivery switched on,** step 6 stops before any code is requested; switch it on and repeat.

@@ -1,0 +1,11 @@
+Sub-step 1 GREEN.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+........                                                            8 / 8 (100%)
+
+Time: 00:00.021, Memory: 14.00 MB
+
+OK (8 tests, 29 assertions)

@@ -62,12 +62,26 @@ final class PlatformIdentityBoundaryTest extends TestCase
         'App\\Contexts\\Identity\\Domain\\AccountId',
     ];
 
+    /**
+     * PBDIGIT-419 S-6c-1 (D-433 Q-4 … Q-6): the fourth adapter, Platform's RegistrarReferences and BootstrapClaims ports
+     * answered by Identity's IssueReference and IssueBootstrapClaim (S-6a) in founding step 6. It reads no Identity table.
+     */
+    private const FOUNDING_ADAPTER = 'app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php';
+    private const FOUNDING_ALLOWED = [
+        'App\\Contexts\\Identity\\Application\\IssueBootstrapClaim',
+        'App\\Contexts\\Identity\\Application\\IssueBootstrapClaimCommand',
+        'App\\Contexts\\Identity\\Application\\IssueReference',
+        'App\\Contexts\\Identity\\Domain\\LocalEntryRef',
+        'App\\Contexts\\Identity\\Domain\\OrganisationPersonRef',
+    ];
+
     public function test_platform_reaches_identity_only_through_its_adapters(): void
     {
         $expected = [
             ...array_map(static fn (string $c): string => self::ADAPTER . ': ' . $c, self::ALLOWED),
             self::SIGNED_IN_ADAPTER . ': App\\Contexts\\Identity\\Application\\Ports\\CurrentAccount',
             ...array_map(static fn (string $c): string => self::BINDINGS_ADAPTER . ': ' . $c, self::BINDINGS_ALLOWED),
+            ...array_map(static fn (string $c): string => self::FOUNDING_ADAPTER . ': ' . $c, self::FOUNDING_ALLOWED),
         ];
         sort($expected);
         $this->assertSame($expected, self::identityReferences());

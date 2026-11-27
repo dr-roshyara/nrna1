@@ -1,0 +1,13 @@
+# 31 review fix S6c1-2 — IdentityFoundingRegistrar over Identity's real services (PostgreSQL). The mapping was written in the unit stage BEFORE this test; its proof is planted fault P2 (32), not a RED first run.
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDD                                                                4 / 4 (100%)
+
+Time: 00:08.033, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 4, Assertions: 12, Deprecations: 1.

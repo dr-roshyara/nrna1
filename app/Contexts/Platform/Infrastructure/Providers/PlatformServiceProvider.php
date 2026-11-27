@@ -5,6 +5,20 @@ declare(strict_types=1);
 namespace App\Contexts\Platform\Infrastructure\Providers;
 
 use App\Contexts\Platform\Application\Ports\LegacyOrganisationRegister;
+use App\Contexts\Platform\Application\Ports\BootstrapClaims;
+use App\Contexts\Platform\Application\Ports\FounderDocuments;
+use App\Contexts\Platform\Application\Ports\FoundingRecordsProvisioner;
+use App\Contexts\Platform\Application\Ports\FoundingRegistrars;
+use App\Contexts\Platform\Application\Ports\FoundingStepLog;
+use App\Contexts\Platform\Application\Ports\RegistrarCodeDelivery;
+use App\Contexts\Platform\Application\Ports\RegistrarReferences;
+use App\Contexts\Platform\Infrastructure\GovernanceFoundingRecords;
+use App\Contexts\Platform\Infrastructure\IdentityFoundingRegistrar;
+use App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog;
+use App\Contexts\Platform\Application\Ports\SyntheticPilots;
+use App\Contexts\Platform\Infrastructure\DevelopmentFileRegistrarCodeDelivery;
+use App\Contexts\Platform\Infrastructure\EnvironmentSyntheticPilots;
+use App\Contexts\Platform\Infrastructure\RefusingRegistrarCodeDelivery;
 use App\Contexts\Platform\Application\Ports\ContactAccounts;
 use App\Contexts\Platform\Application\Ports\OrganisationOperationReport;
 use App\Contexts\Platform\Application\Ports\OrganisationRestoreDrill;
@@ -38,6 +52,7 @@ use App\Contexts\Platform\Application\Ports\ServedOrganisationRepository;
 use App\Contexts\Platform\Infrastructure\PostgresLegacyOrganisationRegister;
 use App\Contexts\Platform\Infrastructure\EnvironmentDatabaseLogin;
 use App\Contexts\Platform\Infrastructure\OrganisationConnectionFactory;
+use App\Contexts\Platform\Infrastructure\FoundingRecordsInDedicatedProcess;
 use App\Contexts\Platform\Infrastructure\OrganisationMigrations;
 use App\Contexts\Platform\Infrastructure\PostgresServedOrganisationRepository;
 use Illuminate\Support\Facades\DB;
@@ -96,6 +111,26 @@ final class PlatformServiceProvider extends ServiceProvider
         // adapter replaces NoIdentityBindingsYet; autowired from Identity's AccountDirectory and BindingResolution)
         $this->app->bind(SignedInAccount::class, IdentitySignedInAccount::class);
         $this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);
+        // PBDIGIT-419 S-6c-1 (D-433 Q-8; D-429 DD-5 (2)): founding step 6 for a synthetic pilot only, in local / testing.
+        // The registrar's code is delivered only by the development file delivery, only behind its flag (and that adapter
+        // refuses to be built outside local / testing); otherwise the refusing default. tests/Architecture/
+        // PlatformFoundingStep6LockTest.php guards both bindings.
+        // Founding step 6's other ports (D-433 Q-4): Governance's and Identity's own commands through consumer-owned
+        // ports (adapters in this context's Infrastructure), the central step log, and the dedicated process
+        $this->app->bind(FounderDocuments::class, GovernanceFoundingRecords::class);
+        $this->app->bind(FoundingRegistrars::class, GovernanceFoundingRecords::class);
+        $this->app->bind(RegistrarReferences::class, IdentityFoundingRegistrar::class);
+        $this->app->bind(BootstrapClaims::class, IdentityFoundingRegistrar::class);
+        $this->app->bind(FoundingStepLog::class, static fn (): PostgresFoundingStepLog => new PostgresFoundingStepLog(DB::connection()));
+        // review S6c1-1: the per-organisation lock is taken on the same central connection as the step log
+        $this->app->bind(FoundingRecordsInDedicatedProcess::class, static fn ($app): FoundingRecordsInDedicatedProcess => new FoundingRecordsInDedicatedProcess(
+            $app->make(ServedOrganisationRepository::class), $app->make(OrganisationConnectionFactory::class), $app, DB::connection()));
+        $this->app->bind(FoundingRecordsProvisioner::class, static fn ($app): ProcessOrganisationProvisioner => new ProcessOrganisationProvisioner($app->basePath()));
+        $this->app->bind(SyntheticPilots::class, static fn ($app): EnvironmentSyntheticPilots => new EnvironmentSyntheticPilots(
+            (string) $app->environment(), array_values((array) config('platform.synthetic_pilots', []))));
+        $this->app->bind(RegistrarCodeDelivery::class, static fn ($app): RegistrarCodeDelivery => (bool) config('platform.registrar_code_delivery.development_file.enabled')
+            ? new DevelopmentFileRegistrarCodeDelivery((string) $app->environment(), (string) config('platform.registrar_code_delivery.development_file.directory'))
+            : new RefusingRegistrarCodeDelivery());
     }
 
     public function boot(): void

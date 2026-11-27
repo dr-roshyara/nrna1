@@ -34,6 +34,9 @@ final class OrganisationRoutingDefaultConnectionTest extends TestCase
         'app/Contexts/Shared/Infrastructure/Outbox/ConnectionOutboxProcessor.php',
         // task 11: the operator channel's report into the organisation's own outbox (its connection only)
         'app/Contexts/Platform/Infrastructure/OutboxOrganisationOperationReport.php',
+        // PBDIGIT-419 S-6c-1 (review S6c1-6): founding step 6 in its dedicated process binds the organisation's own
+        // connection; its central lock connection is injected by the wiring, never taken from DB:: here
+        'app/Contexts/Platform/Infrastructure/FoundingRecordsInDedicatedProcess.php',
     ];
 
     /** @return list<string> what in $source would use or change the default connection */

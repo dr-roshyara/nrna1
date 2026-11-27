@@ -1,0 +1,18 @@
+Evidence integrity check (2026-11-27, after the Principal DDD Architect's closeout directive):
+
+branch: platform/s6c1-founding-step-6; HEAD before this commit: 9b64e6a57
+slice commits (base 7cacda7e2):
+  9b64e6a57 docs(platform): S-6c-1 step 5 — evidence (RED/GREEN per sub-step, planted faults F1-F7 and restore
+  64dcb8e03 feat(platform): S-6c-1 step 4 — founding step 6 across contexts: GovernanceFoundingRecords (GB-1 f
+  e81743258 feat(platform): S-6c-1 step 3 — the founding step log (central platform_founding_step_log: organis
+  c984e6774 fix(platform): S-6c-1 step 2b — the development code directory defaults to storage/app/private/dev
+  7bb568f24 feat(platform): S-6c-1 step 2 — registrar code delivery and the synthetic-pilot gate: refusing def
+  6e0522d9d feat(platform): S-6c-1 step 1 — founding step 6 application layer: RecordFoundingRecords (provisio
+
+1. Code roots changed after the last code commit 64dcb8e03 (app tests config database routes): 0 files (expected 0).
+2. Uncommitted changes in those roots: 0 (expected 0).
+3. Whole-slice tested-code hash (recomputed now, post-commit recipe, 7cacda7e2 -> 64dcb8e03): bfe48b8cba7540142a43d06eca1a7d977fa3749ee024a137d4b414afe96a7f19 (file 24 says bfe48b8cba75…).
+
+LIMITATION (stated): unlike S-6a and GB-1, no PRE-commit tested-code hash was taken for sub-steps 1-4. 'Tested = committed' therefore rests on (1) and (2) above and on the session record that no code was changed between the final runs (11-21) and the commit 64dcb8e03 (only developer guides were added), not on two independently computed equal hashes.
+
+Guide-reminder warnings (Stop hook): 'database' — genuine (migrations 640000 merged and 650000 on this branch): answered by developer_guide/database/08 (general patterns; context designs stay in identity/06, governance/25, platform/16). 'knowledgeos' — not this slice: every change under scripts/knowledgeos today belongs to another session's EKS commits (EKS-83, EKS-89, EKS-90); its guide is that session's to keep; nothing was written for it here.

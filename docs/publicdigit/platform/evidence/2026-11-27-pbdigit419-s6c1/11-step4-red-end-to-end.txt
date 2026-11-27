@@ -1,0 +1,42 @@
+Sub-step 4 RED (the end-to-end PostgreSQL test, before the adapters and the command mode): steps 1-3 ran for real (child process); step 6 pieces missing.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEE                                                                4 / 4 (100%)
+
+Time: 00:11.946, Memory: 24.00 MB
+
+There were 4 errors:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_step_6_files_the_documents_records_the_registrar_as_r_and_delivers_the_bootstrap_code_once
+TypeError: App\Contexts\Platform\Application\RecordFoundingRecords::__construct(): Argument #3 ($provisioner) must be of type App\Contexts\Platform\Application\Ports\FoundingRecordsProvisioner, App\Contexts\Platform\Infrastructure\ProcessOrganisationProvisioner given, called in <worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php on line 141
+
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:26
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:141
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:161
+
+2) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_an_organisation_not_on_the_allow_list_is_refused_inside_the_dedicated_process_and_nothing_is_written
+Error: Call to undefined method App\Contexts\Platform\Infrastructure\ProcessOrganisationProvisioner::record()
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:197
+
+3) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_refused_document_stops_the_step_before_the_registrar_the_reference_and_the_code
+TypeError: App\Contexts\Platform\Application\RecordFoundingRecords::__construct(): Argument #3 ($provisioner) must be of type App\Contexts\Platform\Application\Ports\FoundingRecordsProvisioner, App\Contexts\Platform\Infrastructure\ProcessOrganisationProvisioner given, called in <worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php on line 141
+
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:26
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:141
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:212
+
+4) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_without_the_development_delivery_the_code_is_not_sent_and_the_next_run_reissues
+TypeError: App\Contexts\Platform\Application\RecordFoundingRecords::__construct(): Argument #3 ($provisioner) must be of type App\Contexts\Platform\Application\Ports\FoundingRecordsProvisioner, App\Contexts\Platform\Infrastructure\ProcessOrganisationProvisioner given, called in <worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php on line 141
+
+<worktree>/app/Contexts/Platform/Application/RecordFoundingRecords.php:26
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:141
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:234
+
+ERRORS!
+Tests: 4, Assertions: 0, Errors: 4, Deprecations: 1.

@@ -1,0 +1,14 @@
+Sub-step 3 GREEN (PostgreSQL).
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDD                                                              6 / 6 (100%)
+
+Time: 00:08.819, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 6, Assertions: 16, Deprecations: 1.

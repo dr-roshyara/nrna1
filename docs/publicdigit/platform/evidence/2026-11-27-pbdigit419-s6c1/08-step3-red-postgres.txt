@@ -1,0 +1,68 @@
+Sub-step 3 RED (the founding step log, PostgreSQL, isolated harness), before the production code.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEEFE                                                              6 / 6 (100%)
+
+Time: 00:08.424, Memory: 26.00 MB
+
+There were 5 errors:
+
+1) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_an_organisation_without_operations_has_no_current_one
+Error: Class "App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog" not found
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:34
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:39
+
+2) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_the_current_operation_is_the_latest_and_a_reissue_starts_a_new_one
+Error: Class "App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog" not found
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:34
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:44
+
+3) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_marking_delivered_is_recorded_once_and_an_unknown_operation_is_refused
+Error: Class "App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog" not found
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:34
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:56
+
+4) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_an_operation_is_committed_before_identity_is_called_so_it_never_runs_inside_a_transaction
+Error: Class "App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog" not found
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:34
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:69
+
+5) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_the_log_is_append_only_and_a_delivery_mark_is_never_cleared
+Error: Class "App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog" not found
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:34
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:89
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_the_log_holds_identifiers_and_times_only
+D-166: no address, no code, no document
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'organisation_id',
+-    1 => 'seq',
+-    2 => 'op_id',
+-    3 => 'kind',
+-    4 => 'started_at',
+-    5 => 'delivered_at',
+-]
++Array &0 []
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:84
+
+ERRORS!
+Tests: 6, Assertions: 1, Errors: 5, Failures: 1, Deprecations: 1.

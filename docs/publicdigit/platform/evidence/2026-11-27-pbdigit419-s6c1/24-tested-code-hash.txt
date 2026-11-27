@@ -1,0 +1,42 @@
+Tested-code hash of the whole slice (post-commit recipe, base 7cacda7e2 -> 64dcb8e03; roots app/ tests/ config/ database/).
+Every test run in this folder ran on code identical to the committed one: sub-steps 1-3 were committed after their runs with no further change; sub-step 4's regression (21) and final runs ran on the code committed unchanged as 64dcb8e03 (only guides were added after).
+
+bfe48b8cba7540142a43d06eca1a7d977fa3749ee024a137d4b414afe96a7f19  -
+
+Files in the stream:
+app/Contexts/Platform/Infrastructure/Console/PrepareOrganisationDatabaseCommand.php
+app/Contexts/Platform/Infrastructure/ProcessOrganisationProvisioner.php
+app/Contexts/Platform/Infrastructure/Providers/PlatformServiceProvider.php
+tests/Architecture/ArchitectureRatchetTest.php
+tests/Architecture/PlatformIdentityBoundaryTest.php
+tests/Architecture/baselines/architecture-ratchet.json
+app/Contexts/Platform/Application/FoundingStepRefused.php
+app/Contexts/Platform/Application/FoundingSubmission.php
+app/Contexts/Platform/Application/Ports/BootstrapClaims.php
+app/Contexts/Platform/Application/Ports/BootstrapIssue.php
+app/Contexts/Platform/Application/Ports/FounderDocuments.php
+app/Contexts/Platform/Application/Ports/FoundingRecordsProvisioner.php
+app/Contexts/Platform/Application/Ports/FoundingRegistrars.php
+app/Contexts/Platform/Application/Ports/FoundingStepLog.php
+app/Contexts/Platform/Application/Ports/RegistrarCodeDelivery.php
+app/Contexts/Platform/Application/Ports/RegistrarReferences.php
+app/Contexts/Platform/Application/Ports/SyntheticPilots.php
+app/Contexts/Platform/Application/RecordFoundingRecords.php
+app/Contexts/Platform/Application/WriteFoundingRecords.php
+app/Contexts/Platform/Infrastructure/DevelopmentFileRegistrarCodeDelivery.php
+app/Contexts/Platform/Infrastructure/EnvironmentSyntheticPilots.php
+app/Contexts/Platform/Infrastructure/FoundingRecordsInDedicatedProcess.php
+app/Contexts/Platform/Infrastructure/FoundingSubmissionCodec.php
+app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php
+app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php
+app/Contexts/Platform/Infrastructure/PostgresFoundingStepLog.php
+app/Contexts/Platform/Infrastructure/RefusingRegistrarCodeDelivery.php
+config/platform.php
+database/migrations/2026_11_27_650000_create_platform_founding_step_log.php
+tests/Architecture/PlatformFoundingStep6LockTest.php
+tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php
+tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php
+tests/Fixtures/PlatformFoundingBypass/app/Rogue/RogueFoundingWiring.php.fixture
+tests/Fixtures/PlatformFoundingBypass/README.md
+tests/Unit/Contexts/Platform/Application/FoundingStep6Test.php
+tests/Unit/Contexts/Platform/Infrastructure/RegistrarCodeDeliveryTest.php

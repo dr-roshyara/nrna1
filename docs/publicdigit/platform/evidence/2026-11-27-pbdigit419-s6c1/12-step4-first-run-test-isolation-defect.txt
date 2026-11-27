@@ -1,0 +1,27 @@
+Sub-step 4, first GREEN attempt: 2 failures caused by a TEST defect (the suite's central database is not reset between tests; fixed org ids leaked). Recorded, not hidden.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDFF                                                                4 / 4 (100%)
+
+Time: 00:14.518, Memory: 24.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_refused_document_stops_the_step_before_the_registrar_the_reference_and_the_code
+no reference: the sequence stopped at the documents
+Failed asserting that '6974c6e47963db54f755d60935e5da24' is null.
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:222
+
+2) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_without_the_development_delivery_the_code_is_not_sent_and_the_next_run_reissues
+a code was "delivered" without a delivery
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:235
+
+FAILURES!
+Tests: 4, Assertions: 25, Failures: 2, Deprecations: 1.

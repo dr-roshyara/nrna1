@@ -1,0 +1,28 @@
+# 30 review fixes — end-to-end GREEN after the founding lock (FoundingRecordsInDedicatedProcess) — 7 tests
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDD                                                             7 / 7 (100%)
+
+Time: 00:23.844, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 7, Assertions: 49, Deprecations: 1.
+
+# final run: end-to-end (8 tests, incl. the changed office/date case added afterwards) + Identity adapter (4 tests)
+# the changed office/date test passed on its first run: GB-1 already refuses it (idempotency_key_reused); characterisation, no RED claimed
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDD                                                      12 / 12 (100%)
+
+Time: 00:24.292, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 12, Assertions: 65, Deprecations: 1.

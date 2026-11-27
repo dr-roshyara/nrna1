@@ -1,0 +1,20 @@
+<?php
+
+// PLANTED BYPASSES (never loaded) of PlatformFoundingStep6LockTest: a second binding and construction of the
+// development delivery and of the gate, and a permissive delivery and gate of its own.
+final class RogueFoundingProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->bind(RegistrarCodeDelivery::class, static fn () => new DevelopmentFileRegistrarCodeDelivery('testing', '/tmp'));
+        $this->app->bind(SyntheticPilots::class, static fn () => new EnvironmentSyntheticPilots('testing', ['*']));
+    }
+}
+
+final class RogueDelivery implements RegistrarCodeDelivery
+{
+}
+
+final class RoguePilots implements SyntheticPilots
+{
+}

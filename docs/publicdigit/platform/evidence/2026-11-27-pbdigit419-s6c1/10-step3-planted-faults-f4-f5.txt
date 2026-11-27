@@ -1,0 +1,26 @@
+Planted faults F4 (the op id recorded inside a transaction) and F5 (the trigger lets the delivery mark be cleared). Expected: two tests fail. Restored from backup.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDFDF                                                              6 / 6 (100%)
+
+Time: 00:08.677, Memory: 26.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_an_operation_is_committed_before_identity_is_called_so_it_never_runs_inside_a_transaction
+started inside a transaction
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:70
+
+2) Tests\Feature\Contexts\Platform\PostgresFoundingStepLogTest::test_the_log_is_append_only_and_a_delivery_mark_is_never_cleared
+clear the mark succeeded
+
+<worktree>/tests/Feature/Contexts/Platform/PostgresFoundingStepLogTest.php:99
+
+FAILURES!
+Tests: 6, Assertions: 11, Failures: 2, Deprecations: 1.

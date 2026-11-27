@@ -1,0 +1,13 @@
+Sub-step 1: the whole Platform unit suite. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Platform
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 186 ( 33%)
+............................................................... 126 / 186 ( 67%)
+............................................................    186 / 186 (100%)
+
+Time: 00:00.078, Memory: 14.00 MB
+
+OK (186 tests, 457 assertions)

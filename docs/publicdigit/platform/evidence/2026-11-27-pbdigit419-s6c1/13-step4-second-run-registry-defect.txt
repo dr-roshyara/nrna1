@@ -1,0 +1,74 @@
+Sub-step 4, second attempt: 2 errors caused by a TEST defect (the registry's one-database-per-organisation rule across tests). Fixed by using platform_central, recreated per test, with exactly the central migrations step 6 uses.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDEE                                                                4 / 4 (100%)
+
+Time: 00:11.100, Memory: 24.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_refused_document_stops_the_step_before_the_registrar_the_reference_and_the_code
+Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "platform_served_organisations_one_database"
+DETAIL:  Key (locator_cluster, locator_database)=(test-cluster, platform_pg_org_a) already exists. (Connection: pgsql, Host: 127.0.0.1, Port: 42713, Database: membership_pg_isolated, SQL: UPDATE platform_served_organisations SET status = provisioning, schema_state = ?, locator_cluster = test-cluster, locator_database = platform_pg_org_a,
+            locator_credential_ref = env:ORG_TEST, counterparty_evidence_ref = agreement:71f2401c-44f7-487e-af77-94418ee23cd1, grant_terms_version = terms-2026-11, grant_accepted_at = 2026-11-27 10:00:00.000000+00:00::timestamptz, grant_accepted_by = account:1,
+            grant_fingerprints = ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]::jsonb, row_version = row_version + 1, updated_at = clock_timestamp() WHERE id = 71f2401c-44f7-487e-af77-94418ee23cd1::uuid)
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<worktree>/app/Contexts/Platform/Infrastructure/PostgresServedOrganisationRepository.php:72
+<worktree>/app/Contexts/Platform/Application/FoundOrganisation.php:101
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:131
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:213
+
+Caused by
+PDOException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "platform_served_organisations_one_database"
+DETAIL:  Key (locator_cluster, locator_database)=(test-cluster, platform_pg_org_a) already exists.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:609
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<worktree>/app/Contexts/Platform/Infrastructure/PostgresServedOrganisationRepository.php:72
+<worktree>/app/Contexts/Platform/Application/FoundOrganisation.php:101
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:131
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:213
+
+2) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_without_the_development_delivery_the_code_is_not_sent_and_the_next_run_reissues
+Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "platform_served_organisations_one_database"
+DETAIL:  Key (locator_cluster, locator_database)=(test-cluster, platform_pg_org_a) already exists. (Connection: pgsql, Host: 127.0.0.1, Port: 42713, Database: membership_pg_isolated, SQL: UPDATE platform_served_organisations SET status = provisioning, schema_state = ?, locator_cluster = test-cluster, locator_database = platform_pg_org_a,
+            locator_credential_ref = env:ORG_TEST, counterparty_evidence_ref = agreement:b7cc4f5a-bd0c-4a17-855d-6dc78c6dc4dd, grant_terms_version = terms-2026-11, grant_accepted_at = 2026-11-27 10:00:00.000000+00:00::timestamptz, grant_accepted_by = account:1,
+            grant_fingerprints = ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]::jsonb, row_version = row_version + 1, updated_at = clock_timestamp() WHERE id = b7cc4f5a-bd0c-4a17-855d-6dc78c6dc4dd::uuid)
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<worktree>/app/Contexts/Platform/Infrastructure/PostgresServedOrganisationRepository.php:72
+<worktree>/app/Contexts/Platform/Application/FoundOrganisation.php:101
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:131
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:233
+
+Caused by
+PDOException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "platform_served_organisations_one_database"
+DETAIL:  Key (locator_cluster, locator_database)=(test-cluster, platform_pg_org_a) already exists.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:609
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:597
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:549
+<worktree>/app/Contexts/Platform/Infrastructure/PostgresServedOrganisationRepository.php:72
+<worktree>/app/Contexts/Platform/Application/FoundOrganisation.php:101
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:131
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:233
+
+ERRORS!
+Tests: 4, Assertions: 18, Errors: 2, Deprecations: 1.

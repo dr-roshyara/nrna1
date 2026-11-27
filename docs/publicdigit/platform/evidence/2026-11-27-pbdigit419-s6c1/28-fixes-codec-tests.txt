@@ -1,0 +1,10 @@
+# 28 review fix S6c1-9 — FoundingSubmissionCodec tests (standard input). Characterisation: they passed on their FIRST run (the codec already refused these inputs); no RED is claimed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..                                                                  2 / 2 (100%)
+
+Time: 00:00.017, Memory: 14.00 MB
+
+OK (2 tests, 15 assertions)
