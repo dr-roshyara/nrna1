@@ -1,7 +1,7 @@
 # EKS-93 — EKS-92 review follow-up: exit codes at the delivery boundary, closed stdout, Markdown fidelity
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-92, `docs/eks/architecture/brainstorming/20261128-0500-eks-92-independent-review.md` (ACCEPT WITH CHANGES; KF-1 MAJOR; KF-4 MAJOR, pre-existing) · **Class:** S3 slice follow-up
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-93"; "Principal DDD Architect Commission — AUTHORISE EKS-93"). EKS-84 … EKS-87 remain NOT AUTHORISED.
+**Status:** **DONE (pending independent review and Principal acceptance)** · RED `67fbadcb1` → GREEN `66a389beb` (+ a guide-wording correction, see Deviations). *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-93"; "Principal DDD Architect Commission — AUTHORISE EKS-93"). EKS-84 … EKS-87 remain NOT AUTHORISED.
 - **Stage B (RED):** committed.
 - **Stop rule (the Principal):** after EKS-93, minor findings and nits become recorded risks. Only a new MAJOR or BLOCKER on this boundary stops the line.
 - *Superseded:* PLANNED, not authorised.
@@ -31,6 +31,52 @@
   - ordinary conflict text in Markdown (N6);
   - a surrogate inside a YAML set (N3);
   - a closed-stream `ValueError` (N4).
+
+## Outcome (Stage C–D evidence)
+
+**Suite:** 277 passed (74 command tests, 101 briefing tests, the rest of the package); architecture guards 9 passed.
+
+**Real CLI (`npm run eks:briefing`, observations to `/tmp`):**
+- a small refusal to `/dev/full`: exit **2**, no "Exception ignored", log `[prepared, output_failed]`;
+- a large briefing to `/dev/full`: exit 2;
+- closed stdout (`>&-`): exit 2, "error: standard output is closed or unavailable", nothing recorded.
+
+**Recorded mutation run.** Control: unmutated, 184 tests (`test_cli_briefing.py`, `test_briefing.py`, `test_architecture.py`) passed. Each mutant was applied to a scratch copy. **10/10 killed:**
+
+| # | Change | Killed by |
+|---|---|---|
+| Y1 | `_discard_buffered_stdout()` call removed | 2 |
+| Y2 | `_discard_buffered_stdout` body → `return` | 2 |
+| Y3 | `sys.stdout is None` check removed | 1 |
+| Y4 | `errors` forced to `"strict"` (KF-8) | 1 |
+| Y5 | `_view` returns its input (KF-4) | 2 |
+| Y6 | non-text-key note removed | 1 |
+| Y7 | stderr claims `output_failed` unconditionally (KF-6) | 1 |
+| Y8 | `flush()` removed (N1) | 2 |
+| Y9 | `output_failed` outcome always `briefing` (N2) | 1 |
+| Y10 | `ValueError` no longer caught at write (N4) | 1 |
+
+N3 (set surrogate) and N6 (conflict text) are guarded by regression tests that already passed at RED. They were not re-mutated in this run (EKS-92's run covered the set branch: see the EKS-92 story).
+
+**Resolution per finding:**
+- **KF-1:** resolved (Y1, Y2; subprocess tests).
+- **KF-2:** resolved (Y3; subprocess test).
+- **KF-3:** resolved in guide 02: "consistent with, not proof of"; encodability, not writability, is checked.
+- **KF-4:** resolved (Y5, Y6); JSON unchanged.
+- **KF-5:** resolved: `package_sources` row, `masked-relative:`, index line 12, counts, commits.
+- **KF-6:** resolved (Y7).
+- **KF-7:** resolved (Y8–Y10; N3, N6 regression tests).
+- **KF-8:** resolved (Y4).
+
+**Deviations (disclosed):**
+- One assertion was **added at GREEN** to the KF-4 decision test: the note "non-text keys (see the JSON output): 1 (int)". The behaviour it checks was designed at GREEN, so it was not RED-first.
+- **The GREEN commit contained a guide wording that broke an existing doc guard** (`test_guide_index_does_not_claim_every_call_is_recorded`: 276/277). My pipeline masked the failure, because `| tail -1` always succeeds. The wording was corrected (the guard was not changed) in the records commit; 277 passed afterwards.
+
+**Residual risks:**
+- **R-93a:** `/dev/full` behaviour is verified on Linux only; the tests skip elsewhere.
+- **R-93b:** a partial write may reach the reader before `output_failed` is recorded. It is documented, not prevented.
+- **R-93c:** recording and output are not transactional: a kill between them leaves `prepared` with no output. Documented.
+- **R-93d:** after `os.dup2` to devnull, anything later written to stdout in the same process is discarded. The command returns immediately, so nothing is written.
 
 ## Purpose
 - The exit code a caller sees matches the documented delivery contract in every case.

@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-92 DONE: explicit delivery boundary; EKS-84 … EKS-87 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-93 DONE: exit codes at the delivery boundary, closed stdout, Markdown fidelity; EKS-84 … EKS-87 NOT authorised (CURRENT)
+
+- **EKS-92 review:** ACCEPT WITH CHANGES; KF-1 MAJOR (a small output to a full device gave exit 120), KF-4 MAJOR (Markdown lost content of described mappings).
+- **EKS-93 (authorised):**
+  - RED `67fbadcb1` → GREEN `66a389beb`;
+  - after `output_failed`, fd 1 → devnull: exit 2 (real subprocess against `/dev/full`);
+  - closed stdout → exit 2, nothing recorded;
+  - Markdown display view for described mappings; JSON unchanged;
+  - 277 tests; mutation 10/10 (control 184).
+- **Stage F independent review:** in progress. **Stop rule:** minor findings and nits become recorded risks; only a new MAJOR or BLOCKER stops the line.
+- **Next (Principal):** accept EKS-93; then EKS-85 (priority), EKS-84, the LCOM4 decision → EKS-86, EKS-87.
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-92 DONE: explicit delivery boundary
 
 - **EKS-91 review:** ACCEPT WITH CHANGES; JF-1 MAJOR (a content surrogate gave a traceback plus a false "briefing" record).
 - **EKS-92 (authorised):**
