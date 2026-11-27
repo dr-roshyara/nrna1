@@ -1,7 +1,11 @@
 # PL-13 P2/P3: the Organisation calendar store, the date ↔ Day conversion and "today" (implementation plan)
 
 ## 1. Status
-**CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED.** No slice (P3a, P2, P3b) is authorised, started or accepted.
+**ACCEPTED (Rev 2.3; D-421, 2026-11-27) — IMPLEMENTATION NOT AUTHORISED.**
+- The two-phase `UnitsAsAt` contract is decision **D-420**.
+- **No slice (P3a, P2, P3b) is authorised, started or accepted; each needs its own GO.**
+
+*(Until 2026-11-27 this plan was a candidate: "CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED".)*
 
 | Rev | Date | Change |
 |---|---|---|
@@ -28,8 +32,8 @@
 
 **Still needed before any go:**
 1. ~~a focused independent review of Rev 2.2~~ (done: ACCEPT WITH CHANGES, `961a3d816`; addressed by this Rev 2.3);
-2. **plan acceptance, together with recording the draft decision in §16 as D-420** (R2-5);
-3. **a separate go per slice.**
+2. ~~plan acceptance, together with recording the draft decision in §16 as D-420~~ (done: **D-420** recorded; plan accepted as **D-421**);
+3. **a separate go per slice** (still needed: P3a first).
 
 ## 2. Objective
 - **P3a:** one published, pure conversion between calendar dates and Governance `Day` (D-412).
@@ -504,7 +508,7 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 - [x] Rev 2.2 addressing N-1 … N-8 (this revision; §15); story PBDIGIT-416
 - [x] Focused independent review of Rev 2.2 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; R2-1 … R2-5 minor, R2-6 … R2-10 nits; R2-5 asks for the port-shape change to be recorded as a decision — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-2-focused-independent-review.md`
 - [x] Rev 2.3 addressing R2-1 … R2-10 (this revision; §17), with the draft decision in §16
-- [ ] Plan accepted, and §16 recorded as D-420 (the Principal)
+- [x] Plan accepted (**D-421**) and the two-phase port recorded as **D-420** (the Principal, 2026-11-27; register §11.219)
 - [ ] Per-slice go (P3a, P2, P3b: each separately)
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
@@ -536,7 +540,7 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 | N-7 | `CommandTestCase` defaults to `Recorded(Day 0)`; PostgreSQL end-to-end uses realistic `GovernanceDays`-derived dates | §3 P3b, §7 P3b-7/11 |
 | N-8 | I-13 reworded ("no other-context I/O"); §14's heading corrected; R-10 says "already verified"; F-7's strict increase is enforced by a database trigger | §5, §14, R-10, §3 P2 |
 
-## 16. Draft decision for the Principal (R2-5; to be recorded as D-420 with plan acceptance; NOT recorded yet)
+## 16. Decision D-420 (R2-5) — RECORDED 2026-11-27 (register §11.219; the register's text is authoritative; the draft below is kept as written)
 > **D-420 (draft): The `UnitsAsAt` port becomes two-phase.**
 > **The change:** `UnitsAsAt::prepare(TenantId): UnitsView` runs **before** the Governance decision lock and sources every fact the answer needs itself, including the organisation's established-existence start (D-371, through Governance's `OrganisationDays`). `UnitsView::asAt(Day): UnitsAnswer` is **pure** and runs inside the lock. It answers `active` / `beforeExistence` / `existenceNotEstablished` / `undetermined` (D-419).
 > **This replaces** the single-call `asAt(TenantId, Day): ActiveUnits` shape authorised in **D-297 (3)**.
@@ -563,4 +567,4 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 | R2-9 | The demo refusal applies only once an entry point resolves the handlers | R-6, §12 |
 | R2-10 | `today` checks routing before any clock read (a spy clock records zero calls); the spying view and `InMemoryOrganisationDays` are named as the spies | §3 P2, §3 P3b, §7 P2-7, §7 P3b-6 |
 
-**Traceability:** D-239, D-254, D-276, D-280, D-288, D-297, D-336, D-339, D-356, D-357, D-369 … D-382, D-394, D-411, D-412, D-415 … D-419 · PL-13 plan v4.1 · the discovery report 2026-11-27 · the independent reviews 2026-11-27 (first and second) · master plan rev 4 GB-3 · PBDIGIT-414, PBDIGIT-416 · the focused review 2026-11-27 · supersedes Rev 1 (`ed608198f`), Rev 2 (`f6b473023`), Rev 2.1 (`2e37fc0ab`) and Rev 2.2 (`91c0d1475`) of this file (same path).
+**Traceability:** D-239, D-254, D-276, D-280, D-288, D-297, D-336, D-339, D-356, D-357, D-369 … D-382, D-394, D-411, D-412, D-415 … D-421 · PL-13 plan v4.1 · the discovery report 2026-11-27 · the independent reviews 2026-11-27 (first and second) · master plan rev 4 GB-3 · PBDIGIT-414, PBDIGIT-416 · the focused review 2026-11-27 · supersedes Rev 1 (`ed608198f`), Rev 2 (`f6b473023`), Rev 2.1 (`2e37fc0ab`) and Rev 2.2 (`91c0d1475`) of this file (same path).

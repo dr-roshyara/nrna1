@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 plan ACCEPTED (D-421); two-phase `UnitsAsAt` = D-420**
+- **The accepted plan:** `docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md`, Rev 2.3 (story PBDIGIT-416).
+- **D-420:**
+  - `prepare(organisation): UnitsView` runs before the decision lock and sources the facts itself;
+  - the pure `UnitsView::asAt(day): UnitsAnswer` runs inside the lock;
+  - it replaces D-297 (3)'s shape and binds S4 (D-276, D-280).
+- **Implementation is NOT authorised.** Next: **a P3a go** (the pure date ↔ `Day` conversion).
+- **DB-4 is still open. Next free: D-422 and PBDIGIT-417.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.3 (PBDIGIT-416): ready for the Principal's acceptance**
 - **Three independent reviews** done; the last, on Rev 2.2, was ACCEPT WITH CHANGES (`961a3d816`) with no blocker.
 - **Rev 2.3** addresses R2-1 … R2-10 (text and specification only).

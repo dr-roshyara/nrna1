@@ -2559,4 +2559,25 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-419 | **(Corrects D-417's outcome wording; D-371 stands as written.) In a Governance act that needs the organisation's units:**<br>• **existence not recorded** (the calendar answers that no established existence exists) → **a named refusal** (`GovernanceOutcome::refused` with its own `ApplicationRefusal` case), never "waiting";<br>• **a day before the recorded existence start** → a named refusal (D-336, D-371);<br>• **"waiting"** (`GovernanceOutcome::waiting`) only when the answer cannot be determined, for example when the calendar store is unavailable;<br>• **in every case nothing is recorded, and Governance never acts as if the organisation existed.** D-417's substance (fail closed) is unchanged; only its "waits" wording is replaced.<br>**Not decided here:** the refusal case names, which are a plan matter (Rev 2). **This decision accepts no plan and authorises no implementation.** | Principal, 2026-11-27: "A: named refusal (Recommended)" |
 
-**Next free: D-420.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.219 Decisions D-420 … D-421 (PL-13 P2/P3: the two-phase `UnitsAsAt` contract; plan Rev 2.3 accepted)
+
+**Source:**
+- the plan `docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md`, Rev 2.3 (`2a58d6c9c`; draft decision §16);
+- three independent reviews:
+  - `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md` (REVISE);
+  - `…-rev-2-1-second-independent-review.md` (ACCEPT WITH CHANGES);
+  - `…-rev-2-2-focused-independent-review.md` (ACCEPT WITH CHANGES, no blocker; R2-5 asks for this record);
+- the Principal's GO of 2026-11-27 ("GO — PL-13 P2/P3 Rev 2.3 + D-420"), with the proposed D-420 wording.
+
+**Session A's traceability correction to that wording:**
+- the S4 retirement rule ("same contract test") is in **D-276**;
+- **D-280** is the derived root-unit identity, with one contract test for both adapters.
+
+**Story:** PBDIGIT-416.
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-420 | **Two-phase `UnitsAsAt` preparation and decision-time contract.** Scope: Governance's `UnitsAsAt` port, its interim adapter, and Organisation S4's future adapter.<br>**(1) Preparation phase:** `UnitsAsAt::prepare(TenantId $organisation): UnitsView`<br>• obtains the authoritative Organisation facts the answer needs, including the established-existence start (D-371), and performs all necessary cross-context I/O **before** the Governance decision lock is entered;<br>• returns a prepared `UnitsView` **bound to that organisation**.<br>**(2) Decision phase:** `UnitsView::asAt(Day): UnitsAnswer`<br>• answers **deterministically from the prepared in-memory state, without cross-context I/O**;<br>• `UnitsAnswer` is `active(ActiveUnits)` / `beforeExistence` / `existenceNotEstablished` / `undetermined`.<br>**Constraints:**<br>• Organisation facts stay owned and sourced by Organisation;<br>• Governance consumes them only through Organisation's published contract and Governance-owned types;<br>• **callers cannot supply or fabricate Organisation-owned facts**: `UnitsView` is implemented only in Infrastructure, and `ExistenceStart::recorded` is constructed only by Governance's calendar adapter (private constructor; token-based architecture test; plan I-14);<br>• no cross-context I/O inside the decision lock (D-339);<br>• the interim adapter keeps the fail-closed existence semantics of D-336, D-356, D-371 and D-419;<br>• the contract tests enforce the two-phase contract (D-336 (3)).<br>**Replaces** the single-call `asAt(TenantId, Day): ActiveUnits` shape authorised in **D-297 (3)**.<br>**Binds S4's adapter** through D-276's retirement rule ("same contract test") and D-280's single contract test, unless a separately accepted decision changes it.<br>**Not decided:** how S4 keeps its prepared view fresh between `prepare` and the lock (plan R-12; for S4's own plan).<br>**This decision does NOT:**<br>• authorise any implementation (P3a, P2, P3b);<br>• authorise a migration, a production change or deployment;<br>• authorise `CalendarAuthority` (D-376, D-416) or PBDIGIT-414;<br>• change D-411's sequence;<br>• waive any gate. | Principal, 2026-11-27: "GO — PL-13 P2/P3 Rev 2.3 + D-420" (proposed wording; traceability corrected as noted) |
+| D-421 | **The PL-13 P2/P3 implementation plan, Rev 2.3, is ACCEPTED** (gate GB-3 of the master plan D-411; story PBDIGIT-416).<br>**The acceptance check passed:**<br>• R2-1 … R2-10 resolved in the plan (§17);<br>• consistent with D-420;<br>• D-411's master plan unchanged (last changed `e6974b628`);<br>• no accepted decision changed;<br>• within PBDIGIT-416 and GB-3;<br>• the migration manifest out of scope (unchanged since `63ec3184e`; PBDIGIT-414 separate);<br>• order P3a → P2 → P3b kept;<br>• **each slice keeps its own GO.**<br>**Implementation is NOT AUTHORISED: P3a, P2 and P3b each need a separate go.** | Principal, 2026-11-27: the same GO ("formally accept Rev 2.3 if and only if all acceptance conditions … are satisfied") |
+
+**Next free: D-422.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

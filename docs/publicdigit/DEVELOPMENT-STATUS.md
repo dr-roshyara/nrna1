@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `961a3d816` (2026-11-27): docs(governance): focused independent review of the PL-13 P2/P3 candidate plan Rev 2.2, saved verbatim (ACCEPT WITH CHANGES; no blocker; R2-1 … R2-10 minor/nit; R2-5: record the two-phase UnitsAsAt port as a decision); plan progress updated, plan still not accepted (PBDIGIT-416) |
-| Commits | 292 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
+| HEAD | `2a58d6c9c` (2026-11-27): docs(governance): PL-13 P2/P3 candidate plan Rev 2.3 addresses focused-review findings R2-1 … R2-10 (20th test file and Day-0 default, adapter-specific routing case, ZoneRulesUnusable with Infrastructure warning, token-based provenance test and private ExistenceStart constructor, precedence and wording) and drafts D-420 (two-phase UnitsAsAt replaces D-297 (3)'s shape) for recording with plan acceptance; plan still not accepted, implementation not authorised (PBDIGIT-416) |
+| Commits | 293 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 23 (count only) |
 | Next free decision number | D-420 |
 | Backlog items | 262: open 165 · done 63 · other 34 |
 <!-- AUTO-STATUS:END -->
@@ -127,7 +127,7 @@
 |---|---|---|
 | GB-1 | G-1 binding: a `FiledDocuments` adapter and a dev/test provider binding | NOT AUTHORISED |
 | GB-2 | record PQ-2 | DONE (D-412) |
-| GB-3 | PL-13 P2/P3 | **implementation NOT AUTHORISED; planning in progress** (see below) |
+| GB-3 | PL-13 P2/P3 | **plan ACCEPTED (Rev 2.3, D-421; port contract D-420); implementation NOT AUTHORISED** (each slice needs its own go; P3a first) |
 | GB-4 | by-package read (conflict detection) | NOT AUTHORISED |
 | GB-5 | MEM-12 Membership read contract | NOT AUTHORISED |
 
@@ -141,7 +141,8 @@
 - [x] Rev 2.2 (2026-11-27): a two-phase `UnitsAsAt` (`prepare` before the lock sources the existence start; a pure `UnitsView::asAt` inside it); P2 does not touch the manifest; N-3 … N-8. Story **PBDIGIT-416**
 - [x] Focused independent review of Rev 2.2: ACCEPT WITH CHANGES, no blocker (`961a3d816`)
 - [x] Rev 2.3 (2026-11-27): R2-1 … R2-10 addressed (text and specification only); a draft decision for D-420 (the two-phase port replaces D-297 (3)'s shape and binds S4) is in plan §16
-- [ ] **Principal: accept the plan and record D-420**
+- [x] **The Principal accepted the plan (D-421) and recorded the two-phase `UnitsAsAt` contract (D-420)**, 2026-11-27
+- [ ] **Next: a separate go for P3a** (the pure date ↔ `Day` conversion; no database; independent of DB-4)
 - [ ] Principal accepts or rejects the plan
 - [ ] Separate go per slice (P3a, P2, P3b)
 
@@ -234,6 +235,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): D-420 and D-421 recorded.**
+  - **D-420:** the two-phase `UnitsAsAt` contract.
+  - **D-421:** PL-13 P2/P3 plan Rev 2.3 accepted, after the acceptance check: R2-1 … R2-10 resolved; master plan and manifest unchanged; P3a → P2 → P3b kept.
+  - **Implementation NOT authorised.** Next free decision: D-422. **Next: a P3a go.**
 
 - **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2/P3 candidate plan Rev 2.3.**
   - **Focused review of Rev 2.2:** ACCEPT WITH CHANGES (`961a3d816`).

@@ -1,6 +1,6 @@
 # PBDIGIT-416: PL-13 P2/P3 — the Organisation calendar store, the date ↔ Day conversion and the existence boundary (gate GB-3)
 
-**Status:** NEW (created 2026-11-27 by Session A) · `NEEDS_TACTICAL_DESIGN` (candidate plan in review) · **Not authorised.** Each slice (P3a, P2, P3b) needs its own go after the plan is accepted. · **Contexts:** Organisation (owner of the calendar facts), Governance (consumer) · **Kind:** story (first working journey, gate GB-3 of the master plan rev 4, D-411)
+**Status:** OPEN (created 2026-11-27 by Session A) · `READY_FOR_AUTHORISATION` (plan Rev 2.3 **accepted**, D-421; port contract D-420) · **Implementation NOT authorised:** P3a, P2 and P3b each need their own go. · **Contexts:** Organisation (owner of the calendar facts), Governance (consumer) · **Kind:** story (first working journey, gate GB-3 of the master plan rev 4, D-411)
 
 ## Business need
 - **The organisation's calendar:** an organisation's governance acts happen on the organisation's own calendar days.
@@ -37,8 +37,8 @@
 - [x] Discovery; PD-1 … PD-4 → D-415 … D-418; D-419
 - [x] Candidate plan Rev 1 → Rev 2 → Rev 2.1 → Rev 2.2 (two independent reviews)
 - [x] Focused independent review of Rev 2.2 (ACCEPT WITH CHANGES) → Rev 2.3
-- [ ] D-420 recorded (the two-phase `UnitsAsAt`; draft in plan §16)
-- [ ] Plan accepted
+- [x] D-420 recorded (the two-phase `UnitsAsAt` contract; register §11.219, 2026-11-27)
+- [x] Plan accepted: Rev 2.3, **D-421** (2026-11-27). Implementation NOT authorised
 - [ ] P3a go → accepted
 - [ ] P2 go → accepted
 - [ ] P3b go → accepted
