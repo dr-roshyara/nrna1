@@ -1,0 +1,33 @@
+Planted fault F1: the op id recorded AFTER the bootstrap claim (I-TDD-02 §9.3 broken). Expected: the order test fails. Restored from backup.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F.......                                                            8 / 8 (100%)
+
+Time: 00:00.028, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Platform\Application\FoundingStep6Test::test_the_first_run_files_records_logs_issues_delivers_and_marks_delivered_in_that_order
+the op id is logged before the claim (I-TDD-02 §9.3); R is the registrar's person (D-433 Q-6)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     1 => 'file:doc:naming',
+     2 => 'reference:founding:registrar',
+     3 => 'registrar:registrar:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:2026-11-27:doc:statutes:doc:naming',
+-    4 => 'log-start:op-new-1',
+-    5 => 'claim:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:doc:naming:op-new-1',
++    4 => 'claim:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:doc:naming:op-new-1',
++    5 => 'log-start:op-new-1',
+     6 => 'deliver:registrar@synthetic-pilot.test:CODE-op-new-1',
+     7 => 'log-delivered:op-new-1',
+ ]
+
+<worktree>/tests/Unit/Contexts/Platform/Application/FoundingStep6Test.php:228
+
+FAILURES!
+Tests: 8, Assertions: 29, Failures: 1.

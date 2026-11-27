@@ -1,0 +1,21 @@
+Planted fault F6: a refused filing swallowed by the Governance adapter. Expected: the refused-document test fails (and Governance's own BootstrapFoundingRegistrar then refuses: document_not_filed). Restored.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDFD                                                                4 / 4 (100%)
+
+Time: 00:15.020, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_refused_document_stops_the_step_before_the_registrar_the_reference_and_the_code
+Failed asserting that 'The founding registrar was not recorded (document_not_filed: doc:naming).' [ASCII](length: 73) contains "fingerprint_mismatch" [ASCII](length: 20).
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:230
+
+FAILURES!
+Tests: 4, Assertions: 25, Failures: 1, Deprecations: 1.

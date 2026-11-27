@@ -1,0 +1,154 @@
+Planted faults F2 (the development delivery buildable in production) and F3 (the provider ignores the delivery flag). Expected: one unit and one architecture test fail. Restored from backup.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F....F..                                                           9 / 9 (100%)
+
+Time: 00:00.258, Memory: 24.00 MB
+
+There were 2 failures:
+
+1) Tests\Unit\Contexts\Platform\Infrastructure\RegistrarCodeDeliveryTest::test_the_development_delivery_cannot_be_built_outside_local_or_testing
+built in 'production'
+
+<worktree>/tests/Unit/Contexts/Platform/Infrastructure/RegistrarCodeDeliveryTest.php:53
+
+2) Tests\Architecture\PlatformFoundingStep6LockTest::test_the_provider_builds_both_from_the_environment_and_the_development_delivery_only_behind_its_flag
+the development delivery is built only when its flag is on, and then from the environment (its constructor refuses production)
+Failed asserting that '<?php\n
+\n
+declare(strict_types=1);\n
+\n
+namespace App\Contexts\Platform\Infrastructure\Providers;\n
+\n
+use App\Contexts\Platform\Application\Ports\LegacyOrganisationRegister;\n
+use App\Contexts\Platform\Application\Ports\RegistrarCodeDelivery;\n
+use App\Contexts\Platform\Application\Ports\SyntheticPilots;\n
+use App\Contexts\Platform\Infrastructure\DevelopmentFileRegistrarCodeDelivery;\n
+use App\Contexts\Platform\Infrastructure\EnvironmentSyntheticPilots;\n
+use App\Contexts\Platform\Infrastructure\RefusingRegistrarCodeDelivery;\n
+use App\Contexts\Platform\Application\Ports\ContactAccounts;\n
+use App\Contexts\Platform\Application\Ports\OrganisationOperationReport;\n
+use App\Contexts\Platform\Application\Ports\OrganisationRestoreDrill;\n
+use App\Contexts\Platform\Application\Ports\OrganisationSchemaRepair;\n
+use App\Contexts\Platform\Infrastructure\PgDumpRestoreDrill;\n
+use App\Contexts\Platform\Application\Ports\TechnicalOperationLog;\n
+use App\Contexts\Platform\Infrastructure\Console\OperateOnOrganisationCommand;\n
+use App\Contexts\Platform\Infrastructure\Outbox\TechnicalOperationPerformedHydrator;\n
+use App\Contexts\Platform\Infrastructure\OutboxOrganisationOperationReport;\n
+use App\Contexts\Platform\Infrastructure\PostgresTechnicalOperationLog;\n
+use App\Contexts\Shared\Infrastructure\Outbox\EventHydratorRegistry;\n
+use App\Contexts\Platform\Application\Published\RoutedOrganisation;\n
+use App\Contexts\Platform\Infrastructure\ContainerRoutedOrganisation;\n
+use App\Contexts\Platform\Infrastructure\Published\RoutedOrganisationConnection;\n
+use App\Contexts\Platform\Application\Ports\RegisteredOrganisations;\n
+use App\Contexts\Platform\Infrastructure\Console\FanOutCommand;\n
+use App\Contexts\Platform\Infrastructure\PostgresRegisteredOrganisations;\n
+use App\Contexts\Platform\Application\Ports\IdentityBindings;\n
+use App\Contexts\Platform\Application\Ports\SignedInAccount;\n
+use App\Contexts\Platform\Infrastructure\Http\OrganisationEntry;\n
+use App\Contexts\Platform\Infrastructure\IdentitySignedInAccount;\n
+use App\Contexts\Platform\Infrastructure\IdentityBindingsAdapter;\n
+use Illuminate\Routing\Router;\n
+use App\Contexts\Platform\Application\Ports\OrganisationProvisioner;\n
+use App\Contexts\Platform\Application\Ports\OrganisationReadinessProbe;\n
+use App\Contexts\Platform\Infrastructure\IdentityContactAccounts;\n
+use App\Contexts\Platform\Infrastructure\PostgresOrganisationReadinessProbe;\n
+use App\Contexts\Platform\Infrastructure\Console\PrepareOrganisationDatabaseCommand;\n
+use App\Contexts\Platform\Infrastructure\ProcessOrganisationProvisioner;\n
+use App\Contexts\Platform\Application\Ports\ServedOrganisationRepository;\n
+use App\Contexts\Platform\Infrastructure\PostgresLegacyOrganisationRegister;\n
+use App\Contexts\Platform\Infrastructure\EnvironmentDatabaseLogin;\n
+use App\Contexts\Platform\Infrastructure\OrganisationConnectionFactory;\n
+use App\Contexts\Platform\Infrastructure\OrganisationMigrations;\n
+use App\Contexts\Platform\Infrastructure\PostgresServedOrganisationRepository;\n
+use Illuminate\Support\Facades\DB;\n
+use Illuminate\Support\ServiceProvider;\n
+\n
+\n
+final class PlatformServiceProvider extends ServiceProvider\n
+{\n
+    public function register(): void\n
+    {\n
+        $this->app->bind(ServedOrganisationRepository::class, static fn (): PostgresServedOrganisationRepository => new PostgresServedOrganisationRepository(DB::connection()));\n
+        \n
+        $this->app->bind(LegacyOrganisationRegister::class, static fn (): PostgresLegacyOrganisationRegister => new PostgresLegacyOrganisationRegister(DB::connection()));\n
+        \n
+        $this->app->singleton(OrganisationConnectionFactory::class, static fn (): OrganisationConnectionFactory => new OrganisationConnectionFactory(\n
+            (array) config('organisation_routing.clusters', []),\n
+            new EnvironmentDatabaseLogin(getenv()),\n
+        ));\n
+        \n
+        $this->app->bind(OrganisationMigrations::class, static fn ($app): OrganisationMigrations => new OrganisationMigrations(\n
+            $app->make('migrator'),\n
+            array_values((array) config('organisation_routing.migration_paths', [])),\n
+        ));\n
+        \n
+        $this->app->bind(OrganisationProvisioner::class, static fn ($app): ProcessOrganisationProvisioner => new ProcessOrganisationProvisioner($app->basePath()));\n
+        \n
+        $this->app->bind(OrganisationSchemaRepair::class, static fn ($app): ProcessOrganisationProvisioner => new ProcessOrganisationProvisioner($app->basePath()));\n
+        $this->app->bind(TechnicalOperationLog::class, static fn (): PostgresTechnicalOperationLog => new PostgresTechnicalOperationLog(DB::connection()));\n
+        $this->app->bind(OrganisationOperationReport::class, OutboxOrganisationOperationReport::class);\n
+        \n
+        $this->app->bind(OrganisationRestoreDrill::class, static fn ($app): PgDumpRestoreDrill => new PgDumpRestoreDrill(\n
+            $app->make(ServedOrganisationRepository::class),\n
+            $app->make(OrganisationConnectionFactory::class),\n
+            $app->make(OrganisationReadinessProbe::class),\n
+            (string) config('organisation_routing.restore_drill.directory', sys_get_temp_dir()),\n
+            array_values((array) config('organisation_routing.restore_drill.tool_prefix', [])),\n
+            config('organisation_routing.restore_drill.tool_host'),\n
+            config('organisation_routing.restore_drill.tool_port'),\n
+        ));\n
+        \n
+        $this->app->bind(OrganisationReadinessProbe::class, static fn ($app): PostgresOrganisationReadinessProbe => new PostgresOrganisationReadinessProbe(\n
+            $app->make(ServedOrganisationRepository::class),\n
+            $app->make(OrganisationConnectionFactory::class),\n
+            array_values((array) config('organisation_routing.migration_paths', [])),\n
+        ));\n
+        $this->app->bind(ContactAccounts::class, IdentityContactAccounts::class);\n
+        \n
+        $this->app->bind(RoutedOrganisation::class, ContainerRoutedOrganisation::class);\n
+        $this->app->bind(RoutedOrganisationConnection::class, ContainerRoutedOrganisation::class);\n
+        \n
+        $this->app->bind(RegisteredOrganisations::class, static fn (): PostgresRegisteredOrganisations => new PostgresRegisteredOrganisations(DB::connection()));\n
+        \n
+        \n
+        $this->app->bind(SignedInAccount::class, IdentitySignedInAccount::class);\n
+        $this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);\n
+        \n
+        \n
+        \n
+        \n
+        $this->app->bind(SyntheticPilots::class, static fn ($app): EnvironmentSyntheticPilots => new EnvironmentSyntheticPilots(\n
+            (string) $app->environment(), array_values((array) config('platform.synthetic_pilots', []))));\n
+        $this->app->bind(RegistrarCodeDelivery::class, static fn ($app): RegistrarCodeDelivery => true   \n
+            ? new DevelopmentFileRegistrarCodeDelivery((string) $app->environment(), (string) config('platform.registrar_code_delivery.development_file.directory'))\n
+            : new RefusingRegistrarCodeDelivery());\n
+    }\n
+\n
+    public function boot(): void\n
+    {\n
+        \n
+        $this->app->make(EventHydratorRegistry::class)->register(new TechnicalOperationPerformedHydrator());\n
+        \n
+        $router = $this->app->make(Router::class);\n
+        $router->aliasMiddleware('organisation.entry', OrganisationEntry::class);\n
+        $this->loadRoutesFrom(dirname(__DIR__) . '/Http/routes.php');   \n
+\n
+        if ($this->app->runningInConsole()) {\n
+            $this->commands([\n
+                PrepareOrganisationDatabaseCommand::class,   \n
+                FanOutCommand::class,                        \n
+                OperateOnOrganisationCommand::class,         \n
+            ]);\n
+        }\n
+    }\n
+}\n
+' matches PCRE pattern "/config\(\s*'platform\.registrar_code_delivery\.development_file\.enabled'\s*\)[^;]*\?\s*new\s+DevelopmentFileRegistrarCodeDelivery\(\s*\(string\)\s*\$app->environment\(\)/s".
+
+<worktree>/tests/Architecture/PlatformFoundingStep6LockTest.php:110
+
+FAILURES!
+Tests: 9, Assertions: 29, Failures: 2.

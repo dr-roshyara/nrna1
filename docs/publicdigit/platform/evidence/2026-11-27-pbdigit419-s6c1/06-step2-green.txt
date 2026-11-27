@@ -1,0 +1,14 @@
+Sub-step 2 GREEN (Platform unit + the lock guard). Sub-step 2b (the git-ignored default directory) added one guard test, RED then GREEN, committed as c984e6774.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...............................................................  63 / 195 ( 32%)
+............................................................... 126 / 195 ( 64%)
+............................................................... 189 / 195 ( 96%)
+......                                                          195 / 195 (100%)
+
+Time: 00:00.317, Memory: 24.00 MB
+
+OK (195 tests, 492 assertions)

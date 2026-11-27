@@ -133,6 +133,8 @@ app(RecordFoundingRecords::class)->record($organisationId, FoundingSubmission::o
   - F6: a refused filing swallowed (Governance's own check then refuses the registrar: defence in depth);
   - F7: the organisation context not bound (`NotTheRoutedOrganisation`).
 
+- **Evidence:** `docs/publicdigit/platform/evidence/2026-11-27-pbdigit419-s6c1/` (01–24, `SHA256SUMS`). It holds RED and GREEN per sub-step, planted faults F1 … F7, the two test-isolation defects found and fixed (12, 13), the regression and the whole-slice tested-code hash.
+
 ## Limitations (stated)
 - **The context release is not observed directly.** That the child forgets the binding and releases the connection is ensured by `finally`, and the process ends right after. No test inspects the child's container afterwards.
 - **Concurrent step-6 runs for one organisation:** the step log's primary key makes the later one fail. This is reasoned from the schema, not tested.
