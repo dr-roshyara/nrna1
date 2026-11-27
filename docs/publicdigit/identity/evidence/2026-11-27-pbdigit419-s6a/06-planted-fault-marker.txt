@@ -1,0 +1,47 @@
+Planted fault F2: the bootstrap redemption no longer sets BootstrapSlot.redeemedAt (if (false && $bootstrap)). Expected: the INV-CLM-2 tests fail. Restored from backup afterwards.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDFFDDDDDFDFDD                                                  16 / 16 (100%)
+
+Time: 00:10.989, Memory: 26.00 MB
+
+There were 4 failures:
+
+1) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_redeeming_the_bootstrap_code_binds_r_sets_the_permanent_marker_and_reports_to_the_organisation
+Failed asserting that null is not null.
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:182
+
+2) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_after_the_bootstrap_redemption_no_further_bootstrap_claim_is_ever_issued_even_once_claim_rows_are_cleaned_up
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'bootstrap-redeemed'
++'reference-bound'
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:193
+
+3) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_marker_is_permanent_and_the_slot_cannot_be_deleted_or_truncated
+Failed asserting that null is not null.
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:272
+
+4) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_waiting_behind_the_bootstrap_redemption_sees_the_marker_and_is_refused
+INV-CLM-2 under READ COMMITTED
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'bootstrap-redeemed'
++'reference-bound'
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:317
+
+FAILURES!
+Tests: 16, Assertions: 52, Failures: 4, Deprecations: 1.

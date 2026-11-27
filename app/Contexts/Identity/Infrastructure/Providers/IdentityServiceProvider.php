@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Contexts\Identity\Infrastructure\Providers;
 
 use App\Contexts\Identity\Application\Ports\AccountDirectory;
+use App\Contexts\Identity\Application\Ports\BootstrapClaimsPermitted;
+use App\Contexts\Identity\Application\Ports\BootstrapClaimStore;
+use App\Contexts\Identity\Infrastructure\EnvironmentBootstrapClaimsPermitted;
 use App\Contexts\Identity\Application\Ports\ContextPersonRefs;
 use App\Contexts\Identity\Application\Ports\CurrentAccount;
 use App\Contexts\Identity\Application\Ports\ClaimCodes;
@@ -49,6 +52,11 @@ final class IdentityServiceProvider extends ServiceProvider
         // nothing: every claim operation still checks Governance's manage-claims evidence.
         $this->app->bind(ClaimStore::class, static fn (): PostgresClaims => new PostgresClaims(DB::connection()));
         $this->app->bind(ClaimCodes::class, RandomClaimCodes::class);
+        // PBDIGIT-419 S-6a (I-6, D-429 DD-5 (1)): the bootstrap claim. The store is the same PostgresClaims (one lock
+        // protocol for every claim kind, INV-CLM-6); the production lock is never permissive in `production`.
+        $this->app->bind(BootstrapClaimStore::class, static fn (): PostgresClaims => new PostgresClaims(DB::connection()));
+        $this->app->bind(BootstrapClaimsPermitted::class, static fn ($app): EnvironmentBootstrapClaimsPermitted => new EnvironmentBootstrapClaimsPermitted(
+            (string) $app->environment(), (bool) config('identity.bootstrap_claims.enabled')));
         $this->app->bind(RequestTime::class, SystemRequestTime::class);
         $this->app->bind(SessionActorRefs::class, R1SessionActorRefs::class);
         // PBDIGIT-349 I-4 (I-TDD-02 §7, §18; D-363 (2)): Identity's read of its own bindings, incl. merged Persons

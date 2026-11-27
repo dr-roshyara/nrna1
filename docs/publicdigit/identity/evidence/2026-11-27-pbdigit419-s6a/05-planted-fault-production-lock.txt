@@ -1,0 +1,26 @@
+Planted fault F1: EnvironmentBootstrapClaimsPermitted::ALLOWED gained 'production'. Expected: the lock tests fail. Restored from backup afterwards.
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..F....F                                                            8 / 8 (100%)
+
+Time: 00:00.230, Memory: 18.00 MB
+
+There were 2 failures:
+
+1) Tests\Architecture\IdentityBootstrapProductionLockTest::test_production_is_always_refused_and_only_local_or_testing_with_the_setting_is_permitted
+production
+Failed asserting that true is false.
+
+<worktree>/tests/Architecture/IdentityBootstrapProductionLockTest.php:76
+
+2) Tests\Unit\Contexts\Identity\IssueBootstrapClaimTest::test_the_environment_lock_permits_only_local_and_testing_with_the_flag_set
+production / true
+Failed asserting that true is identical to false.
+
+<worktree>/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:119
+
+FAILURES!
+Tests: 8, Assertions: 23, Failures: 2.

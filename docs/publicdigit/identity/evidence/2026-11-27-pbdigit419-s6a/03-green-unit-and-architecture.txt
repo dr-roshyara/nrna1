@@ -1,0 +1,11 @@
+S-6a GREEN: the whole Identity unit suite + the new architecture guard. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity tests/Architecture/IdentityBootstrapProductionLockTest.php
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.............................................                     45 / 45 (100%)
+
+Time: 00:00.245, Memory: 18.00 MB
+
+OK (45 tests, 150 assertions)

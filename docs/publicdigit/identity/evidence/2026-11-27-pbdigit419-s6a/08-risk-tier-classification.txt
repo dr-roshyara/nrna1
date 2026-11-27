@@ -1,0 +1,16 @@
+Risk tier of the paths this slice changes. Command: npm run --silent engineering-path:classify -- <paths>
+
+Risk tier: R2 (plan required (EP-01))
+  R2  app/Contexts/Identity/Application/ClaimRefusal.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Identity/Application/IssueBootstrapClaim.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Identity/Application/IssueBootstrapClaimCommand.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Identity/Application/Ports/BootstrapClaimStore.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Identity/Application/Ports/BootstrapClaimsPermitted.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  config/identity.php  ← routes, configuration and dependency manifests  [config/**]
+  R2  database/migrations/2026_11_27_640000_identity_bootstrap_claims.php  ← data structure (migration)  [database/migrations/**]
+  R2  tests/Architecture/IdentityBootstrapProductionLockTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R1  app/Contexts/Identity/Infrastructure/EnvironmentBootstrapClaimsPermitted.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Identity/Infrastructure/PostgresClaims.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Identity/Infrastructure/Providers/IdentityServiceProvider.php  ← local production or tooling change  [app/**]
+  R0  tests/Feature/Contexts/Identity/BootstrapClaimsTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
