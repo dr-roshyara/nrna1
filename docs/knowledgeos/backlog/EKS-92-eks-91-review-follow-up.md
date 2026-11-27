@@ -1,7 +1,7 @@
 # EKS-92 — EKS-91 review follow-up: surrogates in package content, consistent failure classification
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-91, `docs/eks/architecture/brainstorming/20261128-0400-eks-91-independent-review.md` (ACCEPT WITH CHANGES; JF-1 MAJOR) · **Class:** S3 slice follow-up
-**Status:** **DONE** 2026-11-28. Independent review requested (commission §9); its result is recorded below. **EKS-84 … EKS-87 remain NOT AUTHORISED.**
+**Status:** **DONE** 2026-11-28. Independent review (commission §9): **ACCEPT WITH CHANGES, KF-1 MAJOR** (plus KF-4 MAJOR, pre-existing). Stopped and reported; follow-up EKS-93 not authorised. **EKS-84 … EKS-87 remain NOT AUTHORISED.**
 - *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-28).
 
 **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
@@ -140,3 +140,22 @@ No expected bad package or schema content may end in a traceback with the refusa
 - **The pseudonymous markers can be matched by guessing.**
 - R-91a, JF-5, HF-6 … HF-8 remain.
 - The mutation run is a targeted sample.
+
+## Independent review (2026-11-28, commission §9)
+
+`docs/eks/architecture/brainstorming/20261128-0500-eks-92-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human).
+
+**Verified:** JF-1 (a)/(c), JF-2, JF-4, JF-6, JF-7, JF-8; RED genuine; the `prepared`/`contained` meanings truthful; the recorded mutants reproduced.
+
+**Correction of this story's evidence (KF-1, reproduced by the author):**
+- "output to `/dev/full` gives exit 2" holds only for a **large** output, which fails in `write`.
+- A **small** output (e.g. a refusal) is buffered: `flush()` fails and is recorded as `output_failed`, then the interpreter's shutdown flush fails again, giving **exit 120** ("Exception ignored").
+- The log is truthful in both cases; **the exit code is not the documented 2**.
+
+**KF-2 (reproduced):** a closed stdout gives `AttributeError`, a traceback and **exit 1**, with the log holding `prepared` and no `output_failed`.
+
+**KF-3:** the guide's "proven by the absence of `output_failed`" over-claims.
+
+**KF-4 (MAJOR, pre-existing since EKS-91):** the Markdown view drops content of described mappings, including a critical extract, silently.
+
+**Per §9: stopped; no corrective slice started.** Recorded as EKS-93 (not authorised).
