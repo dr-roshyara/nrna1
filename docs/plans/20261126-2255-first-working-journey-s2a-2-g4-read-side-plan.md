@@ -4,6 +4,10 @@
 **CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.**
 
 **Revisions:**
+- **Rev 5 (2026-11-27):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed, under the Principal's Rev 5 instruction:
+  - R4-1 … R4-7 fixed; R4-8 … R4-11 documented (discovery §15);
+  - **the Principal confirmed R4-2:** `basisKind` is non-null on every `Authorised` answer, and null on `Unknown` and `NotAuthorised`, with no inference and no default;
+  - R4-3 safeguard: Approach A.
 - **Rev 4 (2026-11-27):** the Principal's decisions on PD-1 … PD-6 are incorporated (PD-1 A′, PD-2 I-b, PD-3 A, PD-4 rules 1–9, PD-5 A, PD-6 B). They are **decided, and since recorded as D-403 … D-408**. PQ-2 is verified. The `basisKind` compatibility adjustment is specified.
 - **Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND; disposition: PLAN REQUIRES DOCUMENT REVISION). Every item is addressed; the discovery report §13 maps them.
 - **Rev 2:** the first review (`f3489aff3`, F-1 … F-16).
@@ -45,8 +49,8 @@ Governance answers two published, read-only questions about a recorded register-
 | **Application** | `AttestedMembershipAuthorityCheck::check(TenantId, string $resolutionRef, string $partRef, string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint, int $day): AuthorityAnswer` |
 | **Application, published** | `PublishedLanguage\RegisterAttestationAnswer` (Found / NotFound / Unknown; the fields of discovery §5.2; a docblock stating "Found is not authority") |
 | **Application, published** | **new enum `PublishedLanguage\AuthorityBasisKind`** (`tenure`, `registrar-record`, `organ-part`) |
-| **Application, published** | `AuthorityAnswer`:<br>• **new `basisKind`, non-null on every `Authorised` answer**;<br>• new nullable `organRef`, `ruleRef`, `policyVersion`, `ruleDocumentFingerprint`, `sittingRef`, `day`, `decisionDay`, `effectiveDay`;<br>• the factory `authorisedByPart(...)`, which sets `organ-part`;<br>• **`authorised(...)` gains a required `AuthorityBasisKind` argument** (no default: PD-2 forbids inference);<br>• the docblock lists the closed reason set, with transient or permanent marked, and says that `Authorised` is not a no-conflict statement (PD-1).<br>**`unknown()` and `notAuthorised()` take no basis kind:** no basis is established for them; `basisKind` is null on those answers |
-| **Application (compatibility adjustment, PD-2)** | `FunctionalOfficeAuthorityCheck.php:91` passes `AuthorityBasisKind::RegistrarRecord`, and `:124` passes `AuthorityBasisKind::Tenure`. **No other change to S3-1d-2. All existing values are unchanged** |
+| **Application, published** | `AuthorityAnswer`:<br>• **new `basisKind`, non-null on every `Authorised` answer, null on `Unknown` and `NotAuthorised`** (D-404 as confirmed, R4-2);<br>• new nullable `organRef`, `ruleRef`, `policyVersion`, `ruleDocumentFingerprint`, `sittingRef`, `day`, `decisionDay`, `effectiveDay`;<br>• the factory `authorisedByPart(...)`: **the only way to build an `organ-part` answer**; it sets the kind itself;<br>• **`authorised(...)` gains a required `AuthorityBasisKind` argument** (no default: PD-2 forbids inference), **and refuses `OrganPart` with `\InvalidArgumentException`** (R4-3, Approach A), so a tenure-shaped answer can never be labelled `organ-part`;<br>• the docblock says that `Authorised` is not a no-conflict statement (D-403).<br>**The ordinal fields are documented as "Governance `Day` ordinal (D-294); conversion only via PL-13 (D-356)"**, with **no origin stated** until PQ-2 is recorded (R4-9).<br>**`unknown()` and `notAuthorised()` take no basis kind** |
+| **Application (compatibility adjustment, PD-2)** | `FunctionalOfficeAuthorityCheck.php:91` passes `AuthorityBasisKind::RegistrarRecord`, and `:124` passes `AuthorityBasisKind::Tenure`. **No other change to S3-1d-2. All existing assertions and values are unchanged; `basisKind` assertions are added (step 18)** |
 | **Tests** | unit (Domain; Application with in-memory doubles and the existing test store); PostgreSQL in the isolated harness; existing guards |
 | **Documentation** | guide `developer_guide/governance/23_fwj_s2a_2_g4_read_side.md`; index row; evidence folder. **Administrator instructions: none** (no runtime path) |
 
@@ -79,14 +83,23 @@ Governance answers two published, read-only questions about a recorded register-
 | **I-11** | An organ-part Authorised answer carries `basisKind` = `organ-part` and every §5.4 field, including **`day` = d** | D-202, D-355, D-357, PD-2, PD-4 (1) |
 | **I-12** | A malformed request (an empty id or a negative day) throws `InvalidArgumentException` before any read; it is never answered "not found" | F-D |
 | **I-13** | C-1 and C-2 classify the same citation identically (found, not found, malformed content) | PAF-7 |
+| **I-14** | **An `organ-part` answer can only come from `authorisedByPart()`.** `authorised()` refuses `OrganPart`, so no tenure-shaped answer is ever labelled `organ-part` | D-404, R4-3 |
+| **I-15** | **No Governance upper bound, and repeats allowed:** a far-future d still authorises when the part otherwise qualifies, and an identical repeated question answers identically | D-406 (5), (8) |
 
 ## 7. Contract
-As in discovery §5. **The reason set is closed**, as in the discovery §5.3 table (`boundary-not-closed`, `basis-not-established`, `competence-undetermined`, `no-such-attestation`, `attestation-does-not-match`, `part-not-yet-in-effect`, `before-decision`, `competence-not-established`), with transient and permanent marked.
+As in discovery §5.
+
+**C-2's own closed reason set** (R4-10; documented in the `AttestedMembershipAuthorityCheck` docblock, **not** as a universal set on the shared `AuthorityAnswer`): `boundary-not-closed`, `basis-not-established`, `competence-undetermined`, `no-such-attestation`, `attestation-does-not-match`, `part-not-yet-in-effect`, `before-decision`, `competence-not-established`.
+- **Transient and permanent are marked** as in the discovery §5.3 table.
+- **The editor check's reasons are not changed.**
 
 **Contract obligations stated in the docblocks:**
 - both questions throw inside an open transaction;
 - `Found` is not authority;
-- consumers pass recomputed fingerprints.
+- **`Authorised` is not a no-conflict statement:** C-2 evaluates the cited part only (D-403);
+- consumers pass recomputed fingerprints;
+- **the consuming context must impose its own upper bound on d** (D-406 (6));
+- **Governance does not enforce, and does not claim to enforce, any downstream temporal rule** (D-406 (9)).
 
 ## 8. TDD sequence (one behaviour at a time; RED shown and kept before each GREEN)
 | # | Level | Given / When / Then (summary) | Invariant |
@@ -102,13 +115,13 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 | 9 | Authority | *Given* the boundary is not closed. *Then* Unknown | I-3 |
 | 10 | Authority | every not-found cause gives NotAuthorised `no-such-attestation` | I-1, I-2 |
 | 11 | Authority | a mismatch in each of P, fP, V and fV gives NotAuthorised `attestation-does-not-match` | I-5 |
-| 12 | Authority | *Given* decision day 40 and effective day 41. *Then* d = 40 gives `part-not-yet-in-effect`, d = 41 is Authorised. *Given* decision day 45 and a retroactive effective day 41. *Then* d = 43 gives `before-decision`, d = 45 is Authorised | I-8 |
+| 12 | Authority | *Given* decision day 40 and effective day 41. *Then* d = 40 gives `part-not-yet-in-effect`, d = 41 is Authorised. *Given* decision day 45 and a retroactive effective day 41. *Then* d = 43 gives `before-decision`, d = 45 is Authorised.<br>**Added in rev 5 (R4-4):**<br>• *Given* the same qualifying part, *When* asked for d = 1 000 000, *Then* Authorised (rule 5: no Governance upper bound);<br>• *When* the identical qualifying question is asked twice, *Then* both answers are Authorised with equal fields, apart from `closedThrough`, which is read afresh each time (rule 8: no lifecycle state) | I-8, I-15 |
 | 13 | Authority | a reference date later than d, and one earlier, both stay Authorised; a well-formed fingerprint string that hashes nothing still matches when equal | I-6 |
 | 14 | Authority | worked out gives Authorised (`ruleDocumentFingerprint` null); asserted gives Authorised (the fingerprint set); a gap gives Unknown `competence-undetermined`; a contradiction gives NotAuthorised `competence-not-established` | I-7 |
 | 15 | Authority | Authorised carries `basisKind` `organ-part`, `organRef`, `ruleRef`, `policyVersion`, `sittingRef`, **`day` = d**, `decisionDay`, `effectiveDay`, r, p, `closedThrough`, and `citation` = `ruleRef (policyVersion)`; `tenureRef` and `positionRef` are null. **A value guard as in step 7** | I-11, I-9 |
 | 16 | Authority | malformed stored content gives Unknown `basis-not-established` | I-4 |
 | 17 | Application | the same set of citations through C-1 and C-2: Found ⇔ not `no-such-attestation`; malformed content ⇔ `basis-not-established` in both | I-13 |
-| 18 | Regression | *Given* the existing editor-check scenarios. *When* they run after the two call sites pass their kind. *Then*:<br>• the resolution-part term gives `basisKind` `tenure`;<br>• the registrar-record term gives `registrar-record`;<br>• every existing asserted value is unchanged (`competenceKind`, `citation`, `resolutionRef`, …);<br>• the new nullable properties are null;<br>• `unknown()` and `notAuthorised()` answers have `basisKind` null.<br>**RED first:** add the `basisKind` assertions to the existing tests before the factory change | PD-2 compatibility |
+| 18 | Regression | *Given* the existing editor-check scenarios. *When* they run after the two call sites pass their kind. *Then*:<br>• the resolution-part term gives `basisKind` `tenure`;<br>• the registrar-record term gives `registrar-record`;<br>• every existing asserted value is unchanged (`competenceKind`, `citation`, `resolutionRef`, …);<br>• the new nullable properties are null;<br>• `unknown()` and `notAuthorised()` answers have `basisKind` null.<br>**Added in rev 5 (R4-3):** *When* `AuthorityAnswer::authorised(…, AuthorityBasisKind::OrganPart)` is called, *Then* `\InvalidArgumentException`; and *When* `authorisedByPart(...)` is called, *Then* `basisKind` = `organ-part`.<br>**RED first:** add the `basisKind` assertions and the refusal test before the factory change | PD-2 compatibility, I-14 |
 | 19 | PostgreSQL | (a) a worked-out part Found and Authorised in A; (b) **an asserted part round trip** (new seed helper): `ruleDocumentFingerprint` survives jsonb | I-11 |
 | 20 | PostgreSQL | (a) **routed to B** (`$this->contexts[self::B]`), asking with B's id for A's (r, p): `no-such-attestation`; (b) asking with O = B while A is routed: `NotTheRoutedOrganisation` (as `PostgresFunctionalOfficeAuthorityTest::test_another_organisation_is_refused`) | I-2 |
 | 21 | PostgreSQL | a held head (the existing technique): Unknown | I-3 |
@@ -132,6 +145,8 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 | I-11 | 6, 15, 19 |
 | I-12 | 3 |
 | I-13 | 17 |
+| I-14 | 18 |
+| I-15 | 12 |
 | Additive regression | 18; the Governance Organisational unit suites; `PostgresFunctionalOfficeAuthorityTest` |
 | Architecture | `ArchitectureRatchetTest`, `GovernanceOrganisationalPurityTest`, `GovernanceReconstitutionGuardTest` (the new classes call `findResolution` only) |
 
@@ -148,12 +163,14 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
   - extend `AuthorityRequest` for `record-attested-membership` with (r, p) and P, fP, V, fV, relaxing the pushed-only `partRef` invariant for this act;
   - pass **recomputed** fingerprints;
   - map `evaluatedFor` = `day`, `checkedAt` = the consumer's clock, evidence = [`sittingRef`, `ruleDocumentFingerprint` if present, `decisionDay`, `closedThrough`], the reason unchanged;
-  - **bound d by the recording time (D-205 (1))**;
+  - **bound d by the recording time (D-205 (1); D-406 (6))**;
   - ask outside a transaction;
-  - mind the throughput (one boundary write per row).
+  - mind the throughput (one boundary write per row);
+  - **requires PL-13 P3 to be *delivered*** (the calendar-date → Governance `Day` conversion, D-356), not merely PQ-2 recorded (R4-8);
+  - list the Governance published types it imports, **including `PublishedLanguage\AuthorityBasisKind`** (D-408).
 - **S-5:**
   - recompute fingerprints;
-  - **refuse across conflicting attestations, using the by-package read that PD-1 A′ requires before S-5**;
+  - **refuse across conflicting attestations, using the by-package Governance read that D-403 makes a prerequisite of S-5**. S-5 cannot be authorised for execution before it exists;
   - re-ask C-2 at execution (a race after the boundary closed);
   - decide who may run an import.
 - **The by-package Governance slice (under PD-1 A′):** its own plan and go; whether C-2 also refuses on a conflict is decided there.
@@ -170,7 +187,7 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 - SHA256SUMS; personal paths redacted.
 
 ## 14. Acceptance criteria
-- I-1 … I-13 are each shown by the named steps (§9).
+- I-1 … I-15 are each shown by the named steps (§9). The C-2 docblock obligations of §7 are present.
 - The existing tests are green; the additive regression passes (step 18).
 - The diff touches only §4 files.
 - The guide and evidence are complete.
@@ -181,7 +198,7 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 **Stop and report, without changing direction, if:**
 - a new port, rule, migration or binding becomes necessary;
 - the Principal's decisions (§1) cannot be implemented as stated;
-- **PQ-2 is recorded other than as approved (option A, non-negative ordinals from 0001-01-01), or PL-13 is recorded with day semantics that differ from the ordinals used here.** S-2a-2 only compares and echoes ordinals and never converts (D-356);
+- **PQ-2 is recorded other than as approved (option A of the PL-13 brief §5), in particular in a way that permits negative ordinals, or PL-13 is recorded with day semantics that differ from the ordinals used here.** S-2a-2 only compares and echoes ordinals and never converts (D-356);
 - an existing published value or test would change, beyond `basisKind` and the two named call sites of `authorised()`;
 - **`authorised()` has a caller other than `FunctionalOfficeAuthorityCheck.php:91` and `:124`;**
 - any S-4, S-5 or by-package work is needed to make a test pass.
@@ -201,20 +218,22 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 **None in this slice** (PD-1 … PD-6 decided, discovery §9.1).
 
 **Still pending, outside the slice:**
-- recording PQ-2 (before P3 and S-4);
-- the by-package Governance slice, including whether C-2 should refuse on a conflict (before S-5).
+- recording PQ-2 (before P3);
+- **delivering PL-13 P3 (before S-4;** R4-8);
+- the by-package Governance slice, including whether C-2 should refuse on a conflict (before S-5; D-403).
 
 ## 18. Review gates and sequencing (no time estimates)
 1. ~~The Principal's decisions PD-1 … PD-6~~ (done, 2026-11-27).
 2. ~~Recording them in the register~~ (done: D-403 … D-408).
-3. An optional fresh delta review of rev 4.
-4. Plan acceptance; explicit GO.
-5. Steps 1–18 (unit).
-6. Steps 19–23 (PostgreSQL).
-7. Step 24 (planted fault).
-8. Guide and evidence.
-9. Independent implementation review.
-10. Acceptance, merge, post-merge gate.
+3. ~~A fresh delta review of rev 4~~ (done, `fb3b83388`) → rev 5.
+4. An independent verification of rev 5 (recommended by the Principal).
+5. Plan acceptance; a separate, explicit implementation GO.
+6. Steps 1–18 (unit).
+7. Steps 19–23 (PostgreSQL).
+8. Step 24 (planted fault).
+9. Guide and evidence.
+10. Independent implementation review.
+11. Acceptance, merge, post-merge gate.
 
 ## 19. Progress
 - [x] Discovery (rev 1)
@@ -222,6 +241,9 @@ As in discovery §5. **The reason set is closed**, as in the discovery §5.3 tab
 - [x] Architecture challenge (`60d6981f8`) → rev 3
 - [x] PD-1 … PD-6 decided by the Principal (2026-11-27) → rev 4
 - [x] PD-1 … PD-6 recorded in the register (D-403 … D-408)
-- [ ] Plan accepted; GO
+- [x] Delta review of rev 4 (`fb3b83388`) → rev 5 (R4-1 … R4-11)
+- [ ] Independent verification of rev 5
+- [ ] Plan accepted
+- [ ] Implementation GO
 
 **Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · U-1 brief · TC-9 · discovery report rev 4 · reviews `f3489aff3`, `60d6981f8` · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.

@@ -3,18 +3,18 @@
 | | |
 |---|---|
 | **Status** | **DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.** Authorises nothing. **PD-1 … PD-6 were decided by the Principal on 2026-11-27 and are recorded as D-403 … D-408 (§9.1)** |
-| **Revision** | **Rev 4 (2026-11-27):** the Principal decision round is incorporated:<br>• PD-1 A′; PD-2 I-b; PD-3 A; PD-4 rules 1–9; PD-5 A; PD-6 B;<br>• PQ-2 (the day-ordinal origin) is verified;<br>• `basisKind` compatibility is specified;<br>• §14 holds the self-challenge.<br>**Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND). Every PAF-1 … PAF-7 and F-A … F-L item is addressed; §13 maps them.<br>**Rev 2 (2026-11-26):** the first review `…-fwj-s2a-2-plan-independent-review.md` (`f3489aff3`, F-1 … F-16) addressed.<br>**Rev 1:** the initial discovery. Earlier revisions are superseded in place |
+| **Revision** | **Rev 5 (2026-11-27):** the independent delta review `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-rev4-delta-review.md` (`fb3b83388`) is addressed: R4-1 … R4-7 are fixed and R4-8 … R4-11 documented, under the Principal's Rev 5 instruction. The Principal confirmed the R4-2 interpretation. §15 maps each finding.<br>**Rev 4 (2026-11-27):** the Principal decision round is incorporated:<br>• PD-1 A′; PD-2 I-b; PD-3 A; PD-4 rules 1–9; PD-5 A; PD-6 B;<br>• PQ-2 (the day-ordinal origin) is verified;<br>• `basisKind` compatibility is specified;<br>• §14 holds the self-challenge.<br>**Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND). Every PAF-1 … PAF-7 and F-A … F-L item is addressed; §13 maps them.<br>**Rev 2 (2026-11-26):** the first review `…-fwj-s2a-2-plan-independent-review.md` (`f3489aff3`, F-1 … F-16) addressed.<br>**Rev 1:** the initial discovery. Earlier revisions are superseded in place |
 | **Author** | Session A. **Not an independent review** |
 | **Commission** | the Principal's S-2a-2 discovery and design instruction (2026-11-26); rev 3 by the Principal's instruction of 2026-11-27 |
-| **Candidate plan** | `docs/plans/20261126-2255-first-working-journey-s2a-2-g4-read-side-plan.md` (rev 4, CANDIDATE) |
-| **Baseline** | `election-flow-updated` at `60d6981f8` (S-2a-1 merged `18da41b08`, D-402). Rev 3 of both documents is uncommitted |
+| **Candidate plan** | `docs/plans/20261126-2255-first-working-journey-s2a-2-g4-read-side-plan.md` (rev 5, CANDIDATE) |
+| **Baseline** | **Rev 5 is authored on** `election-flow-updated` at `fb3b83388` (verified 2026-11-27). Rev 3 and rev 4 are committed in `46d9b21cd`; rev 5 is uncommitted. S-2a-1 merged `18da41b08` (D-402); D-403 … D-408 recorded (`46d9b21cd`). **Rev 1–3 were authored at `92fac7951`, `b472495ca` and `60d6981f8` respectively (historical)** |
 | **Labels** | **VERIFIED** (read in the repository) · **DECIDED** (a recorded decision) · **PROPOSED** (this design) · **PD** (needs a Principal decision) |
 
-## 1. Repository state (VERIFIED)
-- **Branch and head:** `election-flow-updated`, head `60d6981f8`.
-- **Other sessions' work:** 13 tracked and 10 untracked files are uncommitted and untouched.
+## 1. Repository state (VERIFIED at rev 5 authoring, 2026-11-27)
+- **Branch and head:** `election-flow-updated`, head `fb3b83388`.
+- **Other sessions' work:** 13 tracked files and several untracked ones are uncommitted and untouched.
 - **S-2a-1 worktree:** `nrna1-gov-s2a1` and its branch still exist.
-- **Next free numbers:** decision D-403; backlog PBDIGIT-414.
+- **Next free numbers:** decision **D-409** (register §11.213 holds D-403 … D-408); backlog PBDIGIT-414.
 
 ## 2. Authoritative sources (VERIFIED text)
 | Source | What it says, as it bears on S-2a-2 |
@@ -108,7 +108,7 @@
 **What S-2a-2 does with it:** it only **compares** ordinals (d against the decision day and `effectiveOn`) and **echoes** d. Both are independent of the ordinal's origin.
 
 **What it never does:** convert a civil date (D-356: no informal conversion).
-- That conversion is P3's (PL-13). It needs PQ-2 to be **recorded**: approved as option A, counting from 0001-01-01 (P-17).
+- That conversion is P3's (PL-13). It needs PQ-2 to be **recorded** (approved, unrecorded; see P-17 for the decision record). **This contract states no origin** (R4-9).
 - **That is S-4's prerequisite, not S-2a-2's.**
 
 **The one origin-dependent assumption here:** d is non-negative (I-12), and that follows `Day`'s existing invariant. If PQ-2 were recorded otherwise (allowing negative ordinals), the plan stops (§15).
@@ -119,7 +119,15 @@
 
 **Must the caller pass recomputed fingerprints? (F-H, a consumer obligation):** S-4 and S-5 must pass the fP and fV they **recomputed** from the package they hold (D-398). **Passing values copied from C-1 makes the match a tautology.** C-2 cannot detect that; it is recorded as a downstream constraint (§6).
 
-**Publication:** what S-4 and S-5 must later list in the published-language baseline, when they first import it (PD-6 (b)): `RegisterAttestationLookup`, `AttestedMembershipAuthorityCheck`, `PublishedLanguage\RegisterAttestationAnswer` (and its outcome enum), `PublishedLanguage\AuthorityAnswer`, `PublishedLanguage\AuthorityVerdict`, plus the basis-kind enum if PD-2 adopts one. **No Governance Domain type is ever listed.** Deferral weakens nothing: A-3 fails at the first unlisted import (P-16).
+**Publication (D-408):** **S-2a-2 makes no baseline change.** The first context to import these types (S-4 or S-5) lists, in its own slice:
+- `RegisterAttestationLookup`;
+- `AttestedMembershipAuthorityCheck`;
+- `PublishedLanguage\RegisterAttestationAnswer` and its outcome enum;
+- `PublishedLanguage\AuthorityAnswer`;
+- `PublishedLanguage\AuthorityVerdict`;
+- **`PublishedLanguage\AuthorityBasisKind`** (decided, D-404).
+
+**No Governance Domain type is ever listed.** Deferral weakens nothing: A-3 fails at the first unlisted import (P-16).
 
 ### 5.2 C-1, the lookup (descriptive; **not authority**)
 | Outcome | When | Content |
@@ -145,17 +153,32 @@
 
    **Why NotAuthorised and not Unknown:** unlike the editor check, which follows a basis reference *stored in Governance's own term*, this citation is **supplied by the caller**. With a closed boundary, Governance's knowledge is complete (G-Q1 (d)), so "no such part" is a sound negative.
 3. **Match:** `RegisterAttestation::attests(P, fP, V, fV)` (exact equality). Any difference → `NotAuthorised` `attestation-does-not-match`. **No computation; no reference-date comparison** (D-398).
-4. **Temporal rule (PD-4):**
-   - d before `effectiveOn` → `NotAuthorised` `part-not-yet-in-effect`;
-   - **PD-4 (b), proposed:** d before the decision day → `NotAuthorised` `before-decision`.
-5. **Competence (D-300; PD-3):**
+4. **Temporal rules (D-406):**
+   - **rule (3):** d before `effectiveOn` → `NotAuthorised` `part-not-yet-in-effect`;
+   - **rule (4):** d before the decision day → `NotAuthorised` `before-decision`;
+   - **rule (5):** no upper bound: any later d, however far ahead, passes this step;
+   - **rule (7):** the reference date is never compared.
+5. **Competence (D-300; D-405):**
    - worked out or asserted → `Authorised`;
    - contradiction → `NotAuthorised` `competence-not-established`;
-   - declared gap → `Unknown` `competence-undetermined` (PD-3 (a)).
-6. **Conflict refusal:** under PD-1 B, or the PD-1 sub-question → see §9.
-7. **`Authorised`** carries the §5.4 fields.
+   - declared gap → `Unknown` `competence-undetermined`.
+6. **`Authorised`** carries the §5.4 fields.
 
-**Reasons, published as a closed set:**
+**There is no conflict step (D-403).**
+- C-2 evaluates **only the cited part**. It neither discovers a package's other attestations nor detects conflicts.
+- **An `Authorised` answer means only that the cited part authorises recording for (P, fP, V, fV) on day d under this contract.** It never means that no conflicting attestation exists.
+- **Package-level conflict detection is a separate Governance prerequisite of S-5** (D-403). **S-5 cannot be authorised for execution before it exists.**
+
+**Repeated questions (D-406 (8)):** Governance keeps no lifecycle state, so the same qualifying question is `Authorised` each time it is asked. **Duplicates are prevented by the consumer's add-only rules.**
+
+**What the C-2 docblock states (D-406 (6), (9); R4-4):**
+- the consuming context must impose its own upper bound on d (for Membership: D-205 (1));
+- **Governance does not enforce, and does not claim to enforce, any downstream temporal rule.**
+
+**C-2's own closed reason set** (R4-10): this set belongs to **`AttestedMembershipAuthorityCheck` only**.
+- The shared `AuthorityAnswer` type carries other questions' reasons too: the editor check's (`no-valid-term`, `part-does-not-designate-an-editor`, `part-designates-another-appointment`, `competence-not-established`, `basis-not-established`, `boundary-not-closed`).
+- **The editor set is not changed or re-documented by S-2a-2.**
+- C-2's set is documented in the C-2 docblock, not as one universal set on the shared type.
 
 | Reason | Verdict | Transient? |
 |---|---|---|
@@ -165,7 +188,7 @@
 | `no-such-attestation` | NotAuthorised | no |
 | `attestation-does-not-match` | NotAuthorised | no |
 | `part-not-yet-in-effect` | NotAuthorised | no for this d; a later d may succeed |
-| `before-decision` | NotAuthorised | no (PD-4 (b)) |
+| `before-decision` | NotAuthorised | no for this d (D-406 (4)); a d on or after the decision day may succeed |
 | `competence-not-established` | NotAuthorised | no |
 
 **S-4 must carry the reason into `AuthorityBasis.reason` unchanged** (§6).
@@ -187,16 +210,36 @@
 | existing `closedThrough` | the boundary read | **evidence entry (τ)** |
 | existing `tenureRef`, `positionRef` | null | **never reused for the organ** |
 
-**`basisKind` compatibility (rev 4, a documented adjustment under PD-2):**
+**Interpretation of D-404, confirmed by the Principal (2026-11-27; R4-2):**
+- **`basisKind` is non-null on every `Authorised` answer, and null on `Unknown` and `NotAuthorised` answers.**
+- It is never inferred from empty fields or from other values, and **there is no default basis kind**.
+- This is the interpretation of the published `AuthorityAnswer` for this plan. D-404 is not modified.
+- No other existing field is discarded or changed by it.
+
+**The three values** (R4-11; existing domain terminology):
+- **`tenure`:** the actor holds a term (tenure) in an office, **and that term's stored basis is a resolution part** (domain `BasisKind::ResolutionPart`). Today: `FunctionalOfficeAuthorityCheck.php:124`.
+- **`registrar-record`:** the actor holds a term **whose stored basis is a registrar record from evidence** (domain `BasisKind::RegistrarRecord`, D-148).
+  - **This answer also carries a `tenureRef`.** "Tenure" therefore means only the resolution-part kind; the two kinds differ by the basis of the term.
+  - It is **not** the register attestation (G-4), and it is never renamed "registrar attestation".
+  - Today: `:91`.
+- **`organ-part`:** **no term at all.** The authority is an organ's resolution part directly (D-355): for S-2a-2, the cited attest part. `tenureRef` and `positionRef` are null.
+
+**Rule-effect terms** (`BasisKind::RuleEffect`) answer `Unknown` today, so they have no kind.
+
+**`basisKind` compatibility (rev 5, a documented adjustment under PD-2; structural safeguard R4-3, Approach A):**
 - **The change:** `AuthorityAnswer::authorised(...)` gains a required `AuthorityBasisKind $basisKind` argument.
-- **Its two existing callers** (P-17a) pass it **explicitly**:
-  - `:91` passes `RegistrarRecord`;
-  - `:124` passes `Tenure`.
+- **The safeguard:** `authorised()` **refuses `AuthorityBasisKind::OrganPart` with `\InvalidArgumentException`**. An `organ-part` answer can be built **only** by `authorisedByPart(...)`, which sets that kind itself. So a tenure-shaped answer can never be labelled `organ-part`.
+- **Its two existing callers** (P-17a) pass the kind **explicitly**: `:91` passes `RegistrarRecord`; `:124` passes `Tenure`.
+- **Why Approach A, not B** (two new factories `authorisedByTenure` / `authorisedByRegistrarRecord`): A keeps the existing factory name and its call sites and adds one guard. B would rename the factory at both call sites for the same guarantee, which is more disruption and no new abstraction gained.
 - **Why required, not defaulted:** a default would be an inference, which PD-2 forbids.
-- **Unchanged:** every existing value, including `competenceKind` = `recorded-from-evidence` on the registrar path; the existing tests stay as they are.
+- **Unchanged:** every existing **assertion** and value, including `competenceKind` = `recorded-from-evidence` on the registrar path. **`basisKind` assertions are added** to those tests (plan step 18). No consumer outside Governance is affected.
 - **Overloading remains:** that value still overloads `competenceKind`, but the shape is no longer inferred from it.
 - **Not done here:** removing that overload would change a published value. It is an observation for a future slice, not done here.
-- **Effect on the S3-1d-2 code:** the only change is those two call sites.
+- **Effect on the S3-1d-2 code:** the only change is those two call sites (plus the guard inside `AuthorityAnswer`).
+
+**Day ordinals in docblocks (R4-9):**
+- `day`, `decisionDay` and `effectiveDay` are documented **only** as "Governance `Day` ordinal (D-294); conversion from a calendar date only via PL-13 (D-356)".
+- **No docblock or published text states an origin** (such as a starting date) until PQ-2 is recorded.
 - **Naming note:** PD-2 named the second kind "registrar attestation". This document uses `registrar-record`, the existing domain value (`BasisKind::RegistrarRecord`, D-148), so that it is not confused with the *register* attestation (G-4). **The meaning is as decided.**
 
 **`checkedAt` (fixes F-E):** Rev 2 wrongly said "as in P-12". P-12 (push) uses Governance's `evaluatedAt`; P-13 (pull) uses the consumer's clock. **S-4 is a pull adapter, so `checkedAt` = the consumer's clock at the call (P-13), with `closedThrough` carried as evidence of what Governance knew.** No Governance instant is needed, because `closedThrough` already states τ.
@@ -226,7 +269,7 @@ Governance ──▶ its own ports only
   - two final readonly classes and one internal reading step;
   - `PublishedLanguage\RegisterAttestationAnswer`;
   - `AuthorityAnswer` additions (PD-2).
-- **Infrastructure:** none new under PD-1 A or A′; one repository method under B.
+- **Infrastructure:** none new (D-403: no by-package repository method in S-2a-2).
 - **No new binding.**
 
 **Handed on to S-4 (not built):**
@@ -236,8 +279,10 @@ Governance ──▶ its own ports only
    - `evaluatedFor` = d (`day`); `checkedAt` = the consumer's clock;
    - evidence = [`sittingRef`, `ruleDocumentFingerprint` if present, `decisionDay`, `closedThrough`];
    - reason unchanged.
-4. **Bound d from above:** d is not after the recording time (D-205 (1)), until PL-13 P3 gives Governance a "today".
+4. **Bound d from above** (D-406 (6)): d is not after the recording time (D-205 (1)). Governance imposes no upper bound.
 5. **Ask outside any transaction.**
+6. **Requires PL-13 P3 to be *delivered*** (R4-8): the calendar-date → Governance `Day` conversion (D-356). That is needed to turn Membership's `at` into d. **Recording PQ-2 alone is not enough:** S-4 needs the built conversion, which itself needs PQ-2 recorded.
+7. **Carry the reason unchanged** (D-405), and list the Governance published types it imports (D-408; §5.1).
 
 **Handed on to S-5 (not built):**
 - recompute both fingerprints;
@@ -257,21 +302,21 @@ Governance ──▶ its own ports only
 | 8 | a non-routed organisation is named | exception `NotTheRoutedOrganisation` | exception |
 | 9 | the boundary is not closed | Unknown `boundary-not-closed` | Unknown `boundary-not-closed` |
 | 10 | inside an open transaction | `LogicException` | `LogicException` |
-| 11 | two attestations of P, same fingerprints | the cited one | Authorised (no conflict) |
-| 12 | **two attestations of P, different fingerprints** | the cited one only | **PD-1:** undetectable under A or A′ (in S-2a-2); detectable under B |
+| 11 | two attestations of P, same fingerprints | the cited one | Authorised (cited part only; **no conflict check**, D-403) |
+| 12 | **two attestations of P, different fingerprints** | the cited one only | Authorised if the cited part qualifies. **The conflict is not detected in S-2a-2** (D-403); **detecting it is the by-package prerequisite of S-5** |
 | 13 | a conflict recorded after the boundary closed | not seen | not seen. **A race under any option**; S-5 should re-ask at execution |
 | 14 | declared gap | Found (kind shown) | Unknown `competence-undetermined` |
 | 15 | contradiction | Found | NotAuthorised `competence-not-established` |
 | 16 | d before `effectiveOn` | Found | NotAuthorised `part-not-yet-in-effect` |
-| 17 | d before the decision day (retroactive `effectiveOn`) | Found | NotAuthorised `before-decision` (PD-4 (b)) |
-| 18 | d in the future | Found | not bounded by Governance (no "today"). **S-4 bounds it** (D-205 (1)) |
+| 17 | d before the decision day (retroactive `effectiveOn`) | Found | NotAuthorised `before-decision` (D-406 (4)) |
+| 18 | d in the future, however far | Found | **Authorised** if the part otherwise qualifies: no Governance upper bound (D-406 (5)). **The consumer bounds it** (D-406 (6); for S-4, D-205 (1)). Tested (plan step 12) |
 | 19 | the reference date is later or earlier than d | Found | not compared (TD-2) |
-| 20 | re-execution on a later day | — | Authorised again (D-399; no lifecycle state). Add-only refusal is Membership's (TC-3) |
+| 20 | the same question asked again, on the same or a later day | — | **Authorised again** (D-406 (8), D-399; no lifecycle state). Duplicate prevention is the consumer's add-only rule (TC-3). Tested (plan step 12) |
 | 21 | the database is unavailable | exception | exception |
 
 ## 8. Out of scope
 - **Later slices:** S-2b, S-3, S-4, S-5, G-2.
-- **The by-package read:** unless PD-1 B.
+- **The by-package read and any conflict detection** (D-403): a separate Governance slice, a prerequisite of S-5.
 - **Not built:** withdrawal or supersession; an HTTP API; a binding; a baseline change.
 - **Separate defects and follow-ups:** PBDIGIT-413; the S-1 follow-ups.
 - **Unrelated work:** newsletter, forum, Geography.
@@ -279,6 +324,12 @@ Governance ──▶ its own ports only
 ## 9. Principal decisions
 
 ### 9.1 DECIDED (Principal, 2026-11-27; **recorded as D-403 … D-408**, register §11.213: PD-1 = D-403 … PD-6 = D-408)
+
+**The Principal confirmed this interpretation of D-404 for this plan on 2026-11-27 (R4-2).** "Explicit, non-empty `basisKind`" means:
+- **non-null on every `Authorised` answer**, and null on `Unknown` and `NotAuthorised`;
+- never inferred, and **no default**.
+
+D-404 itself is unchanged (§5.4).
 | PD | Decision | What it fixes in the contract |
 |---|---|---|
 | **PD-1** | **A′.** S-2a-2 stays citation-specific. **D-397 and TC-9 stand unchanged.** A Governance by-package conflict-detection read is a **separate prerequisite before S-5**. C-2 does not discover packages or detect conflicts | **The consequence, recorded:** a citation-specific C-2 **cannot establish the absence of competing attestations** for the same package. An `Authorised` answer means "this cited part authorises", **never "no conflict exists"**. S-5 must not execute until the by-package capability exists (§6) |
@@ -306,14 +357,22 @@ Governance ──▶ its own ports only
 - **Corrections:** once persisted, the rule ref and sitting may change "as known now". Stored answers remain as historic evidence (D-357). **The attestation fields themselves are not correctable** (`Resolution::correct` covers the sitting and citation only).
 - **No tests run;** the author is not independent.
 
-## 11. Final recommendation (rev 4)
-**Verdict: READY WITH NON-BLOCKING FINDINGS** for the Principal's implementation authorisation. **This is a readiness verdict, not authorisation.**
+## 11. Final recommendation (rev 5)
+**Verdict: READY FOR PRINCIPAL PLAN ACCEPTANCE.** This is a readiness verdict. **It is neither plan acceptance nor implementation authorisation.**
+- **The delta review:** R4-1 … R4-7 are fixed, and R4-8 … R4-11 are documented (§15).
+- **R4-2:** the interpretation is confirmed by the Principal and recorded (§9.1, §5.4).
+- **No blocker remains in this slice.**
 
-**Non-blocking findings:**
-- **(1) Done:** PD-1 … PD-6 and the S-5 prerequisite are recorded as **D-403 … D-408** (§11.213).
-- **(2) PQ-2 must be recorded before P3 and S-4:** it does not block S-2a-2.
-- **(3) `competenceKind` still carries `recorded-from-evidence`:** an observation; `basisKind` now makes the shape explicit.
-- **(4) Optional:** a fresh delta review of rev 4 before the GO.
+**Outside the slice; not blockers of S-2a-2:**
+- **(a)** PQ-2 must be recorded, and PL-13 P3 delivered, before S-4;
+- **(b)** the by-package Governance slice is needed before S-5 (D-403);
+- **(c)** `competenceKind` still carries `recorded-from-evidence` on the registrar path: an observation; `basisKind` makes the shape explicit.
+
+**Recommended next gate (the Principal's):** an independent verification of rev 5, then plan acceptance, then a separate implementation go.
+
+## 11-r4. Rev 4 recommendation (historical)
+- **Verdict then:** READY WITH NON-BLOCKING FINDINGS.
+- **Its findings:** the register recording (since done); PQ-2; the `competenceKind` observation; an optional delta review (since done, `fb3b83388`).
 
 ## 11a. Rev 3 recommendation (historical)
 - **Rev 3 addressed every point of the architecture challenge.**
@@ -346,7 +405,13 @@ Governance ──▶ its own ports only
 | §H tests | plan §8, §9 | asserted PostgreSQL round trip, consistency, C-2 privacy guard, before-decision, negative day, constructor dependencies, `counts()` |
 | STOP addition | plan §15 | stop if PQ-2 or PL-13 is recorded with different day semantics |
 
-## 14. Rev 4 self-challenge (the author's check; not an independent review)
+## 14. Rev 4 self-challenge (historical; **superseded by §16**)
+**Two of its claims were shown wrong** by the delta review (R4-6):
+- **"Every PD is reflected consistently":** stale PD-1 B and PD-4 (b) text remained (R4-1), and the "non-null" interpretation was not disclosed (R4-2);
+- **"Only the two S-2a-2 documents changed":** commit `46d9b21cd` also changed the register (D-403 … D-408), legitimately.
+
+They are kept as written, for the record.
+
 | Check | Result |
 |---|---|
 | **Every PD is reflected consistently** | **Yes:** §9.1 ↔ §5.1 … §5.4, §6, §7, and plan §1, §4, §6, §8, §11 |
@@ -362,4 +427,33 @@ Governance ──▶ its own ports only
 | **No production implementation; unrelated work untouched** | **Yes.** Only the two S-2a-2 documents changed |
 | **A finding of this check** | **One:** adding a *required* argument to `authorised()` changes a published factory's signature. **It is acceptable:** there is no consumer outside Governance (P-17a); it is necessary under PD-2 (no inference); its two call sites are named. **The plan's STOP condition covers any other caller found at implementation** |
 
-**Traceability:** D-12, D-148, D-167, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-358, D-360, D-366, D-383 … D-392, D-396 … D-402 · U-1 brief · TC-3, TC-7, TC-9 · reviews `f3489aff3`, `60d6981f8`.
+## 15. Rev 5: where each delta-review finding is addressed
+| Finding | Disposition | Where (discovery / plan) |
+|---|---|---|
+| R4-1 | **Fixed.**<br>• Stale PD-1 B / "under B" / "PD-4 (b), proposed" text is removed from the live contract: the conflict step in C-2 is deleted, and a "no conflict step (D-403)" paragraph is added.<br>• §7 rows 11–12 reworded ("cited part only; no conflict check").<br>• §6 and §8 reduced to D-403.<br>• **§9.2 and §13 keep the rev 3 option text as historical decision basis** | §5.3, §6, §7, §8; plan §2, §5 |
+| R4-2 | **Confirmed by the Principal and recorded:** non-null on every Authorised answer; null on Unknown and NotAuthorised; no inference; no default | §9.1, §5.4; plan §1, §4 |
+| R4-3 | **Fixed (Approach A):** `authorised()` refuses `OrganPart` (`\InvalidArgumentException`); an `organ-part` answer comes only from `authorisedByPart()`; a refusal test is added | §5.4; plan §4, §6 (I-14), §8 step 18 |
+| R4-4 | **Fixed:**<br>• rule 5: a far-future d stays Authorised;<br>• rule 8: an identical repeated question stays Authorised;<br>• rules 6 and 9: C-2 docblock obligations | §5.3, §7 rows 18, 20; plan §7, §8 step 12 |
+| R4-5 | **Fixed:** the baseline is `fb3b83388`; next free D-409; rev 3 and rev 4 committed in `46d9b21cd`; the historical authoring heads labelled | header, §1 |
+| R4-6 | **Fixed:** the rev 4 self-challenge is marked historical with its two errors stated; a new rev 5 self-challenge (§16) replaces it; §5.4 reworded ("existing assertions unchanged; `basisKind` assertions added") | §14, §16, §5.4 |
+| R4-7 | **Fixed:** `PublishedLanguage\AuthorityBasisKind` is listed unconditionally | §5.1 |
+| R4-8 | **Documented:** S-4 requires PL-13 P3 to be **delivered**, not only PQ-2 recorded | §6 item 6; plan §11, §17 |
+| R4-9 | **Documented:** the ordinal docblocks state no origin; "Governance `Day` ordinal (D-294); conversion only via PL-13 (D-356)" | §5.4; plan §4 |
+| R4-10 | **Documented:** C-2's closed reason set is C-2's own; the shared type's editor reasons are not changed | §5.3; plan §7 |
+| R4-11 | **Documented:** the precise meaning of `tenure`, `registrar-record` and `organ-part`, including that a `registrar-record` answer also carries a `tenureRef` | §5.4 |
+
+## 16. Rev 5 self-challenge (the author's own check; **not an independent review; no tests run**)
+| Check | Result |
+|---|---|
+| **No stale conflict-detection conditional in the live contract** | **Yes.** A search for "PD-1 B", "under B", "unless PD-1", "PD-4 (b)" and "(no conflict)" finds hits only in §9.2 (options as presented), §13 (the rev 3 map) and §14 (the historical self-challenge), all labelled historical |
+| **D-403 … D-408 are faithful and unmodified** | **Yes.** The register is not edited in rev 5. The R4-2 interpretation is recorded in the documents, not in D-404 |
+| **R4-3 safeguard and test** | **Yes:** plan §4, I-14, step 18 |
+| **PD-4 rules 1–9** | **Yes.** Rules 1 and 2 (d is the evaluation day; echoed) in step 15. Rules 3 and 4 (effective-day and decision-day lower bounds) in step 12. Rules 5 and 8 (no upper bound; repeats) in step 12, **added**. Rule 7 (no reference-date comparison) in step 13. Rules 6 and 9 as C-2 docblock obligations (plan §7) |
+| **S-4 depends on the delivery of P3** | **Yes:** §6 item 6; plan §11, §17 |
+| **No day origin stated as a contract** | **Yes.** Only P-17 cites PQ-2's *approved, unrecorded* option as a fact about the decision record. The contract and docblocks state no origin |
+| **C-2's reason set is question-specific** | **Yes:** §5.3 |
+| **The basis-kind terms** | **Yes:** §5.4 |
+| **Scope of rev 5's changes** | **Only the two S-2a-2 documents** (this report and the plan). **The register is not changed in rev 5.** Rev 3 and rev 4 (in `46d9b21cd`) also changed the register |
+| **No implementation; no tests run; unrelated work untouched** | **Yes.** No code or test file changed. The assertion-level claims about existing tests rest on the delta review's reading and its one read-only unit run (19 tests OK), not on a run by this author |
+
+**Traceability:** D-12, D-148, D-167, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-358, D-360, D-366, D-383 … D-392, D-396 … D-408 · U-1 brief · TC-3, TC-7, TC-9 · reviews `f3489aff3`, `60d6981f8`, `fb3b83388`.
