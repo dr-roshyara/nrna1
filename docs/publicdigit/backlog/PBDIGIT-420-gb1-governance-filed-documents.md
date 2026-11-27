@@ -1,6 +1,6 @@
 # PBDIGIT-420: GB-1 — Governance's filed documents (the `FiledDocuments` adapter and its development/test binding)
 
-**Status:** NEW (created 2026-11-27 by Session A) · `NEEDS_TACTICAL_DESIGN` · **Planning authorised (D-429 (3)); code NOT authorised.** · **Context:** Governance · **Kind:** story (first working journey, gate GB-1; needed by S-6c of PBDIGIT-419)
+**Status:** `TESTED_AWAITING_REVIEW` (created 2026-11-27 by Session A) · **Implemented and tested** on branch `governance/gb1-filed-documents` (`333d6ac15`). Independent review, Principal acceptance and merge are **pending**. Plan approved and implementation authorised (D-431). · **Context:** Governance · **Kind:** story (first working journey, gate GB-1; needed by S-6c of PBDIGIT-419)
 
 ## Business need
 A party's founding rests on two documents: its **statutes**, and the **decision of its competent body naming the registrar** (D-148).
@@ -24,6 +24,12 @@ A party's founding rests on two documents: its **statutes**, and the **decision 
 ## Progress
 - [x] Discovery; plan Rev 1 written
 - [x] Plan approved; go (**D-431**, 2026-11-27): G-1 … G-3 as recommended; G-4 requires verifying the D-288 production lock
-- [ ] Implemented → accepted → merged
+- [x] **Implemented test-first** in worktree `../nrna1-gb1` (branch `governance/gb1-filed-documents`, base `f5a4975c2`, commit `333d6ac15`; tested-code hash `3ca4f67a…`, equal to the committed code):
+  - **What:** the append-only `gov_filed_documents` table in the organisation database; `FileFoundingDocument`; the `FiledDocumentsRecorder` write port; `RoutedFiledDocuments`; the bindings, including `RecordingAuthorityPort` → `FoundingRegistrarRecordingAuthority`;
+  - **Tests:** Governance PostgreSQL 88 OK (12 new); unit + guards 16 OK; planted faults F1 … F4 caught;
+  - **G-4:** the D-288 lock verified against the real manifest and classifier;
+  - **Guide:** `governance/25`; evidence `docs/publicdigit/governance/evidence/2026-11-27-pbdigit420-gb1/`.
+- [ ] Independent review → Principal acceptance → merge → main-tree verification
+- **Linked:** PBDIGIT-414 (signing Governance organisation migrations, which now includes `400500`); PBDIGIT-421 (17 pre-existing legacy committee test failures found in the regression)
 
-**Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429 · PBDIGIT-419.
+**Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429, D-431 · PBDIGIT-419, PBDIGIT-414, PBDIGIT-421.

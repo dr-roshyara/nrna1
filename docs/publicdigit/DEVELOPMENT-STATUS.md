@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `5f6987957` (2026-11-27): docs(eks): S2 final evidence review — fresh review of revision 3.3: consistent with notes; corrected as 3.4 (K-1 evidence D-94/D-173/D-214, per-section provenance-label definitions, D-383 against D-160 as residual R-5, residuals R-1..R-8 non-exhaustive, D-288 evidence for D-289, contract §1 warn-only lint and EP-02 item (6) proposed, §2.3 field definitions, §2.4 consult-source duty); K-1 unresolved; ready for Principal review, not accepted (EKS-80) |
-| Commits | 352 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
-| Next free decision number | D-430 |
-| Backlog items | 266: open 166 · done 64 · other 36 |
+| HEAD | `f290bb4a2` (2026-11-27): docs(eks): S3 approved with conditions (D-S3-1..6); stories EKS-81..EKS-87 created (S3.0..S3.6; only S3.0 authorised; S3.5 deferred pending canonical LCOM4; S3.4 L1 change needs separate authorisation); S3.0 read-only verification DONE — build gates implemented in tests (database-free gate tests pass; PostgreSQL runs source-declared), MI-5/6/7/9/11/12/14 not implemented, decision texts still "not executed" (conflict, unresolved), F-1 evidence-based reading 15 of 16 not 12, candidate residual R-10 (D-427) (EKS-81) |
+| Commits | 360 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 25 (count only) |
+| Next free decision number | D-432 |
+| Backlog items | 267: open 166 · done 64 · other 37 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -113,7 +113,8 @@
 - [x] **S-6a ACCEPTED (D-430), MERGED (`98256ccb8`) and verified in the main tree** (Architecture: only the 4 known failures; Identity + Platform unit 227, PostgreSQL 219 OK)
 - [ ] **S-6d** (the "Redeem your invitation code" page): authorised, not started
 - [x] **GB-1** plan Rev 1 **approved, implementation authorised (D-431)**: G-1 bytes in the organisation database, G-2 TD-1, G-3 filing command + `RecordingAuthorityPort` binding, G-4 the D-288 lock verified
-- [ ] GB-1 implemented → reviewed → accepted → merged
+- [x] **GB-1 implemented test-first** (worktree `333d6ac15`; Governance PostgreSQL 88 OK; G-4 verified)
+- [ ] GB-1 independent review → acceptance → merge
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -304,6 +305,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-420; Session A): GB-1 implemented test-first in a worktree** (branch `governance/gb1-filed-documents`, `333d6ac15`).
+  - **What:** founding documents filed append-only in the organisation's own database; the database checks the fingerprint against the bytes; `FileFoundingDocument` with a separate write port; `RecordingAuthorityPort` now bound, so the founding registrar can be recorded and recognised outside tests.
+  - **G-4:** the existing D-288 lock verified (the migration is not in the signed manifest; protected targets refuse it).
+  - **Tests:** Governance PostgreSQL 88 OK; planted faults F1 … F4 caught.
+  - **Regression:** Platform + Organisation + Membership PostgreSQL 453, with 17 legacy committee failures **identical on the main tree** (new backlog item **PBDIGIT-421**).
+  - **Status:** independent review and acceptance pending; merge NOT authorised.
 
 - **2026-11-27 (PBDIGIT-419 / PBDIGIT-420; Session A): D-430 — S-6a accepted for development and test, MERGED (`98256ccb8`) and verified in the main tree. D-431 — GB-1 plan approved and implementation authorised.**
   - **Main-tree verification:**

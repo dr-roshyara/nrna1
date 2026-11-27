@@ -12,8 +12,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 ## 📍 UPDATE (2026-11-27, latest, Session A): **D-427: DB-4 resolved (A′, a synthetic pilot organisation; I-6 go for dev/test)**
 - **D-428** adds safeguards to D-427; story **PBDIGIT-419** covers S-6. **D-429:** S-6 plan Rev 1 approved; S-6a and S-6d authorised.
 - **S-6a DONE:** accepted (**D-430**), merged `98256ccb8`, main-tree verified (Architecture: only the 4 known failures; Identity + Platform unit 227 and PostgreSQL 219 OK). Worktree `../nrna1-s6a` can be removed on a go.
-- **GB-1:** plan Rev 1 **approved, implementation authorised (D-431)**; not started.
-- **Next:** S-6d (redemption page, authorised) or GB-1 (authorised), each in its own worktree, test-first. **Next free: D-432, PBDIGIT-421.**
+- **GB-1:** implemented in worktree `../nrna1-gb1` (branch `governance/gb1-filed-documents`, `333d6ac15`); **awaiting independent review and acceptance.** PBDIGIT-421 records 17 pre-existing legacy committee test failures.
+- **Next:** the GB-1 independent review; then acceptance, merge, and the S-6 plan Rev 2 (S-6c, S-6e). S-6d stays authorised. **Next free: D-432, PBDIGIT-422.**
 - **Production** still needs a real pilot with its own D-200 (4) acceptance, PI-17b and D-200 (5).
 
 ### Earlier: **D-426: P3b deferred in full (PBDIGIT-418); PBDIGIT-416 DONE; the calendar code for the minimum target is complete**

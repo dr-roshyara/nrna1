@@ -84,7 +84,13 @@ Let the founding registrar's records be made **outside tests**, in development a
 - [x] Discovery (§2); risk tier R2 (§4)
 - [x] Principal: Q-G1 = store the bytes, Q-G2 = TD-1, Q-G3 = include the binding; plan approved; GB-1 go (**D-431**)
 - [ ] Acceptance criterion added by D-431 (G-4): verify, with evidence, that the existing D-288 production lock prevents GB-1 from being enabled in production
-- [ ] RED → GREEN → review → acceptance → merge
+- [x] RED → GREEN (`333d6ac15`, branch `governance/gb1-filed-documents`); G-4 verified (the D-288 manifest refuses `400500`; the store fails without the table)
+- [ ] Independent review → acceptance → merge
+- **Design notes within the plan:**
+  - the database CHECKs that the fingerprint equals the sha256 of the stored bytes (G-2 at the persistence boundary);
+  - no domain event, because nothing consumes one;
+  - media type checked for shape only, with no allow-list (none decided);
+  - filing does not run in the decision log, because it is not a decision.
 - [ ] S-6 plan Rev 2 (S-6c, S-6e) can then be written in detail
 
 ## 9. Progress
