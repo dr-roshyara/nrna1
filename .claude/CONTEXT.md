@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): S1 baseline (EKS-79) DONE
+
+- **Baseline:** `docs/eks/architecture/brainstorming/20261127-2100-eks-s1-measurement-baseline.md` at HEAD `8ad918cf6`.
+- MS-1 automated recall not measurable (history: D-160 0/3 vs 3/3 with a hand-made card); MS-2 0 pre-plan classifications, 1 post-implementation, 0 plans with a tier; MS-3 725 local test commands vs CI effectively absent; MS-4 9 corrections (this session, by judgement); MS-5a LCOM4 ×3; MS-5b 991,498 bytes dumped, ~2 KB delivered.
+- **Next (Principal):** review S1; answer the EP-02 ownership question (DEC-1 §18 item 6) before authorising S2; push decision separate.
+
 ## 📍 UPDATE (2026-11-27, EKS): DEC-1 approved (rev 3, amendments A–E); S0 (EKS-78) DONE
 
 - **DEC-1:** `docs/eks/architecture/brainstorming/20261127-1930-eks-dec-1-proposal.md` (`6e775b325`). S1, S2 sequential, each after review.
