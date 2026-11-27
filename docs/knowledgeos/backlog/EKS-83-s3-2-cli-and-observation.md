@@ -156,3 +156,14 @@ Make the briefing callable, and record every request as evaluation evidence.
 - **Agent use is not observed** (EKS-85/87).
 - **The nits** NF-3, NF-5, NF-6 and EF-5 (inside the domain echo) remain.
 - **Targeted mutation only;** this slice is not independently reviewed.
+
+## Independent review (2026-11-28)
+
+`docs/eks/architecture/brainstorming/20261128-0300-eks-83-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human). The architecture is sound; the recorded mutants reproduced.
+
+**Claims corrected** (HF-1 and HF-2 reproduced by the author):
+- "dates, NaN … described, **not converted silently**" does **not** hold for mapping-key collisions or YAML sets: data is lost (HF-1, MAJOR);
+- "**no uncontrolled traceback** for expected failures" does **not** hold for invalid YAML dates (exit 1, read as a refusal; HF-2, MAJOR) or non-UTF-8 arguments (HF-3);
+- "no personal data" is not strictly true for absolute paths (HF-5).
+
+**Follow-up:** EKS-91 (not authorised). The story stays DONE as delivered, with these corrections.

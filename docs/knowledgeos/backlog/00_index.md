@@ -81,6 +81,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-88](EKS-88-s3-1-review-follow-up.md) | S3.1 review follow-up: briefing fidelity (RV-1 MAJOR) and fail-closed edges | **DONE** 2026-11-27 · RV-1…RV-11 resolved or recorded; 172 tests; mutation 18/18; awaiting Principal review | S3 |
 | [EKS-89](EKS-89-eks-88-review-follow-up.md) | EKS-88 review follow-up: refusal accuracy (NF-2), request echo (NF-1), untested branches (NF-8), guide claim (NF-4) | **DONE** 2026-11-28 · 188 tests; mutation 10/10 with exact changes; awaiting Principal review | S3 |
 | [EKS-90](EKS-90-eks-89-review-follow-up.md) | EKS-89 review follow-up: multi-holder reference test (EF-1), echo determinism (EF-3), strict JSON (EF-2) | **DONE** 2026-11-28 · 199 tests; mutation 6/6 (R6, P4 ×2, R4) with exact changes; awaiting Principal review | S3 |
+| [EKS-91](EKS-91-eks-83-review-follow-up.md) | EKS-83 review follow-up: no silent data loss in output (HF-1), no tracebacks for bad input (HF-2, HF-3), observation request tested (HF-4), no raw absolute paths (HF-5) | PLANNED · not authorised | S3 |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
