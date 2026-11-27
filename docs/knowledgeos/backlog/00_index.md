@@ -47,6 +47,17 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-39](EKS-39-a-research-object-silently-changed-from-a-test-into-a-list.md) | A central research object silently changed from a *test* into a *list*, and the programme's current blocker is the direct consequence | BACKLOG · SEMANTIC DRIFT | operating-model problem (how a concept's type is allowed to change) |
 | [EKS-40](EKS-40-one-batch-gives-contradictory-dispositions-of-the-same-item.md) | Documents written in the same batch give contradictory dispositions of the same item — one calls it open, another calls it ratified — and nothing reconciles them | BACKLOG · DISPOSITION INTEGRITY | operating-model problem (what the record's own position is) |
 | [EKS-23](EKS-23-two-independent-capability-vocabularies-never-reconciled.md) | Two independent research efforts each invented their own list of Kernel capabilities, and neither knows the other's list exists | **BACKLOG · OPERATING-MODEL EXPOSURE** | operating-model problem (research-output reconciliation / semantic duplication detection) |
+| [EKS-57](EKS-57-mandatory-path-plan-independent-review.md) | Independent review of the mandatory-engineering-path plan (Increment 0) | **DONE** 2026-11-27 | architecture validation |
+| [EKS-58](EKS-58-architecture-principle-registry.md) | Architecture principle registry: the 97 lessons mapped once to EKS controls | BACKLOG | engineering capability (advisory) |
+| [EKS-59](EKS-59-change-risk-and-task-classification.md) | Change risk tier and task classification (config-driven) | BACKLOG | engineering capability (advisory) |
+| [EKS-60](EKS-60-change-contract-and-file-scope-reconciliation.md) | Change contract validation and file-scope reconciliation | BACKLOG | engineering capability (advisory) |
+| [EKS-61](EKS-61-warn-only-engineering-path-pilot.md) | Warn-only pilot of the mandatory engineering path (CLI, CI, skill, admin guide) | BACKLOG | engineering capability (advisory) |
+| [EKS-62](EKS-62-trusted-approval-channel.md) | Trusted approval channel: approval an AI session cannot fabricate | **BLOCKED** · Principal decision | security / authority design |
+| [EKS-63](EKS-63-change-contract-workflow-state-integration.md) | Hold change-contract lifecycle in the existing workflow-state engine | **BLOCKED** · boundary amendment | architecture (reuse) |
+| [EKS-64](EKS-64-blocking-enforcement-of-the-engineering-path.md) | Blocking enforcement of the engineering path (Increment 4) | **BLOCKED** · EKS-62/63, D-2, pilot evidence | governance enforcement |
+| [EKS-65](EKS-65-standards-text-for-the-engineering-path.md) | Standards text for the engineering path (EP-03 step 0, tiers, freeze exception) | **BLOCKED** · ARB | governance |
+
+**EKS-57…65 added 2026-11-27** on the Principal's act accepting the *Principal DDD Architect Review* of the mandatory-engineering-path plan (*"I accept the recommendations … Implementation is allowed only with the strict TDD first approach"*). EKS-58…61 are authorised as **advisory** increments only. Plan: `docs/eks/architecture/brainstorming/20261127-0924-eks-architecture-harness-mandatory-path-plan.md` (rev 2).
 
 Created 2026-08-16 on the PO/ARB act *"record this as problem and write EKS- tickets"*, from the placement-drift and knowledge-distribution incidents (`../reviews/2026-08-16-knowledge-placement-requirement-registration.md`).
 
