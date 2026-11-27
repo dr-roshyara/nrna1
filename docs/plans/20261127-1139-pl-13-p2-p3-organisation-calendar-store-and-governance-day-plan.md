@@ -389,7 +389,8 @@ The master plan §7 standard:
 - [x] Independent plan review (2026-11-27): **REVISE**, with 1 blocker (F-1, Organisation I/O inside the decision lock) — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md`
 - [x] Rev 2 addressing F-1 … F-12 (`f6b473023`; §14)
 - [x] Rev 2.1: the D-356 / D-336 (3) correction (this revision)
-- [ ] Second independent review of Rev 2.1
+- [x] Second independent review of Rev 2.1 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; N-1 and N-2 MAJOR — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-1-second-independent-review.md`
+- [ ] Rev 2.2 addressing N-1 … N-8 (needs a go)
 - [ ] Plan accepted
 - [ ] Per-slice go (P3a, P2, P3b: each separately)
 
