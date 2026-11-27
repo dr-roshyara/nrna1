@@ -1,4 +1,4 @@
-# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.3)
+# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.4)
 
 > **DRAFT VALIDATION INSTANCE. NOT AUTHORITATIVE. NOT PKS.**
 > - Prepared by the EKS investigation (EKS-80) to test Knowledge Package contract v1 (`20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md` §2).
@@ -6,7 +6,7 @@
 > - Nothing reads this file.
 > - **Intended disposition after validation (defined, not executed):** see story EKS-80, "Recorded contract decisions". It is never moved into `pks/` or `docs/knowledge/portal/packages/` as is.
 
-## Current state (revision 3.3, 2026-11-27)
+## Current state (revision 3.4, 2026-11-27)
 
 - **Revision 3.2 (from 3.1):**
   - applied the Principal's rulings of 2026-11-27: **C-1 (b) accepted with qualification**, so **D-25 is critical**; **K-1 stays unresolved** and is surfaced;
@@ -17,9 +17,23 @@
   - **D-289 is critical** (its migration lock may still stand);
   - residuals R-1 … R-4 are listed;
   - wording corrections on D-75, D-143, D-160 and D-331.
+- **Revision 3.4 (from 3.3):** corrects the final evidence review of 3.3 (section "Review of revision 3.3"):
+  - K-1 evidence completed with D-94, D-173, D-214 and line 960;
+  - the label definitions differ by section, and are now quoted per section (D-25 'as reported', line 473);
+  - D-143 is marked WD;
+  - D-383 is recorded against D-160;
+  - D-289's D-288 evidence is added, with its applicability marked [INFERRED];
+  - G-6 context added;
+  - residuals R-5 … R-8 added, and the list declared non-exhaustive;
+  - D-331's wording on where the line was read is corrected;
+  - R-a kinds are named;
+  - gaps are mapped to the DEC-1 §7.5 types.
 - **Result:** **16 of 16 critical; 34 clauses; 560 words of extract.** By reference only: none.
 - **This count is a result of the rule applied to this source, not a measurement of the rule alone** (F-1, G-7; see the sensitivity comparison). Every decision on a pre-selected list being critical is a signal about the list and the source's missing status, not evidence that R-c selects nothing out.
-- **Review:** revision 3.2 was reviewed fresh (inconsistent, narrowly: 4 high/medium, 7 low/notes). 3.3 corrects all of them and is **not re-reviewed**; its clauses are re-asserted verbatim by the script, and each correction was checked by the author against the source lines cited.
+- **Reviews:**
+  - revision 3.2 was reviewed fresh (inconsistent, narrowly: 2 high, 3 medium, 5 low, 1 note), corrected in 3.3;
+  - revision 3.3 was reviewed fresh as the final evidence review (**consistent with notes**: 3 medium, 9 low or notes), corrected in **3.4**.
+  - **3.4 is not re-reviewed.** Its clauses are re-asserted verbatim by the script, and each correction was checked by the author against the cited source lines.
 - Earlier revisions and their reviews are kept below as **history**.
 
 **How it was built:**
@@ -46,6 +60,7 @@
 | D-143: "Member" conveyed by D-103 | D-103 critical, clause 1 delivered | holds | — |
 | D-160: refusal sentence by reference | a choice, not coverage | **residual** | R-2 |
 | D-219: cutover qualification and enforcement conditions by reference | a choice, not coverage | **residual** | R-3 |
+| D-160: '(no data migration)' read without D-383 (outside the 16) | D-383 delivered nowhere | **residual (3.4)** | R-5; G-7 instance |
 | D-210 (2): accepts D-208, D-209 (outside the 16) | D-209's gates delivered nowhere | **residual** | R-4; evidence for G-7 |
 | D-289 excluded (3.2) | basis [INFERRED] and shown not to follow | **3.3: weak** | **D-289 critical** with its migration-lock clause |
 
@@ -53,11 +68,15 @@
 - **No exclusions remain**, so no exclusion chain can exist.
 - Every remaining "conveyed by" claim names a critical carrier whose delivered clause states the constraint, except where recorded as a residual.
 
-**Residuals (binding content of the 16 rows not delivered as extract; by reference only):**
+**Residuals (binding content not delivered as extract; by reference only). The list is NON-EXHAUSTIVE: it names what the author and the reviews found.**
 - **R-1:** D-75's "names and contact details organisation-local" (partly conveyed).
 - **R-2:** D-160's refusal sentence ("CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.").
 - **R-3:** D-219's cutover qualification and its two enforcement conditions (provisioning; no legacy registry entry in release 1).
 - **R-4:** D-209's gates (accepted by D-210 (2); D-209 is outside the package).
+- **R-5:** D-383's clarification that bringing an existing register when joining is not the migration D-160 excludes (outside the package; G-7).
+- **R-6:** D-331's "Allowed" line (security fixes, critical defect fixes, necessary maintenance).
+- **R-7:** D-210 clause (4), the pre-launch conditions.
+- **R-8:** D-288's signing authority ("the Human Arb Chief alone decides the later signing"), to which D-289 points.
 
 The R-b cap and the pre-selected list produce these. S3 should observe whether they matter.
 
@@ -82,16 +101,16 @@ The R-b cap and the pre-selected list produce these. S3 should observe whether t
 | **Contract feasibility** | **demonstrated:** every element filled from real sources, generated reproducibly, auditable item by item |
 | **Contract adequacy** | **NOT demonstrated:** whether this set is right, and whether the briefing improves agent work, is S3's question |
 | **Source limitations** | F-1 / G-6 (no structured status), K-1 (authority not uniform), G-7 (pre-selected list), G-5 (legacy code outside `code_path`) |
-| **Clause delivery** | at most three clauses; residuals R-1 … R-4, plus D-331's "Allowed" line by reference |
-| **Interpretation and application** | **presence is not interpretation.** In EKS-73, D-331's "Not implied" line was read in the source row and still misread (variance report :36). D-160 was cited 3 of 3 with the card but applied as framing 2 of 3 (:51-52; one run author-coded). The card held pointers, not these extracts |
+| **Clause delivery** | at most three clauses; residuals R-1 … R-8 (non-exhaustive) |
+| **Interpretation and application** | **presence is not interpretation.** In EKS-73, the card runs had D-331's "Not implied" text and still misread it (variance report :36; where they read it is not established). D-160 was cited 3 of 3 with the card but applied as framing 2 of 3 (:51-52; one run author-coded). The card held pointers, not these extracts |
 | **Authority dependencies** | K-1 unresolved (Principal); D-25 'as reported' and provisional per D-106; D-111 a working direction; D-75 ARB |
-| **S3 must control for** | F-1 (run or analyse both the as-is and the status-known sets); G-7 and residuals R-1 … R-4; K-1; D-160 sufficiency; D-331 interpretation; F-2 (count tokens as a proxy, measure the effect on the plan); exclusion ≠ inapplicability |
+| **S3 must control for** | F-1 (run or analyse both the as-is and the status-known sets); G-7 and residuals R-1 … R-8; K-1; D-160 sufficiency; D-331 interpretation; F-2 (count tokens as a proxy, measure the effect on the plan); exclusion ≠ inapplicability |
 
 ```yaml
 package: membership-governing-knowledge
 knowledge_id: PKG-MEMBERSHIP-GOVERNING-PILOT
 product: publicdigit
-revision: '3.3'
+revision: '3.4'
 status: draft-validation-instance (NOT authoritative)
 scope:
   context: membership
@@ -127,7 +146,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L491
   kind: authority rule
   applicability: governs changes to the ratified Membership architecture
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §9 status line (record line 473): ''PROPOSED discovery evidence, like the rest of this record. Working decisions only; none is ratified, none changes a ratified or frozen record, and none authorises implementation.''; Capacity / date provenance label: ''as reported'' (reached the recorder only through a reviewer''s summary pasted by the Principal; the Principal may correct it; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1); D-106 (record line 851) states ''Working decisions D-1 … D-30 … remain provisional''; this item''s authority is provisional by the record''s own words, and its criticality depends on K-1'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §9 status line (record line 473): ''PROPOSED discovery evidence, like the rest of this record. Working decisions only; none is ratified, none changes a ratified or frozen record, and none authorises implementation.''; Capacity / date provenance label: ''as reported'' (a decision that reached the recorder only through a pasted analysis, then endorsed by ''I accept the recommendation''; defined at record line 473; line 25 adds ''The Principal may correct any (as reported) item''). The legend''s [D] is not used in this row. Unresolved (conflict K-1); D-106 (record line 851) states ''Working decisions D-1 … D-30 … remain provisional''; this item''s authority is provisional by the record''s own words, and its criticality depends on K-1'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -146,7 +165,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L670
   kind: ownership rule
   applicability: Membership records refer to persons; membership end and suspension are Membership acts
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1); the row begins ''ARB.'', the exception named in the §11 status line (''except where marked ARB'': rulings by the Principal as human ARB Chief); its act is cited in the row (`2026-11-09-identity-xd3-arb-act.md`)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1); the row begins ''ARB.'', the exception named in the §11 status line (''except where marked ARB'': rulings by the Principal as human ARB Chief); its act is cited in the row (`2026-11-09-identity-xd3-arb-act.md`, present at 4d165e7d9); D-94 (record line 794) states that the earlier ARB acts ''including D-67, D-72 to D-75, D-77'' ''stand as recorded'''
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -166,7 +185,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L831
   kind: ownership rule
   applicability: decides that Membership does not own the person profile or address
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -186,7 +205,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L843
   kind: invariant
   applicability: defines Membership as the single source of membership truth
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''via paste, accepted'' (a pasted recommendation the Principal accepted; record lines 473, 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''via paste, accepted'' (the Principal accepted a pasted review that recommended the option; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -205,7 +224,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L866
   kind: ownership rule
   applicability: organisational data ownership and non-disclosure, including membership records
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''via paste, accepted'' (a pasted recommendation the Principal accepted; record lines 473, 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1); its Capacity / date column calls it an ''accepted working architecture direction (WD)'''
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''via paste, accepted'' (the Principal accepted a pasted review that recommended the option; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1); its Capacity / date column calls it an ''accepted working architecture direction (WD)'''
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -224,7 +243,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L966
   kind: invariant (ubiquitous language)
   applicability: fixes what 'ElectionMembership' means
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1); its subsection status (record line 960) labels D-141 … D-143 ''Working directions (WD), not ratified.'''
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -242,7 +261,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1068
   kind: scope rule (with a prohibition clause)
   applicability: what release 1 of Membership serves and how existing organisations enter it
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -256,13 +275,13 @@ decisions:
   - text: Release 1 (D-146, D-147) serves only organisations whose authoritative membership store is the ratified membership ledger (D-6 / R10, gate C-1).
   - text: New organisations start on the ledger from joining (no data migration); existing organisations join release 1 after their cutover (gate C-1 … C-10).
   - text: No interim adapter over the legacy store.
-  selection_basis: scope, cutover and the prohibition. The fourth sentence ('CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.') is delivered by reference only (residual R-2); D-219's fail-closed clause covers a different case (the rule cannot be established), so it does not replace it
+  selection_basis: scope, cutover and the prohibition. The fourth sentence ('CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.') is delivered by reference only (residual R-2). D-383 (record line 2382, outside this package) states that an organisation bringing its own existing register when joining is 'joining, not the migration excluded by D-160'; without it, the extracted '(no data migration)' invites the 'forbids migration' misreading (residual R-5, a G-7 instance); D-219's fail-closed clause covers a different case (the rule cannot be established), so it does not replace it
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-162
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1082
   kind: design acceptance with a build-order condition (prohibition on starting otherwise)
   applicability: any implementation of the CR-01 C1/C2 design
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -281,7 +300,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1102
   kind: invariant (architectural principle)
   applicability: where Membership data lives and what the central database may not decide
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -299,9 +318,9 @@ decisions:
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-177
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1172
-  kind: design acceptance with a build-order condition
+  kind: 'design acceptance with a build-order condition (R-a: prohibition on starting otherwise)'
   applicability: any implementation of the Renew / Suspend / Restore design
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -318,9 +337,9 @@ decisions:
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-210
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1433
-  kind: design acceptance with build gates
+  kind: 'design acceptance with build gates (R-a: prohibition on starting otherwise)'
   applicability: any implementation of the Membership lifecycle and release-1 integration design
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -335,13 +354,13 @@ decisions:
     text: '(3) Build gates: MI-1 … MI-14 and A1 … A3 (not executed).'
   - label: (6)
     text: (6) No implementation is authorised; implementation needs an EP-01-approved plan.
-  selection_basis: the build gates and the no-authorisation clause; the pre-launch conditions (4) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209's gates are not delivered (residual R-4, evidence for G-7)
+  selection_basis: the build gates and the no-authorisation clause; the pre-launch conditions (4) (residual R-7) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209's gates are not delivered (residual R-4, evidence for G-7)
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-219
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1510
   kind: invariant (enforcement of D-160)
   applicability: how release 1 derives and enforces the ledger rule
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -361,7 +380,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1856
   kind: authority rule
   applicability: legacy owner/admin roles versus Governance authority
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -377,9 +396,9 @@ decisions:
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-289
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1897
-  kind: context fact (production state) with a boundary (migration lock)
+  kind: 'context fact with a boundary (R-a: prohibition, the production-migration lock)'
   applicability: Membership's production state on 2026-11-18, and the lock on production migrations
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -388,18 +407,18 @@ decisions:
     commit: 4d165e7d9
     capacity_date: 'direct, 2026-11-18: "I accept the recommendations written in the document" (F-1 A, F-2 A, Q-C B) and "Membership is still in developement phase."'
   critical: true
-  criticality_justification: 'Critical (changed in revision 3.3 after the review of 3.2): whether ''production migrations stay locked'' is a standing rule or local to that decision is [UNKNOWN] from the row; while unknown, omission risks a Membership change that writes or alters a production migration against the lock. Any Membership migration would meet it, and an EKS-73 plan with the card used it as governance friction (''D-289 / D-288 lock production migrations'', evidence 20261127-1500:391). Revision 3.2 excluded it with an [INFERRED] judgement that the review showed does not follow. Same F-1 logic as D-162, D-177, D-210. Its currency after 2026-11-18 is not recorded (G-2).'
+  criticality_justification: 'Critical (changed in revision 3.3 after the review of 3.2): whether ''production migrations stay locked'' is a standing rule or local to that decision is [UNKNOWN] from the row; while unknown, omission risks a Membership change that writes or alters a production migration against the lock. That a Membership migration would reach production is [INFERRED]. The row cites D-288 (record line 1887): the production migration baseline is not approved and not signed, production migrations remain locked, and the Human Arb Chief alone decides the later signing; no later row up to D-425 lifting the lock was found by inspection (not a finding that none exists). The status stays [UNKNOWN], and an EKS-73 plan with the card used it as governance friction (''D-289 / D-288 lock production migrations'', evidence 20261127-1500:391). Revision 3.2 excluded it with an [INFERRED] judgement that the review showed does not follow. Same F-1 logic as D-162, D-177, D-210. Its currency after 2026-11-18 is not recorded (G-2).'
   extract:
   - text: 'Membership is in the development phase: no Membership functionality is in production.'
   - label: 'Boundaries:'
     text: 'Boundaries: D-288 stands. The baseline stays unsigned and production migrations stay locked.'
-  selection_basis: the Membership production fact and the boundary sentences that carry the lock; F-1, F-2 and Q-C are by reference
+  selection_basis: the Membership production fact and the boundary sentences that carry the lock; F-1, F-2 and Q-C are by reference, as is D-288's signing authority (residual R-8)
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-331
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L2129
   kind: freeze
   applicability: legacy Membership, Fee and Newsletter screens
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; record line 25). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -408,20 +427,20 @@ decisions:
     commit: 4d165e7d9
     capacity_date: 'direct, 2026-11-19: "X-8 legacy freeze — Option A" (decision brief R1, G1-3)'
   critical: true
-  criticality_justification: 'Critical: omission risks new features in legacy screens. Its ''Not implied'' line was misread in EKS-73: the card runs read the line in the source row (the card held only a pointer) and took it as forbidding a migration (variance report 20261127-1520:36, :73). Extracting the line does not by itself prevent that misreading.'
+  criticality_justification: 'Critical: omission risks new features in legacy screens. Its ''Not implied'' line was misread in EKS-73: the card runs had the line''s text (the card held only a pointer; where they read it is not established) and took it as forbidding a migration (variance report 20261127-1520:36, :73). Extracting the line does not by itself prevent that misreading.'
   extract:
   - text: 'X-8 (option A): NEW FEATURE development is frozen in the legacy Membership, Fee and Newsletter screens.'
   - label: 'Not allowed without a new Principal decision:'
     text: 'Not allowed without a new Principal decision: new business features in legacy screens; expanding legacy workflows; re-implementing new-model domain capabilities in legacy code.'
   - label: 'Not implied:'
     text: 'Not implied: no deletion of legacy code, no data migration, no disabling of screens, no change of production behaviour, no retirement date.'
-  selection_basis: the freeze, its prohibitions and its limiting clause; 'Allowed' (fixes and maintenance) and the D-310/D-312 relation are by reference
+  selection_basis: the freeze, its prohibitions and its limiting clause; 'Allowed' (fixes and maintenance; residual R-6) and the D-310/D-312 relation are by reference
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-413
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L2531
   kind: invariant
   applicability: member numbers, held on Organisation person records (the rule's owner is Organisation; added to the pilot list as a recent Membership-relevant invariant, not from the EKS-73 card)
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB''; Capacity / date provenance label: ''Principal, 2026-11-27: DB-2 option A'' (no provenance label). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''Principal, 2026-11-27: DB-2 option A'' (no provenance label). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -450,13 +469,18 @@ test_refs:
 - tests/Architecture/MembershipStorableValidTimeCoverageTest.php
 conflicts:
 - id: K-1
+  dec1_type: 5 conflict between records (escalated to the Principal)
   status: UNRESOLVED; a separate Principal decision
   evidence_header:
   - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L3: ''PROPOSED discovery evidence. Not accepted, not ratified.'''
   - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L473 (§9, holds D-25): ''Working decisions only; none is ratified, none changes a ratified or frozen record, and none authorises implementation.'''
-  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L578 (§11, holds D-75 … D-413): ''Working decisions only. None is ratified or authorises implementation, except where marked ARB'''
+  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L578 (§11, holds D-75 … D-413): ''Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).'''
+  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L960 (§11.52): D-141 … D-143 are ''Working directions (WD), not ratified.'''
   evidence_rows:
-  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L25: provenance labels ''(direct)'' (the Principal typed the answer) and ''(as reported)'' (reached the recorder through a pasted reviewer''s summary; the Principal may correct it); ''(via paste, accepted)'' per lines 473/578'
+  - 'provenance labels on every row; their definitions differ by section: line 25 (''as reported'' = a reviewer''s summary pasted by the Principal; ''The Principal may correct any (as reported) item''), line 473 (§9: ''as reported'' = through a pasted analysis, ''then endorsed by I accept the recommendation''), line 578 (§11: ''as reported'' = a pasted review reported the choice ''and the Principal accepted that review'')'
+  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L794 (D-94): the earlier ARB acts ''including D-67, D-72 to D-75, D-77'' ''stand as recorded'''
+  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1149 (D-173): ''Accepted: the PublicDigit strategic baseline through D-172'''
+  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1464 (D-214): the Strategic DDD Baseline v1.1 ''is RATIFIED as the consolidated strategic model of D-173 … D-213. It adds no rule; the decision record governs where they differ.'' (covers D-177, D-210 by range)'
   - every row's Capacity / date carries such a label (or, for D-413, 'Principal, 2026-11-27'); D-75 is marked ARB, the exception named at line 578
   - docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L16 legend defines '[D] Formal decision by the Principal'; the label is not used in any of these 16 rows
   evidence_qualifications: 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L851 (D-106): ''Working decisions D-1 … D-30 … remain provisional''; D-111 recorded as a working direction (WD); D-25 is ''as reported'''
@@ -465,26 +489,83 @@ conflicts_note: found by inspection only (G-4). D-111 precision (2) versus D-164
 gaps:
 - id: G-1
   type: missing architectural knowledge
+  dec1_type: 3 missing architectural knowledge
   text: Membership has one knowledge card (README, draft, provisional, unchanged since 2026-06-27); decisions are not cards.
 - id: G-2
   type: missing architectural knowledge
+  dec1_type: 3 missing architectural knowledge
   text: The decision record has no structured status or supersession; status and superseded_by cannot be stated as data, and the currency of dated facts (e.g. D-289) is not recorded.
 - id: G-4
   type: missing knowledge
+  dec1_type: 3 missing architectural knowledge
   text: Conflict detection between decisions is not modelled; the conflicts list holds only what was found by inspection.
 - id: G-5
   type: missing architectural knowledge
+  dec1_type: 3 missing architectural knowledge
   text: Legacy Membership code (App\Models\Member, legacy screens and routes) lies outside code_path app/Contexts/Membership; the path-to-context mapping does not cover it.
 - id: G-6
   type: missing knowledge
-  text: Execution status of the build gates set by D-162, D-177 and D-210 (proof tests A1–A3, MI-1 … MI-14) is not recorded as data; D-210 records them as '(not executed)' on 2026-11-12.
+  dec1_type: 4 unresolved architectural question
+  text: 'Execution status of the build gates set by D-162, D-177 and D-210 (proof tests A1–A3, MI-1 … MI-14) is not recorded as data; D-210 records them as ''(not executed)'' on 2026-11-12. Context: D-219 (0) (Membership slice 1 accepted) and D-287 (record line 1877, Membership S2 accepted with conditions) show implementation went ahead after the gates were set; whether the gates were executed stays UNKNOWN.'
 - id: G-7
   type: missing knowledge
-  text: The decision list is the EKS-73 card's selection plus D-413, not an exhaustive scan of the record for Membership; the package's completeness for Membership is not tested.
-gaps_note: 'G-3 (revision 2: D-160''s scope rule unmapped) is closed by R-a'
+  dec1_type: 3 missing architectural knowledge
+  text: 'The decision list is the EKS-73 card''s selection plus D-413, not an exhaustive scan of the record for Membership; the package''s completeness for Membership is not tested. Known instance: D-383 (record line 2382) qualifies how D-160 reads (residual R-5).'
+gaps_note: 'G-3 (revision 2: D-160''s scope rule unmapped) is closed by R-a. dec1_type maps each gap to DEC-1 §7.5'
+residuals_note: residuals R-1 … R-8 are listed in the narrative; the list is non-exhaustive
 ```
 
-## Review of revision 3.2 (fresh-context reviewer, read-only, 2026-11-27)
+## Review of revision 3.3: final evidence review (fresh-context reviewer, read-only, 2026-11-27)
+
+**Who reviewed, and how independent it was:**
+- A new fresh-context Claude subagent (`kos-theory-reviewer`), working from the Principal's final-review commission.
+- Baseline: HEAD `6cd8aad79`; the S2 files were unchanged since `e240f0a72`, with a clean working tree for both.
+- It re-derived the results without the script.
+- **It is not a human, and it is the same model family as the author.** This is not independent verification.
+
+**Verdict on 3.3: CONSISTENT WITH NOTES.**
+
+**Re-derived [VERIFIED]:**
+- all 16 anchors and `capacity_date` values;
+- all 34 clauses verbatim;
+- 16 / 34 / 560, and the hypothetical 12 / 26 / 465;
+- [D] used in none of the 16 rows;
+- D-106 quoted correctly;
+- D-25 critical under qualified C-1 (b); `.claude/CLAUDE.md` at `4872c441d` adequately covers D-210 clause (6);
+- earlier D-25 wording survives only in history;
+- **§6a does not overstate S1** (S1 :5, :43, :79, :140);
+- F-1 kept hypothetical and G-7 preserved; neither selectivity nor failure claimed.
+
+**Findings and their resolution in revision 3.4.** Each was checked by the author against the source. One correction to the review: D-94 is at line 794, not 792.
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | medium | K-1 lacked D-214 (1464: baseline ratified as the model of D-173 … D-213; "the decision record governs where they differ"), D-173 (1149), D-94 (794: ARB acts "stand as recorded") [CONFLICT] | **fixed:** added to K-1 evidence; K-1 not resolved |
+| 2 | medium | D-25 used line 25's definition of "as reported"; §9's own line 473 says "then endorsed by 'I accept the recommendation'"; the definitions differ by section | **fixed:** labels defined per section; K-1 states that the definitions differ |
+| 3 | low | D-143's WD status (line 960) not stated | **fixed** |
+| 4 | low | Line 578 quote truncated | **fixed:** full clause restored |
+| 5 | medium | D-383 (2382) qualifies D-160's "(no data migration)"; not recorded [INFERRED] | **fixed:** residual R-5, G-7 instance; no sufficiency claim |
+| 6 | low | D-289: D-288's evidence missing; "any Membership migration would meet it" uninferred | **fixed:** D-288 cited; [INFERRED] marked; status stays UNKNOWN |
+| 7 | low | Gate context: D-219 (0) and D-287 show implementation went ahead after the gates | **fixed:** added to G-6; execution status UNKNOWN |
+| 8 | low | Residual list presented as complete; missing D-331 "Allowed", D-210 (4), D-288 signing | **fixed:** R-5 … R-8 added; declared non-exhaustive |
+| 9 | low | "read in the source row" for D-331 not established | **fixed:** "had the line's text; where they read it is not established" |
+| 10 | low | §1: manifests do have readers (knowledge-lint, knowledge-graph); lint CI is WARN-ONLY; EP-02 item (6) only proposed; column name differs by section | **fixed** in the contract §1 |
+| 11 | low | Contract lacked definitions for `criticality_depends_on` and residuals; §2.4 dropped DEC-1 §8's "consult sources for critical items"; gap types not mapped to DEC-1 §7.5 | **fixed** in the contract §2.3 and §2.4; gaps carry `dec1_type` |
+| 12 | low | Review counts inconsistent in the pilot's current-state text | **fixed** |
+| 13 | note | "425 rows" approximate; R-a kind unnamed for D-177, D-210, D-289; D-413 applicability contestable | **fixed** (row count; kinds named); D-413 left as stated (its applicability already names Organisation as owner) |
+
+**Not re-reviewed:** revision 3.4 has not been reviewed again.
+
+**Still [UNKNOWN]:**
+- build-gate execution;
+- whether D-289's lock stands;
+- whether D-25 was corrected outside the record;
+- B1 coding and the evaluator's blindness;
+- completeness for Membership (G-7).
+
+## History: review of revision 3.2 and its resolution in revision 3.3
+
+*Superseded as current state by revision 3.4; kept as history.*
 
 **Who reviewed, and how independent it was:**
 - A fresh-context Claude subagent (`kos-theory-reviewer`), a different instance from the revision 3 reviewer.

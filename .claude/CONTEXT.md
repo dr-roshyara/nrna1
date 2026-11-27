@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.3 delivered, ready for Principal review (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.4 delivered, ready for Principal review (CURRENT)
+
+- **Final evidence review of 3.3** (the Principal's commission): **consistent with notes**; all notes corrected in 3.4, which is not re-reviewed.
+- **Corrected:**
+  - K-1 evidence (D-94, D-173, D-214);
+  - per-section definitions of the provenance labels;
+  - D-383 against D-160 (residual R-5);
+  - residuals made non-exhaustive (R-1 … R-8);
+  - contract §1 (warn-only lint, EP-02 item (6) only proposed), §2.3 fields, §2.4 consult-source duty.
+- **Unchanged:** 16 of 16 critical (hypothetically 12); K-1 unresolved; S1 conclusions stand.
+- **Next (Principal):** accept S2 (the reviewer and the author advise: with conditions) or return it; decide K-1 when needed. S3 is held.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) revision 3.3 delivered, ready for Principal review
 
 - **Principal rulings applied:** C-1 (b) accepted with qualification, so **D-25 is critical**; **K-1 is unresolved** (the Principal's).
 - **Pilot 3.3:** **16 of 16 critical**, 34 clauses, 560 words. Hypothetically 12 of 16 if four status-unknown conditions were resolved.

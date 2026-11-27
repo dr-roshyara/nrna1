@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Kind** | Architecture validation (EKS-80), document only. **Decides nothing; S2 acceptance is the Principal's** |
-| **Revision** | **3.3** (2026-11-27): the fresh review of 3.2 corrected (K-1 evidence, authority per provenance label, D-289 critical, residuals). *3.2:* the Principal's rulings applied (C-1 (b) accepted with qualification; K-1 unresolved, surfaced); authority-conflict policy, external-dependency traceability, coverage-not-similarity and presence ≠ interpretation added (§2.4, §2.5); pilot revision 3.2 freshly reviewed (§5). *History:* revision 3 introduced R-c with R-a and R-b; revision 2's rule is in §2.5a |
+| **Revision** | **3.4** (2026-11-27): the final evidence review of 3.3 corrected (§1 readers and warn-only lint; §2.3 field definitions; §2.4 consult-source duty; K-1 evidence; residuals R-5 … R-8; gap types mapped to DEC-1 §7.5). *3.3:* the fresh review of 3.2 corrected (K-1 evidence, authority per provenance label, D-289 critical, residuals). *3.2:* the Principal's rulings applied (C-1 (b) accepted with qualification; K-1 unresolved, surfaced); authority-conflict policy, external-dependency traceability, coverage-not-similarity and presence ≠ interpretation added (§2.4, §2.5); pilot revision 3.2 freshly reviewed (§5). *History:* revision 3 introduced R-c with R-a and R-b; revision 2's rule is in §2.5a |
 | **Authority** | DEC-1 (approved; rev 3.1/3.2) §8, §14; S2 authorised 2026-11-27; EP-02 maintenance **Option A** for the pilot |
 | **Repository state** | `election-flow-updated` @ `4d165e7d9`, 2026-11-27. No fetch |
 | **Companion** | the Membership pilot package (draft validation instance): `20261127-2130-eks-s2-membership-pilot-package-draft.md` |
@@ -18,12 +18,12 @@
 ## 1. S2.1: existing PKS structures against the 12 contract elements
 
 **Structures examined [VERIFIED]:**
-- **EKP Knowledge Package manifests:** `docs/knowledge/portal/packages/{architecture-review,implement-aggregate}.yaml`. Fields: `package`, `knowledge_id`, `purpose`, `audience`, `includes`, `includes_optional`, `code_refs`, `test_refs`. Last changed 2026-06-27; no reader.
-- **EKP knowledge cards and template** (`docs/knowledge/_meta/knowledge-card.template.md`). Fields include `knowledge_id`, `bounded_context`, `status`, `authority`, `owner`, `derived_from`, `supersedes`, `superseded_by`, `related_to`. Checked by `knowledge-lint` (CI on `main`/PR).
+- **EKP Knowledge Package manifests:** `docs/knowledge/portal/packages/{architecture-review,implement-aggregate}.yaml`. Fields: `package`, `knowledge_id`, `purpose`, `audience`, `includes`, `includes_optional`, `code_refs`, `test_refs`. Last changed 2026-06-27. Read only by `scripts/knowledge-lint.php` (:369, :564: registers their `knowledge_id`s and resolves `includes`) and `knowledge-graph.php` (:60); **no consumer uses them for delivery** [VERIFIED].
+- **EKP knowledge cards and template** (`docs/knowledge/_meta/knowledge-card.template.md`). Fields include `knowledge_id`, `bounded_context`, `status`, `authority`, `owner`, `derived_from`, `supersedes`, `superseded_by`, `related_to`. Checked by `knowledge-lint`. CI runs on `main`/PR and is **WARN-ONLY** (`.github/workflows/knowledge-lint.yml`: `continue-on-error: true`) [VERIFIED].
   - **Membership has one card:** `docs/knowledge/domains/membership/README.md`, `status: draft`, `authority: provisional`, last changed 2026-06-27.
-- **Bounded-context schema** (`docs/knowledge/schema/bounded-contexts.yaml`): each context's key, label, description and **`code_path`** (Membership → `app/Contexts/Membership`). Lint-validated.
+- **Bounded-context schema** (`docs/knowledge/schema/bounded-contexts.yaml`): each context's key, label, description and **`code_path`** (Membership → `app/Contexts/Membership`). Lint-validated (warn-only).
 - **Decision record** (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`):
-  - 425 rows `D-1…D-425`; columns `# | Decision | Capacity / date | Notes`;
+  - about 429 row IDs `D-1…D-425`, including suffixed ones (e.g. D-1a, D-84a). The third column is named `Capacity / date` in §1, `Source` in §9 and `Provenance` in §11 (it holds the provenance labels);
   - **no status column**;
   - supersession only **in prose** ("amends", "refines").
 - **Membership designs and evidence:** ratification act `docs/publicdigit/reviews/2026-10-08-membership-architecture-ratification-act.md`; Renew/Suspend/Restore design `docs/publicdigit/reviews/2026-11-11-membership-kernel-renew-suspend-restore-design.md`; Strategic DDD Baseline `docs/publicdigit/architecture/publicdigit-strategic-ddd-baseline.md`.
@@ -32,8 +32,8 @@
 
 | # | Element | Existing structure | Status (diagnostic) | Reusable? | Evidence / deficiency |
 |---|---|---|---|---|---|
-| 1 | Identity | package manifest `package` + `knowledge_id` (`PKG-…`) | implemented, NOT VALIDATED (no reader) | **yes** | two manifests use the scheme |
-| 2 | Product / context scope | `bounded-contexts.yaml` key + **`code_path`** | implemented, linted | **yes** (path → context) | manifests have **no** scope field: NOT CONTRACTED in the manifest |
+| 1 | Identity | package manifest `package` + `knowledge_id` (`PKG-…`) | implemented, NOT VALIDATED (no delivery consumer; lint reads it, warn-only) | **yes** | two manifests use the scheme |
+| 2 | Product / context scope | `bounded-contexts.yaml` key + **`code_path`** | implemented, linted (warn-only) | **yes** (path → context) | manifests have **no** scope field: NOT CONTRACTED in the manifest |
 | 3 | Authority | card `authority`; decision record: **as the source states it**. Its header reads "PROPOSED discovery evidence. Not accepted, not ratified." [VERIFIED line 3]. Its section status lines say "Working decisions only; none is ratified" (line 473, §9) and "None is ratified or authorises implementation, except where marked ARB" (line 578, §11) [VERIFIED]. Its rows record the Principal's answers with provenance labels: direct, via paste accepted, or as reported (line 25). The legend's [D] is used in none of the 16 pilot rows [VERIFIED]. D-106 keeps D-1 … D-30 provisional; *corrected in revision 3: revision 2 said "authoritative by its nature" [CONFLICT, pilot K-1]* | cards: implemented; decisions: implicit | **partly** | Membership has 1 card (provisional): **NOT OPERATIONAL for Membership**. Decisions are not cards |
 | 4 | Status | card `status`; ADR status lines | cards and ADRs: yes; **decision rows: NOT MODELLED** | partly | all rows are decisions; "accepted, superseded, withdrawn" is not data |
 | 5 | Supersession | card `supersedes` / `superseded_by` | cards: implemented; **decision rows: NOT MODELLED** (prose only) | partly | a textual scan produced a **false positive** ("D-73 … revision 2 accepted under D-25" read as amending D-25) [VERIFIED]. Prose detection is unreliable |
@@ -42,7 +42,7 @@
 | 8 | Verification | manifest `test_refs`; `tests/Architecture/Membership*Test.php` | implemented (field), NOT INTEGRATED | **yes** | one of two manifests uses `test_refs` |
 | 9 | Provenance | card `derived_from`; decision row line + "Capacity / date"; git commits | partly | **yes** (file + line + commit) | manifests lack provenance: NOT CONTRACTED |
 | 10 | Ownership | card `owner`; decision record owned by the Principal | cards only | partly | manifests have no owner: NOT CONTRACTED |
-| 11 | Lifecycle | EKP lifecycle (`_meta/lifecycle.md`) for cards; **EP-02 item (6) (Option A, proposed)** | cards: implemented; packages: NOT OPERATIONAL (stale since June) | **yes** (EP-02) | stale manifests show no upkeep happened |
+| 11 | Lifecycle | EKP lifecycle (`_meta/lifecycle.md`) for cards; **EP-02 item (6) (Option A)**: exists only as a DEC-1 proposal | cards: implemented; packages: NOT OPERATIONAL (stale since June); **EP-02 item (6): proposed, NOT OPERATIONAL** | **partly** (the EKP lifecycle yes; EP-02 item (6) only once adopted) | stale manifests show no upkeep happened |
 | 12 | Consumer | manifest `audience: [ai, developer, …]` | implemented field | partly | consumer obligations NOT CONTRACTED |
 
 **Hypothesis test (DEC-1 §8):** "existing structures may not satisfy the contract unmodified" is **confirmed in part**.
@@ -93,6 +93,12 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 - when critical: `criticality_justification`, `extract` (a list of **1–3 verbatim clauses**, each with a `label` when the clause begins with a source label; otherwise the label is named in `selection_basis`) and `selection_basis`;
 - when not critical: `exclusion_basis`; `extract` is null and the item is delivered by reference.
 
+**Package-level fields added in revisions 3.2–3.4** (definitions):
+- `external_dependencies`: text outside the package that an assessment relied on, with its lines, the commit at which it was assessed, which items use it, and the reassessment trigger (§2.4).
+- `criticality_depends_on`: unresolved conditions on which the critical marking depends: a source conflict (e.g. K-1) or unknown status (e.g. G-6). Each is named with its effect on the set.
+- **residuals:** binding source content not delivered as extract (by reference only), named so that the consumer knows to read the source. The list is **non-exhaustive**. In the pilot it is narrative, with a `residuals_note`.
+- **gaps** carry `dec1_type`, one of the seven DEC-1 §7.5 gap types. **Conflicts** map to type 5 ("stop and escalate").
+
 ### 2.4 Consumer contract (what the briefing may rely on and must not assume)
 
 **May rely on:**
@@ -125,6 +131,7 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 - No new provenance mechanism is introduced; this is a package field (`external_dependencies`).
 
 **Must:**
+- **consult the source for every critical item** (DEC-1 §8 consumer duty); the extract points into it, it does not replace it;
 - show extracts with their references;
 - surface gaps and conflicts;
 - fail closed per §2.2.
@@ -204,11 +211,11 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
   - D-25: the C-1 (b) ruling;
   - D-111 and D-210: coverage, not similarity;
   - D-289: its migration lock may still stand.
-- **Residuals** R-1 … R-4: binding content delivered by reference only.
+- **Residuals** R-1 … R-8 (non-exhaustive): binding content delivered by reference only. R-5 is D-383, outside the package, which qualifies how D-160's "(no data migration)" reads.
 - **D-160** is a scope rule. Its scope, cutover and prohibition clauses are extracted; its refusal sentence is a residual (R-2).
   - **The extract is an input S3 must test. Neither its necessity nor its sufficiency is demonstrated.**
   - In EKS-73 the card held a pointer to D-160. D-160 was cited 3 of 3 with the card and applied as framing 2 of 3, one run being author-coded.
-- **D-331** is extracted with its "Not allowed" and "Not implied" clauses. In EKS-73 that line was read in the source row and still misread.
+- **D-331** is extracted with its "Not allowed" and "Not implied" clauses. In EKS-73 the card runs had that line's text (where they read it is not established) and still misread.
 
 **Findings for the contract** (observations; no rule change):
 - **F-1: the critical set is a result of the rule applied to the available source, not a measurement of the rule alone.**
@@ -244,19 +251,20 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 
 | Criterion | Evidence | Status |
 |---|---|---|
-| 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected twice (revision 3: "authoritative by its nature" withdrawn; revision 3.3: section status lines, provenance labels, [D] unused) | **met** |
-| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2. The format extends the existing manifest. Revision 3.2 adds two package fields (`external_dependencies`, `criticality_depends_on`), the authority-conflict policy, coverage-not-similarity, and presence ≠ interpretation | **met.** The location is deferred by the Principal (Q1) and does not block |
+| 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected twice (revision 3: "authoritative by its nature" withdrawn; 3.3: section status lines, provenance labels, [D] unused); 3.4: readers, warn-only lint, EP-02 item (6) status corrected | **met after 3.4 corrections** (the final review found it partially met at 3.3) |
+| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2. The format extends the existing manifest. Revisions 3.2–3.4 add the package fields (defined in §2.3), the authority-conflict policy, coverage-not-similarity, presence ≠ interpretation, and the consult-source duty | **met after 3.4 corrections** (partially met at 3.3: fields undefined, consult duty dropped). The location is deferred (Q1) and does not block |
 | 3. Ambiguity policy and critical-knowledge rule confirmed or revised, with reasons | §2.5: R-c with R-a and R-b accepted; C-1 (b) **ruled by the Principal** (accepted with qualification); §2.6 | **met** |
-| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot 3.3. Fresh review of 3.2: inconsistent (narrowly), 11 findings, all corrected in 3.3 (§5). Every clause asserted verbatim; counts recomputed | **met, with caveats:** 3.3 is not re-reviewed; the reviews are same-model-family subagents, not human or independent |
-| 5. The Principal can judge S3 readiness | §2.5 findings F-1 to F-3; the pilot's "Pilot as evidence" table, with the S3 controls | for the Principal |
+| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot 3.4. The final evidence review of 3.3 was **consistent with notes** (12 findings and 1 note), corrected in 3.4 (§5). Every clause asserted verbatim; counts recomputed | **met with caveats:** 3.4 is not re-reviewed; the reviews are same-model-family subagents, not human or independent |
+| 5. The Principal can judge S3 readiness | §2.5 findings F-1 to F-3; the pilot's "Pilot as evidence" table, the S3 controls, K-1 evidence and R-5 (added in 3.4) | **met with notes** (reviewer); the decision is the Principal's |
 
-**S2 status: REVISION 3.3 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
+**S2 status: REVISION 3.4 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
 
 **Remaining limitations (none blocks the contract itself):**
 - **K-1** is unresolved, and the critical set depends on it.
 - F-1 means that on this source R-c's selectivity is not shown.
 - G-7: the list is pre-selected.
-- Residuals R-1 … R-4.
+- Residuals R-1 … R-8 (non-exhaustive).
+- **S2 shows nothing about operational effectiveness.** The S1 conclusions (§6a) stand unchanged.
 - **Contract adequacy is not demonstrated; that is S3's question.**
 
 ## 4. Open questions for the Principal
@@ -286,7 +294,8 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 | 3 | fresh-context subagent (`kos-theory-reviewer`); examined the source at `4d165e7d9` | inconsistent (narrowly): 2 defects, 7 notes | all corrected in 3.1 (history) |
 | 3.1 | not reviewed | — | superseded by 3.2 (the Principal's rulings and the author's coverage check) |
 | 3.2 | fresh-context subagent (`kos-theory-reviewer`), a new instance; re-derived the results without the script | **inconsistent (narrowly)**: 2 high (K-1 evidence incomplete; authority overstated, notably D-25 "as reported"), 3 medium (D-75 ARB; stale contract text; D-289 exclusion), 6 low or notes | all corrected in **3.3**; recorded in the pilot's "Review of revision 3.2" |
-| 3.3 | **not re-reviewed** | — | clauses re-asserted verbatim by script; each correction checked by the author against the cited source lines |
+| 3.3 | fresh-context subagent (`kos-theory-reviewer`), the Principal's final evidence review; baseline HEAD `6cd8aad79`, S2 files unchanged since `e240f0a72` | **consistent with notes**: 3 medium (K-1 evidence; the definitions of "as reported"; D-383 and D-160), 9 low or notes | all corrected in **3.4**; recorded in the pilot's "Review of revision 3.3" |
+| 3.4 | **not re-reviewed** | — | clauses re-asserted verbatim by script; each correction checked by the author against the cited source lines |
 
 **Independence:** no reviewer was a human, and all are the same model family as the author. These are fresh-context reviews, not independent verification.
 
@@ -307,7 +316,7 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 - **S3, if later authorised, must control for:**
   - F-1 (the as-is set and the status-known set);
   - K-1;
-  - G-7 and residuals R-1 … R-4;
+  - G-7 and residuals R-1 … R-8;
   - D-160 sufficiency;
   - D-331 interpretation;
   - F-2 (tokens are a proxy; measure the effect on the plan);

@@ -3,10 +3,10 @@
 **Raised:** 2026-11-27 · **Source:** DEC-1 (approved; revisions 3.1/3.2) §8, §14 · **Class:** architecture validation (no code)
 **Authorised by:** the Principal, 2026-11-27, accepting the Principal DDD Architect's recommendation: *"accept the S1 baseline, select Option A for EP-02 maintenance, and authorise S2 exactly within the commission"* ("I accept the recommendations written in the document").
 **EP-02 maintenance decision for the pilot: Option A** (the EP-02 knowledge-impact item; no named PKS maintainer). This is a validation hypothesis, tested in S3.
-**Status (current):** **REVISION 3.3 DELIVERED, READY FOR PRINCIPAL REVIEW** 2026-11-27. **Not accepted** (acceptance is the Principal's).
-- The Principal's rulings are applied: C-1 (b) accepted with qualification; K-1 unresolved.
-- Pilot 3.2 was freshly reviewed; its findings are corrected in 3.3, which is not re-reviewed.
-- *Superseded status lines:* "delivered, incomplete" (revision 2) and "revision 3 delivered" (revision 3.1).
+**Status (current):** **REVISION 3.4 DELIVERED, READY FOR PRINCIPAL REVIEW** 2026-11-27. **Not accepted** (acceptance is the Principal's).
+- The final evidence review of 3.3 (the Principal's commission) found it **consistent with notes**; all notes are corrected in 3.4, which is not re-reviewed.
+- The reviewer's advisory recommendation: **accept with conditions**.
+- *Superseded status lines:* "delivered, incomplete" (revision 2), "revision 3 delivered" (3.1), "revision 3.3 delivered".
 
 ## Recorded contract decisions and refinements (the Principal's S2 reply, adopting DeepSeek's analysis with three refinements)
 
@@ -62,7 +62,37 @@
 - optionally, a review of 3.1;
 - acceptance.
 
-## Final S2 consistency review (revisions 3.2 and 3.3, 2026-11-27): CURRENT
+## Final S2 evidence review (revision 3.4, 2026-11-27): CURRENT
+
+**Commission:** the Principal's final evidence review of S2 revision 3.3. No redesign; K-1 stays unresolved.
+
+**Baseline:** HEAD `6cd8aad79`; the S2 files were unchanged since `e240f0a72`, with a clean working tree for both.
+
+**Review:** fresh-context subagent, read-only; a same-model-family AI, not human or independent. **Verdict: CONSISTENT WITH NOTES.**
+- Re-derived: anchors, verbatim clauses, counts (16 / 34 / 560; hypothetical 12 / 26 / 465), D-25 critical, §6a faithful to S1.
+- Criteria at 3.3:
+  - 1 and 2: partially met;
+  - 3: met;
+  - 4: partially met;
+  - 5: met with notes.
+
+**Corrections in 3.4** (each checked by the author against the source):
+- K-1 evidence: D-94, D-173, D-214, line 960;
+- the "as reported" definitions differ by section;
+- D-143 is a working direction (WD);
+- D-383 recorded against D-160 (R-5);
+- D-288 evidence added for D-289;
+- G-6 context;
+- residuals R-5 … R-8, with the list declared non-exhaustive;
+- D-331 wording;
+- contract §1 (readers, warn-only lint, EP-02 item (6) only proposed);
+- contract §2.3 (field definitions, DEC-1 §7.5 gap types) and §2.4 (consult-source duty).
+
+**Author's assessment after 3.4:** criteria 1–4 met with caveats; criterion 5 for the Principal.
+
+**Recommendation (advisory):** accept with conditions.
+
+## History: final S2 consistency review (revisions 3.2 and 3.3, 2026-11-27; superseded as current state by the section above)
 
 **The Principal's rulings:**
 - **C-1 (b) accepted with qualification:** L1 counts only where it explicitly and adequately conveys the constraint, and the dependency is recorded. Result: **D-25 is critical**.
@@ -114,4 +144,4 @@ Briefing implementation, S3, Python, CLI or classifier changes, registries, sema
 ## Deliverables (paths)
 
 - Assessment + contract v1: `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`
-- Membership pilot (draft validation instance, revision 3.3): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
+- Membership pilot (draft validation instance, revision 3.4): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
