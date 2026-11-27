@@ -1,0 +1,63 @@
+# EKS-82 — S3.1: Engineering Briefing core (Python domain and application, fixture-based)
+
+**Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
+**Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
+**Status:** PLANNED · **NOT AUTHORISED for implementation** (separate Principal review after S3.0)
+
+## Purpose
+A deterministic briefing use case: scope request → scope resolution → package read → briefing (DEC-1 §7, contract v1 §2).
+
+## Scope
+- Domain model:
+  - scope request (context keys, paths, decision or story references; the task text is carried, not interpreted);
+  - resolution;
+  - briefing (critical extracts with references; by-reference items; residuals; conflicts; gaps; process placeholder);
+  - refusal.
+- Application service; package reader port. The adapter reads the pilot fixture.
+- Fail-closed refusals for: nothing resolves; contexts and paths contradict; unresolved reference; missing package.
+- **K-1 dual reading:** the briefing carries the pilot's authority statements and the K-1 conflict unchanged. It does not choose a reading.
+
+## Non-goals
+- No CLI, hook, classifier call, LCOM4 or L1 change.
+- No authoritative package.
+
+## Dependencies
+- EKS-81 (S3.0) reviewed.
+- Principal authorisation.
+
+## Acceptance criteria
+- Every contract §2.2 refusal case is tested.
+- Extracts are verbatim, with file, line and commit.
+- "Absent from the extract ≠ inapplicable" is stated in the output.
+- Residuals, conflicts and gaps are present.
+- Same input gives the same output.
+- Architecture guards show no I/O in the domain or application.
+
+## Verification and evidence
+- pytest unit tests (RED → GREEN);
+- architecture guard tests;
+- mutation spot-check on the refusal logic.
+
+## Stop conditions
+- Membership scope cannot be resolved from paths without guessing.
+- Extracts cannot be delivered verbatim with references.
+
+## Documentation
+- `developer_guide/eks_briefing/01_briefing_core.md`.
+
+## Rollback or disable
+- Not wired. Nothing reads it.
+
+## Architectural constraints (all S3 slices; D-S3 §6)
+- **Python** for new EKS code. **Reuse** the existing structure at `scripts/knowledgeos/governance/engineering_path/`: domain and application without I/O, adapters for I/O, guard tests. No competing structure.
+- **Test-first:** RED tests are committed as strict `xfail` (the EKS-75 convention), then GREEN. An expected failure is never reported as validation.
+- **Behaviour:**
+  - deterministic: the same input at the same commit gives the same output;
+  - inspectable: the output names its sources and commit;
+  - safe failure: fail closed, never a partial briefing presented as complete.
+- **No new registry.** Reuse `docs/knowledge/schema/bounded-contexts.yaml`, the package-manifest form, the classifier and the observation JSONL format.
+- **The Membership pilot (rev 3.5) is a non-authoritative test fixture only** (D-S3-3). Its limitations, selected population, hypothetical assumptions and residuals stay visible wherever it is used.
+- **K-1:** dual reading (D-S3-2). Never resolved by assumption.
+- **LCOM4 implementations are unchanged during S3.0–S3.4** (D-S3-4).
+- **`.claude/CLAUDE.md` is unchanged** until S3.4 is separately authorised (D-S3-5). L2 and L3 are not authorised.
+- **Documentation:** developer guide `developer_guide/eks_briefing/NN_*.md` for each implementation slice; administrator instructions whenever hooks, settings, scripts or operational configuration change.

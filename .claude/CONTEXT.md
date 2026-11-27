@@ -1,6 +1,21 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) ACCEPTED WITH CONDITIONS; S3 draft commission awaiting the Principal (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): S3 approved with conditions; S3.0 (EKS-81) DONE; S3.1 awaits authorisation (CURRENT)
+
+- **Principal commission "EKS S3":**
+  - D-S3-1: draft approved; each slice authorised separately;
+  - D-S3-2: K-1 dual reading;
+  - D-S3-3: the pilot as a non-authoritative fixture;
+  - D-S3-4: LCOM4 S3.5 deferred, and no LCOM4 change;
+  - D-S3-5: no `.claude/CLAUDE.md` change now; no L2 or L3;
+  - D-S3-6: S3.0 authorised.
+- **Stories EKS-81 … EKS-87 created** (S3.0 … S3.6). Only EKS-81 was authorised; it is DONE.
+- **S3.0 report:** `docs/eks/architecture/brainstorming/20261127-2330-eks-s3-0-prerequisite-verification.md`.
+  - The gates are implemented in tests; database-free tests pass. MI-5, MI-6, MI-7, MI-9, MI-11, MI-12 and MI-14 are not implemented. The decision texts still say "not executed" (conflict).
+  - F-1 evidence-based second reading: 15 of 16, not 12. Candidate R-10 (D-427).
+- **Next (Principal):** authorise S3.1 (EKS-82), or not.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) ACCEPTED WITH CONDITIONS; S3 draft commission awaiting the Principal
 
 - **S2 accepted** by the Principal at `0f3d8ff48` (contract v1 rev 3.5; Membership pilot rev 3.5, non-authoritative).
   - **Conditions:** author-only verification of 3.5; AI-only reviews.
