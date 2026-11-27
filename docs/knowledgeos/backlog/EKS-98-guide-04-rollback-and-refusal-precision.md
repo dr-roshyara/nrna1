@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-27.
 - **Source:** `docs/eks/architecture/brainstorming/20261127-2330-eks-97-independent-review.md` (verdict ACCEPT WITH CHANGES; no BLOCKER or MAJOR).
 - **Class:** documentation follow-up to EKS-97.
-- **Status:** **PLANNED · NOT AUTHORISED** (EKS-97 commission §7: minor findings are recorded without authorising the follow-up). The Principal decides. **Documentation only.**
+- **Status:** **DEFERRED · NOT AUTHORISED** (Principal, 2026-11-27). The GF97-1 interim precaution stays in force in `.claude/CONTEXT.md`. *Superseded:* PLANNED · NOT AUTHORISED. **Documentation only.**
 - **Interim rule until then** (also in `.claude/CONTEXT.md`): after any `git revert` of `a589db3f8`, keep or re-add the `.gitignore` rule and run `git rm --cached engineering/verification/observations/briefing.jsonl` **before** restoring the backup.
 
 ## Purpose
