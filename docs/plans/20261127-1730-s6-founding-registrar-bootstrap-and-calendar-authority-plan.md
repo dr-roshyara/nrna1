@@ -326,3 +326,53 @@ S-6c-2 (the administrator command), S-6e, PBDIGIT-422, production, any message d
   2. §15.4 names **`dontFlash`** for `code`. It was **not added**: no S-6d path flashes input (guarded by the architecture test), and the global `dontFlash` would also change other forms (for example voting codes).
   3. §15.4 lists **`onSuccess` / `onError`**; the page uses **`onFinish` only**. The state comes from props (`success`) and `form.errors`, which Inertia keeps across the redirect.
 - [x] **S-6d ACCEPTED (D-435)**, including §15.3 and the three deviations above; merged `58a0aee18` (`--no-ff`); main-tree verified (evidence 16): unit 243 OK; Architecture only the 4 known PBDIGIT-358 failures; Vitest (page + ThemeTokens) 14 OK; PostgreSQL Identity + Platform 252 OK.
+
+## 16. Rev 3 (2026-11-27, Session A): S-6c-2, the synthetic-pilot founding command — DECISION GATE (CANDIDATE, not approved)
+
+### 16.1 Objective (business)
+A development or test administrator can **found the synthetic pilot party end to end with one command**: register it, verify the counterparty, record the service-operation grant, provision its own database, write its founding records and deliver the registrar's one-time code (step 6), and mark it `operational`. The founding registrar then redeems the code on the S-6d page. This is the first time `FoundOrganisation` runs outside tests (plan §14.2 F9), and it gives the **end-to-end evidence for A-2** that S-6c-1 and S-6d each lack (D-435 (3)).
+
+### 16.2 Strategic DDD
+- **Owner:** Platform (the founding journey, `FoundOrganisation`, D-193 F-02). The command is Platform's administrator entry point (DD-6).
+- **Other contexts:** Identity and Governance are reached only as S-6c-1 already does (D-433 Q-4, D-434): no new port, no new import exception. Accounts are read through the existing `ContactAccounts` port (`IdentityContactAccounts`).
+- No published language, ownership or context-map change.
+
+### 16.3 Canonical discovery (read-only)
+- `FoundOrganisation` has `register`, `verifyCounterparty`, `recordServiceOperationGrant`, `startProvisioning`, `provision`, `markOperational`; `RecordFoundingRecords` is step 6 (D-434). All are bound in `PlatformServiceProvider` with real adapters (`PostgresLegacyOrganisationRegister`, `ProcessOrganisationProvisioner`, `PostgresOrganisationReadinessProbe`, `IdentityContactAccounts`).
+- `provision` needs a `DatabaseLocator(cluster, database, login ref)`; step 3 **prepares** an existing, empty database in its dedicated process; it never creates one.
+- `markOperational` requires at least one initial contact with an **active account** (D-193 F-07).
+- `FoundingApplication` needs an evidence reference, the registrar's account id and ≥ 1 initial-contact account ids; `ServiceOperationGrant` needs a terms version, a time, the accepting person and the founding documents' fingerprints.
+- Step 6 refuses unless the organisation is on `platform.synthetic_pilots` (Q-8) — so the id must be known **before** the run.
+- Existing console commands: `platform:prepare-organisation-database`, `OperateOnOrganisationCommand`, `FanOutCommand`. No founding command exists.
+
+### 16.4 Proposed design
+- **Application:** `FoundSyntheticPilot` (Platform Application; orchestration stays in Application, as D-434 accepted for `RecordFoundingRecords`) walks the steps in order and **resumes**: each step is skipped when the registry already shows it done, so a rerun after a refusal continues where it stopped. It takes a `SyntheticPilotRequest` DTO (no arrays across the boundary).
+- **Infrastructure:** `platform:found-synthetic-pilot` (`FoundSyntheticPilotCommand`) parses the options into the DTO, prints one line per step, and prints **where** the code file is — never the code, never the address.
+- **Locks (unchanged, reused):** refuses outside `local`/`testing` and for an organisation not on `platform.synthetic_pilots` **before any step**; the four step-6 locks of S-6c-1 still apply inside.
+- **Synthetic data (D-428 (1)–(3)):** every generated value is labelled synthetic (the documents' text, the evidence and agreement references, the terms version).
+
+### 16.5 Decisions needed (the Principal; each with my recommendation)
+- **Q-9 — the organisation id.** **(a, recommended)** The administrator chooses a UUID, puts it on `PLATFORM_SYNTHETIC_PILOTS` first, and passes it with `--organisation`; the command refuses an id not on the list. (b) The command generates one and stops, asking the administrator to allow-list it. *(a) keeps the allow-list the single, deliberate act of opening founding for an id.*
+- **Q-10 — the organisation's database.** **(a, recommended)** The administrator creates an **empty** database beforehand and passes `--cluster`, `--database` and `--login` (an `env:` reference); the command never creates databases (creating one is an infrastructure act, outside provisioning's step 3). (b) The command creates it. *(b) would need database-creation privileges in the application.*
+- **Q-11 — the founding documents.** **(a, recommended)** The command generates two small, clearly labelled synthetic documents (statutes; naming decision) in memory and computes their fingerprints. (b) The administrator passes files. *(a) can never pick up a real party's document by mistake (D-428).*
+- **Q-12 — the accounts.** **(a, recommended)** The registrar's and the initial contact's accounts must **already exist** (ordinary registration with `.test` e-mails, verified) and are passed by e-mail; the command looks up their ids and refuses an unknown or inactive account. It never creates accounts (Identity's and registration's job). (b) The command creates them.
+- **Q-13 — the registrar's delivery address.** **(a, recommended)** `--registrar-address`, a `.test` address (the development delivery refuses anything else); it is used for delivery only and never stored (D-433 Q-5).
+- **Q-14 — the end-to-end evidence.** **(a, recommended)** A PostgreSQL end-to-end test runs the command for a synthetic pilot and then **redeems the delivered code through the S-6d page** (A-2 evidence), plus refusal and resume cases.
+
+### 16.6 Tests (RED first)
+- **Unit (`FoundSyntheticPilotTest`, fakes):** the order of the steps; resume after each possible stop (each done step skipped, nothing repeated); refusal before any step outside `local`/`testing` and for an id not on the allow-list; refusal for an unknown or inactive account; the generated documents are labelled synthetic and their fingerprints match; no address or code in any output or exception.
+- **PostgreSQL end to end (`FoundSyntheticPilotEndToEndTest`):** the command founds a synthetic pilot to `operational` (registry, organisation database, founding records, step log, code file); the founding registrar redeems the code on `/identity/claims/redeem` and R of O is bound to their Person; a rerun after success changes nothing; a rerun after a stop resumes; an id not allow-listed is refused before any registry row exists.
+- **Architecture:** the command and `FoundSyntheticPilot` are guarded by `PlatformFoundingStep6LockTest` (refused outside `local`/`testing`), with a planted fault; the command never prints a code.
+- **Planted faults** for the allow-list check, the environment check and the resume rule.
+
+### 16.7 Risk tier
+`npm run engineering-path:classify` on the intended paths (`app/Contexts/Platform/Application/{FoundSyntheticPilot,SyntheticPilotRequest}.php`, `app/Contexts/Platform/Infrastructure/Console/FoundSyntheticPilotCommand.php`, `PlatformServiceProvider.php`, the three test files, `developer_guide/platform/17_…`): **R2** (plan required) — Application files and the architecture guard.
+
+### 16.8 Acceptance
+Unit and PostgreSQL green; Architecture only the 4 PBDIGIT-358 failures (main tree); an independent review; the Principal's acceptance (a D-number); merge; main-tree verification. **Guide:** `developer_guide/platform/17_found_synthetic_pilot_command.md` with **administrator instructions** (cluster, empty database, allow-list, flags, accounts, running, resuming, where the code appears, cleaning up a synthetic pilot in development).
+
+### 16.9 Not in S-6c-2
+Production; real parties or documents; a real code delivery; the initial contacts' references (deferred, D-433 Q-7); S-6e; PBDIGIT-422 (reissue after expiry); creating accounts or databases.
+
+### 16.10 Status
+**CANDIDATE — awaiting the Principal's decision on Q-9 … Q-14 and the go for S-6c-2.** Nothing is implemented.
