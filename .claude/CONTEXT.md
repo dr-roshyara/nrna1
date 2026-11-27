@@ -1,13 +1,13 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-94 DONE: display-view spoofing closed (LF-1), lossy stdout modes refused (LF-2); EKS-84 … EKS-87 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-94 DONE and reviewed (ACCEPT): spoofing by package data with extra keys closed (LF-1; exact-shape residual R-94a remains), lossy stdout modes refused (LF-2); EKS-84 … EKS-87 NOT authorised (CURRENT)
 
 - **EKS-94 (authorised: LF-1 and LF-2 only):**
   - RED `865edea71` → GREEN `ebd8d9bf1`;
   - the Markdown display view reads only the exact described shape;
   - the encodability check is always strict (reverses EKS-93 KF-8);
   - 289 tests; mutation 6/6 (control 196).
-- **Independent review:** in progress. The stop rule applies.
+- **Independent review:** ACCEPT. MF-1 and MF-2 are MINOR → recorded risks R-94c and R-94d; EKS-95 NOT authorised. MF-4 (this headline) corrected.
 - **Next (Principal):** accept EKS-93 and EKS-94; then EKS-85 (priority), EKS-84, the LCOM4 decision → EKS-86, EKS-87.
 
 ## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-93 DONE: exit codes at the delivery boundary, closed stdout, Markdown fidelity

@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-28.
 - **Source:** `docs/eks/architecture/brainstorming/20261128-0600-eks-93-independent-review.md` (ACCEPT WITH CHANGES; LF-1 MAJOR).
 - **Class:** S3 slice follow-up.
-- **Status:** **DONE (pending independent review and Principal acceptance)** · RED `865edea71` → GREEN `ebd8d9bf1`. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-94 with LF-1 and LF-2"). **Scope: LF-1 and LF-2 only.** LF-3, LF-4 and LF-5 stay recorded risks (R-93f, R-93g; LF-5 nit). EKS-84 … EKS-87 remain NOT authorised. *Superseded:* PLANNED, not authorised.
+- **Status:** **DONE · independent review: ACCEPT** (`20261128-0700-eks-94-independent-review.md`; MF-1 and MF-2 MINOR → recorded risks R-94c and R-94d, backlog EKS-95 NOT authorised; MF-3 and MF-4 nits). Principal acceptance pending. *Superseded:* DONE (pending independent review and Principal acceptance) · RED `865edea71` → GREEN `ebd8d9bf1`. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-94 with LF-1 and LF-2"). **Scope: LF-1 and LF-2 only.** LF-3, LF-4 and LF-5 stay recorded risks (R-93f, R-93g; LF-5 nit). EKS-84 … EKS-87 remain NOT authorised. *Superseded:* PLANNED, not authorised.
 - **Baseline:** `3ff23eeb6`, 277 passed (exit status 0). EKS files clean.
 - **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).** Paths assessed: `adapters/briefing_cli.py`, `adapters/briefing_output.py`, `tests/test_cli_briefing.py` (R1); guide `02_cli_and_observation.md` (R0).
 
@@ -47,7 +47,10 @@
 - **The RED commit message says "277 + 4 passed".** The correct figure is **280 passed**, 7 xfailed (277 − 1 removed + 4). Measured after the commit.
 
 **Residual risks:**
-- **R-94a:** a package mapping of exactly the described shape is indistinguishable from a description, in the JSON and in the view. This predates EKS-93.
+- **R-94a:** a package mapping of exactly the described shape is indistinguishable from a description, in the JSON and in the view. This predates EKS-93. *Narrowed after review:* it holds for well-formed exact shapes, and only for gaps, conflicts and by-reference items; the domain refuses such shapes in critical items, provenance and extracts.
+- **R-94c (MF-1):** an exact shape with `key_type: str` and a list or mapping key crashes the Markdown view (exit 3). JSON is unaffected. This predates EKS-94 → EKS-95.
+- **R-94d (MF-2):** shapes the encoder never emits (duplicate str keys, a non-str `key_type`) are still accepted, so a duplicate `id` can display the later value → EKS-95.
+- **MF-3 (nit):** an unknown codec in `PYTHONIOENCODING` makes the interpreter exit 1 before EKS runs.
 - **R-94b:** callers whose stdout is not UTF-8 now get exit 2 even with a lossy mode chosen deliberately. This is intended (exact or nothing).
 - **Still recorded, not in scope:** R-93f (LF-3, exit 120 when stderr shares the failed sink); R-93g (LF-4, display-view coverage for provenance, gaps and by-reference items); LF-5 (guide "only").
 
