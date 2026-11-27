@@ -1,0 +1,17 @@
+GB-1 post-merge MAIN-TREE verification (2026-11-27). D-432 recorded (0b5956fab); merge: git merge --no-ff governance/gb1-filed-documents (26c0f717a) -> ff7adc131; no conflict; 48 files, the same as the reviewed branch.
+
+== 1. Architecture suite WITH the main tree's database. Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
+Tests: 431, Assertions: 2856, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Failing classes (expected: exactly the 4 known PBDIGIT-358 failures):
+Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest
+Tests\Architecture\ElectionStateMachineConsistencyTest
+Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest
+Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest
+
+== 2. Governance + Platform unit and the two GB-1 guards (no configuration).
+Tests: 947, Assertions: 14395, Errors: 13, Deprecations: 4.
+The 13 errors are identical to the baseline in 15 (sorted lists compared).
+
+== 3. PostgreSQL (isolated harness): Governance + Platform + Organisation + Membership. This also closes the review-follow-up point 'Platform/Organisation/Membership regression not re-run'.
+Tests: 547, Assertions: 18746, Errors: 13, Failures: 4, Deprecations: 1.
+The 17 failures are identical to the baseline in 11b (sorted lists compared): the legacy committee tests of PBDIGIT-421.

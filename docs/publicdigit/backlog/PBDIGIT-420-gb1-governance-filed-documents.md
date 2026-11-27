@@ -1,6 +1,6 @@
 # PBDIGIT-420: GB-1 — Governance's filed documents (the `FiledDocuments` adapter and its development/test binding)
 
-**Status:** `TESTED_AWAITING_REVIEW` (created 2026-11-27 by Session A) · **Implemented and tested** on branch `governance/gb1-filed-documents` (`333d6ac15`). Independent review, Principal acceptance and merge are **pending**. Plan approved and implementation authorised (D-431). · **Context:** Governance · **Kind:** story (first working journey, gate GB-1; needed by S-6c of PBDIGIT-419)
+**Status:** **DONE** (2026-11-27). Accepted for development and test (**D-432**), merged (`ff7adc131`) and verified in the main tree. Production is locked (D-288); signing migration `400500` belongs to PBDIGIT-414. (Created 2026-11-27 by Session A; plan D-431.) · **Context:** Governance · **Kind:** story (first working journey, gate GB-1; needed by S-6c of PBDIGIT-419)
 
 ## Business need
 A party's founding rests on two documents: its **statutes**, and the **decision of its competent body naming the registrar** (D-148).
@@ -43,7 +43,12 @@ A party's founding rests on two documents: its **statutes**, and the **decision 
   - **GB1-7:** concurrent-filing, command and no-routing tests.
 
   Planted faults F5 … F8 caught. **Tests:** Governance PostgreSQL 94 OK; unit + guards 21 OK. The 13 legacy unit errors now have a baseline (identical on main, evidence `15`).
-- [ ] Principal acceptance → merge → main-tree verification (incl. Architecture against a database)
+- [x] **DONE:** accepted (**D-432**), merged (`ff7adc131`, `--no-ff`, no conflict) and verified in the main tree:
+  - Architecture against the database: 431, only the 4 known PBDIGIT-358 failures;
+  - unit 947, of which the 13 errors equal the baseline;
+  - PostgreSQL Governance + Platform + Organisation + Membership 547, of which the 17 failures equal the baseline (PBDIGIT-421). This also closes "regression not re-run after the follow-up".
+
+  Evidence `26`.
 - **Linked:** PBDIGIT-414 (signing Governance organisation migrations, which now includes `400500`); PBDIGIT-421 (17 pre-existing legacy committee test failures found in the regression)
 
 **Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429, D-431 · PBDIGIT-419, PBDIGIT-414, PBDIGIT-421.

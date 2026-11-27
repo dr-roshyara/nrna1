@@ -85,7 +85,7 @@ Let the founding registrar's records be made **outside tests**, in development a
 - [x] Principal: Q-G1 = store the bytes, Q-G2 = TD-1, Q-G3 = include the binding; plan approved; GB-1 go (**D-431**)
 - [ ] Acceptance criterion added by D-431 (G-4): verify, with evidence, that the existing D-288 production lock prevents GB-1 from being enabled in production
 - [x] RED → GREEN (`333d6ac15`, branch `governance/gb1-filed-documents`); G-4 verified (the D-288 manifest refuses `400500`; the store fails without the table)
-- [ ] Independent review → acceptance → merge
+- [x] Independent review (ACCEPT WITH CHANGES, `eea2db49f`) → follow-up (`26c0f717a`) → **accepted (D-432)** → **merged (`ff7adc131`)** → main-tree verified. **Plan COMPLETE.**
 - **Design notes within the plan:**
   - the database CHECKs that the fingerprint equals the sha256 of the stored bytes (G-2 at the persistence boundary);
   - no domain event, because nothing consumes one;
