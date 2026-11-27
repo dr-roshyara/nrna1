@@ -468,7 +468,8 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 - [x] Rev 2.1: the D-356 / D-336 (3) correction (`2e37fc0ab`)
 - [x] Second independent review of Rev 2.1 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; N-1 and N-2 MAJOR — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-1-second-independent-review.md`
 - [x] Rev 2.2 addressing N-1 … N-8 (this revision; §15); story PBDIGIT-416
-- [ ] Focused independent review of Rev 2.2
+- [x] Focused independent review of Rev 2.2 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; R2-1 … R2-5 minor, R2-6 … R2-10 nits; R2-5 asks for the port-shape change to be recorded as a decision — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-2-focused-independent-review.md`
+- [ ] Rev 2.3 addressing R2-1 … R2-10, and the decision record for the two-phase port (each needs a go)
 - [ ] Plan accepted
 - [ ] Per-slice go (P3a, P2, P3b: each separately)
 
