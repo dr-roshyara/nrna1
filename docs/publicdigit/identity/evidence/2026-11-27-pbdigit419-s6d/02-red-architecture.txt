@@ -1,0 +1,27 @@
+# 02 RED — architecture guard tests/Architecture/IdentityRedeemEntryTest.php (no lock class, no controller)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EF                                                                  2 / 2 (100%)
+
+Time: 00:00.020, Memory: 14.00 MB
+
+There was 1 error:
+
+1) Tests\Architecture\IdentityRedeemEntryTest::test_the_lock_opens_only_in_local_or_testing_and_only_when_switched_on
+Error: Class "App\Contexts\Identity\Infrastructure\Http\RedemptionEntryPermitted" not found
+
+<worktree>/tests/Architecture/IdentityRedeemEntryTest.php:25
+
+--
+
+There was 1 failure:
+
+1) Tests\Architecture\IdentityRedeemEntryTest::test_the_controller_uses_only_redeem_claim_and_never_the_database_or_a_log
+Failed asserting that '' [ASCII](length: 0) contains "RedeemClaim" [ASCII](length: 11).
+
+<worktree>/tests/Architecture/IdentityRedeemEntryTest.php:40
+
+ERRORS!
+Tests: 2, Assertions: 1, Errors: 1, Failures: 1, Warnings: 1.

@@ -30,6 +30,7 @@ use App\Contexts\Identity\Infrastructure\RandomClaimCodes;
 use App\Contexts\Identity\Infrastructure\SystemRequestTime;
 use App\Contexts\Identity\Infrastructure\PostgresAccountDirectory;
 use App\Contexts\Identity\Infrastructure\PostgresContextPersonRefs;
+use App\Contexts\Identity\Infrastructure\Http\RedemptionEntryPermitted;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -65,6 +66,9 @@ final class IdentityServiceProvider extends ServiceProvider
         $this->app->bind(RedemptionThrottle::class, static fn (): PostgresRedemptionThrottle => new PostgresRedemptionThrottle(DB::connection(),
             (int) config('identity.redemption_throttle.per_code'), (int) config('identity.redemption_throttle.per_client'),
             (int) config('identity.redemption_throttle.window_seconds'), self::throttleSecret()));
+        // PBDIGIT-419 S-6d (D-244, D-327): the redemption page's lock, read per request (environment and switch)
+        $this->app->bind(RedemptionEntryPermitted::class, static fn ($app): RedemptionEntryPermitted => new RedemptionEntryPermitted(
+            (string) $app->environment(), (bool) config('identity.redemption_entry.enabled')));
     }
 
     /**
@@ -89,5 +93,7 @@ final class IdentityServiceProvider extends ServiceProvider
         $registry = $this->app->make(EventHydratorRegistry::class);
         $registry->register(new ClaimRedeemedHydrator());
         $registry->register(new BindingRefusedHydrator());
+        // PBDIGIT-419 S-6d (plan §15.4): the claim-redemption page (closed outside local / testing, and off by default)
+        $this->loadRoutesFrom(dirname(__DIR__) . '/Http/routes.php');
     }
 }

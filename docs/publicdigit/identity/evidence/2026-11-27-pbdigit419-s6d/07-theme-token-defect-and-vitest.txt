@@ -1,0 +1,15 @@
+# 07 DEFECT FOUND BY AN EXISTING GUARD: ThemeTokens.spec.js counted 605 > 602 undefined-shade uses — the first draft used danger-50/200/800 (only danger-500/600 exist in @theme). Fixed with the canonical Card variant=danger.
+## first full Vitest run
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/js/Architecture/ElectionFrontendArchitectureTest.spec.ts > Frontend Architecture — Constitutional Invariants > Frontend Constitutional Runtime Projection — C.2.4 > Constitutional authority fragmentation — no lifecycle+role combinations > no Vue page derives capability from lifecycle constant + role combination
+AssertionError: expected [ Array(1) ] to deeply equal []
+ FAIL  tests/js/Architecture/ThemeTokens.spec.js > semantic colour classes exist in @theme (A6) > does not add uses of undefined shades
+AssertionError: expected 605 to be less than or equal to 602
+ Test Files  2 failed | 48 passed (50)
+      Tests  2 failed | 507 passed | 3 skipped (512)
+## after the fix
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/js/Architecture/ElectionFrontendArchitectureTest.spec.ts > Frontend Architecture — Constitutional Invariants > Frontend Constitutional Runtime Projection — C.2.4 > Constitutional authority fragmentation — no lifecycle+role combinations > no Vue page derives capability from lifecycle constant + role combination
+ Test Files  1 failed | 49 passed (50)
+      Tests  1 failed | 508 passed | 3 skipped (512)
+## ElectionFrontendArchitectureTest fails identically on the base with every S-6d change stashed (pre-existing, unrelated: Election/Partials/StateMachinePanel.vue)

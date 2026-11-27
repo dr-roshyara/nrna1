@@ -1,0 +1,51 @@
+# 06 planted faults: Q1 lock ignores the environment; Q2 page renders the server text; Q3 controller returns the refusal reason — each caught, all reverted by deliberate Edit
+## Q1 (lock ignores environment) — architecture guard
+1) Tests\Architecture\IdentityRedeemEntryTest::test_the_lock_opens_only_in_local_or_testing_and_only_when_switched_on
+Tests: 2, Assertions: 7, Failures: 1.
+## Q2 (page shows the server text) — Vue spec
+     × shows its own neutral message for any refusal, never the server text, and announces it 12ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 7 passed (8)
+## feature run with Q1+Q3 planted
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDFFDDF                                                        10 / 10 (100%)
+
+Time: 00:09.903, Memory: 28.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_wrong_malformed_expired_and_used_codes_get_the_same_neutral_message_and_bind_nothing
+Failed asserting that an array contains 'The code could not be redeemed.'.
+
+The following errors occurred during the last request:
+
+not-redeemable
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1644
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:153
+
+2) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_after_too_many_failures_the_message_is_still_the_same_and_a_valid_code_is_not_redeemed
+Failed asserting that an array contains 'The code could not be redeemed.'.
+
+The following errors occurred during the last request:
+
+throttled
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1644
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:169
+
+3) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_in_production_both_routes_answer_not_found_even_when_switched_on
+GET → 
+Failed asserting that 200 is identical to 404.
+
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:206
+
+FAILURES!
+Tests: 10, Assertions: 44, Failures: 3, Deprecations: 1.

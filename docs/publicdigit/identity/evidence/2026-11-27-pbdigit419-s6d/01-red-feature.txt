@@ -1,0 +1,81 @@
+# 01 RED — feature tests (isolated PostgreSQL 15), before any S-6d code: 8 of 10 fail (no routes); the two lock tests pass vacuously (a missing route is also 404) — their proof is planted fault Q1 (06)
+# (two earlier attempts did not load: helpers named count()/post() collided with PHPUnit/Laravel methods; renamed)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+FFFFFFFFDD                                                        10 / 10 (100%)
+
+Time: 00:09.427, Memory: 26.00 MB
+
+There were 8 failures:
+
+1) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_a_guest_is_sent_to_sign_in_and_nothing_is_redeemed
+Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:200
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:90
+
+2) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_a_signed_in_person_sees_the_redeem_page
+Expected response status code [200] but received 404.
+Failed asserting that 404 is identical to 200.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:99
+
+3) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_both_routes_are_in_the_web_group_behind_sign_in_and_verification
+identity.claims.redeem: web
+Failed asserting that an array contains 'web'.
+
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:108
+
+4) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_the_founding_registrars_bootstrap_code_binds_r_and_the_page_says_so
+Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:200
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:120
+
+5) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_an_ordinary_code_binds_too
+Expected response status code [201, 301, 302, 303, 307, 308] but received 404.
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:200
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:130
+
+6) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_wrong_malformed_expired_and_used_codes_get_the_same_neutral_message_and_bind_nothing
+Session is missing expected key [success].
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:141
+
+7) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_after_too_many_failures_the_message_is_still_the_same_and_a_valid_code_is_not_redeemed
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:169
+
+8) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_the_typed_code_is_never_kept_in_the_session
+Session is missing expected key [errors].
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1547
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1634
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:181
+
+FAILURES!
+Tests: 10, Assertions: 14, Failures: 8, Deprecations: 1.

@@ -32,4 +32,12 @@ return [
     'bootstrap_claims' => [
         'enabled' => (bool) env('IDENTITY_BOOTSTRAP_CLAIMS_ENABLED', false),
     ],
+
+    /*
+     * PBDIGIT-419 S-6d (plan §15.4; D-244, D-327): the claim-redemption page `/identity/claims/redeem`. Off by default.
+     * Even when on, it is open ONLY in `local` and `testing`; anywhere else it answers 404 (RedemptionEntryPermitted).
+     */
+    'redemption_entry' => [
+        'enabled' => (bool) env('IDENTITY_REDEMPTION_ENTRY_ENABLED', false),
+    ],
 ];

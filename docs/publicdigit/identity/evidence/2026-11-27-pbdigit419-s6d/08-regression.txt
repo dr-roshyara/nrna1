@@ -1,0 +1,21 @@
+# 08 regression
+## unit Identity + Platform (--no-configuration)
+OK (243 tests, 655 assertions)
+## Architecture suite (worktree): no failures; every error is the worktree baseline SQLSTATE 08006 connection error
+Tests: 429, Assertions: 2562, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+## PostgreSQL: tests/Feature/Contexts/Identity tests/Feature/Contexts/Platform
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 247 ( 25%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..DDDDDDDDDDDDDDDDDD 126 / 247 ( 51%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 247 ( 76%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD      247 / 247 (100%)
+
+Time: 03:58.109, Memory: 34.00 MB
+
+OK, but there were issues!
+Tests: 247, Assertions: 1208, Deprecations: 1.

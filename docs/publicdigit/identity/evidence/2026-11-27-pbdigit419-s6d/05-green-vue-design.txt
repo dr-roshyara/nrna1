@@ -1,0 +1,15 @@
+# 05 GREEN — Vue spec (8) and design-check (91 violations, equal to the main tree's 91; none in the new files)
+
+ RUN  v4.0.18 <worktree>
+
+ ✓ resources/js/Pages/Identity/RedeemClaim.spec.js (8 tests) 84ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  21:40:41
+   Duration  825ms (transform 215ms, setup 0ms, import 300ms, tests 84ms, environment 323ms)
+
+  Status:    🚀 POST-MIGRATION (91 ≤ 150)
+  Blocking:  Soft (pre-commit warnings)
+
+✅ All checks passed! (91 violations, threshold: 150)
