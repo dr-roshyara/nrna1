@@ -34,7 +34,7 @@ Orientation in the corpus: S0167 (`docs/knowledgeos/brainstorming/_misc/20260819
    - policy;
    - history.
 
-   The corpus may add primitives or remove some.
+   The corpus may add primitives or remove some. *Restated (the Principal, 2026-11-27; §9.22.6, option (ii)): the primitives are the record's kinds and fields with the axiom set A_T; the concepts above are kept as an index over them.*
 2. **The laws between them:** invariants, derivations, what follows from what, and what is impossible.
 3. **The boundary:** what is kernel (stable, minimal, independent of AI, tools and products) and what is application (it changes, and builds on the kernel).
 4. **The open forks,** stated precisely enough to decide them.
@@ -43,7 +43,7 @@ Orientation in the corpus: S0167 (`docs/knowledgeos/brainstorming/_misc/20260819
 ## The test for every concept and every source
 
 - Does it belong to the **kernel** or to an **application**? Mark it.
-- Is it **minimal**? A primitive must not be derivable from other primitives.
+- Is it **minimal**? A primitive must not be derivable from other primitives. *For the primitives as restated (2026-11-27): field minimality (settled for Req's core by Question O (c), §9.21) and the independence of A_T's members (open).*
 - Is it **stable**? Would it survive a change of AI model, tool or product?
 - Does it answer part of the central question (validity, ownership, trust)?
 - *Candidate operational form of the first test (direction, EXT-008 L249–254; KR-06, EXT-010 L338; not yet adopted):* "Can higher-level applications preserve the kernel's defining invariants without this capability?" If yes, probably outside the kernel; if no, a kernel candidate (EXT-008 L252–254). It is three separate questions, which must not be merged (review EXT-DIRECTION, finding 3):
