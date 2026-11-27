@@ -1,5 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS mandatory engineering path): EKS-57/58/59 committed; audit EKS-66 delivered; EKS-60+ PAUSED for Principal acceptance
+*Written by Claude on the Principal's instructions of 2026-11-27. State only; it creates no authority. Additive.*
+- **Plan:** `docs/eks/architecture/brainstorming/20261127-0924-eks-architecture-harness-mandatory-path-plan.md` (rev 2) · backlog `docs/knowledgeos/backlog/EKS-57…69` · code `scripts/knowledgeos/governance/engineering_path/` (Python, hexagonal, advisory only) · guides `developer_guide/engineering_path/`.
+- **Done:**
+  - EKS-57 review (`a1c8e3039`).
+  - EKS-58 principle registry (`bc58c2bb4`).
+  - EKS-59 risk tiers (`b151b4c24`).
+  - EKS-66 audit (`docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`).
+- **Audit proposes:** EKS-58 **RETURN FOR CORRECTION** (registry semantics; book-verified drift; 2 untested security guards) · EKS-59 **ACCEPTED WITH CONDITIONS** · **EKS-60 stays paused.**
+- **Next (needs the Principal):** accept or return the audit; authorise EKS-67/69; decide EKS-68. **Rhythm (accepted): increment → independent audit → Principal acceptance → next increment.**
+- **Blocked:** EKS-62 trust · EKS-63 workflow-state boundary · EKS-64 blocking · EKS-65 ARB.
+
 ## 📍 UPDATE (2026-11-07, PublicDigit Social Contribution initiative): Phase 0 approved; PBDIGIT-335 BLOCKED; decision package committed; Phase 1 not authorised
 *Written by Claude (Session A, DDD architect) on the Principal's instruction of 2026-11-07. State only; it creates no authority. Additive; the blocks below are unchanged.*
 - **Target [PD]:** `nrna1` only. `public-digit` and `election` are reference sources (register S1–S15, plan §5.5; method Reference → Extract → Classify → Evaluate → Rewrite at the authorised phase).

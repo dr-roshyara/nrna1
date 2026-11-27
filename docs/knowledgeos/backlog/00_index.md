@@ -56,6 +56,12 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-63](EKS-63-change-contract-workflow-state-integration.md) | Hold change-contract lifecycle in the existing workflow-state engine | **BLOCKED** · boundary amendment | architecture (reuse) |
 | [EKS-64](EKS-64-blocking-enforcement-of-the-engineering-path.md) | Blocking enforcement of the engineering path (Increment 4) | **BLOCKED** · EKS-62/63, D-2, pilot evidence | governance enforcement |
 | [EKS-65](EKS-65-standards-text-for-the-engineering-path.md) | Standards text for the engineering path (EP-03 step 0, tiers, freeze exception) | **BLOCKED** · ARB | governance |
+| [EKS-66](EKS-66-independent-audit-of-eks-58-and-eks-59.md) | Independent audit of EKS-58 and EKS-59 before any further increment | **DONE** 2026-11-27 · ACCEPTANCE pending | verification / audit |
+| [EKS-67](EKS-67-principle-registry-semantic-correction.md) | Principle registry: semantic correction (returned from audit) | BACKLOG · needs authorisation | correction |
+| [EKS-68](EKS-68-test-presence-observer-scope-for-engineering-tooling.md) | Should the test-presence observer see engineering tooling (Python under `scripts/`)? | BACKLOG · needs decision | verification-instrument scope |
+| [EKS-69](EKS-69-eks-59-acceptance-conditions.md) | EKS-59 acceptance conditions: tier rules review and guard-change discipline | BACKLOG · needs authorisation | correction + governance |
+
+**EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
 **EKS-57…65 added 2026-11-27** on the Principal's act accepting the *Principal DDD Architect Review* of the mandatory-engineering-path plan (*"I accept the recommendations … Implementation is allowed only with the strict TDD first approach"*). EKS-58…61 are authorised as **advisory** increments only. Plan: `docs/eks/architecture/brainstorming/20261127-0924-eks-architecture-harness-mandatory-path-plan.md` (rev 2).
 
