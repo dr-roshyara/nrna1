@@ -1,0 +1,15 @@
+PostgreSQL regression in the isolated harness (the organisation migration set now includes the calendar migration).
+1) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar tests/Feature/Contexts/Governance/Organisational
+Tests: 110, Assertions: 462, Deprecations: 1.
+2) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Membership/Organisational
+Tests: 256, Assertions: 17415, Deprecations: 1.
+
+Harness record of run 1 (credentials never written):
+commit: b64cace646f7ea67fb03f316608bcc5de1dc43ed
+image: docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+image_digest: sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+server_version: 15.19 (Debian 15.19-1.pgdg13+2)
+system_identifier: 7712855932892041250
+platform_databases: platform_pg_central,platform_pg_org_a,platform_pg_org_b,platform_pg_org_c
+host: 127.0.0.1 (port published at random)
+started: 2026-11-27T15:20:16+01:00

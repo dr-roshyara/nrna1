@@ -1,0 +1,13 @@
+Step 2 GREEN (PostgreSQL harness). Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar
+OK, but there were issues!
+Tests: 29, Assertions: 83, Deprecations: 1.
+
+Harness record (credentials are never written):
+commit: b64cace646f7ea67fb03f316608bcc5de1dc43ed
+image: docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+image_digest: sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+server_version: 15.19 (Debian 15.19-1.pgdg13+2)
+system_identifier: 7712854102149582882
+platform_databases: platform_pg_central,platform_pg_org_a,platform_pg_org_b,platform_pg_org_c
+host: 127.0.0.1 (port published at random)
+started: 2026-11-27T15:13:10+01:00

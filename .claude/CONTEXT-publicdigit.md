@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2 implemented in a worktree (PBDIGIT-416)**
+- **Branch:** `organisation/pl13-p2-calendar-store` (worktree `../nrna1-pl13-p2`), base `b64cace64`.
+- **What:** the Organisation calendar store (migration `…_500100`), IANA rules, the database clock, `today()`, `OrganisationServiceProvider`; guide `organisation/03`; evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/`.
+- **Next (each a separate go):**
+  1. an independent review;
+  2. Principal acceptance;
+  3. a merge go.
+- **P3b NOT authorised. Manifest untouched (PBDIGIT-414). DB-4 still open.**
+
 ## 📍 NOTE (2026-11-27, EKS session): **PBDIGIT-417 taken** (renewal-reminder mailable missing; recorded only, not authorised; from EKS-73 run 1). PBDIGIT-415 gained a further finding (status vocabulary). **Next free: PBDIGIT-418.**
 
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P3a MERGED (`3ef8b165b`) and verified in the main tree (PBDIGIT-416)**

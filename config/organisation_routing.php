@@ -22,6 +22,7 @@ return [
         dirname(__DIR__) . '/database/migrations/organisation',
         dirname(__DIR__) . '/app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations',
         dirname(__DIR__) . '/app/Contexts/Governance/Infrastructure/Database/OrganisationMigrations',
+        dirname(__DIR__) . '/app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations',   // PL-13 P2
     ],
 
     /*

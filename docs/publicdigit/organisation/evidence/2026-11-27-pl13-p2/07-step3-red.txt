@@ -1,0 +1,16 @@
+Step 3 RED.
+(a) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/OrganisationCalendarNoLegacyTimezoneTest.php   (the legacy-column guard: expected to pass at once — no code reads the column; its self-test proves detection)
+Tests: 2, Assertions: 7, Failures: 1.
+
+(b) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar/OrganisationServiceProviderTest.php
+Tests: 3, Assertions: 2, Errors: 1, Failures: 1, Deprecations: 1.
+1) Tests\Feature\Contexts\Organisation\Calendar\OrganisationServiceProviderTest::test_the_calendar_ports_resolve_to_the_p2_adapters
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository] is not i
+--
+1) Tests\Feature\Contexts\Organisation\Calendar\OrganisationServiceProviderTest::test_the_provider_is_registered
+Failed asserting that null is not null.
+
+(a) correction before GREEN: the first run flagged app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php for
+    '$stored->timeZone' (the domain property) because the pattern was case-insensitive. The legacy column is lowercase 'timezone':
+    the pattern is now case-sensitive and a self-test proves '->timeZone' is not flagged. Re-run, command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/OrganisationCalendarNoLegacyTimezoneTest.php
+OK (2 tests, 8 assertions)

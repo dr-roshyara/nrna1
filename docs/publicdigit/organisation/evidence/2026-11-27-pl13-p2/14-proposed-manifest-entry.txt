@@ -1,0 +1,7 @@
+PROPOSED migration-approval manifest entry (plan Rev 2.3 §8, N-2). NOT written to database/migration-approvals/manifest.json.
+Adding it belongs to PBDIGIT-414 (or an authorised successor), with the D-288 (A) readiness review; signing to the Human Arb Chief (D-254).
+  set:    organisation
+  path:   app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_27_500100_create_organisation_calendar.php
+  sha256: 717b24fc883eec5afd7f5367a28924d7ae768ba374eda31098f7f5363c10b56a
+
+manifest.json unchanged in this slice: 0 changed files

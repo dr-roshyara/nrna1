@@ -1,0 +1,27 @@
+ M .claude/CONTEXT-publicdigit.md
+ M app/Contexts/Organisation/Application/Calendar/EstablishTimeZoneHandler.php
+ M app/Contexts/Organisation/Application/Calendar/Ports/OrganisationClock.php
+ M app/Contexts/Organisation/Application/Calendar/Ports/ZoneRules.php
+ M app/Contexts/Organisation/Application/Calendar/RecordEstablishedExistenceHandler.php
+ M app/Contexts/Organisation/Application/Published/CalendarRefusal.php
+ M app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php
+ M bootstrap/cache/services.php
+ M config/app.php
+ M config/organisation_routing.php
+ M developer_guide/organisation/00_index.md
+ M docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md
+ M docs/publicdigit/DEVELOPMENT-STATUS.md
+ M docs/publicdigit/backlog/PBDIGIT-416-pl-13-p2-p3-organisation-calendar-store-and-governance-day.md
+ M docs/publicdigit/implementation-roadmap.md
+ M tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php
+?? app/Contexts/Organisation/Application/Calendar/Ports/ZoneRulesUnusable.php
+?? app/Contexts/Organisation/Infrastructure/
+?? developer_guide/organisation/03_pl13_p2_organisation_calendar_store.md
+?? docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/
+?? tests/Architecture/OrganisationCalendarNoLegacyTimezoneTest.php
+?? tests/Feature/Contexts/Organisation/
+?? tests/Unit/Contexts/Organisation/Calendar/Application/CalendarClockFailureTest.php
+?? tests/Unit/Contexts/Organisation/Calendar/Doubles/FailingClock.php
+?? tests/Unit/Contexts/Organisation/Calendar/Doubles/SpyLogger.php
+?? tests/Unit/Contexts/Organisation/Calendar/Infrastructure/
+?? tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarTodayTest.php

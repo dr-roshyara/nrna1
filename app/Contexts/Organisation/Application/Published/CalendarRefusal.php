@@ -9,7 +9,10 @@ namespace App\Contexts\Organisation\Application\Published;
  *
  * - NotEstablished: the fact is not recorded for this organisation.
  * - BeforeCalendar: the instant is before the organisation's first time zone was established (D-374).
- * - Unavailable: the store could not be read.
+ * - Unavailable: the answer cannot be produced now: the store or clock could not be read, or the stored zone or date
+ *   is not usable with the installed zone rules; an operator must look. (Widened by PL-13 P2, a named change to this
+ *   published contract, plan Rev 2.3 §3 P2, N-5: one value, not a new dimension — every consumer reacts the same way,
+ *   undetermined, never a default.)
  */
 enum CalendarRefusal: string
 {

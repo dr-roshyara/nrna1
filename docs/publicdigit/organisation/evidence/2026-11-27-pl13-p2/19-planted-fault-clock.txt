@@ -1,0 +1,9 @@
+Planted fault for the clock (review P2-4; plan §7 P2-8), by a manual edit of OrganisationDatabaseClock::now():
+  the returned instant is the APPLICATION SERVER's clock (microtime) instead of the database reading.
+  planted line: 47:        return Instant::fromEpochMicros((int) (microtime(true) * 1_000_000));
+Mechanism: the unit test's routed connection returns a fixed past instant (2001-09-09T01:46:40Z); the server's clock cannot match it.
+(The PostgreSQL bracket test cannot detect this: the harness container shares the host's clock, as the reviewer noted.)
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Calendar/Infrastructure/OrganisationDatabaseClockTest.php
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\OrganisationDatabaseClockTest::test_now_is_the_value_the_routed_organisation_database_returns
+Failed asserting that 1795790802949161 is identical to 1000000000000000.
+Tests: 4, Assertions: 5, Failures: 1.

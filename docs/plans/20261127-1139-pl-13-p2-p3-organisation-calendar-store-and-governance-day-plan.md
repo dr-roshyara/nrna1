@@ -4,7 +4,8 @@
 **ACCEPTED (Rev 2.3; D-421, 2026-11-27) — IMPLEMENTATION NOT AUTHORISED.**
 - The two-phase `UnitsAsAt` contract is decision **D-420**.
 - **P3a:** go given 2026-11-27; implemented and tested in worktree branch `governance/pl13-p3a-governance-days`; independent review ACCEPT WITH CHANGES, with its findings addressed; **ACCEPTED for development and test (D-422); MERGED into `election-flow-updated` (`3ef8b165b`) and verified in the main tree (Architecture: only the 4 known PBDIGIT-358 failures).**
-- **P2 and P3b: not authorised; each needs its own GO.**
+- **P2:** go given 2026-11-27; implemented and tested in worktree branch `organisation/pl13-p2-calendar-store` (guide `organisation/03`); **independent review and Principal acceptance pending; merge NOT authorised.**
+- **P3b: not authorised; it needs its own GO.**
 - *(Note from the review follow-up, P3a-2: I-2's exemption for `DateOrdinal` is not used. That file contains nothing the guard forbids, so the guard scans it; an exemption is a permission, not an obligation.)*
 
 *(Until 2026-11-27 this plan was a candidate: "CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED".)*
@@ -511,8 +512,16 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 - [x] Focused independent review of Rev 2.2 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; R2-1 … R2-5 minor, R2-6 … R2-10 nits; R2-5 asks for the port-shape change to be recorded as a decision — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-2-focused-independent-review.md`
 - [x] Rev 2.3 addressing R2-1 … R2-10 (this revision; §17), with the draft decision in §16
 - [x] Plan accepted (**D-421**) and the two-phase port recorded as **D-420** (the Principal, 2026-11-27; register §11.219)
-- [x] P3a go (the Principal, 2026-11-27) → implemented and tested in worktree branch `governance/pl13-p3a-governance-days` (guide `governance/24`); **independent review and acceptance pending; merge NOT authorised**
-- [ ] P2 go; P3b go (each separately)
+- [x] P3a go (the Principal, 2026-11-27) → implemented and tested in worktree branch `governance/pl13-p3a-governance-days` (guide `governance/24`); accepted (D-422) and merged (`3ef8b165b`)
+- [x] P2 go (the Principal, 2026-11-27) → implemented and tested in worktree branch `organisation/pl13-p2-calendar-store` (guide `organisation/03`); independent review and acceptance pending; merge NOT authorised.
+  - **Implementation note, a deviation from §3 P2 forced by the code:** one `RoutedOrganisationCalendarStore` is impossible, because both P1 ports declare `find(TenantId)` with different return types. There are two routed adapters instead (`RoutedOrganisationTimeZoneRepository`, `RoutedEstablishedExistenceRepository`), with the same routing rule.
+  - **Also:** both writes run in a transaction, because of Laravel's reconnect-and-retry outside one (evidence `05`).
+  - **Independent review of P2** (`6ac6b07a7`): ACCEPT WITH CHANGES; P2-1 (TRUNCATE) major, P2-2 … P2-10 minor or nit. All fixed in the worktree follow-up, test-first. The clock planted fault of §7 P2-8 is now recorded (evidence `19`, `20`). The follow-up's paths are tier R1.
+  - **Notes from the follow-up:**
+    - **I-3's "nothing is rewritten"** is enforced by the database (append-only, TRUNCATE included). **The version / settings coupling is enforced by the repository only** (P2-3).
+    - **The repository does not itself check a non-increasing `effective_from`:** the domain's `change()` refuses it before, and the trigger after (P2-9).
+- [ ] P2: Principal acceptance → merge (each a separate go)
+- [ ] P3b go
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
 | Finding | Resolution | Where |

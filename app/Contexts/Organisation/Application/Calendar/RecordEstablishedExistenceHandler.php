@@ -34,7 +34,11 @@ final class RecordEstablishedExistenceHandler
 
     public function handle(RecordEstablishedExistence $command): CalendarCommandOutcome
     {
-        $at = $this->clock->now();
+        try {
+            $at = $this->clock->now();   // PL-13 P2: the organisation database's clock (D-418) can fail; nothing is written (F-6b)
+        } catch (CalendarStoreUnavailable) {
+            return CalendarCommandOutcome::Unavailable;
+        }
 
         if (!$this->authority->mayRecord($command->organisation, $command->actor, CalendarAct::RecordEstablishedExistence)) {
             return CalendarCommandOutcome::NotAuthorised;

@@ -1,0 +1,40 @@
+Step 1 RED (unit: zone rules, today(), clock failures, database clock). Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Calendar/Infrastructure tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarTodayTest.php tests/Unit/Contexts/Organisation/Calendar/Application/CalendarClockFailureTest.php
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\OrganisationDatabaseClockTest::test_now_is_the_value_the_routed_organisation_database_returns
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\OrganisationDatabaseClock" not found
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_a_tzdb_identifier_is_known_and_a_made_up_or_offset_text_is_not
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_the_local_date_follows_the_zone_not_utc
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+4) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_daylight_saving_changes_the_local_midnight
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+5) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_the_date_line_gives_different_dates_for_the_same_instant
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+6) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_microseconds_before_the_epoch_are_floored_not_truncated
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+7) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_a_zone_no_longer_in_the_installed_tzdb_is_unusable_with_one_operator_warning
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+8) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_a_local_year_outside_1_to_9999_is_unusable_with_one_operator_warning
+Error: Class "App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules" not found
+9) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_today_is_the_local_date_at_the_clock_reading_and_the_clock_is_read_once
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+10) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_a_clock_moved_across_local_midnight_changes_today
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+11) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_no_zone_established_is_not_established_and_the_clock_is_not_read
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+12) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_a_clock_reading_before_the_calendar_is_before_calendar
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+13) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_an_unreadable_store_or_clock_is_unavailable
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+14) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_a_zone_the_installed_rules_cannot_use_is_unavailable_for_today_and_for_local_d
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+15) Tests\Unit\Contexts\Organisation\Calendar\Published\OrganisationCalendarTodayTest::test_today_for_an_organisation_that_is_not_routed_propagates_before_any_clock_read
+Error: Call to undefined method App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery::today()
+16) Tests\Unit\Contexts\Organisation\Calendar\Application\CalendarClockFailureTest::test_establishing_a_time_zone_with_an_unreadable_clock_is_unavailable_and_writes_nothi
+17) Tests\Unit\Contexts\Organisation\Calendar\Application\CalendarClockFailureTest::test_recording_established_existence_with_an_unreadable_clock_is_unavailable_and_write
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\OrganisationDatabaseClockTest::test_a_database_that_cannot_be_read_is_calendar_store_unavailable
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Organisation\Application\Calendar\CalendarStoreUnavailable". Message was: "Class 
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\OrganisationDatabaseClockTest::test_outside_a_routed_operation_there_is_no_organisation_clock
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "Class 
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\OrganisationDatabaseClockTest::test_a_connection_routing_refusal_propagates
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "Class 
+Tests: 21, Assertions: 5, Errors: 17, Failures: 3.

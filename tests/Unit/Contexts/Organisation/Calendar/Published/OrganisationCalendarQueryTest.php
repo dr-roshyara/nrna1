@@ -20,6 +20,7 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use PHPUnit\Framework\TestCase;
 use Tests\Unit\Contexts\Organisation\Calendar\CalendarFixtures as F;
 use Tests\Unit\Contexts\Organisation\Calendar\Doubles\FixedOffsetZoneRules;
+use Tests\Unit\Contexts\Organisation\Calendar\Doubles\IncrementingClock;
 use Tests\Unit\Contexts\Organisation\Calendar\Doubles\InMemoryEstablishedExistenceRepository;
 use Tests\Unit\Contexts\Organisation\Calendar\Doubles\InMemoryOrganisationTimeZoneRepository;
 
@@ -37,7 +38,8 @@ final class OrganisationCalendarQueryTest extends TestCase
 
     private function query(): OrganisationCalendarQuery
     {
-        return new OrganisationCalendarQuery($this->zones, $this->existences, new FixedOffsetZoneRules());
+        // PL-13 P2: the constructor gained the organisation clock (for today(); these P1 tests do not read it)
+        return new OrganisationCalendarQuery($this->zones, $this->existences, new FixedOffsetZoneRules(), new IncrementingClock(0));
     }
 
     private function establish(TenantId $org, string $zone, string $atIso = '2026-01-10T12:00:00Z'): OrganisationTimeZone

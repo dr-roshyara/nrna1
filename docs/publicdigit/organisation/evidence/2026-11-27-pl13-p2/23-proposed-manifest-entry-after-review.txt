@@ -1,0 +1,7 @@
+PROPOSED migration-approval manifest entry, RE-RECORDED after the review follow-up (P2-1 TRUNCATE triggers; P2-3 / P2-8 docblock).
+Supersedes the hash in 14 (kept unchanged as history). NOT written to database/migration-approvals/manifest.json;
+adding it belongs to PBDIGIT-414 (or a successor) with the D-288 (A) readiness review; signing to the Human Arb Chief (D-254).
+  set:    organisation
+  path:   app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_27_500100_create_organisation_calendar.php
+  sha256: 40d663c4170962ec5e5c031be790d808406b1de6fec85b9e02c5db94b2805021
+manifest.json changed since base b64cace64: 0 files

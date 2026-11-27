@@ -1,0 +1,6 @@
+Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture (worktree: no .env, no database)
+Tests: 401, Assertions: 2381, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Errors by cause:
+     72 Illuminate\Database\QueryException: SQLSTATE[08006] [7] connection to server at 
+Failures (not errors):
+0

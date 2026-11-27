@@ -1,0 +1,21 @@
+Review follow-up GREEN.
+Test correction before this run (after 17): the primary-key test's repeated 'setting 1' row carried a reason, so the check
+(seq = 1) = (reason IS NULL) refused it (23514) before the key; it now uses an otherwise valid first setting, so only the key can refuse.
+Also removed: the empty assertTrue(class_exists(...)) in OrganisationCalendarTodayTest (review P2-10 c).
+
+(a) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation
+OK (88 tests, 256 assertions)
+
+(b) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar
+Tests: 40, Assertions: 120, Errors: 1, Deprecations: 1.
+1) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarFailureAndRoutingTest::test_an_unreachable_store_is_unavailable_for_every_method
+InvalidArgumentException: Database connection [pl13-p2-unreachable] not configured.
+
+
+Finding during GREEN (P2-6 at work): with the catch-all narrowed, test_an_unreachable_store_is_unavailable_for_every_method
+errored with InvalidArgumentException 'Database connection [pl13-p2-unreachable] not configured.' Cause: the test built its broken
+connection with DB::connectUsing; on 'connection refused' Laravel reconnects BY NAME, found no configuration and threw. The old
+catch-all had turned that configuration error into CalendarStoreUnavailable, so the test passed for the wrong reason.
+Fix (test only): OrganisationCalendarPostgresTestCase::unreachable() registers the connection in the configuration, so the failure
+is a genuine network refusal (QueryException / PDOException); used by both unreachable-store tests. Re-run, same command:
+Tests: 40, Assertions: 124, Deprecations: 1.

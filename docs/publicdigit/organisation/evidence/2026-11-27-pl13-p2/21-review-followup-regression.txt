@@ -1,0 +1,22 @@
+Regression after the review follow-up.
+1) Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational tests/Unit/Contexts/Governance/Domain tests/Unit/Contexts/Governance/Infrastructure/Organisational
+OK (621 tests, 13498 assertions)
+
+2) Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   (worktree: no .env, no database)
+Tests: 403, Assertions: 2390, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Failing test ids identical to the baseline 00b: YES
+
+3) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar tests/Feature/Contexts/Governance/Organisational
+Tests: 117, Assertions: 495, Deprecations: 1.
+4) Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Membership/Organisational
+Tests: 256, Assertions: 17405, Deprecations: 1.
+
+Harness record of run 3 (credentials never written):
+commit: 42ac0bd1986e989c9ac7ba7e1dcda50f9d624a43
+image: docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+image_digest: sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+server_version: 15.19 (Debian 15.19-1.pgdg13+2)
+system_identifier: 7712862898497454114
+platform_databases: platform_pg_central,platform_pg_org_a,platform_pg_org_b,platform_pg_org_c
+host: 127.0.0.1 (port published at random)
+started: 2026-11-27T15:47:18+01:00

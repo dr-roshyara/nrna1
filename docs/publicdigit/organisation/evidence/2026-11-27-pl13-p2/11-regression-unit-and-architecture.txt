@@ -1,0 +1,20 @@
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation
+OK (84 tests, 251 assertions)
+
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational tests/Unit/Contexts/Governance/Domain tests/Unit/Contexts/Governance/Infrastructure/Organisational
+OK (621 tests, 13498 assertions)
+
+Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   (worktree: no .env, no database)
+Tests: 403, Assertions: 2390, Errors: 72, Failures: 1, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Errors by cause:
+      1 Failed asserting that two arrays are identical.
+     72 Illuminate\Database\QueryException: SQLSTATE[08006] [7] connection to server at 
+Failing test ids identical to the baseline 00b: NO
+67a68
+> Tests\Architecture\OrganisationMigrationSetTest::test_t10_organisation_migrations_reference_only_organisation_tables_and_no_connection
+
+Finding: OrganisationMigrationSetTest t10 (a text check that every referenced table is created by the organisation set) read
+'extract(year FROM established_on)' in the existence CHECK as a reference to a table 'established_on'. Fixed in the MIGRATION, not the guard:
+the CHECK is now 'established_on BETWEEN DATE ''0001-01-01'' AND DATE ''9999-12-31''' (the same rule: PostgreSQL dates before year 1 are BC).
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/OrganisationMigrationSetTest.php
+OK (4 tests, 24 assertions)

@@ -1,0 +1,3 @@
+Step 1 GREEN (the whole Organisation unit suite: P1 + the new P2 unit tests). Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation
+OK (84 tests, 251 assertions)
+tzdb version (PHP): 2026.3

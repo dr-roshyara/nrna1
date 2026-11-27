@@ -1,0 +1,37 @@
+Tested files (tracked changes and new files under app/, tests/, config/):
+app/Contexts/Organisation/Application/Calendar/EstablishTimeZoneHandler.php
+app/Contexts/Organisation/Application/Calendar/Ports/OrganisationClock.php
+app/Contexts/Organisation/Application/Calendar/Ports/ZoneRules.php
+app/Contexts/Organisation/Application/Calendar/RecordEstablishedExistenceHandler.php
+app/Contexts/Organisation/Application/Published/CalendarRefusal.php
+app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php
+config/app.php
+config/organisation_routing.php
+tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarQueryTest.php
+app/Contexts/Organisation/Application/Calendar/Ports/ZoneRulesUnusable.php
+app/Contexts/Organisation/Infrastructure/Calendar/OrganisationDatabaseClock.php
+app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php
+app/Contexts/Organisation/Infrastructure/Calendar/PostgresEstablishedExistenceRepository.php
+app/Contexts/Organisation/Infrastructure/Calendar/PostgresOrganisationTimeZoneRepository.php
+app/Contexts/Organisation/Infrastructure/Calendar/RoutedEstablishedExistenceRepository.php
+app/Contexts/Organisation/Infrastructure/Calendar/RoutedOrganisationTimeZoneRepository.php
+app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_27_500100_create_organisation_calendar.php
+app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php
+tests/Architecture/OrganisationCalendarNoLegacyTimezoneTest.php
+tests/Feature/Contexts/Organisation/Calendar/OrganisationCalendarPostgresTestCase.php
+tests/Feature/Contexts/Organisation/Calendar/OrganisationServiceProviderTest.php
+tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarFailureAndRoutingTest.php
+tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarRepositoryTest.php
+tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarSchemaTest.php
+tests/Feature/Contexts/Organisation/Calendar/PostgresOrganisationCalendarQueryTest.php
+tests/Feature/Contexts/Organisation/Calendar/TestRouting.php
+tests/Unit/Contexts/Organisation/Calendar/Application/CalendarClockFailureTest.php
+tests/Unit/Contexts/Organisation/Calendar/Doubles/FailingClock.php
+tests/Unit/Contexts/Organisation/Calendar/Doubles/SpyLogger.php
+tests/Unit/Contexts/Organisation/Calendar/Infrastructure/OrganisationDatabaseClockTest.php
+tests/Unit/Contexts/Organisation/Calendar/Infrastructure/PhpIanaZoneRulesTest.php
+tests/Unit/Contexts/Organisation/Calendar/Published/OrganisationCalendarTodayTest.php
+Hash (pre-commit recipe):
+57505b637b16118da9b7f8f87c54582f68c06c79e6f344898445fd71673fea7d  -
+Reproduced:
+57505b637b16118da9b7f8f87c54582f68c06c79e6f344898445fd71673fea7d  -
