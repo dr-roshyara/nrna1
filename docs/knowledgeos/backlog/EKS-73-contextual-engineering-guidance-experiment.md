@@ -1,7 +1,7 @@
 # EKS-73 — Contextual engineering guidance experiment (does PKS + EKS context improve an agent's engineering decision?)
 
 **Raised:** 2026-11-27 · **Source:** the Principal DDD Architect's review of the EKS/PKS validation design, *"APPROVE WITH REVISIONS"* (accepted by the Principal) · **Class:** validation experiment (no tooling, no code)
-**Status:** **RUN 1 + VARIANCE CHECK DONE** 2026-11-27 · result: *supportive on delivery (D-160 surfaced 3/3 with card, 0/3 without), mixed on application (framing 2/3 vs 0/3)*; no adoption · **awaiting the Principal:** close EKS-73, or one prospective trial (variance report §9)
+**Status:** **CLOSED** 2026-11-27 by the Principal DDD Architect: *supportive on delivery, mixed on application; no adoption.* Reports and evidence preserved as historical records
 **Protocol:** `docs/eks/architecture/brainstorming/20261127-1406-contextual-engineering-guidance-experiment-protocol.md`
 
 ## The problem, in business terms
@@ -45,4 +45,13 @@ Gap analysis `20261127-1350-eks-vision-to-implementation-gap-analysis.md` §4 ·
 - [x] Exactly four new plan-only sessions (2 per arm), same snapshot, task and card; 0 live-repository tool calls; worktree unmodified, then removed.
 - [x] Coding rules fixed before results; blind evaluation; key disclosed.
 - [x] Descriptive comparison with run 1; costs and limitations recorded (incl. the commit-subject leak and the D-331 misreading by both card runs).
-- [ ] The Principal's decision: close EKS-73, or a single prospective trial.
+- [x] The Principal's decision: **CLOSED** (no prospective trial).
+
+## Closure (2026-11-27, the Principal DDD Architect)
+
+**EKS-73 closed: supportive on delivery, mixed on application; no adoption.**
+
+The experiment provides descriptive evidence that contextual grounding surfaced the governing decision D-160 in all three card sessions and in none of the three ungrounded sessions. Decision application was less consistent. The experiment does not establish causality, generalisation or validate the EKS operating model. No context-card capability, standard or tooling is adopted.
+
+- No further retrospective replay; no prospective card trial.
+- The prospective S-3 design in the protocol was never run and is not authorised.
