@@ -1,0 +1,14 @@
+GB-1 RED, FIRST attempt (PostgreSQL): the test file did not load (a TEST defect: its helper store() clashed with the base class's protected store()). Not a valid RED; recorded, not hidden. Fixed by renaming the helper.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHP Fatal error:  Access level to Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::store() must be protected (as in class Tests\Feature\Contexts\Governance\Organisational\GovernancePostgresTestCase) or weaker in <worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php on line 48
+Stack trace:
+#0 <worktree>/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(116): require_once()
+#1 <worktree>/vendor/phpunit/phpunit/src/Runner/TestSuiteLoader.php(49): PHPUnit\Runner\TestSuiteLoader->loadSuiteClassFile()
+#2 <worktree>/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(113): PHPUnit\Runner\TestSuiteLoader->load()
+#3 <worktree>/vendor/phpunit/phpunit/src/TextUI/Configuration/TestSuiteBuilder.php(58): PHPUnit\TextUI\Configuration\TestSuiteBuilder->testSuiteFromPath()
+#4 <worktree>/vendor/phpunit/phpunit/src/TextUI/Application.php(409): PHPUnit\TextUI\Configuration\TestSuiteBuilder->build()
+#5 <worktree>/vendor/phpunit/phpunit/src/TextUI/Application.php(181): PHPUnit\TextUI\Application->buildTestSuite()
+#6 <worktree>/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application->run()
+#7 <worktree>/vendor/bin/phpunit(122): include('...')
+#8 {main}

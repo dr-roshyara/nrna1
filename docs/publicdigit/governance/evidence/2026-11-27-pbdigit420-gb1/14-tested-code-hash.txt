@@ -1,0 +1,22 @@
+Tested-code hash (pre-commit recipe, base f5a4975c2, slice uncommitted; roots app/ tests/ config/ database/):
+3ca4f67a705079ae700b7441128473549e9318f0910d1a8f7cd9b40b742acd6a  -
+
+Files in the stream:
+app/Contexts/Governance/Application/Organisational/ApplicationRefusal.php
+app/Contexts/Governance/Application/Organisational/Ports/FiledDocuments.php
+app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php
+app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php
+app/Contexts/Governance/Application/Organisational/FileFoundingDocumentHandler.php
+app/Contexts/Governance/Application/Organisational/FileFoundingDocument.php
+app/Contexts/Governance/Application/Organisational/Ports/FiledDocumentsRecorder.php
+app/Contexts/Governance/Application/Organisational/Ports/FilingResult.php
+app/Contexts/Governance/Domain/Organisational/DocumentFingerprint.php
+app/Contexts/Governance/Domain/Organisational/FoundingDocument.php
+app/Contexts/Governance/Infrastructure/Database/OrganisationMigrations/2026_11_27_400500_create_governance_filed_documents.php
+app/Contexts/Governance/Infrastructure/Organisational/PostgresFiledDocuments.php
+app/Contexts/Governance/Infrastructure/Organisational/RoutedFiledDocuments.php
+tests/Architecture/GovernanceFiledDocumentsGuardTest.php
+tests/Architecture/GovernanceFiledDocumentsProductionLockTest.php
+tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php
+tests/Unit/Contexts/Governance/Application/Organisational/FileFoundingDocumentTest.php
+tests/Unit/Contexts/Governance/Domain/Organisational/FoundingDocumentTest.php

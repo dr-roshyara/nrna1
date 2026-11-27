@@ -1,0 +1,62 @@
+The 17 regression failures in 11 (CommitteeAssociationRepositoryTest, CommitteeMembershipApplicationTest) are PRE-EXISTING: the same two classes run through the same harness on the UNTOUCHED main tree (base f5a4975c2) fail with the identical set of 17 tests (diff of the sorted failing-test lists: identical). Legacy committee tests ('Member does not exist', 'Unknown named parameter $status'); GB-1 touches neither. Backlog: PBDIGIT-421.
+
+== main-tree baseline run:
+#59 <home>: Illuminate\Http\Middleware\ValidatePostSize->handle()
+#60 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#61 <home>: Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance->handle()
+#62 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#63 <home>: Illuminate\Http\Middleware\HandleCors->handle()
+#64 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#65 <home>: Illuminate\Http\Middleware\TrustProxies->handle()
+#66 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#67 <home>: Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks->handle()
+#68 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#69 <home>: Illuminate\Http\Middleware\ValidatePathEncoding->handle()
+#70 <home>: Illuminate\Pipeline\Pipeline->{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}()
+#71 <home>: Illuminate\Pipeline\Pipeline->then()
+#72 <home>: Illuminate\Foundation\Http\Kernel->sendRequestThroughRouter()
+#73 <home>: Illuminate\Foundation\Http\Kernel->handle()
+#74 <home>: Illuminate\Foundation\Testing\TestCase->call()
+#75 <home>: Illuminate\Foundation\Testing\TestCase->json()
+#76 <home>: Illuminate\Foundation\Testing\TestCase->postJson()
+#77 <home>: Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest->test_apply_for_committee_membership_manual()
+#78 <home>: PHPUnit\Framework\TestCase->runTest()
+#79 <home>: PHPUnit\Framework\TestCase->runBare()
+#80 <home>: PHPUnit\Framework\TestRunner->run()
+#81 <home>: PHPUnit\Framework\TestCase->run()
+#82 <home>: PHPUnit\Framework\TestSuite->run()
+#83 <home>: PHPUnit\Framework\TestSuite->run()
+#84 <home>: PHPUnit\TextUI\TestRunner->run()
+#85 <home>: PHPUnit\TextUI\Application->run()
+#86 <home>: include('...')
+#87 {main}
+
+----------------------------------------------------------------------------------
+
+App\Contexts\Membership\Application\Membership\ApplyForCommitteeMembership\ApplyForCommitteeMembershipHandler::__construct(): Argument #2 ($lineageRepository) must be of type App\Contexts\Membership\Application\Membership\Ports\MembershipLineageRepositoryPort, Tests\Doubles\FakeEventBus given, called in <home> on line 56
+
+<home>:45
+<home>:175
+<home>:137
+
+ERRORS!
+Tests: 19, Assertions: 6, Errors: 13, Failures: 4, Deprecations: 1.
+
+== sorted failing tests, baseline:
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_association_has_explicit_identity
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_committee_query_does_not_leak_cross_tenant_associations
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_member_cannot_have_two_active_associations_for_same_committee
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_member_can_reapply_after_termination_creating_new_association
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_only_active_association_grants_voting_rights
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_suspended_association_can_be_reactivated
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_suspension_requires_actor_and_reason
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_tenant_isolation_prevents_cross_tenant_read
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_terminated_association_cannot_be_reactivated
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_terminated_association_remains_queryable_in_history
+Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest::test_termination_requires_actor_and_reason
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_apply_for_committee_membership_exception_with_justification
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_apply_for_committee_membership_exception_without_justification
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_apply_for_committee_membership_manual
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_apply_for_committee_membership_residence_success
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_review_application_approve
+Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest::test_review_application_reject

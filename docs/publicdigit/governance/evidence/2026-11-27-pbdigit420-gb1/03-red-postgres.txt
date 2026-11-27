@@ -1,0 +1,121 @@
+GB-1 RED (PostgreSQL, isolated harness), before any production code: classes, bindings and the table are missing. Command: scripts/testing/membership-pg.sh tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEEEFEEEEE                                                       11 / 11 (100%)
+
+Time: 00:25.536, Memory: 26.00 MB
+
+There were 10 errors:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_filed_document_keeps_its_exact_bytes_and_metadata_in_the_organisations_own_database
+Error: Class "App\Contexts\Governance\Application\Organisational\Ports\FilingResult" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:82
+
+2) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_is_filed_answers_from_the_organisations_own_database_only
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:50
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:93
+
+3) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_five_megabyte_document_is_stored_whole
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:50
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:103
+
+4) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_identical_refiling_changes_nothing_and_different_content_is_refused
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:50
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:113
+
+5) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_a_filed_document_is_never_changed_deleted_or_truncated
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:50
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:129
+
+6) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_where_the_organisation_set_never_ran_the_store_fails_and_never_answers_filed
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:176
+
+7) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_is_filed_runs_on_the_organisation_connection_and_sees_the_open_transaction
+Error: Class "App\Contexts\Governance\Infrastructure\Organisational\PostgresFiledDocuments" not found
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:50
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:190
+
+8) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_the_ports_are_bound_to_the_routed_adapter_and_refuse_another_organisation
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FiledDocuments] is not instantiable.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:205
+
+9) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_filing_through_the_command_reaches_only_the_routed_organisation
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Governance\Application\Organisational\FileFoundingDocumentHandler] does not exist.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:216
+
+Caused by
+ReflectionException: Class "App\Contexts\Governance\Application\Organisational\FileFoundingDocumentHandler" does not exist
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:216
+
+10) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_the_founding_registrar_is_recorded_and_recognised_outside_tests_once_both_documents_are_filed
+Illuminate\Contracts\Container\BindingResolutionException: Target [App\Contexts\Governance\Application\Organisational\Ports\FiledDocuments] is not instantiable while building [App\Contexts\Governance\Application\Organisational\BootstrapFoundingRegistrarHandler].
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1411
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1131
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1336
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1237
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1162
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:231
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:234
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\FiledDocumentsPostgresTest::test_the_schema_refuses_a_fingerprint_or_length_that_does_not_match_the_stored_bytes
+fingerprint of other bytes
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'23514'
++'42P01'
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/FiledDocumentsPostgresTest.php:164
+
+ERRORS!
+Tests: 11, Assertions: 1, Errors: 10, Failures: 1, Deprecations: 1.
