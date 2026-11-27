@@ -603,3 +603,170 @@ def test_undecodable_path_options_are_usage_errors(capsys, env, option):  # regr
     out, err = capsys.readouterr()
     assert rc == 2 and out == "" and "Traceback" not in err
     assert not (env / "obs" / "briefing.jsonl").exists()
+
+
+# =====================================================================================
+# EKS-93: EKS-92 review follow-up (docs/eks/architecture/brainstorming/20261128-0500-eks-92-independent-review.md)
+# KF-1/KF-2 are verified with REAL SUBPROCESSES (an in-process stdout stand-in cannot model
+# Python's buffered stdout and its flush at interpreter shutdown, which is how KF-1 escaped).
+# Defect tests carry RED93 (strict xfail) until fixed; regression tests carry no marker.
+# =====================================================================================
+
+import os as _os  # noqa: E402
+import subprocess as _subprocess  # noqa: E402
+
+RED93 = pytest.mark.xfail(strict=True, reason="EKS-93 RED: review finding not yet fixed")
+LAUNCHER = Path(__file__).resolve().parents[1] / "eks_path.py"
+needs_dev_full = pytest.mark.skipif(not _os.path.exists("/dev/full"), reason="/dev/full is Linux-specific")
+
+
+def _subprocess_run(env, *extra, stdout=None, preexec_fn=None):
+    argv = [sys.executable, str(LAUNCHER), "briefing", "--schema", str(env / "contexts.yaml"),
+            "--repo-root", str(env), "--package", str(env / "package.yaml"),
+            "--observations", str(env / "obs" / "briefing.jsonl"), *extra]
+    environ = {**_os.environ, "PYTHONIOENCODING": "utf-8"}
+    return _subprocess.run(argv, stdout=stdout, stderr=_subprocess.PIPE, text=True, env=environ,
+                           preexec_fn=preexec_fn)
+
+
+# --- KF-1: output failure exits 2, also when the output is small (buffered) ------------
+
+@RED93
+@needs_dev_full
+def test_small_refusal_to_a_full_disk_exits_2_and_records_output_failed(env):
+    with open("/dev/full", "w") as full:
+        proc = _subprocess_run(env, "--path", "src/Gamma/X.php", stdout=full)
+    assert proc.returncode == 2, proc.stderr          # not 120 from a second shutdown flush
+    assert "Exception ignored" not in proc.stderr and "Traceback" not in proc.stderr
+    assert [(o["event"], o["outcome"]) for o in observations(env)] == [
+        ("prepared", "refusal"), ("output_failed", "refusal")]
+
+
+@RED93
+@needs_dev_full
+def test_small_briefing_to_a_full_disk_exits_2(env):
+    with open("/dev/full", "w") as full:
+        proc = _subprocess_run(env, "--context", "alpha", stdout=full)
+    assert proc.returncode == 2, proc.stderr
+    assert [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
+
+
+@needs_dev_full
+def test_large_briefing_to_a_full_disk_exits_2(env):  # regression: the write itself fails
+    (env / "package.yaml").write_text(PACKAGE + "note: " + "x" * 60000 + "\n", encoding="utf-8")
+    with open("/dev/full", "w") as full:
+        proc = _subprocess_run(env, "--context", "alpha", stdout=full)
+    assert proc.returncode == 2, proc.stderr
+    assert [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
+
+
+def test_successful_subprocess_briefing_exits_0_with_one_line(env):  # regression
+    proc = _subprocess_run(env, "--context", "alpha", stdout=_subprocess.PIPE)
+    assert proc.returncode == 0 and _strict_loads(proc.stdout)["outcome"] == "briefing"
+    assert [o["event"] for o in observations(env)] == ["prepared"]
+
+
+# --- KF-2: closed stdout is a boundary error, detected before anything is recorded ------
+
+@RED93
+def test_closed_stdout_is_a_boundary_error_without_observation(env):
+    proc = _subprocess_run(env, "--context", "alpha", preexec_fn=lambda: _os.close(1))
+    assert proc.returncode == 2, proc.stderr
+    assert "Traceback" not in proc.stderr and "standard output" in proc.stderr.lower()
+    assert observations(env) == []
+
+
+# --- KF-4: Markdown never drops content of described mappings ------------------------
+
+@RED93
+def test_markdown_renders_a_decision_with_a_non_string_key_faithfully(capsys, env):
+    (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n  1: extra\n"),
+                                      encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0
+    assert "### D-1 (invariant)" in out and "Clause of D-1." in out
+    assert "`docs/record.md:1` at `abc1234`" in out and "None" not in out
+
+
+@RED93
+def test_markdown_renders_a_conflict_with_a_non_string_key_faithfully(capsys, env):
+    (env / "package.yaml").write_text(
+        PACKAGE.replace("conflicts: []", "conflicts:\n- {id: C-1, status: UNRESOLVED, text: two rulings disagree, 2: x}"),
+        encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "C-1" in out and "two rulings disagree" in out
+
+
+def test_json_keeps_the_described_mapping_unchanged(capsys, env):  # regression: JSON stays canonical
+    (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n  1: extra\n"),
+                                      encoding="utf-8")
+    item = _strict_loads(run(capsys, env, "--context", "alpha")[1])["result"]["critical"][0]
+    assert item["type"] == "mapping"
+    assert {"key": 1, "key_type": "int", "value": "extra"} in item["entries"]
+
+
+def test_markdown_shows_ordinary_conflict_text(capsys, env):  # regression (review probe N6)
+    (env / "package.yaml").write_text(
+        PACKAGE.replace("conflicts: []", "conflicts:\n- {id: C-1, status: UNRESOLVED, text: two rulings disagree}"),
+        encoding="utf-8")
+    out = run(capsys, env, "--context", "alpha", "--format", "markdown")[1]
+    assert "- C-1: UNRESOLVED two rulings disagree" in out
+
+
+# --- KF-6: stderr never claims a record that could not be written ---------------------
+
+@RED93
+def test_unwritable_output_failed_record_is_not_claimed_on_stderr(capsys, env, monkeypatch):
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+    calls = {"n": 0}
+    real = briefing_cli._append_line
+
+    def second_fails(path, line):
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise OSError(28, "No space left on device")
+        real(path, line)
+    monkeypatch.setattr(briefing_cli, "_append_line", second_fails)
+    monkeypatch.setattr(sys, "stdout", _FailingStdout())
+    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+               "--context", "alpha"])
+    err = capsys.readouterr().err
+    assert rc == 2
+    assert "records event 'output_failed'" not in err and "could not be written either" in err
+
+
+# --- KF-7: remaining uncovered paths (regression coverage) ----------------------------
+
+def test_lone_surrogate_inside_a_yaml_set_is_a_source_refusal(capsys, env):  # review probe N3
+    (env / "package.yaml").write_text(PACKAGE + 'tags: !!set {"a\\udcff"}\n', encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 1 and _strict_loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+
+
+def test_closed_stream_value_error_on_write_records_output_failed(capsys, env, monkeypatch):  # probe N4
+    class _ClosedStdout(io.TextIOBase):
+        encoding = "utf-8"
+
+        def write(self, s):
+            raise ValueError("I/O operation on closed file.")
+    monkeypatch.setattr(sys, "stdout", _ClosedStdout())
+    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+               "--context", "alpha"])
+    capsys.readouterr()
+    assert rc == 2 and [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
+
+
+# --- KF-8: the stdout's own error mode is respected ----------------------------------
+
+@RED93
+def test_lossy_stdout_error_mode_chosen_by_the_caller_is_respected(capsys, env, monkeypatch):
+    (env / "package.yaml").write_text(PACKAGE + "note: café\n", encoding="utf-8")
+    fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii", errors="replace")
+    monkeypatch.setattr(sys, "stdout", fake)
+    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+               "--context", "alpha"])
+    capsys.readouterr()
+    assert rc == 0 and [o["event"] for o in observations(env)] == ["prepared"]
