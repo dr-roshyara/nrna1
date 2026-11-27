@@ -87,7 +87,7 @@
 - [x] S-6d implemented test-first (plan §15; branch `identity/s6d-redeem-claim-page`, `91463fe1c`; evidence `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6d/` 01–09; tested-code hash `57db6d53…` = committed)
 - [x] S-6d independent review: **ACCEPT WITH CHANGES**, no blocker (8 minor, 3 nits, 6 observations). Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6d-independent-implementation-review.md`. The reviewer agrees with §15.3 (one neutral message). Observations S6d-14 (timing header) and S6d-15 (client key behind a proxy) moved to **PBDIGIT-423**.
 - [x] S-6d findings fixed (the Principal's go), branch commit `36d06d484`, evidence 10–15; three §15.4 deviations recorded in plan §15.9 (S6d-6); PostgreSQL Identity + Platform 252 OK; planted faults R1 … R4 caught
-- [ ] The Principal's acceptance of S-6d (D-435) → merge → main-tree verification
+- [x] **S-6d ACCEPTED (D-435)**, merged `58a0aee18`, main-tree verified (evidence 16: unit 243, Architecture only the 4 PBDIGIT-358 failures, PostgreSQL 252 OK). The story stays open: S-6c-2, S-6e-1, S-6e-2 remain.
 - [ ] Implementation (needs the approved plan)
 
 **Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.

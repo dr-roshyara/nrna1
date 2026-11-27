@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ff35e173a` (2026-11-27): docs(knowledgeos): session log — reading resumed at S0403, C112–C113 settled (no story applies) |
-| Commits | 448 ahead of `origin/election-flow-updated` |
+| HEAD | `005491a1d` (2026-11-27): docs(knowledgeos): §8.109 corrected after C114's settlement (W9 rework), index row, C115 step-8 record; ready for W's step-1 dispatch (no story applies) |
+| Commits | 458 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 25 (count only) |
-| Next free decision number | D-435 |
+| Next free decision number | D-436 |
 | Backlog items | 269: open 166 · done 65 · other 38 |
 <!-- AUTO-STATUS:END -->
 
@@ -113,7 +113,7 @@
 - [x] **S-6a ACCEPTED (D-430), MERGED (`98256ccb8`) and verified in the main tree** (Architecture: only the 4 known failures; Identity + Platform unit 227, PostgreSQL 219 OK)
 - [x] **S-6d** (the claim-redemption page `/identity/claims/redeem`) **implemented test-first** on branch `identity/s6d-redeem-claim-page` (`91463fe1c`, evidence 01–09): feature 10, architecture 2, Vue 8; PostgreSQL Identity + Platform 247 OK; planted faults Q1 … Q3 caught; closed outside local/testing
 - [x] S-6d independent review (ACCEPT WITH CHANGES, no blocker); **all findings fixed** (`36d06d484`, evidence 10–15); PostgreSQL Identity + Platform 252 OK
-- [ ] S-6d: the Principal's acceptance (D-435) → merge → main-tree verification
+- [x] **S-6d ACCEPTED (D-435)**, merged `58a0aee18`, main-tree verified (unit 243; Architecture only the 4 PBDIGIT-358 failures; PostgreSQL 252 OK)
 - [x] **GB-1** plan Rev 1 **approved, implementation authorised (D-431)**: G-1 bytes in the organisation database, G-2 TD-1, G-3 filing command + `RecordingAuthorityPort` binding, G-4 the D-288 lock verified
 - [x] **GB-1 implemented test-first** (worktree `333d6ac15`; Governance PostgreSQL 88 OK; G-4 verified)
 - [x] GB-1 independent review: ACCEPT WITH CHANGES (2 major, 5 minor, 3 nits) → **follow-up done** (`26c0f717a`; planted faults F5 … F8 caught)
@@ -314,6 +314,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): S-6d DONE — accepted (D-435), merged `58a0aee18`, main-tree verified** (evidence 16: unit 243 OK; Architecture only the 4 PBDIGIT-358 failures; Vitest page + ThemeTokens 14 OK; PostgreSQL Identity + Platform 252 OK). One neutral refusal message (§15.3) and the three §15.4 deviations are the accepted design. With S-6c-1 and S-6d, the founding registrar's first sign-in (A-2) is reachable; end-to-end evidence comes with S-6c-2. Worktree `../nrna1-s6d` can be removed on a go. **Next: a decision gate (S-6c-2 recommended).** Next free: D-436, PBDIGIT-424.
 
 - **2026-11-27 (PBDIGIT-419; Session A): S-6d reviewed and the findings fixed** (branch `identity/s6d-redeem-claim-page`, `36d06d484`, evidence 10–15). Review: ACCEPT WITH CHANGES, no blocker; it agrees with keeping one neutral refusal message. Fixed: the code is read from the request body only; a content-free report when Identity cannot answer; the guest lock order and the bound person are tested; the keep-guard is widened; accessibility (no nested `main`, focus on success); wording. S6d-14/-15 → **PBDIGIT-423**. **Not accepted, not merged:** the Principal decides (D-435), including §15.3 and three recorded §15.4 deviations.
 

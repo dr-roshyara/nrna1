@@ -325,4 +325,4 @@ S-6c-2 (the administrator command), S-6e, PBDIGIT-422, production, any message d
   1. §15.4 says "`code` required string, max 64". Instead there is **no validation**: a typed string is cut to 128 characters and handed to `RedeemClaim`, which counts a malformed code against the throttle. `$request->validate()` would flash the typed code back into the session.
   2. §15.4 names **`dontFlash`** for `code`. It was **not added**: no S-6d path flashes input (guarded by the architecture test), and the global `dontFlash` would also change other forms (for example voting codes).
   3. §15.4 lists **`onSuccess` / `onError`**; the page uses **`onFinish` only**. The state comes from props (`success`) and `form.errors`, which Inertia keeps across the redirect.
-- [ ] The Principal's acceptance (D-435), including §15.3 and the three deviations above → merge → main-tree verification.
+- [x] **S-6d ACCEPTED (D-435)**, including §15.3 and the three deviations above; merged `58a0aee18` (`--no-ff`); main-tree verified (evidence 16): unit 243 OK; Architecture only the 4 known PBDIGIT-358 failures; Vitest (page + ThemeTokens) 14 OK; PostgreSQL Identity + Platform 252 OK.

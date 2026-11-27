@@ -1,0 +1,31 @@
+# 16 main-tree verification after the merge (D-435)
+merge: 58a0aee18 (--no-ff) of identity/s6d-redeem-claim-page at 36d06d484; D-435 recorded in 1e48a748a
+pre-merge: no overlap with other sessions' uncommitted files; git merge-tree clean; merged slice paths equal to the branch (git diff --quiet)
+## unit Identity + Platform
+OK (243 tests, 655 assertions)
+## Architecture suite (main tree, with its database): only the 4 known PBDIGIT-358 failures
+Tests: 442, Assertions: 2977, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+1) Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest::test_lifecycle_engine_computes_voting_active_state_when_voting_window_is_open
+2) Tests\Architecture\ElectionStateMachineConsistencyTest::test_engine_uses_election_clock_service_for_voting_window
+3) Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest::test_code_creation_is_preparatory_allowed_during_setup
+4) Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest::no_new_denial_reason_hardcoding
+## Vitest: the page spec and ThemeTokens
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+## PostgreSQL Identity + Platform
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <main-tree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 252 ( 25%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..DDDDDDDDDDDDD 126 / 252 ( 50%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 252 ( 75%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 252 / 252 (100%)
+
+
+Time: 03:43.845, Memory: 32.00 MB
+
+OK, but there were issues!
+Tests: 252, Assertions: 1248, Deprecations: 1.
