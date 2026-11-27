@@ -31,6 +31,11 @@ import referenceGeographyDe from './locales/pages/reference-geography/de.json';
 import referenceGeographyEn from './locales/pages/reference-geography/en.json';
 import referenceGeographyNp from './locales/pages/reference-geography/np.json';
 
+// PBDIGIT-419 S-6d: the claim-redemption page (Identity)
+import identityRedeemDe from './locales/pages/identity-redeem/de.json';
+import identityRedeemEn from './locales/pages/identity-redeem/en.json';
+import identityRedeemNp from './locales/pages/identity-redeem/np.json';
+
 import welcomeDe from './locales/pages/Welcome/de.json';
 import welcomeEn from './locales/pages/Welcome/en.json';
 import welcomeNp from './locales/pages/Welcome/np.json';
@@ -254,6 +259,7 @@ const messages = {
       'voting-election': votingElectionDe,
       pricing: pricingDe,
       'reference-geography': referenceGeographyDe,
+      'identity-redeem': identityRedeemDe,
       welcome: welcomeDe,
       'demo-result': demoResultDe,
       vereinswahlen: vereinswahlenDe,
@@ -317,6 +323,7 @@ const messages = {
       'voting-election': votingElectionEn,
       pricing: pricingEn,
       'reference-geography': referenceGeographyEn,
+      'identity-redeem': identityRedeemEn,
       welcome: welcomeEn,
       'demo-result': demoResultEn,
       vereinswahlen: vereinswahlenEn,
@@ -380,6 +387,7 @@ const messages = {
       'voting-election': votingElectionNp,
       pricing: pricingNp,
       'reference-geography': referenceGeographyNp,
+      'identity-redeem': identityRedeemNp,
       welcome: welcomeNp,
       'demo-result': demoResultNp,
       vereinswahlen: vereinswahlenNp,

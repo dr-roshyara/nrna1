@@ -1,0 +1,23 @@
+# 15 review fixes — finding → fix map, tested-code hash (PBDIGIT-419 S-6d)
+## Tested-code hash of the FIX DELTA (before the fix commit, against HEAD 91463fe1c; after it: tested-diff-hash.sh 91463fe1c <fix commit>). The slice itself is covered by 09 (57db6d53…).
+sha256: 76d3f320f9facb8b2a6215f9b3d374cdbbb1d80fd9382bef4b67a56be5a621e5  -
+## Findings
+S6d-1  minor  404 claim too strong       FIXED   comments (RequireRedemptionEntry, routes) and guide: GET is 404; a closed route does nothing for any method; 419/405 disclosed.
+S6d-2  minor  guest ordering untested    FIXED   guest 404 (switch off, production) + effective middleware-order test; R1 caught.
+S6d-3  minor  bound person unchecked     FIXED   boundTo(user) compares the binding's person_id with the redeemer's active Person; negative check for an unrelated account.
+S6d-4  minor  nested <main>               FIXED   plain container; Vue test.
+S6d-5  minor  code from the query string FIXED   $request->request->get('code'); feature test; guard forbids input()/query(); R2 caught.
+S6d-6  minor  unrecorded §15.4 deviations RECORDED plan §15.9 (main tree): truncation instead of validation; no global dontFlash; onFinish only.
+S6d-7  minor  narrow keep-guard          FIXED   guard forbids flash/withInput/validate/session/with('code'/input/query, each pattern proven; session checked after success, refusal and outage, typed and normalised form.
+S6d-8  minor  A-2 claim too strong       FIXED   guide: "reachable"; end-to-end evidence with S-6c-2.
+S6d-9  nit    any redirect               FIXED   assertRedirect(route('login')).
+S6d-10 nit    outcomes untested          FIXED   already-bound and unavailable feature tests (PersonAlreadyBound stays covered by I-3's own tests).
+S6d-11 nit    German register/term       FIXED   "funktioniert"; "Registerführer:in der Gründung"; native-speaker check before production stays recommended (guide).
+S6d-12 nit    "role" overstated          FIXED   en/de/np subtitle and success: "your place in the organisation's records".
+S6d-13 obs.   focus after success        FIXED   success card tabindex=-1 and focused; Vue test; R4 caught.
+S6d-14 obs.   X-Response-Time timing     MOVED   PBDIGIT-423.
+S6d-15 obs.   client key behind a proxy  MOVED   PBDIGIT-423; administrator note added (guide step 6).
+S6d-16 obs.   outage leaves no trace     FIXED   content-free report (fresh exception, fixed message, no previous); feature test; R3 caught.
+S6d-17 obs.   exact env allow-list       NO CHANGE (dev/test; production needs a Principal decision).
+Reviewer's nit "reissue expires, not revokes": NOT CHANGED — verified against the code: PostgresClaims audits 'bootstrap-claim-revoked' on reissue, and the S-6c-1 end-to-end test asserts state 'revoked'.
+## Not accepted, not merged; acceptance would be D-435.

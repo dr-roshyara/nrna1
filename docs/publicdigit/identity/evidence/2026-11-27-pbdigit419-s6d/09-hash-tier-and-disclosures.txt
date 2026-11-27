@@ -1,0 +1,11 @@
+# 09 tested-code hash, risk tier, disclosures (PBDIGIT-419 S-6d)
+## Tested-code hash (before the commit)
+base: f4abb8171 · command: bash docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6d/tested-diff-hash.sh (roots app tests config database resources)
+sha256: 57db6d53290bf2e396a459b89ea519cdf2515af6e71e42681ec118f47b207e60  -
+## Risk tier: R2 (plan required) — tests/Architecture guard; the rest R1/R0. Covered by D-429 and plan §15.
+## Disclosures
+- §15.3: one neutral message kept (PI-8) against §8's wording; for the Principal.
+- The two lock tests passed before GREEN (404 from a missing route); proof is Q1.
+- First-draft defect: three undefined colour shades (07), fixed.
+- The independent review was started on the uncommitted tree at this hash; no code changed after it started.
+- Not accepted, not merged; acceptance would be D-435.

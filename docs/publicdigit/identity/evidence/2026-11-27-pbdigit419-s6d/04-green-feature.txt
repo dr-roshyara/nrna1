@@ -1,0 +1,62 @@
+# 04 GREEN — feature (first backend run: page missing; production POST answered 302)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DFDDDDDDDF                                                        10 / 10 (100%)
+
+Time: 00:09.362, Memory: 28.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_a_signed_in_person_sees_the_redeem_page
+Inertia page component file [Identity/RedeemClaim] does not exist.
+
+<worktree>/vendor/inertiajs/inertia-laravel/src/Testing/AssertableInertia.php:112
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:100
+<worktree>/vendor/inertiajs/inertia-laravel/src/Testing/TestResponseMacros.php:26
+<worktree>/vendor/laravel/framework/src/Illuminate/Macroable/Traits/Macroable.php:132
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:2014
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:100
+
+2) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_in_production_both_routes_answer_not_found_even_when_switched_on
+Expected response status code [404] but received 302.
+Failed asserting that 302 is identical to 404.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:151
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:206
+
+FAILURES!
+Tests: 10, Assertions: 69, Failures: 2, Deprecations: 1.
+
+## diagnosis: the 302 was the live CSRF check (outside 'testing'), before the lock; the test now sends a valid token (run below)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+D                                                                   1 / 1 (100%)
+
+Time: 00:07.058, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 1, Assertions: 3, Deprecations: 1.
+
+## final feature run (page present)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDD                                                        10 / 10 (100%)
+
+Time: 00:07.001, Memory: 28.00 MB
+
+OK, but there were issues!
+Tests: 10, Assertions: 69, Deprecations: 1.

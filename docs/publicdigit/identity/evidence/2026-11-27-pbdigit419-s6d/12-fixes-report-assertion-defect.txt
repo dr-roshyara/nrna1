@@ -1,0 +1,13 @@
+# 12 DISCLOSED TEST-WRITING DEFECT: Exceptions::assertReported(Closure) matches only when the closure's FIRST PARAMETER TYPE equals the reported class exactly (vendor/laravel/framework/src/Illuminate/Support/Testing/Fakes/ExceptionHandlerFake.php:82-86); mine was typed \Throwable, so it could never match. The controller was right. The test now asserts Exceptions::reported() directly (stricter: exactly one report, fixed message, no previous).
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+D                                                                   1 / 1 (100%)
+
+Time: 00:06.934, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 1, Assertions: 10, Deprecations: 1.

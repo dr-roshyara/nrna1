@@ -1,0 +1,13 @@
+{
+  "meta_title": "Code einlösen",
+  "title": "Code einlösen",
+  "subtitle": "Verknüpfen Sie Ihr Konto mit Ihrem Eintrag in den Unterlagen einer Organisation – mit dem Einmalcode, den Sie erhalten haben.",
+  "explain": "Ein Code verknüpft Ihr Konto mit Ihrem Eintrag in einer Organisation, zum Beispiel als Registerführer:in der Gründung. Er verleiht selbst keine Rechte: Was Sie dort tun dürfen, ergibt sich aus den festgehaltenen Beschlüssen der Organisation.",
+  "label": "Ihr Code",
+  "hint": "Geben Sie den Code genau so ein, wie Sie ihn erhalten haben. Ein Code gilt nur einmal und nur für begrenzte Zeit.",
+  "submit": "Code einlösen",
+  "refused": "Der Code konnte nicht eingelöst werden. Prüfen Sie ihn und versuchen Sie es erneut. Wenn es weiterhin nicht funktioniert, bitten Sie die Person, von der Sie ihn erhalten haben, um einen neuen.",
+  "unavailable": "Der Dienst ist gerade nicht verfügbar. Bitte versuchen Sie es später erneut.",
+  "success": "Ihr Code wurde eingelöst. Ihr Konto ist jetzt mit Ihrem Eintrag in den Unterlagen der Organisation verknüpft.",
+  "success_next": "Was Sie dort tun dürfen, ergibt sich aus den festgehaltenen Beschlüssen der Organisation."
+}

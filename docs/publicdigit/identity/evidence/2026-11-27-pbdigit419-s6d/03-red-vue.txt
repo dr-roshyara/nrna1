@@ -1,0 +1,34 @@
+# 03 RED — Vue spec resources/js/Pages/Identity/RedeemClaim.spec.js (page and locales missing)
+
+ RUN  v4.0.18 <worktree>
+
+ ❯ resources/js/Pages/Identity/RedeemClaim.spec.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  resources/js/Pages/Identity/RedeemClaim.spec.js [ resources/js/Pages/Identity/RedeemClaim.spec.js ]
+Error: Failed to resolve import "./RedeemClaim.vue" from "resources/js/Pages/Identity/RedeemClaim.spec.js". Does the file exist?
+  Plugin: vite:import-analysis
+  File: <worktree>/resources/js/Pages/Identity/RedeemClaim.spec.js:34:0
+  18 |  const __vi_import_3__ = await import("@/locales/pages/identity-redeem/de.json");
+  19 |  const __vi_import_4__ = await import("@/locales/pages/identity-redeem/np.json");
+  20 |  const __vi_import_5__ = await import("./RedeemClaim.vue");
+     |                                       ^
+  21 |  const __vi_import_6__ = await import("./RedeemClaim.vue?raw");
+  22 |  // PBDIGIT-419 S-6d (plan §15): the page where a signed-in person redeems a claim code (the founding registrar's
+ ❯ TransformPluginContext._formatLog ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42658:41
+ ❯ TransformPluginContext.error ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42655:16
+ ❯ normalizeUrl ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40634:23
+ ❯ ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40753:37
+ ❯ TransformPluginContext.transform ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:40680:7
+ ❯ EnvironmentPluginContainer.transform ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:42453:18
+ ❯ loadAndTransform ../nrna1/node_modules/vite/dist/node/chunks/dep-Dm0c1Wj2.js:35845:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  21:39:33
+   Duration  470ms (transform 0ms, setup 0ms, import 0ms, tests 0ms, environment 328ms)
+
