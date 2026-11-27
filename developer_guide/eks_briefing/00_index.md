@@ -9,7 +9,7 @@ This area covers the **Engineering Briefing**: the EKS capability that gives an 
 - **Backlog:** `docs/knowledgeos/backlog/EKS-81 … EKS-87` (S3.0 … S3.6). Each slice is authorised separately.
 - **Code:** `scripts/knowledgeos/governance/engineering_path/` (Python, hexagonal, **product-independent**), with the same layering and guard tests as the engineering-path guides in `developer_guide/engineering_path/`.
 
-> **Status: CALLABLE, NOT INTEGRATED.** Since S3.2 (EKS-83), `npm run eks:briefing` calls the core, and every call is recorded in `engineering/verification/observations/briefing.jsonl`.
+> **Status: CALLABLE, NOT INTEGRATED.** Since S3.2 (EKS-83), `npm run eks:briefing` calls the core. Every **briefing and refusal** is recorded in `engineering/verification/observations/briefing.jsonl`. Calls ending in a usage error, a boundary error or an unexpected internal error (exit 2 and 3) are deliberately not recorded, because nothing was delivered (*corrected by EKS-91*).
 > - **No agent is instructed to use it yet:** that is EKS-85, which needs separate authorisation.
 > - **No package is wired in by default:** the only package so far is the **non-authoritative** Membership pilot, a test fixture (D-S3-3).
 

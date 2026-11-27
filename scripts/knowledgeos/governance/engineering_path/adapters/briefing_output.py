@@ -9,7 +9,13 @@ or converting them silently:
     date            -> {"type": "date", "value": "2026-11-27"}
     datetime        -> {"type": "datetime", "value": "2026-11-27T10:15:00"}
     bytes           -> {"type": "bytes", "length": n}
-    anything else   -> {"type": "<python type name>"}
+    set (!!set)     -> {"type": "set", "items": [...sorted]}                 (EKS-91, HF-1)
+    mapping with any non-string key
+                    -> {"type": "mapping", "entries": [{"key", "key_type", "value"}, ...]}
+                       in source order, so 1 / "1" / True never collide  (EKS-91, HF-1)
+    anything else   -> {"type": "<python type name>"}  (safe_load produces none today)
+
+Mappings whose keys are all strings keep their plain JSON shape. Nothing is dropped.
 
 The result always passes json.dumps(..., allow_nan=False). The domain is not
 changed: presentation is an adapter's concern.
@@ -34,9 +40,17 @@ def to_strict_json_value(value: Any) -> Any:
             return {"type": "float", "value": "inf" if value > 0 else "-inf"}
         return value
     if isinstance(value, Mapping):
-        return {str(k): to_strict_json_value(v) for k, v in value.items()}
+        if all(isinstance(k, str) for k in value):
+            return {k: to_strict_json_value(v) for k, v in value.items()}
+        # EKS-91, HF-1: a non-string key would collide after str() (1 / "1", True / "True")
+        # and silently overwrite an entry. Describe the mapping instead, in source order.
+        return {"type": "mapping", "entries": [
+            {"key": to_strict_json_value(k), "key_type": type(k).__name__, "value": to_strict_json_value(v)}
+            for k, v in value.items()]}
     if isinstance(value, (list, tuple)):
         return [to_strict_json_value(v) for v in value]
+    if isinstance(value, (set, frozenset)):  # EKS-91, HF-1: YAML !!set keeps its items, sorted
+        return {"type": "set", "items": sorted((to_strict_json_value(v) for v in value), key=repr)}
     if isinstance(value, _dt.datetime):            # before date: datetime is a date subclass
         return {"type": "datetime", "value": value.isoformat()}
     if isinstance(value, _dt.date):

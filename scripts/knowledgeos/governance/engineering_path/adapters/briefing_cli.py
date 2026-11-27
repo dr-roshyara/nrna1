@@ -12,8 +12,9 @@ PRODUCT-INDEPENDENT. EKS ships no schema, package or observation location; a
 product passes its own (its npm script does). No default package exists.
 
 EXIT CODES (the engineering-path convention): 0 briefing · 1 refusal ·
-2 usage or boundary error (bad arguments, pathological input, observation
-not writable).
+2 usage or boundary error (bad or non-UTF-8 arguments, pathological input,
+observation not writable) · 3 unexpected internal error (a bug: traceback on
+stderr, never presented as a refusal; EKS-91).
 
 OBSERVATION. Every briefing or refusal appends exactly ONE complete JSON line
 (schema eks.briefing.observation/v1) BEFORE anything is printed. If the line
@@ -24,7 +25,9 @@ CLAIM BOUNDARY (do not weaken). The record proves that a briefing was
 requested at a given commit, from given package files, and what was returned.
 It does NOT prove that any agent read, understood or applied it:
 `agent_use` is always "not observed" (agent use is EKS-85/EKS-87's question).
-The task text is recorded only as SHA-256 and length (no personal data).
+The task text is recorded only as SHA-256 and length; recorded paths are
+repository-relative, and absolute paths outside the repository are masked
+(EKS-91, HF-5), so the log holds no raw local filesystem locations.
 """
 from __future__ import annotations
 
@@ -34,6 +37,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import traceback
 import uuid
 from pathlib import Path
 from typing import Any
@@ -109,8 +113,21 @@ def _build_request(args: argparse.Namespace) -> ScopeRequest:
 
 # --- observation ---------------------------------------------------------------------
 
+def _observed_path(raw: str, repo_root: Path) -> str:
+    """How a path is RECORDED (EKS-91, HF-5): data minimisation for the persistent log.
+    Relative paths as given; absolute paths inside the repository as repository-relative;
+    absolute paths outside it as a non-reversible marker, never raw (home directories
+    carry account names)."""
+    if not raw.startswith("/"):
+        return raw
+    try:
+        return to_repository_relative(raw, repo_root)
+    except PathRefused:
+        return "outside-repository:" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def _observation(briefing_id: str, observed_at: str, head: str, request: ScopeRequest,
-                 sources: list[str], result: Briefing | Refusal) -> dict[str, Any]:
+                 sources: list[str], result: Briefing | Refusal, repo_root: Path) -> dict[str, Any]:
     text = request.task_text
     record: dict[str, Any] = {
         "schema": OBSERVATION_SCHEMA,
@@ -121,10 +138,10 @@ def _observation(briefing_id: str, observed_at: str, head: str, request: ScopeRe
             "task_text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
             "task_text_length": len(text),
             "contexts": list(request.contexts),
-            "paths": list(request.paths),
+            "paths": [_observed_path(p, repo_root) for p in request.paths],
             "refs": list(request.refs),
         },
-        "package_sources": sources,
+        "package_sources": [_observed_path(s, repo_root) for s in sources],
         "agent_use": AGENT_USE,
     }
     if isinstance(result, Refusal):
@@ -144,20 +161,49 @@ def _observation(briefing_id: str, observed_at: str, head: str, request: ScopeRe
 
 
 def _append_line(path: Path, record: dict[str, Any]) -> None:
-    line = json.dumps(to_strict_json_value(record), ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
+    # The line is fully serialised and ENCODED before the file is opened (EKS-91, HF-3):
+    # an encoding failure can never leave an empty or partial log file behind.
+    line = (json.dumps(to_strict_json_value(record), ensure_ascii=False, sort_keys=True, allow_nan=False)
+            + "\n").encode("utf-8")
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
+    with path.open("ab") as fh:
         fh.write(line)   # one complete line per invocation
+
+
+def _undecodable(args: argparse.Namespace) -> list[str]:
+    """Options whose value is not valid text (EKS-91, HF-3). Bytes that are not UTF-8
+    arrive from argv as lone surrogates; they would fail later when hashed or logged."""
+    def bad(value: Any) -> bool:
+        try:
+            str(value).encode("utf-8")
+            return False
+        except UnicodeEncodeError:
+            return True
+    found = [f"--{name}" for name in ("task", "schema", "observations", "repo_root")
+             if bad(getattr(args, name))]
+    found += [f"--{name}" for name in ("context", "path", "ref", "package")
+              if any(bad(v) for v in getattr(args, name))]
+    return [f.replace("_", "-") for f in found]
 
 
 # --- command -----------------------------------------------------------------------
 
 def run(args: argparse.Namespace) -> int:
+    bad = _undecodable(args)
+    if bad:
+        print(f"usage error: {', '.join(bad)} contains bytes that are not valid UTF-8 text "
+              "(no briefing, no observation)", file=sys.stderr)
+        return 2
     try:
         request = _build_request(args)
         sources = [str(p) for p in args.package]
-        result = prepare_briefing(request, context_map_loader(args.schema),
-                                  package_loader([Path(p) for p in sources]))
+        try:
+            result = prepare_briefing(request, context_map_loader(args.schema),
+                                      package_loader([Path(p) for p in sources]))
+        except RecursionError:  # EKS-91, HF-9: only loading and the use case mean "input too deep"
+            print("error: input is too deeply nested to process (boundary error; no briefing, no observation)",
+                  file=sys.stderr)
+            return 2
         briefing_id, head, now = _new_id(), _head_commit(args.repo_root), _now()
         envelope = {
             "briefing_id": briefing_id,
@@ -170,11 +216,14 @@ def run(args: argparse.Namespace) -> int:
         }
         output = dumps_strict(envelope) if args.format == "json" else render_markdown(
             to_strict_json_value(envelope))
-        record = _observation(briefing_id, now, head, request, sources, result)
-    except RecursionError:
-        print("error: input is too deeply nested to process (boundary error; no briefing, no observation)",
-              file=sys.stderr)
-        return 2
+        record = _observation(briefing_id, now, head, request, sources, result, args.repo_root)
+    except Exception:  # noqa: BLE001 — reported, not swallowed (EKS-91, HF-2/HF-9)
+        # An UNEXPECTED failure is a bug, not a refusal: its own exit code (3), the full
+        # traceback on stderr for diagnosis, and no observation (nothing was delivered).
+        print("internal error: the briefing command failed unexpectedly (exit 3; no briefing, "
+              "no observation). Traceback follows:", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        return 3
     try:
         _append_line(args.observations, record)
     except OSError as exc:

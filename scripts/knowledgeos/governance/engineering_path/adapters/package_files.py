@@ -41,6 +41,8 @@ def read_package_file(path: Path) -> Any:
         return yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise SourceError(f"{p}: invalid YAML: {exc}") from exc
+    except ValueError as exc:  # EKS-91, HF-2: e.g. an invalid timestamp (2026-13-45) raised by the constructor
+        raise SourceError(f"{p}: invalid YAML value: {exc}") from exc
 
 
 def package_loader(paths: Iterable[Path]) -> Callable[[], list[Any]]:
@@ -55,7 +57,7 @@ def context_map_loader(path: Path) -> Callable[[], Any]:
         try:
             with schema.open(encoding="utf-8") as fh:
                 return yaml.safe_load(fh)
-        except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:  # RV-3: decoding errors too
+        except (OSError, yaml.YAMLError, ValueError) as exc:  # RV-3 decoding (a ValueError); HF-2 invalid timestamps
             raise SourceError(f"cannot read context schema {schema}: {exc}") from exc
 
     return load
