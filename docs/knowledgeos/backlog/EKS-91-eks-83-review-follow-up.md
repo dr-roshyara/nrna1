@@ -1,7 +1,31 @@
 # EKS-91 — EKS-83 review follow-up: no silent data loss in output, no tracebacks for bad input
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-83, `docs/eks/architecture/brainstorming/20261128-0300-eks-83-independent-review.md` (ACCEPT WITH CHANGES; HF-1 and HF-2 MAJOR) · **Class:** S3 slice follow-up
-**Status:** PLANNED · **NOT AUTHORISED** (Principal decision pending). Discovered work recorded per the End-of-Commission rule.
+**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by "Principal DDD Architect Commission — Authorise EKS-91" (HF-1, HF-2, HF-3, HF-4, HF-5, HF-9, HF-10; HF-6/7/8 excluded). EKS-84 … EKS-87 remain NOT AUTHORISED.
+- **Stage A (RED):** committed.
+- *Superseded:* PLANNED, not authorised.
+
+**Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
+- **Paths assessed:** `adapters/{briefing_cli,briefing_output,package_files}.py`, `tests/test_cli_briefing.py` (R1); guides `00_index.md`, `02_cli_and_observation.md` (R0).
+- **No `package.json` change** this time.
+
+**Decisions stated at RED:**
+1. **HF-1 representation:**
+   - sets become `{type: set, items: sorted}`;
+   - a mapping with only string keys keeps its plain JSON shape;
+   - a mapping with **any non-string key** becomes `{type: mapping, entries: [{key, key_type, value}...]}` in source order.
+   - Nothing is lost or rejected; only those rare mappings change shape. This is the smallest faithful option.
+2. **Unexpected internal failures exit with a new code, 3:** a stderr `internal error` message plus the traceback (nothing swallowed), and no observation.
+   - So an unexpected failure is never the refusal code 1, and is distinct from usage or boundary errors (2).
+   - The commission's "operational errors must not be misrepresented as refusals" is the basis.
+3. **HF-2:** an invalid YAML date (a `ValueError` from `safe_load`), in a package or the schema, becomes `SourceError`, i.e. a **recorded** `SOURCE_UNAVAILABLE` refusal (exit 1). This is the existing mechanism, as the commission directs.
+
+**RED composition:**
+- 14 strict-xfail defect tests (HF-1 ×3, HF-2 ×3, HF-3 ×4, HF-5 ×2, HF-9 ×1, HF-10 ×1);
+- 3 unmarked regression tests:
+  - HF-4 recorded values (the behaviour was correct; the gap was test-only);
+  - string-keyed mappings unchanged;
+  - the exact float and bytes descriptions (review probes P3, P4).
 
 ## Purpose
 Before agents are instructed to use the command (EKS-85):

@@ -282,3 +282,157 @@ def test_markdown_briefing_shows_notices_extracts_and_identity(capsys, env):
 def test_markdown_refusal_shows_reason_and_candidates(capsys, env):
     rc, out, _ = run(capsys, env, "--path", "src/Gamma/X.php", "--format", "markdown")
     assert rc == 1 and "UNRESOLVED_PATH" in out and "Alpha things." in out
+
+
+# =====================================================================================
+# EKS-91: EKS-83 review follow-up (docs/eks/architecture/brainstorming/20261128-0300-eks-83-independent-review.md)
+# Defect tests carry RED91 (strict xfail); regression tests for correct behaviour carry no marker.
+# =====================================================================================
+
+from pathlib import Path  # noqa: E402
+
+RED91 = pytest.mark.xfail(strict=True, reason="EKS-91 RED: review finding not yet fixed")
+
+
+def _package_with(extra_yaml: str) -> str:
+    return PACKAGE + extra_yaml
+
+
+# --- HF-1: the output adapter never loses package data silently ---------------------
+
+@RED91
+def test_yaml_set_keeps_its_items(capsys, env):
+    (env / "package.yaml").write_text(_package_with("tags: !!set {beta, alpha}\n"), encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 0
+    assert _strict_loads(out)["result"]["package"]["tags"] == {"type": "set", "items": ["alpha", "beta"]}
+
+
+@RED91
+def test_colliding_mapping_keys_are_all_kept_with_their_types(capsys, env):
+    (env / "package.yaml").write_text(_package_with('extra: {1: int-one, "1": str-one, true: bool-yes}\n'),
+                                      encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 0
+    assert _strict_loads(out)["result"]["package"]["extra"] == {"type": "mapping", "entries": [
+        {"key": 1, "key_type": "int", "value": "int-one"},
+        {"key": "1", "key_type": "str", "value": "str-one"},
+        {"key": True, "key_type": "bool", "value": "bool-yes"},
+    ]}
+
+
+@RED91
+def test_output_adapter_never_drops_data_directly():
+    from knowledgeos.governance.engineering_path.adapters.briefing_output import to_strict_json_value
+    assert to_strict_json_value({"b", "a"}) == {"type": "set", "items": ["a", "b"]}
+    assert to_strict_json_value({None: 1, "None": 2})["entries"] == [
+        {"key": None, "key_type": "NoneType", "value": 1}, {"key": "None", "key_type": "str", "value": 2}]
+
+
+def test_string_keyed_mappings_are_unchanged():  # regression: the common case keeps its plain shape
+    from knowledgeos.governance.engineering_path.adapters.briefing_output import to_strict_json_value
+    assert to_strict_json_value({"a": 1, "b": [1.5, None]}) == {"a": 1, "b": [1.5, None]}
+
+
+def test_output_adapter_float_and_bytes_descriptions_are_exact():  # review probes P3, P4
+    from knowledgeos.governance.engineering_path.adapters.briefing_output import to_strict_json_value
+    assert to_strict_json_value(float("-inf")) == {"type": "float", "value": "-inf"}
+    assert to_strict_json_value(b"abc") == {"type": "bytes", "length": 3}
+
+
+# --- HF-2: invalid YAML timestamps are source failures, recorded as refusals ---------
+
+@RED91
+def test_invalid_date_in_a_package_is_a_recorded_source_refusal(capsys, env):
+    (env / "package.yaml").write_text(_package_with("broken_on: 2026-13-45\n"), encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 1 and "Traceback" not in err
+    assert _strict_loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+    assert [o["reason"] for o in observations(env)] == ["SOURCE_UNAVAILABLE"]
+
+
+@RED91
+def test_invalid_date_in_the_schema_is_a_recorded_source_refusal(capsys, env):
+    (env / "contexts.yaml").write_text(SCHEMA + "built_on: 2026-02-30\n", encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 1 and "Traceback" not in err
+    assert _strict_loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+    assert len(observations(env)) == 1
+
+
+@RED91
+def test_unexpected_internal_error_is_exit_3_not_the_refusal_code(capsys, env, monkeypatch):
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+
+    def boom(*_a, **_k):
+        raise RuntimeError("simulated bug")
+    monkeypatch.setattr(briefing_cli, "prepare_briefing", boom)
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 3 and out == "" and "internal error" in err.lower()
+    assert observations(env) == []
+
+
+# --- HF-3: undecodable (surrogate) arguments are usage errors ------------------------
+
+@RED91
+@pytest.mark.parametrize("option, value", [("--task", "fix \udcff"), ("--path", "src/Alpha/\udcff.php"),
+                                            ("--context", "al\udcffpha"), ("--ref", "D-\udcff")])
+def test_undecodable_argument_is_a_usage_error_without_log_file(capsys, env, option, value):
+    rc, out, err = run(capsys, env, option, value)
+    assert rc == 2 and out == "" and "Traceback" not in err
+    assert not (env / "obs" / "briefing.jsonl").exists()
+
+
+# --- HF-4: the recorded request is checked by value ----------------------------------
+
+def test_observation_records_the_request_paths_and_refs_exactly(capsys, env):
+    run(capsys, env, "--path", "src/Alpha/X.php", "--ref", "D-1")
+    req = observations(env)[0]["request"]
+    assert req["paths"] == ["src/Alpha/X.php"] and req["refs"] == ["D-1"] and req["contexts"] == []
+
+
+# --- HF-5: no raw absolute paths in the observation ----------------------------------
+
+@RED91
+def test_package_inside_the_repository_is_recorded_relative(capsys, env):
+    run(capsys, env, "--context", "alpha")   # --package is passed as an absolute path inside --repo-root
+    assert observations(env)[0]["package_sources"] == ["package.yaml"]
+
+
+@RED91
+def test_paths_outside_the_repository_are_masked_in_the_observation(capsys, env, tmp_path_factory):
+    outside = tmp_path_factory.mktemp("elsewhere")
+    (outside / "pkg.yaml").write_text(PACKAGE, encoding="utf-8")
+    argv = ["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+            "--observations", str(env / "obs" / "briefing.jsonl"),
+            "--package", str(outside / "pkg.yaml"), "--path", str(outside / "X.php")]
+    main(argv)
+    capsys.readouterr()
+    text = (env / "obs" / "briefing.jsonl").read_text(encoding="utf-8")
+    assert str(outside) not in text
+    obs = _strict_loads(text.splitlines()[0])
+    assert obs["package_sources"][0].startswith("outside-repository:")
+    assert obs["request"]["paths"][0].startswith("outside-repository:")
+
+
+# --- HF-9: only the load/use-case boundary maps RecursionError to "too deeply nested" ---
+
+@RED91
+def test_recursion_error_outside_loading_is_an_internal_error(capsys, env, monkeypatch):
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+
+    def deep(*_a, **_k):
+        raise RecursionError("bug in rendering")
+    monkeypatch.setattr(briefing_cli, "dumps_strict", deep)
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 3 and "too deeply nested" not in err
+
+
+# --- HF-10: the guide does not over-claim what is recorded --------------------------
+
+@RED91
+def test_guide_index_does_not_claim_every_call_is_recorded():
+    index = Path(__file__).resolve().parents[5] / "developer_guide/eks_briefing/00_index.md"
+    text = index.read_text(encoding="utf-8")
+    assert "every call is recorded" not in text
+    assert "usage" in text and "not recorded" in text
