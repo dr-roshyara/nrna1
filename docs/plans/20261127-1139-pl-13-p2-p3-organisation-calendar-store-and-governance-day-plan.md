@@ -138,7 +138,8 @@ The master plan §7 standard: a worktree; RED/GREEN files; the PostgreSQL harnes
 ## 13. Progress
 - [x] Discovery (2026-11-27)
 - [x] PD-1 … PD-4 decided (2026-11-27; D-415 … D-418)
-- [ ] Independent plan review
+- [x] Independent plan review (2026-11-27): **REVISE**, with 1 blocker (F-1, Organisation I/O inside the decision lock) — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md`
+- [ ] Rev 2 addressing F-1 … F-12
 - [ ] Plan accepted; per-slice go
 
 **Traceability:** D-239, D-254, D-336, D-339, D-356, D-357, D-369 … D-382, D-394, D-411, D-412, D-415 … D-418 · PL-13 plan v4.1 · the discovery report 2026-11-27 · master plan rev 4 GB-3.
