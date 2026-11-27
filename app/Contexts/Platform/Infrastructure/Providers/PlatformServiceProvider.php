@@ -5,6 +5,11 @@ declare(strict_types=1);
 namespace App\Contexts\Platform\Infrastructure\Providers;
 
 use App\Contexts\Platform\Application\Ports\LegacyOrganisationRegister;
+use App\Contexts\Platform\Application\Ports\RegistrarCodeDelivery;
+use App\Contexts\Platform\Application\Ports\SyntheticPilots;
+use App\Contexts\Platform\Infrastructure\DevelopmentFileRegistrarCodeDelivery;
+use App\Contexts\Platform\Infrastructure\EnvironmentSyntheticPilots;
+use App\Contexts\Platform\Infrastructure\RefusingRegistrarCodeDelivery;
 use App\Contexts\Platform\Application\Ports\ContactAccounts;
 use App\Contexts\Platform\Application\Ports\OrganisationOperationReport;
 use App\Contexts\Platform\Application\Ports\OrganisationRestoreDrill;
@@ -96,6 +101,15 @@ final class PlatformServiceProvider extends ServiceProvider
         // adapter replaces NoIdentityBindingsYet; autowired from Identity's AccountDirectory and BindingResolution)
         $this->app->bind(SignedInAccount::class, IdentitySignedInAccount::class);
         $this->app->bind(IdentityBindings::class, IdentityBindingsAdapter::class);
+        // PBDIGIT-419 S-6c-1 (D-433 Q-8; D-429 DD-5 (2)): founding step 6 for a synthetic pilot only, in local / testing.
+        // The registrar's code is delivered only by the development file delivery, only behind its flag (and that adapter
+        // refuses to be built outside local / testing); otherwise the refusing default. tests/Architecture/
+        // PlatformFoundingStep6LockTest.php guards both bindings.
+        $this->app->bind(SyntheticPilots::class, static fn ($app): EnvironmentSyntheticPilots => new EnvironmentSyntheticPilots(
+            (string) $app->environment(), array_values((array) config('platform.synthetic_pilots', []))));
+        $this->app->bind(RegistrarCodeDelivery::class, static fn ($app): RegistrarCodeDelivery => (bool) config('platform.registrar_code_delivery.development_file.enabled')
+            ? new DevelopmentFileRegistrarCodeDelivery((string) $app->environment(), (string) config('platform.registrar_code_delivery.development_file.directory'))
+            : new RefusingRegistrarCodeDelivery());
     }
 
     public function boot(): void
