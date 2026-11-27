@@ -1,7 +1,7 @@
 # EKS-91 — EKS-83 review follow-up: no silent data loss in output, no tracebacks for bad input
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-83, `docs/eks/architecture/brainstorming/20261128-0300-eks-83-independent-review.md` (ACCEPT WITH CHANGES; HF-1 and HF-2 MAJOR) · **Class:** S3 slice follow-up
-**Status:** **DONE** 2026-11-28. The independent review is requested per the commission §9; the result is recorded below when received. **EKS-84 … EKS-87 remain NOT AUTHORISED.**
+**Status:** **DONE** 2026-11-28. Independent review (commission §9): **ACCEPT WITH CHANGES, one MAJOR (JF-1)**. Stopped and reported per §9; follow-up EKS-92 not authorised. **EKS-84 … EKS-87 remain NOT AUTHORISED.**
 - *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-28).
 
 **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
@@ -135,3 +135,17 @@ Before agents are instructed to use the command (EKS-85):
 - the domain's request-echo `str(k)` (EF-5) is unreachable through the CLI;
 - targeted mutation only;
 - **independent review pending.**
+
+## Independent review (2026-11-28, commission §9)
+
+`docs/eks/architecture/brainstorming/20261128-0400-eks-91-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human).
+
+**HF-1 … HF-10 all verified;** the recorded mutants reproduced; RED genuine; the RED correction legitimate.
+
+**JF-1 (MAJOR, reproduced by the author):** a lone surrogate from a YAML escape in package or schema **content** gives a traceback with **exit 1**. In one variant an observation of a **briefing never delivered** is appended. This story's claim "an unexpected failure is never the refusal code 1" **does not hold for content surrogates**.
+
+**Minor:** JF-2 (relative paths with `..` recorded raw), JF-3 (Markdown exit 3 on non-list gaps), JF-4 (HF-3 options untested).
+
+**Wording correction:** the RED correction landed **in** the GREEN commit `82b478fd8`, not before it.
+
+**Per §9: stopped; no further corrective slice started.** The findings are recorded as EKS-92 (not authorised).
