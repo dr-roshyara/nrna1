@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `86afd41ae` (2026-11-27): docs(governance): record D-427 — DB-4 resolved by option A': synthetic dev/test pilot organisation (.test addresses, no real people), D-200 (4) risk accepted for it in dev/test, I-6 go for dev/test only; C-1 = pilot decision, not cutover gates; S-6 ready for its EP-01 plan; production still needs a real pilot (no story applies: Principal decision record) |
-| Commits | 341 ahead of `origin/election-flow-updated` |
+| HEAD | `fb2d3d838` (2026-11-27): docs(eks): S2 revision 3 — critical-knowledge rule revised as R-c (applicability) with R-a (scope-rule kind) and R-b (up to three verbatim clauses); Membership pilot regenerated (3.1: 12 of 16 critical, different set, 28 clauses) after a fresh review of revision 3 (2 defects, 7 notes, all corrected; authority now as the source states it, conflict K-1 surfaced); Q1/Q3/Q4 deferred; ready for Principal review, not accepted (EKS-80) |
+| Commits | 346 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
-| Next free decision number | D-428 |
-| Backlog items | 264: open 166 · done 64 · other 34 |
+| Next free decision number | D-430 |
+| Backlog items | 265: open 166 · done 64 · other 35 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -247,6 +247,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419 / PBDIGIT-420; Session A): D-429 recorded (S-6 plan approved). S-6a implemented test-first in a worktree; GB-1 plan written.**
+  - **S-6a** (I-6, the founding registrar's bootstrap claim; branch `identity/s6a-i6-bootstrap-claim`, commit `2417ce763`):
+    - **what:** a permanent "already redeemed" marker per organisation; at most one issued bootstrap claim; idempotent issue and reissue; one global lock order including redemption; **production lock** (only `local` / `testing` with the setting on);
+    - **tests:** Identity unit + guard 45 OK; Identity PostgreSQL 77 OK (16 new, including three forked races); worktree Architecture shows only the 72 baseline connection errors and no failure; two planted faults caught.
+    - **Status:** review and acceptance pending; merge NOT authorised.
+  - **GB-1 plan** (story PBDIGIT-420), a candidate awaiting approval; open questions Q-G1 … Q-G3.
+  - S-6d (redemption page) not started yet.
 
 - **2026-11-27 (Session A): D-428 recorded** (the Principal accepted the Principal DDD Architect's DB-4 / I-6 review).
   - **What it adds to D-427:** safeguards for the synthetic pilot (labelling, synthetic identities and data, no production derivation, calendar recording only in dev/test, gated migrations, a real pilot needs its own decision), plus a production-proof delivery path for the one-time code.
