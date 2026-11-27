@@ -73,21 +73,34 @@ def _entries(value: Any) -> list[Any]:
     return [] if value is None else [value]
 
 
+_DESCRIBED_KEYS = {"type", "entries"}
+_ENTRY_KEYS = {"key", "key_type", "value"}
+
+
+def _is_described_mapping(value: Any) -> bool:
+    """EKS-94, LF-1: ONLY the exact shape that to_strict_json_value produces. Package data that
+    merely contains `type: mapping` and `entries` (with other keys, or with malformed entries)
+    is package data and is shown as itself, never read as a description. A package mapping of
+    exactly this shape stays indistinguishable from a description (residual R-94a)."""
+    return (isinstance(value, Mapping) and set(value) == _DESCRIBED_KEYS and value["type"] == "mapping"
+            and isinstance(value["entries"], list)
+            and all(isinstance(e, Mapping) and set(e) == _ENTRY_KEYS for e in value["entries"]))
+
+
 def _view(value: Any) -> Any:
     """EKS-93, KF-4: a DISPLAY view of a described mapping ({"type": "mapping", "entries": ...},
     produced for mappings with a non-string key). Text keys read as themselves; other keys
     as e.g. "1 (int)", so `id`, `provenance` and `extract` are found again instead of rendering
     as None. Display only: the JSON keeps the described form (canonical)."""
-    if isinstance(value, Mapping) and value.get("type") == "mapping" and isinstance(value.get("entries"), list):
-        return {(e.get("key") if e.get("key_type") == "str" else f"{e.get('key')} ({e.get('key_type')})"): e.get("value")
-                for e in value["entries"] if isinstance(e, Mapping)}
+    if _is_described_mapping(value):
+        return {(e["key"] if e["key_type"] == "str" else f"{e['key']} ({e['key_type']})"): e["value"]
+                for e in value["entries"]}
     return value
 
 
 def _non_text_keys(value: Any) -> list[str]:
-    if isinstance(value, Mapping) and value.get("type") == "mapping" and isinstance(value.get("entries"), list):
-        return [f"{e.get('key')} ({e.get('key_type')})" for e in value["entries"]
-                if isinstance(e, Mapping) and e.get("key_type") != "str"]
+    if _is_described_mapping(value):
+        return [f"{e['key']} ({e['key_type']})" for e in value["entries"] if e["key_type"] != "str"]
     return []
 
 

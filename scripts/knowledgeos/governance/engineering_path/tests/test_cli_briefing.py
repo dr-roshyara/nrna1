@@ -763,7 +763,7 @@ def test_closed_stream_value_error_on_write_records_output_failed(capsys, env, m
 #       always strict, whatever error mode the stream has (reverses EKS-93's KF-8).
 # =====================================================================================
 
-RED94 = pytest.mark.xfail(strict=True, reason="EKS-94 RED: LF-1/LF-2 not yet implemented")
+# Stage B (RED, 865edea71) marked the 7 defect tests strict xfail; stage C (GREEN) removed the marker.
 
 _SPOOF = "  type: mapping\n  entries: [{key: id, key_type: str, value: D-FAKE}, {key: kind, key_type: str, value: spoofed}]\n"
 
@@ -775,7 +775,6 @@ def _main_with_stdout(env, monkeypatch, stream):
                  "--context", "alpha"])
 
 
-@RED94
 def test_markdown_decision_with_type_and_entries_keys_keeps_its_identity(capsys, env):  # LF-1
     (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n" + _SPOOF),
                                       encoding="utf-8")
@@ -786,7 +785,6 @@ def test_markdown_decision_with_type_and_entries_keys_keeps_its_identity(capsys,
     assert "Authority: as the source states it" in out
 
 
-@RED94
 def test_markdown_gap_with_type_and_entries_keys_keeps_its_text(capsys, env):  # LF-1
     (env / "package.yaml").write_text(
         PACKAGE.replace("  type: missing\n", "  type: mapping\n  entries: [{key: id, key_type: str, value: G-FAKE}]\n"),
@@ -795,13 +793,27 @@ def test_markdown_gap_with_type_and_entries_keys_keeps_its_text(capsys, env):  #
     assert rc == 0 and "- G-1: a gap" in out and "G-FAKE" not in out
 
 
-@RED94
 def test_markdown_does_not_read_malformed_entries_as_a_described_mapping(capsys, env):  # LF-1
     (env / "package.yaml").write_text(PACKAGE.replace(
         "conflicts: []",
         "conflicts:\n- {type: mapping, entries: [{key: id, key_type: str, value: C-FAKE, note: x}]}"), encoding="utf-8")
     rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
     assert rc == 0 and "- C-FAKE" not in out
+
+
+def test_markdown_does_not_read_another_type_as_a_described_mapping(capsys, env):  # LF-1; added at GREEN (mutant Z4)
+    (env / "package.yaml").write_text(PACKAGE.replace(
+        "conflicts: []",
+        "conflicts:\n- {type: list, entries: [{key: id, key_type: str, value: C-FAKE}]}"), encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "- C-FAKE" not in out
+
+
+def test_markdown_tolerates_a_list_entry_shaped_like_an_entry(capsys, env):  # LF-1; added at GREEN (mutant Z7)
+    (env / "package.yaml").write_text(PACKAGE.replace(
+        "conflicts: []", "conflicts:\n- {type: mapping, entries: [[key, key_type, value]]}"), encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "Traceback" not in err and "## Conflicts (1)" in out
 
 
 def test_markdown_still_reads_a_well_formed_described_mapping(capsys, env):  # regression (KF-4 stays fixed)
@@ -811,7 +823,6 @@ def test_markdown_still_reads_a_well_formed_described_mapping(capsys, env):  # r
     assert "### D-1 (invariant)" in out and "non-text keys (see the JSON output): 1 (int)" in out
 
 
-@RED94
 @pytest.mark.parametrize("errors", ["replace", "backslashreplace", "ignore", "xmlcharrefreplace"])
 def test_lossy_stdout_error_mode_is_a_boundary_error_without_observation(capsys, env, monkeypatch, errors):  # LF-2
     (env / "package.yaml").write_text(PACKAGE + "note: Größe ≤ 5\n", encoding="utf-8")

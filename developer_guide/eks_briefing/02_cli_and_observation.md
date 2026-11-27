@@ -1,4 +1,4 @@
-# 02 — The `briefing` command and its observation record (EKS-83, S3.2; corrected by EKS-91, EKS-92 and EKS-93)
+# 02 — The `briefing` command and its observation record (EKS-83, S3.2; corrected by EKS-91, EKS-92, EKS-93 and EKS-94)
 
 ## Purpose
 
@@ -20,7 +20,7 @@ scripts/knowledgeos/governance/engineering_path/
   adapters/briefing_cli.py      the command: arguments -> ScopeRequest -> prepare_briefing -> output + observation
   adapters/briefing_output.py   strict JSON (describes NaN/inf, dates, bytes) and the Markdown presentation
   adapters/cli.py               registers the `briefing` subcommand next to classify / rules / principles
-  tests/test_cli_briefing.py    74 command and observation tests (24 from EKS-83, 17 from EKS-91, 20 from EKS-92, 13 from EKS-93, incl. real subprocess runs; synthetic schema and packages only)
+  tests/test_cli_briefing.py    86 command and observation tests (24 from EKS-83, 17 from EKS-91, 20 from EKS-92, 12 from EKS-93, 13 from EKS-94, incl. real subprocess runs; synthetic schema and packages only)
 ```
 
 - **Adapters only.** The domain and application layers are unchanged.
@@ -42,7 +42,7 @@ scripts/knowledgeos/governance/engineering_path/
 | Usage and boundary errors (missing `--schema`, pathological nesting) write **no** observation | as above; EF-8 |
 | **Data minimisation in the log:**<br>• the task text only as **SHA-256 and length**;<br>• recorded `paths` and `package_sources` are **repository-relative** (package paths resolved against the working directory first);<br>• absolute paths outside the repository are recorded as `outside-repository:<sha256 prefix>`, and relative paths containing `..` as `masked-relative:<sha256 prefix>`, never raw (home directories carry account names). **Pseudonymous**, not anonymous.<br>The stdout envelope still echoes what the caller passed | EKS-83 stop condition; EKS-91, HF-5 |
 | **No default package.** The npm script does not hard-wire the Membership pilot: it is a non-authoritative fixture (D-S3-3), and the real package location (Q1) is open | D-S3-3; Q1 |
-| Markdown is a bounded presentation of the same JSON envelope: it **adds nothing**, and it shows **selected fields**. **JSON is canonical.** Described mappings (non-string keys) are read through a display view (`1 (int)`), so id, provenance and extract render; a note names the non-text keys instead of dropping them | the commission; EKS-93 KF-4 |
+| Markdown is a bounded presentation of the same JSON envelope: it **adds nothing**, and it shows **selected fields**. **JSON is canonical.** Described mappings (non-string keys) are read through a display view (`1 (int)`), so id, provenance and extract render; a note names the non-text keys instead of dropping them.<br>**Only the exact described shape is read that way** (keys exactly `type` and `entries`, `type: mapping`, every entry a mapping with exactly `key`, `key_type`, `value`). Package data that merely contains such keys is shown as itself, so it cannot appear under another id (*EKS-94, LF-1*). A package mapping of exactly that shape stays indistinguishable from a description (residual R-94a) | the commission; EKS-93 KF-4; EKS-94 LF-1 |
 
 ## How it works
 
@@ -53,7 +53,7 @@ args ──► ScopeRequest(task, contexts[], paths[], refs[])      (adapters/br
      ──► envelope {briefing_id, head_commit, generated_at, outcome, package_sources, agent_use, result}
      ──► serialise (strict JSON or Markdown) + observation line serialised and encoded
      ──► stdout closed (None)?                             ──(yes)──► exit 2, nothing recorded
-     ──► encode the output for the REAL stdout encoding and error mode ──(fails?)──► exit 2, nothing recorded
+     ──► encode the output EXACTLY (strict) for the REAL stdout encoding ──(fails?)──► exit 2, nothing recorded
      ──► append observation  event "prepared"            ──(fails?)──► exit 2 (file) / 3 (bug), nothing printed
      ──► write + flush stdout                             ──(fails?)──► append event "output_failed", discard buffer, exit 2
      ──► exit 0 (briefing) / 1 (refusal)
@@ -64,7 +64,7 @@ args ──► ScopeRequest(task, contexts[], paths[], refs[])      (adapters/br
 | Stage | Meaning | Proven by the log? |
 |---|---|---|
 | prepared | `prepare_briefing` returned a Briefing or Refusal | yes: an `event: "prepared"` line |
-| serialised and encoded | the output text exists and is **encodable** for this stdout's encoding and error mode. Encodability, not writability, is checked | yes: implied by `prepared` (encoding precedes it) |
+| serialised and encoded | the output text exists and is **exactly encodable** (strict) for this stdout's encoding, whatever error mode the stream has, so a lossy mode cannot alter an extract or break the JSON (*EKS-94, LF-2; reverses EKS-93 KF-8*). Encodability, not writability, is checked | yes: implied by `prepared` (encoding precedes it) |
 | output written | `write` and `flush` on stdout returned without error | **not proven.** The absence of a following `output_failed` line is *consistent with* a successful write, but it is also what remains if the process is killed between the two steps, or if the `output_failed` line itself cannot be written (*corrected by EKS-93, KF-3*) |
 | received or read by a consumer | | **never**: not observable here (`agent_use: "not observed"`) |
 
@@ -134,7 +134,7 @@ npm run eks:briefing -- --path app/Models/Member.php --format markdown
 
 ```bash
 cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
-# 277 passed: 74 command tests (test_cli_briefing.py, incl. real subprocess runs; /dev/full tests skip where it does not exist) + 101 briefing tests + the rest of the package
+# 289 passed: 86 command tests (test_cli_briefing.py, incl. real subprocess runs; /dev/full tests skip where it does not exist) + 101 briefing tests + the rest of the package
 ```
 
 - **Test-first:**
@@ -205,7 +205,7 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
 
 | Exit | Message | Meaning and action |
 |---|---|---|
-| 2 | `error: the result cannot be represented in this output's encoding (…)` | stdout is not UTF-8 (e.g. `PYTHONIOENCODING=ascii`); set `PYTHONIOENCODING=utf-8`. Nothing was recorded |
+| 2 | `error: the result cannot be represented exactly in this output's encoding (…)` | stdout is not UTF-8 (e.g. `PYTHONIOENCODING=ascii`, also with `:replace`, `:ignore` and similar lossy modes, which are refused since EKS-94); set `PYTHONIOENCODING=utf-8`. Nothing was recorded |
 | 2 | `error: the result could not be written to standard output …` | disk full or broken pipe. The log holds `prepared` **and** `output_failed` for that `briefing_id` (if the latter could not be written, stderr says so instead) |
 | 2 | `error: standard output is closed or unavailable …` | the command was started with stdout closed. Nothing was recorded |
 | 2 | `error: the observation record could not be written …` | the log path is not writable; fix the permissions or the path |
@@ -217,7 +217,7 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q
 ## Traceability
 
 - **Story:** EKS-83 (S3.2). Authorised 2026-11-28 ("Authorise EKS-83, including GF-1 and GF-2"). Risk tier **R2**: `package.json`; the Principal's commission is the EP-01 plan.
-- **Commits:** EKS-83 RED `c96e117d0`, GREEN `ac3e858f0`; EKS-91 RED `ac448b60f`, GREEN `82b478fd8`; EKS-92 RED `bdce5ab81`, GREEN `028675d73`; EKS-93 RED `67fbadcb1`, GREEN, see EKS-93.
+- **Commits:** EKS-83 RED `c96e117d0`, GREEN `ac3e858f0`; EKS-91 RED `ac448b60f`, GREEN `82b478fd8`; EKS-92 RED `bdce5ab81`, GREEN `028675d73`; EKS-93 RED `67fbadcb1`, GREEN `66a389beb`; EKS-94 RED `865edea71`, GREEN, see EKS-94.
 - **Review:** `docs/eks/architecture/brainstorming/20261128-0300-eks-83-independent-review.md` (HF-1 … HF-10).
 - **Basis:**
   - DEC-1 §7, §12;

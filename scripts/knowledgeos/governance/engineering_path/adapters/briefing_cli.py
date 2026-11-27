@@ -259,11 +259,13 @@ def run(args: argparse.Namespace) -> int:
         print("error: standard output is closed or unavailable (no briefing, no observation)", file=sys.stderr)
         return 2
     encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
-    errors = getattr(sys.stdout, "errors", None) or "strict"   # EKS-93, KF-8: the stream's own error mode
     try:
-        output.encode(encoding, errors)
+        # EKS-94, LF-2 (reverses EKS-93 KF-8): ALWAYS strict. A lossy error mode on the stream
+        # (replace, backslashreplace, ignore, ...) would alter verbatim extracts or break the JSON
+        # while "prepared" is recorded; output that is exactly encodable is unaffected by the mode.
+        output.encode(encoding, "strict")
     except (UnicodeEncodeError, LookupError):
-        print(f"error: the result cannot be represented in this output's encoding ({encoding}); "
+        print(f"error: the result cannot be represented exactly in this output's encoding ({encoding}); "
               "set PYTHONIOENCODING=utf-8 (no briefing, no observation)", file=sys.stderr)
         return 2
     try:
