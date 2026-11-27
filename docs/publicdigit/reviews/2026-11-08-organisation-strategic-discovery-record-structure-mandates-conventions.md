@@ -2607,4 +2607,20 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-423 | **The minimum target of PublicDigit's first working capability is: Membership → Newsletter → a root-level knowledge-sharing Forum.**<br>**(1) Scope amendment.** This **amends D-411's exclusion** of "the Membership Forum" (master plan rev 4 §8) **for the root-level knowledge-sharing Forum only**, and **amends D-351's order**, which placed the Membership Forum last (step 6). The root-level Forum now belongs to the minimum target, after Newsletter Release 1. D-351's other steps are unchanged.<br>**(2) The Forum is kept small.** It is a root-level knowledge-sharing capability. **Not included unless an accepted rule requires it:** unit forums, notifications, challenges, moderation infrastructure, wider deliberation. The accepted Forum rules apply unchanged (D-150 … D-153, D-158, D-161, D-168, D-357, D-360).<br>**(3) Sequencing — recommended, not decided here.** Read-only first: D-150 allows a forum without a moderator to be read-only. Posting comes later, with moderator coverage (S3-1d-3, deferred by D-360). The Principal decides this when the Forum slice is planned.<br>**(4) Every dependency must be justified against this target** (audit §6, §10). Calendar work: P2 and P3b-1 (Governance's "today") are needed; P3b-2 (the existence boundary in `UnitsAsAt`, D-420) is not (see D-425).<br>**This decision authorises no implementation.** The Forum still needs its own Deliberation-context plan and go. DB-4 remains open. | Principal, 2026-11-27 (words above) |
 
-**Next free: D-424.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.222 Decision D-424 (PL-13 P2 accepted for development and test)
+
+**Source:**
+- the branch `organisation/pl13-p2-calendar-store` (worktree `../nrna1-pl13-p2`), base `b64cace64`, tip `28fd4624e`:
+  - implementation `6ac6b07a7`;
+  - independent review `42ac0bd19` (`docs/publicdigit/architecture/reviews/2026-11-27-pl13-p2-independent-implementation-review.md`, ACCEPT WITH CHANGES; P2-1 major);
+  - review follow-up `f9fbe620f` (P2-1 … P2-10);
+  - evidence `28fd4624e`;
+- the evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/` (00a … 24, `SHA256SUMS`);
+- guide `developer_guide/organisation/03_pl13_p2_organisation_calendar_store.md`;
+- the plan Rev 2.3 (D-421); D-423 (the dependency audit §6: P2 is needed for the minimum target).
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-424 | **PL-13 P2 — the organisation calendar store is ACCEPTED for development and test**, as of `28fd4624e`. It comprises:<br>• the append-only tables in each organisation's own database (migration `…_500100`, with TRUNCATE refused);<br>• the routed PostgreSQL repositories;<br>• PHP's IANA zone rules with `ZoneRulesUnusable`;<br>• the organisation database's clock (D-418);<br>• the published `today()`;<br>• `OrganisationServiceProvider`, with `CalendarAuthority` NOT bound.<br>**Verified before acceptance (Session A, 2026-11-27):**<br>• lineage `b64cace64` → `28fd4624e`, four commits;<br>• evidence `SHA256SUMS` all OK;<br>• tested-code hash `ef409a15…c7577a7` reproduced for `f9fbe620f`;<br>• `manifest.json` untouched;<br>• Organisation unit 88 OK;<br>• the P2 PostgreSQL set 40 OK in the isolated harness on the committed tip.<br>**Recorded limits:**<br>• **the review follow-up `f9fbe620f` was verified by Session A, NOT independently re-reviewed**;<br>• the migration is not in the approval manifest (PBDIGIT-414), so no protected-database run;<br>• the authoritative main-tree Architecture run belongs to the merge;<br>• no organisation can hold calendar facts outside tests until D-416 (and DB-4).<br>**NOT authorised by this decision:** the merge's conflict resolution (raised separately), P3b-2, D-416, deployment. | Principal DDD Architect's GO, 2026-11-27 ("Proceeding with PL-13 P2 acceptance and merge, subject to verification …"), the Principal's "continue with steps 2 and 3" |
+
+**Next free: D-425.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
