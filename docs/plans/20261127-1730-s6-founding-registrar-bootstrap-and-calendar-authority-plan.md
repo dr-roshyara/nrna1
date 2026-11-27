@@ -314,3 +314,9 @@ Unit, Vue and PostgreSQL green; Architecture only the 4 PBDIGIT-358 failures (ma
 
 ### 15.8 Not in S-6d
 S-6c-2 (the administrator command), S-6e, PBDIGIT-422, production, any message distinguishing refusal reasons.
+
+### 15.9 Progress
+- [x] Implemented test-first on branch `identity/s6d-redeem-claim-page` (base `f4abb8171`), commit `91463fe1c`; evidence `docs/publicdigit/identity/evidence/2026-11-27-pbdigit419-s6d/` 01–09; tested-code hash `57db6d53…` equal to the committed code.
+- Tests: feature 10 (PostgreSQL), architecture 2, Vue 8; regression unit 243, PostgreSQL Identity + Platform 247, Vitest 508 (1 pre-existing failure, also on the base); design-check 91 = main tree. Planted faults Q1 … Q3 caught.
+- Design detail recorded (within §15.4): the lock is a route middleware placed **before** `auth`, so a closed page is a 404 for guests too; the "unavailable" notice uses `Card variant="danger"` (the theme defines only `danger-500/600`).
+- [ ] Independent review (running) → the Principal's acceptance (D-435) → merge → main-tree verification.

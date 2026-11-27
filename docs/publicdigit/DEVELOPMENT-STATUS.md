@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `1294c7cf9` (2026-11-27): docs(knowledgeos): §8.107 draft — grant fields cited to §9.13 L45, L122, L264 (self-check) (no story applies) |
-| Commits | 425 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
+| HEAD | `865edea71` (2026-11-27): test(eks): EKS-94 stage B (RED): 7 strict-xfail tests — LF-1 the Markdown display view must not read package data with type/entries keys as a described mapping (spoofed decision id, spoofed gap, malformed entries); LF-2 a lossy stdout error mode (replace, backslashreplace, ignore, xmlcharrefreplace) is a boundary error, exit 2, nothing recorded or written; plus 4 regression tests; EKS-93's KF-8 test removed (its expectation is reversed, decision stated in the story); 277 + 4 passed, 7 xfailed (EKS-94) |
+| Commits | 437 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 28 (count only) |
 | Next free decision number | D-435 |
 | Backlog items | 268: open 166 · done 65 · other 37 |
 <!-- AUTO-STATUS:END -->
@@ -111,7 +111,8 @@
 - [x] **S-6a** (I-6 bootstrap claim, Identity): implemented test-first in a worktree (`2417ce763`)
 - [x] S-6a independent review: ACCEPT WITH CHANGES (2 major, 6 minor, 4 nits) → **follow-up done** (`8bda23ab8`; two new planted faults caught)
 - [x] **S-6a ACCEPTED (D-430), MERGED (`98256ccb8`) and verified in the main tree** (Architecture: only the 4 known failures; Identity + Platform unit 227, PostgreSQL 219 OK)
-- [ ] **S-6d** (the "Redeem your invitation code" page): authorised, not started
+- [x] **S-6d** (the claim-redemption page `/identity/claims/redeem`) **implemented test-first** on branch `identity/s6d-redeem-claim-page` (`91463fe1c`, evidence 01–09): feature 10, architecture 2, Vue 8; PostgreSQL Identity + Platform 247 OK; planted faults Q1 … Q3 caught; closed outside local/testing
+- [ ] S-6d independent review (running) → acceptance (D-435) → merge
 - [x] **GB-1** plan Rev 1 **approved, implementation authorised (D-431)**: G-1 bytes in the organisation database, G-2 TD-1, G-3 filing command + `RecordingAuthorityPort` binding, G-4 the D-288 lock verified
 - [x] **GB-1 implemented test-first** (worktree `333d6ac15`; Governance PostgreSQL 88 OK; G-4 verified)
 - [x] GB-1 independent review: ACCEPT WITH CHANGES (2 major, 5 minor, 3 nits) → **follow-up done** (`26c0f717a`; planted faults F5 … F8 caught)
@@ -312,6 +313,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): S-6d implemented test-first** (branch `identity/s6d-redeem-claim-page`, `91463fe1c`; plan §15). The page where a signed-in, verified person redeems a claim code (the founding registrar's or an ordinary one) over I-3's `RedeemClaim`. One neutral message for every refusal (PI-8; §15.3 records the deviation from §8's wording for the Principal). Closed (404) outside local/testing and unless switched on. **An independent review is running; not accepted, not merged.**
 
 - **2026-11-27 (PBDIGIT-419; Session A): S-6c-1 DONE — accepted (D-434), merged `b93c5fe7e`, main-tree verified.** The three plan differences (a `RecordFoundingRecords` service, six consumer-owned ports, `FoundingSubmission` in Application) are accepted as the design. Verification: unit 243 OK; Architecture only the 4 known PBDIGIT-358 failures; PostgreSQL Platform + Identity + Governance 331 OK (evidence 36). Worktree `../nrna1-s6c1` can be removed on a go. **Next: a separate decision gate for S-6c-2.** Next free: D-435, PBDIGIT-423.
 
