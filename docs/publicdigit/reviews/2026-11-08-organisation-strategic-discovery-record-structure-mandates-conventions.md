@@ -2547,4 +2547,16 @@ Explicit Principal decisions of 2026-11-26 on DM-7 and DM-8 of the decision brie
 | D-417 | **(PD-3, option A; D-336) When an organisation's existence date is not recorded, Governance fails closed:**<br>• **the existence start is "not recorded", and whatever depends on it answers undetermined (Unknown or waits), never as if the organisation existed;**<br>• in particular, the interim `UnitsAsAt` refuses days before a recorded existence start, and **waits when no existence start is recorded** (P3b);<br>• **consequence, recorded:** acts that need units wait until the existence date is recorded. Recording it is therefore an early step of the founding journey (with D-416). | Principal, 2026-11-27: PD-3 option A |
 | D-418 | **(PD-4, option A) An organisation's "now", for its calendar and its "today", is the organisation database's clock:**<br>• the same clock as Governance's knowledge boundary;<br>• **not the application server's clock**;<br>• P2's `OrganisationClock` adapter reads it. | Principal, 2026-11-27: PD-4 option A |
 
-**Next free: D-419.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.218 Decision D-419 (correction of D-417's outcome: reconciled with D-371)
+
+**Source:** a conflict found by Session A on 2026-11-27 while writing Rev 2 of the PL-13 P2/P3 candidate plan (review finding F-2):
+- **D-371** says that with no established existence, Governance acts that need it are **refused** (fail-closed);
+- **D-417**, recorded the same day from PD-3, said they **wait**.
+
+The PD-3 option text in the discovery report did not cite D-371. **That omission was Session A's.**
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-419 | **(Corrects D-417's outcome wording; D-371 stands as written.) In a Governance act that needs the organisation's units:**<br>• **existence not recorded** (the calendar answers that no established existence exists) → **a named refusal** (`GovernanceOutcome::refused` with its own `ApplicationRefusal` case), never "waiting";<br>• **a day before the recorded existence start** → a named refusal (D-336, D-371);<br>• **"waiting"** (`GovernanceOutcome::waiting`) only when the answer cannot be determined, for example when the calendar store is unavailable;<br>• **in every case nothing is recorded, and Governance never acts as if the organisation existed.** D-417's substance (fail closed) is unchanged; only its "waits" wording is replaced.<br>**Not decided here:** the refusal case names, which are a plan matter (Rev 2). **This decision accepts no plan and authorises no implementation.** | Principal, 2026-11-27: "A: named refusal (Recommended)" |
+
+**Next free: D-420.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)

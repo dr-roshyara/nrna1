@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.** The report itself decides nothing.<br>**Resolution (2026-11-27):** the Principal decided PD-1 … PD-4 as recommended (options A), **recorded as D-415 … D-418** (register §11.217). D-415 amends one placement clause of D-412.<br>**The candidate plan is not accepted, and nothing is authorised** |
+| **Status** | **DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.** The report itself decides nothing.<br>**Resolution (2026-11-27):** the Principal decided PD-1 … PD-4 as recommended (options A), **recorded as D-415 … D-418** (register §11.217). D-415 amends one placement clause of D-412.<br>**Correction:** PD-3's options below omitted **D-371** (no established existence → refused). D-417's "waits" was therefore corrected by **D-419** (register §11.218): not recorded → a named refusal; waiting only when undetermined.<br>**The candidate plan is not accepted, and nothing is authorised** |
 | **Author** | Session A, 2026-11-27. **Not an independent review** |
 | **Commission** | the Principal's "PL-13 P2/P3 discovery (GB-3)" instruction (2026-11-27) |
 | **Candidate plan** | `docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md` (CANDIDATE) |
@@ -208,7 +208,7 @@ See the plan §6 and §7. In short:
 **Decided on 2026-11-27, all as recommended:**
 - **PD-1 → D-415:** split P3; P3a published from Governance Application/PublishedLanguage; amends one clause of D-412.
 - **PD-2 → D-416:** the calendar-recording authority is a separate follow-on, planned with S-6.
-- **PD-3 → D-417:** fail closed when existence is not recorded.
+- **PD-3 → D-417:** fail closed when existence is not recorded (outcome wording corrected by D-419: a named refusal, per D-371).
 - **PD-4 → D-418:** the organisation database's clock.
 
 The options as presented are kept below.
