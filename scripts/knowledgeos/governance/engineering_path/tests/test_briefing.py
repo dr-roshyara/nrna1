@@ -670,3 +670,81 @@ def test_provenance_line_below_one_is_malformed(line):
     item = _item("D-1")
     item["provenance"]["line"] = line
     _refusal(_prepare(_req(contexts=("alpha",)), packages=[_package(items=[item])]), "MALFORMED_PACKAGE")
+
+
+# =====================================================================================
+# EKS-90: EKS-89 review follow-up (docs/eks/architecture/brainstorming/20261128-0100-eks-89-independent-review.md)
+# EF-1, EF-3 and EF-7 protect behaviour that is already correct (regression tests, unmarked).
+# EF-2 is a defect: its tests carry RED90 (strict xfail) until fixed.
+# =====================================================================================
+
+RED90 = pytest.mark.xfail(strict=True, reason="EKS-90 RED: non-finite floats are not strict JSON yet")
+
+
+def _three_packages():
+    # alpha holds D-1, D-2; beta holds D-3, D-5; alphabet holds D-3, D-4 (D-3 has two holders)
+    return [_package("alpha"),
+            _package("beta", items=[_item("D-3"), _item("D-5")]),
+            _package("alphabet", items=[_item("D-3"), _item("D-4")])]
+
+
+# --- EF-1: a reference held by more than one OTHER package never yields a briefing ---
+
+def test_with_context_a_reference_held_by_two_other_packages_is_conflicting_scope():
+    # fault R6 (only single-holder references counted as "elsewhere") would brief 'alpha' here
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3",)), packages=_three_packages()), "CONFLICTING_SCOPE")
+    assert r.candidates == ("alpha", "alphabet", "beta")
+
+
+def test_with_context_references_held_by_different_other_packages_name_every_holder():
+    # P4 analogues: the candidate set must be the UNION of all holders, never one or the intersection
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-5", "D-4")), packages=_three_packages()),
+                 "CONFLICTING_SCOPE")
+    assert r.candidates == ("alpha", "alphabet", "beta")
+    assert "D-5 held by beta" in r.message and "D-4 held by alphabet" in r.message
+
+
+def test_refs_only_a_reference_held_by_two_packages_is_conflicting_scope():
+    r = _refusal(_prepare(_req(refs=("D-3",)), packages=_three_packages()), "CONFLICTING_SCOPE")
+    assert r.candidates == ("alphabet", "beta")
+
+
+def test_path_with_a_reference_held_by_two_other_packages_is_conflicting_scope():
+    r = _refusal(_prepare(_req(paths=("src/Alpha/X.php",), refs=("D-3",)), packages=_three_packages()),
+                 "CONFLICTING_SCOPE")
+    assert r.candidates == ("alpha", "alphabet", "beta")
+
+
+# --- EF-3: the set echo is sorted, asserted directly ----------------------------------
+
+def test_set_echo_is_exactly_sorted():
+    r = _refusal(_prepare(_req(contexts={"beta", "alpha", "alphabet"})), "INVALID_REQUEST")
+    assert r.to_dict()["request"]["contexts"] == {"type": "set", "items": ["alpha", "alphabet", "beta"]}
+
+
+# --- EF-7: the context-naming wording ------------------------------------------------
+
+def test_reference_held_elsewhere_names_the_context_it_is_not_held_by():
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3",)), packages=_two_packages()), "CONFLICTING_SCOPE")
+    assert r.message == "D-3 held by beta, not by 'alpha'"
+
+
+# --- EF-2: non-finite floats are described, so strict JSON succeeds ------------------
+
+@RED90
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_non_finite_float_echo_is_strict_json(bad):
+    r = _refusal(_prepare(_req(contexts=("alpha", bad))), "INVALID_REQUEST")
+    json.dumps(r.to_dict(), allow_nan=False)   # raises on NaN / Infinity
+    assert r.to_dict()["request"]["contexts"][1]["type"] == "float"
+
+
+@RED90
+def test_non_finite_task_text_echo_is_strict_json():
+    r = _refusal(_prepare(_req(task_text=float("nan"), contexts=("alpha",))), "INVALID_REQUEST")
+    json.dumps(r.to_dict(), allow_nan=False)
+
+
+def test_finite_float_echo_is_unchanged():  # regression: only non-finite values are described
+    r = _refusal(_prepare(_req(contexts=("alpha", 1.5))), "INVALID_REQUEST")
+    assert r.to_dict()["request"]["contexts"] == ["alpha", 1.5]
