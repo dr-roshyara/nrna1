@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `ea184ba6a` (2026-11-27): docs(eks): EKS-92 DONE — disposition of JF-1 (two layers: source rejection of lone surrogates, explicit delivery boundary with observation v2 "prepared"/"output_failed" and `contained`), JF-2, JF-3, JF-4, JF-6, JF-7, JF-8; recorded mutation run (control 171 passed; 11/11 killed; exact changes); real-CLI evidence; remaining risks (not transactional); independent review requested; index, context and session log (EKS-92) |
-| Commits | 408 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 26 (count only) |
-| Next free decision number | D-434 |
+| HEAD | `1294c7cf9` (2026-11-27): docs(knowledgeos): §8.107 draft — grant fields cited to §9.13 L45, L122, L264 (self-check) (no story applies) |
+| Commits | 425 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 25 (count only) |
+| Next free decision number | D-435 |
 | Backlog items | 268: open 166 · done 65 · other 37 |
 <!-- AUTO-STATUS:END -->
 
@@ -120,7 +120,8 @@
 - [x] Rev 2 **approved (D-433)**
 - [x] **S-6c-1 (founding step 6) implemented test-first** in worktree `../nrna1-s6c1` (`64dcb8e03`, evidence `9b64e6a57`): end-to-end 4 and PostgreSQL regression 323 OK; planted faults F1 … F7 caught
 - [x] S-6c-1 independent review (ACCEPT WITH CHANGES, no blocker); **all findings fixed** (`b304d778d`, evidence 26–35): one founding run per organisation, settles after redemption; PostgreSQL regression 330 OK; planted faults P1 … P3 caught
-- [ ] S-6c-1: the Principal's acceptance (D-434) → merge → main-tree verification
+- [x] **S-6c-1 ACCEPTED (D-434)**, merged `b93c5fe7e`, main-tree verified (unit 243; Architecture only the 4 PBDIGIT-358 failures; PostgreSQL 331 OK)
+- [ ] S-6c-2 (administrator command for the synthetic pilot): a separate decision gate
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -311,6 +312,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): S-6c-1 DONE — accepted (D-434), merged `b93c5fe7e`, main-tree verified.** The three plan differences (a `RecordFoundingRecords` service, six consumer-owned ports, `FoundingSubmission` in Application) are accepted as the design. Verification: unit 243 OK; Architecture only the 4 known PBDIGIT-358 failures; PostgreSQL Platform + Identity + Governance 331 OK (evidence 36). Worktree `../nrna1-s6c1` can be removed on a go. **Next: a separate decision gate for S-6c-2.** Next free: D-435, PBDIGIT-423.
 
 - **2026-11-27 (PBDIGIT-419; Session A): S-6c-1 review findings fixed** on branch `platform/s6c1-founding-step-6` (`b304d778d`; evidence 26–35; tested-code hash = committed).
   - **Majors:** one founding run per organisation at a time (a per-organisation advisory lock; a second run is refused at once, S6c1-1); step 6 settles once the registrar has redeemed (S6c1-2).

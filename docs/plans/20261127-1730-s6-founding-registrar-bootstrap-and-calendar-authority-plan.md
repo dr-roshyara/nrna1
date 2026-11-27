@@ -266,12 +266,13 @@ Make the first working journey's founding step work in development and test, for
   1. the row names `FoundOrganisation::recordFoundingRecords(TenantId, FoundingSubmission)`; a **separate application service `RecordFoundingRecords`** was built instead (the administrator's side), keeping `FoundOrganisation`'s steps 1–3 and 7 unchanged;
   2. D-433 Q-4 names **one `FoundingRecords` port**; the implementation has **six consumer-owned ports** (`FounderDocuments`, `FoundingRegistrars`, `RegistrarReferences`, `BootstrapClaims`, `FoundingStepLog`, `RegistrarCodeDelivery`; plus `SyntheticPilots` and `FoundingRecordsProvisioner`), each answered by one of the two adapters or by provisioning's own infrastructure;
   3. §14.3 places `FoundingSubmission` in **Domain**; it sits in **Application** (it is a transport of the request, holding bytes and an address that never persist; no invariant of the organisation lives in it).
-- [ ] The Principal's acceptance of S-6c-1 (D-434) → merge → main-tree verification.
+- [x] **S-6c-1 ACCEPTED (D-434)** with the three differences above accepted as the design; merged `b93c5fe7e` (`--no-ff`); main-tree verified (evidence 36): unit 243 OK; Architecture only the 4 known PBDIGIT-358 failures; PostgreSQL Platform + Identity + Governance 331 OK.
 - [ ] S-6c-2, S-6e-1, S-6e-2: each needs its own go.
 
 ### 14.7 Next actions
 1. ~~The Principal decides Q-1 and Q-4 … Q-8~~ (done: D-433).
 2. ~~S-6c-1 in its own worktree, RED first~~ (done; reviewed; findings fixed, `b304d778d`).
-3. **The Principal accepts S-6c-1 (D-434) or asks for changes**, including the three recorded differences in §14.6a; then merge and main-tree verification.
+3. ~~The Principal accepts S-6c-1 (D-434)~~ (done; merged `b93c5fe7e`, verified).
+4. **A separate decision gate for S-6c-2** (the administrator command for the synthetic pilot). Not started; needs its own go.
 
 **Traceability (Rev 2):** D-113, D-148, D-166, D-175, D-176, D-179, D-233, D-244, D-288, D-363, D-376, D-381, D-391, D-392, D-413, D-416, D-427 … D-432 · I-TDD-02 §9.2–9.4 · Platform design F-02, F-03 · story PBDIGIT-419.

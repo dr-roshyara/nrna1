@@ -81,7 +81,7 @@
   - S6c1-1: one founding run per organisation (advisory lock; a second run refused at once); S6c1-2: settles once the registrar has redeemed;
   - all minors and nits fixed, except S6c1-10's structured error line (stated limitation); S6c1-5's three differences recorded in plan §14.6a for the Principal;
   - PostgreSQL: end-to-end 8, Identity adapter 4, regression 330 passed; planted faults P1 … P3 caught.
-- [ ] The Principal's acceptance (D-434) → merge → main-tree verification
+- [x] **S-6c-1 ACCEPTED (D-434)**, merged `b93c5fe7e`, main-tree verified (evidence 36: unit 243, Architecture only the 4 PBDIGIT-358 failures, PostgreSQL 331 OK). The story stays open: S-6c-2, S-6d, S-6e-1, S-6e-2 remain.
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged

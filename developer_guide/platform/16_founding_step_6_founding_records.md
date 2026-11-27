@@ -1,6 +1,6 @@
 # 16. Founding step 6: the founding records (S-6c-1)
 
-**Story:** `PBDIGIT-419` slice S-6c-1 · **Status:** implemented and tested in worktree branch `platform/s6c1-founding-step-6` (sub-steps 1–4), independently reviewed (2026-11-27, ACCEPT WITH CHANGES), **the review's findings S6c1-1 … S6c1-12 fixed** on the same branch; **awaiting the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §14 (Rev 2, approved **D-433**) · **Design:** Platform tactical design F-02 / F-03; I-TDD-02 rev 12 §9.2–9.4 · **Decisions:** D-148, D-166, D-427, D-428, D-429 DD-5 (2), D-430, D-432, D-433.
+**Story:** `PBDIGIT-419` slice S-6c-1 · **Status:** **ACCEPTED for development and test (D-434)**, merged `b93c5fe7e` and verified on the main tree (evidence 36), after the independent review (ACCEPT WITH CHANGES) and its fixes. The three differences from the plan row — the `RecordFoundingRecords` service, six consumer-owned ports, `FoundingSubmission` in Application — are the accepted design · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §14 (Rev 2, approved **D-433**) · **Design:** Platform tactical design F-02 / F-03; I-TDD-02 rev 12 §9.2–9.4 · **Decisions:** D-148, D-166, D-427, D-428, D-429 DD-5 (2), D-430, D-432, D-433, D-434.
 
 ## Purpose (business)
 Before a new party or association goes live (`operational`), provisioning writes its **founding records** into the organisation's own database, acting for the organisation.
