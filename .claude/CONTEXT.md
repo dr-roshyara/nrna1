@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): DEC-1 drafted as a PROPOSAL; awaiting the Principal's row-by-row approval
+
+- **Proposal:** `docs/eks/architecture/brainstorming/20261127-1930-eks-dec-1-proposal.md` (D-1…D-16, slices S0…S2; nothing decided).
+- Direction: Engineering Briefing (agent formulates task input; EKS validates and enriches deterministically); EKS product-independent, PKS product-specific, KnowledgeOS open; lifecycle in EP-02; L1 only, L2 proposed, L3 not authorised.
+- **Next:** the Principal marks §7. On approval: S0 (read-only branch review), S1 (baseline), S2 (PKS structure check + package contract v1), each a story, then stop.
+
 ## 📍 UPDATE (2026-11-27, EKS): ecosystem DDD discovery (EKS/PKS/KnowledgeOS) delivered (read-only)
 
 - **Report:** `docs/eks/architecture/brainstorming/20261127-1730-eks-pks-knowledgeos-foundational-ddd-discovery.md` (extends/supersedes the 17:00 report for the ecosystem question).
