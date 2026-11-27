@@ -60,6 +60,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-67](EKS-67-principle-registry-semantic-correction.md) | Principle registry: semantic correction (returned from audit) | BACKLOG · needs authorisation | correction |
 | [EKS-68](EKS-68-test-presence-observer-scope-for-engineering-tooling.md) | Should the test-presence observer see engineering tooling (Python under `scripts/`)? | BACKLOG · needs decision | verification-instrument scope |
 | [EKS-69](EKS-69-eks-59-acceptance-conditions.md) | EKS-59 acceptance conditions: tier rules review and guard-change discipline | BACKLOG · needs authorisation | correction + governance |
+| [EKS-70](EKS-70-fresh-review-for-pilot-readiness.md) | Fresh independent review of EKS-58 and EKS-59 for advisory-pilot readiness | **DONE** 2026-11-27 · ACCEPTANCE pending | verification (read-only) |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
