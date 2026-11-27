@@ -217,3 +217,28 @@ All voting pages now have:
 - Responsive design ✅
 
 **Status: 100% Frontend Integration Complete** 🚀
+
+---
+
+## 🧭 Ballot validation message for an empty position (PBDIGIT-396 F-2, 2026-11-27)
+
+**What:** on `CreateVotingPage.vue`, a position that is neither chosen nor skipped is reported by `validateAllPosts()` with a **translated, guiding** message, not the old hard-coded `No selection for: <post>`:
+
+| Skip offered? | Key (`resources/js/locales/pages/createvotingpage/{en,de,np}.json`) | English text |
+|---|---|---|
+| yes (default) | `pages.voting.errors.no_selection_or_skip` | Please select your candidate(s) for {post}, or choose "Skip this position". |
+| no | `pages.voting.errors.no_selection` | Please select your candidate(s) for {post}. |
+
+**Rules for changing it:**
+- **Skip detection.** "Skip offered" is `election?.no_vote_option_enabled ?? true`, the **same** expression the post cards pass as `:no-vote-enabled`. If one changes, change both; otherwise the message may offer a control the voter cannot see.
+- **The Skip label.** The Skip variant quotes each language's `no_vote.label`. If the button label changes, change the message too. A locale test fails if they drift apart.
+- **No count in the wording.** Don't write "at least one": the page still enforces "exactly N" (PBDIGIT-396 F-1, open).
+- **The F-1 message is a different line.** The "Select exactly N" message on the next line is F-1 territory: still hard-coded and deliberately unchanged.
+
+**Tests:** `tests/Frontend/CreateVotingPage.spec.js` loads the real English page messages, so it checks the text voters read. Run it isolated from other sessions' worktree copies:
+
+```bash
+npx vitest run tests/Frontend/CreateVotingPage.spec.js --exclude '.claude/**'
+```
+
+**Risk tier (engineering path):** `npm run engineering-path:classify -- <files>` gives **R2** for this change, because of the voting-guard spec, so an EP-01 plan is required: `docs/plans/20261127-1243-pbdigit-396-f2-ballot-empty-position-guidance-plan.md`.

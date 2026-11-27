@@ -18,16 +18,25 @@
  *
  * Fixtures use exact counts only (select exactly `required_number`), so no assertion depends on the open
  * "exactly N vs up to N" question (PBDIGIT-396).
- * KNOWN RED: the two message-guidance assertions (rule 6) fail. Today's message is "No selection for: <post>",
- * without guidance to select or Skip. Reported as PBDIGIT-396 finding F-2; not weakened.
+ * Rule 6 was KNOWN RED until PBDIGIT-396 F-2 (2026-11-27). The message was "No selection for: <post>" without
+ * guidance. It now comes from translations (pages.voting.errors.no_selection_or_skip / .no_selection) and
+ * mentions Skip only when the ballot offers it. The assertions were kept unchanged, not weakened.
  */
 import { mount } from '@vue/test-utils';
 import { vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import CreateVotingPage from '@/Pages/Vote/CreateVotingPage.vue';
+import createVotingPageEn from '@/locales/pages/createvotingpage/en.json';
+import createVotingPageDe from '@/locales/pages/createvotingpage/de.json';
+import createVotingPageNp from '@/locales/pages/createvotingpage/np.json';
 
-// the page uses $t; keys render as themselves
-const i18n = createI18n({ legacy: false, globalInjection: true, locale: 'en', missingWarn: false, fallbackWarn: false, messages: { en: {} } });
+// The page uses $t. The real English page messages are loaded (mounted like the app does, under
+// pages.voting), so assertions check the text a voter actually reads (PBDIGIT-396 F-2, EP-01 step 7a).
+// Keys outside this namespace still render as themselves.
+const i18n = createI18n({
+    legacy: false, globalInjection: true, locale: 'en', missingWarn: false, fallbackWarn: false,
+    messages: { en: { pages: { voting: createVotingPageEn } } },
+});
 
 const post = (post_id, name, required_number, candidates = []) => ({ post_id, name, required_number, candidates });
 const cand = (candidacy_id, name) => ({ candidacy_id, user: { name } });
@@ -35,10 +44,11 @@ const cand = (candidacy_id, name) => ({ candidacy_id, user: { name } });
 describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
     let wrapper;
 
-    const mountPage = ({ national = [], regional = [] } = {}) => mount(CreateVotingPage, {
+    const mountPage = ({ national = [], regional = [], election = undefined } = {}) => mount(CreateVotingPage, {
         props: {
             national_posts: national,
             regional_posts: regional,
+            ...(election === undefined ? {} : { election }),
             user_id: 19,
             user_name: 'Test User',
             user_region: 'TestRegion',
@@ -90,7 +100,7 @@ describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
 
         expect(issues().length).toBeGreaterThan(0);              // isValid === false
         expect(issues()[0]).toMatch(/\bselect\b/i);               // tells the voter to select a candidate …
-        expect(issues()[0]).toMatch(/skip/i);                     // … or Skip (KNOWN RED, PBDIGIT-396 F-2)
+        expect(issues()[0]).toMatch(/skip/i);                     // … or Skip (PBDIGIT-396 F-2)
         expectNoBugPatternInPayload();
     });
 
@@ -170,8 +180,8 @@ describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
 
         const errorMessage = issues()[0];
         expect(errorMessage).toContain('President');
-        expect(errorMessage).toMatch(/\bselect\b/i);              // KNOWN RED, PBDIGIT-396 F-2
-        expect(errorMessage).toMatch(/skip/i);                    // KNOWN RED, PBDIGIT-396 F-2
+        expect(errorMessage).toMatch(/\bselect\b/i);              // PBDIGIT-396 F-2
+        expect(errorMessage).toMatch(/skip/i);                    // PBDIGIT-396 F-2
     });
 
     test('[RED] it should catch the exact production bug pattern', () => {
@@ -181,5 +191,43 @@ describe('CreateVotingPage.vue - Validation Bug Fix (TDD)', () => {
         expect(issues().length).toBeGreaterThan(0);               // MUST be caught
         expect(wrapper.vm.canSubmit).toBe(false);
         expectNoBugPatternInPayload();                            // and never sent
+    });
+
+    // ── PBDIGIT-396 F-2 (EP-01, approved 2026-11-27): the empty-position message guides the voter ──
+    // Skip is offered unless the election disables it (`election?.no_vote_option_enabled ?? true`, the
+    // same condition the post cards use). The message must never mention Skip when Skip is not offered.
+
+    test('[F-2] with Skip offered, the message names the real Skip control', () => {
+        wrapper = mountPage({
+            national: [post('2021_01', 'President', 1, [cand(100, 'John Doe')])],
+            election: { no_vote_option_enabled: true },
+        });
+        const msg = issues()[0];
+        expect(msg).toContain('President');
+        expect(msg).toMatch(/\bselect\b/i);
+        expect(msg).toContain(createVotingPageEn.no_vote.label);  // "Skip this position", as on the button
+    });
+
+    test('[F-2] with Skip disabled, the message asks for a selection and does not mention Skip', () => {
+        wrapper = mountPage({
+            national: [post('2021_01', 'President', 1, [cand(100, 'John Doe')])],
+            election: { no_vote_option_enabled: false },
+        });
+        const msg = issues()[0];
+        expect(msg).toContain('President');
+        expect(msg).toMatch(/\bselect\b/i);
+        expect(msg).not.toMatch(/skip/i);
+        expect(msg).not.toContain(createVotingPageEn.no_vote.label);
+    });
+
+    test.each([
+        ['en', createVotingPageEn],
+        ['de', createVotingPageDe],
+        ['np', createVotingPageNp],
+    ])('[F-2] locale %s defines both guidance messages with {post}, naming its own Skip label', (_lang, msgs) => {
+        expect(msgs.errors?.no_selection).toEqual(expect.stringContaining('{post}'));
+        expect(msgs.errors?.no_selection_or_skip).toEqual(expect.stringContaining('{post}'));
+        expect(msgs.errors.no_selection_or_skip).toContain(msgs.no_vote.label);
+        expect(msgs.errors.no_selection).not.toContain(msgs.no_vote.label);
     });
 });

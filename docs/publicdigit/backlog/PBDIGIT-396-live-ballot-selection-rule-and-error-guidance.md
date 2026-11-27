@@ -1,6 +1,6 @@
 # PBDIGIT-396: Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip"
 
-**Status:** OPEN (found 2026-11-19 by Session B while rewriting the vote specs, PBDIGIT-393) · **Context:** legacy vote casting (`resources/js/Pages/Vote/CreateVotingPage.vue`, the live ballot rendered by `VoteController.php:458`) · **Kind:** product findings in a vote-casting area · **NOT authorised:** no voting behaviour was changed; a Principal decision is needed
+**Status:** OPEN for **F-1** · **F-2 DONE** (2026-11-27; see F-2 below) · found 2026-11-19 by Session B while rewriting the vote specs (PBDIGIT-393) · **Context:** legacy vote casting (`resources/js/Pages/Vote/CreateVotingPage.vue`, the live ballot rendered by `VoteController.php:458`) · **Kind:** product findings in a vote-casting area · **NOT authorised:** no voting behaviour was changed; a Principal decision is needed
 
 ## F-1: the displayed and the enforced selection rule differ (business impact: high)
 - **What the voter is told:** for an election whose `selection_constraint_type` is `maximum` (the default from `Election::getSelectionConstraintType()`), the page says "Select up to {max} candidate(s) per post" (`CreateVotingPage.vue:101-102`).
@@ -18,6 +18,11 @@
 - **The original specification** required it to tell the voter to **select at least one candidate or Skip**.
 - **The test:** `tests/Frontend/CreateVotingPage.spec.js` keeps that assertion (two tests, **known red**).
 - **Message source:** the page builds it in code (`validateAllPosts`), not from translations.
+- **✅ DONE 2026-11-27** (Principal-approved EP-01; this approval was the D-331 decision for this one fix). Plan: `docs/plans/20261127-1243-pbdigit-396-f2-ballot-empty-position-guidance-plan.md`.
+  - **Behaviour:** the message now comes from translations (`pages.voting.errors.no_selection_or_skip` / `.no_selection`, en/de/np). It tells the voter to select their candidate(s) for the position or choose the real Skip control ("Skip this position"), and mentions Skip **only when the ballot offers it**.
+  - **Tests:** the two known-red assertions now pass unchanged; 5 new tests; 14/14 green.
+  - **Follow-up:** a native-speaker review of the Nepali wording.
+  - **F-1 is unchanged and still open.**
 
 ## Withdrawn while checking (not a defect)
 **F-x "skip offered although abstaining is disabled": NOT A DEFECT.** `components/PostSection.vue:104` shows the skip control only `v-if="noVoteEnabled"`, and the page passes `election?.no_vote_option_enabled` (`CreateVotingPage.vue:137, :177`).

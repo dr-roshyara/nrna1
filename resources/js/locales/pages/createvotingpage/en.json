@@ -18,7 +18,9 @@
     "national_only": "You can still vote for national positions."
   },
   "errors": {
-    "validation_title": "Please fix the following before submitting:"
+    "validation_title": "Please fix the following before submitting:",
+    "no_selection_or_skip": "Please select your candidate(s) for {post}, or choose \"Skip this position\".",
+    "no_selection": "Please select your candidate(s) for {post}."
   },
   "agreement": {
     "title": "Voting Agreement",

@@ -588,7 +588,13 @@ export default {
                 if (this.noVoteSelections[post.id]) return
                 const n   = this.selectedCandidates[post.id]?.length || 0
                 const req = post.required_number || 1
-                if (n === 0)        errors.push({ postId: post.id, msg: `No selection for: ${post.name}` })
+                // PBDIGIT-396 F-2: guide the voter. Skip is offered on the cards unless the election
+                // disables it (same condition as :no-vote-enabled below), so only then mention it.
+                if (n === 0)        errors.push({ postId: post.id, msg: this.$t(
+                                        (this.election?.no_vote_option_enabled ?? true)
+                                            ? 'pages.voting.errors.no_selection_or_skip'
+                                            : 'pages.voting.errors.no_selection',
+                                        { post: post.name }) })
                 else if (n !== req) errors.push({ postId: post.id, msg: `Select exactly ${req} candidate(s) for: ${post.name}` })
             })
             return errors

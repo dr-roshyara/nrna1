@@ -18,7 +18,9 @@
     "national_only": "Sie können weiterhin für nationale Positionen stimmen."
   },
   "errors": {
-    "validation_title": "Bitte beheben Sie Folgendes vor dem Absenden:"
+    "validation_title": "Bitte beheben Sie Folgendes vor dem Absenden:",
+    "no_selection_or_skip": "Bitte treffen Sie für {post} Ihre Auswahl oder wählen Sie „Diese Position überspringen“.",
+    "no_selection": "Bitte treffen Sie für {post} Ihre Auswahl."
   },
   "agreement": {
     "title": "Wahlvereinbarung",
