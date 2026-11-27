@@ -29,7 +29,11 @@ A party's founding rests on two documents: its **statutes**, and the **decision 
   - **Tests:** Governance PostgreSQL 88 OK (12 new); unit + guards 16 OK; planted faults F1 … F4 caught;
   - **G-4:** the D-288 lock verified against the real manifest and classifier;
   - **Guide:** `governance/25`; evidence `docs/publicdigit/governance/evidence/2026-11-27-pbdigit420-gb1/`.
-- [ ] Independent review → Principal acceptance → merge → main-tree verification
+- [x] Independent review: **ACCEPT WITH CHANGES**, no blocker. Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit420-gb1-independent-implementation-review.md`. Findings:
+  - **majors:** GB1-1 (document bytes can reach exception messages); GB1-2 (the PHP and SQL checks disagree on a trailing newline, NUL and invalid UTF-8);
+  - **minors:** 5 (a nested-transaction `Filed`, guard gaps, "signed" manifest wording, "inside the lock" wording, missing concurrency and command tests);
+  - **nits:** 3.
+- [ ] Findings fixed (needs the Principal's go) → acceptance → merge → main-tree verification
 - **Linked:** PBDIGIT-414 (signing Governance organisation migrations, which now includes `400500`); PBDIGIT-421 (17 pre-existing legacy committee test failures found in the regression)
 
 **Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429, D-431 · PBDIGIT-419, PBDIGIT-414, PBDIGIT-421.
