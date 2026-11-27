@@ -1,6 +1,25 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): EKS-85 ACCEPTED (active at L1); EKS-97 DONE: guide 04 aligned with the active A′ and a safe rollback for the ignored log (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): EKS-97 ACCEPTED, EKS-98 DEFERRED; EKS-99 Q1 package-supply proposal RETURNED FOR REVISION by the independent review (CURRENT)
+
+- **EKS-99 (Q1, discovery and proposal only):**
+  - proposal `3d14ccce1` (PD-1 … PD-9);
+  - review `20261127-2359-eks-99-q1-independent-review.md`: **RETURN FOR REVISION**, narrow; 10 MAJOR, no BLOCKER.
+- **Accepted in principle:** packages are not authority; reuse of EKP and OWNERS; product-supplied packages; a validator; Membership is separate.
+- **Revision conditions QF-1 … QF-9, QF-11:**
+  - location analysis: the Constitution places packages in `portal/packages/`; M-7; R-101 is not a placement rule;
+  - PD-7 vs the pilot;
+  - freshness precision and history edge cases;
+  - the generated → derived transition;
+  - supersession and revision staging against the one-package-per-context engine;
+  - an approval reference;
+  - vocabularies as product inputs;
+  - the Membership full-record re-scan (now D-439) and its performer.
+- **EKS-86** stays blocked on the canonical LCOM4 decision (D-S3-4), not on Q1.
+- **⚠ The GF97-1 interim rule still applies** (see the EKS-97 entry below).
+- **Next (Principal):** return Q1 for a narrow revision (plus a fresh review), or ratify its principles only; separately, commission the canonical LCOM4 decision (the real EKS-86 prerequisite). Nothing is authorised.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): EKS-85 ACCEPTED (active at L1); EKS-97 DONE: guide 04 aligned with the active A′ and a safe rollback for the ignored log
 
 - **The Principal accepted the EKS-85 activation** (qualified: not a claim of complete operational validation).
 - **EKS-97:**
