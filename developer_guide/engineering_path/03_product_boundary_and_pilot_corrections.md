@@ -42,6 +42,16 @@ pks/engineering-path/                       scripts/knowledgeos/governance/engin
 
 ## How to use (PublicDigit)
 
+**npm entry points** (product-owned; added with the Principal's approval, 2026-11-27):
+
+```bash
+npm run engineering-path:classify -- <paths…>     # e.g. -- $(git diff --name-only --no-renames main...HEAD)
+npm run engineering-path:rules-check
+npm run engineering-path:principles
+```
+
+They are thin wrappers that pass `pks/engineering-path/*` to the EKS launcher. **The dependency direction is kept:** the product's `package.json` knows EKS, and EKS knows no product. Long form:
+
 ```bash
 EKS=scripts/knowledgeos/governance/engineering_path/eks_path.py
 P=pks/engineering-path

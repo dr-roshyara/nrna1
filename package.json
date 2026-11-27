@@ -25,6 +25,9 @@
     "knowledge-graph": "php scripts/knowledge-graph.php",
     "docs:placement": "php scripts/doc-placement.php",
     "docs:placement:verify": "php scripts/doc-placement.php --verify",
+    "engineering-path:classify": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py classify --rules pks/engineering-path/risk_rules.yaml",
+    "engineering-path:rules-check": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py rules check --rules pks/engineering-path/risk_rules.yaml",
+    "engineering-path:principles": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py principles validate --registry pks/engineering-path/principles.yaml",
     "migration-progress": "bash scripts/migration-progress.sh",
     "verify": "bash scripts/verify.sh",
     "prepare": "husky"

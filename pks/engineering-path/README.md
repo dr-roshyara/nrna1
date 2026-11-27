@@ -29,6 +29,17 @@
 
 ## Developer use
 
+**Short form: the npm entry points.** These are product-owned: they pass PKS's files to EKS, and EKS itself never names PKS.
+
+```bash
+npm run engineering-path:classify -- app/Http/Controllers/VoteController.php   # paths after --
+npm run engineering-path:classify -- --json $(git diff --name-only --no-renames main...HEAD)
+npm run engineering-path:rules-check      # rules + calibration (67/67)
+npm run engineering-path:principles       # registry structurally valid?
+```
+
+**Long form** (the same commands without npm):
+
 ```bash
 EKS=scripts/knowledgeos/governance/engineering_path/eks_path.py
 P=pks/engineering-path
@@ -49,7 +60,9 @@ Always use `--no-renames`: plain `--name-only` lists only a rename's destination
 ## Administrator instructions
 
 1. **Requirements:** Python ≥ 3.10 and PyYAML (`pip install pyyaml`). PyYAML is not yet declared in a manifest (EKS-70 finding E58-7, deferred).
-2. **Nothing to install or activate.** No hook, CI job, git hook or npm script is wired. The pilot is run by hand (decision: Principal, 2026-11-27). npm entry points (`engineering-path:*`) are proposed but **not added**: `package.json` is an R2 change awaiting separate approval.
+2. **Nothing to install or activate.** No hook, CI job or git hook is wired, and the pilot is run by hand (decision: Principal, 2026-11-27). The three npm entry points `engineering-path:*` in `package.json` were approved by the Principal (2026-11-27) and are convenience only.
+   - **They call `python3`.** On Windows, where `python3` is often missing, run the long-form commands with `python` or `py`, or add a `python3` alias.
+   - **They run from the repository root**: npm resolves to the `package.json` directory even when called from a subfolder.
 3. **Changing who-is-R3:** edit `risk_rules.yaml` and its `calibration:` section together, run `rules check`, and say why in the commit. This file decides what needs a plan, so treat every edit to it as R3.
 4. **Do not** copy these files into the EKS package. EKS's own tests fail if product data appears there.
 5. **Structure:** do not add files or folders under `pks/` beyond what R-101 permits; any further structural change needs its own ARB act.

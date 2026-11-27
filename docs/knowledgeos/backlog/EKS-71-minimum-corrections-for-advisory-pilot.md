@@ -45,7 +45,7 @@ That is like treating the building's fire protection as less serious than its pa
 - [x] No unrelated files changed (see the working-tree list in the session log)
 - [x] **Principal review**, then commit (Principal: *"commit EKS-71 and add the npm scripts"*)
 - [x] Relocation to `pks/engineering-path/` under ruling **R-101** (ARB, 2026-11-27); validators RED after the move (66/67 calibration, 28 broken homes), then GREEN after the reference fixes
-- [ ] npm entry points (`engineering-path:*`): separate commit, see below
+- [x] npm entry points `engineering-path:classify` / `:rules-check` / `:principles` (separate R2 approval by the Principal, 2026-11-27). Before adding, all three failed as missing script; after adding, all exit 0, with argument forwarding and subdirectory use verified. Separate commit.
 
 ## Not in scope
 
