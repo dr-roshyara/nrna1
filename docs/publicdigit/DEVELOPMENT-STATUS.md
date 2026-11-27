@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `61e4de59b` (2026-11-27): fix(membership): member geography screen works again: correct MemberId contract, reads from the bound record, write via repository (PBDIGIT-384) |
-| Commits | 288 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
+| HEAD | `961a3d816` (2026-11-27): docs(governance): focused independent review of the PL-13 P2/P3 candidate plan Rev 2.2, saved verbatim (ACCEPT WITH CHANGES; no blocker; R2-1 … R2-10 minor/nit; R2-5: record the two-phase UnitsAsAt port as a decision); plan progress updated, plan still not accepted (PBDIGIT-416) |
+| Commits | 292 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-420 |
-| Backlog items | 262: open 164 · done 63 · other 35 |
+| Backlog items | 262: open 165 · done 63 · other 34 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -139,7 +139,9 @@
 - [x] **Rev 2.1 (2026-11-27): the D-356 correction.** The refusal now lives in the interim `UnitsAsAt`: the existence start is resolved before the lock and passed in memory, the adapter returns a typed `UnitsAnswer`, and the contract test is extended (D-336 (3))
 - [x] Second independent review of Rev 2.1: ACCEPT WITH CHANGES, no blocker (`8ee5b8aec`)
 - [x] Rev 2.2 (2026-11-27): a two-phase `UnitsAsAt` (`prepare` before the lock sources the existence start; a pure `UnitsView::asAt` inside it); P2 does not touch the manifest; N-3 … N-8. Story **PBDIGIT-416**
-- [ ] Focused independent review of Rev 2.2
+- [x] Focused independent review of Rev 2.2: ACCEPT WITH CHANGES, no blocker (`961a3d816`)
+- [x] Rev 2.3 (2026-11-27): R2-1 … R2-10 addressed (text and specification only); a draft decision for D-420 (the two-phase port replaces D-297 (3)'s shape and binds S4) is in plan §16
+- [ ] **Principal: accept the plan and record D-420**
 - [ ] Principal accepts or rejects the plan
 - [ ] Separate go per slice (P3a, P2, P3b)
 
@@ -232,6 +234,17 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2/P3 candidate plan Rev 2.3.**
+  - **Focused review of Rev 2.2:** ACCEPT WITH CHANGES (`961a3d816`).
+  - **Rev 2.3 addresses R2-1 … R2-10:**
+    - the 20th file and the Day-0 default;
+    - the adapter-specific routing case and the purity test from outside;
+    - `ZoneRulesUnusable`, with the warning written in Infrastructure;
+    - the token-based provenance test and a private constructor;
+    - the D-420 draft;
+    - wording.
+  - **Next:** the Principal accepts the plan and records D-420; then a separate P3a go.
 
 - **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2/P3 candidate plan Rev 2.2.**
   - **Second review:** ACCEPT WITH CHANGES (`8ee5b8aec`).

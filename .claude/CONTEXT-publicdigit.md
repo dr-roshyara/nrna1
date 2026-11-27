@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.3 (PBDIGIT-416): ready for the Principal's acceptance**
+- **Three independent reviews** done; the last, on Rev 2.2, was ACCEPT WITH CHANGES (`961a3d816`) with no blocker.
+- **Rev 2.3** addresses R2-1 … R2-10 (text and specification only).
+- **Draft decision for D-420** (plan §16): the two-phase `UnitsAsAt` replaces D-297 (3)'s shape and binds S4 via D-276 / D-280. **To be recorded by the Principal together with plan acceptance.**
+- **Next:**
+  1. plan acceptance plus D-420;
+  2. a separate P3a go.
+- **DB-4 is still open. Next free: D-420 and PBDIGIT-417.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.2 (story PBDIGIT-416)**
 - **Second review** of Rev 2.1: ACCEPT WITH CHANGES (`8ee5b8aec`).
 - **Rev 2.2:**

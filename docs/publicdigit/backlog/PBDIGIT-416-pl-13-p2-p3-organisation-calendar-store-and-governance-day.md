@@ -36,7 +36,8 @@
 ## Progress
 - [x] Discovery; PD-1 … PD-4 → D-415 … D-418; D-419
 - [x] Candidate plan Rev 1 → Rev 2 → Rev 2.1 → Rev 2.2 (two independent reviews)
-- [ ] Focused independent review of Rev 2.2
+- [x] Focused independent review of Rev 2.2 (ACCEPT WITH CHANGES) → Rev 2.3
+- [ ] D-420 recorded (the two-phase `UnitsAsAt`; draft in plan §16)
 - [ ] Plan accepted
 - [ ] P3a go → accepted
 - [ ] P2 go → accepted
