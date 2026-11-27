@@ -1,7 +1,7 @@
 # EKS-73 — Contextual engineering guidance experiment (does PKS + EKS context improve an agent's engineering decision?)
 
 **Raised:** 2026-11-27 · **Source:** the Principal DDD Architect's review of the EKS/PKS validation design, *"APPROVE WITH REVISIONS"* (accepted by the Principal) · **Class:** validation experiment (no tooling, no code)
-**Status:** **RUN 1 DONE** 2026-11-27 (grounding retrospective replay; result inconclusive on known errors, supportive on decision quality) · **awaiting the Principal:** the variance check (report §8). The prospective S-3 design (protocol) is **not run**
+**Status:** **RUN 1 + VARIANCE CHECK DONE** 2026-11-27 · result: *supportive on delivery (D-160 surfaced 3/3 with card, 0/3 without), mixed on application (framing 2/3 vs 0/3)*; no adoption · **awaiting the Principal:** close EKS-73, or one prospective trial (variance report §9)
 **Protocol:** `docs/eks/architecture/brainstorming/20261127-1406-contextual-engineering-guidance-experiment-protocol.md`
 
 ## The problem, in business terms
@@ -35,6 +35,14 @@ Gap analysis `20261127-1350-eks-vision-to-implementation-gap-analysis.md` §4 ·
 - [x] Historical isolation (worktrees at `322ba6780`, `b151b4c24`; 0 live-repository tool calls; worktrees unmodified).
 - [x] Two cards, manual, pointers only, under one hour.
 - [x] Four plan-only arms; blind evaluation; cost recorded.
-- [ ] The Principal's decision on the variance check (report §8).
+- [x] The Principal's decision on the variance check (approved with conditions, 2026-11-27).
 
 **Discovered work (records only):** `PBDIGIT-417` (missing renewal-reminder mailable); `EKS-75` (classifier fails open on absolute paths); PBDIGIT-415 further finding (status vocabulary).
+
+## Variance check (case 1, authorised 2026-11-27)
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1520-eks-73-variance-check-report.md` · **evidence:** `…-1515-eks-73-variance-check-evidence.md`.
+- [x] Exactly four new plan-only sessions (2 per arm), same snapshot, task and card; 0 live-repository tool calls; worktree unmodified, then removed.
+- [x] Coding rules fixed before results; blind evaluation; key disclosed.
+- [x] Descriptive comparison with run 1; costs and limitations recorded (incl. the commit-subject leak and the D-331 misreading by both card runs).
+- [ ] The Principal's decision: close EKS-73, or a single prospective trial.

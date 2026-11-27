@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-73 variance check DONE; awaiting the Principal
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1520-eks-73-variance-check-report.md`.
+- **Result (6 runs, case 1):** D-160 surfaced 3/3 with the card, 0/3 without; framing 2/3 vs 0/3 → supportive on delivery, mixed on application. Both card runs misread D-331.
+- **Next (Principal):** close EKS-73 (recommended) or one prospective trial; EKS-75 still awaits its own go.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-73 run 1 (grounding retrospective replay) DONE; awaiting the Principal
 
 - **Report:** `docs/eks/architecture/brainstorming/20261127-1500-eks-73-grounding-retrospective-replay-report.md` (+ evidence file).
