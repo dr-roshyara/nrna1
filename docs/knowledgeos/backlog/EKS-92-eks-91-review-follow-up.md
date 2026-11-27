@@ -1,9 +1,8 @@
 # EKS-92 — EKS-91 review follow-up: surrogates in package content, consistent failure classification
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-91, `docs/eks/architecture/brainstorming/20261128-0400-eks-91-independent-review.md` (ACCEPT WITH CHANGES; JF-1 MAJOR) · **Class:** S3 slice follow-up
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-92"; "Principal DDD Architect Commission — AUTHORISE EKS-92"). JF-5 excluded; JF-8 only as supporting JF-1. EKS-84 … EKS-87 remain NOT AUTHORISED.
-- **Stage B (RED):** committed.
-- *Superseded:* PLANNED, not authorised.
+**Status:** **DONE** 2026-11-28. Independent review requested (commission §9); its result is recorded below. **EKS-84 … EKS-87 remain NOT AUTHORISED.**
+- *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-28).
 
 **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
 - **Paths assessed:** `adapters/{briefing_cli,briefing_output,package_files}.py`, `tests/test_cli_briefing.py` (R1); guide `02_cli_and_observation.md` (R0).
@@ -85,3 +84,59 @@ No expected bad package or schema content may end in a traceback with the refusa
 
 ## Dependencies
 - Principal authorisation. Recommended before EKS-85.
+
+## Result (2026-11-28)
+
+**Baseline:** `285d6b19d` (another session's commits since EKS-91); EKS files clean.
+
+**Commits:**
+- RED `bdce5ab81`: 15 strict-xfail defect tests, plus unmarked regression tests; 249 passed, 15 xfailed.
+- GREEN `028675d73`:
+  - `adapters/package_files.py`, `adapters/briefing_cli.py`, `adapters/briefing_output.py`;
+  - `tests/test_cli_briefing.py`;
+  - guides `00_index.md` and `02_cli_and_observation.md`;
+  - **264 passed**; architecture guards 9 passed.
+- Records: this commit.
+
+**Disposition:**
+
+| Finding | Disposition |
+|---|---|
+| **JF-1 (MAJOR)** | **fixed in two layers:**<br>• (a) both loaders reject lone surrogates (keys and values, recursively) as `SourceError`, i.e. a recorded `SOURCE_UNAVAILABLE` refusal;<br>• (b) an explicit delivery boundary: the output is encoded for the real stdout (failure → exit 2, nothing recorded), then `event: "prepared"` is recorded, then the output is written and flushed (failure → `event: "output_failed"` appended, exit 2).<br>Non-file failures while recording exit 3. Schema v2: `delivered` renamed `contained`. **Real CLI:** the JF-1 package gives a recorded `SOURCE_UNAVAILABLE` (exit 1); output to `/dev/full` gives exit 2 with the log `[prepared, output_failed]` |
+| JF-2 | **fixed:** relative request paths containing `..` become `masked-relative:<sha16>`; relative `--package` paths are resolved against the working directory, then made repository-relative or `outside-repository:<sha16>` |
+| JF-3 | **fixed:** the Markdown view shows a scalar `gaps` or `conflicts` as one entry; it also lists non-mapping entries instead of "(none)" |
+| JF-4 | **covered:** UTF-8 tests for `--schema`, `--observations`, `--repo-root` and `--package`. They passed at RED (regression; no defect claimed) |
+| JF-6 | **wording fixed:** R-91a (only the output adapter cannot recover; the reading adapter could detect it, not built) |
+| JF-7 | **wording fixed:** "pseudonymous" in the code and guide |
+| EKS-91 story wording ("before GREEN") | already corrected in the EKS-91 review commit `52b8a5f1f`; verified |
+| JF-8 | **included** as supporting JF-1: the exit-3 tests assert the traceback |
+| JF-5 | **excluded** (commission) |
+
+**Recorded mutation run** (scratch copy with the guide; `test_cli_briefing.py`, `test_briefing.py` and `test_architecture.py`; targeted, not exhaustive):
+
+| Mutant | File | Exact change (before → after) | Result |
+|---|---|---|---|
+| CONTROL | — | none | **171 passed** |
+| X1 | `package_files.py` | `_reject_lone_surrogates(data, str(p))` + `return data` → `return data` | killed (3) |
+| X2 | `package_files.py` | the schema `_reject_lone_surrogates(...)` line removed | killed (1) |
+| X3 | `package_files.py` | `any(_has_lone_surrogate(k) or _has_lone_surrogate(v) for k, v in value.items())` → `any(_has_lone_surrogate(v) for v in value.values())` | killed (1) |
+| X4 | `briefing_cli.py` | `output.encode(encoding)` → `output.encode("utf-8")` | killed (1) |
+| X5 | `briefing_cli.py` | the `_record_output_failed(...)` call removed | killed (1) |
+| X6 | `briefing_cli.py` | non-file log failure `return _internal_error()` → `return 2` | killed (1) |
+| X7 | `briefing_cli.py` | `return _pseudonym("masked-relative", raw) if ".." in raw.split("/") else raw` → `return raw` | killed (1) |
+| X8 | `briefing_cli.py` | `absolute = raw if raw.startswith("/") else os.path.join(os.getcwd(), raw)` → `absolute = raw` | killed (1) |
+| X9 | `briefing_output.py` | `_entries` body → `return value` | killed (3) |
+| X10 | `briefing_cli.py` | `"event": "prepared",` → `"event": "delivered",` | killed (6) |
+| X11 | `briefing_cli.py` | `contained={"critical"` → `delivered={"critical"` | killed (1) |
+
+**Architecture impact:**
+- Adapters only; domain and application unchanged; no new dependency (stdlib `os`).
+- The observation schema moves to **v2** (no repository log existed, so nothing is migrated).
+- `_append_line` now takes pre-encoded bytes.
+
+**Remaining risks:**
+- **Not transactional:** a disk filling between "prepared" and "output_failed" leaves "prepared" alone (stated on stderr and in the guide).
+- **Downstream receipt is never observable.**
+- **The pseudonymous markers can be matched by guessing.**
+- R-91a, JF-5, HF-6 … HF-8 remain.
+- The mutation run is a targeted sample.

@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-91 DONE: output fidelity and controlled failures; EKS-84 … EKS-87 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-92 DONE: explicit delivery boundary; EKS-84 … EKS-87 NOT authorised (CURRENT)
+
+- **EKS-91 review:** ACCEPT WITH CHANGES; JF-1 MAJOR (a content surrogate gave a traceback plus a false "briefing" record).
+- **EKS-92 (authorised):**
+  - RED `bdce5ab81` → GREEN `028675d73`;
+  - lone surrogates in source content become recorded `SOURCE_UNAVAILABLE`;
+  - the delivery boundary is encode → record "prepared" → write → (on failure) record "output_failed";
+  - observation v2 (`contained`, not `delivered`); traversal and relative package paths pseudonymised; Markdown robust;
+  - 264 tests; mutation 11/11.
+- **Independent review requested** (commission §9).
+- **Next (Principal):** the EKS-92 review outcome; then EKS-85, EKS-84 or the LCOM4 decision.
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-91 DONE: output fidelity and controlled failures
 
 - **EKS-83 review:** ACCEPT WITH CHANGES (HF-1 silent data loss; HF-2 invalid date traceback read as a refusal).
 - **EKS-91 (authorised):**
