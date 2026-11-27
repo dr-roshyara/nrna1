@@ -3,7 +3,10 @@
 - **Raised:** 2026-11-27.
 - **Source:** `docs/eks/architecture/brainstorming/20261127-2300-eks-85-activation-independent-review.md` (verdict ACCEPT WITH CHANGES; no BLOCKER or MAJOR).
 - **Class:** documentation follow-up to the EKS-85 activation.
-- **Status:** **PLANNED · NOT AUTHORISED** (Stage 2 commission §3 step 6: minor findings are recorded without authorising the follow-up). The Principal decides. **Documentation only; no code, no binding change.**
+- **Status:** **IN PROGRESS: AUTHORISED** 2026-11-27 ("Principal DDD Architect Commission — EKS-97"). EKS-85 activation ACCEPTED in the same decision. **Documentation and operational safety only: no code, no binding change.** *Superseded:* PLANNED · NOT AUTHORISED.
+- **Baseline:** `f97f8ede5`. `.claude/CLAUDE.md`, `.claude/settings.json`, `.gitignore` and `developer_guide/eks_briefing/` are unchanged since `a589db3f8` (verified with `git diff`).
+- **The local log** (ignored) has grown from 2 records to more: a parallel session has used `npm run eks:briefing`. It is not modified by this slice.
+- **Test-first, per the existing convention:** the suite already guards guide wording (`test_guide_index_does_not_claim_every_call_is_recorded`). One doc guard per finding is added RED first. These guards check wording only; they do not verify behaviour.
 
 ## Purpose
 The developer guide that the active `.claude/CLAUDE.md` instruction points to must say the same thing as that instruction. Its rollback advice must not destroy local evidence.
