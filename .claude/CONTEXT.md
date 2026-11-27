@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-76 operational-gap investigation DONE
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1610-eks-operational-gap-investigation.md`. Execution evidence from 39 session transcripts.
+- **OG-1 (priority 1):** the engineering path is in neither `CLAUDE.md`: no product invocation of the classifier outside the pilots; no product plan records a tier. Root cause: EKS is not connected to the moment an agent decides how to do a change.
+- **Next (Principal):** approve corrective action 1 (one pointer line in `.claude/CLAUDE.md` + a Risk tier line in the plan template; methodology-freeze exception), then observe two product changes.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-75 DONE (classifier path boundary)
 
 - `classify` now makes every path repository-relative (absolute, aliased, `..`, deleted) and refuses paths outside the repository (exit 1, no tier). Adapter layer only; domain, rules, calibration unchanged. Guide `developer_guide/engineering_path/05_repository_path_boundary.md`.

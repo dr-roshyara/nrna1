@@ -66,6 +66,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-73](EKS-73-contextual-engineering-guidance-experiment.md) | Contextual engineering guidance experiment (PKS + EKS context vs the normal pathway) | **CLOSED** 2026-11-27: supportive on delivery, mixed on application; no adoption | validation experiment (no tooling) |
 | [EKS-74](EKS-74-lcom4-measurement-availability.md) | LCOM4 measurement availability (computed on commit, not stored or delivered) | **DEFERRED** until EKS-73 is reviewed | observation-pipeline defect (candidate) |
 | [EKS-75](EKS-75-classifier-absolute-paths-fail-open.md) | The risk classifier fails open on absolute paths (R1 instead of R3) | **DONE** 2026-11-27 (Stage 1 + Stage 2) | engineering-path defect (TDD) |
+| [EKS-76](EKS-76-operational-gap-investigation.md) | EKS operational-gap investigation: what actually runs during real engineering work (gap register OG-1…OG-8) | **DONE** 2026-11-27 · corrective actions await the Principal | investigation (read-only) |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
