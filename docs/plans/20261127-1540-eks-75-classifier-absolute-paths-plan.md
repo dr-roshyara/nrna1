@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | **Story** | `docs/knowledgeos/backlog/EKS-75-classifier-absolute-paths-fail-open.md` |
-| **Authorisation** | Stage 1 (investigation, plan, RED tests) by the Principal DDD Architect, 2026-11-27. **Stage 2 (the fix) is NOT authorised** |
+| **Authorisation** | Stage 1 (investigation, plan, RED tests) and Stage 2 (the fix) by the Principal DDD Architect, 2026-11-27 |
 | **Risk tier** | R2 for this bounded work (the Principal's ruling); the classifier's own risk policy is unchanged |
-| **Status** | **STAGE 1 DONE; awaiting the Stage 2 go** |
+| **Status** | **DONE** 2026-11-27 (Stage 1 and Stage 2) |
 
 ## 1. Objective (business)
 
@@ -68,7 +68,8 @@ File: `scripts/knowledgeos/governance/engineering_path/tests/test_cli_classify.p
 - [x] Defect verified and root cause located (§2).
 - [x] Correction boundary and behaviour specified (§3–§4).
 - [x] RED tests written; evidence in the Stage 1 report.
-- [ ] Stage 2 go.
+- [x] Stage 2 go; fix implemented in the adapter layer; markers removed; 100 passed; calibration 74/74; guards 7/7; guide 05.
+- **Deviation from §6:** an explicit outside-root `commonpath` check was dropped after a mutation check showed it redundant with the final `..` check.
 
 ## Traceability
 

@@ -26,6 +26,7 @@ from ..domain.classification import (
     parse_rules,
 )
 from ..domain.principles import ControlClass, Coverage
+from .repository_paths import PathRefused, to_repository_relative
 from .yaml_files import filesystem_home_resolver, load_yaml
 
 # What each tier asks of the developer TODAY, kept short (EKS-72: the repeated
@@ -79,6 +80,8 @@ def _parser() -> argparse.ArgumentParser:
     cl.add_argument("paths", nargs="+")
     cl.add_argument("--rules", type=Path, help="the product's risk-rules YAML (required)")
     cl.add_argument("--json", action="store_true")
+    cl.add_argument("--repo-root", type=Path, default=Path.cwd(),
+                    help="paths are resolved against this root (default: the current directory)")
 
     ru = sub.add_parser("rules", help="check a product's risk rules")
     ru_sub = ru.add_subparsers(dest="action", required=True)
@@ -102,7 +105,24 @@ def _classify(args: argparse.Namespace) -> int:
     except (ValueError, OSError) as exc:
         print(f"Risk rules INVALID: {exc}")
         return 1
-    decision = classify(args.paths, rules)
+    # EKS-75: make every path repository-relative first; refuse, never guess.
+    # One refused path refuses the whole request (no partial, possibly
+    # understated, decision is printed).
+    relative, refused = [], []
+    for raw in args.paths:
+        try:
+            relative.append(to_repository_relative(raw, args.repo_root))
+        except PathRefused as exc:
+            refused.append((raw, str(exc)))
+    if refused:
+        if args.json:
+            print(json.dumps({"refused": [{"path": p, "reason": r} for p, r in refused]}, indent=2))
+        else:
+            print("Refused: no risk tier was derived (every path must lie inside the repository root).")
+            for p, r in refused:
+                print(f"  {p}: {r}")
+        return 1
+    decision = classify(relative, rules)
     if args.json:
         print(json.dumps(decision_to_dict(decision), indent=2))
     else:

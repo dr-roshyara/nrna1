@@ -1,5 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-75 DONE (classifier path boundary)
+
+- `classify` now makes every path repository-relative (absolute, aliased, `..`, deleted) and refuses paths outside the repository (exit 1, no tier). Adapter layer only; domain, rules, calibration unchanged. Guide `developer_guide/engineering_path/05_repository_path_boundary.md`.
+- **Next (Principal):** nothing authorised. Open: PBDIGIT-415/417 deferred; DB-4 + I-6 go; the five-role operating-model review (separate, future); EKS-74 deferred.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-73 CLOSED; EKS-75 Stage 1 DONE (plan + RED); Stage 2 awaits a go
 
 - **EKS-73 CLOSED** by the Principal DDD Architect: *supportive on delivery, mixed on application; no adoption.* No further trials.

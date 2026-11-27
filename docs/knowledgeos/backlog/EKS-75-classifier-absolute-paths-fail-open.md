@@ -1,7 +1,7 @@
 # EKS-75 — The risk classifier fails open on absolute paths
 
 **Raised:** 2026-11-27 · **Source:** EKS-73 run 1 (both case-2 arms found it independently at `b151b4c24`); **re-verified at HEAD 2026-11-27** · **Class:** engineering-path correctness defect
-**Status:** **STAGE 1 DONE** 2026-11-27 (plan + RED tests; authorised by the Principal DDD Architect) · **Stage 2 (the fix) NOT authorised** · risk tier R2 for this work
+**Status:** **DONE** 2026-11-27 (Stage 1 plan + RED; Stage 2 fix, both authorised by the Principal DDD Architect) · risk tier R2
 
 ## Finding (verified at HEAD)
 
@@ -29,4 +29,12 @@ Claude Code usually works with absolute paths, so an AI-run classification can *
 - **Root cause:** `classify` has no repository root; `normalise` only handles `\` and `./`; unmatched input falls to the default tier (fail-open).
 - **RED tests** (`tests/test_cli_classify.py::TestRepositoryPathBoundary`): 9 tests marked `xfail(strict=True)` + 2 regression guards (pass today). With `--runxfail`, all 9 fail for the defect (R1/R0 instead of R3; exit 0 instead of a refusal; `--repo-root` missing).
 - **Unchanged and green:** suite 91 passed / 9 xfailed; `rules check` 74/74; architecture guards 7/7. No implementation, rule or policy changed.
-- [ ] Stage 2 go → implement in the adapter layer, remove the markers, developer guide + administrator README line.
+- [x] Stage 2 go (2026-11-27).
+
+## Stage 2 (authorised 2026-11-27; done)
+
+- **Fix (adapter layer only):** `adapters/repository_paths.py` (`to_repository_relative`, `PathRefused`) and `adapters/cli.py` (`classify --repo-root`, fail-closed refusal in text and JSON). Domain, rules, tiers and calibration unchanged.
+- **TDD:** markers removed first → 9 failed / 91 passed (RED); after the fix → 100 passed (GREEN).
+- **Mutation checks:** 4 of 5 caught; the surviving one exposed a redundant check, which was removed.
+- **Verification:** `rules check` 74/74; architecture guards 7/7; real-path check: relative, absolute, aliased and `..` forms of `app/Models/Vote.php` all R3; `/etc/passwd`, `../x/a.php` refused.
+- **Docs:** `developer_guide/engineering_path/05_repository_path_boundary.md` (new), guide 02 exit codes, `00_index.md`; administrator note in `pks/engineering-path/README.md`.

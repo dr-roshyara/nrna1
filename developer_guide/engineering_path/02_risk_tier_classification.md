@@ -47,7 +47,7 @@ python3 $EKS classify --rules $RULES app/Models/Vote.php docs/a.md
 python3 $EKS classify --rules $RULES --json $(git diff --name-only --no-renames main...HEAD)
 ```
 
-Exit codes: `0` classified (always, even for R3; classifying is not judging) · `1` invalid rule file · `2` usage error, **including no `--rules` given** (EKS ships no rules).
+Exit codes: `0` classified (always, even for R3; classifying is not judging) · `1` invalid rule file, **or a path refused because it lies outside the repository root** (EKS-75, guide 05) · `2` usage error, **including no `--rules` given** (EKS ships no rules).
 
 ## How to change the rules
 

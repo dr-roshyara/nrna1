@@ -121,17 +121,11 @@ class TestRulesCheck:
 
 # --- EKS-75: the same file must get the same tier however its path is written -------------
 #
-# STAGE 1 (RED only; the fix is not authorised yet). The tests marked
-# `xfail(strict=True)` FAIL today because of the defect: an absolute path, or a
-# path with `..`, matches no rule (or a weaker one) and falls to the default
-# tier, i.e. the classifier fails OPEN. Strict mode keeps the shared suite
-# green now and turns into a failure the moment Stage 2 makes a test pass, so
-# the markers must then be removed. Plan:
+# Before EKS-75 an absolute path, or a path with `..`, matched no rule (or a
+# weaker one) and fell to the default tier: the classifier failed OPEN.
+# Stage 1 committed these tests as strict xfail (RED); Stage 2 removed the
+# markers with the fix. Plan:
 # docs/plans/20261127-1540-eks-75-classifier-absolute-paths-plan.md
-EKS75_RED = pytest.mark.xfail(
-    strict=True,
-    reason="EKS-75 RED: classify has no repository boundary (absolute/.. paths fail open); fix not authorised",
-)
 
 
 class TestRepositoryPathBoundary:
@@ -170,21 +164,18 @@ class TestRepositoryPathBoundary:
 
     # -- RED: the defect --
 
-    @EKS75_RED
     def test_absolute_path_inside_the_repository_gets_the_same_tier(self, capsys, repo):
         root, rules = repo
         rc, data = self.tier(capsys, rules, str(root / "src" / "Payments" / "Pay.php"))
         assert rc == 0
         assert data["tier"] == "R3"          # today: R1 "default (no rule matched)"
 
-    @EKS75_RED
     def test_relative_and_absolute_forms_give_identical_results(self, capsys, repo):
         root, rules = repo
         _, rel = self.tier(capsys, rules, "src/Payments/Pay.php")
         _, absolute = self.tier(capsys, rules, str(root / "src" / "Payments" / "Pay.php"))
         assert absolute == rel               # same tier, reason, pattern and repository-relative path
 
-    @EKS75_RED
     def test_absolute_path_through_an_alias_of_the_root_is_inside(self, capsys, repo, tmp_path):
         root, rules = repo
         alias = tmp_path / "alias"
@@ -192,21 +183,18 @@ class TestRepositoryPathBoundary:
         rc, data = self.tier(capsys, rules, str(alias / "src" / "Payments" / "Pay.php"))
         assert rc == 0 and data["tier"] == "R3"
 
-    @EKS75_RED
     def test_deleted_file_inside_the_repository_is_still_classified(self, capsys, repo):
         root, rules = repo
         gone = root / "src" / "Payments" / "Refund.php"    # a deletion in a diff: the file no longer exists
         rc, data = self.tier(capsys, rules, str(gone))
         assert rc == 0 and data["tier"] == "R3"
 
-    @EKS75_RED
     def test_internal_traversal_is_normalised_not_lowered(self, capsys, repo):
         _, rules = repo
         rc, data = self.tier(capsys, rules, "docs/../src/Payments/Pay.php")
         assert rc == 0
         assert data["tier"] == "R3"          # today: R0, because `docs/**` matches across `..`
 
-    @EKS75_RED
     def test_absolute_path_outside_the_repository_is_refused(self, capsys, repo, tmp_path):
         _, rules = repo
         outside = tmp_path / "elsewhere" / "src" / "Payments" / "Pay.php"
@@ -215,7 +203,6 @@ class TestRepositoryPathBoundary:
         assert "refused" in out.lower() and str(outside) in out
         assert "Risk tier" not in out        # fail closed: no tier for an unresolvable request
 
-    @EKS75_RED
     def test_relative_path_escaping_the_repository_is_refused(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "../elsewhere/src/Payments/Pay.php")
@@ -223,14 +210,12 @@ class TestRepositoryPathBoundary:
         assert "refused" in out.lower()
         assert "Risk tier" not in out
 
-    @EKS75_RED
     def test_one_refused_path_refuses_the_whole_request_in_json_too(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "docs/a.md", "/etc/passwd")
         assert rc == 1
         assert '"tier"' not in out           # no partial (and therefore understated) decision
 
-    @EKS75_RED
     def test_an_explicit_repository_root_is_accepted(self, capsys, repo, tmp_path, monkeypatch):
         root, rules = repo
         monkeypatch.chdir(tmp_path)          # run from elsewhere, name the root explicitly

@@ -38,6 +38,8 @@ npm run engineering-path:rules-check      # rules + calibration (67/67)
 npm run engineering-path:principles       # registry structurally valid?
 ```
 
+**Paths and the repository root (EKS-75).** `classify` resolves every path against the repository root: by default the current directory, which is the repository root when you use the npm scripts. Relative, `./`, absolute and aliased absolute paths to the same file get the same tier. A path outside the repository (or escaping it with `..`) is **refused** (exit 1, no tier). When you run the long form from another directory, add `--repo-root <repository>`.
+
 **Long form** (the same commands without npm):
 
 ```bash
