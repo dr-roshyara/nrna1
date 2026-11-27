@@ -29,6 +29,11 @@ Every caller of `MemberRepositoryInterface::find()`, `findByStatusForTenant()` o
 - **Recommended decision:** option C (backfill + fix the writers), after an aggregate-only production count and a default-membership-type rule.
 - The **reads** of the geography screen were moved off this path by PBDIGIT-384 (Rule 5: Eloquent for reads).
 
+## Further findings (EKS-73 run 1, 2026-11-27; verified at HEAD by reading the code)
+
+- **A third failure condition: the status vocabularies differ.** Storage allows `active, expired, suspended, ended` (`members_status_check`, migration `2026_04_03_155711`); `membership:expire` writes `expired`. The domain `MemberStatus` knows `active, inactive, suspended, archived`. So `expired`/`ended` rows fail reconstitution, and (from the migrations; not run) a domain `inactive`/`archived` save may be refused by the PostgreSQL check. **A backfill (option C) does not remove this.**
+- **A framing point for the decision** (one replay arm, with D-160/D-219/D-331): both B and C invest in the pre-ledger model that the ratified ledger and cutover (D-160) may replace; a third option, *contain* (decide each affected write consumer under the D-331 maintenance allowance, leave migration to the cutover), is worth putting to the Principal. **Not a recommendation of this record.**
+
 ## Options (Principal decides)
 
 - **B.** The domain admits a member with incomplete personal information or no membership type (nullable value objects, or a distinct "legacy/incomplete" state). This is a domain-model change affecting every consumer, e.g. what a renewal reminder does without an email.

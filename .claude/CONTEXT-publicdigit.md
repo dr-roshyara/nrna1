@@ -9,6 +9,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 NOTE (2026-11-27, EKS session): **PBDIGIT-417 taken** (renewal-reminder mailable missing; recorded only, not authorised; from EKS-73 run 1). PBDIGIT-415 gained a further finding (status vocabulary). **Next free: PBDIGIT-418.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P3a MERGED (`3ef8b165b`) and verified in the main tree (PBDIGIT-416)**
 - **The merge:** `--no-ff` of `1f9dd7291`, after the hook-generated §0 block was committed (`60e20e12b`); no conflict.
 - **Main-tree Architecture:** 413 tests, only the 4 known PBDIGIT-358 failures; P3a set 42 OK; Governance regression 621 OK.
