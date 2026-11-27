@@ -1,6 +1,14 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.4 delivered, ready for Principal review (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.5: closure package ready for the Principal's acceptance decision (CURRENT)
+
+- **Decision-quality review of 3.4:** advisory accept with conditions.
+- **M-1:** the working-tree contract had been overwritten by a stale 3.2 draft; restored to the committed 3.4, with a copy kept in the session scratchpad.
+- **3.5:** narrow text corrections (G-6 precision, D-164 ARB, stale references, R-9, D-383 Guard in R-5, partial coverage for D-75). Critical set unchanged (16 / 34 / 560).
+- **Proposed decision wording:** in EKS-80.
+- **Open:** K-1, Q1, Q4. **S3 NOT AUTHORISED.**
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) revision 3.4 delivered, ready for Principal review
 
 - **Final evidence review of 3.3** (the Principal's commission): **consistent with notes**; all notes corrected in 3.4, which is not re-reviewed.
 - **Corrected:**

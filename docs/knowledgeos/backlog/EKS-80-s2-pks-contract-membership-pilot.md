@@ -3,10 +3,8 @@
 **Raised:** 2026-11-27 · **Source:** DEC-1 (approved; revisions 3.1/3.2) §8, §14 · **Class:** architecture validation (no code)
 **Authorised by:** the Principal, 2026-11-27, accepting the Principal DDD Architect's recommendation: *"accept the S1 baseline, select Option A for EP-02 maintenance, and authorise S2 exactly within the commission"* ("I accept the recommendations written in the document").
 **EP-02 maintenance decision for the pilot: Option A** (the EP-02 knowledge-impact item; no named PKS maintainer). This is a validation hypothesis, tested in S3.
-**Status (current):** **REVISION 3.4 DELIVERED, READY FOR PRINCIPAL REVIEW** 2026-11-27. **Not accepted** (acceptance is the Principal's).
-- The final evidence review of 3.3 (the Principal's commission) found it **consistent with notes**; all notes are corrected in 3.4, which is not re-reviewed.
-- The reviewer's advisory recommendation: **accept with conditions**.
-- *Superseded status lines:* "delivered, incomplete" (revision 2), "revision 3 delivered" (3.1), "revision 3.3 delivered".
+**Status (current):** **REVISION 3.5 DELIVERED: S2 CLOSURE PACKAGE READY FOR THE PRINCIPAL'S ACCEPTANCE DECISION** 2026-11-27. **Not accepted** (acceptance is the Principal's). S3 is **NOT AUTHORISED**.
+- *Superseded status lines:* "delivered, incomplete" (revision 2), "revision 3 delivered" (3.1), "revision 3.3 delivered", "revision 3.4 delivered".
 
 ## Recorded contract decisions and refinements (the Principal's S2 reply, adopting DeepSeek's analysis with three refinements)
 
@@ -62,7 +60,70 @@
 - optionally, a review of 3.1;
 - acceptance.
 
-## Final S2 evidence review (revision 3.4, 2026-11-27): CURRENT
+## S2 closure: integrity, revision 3.5 and acceptance package (2026-11-27): CURRENT
+
+**Repository integrity (M-1):**
+- The working-tree contract had been overwritten at 18:31 with a stale "Revision 3.2" text.
+- Its 8 lines found in no commit are the author's own uncommitted 3.2 draft.
+- A copy was kept outside the repository (session scratchpad).
+- The file was restored with `git restore` to the committed 3.4 (blob `dddbd85a5`, verified). The older text was not committed.
+
+**Revision 3.5** (text only; the critical set, clauses, fields and rule are unchanged; clauses re-verified by script):
+- M-2: G-6 / D-162 precision ("not recorded in the decision record" versus the plan's declaration);
+- M-3: D-164 ARB label;
+- M-4: stale "3.3" references;
+- M-6: review tallies;
+- M-9: D-75 coverage stated as partial;
+- N-1: R-9 (D-289 (2));
+- N-2: D-383 Guard added to R-5.
+
+**Other findings:**
+- M-5 → S3 control lists;
+- M-7, M-8 → non-material notes. M-7 is recorded for Q1; M-8 is recorded as K-1 context.
+
+**Verification:** a focused correction verification by the author only. 3.5 is **not** re-reviewed by a fresh reviewer, and no review was human.
+
+**Acceptance package:**
+- **Recommendation (advisory): ACCEPT WITH CONDITIONS.**
+- **Contract:** revision 3.5 (this commit), all 12 elements assessed.
+- **Pilot:** revision 3.5, 16 of 16 critical, 34 clauses, 560 words (hypothetically 12 / 26 / 465). Non-authoritative, not operational, not promoted.
+- **Acceptance conditions:**
+  1. S2 is accepted at the 3.5 commit;
+  2. 3.5's corrections had only the author's correction verification;
+  3. all reviews were same-model-family AI, not human.
+- **Known deviations, acceptable:** M-7 (Q1 cost note); M-8 (K-1 context note); residual list non-exhaustive.
+- **Unresolved Principal decisions (not S2 blockers):** K-1, Q1, Q4.
+- **S3 prerequisites:**
+  - separate authorisation;
+  - a K-1 decision, or a design testing both readings;
+  - a build-gate status check against plans and tests.
+- **S3 controls:**
+  - F-1 (both sets);
+  - G-7;
+  - residuals R-1 … R-9;
+  - D-160 sufficiency;
+  - D-331 interpretation and application;
+  - the "by this act" reading of D-162 and D-177;
+  - source reading versus extract consumption;
+  - coverage versus similarity;
+  - comparison arms;
+  - plan correctness, not tokens;
+  - excluded decisions still apply.
+- **S1 stands unchanged:**
+  - no operational automated briefing;
+  - no evidence yet of consistent EKS-77 pre-planning classification;
+  - context delivery incompletely established.
+
+**Proposed Principal decision wording (for the Principal to adopt, amend or reject):**
+
+> "I accept EKS-80 S2 with conditions, at commit <3.5 commit>: Knowledge Package contract v1 (revision 3.5) and the Membership pilot (revision 3.5, a non-authoritative draft validation instance).
+> - Conditions: the 3.5 corrections were verified only by the author, and all reviews were same-model-family AI reviews, not human.
+> - Known deviations accepted: M-7 and M-8; the residual list is non-exhaustive.
+> - K-1, Q1 and Q4 remain open.
+> - The S1 conclusions stand.
+> - S3 is not authorised by this acceptance; it requires a separate commission that includes the prerequisites and controls listed in EKS-80."
+
+## History: final S2 evidence review (revision 3.4, 2026-11-27; superseded as current state by the section above)
 
 **Commission:** the Principal's final evidence review of S2 revision 3.3. No redesign; K-1 stays unresolved.
 
@@ -144,4 +205,4 @@ Briefing implementation, S3, Python, CLI or classifier changes, registries, sema
 ## Deliverables (paths)
 
 - Assessment + contract v1: `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`
-- Membership pilot (draft validation instance, revision 3.4): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
+- Membership pilot (draft validation instance, revision 3.5): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`

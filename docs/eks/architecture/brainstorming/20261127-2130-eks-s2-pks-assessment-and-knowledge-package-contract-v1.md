@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Kind** | Architecture validation (EKS-80), document only. **Decides nothing; S2 acceptance is the Principal's** |
-| **Revision** | **3.4** (2026-11-27): the final evidence review of 3.3 corrected (§1 readers and warn-only lint; §2.3 field definitions; §2.4 consult-source duty; K-1 evidence; residuals R-5 … R-8; gap types mapped to DEC-1 §7.5). *3.3:* the fresh review of 3.2 corrected (K-1 evidence, authority per provenance label, D-289 critical, residuals). *3.2:* the Principal's rulings applied (C-1 (b) accepted with qualification; K-1 unresolved, surfaced); authority-conflict policy, external-dependency traceability, coverage-not-similarity and presence ≠ interpretation added (§2.4, §2.5); pilot revision 3.2 freshly reviewed (§5). *History:* revision 3 introduced R-c with R-a and R-b; revision 2's rule is in §2.5a |
+| **Revision** | **3.5** (2026-11-27): the Principal's narrow closure correction after the decision-quality review of 3.4 (M-2 G-6 precision; M-3 D-164 ARB; M-4 stale references; M-9 partial coverage; N-1 residual R-9; N-2 D-383 Guard in R-5; review tallies). No change to the rule, fields or critical set. *3.4:* the final evidence review of 3.3 corrected (§1 readers and warn-only lint; §2.3 field definitions; §2.4 consult-source duty; K-1 evidence; residuals R-5 … R-8; gap types mapped to DEC-1 §7.5). *3.3:* the fresh review of 3.2 corrected (K-1 evidence, authority per provenance label, D-289 critical, residuals). *3.2:* the Principal's rulings applied (C-1 (b) accepted with qualification; K-1 unresolved, surfaced); authority-conflict policy, external-dependency traceability, coverage-not-similarity and presence ≠ interpretation added (§2.4, §2.5); pilot revision 3.2 freshly reviewed (§5). *History:* revision 3 introduced R-c with R-a and R-b; revision 2's rule is in §2.5a |
 | **Authority** | DEC-1 (approved; rev 3.1/3.2) §8, §14; S2 authorised 2026-11-27; EP-02 maintenance **Option A** for the pilot |
 | **Repository state** | `election-flow-updated` @ `4d165e7d9`, 2026-11-27. No fetch |
 | **Companion** | the Membership pilot package (draft validation instance): `20261127-2130-eks-s2-membership-pilot-package-draft.md` |
@@ -200,7 +200,7 @@ Applied in the pilot:
 
 This is a reading of R-c's "adequately conveyed", not a new rule. Applied in revision 3.2, it moved D-111 and D-210 into the critical set (pilot, "Coverage and dependency examination").
 
-**Pilot result** (pilot revision 3.3; review in §5):
+**Pilot result** (pilot revision 3.5; reviews in §5):
 - **16 of 16** critical, **34 clauses, 560 words**.
 - **History:**
   - revision 2: 12 of 16, 12 clauses, 269 words;
@@ -211,7 +211,7 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
   - D-25: the C-1 (b) ruling;
   - D-111 and D-210: coverage, not similarity;
   - D-289: its migration lock may still stand.
-- **Residuals** R-1 … R-8 (non-exhaustive): binding content delivered by reference only. R-5 is D-383, outside the package, which qualifies how D-160's "(no data migration)" reads.
+- **Residuals** R-1 … R-9 (non-exhaustive): binding content delivered by reference only. R-5 is D-383, outside the package (with its Guard against moving a legacy organisation's data), which qualifies how D-160's "(no data migration)" reads.
 - **D-160** is a scope rule. Its scope, cutover and prohibition clauses are extracted; its refusal sentence is a residual (R-2).
   - **The extract is an input S3 must test. Neither its necessity nor its sufficiency is demonstrated.**
   - In EKS-73 the card held a pointer to D-160. D-160 was cited 3 of 3 with the card and applied as framing 2 of 3, one run being author-coded.
@@ -219,7 +219,7 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 
 **Findings for the contract** (observations; no rule change):
 - **F-1: the critical set is a result of the rule applied to the available source, not a measurement of the rule alone.**
-  - Unknown status keeps D-162, D-177, D-210 (build gates) and D-289 (migration lock) critical.
+  - Status not recorded in the decision record keeps D-162, D-177, D-210 (build gates) and D-289 (migration lock) critical. The S2 plan declares A1–A3 and MI-13 done in slice 1 [SOURCE-DECLARED]; a plan declaration is not decision-record status, verified execution or operation (pilot G-6).
   - Hypothetically (not fact), if those were recorded as satisfied or lapsed: 12 of 16, 26 clauses, 465 words.
   - **On this source, R-c cannot yet show its selectivity.** That is a limit of the evidence, not a verdict on the rule.
   - The denominator is also pre-selected (pilot G-7), so a high ratio is expected.
@@ -247,23 +247,23 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 
 **Confirmed unchanged** (§2.2). No pilot evidence argues against it.
 
-## 3. S2 acceptance evaluation (revision 3.3; the commission's criteria and DEC-1 §14)
+## 3. S2 acceptance evaluation (revision 3.5; the commission's criteria and DEC-1 §14)
 
 | Criterion | Evidence | Status |
 |---|---|---|
 | 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected twice (revision 3: "authoritative by its nature" withdrawn; 3.3: section status lines, provenance labels, [D] unused); 3.4: readers, warn-only lint, EP-02 item (6) status corrected | **met after 3.4 corrections** (the final review found it partially met at 3.3) |
 | 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2. The format extends the existing manifest. Revisions 3.2–3.4 add the package fields (defined in §2.3), the authority-conflict policy, coverage-not-similarity, presence ≠ interpretation, and the consult-source duty | **met after 3.4 corrections** (partially met at 3.3: fields undefined, consult duty dropped). The location is deferred (Q1) and does not block |
 | 3. Ambiguity policy and critical-knowledge rule confirmed or revised, with reasons | §2.5: R-c with R-a and R-b accepted; C-1 (b) **ruled by the Principal** (accepted with qualification); §2.6 | **met** |
-| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot 3.4. The final evidence review of 3.3 was **consistent with notes** (12 findings and 1 note), corrected in 3.4 (§5). Every clause asserted verbatim; counts recomputed | **met with caveats:** 3.4 is not re-reviewed; the reviews are same-model-family subagents, not human or independent |
-| 5. The Principal can judge S3 readiness | §2.5 findings F-1 to F-3; the pilot's "Pilot as evidence" table, the S3 controls, K-1 evidence and R-5 (added in 3.4) | **met with notes** (reviewer); the decision is the Principal's |
+| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot 3.5. The final evidence review of 3.3 was **consistent with notes** (3 medium, 9 low, 1 note), corrected in 3.4. The decision-quality review of 3.4 advised **accept with conditions**; its narrow findings were corrected in 3.5 (§5). Every clause asserted verbatim; counts recomputed | **met with conditions** (decision-quality review of 3.4). The 3.5 corrections had only the author's focused correction verification. All reviews are same-model-family subagents, not human or independent |
+| 5. The Principal can judge S3 readiness | §2.5 findings F-1 to F-3; the pilot's "Pilot as evidence" table, the S3 controls, K-1 evidence and R-5 (added in 3.4) | **met with conditions** (decision-quality review of 3.4); the decision is the Principal's |
 
-**S2 status: REVISION 3.4 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
+**S2 status: REVISION 3.5 DELIVERED, READY FOR THE PRINCIPAL'S ACCEPTANCE DECISION. Not accepted.**
 
 **Remaining limitations (none blocks the contract itself):**
 - **K-1** is unresolved, and the critical set depends on it.
 - F-1 means that on this source R-c's selectivity is not shown.
 - G-7: the list is pre-selected.
-- Residuals R-1 … R-8 (non-exhaustive).
+- Residuals R-1 … R-9 (non-exhaustive).
 - **S2 shows nothing about operational effectiveness.** The S1 conclusions (§6a) stand unchanged.
 - **Contract adequacy is not demonstrated; that is S3's question.**
 
@@ -294,8 +294,9 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 | 3 | fresh-context subagent (`kos-theory-reviewer`); examined the source at `4d165e7d9` | inconsistent (narrowly): 2 defects, 7 notes | all corrected in 3.1 (history) |
 | 3.1 | not reviewed | — | superseded by 3.2 (the Principal's rulings and the author's coverage check) |
 | 3.2 | fresh-context subagent (`kos-theory-reviewer`), a new instance; re-derived the results without the script | **inconsistent (narrowly)**: 2 high (K-1 evidence incomplete; authority overstated, notably D-25 "as reported"), 3 medium (D-75 ARB; stale contract text; D-289 exclusion), 6 low or notes | all corrected in **3.3**; recorded in the pilot's "Review of revision 3.2" |
-| 3.3 | fresh-context subagent (`kos-theory-reviewer`), the Principal's final evidence review; baseline HEAD `6cd8aad79`, S2 files unchanged since `e240f0a72` | **consistent with notes**: 3 medium (K-1 evidence; the definitions of "as reported"; D-383 and D-160), 9 low or notes | all corrected in **3.4**; recorded in the pilot's "Review of revision 3.3" |
-| 3.4 | **not re-reviewed** | — | clauses re-asserted verbatim by script; each correction checked by the author against the cited source lines |
+| 3.3 | fresh-context subagent (`kos-theory-reviewer`), the Principal's final evidence review; baseline HEAD `6cd8aad79`, S2 files unchanged since `e240f0a72` | **consistent with notes**: 3 medium (K-1 evidence; the definitions of "as reported"; D-383 and D-160), 9 low, 1 note | all corrected in **3.4**; recorded in the pilot's "Review of revision 3.3" |
+| 3.4 | fresh-context subagent (`kos-theory-reviewer`), the Principal's decision-quality review, read-only; HEAD `f5a4975c2` | **advisory: accept with conditions**. M-1 HIGH (working-tree overwrite, integrity); M-2 medium (G-6 precision); M-3, M-4, M-5, N-1, N-2 low; M-6 … M-9 notes | M-1 restored; the rest classified and corrected narrowly in **3.5** (pilot "Review of revision 3.4") |
+| 3.5 | **not re-reviewed by a fresh reviewer**; the author's focused correction verification only | — | changed passages checked against their source lines; script re-run (clauses unchanged, 16 / 34 / 560) |
 
 **Independence:** no reviewer was a human, and all are the same model family as the author. These are fresh-context reviews, not independent verification.
 
@@ -303,7 +304,7 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
 
 - **The Principal decides:**
   - K-1;
-  - optionally, a review of 3.3;
+  - optionally, a fresh review of the 3.5 corrections;
   - then accept S2, accept it with the remaining conditions, or return it.
 - **Author's recommendation: accept with conditions.**
   - The contract's rule, fields and policies are settled.
@@ -311,12 +312,17 @@ This is a reading of R-c's "adequately conveyed", not a new rule. Applied in rev
     - K-1 (a reading of the product's record);
     - F-1 (the source's missing status);
     - G-7 (the list);
-    - the 3.3 corrections not being re-reviewed.
+    - the 3.5 corrections not being re-reviewed by a fresh reviewer.
   - They limit what S3 can conclude, and the S3 design must control for them.
 - **S3, if later authorised, must control for:**
   - F-1 (the as-is set and the status-known set);
   - K-1;
-  - G-7 and residuals R-1 … R-8;
+  - G-7 and residuals R-1 … R-9;
+  - the "by this act" reading of D-162 and D-177;
+  - source reading versus extract consumption;
+  - coverage versus similarity;
+  - comparison arms (with and without the package);
+  - a build-gate status check against the plans and tests;
   - D-160 sufficiency;
   - D-331 interpretation;
   - F-2 (tokens are a proxy; measure the effect on the plan);

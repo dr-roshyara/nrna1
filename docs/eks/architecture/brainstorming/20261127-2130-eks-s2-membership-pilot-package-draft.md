@@ -1,4 +1,4 @@
-# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.4)
+# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.5)
 
 > **DRAFT VALIDATION INSTANCE. NOT AUTHORITATIVE. NOT PKS.**
 > - Prepared by the EKS investigation (EKS-80) to test Knowledge Package contract v1 (`20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md` §2).
@@ -6,7 +6,7 @@
 > - Nothing reads this file.
 > - **Intended disposition after validation (defined, not executed):** see story EKS-80, "Recorded contract decisions". It is never moved into `pks/` or `docs/knowledge/portal/packages/` as is.
 
-## Current state (revision 3.4, 2026-11-27)
+## Current state (revision 3.5, 2026-11-27)
 
 - **Revision 3.2 (from 3.1):**
   - applied the Principal's rulings of 2026-11-27: **C-1 (b) accepted with qualification**, so **D-25 is critical**; **K-1 stays unresolved** and is surfaced;
@@ -28,12 +28,21 @@
   - D-331's wording on where the line was read is corrected;
   - R-a kinds are named;
   - gaps are mapped to the DEC-1 §7.5 types.
+- **Revision 3.5 (from 3.4):** the Principal's narrow closure correction after the final read-only review of 3.4 (section "Review of revision 3.4"):
+  - **M-2:** G-6 and D-162 now distinguish "not recorded in the decision record" from the plan's declaration;
+  - **M-3:** D-164's ARB label is recorded;
+  - **M-6:** review tally corrected;
+  - **M-9:** D-75's non-disclosure coverage stated as partial;
+  - **N-1:** D-289 clause (2) is residual R-9;
+  - **N-2:** D-383's Guard is added to R-5.
+  - **No change to the critical set, the clauses, the fields or the rule.**
 - **Result:** **16 of 16 critical; 34 clauses; 560 words of extract.** By reference only: none.
 - **This count is a result of the rule applied to this source, not a measurement of the rule alone** (F-1, G-7; see the sensitivity comparison). Every decision on a pre-selected list being critical is a signal about the list and the source's missing status, not evidence that R-c selects nothing out.
 - **Reviews:**
   - revision 3.2 was reviewed fresh (inconsistent, narrowly: 2 high, 3 medium, 5 low, 1 note), corrected in 3.3;
-  - revision 3.3 was reviewed fresh as the final evidence review (**consistent with notes**: 3 medium, 9 low or notes), corrected in **3.4**.
-  - **3.4 is not re-reviewed.** Its clauses are re-asserted verbatim by the script, and each correction was checked by the author against the cited source lines.
+  - revision 3.3 was reviewed fresh as the final evidence review (**consistent with notes**: 3 medium, 9 low, 1 note), corrected in 3.4;
+  - revision 3.4 was reviewed fresh and read-only as the Principal's decision-quality review (advisory: **accept with conditions**), corrected narrowly in **3.5**.
+  - **3.5's corrections received a focused correction verification by the author** (each changed passage checked against its source; script re-run). They were **not** re-reviewed by a fresh-context reviewer, and no review was human.
 - Earlier revisions and their reviews are kept below as **history**.
 
 **How it was built:**
@@ -69,14 +78,15 @@
 - Every remaining "conveyed by" claim names a critical carrier whose delivered clause states the constraint, except where recorded as a residual.
 
 **Residuals (binding content not delivered as extract; by reference only). The list is NON-EXHAUSTIVE: it names what the author and the reviews found.**
-- **R-1:** D-75's "names and contact details organisation-local" (partly conveyed).
+- **R-1:** D-75's "names and contact details organisation-local" and "no cross-organisation disclosure" (both only partly conveyed: by D-111 clause 1/2, D-164 clause 2 and D-75 clause 1).
 - **R-2:** D-160's refusal sentence ("CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.").
 - **R-3:** D-219's cutover qualification and its two enforcement conditions (provisioning; no legacy registry entry in release 1).
 - **R-4:** D-209's gates (accepted by D-210 (2); D-209 is outside the package).
-- **R-5:** D-383's clarification that bringing an existing register when joining is not the migration D-160 excludes (outside the package; G-7).
+- **R-5:** D-383's clarification that bringing an existing register when joining is not the migration D-160 excludes, and its **Guard**: the route "must never be used to move a legacy PublicDigit organisation's data" (outside the package; G-7).
 - **R-6:** D-331's "Allowed" line (security fixes, critical defect fixes, necessary maintenance).
 - **R-7:** D-210 clause (4), the pre-launch conditions.
 - **R-8:** D-288's signing authority ("the Human Arb Chief alone decides the later signing"), to which D-289 points.
+- **R-9:** D-289 clause (2): "the migration file stays unchanged until a further decision" (the legacy fee-waiver migration, PBDIGIT-386).
 
 The R-b cap and the pre-selected list produce these. S3 should observe whether they matter.
 
@@ -101,16 +111,16 @@ The R-b cap and the pre-selected list produce these. S3 should observe whether t
 | **Contract feasibility** | **demonstrated:** every element filled from real sources, generated reproducibly, auditable item by item |
 | **Contract adequacy** | **NOT demonstrated:** whether this set is right, and whether the briefing improves agent work, is S3's question |
 | **Source limitations** | F-1 / G-6 (no structured status), K-1 (authority not uniform), G-7 (pre-selected list), G-5 (legacy code outside `code_path`) |
-| **Clause delivery** | at most three clauses; residuals R-1 … R-8 (non-exhaustive) |
+| **Clause delivery** | at most three clauses; residuals R-1 … R-9 (non-exhaustive) |
 | **Interpretation and application** | **presence is not interpretation.** In EKS-73, the card runs had D-331's "Not implied" text and still misread it (variance report :36; where they read it is not established). D-160 was cited 3 of 3 with the card but applied as framing 2 of 3 (:51-52; one run author-coded). The card held pointers, not these extracts |
 | **Authority dependencies** | K-1 unresolved (Principal); D-25 'as reported' and provisional per D-106; D-111 a working direction; D-75 ARB |
-| **S3 must control for** | F-1 (run or analyse both the as-is and the status-known sets); G-7 and residuals R-1 … R-8; K-1; D-160 sufficiency; D-331 interpretation; F-2 (count tokens as a proxy, measure the effect on the plan); exclusion ≠ inapplicability |
+| **S3 must control for** | F-1 (run or analyse both the as-is and the status-known sets); G-7 and residuals R-1 … R-9; the 'by this act' reading of D-162 and D-177; source reading versus extract consumption; coverage versus similarity; comparison arms (with and without the package); K-1; D-160 sufficiency; D-331 interpretation; F-2 (count tokens as a proxy, measure the effect on the plan); exclusion ≠ inapplicability |
 
 ```yaml
 package: membership-governing-knowledge
 knowledge_id: PKG-MEMBERSHIP-GOVERNING-PILOT
 product: publicdigit
-revision: '3.4'
+revision: '3.5'
 status: draft-validation-instance (NOT authoritative)
 scope:
   context: membership
@@ -179,7 +189,7 @@ decisions:
   - text: a different opaque `PersonRef` per organisation, resolvable only by Identity
   - text: Person ≠ Account, no linking or takeover by matching email or name
   - text: membership end, access removal, suspension and deletion are separate acts
-  selection_basis: 'three of the semicolon clauses of the sentence labelled ''XD-3 Identity act:'' (the label does not directly precede them), those binding Membership; the others: no cross-organisation disclosure is conveyed by D-111 (clause 2, critical); names and contact details organisation-local: only partly conveyed, by D-111 clause 1 and D-164 clause 2 (''people records and profiles''), which do not name names or contact details (residual R-1); the canonical Person and C-1 to C-5 bind Identity'
+  selection_basis: 'three of the semicolon clauses of the sentence labelled ''XD-3 Identity act:'' (the label does not directly precede them), those binding Membership; the others: no cross-organisation disclosure is only partly conveyed by D-111 clause 2, which concerns organisation business data, not Identity''s Person; D-75 clause 1 (an opaque PersonRef per organisation) supplements it (residual R-1); names and contact details organisation-local: only partly conveyed, by D-111 clause 1 and D-164 clause 2 (''people records and profiles''), which do not name names or contact details (residual R-1); the canonical Person and C-1 to C-5 bind Identity'
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-101
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L831
@@ -275,7 +285,7 @@ decisions:
   - text: Release 1 (D-146, D-147) serves only organisations whose authoritative membership store is the ratified membership ledger (D-6 / R10, gate C-1).
   - text: New organisations start on the ledger from joining (no data migration); existing organisations join release 1 after their cutover (gate C-1 … C-10).
   - text: No interim adapter over the legacy store.
-  selection_basis: scope, cutover and the prohibition. The fourth sentence ('CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.') is delivered by reference only (residual R-2). D-383 (record line 2382, outside this package) states that an organisation bringing its own existing register when joining is 'joining, not the migration excluded by D-160'; without it, the extracted '(no data migration)' invites the 'forbids migration' misreading (residual R-5, a G-7 instance); D-219's fail-closed clause covers a different case (the rule cannot be established), so it does not replace it
+  selection_basis: scope, cutover and the prohibition. The fourth sentence ('CR-01 C1/C2 are answered only from the ledger; for an organisation on the legacy store they are refused.') is delivered by reference only (residual R-2). D-383 (record line 2382, outside this package) states that an organisation bringing its own existing register when joining is 'joining, not the migration excluded by D-160'; without it, the extracted '(no data migration)' invites the 'forbids migration' misreading (residual R-5, a G-7 instance; D-383's Guard, that the route 'must never be used to move a legacy PublicDigit organisation's data', is part of R-5); D-219's fail-closed clause covers a different case (the rule cannot be established), so it does not replace it
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-162
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1082
@@ -290,7 +300,7 @@ decisions:
     commit: 4d165e7d9
     capacity_date: 'direct, 2026-11-11: "Accept, proofs gate build (Recommended)"'
   critical: true
-  criticality_justification: 'Critical (changed after the revision 3 review): its condition binds the start of any C1/C2 implementation. D-210 records the proof tests as ''(not executed)'' on 2026-11-12, and their later execution is [UNKNOWN] (G-6). While that is unknown, omission risks a governance violation. If the gates were recorded as satisfied, this item would be re-assessed; this is evidence for structured status (G-2).'
+  criticality_justification: 'Critical (changed after the revision 3 review): its condition binds the start of any C1/C2 implementation. D-210 records the proof tests as ''(not executed)'' on 2026-11-12. Their later execution is not recorded in the decision record. The S2 plan declares ''MI-13 and A1–A3 (done in slice 1)'' [SOURCE-DECLARED, docs/plans/20261115-0510-release-1-build-slice-s2-membership-lifecycle-plan.md:93], and a ledger-clock test cites the A1/A2 proofs [VERIFIED that it cites them, not that they pass] (G-6). A plan declaration is not decision-record status, verified execution or operation, so the marking stays critical (F-1 unchanged); D-162 is the first item that would leave the set if the plan''s declaration were accepted as status. This is evidence for structured status (G-2).'
   extract:
   - text: 'Condition: when implementation is separately approved, it starts with the ledger-clock concurrency proof tests (A1–A3); if they fail, the design returns to the Principal.'
   - text: No implementation authorised by this act.
@@ -300,7 +310,7 @@ decisions:
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1102
   kind: invariant (architectural principle)
   applicability: where Membership data lives and what the central database may not decide
-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1)'
+  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s §11 status line (record line 578): ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).''; Capacity / date provenance label: ''direct'' (the Principal typed the answer; defined at record line 578). The legend''s [D] is not used in this row. Unresolved (conflict K-1); its principle is labelled ''(ARB act, D-94)'' in the row, the exception named in the §11 status line (''except where marked ARB''); D-94 (record line 794) is the ARB-authority decision'
   status_basis: decision-record row; the record has no status column (stated, not inferred)
   superseded_by: not recorded (supersession is prose only; none found by inspection)
   provenance:
@@ -412,7 +422,7 @@ decisions:
   - text: 'Membership is in the development phase: no Membership functionality is in production.'
   - label: 'Boundaries:'
     text: 'Boundaries: D-288 stands. The baseline stays unsigned and production migrations stay locked.'
-  selection_basis: the Membership production fact and the boundary sentences that carry the lock; F-1, F-2 and Q-C are by reference, as is D-288's signing authority (residual R-8)
+  selection_basis: the Membership production fact and the boundary sentences that carry the lock; F-1, F-2 and Q-C are by reference, as is D-288's signing authority (residual R-8); clause (2)'s 'the migration file stays unchanged until a further decision' (the legacy fee-waiver migration, PBDIGIT-386) is residual R-9
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-331
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L2129
@@ -481,7 +491,7 @@ conflicts:
   - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L794 (D-94): the earlier ARB acts ''including D-67, D-72 to D-75, D-77'' ''stand as recorded'''
   - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1149 (D-173): ''Accepted: the PublicDigit strategic baseline through D-172'''
   - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1464 (D-214): the Strategic DDD Baseline v1.1 ''is RATIFIED as the consolidated strategic model of D-173 … D-213. It adds no rule; the decision record governs where they differ.'' (covers D-177, D-210 by range)'
-  - every row's Capacity / date carries such a label (or, for D-413, 'Principal, 2026-11-27'); D-75 is marked ARB, the exception named at line 578
+  - every row's Capacity / date carries such a label (or, for D-413, 'Principal, 2026-11-27'); D-75 is marked ARB, and D-164's principle is labelled '(ARB act, D-94)', the exception named at line 578
   - docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L16 legend defines '[D] Formal decision by the Principal'; the label is not used in any of these 16 rows
   evidence_qualifications: 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L851 (D-106): ''Working decisions D-1 … D-30 … remain provisional''; D-111 recorded as a working direction (WD); D-25 is ''as reported'''
   text: 'The source does not state its authority uniformly: its header and section status lines call every row a working decision, not ratified (except ARB), while the rows record the Principal''s answers with provenance labels. The package surfaces this; it neither treats the record as uniformly authoritative nor as uniformly non-authoritative, and selection for critical delivery changes no item''s authority.'
@@ -506,16 +516,62 @@ gaps:
 - id: G-6
   type: missing knowledge
   dec1_type: 4 unresolved architectural question
-  text: 'Execution status of the build gates set by D-162, D-177 and D-210 (proof tests A1–A3, MI-1 … MI-14) is not recorded as data; D-210 records them as ''(not executed)'' on 2026-11-12. Context: D-219 (0) (Membership slice 1 accepted) and D-287 (record line 1877, Membership S2 accepted with conditions) show implementation went ahead after the gates were set; whether the gates were executed stays UNKNOWN.'
+  text: 'Execution status of the build gates set by D-162, D-177 and D-210 (proof tests A1–A3, MI-1 … MI-14) is not recorded as data; D-210 records them as ''(not executed)'' on 2026-11-12. Context: D-219 (0) (Membership slice 1 accepted) and D-287 (record line 1877, Membership S2 accepted with conditions) show implementation went ahead after the gates were set; whether the gates were executed is NOT RECORDED IN THE DECISION RECORD. Elsewhere: the S2 plan declares ''MI-13 and A1–A3 (done in slice 1)'' and maps MI-1 … MI-4 and MI-10 to S2 steps, with MI-5 … MI-14 partly pending (S4–S6) [SOURCE-DECLARED, docs/plans/20261115-0510-release-1-build-slice-s2-membership-lifecycle-plan.md:93]; tests/Feature/Contexts/Membership/Organisational/PostgresLedgerClockCloserTest.php:26 cites the LC-6 and A1/A2 proofs [VERIFIED as a citation only]. Documentary completion is not verified execution, and neither is operational or effective. The remaining gates (incl. LC-1 … LC-6) are unverified.'
 - id: G-7
   type: missing knowledge
   dec1_type: 3 missing architectural knowledge
   text: 'The decision list is the EKS-73 card''s selection plus D-413, not an exhaustive scan of the record for Membership; the package''s completeness for Membership is not tested. Known instance: D-383 (record line 2382) qualifies how D-160 reads (residual R-5).'
 gaps_note: 'G-3 (revision 2: D-160''s scope rule unmapped) is closed by R-a. dec1_type maps each gap to DEC-1 §7.5'
-residuals_note: residuals R-1 … R-8 are listed in the narrative; the list is non-exhaustive
+residuals_note: residuals R-1 … R-9 are listed in the narrative; the list is non-exhaustive
 ```
 
-## Review of revision 3.3: final evidence review (fresh-context reviewer, read-only, 2026-11-27)
+## Review of revision 3.4: the Principal's decision-quality review (fresh-context, read-only, 2026-11-27)
+
+**Who reviewed, and how independent it was:**
+- A new fresh-context Claude subagent (`kos-theory-reviewer`). It modified nothing.
+- Baseline: HEAD `f5a4975c2`; the S2 files at `5f6987957`.
+- **It is not a human, and it is the same model family as the author.**
+
+**Advisory verdict: ACCEPT WITH CONDITIONS.** Re-derived [VERIFIED]:
+- all 16 anchors, 34 clauses and counts (16 / 34 / 560; hypothetical 12 / 26 / 465);
+- the twelve elements;
+- the rulings applied (D-25 critical);
+- K-1 evidence faithful on both sides;
+- residuals R-1 … R-8 accurate;
+- S1 preserved.
+
+**Repository integrity (M-1, HIGH).**
+- **Found:** the working-tree contract had been overwritten at 18:31 (after the 3.4 commit at 18:19) with a text headed "Revision 3.2" that matches no commit.
+- **Author's verification:** its 8 lines that appear in no committed version are the author's own uncommitted revision 3.2 draft text from earlier in the session. The copy contains no other material.
+- **Resolution:** a copy was preserved in the session scratchpad (`m1/contract-worktree-overwrite-1831.md`, outside the repository). The file was restored with `git restore` to the committed revision 3.4 (blob `dddbd85a5`, verified by `git hash-object`). The older text was not committed.
+
+**Findings and their classification (the Principal's closure commission):**
+
+| ID | Severity | Finding | Classification | Action |
+|---|---|---|---|---|
+| M-1 | HIGH | working-tree overwrite | integrity | **restored** (above) |
+| M-2 | medium | G-6 "stays UNKNOWN" ignores plan :93 and the test citation | REVISION 3.5 CORRECTION | **fixed:** "not recorded in the decision record"; plan declaration [SOURCE-DECLARED]; test citation [VERIFIED as citation]; documentary ≠ verified ≠ operational ≠ effective; critical set unchanged |
+| M-3 | low | D-164's "(ARB act, D-94)" not recorded | REVISION 3.5 CORRECTION | **fixed:** D-164 authority and K-1 rows |
+| M-4 | low | stale "3.3" references in the contract (lines 203, 250, 306, 314) | REVISION 3.5 CORRECTION | **fixed**, each checked for meaning; historical 3.3 references kept |
+| M-5 | low | three S3 controls missing from the lists | S3 CONTROL | added to the S3 control lists, not to the contract body |
+| M-6 | note | review tally "9 low or notes" (actually 9 low, 1 note) | REVISION 3.5 CORRECTION (count consistency) | **fixed** |
+| M-7 | note | knowledge-lint does not reject extra fields, so Q1's cost may be smaller | NON-MATERIAL NOTE | recorded for the Q1 decision; Q1 not resolved |
+| M-8 | note | Principal DDD Architecture rev 1.3 `[RAT]` legend (itself not ratified) uncited in K-1 | NON-MATERIAL NOTE | recorded here as context for K-1; not added as evidence |
+| M-9 | note | D-75 non-disclosure coverage only partial | REVISION 3.5 CORRECTION (a coverage claim overstated) | **fixed:** "partly"; R-1 extended |
+| N-1 | low | D-289 (2) "the migration file stays unchanged until a further decision" undelivered | REVISION 3.5 CORRECTION | **R-9** added (source and PBDIGIT-386 context verified) |
+| N-2 | low | D-383's Guard not in R-5 | REVISION 3.5 CORRECTION | **R-5 extended** (no duplicate residual) |
+
+**Correction verification (author, focused; not a fresh review):**
+- each changed passage was checked against its source line;
+- the generating script was re-run: all clauses verbatim, 16 / 34 / 560 unchanged;
+- the YAML parses;
+- no other passage was changed by the assembler beyond the listed ones.
+
+**What this proves:** form, provenance and counts are consistent. **What it does not prove:** semantic adequacy, or any effect on agents.
+
+## History: review of revision 3.3 and its resolution in revision 3.4
+
+*Superseded as current state by revision 3.5; kept as history.*
 
 **Who reviewed, and how independent it was:**
 - A new fresh-context Claude subagent (`kos-theory-reviewer`), working from the Principal's final-review commission.
