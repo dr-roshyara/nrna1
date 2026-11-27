@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `43ec6de5a` (2026-11-27): docs(knowledgeos): C116 W step-1 inventory saved with sha256; step-2 brief and copy list (no story applies) |
-| Commits | 480 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
-| Next free decision number | D-438 |
-| Backlog items | 269: open 166 · done 65 · other 38 |
+| HEAD | `1b74aa122` (2026-11-27): docs(knowledgeos): §8.111 corrected after C116's settlement (W9 rework), index row, C117 step-8 record; ready for W's step-1 dispatch (no story applies) |
+| Commits | 486 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 28 (count only) |
+| Next free decision number | D-439 |
+| Backlog items | 270: open 167 · done 65 · other 38 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -316,6 +316,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (FWJ-DA; Session A): D-438 — the minimum Membership capability gate decided.** The dependency audit FWJ-DA is done (gate plan `docs/plans/20261127-2247-minimum-membership-capability-gate-plan.md`). **The first Membership slice is S-4, recording the members of an attested register** (D-384, D-389), not admission. D-406's "PL-13 P3 delivered" is **met by P3a**. **Authorised: the S-4 tactical design only (no code)**; it must first settle whether D-205 (1)'s date bound needs the organisation's "today" (S-6e). Later items are challenged when planned. **PBDIGIT-424** corrects twelve contradictory records (documentation only). Next free: D-439, PBDIGIT-425.
 
 - **2026-11-27 (PBDIGIT-419; Session A): S-6c-2a DONE — accepted (D-437), merged `639032214`, main-tree verified** (PostgreSQL Platform + Identity 253 OK). **The minimum journey's A-2 — the founding registrar's first sign-in — is met for the synthetic pilot, with integrated evidence** (S-6a, GB-1, S-6c-1, S-6d, S-6c-2a). Worktree and branch removed after the merge check. **Next: the minimum Membership capability gate** (D-436 (3)). Next free: D-438, PBDIGIT-424.
 

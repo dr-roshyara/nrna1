@@ -1,6 +1,6 @@
 # Plan: the minimum Membership capability — decision gate (FWJ-DA, D-436 (3))
 
-**Status:** CANDIDATE — awaiting the Principal's decisions Q-M1 … Q-M5. **Nothing is authorised or implemented by this document.**
+**Status:** **DECIDED (D-438, 2026-11-27): Q-M1 … Q-M5 = (a).** Authorised: the S-4 tactical design only (no code) and PBDIGIT-424 (records correction). *(Originally: CANDIDATE.)*
 **Story:** FWJ-DA (roadmap row; D-423) · PBDIGIT-401 (attested import, Membership framing) · **Master plan:** rev 4 (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, D-411) · **Directed by:** D-436 (3), D-437 (3); the Principal DDD Architect's review of 2026-11-27 ("prepare … then move decisively into the minimum Membership capability").
 
 Engineering briefing: a367257c6cd242a7989775627bb4f621 (ok; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Membership/Application/Organisational/RecordAttestedMembership.php --path app/Contexts/Membership/Domain/Organisational/AttestedMembership.php --task "S-4: record attested membership")
@@ -47,7 +47,8 @@ In: deciding the first Membership slice, its calendar dependency, the order of t
 - [x] Dependency facts gathered (read-only, cited) — §2
 - [x] Engineering briefing obtained and recorded
 - [x] Risk tier classified (R2)
-- [ ] The Principal decides Q-M1 … Q-M5 (a D-number)
+- [x] The Principal decided Q-M1 … Q-M5 = (a): **D-438**
+- [x] PBDIGIT-424 written (`docs/publicdigit/backlog/PBDIGIT-424-records-correction-after-the-membership-dependency-audit.md`)
 - [ ] On (a): the S-4 tactical-design plan (EP-01; test list; reclassified paths; its own briefing) — no code until approved
 - [ ] On Q-M5 (a): PBDIGIT-424 written and done
 
