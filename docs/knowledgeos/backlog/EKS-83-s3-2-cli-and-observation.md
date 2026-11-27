@@ -67,3 +67,10 @@ Make the briefing callable, and record every request as evaluation evidence.
 
 - **EF-5:** the request echo describes mappings with `str(k)` keys, which can collide. Acceptable for a description; the CLI should not rely on the echo round-tripping.
 - **EF-8:** self-referential or very deeply nested input raises `RecursionError` in `_echo` and `_copy`. The CLI builds requests from arguments, which cannot nest, so it is low risk; handle it at the CLI boundary if needed.
+
+## Notes from the EKS-90 review (2026-11-28). Planning only; not authorised
+
+- **GF-3:** non-finite floats inside **package data** (YAML `.nan` / `.inf`) reach `Briefing.to_dict()`, and strict JSON fails. Together with NF-9 (YAML dates), the output adapter must guarantee strict JSON for the **whole** briefing and refusal output, not only the request echo.
+- **Proposed RED carry-overs** (subject to the Principal's authorisation of EKS-83):
+  - GF-1: assert the float-echo `value` labels;
+  - GF-2: assert the holder order in the multi-holder message.

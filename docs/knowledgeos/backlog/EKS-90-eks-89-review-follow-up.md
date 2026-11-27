@@ -90,3 +90,13 @@ Close the remaining test gaps that would let a briefing be issued for the wrong 
 - the nits NF-3, NF-5, NF-6 from the EKS-88 review;
 - this slice is not independently reviewed;
 - the mutation run is a targeted sample.
+
+## Independent review (2026-11-28)
+
+`docs/eks/architecture/brainstorming/20261128-0200-eks-90-independent-review.md`: **ACCEPT** (fresh-context subagent, not human). Every disposition verified; every recorded mutant reproduced exactly; RED genuine.
+
+**Accepted residuals (recorded, not fixed here):**
+- **GF-1:** the float echo's `value` label is not asserted. The labels are correct today.
+- **GF-2:** the holder order in the message is not asserted. The candidates are sorted, so there is no wrong-context risk.
+- **Both** are proposed for EKS-83's RED stage.
+- **GF-3:** see EKS-83.
