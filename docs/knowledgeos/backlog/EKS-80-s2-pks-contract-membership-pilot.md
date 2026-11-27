@@ -3,7 +3,10 @@
 **Raised:** 2026-11-27 · **Source:** DEC-1 (approved; revisions 3.1/3.2) §8, §14 · **Class:** architecture validation (no code)
 **Authorised by:** the Principal, 2026-11-27, accepting the Principal DDD Architect's recommendation: *"accept the S1 baseline, select Option A for EP-02 maintenance, and authorise S2 exactly within the commission"* ("I accept the recommendations written in the document").
 **EP-02 maintenance decision for the pilot: Option A** (the EP-02 knowledge-impact item; no named PKS maintainer). This is a validation hypothesis, tested in S3.
-**Status:** **REVISION 3 DELIVERED, READY FOR PRINCIPAL REVIEW** 2026-11-27. S2 was returned by the Principal for revision 3; the critical-knowledge rule is revised (R-c with R-a, R-b), the pilot regenerated (3.1) and freshly reviewed (revision 3). **Not accepted** (acceptance is the Principal's)
+**Status (current):** **REVISION 3.3 DELIVERED, READY FOR PRINCIPAL REVIEW** 2026-11-27. **Not accepted** (acceptance is the Principal's).
+- The Principal's rulings are applied: C-1 (b) accepted with qualification; K-1 unresolved.
+- Pilot 3.2 was freshly reviewed; its findings are corrected in 3.3, which is not re-reviewed.
+- *Superseded status lines:* "delivered, incomplete" (revision 2) and "revision 3 delivered" (revision 3.1).
 
 ## Recorded contract decisions and refinements (the Principal's S2 reply, adopting DeepSeek's analysis with three refinements)
 
@@ -23,7 +26,7 @@
 - **The inventory is discovered from evidence, not prescribed** (refinement 2).
 - **S1 conclusion wording** (refinement 3) is adopted in the S2 report.
 
-## Revision 3 (the Principal's return of S2, 2026-11-27)
+## History: revision 3 (the Principal's return of S2, 2026-11-27; superseded as current state by the section below)
 
 **Principal decision:**
 - S2 is **returned**, not accepted.
@@ -59,6 +62,37 @@
 - optionally, a review of 3.1;
 - acceptance.
 
+## Final S2 consistency review (revisions 3.2 and 3.3, 2026-11-27): CURRENT
+
+**The Principal's rulings:**
+- **C-1 (b) accepted with qualification:** L1 counts only where it explicitly and adequately conveys the constraint, and the dependency is recorded. Result: **D-25 is critical**.
+- **K-1 remains a separate Principal decision.** It is surfaced, not resolved.
+
+**Executed** in EKS-80 (no new story; same commission line):
+- **Contract:**
+  - §2.4: presence ≠ interpretation; authority-conflict policy; external-dependency traceability;
+  - §2.5: C-1 ruling; coverage, not similarity; F-1 to F-3 restated;
+  - §3–§6 updated.
+- **Pilot 3.2:**
+  - the rulings applied, plus the author's coverage check (D-111 and D-210 critical; exclusions found to rest on similarity);
+  - fresh review: **inconsistent (narrowly)**, with 2 high, 3 medium and 6 low or note findings.
+- **Pilot 3.3:** all corrected:
+  - K-1 evidence completed (section status lines 473 and 578);
+  - authority stated per the record's provenance labels: D-25 'as reported', D-75 ARB, [D] unused;
+  - **D-289 critical** (its migration lock may still stand);
+  - residuals R-1 … R-4.
+
+**Result:** **16 of 16 critical, 34 clauses, 560 words.**
+- Hypothetically, if the four status-unknown conditions were resolved: 12, 26, 465 (not fact).
+- On this source, R-c cannot yet show its selectivity, because of F-1, K-1 and G-7.
+
+**Evidence assessment:**
+- feasibility demonstrated;
+- **adequacy not demonstrated** (S3);
+- the S3 controls are listed in the contract §6.
+
+**Author's recommendation:** accept with conditions. The decision is the Principal's.
+
 ## Deliverables
 
 1. S2.1: assessment of existing PKS structures against the 12 contract elements.
@@ -69,8 +103,8 @@
 
 - [x] all 12 elements assessed against actual structures, with evidence;
 - [x] contract v1 coherent, minimal, sufficient for the briefing;
-- [x] pilot package represents authoritative Membership knowledge without creating authority, limitations stated, reviewed for consistency. Revision 3 was reviewed (inconsistent, narrowly: 2 defects, 7 notes), and all were corrected in 3.1, which is not re-reviewed;
-- [x] the ambiguity policy (**confirmed**) and the critical-knowledge rule (**revised: R-c with R-a and R-b, accepted by the Principal**), with reasons. Open point: clarification C-1 (b);
+- [x] pilot package represents authoritative Membership knowledge without creating authority, limitations stated, reviewed for consistency. Revision 3.2 was reviewed fresh (inconsistent, narrowly: 11 findings), and all were corrected in 3.3, which is not re-reviewed. The reviewers are same-model-family subagents, not human;
+- [x] the ambiguity policy (**confirmed**) and the critical-knowledge rule (**revised: R-c with R-a and R-b, accepted by the Principal**), with reasons. C-1 (b) ruled by the Principal (accepted with qualification);
 - [ ] the Principal can judge S3 readiness. **S2 acceptance is the Principal's**, not claimed here.
 
 ## Exclusions
@@ -80,4 +114,4 @@ Briefing implementation, S3, Python, CLI or classifier changes, registries, sema
 ## Deliverables (paths)
 
 - Assessment + contract v1: `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`
-- Membership pilot (draft validation instance, revision 3.1): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
+- Membership pilot (draft validation instance, revision 3.3): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`

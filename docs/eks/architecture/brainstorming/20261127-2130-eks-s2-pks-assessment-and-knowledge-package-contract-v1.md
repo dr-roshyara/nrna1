@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Kind** | Architecture validation (EKS-80), document only. **Decides nothing; S2 acceptance is the Principal's** |
-| **Revision** | **3** (2026-11-27): S2 returned by the Principal; the critical-knowledge rule revised as **R-c with R-a and R-b** (§2.5); the pilot regenerated (revision 3) and freshly reviewed (§5). Revision 2 text of §2.5 is replaced; its history is in §2.5a |
+| **Revision** | **3.3** (2026-11-27): the fresh review of 3.2 corrected (K-1 evidence, authority per provenance label, D-289 critical, residuals). *3.2:* the Principal's rulings applied (C-1 (b) accepted with qualification; K-1 unresolved, surfaced); authority-conflict policy, external-dependency traceability, coverage-not-similarity and presence ≠ interpretation added (§2.4, §2.5); pilot revision 3.2 freshly reviewed (§5). *History:* revision 3 introduced R-c with R-a and R-b; revision 2's rule is in §2.5a |
 | **Authority** | DEC-1 (approved; rev 3.1/3.2) §8, §14; S2 authorised 2026-11-27; EP-02 maintenance **Option A** for the pilot |
 | **Repository state** | `election-flow-updated` @ `4d165e7d9`, 2026-11-27. No fetch |
 | **Companion** | the Membership pilot package (draft validation instance): `20261127-2130-eks-s2-membership-pilot-package-draft.md` |
@@ -34,7 +34,7 @@
 |---|---|---|---|---|---|
 | 1 | Identity | package manifest `package` + `knowledge_id` (`PKG-…`) | implemented, NOT VALIDATED (no reader) | **yes** | two manifests use the scheme |
 | 2 | Product / context scope | `bounded-contexts.yaml` key + **`code_path`** | implemented, linted | **yes** (path → context) | manifests have **no** scope field: NOT CONTRACTED in the manifest |
-| 3 | Authority | card `authority`; decision record: **as the source states it**. Its header reads "PROPOSED discovery evidence. Not accepted, not ratified." [VERIFIED line 3], while its rows record Principal acts ("Capacity / date"; legend [D]) and D-106 keeps D-1 … D-30 provisional; *corrected in revision 3: revision 2 said "authoritative by its nature" [CONFLICT, pilot K-1]* | cards: implemented; decisions: implicit | **partly** | Membership has 1 card (provisional): **NOT OPERATIONAL for Membership**. Decisions are not cards |
+| 3 | Authority | card `authority`; decision record: **as the source states it**. Its header reads "PROPOSED discovery evidence. Not accepted, not ratified." [VERIFIED line 3]. Its section status lines say "Working decisions only; none is ratified" (line 473, §9) and "None is ratified or authorises implementation, except where marked ARB" (line 578, §11) [VERIFIED]. Its rows record the Principal's answers with provenance labels: direct, via paste accepted, or as reported (line 25). The legend's [D] is used in none of the 16 pilot rows [VERIFIED]. D-106 keeps D-1 … D-30 provisional; *corrected in revision 3: revision 2 said "authoritative by its nature" [CONFLICT, pilot K-1]* | cards: implemented; decisions: implicit | **partly** | Membership has 1 card (provisional): **NOT OPERATIONAL for Membership**. Decisions are not cards |
 | 4 | Status | card `status`; ADR status lines | cards and ADRs: yes; **decision rows: NOT MODELLED** | partly | all rows are decisions; "accepted, superseded, withdrawn" is not data |
 | 5 | Supersession | card `supersedes` / `superseded_by` | cards: implemented; **decision rows: NOT MODELLED** (prose only) | partly | a textual scan produced a **false positive** ("D-73 … revision 2 accepted under D-25" read as amending D-25) [VERIFIED]. Prose detection is unreliable |
 | 6 | Conflict | knowledge-lint dual-authority check (cards only) | **NOT MODELLED** for decisions or packages | no | nothing represents a conflict between decisions |
@@ -90,7 +90,7 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 
 **Per governing item (revision 3):**
 - always: `id`, `source`, `provenance`, `kind`, `applicability`, `authority`, `status_basis`, `superseded_by`, `critical`;
-- when critical: `criticality_justification`, `extract` (a list of **1–3 verbatim clauses**, each with its source `label` where the source has one) and `selection_basis`;
+- when critical: `criticality_justification`, `extract` (a list of **1–3 verbatim clauses**, each with a `label` when the clause begins with a source label; otherwise the label is named in `selection_basis`) and `selection_basis`;
 - when not critical: `exclusion_basis`; `extract` is null and the item is delivered by reference.
 
 ### 2.4 Consumer contract (what the briefing may rely on and must not assume)
@@ -105,7 +105,24 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 - currency after `reviewed_at_commit`;
 - that an extract replaces its source;
 - that "no conflict listed" means none exists;
-- that a decision delivered by reference (not critical) does not apply: exclusion means "read the source when relevant", never "does not bind".
+- that a decision delivered by reference (not critical) does not apply: exclusion means "read the source when relevant", never "does not bind";
+- **that the presence of an extract means it will be interpreted or applied correctly.** Presence, interpretation and application are three different things. Verbatim extraction secures provenance and delivery only (evidence: D-331 in EKS-73).
+
+**Authority-conflict policy (revision 3.2):**
+- When a source states its authority non-uniformly (pilot K-1), the package records the evidence on each side and surfaces the conflict.
+- It **never resolves** the conflict, and never treats the source as uniformly authoritative or non-authoritative.
+- A contested authority does not by itself disqualify a decision from being critical. But the item's `authority` must record the contest, and the package must state that its critical set depends on the conflict's resolution.
+- **Selection for critical delivery never changes an item's authority.**
+
+**External-dependency traceability (revision 3.2):**
+- When an assessment relies on text outside the package (the standing L1 instructions under C-1 (b)), the package records:
+  - the text;
+  - the lines;
+  - the commit at which it was assessed;
+  - which items use it;
+  - the trigger for reassessment.
+- A change to that text is a knowledge-impact trigger (EP-02 item (6)).
+- No new provenance mechanism is introduced; this is a package field (`external_dependencies`).
 
 **Must:**
 - show extracts with their references;
@@ -155,28 +172,53 @@ The source remains authoritative, and the extract is **not** the complete decisi
 - The Engineering Briefing **reads** the `critical` marking.
 - It never computes criticality. That keeps the briefing deterministic (DEC-1: no NLP).
 
-**Clarification C-1 (proposed by the author; Principal confirmation requested): the comparison basis.** "The other selected governing knowledge" is read as both of these:
-- **(a)** the other decisions in the same package, all of them and not only those already selected, so that the result does not depend on the order of assessment;
-- **(b)** the **standing L1 operating instructions** every agent session already receives (`.claude/CLAUDE.md`).
+**C-1: the comparison basis. Principal ruling, 2026-11-27: accepted with qualification.** "The other selected governing knowledge" means:
+- **(a)** the other decisions in the same package, all of them and not only those already selected;
+- **(b)** the standing L1 instructions (`.claude/CLAUDE.md`), **only where they explicitly and adequately convey the constraint being assessed.**
 
-Consequences in the pilot:
-- Two exclusions depend on (b): **D-25** (Principal approval of Change Requests) and **D-210** clause (6).
-- **The review showed that D-25's basis is weak.** EP-01 covers plans, not Change Requests to the ratified architecture, and no L1 line says the reviewer is advisory.
-- **If the Principal rejects (b), D-25 becomes critical.** D-210's other content stays excluded on its own basis.
-- Risk of (b): an L1 change could silently remove a conveyed constraint. EP-02 item (6) knowledge impact should then trigger re-assessment.
+Under (b):
+- A general or related instruction (for example, approval of plans) is **not** coverage of a distinct binding constraint (for example, Principal approval of Change Requests).
+- Coverage must be demonstrable.
+- Every such dependency is recorded under `external_dependencies` (§2.4).
 
-**Pilot result under the revised rule** (pilot revision 3.1; [VERIFIED] by the generating script's verbatim assertions and by the fresh review of revision 3, whose findings 3.1 corrects; see §5):
-- **12 of 16** decisions are critical (revision 2: 12), with **28 clauses and 493 words** (revision 2: 12 clauses, 269 words).
-- **The set changed, not the count:**
-  - out: D-25, D-111, D-210, D-289;
-  - in: D-162, D-177, whose build gates may still bind while their execution status is unknown.
-- **D-160** is a scope rule. Its scope, cutover and prohibition clauses are extracted; its refusal sentence is delivered by reference.
-- **D-331** is extracted with its "Not allowed" and "Not implied" clauses. That clause was *misread* in EKS-73, not missing. Delivering it does not by itself prevent misreading.
+Applied in the pilot:
+- **D-25 is critical.** The L1 instructions are related, not coverage.
+- D-210 clause (6) is adequately covered for its EP-01 requirement, but D-210 is critical for its build gates.
 
-**Findings for the contract** (observations; no rule change proposed here):
-- **F-1: missing structured status inflates the critical set.** A decision whose condition cannot be shown as satisfied stays critical (D-162, D-177). This is new evidence for deferred question Q4.
-- **F-2: R-b grows the delivered text even when R-c shrinks the set.** About 0.7k tokens per context. Whether that helps or dilutes the agent is an **S3 measurement**.
-- **F-3: the source's authority is not uniform** (pilot conflict K-1). The package can only state it as the source states it, which element 3 already requires. The Principal decides how the record is read.
+*History:* C-1 was the author's proposal in revision 3. That version excluded D-25 on a basis the review of revision 3 found weak.
+
+**Coverage, not similarity.** An exclusion or "conveyed by" claim holds only when:
+- the carrier is itself delivered (critical);
+- its delivered clauses state the constraint.
+
+This is a reading of R-c's "adequately conveyed", not a new rule. Applied in revision 3.2, it moved D-111 and D-210 into the critical set (pilot, "Coverage and dependency examination").
+
+**Pilot result** (pilot revision 3.3; review in §5):
+- **16 of 16** critical, **34 clauses, 560 words**.
+- **History:**
+  - revision 2: 12 of 16, 12 clauses, 269 words;
+  - revision 3: 10, 24, 444;
+  - revision 3.1: 12, 28, 493;
+  - revision 3.2: 15, 32, 536.
+- **What moved items into the critical set:**
+  - D-25: the C-1 (b) ruling;
+  - D-111 and D-210: coverage, not similarity;
+  - D-289: its migration lock may still stand.
+- **Residuals** R-1 … R-4: binding content delivered by reference only.
+- **D-160** is a scope rule. Its scope, cutover and prohibition clauses are extracted; its refusal sentence is a residual (R-2).
+  - **The extract is an input S3 must test. Neither its necessity nor its sufficiency is demonstrated.**
+  - In EKS-73 the card held a pointer to D-160. D-160 was cited 3 of 3 with the card and applied as framing 2 of 3, one run being author-coded.
+- **D-331** is extracted with its "Not allowed" and "Not implied" clauses. In EKS-73 that line was read in the source row and still misread.
+
+**Findings for the contract** (observations; no rule change):
+- **F-1: the critical set is a result of the rule applied to the available source, not a measurement of the rule alone.**
+  - Unknown status keeps D-162, D-177, D-210 (build gates) and D-289 (migration lock) critical.
+  - Hypothetically (not fact), if those were recorded as satisfied or lapsed: 12 of 16, 26 clauses, 465 words.
+  - **On this source, R-c cannot yet show its selectivity.** That is a limit of the evidence, not a verdict on the rule.
+  - The denominator is also pre-selected (pilot G-7), so a high ratio is expected.
+  - F-1 is a known **source** limitation and evidence for the deferred Q4.
+- **F-2: words and tokens are proxies.** About 0.7k tokens per context. Fewer tokens is not better delivery. The question for S3 is whether the delivered knowledge **changes the agent's plan or action correctly** and prevents the relevant errors. No new metric is introduced here.
+- **F-3: the source's authority is not uniform** (K-1). It stays **unresolved, a separate Principal decision**. The critical set depends on its resolution.
 
 ### 2.5a History: the revision 2 rule
 
@@ -198,56 +240,78 @@ Consequences in the pilot:
 
 **Confirmed unchanged** (§2.2). No pilot evidence argues against it.
 
-## 3. S2 acceptance evaluation (revision 3; the commission's criteria and DEC-1 §14)
+## 3. S2 acceptance evaluation (revision 3.3; the commission's criteria and DEC-1 §14)
 
 | Criterion | Evidence | Status |
 |---|---|---|
-| 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected in revision 3 (authority as the source states it) | **met** |
-| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2; the format is an extension of the existing manifest form; per-item fields revised for R-c (§2.3) | **met.** The location stays open and is **deferred by the Principal** (§4 Q1); it is not needed to validate the contract |
-| 3. Ambiguity policy and "critical" rule confirmed or revised, with reasons | §2.5 (R-c with R-a and R-b, accepted by the Principal), §2.6 | **met, with one open point:** clarification **C-1 (b)** (counting L1 instructions in the comparison basis) is the author's proposal. It decides D-25 only |
-| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot revision 3.1; fresh review of revision 3: *inconsistent (narrowly)*: 2 defects and 7 notes, all corrected in 3.1 (§5) | **met for revision 3, with a caveat:** revision 3.1's corrections are not re-reviewed. The reviewer is a fresh-context subagent of the same model family, not a human |
-| 5. The Principal can judge S3 readiness | this report; findings F-1 to F-3 (§2.5) | for the Principal |
+| 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected twice (revision 3: "authoritative by its nature" withdrawn; revision 3.3: section status lines, provenance labels, [D] unused) | **met** |
+| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2. The format extends the existing manifest. Revision 3.2 adds two package fields (`external_dependencies`, `criticality_depends_on`), the authority-conflict policy, coverage-not-similarity, and presence ≠ interpretation | **met.** The location is deferred by the Principal (Q1) and does not block |
+| 3. Ambiguity policy and critical-knowledge rule confirmed or revised, with reasons | §2.5: R-c with R-a and R-b accepted; C-1 (b) **ruled by the Principal** (accepted with qualification); §2.6 | **met** |
+| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot 3.3. Fresh review of 3.2: inconsistent (narrowly), 11 findings, all corrected in 3.3 (§5). Every clause asserted verbatim; counts recomputed | **met, with caveats:** 3.3 is not re-reviewed; the reviews are same-model-family subagents, not human or independent |
+| 5. The Principal can judge S3 readiness | §2.5 findings F-1 to F-3; the pilot's "Pilot as evidence" table, with the S3 controls | for the Principal |
 
-**S2 status: REVISION 3 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
-- Criteria 1–4 are met on the evidence above, with these caveats: C-1 (b), 3.1 not re-reviewed, and conflict K-1 surfaced but not resolved.
-- **The Principal decides** whether to accept S2.
+**S2 status: REVISION 3.3 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
+
+**Remaining limitations (none blocks the contract itself):**
+- **K-1** is unresolved, and the critical set depends on it.
+- F-1 means that on this source R-c's selectivity is not shown.
+- G-7: the list is pre-selected.
+- Residuals R-1 … R-4.
+- **Contract adequacy is not demonstrated; that is S3's question.**
 
 ## 4. Open questions for the Principal
 
-**Decided in revision 3:**
-- **R-a / R-b:** accepted, as components of R-c (§2.5).
+**Decided:**
+- **R-a / R-b / R-c:** accepted (revision 3).
+- **C-1 (b):** accepted with qualification (2026-11-27). It is applied in the pilot: D-25 is critical.
 
-**Deferred by the Principal** (not resolved here; no dependency found that would require them to complete S2):
-1. **Location of real packages.** Options:
-   - `pks/<product>/packages/`, which requires extending R-101;
-   - `docs/knowledge/portal/packages/`, which requires knowledge-lint to accept the extended fields.
+**Deferred by the Principal** (not resolved here; no dependency found that requires them for S2):
+1. **Location of real packages:**
+   - `pks/<product>/packages/` needs R-101 extended;
+   - `docs/knowledge/portal/packages/` needs knowledge-lint to accept the fields.
 
-   *Recorded for a future decision:* DeepSeek's analysis recommends `docs/knowledge/portal/packages/` as the smaller change, because the existing manifest form and lint already run there, and R-101 would be extended for a purpose it was not written for. Not decided; nothing implemented.
-3. **Decision records versus knowledge cards:** the pilot keeps reference-based reuse.
-4. **Structured status or supersession in the decision record:**
-   - the contract keeps the status element and states status only as the source states it;
-   - no decision-record change is made;
-   - finding F-1 (missing status inflates criticality) is new evidence for this decision, and any structural change needs a separate Principal decision.
+   *Recorded recommendation (DeepSeek):* `docs/knowledge/portal/packages/` as the smaller change. Not decided; nothing implemented.
+3. **Decision records versus knowledge cards:** reference-based reuse is kept.
+4. **Structured status or supersession in the decision record:** status is stated only as the source states it, and no record change is made. F-1 is evidence for this decision, which needs a separate Principal decision.
 
-**New, for the Principal:**
-- **C-1 (b):** confirm or reject counting the standing L1 instructions in the R-c comparison basis. If rejected, D-25 becomes critical.
-- **K-1 / F-3:** how the decision record's authority is to be read (its header says PROPOSED; its rows record Principal acts). This is a question about the product's record, raised and not answered here.
+**Open, the Principal's:**
+- **K-1:** how the decision record's authority is read. The evidence on both sides is in the pilot's `conflicts`.
 
 ## 5. Consistency reviews of the pilot
 
 | Revision | Reviewer | Verdict | Resolution |
 |---|---|---|---|
-| 1 | fresh-context subagent, read-only | consistent with notes | 7 notes, all resolved in revision 2 |
-| 2 | not reviewed | — | superseded by revision 3 |
-| 3 | fresh-context subagent (`kos-theory-reviewer`), read-only; examined the source at `4d165e7d9` itself | **inconsistent (narrowly)**: 2 defects (authority overstated; D-331 justification contradicted by the EKS-73 evidence), 7 notes | all corrected in revision 3.1; recorded in the pilot's "Review of revision 3" section |
-| 3.1 | **not re-reviewed** | — | regenerated by the same script, so every clause is still asserted verbatim |
+| 1 | fresh-context subagent, read-only | consistent with notes | 7 notes, all resolved in revision 2 (history) |
+| 2 | not reviewed | — | superseded by revision 3 (history) |
+| 3 | fresh-context subagent (`kos-theory-reviewer`); examined the source at `4d165e7d9` | inconsistent (narrowly): 2 defects, 7 notes | all corrected in 3.1 (history) |
+| 3.1 | not reviewed | — | superseded by 3.2 (the Principal's rulings and the author's coverage check) |
+| 3.2 | fresh-context subagent (`kos-theory-reviewer`), a new instance; re-derived the results without the script | **inconsistent (narrowly)**: 2 high (K-1 evidence incomplete; authority overstated, notably D-25 "as reported"), 3 medium (D-75 ARB; stale contract text; D-289 exclusion), 6 low or notes | all corrected in **3.3**; recorded in the pilot's "Review of revision 3.2" |
+| 3.3 | **not re-reviewed** | — | clauses re-asserted verbatim by script; each correction checked by the author against the cited source lines |
 
-**Independence:** neither reviewer is a human, and both are the same model family as the author. They are fresh-context reviews, not independent verification.
+**Independence:** no reviewer was a human, and all are the same model family as the author. These are fresh-context reviews, not independent verification.
 
 ## 6. Recommendations (not authorised work)
 
-- The Principal decides C-1 (b) and K-1 / F-3, optionally commissions a review of revision 3.1, then accepts or returns S2.
-- S3, if later authorised, should measure F-2 (whether about 0.7k tokens of extract per context helps) and use F-1.
+- **The Principal decides:**
+  - K-1;
+  - optionally, a review of 3.3;
+  - then accept S2, accept it with the remaining conditions, or return it.
+- **Author's recommendation: accept with conditions.**
+  - The contract's rule, fields and policies are settled.
+  - The remaining items are not defects of the contract:
+    - K-1 (a reading of the product's record);
+    - F-1 (the source's missing status);
+    - G-7 (the list);
+    - the 3.3 corrections not being re-reviewed.
+  - They limit what S3 can conclude, and the S3 design must control for them.
+- **S3, if later authorised, must control for:**
+  - F-1 (the as-is set and the status-known set);
+  - K-1;
+  - G-7 and residuals R-1 … R-4;
+  - D-160 sufficiency;
+  - D-331 interpretation;
+  - F-2 (tokens are a proxy; measure the effect on the plan);
+  - exclusion ≠ inapplicability.
 - No S3 work before acceptance and separate authorisation.
 
 ## 6a. S1 conclusion, as worded for S2 (the Principal's refinement 3)

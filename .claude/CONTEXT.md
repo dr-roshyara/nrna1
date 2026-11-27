@@ -1,6 +1,15 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3 delivered, ready for Principal review
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.3 delivered, ready for Principal review (CURRENT)
+
+- **Principal rulings applied:** C-1 (b) accepted with qualification, so **D-25 is critical**; **K-1 is unresolved** (the Principal's).
+- **Pilot 3.3:** **16 of 16 critical**, 34 clauses, 560 words. Hypothetically 12 of 16 if four status-unknown conditions were resolved.
+  - On this source, R-c cannot yet show its selectivity (F-1, K-1, G-7).
+- **The fresh review of 3.2 was inconsistent (narrowly)**, with 11 findings, all corrected in 3.3, which is not re-reviewed.
+  - Key correction: the record's section status lines say "none is ratified", and the rows carry provenance labels (D-25 "as reported"), not [D].
+- **Next (Principal):** K-1; optionally a review of 3.3; then accept, accept with conditions (author's recommendation), or return S2. S3 is held.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) revision 3 delivered, ready for Principal review
 
 - **S2 was returned.** The critical-knowledge rule was revised (R-c with R-a, R-b; contract §2.5) and the pilot regenerated as **3.1**: 12 of 16 critical (a different set), 28 clauses, 493 words.
 - **Fresh review of revision 3:** inconsistent (narrowly), 2 defects and 7 notes; all fixed in 3.1, which is not re-reviewed.

@@ -70,7 +70,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-77](EKS-77-og1-classifier-in-operating-instructions.md) | OG-1 corrective action 1: the risk classifier in the agent's planning instructions (`.claude/CLAUDE.md` + plan contents) | **DONE** 2026-11-27 (instruction level) · observation step not authorised | instruction integration (docs) |
 | [EKS-78](EKS-78-s0-operational-branch-review.md) | S0: operational branch, backlog and delivery-risk review (DEC-1, read-only) | **DONE** 2026-11-27 · Principal review pending | operational assessment |
 | [EKS-79](EKS-79-s1-measurement-baseline.md) | S1: measurement baseline MS-1…MS-5b (DEC-1 §12), document only | **DONE** 2026-11-27 · Principal review pending | measurement baseline |
-| [EKS-80](EKS-80-s2-pks-contract-membership-pilot.md) | S2: PKS structure assessment, Knowledge Package contract v1, Membership pilot (draft validation instance) | **REVISION 3 DELIVERED** 2026-11-27 · R-c with R-a and R-b; pilot 3.1 reviewed (rev 3); C-1 (b), K-1 and acceptance pending the Principal | architecture validation |
+| [EKS-80](EKS-80-s2-pks-contract-membership-pilot.md) | S2: PKS structure assessment, Knowledge Package contract v1, Membership pilot (draft validation instance) | **REVISION 3.3 DELIVERED** 2026-11-27 · R-c/R-a/R-b and C-1 (b) ruled; pilot 3.3 (3.2 reviewed); K-1 and acceptance pending the Principal | architecture validation |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
