@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-83 DONE: the briefing is callable and observable; EKS-84 … EKS-87 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-91 DONE: output fidelity and controlled failures; EKS-84 … EKS-87 NOT authorised (CURRENT)
+
+- **EKS-83 review:** ACCEPT WITH CHANGES (HF-1 silent data loss; HF-2 invalid date traceback read as a refusal).
+- **EKS-91 (authorised):**
+  - RED `ac448b60f` → GREEN `82b478fd8`;
+  - sets and non-string-key mappings described faithfully; invalid YAML values become recorded `SOURCE_UNAVAILABLE` refusals;
+  - unexpected errors exit 3 (never the refusal code); non-UTF-8 arguments exit 2 with no log file;
+  - the log holds repository-relative or masked paths;
+  - 244 tests; mutation 11/11.
+- **Independent review requested** (commission §9).
+- **Next (Principal):** review the EKS-91 outcome; then EKS-84, EKS-85 or the LCOM4 decision (EKS-86).
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-83 DONE: the briefing is callable and observable
 
 - **EKS-90 review:** ACCEPT.
 - **EKS-83 (authorised, with GF-1 and GF-2):**
