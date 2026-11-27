@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `fb2d3d838` (2026-11-27): docs(eks): S2 revision 3 — critical-knowledge rule revised as R-c (applicability) with R-a (scope-rule kind) and R-b (up to three verbatim clauses); Membership pilot regenerated (3.1: 12 of 16 critical, different set, 28 clauses) after a fresh review of revision 3 (2 defects, 7 notes, all corrected; authority now as the source states it, conflict K-1 surfaced); Q1/Q3/Q4 deferred; ready for Principal review, not accepted (EKS-80) |
-| Commits | 346 ahead of `origin/election-flow-updated` |
+| HEAD | `ba6f57599` (2026-11-27): docs(governance): GB-1 plan Rev 1 (candidate, R2) and story PBDIGIT-420; record S-6a implemented in worktree (2417ce763, awaiting review); status and context updated (PBDIGIT-419, PBDIGIT-420) |
+| Commits | 347 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
 | Next free decision number | D-430 |
-| Backlog items | 265: open 166 · done 64 · other 35 |
+| Backlog items | 266: open 166 · done 64 · other 36 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -91,6 +91,61 @@
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
 | **Frontend (Session B)** | PBDIGIT-380 **accepted (D-329)**; PBDIGIT-381 done (pre-push `verify.sh` green); PBDIGIT-392 **accepted (D-334)**; PBDIGIT-393 implemented (Vitest **493 / 3 / 3**: 2 known-red guidance assertions → PBDIGIT-396 F-2; 1 guard finding PBDIGIT-394) | **PBDIGIT-392 done**: Election tests load again (5 files); Suspend tests per D-330. **Open:** PBDIGIT-393 (18 stale vote-spec tests), PBDIGIT-394 (guard finding); then PBDIGIT-364 |
 
+### Minimum capability progress tracker (D-423: Membership → Newsletter → root-level Forum; added 2026-11-27)
+**The living view of the minimum target**, kept after every Session A result:
+- it adopts the Principal DDD Architect's five-phase TODO list of 2026-11-27, **corrected against the repository** (see the notes);
+- the master plan (D-411, amended by D-423), the decision register and the roadmap win where they differ;
+- it authorises nothing.
+
+| Dimension | Position (2026-11-27) |
+|---|---|
+| Architecture and decisions | advanced: the model, contexts and decisions are largely settled; **no new strategic discovery round** |
+| Implementation prerequisites | strong: S-1, S-2a-1, S-2a-2, PL-13 P1/P3a/P2 merged; DB-4 resolved (D-427, D-428) |
+| Minimum user journey | **incomplete:** founding (S-6), membership acquisition (S-3 … S-5), Newsletter (S-7) and the Forum are not built |
+| Minimum product acceptance | **not reached:** no end-to-end journey runs yet. No percentage is claimed |
+
+**Phase 1: the founding prerequisites (S-6, story PBDIGIT-419)**
+- [x] D-427 (DB-4: a synthetic pilot; the I-6 go for dev/test) and D-428 (safeguards)
+- [x] Calendar foundations P1, P3a, P2 (P3b deferred, PBDIGIT-418)
+- [x] S-6 EP-01 plan **approved (D-429)**. S-6 is split into S-6a, S-6d, GB-1, S-6c and S-6e
+- [x] **S-6a** (I-6 bootstrap claim, Identity): implemented test-first in a worktree (`2417ce763`)
+- [ ] S-6a independent review → acceptance → merge
+- [ ] **S-6d** (the "Redeem your invitation code" page): authorised, not started
+- [ ] **GB-1** (Governance filed documents, PBDIGIT-420): plan Rev 1 awaiting approval (Q-G1 … Q-G3)
+- [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
+- [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
+
+**Phase 2: the minimum membership journey**
+- [ ] **Membership dependency audit:** challenge S-3, S-4 and S-5 (and their gates S-2b, GB-4, GB-5 / MEM-12) against the minimum journey; change dependencies only through recorded decisions
+- [ ] S-3 (organisation person record, member number, contacts), only the scope the audit confirms; plan, go
+- [ ] S-4 (`RecordAttestedMembership`); plan, go
+- [ ] S-5 (import), only the path the audit confirms; plan, go
+- [ ] Membership recording and acquisition verified
+
+**Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
+- [ ] R1 requirements frozen (member-targeted sending; no campaign or marketing suite) → EP-01 plan → approval
+- [ ] Recipients and authority (`sendNewsletter`), sending, failures, audit → verified
+- [ ] Membership → Newsletter verified end to end
+
+**Phase 4: the root-level Forum (Deliberation, epic PBDIGIT-405; read-only first, recommended)**
+- [ ] Minimum requirements frozen (root level only; FOR-03 widening excluded) → EP-01 plan → approval
+- [ ] Membership-based reading and posting authority (K-7 / the default rule), publishing → verified
+- [ ] Membership → Forum verified
+
+**Phase 5: integration and acceptance**
+- [ ] End-to-end Membership → Newsletter → Forum; authority boundaries; error and recovery; persistence integrity
+- [ ] Architecture and PostgreSQL suites; developer guides; the minimum-journey regression suite
+- [ ] The Principal declares minimum capability acceptance
+
+**Deliberately not built now:** P3b (PBDIGIT-418); full Governance expansion; general Geography expansion; a production pilot or production bootstrap (D-427, D-428); broad production hardening; full calendar expansion; unrelated KnowledgeOS work; a marketing platform; advanced Forum features (FOR-03).
+
+**Corrections to the 2026-11-27 progress document** (recorded so the tracker does not overstate):
+1. **GB-4 and S-2b are not complete.** Both are `PLANNED_NOT_AUTHORISED`; only S-2a-1 and S-2a-2 are done.
+2. **S-6 is past "ready for planning":** its plan is approved (D-429) and S-6a is implemented.
+3. **GB-1 is on S-6's critical path** (S-6c needs it) and was missing from the chain.
+4. **S-4's dependency "PL-13 P3 delivered" (D-406)** needs a check in the audit. P3a delivers the day conversion and P3b is deferred (D-426), so the dependency may already be met, but that is not decided.
+5. **The Forum has no slice in the master plan yet.** Its owner is Deliberation (FOR-01, epic PBDIGIT-405), and its slice needs to be added through D-423's amendment path.
+
 ### Phase 1 minimum working capability tracker (D-411; added 2026-11-27)
 **The working progress view for the first working journey** (master plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, rev 4, D-411):
 - the master plan's table wins where they differ;
@@ -117,7 +172,7 @@
 | S-3 | Organisation person record and contacts; `IssueReference`; persistence | NOT AUTHORISED | PL-13 P1 (done); shares a persistence path with P2 (**no order decided**) |
 | S-4 | Membership `RecordAttestedMembership` | NOT AUTHORISED | S-2a-2 (done); **PL-13 P3 delivered** |
 | S-5 | Organisation import coordinator (package, snapshot, execution, resumption, report, held rows) | NOT AUTHORISED | S-2a-2, GB-4, S-2b (termless rows), S-3, S-4, MEM-12 |
-| S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) + D-416 | **READY FOR PLANNING** (DB-4 resolved by **D-427**: synthetic pilot organisation; I-6 go for dev/test); EP-01 plan needs approval before code | the S-6 plan's approval |
+| S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) + D-416 | **Plan APPROVED (D-429).** **S-6a implemented** in a worktree (`2417ce763`; review pending). **S-6d authorised**, not started. S-6c and S-6e are in Rev 2 | S-6a review; GB-1 (for S-6c); Q-1 (for S-6e) |
 | S-7 | Newsletter R1 | NOT AUTHORISED | S-5, S-6, PL-13 P3, `sendNewsletter` |
 | G-2 / G-3 (conditional) | D-391 self-designation safeguard / claims officer | NOT AUTHORISED | only if needed |
 
@@ -125,9 +180,9 @@
 
 | Gate | Requirement | Status |
 |---|---|---|
-| GB-1 | G-1 binding: a `FiledDocuments` adapter and a dev/test provider binding | NOT AUTHORISED |
+| GB-1 | G-1 binding: a `FiledDocuments` adapter and a dev/test provider binding | **Plan Rev 1 awaiting approval** (PBDIGIT-420; planning authorised by D-429 (3)); code NOT AUTHORISED |
 | GB-2 | record PQ-2 | DONE (D-412) |
-| GB-3 | PL-13 P2/P3 | **plan ACCEPTED (Rev 2.3, D-421; port contract D-420); implementation NOT AUTHORISED** (each slice needs its own go; P3a first) |
+| GB-3 | PL-13 P2/P3 | **DONE for the minimum target (D-426):** P3a and P2 merged; P3b deferred (PBDIGIT-418) |
 | GB-4 | by-package read (conflict detection) | NOT AUTHORISED |
 | GB-5 | MEM-12 Membership read contract | NOT AUTHORISED |
 
@@ -163,7 +218,7 @@
 - [x] Resolve DB-4 formally, **with the I-6 go for dev/test** (D-427 (3)). **Next: the S-6 EP-01 plan** (I-6 + founding step 6 + D-416), which needs approval before code
 - [ ] Before production: a real pilot organisation with its own D-200 (4) acceptance, PI-17b, D-200 (5)
 
-**Deliberately outside this tracker** unless a slice or gate needs them: Geography expansion and production readiness; the Membership Forum; broad governance enhancements; general production hardening; unrelated backlog; future contexts.
+**Deliberately outside this tracker** unless a slice or gate needs them: Geography expansion and production readiness; the Membership Forum **beyond the root-level Forum** (which D-423 added to the minimum target: see the minimum capability tracker above); broad governance enhancements; general production hardening; unrelated backlog; future contexts.
 
 **Latest verified test evidence:**
 
@@ -247,6 +302,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (Session A): the minimum capability progress tracker added (§D)**, adopting the Principal DDD Architect's five-phase TODO list with five corrections against the repository:
+  1. GB-4 and S-2b are not complete;
+  2. S-6's plan is approved and S-6a is implemented;
+  3. GB-1 is on the S-6 critical path;
+  4. S-4's "P3 delivered" dependency needs a check;
+  5. the Forum has no master-plan slice yet.
+
+  Also: the S-6, GB-1 and GB-3 rows are corrected; the roadmap gains FWJ-DA (the membership dependency audit) and FWJ-F1 (the root-level Forum). Documentation only.
 
 - **2026-11-27 (PBDIGIT-419 / PBDIGIT-420; Session A): D-429 recorded (S-6 plan approved). S-6a implemented test-first in a worktree; GB-1 plan written.**
   - **S-6a** (I-6, the founding registrar's bootstrap claim; branch `identity/s6a-i6-bootstrap-claim`, commit `2417ce763`):
