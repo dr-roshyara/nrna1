@@ -64,6 +64,15 @@ def dumps_strict(document: Any) -> str:
     return json.dumps(to_strict_json_value(document), ensure_ascii=False, indent=2, allow_nan=False)
 
 
+def _entries(value: Any) -> list[Any]:
+    """EKS-92, JF-3: the Markdown view shows what the package holds, even when a list-shaped
+    field (gaps, conflicts) holds a single value. Nothing is reinterpreted: a scalar is shown
+    as one entry, exactly as in the JSON."""
+    if isinstance(value, list):
+        return value
+    return [] if value is None else [value]
+
+
 def _clauses(item: Mapping[str, Any]) -> list[str]:
     lines = []
     for clause in item.get("extract") or []:
@@ -100,11 +109,13 @@ def render_markdown(document: Mapping[str, Any]) -> str:
                   *_clauses(item), "", f"Authority: {item.get('authority')}", ""]
     lines += [f"## By reference ({len(result['by_reference'])})", ""]
     lines += [f"- {i.get('id')}: `{i.get('source')}`" for i in result["by_reference"]] or ["- (none)"]
-    lines += ["", f"## Conflicts ({len(result['conflicts'])})", ""]
+    conflicts, gaps = _entries(result.get("conflicts")), _entries(result.get("gaps"))
+    lines += ["", f"## Conflicts ({len(conflicts)})", ""]
     lines += [f"- {c.get('id', '?')}: {c.get('status', '')} {c.get('text', '')}".rstrip()
-              for c in result["conflicts"] if isinstance(c, Mapping)] or ["- (none)"]
-    lines += ["", f"## Gaps ({len(result['gaps'])})", ""]
-    lines += [f"- {g.get('id', '?')}: {g.get('text', '')}" for g in result["gaps"] if isinstance(g, Mapping)] or ["- (none)"]
+              if isinstance(c, Mapping) else f"- {c}" for c in conflicts] or ["- (none)"]
+    lines += ["", f"## Gaps ({len(gaps)})", ""]
+    lines += [f"- {g.get('id', '?')}: {g.get('text', '')}" if isinstance(g, Mapping) else f"- {g}"
+              for g in gaps] or ["- (none)"]
     if result.get("residuals_note"):
         lines += ["", f"**Residuals:** {result['residuals_note']}"]
     return "\n".join(lines) + "\n"

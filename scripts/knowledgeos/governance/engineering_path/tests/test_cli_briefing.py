@@ -73,8 +73,7 @@ gaps:
   upper: .inf
 """
 
-# EKS-92 RED marker (strict xfail) for tests of the reviewed defects; removed at GREEN.
-RED92 = pytest.mark.xfail(strict=True, reason="EKS-92 RED: review finding not yet fixed")
+# EKS-92: stage B (RED, bdce5ab81) marked the defect tests strict xfail; stage C (GREEN) removed the marker.
 
 FIXED_ID = "b-0001"
 FIXED_HEAD = "0123456789abcdef0123456789abcdef01234567"
@@ -232,7 +231,7 @@ def test_pathologically_nested_package_is_a_controlled_error_without_observation
 
 # --- observation record ---------------------------------------------------------------
 
-@RED92  # EKS-92: schema v2, explicit event, `contained` (not `delivered`): the record never claims receipt
+# EKS-92: schema v2, explicit event, `contained` (not `delivered`): the record never claims receipt
 def test_briefing_appends_exactly_one_complete_observation(capsys, env):
     run(capsys, env, "--task", "add a fee rule", "--context", "alpha", "--ref", "D-1")
     [obs] = observations(env)
@@ -246,7 +245,7 @@ def test_briefing_appends_exactly_one_complete_observation(capsys, env):
     assert obs["agent_use"] == "not observed"
 
 
-@RED92  # EKS-92: `contained`
+# EKS-92: `contained`
 def test_refusal_appends_an_observation_with_its_reason(capsys, env):
     run(capsys, env, "--path", "src/Gamma/X.php")
     [obs] = observations(env)
@@ -456,7 +455,6 @@ class _FailingStdout(io.TextIOBase):
 
 # --- JF-1 (a): lone surrogates in source content are source failures -----------------
 
-@RED92
 @pytest.mark.parametrize("where, text", [
     ("package", "note: \"a\\udcff\"\n"),
     ("package-knowledge-id", None),
@@ -477,7 +475,6 @@ def test_lone_surrogate_in_source_content_is_a_recorded_source_refusal(capsys, e
         ("prepared", "refusal", "SOURCE_UNAVAILABLE")]
 
 
-@RED92
 def test_lone_surrogate_in_a_decision_id_is_a_source_refusal(capsys, env):
     (env / "package.yaml").write_text(PACKAGE.replace("- id: D-1", '- id: "D-\\udcff"'), encoding="utf-8")
     rc, out, _ = run(capsys, env, "--context", "alpha")
@@ -486,7 +483,6 @@ def test_lone_surrogate_in_a_decision_id_is_a_source_refusal(capsys, env):
 
 # --- JF-1 (b): delivery boundary -------------------------------------------------------
 
-@RED92
 def test_output_not_encodable_for_stdout_is_a_boundary_error_without_observation(capsys, env, monkeypatch):
     (env / "package.yaml").write_text(PACKAGE + "note: café\n", encoding="utf-8")
     fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
@@ -501,7 +497,6 @@ def test_output_not_encodable_for_stdout_is_a_boundary_error_without_observation
     assert fake.buffer.getvalue() == b""
 
 
-@RED92
 def test_failed_output_write_is_recorded_as_output_failed_never_as_silent_success(capsys, env, monkeypatch):
     monkeypatch.setattr(sys, "stdout", _FailingStdout())
     rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
@@ -526,7 +521,6 @@ def test_serialisation_failure_is_an_internal_error_without_observation(capsys, 
     assert observations(env) == []
 
 
-@RED92
 def test_non_file_error_while_writing_the_observation_is_an_internal_error(capsys, env, monkeypatch):
     from knowledgeos.governance.engineering_path.adapters import briefing_cli
 
@@ -554,7 +548,6 @@ def test_successful_briefing_still_writes_exactly_one_line(capsys, env):  # regr
 
 # --- JF-2: relative paths are recorded without traversal --------------------------------
 
-@RED92
 def test_relative_request_path_with_traversal_is_masked(capsys, env):
     run(capsys, env, "--path", "../../home/someone/x.php")
     text = (env / "obs" / "briefing.jsonl").read_text(encoding="utf-8")
@@ -562,7 +555,6 @@ def test_relative_request_path_with_traversal_is_masked(capsys, env):
     assert observations(env)[0]["request"]["paths"][0].startswith("masked-relative:")
 
 
-@RED92
 def test_relative_package_outside_the_repository_is_masked(capsys, env, monkeypatch, tmp_path_factory):
     outside = tmp_path_factory.mktemp("elsewhere")
     (outside / "pkg.yaml").write_text(PACKAGE, encoding="utf-8")
@@ -576,7 +568,6 @@ def test_relative_package_outside_the_repository_is_masked(capsys, env, monkeypa
     assert obs["package_sources"][0].startswith("outside-repository:")
 
 
-@RED92
 def test_relative_package_is_resolved_against_the_working_directory(capsys, env, monkeypatch):
     monkeypatch.chdir(env.parent)
     argv = ["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
@@ -589,7 +580,6 @@ def test_relative_package_is_resolved_against_the_working_directory(capsys, env,
 
 # --- JF-3: Markdown tolerates non-list presentation values ------------------------------
 
-@RED92
 @pytest.mark.parametrize("field, value", [("gaps", "3"), ("conflicts", "5"), ("gaps", "just a note")])
 def test_markdown_tolerates_non_list_gaps_and_conflicts(capsys, env, field, value):
     pkg = PACKAGE.split("conflicts: []")[0] + f"{field}: {value}\n"

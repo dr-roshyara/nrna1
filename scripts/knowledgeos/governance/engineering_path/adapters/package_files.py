@@ -38,11 +38,31 @@ def read_package_file(path: Path) -> Any:
     elif p.suffix not in (".yaml", ".yml"):
         raise SourceError(f"{p}: unsupported package format (use .yaml, .yml or .md)")
     try:
-        return yaml.safe_load(text)
+        data = yaml.safe_load(text)
     except yaml.YAMLError as exc:
         raise SourceError(f"{p}: invalid YAML: {exc}") from exc
     except ValueError as exc:  # EKS-91, HF-2: e.g. an invalid timestamp (2026-13-45) raised by the constructor
         raise SourceError(f"{p}: invalid YAML value: {exc}") from exc
+    _reject_lone_surrogates(data, str(p))
+    return data
+
+
+def _has_lone_surrogate(value: Any) -> bool:
+    if isinstance(value, str):
+        return any("\ud800" <= ch <= "\udfff" for ch in value)
+    if isinstance(value, dict):
+        return any(_has_lone_surrogate(k) or _has_lone_surrogate(v) for k, v in value.items())
+    if isinstance(value, (list, tuple, set, frozenset)):
+        return any(_has_lone_surrogate(v) for v in value)
+    return False
+
+
+def _reject_lone_surrogates(data: Any, source: str) -> None:
+    """EKS-92, JF-1: a YAML escape such as "\\udcff" yields a lone surrogate, which is not
+    text: it cannot be encoded as UTF-8 and would fail at the delivery or log boundary.
+    It is a defect of the SOURCE, refused here like any other invalid YAML value."""
+    if _has_lone_surrogate(data):
+        raise SourceError(f"{source}: contains a lone surrogate (e.g. a \\udcff escape), which is not valid text")
 
 
 def package_loader(paths: Iterable[Path]) -> Callable[[], list[Any]]:
@@ -56,8 +76,10 @@ def context_map_loader(path: Path) -> Callable[[], Any]:
     def load() -> Any:
         try:
             with schema.open(encoding="utf-8") as fh:
-                return yaml.safe_load(fh)
+                data = yaml.safe_load(fh)
         except (OSError, yaml.YAMLError, ValueError) as exc:  # RV-3 decoding (a ValueError); HF-2 invalid timestamps
             raise SourceError(f"cannot read context schema {schema}: {exc}") from exc
+        _reject_lone_surrogates(data, f"context schema {schema}")
+        return data
 
     return load
