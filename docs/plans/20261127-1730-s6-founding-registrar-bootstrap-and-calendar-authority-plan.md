@@ -375,7 +375,7 @@ Unit and PostgreSQL green; Architecture only the 4 PBDIGIT-358 failures (main tr
 Production; real parties or documents; a real code delivery; the initial contacts' references (deferred, D-433 Q-7); S-6e; PBDIGIT-422 (reissue after expiry); creating accounts or databases.
 
 ### 16.10 Status
-**CANDIDATE — awaiting the Principal's decision on Q-9 … Q-14 and the go for S-6c-2.** Nothing is implemented.
+**DECIDED (D-436): split.** **S-6c-2a (evidence-only end-to-end test) authorised**; S-6c-2b (the command) deferred with Q-9 … Q-13 on record; next, the minimum Membership capability gate. *(Originally: CANDIDATE awaiting Q-9 … Q-14.)*
 
 ### 16.11 The Principal DDD Architect's six gate questions (review of 2026-11-27), answered
 1. **Is S-6c-2 genuinely necessary for the integrated evidence?** **Not for the evidence alone.** A-2's missing proof is one chain: step 6 delivers the code → the registrar redeems it on the S-6d page → R of O is bound to their Person. That chain can be proven by **one end-to-end test** that reuses S-6c-1's harness (founding steps 1–6 through `FoundOrganisation` and `RecordFoundingRecords`, as `FoundingStep6EndToEndTest` already does) and then posts the delivered code to `/identity/claims/redeem`. **No production code is needed for that.** The command adds something different: an **operator capability**, a way for a developer or tester to create a live synthetic pilot by hand, for example to work on Membership against a real organisation. That is useful, but it is not evidence.
