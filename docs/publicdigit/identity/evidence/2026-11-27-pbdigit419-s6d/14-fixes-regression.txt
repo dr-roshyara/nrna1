@@ -1,0 +1,28 @@
+# 14 regression after the fixes
+## unit Identity + Platform
+OK (243 tests, 655 assertions)
+## Architecture suite (worktree): no failures; every error is the baseline SQLSTATE 08006
+Tests: 430, Assertions: 2582, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+## Vitest (full): 1 failure, ElectionFrontendArchitectureTest, identical on the base (07)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/js/Architecture/ElectionFrontendArchitectureTest.spec.ts > Frontend Architecture — Constitutional Invariants > Frontend Constitutional Runtime Projection — C.2.4 > Constitutional authority fragmentation — no lifecycle+role combinations > no Vue page derives capability from lifecycle constant + role combination
+ Test Files  1 failed | 49 passed (50)
+      Tests  1 failed | 510 passed | 3 skipped (514)
+## design-check: 91 (= main tree)
+## PostgreSQL Identity + Platform
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 252 ( 25%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..DDDDDDDDDDDDD 126 / 252 ( 50%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 252 ( 75%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 252 / 252 (100%)
+
+
+Time: 04:10.231, Memory: 34.00 MB
+
+OK, but there were issues!
+Tests: 252, Assertions: 1248, Deprecations: 1.

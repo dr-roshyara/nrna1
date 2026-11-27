@@ -1,0 +1,223 @@
+# 10 review fixes — RED (review: docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6d-independent-implementation-review.md)
+## architecture guard widened (S6d-5/-7): fails on the controller's ->input(
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.F.                                                                 3 / 3 (100%)
+
+Time: 00:00.022, Memory: 14.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\IdentityRedeemEntryTest::test_the_controller_uses_only_redeem_claim_and_never_the_database_or_a_log
+/->input\(/
+Failed asserting that '<?php\n
+\n
+declare(strict_types=1);\n
+\n
+namespace App\Contexts\Identity\Infrastructure\Http;\n
+\n
+use App\Contexts\Identity\Application\IdentityUnavailable;\n
+use App\Contexts\Identity\Application\RedeemClaim;\n
+use App\Contexts\Identity\Application\RedeemClaimCommand;\n
+use Illuminate\Http\RedirectResponse;\n
+use Illuminate\Http\Request;\n
+use Inertia\Inertia;\n
+use Inertia\Response;\n
+\n
+\n
+final class RedeemClaimController\n
+{\n
+    \n
+    private const MAX_TYPED = 128;\n
+\n
+    public function show(): Response\n
+    {\n
+        return Inertia::render('Identity/RedeemClaim');\n
+    }\n
+\n
+    public function store(Request $request, RedeemClaim $redeem): RedirectResponse\n
+    {\n
+        $typed = $request->input('code');\n
+        $typed = is_string($typed) ? substr($typed, 0, self::MAX_TYPED) : '';\n
+        try {\n
+            $outcome = $redeem->redeem(new RedeemClaimCommand($typed, (string) $request->ip()));\n
+        } catch (IdentityUnavailable) {\n
+            return redirect()->route('identity.claims.redeem')->withErrors(['unavailable' => 'unavailable']);\n
+        }\n
+        if ($outcome->refusal !== null) {\n
+            return redirect()->route('identity.claims.redeem')->withErrors(['code' => $outcome->refusal->publicMessage()]);\n
+        }\n
+\n
+        return redirect()->route('identity.claims.redeem')->with('success', 'redeemed');\n
+    }\n
+}\n
+' does not match PCRE pattern "/->input\(/".
+
+<worktree>/tests/Architecture/IdentityRedeemEntryTest.php:42
+
+FAILURES!
+Tests: 3, Assertions: 35, Failures: 1.
+## Vue (S6d-4 nested main, S6d-13 focus)
+
+ RUN  v4.0.18 <worktree>
+
+ ❯ resources/js/Pages/Identity/RedeemClaim.spec.js (10 tests | 2 failed) 118ms
+     ✓ has one h1 and a labelled code field suited to one-time codes 51ms
+     ✓ posts the typed code through Inertia to the named route, keeping the scroll position 16ms
+     ✓ shows its own neutral message for any refusal, never the server text, and announces it 10ms
+     ✓ says "try again later" when Identity could not answer 6ms
+     ✓ confirms a redemption without naming any organisation, and hides the form 4ms
+     × moves focus to the success message, so keyboard and screen-reader users land on it (review S6d-13) 11ms
+     × adds no <main> of its own: the layout already provides the main landmark (review S6d-4) 1ms
+     ✓ marks the button busy while posting 8ms
+     ✓ is translated into German and Nepali with exactly the same keys 8ms
+     ✓ uses semantic colour tokens only and the canonical components 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  resources/js/Pages/Identity/RedeemClaim.spec.js > RedeemClaim page (S-6d) > moves focus to the success message, so keyboard and screen-reader users land on it (review S6d-13)
+AssertionError: expected undefined to be '-1' // Object.is equality
+
+- Expected: 
+"-1"
+
++ Received: 
+undefined
+
+ ❯ resources/js/Pages/Identity/RedeemClaim.spec.js:102:43
+    100|     await w.vm.$nextTick()
+    101|     const status = w.find('[role="status"]')
+    102|     expect(status.attributes('tabindex')).toBe('-1')
+       |                                           ^
+    103|     expect(document.activeElement).toBe(status.element)
+    104|     w.unmount()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  resources/js/Pages/Identity/RedeemClaim.spec.js > RedeemClaim page (S-6d) > adds no <main> of its own: the layout already provides the main landmark (review S6d-4)
+AssertionError: expected '<template>\n  <PublicDigitLayout>\n  …' not to match /<main\b/
+
+- Expected: 
+/<main\b/
+
++ Received: 
+"<template>
+  <PublicDigitLayout>
+    <Head :title=\"t('pages.identity-redeem.meta_title')\" />
+    <main class=\"grow flex items-center justify-center px-4 py-8 md:py-12\">
+      <div class=\"w-full max-w-xl space-y-6\">
+        <div>
+          <h1 class=\"text-3xl font-bold text-neutral-900\">{{ t('pages.identity-redeem.title') }}</h1>
+          <p class=\"mt-2 text-neutral-600\">{{ t('pages.identity-redeem.subtitle') }}</p>
+        </div>
+
+        <!-- success: no organisation is named here (the outcome's id stays on the server) -->
+        <Card v-if=\"redeemed\" variant=\"success\" role=\"status\">
+          <p class=\"font-semibold text-neutral-900\">{{ t('pages.identity-redeem.success') }}</p>
+          <p class=\"mt-2 text-neutral-700\">{{ t('pages.identity-redeem.success_next') }}</p>
+        </Card>
+
+        <!-- Identity could not answer: fail closed, nothing was decided (canonical Card, theme-defined colours only) -->
+        <Card v-if=\"!redeemed && form.errors.unavailable\" variant=\"danger\" role=\"alert\">
+          <p class=\"text-sm text-neutral-900\">{{ t('pages.identity-redeem.unavailable') }}</p>
+        </Card>
+
+        <Card v-if=\"!redeemed\">
+          <p class=\"mb-6 text-sm text-neutral-700\">{{ t('pages.identity-redeem.explain') }}</p>
+
+          <form class=\"space-y-6\" novalidate @submit.prevent=\"submit\">
+            <!-- PI-8: ANY refusal shows this page's one neutral message; the server's text is never displayed -->
+            <Input
+              v-model=\"form.code\"
+              :label=\"t('pages.identity-redeem.label')\"
+              :hint=\"t('pages.identity-redeem.hint')\"
+              :error=\"form.errors.code ? t('pages.identity-redeem.refused') : ''\"
+              autocomplete=\"one-time-code\"
+              required
+            />
+            <Button type=\"submit\" variant=\"primary\" :loading=\"form.processing\">
+              {{ t('pages.identity-redeem.submit') }}
+            </Button>
+          </form>
+        </Card>
+      </div>
+    </main>
+  </PublicDigitLayout>
+</template>
+
+<script setup>
+// PBDIGIT-419 S-6d (plan §15): the claim-redemption page over Identity's RedeemClaim (I-3). The typed code is sent
+// once and never kept on the client after the request (the form is reset when it finishes).
+import { computed } from 'vue'
+import { Head, useForm, usePage } from '@inertiajs/vue3'
+import { useI18n } from 'vue-i18n'
+import { route } from 'ziggy-js'
+import PublicDigitLayout from '@/Layouts/PublicDigitLayout.vue'
+import Button from '@/Components/Button.vue'
+import Card from '@/Components/Card.vue'
+import Input from '@/Components/Input.vue'
+
+const { t } = useI18n()
+const page = usePage()
+const form = useForm({ code: '' })
+const redeemed = computed(() => page.props.success === 'redeemed')
+
+function submit() {
+  form.post(route('identity.claims.redeem.store'), {
+    preserveScroll: true,
+    onFinish: () => form.reset('code'),
+  })
+}
+</script>
+"
+
+ ❯ resources/js/Pages/Identity/RedeemClaim.spec.js:109:24
+    107| 
+    108|   it('adds no <main> of its own: the layout already provides the main …
+    109|     expect(source).not.toMatch(/<main\b/)
+       |                        ^
+    110|   })
+    111| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  21:57:23
+   Duration  871ms (transform 223ms, setup 0ms, import 312ms, tests 118ms, environment 331ms)
+
+## feature (PostgreSQL): S6d-5 query-string code redeemed; S6d-16 no report
+# The other new feature tests (guest 404, middleware order, bound person, already-bound) passed on the existing code: characterisation; proof by R1 (13)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDFFDDDDD                                                   15 / 15 (100%)
+
+Time: 00:09.303, Memory: 28.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_a_code_sent_in_the_query_string_is_ignored_and_redeems_nothing
+Session has unexpected key [success].
+Failed asserting that true is false.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1749
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:213
+
+2) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_when_identity_cannot_answer_the_page_says_try_later_keeps_nothing_and_reports_without_content
+The expected [Throwable] exception was not reported.
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Support/Testing/Fakes/ExceptionHandlerFake.php:82
+<worktree>/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:363
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:235
+
+FAILURES!
+Tests: 15, Assertions: 105, Failures: 2, Deprecations: 1.

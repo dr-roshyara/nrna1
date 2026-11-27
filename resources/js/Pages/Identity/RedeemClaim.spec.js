@@ -34,12 +34,12 @@ vi.mock('ziggy-js', () => ({ route: (name) => `/r/${name}` }))
 import RedeemClaim from './RedeemClaim.vue'
 import source from './RedeemClaim.vue?raw'
 
-function mountPage(locale = 'en') {
+function mountPage(locale = 'en', attachTo = undefined) {
   const i18n = createI18n({
     legacy: false, locale, fallbackLocale: 'en',
     messages: { en: { pages: { 'identity-redeem': en } }, de: { pages: { 'identity-redeem': de } }, np: { pages: { 'identity-redeem': np } } },
   })
-  return mount(RedeemClaim, { global: { plugins: [i18n], stubs: { PublicDigitLayout: { template: '<div data-layout><slot /></div>' } } } })
+  return mount(RedeemClaim, { attachTo, global: { plugins: [i18n], stubs: { PublicDigitLayout: { template: '<div data-layout><slot /></div>' } } } })
 }
 
 beforeEach(() => { formPost.mockClear(); nextErrors = {}; nextProcessing = false; sharedProps = {} })
@@ -90,6 +90,23 @@ describe('RedeemClaim page (S-6d)', () => {
     expect(status.exists()).toBe(true)
     expect(status.text()).toContain(en.success)
     expect(w.find('form').exists()).toBe(false)
+  })
+
+  it('moves focus to the success message, so keyboard and screen-reader users land on it (review S6d-13)', async () => {
+    sharedProps = { success: 'redeemed' }
+    const host = document.createElement('div')
+    document.body.appendChild(host)
+    const w = mountPage('en', host)
+    await w.vm.$nextTick()
+    const status = w.find('[role="status"]')
+    expect(status.attributes('tabindex')).toBe('-1')
+    expect(document.activeElement).toBe(status.element)
+    w.unmount()
+    host.remove()
+  })
+
+  it('adds no <main> of its own: the layout already provides the main landmark (review S6d-4)', () => {
+    expect(source).not.toMatch(/<main\b/)
   })
 
   it('marks the button busy while posting', () => {

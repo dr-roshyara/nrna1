@@ -1,0 +1,45 @@
+# 11 review fixes — GREEN
+## guard
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...                                                                 3 / 3 (100%)
+
+Time: 00:00.016, Memory: 14.00 MB
+
+OK (3 tests, 37 assertions)
+## Vue
+
+ RUN  v4.0.18 <worktree>
+
+ ✓ resources/js/Pages/Identity/RedeemClaim.spec.js (10 tests) 100ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  22:01:20
+   Duration  956ms (transform 233ms, setup 0ms, import 330ms, tests 100ms, environment 403ms)
+
+## feature, first GREEN attempt: the S6d-16 test still failed
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDFDDDDD                                                   15 / 15 (100%)
+
+Time: 00:07.933, Memory: 28.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Identity\RedeemClaimHttpTest::test_when_identity_cannot_answer_the_page_says_try_later_keeps_nothing_and_reports_without_content
+The expected [Throwable] exception was not reported.
+Failed asserting that false is true.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Support/Testing/Fakes/ExceptionHandlerFake.php:82
+<worktree>/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:363
+<worktree>/tests/Feature/Contexts/Identity/RedeemClaimHttpTest.php:235
+
+FAILURES!
+Tests: 15, Assertions: 108, Failures: 1, Deprecations: 1.

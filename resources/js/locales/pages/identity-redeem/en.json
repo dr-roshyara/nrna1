@@ -1,13 +1,13 @@
 {
   "meta_title": "Redeem your code",
   "title": "Redeem your code",
-  "subtitle": "Link your account to your role in an organisation with the one-time code you received.",
+  "subtitle": "Link your account to your place in an organisation's records with the one-time code you received.",
   "explain": "A code links your account to your role in one organisation, for example as its founding registrar. It grants no rights by itself: what you may do there is set by the organisation's recorded decisions.",
   "label": "Your code",
   "hint": "Type the code exactly as you received it. A code works once and only for a limited time.",
   "submit": "Redeem code",
   "refused": "The code could not be redeemed. Check it and try again. If it still fails, ask whoever gave it to you for a new one.",
   "unavailable": "The service is not available right now. Please try again later.",
-  "success": "Your code was redeemed. Your account is now linked to your role in the organisation.",
+  "success": "Your code was redeemed. Your account is now linked to your place in the organisation's records.",
   "success_next": "What you may do there is set by the organisation's recorded decisions."
 }

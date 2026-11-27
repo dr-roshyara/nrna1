@@ -38,8 +38,30 @@ final class IdentityRedeemEntryTest extends TestCase
         }
 
         $this->assertStringContainsString('RedeemClaim', $code);
-        foreach (['/\bDB::/', '/identity_[a-z_]+/', '/Infrastructure\\\\Postgres/', '/\bLog::|logger\(|->log\(|error_log\(/', '/->flash\(\s*[\'"]code/'] as $forbidden) {
+        foreach (self::FORBIDDEN as $forbidden) {
             $this->assertDoesNotMatchRegularExpression($forbidden, $code, $forbidden);
         }
+    }
+
+    /**
+     * review S6d-7: everything that would keep the typed code (old input, validation's flash, the session) or reach the
+     * store or a log directly; and S6d-5: the code is read from the request BODY only (never `input()`, which merges
+     * the query string).
+     */
+    private const FORBIDDEN = [
+        '/\bDB::/', '/identity_[a-z_]+/', '/Infrastructure\\\\Postgres/', '/\bLog::|logger\(|->log\(|error_log\(/',
+        '/->flash\(/', '/withInput\(/', '/->validate\(|validator\(|Validator::/', '/session\(|->session\(\)/',
+        '/->with\(\s*[\'"]code/', '/->input\(/', '/->query\(/', '/\$request->code\b/',
+    ];
+
+    public function test_the_forbidden_patterns_each_catch_their_case(): void
+    {
+        $cases = ['DB::table("x")', 'identity_claims', 'Infrastructure\\PostgresClaims', 'Log::info("x")', '$r->session()->flash("x", 1)',
+            'back()->withInput()', '$request->validate([])', 'session()->put("k", 1)', 'back()->with("code", $c)',
+            '$request->input("code")', '$request->query("code")', '$request->code'];
+        foreach (self::FORBIDDEN as $i => $pattern) {
+            $this->assertMatchesRegularExpression($pattern, $cases[$i], "pattern {$i} catches its case");
+        }
+        $this->assertDoesNotMatchRegularExpression('/->input\(/', '$request->request->get("code")', 'the body-only read is allowed');
     }
 }
