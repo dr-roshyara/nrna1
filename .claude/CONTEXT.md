@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): ecosystem DDD discovery (EKS/PKS/KnowledgeOS) delivered (read-only)
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1730-eks-pks-knowledgeos-foundational-ddd-discovery.md` (extends/supersedes the 17:00 report for the ecosystem question).
+- **Finding:** the platform (ADR-AIP-01 / Phase-02) is a genuine DDD architecture, implemented divergently (designed events/plan/ledger/package assembly unbuilt; classifier/registry/observation built outside the model). EKS/PKS/KnowledgeOS are unanchored names (6/4/4 meanings). Root of "EKS does not guide the agent": EG-1 (no fixed subject) + EG-3 (designed packages→bootstrap flow never built).
+- **Next (Principal):** D-1 anchor the names; D-2 AIP-02 product independence; D-3 Phase-02 as target + "mechanisms start from context contracts"; push for CI; then C-5 (package resolver + bootstrap, Python, TDD).
+
 ## 📍 UPDATE (2026-11-27, EKS): foundational architecture discovery delivered (read-only)
 
 - **Report:** `docs/eks/architecture/brainstorming/20261127-1700-eks-foundational-architecture-discovery.md`.
