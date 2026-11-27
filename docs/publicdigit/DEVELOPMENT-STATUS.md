@@ -148,7 +148,8 @@
 - [x] **P3a MERGED** (`3ef8b165b`, `--no-ff` of `1f9dd7291`) and verified in the main tree:
   - Architecture: 413 tests, only the 4 known PBDIGIT-358 failures;
   - P3a set: 42 OK; Governance regression: 621 OK.
-- [ ] **Next: a P2 go** (the Organisation calendar store). P2 and P3b NOT authorised
+- [x] **P2 go** (2026-11-27). The Organisation calendar store is **implemented and tested in a worktree** (branch `organisation/pl13-p2-calendar-store`; guide `organisation/03`)
+- [ ] **P2:** independent review → Principal acceptance → merge (**merge NOT authorised**). P3b NOT authorised
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
@@ -240,6 +241,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2 implemented test-first in a worktree** (branch `organisation/pl13-p2-calendar-store`).
+  - **What:** the Organisation calendar store in each organisation's own database (migration `…_500100`, append-only, `organisation_identity` foreign keys); IANA rules; the database clock (D-418); `today()`; `OrganisationServiceProvider` (`CalendarAuthority` NOT bound).
+  - **Tests:** Organisation unit 84 OK; the P2 PostgreSQL set 33 OK; PostgreSQL regression Governance + P2 110 OK and Membership 256 OK; worktree Architecture with the same 72 database-connection errors as the baseline and no new failure.
+  - **Findings fixed:** Laravel's reconnect-and-retry outside a transaction; a migration CHECK that a guard read as a table.
+  - **Manifest:** untouched; the proposed entry is in the evidence.
+  - **Status:** review and acceptance pending; merge NOT authorised; P3b NOT authorised.
 
 - **2026-11-27 (PBDIGIT-416; Session A): P3a MERGED** into `election-flow-updated`.
   - **The merge:** `--no-ff` of `1f9dd7291` → `3ef8b165b`; no conflict. The hook-generated §0 block was committed first (`60e20e12b`).

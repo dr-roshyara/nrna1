@@ -1,0 +1,6 @@
+Architecture suite after the fix. Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   (worktree: no .env, no database)
+Tests: 403, Assertions: 2390, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Errors by cause:
+     72 Illuminate\Database\QueryException: SQLSTATE[08006] [7] connection to server at 
+Failing test ids identical to the baseline 00b: YES
+New P2 guard (OrganisationCalendarNoLegacyTimezoneTest) failures or errors: 0

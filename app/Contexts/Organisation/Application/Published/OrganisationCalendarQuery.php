@@ -6,8 +6,11 @@ namespace App\Contexts\Organisation\Application\Published;
 
 use App\Contexts\Organisation\Application\Calendar\CalendarStoreUnavailable;
 use App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository;
+use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationClock;
 use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository;
+use App\Contexts\Organisation\Application\Calendar\Ports\VersionedTimeZone;
 use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRules;
+use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRulesUnusable;
 use App\Contexts\Organisation\Domain\Calendar\EstablishmentBasis;
 use App\Contexts\Organisation\Domain\Calendar\Instant;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
@@ -17,7 +20,11 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * so no snapshot across the two is needed or promised. No defaults: never UTC, the server's or a user's zone, the
  * legacy column, the joining date or a period. Answers are published types only; no domain type crosses.
  *
- * Not bound in any provider in P1: its first consumer (P3) wires it.
+ * Bound by `OrganisationServiceProvider` (PL-13 P2; development and test only, D-288).
+ *
+ * PL-13 P2 (plan Rev 2.3 §3 P2, a named additive change to the published contract): `today()` answers the local date
+ * at the organisation's own "now", its database's clock (D-418). A zone or date the installed rules cannot use
+ * (`ZoneRulesUnusable`) is `Unavailable` (R2-3); `NotTheRoutedOrganisation` from a routed repository propagates (I-6).
  */
 final class OrganisationCalendarQuery
 {
@@ -25,6 +32,7 @@ final class OrganisationCalendarQuery
         private readonly OrganisationTimeZoneRepository $timeZones,
         private readonly EstablishedExistenceRepository $existences,
         private readonly ZoneRules $zoneRules,
+        private readonly OrganisationClock $clock,
     ) {
     }
 
@@ -40,12 +48,43 @@ final class OrganisationCalendarQuery
             return LocalDateAnswer::refused(CalendarRefusal::NotEstablished);
         }
 
-        $instant = Instant::fromEpochMicros($epochMicros);
+        return $this->localDateIn($stored, Instant::fromEpochMicros($epochMicros));
+    }
+
+    /**
+     * The organisation's "today": the local date at its database's clock reading (D-418). The time-zone history is read
+     * FIRST, so routing is checked before the clock is read (R2-10); the clock is read once.
+     */
+    public function today(TenantId $organisation): LocalDateAnswer
+    {
+        try {
+            $stored = $this->timeZones->find($organisation);
+        } catch (CalendarStoreUnavailable) {
+            return LocalDateAnswer::refused(CalendarRefusal::Unavailable);
+        }
+        if ($stored === null) {
+            return LocalDateAnswer::refused(CalendarRefusal::NotEstablished);
+        }
+        try {
+            $now = $this->clock->now();
+        } catch (CalendarStoreUnavailable) {
+            return LocalDateAnswer::refused(CalendarRefusal::Unavailable);
+        }
+
+        return $this->localDateIn($stored, $now);
+    }
+
+    private function localDateIn(VersionedTimeZone $stored, Instant $instant): LocalDateAnswer
+    {
         $setting = $stored->timeZone->settingAt($instant);
         if ($setting === null) {
             return LocalDateAnswer::refused(CalendarRefusal::BeforeCalendar);
         }
-        $date = $this->zoneRules->localDateOf($setting->zoneId, $instant);
+        try {
+            $date = $this->zoneRules->localDateOf($setting->zoneId, $instant);
+        } catch (ZoneRulesUnusable) {
+            return LocalDateAnswer::refused(CalendarRefusal::Unavailable);
+        }
 
         return LocalDateAnswer::date($date->year(), $date->month(), $date->day());
     }

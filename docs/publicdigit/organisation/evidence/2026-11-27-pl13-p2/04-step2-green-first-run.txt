@@ -1,0 +1,14 @@
+Step 2, first GREEN run (PostgreSQL harness, same command as 03):
+Tests: 29, Assertions: 72, Failures: 1, Deprecations: 1, Risky: 2.
+1) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarFailureAndRoutingTest::test_a_write_the_database_refuses_for_an_operational_reason_is_unavailable_and_noth
+expected CalendarStoreUnavailable
+--
+1) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarFailureAndRoutingTest::test_an_unreachable_store_is_unavailable_for_every_method
+This test did not perform any assertions
+--
+2) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarFailureAndRoutingTest::test_outside_a_routed_operation_every_call_is_refused
+This test did not perform any assertions
+
+Test correction made BEFORE this run (after 03): OrganisationCalendarPostgresTestCase::assertRefusedByDatabase now accepts only an
+integrity-constraint refusal (SQLSTATE class 23) or a trigger RAISE (P0001). In 03, two schema tests had passed only because the tables
+did not exist yet (42P01): a refusal must never be 'proven' by a missing schema.

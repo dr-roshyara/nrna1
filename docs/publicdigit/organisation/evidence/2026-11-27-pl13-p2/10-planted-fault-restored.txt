@@ -1,0 +1,6 @@
+The planted line was (line 69):   if (false && $advanced !== 1) {
+Restoration (manual edit back to 'if ($advanced !== 1) {'). Hash check against the pre-fault hash:
+app/Contexts/Organisation/Infrastructure/Calendar/PostgresOrganisationTimeZoneRepository.php: OK
+Residue of the planted text: 0
+Restored run (same command as 09): exit 0
+Tests: 11, Assertions: 29, Deprecations: 1.

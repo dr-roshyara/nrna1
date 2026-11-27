@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Contexts\Organisation\Infrastructure\Calendar;
+
+use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRules;
+use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRulesUnusable;
+use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
+use App\Contexts\Organisation\Domain\Calendar\Instant;
+use App\Contexts\Organisation\Domain\Calendar\ZoneId;
+use Psr\Log\LoggerInterface;
+
+/**
+ * PL-13 P2 (plan Rev 2.3 §3 P2, §6 A; D-239, D-375, R2-3): the time-zone rules from PHP's installed IANA tzdb.
+ *
+ * - A zone is known when its identifier is one the installed tzdb lists (exact text; deprecated links included).
+ *   Offset texts ("+02:00") and made-up names are not zones. No default zone, no UTC substitute.
+ * - `localDateOf` throws `ZoneRulesUnusable` (and writes ONE operator warning, here in Infrastructure) when the zone is
+ *   no longer in the installed tzdb (e.g. removed by an upgrade) or the local year falls outside 1 … 9999.
+ *   `isKnown` never warns: a mistyped id at the establish step is an ordinary refusal, not an operational fault.
+ * - The tzdb version is the one PHP ships (`timezone_version_get()`); it is recorded in the slice evidence.
+ */
+final class PhpIanaZoneRules implements ZoneRules
+{
+    /** @var array<string, true>|null */
+    private ?array $known = null;
+
+    public function __construct(private readonly LoggerInterface $log)
+    {
+    }
+
+    public function isKnown(ZoneId $zone): bool
+    {
+        $this->known ??= array_fill_keys(\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true);
+
+        return isset($this->known[$zone->value()]);
+    }
+
+    public function localDateOf(ZoneId $zone, Instant $instant): CalendarDate
+    {
+        if (!$this->isKnown($zone)) {
+            $this->unusable($zone, 'the zone is not in the installed tzdb');
+        }
+
+        $micros = $instant->epochMicros();
+        $seconds = intdiv($micros, 1_000_000) - ($micros % 1_000_000 < 0 ? 1 : 0);   // floor, also before 1970
+        $local = (new \DateTimeImmutable('@' . $seconds))->setTimezone(new \DateTimeZone($zone->value()));
+        $year = (int) $local->format('Y');
+        if ($year < 1 || $year > 9999) {
+            $this->unusable($zone, "the local year {$year} is outside 1 … 9999");
+        }
+
+        return CalendarDate::of($year, (int) $local->format('n'), (int) $local->format('j'));
+    }
+
+    private function unusable(ZoneId $zone, string $reason): never
+    {
+        $this->log->warning('organisation.calendar.zone_rules_unusable', ['zone_id' => $zone->value(), 'reason' => $reason, 'tzdb' => timezone_version_get()]);
+
+        throw new ZoneRulesUnusable("Zone {$zone->value()}: {$reason}.");
+    }
+}

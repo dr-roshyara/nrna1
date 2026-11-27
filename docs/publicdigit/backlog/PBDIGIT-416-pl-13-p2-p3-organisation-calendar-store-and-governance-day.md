@@ -45,7 +45,8 @@
 - [x] P3a **merged** (the Principal's go, 2026-11-27): `git merge --no-ff 1f9dd7291` → `3ef8b165b`, no conflict.
   - **Main tree:** Architecture 413 tests, only the 4 known PBDIGIT-358 failures; P3a set 42 OK; Governance regression 621 OK (evidence `17`).
   - **P3a is DONE**; the story stays open for P2 and P3b.
-- [ ] P2 go → accepted
+- [x] P2 go (the Principal, 2026-11-27) → **implemented and tested in worktree branch `organisation/pl13-p2-calendar-store`** (guide `organisation/03`; evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/`)
+- [ ] P2 independent review → Principal acceptance → merge (each separately; **merge NOT authorised**)
 - [ ] P3b go → accepted
 
 **Not in scope:**

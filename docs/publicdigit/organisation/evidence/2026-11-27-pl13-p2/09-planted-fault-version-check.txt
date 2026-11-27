@@ -1,0 +1,7 @@
+Planted fault (manual edit): PostgresOrganisationTimeZoneRepository::save, the version compare-and-set check disabled:
+Before planting, the new test test_a_stale_version_is_a_concurrent_change_even_when_the_history_is_unchanged passed at once (11/11 OK):
+  it was added for this fault, because the stored-history check also catches the older stale-version test.
+Command: MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar/PostgresCalendarRepositoryTest.php
+Tests: 11, Assertions: 29, Failures: 1, Deprecations: 1.
+1) Tests\Feature\Contexts\Organisation\Calendar\PostgresCalendarRepositoryTest::test_a_stale_version_is_a_concurrent_change_even_when_the_history_is_unchanged
+Failed asserting that exception of type "App\Contexts\Organisation\Application\Calendar\ConcurrentChange" is thrown.

@@ -1,0 +1,15 @@
+Step 2, finding during GREEN (Session A, 2026-11-27). Test: PostgresCalendarFailureAndRoutingTest::test_a_write_the_database_refuses_for_an_operational_reason_is_unavailable_and_nothing_is_written
+
+First GREEN run (28 of 29 passed): the existence insert in a session set READ ONLY did not fail.
+Diagnostic run (--filter operational_reason), with the backend pid and the read-only flag around the insert:
+expected CalendarStoreUnavailable [diagnostic: pid before 88, after 90; read_only after off; rows 1]
+
+Cause: the insert ran on a NEW session (pid 88 -> 90) that is not read-only. Laravel treats SQLSTATE 25006
+(read-only transaction) as a lost connection and, OUTSIDE a transaction, silently reconnects and retries the statement.
+Inside a transaction it never does (the time-zone save, already transactional, was refused correctly).
+
+Fix (adapter, not the test): PostgresEstablishedExistenceRepository::add now runs its insert in a transaction, so an
+operational refusal is reported as CalendarStoreUnavailable on the same session; the primary key still makes add
+at-most-once (D-378). The test keeps the read-only precondition and now also asserts the same backend pid.
+Test changes made at this step (none weaken a check): precondition assertions; same-session assertion; assertion counters
+in two catch-based loops (they were reported risky); the diagnostic message used once was removed again.

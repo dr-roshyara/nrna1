@@ -209,6 +209,7 @@ return [
         App\Contexts\Membership\Infrastructure\Providers\MembershipServiceProvider::class,
         App\Contexts\Governance\Infrastructure\Providers\GovernanceServiceProvider::class,
         App\Contexts\Governance\Infrastructure\Organisational\GovernanceOrganisationalServiceProvider::class,   // S3-1c (D-335)
+        App\Contexts\Organisation\Infrastructure\OrganisationServiceProvider::class,   // PL-13 P2 (development and test only, D-288)
         App\Contexts\Adjudication\Infrastructure\Providers\AdjudicationServiceProvider::class,
         App\Contexts\Election\Infrastructure\Providers\ElectionServiceProvider::class,
         App\Contexts\Contestation\Infrastructure\Providers\ContestationServiceProvider::class,

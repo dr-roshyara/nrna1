@@ -1,0 +1,2 @@
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation
+OK (63 tests, 199 assertions)
