@@ -1,0 +1,361 @@
+"""EKS-82 (S3.1): Engineering Briefing core.
+
+Behaviour under test (DEC-1 §7; S2 contract v1 §2.2–§2.5; S3 commission D-S3-2, D-S3-3):
+- a scope request (context keys, repository paths, decision references; the
+  task text is carried, never interpreted) resolves to exactly one bounded
+  context, or the request is REFUSED with a reason and candidates (fail closed);
+- the briefing carries the package's content unchanged: verbatim extracts with
+  provenance, by-reference items, conflicts (K-1 unresolved), gaps, residual
+  note, dependencies, and the package's own status;
+- it states that absence from the extract is not inapplicability and that
+  criticality is not authority;
+- the same input gives the same output.
+
+The Membership pilot (rev 3.5) is used as a NON-AUTHORITATIVE fixture (D-S3-3).
+Refusal cases use small in-memory packages, so they do not depend on it.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+REPO = Path(__file__).resolve().parents[5]
+PILOT = REPO / "docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md"
+SCHEMA = REPO / "docs/knowledge/schema/bounded-contexts.yaml"
+
+
+# --- lazy access to the modules under test (RED: they do not exist yet) -------------
+
+def _domain():
+    from ..domain import briefing
+    return briefing
+
+
+def _application():
+    from ..application import briefing
+    return briefing
+
+
+def _adapter():
+    from ..adapters import package_files
+    return package_files
+
+
+# --- in-memory sources ---------------------------------------------------------------
+
+CONTEXTS = {
+    "contexts": {
+        "global": {"code_path": None},
+        "alpha": {"code_path": "src/Alpha"},
+        "alphabet": {"code_path": "src/AlphaBet"},
+        "beta": {"code_path": "src/Beta"},
+    }
+}
+
+
+def _item(did, critical=True):
+    item = {
+        "id": did,
+        "source": f"docs/record.md#L{did[2:]}",
+        "kind": "invariant",
+        "applicability": "applies",
+        "authority": f"as the source states it ({did})",
+        "status_basis": "stated",
+        "superseded_by": "not recorded",
+        "provenance": {"file": "docs/record.md", "line": int(did[2:]), "commit": "abc1234", "capacity_date": "direct"},
+        "critical": critical,
+    }
+    if critical:
+        item.update({
+            "criticality_justification": "omission risks a defect",
+            "extract": [{"text": f"Clause of {did}."}, {"label": "Not implied:", "text": "Not implied: anything else."}],
+            "selection_basis": "the binding clause and its qualification",
+        })
+    else:
+        item.update({"exclusion_basis": "conveyed elsewhere", "extract": None})
+    return item
+
+
+def _package(context="alpha", items=None):
+    return {
+        "package": f"{context}-knowledge",
+        "knowledge_id": f"PKG-{context.upper()}",
+        "status": "draft-validation-instance (NOT authoritative)",
+        "scope": {"context": context, "paths": [f"src/{context.capitalize()}/**"]},
+        "reviewed_at_commit": "abc1234",
+        "consumer_contract": "do not assume completeness",
+        "decisions": items if items is not None else [_item("D-1"), _item("D-2", critical=False)],
+        "conflicts": [{"id": "K-1", "status": "UNRESOLVED", "evidence_header": ["h"], "evidence_rows": ["r"]}],
+        "gaps": [{"id": "G-1", "type": "missing", "text": "a gap"}],
+        "criticality_depends_on": {"K-1": "depends"},
+        "external_dependencies": [{"text": "L1", "assessed_at_commit": "abc1234"}],
+        "residuals_note": "residuals are listed elsewhere; non-exhaustive",
+        "test_refs": ["tests/AlphaTest.php"],
+    }
+
+
+def _prepare(request, contexts=CONTEXTS, packages=None):
+    app = _application()
+    pkgs = [_package()] if packages is None else packages
+    return app.prepare_briefing(request, lambda: copy.deepcopy(contexts), lambda: copy.deepcopy(pkgs))
+
+
+def _req(**kw):
+    return _domain().ScopeRequest(**kw)
+
+
+def _refusal(result, reason):
+    d = _domain()
+    assert isinstance(result, d.Refusal), f"expected a refusal, got {type(result).__name__}"
+    assert result.reason is getattr(d.RefusalReason, reason)
+    return result
+
+
+pytestmark = pytest.mark.xfail(strict=True, reason="EKS-82 RED: briefing core not implemented yet")
+
+
+# --- refusals: fail closed, never guess ---------------------------------------------
+
+def test_nothing_supplied_is_refused_with_candidate_contexts():
+    r = _refusal(_prepare(_req(task_text="do something")), "NOTHING_SUPPLIED")
+    assert r.candidates == ("alpha", "alphabet", "beta")  # contexts that have code
+
+
+def test_unknown_context_is_refused():
+    r = _refusal(_prepare(_req(contexts=("gamma",))), "UNKNOWN_CONTEXT")
+    assert "gamma" in r.message and "alpha" in r.candidates
+
+
+@pytest.mark.parametrize("path", ["/etc/passwd", "../outside/x.py", "src/Alpha/../../x.py", ""])
+def test_absolute_traversal_or_empty_path_is_refused(path):
+    _refusal(_prepare(_req(paths=(path,))), "INVALID_PATH")
+
+
+def test_path_outside_every_code_path_is_refused():
+    r = _refusal(_prepare(_req(paths=("src/Gamma/X.php",))), "UNRESOLVED_PATH")
+    assert r.candidates == ("alpha", "alphabet", "beta")
+
+
+def test_prefix_lookalike_does_not_widen_scope():
+    # src/AlphaBet/... belongs to 'alphabet', never to 'alpha'
+    r = _refusal(_prepare(_req(contexts=("alpha",), paths=("src/AlphaBet/Y.php",))), "CONFLICTING_SCOPE")
+    assert set(r.candidates) == {"alpha", "alphabet"}
+
+
+def test_context_and_path_that_disagree_are_refused():
+    r = _refusal(_prepare(_req(contexts=("alpha",), paths=("src/Beta/Z.php",))), "CONFLICTING_SCOPE")
+    assert set(r.candidates) == {"alpha", "beta"}
+
+
+def test_two_contexts_are_refused_one_context_per_briefing():
+    _refusal(_prepare(_req(contexts=("alpha", "beta"))), "CONFLICTING_SCOPE")
+
+
+def test_unresolved_reference_is_refused():
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-99",))), "UNRESOLVED_REFERENCE")
+    assert "D-99" in r.message
+
+
+def test_reference_alone_that_no_package_holds_is_refused():
+    _refusal(_prepare(_req(refs=("D-99",))), "UNRESOLVED_REFERENCE")
+
+
+def test_reference_in_two_packages_is_refused():
+    pkgs = [_package("alpha"), _package("beta")]  # both hold D-1
+    r = _refusal(_prepare(_req(refs=("D-1",)), packages=pkgs), "CONFLICTING_SCOPE")
+    assert set(r.candidates) == {"alpha", "beta"}
+
+
+def test_resolved_context_without_package_is_refused():
+    r = _refusal(_prepare(_req(contexts=("beta",))), "MISSING_PACKAGE")
+    assert "beta" in r.message
+
+
+def test_malformed_package_is_refused():
+    bad = _package()
+    del bad["decisions"]
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[bad]), "MALFORMED_PACKAGE")
+
+
+def test_critical_item_without_extract_is_malformed():
+    bad = _package(items=[{**_item("D-1"), "extract": None}])
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[bad]), "MALFORMED_PACKAGE")
+
+
+def test_more_than_three_clauses_is_malformed():
+    item = _item("D-1")
+    item["extract"] = [{"text": f"c{i}"} for i in range(4)]
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[_package(items=[item])]), "MALFORMED_PACKAGE")
+
+
+def test_two_packages_for_one_context_are_refused():
+    _refusal(_prepare(_req(contexts=("alpha",)), packages=[_package(), _package()]), "MALFORMED_PACKAGE")
+
+
+def test_source_error_from_a_loader_is_refused_not_raised():
+    d, app = _domain(), _application()
+
+    def broken():
+        raise d.SourceError("cannot read")
+
+    r = app.prepare_briefing(_req(contexts=("alpha",)), broken, lambda: [_package()])
+    _refusal(r, "SOURCE_UNAVAILABLE")
+
+
+def test_a_refusal_carries_the_request_unchanged():
+    req = _req(task_text="T", contexts=("gamma",))
+    assert _prepare(req).request == req
+
+
+# --- resolution ----------------------------------------------------------------------
+
+def test_path_resolves_to_its_context():
+    b = _prepare(_req(paths=("src/Alpha/Domain/X.php",)))
+    assert b.context == "alpha"
+
+
+def test_reference_alone_resolves_to_the_package_that_holds_it():
+    b = _prepare(_req(refs=("D-2",)))
+    assert b.context == "alpha" and b.requested_refs == ("D-2",)
+
+
+def test_resolution_trace_names_how_each_input_resolved():
+    b = _prepare(_req(contexts=("alpha",), paths=("src/Alpha/X.php",), refs=("D-1",)))
+    trace = " | ".join(b.resolution)
+    assert "context alpha" in trace and "src/Alpha/X.php -> alpha" in trace and "D-1" in trace
+
+
+# --- briefing content: carried unchanged ---------------------------------------------
+
+def test_critical_and_by_reference_items_are_separated():
+    b = _prepare(_req(contexts=("alpha",)))
+    assert [i.id for i in b.critical_items] == ["D-1"]
+    assert [i.id for i in b.by_reference_items] == ["D-2"]
+    assert b.by_reference_items[0].basis == "conveyed elsewhere"
+
+
+def test_extract_clauses_and_labels_are_carried_verbatim():
+    b = _prepare(_req(contexts=("alpha",)))
+    clauses = b.critical_items[0].extract
+    assert [(c.label, c.text) for c in clauses] == [(None, "Clause of D-1."), ("Not implied:", "Not implied: anything else.")]
+
+
+def test_conflicts_gaps_and_dependencies_are_carried_unchanged():
+    raw = _package()
+    b = _prepare(_req(contexts=("alpha",)), packages=[raw])
+    d = b.to_dict()
+    assert d["conflicts"] == raw["conflicts"]
+    assert d["gaps"] == raw["gaps"]
+    assert d["criticality_depends_on"] == raw["criticality_depends_on"]
+    assert d["external_dependencies"] == raw["external_dependencies"]
+    assert d["residuals_note"] == raw["residuals_note"]
+    assert d["package"]["status"] == raw["status"]
+
+
+def test_briefing_states_the_consumer_notices():
+    dom = _domain()
+    b = _prepare(_req(contexts=("alpha",)))
+    assert dom.ABSENT_IS_NOT_INAPPLICABLE in b.notices
+    assert dom.CRITICAL_IS_NOT_AUTHORITY in b.notices
+    assert dom.EXTRACT_IS_NOT_COMPLETE in b.notices
+    assert dom.CONFLICTS_ARE_NOT_RESOLVED in b.notices
+    assert dom.ABSENT_IS_NOT_INAPPLICABLE == "Absent from the extract does not mean inapplicable."
+
+
+def test_authority_text_is_never_replaced_by_criticality():
+    b = _prepare(_req(contexts=("alpha",)))
+    for item in b.critical_items + b.by_reference_items:
+        assert item.authority == f"as the source states it ({item.id})"
+
+
+def test_task_text_is_carried_but_never_changes_the_briefing():
+    a = _prepare(_req(task_text="fix the ledger", contexts=("alpha",))).to_dict()
+    b = _prepare(_req(task_text="something entirely different", contexts=("alpha",))).to_dict()
+    assert a["request"]["task_text"] == "fix the ledger"
+    a.pop("request"), b.pop("request")
+    assert a == b
+
+
+def test_same_input_gives_the_same_output():
+    req = _req(task_text="t", paths=("src/Alpha/X.php",), refs=("D-1",))
+    first = json.dumps(_prepare(req).to_dict(), sort_keys=True)
+    assert first == json.dumps(_prepare(req).to_dict(), sort_keys=True)
+
+
+# --- adapter: package files -----------------------------------------------------------
+
+def test_markdown_with_one_yaml_block_is_read(tmp_path):
+    f = tmp_path / "p.md"
+    f.write_text("# Title\n\ntext\n\n```yaml\npackage: x\n```\n\nmore\n", encoding="utf-8")
+    assert _adapter().read_package_file(f) == {"package": "x"}
+
+
+@pytest.mark.parametrize("body", ["# none\n", "```yaml\na: 1\n```\n```yaml\nb: 2\n```\n"])
+def test_markdown_without_exactly_one_yaml_block_is_a_source_error(tmp_path, body):
+    f = tmp_path / "p.md"
+    f.write_text(body, encoding="utf-8")
+    with pytest.raises(_domain().SourceError):
+        _adapter().read_package_file(f)
+
+
+def test_missing_file_is_a_source_error(tmp_path):
+    with pytest.raises(_domain().SourceError):
+        _adapter().read_package_file(tmp_path / "absent.yaml")
+
+
+# --- the Membership pilot as a non-authoritative fixture (D-S3-3) -------------------
+
+def _pilot_raw():
+    text = PILOT.read_text(encoding="utf-8")
+    blocks = re.findall(r"^```yaml\n(.*?)^```", text, flags=re.S | re.M)
+    assert len(blocks) == 1
+    return yaml.safe_load(blocks[0])
+
+
+def _pilot_briefing(**kw):
+    ad, app = _adapter(), _application()
+    return app.prepare_briefing(
+        _req(**kw), ad.context_map_loader(SCHEMA), ad.package_loader([PILOT]))
+
+
+def test_pilot_briefing_by_path_resolves_to_its_context():
+    b = _pilot_briefing(paths=("app/Contexts/Membership/Domain/Organisational/Member.php",))
+    assert b.context == _pilot_raw()["scope"]["context"]
+
+
+def test_pilot_briefing_carries_every_item_and_clause_unchanged():
+    raw = _pilot_raw()
+    b = _pilot_briefing(contexts=(raw["scope"]["context"],))
+    by_id = {i.id: i for i in b.critical_items + b.by_reference_items}
+    assert sorted(by_id) == sorted(d["id"] for d in raw["decisions"])
+    for d in raw["decisions"]:
+        item = by_id[d["id"]]
+        assert item.critical is d["critical"]
+        assert item.authority == d["authority"]
+        assert (item.provenance.file, item.provenance.line, item.provenance.commit) == (
+            d["provenance"]["file"], d["provenance"]["line"], d["provenance"]["commit"])
+        expected = [(c.get("label"), c["text"]) for c in (d["extract"] or [])]
+        assert [(c.label, c.text) for c in item.extract] == expected
+
+
+def test_pilot_briefing_keeps_k1_unresolved_and_the_non_authoritative_status():
+    raw = _pilot_raw()
+    d = _pilot_briefing(contexts=(raw["scope"]["context"],)).to_dict()
+    assert d["conflicts"] == raw["conflicts"]           # K-1, both sides of evidence, unchanged
+    assert "UNRESOLVED" in d["conflicts"][0]["status"]
+    assert "NOT authoritative" in d["package"]["status"]
+    assert d["criticality_depends_on"] == raw["criticality_depends_on"]
+
+
+def test_pilot_reference_outside_the_package_is_refused():
+    _refusal(_pilot_briefing(refs=("D-427",)), "UNRESOLVED_REFERENCE")
+
+
+def test_legacy_code_outside_the_code_path_is_refused_not_guessed():
+    # pilot gap G-5: legacy Membership code lies outside code_path
+    _refusal(_pilot_briefing(paths=("app/Models/Member.php",)), "UNRESOLVED_PATH")

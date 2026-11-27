@@ -2,7 +2,17 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** PLANNED · **NOT AUTHORISED for implementation** (separate Principal review after S3.0)
+**Status:** **IN PROGRESS: AUTHORISED** 2026-11-27 by the Principal's commission "Authorize EKS-82 S3.1 and Confirm S3.6 Evaluation Input".
+- **Stage 1 (RED):** committed.
+- *Superseded:* PLANNED, not authorised.
+
+**Risk tier (EKS-77; `npm run engineering-path:classify`): R1 (EP-01-Light).**
+- **Paths assessed:**
+  - `scripts/knowledgeos/governance/engineering_path/{domain,application}/briefing.py`
+  - `…/adapters/package_files.py`
+  - `…/tests/test_briefing.py` (all R1)
+  - `developer_guide/eks_briefing/01_briefing_core.md` (R0)
+- **The plan is the Principal's commission** (scope, acceptance, constraints, stop conditions).
 
 ## Purpose
 A deterministic briefing use case: scope request → scope resolution → package read → briefing (DEC-1 §7, contract v1 §2).
