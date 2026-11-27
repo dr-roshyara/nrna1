@@ -8,7 +8,8 @@
   - AF-1 … AF-4 closed in guide 04 (documentation only; bindings and code unchanged);
   - 334 tests; guards 11; knowledge-lint passes.
 - **First operational use:** a parallel session prepared two Membership briefings itself (log 21:46Z, 21:54Z). Prepared, not proof of reading.
-- **Independent review:** in progress. The stop rule applies.
+- **EKS-97 independent review:** ACCEPT WITH CHANGES. No BLOCKER or MAJOR. GF97-1 … GF97-5 (documentation) → EKS-98, NOT authorised.
+- **⚠ Interim rule (GF97-1):** a `git revert` of `a589db3f8` deletes the ignore rule and re-tracks the log. After any such revert, re-add the rule and `git rm --cached engineering/verification/observations/briefing.jsonl` **before** restoring the backup. Never `git commit -a` in between.
 - **Next (Principal):** **Q1, PKS package-supply architecture discovery and decision proposal** (ADR level, no implementation) → the first authoritative package (Membership) → EKS-84 → the canonical LCOM4 decision → EKS-86 → EKS-87. Nothing further is authorised.
 
 ## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): EKS-85 ACTIVE AT L1: briefing instruction (A′) in `.claude/CLAUDE.md`, non-blocking plan-time reminder hook in `.claude/settings.json`, local briefing log git-ignored
