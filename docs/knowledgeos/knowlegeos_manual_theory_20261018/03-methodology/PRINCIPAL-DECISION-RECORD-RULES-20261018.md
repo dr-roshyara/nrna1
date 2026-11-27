@@ -1069,3 +1069,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Approved line (for the Professor):** "Deliverable 1 (primitives): option (ii). The primitives are the record's kinds and fields with the axiom set A_T; the concepts are kept as an index over them. Primitive minimality means field minimality (settled for Req's core by Question O (c)) and the independence of A_T's members (open). The class K beside W and App is accepted."
 - **Precedent:** the T9-02 deliverable ruling (2026-11-02). `RESEARCH-PURPOSE.md` is the Professor's record; any change to it follows from this decision as a consequence.
 - **Status:** binding on the Professor once sent (not yet reported).
+
+## Addendum 2026-11-27T20:13:32Z: reading resumes at S0403 with overlapping windows (E1); deliverable 1 and resumption sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approved and  message sent ." — for the two-item message the Governance Engineer gave, unchanged.
+- **Item 2, approved and sent:** "Resume reading at S0403 under the standing instruction, with the approved window size and role classification. From S0403, you may read and draft the next window while the reviewers check the current one; the next window's review brief is issued only after the current window settles and lists its changes, and a draft that relied on changed text is corrected before its brief. Report rework minutes per window. Stop at the S0403–S0427 consolidation gate."
+- **Item 1:** deliverable 1 option (ii), addendum above, now **sent**.
+- **Basis:** `PAPER-READING-STRATEGY-AND-EFFICIENCY-20261111.md` E1 (the GE's paper); Rulebook v1.4 §2 item 9 kept (the brief carries the previous settlement).
+- **In force for the Professor from receipt.** The theory-turn chain (T2) is complete; reading resumes. Not decided: E2–E5; a turn on the independence of A_T (to be proposed at the S0403–S0427 gate).

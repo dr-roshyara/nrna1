@@ -5,7 +5,7 @@
 | Status | **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
 | Authority | **None of its own.** Each instruction's authority is its entry in `PRINCIPAL-DECISION-RECORD-RULES-20261018.md` (cited by addendum time). If this index and the record differ, the record wins and this index is corrected |
 | Rulebook | v1.4 in force; **no v1.5** |
-| Updated | 2026-11-11 |
+| Updated | 2026-11-27 |
 
 ## Reading and windows
 
@@ -19,6 +19,8 @@
 | W6 | **Time records:** Reading · Drafting · Waiting · Settlement · Rework, non-overlapping | 2026-11-01 | 2026-11-01T17:32:50Z |
 | W7 | **Implementation ideas** may be noted in `07-implementation-ideas/IDEAS-LOG.md` (outside the book; never cited; not reviewed) | 2026-11-03 | 2026-11-03T02:57:42Z; 03:38:47Z |
 | W8 | **Role classification:** approved 2026-11-11 as in `ROLE-CLASSIFICATION-PROPOSAL.md` (sent 2026-11-11; applies when reading resumes at S0403): items tagged by role from the next window; supporting devices and estate records one line with their home; themes and summaries mark roles; register role column filled on next review; reviewers check tags (a wrong tag is a miss); effect reported at S0403–S0427 | 2026-11-03 (sent, reported by the Professor) | 2026-11-03T06:53:59Z |
+
+| W9 | **Overlapping windows (E1):** the Professor may read and draft the next window while reviewers check the current one; the next brief only after the current window settles and lists its changes; drafts relying on changed text corrected before their brief; rework minutes reported per window | 2026-11-27 (sent) | 2026-11-27, E1 addendum |
 
 ## Review and access
 
@@ -47,7 +49,7 @@
 | # | Instruction | In force since | Record |
 |---|---|---|---|
 | T1 | **Ch. 10:** consequences 1–6 and plan steps 1–2 applied, reviewed at S0378–S0402; T10-15 prepared, not run; **stage 1 not prepared** | 2026-11-03 | 2026-11-03T03:54:51Z; 2026-10-31T15:16:17Z |
-| T2 | **Chain after the S0378–S0402 consolidation:** turn 1 (A and output forms, T9-22), then turn 2 (derivation chain); reading pauses; commissions `COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md` (prepared, not issued). **Turn 1 issued 2026-11-11 (sent), three Claude reviewers, none on an outside service; turn 1 settled 2026-11-11 (`98bf4789a`); Question O (c) decided; turn 2 issued 2026-11-11 (sent)** | after S0402 | 2026-11-03T04:02:46Z |
+| T2 | **Chain after the S0378–S0402 consolidation:** turn 1 (A and output forms, T9-22), then turn 2 (derivation chain); reading pauses; commissions `COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md` (prepared, not issued). **Turn 1 issued 2026-11-11 (sent), three Claude reviewers, none on an outside service; turn 1 settled 2026-11-11 (`98bf4789a`); Question O (c) decided; turn 2 issued 2026-11-11 (sent) and settled (`18eee3c37`); chain complete; reading resumed at S0403 (2026-11-27)** | after S0402 | 2026-11-03T04:02:46Z |
 
 ## Change log of this index
 
@@ -61,3 +63,4 @@
 | 2026-11-11 | W3, W8, T2 marked sent (the Principal: "sent") |
 | 2026-11-11 | T2: turn 1 settled; Question O (c); turn 2 approved for dispatch |
 | 2026-11-11 | T2: turn 2 issued (the Principal: "sent") |
+| 2026-11-27 | W9 overlapping windows added; T2 chain complete, reading resumed |
