@@ -70,6 +70,9 @@
   - unit 630 OK; worktree Architecture: no failures;
   - planted faults F1 … F7 caught.
 - [x] S-6c-1 sub-step 5: evidence `docs/publicdigit/platform/evidence/2026-11-27-pbdigit419-s6c1/` (commit `9b64e6a57`; tested-code hash `bfe48b8c…`); plan, status, roadmap and session log updated
+- [x] S-6c-1 closeout strengthened (`1f4961686`), per the Principal DDD Architect's directive:
+  - **evidence `25`:** tested = committed (no code change after `64dcb8e03`; the hash recomputed equal); limitation stated: no pre-commit hash for sub-steps 1–4;
+  - **guide-warning disposition:** `database`, genuine, answered by `developer_guide/database/08`; `knowledgeos`, another session's EKS work, not this slice.
 - [ ] S-6c-1 independent review → acceptance → merge → main-tree verification
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
