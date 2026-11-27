@@ -2,7 +2,21 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** PLANNED · **NOT AUTHORISED for implementation**
+**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-83, including GF-1 and GF-2"; "Principal DDD Architect Commission — Authorise EKS-83 (S3.2: CLI and Observation)").
+- **Stage A (RED):** committed.
+- EKS-84 … EKS-87 remain NOT AUTHORISED.
+- *Superseded:* PLANNED, not authorised.
+
+**Design decisions stated at RED:**
+1. **Review §6 (b), "which sources the agent opened", is NOT built here; it is deferred to EKS-85.** Nothing in EKS-83 can *observe* an agent opening a source, and a self-report command would record a claim, not an observation (the Principal's caution). Every record carries `"agent_use": "not observed"`.
+2. **The npm script does not hard-wire the Membership pilot as a package.** That would present a non-authoritative fixture (D-S3-3) as the product's package while Q1 is open. The script supplies `--schema` and `--observations`; packages are passed with `--package`.
+3. **Task text in the observation is stored as SHA-256 and length only** (the story's stop condition: no personal data). The briefing output still echoes the request.
+4. **Failures:**
+   - usage or boundary errors (exit 2) write no observation;
+   - an unwritable observation file fails the invocation (exit 2, no briefing printed), so there is never an unrecorded success;
+   - each record is one complete line.
+5. **Exit codes follow the existing CLI convention:** 0 briefing · 1 refusal · 2 usage or boundary error.
+6. **Strict JSON for the whole output** (GF-3, NF-9): non-finite floats become `{type: float, value}`; dates and datetimes become `{type: date|datetime, value: ISO}`. This is done in the output adapter; the domain is unchanged.
 
 ## Purpose
 Make the briefing callable, and record every request as evaluation evidence.

@@ -744,3 +744,19 @@ def test_non_finite_task_text_echo_is_strict_json():
 def test_finite_float_echo_is_unchanged():  # regression: only non-finite values are described
     r = _refusal(_prepare(_req(contexts=("alpha", 1.5))), "INVALID_REQUEST")
     assert r.to_dict()["request"]["contexts"] == ["alpha", 1.5]
+
+
+# =====================================================================================
+# EKS-83 carry-overs from the EKS-90 review (docs/eks/architecture/brainstorming/20261128-0200-eks-90-independent-review.md).
+# Both pin behaviour that is already correct, so they are regression tests (unmarked).
+# =====================================================================================
+
+@pytest.mark.parametrize("bad, label", [(float("nan"), "nan"), (float("inf"), "inf"), (float("-inf"), "-inf")])
+def test_non_finite_float_echo_labels_are_exact(bad, label):  # GF-1
+    r = _refusal(_prepare(_req(contexts=("alpha", bad))), "INVALID_REQUEST")
+    assert r.to_dict()["request"]["contexts"][1] == {"type": "float", "value": label}
+
+
+def test_multi_holder_message_names_holders_in_sorted_order():  # GF-2
+    r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3",)), packages=_three_packages()), "CONFLICTING_SCOPE")
+    assert r.message == "D-3 held by alphabet, beta, not by 'alpha'"
