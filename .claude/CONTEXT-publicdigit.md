@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-11-27, latest, Session A): **D-426: P3b deferred in full (PBDIGIT-418); PBDIGIT-416 DONE; the calendar code for the minimum target is complete**
+## 📍 UPDATE (2026-11-27, latest, Session A): **D-427: DB-4 resolved (A′, a synthetic pilot organisation; I-6 go for dev/test)**
+- **Next:** the S-6 EP-01 plan (I-6 bootstrap + Platform founding step 6 + the D-416 calendar-recording authority), for the Principal's approval. **No code before that.** **Next free: D-428, PBDIGIT-419.**
+- **Production** still needs a real pilot with its own D-200 (4) acceptance, PI-17b and D-200 (5).
+
+### Earlier: **D-426: P3b deferred in full (PBDIGIT-418); PBDIGIT-416 DONE; the calendar code for the minimum target is complete**
 - **D-426:** P3b-1 is deferred together with P3b-2, because nothing in the minimum target consumes it. Consumers take `GovernanceDays::dayOf(OrganisationCalendarQuery::today())` within their own slices.
 - **Next gate: DB-4** (name the pilot organisation and accept its D-200 (4) risk), then I-6, then S-6 with D-416. **No implementation is authorised.** **Next free: D-427, PBDIGIT-419.**
 - **Pending cleanup (needs a go):** the worktrees `../nrna1-pl13-p3a` and `../nrna1-pl13-p2`.

@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `4d165e7d9` (2026-11-27): docs(eks): S1 measurement baseline MS-1..MS-5b at HEAD 8ad918cf6: automated recall not measurable (history 0/3 vs 3/3 card), no pre-plan classification yet, 725 local test runs vs CI effectively absent, 9 corrections by type, LCOM4 x3, ~1 MB context with ~2 KB delivered (EKS-79) |
-| Commits | 337 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 31 (count only) |
+| HEAD | `fe67da132` (2026-11-27): docs(eks): fix garbled acceptance lines in the S2 story (EKS-80) |
+| Commits | 340 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-427 |
 | Backlog items | 264: open 166 · done 64 · other 34 |
 <!-- AUTO-STATUS:END -->
@@ -117,7 +117,7 @@
 | S-3 | Organisation person record and contacts; `IssueReference`; persistence | NOT AUTHORISED | PL-13 P1 (done); shares a persistence path with P2 (**no order decided**) |
 | S-4 | Membership `RecordAttestedMembership` | NOT AUTHORISED | S-2a-2 (done); **PL-13 P3 delivered** |
 | S-5 | Organisation import coordinator (package, snapshot, execution, resumption, report, held rows) | NOT AUTHORISED | S-2a-2, GB-4, S-2b (termless rows), S-3, S-4, MEM-12 |
-| S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) | **BLOCKED BY DECISION** (DB-4 / C-1) | a named pilot organisation, its D-200 (4) risk acceptance, an I-6 go |
+| S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) + D-416 | **READY FOR PLANNING** (DB-4 resolved by **D-427**: synthetic pilot organisation; I-6 go for dev/test); EP-01 plan needs approval before code | the S-6 plan's approval |
 | S-7 | Newsletter R1 | NOT AUTHORISED | S-5, S-6, PL-13 P3, `sendNewsletter` |
 | G-2 / G-3 (conditional) | D-391 self-designation safeguard / claims officer | NOT AUTHORISED | only if needed |
 
@@ -158,9 +158,10 @@
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
-- [ ] Name the pilot organisation
-- [ ] Record the D-200 (4) risk acceptance
-- [ ] Resolve DB-4 formally (this blocks S-6, and so the first sign-in and the newsletter)
+- [x] Name the pilot organisation: **a synthetic dev/test organisation** with `.test` addresses and no real people (D-427, option A′)
+- [x] Record the D-200 (4) risk acceptance: for that synthetic organisation, dev/test only (D-427 (2))
+- [x] Resolve DB-4 formally, **with the I-6 go for dev/test** (D-427 (3)). **Next: the S-6 EP-01 plan** (I-6 + founding step 6 + D-416), which needs approval before code
+- [ ] Before production: a real pilot organisation with its own D-200 (4) acceptance, PI-17b, D-200 (5)
 
 **Deliberately outside this tracker** unless a slice or gate needs them: Geography expansion and production readiness; the Membership Forum; broad governance enhancements; general production hardening; unrelated backlog; future contexts.
 
@@ -246,6 +247,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (Session A): D-427 recorded; DB-4 resolved by option A′.** The pilot is a synthetic dev/test organisation ("PublicDigit Synthetic Pilot", `.test` addresses, no real people). The D-200 (4) risk is accepted for it in dev/test only. The **I-6 go is given for dev/test**; production bootstrap claims stay prohibited. "C-1" here means the pilot decision, not the cutover gates. **S-6 (I-6 + founding step 6 + D-416) is now ready for its EP-01 plan**; no code is authorised. Documentation only.
 
 - **2026-11-27 (PBDIGIT-416 → DONE; Session A): D-426 recorded.** P3b-1 is deferred together with P3b-2, because it has no consumer in the minimum target. P3b moves to the new **PBDIGIT-418**, and PBDIGIT-416 is closed DONE for P3a and P2. The calendar code for Membership → Newsletter → root forum is complete. **Next gate: DB-4** (name the pilot organisation and accept its D-200 (4) risk), which unblocks I-6, S-6 and D-416. Documentation only; no code.
 
