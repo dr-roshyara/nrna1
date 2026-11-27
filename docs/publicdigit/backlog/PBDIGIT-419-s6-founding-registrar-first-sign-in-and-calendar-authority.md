@@ -73,7 +73,11 @@
 - [x] S-6c-1 closeout strengthened (`1f4961686`), per the Principal DDD Architect's directive:
   - **evidence `25`:** tested = committed (no code change after `64dcb8e03`; the hash recomputed equal); limitation stated: no pre-commit hash for sub-steps 1–4;
   - **guide-warning disposition:** `database`, genuine, answered by `developer_guide/database/08`; `knowledgeos`, another session's EKS work, not this slice.
-- [ ] S-6c-1 independent review → acceptance → merge → main-tree verification
+- [x] S-6c-1 independent review: **ACCEPT WITH CHANGES**, no blocker. Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6c1-independent-implementation-review.md`. Findings:
+  - **majors:** S6c1-1 (two concurrent runs can leave only a revoked code marked delivered) and S6c1-2 (a crash between delivery and markDelivered, then redemption, makes step 6 refuse for ever);
+  - **minors:** 7; **nits:** 3;
+  - **observation S6c1-13** moved to **PBDIGIT-422** (reissue after an unredeemed expiry).
+- [ ] S-6c-1 findings fixed (needs the Principal's go) → acceptance → merge → main-tree verification
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
