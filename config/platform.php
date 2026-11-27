@@ -19,7 +19,8 @@ return [
     'registrar_code_delivery' => [
         'development_file' => [
             'enabled' => (bool) env('PLATFORM_DEV_REGISTRAR_CODE_DELIVERY', false),
-            'directory' => env('PLATFORM_DEV_REGISTRAR_CODE_DIRECTORY', dirname(__DIR__) . '/storage/app/dev-registrar-codes'),
+            // under /storage/app/private/, which .gitignore excludes (storage/app itself is NOT ignored in this repository)
+            'directory' => env('PLATFORM_DEV_REGISTRAR_CODE_DIRECTORY', dirname(__DIR__) . '/storage/app/private/dev-registrar-codes'),
         ],
     ],
 ];

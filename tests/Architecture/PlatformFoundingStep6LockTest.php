@@ -113,6 +113,15 @@ final class PlatformFoundingStep6LockTest extends TestCase
         $this->assertMatchesRegularExpression('/:\s*new\s+RefusingRegistrarCodeDelivery\(\)/', $provider, 'otherwise: the refusing default');
     }
 
+    public function test_the_default_code_directory_is_one_git_ignores(): void
+    {
+        // storage/app is NOT ignored in this repository (files under it are tracked); /storage/app/private/ is. A code
+        // file must never be committable by accident.
+        $config = (string) file_get_contents(self::root() . '/config/platform.php');
+        $this->assertMatchesRegularExpression("#'/storage/app/private/dev-registrar-codes'#", $config);
+        $this->assertMatchesRegularExpression('#^/storage/app/private/$#m', (string) file_get_contents(self::root() . '/.gitignore'));
+    }
+
     public function test_the_development_delivery_never_logs_or_prints(): void
     {
         $this->assertDoesNotMatchRegularExpression('/\bLog::|\blogger\s*\(|\berror_log\s*\(|\b(echo|print|var_dump|print_r|dump|dd)\b/',
