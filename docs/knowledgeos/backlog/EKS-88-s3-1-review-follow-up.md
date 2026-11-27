@@ -1,7 +1,23 @@
 # EKS-88 — S3.1 review follow-up: briefing fidelity and fail-closed edges
 
 **Raised:** 2026-11-27 · **Source:** the independent review of EKS-82, `docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md` (verdict ACCEPT WITH CHANGES; RV-1 MAJOR) · **Class:** S3 slice follow-up (correction of EKS-82)
-**Status:** PLANNED · **NOT AUTHORISED** (Principal decision pending). Discovered work recorded as a backlog item per the End-of-Commission rule.
+**Status:** **IN PROGRESS: AUTHORISED** 2026-11-27 by "Principal DDD Architect Commission — Authorise EKS-88 (Corrective Work for EKS-82)". EKS-83 remains NOT AUTHORISED.
+- **Stage A (RED):** committed.
+- *Superseded:* PLANNED, not authorised.
+
+**Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
+- **Paths assessed:**
+  - `engineering_path/{domain,application}/briefing.py`
+  - `adapters/package_files.py`
+  - `tests/test_briefing.py` (R1)
+  - `developer_guide/eks_briefing/01_briefing_core.md` (R0)
+- **The plan is the Principal's commission.**
+
+**Interpretations stated before implementation:**
+- **RV-3:** every read, decode or parse failure in the adapters becomes a `SourceError` (a refusal). Any other loader exception is a programming error: it propagates loudly, and no briefing is produced (still fail-closed).
+- **RV-4:** a new refusal **reason** `INVALID_REQUEST` (no existing reason fits); not a new resolution policy.
+- **RV-5:** derived from DEC-1 §7.3, where disagreeing inputs are "unresolved scope", with the named contexts and the stray inputs' contexts as candidates. So a reference held by another context's package gives `CONFLICTING_SCOPE` naming both.
+- **RV-11:** `./`, absolute, `..` and backslash forms are **refused**, in requests and in schema code_paths. No permissive normalisation.
 
 ## Purpose
 Make EKS-82's claim "the package is carried unchanged" true, and close the fail-closed edges, before the briefing is exposed through a CLI (EKS-83).
