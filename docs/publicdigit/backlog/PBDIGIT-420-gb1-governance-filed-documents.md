@@ -33,7 +33,17 @@ A party's founding rests on two documents: its **statutes**, and the **decision 
   - **majors:** GB1-1 (document bytes can reach exception messages); GB1-2 (the PHP and SQL checks disagree on a trailing newline, NUL and invalid UTF-8);
   - **minors:** 5 (a nested-transaction `Filed`, guard gaps, "signed" manifest wording, "inside the lock" wording, missing concurrency and command tests);
   - **nits:** 3.
-- [ ] Findings fixed (needs the Principal's go) → acceptance → merge → main-tree verification
+- [x] Findings followed up (the Principal's go, 2026-11-27) in commit `26c0f717a`:
+  - **GB1-1:** a failed filing never carries the bytes;
+  - **GB1-2:** the PHP rules match PostgreSQL;
+  - **GB1-3:** a filing never runs inside a caller's transaction;
+  - **GB1-4:** the guard is extended;
+  - **GB1-5:** a gate-level test, and the "unsigned" wording;
+  - **GB1-6 … -10:** the wording, the counts, the tenant id and the APP_ENV default;
+  - **GB1-7:** concurrent-filing, command and no-routing tests.
+
+  Planted faults F5 … F8 caught. **Tests:** Governance PostgreSQL 94 OK; unit + guards 21 OK. The 13 legacy unit errors now have a baseline (identical on main, evidence `15`).
+- [ ] Principal acceptance → merge → main-tree verification (incl. Architecture against a database)
 - **Linked:** PBDIGIT-414 (signing Governance organisation migrations, which now includes `400500`); PBDIGIT-421 (17 pre-existing legacy committee test failures found in the regression)
 
 **Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429, D-431 · PBDIGIT-419, PBDIGIT-414, PBDIGIT-421.

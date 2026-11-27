@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `f290bb4a2` (2026-11-27): docs(eks): S3 approved with conditions (D-S3-1..6); stories EKS-81..EKS-87 created (S3.0..S3.6; only S3.0 authorised; S3.5 deferred pending canonical LCOM4; S3.4 L1 change needs separate authorisation); S3.0 read-only verification DONE — build gates implemented in tests (database-free gate tests pass; PostgreSQL runs source-declared), MI-5/6/7/9/11/12/14 not implemented, decision texts still "not executed" (conflict, unresolved), F-1 evidence-based reading 15 of 16 not 12, candidate residual R-10 (D-427) (EKS-81) |
-| Commits | 360 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 25 (count only) |
+| HEAD | `f5d48ac75` (2026-11-27): docs(eks): independent review of S3.1 (EKS-82) — ACCEPT WITH CHANGES: RV-1 MAJOR (briefing silently drops package fields such as product, owner, conflicts_note and per-item extract_note while claiming "carried unchanged"), RV-2..RV-9 minor (aliasing, UnicodeDecodeError escaping fail-closed, request type validation, candidates, untested secondary guards, unrecorded story deviations, commit coercion), nits; load-bearing findings reproduced by the author; follow-up story EKS-88 created, not authorised; EKS-82 claim corrected (EKS-82) |
+| Commits | 365 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-432 |
-| Backlog items | 267: open 166 · done 64 · other 37 |
+| Backlog items | 267: open 167 · done 64 · other 36 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -114,7 +114,8 @@
 - [ ] **S-6d** (the "Redeem your invitation code" page): authorised, not started
 - [x] **GB-1** plan Rev 1 **approved, implementation authorised (D-431)**: G-1 bytes in the organisation database, G-2 TD-1, G-3 filing command + `RecordingAuthorityPort` binding, G-4 the D-288 lock verified
 - [x] **GB-1 implemented test-first** (worktree `333d6ac15`; Governance PostgreSQL 88 OK; G-4 verified)
-- [ ] GB-1 independent review → acceptance → merge
+- [x] GB-1 independent review: ACCEPT WITH CHANGES (2 major, 5 minor, 3 nits) → **follow-up done** (`26c0f717a`; planted faults F5 … F8 caught)
+- [ ] GB-1 acceptance (Principal) → merge → main-tree verification
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -305,6 +306,12 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-420; Session A): GB-1 review saved (`eea2db49f`, ACCEPT WITH CHANGES) and followed up** (worktree `26c0f717a`).
+  - **The majors:** document bytes can no longer reach exception messages; the PHP shape rules now match PostgreSQL.
+  - **Also:** filing inside a caller's transaction is refused; the guard is stronger; a gate-level production-lock test; concurrent-filing tests.
+  - **Tests:** Governance PostgreSQL 94 OK; planted faults F5 … F8 caught.
+  - **Status:** awaiting the Principal's acceptance; merge NOT authorised.
 
 - **2026-11-27 (PBDIGIT-420; Session A): GB-1 implemented test-first in a worktree** (branch `governance/gb1-filed-documents`, `333d6ac15`).
   - **What:** founding documents filed append-only in the organisation's own database; the database checks the fingerprint against the bytes; `FileFoundingDocument` with a separate write port; `RecordingAuthorityPort` now bound, so the founding registrar can be recorded and recognised outside tests.
