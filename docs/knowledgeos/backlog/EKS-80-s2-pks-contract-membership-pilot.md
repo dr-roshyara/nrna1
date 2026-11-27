@@ -33,8 +33,8 @@
 
 - [x] all 12 elements assessed against actual structures, with evidence;
 - [x] contract v1 coherent, minimal, sufficient for the briefing;
-- [x] pilot package (reviewed: consistent with notes; notes resolved in revision 2, which is not re-reviewed) represents authoritative Membership knowledge without creating authority, limitations stated, reviewed for consistency;
-- [ ] the ambiguity policy (confirmed) and the "critical" rule (**R-a/R-b proposed; Principal decision pending**) and the "critical" rule confirmed or revised, with reasons;
+- [x] pilot package represents authoritative Membership knowledge without creating authority, limitations stated, reviewed for consistency (verdict: consistent with notes; notes resolved in revision 2, which is not re-reviewed);
+- [ ] the ambiguity policy (**confirmed**) and the "critical" rule (**R-a/R-b proposed; Principal decision pending**), with reasons;
 - [ ] the Principal can judge S3 readiness. **S2 acceptance is the Principal's**, not claimed here.
 
 ## Exclusions
