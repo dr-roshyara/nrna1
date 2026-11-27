@@ -1,6 +1,6 @@
 # PBDIGIT-415: Legacy members cannot be loaded as domain Members (no `personal_info`, no membership type)
 
-**Status:** NEW (created 2026-11-27 during PBDIGIT-384, EKS pilot 2) · `PLANNED_NOT_AUTHORISED` · **Recorded only; not authorised.** Doing it needs a Principal business/domain decision. · **Context:** Membership (domain model, repository, legacy member data) · **Kind:** defect (pre-existing, domain/data integrity)
+**Status:** **INVESTIGATED 2026-11-27: awaiting a Principal decision** (report: `docs/publicdigit/reviews/2026-11-27-pbdigit-415-legacy-member-reconstitution-investigation.md`). The **fix is NOT authorised.** Created 2026-11-27 during PBDIGIT-384 (EKS pilot 2). · **Context:** Membership (domain model, repository, legacy member data) · **Kind:** defect (pre-existing, domain/data integrity)
 
 ## Finding (reproduced in tests; production data not queried)
 
@@ -23,7 +23,10 @@
 Every caller of `MemberRepositoryInterface::find()`, `findByStatusForTenant()` or `findExpiringForTenant()` for such a member. Found so far:
 
 - **The member geography *save*** (`MemberGeographyController::update`). After PBDIGIT-384 it works for domain-valid members only; for legacy members it still returns 500.
-- **The renewal-reminder job** `SendRenewalReminder` (uses `findExpiringForTenant`). One legacy row in the result set fails the whole batch. **Not reproduced; inferred from the code.**
+- ~~**The renewal-reminder job** `SendRenewalReminder` (uses `findExpiringForTenant`). One legacy row in the result set fails the whole batch. **Not reproduced; inferred from the code.**~~ **CORRECTED by the investigation:** the job reads `MembershipFee → member → organisationUser → user` directly through Eloquent and never calls the member repository, so it is **not affected today**. `findExpiringForTenant` has no callers.
+- **Confirmed consumers of `find()`** (investigation §3): geography save; suspend/archive (HTTP); activate; committee assignment; `CommitteeAssociationLifecyclePolicy` (**reaches Governance**); `MemberFeeStateListener` on `FeePaid` (outbox; inferred).
+- **Cause at the source** (investigation §1): `OrganisationRoleController:102` and `OrganisationUserImportService:347` create members with **neither** `personal_info` **nor** `membership_type_id`.
+- **Recommended decision:** option C (backfill + fix the writers), after an aggregate-only production count and a default-membership-type rule.
 - The **reads** of the geography screen were moved off this path by PBDIGIT-384 (Rule 5: Eloquent for reads).
 
 ## Options (Principal decides)
