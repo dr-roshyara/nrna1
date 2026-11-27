@@ -2,192 +2,226 @@
 
 ## 1. Status
 **CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION.**
-- **Rev 2 (2026-11-26):** revised for the independent review `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-plan-independent-review.md` (`f3489aff3`, READY WITH NON-BLOCKING FINDINGS). F-1 … F-16 are addressed (the discovery report §12 maps each one).
-- **Rev 1:** the initial candidate (superseded in place).
-- **Basis:** the discovery report `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-g4-read-side-discovery-and-contract.md` (rev 2), which carries the facts, the contract and PD-1 … PD-6.
-- **Needed before any GO:** the Principal's answers to PD-1 … PD-6, plan acceptance, and an explicit implementation go.
-- **This plan assumes the recommended options:** PD-1 A, PD-2 (i), PD-3 (a), PD-4 (1)–(5) confirmed, PD-5 (a), PD-6 (b). **Any other answer revises it.** Under PD-1 B, the plan gains a repository query, its tests, and possibly a migration.
+
+**Revisions:**
+- **Rev 4 (2026-11-27):** the Principal's decisions on PD-1 … PD-6 are incorporated (PD-1 A′, PD-2 I-b, PD-3 A, PD-4 rules 1–9, PD-5 A, PD-6 B). They are **decided, and since recorded as D-403 … D-408**. PQ-2 is verified. The `basisKind` compatibility adjustment is specified.
+- **Rev 3 (2026-11-27):** revised for the independent architecture challenge `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-rev2-principal-architecture-challenge.md` (`60d6981f8`, REVISE BEFORE PRINCIPAL DECISION ROUND; disposition: PLAN REQUIRES DOCUMENT REVISION). Every item is addressed; the discovery report §13 maps them.
+- **Rev 2:** the first review (`f3489aff3`, F-1 … F-16).
+- **Rev 1:** the initial candidate.
+
+**Author:** Session A.
+
+**Basis:** discovery report `docs/publicdigit/architecture/reviews/2026-11-26-fwj-s2a-2-g4-read-side-discovery-and-contract.md` (rev 4), which holds the facts, the contract, the decided PD-1 … PD-6 (§9.1) and the self-challenge (§14).
+
+**Needed before any GO:**
+- plan acceptance;
+- an explicit implementation go.
+
+**Optional first:** a fresh delta review of rev 4.
+
+**Decided by the Principal (2026-11-27) and recorded as D-403 … D-408:** PD-1 **A′** (D-403), PD-2 **I-b** (D-404), PD-3 **A** (D-405), PD-4 **rules 1–9** (D-406), PD-5 **A** (D-407), PD-6 **B** (D-408). See discovery §9.1. **There are no open design decisions in this slice.**
 
 ## 2. Objective
 Governance answers two published, read-only questions about a recorded register-package attestation, for its own organisation only, as known now:
-1. **C-1, the lookup:** what does attest part (r, p) attest?
-2. **C-2, the authority answer:** does attest part (r, p) authorise recording attested memberships for exactly (P, fP, V, fV) on recording day d?
+1. **C-1, the lookup (descriptive, not authority):** what does attest part (r, p) attest?
+2. **C-2, the authority answer:** does attest part (r, p) authorise recording attested memberships for exactly (P, fP, V, fV) on day d?
+
+**The prerequisite this plan creates under PD-1 A′:** before S-5 can execute, a separate Governance slice must provide the by-package read that D-397's conflict refusal needs. This plan records that requirement; it does not build it.
 
 ## 3. Background
 - **What exists:** S-2a-1 (D-400 … D-402) records the part.
 - **The split:** D-396 assigns the read side to S-2a-2.
-- **Consumers:** S-4 (Membership) and S-5 (Organisation) consume it later.
 - **Patterns reused:**
-  - `FunctionalOfficeAuthorityCheck` and the knowledge boundary (S3-1d-1, S3-1d-2);
-  - D-355 and D-300: the authority comes from the part's own worked-out or asserted evaluation;
-  - `PushedPartAuthority::evidenceOf`: the shape Membership needs.
+  - the editor AuthorityCheck and the knowledge boundary (S3-1d-1, S3-1d-2);
+  - D-355 and D-300 (authority from the part's own evaluation);
+  - the pull adapter precedent `InterimRoleAuthority` (for S-4's later mapping).
 
 ## 4. Scope (when authorised)
 | Layer | Item |
 |---|---|
 | **Domain** | `RegisterAttestation::attests(string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint): bool`: exact equality, pure |
-| **Application** | `RegisterAttestationLookup::find(TenantId, string $resolutionRef, string $partRef): RegisterAttestationAnswer` (final readonly; ports `KnowledgeBoundaryQuery`, `ResolutionRepository`) |
-| **Application** | `AttestedMembershipAuthorityCheck::check(TenantId, string $resolutionRef, string $partRef, string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint, int $dayOrdinal): AuthorityAnswer` (the same ports) |
-| **Application, published** | `PublishedLanguage\RegisterAttestationAnswer` (outcomes Found, NotFound, Unknown; the fields of discovery §5.2) |
-| **Application, published** | `AuthorityAnswer`: **seven new nullable properties** (`organRef`, `ruleRef`, `policyVersion`, `ruleFingerprint`, `sittingRef`, `decisionDay`, `effectiveDay`) and the factory `authorisedByPart(...)`. **`authorised()`, `notAuthorised()`, `unknown()` and all existing values unchanged** |
-| **Tests** | unit (Domain; Application with in-memory doubles); PostgreSQL in the isolated harness; existing guards |
+| **Application (internal)** | one unpublished reading step (boundary → `findResolution` → part → `fromPart`) used by both classes, so "not found" cannot diverge |
+| **Application** | `RegisterAttestationLookup::find(TenantId, string $resolutionRef, string $partRef): RegisterAttestationAnswer` |
+| **Application** | `AttestedMembershipAuthorityCheck::check(TenantId, string $resolutionRef, string $partRef, string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint, int $day): AuthorityAnswer` |
+| **Application, published** | `PublishedLanguage\RegisterAttestationAnswer` (Found / NotFound / Unknown; the fields of discovery §5.2; a docblock stating "Found is not authority") |
+| **Application, published** | **new enum `PublishedLanguage\AuthorityBasisKind`** (`tenure`, `registrar-record`, `organ-part`) |
+| **Application, published** | `AuthorityAnswer`:<br>• **new `basisKind`, non-null on every `Authorised` answer**;<br>• new nullable `organRef`, `ruleRef`, `policyVersion`, `ruleDocumentFingerprint`, `sittingRef`, `day`, `decisionDay`, `effectiveDay`;<br>• the factory `authorisedByPart(...)`, which sets `organ-part`;<br>• **`authorised(...)` gains a required `AuthorityBasisKind` argument** (no default: PD-2 forbids inference);<br>• the docblock lists the closed reason set, with transient or permanent marked, and says that `Authorised` is not a no-conflict statement (PD-1).<br>**`unknown()` and `notAuthorised()` take no basis kind:** no basis is established for them; `basisKind` is null on those answers |
+| **Application (compatibility adjustment, PD-2)** | `FunctionalOfficeAuthorityCheck.php:91` passes `AuthorityBasisKind::RegistrarRecord`, and `:124` passes `AuthorityBasisKind::Tenure`. **No other change to S3-1d-2. All existing values are unchanged** |
+| **Tests** | unit (Domain; Application with in-memory doubles and the existing test store); PostgreSQL in the isolated harness; existing guards |
 | **Documentation** | guide `developer_guide/governance/23_fwj_s2a_2_g4_read_side.md`; index row; evidence folder. **Administrator instructions: none** (no runtime path) |
 
-- **No migration, port, adapter, new binding, provider, route, or published-language baseline change** (PD-6 (b)).
-- **Both classes resolve through the existing port bindings**, as `FunctionalOfficeAuthorityCheck` does.
+- **No migration, port, adapter, new binding, provider, route or baseline change.** Both classes resolve through the existing port bindings.
 - **No other context is touched.**
+- **One test helper is added:** `GovernancePostgresTestCase` gains a helper to seed an **asserted** part. The existing `seedResolution` seeds worked-out parts only.
 
 ## 5. Out of scope
-- **Other slices:** S-2b, S-3, S-5, G-2 (independent, D-396 / D-400 (1)).
-- **S-4**, including the `MembershipAct` case and **the `AuthorityRequest` extension** (it currently refuses `partRef` for non-pushed acts; handed on, discovery §6).
-- **Not built:** search by package (PD-1 B); withdrawal or supersession; fingerprint canonicalisation or recomputation; an HTTP API.
+- **Other slices:**
+  - S-2b, S-3, S-5, G-2;
+  - **S-4**, including the `MembershipAct` case, the `AuthorityRequest` extension, the adapter, and the upper bound on d;
+  - **the by-package read** (under PD-1 A′, its own Governance slice before S-5).
+- **Not built:** withdrawal or supersession; fingerprint canonicalisation or recomputation; an HTTP API.
 - **Separate defect:** PBDIGIT-413.
 - **Unrelated work:** newsletter, forum, Membership and Geography work.
 
-## 6. Business invariants (each has a named test in §8)
+## 6. Business invariants (each has named tests in §9)
 | ID | Invariant | Source |
 |---|---|---|
-| **I-1** | One citation in, one part read. No search, no selection | D-397 (as read under PD-1 A) |
-| **I-2** | Only O's own records are read. Another organisation's resolution is indistinguishable from none | D-396; P-6 |
-| **I-3** | Boundary not closed: never Found, never Authorised, never NotAuthorised, only Unknown | D-357, D-366, D-216 (1) |
-| **I-4** | A part that cannot be read as an attestation is never Authorised | D-357 (fail-closed) |
+| **I-1** | One citation in, one part read. **Neither class can search:** both constructors depend only on `KnowledgeBoundaryQuery` and `ResolutionRepository` | D-397 (citation); PD-1 A′ |
+| **I-2** | Only O's own records are read. Another organisation's (r, p) is indistinguishable from none. A non-routed organisation raises an exception | D-396; P-6 |
+| **I-3** | Boundary not closed: only Unknown (never Found, Authorised or NotAuthorised) | D-357, D-366, D-216 (1) |
+| **I-4** | Attestation content that does not read is never Authorised: Unknown `basis-not-established` | D-357 |
 | **I-5** | Authorised only when P, fP, V and fV equal the part's exactly | D-397 |
-| **I-6** | Governance never computes a fingerprint and never compares the reference date with d | D-398 (TD-1, TD-2) |
-| **I-7** | Authorised only for worked-out or asserted competence: a gap gives Unknown, a contradiction NotAuthorised | D-300, D-181, D-202 (2), PD-3 |
-| **I-8** | d before `effectiveOn` gives NotAuthorised; d on or after it may authorise | PD-4 (2) |
-| **I-9** | No personal data or document evidence: no recorder, recording authority, procedure evidence, sitting date or minutes `evidenceRef` | PD-5 (a) |
-| **I-10** | A read records no Governance fact. The only write is the existing boundary close | D-202 (6)/(7), D-216 (1) |
-| **I-11** | An `Authorised` answer carries the §5.4 fields, enough for S-4 to build Membership evidence without parsing strings | D-202, D-355, PD-2 |
+| **I-6** | No fingerprint computation; no reference-date comparison | D-398 |
+| **I-7** | Worked out or asserted gives Authorised; a gap gives Unknown `competence-undetermined`; a contradiction gives NotAuthorised | D-300, D-181, D-202 (2), **PD-3 A (decided)** |
+| **I-8** | d ≥ `effectiveOn` **and** d ≥ the decision day; otherwise NotAuthorised (`part-not-yet-in-effect`, `before-decision`) | D-12, D-360 (3) by extension, **PD-4 rules 3 and 4 (decided)** |
+| **I-9** | Neither answer contains: the recorder, the recording authority, procedure evidence, the sitting's date or minutes `evidenceRef`, or other parts | PD-5 (a) |
+| **I-10** | A read records no Governance fact. The only write is the boundary close (the head row) | D-202 (6)/(7), D-216 (1) |
+| **I-11** | An organ-part Authorised answer carries `basisKind` = `organ-part` and every §5.4 field, including **`day` = d** | D-202, D-355, D-357, PD-2, PD-4 (1) |
+| **I-12** | A malformed request (an empty id or a negative day) throws `InvalidArgumentException` before any read; it is never answered "not found" | F-D |
+| **I-13** | C-1 and C-2 classify the same citation identically (found, not found, malformed content) | PAF-7 |
 
 ## 7. Contract
-As in discovery §5. **Reason vocabulary (fixed):**
-- `no-such-attestation` (every not-found cause, in both answers);
-- `basis-not-established`;
-- `boundary-not-closed`;
-- `attestation-does-not-match`;
-- `part-not-yet-in-effect`;
-- `competence-not-established` (contradiction);
-- `competence-undetermined` (gap, PD-3 (a)).
+As in discovery §5. **The reason set is closed**, as in the discovery §5.3 table (`boundary-not-closed`, `basis-not-established`, `competence-undetermined`, `no-such-attestation`, `attestation-does-not-match`, `part-not-yet-in-effect`, `before-decision`, `competence-not-established`), with transient and permanent marked.
 
-`history-not-kept` cannot occur: no τ is taken.
+**Contract obligations stated in the docblocks:**
+- both questions throw inside an open transaction;
+- `Found` is not authority;
+- consumers pass recomputed fingerprints.
 
-## 8. TDD sequence (one behaviour at a time; RED is shown and kept as evidence before each GREEN)
-1. **Domain** (I-5): `attests` is true for exact equality, and false when any single one of the four values differs. Four cases, plus case sensitivity.
-2. **Lookup** (I-3): boundary not closed gives Unknown(`boundary-not-closed`), and no resolution is read (a spy port).
-3. **Lookup** (I-2): r absent, p not in r, a malformed id, or another part type gives NotFound(`no-such-attestation`). **The same (r, p) recorded only in organisation A, asked by organisation B, also gives NotFound.**
-4. **Lookup** (I-9, I-11): a complete part gives Found with the six fields, `organRef`, `sittingRef` = `SittingRef::ref`, the days, `competenceKind`, `ruleRef`, `policyVersion` and `ruleFingerprint`.
-   - **Asserted:** the citation fingerprint. **Worked out:** null.
-   - **The guard:** a reflection guard on the answer's property names, **plus value checks** that no property equals the recorder, the recording authority, a procedure-evidence entry, the sitting's `evidenceRef` or its date.
-5. **Lookup** (I-4): an incomplete stored attest part (built through `Resolution::reconstitute`, which never re-checks, as `FunctionalOfficeAuthorityCheckTest` already does) gives Unknown(`basis-not-established`).
-6. **Authority** (I-3): boundary not closed gives Unknown.
-7. **Authority** (I-1, I-2): every not-found cause, including another organisation's (r, p), gives NotAuthorised(`no-such-attestation`).
-8. **Authority** (I-5): a mismatch in each of P, fP, V and fV gives NotAuthorised(`attestation-does-not-match`).
-9. **Authority** (I-8): d = `effectiveOn` − 1 gives NotAuthorised(`part-not-yet-in-effect`); d = `effectiveOn` is Authorised (inclusive).
-10. **Authority** (I-6):
-    - a reference date **later** than d, and one **earlier** than d, both stay Authorised: no comparison;
-    - a supplied fingerprint that is well formed but not the "sha256" of anything still matches if it equals the stored string: no computation.
-11. **Authority** (I-7):
-    - worked out gives Authorised, `ruleFingerprint` null;
-    - asserted gives Authorised, `ruleFingerprint` = the citation's;
-    - gap gives Unknown(`competence-undetermined`);
-    - contradiction gives NotAuthorised(`competence-not-established`).
-12. **Authority** (I-11): Authorised carries every field of discovery §5.4. `tenureRef` and `positionRef` are null; `resolutionRef` and `partRef` are set; `citation` equals `ruleRef (policyVersion)`.
-13. **Authority** (I-4): a malformed stored part gives Unknown(`basis-not-established`).
-14. **Additive check:** `AuthorityAnswer::authorised()` and the existing S3-1d-2 tests are unchanged and green, and the new properties are null on every existing path.
-15. **No fact recorded** (I-10): around each question, a counting double of the store records no write call other than the knowledge close. In PostgreSQL (step 16), the `gov_resolutions` and outbox row counts are unchanged.
-16. **PostgreSQL**, in the isolated harness (`GovernancePostgresTestCase`):
-    - **(a)** Found and Authorised round-trip in A;
-    - **(b)** routed to B (`$this->contexts[self::B]`), asking with B's own id for A's (r, p) gives NotFound or `no-such-attestation` (row 6);
-    - **(c)** asking with O = B while A is routed raises `NotTheRoutedOrganisation` (row 7, as in `PostgresFunctionalOfficeAuthorityTest::test_another_organisation_is_refused`);
-    - **(d)** a held head gives Unknown (the existing technique);
-    - **(e)** row counts unchanged (I-10).
-17. **Planted fault:** disable the match check; the I-5 tests must fail. Revert.
+## 8. TDD sequence (one behaviour at a time; RED shown and kept before each GREEN)
+| # | Level | Given / When / Then (summary) | Invariant |
+|---|---|---|---|
+| 1 | Domain | *Given* an attestation. *When* `attests` is asked with equal values, then with each one of the four changed (and a case change). *Then* true only for exact equality | I-5 |
+| 2 | Application | *When* either class is reflected. *Then* each constructor takes exactly `KnowledgeBoundaryQuery` and `ResolutionRepository` | I-1, I-10 |
+| 3 | Application | *Given* an empty `resolutionRef`, an empty `partRef` or `day` = -1. *When* either question is asked. *Then* `InvalidArgumentException`, and no boundary is closed (spy) | I-12 |
+| 4 | Lookup | *Given* the boundary is not closed. *Then* Unknown `boundary-not-closed`, and no resolution is read | I-3 |
+| 5 | Lookup | *Given* r unknown, p not in r, or p another type. *Then* NotFound `no-such-attestation` | I-2 |
+| 6 | Lookup | *Given* a complete asserted part, and separately a worked-out part. *Then* Found with the six fields, the organ, `sittingRef` = `SittingRef::ref`, the days, the kind and rule; `ruleDocumentFingerprint` = the citation's (asserted) or null (worked out) | I-9, I-11 (lookup) |
+| 7 | Lookup | *Then* no property **value** equals the recorder, the recording authority, a procedure-evidence entry, the sitting's `evidenceRef` or its date; the property names are guarded by reflection | I-9 |
+| 8 | Lookup | *Given* incomplete attestation content (built through `reconstitute`). *Then* Unknown `basis-not-established` | I-4 |
+| 9 | Authority | *Given* the boundary is not closed. *Then* Unknown | I-3 |
+| 10 | Authority | every not-found cause gives NotAuthorised `no-such-attestation` | I-1, I-2 |
+| 11 | Authority | a mismatch in each of P, fP, V and fV gives NotAuthorised `attestation-does-not-match` | I-5 |
+| 12 | Authority | *Given* decision day 40 and effective day 41. *Then* d = 40 gives `part-not-yet-in-effect`, d = 41 is Authorised. *Given* decision day 45 and a retroactive effective day 41. *Then* d = 43 gives `before-decision`, d = 45 is Authorised | I-8 |
+| 13 | Authority | a reference date later than d, and one earlier, both stay Authorised; a well-formed fingerprint string that hashes nothing still matches when equal | I-6 |
+| 14 | Authority | worked out gives Authorised (`ruleDocumentFingerprint` null); asserted gives Authorised (the fingerprint set); a gap gives Unknown `competence-undetermined`; a contradiction gives NotAuthorised `competence-not-established` | I-7 |
+| 15 | Authority | Authorised carries `basisKind` `organ-part`, `organRef`, `ruleRef`, `policyVersion`, `sittingRef`, **`day` = d**, `decisionDay`, `effectiveDay`, r, p, `closedThrough`, and `citation` = `ruleRef (policyVersion)`; `tenureRef` and `positionRef` are null. **A value guard as in step 7** | I-11, I-9 |
+| 16 | Authority | malformed stored content gives Unknown `basis-not-established` | I-4 |
+| 17 | Application | the same set of citations through C-1 and C-2: Found ⇔ not `no-such-attestation`; malformed content ⇔ `basis-not-established` in both | I-13 |
+| 18 | Regression | *Given* the existing editor-check scenarios. *When* they run after the two call sites pass their kind. *Then*:<br>• the resolution-part term gives `basisKind` `tenure`;<br>• the registrar-record term gives `registrar-record`;<br>• every existing asserted value is unchanged (`competenceKind`, `citation`, `resolutionRef`, …);<br>• the new nullable properties are null;<br>• `unknown()` and `notAuthorised()` answers have `basisKind` null.<br>**RED first:** add the `basisKind` assertions to the existing tests before the factory change | PD-2 compatibility |
+| 19 | PostgreSQL | (a) a worked-out part Found and Authorised in A; (b) **an asserted part round trip** (new seed helper): `ruleDocumentFingerprint` survives jsonb | I-11 |
+| 20 | PostgreSQL | (a) **routed to B** (`$this->contexts[self::B]`), asking with B's id for A's (r, p): `no-such-attestation`; (b) asking with O = B while A is routed: `NotTheRoutedOrganisation` (as `PostgresFunctionalOfficeAuthorityTest::test_another_organisation_is_refused`) | I-2 |
+| 21 | PostgreSQL | a held head (the existing technique): Unknown | I-3 |
+| 22 | PostgreSQL | **the whole `counts()` map is unchanged** around both questions; the `gov_decision_log_heads` row may be created or updated (documented) | I-10 |
+| 23 | PostgreSQL | asked inside an open transaction: `LogicException` (the contract) | contract |
+| 24 | Planted fault | disable the match; the I-5 tests fail; revert | I-5 |
 
 ## 9. Test matrix
 | Invariant | Steps |
 |---|---|
-| I-1 | 3, 7 |
-| I-2 | 3, 7, 16b, 16c |
-| I-3 | 2, 6, 16d |
-| I-4 | 5, 13 |
-| I-5 | 1, 8, 17 |
-| I-6 | 10 |
-| I-7 | 11 |
-| I-8 | 9 |
-| I-9 | 4 |
-| I-10 | 15, 16e |
-| I-11 | 4, 12 |
-| Regression | 14; the Governance Organisational unit suites; `PostgresFunctionalOfficeAuthorityTest` |
+| I-1 | 2, 10 |
+| I-2 | 5, 10, 20 |
+| I-3 | 4, 9, 21 |
+| I-4 | 8, 16 |
+| I-5 | 1, 11, 24 |
+| I-6 | 13 |
+| I-7 | 14 |
+| I-8 | 12 |
+| I-9 | 6, 7, 15 |
+| I-10 | 2, 22 |
+| I-11 | 6, 15, 19 |
+| I-12 | 3 |
+| I-13 | 17 |
+| Additive regression | 18; the Governance Organisational unit suites; `PostgresFunctionalOfficeAuthorityTest` |
 | Architecture | `ArchitectureRatchetTest`, `GovernanceOrganisationalPurityTest`, `GovernanceReconstitutionGuardTest` (the new classes call `findResolution` only) |
 
-**Given/When/Then (representative):**
-- **Authorised.** *Given* organisation A recorded resolution r by organ "board" at sitting "s-7", with attest part p for (pkg-001, fP, snap-001, fV), asserted competence citing provision "art. 9" version "v3" with fingerprint fR, effective from day 41, and the boundary is closed. *When* C-2 is asked (A, r, p, pkg-001, fP, snap-001, fV, 41). *Then*:
-  - the answer is Authorised, with `organRef` "board", `sittingRef` "s-7", `ruleRef` "art. 9", `policyVersion` "v3", `ruleFingerprint` fR;
-  - the decision and effective days are set, as are r, p and `closedThrough`;
-  - `tenureRef` and `positionRef` are null, and no person's identity is returned.
-- **Mismatch.** *When* asked with fP′ ≠ fP. *Then* NotAuthorised `attestation-does-not-match`.
-- **Another organisation.** *Given* the part exists only in A. *When* B, routed to its own database, asks for (r, p). *Then* `no-such-attestation`, exactly as for a missing part.
-- **Boundary not closed.** *Given* the head is held. *When* either question is asked. *Then* Unknown `boundary-not-closed`.
-- **Not yet in effect.** *When* asked for day 40. *Then* NotAuthorised `part-not-yet-in-effect`.
-- **No date comparison.** *Given* reference date 2027-01-01. *When* asked for day 41. *Then* Authorised.
-- **Declared gap.** *Given* the part's competence is a declared gap. *When* C-2 is asked. *Then* Unknown `competence-undetermined`; never Authorised.
+**Published-language constraint:** no test changes the baseline (PD-6 (b)). The ratchet run shows no new A-3 row.
 
 ## 10. Integration approach
-- **No new binding.** Both classes resolve through the existing port bindings. The consumers (S-4 adapter, S-5 coordinator) use them later.
-- **One branch and one worktree**, for example `governance/fwj-s2a-2-g4-read-side`.
+- **No new binding:** the classes resolve through the existing port bindings.
+- **One branch and one worktree.**
 - **Commits:** one implementation commit, plus evidence and the guide.
-- **Then:** an independent review; a merge only on the Principal's authorisation; the post-merge gate.
+- **Then:** an independent implementation review; a merge only on the Principal's authorisation; the post-merge gate.
 
-## 11. Architecture gates
-- A-1 … A-3 with no new rows; Governance Organisational purity; the reconstitution guard.
+## 11. Downstream constraints recorded (not built)
+- **S-4:**
+  - extend `AuthorityRequest` for `record-attested-membership` with (r, p) and P, fP, V, fV, relaxing the pushed-only `partRef` invariant for this act;
+  - pass **recomputed** fingerprints;
+  - map `evaluatedFor` = `day`, `checkedAt` = the consumer's clock, evidence = [`sittingRef`, `ruleDocumentFingerprint` if present, `decisionDay`, `closedThrough`], the reason unchanged;
+  - **bound d by the recording time (D-205 (1))**;
+  - ask outside a transaction;
+  - mind the throughput (one boundary write per row).
+- **S-5:**
+  - recompute fingerprints;
+  - **refuse across conflicting attestations, using the by-package read that PD-1 A′ requires before S-5**;
+  - re-ask C-2 at execution (a race after the boundary closed);
+  - decide who may run an import.
+- **The by-package Governance slice (under PD-1 A′):** its own plan and go; whether C-2 also refuses on a conflict is decided there.
+
+## 12. Architecture gates
+- A-1 … A-3 with no new rows; purity; the reconstitution guard.
 - **After the merge, the full Architecture suite in the main tree:** only the known PBDIGIT-358 failures.
 
-## 12. Evidence
+## 13. Evidence
 `docs/publicdigit/governance/evidence/<date>-fwj-s2a-2/`:
 - RED and GREEN per step group; the planted fault;
 - the PostgreSQL harness run (image digest, commit); the unit regression; the guards;
-- the tested-diff hash (F-7 practice from S-2a-1);
+- the tested-diff hash;
 - SHA256SUMS; personal paths redacted.
 
-## 13. Acceptance criteria
-- I-1 … I-11 are each shown by the named steps in §9.
-- The existing tests are unchanged and green.
-- No out-of-scope file is touched (the diff is checked).
+## 14. Acceptance criteria
+- I-1 … I-13 are each shown by the named steps (§9).
+- The existing tests are green; the additive regression passes (step 18).
+- The diff touches only §4 files.
 - The guide and evidence are complete.
 - The independent implementation review is ACCEPTABLE.
-- The post-merge Architecture suite matches the baseline.
+- The post-merge Architecture suite equals the baseline.
 
-## 14. Risks
+## 15. STOP conditions
+**Stop and report, without changing direction, if:**
+- a new port, rule, migration or binding becomes necessary;
+- the Principal's decisions (§1) cannot be implemented as stated;
+- **PQ-2 is recorded other than as approved (option A, non-negative ordinals from 0001-01-01), or PL-13 is recorded with day semantics that differ from the ordinals used here.** S-2a-2 only compares and echoes ordinals and never converts (D-356);
+- an existing published value or test would change, beyond `basisKind` and the two named call sites of `authorised()`;
+- **`authorised()` has a caller other than `FunctionalOfficeAuthorityCheck.php:91` and `:124`;**
+- any S-4, S-5 or by-package work is needed to make a test pass.
+
+## 16. Risks
 | Risk | Mitigation |
 |---|---|
-| PD-1 A narrows D-397 (cross-attestation conflicts undetectable) | an explicit Principal confirmation (PD-1); S-5 recomputes against its own immutable package; B remains available |
-| PD-2 (i) grows the published `AuthorityAnswer` shape | nullable additions only; existing factories and values unchanged (step 14); docblock states the two shapes |
-| PD-3 (a) diverges from the editor check | recorded as an observation; S3-1d-2 is not changed here |
-| A consumer misreads `Unknown` as a refusal | published docblock and guide: proceed no further, record no refusal (D-181) |
-| Corrections are persisted later (P-9) | a constraint stated in the guide |
-| Scope creep (search, S-4) | §5; stop and ask if a new port, rule or migration becomes necessary |
+| PD-1 A′ leaves S-5 blocked until the by-package slice exists | a recorded prerequisite; it keeps D-397 intact; the plan states it |
+| A required `basisKind` argument changes `authorised()`'s signature | **no consumer exists outside Governance** (discovery P-17a); two named call sites; step 18 proves the existing values unchanged; STOP if another caller appears |
+| PD-3 A diverges from the editor check | an observation; S3-1d-2 unchanged except for the two call sites |
+| A consumer misreads `Unknown` | the published reason set marks transient and permanent; the guide |
+| Corrections are persisted later | a constraint in the guide (stored answers remain as historic evidence) |
+| The ordinal origin is unrecorded (PQ-2) | it does not affect S-2a-2 (comparison only); the STOP condition (§15); recording it is a prerequisite of P3 and S-4 |
+| The S-5 prerequisite (PD-1 A′) is lost before S-5 is planned | **record it in the register** with PD-1 … PD-6; this plan and the discovery §6 state it |
 
-## 15. Unresolved Principal decisions
-PD-1 … PD-6 (discovery report §9). *(Rev 1's PD-7 is withdrawn: decided by D-396 and D-400 (1).)*
+## 17. Open decisions
+**None in this slice** (PD-1 … PD-6 decided, discovery §9.1).
 
-## 16. Sequencing (no time estimates)
-1. Principal decisions PD-1 … PD-6.
-2. Plan revision if needed, then acceptance and GO.
-3. Steps 1–15 (unit).
-4. Step 16 (PostgreSQL).
-5. Step 17 (planted fault).
-6. Guide and evidence.
-7. Independent implementation review.
-8. Acceptance, merge, post-merge gate.
+**Still pending, outside the slice:**
+- recording PQ-2 (before P3 and S-4);
+- the by-package Governance slice, including whether C-2 should refuse on a conflict (before S-5).
 
-## 17. Progress
-- [x] Discovery and design (rev 1)
-- [x] Independent plan review (`f3489aff3`: READY WITH NON-BLOCKING FINDINGS)
-- [x] Rev 2 addressing F-1 … F-16
-- [ ] PD-1 … PD-6 decided
+## 18. Review gates and sequencing (no time estimates)
+1. ~~The Principal's decisions PD-1 … PD-6~~ (done, 2026-11-27).
+2. ~~Recording them in the register~~ (done: D-403 … D-408).
+3. An optional fresh delta review of rev 4.
+4. Plan acceptance; explicit GO.
+5. Steps 1–18 (unit).
+6. Steps 19–23 (PostgreSQL).
+7. Step 24 (planted fault).
+8. Guide and evidence.
+9. Independent implementation review.
+10. Acceptance, merge, post-merge gate.
+
+## 19. Progress
+- [x] Discovery (rev 1)
+- [x] First independent review (`f3489aff3`) → rev 2
+- [x] Architecture challenge (`60d6981f8`) → rev 3
+- [x] PD-1 … PD-6 decided by the Principal (2026-11-27) → rev 4
+- [x] PD-1 … PD-6 recorded in the register (D-403 … D-408)
 - [ ] Plan accepted; GO
 
-## 18. Next actions
-The Principal answers PD-1 … PD-6. **No implementation until a GO.**
-
-**Traceability:** D-181, D-202, D-216, D-300, D-355, D-357, D-366, D-396 … D-402 · discovery report rev 2 · independent review `f3489aff3` · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md` · S-2a-1 plan §21.
+**Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · U-1 brief · TC-9 · discovery report rev 4 · reviews `f3489aff3`, `60d6981f8` · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.
