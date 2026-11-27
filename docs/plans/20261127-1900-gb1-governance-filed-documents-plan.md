@@ -1,6 +1,6 @@
 # Plan: GB-1 — Governance's filed documents (the `FiledDocuments` adapter and its development/test binding)
 
-**Status:** CANDIDATE, Rev 1, 2026-11-27, Session A · **NOT APPROVED** · planning authorised by D-429 (3); **code NOT authorised**
+**Status:** Rev 1 **APPROVED (D-431, 2026-11-27)**. G-1, G-2 and G-3 are approved as recommended. G-4 is approved on condition: the sufficiency of the D-288 production lock is verified as an acceptance criterion. **Implementation AUTHORISED** for dev/test, test-first, synthetic data only. Not started yet.
 **Story:** PBDIGIT-420 (created with this plan) · **Parent:** PBDIGIT-419 (S-6c needs GB-1) · **Master plan:** rev 4 (D-411) gate GB-1, §4
 
 ## 1. Objective
@@ -82,7 +82,8 @@ Let the founding registrar's records be made **outside tests**, in development a
 
 ## 8. Task checklist
 - [x] Discovery (§2); risk tier R2 (§4)
-- [ ] Principal: Q-G1 … Q-G3; plan approval; GB-1 go
+- [x] Principal: Q-G1 = store the bytes, Q-G2 = TD-1, Q-G3 = include the binding; plan approved; GB-1 go (**D-431**)
+- [ ] Acceptance criterion added by D-431 (G-4): verify, with evidence, that the existing D-288 production lock prevents GB-1 from being enabled in production
 - [ ] RED → GREEN → review → acceptance → merge
 - [ ] S-6 plan Rev 2 (S-6c, S-6e) can then be written in detail
 

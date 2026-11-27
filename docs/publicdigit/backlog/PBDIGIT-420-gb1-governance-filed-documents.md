@@ -23,7 +23,7 @@ A party's founding rests on two documents: its **statutes**, and the **decision 
 
 ## Progress
 - [x] Discovery; plan Rev 1 written
-- [ ] Plan approved; go
+- [x] Plan approved; go (**D-431**, 2026-11-27): G-1 … G-3 as recommended; G-4 requires verifying the D-288 production lock
 - [ ] Implemented → accepted → merged
 
 **Traceability:** D-101, D-148, D-288, D-340, D-398, D-411, D-429 · PBDIGIT-419.
