@@ -256,11 +256,22 @@ Make the first working journey's founding step work in development and test, for
   - the submission reaches the dedicated process on its **standard input** only;
   - founding step 6 is a **mode of the existing** `platform:prepare-organisation-database` command, so the "only this command is the dedicated process" guard stays intact;
   - the Governance and Identity adapters are **one class each** (two in all), to keep the import exceptions to 11.
-- [ ] S-6c-1 independent review → acceptance → merge → main-tree verification.
+- [x] S-6c-1 independent review: ACCEPT WITH CHANGES, no blocker (`docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6c1-independent-implementation-review.md`).
+- [x] **S-6c-1 review findings fixed** on the same branch (the Principal's go: "fix S-6c-1"), commit `b304d778d`; evidence 26–35; tested-code hash `cbd946f8…` = committed:
+  - S6c1-1: a per-organisation session advisory lock on the central connection around the whole step; a second run is refused at once;
+  - S6c1-2: Identity's `bootstrap-redeemed` / `reference-bound` answered "already redeemed", and the step settles;
+  - S6c1-3, -4, -6 … -9, -11, -12 fixed; S6c1-10 partly (year ≥ 1; no structured error line); S6c1-13 → PBDIGIT-422;
+  - tests: end-to-end 8 + Identity adapter 4; PostgreSQL regression 330; planted faults P1 … P3 caught.
+- **Differences from the approved S-6c-1 row, recorded for the Principal (review S6c1-5; no code change asked, the Principal decides at acceptance):**
+  1. the row names `FoundOrganisation::recordFoundingRecords(TenantId, FoundingSubmission)`; a **separate application service `RecordFoundingRecords`** was built instead (the administrator's side), keeping `FoundOrganisation`'s steps 1–3 and 7 unchanged;
+  2. D-433 Q-4 names **one `FoundingRecords` port**; the implementation has **six consumer-owned ports** (`FounderDocuments`, `FoundingRegistrars`, `RegistrarReferences`, `BootstrapClaims`, `FoundingStepLog`, `RegistrarCodeDelivery`; plus `SyntheticPilots` and `FoundingRecordsProvisioner`), each answered by one of the two adapters or by provisioning's own infrastructure;
+  3. §14.3 places `FoundingSubmission` in **Domain**; it sits in **Application** (it is a transport of the request, holding bytes and an address that never persist; no invariant of the organisation lives in it).
+- [ ] The Principal's acceptance of S-6c-1 (D-434) → merge → main-tree verification.
 - [ ] S-6c-2, S-6e-1, S-6e-2: each needs its own go.
 
 ### 14.7 Next actions
-1. **The Principal decides Q-1 and Q-4 … Q-8**, and approves Rev 2 or asks for changes.
-2. On approval: S-6c-1 in its own worktree, RED first.
+1. ~~The Principal decides Q-1 and Q-4 … Q-8~~ (done: D-433).
+2. ~~S-6c-1 in its own worktree, RED first~~ (done; reviewed; findings fixed, `b304d778d`).
+3. **The Principal accepts S-6c-1 (D-434) or asks for changes**, including the three recorded differences in §14.6a; then merge and main-tree verification.
 
 **Traceability (Rev 2):** D-113, D-148, D-166, D-175, D-176, D-179, D-233, D-244, D-288, D-363, D-376, D-381, D-391, D-392, D-413, D-416, D-427 … D-432 · I-TDD-02 §9.2–9.4 · Platform design F-02, F-03 · story PBDIGIT-419.

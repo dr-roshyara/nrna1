@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `2b1766020` (2026-11-27): docs(eks): EKS-83 DONE — risk tier R2 (package.json; commission as EP-01 plan), disposition of GF-1/2/3, NF-9, NF-12, EF-5, EF-8 and review §6 (a)-(c) (sources-opened deferred to EKS-85, not observable here), end-to-end evidence, recorded mutation run (control 134 passed; 11/11 killed; exact changes), residual risks; EKS-85 carries the agent-use note; index, context and session log (EKS-83) |
-| Commits | 389 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
+| HEAD | `ea184ba6a` (2026-11-27): docs(eks): EKS-92 DONE — disposition of JF-1 (two layers: source rejection of lone surrogates, explicit delivery boundary with observation v2 "prepared"/"output_failed" and `contained`), JF-2, JF-3, JF-4, JF-6, JF-7, JF-8; recorded mutation run (control 171 passed; 11/11 killed; exact changes); real-CLI evidence; remaining risks (not transactional); independent review requested; index, context and session log (EKS-92) |
+| Commits | 408 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 26 (count only) |
 | Next free decision number | D-434 |
-| Backlog items | 267: open 166 · done 65 · other 36 |
+| Backlog items | 268: open 166 · done 65 · other 37 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -119,7 +119,8 @@
 - [x] **S-6 plan Rev 2 written** (plan §14): S-6c-1, S-6c-2, S-6e-1, S-6e-2; Principal decisions Q-1, Q-4 … Q-8 pending
 - [x] Rev 2 **approved (D-433)**
 - [x] **S-6c-1 (founding step 6) implemented test-first** in worktree `../nrna1-s6c1` (`64dcb8e03`, evidence `9b64e6a57`): end-to-end 4 and PostgreSQL regression 323 OK; planted faults F1 … F7 caught
-- [ ] S-6c-1 independent review → acceptance → merge
+- [x] S-6c-1 independent review (ACCEPT WITH CHANGES, no blocker); **all findings fixed** (`b304d778d`, evidence 26–35): one founding run per organisation, settles after redemption; PostgreSQL regression 330 OK; planted faults P1 … P3 caught
+- [ ] S-6c-1: the Principal's acceptance (D-434) → merge → main-tree verification
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -310,6 +311,11 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): S-6c-1 review findings fixed** on branch `platform/s6c1-founding-step-6` (`b304d778d`; evidence 26–35; tested-code hash = committed).
+  - **Majors:** one founding run per organisation at a time (a per-organisation advisory lock; a second run is refused at once, S6c1-1); step 6 settles once the registrar has redeemed (S6c1-2).
+  - **Others:** no code requested without a delivery; no address in the code file; submission bytes and address out of dumps; guards for the context binding; log, codec and changed-submission tests. S6c1-10's structured error line not introduced (stated).
+  - **Tests:** end-to-end 8 + Identity adapter 4; PostgreSQL regression 330 OK; worktree Architecture: no failures (72 connection errors, the baseline). **Not accepted, not merged:** the Principal decides (D-434), including three recorded plan differences (plan §14.6a).
 
 - **2026-11-27 (PBDIGIT-419; Session A): D-433 (S-6 Rev 2 approved). S-6c-1, founding step 6, implemented test-first in a worktree** (branch `platform/s6c1-founding-step-6`, 5 commits + evidence `9b64e6a57`).
   - **What:** provisioning files the founding documents (GB-1), gets the registrar's reference R, records the founding registrar as R, logs the op id, issues and delivers the one-time code (development file delivery, `.test` only).

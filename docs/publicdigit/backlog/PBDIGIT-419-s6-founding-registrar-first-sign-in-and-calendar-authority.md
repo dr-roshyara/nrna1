@@ -77,7 +77,11 @@
   - **majors:** S6c1-1 (two concurrent runs can leave only a revoked code marked delivered) and S6c1-2 (a crash between delivery and markDelivered, then redemption, makes step 6 refuse for ever);
   - **minors:** 7; **nits:** 3;
   - **observation S6c1-13** moved to **PBDIGIT-422** (reissue after an unredeemed expiry).
-- [ ] S-6c-1 findings fixed (needs the Principal's go) → acceptance → merge → main-tree verification
+- [x] S-6c-1 findings fixed (the Principal's go), branch commit `b304d778d`, evidence 26–35, tested-code hash `cbd946f8…` equal to the committed code:
+  - S6c1-1: one founding run per organisation (advisory lock; a second run refused at once); S6c1-2: settles once the registrar has redeemed;
+  - all minors and nits fixed, except S6c1-10's structured error line (stated limitation); S6c1-5's three differences recorded in plan §14.6a for the Principal;
+  - PostgreSQL: end-to-end 8, Identity adapter 4, regression 330 passed; planted faults P1 … P3 caught.
+- [ ] The Principal's acceptance (D-434) → merge → main-tree verification
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
