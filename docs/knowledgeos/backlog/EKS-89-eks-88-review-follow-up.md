@@ -118,3 +118,15 @@ A targeted sample of 10 mutants, not exhaustive. The script that ran it is kept 
 - NF-3, NF-5 and NF-6 remain (nits);
 - NF-9 (YAML dates) and NF-12 must be handled in EKS-83;
 - the EKS-89 changes are not independently reviewed.
+
+## Independent review (2026-11-28)
+
+`docs/eks/architecture/brainstorming/20261128-0100-eks-89-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human).
+
+**Correction of this story's claims:**
+- **"P4 … is covered by mutant NF-2a" is NOT true** (EF-1, reproduced). NF-2a mutates the precedence, not the extent of "elsewhere". The acceptance criterion "P4 killed" is **unmet**.
+  - Fault R6 survives and would issue a briefing for the wrong context when a reference is held by two other packages.
+- **"Deterministic" echo:** true in the code, but **untested** (EF-3, fault R4 survives).
+- **"JSON-serialisable" echo:** holds only for Python's lenient JSON dialect; NaN and infinity are not strict JSON (EF-2).
+
+**Follow-up:** EKS-90 (not authorised). The story stays DONE as delivered, with these corrections.

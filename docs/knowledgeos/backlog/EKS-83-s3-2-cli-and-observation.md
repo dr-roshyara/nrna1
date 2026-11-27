@@ -62,3 +62,8 @@ Make the briefing callable, and record every request as evaluation evidence.
 
 - **NF-9:** the briefing carries every raw value. Unquoted YAML dates or timestamps arrive as date objects, so the CLI's JSON serialisation must handle them, or the package must quote them.
 - **NF-12:** the output's `package` section is the raw package record. The context is at `package.scope.context` (and at the top-level `context`); there is no `package.context`.
+
+## Notes from the EKS-89 review (2026-11-28). Planning only; not authorised
+
+- **EF-5:** the request echo describes mappings with `str(k)` keys, which can collide. Acceptable for a description; the CLI should not rely on the echo round-tripping.
+- **EF-8:** self-referential or very deeply nested input raises `RecursionError` in `_echo` and `_copy`. The CLI builds requests from arguments, which cannot nest, so it is low risk; handle it at the CLI boundary if needed.
