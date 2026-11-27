@@ -1062,3 +1062,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Reported [R]** (the Professor's commit `82ec6bdab`, 2026-11-27, §9.22.6): "Decided (the Principal, 2026-11-27): \"Req's call identity: (b) per state.\""
 - **Not yet confirmed to the Governance Engineer** in the Principal's own words; recorded as reported. On confirmation, this addendum is marked confirmed.
 - **Consequence as stated in the book (Ded, by L-mono):** laws 7, 8, 10a and law 6's edit ban are not forced by Req; they stay axioms of P (A_T), held as premises.
+
+## Addendum 2026-11-27T20:12:22Z: deliverable 1 retyped, option (ii) (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve" — on the line proposed by the Governance Engineer after theory turn 2 (`review/DERIVATION-CHAIN-TURN/SETTLEMENT.md`; §9.22.6).
+- **Approved line (for the Professor):** "Deliverable 1 (primitives): option (ii). The primitives are the record's kinds and fields with the axiom set A_T; the concepts are kept as an index over them. Primitive minimality means field minimality (settled for Req's core by Question O (c)) and the independence of A_T's members (open). The class K beside W and App is accepted."
+- **Precedent:** the T9-02 deliverable ruling (2026-11-02). `RESEARCH-PURPOSE.md` is the Professor's record; any change to it follows from this decision as a consequence.
+- **Status:** binding on the Professor once sent (not yet reported).
