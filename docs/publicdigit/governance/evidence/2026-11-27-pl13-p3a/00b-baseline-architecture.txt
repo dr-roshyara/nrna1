@@ -1,0 +1,5 @@
+Baseline, Architecture suite in the worktree (no .env and no database, by rule: the worktree never receives .env).
+All errors are database-connection errors (counted below); the main-tree post-merge run is the authoritative baseline (4 known PBDIGIT-358 failures).
+Tests: 391, Assertions: 2345, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Errors by cause:
+     72 Illuminate\Database\QueryException: SQLSTATE[08006] [7] connection to server at 

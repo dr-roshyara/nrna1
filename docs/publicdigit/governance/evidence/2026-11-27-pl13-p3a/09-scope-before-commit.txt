@@ -1,0 +1,12 @@
+ M .claude/CONTEXT-publicdigit.md
+ M bootstrap/cache/services.php
+ M developer_guide/governance/00_index.md
+ M docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md
+ M docs/publicdigit/DEVELOPMENT-STATUS.md
+ M docs/publicdigit/backlog/PBDIGIT-416-pl-13-p2-p3-organisation-calendar-store-and-governance-day.md
+ M docs/publicdigit/implementation-roadmap.md
+?? app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php
+?? developer_guide/governance/24_pl13_p3a_governance_days.md
+?? docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/
+?? tests/Architecture/GovernanceDayConversionGuardTest.php
+?? tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/

@@ -39,7 +39,8 @@
 - [x] Focused independent review of Rev 2.2 (ACCEPT WITH CHANGES) → Rev 2.3
 - [x] D-420 recorded (the two-phase `UnitsAsAt` contract; register §11.219, 2026-11-27)
 - [x] Plan accepted: Rev 2.3, **D-421** (2026-11-27). Implementation NOT authorised
-- [ ] P3a go → accepted
+- [x] P3a go (the Principal, 2026-11-27) → **implemented and tested in worktree branch `governance/pl13-p3a-governance-days`** (guide `governance/24`; evidence `docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/`)
+- [ ] P3a independent review → Principal acceptance → merge (each separately authorised; **merge NOT authorised**)
 - [ ] P2 go → accepted
 - [ ] P3b go → accepted
 

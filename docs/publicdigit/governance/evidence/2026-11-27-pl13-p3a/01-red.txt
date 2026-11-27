@@ -1,0 +1,171 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEFFFFFFFFFFFEFFEEEFF...                                  32 / 32 (100%)
+
+Time: 00:00.329, Memory: 18.00 MB
+
+There were 14 errors:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_day_zero_is_the_first_of_january_of_year_one
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:41
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_the_unix_epoch_is_day_719162
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:47
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_consecutive_dates_are_consecutive_days_across_month_and_year_ends
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:54
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "ordinary date" (2026, 1, 15)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "leap day, divisible by 4" (2024, 2, 29)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "leap day, divisible by 400" (2000, 2, 29)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "first leap day of the calendar" (4, 2, 29)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "day after a century non-leap February" (1900, 3, 1)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+9) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "Gregorian reform date (proleptic, no gap)" (1582, 10, 10)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+10) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "last day of a leap year" (2024, 12, 31)
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:76
+
+11) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_the_last_supported_date
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:109
+
+12) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_over_the_first_years_and_their_leap_days
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:130
+
+13) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_around_century_and_quadricentennial_boundaries
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:141
+
+14) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_sampled_across_the_whole_range
+Error: Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found
+
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:151
+
+--
+
+There were 15 failures:
+
+1) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "29 February of a century non-leap year" (1900, 2, 29)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+2) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "29 February of an ordinary year" (2023, 2, 29)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+3) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "31 April" (2026, 4, 31)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+4) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "30 February" (2024, 2, 30)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+5) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "day 0" (2026, 1, 0)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+6) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "day 32" (2026, 1, 32)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+7) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "month 0" (2026, 0, 1)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+8) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "month 13" (2026, 13, 1)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+9) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "year 0" (0, 1, 1)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+10) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "negative year" (-1, 1, 1)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+11) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_an_invalid_or_unsupported_date_is_refused_never_normalised with data set "year 10000" (10000, 1, 1)
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:103
+.
+
+12) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_a_day_after_the_last_supported_date_is_refused
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:117
+.
+
+13) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_a_negative_day_is_refused
+Failed asserting that exception of type "Error" matches expected exception "InvalidArgumentException". Message was: "Class "App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays" not found" at
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php:124
+.
+
+14) Tests\Architecture\GovernanceDayConversionGuardTest::test_only_the_canonical_conversion_contains_the_governance_day_offset_or_calendar_functions
+A Governance Day conversion outside GovernanceDays (I-2, D-356):
+app/Contexts/Membership/Application/Organisational/Ports/StorableValidTime.php: offset 719_162 on line 25
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'app/Contexts/Membership/Application/Organisational/Ports/StorableValidTime.php: offset 719_162 on line 25',
++]
+
+<worktree>/tests/Architecture/GovernanceDayConversionGuardTest.php:71
+
+15) Tests\Architecture\GovernanceDayConversionGuardTest::test_the_canonical_conversion_and_every_allowlisted_file_exist
+the guard names a file that does not exist (stale guard): app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php
+Failed asserting that file "<worktree>/app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php" exists.
+
+<worktree>/tests/Architecture/GovernanceDayConversionGuardTest.php:78
+
+ERRORS!
+Tests: 32, Assertions: 25, Errors: 14, Failures: 15.

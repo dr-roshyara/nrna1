@@ -142,7 +142,8 @@
 - [x] Focused independent review of Rev 2.2: ACCEPT WITH CHANGES, no blocker (`961a3d816`)
 - [x] Rev 2.3 (2026-11-27): R2-1 … R2-10 addressed (text and specification only); a draft decision for D-420 (the two-phase port replaces D-297 (3)'s shape and binds S4) is in plan §16
 - [x] **The Principal accepted the plan (D-421) and recorded the two-phase `UnitsAsAt` contract (D-420)**, 2026-11-27
-- [ ] **Next: a separate go for P3a** (the pure date ↔ `Day` conversion; no database; independent of DB-4)
+- [x] **P3a go** (2026-11-27). `GovernanceDays` is **implemented and tested in a worktree** (branch `governance/pl13-p3a-governance-days`; guide `governance/24`).
+- [ ] **P3a:** independent review → Principal acceptance → merge (**merge NOT authorised**). P2 and P3b NOT authorised
 - [ ] Principal accepts or rejects the plan
 - [ ] Separate go per slice (P3a, P2, P3b)
 
@@ -235,6 +236,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): PL-13 P3a implemented test-first in a worktree** (branch `governance/pl13-p3a-governance-days`).
+  - **What:** `GovernanceDays::dayOf` / `dateOf` in Governance Application/PublishedLanguage (D-412, D-415), plus the I-2 guard.
+  - **Tests:**
+    - RED, then GREEN: 37 tests, 11 479 assertions;
+    - the planted +1 offset fails 13 of 27 conversion tests; restored, with the hashes verified;
+    - Governance new-model unit: 621 OK;
+    - worktree Architecture: 396 tests, with the same 72 database-connection errors as the baseline (a worktree has no `.env`).
+  - **Status:** independent review pending; Principal acceptance pending; **merge NOT authorised**; P2 and P3b NOT authorised.
 
 - **2026-11-27 (PBDIGIT-416; Session A): D-420 and D-421 recorded.**
   - **D-420:** the two-phase `UnitsAsAt` contract.

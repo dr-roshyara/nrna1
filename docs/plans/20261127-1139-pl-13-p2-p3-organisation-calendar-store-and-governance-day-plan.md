@@ -509,7 +509,8 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 - [x] Focused independent review of Rev 2.2 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; R2-1 … R2-5 minor, R2-6 … R2-10 nits; R2-5 asks for the port-shape change to be recorded as a decision — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-2-focused-independent-review.md`
 - [x] Rev 2.3 addressing R2-1 … R2-10 (this revision; §17), with the draft decision in §16
 - [x] Plan accepted (**D-421**) and the two-phase port recorded as **D-420** (the Principal, 2026-11-27; register §11.219)
-- [ ] Per-slice go (P3a, P2, P3b: each separately)
+- [x] P3a go (the Principal, 2026-11-27) → implemented and tested in worktree branch `governance/pl13-p3a-governance-days` (guide `governance/24`); **independent review and acceptance pending; merge NOT authorised**
+- [ ] P2 go; P3b go (each separately)
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
 | Finding | Resolution | Where |

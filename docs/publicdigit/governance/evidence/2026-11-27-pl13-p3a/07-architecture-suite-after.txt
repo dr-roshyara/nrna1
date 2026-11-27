@@ -1,0 +1,9 @@
+Architecture suite in the worktree after P3a (no .env / no database, as the baseline 00b):
+Tests: 396, Assertions: 2358, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Errors by cause:
+     72 Illuminate\Database\QueryException: SQLSTATE[08006] [7] connection to server at 
+Failures (non-error) listed:
+Same failing test ids as the baseline?
+IDENTICAL
+New P3a guard in the suite:
+0
