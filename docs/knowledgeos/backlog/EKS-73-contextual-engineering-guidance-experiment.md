@@ -1,7 +1,7 @@
 # EKS-73 — Contextual engineering guidance experiment (does PKS + EKS context improve an agent's engineering decision?)
 
 **Raised:** 2026-11-27 · **Source:** the Principal DDD Architect's review of the EKS/PKS validation design, *"APPROVE WITH REVISIONS"* (accepted by the Principal) · **Class:** validation experiment (no tooling, no code)
-**Status:** **PREPARED** 2026-11-27 (protocol written) · **awaiting the Principal:** task, two or three arms, blind comparison
+**Status:** **RUN 1 DONE** 2026-11-27 (grounding retrospective replay; result inconclusive on known errors, supportive on decision quality) · **awaiting the Principal:** the variance check (report §8). The prospective S-3 design (protocol) is **not run**
 **Protocol:** `docs/eks/architecture/brainstorming/20261127-1406-contextual-engineering-guidance-experiment-protocol.md`
 
 ## The problem, in business terms
@@ -26,3 +26,15 @@ EKS and PKS contain knowledge, but it has not been shown that this knowledge, wh
 ## Traceability
 
 Gap analysis `20261127-1350-eks-vision-to-implementation-gap-analysis.md` §4 · related `EKS-74` (deferred) · plan rev 3 (`06b05f471`).
+
+## Run 1: grounding retrospective replay (authorised 2026-11-27)
+
+- **Authorised by:** the Principal DDD Architect's *"EKS Grounding Retrospective Replay"*, accepted by the Principal. It replaces this story's first run (synthesis `20261127-1450-…` §14). Context cards are temporary experiment material (P-2: no permanent practice).
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1500-eks-73-grounding-retrospective-replay-report.md` · **evidence:** `…-1500-eks-73-grounding-replay-evidence.md`.
+- **Result:** neither ungrounded arm repeated its historical error; a blind evaluator preferred the grounded plan in both cases (20 vs 16; 20 vs 18), clearly in case 1 (D-160 cutover framing). One run per arm: variance not controlled.
+- [x] Historical isolation (worktrees at `322ba6780`, `b151b4c24`; 0 live-repository tool calls; worktrees unmodified).
+- [x] Two cards, manual, pointers only, under one hour.
+- [x] Four plan-only arms; blind evaluation; cost recorded.
+- [ ] The Principal's decision on the variance check (report §8).
+
+**Discovered work (records only):** `PBDIGIT-417` (missing renewal-reminder mailable); `EKS-75` (classifier fails open on absolute paths); PBDIGIT-415 further finding (status vocabulary).

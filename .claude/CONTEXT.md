@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-73 run 1 (grounding retrospective replay) DONE; awaiting the Principal
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1500-eks-73-grounding-retrospective-replay-report.md` (+ evidence file).
+- **Result:** no ungrounded arm repeated its known error (criterion did not discriminate); blind evaluator preferred the card arm in both cases (case 1 clearly: D-160 cutover framing). One run per arm.
+- **Next (Principal):** approve a variance check (case 1, two more runs per arm) or stop. No card practice, tooling or standard. Discovered: EKS-75 (classifier absolute paths fail open), PBDIGIT-417.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-73 contextual-guidance experiment PREPARED; EKS-74 DEFERRED
 
 - **Protocol:** `docs/eks/architecture/brainstorming/20261127-1406-contextual-engineering-guidance-experiment-protocol.md` (the Principal DDD Architect's *APPROVE WITH REVISIONS*).
