@@ -1,10 +1,19 @@
 # First working journey S-2a-2: G-4 read side (lookup and `record-attested-membership` authority answer), implementation plan
 
 ## 1. Status
-**ACCEPTED (rev 6), and IMPLEMENTED for development and test (D-409, 2026-11-27).** Implementation was authorised for S-2a-2 only, within §4.
-- **Implemented** on branch `governance/fwj-s2a-2-g4-read-side`, test-first, in all 24 steps.
-- **Independent implementation review:** `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-implementation-independent-review.md` (ACCEPTABLE WITH NON-BLOCKING FINDINGS). IR-1 … IR-6 were remediated.
-- **Still to come:** commit, merge, push and deployment, each by its own authorisation (D-409 (3)). Then the post-merge database-backed Architecture run in the main tree.
+**COMPLETE: ACCEPTED for development and test, and MERGED (D-410, 2026-11-27).** Plan accepted and implementation go: D-409.
+- **Implementation:** commit `7fb201ccb`, test-first, all 24 steps.
+- **Independent implementation review:** `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-implementation-independent-review.md` (ACCEPTABLE WITH NON-BLOCKING FINDINGS); IR-1 … IR-6 remediated.
+- **Merged** into `election-flow-updated` as `7d029ebaf` (`--no-ff`).
+- **Post-merge, in the main tree:**
+  - the Architecture suite: 403 tests, only the 4 known PBDIGIT-358 failures;
+  - Governance Organisational unit: 398 OK;
+  - Governance PostgreSQL: 77 OK.
+
+  Evidence files 39–42.
+- **Not done, each needs its own authorisation:** push; deployment; removing the worktree or branch. **This is not production readiness.**
+
+*Status history (ES-004.3): before D-410 this section read "ACCEPTED (rev 6), and IMPLEMENTED for development and test (D-409) … Still to come: commit, merge …".*
 
 *Status history, kept (ES-004.3): until 2026-11-27 this section read "CANDIDATE — DISCOVERY / DESIGN ONLY — NOT AUTHORISED FOR IMPLEMENTATION". The Principal's acceptance and GO were given in conversation on 2026-11-27 and recorded as D-409.*
 
@@ -241,7 +250,8 @@ As in discovery §5.
 8. ~~Step 24 (planted fault)~~ (done).
 9. ~~Guide and evidence~~ (done: guide 23; evidence `docs/publicdigit/governance/evidence/2026-11-27-fwj-s2a-2/`).
 10. ~~Independent implementation review~~ (done: ACCEPTABLE WITH NON-BLOCKING FINDINGS) → remediation IR-1 … IR-6 (done).
-11. **Next:** the Principal's commit authorisation; then merge authorisation; then the post-merge database-backed Architecture run.
+11. ~~Commit, merge and the post-merge database-backed Architecture run~~ (done: `7fb201ccb`, `7d029ebaf`; accepted as D-410).
+12. **Next (outside this plan):** a separate worktree-cleanup gate; then discovery of the next first-journey slice. The candidates are the by-package conflict-detection read (a prerequisite of S-5, D-403) and PQ-2 / PL-13 P3 (prerequisites of S-4). None is authorised.
 
 ## 19. Progress
 - [x] Discovery (rev 1)
@@ -255,7 +265,8 @@ As in discovery §5.
 - [x] Implementation GO (D-409), S-2a-2 only
 - [x] Implemented test-first, steps 1–24 (evidence `2026-11-27-fwj-s2a-2/`)
 - [x] Independent implementation review → IR-1 … IR-6 remediated
-- [ ] Commit (needs authorisation)
-- [ ] Merge and post-merge Architecture run (need authorisation)
+- [x] Commit `7fb201ccb` (authorised)
+- [x] Merge `7d029ebaf` and the post-merge Architecture run: only the 4 known failures (authorised)
+- [x] Accepted for development and test (D-410)
 
 **Traceability:** D-12, D-181, D-202, D-205, D-216, D-300, D-355, D-357, D-360, D-366, D-396 … D-402 · PQ-2 (approved, unrecorded) · D-403 … D-408 (PD-1 … PD-6, 2026-11-27) · **D-409 (plan accepted; implementation go)** · the implementation review `2026-11-27-fwj-s2a-2-implementation-independent-review.md` · U-1 brief · TC-9 · discovery report **rev 6** · reviews `f3489aff3`, `60d6981f8`, **`fb3b83388`** and the rev 5 verification (`2026-11-27-fwj-s2a-2-rev5-independent-verification.md`) · revisions `46d9b21cd` (rev 3 and rev 4; D-403 … D-408), **`89485d49a` (rev 5)** · parent plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`.

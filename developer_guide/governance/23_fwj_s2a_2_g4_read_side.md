@@ -1,5 +1,10 @@
 # 23. First working journey S-2a-2: the G-4 read side (attestation lookup and `record-attested-membership` authority)
 
+> **Status:** accepted for development and test, and merged (D-410).
+> - **Merge:** `7d029ebaf` into `election-flow-updated`; implementation commit `7fb201ccb`.
+> - **Post-merge:** the Architecture suite shows only the 4 known PBDIGIT-358 failures; Governance Organisational unit 398 OK; PostgreSQL 77 OK (evidence files 39–42).
+> - **Not production readiness.**
+
 ## 1. Purpose
 An organisation joining PublicDigit brings its existing member register. Its competent organ attests one exact package (G-4; recorded by S-2a-1, guide 22).
 

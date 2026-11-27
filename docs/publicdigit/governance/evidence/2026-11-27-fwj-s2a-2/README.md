@@ -76,4 +76,17 @@ The review is `docs/publicdigit/architecture/reviews/2026-11-27-fwj-s2a-2-implem
 | `27-final-governance-unit-regression.txt` | `tests/Unit/Contexts/Governance` (all) | 719 tests; **13 errors, pre-existing and environmental**: two legacy geo-response test classes boot Laravel, which the PBDIGIT-283 guard refuses without `phpunit.xml`. **The same 13 errors occur on the base tree** (684 tests). None is in an S-2a-2 file |
 | `28-tested-code-diff.sha256` | **as first written:** "`sha256` over `git diff -- app tests` plus the new untracked `app/` and `tests/` files (sorted)". **That was too vague to reproduce (IR-4).** The exact procedure is `tested-diff-hash.sh` (locale `en_US.UTF-8`; a `=== <path>` header line per untracked file), reproduced in `29-ir4-hash-reproduction.txt` | the tested code state before the remediation |
 
+## Commit, merge and post-merge verification (main tree)
+- **Commit:** `7fb201ccb` on `governance/fwj-s2a-2-g4-read-side` (commit authorised by the Principal, 2026-11-27; 83 files; `bootstrap/cache/services.php` excluded).
+- **Merge:** `7d029ebaf` into `election-flow-updated`, `--no-ff`, merge authorised by the Principal (2026-11-27).
+  - **Parents:** `b151b4c24` (EKS-57 … 59, another session's work) and `7fb201ccb`.
+  - **The base had moved** from `7413de5f7`, so the merge **stopped** and proceeded only on the Principal's confirmation. No file overlapped, and there were no conflicts.
+- **Accepted:** D-410.
+
+| File | Command (main tree, after the merge) | Result |
+|---|---|---|
+| `39-post-merge-full-architecture-main-tree.txt` | `php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture` | **403 tests, 2740 assertions: 4 failures, 0 errors, 0 connection errors.** The 4 failures are **exactly the known PBDIGIT-358 baseline exceptions** (ElectionLifecycleStateConsistency, ElectionStateMachineConsistency, GovernanceRuntime ConstitutionalBoundary, Phase_C25), **not regressions introduced by S-2a-2.** The suite is not green; the merge added no failure |
+| `40-post-merge-governance-organisational-unit.txt` | `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational tests/Unit/Contexts/Governance/Domain/Organisational tests/Unit/Contexts/Governance/Infrastructure/Organisational` | **398 tests, 1655 assertions, OK** |
+| `41-post-merge-postgresql-governance-organisational.txt`, `42-post-merge-postgresql-harness-run.txt` | `MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Governance/Organisational` | **77 tests, 371 assertions, OK** (1 deprecation, pre-existing). Run at commit `7d029ebaf`; PostgreSQL 15.19 |
+
 `SHA256SUMS` covers every file here except itself.

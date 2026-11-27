@@ -9,6 +9,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **First working journey S-2a-2 (the G-4 read side) ACCEPTED (D-410) and MERGED**
+- **What it is:** S-2a-2 is the citation-specific `RegisterAttestationLookup` (C-1) and `AttestedMembershipAuthorityCheck` (C-2, the `record-attested-membership` answer), with `AuthorityAnswer.basisKind`.
+- **Decisions:** D-403 … D-408 (PD-1 … PD-6); D-409 (plan rev 6 accepted; implementation go); D-410 (accepted and merged).
+- **Commits:** implementation `7fb201ccb`; merge `7d029ebaf` (`--no-ff`) onto `b151b4c24`. The base had moved (the other session's EKS-57 … 59): no overlap, merged with the Principal's confirmation.
+- **Post-merge:** the Architecture suite shows only the 4 known PBDIGIT-358 failures; Governance Organisational unit 398; PostgreSQL 77. Evidence `docs/publicdigit/governance/evidence/2026-11-27-fwj-s2a-2/`.
+- **Kept, pending a separate cleanup gate:** the worktree `../nrna1-gov-s2a2` and branch `governance/fwj-s2a-2-g4-read-side`. They hold only the regenerated, excluded `bootstrap/cache/services.php`.
+- **Not authorised:** push; production; S-2b, S-3, S-4, S-5; the by-package conflict-detection read (D-403: a prerequisite of S-5); PQ-2 recording and PL-13 P3 (prerequisites of S-4); G-2; PBDIGIT-413.
+- **Next:**
+  1. the worktree-cleanup gate;
+  2. then **discovery (not implementation)** of the next first-journey prerequisite. The candidate is the by-package conflict-detection read; it is to be confirmed against the plan and backlog.
+- **Next free decision: D-411.**
+
 ## 📍 UPDATE (2026-11-26, latest, Session A): **S3-1d-4 ACCEPTED (D-368); GQ-3 reconciled (D-366); Newsletter R1 temporal contract (D-367)**
 - **S3-1d-4** (`ParticipationRuleAsAt`, K-7; commit `3659a0785`): go recorded and **accepted for development and test** (D-368). F5 and F6 before the first consumer; F2, F3, F7 in a later follow-up. Not production.
 - **D-366:** GQ-3 = one per-organisation boundary mechanism under D-357; identical values not required; **T-1 part open** (S3-1d-3).
