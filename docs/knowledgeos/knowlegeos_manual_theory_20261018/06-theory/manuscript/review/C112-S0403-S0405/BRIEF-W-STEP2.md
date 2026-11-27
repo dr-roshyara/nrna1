@@ -1,0 +1,33 @@
+# C112, the window commission: step 2 (review)
+
+*2026-11-27. Window reviewer W (Opus), after your step-1 inventory was saved with its sha256 (`SHA256-STEP1.txt`). Rulebook v1.4; `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review). Working instructions in force: `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md` (where it differs from the Principal's decision record, the record wins). Re-read your saved inventory first (`STEP1-INVENTORY.md` in this folder).*
+
+## The object
+- `06-theory/manuscript/chapter_08/08.106-two-book-extractions-and-an-integration-kernel-candidates-without-the-act-that-confers-standing.md` (new, draft) and its row in `chapter_08/08.00-index.md`.
+- `STEP8-AND-CHECKS.md` in this folder (dependencies, checks, role tags).
+- Changed theory since the last window review: the S0378–S0402 consolidation settlement; `chapter_09/09.21-…` and `chapter_09/09.22-…` (settled v2); the Principal's decisions of 2026-11-27, recorded in §9.22.6 and in `06-theory/RESEARCH-PURPOSE.md` (deliverable 1 restated: the primitives are the record's kinds and fields with the axiom set A_T; the concepts are an index over them).
+
+## The role classification (W8; first window that applies it)
+Each claim carries one role: **core theory** (removal: deleting it would take a premise from, or change, a settled result), **application** (object: true only of one named product, estate component or design candidate), **supporting device** (replacement: it could be dropped or swapped with no core claim changing; a lens, viewpoint, notation or example), **record of the estate** (fidelity: true just when it reports the estate correctly). Criteria in that order; a claim with parts of different roles is split. Supporting devices and records of the estate that map to an existing settled result are one line each, with their home (§8.106.3). **A wrong role tag counts as a finding.**
+
+## Questions
+1. The REVIEWER-INSTRUCTIONS checks for a transition review: each claim and each one-line item against the cited source and book lines; labels; homes; R2; the quote check by hand; R3 for any correction.
+2. Completeness against your inventory: what did §8.106 leave out, and is any omission a loss of theory? Is anything put on one line that should be a claim?
+3. **Role tags:** is each role right by the criteria? In particular, is C1 an application, and is any §8.106.3 line core?
+4. C1: the index table against §9.18 L111, L130, §9.10 L33, Q2, §8.92 C3, §8.88 C1, C2 (iii), §9.16 L93, §9.20 Th3, Th4, T9-20 and §8.31 C6; "the authority half is outside both candidates" against S0403 L1288–1296, L1370–1381 and S0404 L1610–1616, L1679–1688; the count of S0404's relations with a counterpart; the drift claims.
+5. §8.106.3: the basing relation (support recorded, basing not) against §9.18 L130 and T9-20; the polarity line against §9.18 L130–133; "contested" per axis against §9.18.5, §9.15 G6 and §8.88 C2 (iv); knowledge ≠ decision as a homonym against C1 = constitute and §8.89 C4; the S0405 lines against §8.104 C2–C3, §1.13 and §8.102 C2.
+6. Lineage and scope: S0403–S0404 as the adviser of §8.105; S0405 as a fourth reply to S0397 (P) by structure; the homonyms; the scope (within D, the estate, or the whole book) of every claim; coverage.
+7. Anything presented as decided that is the Principal's.
+
+## Access (binding)
+- **Allowed:** this brief, your saved inventory, `STEP8-AND-CHECKS.md`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`; `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder, and **not** `chapter_08/08.107-…`, a later window's draft); `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the three window sources; and, for checking only, S0397, S0398 and S0402 (on the allowed list; check each path there first).
+- **No git history:** do not run `git log`, `git show`, `git diff`, `git blame` or any other command that reads earlier versions of a file or lists a commit's files. Read each allowed file as it is on disk.
+- **No globs (the Principal, 2026-11-03):** every search, listing, read or copy names its files one by one, by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders.
+- **The allowed list (the Principal, 2026-11-03)** is `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv`. Locate sources only through it.
+- **A file you may not open, you may not search either.** Restrict every search to the files above; do not search `06-theory/manuscript/` recursively (it holds review folders).
+- **Copy list (the Principal, 2026-11-02):** to run a tool on a scratch copy, copy only the files in `COPY-LIST-STEP2.txt` in this folder, each by its own path (for example `while read f; do mkdir -p "$SCR/$(dirname "$f")"; cp "$f" "$SCR/$f"; done < docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/C112-S0403-S0405/COPY-LIST-STEP2.txt`, run from the repository root). No directory copy: no `cp -r`, `rsync`, or glob of `06-theory/` or `manuscript/`. Copy nothing else; if a tool needs a file not on the list, do not run it, and record that. Run `undefined_terms.py` with `--no-corpus`.
+- **Never:** any other review folder or file in one (except the role proposal named above); `00-access/`; `02-FILES.jsonl`; any other file under `03-methodology/`; S0155, S0156, S0157, S0161, S0170, S0174, S0233, S0249, S2444; `docs/knowledge_tranfer/*`; `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, `docs/knowledgeos/chronological-read/*`; application code. If a file is refused or not allowed, record it and continue.
+- Scratch files: `c112-w-*.txt`, in your scratch directory. Edit nothing. No corpus text to any outside service. Do not reproduce any private person's name; the outside-authors rule (persons by role; eponymous terms and bibliographic citations unchanged; paths unchanged).
+
+## Report
+Begin "C112 REVIEW REPORT". Findings table (W-nn · severity · R/N · claim · evidence · correction · R3 lines), where R/N marks whether the finding concerns a restatement item (R) or new theory (N); give the R and N counts after the table, and the count of role-tag findings. A verdict per claim (C1; §8.106.3 by source); coverage; at most 10 lines of summary. End with every file opened and every command and search run.
