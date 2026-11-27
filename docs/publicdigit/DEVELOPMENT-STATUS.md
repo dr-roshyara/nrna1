@@ -52,9 +52,9 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `23fe25383` (2026-11-27): fix(voting): guide the voter on an empty ballot position, translated, Skip only when offered (PBDIGIT-396) |
-| Commits | 284 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 22 (count only) |
+| HEAD | `5df827a46` (2026-11-27): docs(status): Phase 1 minimum working capability tracker (D-411) in DEVELOPMENT-STATUS §D; register §3 L (first-journey slices and gates FWJ-*) and PL-15 (PBDIGIT-414); PL-13 row updated; record the open D-356 finding on the PL-13 P2/P3 candidate plan Rev 2 (no story applies) |
+| Commits | 285 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 24 (count only) |
 | Next free decision number | D-420 |
 | Backlog items | 260: open 165 · done 62 · other 33 |
 <!-- AUTO-STATUS:END -->
@@ -136,7 +136,7 @@
 - [x] PD-1 … PD-4 decided: D-415 … D-418. D-417's outcome is corrected by **D-419** (no recorded existence → a named refusal, per D-371)
 - [x] Independent review of the candidate plan: REVISE, F-1 blocker (`f02e37ebd`)
 - [x] Rev 2 addressing F-1 … F-12, with F-1 option (a) (`f6b473023`); PBDIGIT-414 recorded
-- [ ] **Open finding on Rev 2 (Session A, 2026-11-27): D-356 places the D-336 refusal in the interim `UnitsAsAt`**, but Rev 2 placed it in `RecordingPipeline` and left `UnitsAsAt` unchanged. Rev 2 must be corrected before review (see the change log)
+- [x] **Rev 2.1 (2026-11-27): the D-356 correction.** The refusal now lives in the interim `UnitsAsAt`: the existence start is resolved before the lock and passed in memory, the adapter returns a typed `UnitsAnswer`, and the contract test is extended (D-336 (3))
 - [ ] Second independent review
 - [ ] Principal accepts or rejects the plan
 - [ ] Separate go per slice (P3a, P2, P3b)
@@ -230,6 +230,13 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (no story; Session A): PL-13 P2/P3 candidate plan Rev 2.1** corrects the D-356 / D-336 (3) finding:
+  - `UnitsAsAt::asAt(organisation, day, ExistenceStart): UnitsAnswer`;
+  - the existence start is read by `EstablishOrganHandler` and `AttachUnitHandler` before the lock;
+  - `RecordingPipeline` is unchanged.
+
+  Documentation only; not accepted; nothing authorised. **Next: the second independent review.**
 
 - **2026-11-27 (no story; Session A): the first-journey tracker and the state since 2026-11-26.**
   - **Accepted and merged:** S-2a-1 (D-402) and S-2a-2 (D-410); master plan rev 4 (D-411); DB-1 … DB-3 (D-412 … D-414). **DB-4 open.**

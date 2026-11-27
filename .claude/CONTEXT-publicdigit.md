@@ -9,6 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.1 (the D-356 correction)**
+- **The correction:** the pre-existence refusal is in the interim `UnitsAsAt` (D-356), with the extended contract test (D-336 (3)).
+  - New signature: `asAt(organisation, day, ExistenceStart): UnitsAnswer`.
+  - `EstablishOrganHandler` and `AttachUnitHandler` read `OrganisationDays::existenceStart` **before** `pipeline->run`, so nothing is read inside the lock (D-339).
+  - `RecordingPipeline` is unchanged.
+- **Trackers:** DEVELOPMENT-STATUS §D and register FWJ-GB3 / PL-13 updated.
+- **Not accepted; nothing authorised.** Next: the **second independent review**, then acceptance, then a P3a go.
+- **DB-4 is still open. Next free: D-420 and PBDIGIT-415.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2 (review F-1 … F-12 addressed); D-419; PBDIGIT-414**
 - **Review:** the independent review (`f02e37ebd`) returned REVISE, with blocker F-1. **Rev 2 adopts option (a):** the existence start is read in `RecordingPipeline` **before** the decision lock (safe under D-378), and the lock rule is unchanged.
 - **D-419:** D-417 conflicted with D-371. Now:
