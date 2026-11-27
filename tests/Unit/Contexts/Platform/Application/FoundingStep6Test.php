@@ -161,15 +161,21 @@ final class FoundingStep6Test extends TestCase
                 }
             }
         };
-        $log = new class ($j, $current) implements FoundingStepLog {
+        $log = new class ($j, $current, isset($refuse['supersede'])) implements FoundingStepLog {
             private int $n = 0;
+            private int $reads = 0;
 
-            public function __construct(private array &$j, private ?array $current)
+            public function __construct(private array &$j, private ?array $current, private readonly bool $supersede)
             {
             }
 
             public function currentBootstrapOperation(TenantId $organisation): ?array
             {
+                // review S6c1-1: a concurrent founding run started a newer operation after this run's first read
+                if ($this->supersede && $this->reads++ >= 1) {
+                    return ['opId' => 'op-concurrent', 'delivered' => false];
+                }
+
                 return $this->current;
             }
 
@@ -199,12 +205,23 @@ final class FoundingStep6Test extends TestCase
                     throw new FoundingStepRefused($this->refuse['claim']);
                 }
 
-                return array_shift($this->answers) === 'issued' ? BootstrapIssue::issued('CODE-' . $bootstrapOpId) : BootstrapIssue::alreadyIssued();
+                return match (array_shift($this->answers)) {
+                    'issued' => BootstrapIssue::issued('CODE-' . $bootstrapOpId),
+                    'redeemed' => BootstrapIssue::alreadyRedeemed(),
+                    default => BootstrapIssue::alreadyIssued(),
+                };
             }
         };
         $delivery = new class ($j, $refuse) implements RegistrarCodeDelivery {
             public function __construct(private array &$j, private readonly array $refuse)
             {
+            }
+
+            public function accepts(string $address): bool
+            {
+                $this->j[] = "accepts:{$address}";
+
+                return !isset($this->refuse['accepts']);
             }
 
             public function deliver(TenantId $organisation, string $address, string $code): void
@@ -229,11 +246,92 @@ final class FoundingStep6Test extends TestCase
             'file:doc:statutes', 'file:doc:naming',
             'reference:founding:registrar',
             'registrar:registrar:' . self::R . ':2026-11-27:doc:statutes:doc:naming',
+            'accepts:registrar@synthetic-pilot.test',
             'log-start:op-new-1',
             'claim:' . self::R . ':doc:naming:op-new-1',
             'deliver:registrar@synthetic-pilot.test:CODE-op-new-1',
             'log-delivered:op-new-1',
-        ], $this->journal, 'the op id is logged before the claim (I-TDD-02 §9.3); R is the registrar\'s person (D-433 Q-6)');
+        ], $this->journal, 'deliverability is checked before Identity is asked (S6c1-8); the op id is logged before the claim (I-TDD-02 §9.3); R is the registrar\'s person (D-433 Q-6)');
+    }
+
+    /** @return list<string> the journal without the idempotent earlier steps */
+    private function codeSteps(): array
+    {
+        return array_values(array_filter($this->journal, static fn (string $e): bool => !str_starts_with($e, 'file:') && !str_starts_with($e, 'reference:')
+            && !str_starts_with($e, 'registrar:') && !str_starts_with($e, 'accepts:')));
+    }
+
+    public function test_no_code_is_requested_when_it_could_not_be_delivered(): void
+    {
+        // review S6c1-8: with no delivery for this address, Identity is never asked (no issue / revoke / reissue churn)
+        try {
+            $this->writer(['accepts' => 'no'])->write(TenantId::fromString(self::O), self::submission());
+            $this->fail('a code was requested without a delivery');
+        } catch (FoundingStepRefused $e) {
+            $this->assertStringNotContainsString('registrar@synthetic-pilot.test', $e->getMessage());
+        }
+        $this->assertSame([], $this->codeSteps(), 'no op id, no claim, no delivery');
+    }
+
+    public function test_a_crash_after_delivery_then_redemption_settles_the_step_instead_of_refusing_for_ever(): void
+    {
+        // review S6c1-2: op-1's code was delivered, the run crashed before markDelivered, the registrar redeemed it.
+        // Identity answers op-1 "already issued" and the reissue "already redeemed": nothing is left to deliver.
+        $this->writer(current: ['opId' => 'op-1', 'delivered' => false], issueAnswers: ['already-issued', 'redeemed'])
+            ->write(TenantId::fromString(self::O), self::submission());
+
+        $this->assertSame([
+            'claim:' . self::R . ':doc:naming:op-1',
+            'log-start:op-new-1',
+            'claim:' . self::R . ':doc:naming:op-new-1',
+            'log-delivered:op-new-1',
+        ], $this->codeSteps(), 'settled: the latest operation is marked, so the next repeat returns at once');
+    }
+
+    public function test_a_redeemed_bootstrap_on_the_first_answer_also_settles_the_step(): void
+    {
+        $this->writer(current: ['opId' => 'op-1', 'delivered' => false], issueAnswers: ['redeemed'])
+            ->write(TenantId::fromString(self::O), self::submission());
+
+        $this->assertSame(['claim:' . self::R . ':doc:naming:op-1', 'log-delivered:op-1'], $this->codeSteps());
+    }
+
+    public function test_a_crash_between_the_log_and_the_claim_is_resumed_on_the_same_op(): void
+    {
+        // review S6c1-9: op-1 was recorded but Identity never answered; the retry of op-1 issues it now
+        $this->writer(current: ['opId' => 'op-1', 'delivered' => false], issueAnswers: ['issued'])
+            ->write(TenantId::fromString(self::O), self::submission());
+
+        $this->assertSame([
+            'claim:' . self::R . ':doc:naming:op-1',
+            'deliver:registrar@synthetic-pilot.test:CODE-op-1',
+            'log-delivered:op-1',
+        ], $this->codeSteps());
+    }
+
+    public function test_already_issued_twice_is_refused_and_nothing_is_delivered(): void
+    {
+        try {
+            $this->writer(current: ['opId' => 'op-1', 'delivered' => false], issueAnswers: ['already-issued', 'already-issued'])
+                ->write(TenantId::fromString(self::O), self::submission());
+            $this->fail('no refusal');
+        } catch (FoundingStepRefused) {
+            $this->addToAssertionCount(1);
+        }
+        $this->assertSame([], array_values(array_filter($this->codeSteps(), static fn (string $e): bool => str_starts_with($e, 'deliver:'))));
+    }
+
+    public function test_a_concurrent_run_that_started_a_newer_operation_stops_this_one_before_delivery(): void
+    {
+        // review S6c1-1 (defence in depth behind the per-organisation lock): this run's op is no longer the latest, so its
+        // code was (or will be) revoked by the newer one; delivering it would overwrite the valid code
+        try {
+            $this->writer(['supersede' => 'yes'])->write(TenantId::fromString(self::O), self::submission());
+            $this->fail('delivered a superseded code');
+        } catch (FoundingStepRefused $e) {
+            $this->assertStringContainsString('concurrent', $e->getMessage());
+        }
+        $this->assertSame([], array_values(array_filter($this->codeSteps(), static fn (string $e): bool => str_starts_with($e, 'deliver:') || str_starts_with($e, 'log-delivered:'))));
     }
 
     public function test_a_repeat_after_a_delivered_code_issues_and_delivers_nothing_new(): void
@@ -255,7 +353,7 @@ final class FoundingStep6Test extends TestCase
             'claim:' . self::R . ':doc:naming:op-new-1',
             'deliver:registrar@synthetic-pilot.test:CODE-op-new-1',
             'log-delivered:op-new-1',
-        ], array_values(array_filter($this->journal, static fn (string $e): bool => !str_starts_with($e, 'file:') && !str_starts_with($e, 'reference:') && !str_starts_with($e, 'registrar:'))),
+        ], $this->codeSteps(),
             'the retry of op-1 returns no code (INV-CLM-5), so delivery is uncertain: a new op id revokes and reissues (§9.3)');
     }
 
@@ -361,7 +459,9 @@ final class FoundingStep6Test extends TestCase
     public function test_a_submission_names_both_founding_documents_and_carries_them_in_memory_only(): void
     {
         $s = self::submission();
-        $this->assertSame(['doc:statutes', 'doc:naming'], array_map(static fn (array $d): string => $d['ref'], $s->documents));
+        $this->assertSame(['doc:statutes', 'doc:naming'], array_map(static fn (array $d): string => $d['ref'], $s->documents()));
+        $this->assertSame(self::STATUTES, $s->documents()[0]['bytes']);
+        $this->assertSame('registrar@synthetic-pilot.test', $s->registrarAddress());
 
         $bad = [
             'statutes not among the documents' => fn () => FoundingSubmission::of([['ref' => 'doc:naming', 'mediaType' => 'application/pdf', 'bytes' => 'x', 'expectedFingerprint' => 'sha256:' . hash('sha256', 'x')]],
@@ -371,9 +471,11 @@ final class FoundingStep6Test extends TestCase
                 ['ref' => 'doc:statutes', 'mediaType' => 'application/pdf', 'bytes' => 'y', 'expectedFingerprint' => 'sha256:' . hash('sha256', 'y')],
                 ['ref' => 'doc:naming', 'mediaType' => 'application/pdf', 'bytes' => 'z', 'expectedFingerprint' => 'sha256:' . hash('sha256', 'z')]],
                 'doc:statutes', 'doc:naming', 'registrar', '2026-11-27', 'r@x.test'),
-            'invalid date' => fn () => FoundingSubmission::of(self::submission()->documents, 'doc:statutes', 'doc:naming', 'registrar', '2026-02-30', 'r@x.test'),
-            'empty office' => fn () => FoundingSubmission::of(self::submission()->documents, 'doc:statutes', 'doc:naming', ' ', '2026-11-27', 'r@x.test'),
-            'not an address' => fn () => FoundingSubmission::of(self::submission()->documents, 'doc:statutes', 'doc:naming', 'registrar', '2026-11-27', 'not-an-address'),
+            'invalid date' => fn () => FoundingSubmission::of(self::submission()->documents(), 'doc:statutes', 'doc:naming', 'registrar', '2026-02-30', 'r@x.test'),
+            'empty office' => fn () => FoundingSubmission::of(self::submission()->documents(), 'doc:statutes', 'doc:naming', ' ', '2026-11-27', 'r@x.test'),
+            'not an address' => fn () => FoundingSubmission::of(self::submission()->documents(), 'doc:statutes', 'doc:naming', 'registrar', '2026-11-27', 'not-an-address'),
+            // review S6c1-10: Governance's Day starts at 0001-01-01 (D-412); year 0 must be refused here, not after the documents are filed
+            'year 0' => fn () => FoundingSubmission::of(self::submission()->documents(), 'doc:statutes', 'doc:naming', 'registrar', '0000-01-01', 'r@x.test'),
         ];
         foreach ($bad as $what => $make) {
             try {
@@ -387,9 +489,20 @@ final class FoundingStep6Test extends TestCase
 
     public function test_a_submission_never_shows_its_bytes_or_address_when_printed(): void
     {
-        $dump = print_r(self::submission(), true) . var_export(json_encode(self::submission()), true);
+        // review S6c1-3: not only print_r / json_encode — var_export, an array cast and get_object_vars ignore __debugInfo
+        $s = self::submission();
+        ob_start();
+        var_dump($s);
+        $dump = print_r($s, true) . json_encode($s) . var_export($s, true) . print_r((array) $s, true) . print_r(get_object_vars($s), true) . (string) ob_get_clean();
 
         $this->assertStringNotContainsString('synthetic statutes', $dump);
+        $this->assertStringNotContainsString(bin2hex('synthetic statutes'), $dump);
         $this->assertStringNotContainsString('registrar@synthetic-pilot.test', $dump, 'D-166 / §9.3: no address in logs or dumps');
+    }
+
+    public function test_a_submission_cannot_be_serialised(): void
+    {
+        $this->expectException(\LogicException::class);
+        serialize(self::submission());
     }
 }

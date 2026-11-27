@@ -70,6 +70,30 @@ final class OrganisationProvisioningProcessTest extends TestCase
         $this->assertSame([self::COMMAND], self::filesMatching('/\bOrganisationDatabasePreparer\b/', self::PREPARER));
     }
 
+    // ---- PBDIGIT-419 S-6c-1 (review S6c1-6): founding step 6 binds an organisation context in its dedicated process ----
+
+    private const FOUNDING = 'app/Contexts/Platform/Infrastructure/FoundingRecordsInDedicatedProcess.php';
+
+    public function test_only_the_two_entries_and_founding_step_6_bind_an_organisation_context(): void
+    {
+        $this->assertSame([
+            self::FOUNDING,
+            'app/Contexts/Platform/Infrastructure/Http/OrganisationEntry.php',
+            'app/Contexts/Platform/Infrastructure/Queue/EstablishOrganisationContext.php',
+        ], self::filesMatching('/->instance\(\s*OrganisationContext::class/'));
+    }
+
+    public function test_only_the_provisioning_command_and_the_wiring_use_founding_step_6_in_its_process(): void
+    {
+        $this->assertSame([self::COMMAND, self::PROVIDER], self::filesMatching('/\bFoundingRecordsInDedicatedProcess\b/', self::FOUNDING));
+    }
+
+    public function test_founding_step_6_requires_its_dedicated_process_before_anything_else(): void
+    {
+        $body = substr(self::appCode()[self::FOUNDING], (int) strpos(self::appCode()[self::FOUNDING], 'function write('));
+        $this->assertMatchesRegularExpression('/^function write\([^)]*\): void\s*\{\s*DedicatedProvisioningProcess::requireFor\(\$id\);/', $body);
+    }
+
     public function test_the_preparer_requires_its_dedicated_process_before_anything_else(): void
     {
         $code = self::appCode()[self::PREPARER];

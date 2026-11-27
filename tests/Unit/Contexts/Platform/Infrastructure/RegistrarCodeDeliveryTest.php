@@ -72,6 +72,35 @@ final class RegistrarCodeDeliveryTest extends TestCase
         $this->assertSame([], glob($this->dir . '/*') ?: [], 'nothing was written');
     }
 
+    public function test_whether_a_delivery_is_possible_is_known_before_a_code_exists(): void
+    {
+        // review S6c1-8: asked before Identity issues anything
+        $this->assertFalse((new RefusingRegistrarCodeDelivery())->accepts('registrar@synthetic-pilot.test'));
+        $dev = new DevelopmentFileRegistrarCodeDelivery('testing', $this->dir);
+        $this->assertTrue($dev->accepts('registrar@synthetic-pilot.test'));
+        $this->assertFalse($dev->accepts('registrar@example.com'));
+        $this->assertFalse($dev->accepts('not-an-address'));
+    }
+
+    public function test_a_directory_this_process_does_not_own_is_refused_not_chmod_ed(): void
+    {
+        // review S6c1-11: e.g. a shared /tmp (owned by root) configured by mistake
+        $shared = sys_get_temp_dir();
+        if (fileowner($shared) === posix_geteuid()) {
+            $this->markTestSkipped('the temporary directory is owned by this user here');
+        }
+        $before = fileperms($shared);
+        try {
+            (new DevelopmentFileRegistrarCodeDelivery('testing', $shared))->deliver(TenantId::fromString(self::O), 'registrar@synthetic-pilot.test', 'CODE-1');
+            $this->fail('wrote into a directory this process does not own');
+        } catch (FoundingStepRefused) {
+            $this->addToAssertionCount(1);
+        }
+        clearstatcache();
+        $this->assertSame($before, fileperms($shared), 'its permissions are untouched');
+        $this->assertFileDoesNotExist($shared . '/' . self::O . '.txt');
+    }
+
     public function test_the_development_delivery_writes_the_code_to_an_owner_only_file_for_the_organisation(): void
     {
         $delivery = new DevelopmentFileRegistrarCodeDelivery('local', $this->dir);
@@ -80,6 +109,8 @@ final class RegistrarCodeDeliveryTest extends TestCase
         $file = $this->dir . '/' . self::O . '.txt';
         $this->assertFileExists($file);
         $this->assertStringContainsString('ABCDE-FGHJK', (string) file_get_contents($file));
+        $this->assertStringNotContainsStringIgnoringCase('synthetic-pilot.test', (string) file_get_contents($file),
+            'review S6c1-4 / D-433 Q-5: the address is used to deliver, never stored');
         $this->assertSame('0600', substr(sprintf('%o', fileperms($file)), -4), 'only the owner can read the code');
         $this->assertSame('0700', substr(sprintf('%o', fileperms($this->dir)), -4));
 

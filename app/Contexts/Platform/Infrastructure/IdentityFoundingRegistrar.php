@@ -27,6 +27,9 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 final class IdentityFoundingRegistrar implements RegistrarReferences, BootstrapClaims
 {
+    /** Identity's ClaimRefusal values that mean "the registrar has already redeemed" (S-6a: INV-CLM-2; INV-ID-6) */
+    private const ALREADY_REDEEMED = ['bootstrap-redeemed', 'reference-bound'];
+
     public function __construct(
         private readonly IssueReference $references,
         private readonly IssueBootstrapClaim $claims,
@@ -42,9 +45,12 @@ final class IdentityFoundingRegistrar implements RegistrarReferences, BootstrapC
     {
         $outcome = $this->claims->issue(new IssueBootstrapClaimCommand($organisation, OrganisationPersonRef::fromString($person), $foundingDecisionRef, $bootstrapOpId));
 
-        return match ($outcome->status) {
-            'issued' => BootstrapIssue::issued($outcome->code->value()),
-            'already-issued' => BootstrapIssue::alreadyIssued(),
+        return match (true) {
+            $outcome->status === 'issued' => BootstrapIssue::issued($outcome->code->value()),
+            $outcome->status === 'already-issued' => BootstrapIssue::alreadyIssued(),
+            // review S6c1-2: the registrar already redeemed the bootstrap code (INV-CLM-2) or R is already bound: nothing is
+            // left to deliver. A distinct answer, not a refusal (the refusal reasons are compared by value: no new import)
+            in_array($outcome->refusal?->value, self::ALREADY_REDEEMED, true) => BootstrapIssue::alreadyRedeemed(),
             default => throw new FoundingStepRefused(sprintf('The founding registrar\'s bootstrap claim was refused (%s).', $outcome->refusal?->value ?? $outcome->status)),
         };
     }

@@ -1,0 +1,39 @@
+# 35 review fixes — tested-code hash, risk tier, finding → fix map (PBDIGIT-419 S-6c-1)
+
+## Tested-code hash (BEFORE the fix commit)
+base (HEAD at test time): 1f4961686b6bfb6bcb9c7d6170c5276a2afb8fc8
+command: bash docs/publicdigit/platform/evidence/2026-11-27-pbdigit419-s6c1/tested-diff-hash.sh   (no arguments; slice uncommitted)
+sha256: cbd946f852722edcb68dcf9a8238385c412330595ef53d981ec2f1fdb3233411
+After the commit, `tested-diff-hash.sh 1f4961686 <fix commit>` must print the same value (recorded in the session log / PBDIGIT-419).
+Every run in 26–34 was made on exactly this working tree, except 26 (RED, before the code changes) and 29 (RED, before the lock).
+
+## Risk tier (npm run engineering-path:classify, on the changed paths)
+R2 — plan required (EP-01): Platform Application files and two tests/Architecture guards. Covered by the approved S-6 plan Rev 2 (D-433)
+and by the Principal's "fix S-6c-1" go. bootstrap/cache/services.php (generated, R1) is modified in the worktree and NOT committed.
+
+## Finding → fix (review: docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6c1-independent-implementation-review.md)
+S6c1-1  major  concurrent runs          FIXED  per-organisation session advisory lock (pg_try_advisory_lock) on the central connection
+                                               around the whole step, refused at once if held (FoundingRecordsInDedicatedProcess);
+                                               plus a "still the latest op" check before delivery. Evidence 29/30, P1 in 32.
+S6c1-2  major  crash then redemption    FIXED  BootstrapIssue::alreadyRedeemed(); the adapter maps bootstrap-redeemed / reference-bound;
+                                               the step marks the op settled. Evidence 26/27 (unit), 31, P2 in 32.
+S6c1-3  minor  dump leaks               FIXED  bytes and address outside the object's properties; serialise/clone throw. 26/27.
+S6c1-4  minor  address in the code file FIXED  the file holds organisation and code only. 27, 30.
+S6c1-5  minor  plan differences         RECORDED in the plan §14.6a (main tree), for the Principal; no code change.
+S6c1-6  minor  missing guards           FIXED  OrganisationProvisioningProcessTest (+3), OrganisationRoutingDefaultConnectionTest (+1). 33.
+S6c1-7  minor  code in logs untested    FIXED  end-to-end: code absent from refusals and from storage/logs/laravel.log. 30.
+S6c1-8  minor  code without a delivery  FIXED  RegistrarCodeDelivery::accepts(); refused before any claim. 26/27, 30.
+S6c1-9  minor  missing cases            FIXED  unit: crash between log and claim, already-issued twice; codec tests (28);
+                                               end-to-end: changed bytes (document_conflict), changed office/date (idempotency_key_reused).
+S6c1-10 nit    year 0 / error lines     PARTLY year ≥ 1 validated in FoundingSubmission::of (unit). The structured "REFUSED:" line was NOT
+                                               introduced (stated limitation, guide 16).
+S6c1-11 nit    shared directory         FIXED  a code directory not owned by the process is refused. 27.
+S6c1-12 nit    guide range              FIXED  guide 16 updated (range, behaviours, administrator refusals, limitations).
+S6c1-13 obs.   reissue after expiry     moved to PBDIGIT-422 (not in this fix).
+
+## Disclosures
+- Two tests passed on their first run (characterisation, no RED claimed): the codec tests (28) and the changed office/date case (30).
+- The Identity adapter's mapping was written before its PostgreSQL test (31); its detection is proven by planted fault P2.
+- One test expectation of mine was wrong (document_conflict, not idempotency_key_reused) and was corrected (29).
+- The concurrency test holds the lock from the test process; two real children racing is not staged.
+- Engineering does not accept its own work: acceptance is the Principal's (D-434 not recorded).

@@ -28,22 +28,33 @@ final class DevelopmentFileRegistrarCodeDelivery implements RegistrarCodeDeliver
         }
     }
 
-    public function deliver(TenantId $organisation, string $address, string $code): void
+    public function accepts(#[\SensitiveParameter] string $address): bool
     {
         $at = strrpos($address, '@');
         $domain = $at === false ? '' : strtolower(substr($address, $at + 1));
-        if (filter_var($address, FILTER_VALIDATE_EMAIL) === false || !str_ends_with($domain, '.test')) {
+
+        return filter_var($address, FILTER_VALIDATE_EMAIL) !== false && str_ends_with($domain, '.test');
+    }
+
+    public function deliver(TenantId $organisation, #[\SensitiveParameter] string $address, #[\SensitiveParameter] string $code): void
+    {
+        if (!$this->accepts($address)) {
             throw new FoundingStepRefused('The development delivery sends codes only to addresses in the reserved .test domain (D-427, D-428); nothing was sent.');
         }
         if (!is_dir($this->directory) && !mkdir($this->directory, 0700, true) && !is_dir($this->directory)) {
             throw new FoundingStepRefused('The development code directory could not be created; nothing was sent.');
+        }
+        // review S6c1-11: a directory this process does not own (e.g. a shared /tmp) is refused, never chmod-ed
+        if (fileowner($this->directory) !== posix_geteuid()) {
+            throw new FoundingStepRefused('The development code directory is not owned by this process; nothing was sent.');
         }
         chmod($this->directory, 0700);
         $file = $this->directory . '/' . $organisation->value() . '.txt';
         $temporary = $file . '.' . bin2hex(random_bytes(4));
         $old = umask(0077);
         try {
-            $written = file_put_contents($temporary, "organisation: {$organisation->value()}\naddress: {$address}\ncode: {$code}\n");
+            // review S6c1-4 / D-433 Q-5: the address is used to deliver and never stored — only the organisation and the code
+            $written = file_put_contents($temporary, "organisation: {$organisation->value()}\ncode: {$code}\n");
         } finally {
             umask($old);
         }

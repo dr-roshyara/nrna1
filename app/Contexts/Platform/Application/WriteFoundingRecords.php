@@ -57,7 +57,7 @@ final class WriteFoundingRecords
             throw new FoundingRefused("Organisation {$id->value()} is not a synthetic pilot in development or test (D-427, D-433).");
         }
 
-        foreach ($s->documents as $d) {
+        foreach ($s->documents() as $d) {
             $this->documents->file($id, $d['ref'], $d['mediaType'], $d['bytes'], $d['expectedFingerprint']);
         }
         $r = $this->references->referenceFor($id, self::REGISTRAR_ENTRY);
@@ -65,18 +65,34 @@ final class WriteFoundingRecords
 
         $current = $this->log->currentBootstrapOperation($id);
         if ($current !== null && $current['delivered']) {
-            return;   // the code was delivered once; nothing is sent again
+            return;   // settled: the code was delivered (or redeemed) once; nothing is sent again
+        }
+        if (!$this->delivery->accepts($s->registrarAddress())) {
+            // review S6c1-8: never ask Identity for a code that could not be delivered
+            throw new FoundingStepRefused("No delivery of the founding registrar's code is available for organisation {$id->value()}; no code was requested.");
         }
         $op = $current['opId'] ?? $this->log->startBootstrapOperation($id);
         $issue = $this->claims->issue($id, $r, $s->namingDecisionRef, $op);
-        if (!$issue->isNew()) {
+        if (!$issue->isNew() && !$issue->isRedeemed()) {
             $op = $this->log->startBootstrapOperation($id);   // deliberate reissue (§9.3): the earlier code's delivery is uncertain
             $issue = $this->claims->issue($id, $r, $s->namingDecisionRef, $op);
-            if (!$issue->isNew()) {
+            if (!$issue->isNew() && !$issue->isRedeemed()) {
                 throw new FoundingStepRefused("The bootstrap claim of organisation {$id->value()} could not be reissued.");
             }
         }
-        $this->delivery->deliver($id, $s->registrarAddress, (string) $issue->code);
+        if ($issue->isRedeemed()) {
+            // review S6c1-2: the registrar has already redeemed a bootstrap code (a crash came after the delivery): nothing
+            // is left to deliver. The latest operation is marked, so a repeat returns at once instead of refusing for ever.
+            $this->log->markDelivered($id, $op);
+
+            return;
+        }
+        if (($this->log->currentBootstrapOperation($id)['opId'] ?? null) !== $op) {
+            // review S6c1-1, behind the per-organisation lock: a concurrent run started a newer operation, so this code is
+            // (or will be) revoked; delivering it would replace the valid one. Nothing is delivered; repeat the step.
+            throw new FoundingStepRefused("A concurrent founding run superseded this one for organisation {$id->value()}; nothing was delivered.");
+        }
+        $this->delivery->deliver($id, $s->registrarAddress(), (string) $issue->code);
         $this->log->markDelivered($id, $op);
     }
 }

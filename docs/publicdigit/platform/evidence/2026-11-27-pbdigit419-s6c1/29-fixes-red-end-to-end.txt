@@ -1,0 +1,27 @@
+# 29 review fixes — end-to-end RED (isolated PostgreSQL 15). Expected failure: the S6c1-1 second-run test (no lock yet).
+# DISCLOSED TEST-WRITING DEFECT: the changed-bytes test expected 'idempotency_key_reused'; GB-1's real (correct) reason is 'document_conflict'. The test expectation was corrected; no production code changed for it.
+# (An earlier attempt did not load: a helper named count() collided with PHPUnit's final TestCase::count(); renamed centralCount().)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDFFD                                                             7 / 7 (100%)
+
+Time: 00:24.433, Memory: 26.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_second_run_for_the_same_organisation_while_one_holds_its_lock_is_refused_and_issues_nothing
+a second concurrent run was not refused
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:280
+
+2) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_repeat_with_changed_document_bytes_is_refused_and_changes_nothing
+Failed asserting that 'The founding document doc:statutes was not filed (document_conflict).' [ASCII](length: 69) contains "idempotency_key_reused" [ASCII](length: 22).
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:312
+
+FAILURES!
+Tests: 7, Assertions: 41, Failures: 2, Deprecations: 1.

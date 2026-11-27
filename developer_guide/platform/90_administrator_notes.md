@@ -417,4 +417,6 @@ The table is append-only. Read it with `SELECT * FROM platform_migration_executi
   - `PLATFORM_DEV_REGISTRAR_CODE_DIRECTORY` (default `storage/app/private/dev-registrar-codes`, git-ignored).
 - **Central migration:** `2026_11_27_650000_create_platform_founding_step_log` (forward-only; production locked, D-288).
 - **Refused in production by four independent locks.** Never configure them there.
-- **The registrar's code** is written owner-only to `<directory>/<organisation uuid>.txt`. Never commit or share it.
+- **The registrar's code** is written owner-only to `<directory>/<organisation uuid>.txt` (organisation and code only, no address). Never commit or share it. The directory must belong to the user running the process.
+- **One run per organisation at a time:** a second run is refused with "Another founding run for this organisation is in progress"; wait, then repeat.
+- **Without the delivery switched on,** step 6 stops before any code is requested; switch it on and repeat.

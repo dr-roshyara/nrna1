@@ -187,7 +187,7 @@ final class FoundingStep6EndToEndTest extends MembershipPostgresTestCase
         $claim = DB::connection('platform_central')->selectOne("SELECT claim_id, person_ref, state, code_hash, founding_decision_ref FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'", [$this->a]);
         $this->assertSame([trim($r), 'issued', 'doc:naming'], [trim($claim->person_ref), $claim->state, $claim->founding_decision_ref]);
         $file = (string) file_get_contents($this->codes . '/' . $this->a. '.txt');
-        $this->assertStringContainsString(self::ADDRESS, $file);
+        $this->assertStringNotContainsString(self::ADDRESS, $file, 'review S6c1-4: the address is used to deliver, never stored');
         $this->assertMatchesRegularExpression('/^code: (\S+)$/m', $file);
         preg_match('/^code: (\S+)$/m', $file, $m);
         $this->assertSame($claim->code_hash, ClaimCode::fromString($m[1])->hash(), 'the delivered code is the issued claim\'s code');
@@ -240,10 +240,16 @@ final class FoundingStep6EndToEndTest extends MembershipPostgresTestCase
         $this->assertFalse(is_file($this->codes . '/' . $this->a. '.txt'));
     }
 
-    public function test_without_the_development_delivery_the_code_is_not_sent_and_the_next_run_reissues(): void
+    private function centralCount(string $sql): int
     {
+        return (int) DB::connection('platform_central')->selectOne($sql, [$this->a])->n;
+    }
+
+    public function test_without_a_delivery_no_code_is_requested_and_the_next_run_issues_exactly_once(): void
+    {
+        // review S6c1-8: the refusal comes BEFORE the claim — no code exists that nobody can deliver
         $this->provisioned($this->a, 'platform_pg_org_a');
-        $withoutDelivery = $this->childEnv;
+        $withDelivery = $this->childEnv;
         $this->childEnv['PLATFORM_DEV_REGISTRAR_CODE_DELIVERY'] = 'false';
         try {
             $this->step6($this->a);
@@ -251,14 +257,108 @@ final class FoundingStep6EndToEndTest extends MembershipPostgresTestCase
         } catch (FoundingStepRefused $e) {
             $this->assertStringContainsString('No delivery', $e->getMessage());
         }
-        $first = DB::connection('platform_central')->selectOne("SELECT claim_id FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'", [$this->a])->claim_id;
-        $this->assertNull(DB::connection('platform_central')->selectOne('SELECT delivered_at FROM platform_founding_step_log WHERE organisation_id = ?::uuid', [$this->a])->delivered_at);
+        $this->assertSame(0, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'"), 'no claim was requested');
+        $this->assertSame(0, $this->centralCount('SELECT count(*) AS n FROM platform_founding_step_log WHERE organisation_id = ?::uuid'), 'no operation was started');
+        $this->assertNotNull($this->reference($this->a), 'the registrar part (documents, R, registrar) is done and kept');
 
-        $this->childEnv = $withoutDelivery;
+        $this->childEnv = $withDelivery;
         $this->step6($this->a);
-        $this->assertSame('revoked', DB::connection('platform_central')->selectOne('SELECT state FROM identity_claims WHERE claim_id = ?', [$first])->state, 'the undelivered code was revoked by the deliberate reissue (§9.3)');
-        $this->assertSame(1, (int) DB::connection('platform_central')->selectOne("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap' AND state = 'issued'", [$this->a])->n);
-        $this->assertSame(2, (int) DB::connection('platform_central')->selectOne('SELECT count(*) AS n FROM platform_founding_step_log WHERE organisation_id = ?::uuid', [$this->a])->n);
+        $this->assertSame(1, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'"), 'exactly one code, never a revoked one');
+        $this->assertSame(1, $this->centralCount('SELECT count(*) AS n FROM platform_founding_step_log WHERE organisation_id = ?::uuid AND delivered_at IS NOT NULL'));
         $this->assertFileExists($this->codes . '/' . $this->a. '.txt');
+    }
+
+    public function test_a_second_run_for_the_same_organisation_while_one_holds_its_lock_is_refused_and_issues_nothing(): void
+    {
+        // review S6c1-1: step 6 runs under a per-organisation advisory lock on the central database. Here the test holds
+        // that lock (standing in for a concurrent run); the child must refuse before any document, reference or code
+        $this->provisioned($this->a, 'platform_pg_org_a');
+        $central = DB::connection('platform_central');
+        $this->assertTrue((bool) $central->selectOne("SELECT pg_try_advisory_lock(hashtextextended('platform:founding-step-6:' || ?, 0)) AS ok", [$this->a])->ok);
+        try {
+            $this->step6($this->a);
+            $this->fail('a second concurrent run was not refused');
+        } catch (FoundingStepRefused $e) {
+            $this->assertStringContainsString('in progress', $e->getMessage());
+        } finally {
+            $central->selectOne("SELECT pg_advisory_unlock(hashtextextended('platform:founding-step-6:' || ?, 0)) AS ok", [$this->a]);
+        }
+        $this->assertSame(0, (int) $this->orgDb($this->a, 'platform_pg_org_a')->selectOne('SELECT count(*) AS n FROM gov_filed_documents')->n);
+        $this->assertNull($this->reference($this->a));
+        $this->assertSame(0, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid"));
+
+        // released: the step runs, and the lock is released again after it (a third run finds it free)
+        $this->step6($this->a);
+        $this->assertSame(1, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'"));
+        $this->assertTrue((bool) $central->selectOne("SELECT pg_try_advisory_lock(hashtextextended('platform:founding-step-6:' || ?, 0)) AS ok", [$this->a])->ok, 'the child released its lock');
+        $central->selectOne("SELECT pg_advisory_unlock(hashtextextended('platform:founding-step-6:' || ?, 0)) AS ok", [$this->a]);
+    }
+
+    public function test_a_repeat_with_changed_document_bytes_is_refused_and_changes_nothing(): void
+    {
+        // review S6c1-9: GB-1 filing is idempotent per reference; other bytes under the same reference are refused
+        // (document_conflict), and nothing after the documents runs
+        $this->provisioned($this->a, 'platform_pg_org_a');
+        $this->step6($this->a);
+        $before = (string) file_get_contents($this->codes . '/' . $this->a. '.txt');
+        $other = "%PDF-1.7\n% other synthetic statutes (fictitious)\n";
+        $changed = FoundingSubmission::of([
+            ['ref' => 'doc:statutes', 'mediaType' => 'application/pdf', 'bytes' => $other, 'expectedFingerprint' => 'sha256:' . hash('sha256', $other)],
+            ['ref' => 'doc:naming', 'mediaType' => 'application/pdf', 'bytes' => self::NAMING, 'expectedFingerprint' => 'sha256:' . hash('sha256', self::NAMING)],
+        ], 'doc:statutes', 'doc:naming', 'registrar', '2026-11-27', self::ADDRESS);
+        try {
+            $this->step6($this->a, $changed);
+            $this->fail('changed bytes under a filed reference were accepted');
+        } catch (FoundingStepRefused $e) {
+            // GB-1's reason for other bytes under a filed reference (the review expected idempotency_key_reused)
+            $this->assertStringContainsString('document_conflict', $e->getMessage());
+            $this->assertStringNotContainsString('other synthetic statutes', $e->getMessage());
+        }
+        $this->assertSame(1, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'"));
+        $this->assertSame($before, (string) file_get_contents($this->codes . '/' . $this->a. '.txt'));
+    }
+
+    public function test_a_repeat_with_a_changed_office_or_date_is_refused_under_the_fixed_key_and_changes_nothing(): void
+    {
+        // review S6c1-9: the registrar's idempotency key is fixed per organisation, so other office / from values replay
+        // under it and Governance refuses them (idempotency_key_reused) — fail closed; the recorded registrar stays
+        $this->provisioned($this->a, 'platform_pg_org_a');
+        $this->step6($this->a);
+        $docs = [
+            ['ref' => 'doc:statutes', 'mediaType' => 'application/pdf', 'bytes' => self::STATUTES, 'expectedFingerprint' => 'sha256:' . hash('sha256', self::STATUTES)],
+            ['ref' => 'doc:naming', 'mediaType' => 'application/pdf', 'bytes' => self::NAMING, 'expectedFingerprint' => 'sha256:' . hash('sha256', self::NAMING)],
+        ];
+        foreach (['office' => ['chair', '2026-11-27'], 'date' => ['registrar', '2026-11-28']] as $what => [$office, $from]) {
+            try {
+                $this->step6($this->a, FoundingSubmission::of($docs, 'doc:statutes', 'doc:naming', $office, $from, self::ADDRESS));
+                $this->fail("a changed {$what} was accepted");
+            } catch (FoundingStepRefused $e) {
+                $this->assertStringContainsString('idempotency_key_reused', $e->getMessage(), $what);
+            }
+        }
+        $registrar = $this->orgDb($this->a, 'platform_pg_org_a')->select('SELECT office FROM gov_founding_registrars');
+        $this->assertSame(['registrar'], array_map(static fn (object $r): string => $r->office, $registrar));
+        $this->assertSame(1, $this->centralCount("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'"));
+    }
+
+    public function test_the_code_appears_in_no_refusal_and_in_no_application_log(): void
+    {
+        // review S6c1-7: the code reaches the delivery only; the child's own log and a later refusal never carry it
+        $log = base_path('storage/logs/laravel.log');
+        $offset = is_file($log) ? (int) filesize($log) : 0;
+        $this->provisioned($this->a, 'platform_pg_org_a');
+        $this->step6($this->a);
+        preg_match('/^code: (\S+)$/m', (string) file_get_contents($this->codes . '/' . $this->a. '.txt'), $m);
+        $code = $m[1] ?? '';
+        $this->assertNotSame('', $code);
+        try {
+            $this->step6($this->a, self::submission('sha256:' . hash('sha256', 'other bytes')));
+            $this->fail('a wrong fingerprint was accepted');
+        } catch (FoundingStepRefused $e) {
+            $this->assertStringNotContainsString($code, $e->getMessage());
+        }
+        $written = is_file($log) ? (string) file_get_contents($log, false, null, $offset) : '';
+        $this->assertStringNotContainsString($code, $written, 'the code is not in the application log');
+        $this->assertStringNotContainsString(self::ADDRESS, $written, 'nor is the address');
     }
 }

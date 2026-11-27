@@ -1,0 +1,11 @@
+# 33 review fix S6c1-6 — architecture guards, and planted fault P3 (a fourth OrganisationContext binder, removed afterwards)
+## guards, unchanged code
+Time: 00:01.727, Memory: 24.00 MB
+
+OK (9 tests, 38 assertions)
+## planted P3: a fourth OrganisationContext binder that also names FoundingRecordsInDedicatedProcess
+1) Tests\Architecture\OrganisationProvisioningProcessTest::test_only_the_two_entries_and_founding_step_6_bind_an_organisation_context
+2) Tests\Architecture\OrganisationProvisioningProcessTest::test_only_the_provisioning_command_and_the_wiring_use_founding_step_6_in_its_process
+Tests: 9, Assertions: 38, Failures: 2.
+## restored
+OK (9 tests, 38 assertions)

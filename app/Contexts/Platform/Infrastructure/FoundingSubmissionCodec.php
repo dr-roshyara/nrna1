@@ -19,12 +19,12 @@ final class FoundingSubmissionCodec
         return json_encode([
             'documents' => array_map(static fn (array $d): array => [
                 'ref' => $d['ref'], 'mediaType' => $d['mediaType'], 'bytes' => base64_encode($d['bytes']), 'expectedFingerprint' => $d['expectedFingerprint'],
-            ], $s->documents),
+            ], $s->documents()),
             'statutesRef' => $s->statutesRef,
             'namingDecisionRef' => $s->namingDecisionRef,
             'registrarOffice' => $s->registrarOffice,
             'registrarFrom' => $s->registrarFrom,
-            'registrarAddress' => $s->registrarAddress,
+            'registrarAddress' => $s->registrarAddress(),
         ], JSON_THROW_ON_ERROR);
     }
 

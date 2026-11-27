@@ -15,7 +15,12 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 final class RefusingRegistrarCodeDelivery implements RegistrarCodeDelivery
 {
-    public function deliver(TenantId $organisation, string $address, string $code): void
+    public function accepts(#[\SensitiveParameter] string $address): bool
+    {
+        return false;   // review S6c1-8: so no code is ever requested without a delivery
+    }
+
+    public function deliver(TenantId $organisation, #[\SensitiveParameter] string $address, #[\SensitiveParameter] string $code): void
     {
         throw new FoundingStepRefused('No delivery of the founding registrar\'s code is configured; nothing was sent.');
     }

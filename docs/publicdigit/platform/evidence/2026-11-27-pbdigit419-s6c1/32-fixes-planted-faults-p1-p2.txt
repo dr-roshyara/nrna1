@@ -1,0 +1,36 @@
+# 32 planted faults P1 (founding lock disabled: 'if (false && ...)') and P2 (the ALREADY_REDEEMED mapping line removed), together; both reverted by deliberate Edit and checked (grep: 0 'false &&', 1 alreadyRedeemed mapping)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDFDDDEED                                                       11 / 11 (100%)
+
+Time: 00:24.966, Memory: 26.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\Contexts\Platform\IdentityFoundingRegistrarTest::test_after_the_registrar_redeemed_a_new_operation_is_answered_already_redeemed_not_refused
+App\Contexts\Platform\Application\FoundingStepRefused: The founding registrar's bootstrap claim was refused (bootstrap-redeemed).
+
+<worktree>/app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php:53
+<worktree>/tests/Feature/Contexts/Platform/IdentityFoundingRegistrarTest.php:101
+
+2) Tests\Feature\Contexts\Platform\IdentityFoundingRegistrarTest::test_a_bound_reference_is_answered_already_redeemed
+App\Contexts\Platform\Application\FoundingStepRefused: The founding registrar's bootstrap claim was refused (reference-bound).
+
+<worktree>/app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php:53
+<worktree>/tests/Feature/Contexts/Platform/IdentityFoundingRegistrarTest.php:115
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_a_second_run_for_the_same_organisation_while_one_holds_its_lock_is_refused_and_issues_nothing
+a second concurrent run was not refused
+
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:280
+
+ERRORS!
+Tests: 11, Assertions: 51, Errors: 2, Failures: 1, Deprecations: 1.

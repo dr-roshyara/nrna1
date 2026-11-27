@@ -52,6 +52,7 @@ use App\Contexts\Platform\Application\Ports\ServedOrganisationRepository;
 use App\Contexts\Platform\Infrastructure\PostgresLegacyOrganisationRegister;
 use App\Contexts\Platform\Infrastructure\EnvironmentDatabaseLogin;
 use App\Contexts\Platform\Infrastructure\OrganisationConnectionFactory;
+use App\Contexts\Platform\Infrastructure\FoundingRecordsInDedicatedProcess;
 use App\Contexts\Platform\Infrastructure\OrganisationMigrations;
 use App\Contexts\Platform\Infrastructure\PostgresServedOrganisationRepository;
 use Illuminate\Support\Facades\DB;
@@ -121,6 +122,9 @@ final class PlatformServiceProvider extends ServiceProvider
         $this->app->bind(RegistrarReferences::class, IdentityFoundingRegistrar::class);
         $this->app->bind(BootstrapClaims::class, IdentityFoundingRegistrar::class);
         $this->app->bind(FoundingStepLog::class, static fn (): PostgresFoundingStepLog => new PostgresFoundingStepLog(DB::connection()));
+        // review S6c1-1: the per-organisation lock is taken on the same central connection as the step log
+        $this->app->bind(FoundingRecordsInDedicatedProcess::class, static fn ($app): FoundingRecordsInDedicatedProcess => new FoundingRecordsInDedicatedProcess(
+            $app->make(ServedOrganisationRepository::class), $app->make(OrganisationConnectionFactory::class), $app, DB::connection()));
         $this->app->bind(FoundingRecordsProvisioner::class, static fn ($app): ProcessOrganisationProvisioner => new ProcessOrganisationProvisioner($app->basePath()));
         $this->app->bind(SyntheticPilots::class, static fn ($app): EnvironmentSyntheticPilots => new EnvironmentSyntheticPilots(
             (string) $app->environment(), array_values((array) config('platform.synthetic_pilots', []))));
