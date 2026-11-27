@@ -108,7 +108,7 @@ These are EKS-62…65, or deferred until there is evidence.
 | Inc | Story | Status |
 |---|---|---|
 | 0 | EKS-57 review + rev 2 + backlog | ✅ DONE 2026-11-27 |
-| 1 | EKS-58 principle registry | ⬜ |
+| 1 | EKS-58 principle registry | ✅ DONE 2026-11-27 (30 tests) |
 | 2 | EKS-59 classifier · EKS-60 contract/scope | ⬜ |
 | 3 | EKS-61 warn-only pilot | ⬜ |
 | 4 | EKS-64 blocking | ⛔ BLOCKED (EKS-62, EKS-63, D-2, pilot evidence) |

@@ -1,0 +1,746 @@
+# Architecture principle registry (EKS-58), the single canonical home of the
+# 97-lesson mapping. Source: "97 Things Every Software Architect Should Know"
+# (ed. R. Monson-Haefel, 2009); lesson titles are the book's chapter titles.
+# Mapping rationale: docs/eks/architecture/brainstorming/
+#   20261127-0934-eks-mandatory-path-plan-independent-review.md (section 5).
+#
+# CLAIM BOUNDARY: a row records where a lesson is HANDLED, never that it is FOLLOWED.
+# coverage: covered = the home performs the control today
+#           planned = the home is a backlog story (control not built yet)
+#           none    = deliberately uncontrolled (NONE rows only)
+# Validate: python3 -m knowledgeos.governance.engineering_path.adapters.cli principles validate
+# (run from scripts/). Placement of this file: PENDING (cross-product research), see EKS-57.
+class_definitions:
+  INV: 'Hard invariant: must not be violated; enforced by a machine check or a human gate.'
+  GATE: 'Workflow gate: a process step that must happen before a later activity.'
+  HEUR: 'Decision heuristic: guides judgment when choosing between options.'
+  REV: 'Review question: asked when evaluating proposed or delivered work, per review dimension.'
+  NONE: Not assigned a formal enforcement mechanism in the current EKS control model; remains part of
+    architectural practice and professional judgment. NONE never means unimportant.
+review_dimensions:
+  Business value: Does this solve the actual business problem?
+  Domain correctness: Does it correctly represent domain rules and language?
+  Simplicity: Is the solution unnecessarily complex?
+  Boundaries: Are responsibilities clearly separated?
+  Coupling: Does this create unwanted dependencies?
+  Data: Are ownership and integrity preserved?
+  Security: Are security risks addressed?
+  Performance: Is performance appropriate for the use case?
+  Reliability: How does it fail, and how does it recover?
+  Maintainability: Can developers understand and change it?
+  Evolution: Can the system adapt without speculative abstractions?
+  Operations: Can it be deployed, monitored and supported?
+  Cost: Is the complexity justified by the value?
+  Reversibility: Can we change our mind later?
+  Evidence: Are conclusions supported by evidence?
+  Usability: Does the interface serve the user's work?
+principles:
+- id: 1
+  title: Don't Put Your Resume Ahead of the Requirements
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Technology must be justified by a decision driver (skill decision step).
+- id: 2
+  title: Simplify Essential Complexity; Diminish Accidental Complexity
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Essential vs accidental complexity.
+  dimension: Simplicity
+- id: 3
+  title: Chances Are, Your Biggest Problem Isn't Technical
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 4
+  title: Communication Is King
+  primary: GATE
+  secondary: []
+  home: engineering/governance/ES-001-Engineering-Constitution.md#ES-001.3
+  coverage: covered
+  rationale: Business-language-first communication is part of the governance orientation duty.
+- id: 5
+  title: Application Architecture Determines Application Performance
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Architecture shapes performance.
+  dimension: Performance
+- id: 6
+  title: Seek the Value in Requested Capabilities
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phase 1: the business capability and its value are identified before design.'
+- id: 7
+  title: Stand Up!
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 8
+  title: Everything Will Ultimately Fail
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Failure modes and recovery.
+  dimension: Reliability
+- id: 9
+  title: You're Negotiating More Often Than You Think
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 10
+  title: Quantify
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Decision drivers are stated with measurable evidence where possible.
+- id: 11
+  title: One Line of Working Code Is Worth 500 of Specification
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: 'Reclassified GATE->HEUR (review §5): not every change needs a skeleton; guides approach.'
+- id: 12
+  title: There Is No One-Size-Fits-All Solution
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Context before pattern.
+- id: 13
+  title: It's Never Too Early to Think About Performance
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Performance considered at design time.
+  dimension: Performance
+- id: 14
+  title: Architecting Is About Balancing
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Trade-offs are made explicit.
+- id: 15
+  title: Commit-and-Run Is a Crime
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-02
+  coverage: covered
+  rationale: 'Completion Review: delivery is not the end of responsibility.'
+- id: 16
+  title: There Can Be More Than One
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: R2/R3 contracts need at least two alternatives or an explicit constrained_by.
+- id: 17
+  title: Business Drives
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: Operating Loop phase 1 puts the business need first.
+- id: 18
+  title: Simplicity Before Generality, Use Before Reuse
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: No speculative generality.
+  dimension: Evolution
+- id: 19
+  title: Architects Must Be Hands On
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-03
+  coverage: covered
+  rationale: Readiness Review derives answers from code and tests.
+- id: 20
+  title: Continuously Integrate
+  primary: GATE
+  secondary: []
+  home: .github/workflows
+  coverage: covered
+  rationale: 'Reclassified INV->GATE (review §5): integration frequency is a practice; CI workflows exist
+    on PRs.'
+- id: 21
+  title: Avoid Scheduling Failures
+  primary: HEUR
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-01
+  coverage: covered
+  rationale: Plans name dependencies and risks.
+- id: 22
+  title: Architectural Tradeoffs
+  primary: GATE
+  secondary: []
+  home: engineering/architecture/adr
+  coverage: covered
+  rationale: Decisions are recorded as ADRs with consequences.
+- id: 23
+  title: Database As a Fortress
+  primary: INV
+  secondary: []
+  home: .claude/scripts/db-safety-check.sh
+  coverage: covered
+  rationale: Destructive database commands are blocked by a PreToolUse hook (exit 2).
+- id: 24
+  title: Use Uncertainty As a Driver
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: UNKNOWN assumptions drive spikes before commitment.
+- id: 25
+  title: 'Warning: Problems in Mirror May Be Larger Than They Appear'
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Root cause, not symptom.
+  dimension: Evidence
+- id: 26
+  title: Reuse Is About People and Education, Not Just Architecture
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#developer-guide--definition-of-done-standing-rule
+  coverage: covered
+  rationale: Every step ships with a developer guide.
+- id: 27
+  title: There Is No 'I' in Architecture
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-02
+  coverage: covered
+  rationale: Independent completion review; engineering never accepts its own work.
+- id: 28
+  title: Get the 1,000-Foot View
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phase 2: strategic DDD (context map) before tactical work.'
+- id: 29
+  title: Try Before Choosing
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: A spike is a valid option when uncertainty is high.
+- id: 30
+  title: Understand the Business Domain
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phases 1-3: business, strategic DDD, canonical discovery.'
+- id: 31
+  title: Programming Is an Act of Design
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Code is design.
+  dimension: Maintainability
+- id: 32
+  title: Give Developers Autonomy
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-59-change-risk-and-task-classification.md
+  coverage: planned
+  rationale: Risk tiers keep R0/R1 ceremony minimal, giving developers autonomy.
+- id: 33
+  title: Time Changes Everything
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Accommodates change over time.
+  dimension: Evolution
+- id: 34
+  title: '"Software Architect" Has Only Lowercase a''s; Deal with It'
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 35
+  title: Scope Is the Enemy of Success
+  primary: INV
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: File scope of a contracted change is reconciled against the diff; only file scope is machine-checked
+    (functional/domain/operational scope stay with human review).
+- id: 36
+  title: Value Stewardship Over Showmanship
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phase 5: stewardship (what must stay stable).'
+- id: 37
+  title: Software Architecture Has Ethical Consequences
+  primary: INV
+  secondary: []
+  home: tests/Feature/VoteAnonymityTest.php
+  coverage: covered
+  rationale: Vote anonymity (ADR-T11) is the platform's ethical invariant and is pinned by tests.
+- id: 38
+  title: Skyscrapers Aren't Scalable
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Centralised rigid structures are not assumed to scale.
+- id: 39
+  title: Heterogeneity Wins
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Different needs may justify different technologies.
+- id: 40
+  title: It's All About Performance
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Performance evaluated in context.
+  dimension: Performance
+- id: 41
+  title: Engineer in the White Spaces
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Integration points between contexts.
+  dimension: Boundaries
+- id: 42
+  title: Talk the Talk
+  primary: GATE
+  secondary: []
+  home: engineering/governance/ES-001-Engineering-Constitution.md#ES-001.3
+  coverage: covered
+  rationale: Business meaning is stated before technical identifiers.
+- id: 43
+  title: Context Is King
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: A decision is evaluated in its context.
+- id: 44
+  title: Dwarves, Elves, Wizards, and Kings
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 45
+  title: Learn from Architects of Buildings
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 46
+  title: Fight Repetition
+  primary: INV
+  secondary: []
+  home: engineering/governance/ES-005-Repository.md#ES-005.4
+  coverage: covered
+  rationale: Never-a-copy and rule parsimony forbid duplicated rules and documents.
+- id: 47
+  title: Welcome to the Real World
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Constraints are identified first.
+- id: 48
+  title: Don't Control, but Observe
+  primary: GATE
+  secondary: []
+  home: engineering/governance/ES-006-Engineering-Knowledge-Governance.md
+  coverage: covered
+  rationale: 'Evidence before promotion: observe first, enforce only what evidence justifies.'
+- id: 49
+  title: Janus the Architect
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-03
+  coverage: covered
+  rationale: Readiness Review answers both business and technical questions.
+- id: 50
+  title: Architects' Focus Is on the Boundaries and Interfaces
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Boundaries and interfaces (also pinned by tests/Architecture).
+  dimension: Boundaries
+- id: 51
+  title: Empower Developers
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Skills are tools that inform, not walls.
+- id: 52
+  title: Record Your Rationale
+  primary: INV
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: R2/R3 contracts must carry structured rationale (drivers, decision refs, alternatives); presence
+    and structure only, never quality.
+- id: 53
+  title: Challenge Assumptions—Especially Your Own
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-02
+  coverage: covered
+  rationale: Independent review challenges assumptions; reviewer agents deferred until evidence.
+- id: 54
+  title: Share Your Knowledge and Experiences
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#developer-guide--definition-of-done-standing-rule
+  coverage: covered
+  rationale: Knowledge is shared through developer guides and the knowledge platform.
+- id: 55
+  title: Pattern Pathology
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Patterns used only where justified.
+  dimension: Simplicity
+- id: 56
+  title: Don't Stretch the Architecture Metaphors
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Ubiquitous language, not stretched metaphors.
+  dimension: Domain correctness
+- id: 57
+  title: Focus on Application Support and Maintenance
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Support and maintenance readiness.
+  dimension: Operations
+- id: 58
+  title: Prepare to Pick Two
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Name the quality that is sacrificed.
+- id: 59
+  title: Prefer Principles, Axioms, and Analogies to Opinion and Taste
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: Contract assumptions are typed FACT/DECISION/ASSUMPTION/PROPOSAL/UNKNOWN/CONSTRAINT.
+- id: 60
+  title: Start with a Walking Skeleton
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: The engineering-path skill plans work as vertical slices.
+- id: 61
+  title: It Is All About the Data
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Data ownership, integrity, lifecycle.
+  dimension: Data
+- id: 62
+  title: Make Sure the Simple Stuff Is Simple
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Common operations stay simple.
+  dimension: Simplicity
+- id: 63
+  title: Before Anything, an Architect Is a Developer
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-03
+  coverage: covered
+  rationale: 'Same home as #19: the architect stays grounded in code.'
+- id: 64
+  title: The ROI Variable
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Return on investment of the complexity.
+  dimension: Cost
+- id: 65
+  title: Your System Is Legacy; Design for It
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Designed for future maintenance.
+  dimension: Maintainability
+- id: 66
+  title: If There Is Only One Solution, Get a Second Opinion
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: 'Same control as #16: a single option needs a second opinion or a recorded constraint.'
+- id: 67
+  title: Understand the Impact of Change
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phase 6: impact classification.'
+- id: 68
+  title: You Have to Understand Hardware, Too
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Resource limits of the runtime.
+  dimension: Operations
+- id: 69
+  title: Shortcuts Now Are Paid Back with Interest Later
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#end-of-commission--mandatory-checklist-product-phase
+  coverage: covered
+  rationale: Shortcuts and discovered work become backlog items, not sentences.
+- id: 70
+  title: '"Perfect" Is the Enemy of "Good Enough"'
+  primary: HEUR
+  secondary: []
+  home: engineering/governance/ES-002-Engineering-Execution.md
+  coverage: covered
+  rationale: Implementation-first default (ES-002.1).
+- id: 71
+  title: Avoid "Good Ideas"
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#ER-08
+  coverage: covered
+  rationale: 'Reclassified INV->GATE (review §5): ER-08 and the backlog rule are process steps.'
+- id: 72
+  title: Great Content Creates Great Systems
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Quality of domain data and content.
+  dimension: Data
+- id: 73
+  title: The Business Versus the Angry Architect
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 74
+  title: Stretch Key Dimensions to See What Breaks
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Extreme conditions tested.
+  dimension: Reliability
+- id: 75
+  title: If You Design It, You Should Be Able to Code It
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: R2/R3 proposals cite a code-level sketch (skill procedure).
+- id: 76
+  title: A Rose by Any Other Name Will End Up As a Cabbage
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Naming and conceptual clarity.
+  dimension: Domain correctness
+- id: 77
+  title: Stable Problems Get High-Quality Solutions
+  primary: HEUR
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Operating Loop phase 5: decide what is stable and what may evolve.'
+- id: 78
+  title: It Takes Diligence
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 79
+  title: Take Responsibility for Your Decisions
+  primary: INV
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-62-trusted-approval-channel.md
+  coverage: planned
+  rationale: Approval and authorisation must name a human; genuineness needs the trusted channel (blocked).
+- id: 80
+  title: Don't Be Clever
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Clear over clever.
+  dimension: Simplicity
+- id: 81
+  title: Choose Your Weapons Carefully, Relinquish Them Reluctantly
+  primary: HEUR
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-61-warn-only-engineering-path-pilot.md
+  coverage: planned
+  rationale: Technology is chosen deliberately and abandoned reluctantly.
+- id: 82
+  title: Your Customer Is Not Your Customer
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: Operating Loop phase 1 identifies the actual actor and beneficiary.
+- id: 83
+  title: It Will Never Look Like That
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: As-built compared with as-designed.
+  dimension: Evidence
+- id: 84
+  title: Choose Frameworks That Play Well with Others
+  primary: HEUR
+  secondary: []
+  home: .claude/CLAUDE.md#backend-architecture-laravel-with-discipline
+  coverage: covered
+  rationale: 'Laravel with discipline: use the framework where it fits.'
+- id: 85
+  title: Make a Strong Business Case
+  primary: GATE
+  secondary: []
+  home: docs/knowledgeos/backlog/EKS-60-change-contract-and-file-scope-reconciliation.md
+  coverage: planned
+  rationale: The contract's business_purpose field states the business case.
+- id: 86
+  title: Control the Data, Not Just the Code
+  primary: INV
+  secondary: []
+  home: tests/Architecture/TenantIdEnforcementTest.php
+  coverage: covered
+  rationale: Tenant data isolation is enforced by architecture tests.
+- id: 87
+  title: Pay Down Your Technical Debt
+  primary: GATE
+  secondary: []
+  home: .claude/CLAUDE.md#end-of-commission--mandatory-checklist-product-phase
+  coverage: covered
+  rationale: Technical debt is recorded as an owned backlog item.
+- id: 88
+  title: Don't Be a Problem Solver
+  primary: HEUR
+  secondary: []
+  home: .claude/CLAUDE.md#the-operating-loop
+  coverage: covered
+  rationale: 'Reclassified INV->HEUR (review §5): ''stop and ask, do not infer'' is judgment.'
+- id: 89
+  title: Build Systems to Be Zuhanden
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Tool disappears into the user's work.
+  dimension: Usability
+- id: 90
+  title: Find and Retain Passionate Problem Solvers
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 91
+  title: Software Doesn't Really Exist
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 92
+  title: Learn a New Language
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 93
+  title: You Can't Future-Proof Solutions
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: Adaptable instead of future-proofed.
+  dimension: Evolution
+- id: 94
+  title: The User Acceptance Problem
+  primary: GATE
+  secondary: []
+  home: docs/implementation/Implementation_Process_v1.1_Draft.md#EP-02
+  coverage: covered
+  rationale: Acceptance is a human act, separate from verification.
+- id: 95
+  title: The Importance of Consommé
+  primary: NONE
+  secondary: []
+  home: .claude/CLAUDE.md
+  coverage: none
+  rationale: Leadership/personal practice; enforcing it would be false precision.
+- id: 96
+  title: For the End User, the Interface Is the System
+  primary: REV
+  secondary: []
+  home: scripts/knowledgeos/governance/engineering_path/data/principles.yaml#review_dimensions
+  coverage: planned
+  rationale: The interface is the system (design-check exists for UI).
+  dimension: Usability
+- id: 97
+  title: Great Software Is Not Built, It Is Grown
+  primary: GATE
+  secondary: []
+  home: engineering/governance/ES-006-Engineering-Knowledge-Governance.md
+  coverage: covered
+  rationale: 'Learning loop: evidence -> observation -> promotion ladder.'
