@@ -1084,3 +1084,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Sent line (for the Professor):** "W-01: (a). Settle C115 with the fix in §8.109, correct §8.110 before its brief, finish C116–C117, and repair the settled lines at the S0403–S0427 consolidation, with a note on each. The consolidation reviewers rebuild the list of affected lines themselves from the working book, not from W's list alone, and report any line W's list missed."
 - **Basis:** `06-theory/manuscript/review/C115-S0416-S0420/REVIEW-REPORT.md` (sha256 verified) and `STOP-W01.md` (`470c815a8`). [V] The I11 definition (§9.12 L29; §10.4 L164) against §8.104 L64 was checked by the Governance Engineer. [V] §8.104 L64 carries a correction note from the S0378–S0402 consolidation (D-07), which did not catch the misreading; this goes into the review-quality analysis.
 - **In force for the Professor from receipt.** The stop under condition (c) is lifted on these terms; the Professor's rule of stopping at the S0403–S0427 gate is unchanged.
+
+## Addendum 2026-11-27T22:14:11Z: consolidation S0403–S0427 starts now, no planted-gap test (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve" — on the line proposed by the Governance Engineer, unchanged.
+- **Approved line (for the Professor):** "Consolidation S0403–S0427: start now. It has no planted-gap test (Rulebook v1.4: every second consolidation; the next is S0428–S0452, which the Governance Engineer prepares under K1). W-01's repair rule goes into the commissions: the reviewers rebuild the list of affected lines from the working book and report any line W's list missed."
+- **Basis [V]:** Rulebook v1.4 ("a planted-gap test at every second consolidation"); ACCESS-RECORD: tests at S0278–S0302, S0328–S0352, S0378–S0402; S0353–S0377 without one. The Professor's option (a), waiting for a K1 confirmation, rested on a test this consolidation does not have; the Governance Engineer's own task list had the same error, corrected here.
+- **Status:** binding on the Professor once sent (not yet reported).
