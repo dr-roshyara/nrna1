@@ -130,3 +130,5 @@ A targeted sample of 10 mutants, not exhaustive. The script that ran it is kept 
 - **"JSON-serialisable" echo:** holds only for Python's lenient JSON dialect; NaN and infinity are not strict JSON (EF-2).
 
 **Follow-up:** EKS-90 (not authorised). The story stays DONE as delivered, with these corrections.
+
+**Resolved by EKS-90 (2026-11-28):** the P4 gap is now closed. R6 and both P4 analogues are killed (EKS-90 mutation table). The set-echo determinism is tested directly, and the NaN/inf echo is strict JSON.

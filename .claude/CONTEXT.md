@@ -1,6 +1,16 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-89 DONE, the second review follow-up; EKS-83 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-90 DONE, the third review follow-up; EKS-83 NOT authorised (CURRENT)
+
+- **EKS-89 review:** ACCEPT WITH CHANGES. EF-1 found the gap where a multi-holder reference regression would brief the wrong context.
+- **EKS-90 (authorised):**
+  - RED `4783ae728` → GREEN `f83f5abfa`;
+  - multi-holder references protected (R6 and P4 killed); exact sorted set echo; NaN and inf described for strict JSON;
+  - docstring and guide wording aligned;
+  - 199 tests; mutation 6/6 against a 106-test control.
+- **Next (Principal):** review EKS-90; then decide on EKS-83 (CLI and observation). EF-5 and EF-8 are noted there.
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-89 DONE, the second review follow-up
 
 - **Independent review of EKS-88:** ACCEPT WITH CHANGES (no major).
 - **EKS-89 (authorised):**
