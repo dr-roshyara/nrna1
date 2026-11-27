@@ -88,6 +88,8 @@
 - [x] S-6d independent review: **ACCEPT WITH CHANGES**, no blocker (8 minor, 3 nits, 6 observations). Report: `docs/publicdigit/architecture/reviews/2026-11-27-pbdigit419-s6d-independent-implementation-review.md`. The reviewer agrees with §15.3 (one neutral message). Observations S6d-14 (timing header) and S6d-15 (client key behind a proxy) moved to **PBDIGIT-423**.
 - [x] S-6d findings fixed (the Principal's go), branch commit `36d06d484`, evidence 10–15; three §15.4 deviations recorded in plan §15.9 (S6d-6); PostgreSQL Identity + Platform 252 OK; planted faults R1 … R4 caught
 - [x] **S-6d ACCEPTED (D-435)**, merged `58a0aee18`, main-tree verified (evidence 16: unit 243, Architecture only the 4 PBDIGIT-358 failures, PostgreSQL 252 OK). The story stays open: S-6c-2, S-6e-1, S-6e-2 remain.
+- [x] S-6c-2 gate decided (**D-436**): split. **S-6c-2a** (the integrated A-2 evidence: step 6 → redeem on the S-6d page → R bound to the registrar's Person; test code only) implemented on branch `platform/s6c2a-a2-end-to-end-evidence` (`af87e477c`, evidence `docs/publicdigit/platform/evidence/2026-11-27-pbdigit419-s6c2a/`); PostgreSQL Platform + Identity 253 OK; planted fault A1 caught. **S-6c-2b** (the command) deferred.
+- [ ] S-6c-2a: the Principal's acceptance (D-437) → merge → main-tree verification; then the minimum Membership capability gate (D-436 (3))
 - [ ] Implementation (needs the approved plan)
 
 **Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.
