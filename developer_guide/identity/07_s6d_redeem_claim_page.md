@@ -7,7 +7,7 @@ When a new party or association is founded, its **founding registrar** receives 
 
 **The link grants nothing by itself** (I-3, D-148). What the registrar may do comes from the organisation's recorded founding decision, not from having redeemed a code. The page says so in plain words.
 
-With S-6c-1 and S-6d together, the minimum journey's A-2 becomes **reachable**: the founding registrar's account can be linked to R of O. **End-to-end evidence** (founding step 6 delivering the code, then this page redeeming it) comes with S-6c-2; this slice's tests issue the bootstrap claim directly. What the linked account may then do depends on the recorded founding decision (D-148) and I-4, not on the link.
+With S-6c-1 and S-6d together, the minimum journey's A-2 is met for the synthetic pilot: the founding registrar's account is linked to R of O. **End-to-end evidence** (founding step 6 delivering the code, then this page redeeming it) is S-6c-2a (D-436): `tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php`, `test_the_founding_registrar_redeems_the_delivered_code_on_the_redemption_page_and_r_is_bound_to_their_person`. This page's own tests issue the bootstrap claim directly. What the linked account may then do depends on the recorded founding decision (D-148) and I-4, not on the link.
 
 ## What works now and what doesn't
 | | Status |

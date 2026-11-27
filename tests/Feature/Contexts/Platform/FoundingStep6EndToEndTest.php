@@ -75,6 +75,9 @@ final class FoundingStep6EndToEndTest extends MembershipPostgresTestCase
             'database/migrations/2026_11_15_630000_identity_redemption_and_claim_cleanup_safety.php',
             'database/migrations/2026_11_27_640000_identity_bootstrap_claims.php',
             'database/migrations/2026_11_27_650000_create_platform_founding_step_log.php',
+            // PBDIGIT-419 S-6c-2a (D-436): the account tables, so the registrar can sign in and redeem on the S-6d page
+            'database/migrations/2026_03_05_000001_create_uuid_organisations_table.php',
+            'database/migrations/2026_03_05_000002_create_uuid_users_table.php',
         ]]);
         $s = DatabaseIdentityGuard::connectionSettings(getenv(), MembershipPgIsolatedDatabase::CREDENTIAL_PREFIX);
         $this->factory = new OrganisationConnectionFactory(
@@ -202,6 +205,55 @@ final class FoundingStep6EndToEndTest extends MembershipPostgresTestCase
         $this->assertSame($before, (string) file_get_contents($this->codes . '/' . $this->a. '.txt'), 'no second code is delivered');
         $this->assertSame(1, (int) DB::connection('platform_central')->selectOne('SELECT count(*) AS n FROM platform_founding_step_log WHERE organisation_id = ?::uuid', [$this->a])->n);
         $this->assertSame(2, (int) $org->selectOne('SELECT count(*) AS n FROM gov_filed_documents')->n);
+    }
+
+    // ---- PBDIGIT-419 S-6c-2a (D-436): the integrated A-2 evidence ----
+
+    public function test_the_founding_registrar_redeems_the_delivered_code_on_the_redemption_page_and_r_is_bound_to_their_person(): void
+    {
+        // founding steps 1 … 6 for the synthetic pilot, as above: step 6 delivers the one-time code to the development file
+        $this->provisioned($this->a, 'platform_pg_org_a');
+        $this->step6($this->a);
+        preg_match('/^code: (\S+)$/m', (string) file_get_contents($this->codes . '/' . $this->a . '.txt'), $m);
+        $code = $m[1] ?? '';
+        $this->assertNotSame('', $code, 'step 6 delivered a code');
+        $r = trim((string) $this->reference($this->a));
+
+        // the synthetic founding registrar: an ordinary, verified account (`.test` address), in the same central database
+        $central = DB::connection('platform_central');
+        $legacyOrg = (string) \Illuminate\Support\Str::uuid();
+        $central->table('organisations')->insert(['id' => $legacyOrg, 'name' => 'synthetic accounts', 'slug' => 's6c2a-' . $legacyOrg, 'type' => 'tenant', 'created_at' => now(), 'updated_at' => now()]);
+        $accountId = (string) \Illuminate\Support\Str::uuid();
+        $central->table('users')->insert(['id' => $accountId, 'organisation_id' => $legacyOrg, 'name' => 'Synthetic founding registrar', 'region' => 'x',
+            'email' => "registrar-{$accountId}@synthetic-pilot.test", 'password' => 'x', 'email_verified_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
+
+        // the S-6d page, in this process, against the same central database (test configuration only)
+        $default = config('database.default');
+        config(['database.default' => 'platform_central', 'identity.redemption_entry.enabled' => true,
+            'identity.redemption_throttle.client_key_secret' => 'test-throttle-secret-0123456789abcdef']);
+        try {
+            $registrar = \App\Models\User::query()->findOrFail($accountId);
+            $this->actingAs($registrar)->from('/identity/claims/redeem')->post('/identity/claims/redeem', ['code' => $code])
+                ->assertRedirect('/identity/claims/redeem')->assertSessionHas('success', 'redeemed')->assertSessionHasNoErrors();
+        } finally {
+            config(['database.default' => $default]);
+        }
+
+        // R of O is bound to the registrar's OWN Person; the bootstrap marker is set for ever (INV-CLM-2)
+        $person = (new \App\Contexts\Identity\Infrastructure\PostgresAccountDirectory($central))
+            ->activePersonOf(\App\Contexts\Identity\Domain\AccountId::fromString($accountId))?->value();
+        $this->assertNotNull($person);
+        $this->assertSame(1, $central->table('identity_bindings')->where('organisation_id', $this->a)->where('person_ref', $r)->where('person_id', $person)->count(),
+            'the founding registrar\'s account is now R of O');
+        $this->assertNotNull($central->table('identity_bootstrap_slots')->where('organisation_id', $this->a)->value('redeemed_at'));
+
+        // a repeat of step 6 after the redemption issues and delivers nothing: the operation is marked delivered, so the
+        // step ends before asking Identity. (The "already redeemed" answer for a crash between delivery and that mark,
+        // review S6c1-2, is proven by IdentityFoundingRegistrarTest and FoundingStep6Test, not here.)
+        $before = (string) file_get_contents($this->codes . '/' . $this->a . '.txt');
+        $this->step6($this->a);
+        $this->assertSame(1, (int) $central->selectOne("SELECT count(*) AS n FROM identity_claims WHERE organisation_id = ?::uuid AND kind = 'bootstrap'", [$this->a])->n);
+        $this->assertSame($before, (string) file_get_contents($this->codes . '/' . $this->a . '.txt'));
     }
 
     public function test_an_organisation_not_on_the_allow_list_is_refused_inside_the_dedicated_process_and_nothing_is_written(): void
