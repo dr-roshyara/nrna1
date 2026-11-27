@@ -9,6 +9,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.2 (story PBDIGIT-416)**
+- **Second review** of Rev 2.1: ACCEPT WITH CHANGES (`8ee5b8aec`).
+- **Rev 2.2:**
+  - **N-1:** `UnitsAsAt::prepare(organisation): UnitsView` runs before the lock and sources the existence start itself; the pure `UnitsView::asAt(day): UnitsAnswer` runs inside the lock. No caller passes an Organisation fact.
+  - **N-2:** P2 never touches `manifest.json`; the proposed entry goes in the evidence; the manifest belongs to PBDIGIT-414.
+  - **N-3 … N-8** are addressed; the acceptance criteria are restored.
+  - **R-12:** S4 must argue view freshness in its own plan.
+- **Not accepted; nothing authorised.** Next: a **focused independent review of Rev 2.2**, then acceptance, then a P3a go.
+- **DB-4 is still open. Next free: D-420 and PBDIGIT-417.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2.1 (the D-356 correction)**
 - **The correction:** the pre-existence refusal is in the interim `UnitsAsAt` (D-356), with the extended contract test (D-336 (3)).
   - New signature: `asAt(organisation, day, ExistenceStart): UnitsAnswer`.

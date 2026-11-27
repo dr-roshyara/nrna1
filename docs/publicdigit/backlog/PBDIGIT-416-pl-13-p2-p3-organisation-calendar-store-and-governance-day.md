@@ -1,0 +1,50 @@
+# PBDIGIT-416: PL-13 P2/P3 — the Organisation calendar store, the date ↔ Day conversion and the existence boundary (gate GB-3)
+
+**Status:** NEW (created 2026-11-27 by Session A) · `NEEDS_TACTICAL_DESIGN` (candidate plan in review) · **Not authorised.** Each slice (P3a, P2, P3b) needs its own go after the plan is accepted. · **Contexts:** Organisation (owner of the calendar facts), Governance (consumer) · **Kind:** story (first working journey, gate GB-3 of the master plan rev 4, D-411)
+
+## Business need
+- **The organisation's calendar:** an organisation's governance acts happen on the organisation's own calendar days.
+  - Governance must know the organisation's "today".
+  - Governance must know the date from which the organisation is established to exist.
+  - Governance must refuse acts dated before that date (D-336, D-356, D-371, D-419).
+- **Membership** later needs the same conversion (S-4). **The newsletter (S-7)** needs "today".
+
+## Scope (from the candidate plan)
+- **P3a:** one pure conversion between calendar dates and Governance `Day` (D-412, D-415).
+- **P2:** the PostgreSQL store for P1's calendar aggregates, IANA zone rules, the organisation database's clock (D-418), and Organisation's published `today()`.
+- **P3b:**
+  - Governance's `OrganisationDays` port;
+  - the D-336 restriction delivered by `UnitsAsAt` (D-356), through a two-phase port: prepared before the decision lock, answered inside it with no I/O (D-339).
+
+## Plan and evidence
+- **Plan:** `docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md` (candidate; NOT ACCEPTED).
+- **Discovery report:** `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-discovery-report.md`.
+- **Reviews:**
+  - `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md` (REVISE);
+  - `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-1-second-independent-review.md` (ACCEPT WITH CHANGES).
+
+## Done when
+**Each slice:**
+- RED → GREEN in a worktree, with evidence to the master plan §7 standard;
+- a developer guide (`governance/24`, `organisation/03`, `governance/25`);
+- an independent review;
+- the Principal's acceptance;
+- merged, with post-merge verification showing only the 4 known PBDIGIT-358 failures.
+
+**Then the story is done.**
+
+## Progress
+- [x] Discovery; PD-1 … PD-4 → D-415 … D-418; D-419
+- [x] Candidate plan Rev 1 → Rev 2 → Rev 2.1 → Rev 2.2 (two independent reviews)
+- [ ] Focused independent review of Rev 2.2
+- [ ] Plan accepted
+- [ ] P3a go → accepted
+- [ ] P2 go → accepted
+- [ ] P3b go → accepted
+
+**Not in scope:**
+- the manifest update (PBDIGIT-414);
+- the calendar-recording authority (D-416; planned with S-6);
+- S-3, S-4 and S-7.
+
+**Traceability:** D-336, D-339, D-356, D-371, D-376, D-378, D-411, D-412, D-415 … D-419 · master plan gate GB-3 · register rows PL-13 and FWJ-GB3.

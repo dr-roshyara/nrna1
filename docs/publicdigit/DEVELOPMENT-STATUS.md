@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `5df827a46` (2026-11-27): docs(status): Phase 1 minimum working capability tracker (D-411) in DEVELOPMENT-STATUS §D; register §3 L (first-journey slices and gates FWJ-*) and PL-15 (PBDIGIT-414); PL-13 row updated; record the open D-356 finding on the PL-13 P2/P3 candidate plan Rev 2 (no story applies) |
-| Commits | 285 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
+| HEAD | `61e4de59b` (2026-11-27): fix(membership): member geography screen works again: correct MemberId contract, reads from the bound record, write via repository (PBDIGIT-384) |
+| Commits | 288 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 25 (count only) |
 | Next free decision number | D-420 |
-| Backlog items | 260: open 165 · done 62 · other 33 |
+| Backlog items | 262: open 164 · done 63 · other 35 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -137,7 +137,9 @@
 - [x] Independent review of the candidate plan: REVISE, F-1 blocker (`f02e37ebd`)
 - [x] Rev 2 addressing F-1 … F-12, with F-1 option (a) (`f6b473023`); PBDIGIT-414 recorded
 - [x] **Rev 2.1 (2026-11-27): the D-356 correction.** The refusal now lives in the interim `UnitsAsAt`: the existence start is resolved before the lock and passed in memory, the adapter returns a typed `UnitsAnswer`, and the contract test is extended (D-336 (3))
-- [ ] Second independent review
+- [x] Second independent review of Rev 2.1: ACCEPT WITH CHANGES, no blocker (`8ee5b8aec`)
+- [x] Rev 2.2 (2026-11-27): a two-phase `UnitsAsAt` (`prepare` before the lock sources the existence start; a pure `UnitsView::asAt` inside it); P2 does not touch the manifest; N-3 … N-8. Story **PBDIGIT-416**
+- [ ] Focused independent review of Rev 2.2
 - [ ] Principal accepts or rejects the plan
 - [ ] Separate go per slice (P3a, P2, P3b)
 
@@ -230,6 +232,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2/P3 candidate plan Rev 2.2.**
+  - **Second review:** ACCEPT WITH CHANGES (`8ee5b8aec`).
+  - **Rev 2.2:**
+    - N-1: a two-phase `UnitsAsAt`;
+    - N-2: P2 leaves the manifest to PBDIGIT-414;
+    - N-3 … N-8: precedence, the lock-aware double, zone failures, stale documents, Day-0 defaults, wording;
+    - the acceptance criteria, lost in Rev 2, are restored.
+  - **New story PBDIGIT-416.** Not accepted; nothing authorised. **Next: a focused independent review of Rev 2.2.**
 
 - **2026-11-27 (no story; Session A): PL-13 P2/P3 candidate plan Rev 2.1** corrects the D-356 / D-336 (3) finding:
   - `UnitsAsAt::asAt(organisation, day, ExistenceStart): UnitsAnswer`;

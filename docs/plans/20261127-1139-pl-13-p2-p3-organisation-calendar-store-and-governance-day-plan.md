@@ -7,7 +7,8 @@
 |---|---|---|
 | 1 | 2026-11-27 | first candidate, from the discovery report |
 | 2 | 2026-11-27 | **addresses independent-review findings F-1 … F-12** (`docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md`, verdict REVISE). **F-1 option (a)**, as authorised by the Principal, is adopted. D-371 ↔ D-417 reconciled by **D-419**. Resolution table: §14 (`f6b473023`) |
-| **2.1** | 2026-11-27 | **corrects a conflict with D-356 and D-336 (3)** (found by Session A; Rev 2 at `f6b473023`).<br>• **The error:** Rev 2 placed the pre-existence refusal in `RecordingPipeline` and left `UnitsAsAt` and its contract test unchanged. **D-356 places that refusal in the interim `UnitsAsAt`**, and D-336 (3) requires `UnitsAsAtContractTestCase` to be extended.<br>• **The correction:** the existence start is still resolved **before the lock** (F-1 option (a), D-339), by the two handlers, and is **passed in memory as an explicit argument** to `UnitsAsAt::asAt`. The adapter applies the refusal and returns a typed `UnitsAnswer` (F-2). The contract test is extended.<br>• `RecordingPipeline` is no longer changed. No decision is changed. Go: the Principal, 2026-11-27 |
+| **2.1** | 2026-11-27 | **corrects a conflict with D-356 and D-336 (3)** (found by Session A; Rev 2 at `f6b473023`).<br>• **The error:** Rev 2 placed the pre-existence refusal in `RecordingPipeline` and left `UnitsAsAt` and its contract test unchanged. **D-356 places that refusal in the interim `UnitsAsAt`**, and D-336 (3) requires `UnitsAsAtContractTestCase` to be extended.<br>• **The correction:** the existence start is still resolved **before the lock** (F-1 option (a), D-339), by the two handlers, and is **passed in memory as an explicit argument** to `UnitsAsAt::asAt`. The adapter applies the refusal and returns a typed `UnitsAnswer` (F-2). The contract test is extended.<br>• `RecordingPipeline` is no longer changed. No decision is changed. Go: the Principal, 2026-11-27 (`2e37fc0ab`) |
+| **2.2** | 2026-11-27 | **addresses the second independent review's N-1 … N-8** (`docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-1-second-independent-review.md`, ACCEPT WITH CHANGES).<br>• **N-1 option (a):** a **two-phase `UnitsAsAt`**. `prepare(organisation): UnitsView` runs before the lock and sources the existence start itself; the pure `UnitsView::asAt(day): UnitsAnswer` runs inside the lock. No caller passes an Organisation fact.<br>• **N-2:** P2 does **not** modify `manifest.json`.<br>• **N-3 … N-8:** precedence, the lock-aware double, zone failures, stale documents, Day-0 defaults, wording.<br>Story **PBDIGIT-416**. Go: the Principal, 2026-11-27. Resolution: §15 |
 
 **Basis:**
 - the discovery report `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-discovery-report.md`;
@@ -22,8 +23,10 @@
   - **waiting** only when the answer cannot be determined.
 - **D-418:** the organisation database's clock.
 
+**Story:** PBDIGIT-416.
+
 **Still needed before any go:**
-1. a second independent review of this Rev 2.1;
+1. a focused independent review of this Rev 2.2;
 2. plan acceptance;
 3. **a separate go per slice.**
 
@@ -34,7 +37,7 @@
   - add Organisation's published "today".
 - **P3b:**
   - give Governance the organisation's "today" and its existence start as `Day`s;
-  - **deliver D-336's restriction in the interim `UnitsAsAt`, as D-356 requires:** days before the existence start are refused, and so is an organisation with no recorded existence (D-371, D-419). This happens **without any Organisation I/O inside the decision lock** (D-339).
+  - **deliver D-336's restriction in the interim `UnitsAsAt`, as D-356 requires:** days before the existence start are refused, and so is an organisation with no recorded existence (D-371, D-419). The port is two-phase: prepared before the lock, answered inside it. This happens **without any other-context I/O inside the decision lock** (D-339).
 
 ## 3. Scope by slice (each needs its own go; proposed order P3a → P2 → P3b)
 
@@ -64,7 +67,7 @@
 - **`org_calendar_time_zone_settings`** (organisation, sequence, zone_id, effective_from_us, reason, recorded_by, recorded_at_us):
   - `UNIQUE(organisation, sequence)`;
   - **a `BEFORE UPDATE OR DELETE` trigger that raises** (the append-only precedent of the Governance and Membership organisation migrations);
-  - a check, in the insert path and the repository, that `effective_from_us` strictly increases per organisation.
+  - **a `BEFORE INSERT` trigger that raises unless `effective_from_us` is greater than the organisation's latest stored value**. The database enforces it, and the repository also refuses it before writing (F-7; second review F-7 note).
 - **`org_calendar_established_existence`** (organisation PK, date, basis, supporting_refs jsonb, conflict jsonb, recorded_by, recorded_at_us):
   - the same append-only trigger.
 - **Each table's `organisation` column** is constrained to the organisation database's own identity (`organisation_identity`, which the organisation migration set already provides). The exact form follows the existing organisation-migration precedent. A row for another organisation then cannot be written even by mistake (F-9).
@@ -81,8 +84,15 @@
 
 **P1 application changes, named and in scope:**
 - `EstablishTimeZoneHandler` and `RecordEstablishedExistenceHandler` read `$this->clock->now()` **inside** their `CalendarStoreUnavailable` handling, so that a database-clock failure becomes `Unavailable` (F-6b);
-- `OrganisationCalendarQuery::localDateAt` maps a zone that is no longer known to `ZoneRules` (for example after a tzdb upgrade) to `CalendarRefusal::Unavailable` (F-6c; see §6);
-- `OrganisationClock`'s docblock is corrected to D-418: "the organisation database's clock", not "the application's clock".
+- **A vanished zone or an out-of-range date (N-5, F-6c):**
+  - **detection:** `localDateAt` and `today` call `ZoneRules::isKnown($zone)` **before** `localDateOf`. A zone that is no longer known (for example after a tzdb upgrade removed it) answers `refused(Unavailable)`. A resulting year outside 1 … 9999 (`InvalidCalendarValue` from `CalendarDate`) is caught and also answers `refused(Unavailable)`;
+  - **`ZoneRules`' docblock** states that `localDateOf` requires a known zone;
+  - **the operator is told:** both cases write a `Log::warning` in the Infrastructure adapter, with the organisation and the zone id, never personal data;
+- **Published-contract change, named (N-5):** `CalendarRefusal::Unavailable`'s docblock widens from "the store could not be read" to **"the answer cannot be produced now: the store or clock could not be read, or the stored zone or date is not usable with the installed zone rules; an operator must look"**.
+  - **Model-integrity check:** a separate case would be a new value, not a new dimension. Every consumer reacts the same way (undetermined → wait, never a default), and the repair is operational in both cases. So no new case is added. If a consumer ever needs to react differently, that is a separate published-contract change.
+- **Docblocks corrected:**
+  - `OrganisationClock`, to D-418: "the organisation database's clock", not "the application's clock";
+  - `OrganisationCalendarQuery`: "not bound in any provider in P1" becomes "bound by `OrganisationServiceProvider` (P2)" (N-6).
 
 **Bindings:**
 - the two repositories, `ZoneRules`, `OrganisationClock` and `OrganisationCalendarQuery`;
@@ -92,84 +102,107 @@
 - `app/Contexts/Organisation/Infrastructure/**`;
 - the P1 files named above;
 - `config/organisation_routing.php` (one line) and `config/app.php` (one line);
-- `database/migration-approvals/manifest.json`: an **unsigned draft entry** only (§8);
+- **`database/migration-approvals/manifest.json` is NOT modified** (N-2; §8);
 - `tests/Feature/Contexts/Organisation/Calendar/**` and `tests/Unit/Contexts/Organisation/Calendar/**`;
 - guide `developer_guide/organisation/03_…`.
 
-### P3b: Governance's existence gate and "today" (Governance)
+### P3b: Governance's "today" and the existence boundary in `UnitsAsAt` (Governance)
 **The Governance port** `Application/Organisational/Ports/OrganisationDays`:
 - `today(TenantId): DayAnswer`;
-- `existenceStart(TenantId): ExistenceStartAnswer`.
+- `existenceStart(TenantId): ExistenceStart`.
 
 The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecorded` / `Undetermined`.
 
 **Its Infrastructure adapter** `Infrastructure/Organisational/PublishedCalendarOrganisationDays`:
 - calls Organisation's published `OrganisationCalendarQuery` (`today`, `establishedExistence`) and converts dates only through `GovernanceDays`;
-- **reads no clock of its own** (F-3).
+- **reads no clock of its own** (F-3);
+- **is the only `app/` class that constructs `ExistenceStart::recorded(...)`** (architecture test, §7 P3b-9).
 
-**The existence start: resolved before the lock, refused in `UnitsAsAt` (F-1 option (a); D-336, D-339, D-356, D-371, D-419; Rev 2.1).**
+**The two-phase `UnitsAsAt` port (Rev 2.2, N-1 option (a); D-276, D-336, D-339, D-356, D-371, D-419).**
 
-*Step 1, before the lock* (in the two handlers that read units):
-- `EstablishOrganHandler` and `AttachUnitHandler` gain the `OrganisationDays` port;
-- each calls `existenceStart($organisation)` **once, before `pipeline->run(...)`**, so with no lock held and no transaction open;
-- the resulting `ExistenceStart` (`Recorded(Day)` / `NotRecorded` / `Undetermined`) is captured by the decision closure.
+`UnitsAsAt` stays "Organisation's answer" (D-276). The adapter itself sources every fact it uses; **no caller passes an Organisation fact in.**
+- **Phase 1, before the decision lock:** `UnitsAsAt::prepare(TenantId $organisation): UnitsView`.
+  - It does all the I/O the answer needs.
+  - The interim adapter:
+    - checks the routed identity (D-339: `RoutedOrganisation::current()`; any other organisation → `NotTheRoutedOrganisation`);
+    - obtains the existence start **itself**, through `OrganisationDays::existenceStart`.
+- **Phase 2, inside the lock:** `UnitsView::asAt(Day $day): UnitsAnswer`.
+  - **Pure, immutable, no I/O.**
+  - `UnitsView` is a Governance Application `Ports` interface (`organisation(): TenantId`, `asAt(Day): UnitsAnswer`). Its implementations live only in Infrastructure and `tests/` (architecture test, §7 P3b-9).
+  - The interim view, `InterimRootUnitsView` (Infrastructure, final), holds the organisation, its root unit and the `ExistenceStart`. It answers:
+    - `Recorded(s)` and `day < s` → `beforeExistence`;
+    - `Recorded(s)` and `day ≥ s` → `active(ActiveUnits with the root unit)`;
+    - `NotRecorded` → `existenceNotEstablished`;
+    - `Undetermined` → `undetermined`.
+- **`UnitsAnswer`** (Governance Application `Ports`): `active(ActiveUnits)` | `beforeExistence()` | `existenceNotEstablished()` | `undetermined(string)`. **An empty `ActiveUnits` never stands for "refused" or "undetermined" (F-2).**
 
-**No other handler reads `UnitsAsAt`, so no other handler changes. `RecordingPipeline` is not changed.**
-
-*Step 2, inside the lock: the restriction lives in `UnitsAsAt`, as D-356 says.*
-- **The port changes:** `UnitsAsAt::asAt(TenantId $organisation, Day $day, ExistenceStart $existence): UnitsAnswer`.
-- **The existence start is an explicit, in-memory argument.** It is not hidden shared state, and the adapter performs no I/O to obtain it.
-- **`UnitsAnswer` (new, Governance Application `Ports`)** is one of:
-  - `active(ActiveUnits)`;
-  - `beforeExistence()`: the day is before `Recorded(start)`;
-  - `existenceNotEstablished()`: `NotRecorded`;
-  - `undetermined(string)`: `Undetermined`.
-
-  **F-2: an empty `ActiveUnits` never stands for "undetermined" or "refused".**
-- **`InterimRootUnitsAsAt`:**
-  - it keeps its routed-identity check (D-339);
-  - **it applies the restriction from the argument:** `day < start` → `beforeExistence`; `NotRecorded` → `existenceNotEstablished`; `Undetermined` → `undetermined`; otherwise `active` with the root unit, as today;
-  - its D-336 "limitation" docblock is replaced by the delivered rule.
-- **The handlers' closures map the answer:**
+**In the two handlers that read units** (`EstablishOrganHandler`, `AttachUnitHandler`; the only callers in `app/`, already verified):
+- `$view = $this->units->prepare($organisation)` **before** `$this->pipeline->run(...)`;
+- the closure calls `$view->asAt($day)` and maps the answer:
   - `beforeExistence` → `ApplicationRefusal::BeforeEstablishedExistence`;
   - `existenceNotEstablished` → `ApplicationRefusal::ExistenceNotEstablished`;
-  - `undetermined` → `GovernanceOutcome::waiting(...)`. The pipeline already accepts a `GovernanceOutcome` from the closure and rolls back because nothing is committed;
-  - `active` → the domain call as today (`Organ::establish` / `attach` receive the `ActiveUnits`).
+  - `undetermined` → `GovernanceOutcome::waiting(...)`;
+  - `active` → the domain call as today.
+- The closures' return type widens from `Changes|ApplicationRefusal` to `Changes|ApplicationRefusal|GovernanceOutcome`. `RecordingPipeline` already accepts that, and `PostgresGovernanceStore::decide` rolls back when `commit()` is not called, so a `waiting` records nothing.
+- A defensive check: `$view->organisation()` equals the command's organisation, otherwise `NotTheRoutedOrganisation`.
+
+**`RecordingPipeline` is not changed. No other handler changes.**
 
 **Why this is safe:**
-- **(D-378)** existence is recorded at most once in EP-01, by an atomic `add`, and never changed. A start read before the lock is therefore the start that holds under the lock.
-- If existence is recorded between the read and the lock, the act is refused or waits, which is fail-closed. It is never recorded on a guessed start.
-- A failed read happens outside any transaction, so it cannot abort the decision transaction.
-- **Inside the lock only in-memory values are read** (the routed identity and the passed `ExistenceStart`), which the lock rule permits (`GovernanceUnitOfWork` docblock).
+- **Ownership (N-1):** the existence fact reaches the answer only through the adapter that owns the answer. Callers cannot fabricate a `UnitsView` or an `ExistenceStart::recorded`, by the architecture tests.
+- **Staleness (D-378):** existence is recorded at most once in EP-01, by an atomic `add`, and never changed. A view prepared before the lock carries the start that holds under it. If existence is recorded between `prepare` and the lock, the act is refused or waits, which is fail-closed; it is never recorded on a guessed start.
+- **Lock (D-339):** inside the lock the closure reads Governance's own store, as today. **There is no other-context I/O:** `asAt` on a prepared view is pure.
+- **Failures:** a failed `prepare` happens outside any transaction, so it cannot abort the decision transaction.
 
 **Contract (D-336 (3)):**
-- `UnitsAsAtContractTestCase` is extended, with new hooks: `anExistenceStartFor(organisation)`, `aDayBefore(start)`, and the `NotRecorded` / `Undetermined` cases;
-- **every adapter passes it:** `InterimRootUnitsAsAt`, `InMemoryUnitsAsAt` (updated) via `InMemoryUnitsAsAtContractTest`, and later Organisation S4's adapter;
-- the existing five contract tests are kept, called with a `Recorded(start)` on or before their active day.
+- `UnitsAsAtContractTestCase` becomes a contract over `prepare` + `asAt`. Its hooks:
+  - `subject()`;
+  - `twoOrganisations()`;
+  - `anActiveDay()`;
+  - **new:** `givenExistence(TenantId, ExistenceStart)`, which sets the adapter's *own* source of existence (the `InMemoryOrganisationDays` double for the interim adapter; S4's store later);
+  - **new:** `aDayBefore(Day)`.
+- **Every adapter passes it:** `InterimRootUnitsAsAt`, `InMemoryUnitsAsAt` (updated) via `InMemoryUnitsAsAtContractTest`, and later Organisation S4's adapter (D-276's retirement rule: same contract test).
+- The existing five cases are kept, with `Recorded(start)` on or before their active day.
+- **New cases:**
+  - day = start → `active`;
+  - start − 1 → `beforeExistence`;
+  - `NotRecorded` → `existenceNotEstablished`;
+  - `Undetermined` → `undetermined`;
+  - `asAt` called twice on one view gives the same answer, with no further source reads;
+  - `prepare` for a non-routed organisation → `NotTheRoutedOrganisation`.
 
 **New `ApplicationRefusal` cases:**
 - `ExistenceNotEstablished` (D-371, D-419);
 - `BeforeEstablishedExistence` (D-336).
 
-**Test doubles:**
+**Test doubles (N-4, N-7):**
 - the new `tests/…/Doubles/InMemoryOrganisationDays` (recorded / not recorded / undetermined / throws);
-- the updated `InMemoryUnitsAsAt`.
+- `InMemoryUnitsAsAt` is updated to two phases;
+- **`CommandTestCase` defaults the existence start to `Recorded(Day 0)`**, so every existing expectation (days 0, 10, 40) is unchanged;
+- **the lock-aware double:** `InMemoryGovernanceStore::decide` gains a decision depth (incremented and decremented around `$work()` in `try/finally`) and `isDeciding(): bool`;
+- **`SpyUnitsAsAt`** records `isDeciding()` at every `prepare` call and every source read.
 
-**The provider binding:** `OrganisationDays` → the adapter, in `GovernanceOrganisationalServiceProvider` (development and test only, D-288).
+**The provider binding:** `OrganisationDays` → the adapter, in `GovernanceOrganisationalServiceProvider` (development and test only, D-288). `UnitsAsAt` stays bound to `InterimRootUnitsAsAt`.
 
-**The published-language baseline:** entries for `OrganisationCalendarQuery`, `LocalDateAnswer`, `EstablishedExistenceAnswer` and `CalendarRefusal`, as imported by Governance **Infrastructure only**.
+**The published-language baseline:** entries for `OrganisationCalendarQuery`, `LocalDateAnswer`, `EstablishedExistenceAnswer` and `CalendarRefusal`, as imported by Governance **Infrastructure only**. Governance Application may not import Organisation, which `GovernanceOrganisationalPurityTest` already enforces.
 
 **Files:**
 - `app/Contexts/Governance/Application/Organisational/{ApplicationRefusal, EstablishOrganHandler, AttachUnitHandler}.php`;
-- `…/Ports/{OrganisationDays, ExistenceStart, DayAnswer, UnitsAsAt, UnitsAnswer}.php`;
-- `app/Contexts/Governance/Infrastructure/Organisational/{PublishedCalendarOrganisationDays, InterimRootUnitsAsAt, GovernanceOrganisationalServiceProvider}.php`;
-- `tests/Unit/Contexts/Governance/Application/Organisational/Ports/{UnitsAsAtContractTestCase, InMemoryUnitsAsAtContractTest}.php`;
-- `tests/…/Doubles/{InMemoryUnitsAsAt, InMemoryOrganisationDays}.php`;
-- `tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php`;
-- `CommandTestCase` and the other existing handler tests that construct the two handlers or call `asAt` (an exact list at RED time);
+- `…/Ports/{OrganisationDays, ExistenceStart, DayAnswer, UnitsAsAt, UnitsView, UnitsAnswer}.php`;
+- `…/Ports/GovernanceUnitOfWork.php`: **docblock only**. The lock rule's list of permitted in-process reads names the prepared `UnitsView` (N-6);
+- `app/Contexts/Governance/Infrastructure/Organisational/{PublishedCalendarOrganisationDays, InterimRootUnitsAsAt, InterimRootUnitsView, GovernanceOrganisationalServiceProvider}.php`;
+- **tests:**
+  - `tests/Unit/Contexts/Governance/Application/Organisational/Ports/{UnitsAsAtContractTestCase, InMemoryUnitsAsAtContractTest}.php`;
+  - `tests/…/Doubles/{InMemoryUnitsAsAt, InMemoryOrganisationDays, InMemoryGovernanceStore, SpyUnitsAsAt}.php`;
+  - `tests/Unit/Contexts/Governance/Infrastructure/Organisational/InterimRootUnitsAsAtTest.php`;
+  - `CommandTestCase`.
+- **Every test that constructs the two handlers: 19 files, per the second review, including 11 Feature tests and `tests/Feature/Contexts/Governance/Organisational/GovernancePostgresTestCase.php`.** The exact list is recorded in the RED evidence.
+- **A new PostgreSQL base** `tests/Feature/Contexts/Governance/Organisational/GovernanceWithCalendarPostgresTestCase.php`: it migrates the Governance **and** Organisation calendar sets and binds the real adapters (§7 P3b-7). The existing base keeps `InMemoryUnitsAsAt`.
 - `tests/Architecture/baselines/published-language.json`;
-- tests (§7);
-- guide `developer_guide/governance/25_…`.
+- `tests/Architecture/GovernanceUnitsViewProvenanceTest.php` (§7 P3b-9);
+- **guides:**
+  - `developer_guide/governance/25_…` (new);
+  - **updated, because D-336 (2)'s documented limitation becomes the delivered rule (N-6):** `developer_guide/governance/15_s3_1c_6_interim_root_unit_and_n1_tests.md` and `developer_guide/organisation/01_root_unit_identity.md`.
 
 ## 4. Exclusions
 - **Other slices:** S-3, S-4, S-5, S-6, S-7; MEM-06.
@@ -203,11 +236,12 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 | I-6 | Each organisation's calendar lives only in its own database. A non-routed organisation → `NotTheRoutedOrganisation`, which propagates (§6) | D-339 |
 | I-7 | The local date comes from the IANA rules of the organisation's zone. **No default zone, no UTC substitute, no `organisations.timezone`** | D-239 |
 | I-8 | "today" and the existence start are answered only from the published query. No setting / before the calendar / unavailable → undetermined; existence not recorded → `NotRecorded`; never a default | D-357, D-167 |
-| I-9 | **`UnitsAsAt` refuses days before the existence start** (D-356: in the interim adapter; every adapter, by contract). **A Governance act that needs units:** a day before the recorded start → `BeforeEstablishedExistence`; existence not recorded → `ExistenceNotEstablished`; undetermined → waiting; **on or after the start → proceeds** | D-336, D-356, D-371, D-419 |
+| I-9 | **`UnitsAsAt` refuses days before the existence start** (D-356: in the interim adapter; every adapter, by contract). **The adapter sources the existence start itself in `prepare`; no caller supplies it** (N-1). **A Governance act that needs units:** a day before the recorded start → `BeforeEstablishedExistence`; existence not recorded → `ExistenceNotEstablished`; undetermined → waiting; **on or after the start → proceeds** | D-336, D-356, D-371, D-419 |
 | I-10 | `CalendarAuthority` has no implementation in `app/` | D-376, D-416 |
 | I-11 | The Governance and Organisation domains stay framework-free. **Governance imports Organisation's published types only, and only in Infrastructure.** P3a lives in Governance Application/PublishedLanguage, never in Infrastructure | A-1 … A-3, D-412, D-415 |
 | I-12 | **The organisation's "now" is its database's clock.** `OrganisationDatabaseClock` is the only production `OrganisationClock`, and Governance reads no clock for "today" | D-418 |
-| I-13 | **No Organisation I/O inside the Governance decision lock.** The existence read happens in the handler before `pipeline->run`. Inside `decide()` only in-memory values are read: the routed identity and the passed `ExistenceStart` | D-339, F-1 |
+| I-13 | **No other-context I/O inside the Governance decision lock.** `UnitsAsAt::prepare` (with its existence read) runs before `pipeline->run`. Inside `decide()` the closure reads Governance's own store, as today, plus the pure, prepared `UnitsView` | D-339, F-1, N-8 |
+| I-14 | **Provenance:** in `app/`, only `PublishedCalendarOrganisationDays` constructs `ExistenceStart::recorded`, and `UnitsView` is implemented only in Infrastructure (and `tests/`) | D-276, N-1 |
 
 ## 6. Failure semantics (F-6): exception → outcome, one test per row
 **A. Organisation (P2)**
@@ -220,13 +254,13 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 | `EstablishTimeZoneHandler`, `RecordEstablishedExistenceHandler` | the clock fails | `CalendarCommandOutcome::Unavailable`; nothing written |
 | `localDateAt`, `today` | the store or clock is unavailable | `refused(Unavailable)` |
 | `localDateAt`, `today` | no zone established / before the calendar | `refused(NotEstablished)` / `refused(BeforeCalendar)` |
-| `localDateAt`, `today` | the stored zone is no longer known to `ZoneRules` (tzdb removal) | `refused(Unavailable)`; no fallback zone |
-| `localDateAt`, `today` | the resulting year is outside 1 … 9999 | `refused(Unavailable)`; `InvalidCalendarValue` is never thrown to a caller |
+| `localDateAt`, `today` | the stored zone is no longer known (`isKnown` false; tzdb removal) | `refused(Unavailable)` plus an operator warning; no fallback zone |
+| `localDateAt`, `today` | the resulting year is outside 1 … 9999 | `refused(Unavailable)` plus an operator warning; `InvalidCalendarValue` is never thrown to a caller |
 | `establishedExistence` | unavailable / none | `refused(Unavailable)` / `refused(NotEstablished)` |
 
 **B. Governance (P3b)**
 
-| `ExistenceStart` (read before the lock) and day | `UnitsAsAt` answer (inside the lock) | Command outcome |
+| Existence start sourced by `prepare` (before the lock), and day | `UnitsView::asAt` answer (inside the lock) | Command outcome |
 |---|---|---|
 | `Recorded(s)`, day ≥ s | `active(units)` | the domain decides, as today |
 | `Recorded(s)`, day < s | `beforeExistence` | `refused(BeforeEstablishedExistence)` |
@@ -235,8 +269,22 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 
 | Other condition | Outcome |
 |---|---|
-| `OrganisationDays` (before the lock) throws `NotTheRoutedOrganisation` | propagates; no transaction is open, so nothing is recorded |
-| `InterimRootUnitsAsAt` (inside the lock): organisation ≠ routed | `NotTheRoutedOrganisation` propagates and the transaction rolls back (unchanged behaviour) |
+| `prepare`: organisation ≠ routed, or `OrganisationDays` throws `NotTheRoutedOrganisation` | propagates before `pipeline->run`; no transaction is open, so nothing is recorded |
+| `prepare`'s view is for another organisation than the command (defensive) | `NotTheRoutedOrganisation`; nothing recorded |
+
+**Precedence (N-3), highest first, one test per row.** `prepare` runs before `pipeline->run`, so every attempt, including a replay or an unauthorised one, costs one existence read. That is accepted: it keeps `RecordingPipeline` unchanged, and the read is a single indexed lookup.
+
+| # | Condition | Outcome |
+|---|---|---|
+| 1 | `prepare` throws (not routed) | the exception propagates |
+| 2 | the idempotency key is known with the same fingerprint | `replayed`, whatever the units answer would be |
+| 3 | the key is known with another fingerprint | `refused(IdempotencyKeyReused)` |
+| 4 | recording authority `Undetermined` / `Refused` | `waiting` / `refused(RecordingNotAuthorised)`, whatever the units answer would be |
+| 5 | inside the lock, the key appears again | `replayed` / `refused(IdempotencyKeyReused)` |
+| 6 | `EstablishOrgan`: the id is already used; then a basis refusal | `refused(IdAlreadyUsed)`; then the basis refusal. These come **before** the units answer (the closure order today, `EstablishOrganHandler`) |
+| 7 | `AttachUnit`: its existing checks before the units read | unchanged order; the units answer is evaluated where `asAt` is called today |
+| 8 | the units answer: `beforeExistence` / `existenceNotEstablished` / `undetermined` | as the table above |
+| 9 | `active` | the domain decides (`GovernanceRuleViolation` → `refusedByRule`) |
 | a stored date that `GovernanceDays` rejects (cannot occur with valid data; defensive) | `Undetermined` → waiting |
 | `today`: a date | `Day` via `GovernanceDays` |
 | `today`: `Unavailable` / `NotEstablished` / `BeforeCalendar` | `Undetermined` |
@@ -266,7 +314,7 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 3. **I-3, I-4 (append-only):**
    - an `UPDATE` and a `DELETE` on each table are refused by the database;
    - a duplicate `(organisation, sequence)` is refused;
-   - a non-increasing `effective_from` is refused.
+   - a non-increasing `effective_from` is refused **by the database trigger** (a direct insert), and by the repository before writing.
 4. **I-5 (unavailable):**
    - a revoked grant or a closed connection → `CalendarStoreUnavailable`, and nothing is written;
    - a clock failure in each handler → `Unavailable`, and nothing is written.
@@ -277,7 +325,7 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
    - unrouted → refused.
 7. **The query end to end on PostgreSQL:**
    - `localDateAt`, `today` and `establishedExistence` per §6 table A, one test per row;
-   - **zone no longer known → `Unavailable`; year out of range → `Unavailable`.**
+   - **zone no longer known (`isKnown` false) → `Unavailable` with an operator warning; year out of range → `Unavailable` with an operator warning** (N-5).
 8. **I-12 (the clock):**
    - `OrganisationDatabaseClock` returns the database's `clock_timestamp()`; the test compares it with a value read on the same connection;
    - **a planted fault** substitutes PHP's `microtime` and is detected by a harness session whose clock differs from the application's. **The mechanism is fixed at RED time and recorded in the evidence.**
@@ -295,11 +343,13 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
    - not recorded → `NotRecorded`;
    - **store unavailable → `Undetermined`**;
    - **organisation not routed → `NotTheRoutedOrganisation` propagates** (also for `today`).
-3. **`UnitsAsAt` contract (D-336 (3), D-356), extended and run against `InterimRootUnitsAsAt` and `InMemoryUnitsAsAt`:**
+3. **The two-phase `UnitsAsAt` contract (D-336 (3), D-356), extended and run against `InterimRootUnitsAsAt` and `InMemoryUnitsAsAt`.** Existence is set through the adapter's *own* source (`givenExistence`), never passed to `asAt`:
    - **the boundary:** day = start → `active`; day = start − 1 → `beforeExistence`;
    - `NotRecorded` → `existenceNotEstablished`;
    - `Undetermined` → `undetermined`;
    - **never an empty `active` in place of these** (F-2);
+   - `asAt` twice on one view → the same answer, with no further source reads;
+   - `prepare` for a non-routed organisation → `NotTheRoutedOrganisation`;
    - the existing five cases still hold.
 4. **The handlers, `EstablishOrganHandler` and `AttachUnitHandler`,** each row of §6 table B:
    - start day recorded;
@@ -307,17 +357,26 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
    - not recorded → `ExistenceNotEstablished`;
    - undetermined → waiting;
    - **nothing is recorded in any refused or waiting case.**
-5. **I-13 (lock discipline):**
-   - the `OrganisationDays` double records whether `GovernanceUnitOfWork::decide` was open when it was called, using the existing tripwire style of `InterimRootUnitsAsAtTest`; the test fails if any call happens inside the lock;
-   - **a planted fault** moves the `existenceStart` call into the decision closure → the test fails.
-6. **The other handlers** do not depend on `OrganisationDays` (their constructors are unchanged).
-7. **PostgreSQL end to end** with the real adapters: an act on the start day is recorded; on the day before it is refused; a missing existence is refused.
+5. **The precedence table (N-3):** one test per row 1 … 9 of §6 B (for example, a replay while existence is undetermined → `replayed`; an unauthorised attempt while it is undetermined → `RecordingNotAuthorised`; a used id plus a day before existence → `IdAlreadyUsed`).
+6. **I-13 (lock discipline; N-4):**
+   - with the lock-aware `InMemoryGovernanceStore` (decision depth, `isDeciding()`), `SpyUnitsAsAt` asserts that **`prepare` and every source read happen while `isDeciding()` is false**, and that `asAt` happens while it is true;
+   - **a planted fault** moves `prepare` into the decision closure → the test fails.
+7. **PostgreSQL end to end** on the new `GovernanceWithCalendarPostgresTestCase` (both migration sets, real adapters), with **realistic dates converted by `GovernanceDays`** (for example existence 2026-01-15; acts on 2026-01-15 and 2026-01-14) (N-7):
+   - on the start day → recorded;
+   - the day before → refused;
+   - a missing existence → refused;
+   - a lost connection during `prepare` → nothing recorded.
 8. **The `OrganisationDays` contract test** runs against the in-memory double and the real adapter.
-9. **The baseline:**
-   - the Organisation published types listed;
-   - the A-3 ratchet green;
-   - **Governance's Domain and Application import nothing from Organisation.**
-10. **A planted fault:** `<=` instead of `<` in `InterimRootUnitsAsAt`'s boundary → test 3's start-day case fails.
+9. **I-14 provenance (N-1): `GovernanceUnitsViewProvenanceTest`.**
+   - `ExistenceStart::recorded(` appears in `app/` only in `PublishedCalendarOrganisationDays`;
+   - classes implementing `UnitsView` exist only under `app/Contexts/*/Infrastructure/` and `tests/`;
+   - **self-test:** a fixture violating each rule is detected.
+10. **The baseline:**
+    - the Organisation published types listed;
+    - the A-3 ratchet green;
+    - **Governance's Domain and Application import nothing from Organisation.**
+11. **The existing suites stay green unchanged in expectation:** `CommandTestCase` defaults to `Recorded(Day 0)` (N-7). The 19 files that construct the two handlers are updated only in construction.
+12. **A planted fault:** `<=` instead of `<` in `InterimRootUnitsView`'s boundary → test 3's start-day case fails.
 
 ## 8. Migration implications (F-5: corrected)
 **The actual state, verified 2026-11-27:**
@@ -328,8 +387,13 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 **P2's migration:**
 - it is named `…_500100_…` (no clash with `…_300x00` or `…_400x00`);
 - it runs in the isolated PostgreSQL harness during RED/GREEN, **with no signature required there**;
-- **once the schema is final** (at the slice's VERIFY), its unsigned draft entry is added to the manifest (`platform:migrations:manifest`);
-- **signing belongs to the Human Arb Chief alone** (D-254, D-288), and is required before the migration runs against any **protected** database. Session A never signs and never marks a protected database.
+- **P2 does NOT modify `manifest.json` and does not run `platform:migrations:manifest` (N-2).**
+  - That command rewrites the manifest from *every* migration file. It would also add Governance's four missing files, which is PBDIGIT-414's unauthorised work.
+  - It also requires `--ref/--by/--at` approval attributions, and D-288 (B) says placeholder approval fields are not an approval.
+  - The manifest is the artifact D-288 identifies by its hash.
+- **Instead, once the schema is final** (at the slice's VERIFY), the slice evidence records the **proposed entry**: the migration's path and its SHA-256.
+- **The manifest update belongs to PBDIGIT-414 (or an explicitly authorised successor)**, together with the D-288 (A) migration-by-migration readiness review.
+- **Signing belongs to the Human Arb Chief alone** (D-254, D-288), and is required before the migration runs against any **protected** database. Session A never signs, never edits the manifest and never marks a protected database.
 
 **Environments:** development and test only.
 
@@ -350,19 +414,26 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
 | Risk | Mitigation |
 |---|---|
 | R-1 (no recorder) | accepted for now; the D-416 follow-on, planned with S-6 |
-| R-2 (the manifest signature) | §8: a draft entry at VERIFY; the Human Arb Chief signs before any protected run |
-| R-3 (tz data drift) | §6: a vanished zone → `Unavailable`; tzdb version in the evidence; a guide note |
+| R-2 (the manifest) | §8: P2 does not touch the manifest; the proposed entry (path, SHA-256) goes in the evidence; PBDIGIT-414 or a successor updates it; the Human Arb Chief signs before any protected run |
+| R-3 (tz data drift) | §6: a vanished zone → `Unavailable` plus an operator warning; tzdb version in the evidence; a guide note |
 | R-4 (`organisations.timezone`) | the guard, widened to the P3b adapter |
 | R-5 (S-3 skeleton clash) | whichever comes second reuses the skeleton; no order assumed |
-| R-6 (Governance acts refused until existence is recorded) | accepted (D-371, D-419); recording existence is an early founding step, with D-416 |
+| R-6 (Governance acts refused until existence is recorded) | accepted (D-371, D-419); recording existence is an early founding step, with D-416. **For demos:** once P3b is bound, development environments refuse `EstablishOrgan` and `AttachUnit` with `ExistenceNotEstablished`, because no existence can be recorded outside tests until the D-416 follow-on exists |
 | R-7 (the clock) | decided (D-418); I-12 tests |
 | R-8 (a start read before the lock goes stale) | impossible under D-378 (record once); if a correction procedure is ever decided, the read-before-the-lock design must be re-examined, and that is recorded in the guide |
 | R-9 (the I-2 guard's textual blind spots) | stated in the test and the guide; review covers them |
-| R-10 (the `UnitsAsAt` signature change touches every caller and test double) | the callers are exactly the two handlers (verified by `grep` at RED time); the contract test binds every adapter, including S4's later one |
-| R-11 (a caller passes a fabricated `ExistenceStart`) | only `OrganisationDays` constructs `Recorded`; the handler tests prove the value comes from the port; review |
+| R-10 (the two-phase `UnitsAsAt` touches every caller and test double) | the callers in `app/` are exactly the two handlers (**already verified**, second review); 19 test files construct them, and the exact list goes in the RED evidence; the contract test binds every adapter, including S4's later one |
+| R-11 (a fabricated existence fact) | **closed by design (Rev 2.2):** no caller passes one. I-14's provenance test restricts `ExistenceStart::recorded` and `UnitsView` implementations |
+| R-12 (a prepared view goes stale before the lock) | the interim view's root unit is derived and fixed, and existence is recorded once (D-378), so **it cannot go stale in EP-01**. **For Organisation S4's adapter** (units that can end or change), view freshness between `prepare` and the lock **must be argued in S4's own plan**, as D-339 already did for routing eligibility ("takes effect at the next request or attempt"). Recorded here; not decided here |
 
-## 11. Evidence per slice
-The master plan §7 standard:
+## 11. Acceptance criteria and evidence per slice
+**Acceptance criteria** (restored in Rev 2.2; they were in Rev 1 §6):
+- I-1 … I-14 are each shown by the named tests of §7;
+- the existing P1 and Governance suites stay green;
+- **after any merge, the main-tree Architecture suite has only the 4 known PBDIGIT-358 failures;**
+- P2 additionally: the tzdb version and the proposed manifest entry (path, SHA-256) are recorded in the evidence.
+
+**Evidence:** the master plan §7 standard:
 - a worktree;
 - RED/GREEN files;
 - the PostgreSQL harness record (pinned image);
@@ -376,33 +447,40 @@ The master plan §7 standard:
 - post-merge main-tree verification.
 
 ## 12. Administrator instructions (only when implemented)
-**P2 only.** For the Human Arb Chief, before any protected-database run (none is planned):
-1. `php artisan platform:migrations:manifest` drafts the entry, which Session A prepares;
-2. `php artisan platform:migrations:sign --key=<absolute path of the secret key file, outside the repository>` — **the Human Arb Chief only**;
-3. `php artisan platform:migrations:check` verifies it.
+**P2: nothing for the administrator to do in this plan.**
+- P2's migration runs only in the isolated harness and in development/test organisation databases, where the approval gate is not applied.
+- The slice evidence records the migration's path and SHA-256 as the **proposed** manifest entry.
 
-**Development and test organisation databases only.** No production step.
+**Later, and only under PBDIGIT-414 (or an authorised successor):** the Human Arb Chief, before any protected-database run:
+1. reviews the drafted manifest, including the proposed entry;
+2. runs `php artisan platform:migrations:sign --key=<absolute path of the secret key file, outside the repository>` (**the Human Arb Chief only**);
+3. runs `php artisan platform:migrations:check` to verify it.
+
+**No production step.**
+
+**For anyone running a development demo after P3b:** "establish organ" and "attach unit" are refused with `ExistenceNotEstablished` until an existence date can be recorded (D-416 follow-on). This is expected (R-6), not a defect.
 
 ## 13. Progress
 - [x] Discovery (2026-11-27)
 - [x] PD-1 … PD-4 decided (2026-11-27; D-415 … D-418); D-417's outcome corrected by D-419
 - [x] Independent plan review (2026-11-27): **REVISE**, with 1 blocker (F-1, Organisation I/O inside the decision lock) — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-candidate-plan-independent-review.md`
 - [x] Rev 2 addressing F-1 … F-12 (`f6b473023`; §14)
-- [x] Rev 2.1: the D-356 / D-336 (3) correction (this revision)
+- [x] Rev 2.1: the D-356 / D-336 (3) correction (`2e37fc0ab`)
 - [x] Second independent review of Rev 2.1 (2026-11-27): **ACCEPT WITH CHANGES**, no blocker; N-1 and N-2 MAJOR — `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-rev-2-1-second-independent-review.md`
-- [ ] Rev 2.2 addressing N-1 … N-8 (needs a go)
+- [x] Rev 2.2 addressing N-1 … N-8 (this revision; §15); story PBDIGIT-416
+- [ ] Focused independent review of Rev 2.2
 - [ ] Plan accepted
 - [ ] Per-slice go (P3a, P2, P3b: each separately)
 
-## 14. Review findings → Rev 2 resolution
+## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
 | Finding | Resolution | Where |
 |---|---|---|
-| F-1 (blocker) | **Option (a):** the existence start is read by the two handlers before `pipeline->run`, and so before the lock; safe under D-378; lock rule unchanged; tripwire test and planted fault. *(Rev 2.1: in the handlers, not `RecordingPipeline`)* | §3 P3b, I-13, §7 P3b-5 |
-| F-2 | **Rev 2.1:** `UnitsAsAt::asAt` takes the in-memory `ExistenceStart` and returns a typed `UnitsAnswer` (active / beforeExistence / existenceNotEstablished / undetermined). Named refusals `ExistenceNotEstablished` and `BeforeEstablishedExistence`; waiting only for undetermined (D-419). `InMemoryUnitsAsAt`, `UnitsAsAtContractTestCase` and `InMemoryUnitsAsAtContractTest` are updated; new double `InMemoryOrganisationDays` | §3 P3b, §6 B, I-9, §7 P3b-3 |
-| D-356 / D-336 (3) (Rev 2.1, Session A's finding) | The refusal lives in the interim `UnitsAsAt`, as D-356 says, and the contract test is extended for every adapter, as D-336 (3) says | §3 P3b, I-9, §7 P3b-3 |
+| F-1 (blocker) | **Option (a):** all Organisation reads happen before the lock. *(Rev 2.2: in `UnitsAsAt::prepare`, called by the two handlers before `pipeline->run`)*; safe under D-378; lock rule unchanged; lock-aware tripwire and planted fault | §3 P3b, I-13, §7 P3b-6 |
+| F-2 | Typed `UnitsAnswer` (active / beforeExistence / existenceNotEstablished / undetermined). Named refusals `ExistenceNotEstablished` and `BeforeEstablishedExistence`; waiting only for undetermined (D-419). *(Rev 2.2: answered by the prepared `UnitsView`)* | §3 P3b, §6 B, I-9, §7 P3b-3 |
+| D-356 / D-336 (3) (Rev 2.1, Session A's finding) | The refusal lives in the interim `UnitsAsAt` (Rev 2.2: its prepared view), as D-356 says, and the contract test is extended for every adapter, as D-336 (3) says | §3 P3b, I-9, §7 P3b-3 |
 | F-3 | Organisation's published `today()` (an additive contract change, named) reads `OrganisationDatabaseClock` (`clock_timestamp()`). Governance reads no clock. Docblock corrected. Clock tests and a planted fault | §3 P2, I-12, §7 P2-8 |
 | F-4 | I-2 scoped to Governance `Day`; a normalised guard with a self-test; allowlist `DateOrdinal`, `StorableValidTime`; blind spots stated; S-4 bridge described | I-2, §7 P3a-7, §9 |
-| F-5 | The real manifest state; the Human Arb Chief signs; signature before protected runs only; the Governance gap → PBDIGIT-414 | §8, §12 |
+| F-5 | The real manifest state; the Human Arb Chief signs; signature before protected runs only; the Governance gap → PBDIGIT-414. *(Rev 2.2, N-2: P2 does not modify the manifest)* | §8, §12 |
 | F-6 | Exception → outcome tables A and B, one test per row; P1 handler change named and scoped | §6, §3 P2 |
 | F-7 | `UNIQUE(organisation, sequence)`; append-only triggers; strictly increasing `effective_from`; tests | §3 P2, I-3, §7 P2-3 |
 | F-8 | Existence unavailable → undetermined; not routed for `today` and `existenceStart`; start day and start − 1 | §7 P3b-2, P3b-3 |
@@ -411,4 +489,16 @@ The master plan §7 standard:
 | F-11 | No dependency asserted beyond the master plan; the annotation is only a proposal; P3a does not fully unblock S-4 | §9 |
 | F-12 | Guard widened to the P3b adapter; the D-371 production gate cited; "P2 before S-3" removed | §4, §7 P2-9, §9 |
 
-**Traceability:** D-239, D-254, D-288, D-336, D-339, D-356, D-357, D-369 … D-382, D-394, D-411, D-412, D-415 … D-419 · PL-13 plan v4.1 · the discovery report 2026-11-27 · the independent review 2026-11-27 · master plan rev 4 GB-3 · PBDIGIT-414 · supersedes Rev 1 (`ed608198f`) and Rev 2 (`f6b473023`) of this file (same path).
+## 15. Second-review findings (N-1 … N-8) → Rev 2.2 resolution
+| Finding | Resolution | Where |
+|---|---|---|
+| N-1 (MAJOR) | **Option (a):** a two-phase `UnitsAsAt`. `prepare` sources the existence start itself, before the lock; the pure `UnitsView::asAt` runs inside it. The I-14 provenance test restricts `ExistenceStart::recorded` and `UnitsView` implementations. S4's view freshness is recorded as R-12 for S4's plan | §3 P3b, I-9, I-14, §7 P3b-3/9, R-11, R-12 |
+| N-2 (MAJOR) | P2 does not modify `manifest.json` or run the drafting command; the proposed entry (path, SHA-256) goes in the evidence; PBDIGIT-414 or a successor updates the manifest; D-288 requirements preserved | §3 P2 files, §8, §12, R-2 |
+| N-3 | A precedence table (rows 1 … 9), one test per row; the cost of one read per attempt is accepted and justified | §6 B, §7 P3b-5 |
+| N-4 | A lock-aware `InMemoryGovernanceStore` (decision depth, `isDeciding()`) and `SpyUnitsAsAt`; the 19 constructing test files (including 11 Feature tests and `GovernancePostgresTestCase`) in scope; a new `GovernanceWithCalendarPostgresTestCase` | §3 P3b, §7 P3b-6/7/11 |
+| N-5 | `isKnown` checked before `localDateOf`; an out-of-range year is caught; both → `Unavailable` plus an operator warning; the `CalendarRefusal::Unavailable` docblock widened as a **named published-contract change**, with the model-integrity reasoning | §3 P2, §6 A, §7 P2-7 |
+| N-6 | Added: guides `governance/15` and `organisation/01`; the `GovernanceUnitOfWork` docblock; the `OrganisationCalendarQuery` docblock | §3 P2, §3 P3b |
+| N-7 | `CommandTestCase` defaults to `Recorded(Day 0)`; PostgreSQL end-to-end uses realistic `GovernanceDays`-derived dates | §3 P3b, §7 P3b-7/11 |
+| N-8 | I-13 reworded ("no other-context I/O"); §14's heading corrected; R-10 says "already verified"; F-7's strict increase is enforced by a database trigger | §5, §14, R-10, §3 P2 |
+
+**Traceability:** D-239, D-254, D-276, D-288, D-336, D-339, D-356, D-357, D-369 … D-382, D-394, D-411, D-412, D-415 … D-419 · PL-13 plan v4.1 · the discovery report 2026-11-27 · the independent reviews 2026-11-27 (first and second) · master plan rev 4 GB-3 · PBDIGIT-414, PBDIGIT-416 · supersedes Rev 1 (`ed608198f`), Rev 2 (`f6b473023`) and Rev 2.1 (`2e37fc0ab`) of this file (same path).
