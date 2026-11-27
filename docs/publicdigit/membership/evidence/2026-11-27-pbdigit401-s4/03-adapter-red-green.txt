@@ -1,0 +1,124 @@
+# 03 sub-step 2 RED — adapter on PostgreSQL (class and binding absent)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEEF                                                               5 / 5 (100%)
+
+Time: 00:15.357, Memory: 24.00 MB
+
+There were 4 errors:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_an_attested_part_in_effect_on_the_recording_date_authorises_with_its_evidence
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority] does not exist.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:82
+
+Caused by
+ReflectionException: Class "App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority" does not exist
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:82
+
+2) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_recording_date_before_the_part_takes_effect_is_refused_with_governances_reason
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority] does not exist.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:96
+
+Caused by
+ReflectionException: Class "App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority" does not exist
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:96
+
+3) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_fingerprint_that_does_not_match_the_attestation_is_refused
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority] does not exist.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:105
+
+Caused by
+ReflectionException: Class "App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority" does not exist
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:73
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:105
+
+4) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_any_other_act_is_refused_without_asking_governance
+Illuminate\Contracts\Container\BindingResolutionException: Target class [App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority] does not exist.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1124
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:113
+
+Caused by
+ReflectionException: Class "App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority" does not exist
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:1122
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:933
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1078
+<worktree>/vendor/laravel/framework/src/Illuminate/Container/Container.php:864
+<worktree>/vendor/laravel/framework/src/Illuminate/Foundation/Application.php:1058
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:113
+
+--
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_only_s4s_handler_is_given_the_governance_adapter
+Failed asserting that null is identical to 'App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority'.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:123
+
+ERRORS!
+Tests: 5, Assertions: 6, Errors: 4, Failures: 1, Deprecations: 1.
+
+# 04 sub-step 2 GREEN
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDD                                                               5 / 5 (100%)
+
+Time: 00:13.918, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 5, Assertions: 22, Deprecations: 1.

@@ -1,0 +1,5 @@
+# 02 sub-step 1 — Membership unit suite: 914 tests; the 69 errors are identical to the main tree's (legacy Committee / Fee / Member tests that boot Laravel or have TypeErrors), none in Organisational code
+# DISCLOSED: a first GREEN run showed a real handler defect (an empty Member left by a late refusal blocked a later import as 'already recorded'); fixed: date checks before asking, 'already recorded' = a recorded fact; own test added.
+# DISCLOSED: InterimRoleAuthority's total match had no case for the new act (UnhandledMatchError, caught by the full suite); fixed test-first: never granted.
+Tests: 914, Assertions: 663212, Errors: 69, Deprecations: 1, PHPUnit Deprecations: 46.
+## errors diff against the main tree: none (identical set)

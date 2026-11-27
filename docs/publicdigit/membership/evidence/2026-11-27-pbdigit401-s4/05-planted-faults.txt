@@ -1,0 +1,60 @@
+# 05 planted faults (each reverted by deliberate Edit; grep confirms no 'planted' left)
+## U1 (add-only check removed) — unit
+1) Tests\Unit\Contexts\Membership\Application\Organisational\RecordAttestedMembershipTest::test_a_holder_with_a_recorded_membership_is_reported_already_recorded_and_nothing_is_overwritten_t4
+Tests: 13, Assertions: 41, Failures: 1.
+## F1 (reason replaced) + F2 (day +1) + F3 (global binding), together
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DFFDF                                                               5 / 5 (100%)
+
+Time: 00:14.539, Memory: 24.00 MB
+
+There were 3 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_recording_date_before_the_part_takes_effect_is_refused_with_governances_reason
+Failed asserting that true is false.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:98
+
+2) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_fingerprint_that_does_not_match_the_attestation_is_refused
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'attestation-does-not-match'
++'planted-f1'
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:108
+
+3) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_only_s4s_handler_is_given_the_governance_adapter
+no global binding: every other act is unchanged (MEM-05)
+Failed asserting that true is false.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:125
+
+FAILURES!
+Tests: 5, Assertions: 20, Failures: 3, Deprecations: 1.
+## F2 alone
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DFDDD                                                               5 / 5 (100%)
+
+Time: 00:12.971, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_recording_date_before_the_part_takes_effect_is_refused_with_governances_reason
+Failed asserting that true is false.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:98
+
+FAILURES!
+Tests: 5, Assertions: 20, Failures: 1, Deprecations: 1.
