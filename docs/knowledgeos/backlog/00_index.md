@@ -87,7 +87,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-94](EKS-94-eks-93-review-follow-up.md) | EKS-93 review follow-up: Markdown display view can be spoofed by a package mapping with `type`/`entries` keys (LF-1 MAJOR); LF-2 lossy stdout error modes | **DONE** (RED `865edea71`, GREEN `ebd8d9bf1`; LF-1 + LF-2 authorised); review ACCEPT (MF-1, MF-2 minor → EKS-95) | S3 |
 | [EKS-95](EKS-95-display-view-shape-check-tightening.md) | Display view accepts only shapes the JSON encoder can produce: a crash on list or mapping keys (MF-1), duplicate keys (MF-2) | PLANNED · NOT authorised (stop rule: recorded risks R-94c, R-94d) | S3 |
 | [EKS-96](EKS-96-briefing-reminder-precision.md) | Briefing reminder: precise UNKNOWN_ID wording, Markdown forms of the line, honest limits in the guide (NF85-3, NF85-4, NF85-5) | PLANNED · NOT authorised (stop rule: recorded risks R-85d, R-85f, R-85g) | S3 |
-| [EKS-97](EKS-97-guide-04-alignment-with-active-a-prime.md) | Guide 04 aligned with the active A′ instruction; a safe rollback for the git-ignored briefing log (AF-1 … AF-4); documentation only | PLANNED · NOT authorised | S3 |
+| [EKS-97](EKS-97-guide-04-alignment-with-active-a-prime.md) | Guide 04 aligned with the active A′ instruction; a safe rollback for the git-ignored briefing log (AF-1 … AF-4); documentation only | **DONE** (RED `0b11a9951`; authorised 2026-11-27); independent review pending | S3 |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 

@@ -243,10 +243,8 @@ def test_existing_cli_usage_errors_still_exit_2():  # regression: only the remin
 # EKS-97: guide 04 matches the ACTIVE A′ instruction and gives a safe rollback
 # (docs/eks/architecture/brainstorming/20261127-2300-eks-85-activation-independent-review.md, AF-1 … AF-4).
 # Doc guards in the convention of test_guide_index_does_not_claim_every_call_is_recorded: they check
-# the guide's WORDING, not behaviour. Stage B (RED) marks them strict xfail; stage C removes the marker.
+# the guide's WORDING, not behaviour. Stage B (RED, 0b11a9951) marked them strict xfail; stage C removed it.
 # =====================================================================================
-
-RED97 = pytest.mark.xfail(strict=True, reason="EKS-97 RED: guide 04 not yet aligned")
 GUIDE_04 = Path(__file__).resolve().parents[5] / "developer_guide/eks_briefing/04_agent_integration.md"
 
 
@@ -254,7 +252,6 @@ def _guide_04() -> str:
     return GUIDE_04.read_text(encoding="utf-8")
 
 
-@RED97
 def test_guide_04_how_to_follows_the_active_instruction():  # AF-1
     text = _guide_04()
     assert "Obtain a briefing for the files you will change" not in text   # the wording that caused NF85-1
@@ -262,20 +259,17 @@ def test_guide_04_how_to_follows_the_active_instruction():  # AF-1
     assert "tests, docs and scripts" in text and "`.claude/plans/*.md`" in text.split("## Design decisions")[0]
 
 
-@RED97
 def test_guide_04_rollback_protects_the_local_log():  # AF-2
     text = _guide_04()
     assert "or revert the activation commit" not in text                     # the unsafe advice
     assert "Back up" in text and "briefing.jsonl" in text and "git revert" in text
 
 
-@RED97
 def test_guide_04_explains_refusals_for_paths_outside_every_code_path():  # AF-3
     text = _guide_04()
     assert "outside every context's `code_path`" in text and "invent" in text
 
 
-@RED97
 def test_guide_04_separates_live_evidence_from_command_tests():  # AF-4
     status = _guide_04().split("## Purpose")[0]
     assert "not been executed in a live session" in status and "ExitPlanMode" in status

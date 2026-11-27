@@ -1,6 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): EKS-85 ACTIVE AT L1: briefing instruction (A′) in `.claude/CLAUDE.md`, non-blocking plan-time reminder hook in `.claude/settings.json`, local briefing log git-ignored (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): EKS-85 ACCEPTED (active at L1); EKS-97 DONE: guide 04 aligned with the active A′ and a safe rollback for the ignored log (CURRENT)
+
+- **The Principal accepted the EKS-85 activation** (qualified: not a claim of complete operational validation).
+- **EKS-97:**
+  - RED `0b11a9951` → GREEN;
+  - AF-1 … AF-4 closed in guide 04 (documentation only; bindings and code unchanged);
+  - 334 tests; guards 11; knowledge-lint passes.
+- **First operational use:** a parallel session prepared two Membership briefings itself (log 21:46Z, 21:54Z). Prepared, not proof of reading.
+- **Independent review:** in progress. The stop rule applies.
+- **Next (Principal):** **Q1, PKS package-supply architecture discovery and decision proposal** (ADR level, no implementation) → the first authoritative package (Membership) → EKS-84 → the canonical LCOM4 decision → EKS-86 → EKS-87. Nothing further is authorised.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): EKS-85 ACTIVE AT L1: briefing instruction (A′) in `.claude/CLAUDE.md`, non-blocking plan-time reminder hook in `.claude/settings.json`, local briefing log git-ignored
 
 - **Principal choice (b):**
   - the live-confirmed `Write → .claude/plans/*.md` route is the contract;

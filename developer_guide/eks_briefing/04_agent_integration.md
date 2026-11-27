@@ -4,6 +4,17 @@
 > - **Live-verified route:** plan mode saves the plan with **`Write` → `.claude/plans/<generated>.md`**. A real hook received it, and the reminder reached the model without blocking (Claude Code 2.1.332; two disposable sessions; EKS-85 story, "Stage 1").
 > - **Not live-verified:** `ExitPlanMode` (it does not exist in non-interactive sessions). It stays registered as **best effort**: silent if its payload differs, and never blocking (R-85a).
 > - **Still L1:** an instruction plus a reminder, not enforcement. Nothing observes whether a briefing was read or applied.
+> - **The evidence, by kind** (*corrected by EKS-97, AF-4*). Each kind proves only its own row:
+>
+> | Evidence | What it shows |
+> |---|---|
+> | Disposable live sessions (scratch directory, Stage 1) | Plan mode's `Write` to `.claude/plans/*.md` reaches a hook of this exact command; the reminder reaches the model; nothing is blocked |
+> | Command-level tests (the activated command extracted from `settings.json` and run with `bash -c`) | Reminders and silences as designed; always exit 0; the log is never written |
+> | Unit, subprocess and mutation tests; architecture guards | Parser, rules and adapter behaviour; hexagonal layering |
+> | **The registered hook inside a live session of this repository** | **It has not been executed in a live session as part of the verification.** The command-level tests run the identical command outside Claude Code |
+> | `ExitPlanMode` payload | Unverified (see above) |
+>
+> **Accepted by the Principal (2026-11-27)** with this qualification: acceptance is not a claim of complete operational validation.
 
 ## Purpose
 The engineering agent obtains an Engineering Briefing for the scope it is about to change **before** it plans, and its plan says so. That means one of:
@@ -20,7 +31,7 @@ PKS knowledge package ──► npm run eks:briefing ──► briefing_id + obs
                                                         │
 agent plan:  "Engineering briefing: <briefing_id> (…)"  ◄┘   (or "skipped — <reason>")
                                                         │
-plan submitted (ExitPlanMode / Write docs/plans/*-plan.md)
+plan saved (Write `.claude/plans/*.md`: live-verified route · Write `docs/plans/*-plan.md` · ExitPlanMode: best effort)
         └─► PreToolUse hook: eks_path.py briefing-reminder  ──► reminder or silence; ALWAYS exit 0
 ```
 
@@ -64,16 +75,35 @@ The briefing's own domain and application (EKS-82, EKS-83) are **unchanged**.
 - **EKS-84 waived for sequencing.** Nothing here touches risk tiers or the classifier.
 
 ## How to use it (developer)
-1. **Obtain a briefing for the files you will change:**
+These steps explain the **active** instruction in `.claude/CLAUDE.md` ("Engineering Briefing before planning (EKS-85 …)"). **That instruction is authoritative**; if this guide ever differs from it, the instruction wins (*aligned by EKS-97, AF-1*). Every plan carries one plain-text line `Engineering briefing: …` on its own line (not in a heading or numbered list).
+
+1. **For a product change, obtain a briefing for the production-code paths of one bounded context** among the files your plan names:
    ```bash
-   npm run eks:briefing -- --package <knowledge package file> --path <repository path> [--path …] --task "<task>"
-   # or --context <bounded-context key>, or --ref <D-nn>; add --format markdown to read it
+   npm run eks:briefing -- --package <knowledge package file> --path <app path> [--path …] --task "<task>" --format markdown
+   # or: --context <bounded-context key> instead of --path
    ```
-   - **Today the only package is the Membership pilot.** It is a **non-authoritative validation fixture**, not authority (D-S3-3): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`.
-   - Other contexts are **refused** (for example `UNRESOLVED_PATH` or `MISSING_PACKAGE`). That is truthful: no package covers them yet.
-2. **Put the line in the plan**, then say how the briefing's decisions, gaps and conflicts shape the plan.
-3. **On a refusal:** write the refusal and its reason; do not invent the architecture for that scope.
-4. **If you skip it:** `Engineering briefing: skipped — <reason>`.
+   - **Only paths under that context's `code_path`** (in `docs/knowledge/schema/bounded-contexts.yaml`). **Leave tests, docs and scripts out:** they lie under no context and are refused (`UNRESOLVED_PATH`). Never use them to pick a context.
+   - **One context per briefing.** Paths of several contexts are refused (`CONFLICTING_SCOPE`); brief each context separately, or use `--context <key>`.
+   - **`--package` is required:** there is no default. Without it, even Membership is refused (`MISSING_PACKAGE`).
+   - **Today the only package is the Membership pilot,** a **non-authoritative validation fixture**, not authority (D-S3-3): `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`. Other contexts are refused (`MISSING_PACKAGE`); that is expected and truthful.
+2. **Record it in the plan:** `Engineering briefing: <briefing_id> (<outcome>; scope: <arguments used>)`. Then state how its decisions, gaps and conflicts shape the plan.
+   - An item's authority is what its source states; *critical* is not authority.
+   - **Read the governing source of every critical item you rely on.** An extract is a selection, not the whole decision.
+3. **Exit 1 is a refusal:** record its id, report the reason, and **do not invent architectural answers** for that scope; ask, or consult the governing record. **Exit 2 or 3 is an error, not a briefing:** record a skip that names the error.
+4. **Otherwise** (no briefing obtained, or not a product change): `Engineering briefing: skipped — <reason>`.
+
+**Production code outside every context's `code_path`** (*EKS-97, AF-3*):
+- **What is refused today:**
+  - `app/Http/…` (e.g. `app/Http/Controllers/Membership`);
+  - `app/Models/…` (e.g. `app/Models/Member.php`);
+  - `resources/js`, `routes` and `database`;
+  - `app/Contexts/*` folders that have no entry in the schema (at the time of writing: Election, Identity, Organisation, Platform, ReferenceGeography).
+- **These refusals are intentional:** the scope cannot be resolved safely, so the briefing fails closed.
+- **What to do:** never invent a context (or a tier) to make the briefing succeed. Either:
+  - **narrow** the briefing to the paths that do lie under one context's `code_path`, and say in the plan which named files it does not cover;
+  - **use `--context <key>`** when the governing record (not your guess) assigns the work to that context;
+  - **or record the refusal** and ask for the governing decision.
+- **This guide changes no mapping.** Widening `code_path`, adding contexts or changing the classifier is a schema or PKS decision, not authorised here.
 
 **Running the reminder by hand** (what the hook would run):
 
@@ -81,7 +111,7 @@ The briefing's own domain and application (EKS-82, EKS-83) are **unchanged**.
 echo '{"tool_name":"ExitPlanMode","tool_input":{"plan":"# Plan\n"}}' | \
   python3 scripts/knowledgeos/governance/engineering_path/eks_path.py briefing-reminder \
     --observations engineering/verification/observations/briefing.jsonl --repo-root "$PWD" \
-    --plan-glob 'docs/plans/*-plan.md'
+    --plan-glob 'docs/plans/*-plan.md' --plan-glob '.claude/plans/*.md'
 ```
 
 **Quote the glob.** An unquoted `docs/plans/*-plan.md` is expanded by the shell. (In the dry run this produced an argument error; the command still exited 0, as designed, but checked nothing.)
@@ -89,7 +119,8 @@ echo '{"tool_name":"ExitPlanMode","tool_input":{"plan":"# Plan\n"}}' | \
 ## Testing
 ```bash
 cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q -p no:cacheprovider
-# 330 passed: 39 in tests/test_briefing_reminder.py (domain 15, application 7, hook via real subprocesses 15, 2 property/regression)
+# 334 passed: 43 in tests/test_briefing_reminder.py (domain 15, application 7, hook via real subprocesses 15,
+#   2 property/regression, 4 guide-04 doc guards from EKS-97 — these check wording, not behaviour)
 ```
 - **Mutation** (EKS-85 story): 10/10 killed against a 237-test control.
 - **Dry run** (EKS-85 story): real briefings on the pilot, and the hook on five plan variants.
@@ -120,7 +151,20 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q -p no
   - The existing hooks are unchanged.
   - The instruction is in `.claude/CLAUDE.md`, EP-01 section, directly after the EKS-77 risk-tier paragraph.
 - **Disable for a session or shell:** `export EKS_BRIEFING_HOOK=off`. The hook prints nothing and exits 0.
-- **Disable permanently / roll back:** remove that PreToolUse entry and the instruction paragraph (or revert the activation commit).
+- **Disable permanently / roll back: by hand, never by a blanket revert** (*corrected by EKS-97, AF-2*). Git treats an **ignored** file as expendable. A `git revert` of the activation commit `a589db3f8`, or a checkout of any commit from `70767cec1` to `a589db3f8^` (the commits that still tracked the log), **silently overwrites or deletes the local `briefing.jsonl`**. A merge from a branch that still tracks it does the same. So:
+  1. **Back up the local log first:**
+     ```bash
+     cp -p engineering/verification/observations/briefing.jsonl \
+           "$HOME/eks-briefing-log-backup-$(date +%Y%m%d-%H%M).jsonl"
+     ```
+  2. **Remove the two bindings deliberately, by editing:**
+     - in `.claude/settings.json`, the PreToolUse entry whose command runs `briefing-reminder` (leave every other hook as it is), then check the JSON (`python3 -c "import json; json.load(open('.claude/settings.json'))"`);
+     - in `.claude/CLAUDE.md`, the paragraph "Engineering Briefing before planning (EKS-85 …)".
+  3. **Commit** that change with its own message, and **check** that the local log is still there (`wc -l` against the backup).
+  4. **If a `git revert` or such a checkout is unavoidable,** take the backup first, then afterwards copy it back over whatever git left.
+  - **Do not delete, truncate or rewrite the log.** Do not widen the `.gitignore` rule.
+  - **Two kinds of evidence.** The **historical** dry-run records (2) are committed in history (`70767cec1`) and survive anything. The **local operational** records (everything appended since, on this machine and in this worktree) exist **only** in the local file and its backups.
+- **To switch it off without a rollback:** `export EKS_BRIEFING_HOOK=off` (per shell or session). Nothing is lost.
 - **Failure signals:**
   - The hook never blocks: it always exits 0, and if Python or the project directory is missing, `|| true` keeps it 0.
   - No reminder ever appearing for a plan without the line means one of:
