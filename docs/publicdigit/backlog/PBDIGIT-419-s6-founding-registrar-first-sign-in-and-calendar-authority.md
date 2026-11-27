@@ -49,7 +49,10 @@
   - **S6a-3, -4, -6, -8, -10 … -12** are recorded.
 
   Identity PostgreSQL 81 OK; unit + guards 49 OK; worktree Architecture shows only the 72 baseline connection errors.
-- [ ] S-6a acceptance (Principal) → merge → main-tree verification (S6a-7)
+- [x] **S-6a DONE:** accepted (**D-430**), merged (`98256ccb8`, `--no-ff`, no conflict) and verified in the main tree:
+  - Architecture against the database: 421 tests, only the 4 known PBDIGIT-358 failures;
+  - Identity + Platform unit 227 OK; Identity + Platform PostgreSQL 219 OK (evidence `23`).
+- [x] GB-1 plan approved and implementation authorised (**D-431**, story PBDIGIT-420)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
 - [ ] Implementation (needs the approved plan)

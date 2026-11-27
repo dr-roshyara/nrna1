@@ -1,0 +1,23 @@
+S-6a post-merge MAIN-TREE verification (2026-11-27). Merge: git merge --no-ff identity/s6a-i6-bootstrap-claim (8bda23ab8) into election-flow-updated at e933eea29 -> 98256ccb8; no conflict; 42 files, the same as the reviewed branch diff from c4ea5611d.
+
+== 1. Identity + Platform unit and the two Identity guards. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity tests/Unit/Contexts/Platform tests/Architecture/IdentityBootstrapProductionLockTest.php tests/Architecture/IdentityBindingSingleWriterTest.php
+
+Time: 00:00.607, Memory: 20.00 MB
+
+OK (227 tests, 592 assertions)
+
+== 2. Identity + Platform PostgreSQL (isolated harness, postgres:15 pinned digest). Command: scripts/testing/membership-pg.sh tests/Feature/Contexts/Identity tests/Feature/Contexts/Platform
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDD                                  219 / 219 (100%)
+
+Time: 04:09.105, Memory: 32.00 MB
+
+OK, but there were issues!
+Tests: 219, Assertions: 1058, Deprecations: 1.
+
+== 3. Architecture suite WITH the main tree's database (review S6a-7). Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
+Tests: 421, Assertions: 2804, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Failing classes (expected: exactly the 4 known PBDIGIT-358 failures):
+Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest
+Tests\Architecture\ElectionStateMachineConsistencyTest
+Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest
+Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest

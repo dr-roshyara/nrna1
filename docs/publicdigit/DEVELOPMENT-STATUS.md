@@ -52,8 +52,8 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `6cd8aad79` (2026-11-27): docs(review): S-6a independent implementation review — ACCEPT WITH CHANGES, no blocker; majors S6a-1 (production-lock guard too weak: store callable directly, second binding undetected) and S6a-2 (races use the same R, so BootstrapSlot is not isolated); 6 minor, 4 nits; story progress updated (PBDIGIT-419) |
-| Commits | 350 ahead of `origin/election-flow-updated` |
+| HEAD | `5f6987957` (2026-11-27): docs(eks): S2 final evidence review — fresh review of revision 3.3: consistent with notes; corrected as 3.4 (K-1 evidence D-94/D-173/D-214, per-section provenance-label definitions, D-383 against D-160 as residual R-5, residuals R-1..R-8 non-exhaustive, D-288 evidence for D-289, contract §1 warn-only lint and EP-02 item (6) proposed, §2.3 field definitions, §2.4 consult-source duty); K-1 unresolved; ready for Principal review, not accepted (EKS-80) |
+| Commits | 352 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
 | Next free decision number | D-430 |
 | Backlog items | 266: open 166 · done 64 · other 36 |
@@ -110,9 +110,10 @@
 - [x] S-6 EP-01 plan **approved (D-429)**. S-6 is split into S-6a, S-6d, GB-1, S-6c and S-6e
 - [x] **S-6a** (I-6 bootstrap claim, Identity): implemented test-first in a worktree (`2417ce763`)
 - [x] S-6a independent review: ACCEPT WITH CHANGES (2 major, 6 minor, 4 nits) → **follow-up done** (`8bda23ab8`; two new planted faults caught)
-- [ ] S-6a acceptance (Principal) → merge → main-tree verification
+- [x] **S-6a ACCEPTED (D-430), MERGED (`98256ccb8`) and verified in the main tree** (Architecture: only the 4 known failures; Identity + Platform unit 227, PostgreSQL 219 OK)
 - [ ] **S-6d** (the "Redeem your invitation code" page): authorised, not started
-- [ ] **GB-1** (Governance filed documents, PBDIGIT-420): plan Rev 1 awaiting approval (Q-G1 … Q-G3)
+- [x] **GB-1** plan Rev 1 **approved, implementation authorised (D-431)**: G-1 bytes in the organisation database, G-2 TD-1, G-3 filing command + `RecordingAuthorityPort` binding, G-4 the D-288 lock verified
+- [ ] GB-1 implemented → reviewed → accepted → merged
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -303,6 +304,14 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419 / PBDIGIT-420; Session A): D-430 — S-6a accepted for development and test, MERGED (`98256ccb8`) and verified in the main tree. D-431 — GB-1 plan approved and implementation authorised.**
+  - **Main-tree verification:**
+    - Architecture against the database: 421 tests, only the 4 known PBDIGIT-358 failures (closes review S6a-7);
+    - Identity + Platform unit and the guards: 227 OK;
+    - Identity + Platform PostgreSQL: 219 OK.
+  - **Still disclosed:** the partial planted fault F3 is not caught; the provisioning and synthetic-only rules are an S-6c criterion.
+  - **Not started in this operation:** S-6d and the GB-1 implementation.
 
 - **2026-11-27 (PBDIGIT-419; Session A): S-6a review saved and followed up.** The independent review said ACCEPT WITH CHANGES (`6cd8aad79`). The follow-up is in worktree commit `8bda23ab8`:
   - **S6a-1:** the production-lock guard now catches direct store calls and second bindings;

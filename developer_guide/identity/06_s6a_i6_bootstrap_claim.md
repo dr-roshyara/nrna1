@@ -1,6 +1,11 @@
 # 06. S-6a (I-6): the founding registrar's bootstrap claim
 
-**Story:** `PBDIGIT-419` slice S-6a · **Status:** implemented and tested in worktree branch `identity/s6a-i6-bootstrap-claim`. The independent review (ACCEPT WITH CHANGES) has been followed up (see "Design notes recorded after the independent review"). **Awaiting the Principal's acceptance** (not accepted, not merged) · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §7 (approved, D-429) · **Design:** I-TDD-02 revision 12 (D-200) §4 INV-CLM-2 … -6, §5 (BootstrapSlot, Claim), §6.2 (bootstrap row), §9 · **Decisions:** D-196, D-198, D-199, D-244 (4), D-385, D-427, D-428, D-429.
+**Story:** `PBDIGIT-419` slice S-6a · **Status:** **ACCEPTED for development and test (D-430)**; **merged** into `election-flow-updated` (`98256ccb8`, 2026-11-27).
+- **Main-tree verification:** Architecture against the database shows only the 4 known failures; Identity + Platform unit 227 OK and PostgreSQL 219 OK (evidence `23`).
+- **Production:** prohibited.
+- **Still disclosed:** the partial planted fault F3 is not caught; the provisioning and synthetic-only rules are S-6c's.
+
+The independent review (ACCEPT WITH CHANGES) was followed up: see "Design notes recorded after the independent review". · **Plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §7 (approved, D-429) · **Design:** I-TDD-02 revision 12 (D-200) §4 INV-CLM-2 … -6, §5 (BootstrapSlot, Claim), §6.2 (bootstrap row), §9 · **Decisions:** D-196, D-198, D-199, D-244 (4), D-385, D-427, D-428, D-429.
 
 ## Purpose (business)
 To found a party or association on PublicDigit, its **founding registrar** must be able to sign in for the first time and be recognised as the person the founding decision named.
