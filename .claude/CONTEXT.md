@@ -1,6 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S3 approved with conditions; S3.0 (EKS-81) DONE; S3.1 awaits authorisation (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): S3.1 (EKS-82) DONE, the Engineering Briefing core; EKS-83 awaits authorisation (CURRENT)
+
+- **Briefing core in Python** (`engineering_path` domain, application and adapter):
+  - scope request → resolution through `code_path`, contexts and refs → briefing, or a fail-closed refusal (9 reasons);
+  - content carried unchanged, K-1 unresolved, 4 consumer notices.
+- **Tests:** RED `ee9bd7d02` → GREEN; 142 tests pass; mutation spot-check 6 of 6 caught (one gap found and fixed).
+- **Guide:** `developer_guide/eks_briefing/`.
+- **Not wired yet:** no CLI or hook.
+- **S3.6 inputs confirmed:** A 16/16, B 15/16 [INFERRED], C 12/16 unsupported. R-10 is a candidate. Execution is not authorised.
+- **Next (Principal):** authorise EKS-83 (S3.2: CLI and observation), or not.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S3 approved with conditions; S3.0 (EKS-81) DONE; S3.1 awaits authorisation
 
 - **Principal commission "EKS S3":**
   - D-S3-1: draft approved; each slice authorised separately;

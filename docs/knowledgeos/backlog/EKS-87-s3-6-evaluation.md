@@ -70,3 +70,36 @@ n/a.
 - **LCOM4 implementations are unchanged during S3.0–S3.4** (D-S3-4).
 - **`.claude/CLAUDE.md` is unchanged** until S3.4 is separately authorised (D-S3-5). L2 and L3 are not authorised.
 - **Documentation:** developer guide `developer_guide/eks_briefing/NN_*.md` for each implementation slice; administrator instructions whenever hooks, settings, scripts or operational configuration change.
+
+## Principal decision on evaluation inputs (2026-11-27; recorded at EKS-82 authorisation)
+
+These are **inputs authorised for the evaluation design. Execution of S3.6 is NOT authorised.** The denominator stays **16**, the pilot's **pre-selected** set (G-7).
+
+| Arm | Input | Standing |
+|---|---|---|
+| **A** | 16 of 16: the pilot's original author-coded critical set | the original baseline; pre-selected; not a proven classification |
+| **B** | 15 of 16: the S3.0 evidence-informed sensitivity variant (only D-162 leaves) | **[INFERRED]**; provisional evaluation input; **not** an authoritative critical set |
+| **C** | 12 of 16: the pilot's hypothetical "status-known" set | **not supported** by the S3.0 evidence; kept only as history of how the assumptions evolved |
+
+**Limits:**
+- Neither 16/16 nor 15/16 establishes selectivity, predictive accuracy or effectiveness.
+- The 16 are not the universe of decisions.
+
+**S3.6 must evaluate separately:**
+- coverage;
+- omission;
+- criticality;
+- authority;
+- extract sufficiency;
+- interpretation;
+- application;
+- planning correctness;
+- constraint compliance;
+- late discoveries;
+- rework;
+- corrections;
+- context-delivery effectiveness.
+
+**Candidate residual R-10 (D-427):** the master plan's "C-1" is the pilot-organisation decision, NOT D-160 / D-219's cutover gates C-1 … C-10. It stays a **candidate residual for S3.6**, is not added to the accepted pilot, and S3.6 investigates it.
+
+**D-431 / D-289:** D-431 (G-4) reuses the D-288 production lock, and the lock's sufficiency is still to be verified. This is evaluation evidence for D-289's lock concern. It does **not** prove the lock sufficient, and D-289 is not resolved.

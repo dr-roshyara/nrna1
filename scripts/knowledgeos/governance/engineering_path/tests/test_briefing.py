@@ -116,7 +116,8 @@ def _refusal(result, reason):
     return result
 
 
-pytestmark = pytest.mark.xfail(strict=True, reason="EKS-82 RED: briefing core not implemented yet")
+# Stage 1 committed these tests under a module-wide strict xfail (RED, ee9bd7d02);
+# Stage 2 removed the marker once the implementation made all of them pass.
 
 
 # --- refusals: fail closed, never guess ---------------------------------------------
@@ -145,6 +146,12 @@ def test_prefix_lookalike_does_not_widen_scope():
     # src/AlphaBet/... belongs to 'alphabet', never to 'alpha'
     r = _refusal(_prepare(_req(contexts=("alpha",), paths=("src/AlphaBet/Y.php",))), "CONFLICTING_SCOPE")
     assert set(r.candidates) == {"alpha", "alphabet"}
+
+
+def test_prefix_lookalike_without_its_own_context_is_unresolved_not_widened():
+    # src/AlphaX/... shares the text prefix 'src/Alpha' but is not under it
+    # (found by the EKS-82 mutation spot-check: a plain startswith survived)
+    _refusal(_prepare(_req(paths=("src/AlphaX/Y.php",))), "UNRESOLVED_PATH")
 
 
 def test_context_and_path_that_disagree_are_refused():
