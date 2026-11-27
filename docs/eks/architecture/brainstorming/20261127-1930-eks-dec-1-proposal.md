@@ -151,6 +151,11 @@ The contract **must not require** the agent to know all contexts or paths before
   - the response is **informative, not a bare error**: it states the ambiguity and the deterministically identifiable candidates;
   - **the agent or the Principal** resolves the scope.
   - The tool never selects a context by probabilistic inference.
+- **Consequence for v1** (revision 3.2, residual concern 3.1):
+  - **The effective primary input for *resolution* is the supplied contexts, paths or references.** The task description is recorded and returned; it does not drive resolution.
+  - A request carrying only a task description therefore fails closed, by design, and returns the catalogue.
+  - **Contract v1 (S2) names the effective primary input**, and the L1 instruction (S3) requires the agent to derive and supply candidate contexts, paths or references from its task.
+  - Resolution from the task description alone is a **v2 capability**.
 - **v2 candidate:** a best-guess with stated basis. It is only admissible if it stays deterministic (e.g. a product-declared keyword → context mapping); never NLP.
 
 ### 7.4 Minimum briefing v1 (conceptual)
@@ -192,6 +197,10 @@ It is compact and does **not** replace the source records.
 - **Amendment E (approved):** references plus extracts are the **initial hypothesis**, not a permanent output requirement. The pilot measures correct recall and interpretation. If references alone do as well, the output is simplified.
 - A binding decision whose clause is too long is shown as reference only, flagged "read in full".
 - **Falsifier:** if, in S3, misreadings or misses occur on decisions *not* marked critical, the marking rule is wrong and must be revised.
+- **The falsifier has two failure modes; S3 must tell them apart** (revision 3.2, residual concern 3.2):
+  - **rule failure:** the decision *was* marked critical and extracted, and the miss or misreading still happened, so the extract rule is wrong;
+  - **maintenance failure:** the decision *should* have been marked but was not, because the package was not kept up to date, so PKS upkeep (EP-02 item (6), §9; §18 question 2) is the problem, not the rule.
+  - Only a rule failure revises the rule.
 
 ### 7.5 Gap handling: the briefing exposes; the process and the Principal decide
 
@@ -321,6 +330,20 @@ Gap classes: not required · not modelled · not contracted · not implemented �
   5. point in the process;
   6. how we know it works;
   7. which outcome it improves.
+- **Standing check on every slice** (revision 3.2, observation 4.2; **extends P-9, accepted by the Principal**): each slice's plan states whether it **reduces the gap between the architecture and its operational integration**. If it adds architecture instead, the plan says why that is necessary and which integration it enables. This turns the diagnosis of §4 into a forward rule, as RC-1 became the seven questions.
+- **Recommended decision form** (revision 3.2, observation 4.1). This document's structure is the **recommended practice for future EKS decisions**:
+  - evidence register with labels;
+  - a diagnosis that states what it does *not* establish;
+  - requirements with conflicts flagged;
+  - historical / verified / proposed positions;
+  - responsibility split;
+  - contract with v1/v2;
+  - unauthorised list;
+  - decision table with alternatives and risks;
+  - resolution text;
+  - change record.
+
+  **It is a practice, not a new standard**: ruling R-38 and the methodology freeze allow promotion only through ES-006.1 on repeated evidence.
 
 ## 14. Proposed implementation sequence (small slices; proposal only)
 
@@ -356,7 +379,7 @@ On approval, each of S0–S2 becomes one EKS story, delivered and committed one 
 1. contract v1 covers **all twelve §8 elements** (including provenance, revision 3.1) with v1/v2 splits;
 2. the format decision is made, with reuse tested first (§8 expectation);
 3. the ambiguity policy (§7.3) and the "critical" rule (§7.4) are confirmed or revised, with reasons;
-4. a **Membership pilot package** is drafted against the contract and reviewed (documents only; nothing reads it yet).
+4. a **Membership pilot package** is drafted against the contract and reviewed. It is a **draft validation instance prepared by the EKS investigation, not the product's authoritative PKS package**. The product's authoritative package remains a separate product artefact, owned by the product; the pilot draft is retired or handed over to the product once the contract is validated (revision 3.2, residual concern 3.3, which keeps the §6 EKS/PKS boundary) (documents only; nothing reads it yet).
 
 **S3 is not proposed until all four are met.**
 
@@ -440,6 +463,8 @@ Whatever is approved here, the following stay unauthorised:
 3. The purpose of `commit_rule` and of the PHP capability layer [UNKNOWN].
 4. Whether the CI pause since 2026-11-16 was deliberate [UNKNOWN].
 5. KnowledgeOS's future position.
+6. **To resolve before S2 begins** (revision 3.2): question 2, whether EP-02 item (6) suffices as practical ownership of PKS upkeep or a named maintainer is needed. The "critical" rule's reliability depends on it (§7.4, maintenance failure).
+7. **Process observation** (revision 3.2, residual concern 3.4; not a proposal change): the revision 3 commission and the ratification ran in parallel. The claim "precision only, no P-row changed" therefore rests on the author's judgement. Future revisions should resolve outstanding commissions **before** ratification, or the ratification should note the outstanding commission explicitly.
 
 ## 19. Revision 3 change record (DeepSeek review of revision 2)
 
@@ -454,4 +479,5 @@ Whatever is approved here, the following stay unauthorised:
 | **Principal DDD Architect review of revision 2 (Amendments A–E)** | §6 (A), §9 (B), §14 (C, D), §7.4 (E) | adopted as written |
 | **Principal DDD Architect commentary on DeepSeek** | §7.4 (the "critical" rule worded as a package-building rule, no registry); §8 ("unlikely" softened to a hypothesis tested by contract fitness) | adopted |
 | **Commission "DEC-1 Revision 3" (received after ratification and S0)** | §7.3 (fail-closed response is informative; agent **or Principal** resolves; mismatch = unresolved scope); §7.4 (task-scoped extract rule, mapped to the PKS-declared marking; extract never authoritative); §8 (**provenance** added, twelve elements); §14 (S2 "incomplete" rule; explicit S3 gate; reuse rule) | **revision 3.1: precision only, no P-row changed.** The commission's request to keep the document "pending ratification" and not to run S0 was **not applied**: ratification (`6e775b325`) and S0 (`a8c05695a`) had already happened on the Principal's instruction |
+| **Principal DDD Architect analysis of revisions 3/3.1 (four residual concerns, two observations), accepted by the Principal** | §7.3 (3.1 effective primary input); §7.4 (3.2 two failure modes); §14 (3.3 pilot = draft validation instance); §18 items 6–7 (EP-02 ownership before S2; 3.4 process observation); §13 (4.2 standing check, extends P-9; 4.1 recommended decision form) | **revision 3.2.** 4.1 recorded as **practice, not a standard** (R-38). The review's "execute S0" was already done (`a8c05695a`). No P-row changed except the stated P-9 extension |
 | **Ratification** | header; §16; §17 | the Principal accepted the recommendations ("I accept the recommendations written in the document"; "continue"), 2026-11-27 |
