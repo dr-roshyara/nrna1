@@ -3,7 +3,9 @@
 ## 1. Status
 **ACCEPTED (Rev 2.3; D-421, 2026-11-27) — IMPLEMENTATION NOT AUTHORISED.**
 - The two-phase `UnitsAsAt` contract is decision **D-420**.
-- **No slice (P3a, P2, P3b) is authorised, started or accepted; each needs its own GO.**
+- **P3a:** go given 2026-11-27; implemented and tested in worktree branch `governance/pl13-p3a-governance-days`; independent review ACCEPT WITH CHANGES, with its findings addressed; **Principal acceptance pending; merge NOT authorised.**
+- **P2 and P3b: not authorised; each needs its own GO.**
+- *(Note from the review follow-up, P3a-2: I-2's exemption for `DateOrdinal` is not used. That file contains nothing the guard forbids, so the guard scans it; an exemption is a permission, not an obligation.)*
 
 *(Until 2026-11-27 this plan was a candidate: "CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED".)*
 

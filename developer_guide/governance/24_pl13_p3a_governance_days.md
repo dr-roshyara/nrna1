@@ -30,7 +30,7 @@
 |---|---|
 | `app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php` | the conversion (final class, static methods, private constructor) |
 | `tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php` | the contract tests (27 tests), with PHP's own date arithmetic as an **independent oracle in the test only** |
-| `tests/Architecture/GovernanceDayConversionGuardTest.php` | invariant I-2: no second conversion in `app/` (5 tests, including the self-test) |
+| `tests/Architecture/GovernanceDayConversionGuardTest.php` | invariant I-2: no second conversion in `app/` (10 tests after the review follow-up, including the self-tests and the stale-exemption check) |
 | `docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/` | RED / GREEN / planted-fault / regression evidence |
 
 ## 4. Placement and dependencies (D-415)
@@ -62,14 +62,28 @@ $day = Day::of(GovernanceDays::dayOf(2026, 1, 15));   // a Governance Day
 - **Membership's dates** (`TimePoint`, days since 1970, EP-Q6 = T1) reach a Governance Day by going to the calendar date (Membership's own `DateOrdinal`) and then calling `GovernanceDays::dayOf`. That is S-4's plan, not this slice.
 
 ## 7. The guard (invariant I-2)
-`GovernanceDayConversionGuardTest` reads every `app/**/*.php` file as **PHP tokens**. Comments are ignored, so documentation may mention the number. It fails if, outside `GovernanceDays`, it finds:
-- the integer `719162` in any spelling (`719_162`, `-719_162`);
-- a call to `gregoriantojd`, `cal_to_jd` or any `jdto…` function, plain or fully qualified.
+`GovernanceDayConversionGuardTest` reads every `app/**/*.php` file as **PHP tokens**. Comments are ignored, so documentation may mention the number.
 
-**Allowlist, with reasons:** Membership's `Infrastructure/Organisational/DateOrdinal.php` and `Application/Organisational/Ports/StorableValidTime.php`. They hold Membership's 1970-based representation (`StorableValidTime::FIRST = -719_162` is Membership's storage bound), not a Governance Day.
-- **Allowlist health check:** the guard also checks that the canonical file and every allowlisted file exist, so the guard cannot go stale silently.
-- **Self-tests:** fixtures prove the guard detects each forbidden form, and ignores comments and look-alike numbers (7191620, 71916).
-- **Blind spots (left to review):** an offset computed at runtime (719161 + 1), a conversion done with date-object arithmetic, reflection, `eval`, or dynamically built function names.
+**`GovernanceDays` itself is scanned too** (review P3a-1). It needs neither the offset nor the calendar extension, because its arithmetic counts from 0000-03-01 (D-415).
+
+**The guard fails if it finds:**
+- **the offset 719162 in any spelling** (review P3a-3):
+  - an integer with or without separators (`719_162`, `-719_162`);
+  - another base (`0xAF93A`, `0o2574472`, `02574472`, `0b10101111100100111010`);
+  - a float (`719162.0`, `7.19162e5`);
+  - the number standing alone in a string or heredoc (`(int) "719162"`);
+- **a call to a calendar-extension conversion** (review P3a-3, P3a-4): `gregoriantojd`, `juliantojd`, `jewishtojd`, `frenchtojd`, `unixtojd`, `jdtogregorian`, `jdtojulian`, `jdtojewish`, `jdtofrench`, `jdtounix`, `cal_to_jd`, `cal_from_jd`, in any case, plain or qualified.
+  - A method call (`$o->unixtojd()`, `Foo::unixtojd()`), a definition, or a merely similar name (`jdtoken`) is not flagged.
+
+**Exemptions, with reasons:** only Membership's `Application/Organisational/Ports/StorableValidTime.php`. Its `FIRST = -719_162` is Membership's storage bound in its own 1970-based representation (EP-Q6 = T1), not a Governance Day.
+- **`DateOrdinal` is not exempted** (review P3a-2), although plan I-2 names it. It contains nothing the guard forbids, so it is scanned like every other file. An exemption is a permission, so dropping an unneeded one makes the guard stricter.
+- **Exemption health checks:** the canonical file and every exempted file must exist, **and every exempted file must still contain something the guard forbids**. A stale exemption fails the build; the planted check in evidence `12` proves this.
+- **Self-tests:** fixtures prove that each forbidden form is detected, and that comments, look-alike numbers (7191620, 71916, 719163), methods, definitions and similar names are not.
+- **Blind spots (left to review):**
+  - an offset computed at runtime (719161 + 1) or assembled from string pieces;
+  - the number inside a longer word, or inside an interpolated string next to a variable;
+  - a conversion done with date-object arithmetic;
+  - reflection, `eval`, `call_user_func` with a built name, or any other dynamically built function name.
 
 ## 8. Running the tests (unit; no database)
 ```bash
@@ -101,6 +115,14 @@ php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
 | **Restoration** (`05`) | the file hashes equal the pre-fault hashes; GREEN again |
 | **Regression** (`06`) | Governance new-model unit: 621 OK (594 + 27) |
 | **Architecture after** (`07`) | 396 tests (391 + the 5 guard tests); **the same 72 database-connection errors as the baseline, the identical set**; no new failure |
+| **Independent review** | ACCEPT WITH CHANGES, no blocker or major (`docs/publicdigit/architecture/reviews/2026-11-27-pl13-p3a-independent-implementation-review.md`).<br>It also checked all 3 652 059 days against PHP's calendar, with 0 mismatches |
+| **Review follow-up RED** (`10`) | the new self-tests (string, float and other-base offsets; all calendar conversions; no false positives) and the two structural checks fail |
+| **Review follow-up GREEN** (`11`) | the guard: 10 tests OK |
+| **Planted stale exemption** (`12`) | `DateOrdinal` put back on the allowlist → the stale-exemption check fails |
+| **Restored and regression** (`13`) | the P3a set: 42 tests OK; Governance new-model unit: 621 OK; **production code unchanged since `5cf82b87e`** |
+| **Architecture** (`14`) | 401 tests; the same 72 database-connection errors as the baseline, the identical set; guard failures: 0 |
+| **Hash after the commit** (`15`, P3a-6) | `tested-diff-hash-committed.sh 4c1044dd7 5cf82b87e` reproduces `f0a640d4…021932` |
+| **Commands and labels** (`16`, P3a-7) | the exact commands behind `03` and `06`, and `07`'s label corrected |
 
 ## 10. Pitfalls
 - **Do not return or accept negative days**, and do not "extend" the range silently. Years outside 1 … 9999 are refused on purpose (D-375).

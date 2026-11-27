@@ -143,9 +143,9 @@
 - [x] Rev 2.3 (2026-11-27): R2-1 … R2-10 addressed (text and specification only); a draft decision for D-420 (the two-phase port replaces D-297 (3)'s shape and binds S4) is in plan §16
 - [x] **The Principal accepted the plan (D-421) and recorded the two-phase `UnitsAsAt` contract (D-420)**, 2026-11-27
 - [x] **P3a go** (2026-11-27). `GovernanceDays` is **implemented and tested in a worktree** (branch `governance/pl13-p3a-governance-days`; guide `governance/24`).
-- [ ] **P3a:** independent review → Principal acceptance → merge (**merge NOT authorised**). P2 and P3b NOT authorised
-- [ ] Principal accepts or rejects the plan
-- [ ] Separate go per slice (P3a, P2, P3b)
+- [x] **P3a independent review:** ACCEPT WITH CHANGES, no blocker or major; findings P3a-1 … P3a-7 fixed in the worktree
+- [ ] **P3a:** Principal acceptance → merge (**merge NOT authorised**). P2 and P3b NOT authorised
+- ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
 - [ ] Name the pilot organisation
