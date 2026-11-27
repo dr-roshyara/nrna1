@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `2a58d6c9c` (2026-11-27): docs(governance): PL-13 P2/P3 candidate plan Rev 2.3 addresses focused-review findings R2-1 … R2-10 (20th test file and Day-0 default, adapter-specific routing case, ZoneRulesUnusable with Infrastructure warning, token-based provenance test and private ExistenceStart constructor, precedence and wording) and drafts D-420 (two-phase UnitsAsAt replaces D-297 (3)'s shape) for recording with plan acceptance; plan still not accepted, implementation not authorised (PBDIGIT-416) |
-| Commits | 293 ahead of `origin/election-flow-updated` |
+| HEAD | `3f245b72c` (2026-11-27): docs(eks): EKS engineering operating architecture synthesis (read-only; recommends stage-bound grounding and challenge; placement PENDING) |
+| Commits | 301 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 23 (count only) |
-| Next free decision number | D-420 |
-| Backlog items | 262: open 165 · done 63 · other 34 |
+| Next free decision number | D-423 |
+| Backlog items | 262: open 166 · done 63 · other 33 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
