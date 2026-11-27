@@ -36,7 +36,9 @@
 - [x] DB-4 resolved (D-427); safeguards recorded (D-428)
 - [x] EP-03 readiness review and discovery (risk tier R2)
 - [x] EP-01 plan Rev 1 written: `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md`. It splits the work into S-6a (I-6 in Identity), S-6d (redemption page), GB-1, S-6c (founding step 6) and S-6e (CalendarAuthority).
-- [ ] Plan approved, with the Principal's answers to Q-1 … Q-3
+- [x] Plan approved (**D-429**): S-6a and S-6d authorised; GB-1 planning authorised; S-6c, S-6e and Q-1 in Rev 2
+- [ ] S-6a implemented → reviewed → accepted → merged
+- [ ] S-6d implemented → reviewed → accepted → merged
 - [ ] Implementation (needs the approved plan)
 
 **Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.

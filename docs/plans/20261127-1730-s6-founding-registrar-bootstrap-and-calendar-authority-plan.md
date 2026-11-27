@@ -1,6 +1,6 @@
 # Plan: S-6 — the founding registrar's first sign-in (I-6 bootstrap) and the calendar-recording authority (D-416), for the synthetic pilot organisation
 
-**Status:** CANDIDATE, Rev 1, 2026-11-27, Session A · **NOT APPROVED** · code NOT authorised (D-428 (9))
+**Status:** Rev 1 **APPROVED (D-429, 2026-11-27)**. **S-6a and S-6d are authorised** for dev/test, test-first. GB-1 planning is authorised. S-6c, S-6e and Q-1 return in Rev 2.
 **Story:** PBDIGIT-419 · **Master plan:** rev 4 (D-411) slice S-6, amended by D-423 (minimum target), D-427 and D-428 (DB-4 resolved) · **Register row:** FWJ-S6
 
 ## 1. Objective
@@ -136,7 +136,7 @@ Make the first working journey's founding step work in development and test, for
 
 ## 10. Task checklist
 - [x] EP-03 discovery (§2); risk tier R2 (§4)
-- [ ] Principal decision on Q-1 … Q-3 and approval of this plan
+- [x] Plan approved (D-429): Q-2 = S-6a and S-6d authorised; Q-3 = plan GB-1 next; Q-1 deferred to Rev 2
 - [ ] S-6a RED → GREEN → review → acceptance → merge
 - [ ] S-6d RED → GREEN → review → acceptance → merge
 - [ ] GB-1 plan (if Q-3 = yes)
