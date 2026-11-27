@@ -1,6 +1,14 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) delivered, INCOMPLETE pending the Principal
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3 delivered, ready for Principal review
+
+- **S2 was returned.** The critical-knowledge rule was revised (R-c with R-a, R-b; contract §2.5) and the pilot regenerated as **3.1**: 12 of 16 critical (a different set), 28 clauses, 493 words.
+- **Fresh review of revision 3:** inconsistent (narrowly), 2 defects and 7 notes; all fixed in 3.1, which is not re-reviewed.
+  - The major defect: the decision record's header says "PROPOSED … not ratified", so "authoritative by its nature" was wrong (conflict K-1).
+- **Findings:** F-1, missing structured status inflates criticality; F-2, R-b grows the text.
+- **Next (Principal):** C-1 (b) (do L1 instructions count in the comparison basis; decides D-25); K-1 (how the record's authority is read); optionally a review of 3.1; then accept or return S2. Q1, Q3 and Q4 are deferred. S3 is held.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) delivered, INCOMPLETE pending the Principal
 
 - **Contract v1 + assessment:** `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`; **pilot (draft, rev 2):** `…-2130-eks-s2-membership-pilot-package-draft.md`.
 - Reuse found: `bounded-contexts.yaml` (`code_path`), package-manifest form, card fields, `test_refs`, EP-02 lifecycle. Deficient: decision rows have no status or supersession data; no conflict or gap representation; manifests lack scope, decisions, critical, provenance, owner. Format = extended manifest; **location open** (R-101 vs EKP packages).

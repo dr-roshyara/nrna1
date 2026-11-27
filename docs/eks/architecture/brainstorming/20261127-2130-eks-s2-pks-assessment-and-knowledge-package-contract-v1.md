@@ -3,6 +3,7 @@
 | Field | Value |
 |---|---|
 | **Kind** | Architecture validation (EKS-80), document only. **Decides nothing; S2 acceptance is the Principal's** |
+| **Revision** | **3** (2026-11-27): S2 returned by the Principal; the critical-knowledge rule revised as **R-c with R-a and R-b** (§2.5); the pilot regenerated (revision 3) and freshly reviewed (§5). Revision 2 text of §2.5 is replaced; its history is in §2.5a |
 | **Authority** | DEC-1 (approved; rev 3.1/3.2) §8, §14; S2 authorised 2026-11-27; EP-02 maintenance **Option A** for the pilot |
 | **Repository state** | `election-flow-updated` @ `4d165e7d9`, 2026-11-27. No fetch |
 | **Companion** | the Membership pilot package (draft validation instance): `20261127-2130-eks-s2-membership-pilot-package-draft.md` |
@@ -33,7 +34,7 @@
 |---|---|---|---|---|---|
 | 1 | Identity | package manifest `package` + `knowledge_id` (`PKG-…`) | implemented, NOT VALIDATED (no reader) | **yes** | two manifests use the scheme |
 | 2 | Product / context scope | `bounded-contexts.yaml` key + **`code_path`** | implemented, linted | **yes** (path → context) | manifests have **no** scope field: NOT CONTRACTED in the manifest |
-| 3 | Authority | card `authority`; decision record = authoritative by its nature (Principal acts, "Capacity / date") | cards: implemented; decisions: implicit | **partly** | Membership has 1 card (provisional): **NOT OPERATIONAL for Membership**. Decisions are not cards |
+| 3 | Authority | card `authority`; decision record: **as the source states it**. Its header reads "PROPOSED discovery evidence. Not accepted, not ratified." [VERIFIED line 3], while its rows record Principal acts ("Capacity / date"; legend [D]) and D-106 keeps D-1 … D-30 provisional; *corrected in revision 3: revision 2 said "authoritative by its nature" [CONFLICT, pilot K-1]* | cards: implemented; decisions: implicit | **partly** | Membership has 1 card (provisional): **NOT OPERATIONAL for Membership**. Decisions are not cards |
 | 4 | Status | card `status`; ADR status lines | cards and ADRs: yes; **decision rows: NOT MODELLED** | partly | all rows are decisions; "accepted, superseded, withdrawn" is not data |
 | 5 | Supersession | card `supersedes` / `superseded_by` | cards: implemented; **decision rows: NOT MODELLED** (prose only) | partly | a textual scan produced a **false positive** ("D-73 … revision 2 accepted under D-25" read as amending D-25) [VERIFIED]. Prose detection is unreliable |
 | 6 | Conflict | knowledge-lint dual-authority check (cards only) | **NOT MODELLED** for decisions or packages | no | nothing represents a conflict between decisions |
@@ -87,7 +88,10 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 | 11 | Lifecycle | updated through EP-02 item (6); `reviewed_at_commit` | — |
 | 12 | Consumer | `consumer_contract` (§2.4) | — |
 
-**Per governing item:** `id`, `source`, `provenance`, `kind`, `critical`, `extract` (verbatim, only when `critical`), `status_basis`.
+**Per governing item (revision 3):**
+- always: `id`, `source`, `provenance`, `kind`, `applicability`, `authority`, `status_basis`, `superseded_by`, `critical`;
+- when critical: `criticality_justification`, `extract` (a list of **1–3 verbatim clauses**, each with its source `label` where the source has one) and `selection_basis`;
+- when not critical: `exclusion_basis`; `extract` is null and the item is delivered by reference.
 
 ### 2.4 Consumer contract (what the briefing may rely on and must not assume)
 
@@ -100,66 +104,150 @@ A Knowledge Package is the **product-owned index** of the authoritative knowledg
 - completeness;
 - currency after `reviewed_at_commit`;
 - that an extract replaces its source;
-- that "no conflict listed" means none exists.
+- that "no conflict listed" means none exists;
+- that a decision delivered by reference (not critical) does not apply: exclusion means "read the source when relevant", never "does not bind".
 
 **Must:**
 - show extracts with their references;
 - surface gaps and conflicts;
 - fail closed per §2.2.
 
-### 2.5 "Critical" rule (DEC-1 §7.4): confirmed in principle, with **two proposed revisions** (Principal decision)
+### 2.5 Critical-knowledge rule (revision 3: **R-c with R-a and R-b**, accepted by the Principal 2026-11-27)
 
-**Operative-clause method, applied uniformly** (after the consistency review): the operative clause is **the one sentence that states the binding constraint of the marked kind**, quoted verbatim.
+The rule separates two decisions that the revision 2 rule conflated:
+- **applicability:** which decisions must be in the critical set;
+- **delivery:** which clauses of a selected decision are delivered.
 
-The pilot exposed three points [VERIFIED in the pilot, revision 2]:
+**R-c: applicability.** A governing decision is **critical** for a bounded context when omitting it creates a **material risk** of one of these, not adequately conveyed by the other selected governing knowledge:
+- an incorrect action;
+- an architectural defect;
+- a governance violation;
+- a failure to respect a binding constraint.
 
-1. **Kinds (R-a).** **D-160**'s **prohibition** clause ("No interim adapter over the legacy store.") qualifies under the current rule and is now extracted. But its **release-scope / cutover rule** ("Release 1 … serves only organisations whose authoritative membership store is the ratified membership ledger …; existing organisations join release 1 after their cutover …") fits none of the four kinds, and is delivered only by reference.
-   - That rule is the part the EKS-73 baseline arms missed.
-   - *Correction:* revision 1 of this report said D-160 "fits none of the kinds". The reviewer showed its prohibition clause does.
-   - **Proposed revision R-a:** add **"scope rule"** (what a release or context serves, and how existing data enters).
-2. **Clause selection (R-b).** D-331's misreading arose from its *"Not implied:"* line, which the current rule (one operative clause) does **not** deliver.
-   - **Proposed revision R-b:** the extract may be **a selection of up to three verbatim clauses**, chosen by the package author to carry the constraint, including limiting clauses such as "Not implied" or "Allowed", shown with their labels.
-   - The pilot applies the **current** rule in `extract` and shows the R-b selection separately as `extract_if_R_b` (D-331).
-3. **Compactness (new).** Applied uniformly, the current rule marks **12 of 16** Membership decisions critical. That gives 12 extracts for one context.
-   - The briefing must stay compact (DEC-1 §7.4).
-   - **S3 must measure whether 12 extracts help or dilute.** No rule change is proposed now.
+Further conditions:
+- The test is whether the decision contributes a **distinct, materially necessary** constraint, protection, clarification or scope restriction.
+- Being important, binding, interesting or generally relevant is **not enough**.
+- Every critical decision carries a `criticality_justification`.
+- Every excluded decision carries an `exclusion_basis` and stays in the package **by reference**.
+- **No numerical quota.** Compactness is a quality constraint, assessed on content, redundancy, relevance and necessity. A large critical set is a signal to examine, not a failure in itself.
+
+**R-a: kinds.** The eligible kinds of binding constraint are:
+- freeze;
+- invariant;
+- prohibition;
+- ownership or authority rule;
+- **scope rule**: a binding constraint on which context, release, data set, organisation, user group, migration or cutover condition is within the permitted scope.
+
+A kind only makes a decision **eligible**. Criticality is decided by R-c.
+
+**R-b: delivery.** A critical decision delivers **up to three verbatim clauses**, including necessary limitations, restrictions, exceptions or qualifications. Each clause:
+- is quoted verbatim (markdown emphasis removed only), with the source's clause label preserved where it has one;
+- is selected to convey the constraint correctly. The reason is recorded in `selection_basis`.
+
+The extract may not:
+- paraphrase;
+- interpret;
+- claim completeness.
+
+The source remains authoritative, and the extract is **not** the complete decision.
+
+**Who applies the rule.** R-c is a judgement. It is made by the **package author**, recorded with its justification, and confirmed by the product (the Principal).
+- The Engineering Briefing **reads** the `critical` marking.
+- It never computes criticality. That keeps the briefing deterministic (DEC-1: no NLP).
+
+**Clarification C-1 (proposed by the author; Principal confirmation requested): the comparison basis.** "The other selected governing knowledge" is read as both of these:
+- **(a)** the other decisions in the same package, all of them and not only those already selected, so that the result does not depend on the order of assessment;
+- **(b)** the **standing L1 operating instructions** every agent session already receives (`.claude/CLAUDE.md`).
+
+Consequences in the pilot:
+- Two exclusions depend on (b): **D-25** (Principal approval of Change Requests) and **D-210** clause (6).
+- **The review showed that D-25's basis is weak.** EP-01 covers plans, not Change Requests to the ratified architecture, and no L1 line says the reviewer is advisory.
+- **If the Principal rejects (b), D-25 becomes critical.** D-210's other content stays excluded on its own basis.
+- Risk of (b): an L1 change could silently remove a conveyed constraint. EP-02 item (6) knowledge impact should then trigger re-assessment.
+
+**Pilot result under the revised rule** (pilot revision 3.1; [VERIFIED] by the generating script's verbatim assertions and by the fresh review of revision 3, whose findings 3.1 corrects; see §5):
+- **12 of 16** decisions are critical (revision 2: 12), with **28 clauses and 493 words** (revision 2: 12 clauses, 269 words).
+- **The set changed, not the count:**
+  - out: D-25, D-111, D-210, D-289;
+  - in: D-162, D-177, whose build gates may still bind while their execution status is unknown.
+- **D-160** is a scope rule. Its scope, cutover and prohibition clauses are extracted; its refusal sentence is delivered by reference.
+- **D-331** is extracted with its "Not allowed" and "Not implied" clauses. That clause was *misread* in EKS-73, not missing. Delivering it does not by itself prevent misreading.
+
+**Findings for the contract** (observations; no rule change proposed here):
+- **F-1: missing structured status inflates the critical set.** A decision whose condition cannot be shown as satisfied stays critical (D-162, D-177). This is new evidence for deferred question Q4.
+- **F-2: R-b grows the delivered text even when R-c shrinks the set.** About 0.7k tokens per context. Whether that helps or dilutes the agent is an **S3 measurement**.
+- **F-3: the source's authority is not uniform** (pilot conflict K-1). The package can only state it as the source states it, which element 3 already requires. The Principal decides how the record is read.
+
+### 2.5a History: the revision 2 rule
+
+**Rule:** "critical" meant a PKS-marked binding constraint (four kinds) whose operative clause was at most about three sentences, delivered as **one** sentence.
+
+**What it produced in the pilot:**
+- 12 of 16 critical;
+- D-160's scope / cutover rule unmapped;
+- D-331's "Not implied" line not delivered.
+
+**Proposals:** R-a and R-b were proposed in revision 2.
+
+**What the Principal decided:**
+- the analysis showed that the rule conflated applicability and delivery;
+- **R-c** was added;
+- R-a and R-b were accepted as **components of one rule**, not as separate revisions.
 
 ### 2.6 Ambiguity policy
 
 **Confirmed unchanged** (§2.2). No pilot evidence argues against it.
 
-## 3. S2 acceptance evaluation (the commission's criteria and DEC-1 §14)
+## 3. S2 acceptance evaluation (revision 3; the commission's criteria and DEC-1 §14)
 
 | Criterion | Evidence | Status |
 |---|---|---|
-| 1. All 12 elements assessed against actual structures | §1 table | **met** |
-| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2; the format is an extension of the existing manifest form | **met**; the location is open (Q1) |
-| 3. Ambiguity policy and "critical" rule confirmed or revised, with reasons | §2.5, §2.6 | **ambiguity: confirmed. "Critical": confirmed with two proposed revisions R-a, R-b; needs the Principal's choice** |
-| 4. Membership pilot drafted against the contract and reviewed for consistency | companion document; independent consistency review: *consistent with notes*; all notes resolved in pilot revision 2 | **met, with a caveat:** revision 2 was not re-reviewed (recommended before S3 uses it as evidence) |
-| 5. The Principal can judge S3 readiness | this report | for the Principal |
+| 1. All 12 elements assessed against actual structures | §1 table; element 3 corrected in revision 3 (authority as the source states it) | **met** |
+| 2. Contract v1 coherent, minimal, implementation-independent; format decided with reuse tested | §2; the format is an extension of the existing manifest form; per-item fields revised for R-c (§2.3) | **met.** The location stays open and is **deferred by the Principal** (§4 Q1); it is not needed to validate the contract |
+| 3. Ambiguity policy and "critical" rule confirmed or revised, with reasons | §2.5 (R-c with R-a and R-b, accepted by the Principal), §2.6 | **met, with one open point:** clarification **C-1 (b)** (counting L1 instructions in the comparison basis) is the author's proposal. It decides D-25 only |
+| 4. Membership pilot drafted against the contract and reviewed for consistency | pilot revision 3.1; fresh review of revision 3: *inconsistent (narrowly)*: 2 defects and 7 notes, all corrected in 3.1 (§5) | **met for revision 3, with a caveat:** revision 3.1's corrections are not re-reviewed. The reviewer is a fresh-context subagent of the same model family, not a human |
+| 5. The Principal can judge S3 readiness | this report; findings F-1 to F-3 (§2.5) | for the Principal |
 
-**S2 status: READY FOR PRINCIPAL REVIEW. Not accepted.** Criterion 3 awaits the R-a/R-b decision.
+**S2 status: REVISION 3 DELIVERED, READY FOR PRINCIPAL REVIEW. Not accepted.**
+- Criteria 1–4 are met on the evidence above, with these caveats: C-1 (b), 3.1 not re-reviewed, and conflict K-1 surfaced but not resolved.
+- **The Principal decides** whether to accept S2.
 
 ## 4. Open questions for the Principal
 
+**Decided in revision 3:**
+- **R-a / R-b:** accepted, as components of R-c (§2.5).
+
+**Deferred by the Principal** (not resolved here; no dependency found that would require them to complete S2):
 1. **Location of real packages.** Options:
    - `pks/<product>/packages/`, which requires extending R-101;
-   - `docs/knowledge/portal/packages/`, the EKP home, which requires knowledge-lint to accept the extended fields.
+   - `docs/knowledge/portal/packages/`, which requires knowledge-lint to accept the extended fields.
 
-   The pilot stays in EKS brainstorming until this is decided.
-2. **R-a / R-b** (§2.5).
-3. **Membership knowledge cards:** only one, provisional. Should decisions continue to be referenced from the decision record (as in the pilot), or become cards? The pilot assumes **reference**; no change is proposed.
-4. **Structured status or supersession in the decision record** (§1, elements 4–5): v2, or never?
+   *Recorded for a future decision:* DeepSeek's analysis recommends `docs/knowledge/portal/packages/` as the smaller change, because the existing manifest form and lint already run there, and R-101 would be extended for a purpose it was not written for. Not decided; nothing implemented.
+3. **Decision records versus knowledge cards:** the pilot keeps reference-based reuse.
+4. **Structured status or supersession in the decision record:**
+   - the contract keeps the status element and states status only as the source states it;
+   - no decision-record change is made;
+   - finding F-1 (missing status inflates criticality) is new evidence for this decision, and any structural change needs a separate Principal decision.
 
-## 5. Consistency review of the pilot
+**New, for the Principal:**
+- **C-1 (b):** confirm or reject counting the standing L1 instructions in the R-c comparison basis. If rejected, D-25 becomes critical.
+- **K-1 / F-3:** how the decision record's authority is to be read (its header says PROPOSED; its rows record Principal acts). This is a question about the product's record, raised and not answered here.
 
-- **Verdict on pilot revision 1:** *consistent with notes*. A fresh, read-only reviewer checked every line reference, extract, path and gap.
-- **All seven notes are resolved** in pilot revision 2, recorded in the companion document's review section. The main one was an inconsistent operative-clause method; it is now one method for all items.
-- **Revision 2 has not been re-reviewed.**
+## 5. Consistency reviews of the pilot
+
+| Revision | Reviewer | Verdict | Resolution |
+|---|---|---|---|
+| 1 | fresh-context subagent, read-only | consistent with notes | 7 notes, all resolved in revision 2 |
+| 2 | not reviewed | — | superseded by revision 3 |
+| 3 | fresh-context subagent (`kos-theory-reviewer`), read-only; examined the source at `4d165e7d9` itself | **inconsistent (narrowly)**: 2 defects (authority overstated; D-331 justification contradicted by the EKS-73 evidence), 7 notes | all corrected in revision 3.1; recorded in the pilot's "Review of revision 3" section |
+| 3.1 | **not re-reviewed** | — | regenerated by the same script, so every clause is still asserted verbatim |
+
+**Independence:** neither reviewer is a human, and both are the same model family as the author. They are fresh-context reviews, not independent verification.
 
 ## 6. Recommendations (not authorised work)
 
-- Decide Q1–Q2, then accept or return S2.
+- The Principal decides C-1 (b) and K-1 / F-3, optionally commissions a review of revision 3.1, then accepts or returns S2.
+- S3, if later authorised, should measure F-2 (whether about 0.7k tokens of extract per context helps) and use F-1.
 - No S3 work before acceptance and separate authorisation.
 
 ## 6a. S1 conclusion, as worded for S2 (the Principal's refinement 3)
