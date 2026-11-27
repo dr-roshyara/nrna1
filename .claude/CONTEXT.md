@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-94 DONE and reviewed (ACCEPT): spoofing by package data with extra keys closed (LF-1; exact-shape residual R-94a remains), lossy stdout modes refused (LF-2); EKS-84 … EKS-87 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-85 DONE (built, tested, NOT active): agent integration at L1; awaiting the Principal's approval of the CLAUDE.md text and the hook registration (CURRENT)
+
+- **EKS-85 (authorised; EKS-84 waived for sequencing):**
+  - RED `c816ed2f0` → GREEN `70767cec1`;
+  - plan line `Engineering briefing: <id> …` / `skipped — <reason>`;
+  - a non-blocking `briefing-reminder` hook (missing, incomplete, unknown id, referenced refusal; always exit 0; `EKS_BRIEFING_HOOK=off`);
+  - 330 tests; mutation 10/10 (control 237);
+  - dry run on the non-authoritative Membership pilot (first real records in `briefing.jsonl`).
+- **Not changed:** `.claude/CLAUDE.md`, `.claude/settings.json`. Proposals A and B are in guide 04.
+- **Independent review:** in progress. The stop rule applies.
+- **Next (Principal):** approve or amend proposals A and B; then EKS-84, the LCOM4 decision → EKS-86, EKS-87; real packages beyond the pilot (Q1).
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-94 DONE and reviewed (ACCEPT): spoofing by package data with extra keys closed (LF-1; exact-shape residual R-94a remains), lossy stdout modes refused (LF-2); EKS-84 … EKS-87 NOT authorised
 
 - **EKS-94 (authorised: LF-1 and LF-2 only):**
   - RED `865edea71` → GREEN `ebd8d9bf1`;

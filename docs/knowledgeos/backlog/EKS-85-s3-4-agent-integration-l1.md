@@ -2,7 +2,7 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
+**Status:** **DONE (built and tested; NOT ACTIVE until the Principal approves the CLAUDE.md text and the hook registration)** · RED `c816ed2f0` → GREEN `70767cec1`; independent review pending. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
 - **Dependency waiver:** EKS-84 is **waived as a prerequisite for sequencing only**. EKS-84 stays planned and NOT authorised; its scope is unchanged. EKS-85 does not touch the classifier or risk tiers.
 - **Approval gate (D-S3-5):** the exact `.claude/CLAUDE.md` text is presented to the Principal **before** it is written.
 - **Not authorised:** L2, L3, EKS-86, EKS-87.
@@ -47,6 +47,58 @@ A briefing id is the CLI's 32-hex `briefing_id`.
 - **2 unmarked tests:**
   - the hook never writes the observation log (already true at RED; a property, not a manufactured RED);
   - other CLI usage errors still exit 2 (regression).
+
+## Outcome
+
+**Suite:** 330 passed, exit status 0 (39 in `test_briefing_reminder.py`); architecture guards 11 passed (they now cover the new domain and application modules).
+
+**What exists:**
+- `domain/plan_briefing.py`, `application/plan_briefing.py`, `adapters/briefing_reminder.py`;
+- `briefing-reminder` registered in `adapters/cli.py`, where this command alone maps its argument errors to exit 0;
+- guide `04_agent_integration.md`, with the administrator instructions and **PROPOSAL A** (CLAUDE.md text) and **PROPOSAL B** (settings.json registration).
+
+**Not changed:** `.claude/CLAUDE.md`, `.claude/settings.json`, the briefing domain and application, the classifier, LCOM4 and the pilot.
+
+**Controlled dry run** (real command; the repository log; the **non-authoritative** Membership pilot, disclosed as such):
+- `npm run eks:briefing -- --package <pilot> --path app/Contexts/Membership/Domain/Application` gave a briefing (`25df4384…`): 16 critical items, 6 gaps, 1 conflict, package status "draft-validation-instance (NOT authoritative)".
+- `--path app/Contexts/Election/X.php` gave a refusal `UNRESOLVED_PATH` (`7a6b1a6f…`), the truthful result for a scope no package covers.
+- Both are recorded in `engineering/verification/observations/briefing.jsonl` (the first real records; committed as evidence). The records hold a hash of the task text and repository-relative paths only.
+- **The hook, run as proposal B would run it, on five plan variants:**
+  - recorded briefing: silent;
+  - referenced refusal: reminder naming `UNRESOLVED_PATH`;
+  - invented id: reminder;
+  - missing line: reminder;
+  - skip with a reason: silent;
+  - `EKS_BRIEFING_HOOK=off`: silent;
+  - misconfigured arguments: exit 0;
+  - the log was unchanged by the hook (sha256 compared).
+- **What the dry run does not show:** that an agent follows the instruction. The instruction is not active yet, and L1 cannot observe it in any case.
+
+**Recorded mutation run.** Control: unmutated, 237 tests (`test_briefing_reminder.py`, `test_cli_briefing.py`, `test_briefing.py`, `test_architecture.py`; scratch copy). **10/10 killed:**
+
+| # | Change | Killed by |
+|---|---|---|
+| M1 | a skip without a reason counts as SKIPPED | 6 |
+| M2 | list markers and bold no longer tolerated | 3 |
+| M3 | UNKNOWN_ID check removed | 4 |
+| M4 | referenced refusal not reported | 2 |
+| M5 | `EKS_BRIEFING_HOOK=off` ignored | 1 |
+| M6 | internal error exits 2 (would block) | 1 |
+| M7 | every written file treated as a plan | 1 |
+| M8 | consumption note dropped | 1 |
+| M9 | bad arguments exit 2 (would block) | 3 |
+| M10 | only non-prepared records counted | 2 |
+
+**Deviations (disclosed):**
+- **One RED-marked test already passed at RED** ("never writes the log": nothing ran). Its marker was removed **before** the RED commit, and it is reported as an unmarked property test.
+- **The first dry-run attempt left the glob unquoted,** so the shell expanded it. The hook exited 0 but checked nothing. It was rerun quoted. Guide 04 and proposal B quote the glob.
+
+**Residual risks:**
+- **R-85a:** the plan text is read from `ExitPlanMode`'s `tool_input.plan`. If a Claude Code version carries it elsewhere, the hook stays silent (it never blocks).
+- **R-85b:** an `Edit` to a plan file is not checked, only a whole `Write`.
+- **R-85c:** a referenced refusal is reminded even when the plan already reports it (redundant).
+- **R-85d:** a recorded id shows that a briefing was prepared in this log. It does not show that the briefing fits the plan's scope, or that it was read.
+- **R-85e (the PKS gap):** only the non-authoritative Membership pilot exists, so for every other context the instructed agent will receive refusals until real packages exist (Q1 unresolved).
 
 ## Purpose
 The agent obtains and applies a briefing at planning, extending the EKS-77 planning step (DEC-1 §10, L1).
