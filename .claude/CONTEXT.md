@@ -1,6 +1,18 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): EKS-88 DONE, the briefing core corrected after review; EKS-83 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-89 DONE, the second review follow-up; EKS-83 NOT authorised (CURRENT)
+
+- **Independent review of EKS-88:** ACCEPT WITH CHANGES (no major).
+- **EKS-89 (authorised):**
+  - RED `9ae3d750e` → GREEN `f63448ea5`;
+  - reference states named truthfully, with one precedence (held-nowhere wins);
+  - the request echo is JSON-safe and non-aliasing;
+  - line >= 1; guide catalogue claim corrected;
+  - the review's surviving probes are now tested;
+  - 188 tests; mutation 10/10 with exact changes recorded.
+- **Next (Principal):** review EKS-89; then decide on EKS-83 (CLI and observation; NF-9 dates and NF-12 output shape are noted there).
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): EKS-88 DONE, the briefing core corrected after review
 
 - **Independent review of EKS-82:** ACCEPT WITH CHANGES (RV-1 MAJOR: package fields dropped).
 - **EKS-88 (authorised):**

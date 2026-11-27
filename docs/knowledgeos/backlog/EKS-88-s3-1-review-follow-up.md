@@ -29,7 +29,7 @@ Make EKS-82's claim "the package is carried unchanged" true, and close the fail-
 
 **RV-2:** no aliasing between the briefing output and the package or loader data.
 
-**RV-3:** `UnicodeDecodeError` (and other read errors) become `SourceError`. Loader exceptions never escape as uncaught errors.
+**RV-3:** `UnicodeDecodeError` (and other read errors) become `SourceError`. *(Wording corrected by EKS-89, NF-10. Read, decode and parse failures become `SourceError` and so a refusal. Any other loader exception is a programming error and propagates: no briefing, a loud failure. The earlier phrase "loader exceptions never escape" contradicted that interpretation.)*
 
 **RV-4:** type validation of `ScopeRequest`. A bare string or a non-string element gives a refusal, not an exception.
 

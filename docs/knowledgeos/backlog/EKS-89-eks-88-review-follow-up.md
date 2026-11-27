@@ -1,9 +1,8 @@
 # EKS-89 — EKS-88 review follow-up: refusal accuracy, request echo, untested branches
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-88, `docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md` (ACCEPT WITH CHANGES; no blocker or major) · **Class:** S3 slice follow-up
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by "Principal DDD Architect Commission — Authorise EKS-89". EKS-83 remains NOT AUTHORISED.
-- **Stage A (RED):** committed.
-- *Superseded:* PLANNED, not authorised.
+**Status:** **DONE** 2026-11-28. Awaiting Principal review. **EKS-83 was NOT implemented and remains NOT AUTHORISED.**
+- *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-28 by "Principal DDD Architect Commission — Authorise EKS-89").
 
 **Risk tier (`npm run engineering-path:classify`): R1 (EP-01-Light).**
 - **Paths assessed:** `engineering_path/domain/briefing.py`, `tests/test_briefing.py` (R1); `developer_guide/eks_briefing/01_briefing_core.md` (R0).
@@ -63,3 +62,59 @@ Make every refusal state the facts correctly, and make the refusal output serial
 
 ## Rollback
 - Revert the commits. The core is not wired.
+
+## Result (2026-11-28)
+
+**Commits:**
+- RED `9ae3d750e`: 10 strict-xfail defect tests, plus 6 unmarked regression tests; 178 passed, 10 xfailed.
+- GREEN `f63448ea5`: `domain/briefing.py`, `tests/test_briefing.py`, the guide; **188 passed**.
+- Records: this commit.
+
+**Disposition:**
+
+| Finding | Disposition |
+|---|---|
+| NF-2 reference states conflated | **fixed.** Every reference is named with its true state: "held by no package", or "held by X, not by 'ctx'". One precedence in both branches: held-by-no-package wins (`UNRESOLVED_REFERENCE`); otherwise held elsewhere gives `CONFLICTING_SCOPE`. Every held-nowhere reference is named, not only the first. Justified against DEC-1 §7.3 (stated at RED) |
+| NF-1 echo | **fixed.** `_echo` replaces `_seq`: text and lists of text echo as themselves; sets and frozensets become `{type, items: sorted}`, mappings `{type, items}`, unknown objects `{type}` (no `repr`, which may carry a memory address). JSON-safe, deterministic, no aliasing. The request stays refused |
+| NF-4 guide over-claim | **fixed, by rewording** (the smaller change). The guide now states which refusals carry the full catalogue, which a subset, and that application-level refusals carry none |
+| NF-8 untested branches | **fixed.** Tests for P2 (schema trailing slash), P3 (item commit text), P7 (description over label), P9 (refs-only candidates). P4's code was replaced by the NF-2 rewrite and is covered by mutant NF-2a. All were regression tests (the behaviour was already correct), so none was marked RED |
+| NF-7 line below 1 | **fixed.** `line < 1` → `MALFORMED_PACKAGE` |
+| NF-10 EKS-88 wording | **fixed** in EKS-88 (the Scope line now states the interpretation) |
+| NF-11 exact mutants | **fixed.** Exact changes below |
+| NF-3, NF-5, NF-6 | **not undertaken** (excluded by the commission) |
+| NF-9, NF-12 | **left to EKS-83** (already noted there) |
+
+**Recorded mutation run.** Scratch copy; `tests/test_briefing.py` and `tests/test_architecture.py`; all in `domain/briefing.py`.
+
+| Mutant | Exact change (before → after) | Result |
+|---|---|---|
+| CONTROL | none | **95 passed** |
+| P2 | `code_path = code_path.rstrip("/")` → `code_path = code_path` | killed (1 failed) |
+| P3 | `_text(prov, "commit", where)` (in `Provenance(...)`) → `str(prov.get("commit"))` | killed (1) |
+| P7 | `spec.get("description") or spec.get("label")` → `spec.get("label") or spec.get("description")` | killed (1) |
+| P9 | refs-only `UNRESOLVED_REFERENCE` candidates `tuple(sorted(packages))` → `()` | killed (1) |
+| NF-2a | context branch `if nowhere:` → `if nowhere and not elsewhere:` | killed (1) |
+| NF-2b | `for ref, holders in elsewhere.items():` → `for ref, holders in {}.items():` | killed (3) |
+| NF-2c | `nowhere = [... if not held[r]]` → `nowhere = [... if not held[r]][:1]` | killed (1) |
+| NF-1a | set branch `return {"type": ..., "items": sorted(...)}` → `return value` | killed (4) |
+| NF-1b | `return {"type": type(value).__name__}` → `return value` | killed (1) |
+| NF-7 | `or isinstance(line, bool) or line < 1:` → `or isinstance(line, bool):` | killed (2) |
+
+A targeted sample of 10 mutants, not exhaustive. The script that ran it is kept in the session scratchpad, outside the repository.
+
+**Architecture impact:**
+- No new module, dependency, port or abstraction. The domain still uses stdlib only, and the guards pass.
+- Added: `_echo`, `_refs_message` (private). Removed: `_seq`.
+
+**Changed output (relevant to EKS-83):**
+- refusal messages for references are now per-reference sentences joined by `; `;
+- invalid request fields are echoed as descriptions.
+
+**Documentation:** `developer_guide/eks_briefing/01_briefing_core.md` updated. **No administrator instructions:** no hook, setting, script or configuration changed.
+
+**Deviations:** none.
+
+**Remaining risks:**
+- NF-3, NF-5 and NF-6 remain (nits);
+- NF-9 (YAML dates) and NF-12 must be handled in EKS-83;
+- the EKS-89 changes are not independently reviewed.
