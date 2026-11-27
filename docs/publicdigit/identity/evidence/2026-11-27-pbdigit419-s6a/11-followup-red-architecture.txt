@@ -1,0 +1,11 @@
+Review follow-up (S6a-1) BEFORE the fixes: the strengthened production-lock guard and its planted-bypass fixtures. They pass on the (correct) code; that they bite is shown by the fixture test inside this run (B1-B4 all found in tests/Fixtures/IdentityBootstrapBypass).
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+......                                                              6 / 6 (100%)
+
+Time: 00:00.413, Memory: 18.00 MB
+
+OK (6 tests, 19 assertions)

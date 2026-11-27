@@ -7,6 +7,7 @@ namespace App\Contexts\Identity\Infrastructure;
 use App\Contexts\Identity\Application\ClaimOutcome;
 use App\Contexts\Identity\Application\ClaimRefusal;
 use App\Contexts\Identity\Application\IdentityUnavailable;
+use App\Contexts\Identity\Application\Ports\BootstrapClaimStore;
 use App\Contexts\Identity\Application\Ports\ClaimStore;
 use App\Contexts\Identity\Application\RedemptionOutcome;
 use App\Contexts\Identity\Application\RedemptionRefusal;
@@ -33,10 +34,81 @@ use Illuminate\Support\Str;
  * 6. a content-free audit row (§15).
  * `$afterDecision` is a test seam: it runs once the outcome is decided, still holding every lock, before commit.
  */
-final class PostgresClaims implements ClaimStore
+final class PostgresClaims implements ClaimStore, BootstrapClaimStore
 {
-    public function __construct(private readonly Connection $db, private readonly ?\Closure $afterDecision = null)
+    /**
+     * `$afterLocks` (S-6a review S6a-2) is a second test seam: it runs once a bootstrap issuance or a redemption holds
+     * all its locks, BEFORE any decision or write, so a test can prove which locks serialise which operations.
+     */
+    public function __construct(private readonly Connection $db, private readonly ?\Closure $afterDecision = null, private readonly ?\Closure $afterLocks = null)
     {
+    }
+
+    /**
+     * PBDIGIT-419 S-6a, I-6 (I-TDD-02 §6.2 bootstrap row, exact sequence of revision 10 (1)): BootstrapSlot (O) →
+     * ClaimSlot (O, R) → every bootstrap row of O in state `issued` (no expiry filter), by claim id, FOR UPDATE →
+     * idempotency → one t_check → the permanent marker → R unbound → no active ordinary claim → revoke the locked
+     * bootstrap rows and create the new one. Every refusal is decided before any CLAIM row is changed, so a refused
+     * reissue never revokes the claim it would have replaced. The only rows a refusal leaves behind are the data-free
+     * slot rows created by the locking (BootstrapSlot is permanent, review S6a-4).
+     * Two refusals go beyond §6.2's bootstrap row (review S6a-3, recorded in guide identity/06): `unknown-reference`
+     * (INV-REF-1, checked before any lock; references are immutable) and `active-claim-exists` for an active ORDINARY
+     * claim of R (INV-CLM-1).
+     */
+    public function issueBootstrap(TenantId $organisation, OrganisationPersonRef $ref, string $foundingDecisionRef, string $bootstrapOpId, ClaimCode $code, ClaimWindow $window): ClaimOutcome
+    {
+        return $this->inTransaction(function () use ($organisation, $ref, $foundingDecisionRef, $bootstrapOpId, $code, $window): ClaimOutcome {
+            $o = $organisation->value();
+            $r = $ref->value();
+            // INV-REF-1: R must be one of O's references (a plain read; references are immutable). Nothing is locked or
+            // created for a foreign R, so no BootstrapSlot appears for an organisation that has not started a bootstrap.
+            if ($this->db->selectOne('SELECT 1 FROM identity_issued_references WHERE ref = ? AND organisation_id = ?', [$r, $o]) === null) {
+                return $this->refuse($o, null, ClaimRefusal::UnknownReference);
+            }
+            $slot = $this->lockBootstrapSlot($o);
+            $this->lockSlot($o, $r);
+            $issued = $this->db->select("SELECT claim_id FROM identity_claims WHERE organisation_id = ? AND kind = 'bootstrap' AND state = 'issued' ORDER BY claim_id FOR UPDATE", [$o]);
+            $this->locked();
+            $existing = $this->db->selectOne('SELECT claim_id, kind FROM identity_claims WHERE organisation_id = ? AND issuance_id = ?', [$o, $bootstrapOpId]);
+            if ($existing !== null) {
+                return $existing->kind === 'bootstrap'
+                    ? ClaimOutcome::alreadyIssued($existing->claim_id)
+                    : $this->refuse($o, null, ClaimRefusal::OperationIdReused);
+            }
+            $t = $this->tCheck();
+            if ($slot->redeemed_at !== null) {
+                return $this->refuse($o, null, ClaimRefusal::BootstrapRedeemed);
+            }
+            if ($this->isBound($o, $r)) {
+                return $this->refuse($o, null, ClaimRefusal::ReferenceBound);
+            }
+            if ($this->db->selectOne("SELECT 1 FROM identity_claims WHERE organisation_id = ? AND person_ref = ? AND kind = 'ordinary' AND state = 'issued' AND expires_at > ?::timestamptz", [$o, $r, $t]) !== null) {
+                return $this->refuse($o, null, ClaimRefusal::ActiveClaimExists);
+            }
+            foreach ($issued as $row) {
+                $this->db->update("UPDATE identity_claims SET state = 'revoked', ended_at = ?::timestamptz WHERE claim_id = ?", [$t, $row->claim_id]);
+                $this->audit('bootstrap-claim-revoked', $o, $row->claim_id, 'reissued');
+            }
+            $claimId = (string) Str::uuid();
+            $expiresAt = $this->db->selectOne('INSERT INTO identity_claims
+                  (claim_id, organisation_id, person_ref, kind, code_hash, issued_at, expires_at, window_days, window_source, window_capped,
+                   state, issuance_id, authority_request_id, founding_decision_ref)
+                VALUES (?, ?, ?, \'bootstrap\', ?, ?::timestamptz, ?::timestamptz + make_interval(days => ?), ?, ?, ?, \'issued\', ?, NULL, ?)
+                RETURNING expires_at::text AS expires_at',
+                [$claimId, $o, $r, $code->hash(), $t, $t, $window->days, $window->days, $window->source, $window->capped, $bootstrapOpId, $foundingDecisionRef])->expires_at;
+            $this->audit($issued === [] ? 'bootstrap-claim-issued' : 'bootstrap-claim-reissued', $o, $claimId, null);
+            $this->decided();
+
+            return ClaimOutcome::issued($claimId, $code, $expiresAt);
+        });
+    }
+
+    /** BootstrapSlot (O): inserted if absent, then FOR UPDATE; the first lock of every bootstrap operation (INV-CLM-6). */
+    private function lockBootstrapSlot(string $o): object
+    {
+        $this->db->insert('INSERT INTO identity_bootstrap_slots (organisation_id) VALUES (?) ON CONFLICT DO NOTHING', [$o]);
+
+        return $this->db->selectOne('SELECT redeemed_at FROM identity_bootstrap_slots WHERE organisation_id = ? FOR UPDATE', [$o]);
     }
 
     public function issue(TenantId $organisation, OrganisationPersonRef $ref, string $issuanceId, ClaimCode $code, ClaimWindow $window, string $authorityRequestId): ClaimOutcome
@@ -145,17 +217,21 @@ final class PostgresClaims implements ClaimStore
             return $this->db->transaction(function () use ($code, $person): RedemptionOutcome {
                 $this->db->statement('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
                 // 0. find the claim by its code hash: a plain read, to learn O and R. Nothing is decided on it.
-                $found = $this->db->selectOne('SELECT claim_id, organisation_id, person_ref FROM identity_claims WHERE code_hash = ?', [$code->hash()]);
+                $found = $this->db->selectOne('SELECT claim_id, organisation_id, person_ref, kind FROM identity_claims WHERE code_hash = ?', [$code->hash()]);
                 if ($found === null) {
                     return RedemptionOutcome::refused(RedemptionRefusal::NotRedeemable);   // unknown (or cleaned-up) code
                 }
                 [$o, $r, $claimId] = [$found->organisation_id, trim($found->person_ref), $found->claim_id];
-                // 1. ClaimSlot (O, R), 2. the claim row: the global lock order (INV-CLM-6); then ONE t_check
+                $bootstrap = $found->kind === 'bootstrap';
+                // 1. bootstrap only: BootstrapSlot (O) first (S-6a, INV-CLM-6); then ClaimSlot (O, R), 2. the claim row:
+                // the global lock order; then ONE t_check
+                $bootstrapSlot = $bootstrap ? $this->lockBootstrapSlot($o) : null;
                 $this->lockSlot($o, $r);
                 $claim = $this->db->selectOne('SELECT claim_id, state, expires_at::text AS expires_at FROM identity_claims WHERE claim_id = ? FOR UPDATE', [$claimId]);
                 if ($claim === null) {
                     return RedemptionOutcome::refused(RedemptionRefusal::NotRedeemable);
                 }
+                $this->locked();
                 $t = $this->tCheck();
                 $binding = $this->db->selectOne('SELECT person_id, claim_id FROM identity_bindings WHERE organisation_id = ? AND person_ref = ?', [$o, $r]);
                 if ($claim->state === 'redeemed') {
@@ -166,6 +242,9 @@ final class PostgresClaims implements ClaimStore
                 }
                 if (!$this->isActive($claim, $t)) {
                     return $this->redemptionRefused($o, $claimId, 'not-active');                   // expired or revoked
+                }
+                if ($bootstrapSlot !== null && $bootstrapSlot->redeemed_at !== null) {
+                    return $this->redemptionRefused($o, $claimId, 'bootstrap-redeemed');           // INV-CLM-2
                 }
                 if ($binding !== null) {
                     return $this->redemptionRefused($o, $claimId, 'reference-bound');              // INV-ID-6
@@ -181,6 +260,10 @@ final class PostgresClaims implements ClaimStore
                 $this->db->insert('INSERT INTO identity_bindings (organisation_id, person_ref, person_id, bound_at, claim_id) VALUES (?, ?, ?, ?::timestamptz, ?)',
                     [$o, $r, $person->value(), $t, $claimId]);
                 $this->db->update("UPDATE identity_claims SET state = 'redeemed', ended_at = ?::timestamptz WHERE claim_id = ?", [$t, $claimId]);
+                if ($bootstrap) {
+                    // INV-CLM-2: the permanent marker, in the redemption's own transaction (I-TDD-02 rev 11 (2))
+                    $this->db->update('UPDATE identity_bootstrap_slots SET redeemed_at = ?::timestamptz, redeemed_claim_id = ? WHERE organisation_id = ?', [$t, $claimId, $o]);
+                }
                 $this->outbox(ClaimRedeemedHydrator::EVENT_TYPE, $o, $claimId, ['organisationId' => $o, 'personRef' => $r, 'claimId' => $claimId, 'boundAt' => $t]);
                 $this->audit('claim-redeemed', $o, $claimId, null);
                 $this->decided();
@@ -319,6 +402,13 @@ final class PostgresClaims implements ClaimStore
     private function audit(string $event, string $o, ?string $claimId, ?string $reason): void
     {
         $this->db->insert('INSERT INTO identity_claim_audit (event, organisation_id, claim_id, reason) VALUES (?, ?, ?, ?)', [$event, $o, $claimId, $reason]);
+    }
+
+    private function locked(): void
+    {
+        if ($this->afterLocks !== null) {
+            ($this->afterLocks)();
+        }
     }
 
     private function decided(): void

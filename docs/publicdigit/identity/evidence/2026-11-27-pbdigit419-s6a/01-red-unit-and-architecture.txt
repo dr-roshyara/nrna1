@@ -1,0 +1,148 @@
+S-6a RED (unit + architecture), before any production code. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php tests/Architecture/IdentityBootstrapProductionLockTest.php
+
+Reproduced after the fact on an untouched checkout of base c4ea5611d with only the two new test files added (the original RED console output was not saved; the PostgreSQL RED in 02 was saved at the time).
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEFFEF                                                            8 / 8 (100%)
+
+Time: 00:00.255, Memory: 20.00 MB
+
+There were 5 errors:
+
+1) Tests\Unit\Contexts\Identity\IssueBootstrapClaimTest::test_when_bootstrap_claims_are_not_permitted_nothing_reaches_the_store_and_the_refusal_is_audited
+Error: Interface "App\Contexts\Identity\Application\Ports\BootstrapClaimStore" not found
+
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:40
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:76
+
+2) Tests\Unit\Contexts\Identity\IssueBootstrapClaimTest::test_a_permitted_issuance_uses_the_platform_default_window_and_a_fresh_code
+Error: Interface "App\Contexts\Identity\Application\Ports\BootstrapClaimStore" not found
+
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:40
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:88
+
+3) Tests\Unit\Contexts\Identity\IssueBootstrapClaimTest::test_the_command_refuses_malformed_operation_ids_and_decision_references
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaimCommand" not found
+
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:34
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:104
+
+4) Tests\Unit\Contexts\Identity\IssueBootstrapClaimTest::test_the_environment_lock_permits_only_local_and_testing_with_the_flag_set
+Error: Class "App\Contexts\Identity\Infrastructure\EnvironmentBootstrapClaimsPermitted" not found
+
+<scratch>/redbase/tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php:119
+
+5) Tests\Architecture\IdentityBootstrapProductionLockTest::test_production_is_always_refused_and_only_local_or_testing_with_the_setting_is_permitted
+Error: Class "App\Contexts\Identity\Infrastructure\EnvironmentBootstrapClaimsPermitted" not found
+
+<scratch>/redbase/tests/Architecture/IdentityBootstrapProductionLockTest.php:76
+
+--
+
+There were 3 failures:
+
+1) Tests\Architecture\IdentityBootstrapProductionLockTest::test_only_the_environment_adapter_implements_the_port
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'app/Contexts/Identity/Infrastructure/EnvironmentBootstrapClaimsPermitted.php',
+-]
++Array &0 []
+
+<scratch>/redbase/tests/Architecture/IdentityBootstrapProductionLockTest.php:60
+
+2) Tests\Architecture\IdentityBootstrapProductionLockTest::test_the_provider_binds_the_port_to_the_environment_adapter
+Failed asserting that '<?php\n
+\n
+declare(strict_types=1);\n
+\n
+namespace App\Contexts\Identity\Infrastructure\Providers;\n
+\n
+use App\Contexts\Identity\Application\Ports\AccountDirectory;\n
+use App\Contexts\Identity\Application\Ports\ContextPersonRefs;\n
+use App\Contexts\Identity\Application\Ports\CurrentAccount;\n
+use App\Contexts\Identity\Application\Ports\ClaimCodes;\n
+use App\Contexts\Identity\Application\Ports\ClaimStore;\n
+use App\Contexts\Identity\Application\Ports\IssuedReferences;\n
+use App\Contexts\Identity\Application\Ports\RequestTime;\n
+use App\Contexts\Identity\Application\Ports\RedemptionThrottle;\n
+use App\Contexts\Identity\Application\Ports\SessionActorRefs;\n
+use App\Contexts\Identity\Infrastructure\LaravelCurrentAccount;\n
+use App\Contexts\Identity\Infrastructure\Outbox\BindingRefusedHydrator;\n
+use App\Contexts\Identity\Infrastructure\Outbox\ClaimRedeemedHydrator;\n
+use App\Contexts\Identity\Infrastructure\PostgresRedemptionThrottle;\n
+use App\Contexts\Shared\Infrastructure\Outbox\EventHydratorRegistry;\n
+use App\Contexts\Identity\Application\Ports\OrganisationBindings;\n
+use App\Contexts\Identity\Infrastructure\PostgresOrganisationBindings;\n
+use App\Contexts\Identity\Infrastructure\R1SessionActorRefs;\n
+use App\Contexts\Identity\Infrastructure\PostgresClaims;\n
+use App\Contexts\Identity\Infrastructure\PostgresIssuedReferences;\n
+use App\Contexts\Identity\Infrastructure\RandomClaimCodes;\n
+use App\Contexts\Identity\Infrastructure\SystemRequestTime;\n
+use App\Contexts\Identity\Infrastructure\PostgresAccountDirectory;\n
+use App\Contexts\Identity\Infrastructure\PostgresContextPersonRefs;\n
+use Illuminate\Support\Facades\Auth;\n
+use Illuminate\Support\Facades\DB;\n
+use Illuminate\Support\ServiceProvider;\n
+\n
+\n
+final class IdentityServiceProvider extends ServiceProvider\n
+{\n
+    public function register(): void\n
+    {\n
+        $this->app->bind(CurrentAccount::class, static fn (): LaravelCurrentAccount => new LaravelCurrentAccount(Auth::guard()));\n
+        $this->app->bind(AccountDirectory::class, static fn (): PostgresAccountDirectory => new PostgresAccountDirectory(DB::connection()));\n
+        $this->app->bind(ContextPersonRefs::class, static fn (): PostgresContextPersonRefs => new PostgresContextPersonRefs(DB::connection()));\n
+        \n
+        $this->app->bind(IssuedReferences::class, static fn (): PostgresIssuedReferences => new PostgresIssuedReferences(DB::connection()));\n
+        \n
+        \n
+        \n
+        $this->app->bind(ClaimStore::class, static fn (): PostgresClaims => new PostgresClaims(DB::connection()));\n
+        $this->app->bind(ClaimCodes::class, RandomClaimCodes::class);\n
+        $this->app->bind(RequestTime::class, SystemRequestTime::class);\n
+        $this->app->bind(SessionActorRefs::class, R1SessionActorRefs::class);\n
+        \n
+        $this->app->bind(OrganisationBindings::class, static fn (): PostgresOrganisationBindings => new PostgresOrganisationBindings(DB::connection()));\n
+        \n
+        $this->app->bind(RedemptionThrottle::class, static fn (): PostgresRedemptionThrottle => new PostgresRedemptionThrottle(DB::connection(),\n
+            (int) config('identity.redemption_throttle.per_code'), (int) config('identity.redemption_throttle.per_client'),\n
+            (int) config('identity.redemption_throttle.window_seconds'), self::throttleSecret()));\n
+    }\n
+\n
+    \n
+    private static function throttleSecret(): string\n
+    {\n
+        $dedicated = (string) config('identity.redemption_throttle.client_key_secret');\n
+        if ($dedicated !== '') {\n
+            return $dedicated;\n
+        }\n
+        $appKey = (string) config('app.key');\n
+\n
+        return $appKey === '' ? '' : hash_hmac('sha256', 'pbdigit349-identity-redemption-throttle-client-key', $appKey);\n
+    }\n
+\n
+    public function boot(): void\n
+    {\n
+        \n
+        $registry = $this->app->make(EventHydratorRegistry::class);\n
+        $registry->register(new ClaimRedeemedHydrator());\n
+        $registry->register(new BindingRefusedHydrator());\n
+    }\n
+}\n
+' matches PCRE pattern "/bind\(\s*BootstrapClaimsPermitted::class\s*,[^;]*new\s+EnvironmentBootstrapClaimsPermitted\(\s*\(string\)\s*\$app->environment\(\)\s*,[^;]*config\(\s*'identity\.bootstrap_claims\.enabled'\s*\)/s".
+
+<scratch>/redbase/tests/Architecture/IdentityBootstrapProductionLockTest.php:67
+
+3) Tests\Architecture\IdentityBootstrapProductionLockTest::test_the_service_asks_the_lock_before_the_store
+IssueBootstrapClaim consults BootstrapClaimsPermitted
+Failed asserting that false is not false.
+
+<scratch>/redbase/tests/Architecture/IdentityBootstrapProductionLockTest.php:89
+
+ERRORS!
+Tests: 8, Assertions: 3, Errors: 5, Failures: 3, Warnings: 1.

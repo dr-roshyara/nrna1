@@ -24,6 +24,11 @@ enum ClaimRefusal: string
     case ReferenceBound = 'reference-bound';             // INV-ID-6
     case ActiveClaimExists = 'active-claim-exists';      // INV-CLM-1
     case NotActive = 'not-active';                       // replace / revoke need an active claim (R8-03)
+    // PBDIGIT-419 S-6a (I-6)
+    case BootstrapNotPermitted = 'bootstrap-not-permitted';   // the production lock (D-244 (4), D-429 DD-5 (1))
+    case BootstrapRedeemed = 'bootstrap-redeemed';       // INV-CLM-2: BootstrapSlot.redeemedAt is set
+    case UnknownReference = 'unknown-reference';         // R was not issued for this organisation (INV-REF-1)
+    case OperationIdReused = 'operation-id-reused';      // the bootstrapOpId names a claim that is not O's bootstrap claim
 
     public function publicMessage(): string
     {

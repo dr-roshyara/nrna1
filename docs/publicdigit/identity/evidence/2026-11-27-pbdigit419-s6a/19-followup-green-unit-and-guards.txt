@@ -1,0 +1,11 @@
+Review follow-up GREEN: Identity unit + the production-lock guard + the single-writer guard. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Identity tests/Architecture/IdentityBootstrapProductionLockTest.php tests/Architecture/IdentityBindingSingleWriterTest.php
+
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.................................................                 49 / 49 (100%)
+
+Time: 00:00.557, Memory: 18.00 MB
+
+OK (49 tests, 164 assertions)

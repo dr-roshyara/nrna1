@@ -1,0 +1,15 @@
+<?php
+
+// PLANTED BYPASS (never loaded): issues a bootstrap claim straight through the store, skipping the production lock.
+final class RogueBootstrapIssuer
+{
+    public function __construct(private readonly BootstrapClaimStore $store)
+    {
+    }
+
+    public function run($o, $r, $code, $window)
+    {
+        return $this->store
+            ->issueBootstrap($o, $r, 'decision', 'op-rogue', $code, $window);
+    }
+}

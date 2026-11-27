@@ -1,0 +1,112 @@
+S-6a RED (PostgreSQL, isolated harness), before any production code. Command: scripts/testing/membership-pg.sh tests/Feature/Contexts/Identity/BootstrapClaimsTest.php
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EEEEEEEEEEEEEEEE                                                  16 / 16 (100%)
+
+Time: 00:07.728, Memory: 26.00 MB
+
+There were 16 errors:
+
+1) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_first_bootstrap_issuance_creates_one_claim_with_the_platform_default_window_and_no_governance_evidence
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:122
+
+2) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_retry_with_the_same_operation_id_returns_already_issued_without_a_code
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:140
+
+3) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_deliberate_reissue_revokes_the_issued_claim_and_the_old_code_no_longer_redeems
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:151
+
+4) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_also_revokes_an_expired_but_issued_bootstrap_claim
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:162
+
+5) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_redeeming_the_bootstrap_code_binds_r_sets_the_permanent_marker_and_reports_to_the_organisation
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:175
+
+6) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_after_the_bootstrap_redemption_no_further_bootstrap_claim_is_ever_issued_even_once_claim_rows_are_cleaned_up
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:190
+
+7) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_bound_reference_gets_no_bootstrap_claim
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:209
+
+8) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_an_active_ordinary_claim_blocks_the_bootstrap_and_nothing_is_revoked
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:215
+
+9) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reference_of_another_organisation_is_refused
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:230
+
+10) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_an_operation_id_already_used_by_an_ordinary_claim_is_refused_not_answered_as_a_retry
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:239
+
+11) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_generic_replace_and_revoke_refuse_a_bootstrap_claim
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:244
+
+12) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_marker_is_permanent_and_the_slot_cannot_be_deleted_or_truncated
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:257
+
+13) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_the_schema_admits_only_well_formed_bootstrap_rows_and_at_most_one_issued_per_organisation
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:277
+
+14) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_reissue_waiting_behind_the_bootstrap_redemption_sees_the_marker_and_is_refused
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:308
+
+15) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_a_redemption_waiting_behind_a_reissue_finds_its_code_revoked
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:322
+
+16) Tests\Feature\Contexts\Identity\BootstrapClaimsTest::test_two_concurrent_reissues_leave_exactly_one_issued_bootstrap_claim
+Error: Class "App\Contexts\Identity\Application\IssueBootstrapClaim" not found
+
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:72
+<worktree>/tests/Feature/Contexts/Identity/BootstrapClaimsTest.php:339
+
+ERRORS!
+Tests: 16, Assertions: 0, Errors: 16, Deprecations: 1.

@@ -1,0 +1,14 @@
+Planted fault F3 (partial): issuance keeps INSERT ... ON CONFLICT DO NOTHING on BootstrapSlot but drops the FOR UPDATE lock. NOT caught: the insert waits for the redemption's in-flight UPDATE of the slot row, which serialises this interleaving. Recorded as a finding about the fault, not hidden.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDD                                               19 / 19 (100%)
+
+Time: 00:14.747, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 19, Assertions: 72, Deprecations: 1.

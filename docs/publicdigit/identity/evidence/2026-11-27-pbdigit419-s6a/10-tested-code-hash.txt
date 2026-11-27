@@ -1,0 +1,17 @@
+Tested-code hash (pre-commit recipe, base c4ea5611d, slice uncommitted; roots app/ tests/ config/ database/):
+01a3b4b1db8ec3471740a94dc1bdc168631d7acab97aab4c67e646509a6c1c88  -
+
+Files in the stream:
+app/Contexts/Identity/Application/ClaimRefusal.php
+app/Contexts/Identity/Infrastructure/PostgresClaims.php
+app/Contexts/Identity/Infrastructure/Providers/IdentityServiceProvider.php
+config/identity.php
+app/Contexts/Identity/Application/IssueBootstrapClaimCommand.php
+app/Contexts/Identity/Application/IssueBootstrapClaim.php
+app/Contexts/Identity/Application/Ports/BootstrapClaimsPermitted.php
+app/Contexts/Identity/Application/Ports/BootstrapClaimStore.php
+app/Contexts/Identity/Infrastructure/EnvironmentBootstrapClaimsPermitted.php
+database/migrations/2026_11_27_640000_identity_bootstrap_claims.php
+tests/Architecture/IdentityBootstrapProductionLockTest.php
+tests/Feature/Contexts/Identity/BootstrapClaimsTest.php
+tests/Unit/Contexts/Identity/IssueBootstrapClaimTest.php

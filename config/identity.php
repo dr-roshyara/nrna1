@@ -23,4 +23,13 @@ return [
         'window_seconds' => (int) env('IDENTITY_REDEMPTION_THROTTLE_WINDOW_SECONDS', 900),
         'client_key_secret' => env('IDENTITY_REDEMPTION_THROTTLE_CLIENT_KEY_SECRET'),
     ],
+
+    /*
+     * PBDIGIT-419 S-6a (I-6; D-427, D-428, D-429 DD-5 (1)): the founding registrar's bootstrap claim. Off by default.
+     * Even when on, it is honoured ONLY in the `local` and `testing` environments: in `production` (and any other
+     * environment) bootstrap claims are refused whatever this says (EnvironmentBootstrapClaimsPermitted).
+     */
+    'bootstrap_claims' => [
+        'enabled' => (bool) env('IDENTITY_BOOTSTRAP_CLAIMS_ENABLED', false),
+    ],
 ];

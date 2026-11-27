@@ -1,0 +1,4 @@
+After the planted faults: the restored files hold no planted line (grep counts must be 0).
+
+planted 'false && ' in PostgresClaims.php: 0
+'production' in EnvironmentBootstrapClaimsPermitted.php: 0
