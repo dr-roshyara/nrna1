@@ -159,7 +159,8 @@ final class LegacyCommitteeManagementHardenedTest extends TestCase
     /**
      * The model actually bound for {member} by the last request (the router keeps the dispatched route and its
      * resolved parameters), or null when binding did not produce a model. This proves IDENTITY independently of the
-     * screen: MemberGeographyController::show then fails with a PRE-EXISTING TypeError for every caller (PBDIGIT-384).
+     * screen (written while MemberGeographyController failed with a TypeError for every caller; fixed by PBDIGIT-384,
+     * whose own tests now assert the screen's success).
      */
     private function boundMember(): ?\App\Contexts\Membership\Infrastructure\Models\MemberContextModel
     {
@@ -280,5 +281,56 @@ final class LegacyCommitteeManagementHardenedTest extends TestCase
 
         $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/committees")->assertOk();
         $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/committees/{$committeeOfB->slug}/edit")->assertOk();
+    }
+
+    /**
+     * PBDIGIT-384: the member geography screen serves the admin of the URL's organisation. It used to fail for EVERY
+     * caller: (1) the controller passed Domain\ValueObjects\MemberId where MemberRepositoryInterface::find requires
+     * Domain\Member\MemberId; (2) behind that, a legacy member without personal_info cannot be reconstituted as a
+     * domain Member. READS therefore use the bound, organisation-checked record (Rule 5: Eloquent for reads); the
+     * WRITE stays on the repository (Rule 5: repository for writes). A legacy member here has no personal_info.
+     */
+    public function test_pbdigit_384_the_admin_opens_the_member_geography_screen_of_a_legacy_member(): void
+    {
+        $geo = $this->geoUnit();
+        $memberOfB = $this->member($this->b);
+        DB::table('members')->where('id', $memberOfB->id)->update(['residence_geo_unit_id' => $geo]);
+
+        $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography")
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('residenceGeo.geo_unit_id', $geo));
+    }
+
+    public function test_pbdigit_384_the_admin_sets_the_residence_geography_of_a_member_with_valid_personal_info(): void
+    {
+        // a DOMAIN-VALID member: personal_info and a membership type (the domain requires both to reconstitute)
+        $memberOfB = $this->member($this->b);
+        $type = \App\Models\MembershipType::factory()->for($this->b)->create();
+        DB::table('members')->where('id', $memberOfB->id)->update([
+            'personal_info' => json_encode(['fullName' => 'Ada Lovelace', 'email' => 'ada@example.org']),
+            'membership_type_id' => $type->id,
+        ]);
+        $geo = $this->geoUnit();
+
+        $this->asDualAdminInSessionOf($this->b)->put("/organisations/{$this->b->slug}/members/{$memberOfB->id}/geography", ['geo_unit_id' => $geo])
+            ->assertRedirect()            // a 500 has no session errors either, so assert the success path itself
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame($geo, (int) DB::table('members')->where('id', $memberOfB->id)->value('residence_geo_unit_id'));
+    }
+
+    public function test_pbdigit_384_the_admin_queries_nearby_committees_of_a_legacy_member(): void
+    {
+        $geo = $this->geoUnit();
+        DB::table('geo_administrative_units')->where('id', $geo)->update(['path' => "{$geo}"]);  // "nearby" = path prefix
+        $memberOfB = $this->member($this->b);
+        DB::table('members')->where('id', $memberOfB->id)->update(['residence_geo_unit_id' => $geo]);
+        $committeeOfB = $this->committee($this->b, 'Koshi Committee');
+        DB::table('committees')->where('id', $committeeOfB->id)->update(['geo_unit_id' => $geo]);
+
+        // proves the member's geography was actually read: an empty list would also satisfy a mere structure check
+        $this->asDualAdminInSessionOf($this->b)->get("/organisations/{$this->b->slug}/members/{$memberOfB->id}/nearby-committees")
+            ->assertOk()
+            ->assertJsonPath('committees.0.name', 'Koshi Committee');
     }
 }

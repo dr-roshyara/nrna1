@@ -81,4 +81,12 @@ The tests cover:
 - **Don't use `organisation.bound` on routes without a bound `{organisation}`;** it answers 404 by design.
 - **A side effect to know:** `ensure.organisation` sets the session's current organisation to the URL's on these routes, as it does everywhere it is used. This made a previously failing duplicate-code test pass.
 
-**Traceability:** PBDIGIT-383 · D-104, D-167, D-284 · guides `http/04`, `http/05`.
+## Reading from the bound model (PBDIGIT-384)
+
+On these routes the bound `{member}` is already checked to belong to the URL's organisation (`organisation.bound`). So **reads may use it directly**, per Rule 5 (Eloquent for reads). `MemberGeographyController::show` and `nearbyCommittees` do exactly that: they read `residence_geo_unit_id` from the bound record and do not reconstitute a domain `Member`. A legacy member (no `personal_info`, no membership type) **cannot** be reconstituted (PBDIGIT-415).
+
+**Writes stay on the repository** (`update`, Rule 5). The repository's `find()` takes `App\Contexts\Membership\Domain\Member\MemberId`. Membership has four `MemberId` classes, and importing the wrong one was the original 500. Check the interface's import, not the class name.
+
+**Testing a write:** assert the success path (`assertRedirect()`), not only `assertSessionHasNoErrors()`. A 500 has no session errors either.
+
+**Traceability:** PBDIGIT-383 · PBDIGIT-384 · D-104, D-167, D-284 · guides `http/04`, `http/05`.

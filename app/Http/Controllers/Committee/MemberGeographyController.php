@@ -8,7 +8,7 @@ use App\Contexts\Membership\Application\Committee\Services\NearbyCommitteesQuery
 use App\Contexts\Membership\Domain\Committee\Services\GeoSemanticProjectionBuilder;
 use App\Contexts\Membership\Domain\Member\ValueObjects\MemberResidenceGeoIdentity;
 use App\Contexts\Membership\Domain\Repositories\MemberRepositoryInterface;
-use App\Contexts\Membership\Domain\ValueObjects\MemberId;
+use App\Contexts\Membership\Domain\Member\MemberId; // the type MemberRepositoryInterface::find() requires (PBDIGIT-384)
 use App\Contexts\Membership\Infrastructure\Models\MemberContextModel;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use App\Http\Controllers\Controller;
@@ -39,13 +39,12 @@ final class MemberGeographyController extends Controller
     {
         $this->authorize('manageCommittee', $organisation);
 
-        $tenantId = TenantId::fromOrganisationId($organisation->id);
-        $memberId = MemberId::fromString($member->id);
-        $domainMember = $this->members->find($memberId, $tenantId);
+        // READ (Rule 5: Eloquent for reads): the bound record is already organisation-checked (route middleware).
+        // It is not reconstituted as a domain Member: legacy members without personal_info cannot be (PBDIGIT-384).
+        $geoUnitId = $this->residenceGeoUnitId($member);
 
         $residenceGeo = null;
-        if ($domainMember !== null && $domainMember->getResidenceGeoIdentity() !== null) {
-            $geoUnitId = $domainMember->getResidenceGeoIdentity()->residenceGeoUnitId;
+        if ($geoUnitId !== null) {
             $projection = $this->projectionBuilder->build($geoUnitId);
             $residenceGeo = $projection !== null ? [
                 'geo_unit_id' => $projection->geoUnitId,
@@ -98,15 +97,13 @@ final class MemberGeographyController extends Controller
     {
         $this->authorize('manageCommittee', $organisation);
 
-        $tenantId = TenantId::fromOrganisationId($organisation->id);
-        $memberId = MemberId::fromString($member->id);
-        $domainMember = $this->members->find($memberId, $tenantId);
+        // READ (Rule 5): same as show(); no domain reconstitution (PBDIGIT-384).
+        $geoUnitId = $this->residenceGeoUnitId($member);
 
-        if ($domainMember === null || $domainMember->getResidenceGeoIdentity() === null) {
+        if ($geoUnitId === null) {
             return response()->json(['committees' => []]);
         }
 
-        $geoUnitId = $domainMember->getResidenceGeoIdentity()->residenceGeoUnitId;
         $committees = $this->nearbyCommittees->getNearby($geoUnitId);
 
         return response()->json([
@@ -117,5 +114,14 @@ final class MemberGeographyController extends Controller
                 'slug' => $c->slug,
             ]),
         ]);
+    }
+
+    /**
+     * The member's residence geo unit, read from the bound record. Mirrors how the repository reconstitutes
+     * MemberResidenceGeoIdentity (a falsy column means "none"), so reads and the domain agree (PBDIGIT-384).
+     */
+    private function residenceGeoUnitId(MemberContextModel $member): ?int
+    {
+        return $member->residence_geo_unit_id ? (int) $member->residence_geo_unit_id : null;
     }
 }

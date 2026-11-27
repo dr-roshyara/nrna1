@@ -16,7 +16,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   - `RecordingPipeline` is unchanged.
 - **Trackers:** DEVELOPMENT-STATUS §D and register FWJ-GB3 / PL-13 updated.
 - **Not accepted; nothing authorised.** Next: the **second independent review**, then acceptance, then a P3a go.
-- **DB-4 is still open. Next free: D-420 and PBDIGIT-415.**
+- **DB-4 is still open. Next free: D-420 and PBDIGIT-416** (PBDIGIT-415 taken 2026-11-27 by EKS pilot 2: legacy members cannot be reconstituted as domain Members; PBDIGIT-384 DONE).
 
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 candidate plan Rev 2 (review F-1 … F-12 addressed); D-419; PBDIGIT-414**
 - **Review:** the independent review (`f02e37ebd`) returned REVISE, with blocker F-1. **Rev 2 adopts option (a):** the existence start is read in `RecordingPipeline` **before** the decision lock (safe under D-378), and the lock rule is unchanged.
@@ -30,7 +30,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
   1. a second independent review of Rev 2;
   2. plan acceptance;
   3. a P3a go.
-- **DB-4 is still OPEN. Next free decision: D-420; next backlog PBDIGIT-415.**
+- **DB-4 is still OPEN. Next free decision: D-420; next backlog PBDIGIT-416.**
 
 ## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 discovery done; PD-1 … PD-4 decided (D-415 … D-418), recorded only, not committed**
 - **Discovery report:** `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-discovery-report.md`.
