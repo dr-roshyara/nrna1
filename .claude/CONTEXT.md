@@ -9,8 +9,8 @@
   - closed stdout → exit 2, nothing recorded;
   - Markdown display view for described mappings; JSON unchanged;
   - 277 tests; mutation 10/10 (control 184).
-- **Stage F independent review:** in progress. **Stop rule:** minor findings and nits become recorded risks; only a new MAJOR or BLOCKER stops the line.
-- **Next (Principal):** accept EKS-93; then EKS-85 (priority), EKS-84, the LCOM4 decision → EKS-86, EKS-87.
+- **Stage F independent review:** ACCEPT WITH CHANGES. **LF-1 MAJOR**: the new Markdown display view can be spoofed. **The line is stopped (stop rule)**; follow-up EKS-94 is NOT authorised; LF-2…LF-4 are recorded as risks R-93e…g.
+- **Next (Principal):** decide on LF-1 (authorise EKS-94, or accept it as a risk); then EKS-85 (priority), EKS-84, the LCOM4 decision → EKS-86, EKS-87.
 
 ## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-92 DONE: explicit delivery boundary
 

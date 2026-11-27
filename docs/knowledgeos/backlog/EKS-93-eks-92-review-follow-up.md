@@ -1,7 +1,7 @@
 # EKS-93 — EKS-92 review follow-up: exit codes at the delivery boundary, closed stdout, Markdown fidelity
 
 **Raised:** 2026-11-28 · **Source:** the independent review of EKS-92, `docs/eks/architecture/brainstorming/20261128-0500-eks-92-independent-review.md` (ACCEPT WITH CHANGES; KF-1 MAJOR; KF-4 MAJOR, pre-existing) · **Class:** S3 slice follow-up
-**Status:** **DONE (pending independent review and Principal acceptance)** · RED `67fbadcb1` → GREEN `66a389beb` (+ a guide-wording correction, see Deviations). *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-93"; "Principal DDD Architect Commission — AUTHORISE EKS-93"). EKS-84 … EKS-87 remain NOT AUTHORISED.
+**Status:** **DONE · independent review: ACCEPT WITH CHANGES** (`20261128-0600-eks-93-independent-review.md`; **LF-1 MAJOR**: Markdown display-view spoofing introduced by this slice → EKS-94, NOT authorised; LF-2…LF-4 recorded as R-93e…g; LF-5, LF-6 nits). Principal acceptance pending. *Superseded:* DONE (pending independent review and Principal acceptance) · RED `67fbadcb1` → GREEN `66a389beb` (+ a guide-wording correction, see Deviations). *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-93"; "Principal DDD Architect Commission — AUTHORISE EKS-93"). EKS-84 … EKS-87 remain NOT AUTHORISED.
 - **Stage B (RED):** committed.
 - **Stop rule (the Principal):** after EKS-93, minor findings and nits become recorded risks. Only a new MAJOR or BLOCKER on this boundary stops the line.
 - *Superseded:* PLANNED, not authorised.
@@ -62,7 +62,7 @@ N3 (set surrogate) and N6 (conflict text) are guarded by regression tests that a
 - **KF-1:** resolved (Y1, Y2; subprocess tests).
 - **KF-2:** resolved (Y3; subprocess test).
 - **KF-3:** resolved in guide 02: "consistent with, not proof of"; encodability, not writability, is checked.
-- **KF-4:** resolved (Y5, Y6); JSON unchanged.
+- **KF-4:** resolved for the rendered content (Y5, Y6); JSON unchanged. *Narrowed after review (LF-4):* only decision and conflict paths are mutation-tested. **LF-1:** the display view itself can be spoofed (→ EKS-94).
 - **KF-5:** resolved: `package_sources` row, `masked-relative:`, index line 12, counts, commits.
 - **KF-6:** resolved (Y7).
 - **KF-7:** resolved (Y8–Y10; N3, N6 regression tests).
@@ -71,6 +71,11 @@ N3 (set surrogate) and N6 (conflict text) are guarded by regression tests that a
 **Deviations (disclosed):**
 - One assertion was **added at GREEN** to the KF-4 decision test: the note "non-text keys (see the JSON output): 1 (int)". The behaviour it checks was designed at GREEN, so it was not RED-first.
 - **The GREEN commit contained a guide wording that broke an existing doc guard** (`test_guide_index_does_not_claim_every_call_is_recorded`: 276/277). My pipeline masked the failure, because `| tail -1` always succeeds. The wording was corrected (the guard was not changed) in the records commit; 277 passed afterwards.
+
+**Residual risks (added after the review):**
+- **R-93e (LF-2):** a caller-chosen non-strict error mode can alter extracts or make the JSON invalid at exit 0.
+- **R-93f (LF-3):** when stderr shares the failed sink, the exit code is still 120; the log stays truthful.
+- **R-93g (LF-4):** no mutation coverage of the display view for provenance, gap and by-reference items.
 
 **Residual risks:**
 - **R-93a:** `/dev/full` behaviour is verified on Linux only; the tests skip elsewhere.
