@@ -73,6 +73,9 @@ gaps:
   upper: .inf
 """
 
+# EKS-92 RED marker (strict xfail) for tests of the reviewed defects; removed at GREEN.
+RED92 = pytest.mark.xfail(strict=True, reason="EKS-92 RED: review finding not yet fixed")
+
 FIXED_ID = "b-0001"
 FIXED_HEAD = "0123456789abcdef0123456789abcdef01234567"
 FIXED_NOW = "2026-11-28T12:00:00Z"
@@ -229,23 +232,26 @@ def test_pathologically_nested_package_is_a_controlled_error_without_observation
 
 # --- observation record ---------------------------------------------------------------
 
+@RED92  # EKS-92: schema v2, explicit event, `contained` (not `delivered`): the record never claims receipt
 def test_briefing_appends_exactly_one_complete_observation(capsys, env):
     run(capsys, env, "--task", "add a fee rule", "--context", "alpha", "--ref", "D-1")
     [obs] = observations(env)
-    assert obs["schema"] == "eks.briefing.observation/v1"
+    assert obs["schema"] == "eks.briefing.observation/v2" and obs["event"] == "prepared"
+    assert "delivered" not in obs
     assert obs["briefing_id"] == FIXED_ID and obs["head_commit"] == FIXED_HEAD and obs["observed_at"] == FIXED_NOW
     assert obs["outcome"] == "briefing" and obs["reason"] is None and obs["context"] == "alpha"
     assert obs["package_sources"] == ["package.yaml"]  # repository-relative in the log (EKS-91, HF-5)
     assert obs["package"] == {"package": "alpha-knowledge", "knowledge_id": "PKG-ALPHA", "reviewed_at_commit": "abc1234"}
-    assert obs["delivered"] == {"critical": ["D-1"], "by_reference": []}
+    assert obs["contained"] == {"critical": ["D-1"], "by_reference": []}
     assert obs["agent_use"] == "not observed"
 
 
+@RED92  # EKS-92: `contained`
 def test_refusal_appends_an_observation_with_its_reason(capsys, env):
     run(capsys, env, "--path", "src/Gamma/X.php")
     [obs] = observations(env)
-    assert obs["outcome"] == "refusal" and obs["reason"] == "UNRESOLVED_PATH"
-    assert obs["context"] is None and obs["delivered"] is None
+    assert obs["outcome"] == "refusal" and obs["reason"] == "UNRESOLVED_PATH" and obs["event"] == "prepared"
+    assert obs["context"] is None and obs["contained"] is None
     assert [c["context"] for c in obs["candidates"]] == ["alpha", "beta", "global"]
 
 
@@ -426,3 +432,184 @@ def test_guide_index_does_not_claim_every_call_is_recorded():
     text = index.read_text(encoding="utf-8")
     assert "every call is recorded" not in text
     assert "usage" in text and "not recorded" in text
+
+
+# =====================================================================================
+# EKS-92: EKS-91 review follow-up (docs/eks/architecture/brainstorming/20261128-0400-eks-91-independent-review.md)
+# Delivery semantics under test:
+#   the observation line ("event": "prepared") is written once the result is prepared,
+#   serialised and ENCODED for the actual stdout, immediately before output is attempted;
+#   it never claims receipt. A failed output write appends "event": "output_failed" for the
+#   same briefing_id (append-only log: the truth is added, never retracted). Not transactional.
+# =====================================================================================
+
+import io  # noqa: E402
+import sys  # noqa: E402
+
+
+class _FailingStdout(io.TextIOBase):
+    encoding = "utf-8"
+
+    def write(self, s):
+        raise OSError(28, "No space left on device")
+
+
+# --- JF-1 (a): lone surrogates in source content are source failures -----------------
+
+@RED92
+@pytest.mark.parametrize("where, text", [
+    ("package", "note: \"a\\udcff\"\n"),
+    ("package-knowledge-id", None),
+    ("schema-key", None),
+])
+def test_lone_surrogate_in_source_content_is_a_recorded_source_refusal(capsys, env, where, text):
+    if where == "package":
+        (env / "package.yaml").write_text(PACKAGE + text, encoding="utf-8")
+    elif where == "package-knowledge-id":
+        (env / "package.yaml").write_text(PACKAGE.replace("knowledge_id: PKG-ALPHA", 'knowledge_id: "PKG-\\udcff"'),
+                                          encoding="utf-8")
+    else:
+        (env / "contexts.yaml").write_text(SCHEMA + '  "gam\\udcffma":\n    code_path: src/Gamma\n', encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 1 and "Traceback" not in err
+    assert _strict_loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+    assert [(o["event"], o["outcome"], o["reason"]) for o in observations(env)] == [
+        ("prepared", "refusal", "SOURCE_UNAVAILABLE")]
+
+
+@RED92
+def test_lone_surrogate_in_a_decision_id_is_a_source_refusal(capsys, env):
+    (env / "package.yaml").write_text(PACKAGE.replace("- id: D-1", '- id: "D-\\udcff"'), encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 1 and _strict_loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+
+
+# --- JF-1 (b): delivery boundary -------------------------------------------------------
+
+@RED92
+def test_output_not_encodable_for_stdout_is_a_boundary_error_without_observation(capsys, env, monkeypatch):
+    (env / "package.yaml").write_text(PACKAGE + "note: café\n", encoding="utf-8")
+    fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii")
+    monkeypatch.setattr(sys, "stdout", fake)
+    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+               "--context", "alpha"])
+    err = capsys.readouterr().err
+    assert rc == 2 and "Traceback" not in err and "encod" in err.lower()
+    assert observations(env) == []
+    fake.flush()
+    assert fake.buffer.getvalue() == b""
+
+
+@RED92
+def test_failed_output_write_is_recorded_as_output_failed_never_as_silent_success(capsys, env, monkeypatch):
+    monkeypatch.setattr(sys, "stdout", _FailingStdout())
+    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+               "--context", "alpha"])
+    err = capsys.readouterr().err
+    assert rc == 2 and "Traceback" not in err and "output" in err.lower()
+    events = [(o["event"], o["briefing_id"]) for o in observations(env)]
+    assert events == [("prepared", FIXED_ID), ("output_failed", FIXED_ID)]
+    assert observations(env)[1]["outcome"] == "briefing"
+
+
+def test_serialisation_failure_is_an_internal_error_without_observation(capsys, env, monkeypatch):
+    # regression: already exit 3 since EKS-91 (found passing at EKS-92 RED, so not marked)
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+
+    def bad(*_a, **_k):
+        raise TypeError("not serialisable")
+    monkeypatch.setattr(briefing_cli, "dumps_strict", bad)
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 3 and out == "" and "Traceback" in err   # JF-8: the traceback is shown
+    assert observations(env) == []
+
+
+@RED92
+def test_non_file_error_while_writing_the_observation_is_an_internal_error(capsys, env, monkeypatch):
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+
+    def bad(*_a, **_k):
+        raise ValueError("unexpected")
+    monkeypatch.setattr(briefing_cli, "_append_line", bad)
+    rc, out, err = run(capsys, env, "--context", "alpha")
+    assert rc == 3 and out == "" and "Traceback" in err
+
+
+def test_unexpected_internal_error_shows_the_traceback(capsys, env, monkeypatch):  # JF-8 regression
+    from knowledgeos.governance.engineering_path.adapters import briefing_cli
+
+    def boom(*_a, **_k):
+        raise RuntimeError("simulated bug")
+    monkeypatch.setattr(briefing_cli, "prepare_briefing", boom)
+    _, _, err = run(capsys, env, "--context", "alpha")
+    assert "Traceback" in err and "simulated bug" in err
+
+
+def test_successful_briefing_still_writes_exactly_one_line(capsys, env):  # regression
+    rc, _, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 0 and len(observations(env)) == 1
+
+
+# --- JF-2: relative paths are recorded without traversal --------------------------------
+
+@RED92
+def test_relative_request_path_with_traversal_is_masked(capsys, env):
+    run(capsys, env, "--path", "../../home/someone/x.php")
+    text = (env / "obs" / "briefing.jsonl").read_text(encoding="utf-8")
+    assert "someone" not in text
+    assert observations(env)[0]["request"]["paths"][0].startswith("masked-relative:")
+
+
+@RED92
+def test_relative_package_outside_the_repository_is_masked(capsys, env, monkeypatch, tmp_path_factory):
+    outside = tmp_path_factory.mktemp("elsewhere")
+    (outside / "pkg.yaml").write_text(PACKAGE, encoding="utf-8")
+    monkeypatch.chdir(env)
+    rel = __import__("os").path.relpath(outside / "pkg.yaml", env)
+    argv = ["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+            "--observations", str(env / "obs" / "briefing.jsonl"), "--package", rel, "--context", "alpha"]
+    main(argv)
+    capsys.readouterr()
+    [obs] = observations(env)
+    assert obs["package_sources"][0].startswith("outside-repository:")
+
+
+@RED92
+def test_relative_package_is_resolved_against_the_working_directory(capsys, env, monkeypatch):
+    monkeypatch.chdir(env.parent)
+    argv = ["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+            "--observations", str(env / "obs" / "briefing.jsonl"),
+            "--package", f"{env.name}/package.yaml", "--context", "alpha"]
+    main(argv)
+    capsys.readouterr()
+    assert observations(env)[0]["package_sources"] == ["package.yaml"]
+
+
+# --- JF-3: Markdown tolerates non-list presentation values ------------------------------
+
+@RED92
+@pytest.mark.parametrize("field, value", [("gaps", "3"), ("conflicts", "5"), ("gaps", "just a note")])
+def test_markdown_tolerates_non_list_gaps_and_conflicts(capsys, env, field, value):
+    pkg = PACKAGE.split("conflicts: []")[0] + f"{field}: {value}\n"
+    if field == "gaps":
+        pkg += "conflicts: []\n"
+    (env / "package.yaml").write_text(pkg, encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "Traceback" not in err
+    assert value in out
+
+
+# --- JF-4: UTF-8 boundary for the remaining options --------------------------------------
+
+@pytest.mark.parametrize("option", ["--schema", "--observations", "--repo-root", "--package"])
+def test_undecodable_path_options_are_usage_errors(capsys, env, option):  # regression (coverage)
+    argv = {"--schema": str(env / "contexts.yaml"), "--observations": str(env / "obs" / "briefing.jsonl"),
+            "--repo-root": str(env), "--package": str(env / "package.yaml")}
+    argv[option] = argv[option] + "\udcff"
+    flat = ["briefing", "--context", "alpha"] + [x for k, v in argv.items() for x in (k, v)]
+    rc = main(flat)
+    out, err = capsys.readouterr()
+    assert rc == 2 and out == "" and "Traceback" not in err
+    assert not (env / "obs" / "briefing.jsonl").exists()
