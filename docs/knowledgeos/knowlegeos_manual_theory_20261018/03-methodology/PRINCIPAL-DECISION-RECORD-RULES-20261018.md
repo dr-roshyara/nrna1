@@ -1077,3 +1077,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Item 1:** deliverable 1 option (ii), addendum above, now **sent**.
 - **Basis:** `PAPER-READING-STRATEGY-AND-EFFICIENCY-20261111.md` E1 (the GE's paper); Rulebook v1.4 §2 item 9 kept (the brief carries the previous settlement).
 - **In force for the Professor from receipt.** The theory-turn chain (T2) is complete; reading resumes. Not decided: E2–E5; a turn on the independence of A_T (to be proposed at the S0403–S0427 gate).
+
+## Addendum 2026-11-27T21:35:26Z: C115 W-01 (critical), repair option (a) sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent" — for the copy-ready line the Governance Engineer gave, unchanged. [I] Taken as approval of that line, as with earlier "sent" replies; no separate "approve" was given.
+- **Sent line (for the Professor):** "W-01: (a). Settle C115 with the fix in §8.109, correct §8.110 before its brief, finish C116–C117, and repair the settled lines at the S0403–S0427 consolidation, with a note on each. The consolidation reviewers rebuild the list of affected lines themselves from the working book, not from W's list alone, and report any line W's list missed."
+- **Basis:** `06-theory/manuscript/review/C115-S0416-S0420/REVIEW-REPORT.md` (sha256 verified) and `STOP-W01.md` (`470c815a8`). [V] The I11 definition (§9.12 L29; §10.4 L164) against §8.104 L64 was checked by the Governance Engineer. [V] §8.104 L64 carries a correction note from the S0378–S0402 consolidation (D-07), which did not catch the misreading; this goes into the review-quality analysis.
+- **In force for the Professor from receipt.** The stop under condition (c) is lifted on these terms; the Professor's rule of stopping at the S0403–S0427 gate is unchanged.
