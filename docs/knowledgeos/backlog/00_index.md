@@ -73,7 +73,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-80](EKS-80-s2-pks-contract-membership-pilot.md) | S2: PKS structure assessment, Knowledge Package contract v1, Membership pilot (draft validation instance) | **DONE: ACCEPTED WITH CONDITIONS** 2026-11-27 at `0f3d8ff48` · K-1, Q1, Q4 open; S3 not authorised (draft commission `20261127-2300-eks-s3-commission-draft.md`) | architecture validation |
 | [EKS-81](EKS-81-s3-0-prerequisite-verification.md) | S3.0: prerequisite and build-gate verification (read-only) | **DONE** 2026-11-27 · report `20261127-2330-eks-s3-0-prerequisite-verification.md`; awaiting Principal review | S3 |
 | [EKS-82](EKS-82-s3-1-briefing-core.md) | S3.1: Engineering Briefing core (Python) | **DONE** 2026-11-27 · 142 tests pass; guide `developer_guide/eks_briefing/01`; awaiting Principal review | S3 |
-| [EKS-83](EKS-83-s3-2-cli-and-observation.md) | S3.2: briefing CLI and observation | PLANNED · not authorised | S3 |
+| [EKS-83](EKS-83-s3-2-cli-and-observation.md) | S3.2: briefing CLI and observation | **DONE** 2026-11-28 · `npm run eks:briefing`; strict JSON; one observation per call; 227 tests; mutation 11/11; awaiting Principal review | S3 |
 | [EKS-84](EKS-84-s3-3-risk-tier-and-process.md) | S3.3: risk tier and process in the briefing | PLANNED · not authorised | S3 |
 | [EKS-85](EKS-85-s3-4-agent-integration-l1.md) | S3.4: agent integration at L1 | PLANNED · not authorised (L1 change needs separate authorisation) | S3 |
 | [EKS-86](EKS-86-s3-5-lcom4-in-briefing.md) | S3.5: LCOM4 in the briefing | PLANNED · DEFERRED (canonical LCOM4 decision) | S3 |

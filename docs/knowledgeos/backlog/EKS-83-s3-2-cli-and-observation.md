@@ -2,10 +2,12 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** **IN PROGRESS: AUTHORISED** 2026-11-28 by the Principal ("Authorise EKS-83, including GF-1 and GF-2"; "Principal DDD Architect Commission — Authorise EKS-83 (S3.2: CLI and Observation)").
-- **Stage A (RED):** committed.
-- EKS-84 … EKS-87 remain NOT AUTHORISED.
-- *Superseded:* PLANNED, not authorised.
+**Status:** **DONE** 2026-11-28. Awaiting Principal review. **EKS-84, EKS-85, EKS-86 and EKS-87 remain NOT AUTHORISED and unchanged in code.**
+- *Superseded:* PLANNED, not authorised; IN PROGRESS (authorised 2026-11-28, including GF-1 and GF-2).
+
+**Risk tier (`npm run engineering-path:classify`): R2 (plan required, EP-01)**, because of `package.json` (a configuration manifest).
+- `adapters/{cli,briefing_cli,briefing_output}.py` and the tests are R1; `developer_guide/eks_briefing/02_cli_and_observation.md` is R0.
+- **The EP-01 plan is the Principal's commission** (scope, RED/GREEN, acceptance, exclusions, stop condition).
 
 **Design decisions stated at RED:**
 1. **Review §6 (b), "which sources the agent opened", is NOT built here; it is deferred to EKS-85.** Nothing in EKS-83 can *observe* an agent opening a source, and a self-report command would record a claim, not an observation (the Principal's caution). Every record carries `"agent_use": "not observed"`.
@@ -88,3 +90,69 @@ Make the briefing callable, and record every request as evaluation evidence.
 - **Proposed RED carry-overs** (subject to the Principal's authorisation of EKS-83):
   - GF-1: assert the float-echo `value` labels;
   - GF-2: assert the holder order in the multi-holder message.
+
+## Result (2026-11-28)
+
+**Baseline:** `8df23e497`; EKS files and `package.json` clean.
+
+**Commits:**
+- RED `c96e117d0`: 24 strict-xfail command tests, plus GF-1/GF-2 regression tests; 203 passed, 24 xfailed.
+- GREEN `ac3e858f0`:
+  - `adapters/briefing_cli.py` (new), `adapters/briefing_output.py` (new), `adapters/cli.py` (registration);
+  - `tests/test_cli_briefing.py` (marker removed);
+  - `package.json` (`eks:briefing`, one line);
+  - guide `02_cli_and_observation.md` and `00_index.md`;
+  - **227 passed**; architecture guards 9 passed.
+- Records: this commit.
+
+**Findings:**
+
+| Finding | Disposition |
+|---|---|
+| GF-1 float-echo labels | **pinned:** `test_non_finite_float_echo_labels_are_exact` (nan, inf, -inf exact) |
+| GF-2 holder order | **pinned:** `test_multi_holder_message_names_holders_in_sorted_order` (`"D-3 held by alphabet, beta, not by 'alpha'"`) |
+| GF-3 non-finite floats in package data | **fixed in the output adapter:** described; the whole output passes strict JSON |
+| NF-9 YAML dates | **fixed:** `{type: date / datetime, value: ISO}`. Source content is not reinterpreted |
+| NF-12 context location | **tested:** `result.context == result.package.scope.context` |
+| EF-5 mapping-echo collisions | **unreachable through the CLI:** requests are always lists of text (tested). The echo is not relied on to round-trip |
+| EF-8 pathological nesting | **controlled:** exit 2, a stderr message, no traceback, no observation (tested with 20 000-deep YAML) |
+| Review §6 (a) briefing ID and HEAD commit | **delivered** (envelope and observation) |
+| Review §6 (b) sources opened by the agent | **NOT built; deferred to EKS-85.** It is not observable here; `agent_use: "not observed"` |
+| Review §6 (c) lists, never bare strings | **delivered and tested** |
+
+**End-to-end** (the real npm script, a scratch observation file):
+- the pilot passed explicitly with an absolute Membership path and `--ref D-160` gives exit 0, `briefing membership`, 16 critical items, `K-1 UNRESOLVED`;
+- `app/Models/Member.php` gives a Markdown refusal `UNRESOLVED_PATH`, exit 1;
+- one observation line per call.
+
+**Recorded mutation run** (scratch copy; `test_cli_briefing.py`, `test_briefing.py` and `test_architecture.py`; targeted, not exhaustive):
+
+| Mutant | File | Exact change (before → after) | Result |
+|---|---|---|---|
+| CONTROL | — | none | **134 passed** |
+| C1 | `briefing_cli.py` | `_append_line(args.observations, record)` → `pass` | killed (6) |
+| C2 | `briefing_cli.py` | `sys.stdout.write(output)` inserted before the observation `try:` | killed (13) |
+| C3 | `briefing_cli.py` | `AGENT_USE = "not observed"` → `AGENT_USE = "observed"` | killed (1) |
+| C4 | `briefing_cli.py` | `"task_text_length": len(text),` → `… len(text), "task_text": text,` | killed (1) |
+| C5 | `briefing_cli.py` | `return 1 if isinstance(result, Refusal) else 0` → `return 0` | killed (7) |
+| C6 | `briefing_cli.py` | relative path `return raw` → `return posixpath.normpath(raw)` | killed (1) |
+| C7 | `briefing_cli.py` | `except RecursionError:` → `except ZeroDivisionError:` | killed (1) |
+| O1 | `briefing_output.py` | `if value != value:` (NaN branch) → `if False:` | killed (12) |
+| O2 | `briefing_output.py` | `return {"type": "date", "value": value.isoformat()}` → `return value.isoformat()` | killed (1) |
+| O3 | `briefing_output.py` | the datetime check moved after the date check | killed (1) |
+| O4 | `briefing_output.py` | Markdown notices list removed | killed (1) |
+
+**Architecture impact:**
+- Adapters only: two new adapter modules, one registration.
+- Domain and application unchanged. No new dependency (stdlib `uuid`, `hashlib`, `subprocess`, `datetime` in adapters; PyYAML as before).
+- No product name or location in EKS code (guard passes); the schema and log locations live in `package.json`.
+
+**Documentation:** `developer_guide/eks_briefing/02_cli_and_observation.md` (new, with **administrator instructions**: npm script, log location and handling, change or disable, failure signals) and `00_index.md` (status "callable, not integrated").
+
+**Residual risks:**
+- **The observation log's version-control policy** (commit or exclude `briefing.jsonl`) is an administrator or Principal choice; not decided here.
+- **`head_commit` is `unknown`** when git is unavailable.
+- **No package is wired by default** (Q1 open), so a real agent call needs `--package` until a product package exists.
+- **Agent use is not observed** (EKS-85/87).
+- **The nits** NF-3, NF-5, NF-6 and EF-5 (inside the domain echo) remain.
+- **Targeted mutation only;** this slice is not independently reviewed.

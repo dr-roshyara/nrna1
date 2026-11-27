@@ -1,6 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-90 DONE, the third review follow-up; EKS-83 NOT authorised (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-83 DONE: the briefing is callable and observable; EKS-84 … EKS-87 NOT authorised (CURRENT)
+
+- **EKS-90 review:** ACCEPT.
+- **EKS-83 (authorised, with GF-1 and GF-2):**
+  - RED `c96e117d0` → GREEN `ac3e858f0`;
+  - **`npm run eks:briefing`**: exit 0/1/2; strict JSON (NaN, inf and dates described); Markdown view;
+  - one observation line per call in `engineering/verification/observations/briefing.jsonl` (id, commit, hashed task, sources, outcome, delivered items), with `agent_use: "not observed"`;
+  - 227 tests; mutation 11/11; guide 02 with administrator instructions;
+  - no default package (the pilot is a fixture; Q1 open).
+- **Next (Principal):** review EKS-83; then decide on EKS-84 (risk tier and process in the briefing), EKS-85 (agent integration, L1) or the canonical LCOM4 choice (EKS-86).
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-90 DONE, the third review follow-up
 
 - **EKS-89 review:** ACCEPT WITH CHANGES. EF-1 found the gap where a multi-holder reference regression would brief the wrong context.
 - **EKS-90 (authorised):**

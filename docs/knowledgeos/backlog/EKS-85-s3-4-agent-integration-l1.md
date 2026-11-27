@@ -52,3 +52,9 @@ The agent obtains and applies a briefing at planning, extending the EKS-77 plann
 - **LCOM4 implementations are unchanged during S3.0–S3.4** (D-S3-4).
 - **`.claude/CLAUDE.md` is unchanged** until S3.4 is separately authorised (D-S3-5). L2 and L3 are not authorised.
 - **Documentation:** developer guide `developer_guide/eks_briefing/NN_*.md` for each implementation slice; administrator instructions whenever hooks, settings, scripts or operational configuration change.
+
+## Carried from EKS-83 (2026-11-28). Planning only; not authorised
+
+- **Review §6 (b), "which items or sources the agent opened" (source reading versus extract consumption, S3.0 §2), was deliberately NOT built in EKS-83.** The CLI cannot observe it, and a self-report command would record a claim, not an observation.
+- If EKS-85 instruments agent use, it must state how the fact is observed. Until then, every observation carries `agent_use: "not observed"`.
+- **The command is `npm run eks:briefing`** (guide `developer_guide/eks_briefing/02`). It needs `--package` until a product package location (Q1) exists. The `briefing_id` in its output is what a plan should quote.
