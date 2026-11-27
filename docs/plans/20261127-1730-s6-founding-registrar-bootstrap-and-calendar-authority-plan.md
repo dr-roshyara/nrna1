@@ -376,3 +376,16 @@ Production; real parties or documents; a real code delivery; the initial contact
 
 ### 16.10 Status
 **CANDIDATE — awaiting the Principal's decision on Q-9 … Q-14 and the go for S-6c-2.** Nothing is implemented.
+
+### 16.11 The Principal DDD Architect's six gate questions (review of 2026-11-27), answered
+1. **Is S-6c-2 genuinely necessary for the integrated evidence?** **Not for the evidence alone.** A-2's missing proof is one chain: step 6 delivers the code → the registrar redeems it on the S-6d page → R of O is bound to their Person. That chain can be proven by **one end-to-end test** that reuses S-6c-1's harness (founding steps 1–6 through `FoundOrganisation` and `RecordFoundingRecords`, as `FoundingStep6EndToEndTest` already does) and then posts the delivered code to `/identity/claims/redeem`. **No production code is needed for that.** The command adds something different: an **operator capability**, a way for a developer or tester to create a live synthetic pilot by hand, for example to work on Membership against a real organisation. That is useful, but it is not evidence.
+2. **Can it stay a narrow administrator command?** Yes, as §16.4 designs it: one command, one synthetic organisation, calling the existing steps in order; no provisioning framework, no new port, no general "run any step" interface.
+3. **Does it use existing application capabilities?** Yes: `FoundOrganisation` (steps 1–5, 7) and `RecordFoundingRecords` (step 6, D-434). It bypasses no context: Identity and Governance are reached only through the S-6c-1 adapters; accounts only through `ContactAccounts`.
+4. **Is the synthetic-only restriction enforced technically?** Yes: `EnvironmentSyntheticPilots` (environment `local`/`testing` AND the id on `platform.synthetic_pilots`) is checked **before any step**, and the four step-6 locks still apply inside (D-434 (4)); an architecture guard with a planted fault is planned.
+5. **Can the full founding path be demonstrated without touching production?** Yes: everything runs on the isolated PostgreSQL harness, and every lock refuses production.
+6. **The smallest test-first implementation that proves the registrar can receive and redeem the claim:** **S-6c-2a, evidence only** — extend the S-6c-1 end-to-end test (or add one beside it) so that after step 6 the synthetic registrar redeems the delivered code through the S-6d HTTP route and the binding to their Person is asserted. **Test code only; no new production code.** One known technical point: in that harness the central database is `platform_central`, while the HTTP redemption uses the default connection; the test must point the default connection at `platform_central` for the request (test configuration, not a product change).
+
+**Recommendation (Session A), in line with the review's direction:** split the gate.
+- **S-6c-2a now:** the evidence-only end-to-end test above (smallest slice; closes A-2 with integrated evidence).
+- **S-6c-2b (the command) deferred** until Membership work actually needs a live synthetic pilot by hand; Q-9 … Q-13 stay recorded here for that moment. Q-14 is satisfied by S-6c-2a.
+- **Then move to the minimum Membership capability**, as the review directs.
