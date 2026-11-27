@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `c4d307750` (2026-11-27): docs(knowledgeos): session log — stop on C115 W-01 (no story applies) |
-| Commits | 470 ahead of `origin/election-flow-updated` |
+| HEAD | `43ec6de5a` (2026-11-27): docs(knowledgeos): C116 W step-1 inventory saved with sha256; step-2 brief and copy list (no story applies) |
+| Commits | 480 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 25 (count only) |
-| Next free decision number | D-437 |
+| Next free decision number | D-438 |
 | Backlog items | 269: open 166 · done 65 · other 38 |
 <!-- AUTO-STATUS:END -->
 
@@ -124,7 +124,8 @@
 - [x] S-6c-1 independent review (ACCEPT WITH CHANGES, no blocker); **all findings fixed** (`b304d778d`, evidence 26–35): one founding run per organisation, settles after redemption; PostgreSQL regression 330 OK; planted faults P1 … P3 caught
 - [x] **S-6c-1 ACCEPTED (D-434)**, merged `b93c5fe7e`, main-tree verified (unit 243; Architecture only the 4 PBDIGIT-358 failures; PostgreSQL 331 OK)
 - [x] S-6c-2 gate decided (**D-436**): **S-6c-2a** (integrated A-2 evidence, test only) implemented (`af87e477c`; PostgreSQL 253 OK); **S-6c-2b** (the command) deferred
-- [ ] S-6c-2a: acceptance (D-437) → merge; then the minimum Membership capability gate
+- [x] **S-6c-2a ACCEPTED (D-437)**, merged `639032214`, main-tree verified (PostgreSQL 253 OK). **A-2 met for the synthetic pilot.**
+- [ ] Next (D-436 (3)): the minimum Membership capability gate
 - [ ] S-6 plan Rev 2: S-6c (founding step 6, code delivery, the synthetic-pilot command) and S-6e (D-416 calendar authority; Q-1)
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
@@ -315,6 +316,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-419; Session A): S-6c-2a DONE — accepted (D-437), merged `639032214`, main-tree verified** (PostgreSQL Platform + Identity 253 OK). **The minimum journey's A-2 — the founding registrar's first sign-in — is met for the synthetic pilot, with integrated evidence** (S-6a, GB-1, S-6c-1, S-6d, S-6c-2a). Worktree and branch removed after the merge check. **Next: the minimum Membership capability gate** (D-436 (3)). Next free: D-438, PBDIGIT-424.
 
 - **2026-11-27 (PBDIGIT-419; Session A): D-436 — S-6c-2 split; S-6c-2a implemented.** After the Principal DDD Architect's review, the founding command (S-6c-2b) is deferred and only the integrated A-2 evidence is built: one PostgreSQL end-to-end test runs founding steps 1–6 for the synthetic pilot, then the founding registrar redeems the delivered code on the S-6d page and R of O is bound to their own Person. Test code only (branch `platform/s6c2a-a2-end-to-end-evidence`, `af87e477c`); PostgreSQL Platform + Identity 253 OK. **Next:** acceptance (D-437), merge, then the **minimum Membership capability** gate. Next free: D-437, PBDIGIT-424.
 

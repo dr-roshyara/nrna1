@@ -1,0 +1,19 @@
+# 05 main-tree verification after the merge (D-437)
+merge: 639032214 (--no-ff) of platform/s6c2a-a2-end-to-end-evidence at af87e477c; D-437 recorded before it; no overlap with other sessions' uncommitted files; merge-tree clean; merged slice equals the branch
+## PostgreSQL tests/Feature/Contexts/Platform tests/Feature/Contexts/Identity (253, the same count as the worktree run: the new test included)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <main-tree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDD..DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 253 ( 24%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 126 / 253 ( 49%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 253 ( 74%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 252 / 253 ( 99%)
+D                                                               253 / 253 (100%)
+
+Time: 03:58.866, Memory: 34.00 MB
+
+OK, but there were issues!
+Tests: 253, Assertions: 1258, Deprecations: 1.
