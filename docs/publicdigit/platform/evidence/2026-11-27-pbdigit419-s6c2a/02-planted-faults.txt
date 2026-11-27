@@ -1,0 +1,41 @@
+# 02 planted faults (each reverted by deliberate Edit)
+## A1: the development delivery writes a code other than the issued one → CAUGHT (the page refuses; no 'redeemed')
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:10.740, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\FoundingStep6EndToEndTest::test_the_founding_registrar_redeems_the_delivered_code_on_the_redemption_page_and_r_is_bound_to_their_person
+Failed asserting that null matches expected 'redeemed'.
+
+The following errors occurred during the last request:
+
+The code could not be redeemed.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:1554
+<worktree>/tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php:237
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1, Deprecations: 1.
+
+## A2: Identity's 'already redeemed' mapping removed → NOT caught by this test, correctly: after a completed delivery the repeat stops at the delivered marker before asking Identity. S6c1-2 stays proven by IdentityFoundingRegistrarTest / FoundingStep6Test (D-434 evidence 31, 32). The test's comment, which first credited S6c1-2, was corrected.
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+D                                                                   1 / 1 (100%)
+
+Time: 00:11.526, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 1, Assertions: 10, Deprecations: 1.

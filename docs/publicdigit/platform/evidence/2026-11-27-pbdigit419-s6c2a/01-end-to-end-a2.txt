@@ -1,0 +1,15 @@
+# 01 S-6c-2a (D-436) — the integrated A-2 evidence: tests/Feature/Contexts/Platform/FoundingStep6EndToEndTest.php::test_the_founding_registrar_redeems_the_delivered_code_on_the_redemption_page_and_r_is_bound_to_their_person
+# Test code only (D-436 (1)); no production code changed (git diff -- app/ empty). It passed on its FIRST run: it proves an existing chain, so no RED is claimed; its proof is planted fault A1 (02).
+# (A first attempt ran the unchanged file — 8 tests — because the edits had not applied; the run below is the edited file.)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDD                                                           9 / 9 (100%)
+
+Time: 00:32.429, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 9, Assertions: 63, Deprecations: 1.
