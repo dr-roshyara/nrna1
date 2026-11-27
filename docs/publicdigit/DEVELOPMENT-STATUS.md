@@ -52,10 +52,10 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `fe67da132` (2026-11-27): docs(eks): fix garbled acceptance lines in the S2 story (EKS-80) |
-| Commits | 340 ahead of `origin/election-flow-updated` |
+| HEAD | `86afd41ae` (2026-11-27): docs(governance): record D-427 — DB-4 resolved by option A': synthetic dev/test pilot organisation (.test addresses, no real people), D-200 (4) risk accepted for it in dev/test, I-6 go for dev/test only; C-1 = pilot decision, not cutover gates; S-6 ready for its EP-01 plan; production still needs a real pilot (no story applies: Principal decision record) |
+| Commits | 341 ahead of `origin/election-flow-updated` |
 | Uncommitted changes | 24 (count only) |
-| Next free decision number | D-427 |
+| Next free decision number | D-428 |
 | Backlog items | 264: open 166 · done 64 · other 34 |
 <!-- AUTO-STATUS:END -->
 
@@ -247,6 +247,10 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (Session A): D-428 recorded** (the Principal accepted the Principal DDD Architect's DB-4 / I-6 review).
+  - **What it adds to D-427:** safeguards for the synthetic pilot (labelling, synthetic identities and data, no production derivation, calendar recording only in dev/test, gated migrations, a real pilot needs its own decision), plus a production-proof delivery path for the one-time code.
+  - **Story PBDIGIT-419 created** for S-6 (I-6 + founding step 6 + D-416). The plan is authorised; code is not.
 
 - **2026-11-27 (Session A): D-427 recorded; DB-4 resolved by option A′.** The pilot is a synthetic dev/test organisation ("PublicDigit Synthetic Pilot", `.test` addresses, no real people). The D-200 (4) risk is accepted for it in dev/test only. The **I-6 go is given for dev/test**; production bootstrap claims stay prohibited. "C-1" here means the pilot decision, not the cutover gates. **S-6 (I-6 + founding step 6 + D-416) is now ready for its EP-01 plan**; no code is authorised. Documentation only.
 

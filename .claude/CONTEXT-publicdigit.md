@@ -10,7 +10,8 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 # Current Working State — PublicDigit
 
 ## 📍 UPDATE (2026-11-27, latest, Session A): **D-427: DB-4 resolved (A′, a synthetic pilot organisation; I-6 go for dev/test)**
-- **Next:** the S-6 EP-01 plan (I-6 bootstrap + Platform founding step 6 + the D-416 calendar-recording authority), for the Principal's approval. **No code before that.** **Next free: D-428, PBDIGIT-419.**
+- **D-428** adds safeguards to D-427; story **PBDIGIT-419** covers S-6.
+- **Next:** the S-6 EP-01 plan (I-6 bootstrap + Platform founding step 6 + the D-416 calendar-recording authority), for the Principal's approval. **No code before that.** **Next free: D-429, PBDIGIT-420.**
 - **Production** still needs a real pilot with its own D-200 (4) acceptance, PI-17b and D-200 (5).
 
 ### Earlier: **D-426: P3b deferred in full (PBDIGIT-418); PBDIGIT-416 DONE; the calendar code for the minimum target is complete**

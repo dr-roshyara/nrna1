@@ -1,0 +1,41 @@
+# PBDIGIT-419: S-6 — the founding registrar's first sign-in (I-6 bootstrap and Platform founding step 6) and the calendar-recording authority (D-416), for the synthetic pilot organisation
+
+**Status:** NEW (created 2026-11-27 by Session A) · `NEEDS_TACTICAL_DESIGN` · **The EP-01 plan is authorised (D-427, D-428 (9)); code is NOT authorised** until the Principal approves that plan. · **Contexts:** Identity (bootstrap claim; owner), Platform (founding step 6), Organisation (calendar facts; D-416 recording authority), Governance (the founding decision as the source of authority) · **Kind:** story (first working journey; master plan rev 4, D-411, slice S-6; register row FWJ-S6)
+
+## Business need
+- **The founding registrar's first sign-in:** to found a party or association on PublicDigit, its founding registrar must be able to sign in for the first time and bind their account to the organisation's person reference.
+- **The organisation's calendar:** the founding registrar (or the authority D-416 names) must be able to record the organisation's time zone and established existence. Until that happens, the organisation has no "today" (P2, D-424), so no newsletter can be sent (S-7) and no forum act can be dated.
+- **Development and test only, on the synthetic pilot organisation** ("PublicDigit Synthetic Pilot", D-427). Production needs a real pilot (D-428 (7)).
+
+## Rules to protect
+- **One bootstrap per organisation for its lifetime** (INV-CLM-2).
+- **A bootstrap claim binds identity only.** It confers no constitutional authority; the registrar's authority comes from the recorded founding decision (D-148, D-196, D-385).
+- **No Platform staff or contact is an authority source** (D-1a, D-167, D-175, D-193 R-B).
+- **The D-428 safeguards (1)–(8)**, including a one-time-code delivery path for development and test that cannot be enabled in production.
+- **The calendar** is the organisation database's clock (D-418). There is no UTC or server-date fallback (D-239).
+
+## Scope (to be fixed by the plan)
+- **I-6:** issue and redeem the bootstrap claim (I-TDD-02 rev 12 §9; D-198 … D-200).
+- **Platform founding step 6.**
+- **D-416:** the `CalendarAuthority` and the recording acts for time zone and established existence.
+- **The synthetic pilot seed or fixture**, labelled per D-428 (1).
+
+## Not in scope
+- A real pilot organisation or production;
+- the general B-T1 / B-T2 rule;
+- I-7 (claim-first registration);
+- P3b (PBDIGIT-418);
+- S-2b, S-3, S-4, S-5 and S-7.
+
+## Done when
+- The EP-01 plan is approved, including its risk tier from `npm run engineering-path:classify`.
+- Each slice goes RED → GREEN in a worktree, with an independent review, the Principal's acceptance and a merge with main-tree verification.
+- A developer guide exists for each slice, plus administrator instructions for creating the synthetic pilot in development and test.
+
+## Progress
+- [x] DB-4 resolved (D-427); safeguards recorded (D-428)
+- [ ] EP-03 readiness review and discovery
+- [ ] EP-01 plan written → reviewed → approved
+- [ ] Implementation (needs the approved plan)
+
+**Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.
