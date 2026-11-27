@@ -1,6 +1,6 @@
 # Plan: S-4 — Membership `RecordAttestedMembership` (tactical design; EP-01)
 
-**Status:** CANDIDATE — awaiting the Principal's decisions T-1 … T-6 and the go for implementation. **D-438 (Q-M3) authorised this design only; no code.**
+**Status:** **APPROVED (D-439, 2026-11-27): T-1 … T-6 = (a); S-4 authorised** for development and test, test-first, own worktree. *(Originally: CANDIDATE under D-438 Q-M3.)*
 **Story:** FWJ-DA / PBDIGIT-401 (Membership framing, partly superseded by D-387 … D-414) · **Gate:** `docs/plans/20261127-2247-minimum-membership-capability-gate-plan.md` (D-438) · **Master plan:** rev 4 S-4 (D-411, D-393)
 
 Engineering briefing: 0aa6f90f8a934c589df83bb304bb222d (ok; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Membership/Domain/Organisational/Provenance.php --path app/Contexts/Membership/Domain/Organisational/Member.php --path app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php --path app/Contexts/Membership/Application/Organisational/Ports/AuthorityRequest.php --path app/Contexts/Membership/Infrastructure/Adapters/GovernanceAttestedMembershipAuthority.php --task "S-4 tactical design")
