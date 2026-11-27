@@ -572,10 +572,9 @@ def test_unnormalised_schema_code_path_is_a_source_error(code_path):
 
 # =====================================================================================
 # EKS-89: EKS-88 review follow-up (docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md)
-# Defects carry RED89 (strict xfail); regression tests for correct behaviour carry no marker.
+# Stage A (RED, 9ae3d750e) marked the defect tests strict xfail; stage B removed the
+# marker once all passed. Regression tests for correct behaviour were never marked.
 # =====================================================================================
-
-RED89 = pytest.mark.xfail(strict=True, reason="EKS-89 RED: review finding not yet fixed")
 
 
 def _two_packages():
@@ -584,7 +583,6 @@ def _two_packages():
 
 # --- NF-1: the refusal echo is always serialisable, deterministic and never aliases ---
 
-@RED89
 @pytest.mark.parametrize("kwargs", [
     {"contexts": {"beta", "alpha"}},             # a set: unordered and not JSON
     {"paths": frozenset({"src/Alpha/X.php"})},
@@ -598,7 +596,6 @@ def test_invalid_request_echo_is_serialisable_and_deterministic(kwargs):
     assert text == again
 
 
-@RED89
 def test_invalid_request_echo_does_not_alias_the_caller_object():
     caller = {"alpha"}
     echoed = _refusal(_prepare(_req(contexts=caller)), "INVALID_REQUEST").to_dict()["request"]["contexts"]
@@ -616,7 +613,6 @@ def test_valid_request_echo_is_unchanged():  # regression: valid lists echo as p
 # because it cannot be resolved by choosing any context (DEC-1 §7.3); the message still
 # names every reference with its true state.
 
-@RED89
 def test_with_context_a_reference_held_nowhere_wins_and_both_states_are_named():
     r = _refusal(_prepare(_req(contexts=("alpha",), refs=("D-3", "D-99")), packages=_two_packages()),
                  "UNRESOLVED_REFERENCE")
@@ -625,14 +621,12 @@ def test_with_context_a_reference_held_nowhere_wins_and_both_states_are_named():
     assert set(r.candidates) == {"alpha", "beta"}
 
 
-@RED89
 def test_refs_only_a_reference_held_nowhere_wins_and_both_states_are_named():
     r = _refusal(_prepare(_req(refs=("D-3", "D-99")), packages=_two_packages()), "UNRESOLVED_REFERENCE")
     assert "D-99" in r.message and "no package" in r.message
     assert "D-3" in r.message and "beta" in r.message
 
 
-@RED89
 def test_every_reference_held_nowhere_is_named_not_only_the_first():
     r = _refusal(_prepare(_req(refs=("D-98", "D-99")), packages=_two_packages()), "UNRESOLVED_REFERENCE")
     assert "D-98" in r.message and "D-99" in r.message
@@ -671,7 +665,6 @@ def test_refs_only_unresolved_reference_offers_the_contexts_that_have_packages()
 
 # --- NF-7: provenance line numbers start at 1 ---------------------------------------
 
-@RED89
 @pytest.mark.parametrize("line", [0, -5])
 def test_provenance_line_below_one_is_malformed(line):
     item = _item("D-1")

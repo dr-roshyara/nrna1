@@ -78,8 +78,19 @@ def _copy(value: Any) -> Any:
     return value
 
 
-def _seq(value: Any) -> Any:
-    return [_copy(v) for v in value] if isinstance(value, (list, tuple)) else _copy(value)
+def _echo(value: Any) -> Any:
+    """Echo request input safely (EKS-89, NF-1): JSON-serialisable, deterministic and
+    never aliasing the caller's objects. Valid input (text, lists of text) echoes as
+    itself; anything else is DESCRIBED, never converted into a valid request."""
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, (list, tuple)):
+        return [_echo(v) for v in value]
+    if isinstance(value, (set, frozenset)):
+        return {"type": type(value).__name__, "items": sorted((_echo(v) for v in value), key=repr)}
+    if isinstance(value, Mapping):
+        return {"type": type(value).__name__, "items": {str(k): _echo(v) for k, v in value.items()}}
+    return {"type": type(value).__name__}  # no repr(): it may carry a memory address
 
 
 @dataclass(frozen=True)
@@ -103,8 +114,8 @@ class ScopeRequest:
         return found
 
     def to_dict(self) -> dict[str, Any]:
-        return {"task_text": _copy(self.task_text), "contexts": _seq(self.contexts),
-                "paths": _seq(self.paths), "refs": _seq(self.refs)}
+        return {"task_text": _echo(self.task_text), "contexts": _echo(self.contexts),
+                "paths": _echo(self.paths), "refs": _echo(self.refs)}
 
 
 @dataclass(frozen=True)
@@ -276,8 +287,8 @@ def _parse_item(raw: Any, index: int) -> Item:
         raise MalformedPackage(f"{where}: 'critical' must be true or false")
     prov = raw.get("provenance")
     line = prov.get("line") if isinstance(prov, Mapping) else None
-    if not isinstance(line, int) or isinstance(line, bool):   # bool is an int subtype (RV-9)
-        raise MalformedPackage(f"{where}: provenance needs file, an integer line and commit")
+    if not isinstance(line, int) or isinstance(line, bool) or line < 1:  # bool is an int (RV-9); lines start at 1 (NF-7)
+        raise MalformedPackage(f"{where}: provenance needs file, a line number of 1 or more, and commit")
     provenance = Provenance(_text(prov, "file", where), line, _text(prov, "commit", where),
                             prov.get("capacity_date"))
     extract_raw = raw.get("extract")
@@ -344,6 +355,17 @@ def _context_of(path: str, context_map: ContextMap) -> str | None:
     return best[1] if best else None
 
 
+def _refs_message(nowhere: list[str], elsewhere: Mapping[str, tuple[str, ...]], key: str | None) -> str:
+    """One accurate sentence per reference state (EKS-89, NF-2)."""
+    parts = []
+    if nowhere:
+        parts.append(f"reference(s) {', '.join(nowhere)} held by no package")
+    for ref, holders in elsewhere.items():
+        where = f"held by {', '.join(holders)}"
+        parts.append(f"{ref} {where}, not by {key!r}" if key else f"{ref} {where}")
+    return "; ".join(parts)
+
+
 def resolve_scope(request: ScopeRequest, context_map: ContextMap,
                   packages: Mapping[str, Package]) -> tuple[str, tuple[str, ...]] | Refusal:
     """Exactly one context, with a trace of how each input resolved, or a Refusal."""
@@ -384,29 +406,33 @@ def resolve_scope(request: ScopeRequest, context_map: ContextMap,
                       "one context per briefing", tuple(sorted(found)))
 
     if request.refs:
+        # Where each reference is held (deterministic: refs in input order, holders sorted).
+        held = {ref: tuple(sorted(k for k, p in packages.items() if p.holds(ref))) for ref in request.refs}
+        nowhere = [r for r in dict.fromkeys(request.refs) if not held[r]]
+        # Precedence (EKS-89, NF-2; the same in both branches): a reference held by NO package
+        # wins, because no choice of context can resolve it (DEC-1 §7.3). The message names
+        # every reference with its true state, never conflating "elsewhere" with "nowhere".
         if found:
             key = next(iter(found))
             package = packages.get(key)
             if package is None:
                 return refuse(RefusalReason.MISSING_PACKAGE, f"no knowledge package for context {key!r}", (key,))
-            missing = [r for r in request.refs if not package.holds(r)]
-            if missing:
-                elsewhere = {k for k, p in packages.items() if k != key and any(p.holds(r) for r in missing)}
-                if elsewhere:  # DEC-1 §7.3: inputs that disagree are unresolved scope; name both sides
-                    return refuse(RefusalReason.CONFLICTING_SCOPE,
-                                  f"reference(s) {', '.join(missing)} belong to another context's package "
-                                  f"({', '.join(sorted(elsewhere))}), not to {key!r}",
-                                  tuple(sorted(elsewhere | {key})))
+            elsewhere = {r: held[r] for r in dict.fromkeys(request.refs) if held[r] and not package.holds(r)}
+            elsewhere_holders = {k for hs in elsewhere.values() for k in hs}
+            if nowhere:
                 return refuse(RefusalReason.UNRESOLVED_REFERENCE,
-                              f"reference(s) {', '.join(missing)} are held by no package", (key,))
+                              _refs_message(nowhere, elsewhere, key), tuple(sorted(elsewhere_holders | {key})))
+            if elsewhere:  # DEC-1 §7.3: inputs that disagree are unresolved scope; name both sides
+                return refuse(RefusalReason.CONFLICTING_SCOPE, _refs_message([], elsewhere, key),
+                              tuple(sorted(elsewhere_holders | {key})))
         else:
+            if nowhere:
+                resolvable = {r: held[r] for r in dict.fromkeys(request.refs) if held[r]}
+                return refuse(RefusalReason.UNRESOLVED_REFERENCE, _refs_message(nowhere, resolvable, None),
+                              tuple(sorted(packages)))
             holders: set[str] = set()
             for ref in request.refs:
-                held_by = {k for k, p in packages.items() if p.holds(ref)}
-                if not held_by:
-                    return refuse(RefusalReason.UNRESOLVED_REFERENCE, f"reference {ref} is held by no package",
-                                  tuple(sorted(packages)))
-                holders |= held_by
+                holders |= set(held[ref])
             if len(holders) > 1:
                 return refuse(RefusalReason.CONFLICTING_SCOPE,
                               f"the references are held by more than one package: {', '.join(sorted(holders))}",
