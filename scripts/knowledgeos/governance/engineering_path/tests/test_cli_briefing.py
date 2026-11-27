@@ -23,7 +23,8 @@ import pytest
 
 from knowledgeos.governance.engineering_path.adapters.cli import main
 
-pytestmark = pytest.mark.xfail(strict=True, reason="EKS-83 RED: briefing command not implemented yet")
+# Stage A (RED, c96e117d0) committed these tests under a module-wide strict xfail;
+# stage B removed the marker once the command made all of them pass.
 
 SCHEMA = """\
 contexts:

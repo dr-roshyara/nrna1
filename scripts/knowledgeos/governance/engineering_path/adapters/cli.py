@@ -26,6 +26,7 @@ from ..domain.classification import (
     parse_rules,
 )
 from ..domain.principles import ControlClass, Coverage
+from . import briefing_cli
 from .repository_paths import PathRefused, to_repository_relative
 from .yaml_files import filesystem_home_resolver, load_yaml
 
@@ -88,6 +89,8 @@ def _parser() -> argparse.ArgumentParser:
     ck = ru_sub.add_parser("check", help="validate rules and the product's calibration evidence")
     ck.add_argument("--rules", type=Path, help="the product's risk-rules YAML (required)")
     ck.add_argument("--repo-root", type=Path, default=Path.cwd())
+
+    briefing_cli.add_parser(sub)  # EKS-83: the Engineering Briefing command
     return p
 
 
@@ -190,4 +193,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _classify(args)
     if args.command == "rules":
         return _rules_check(args)
+    if args.command == "briefing":
+        return briefing_cli.run(args)
     return 2

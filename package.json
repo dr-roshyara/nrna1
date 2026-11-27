@@ -28,6 +28,7 @@
     "engineering-path:classify": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py classify --rules pks/engineering-path/risk_rules.yaml",
     "engineering-path:rules-check": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py rules check --rules pks/engineering-path/risk_rules.yaml",
     "engineering-path:principles": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py principles validate --registry pks/engineering-path/principles.yaml",
+    "eks:briefing": "python3 scripts/knowledgeos/governance/engineering_path/eks_path.py briefing --schema docs/knowledge/schema/bounded-contexts.yaml --observations engineering/verification/observations/briefing.jsonl",
     "migration-progress": "bash scripts/migration-progress.sh",
     "verify": "bash scripts/verify.sh",
     "prepare": "husky"

@@ -9,12 +9,11 @@ This area covers the **Engineering Briefing**: the EKS capability that gives an 
 - **Backlog:** `docs/knowledgeos/backlog/EKS-81 … EKS-87` (S3.0 … S3.6). Each slice is authorised separately.
 - **Code:** `scripts/knowledgeos/governance/engineering_path/` (Python, hexagonal, **product-independent**), with the same layering and guard tests as the engineering-path guides in `developer_guide/engineering_path/`.
 
-> **Status: NOT WIRED.** Since S3.1, the briefing core exists and is tested. Nothing calls it yet:
-> - the CLI is S3.2;
-> - agent integration is S3.4, which needs separate authorisation.
->
-> The only package it has been run against is the **non-authoritative** Membership pilot (a test fixture, D-S3-3).
+> **Status: CALLABLE, NOT INTEGRATED.** Since S3.2 (EKS-83), `npm run eks:briefing` calls the core, and every call is recorded in `engineering/verification/observations/briefing.jsonl`.
+> - **No agent is instructed to use it yet:** that is EKS-85, which needs separate authorisation.
+> - **No package is wired in by default:** the only package so far is the **non-authoritative** Membership pilot, a test fixture (D-S3-3).
 
 | # | Guide | Covers | Story |
 |---|-------|--------|-------|
 | 01 | [Briefing core](01_briefing_core.md) | The scope request; deterministic scope resolution (contexts, paths through `code_path`, decision references); fail-closed refusals; the package model and reader; what a briefing carries unchanged (extracts, authority, K-1, gaps, dependencies); consumer notices; the Markdown/YAML package adapter | EKS-82 |
+| 02 | [`briefing` command and observation](02_cli_and_observation.md) | `npm run eks:briefing`; arguments → `ScopeRequest`; exit codes 0/1/2; strict JSON output (NaN, inf, dates described); Markdown; the observation record `eks.briefing.observation/v1` (one line per briefing or refusal, written before output, never claims agent use); **administrator instructions** (npm script, log location, disable) | EKS-83 |

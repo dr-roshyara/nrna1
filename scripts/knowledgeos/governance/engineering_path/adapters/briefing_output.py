@@ -1,0 +1,96 @@
+"""Output adapter for the Engineering Briefing (EKS-83, S3.2): strict JSON and Markdown.
+
+STRICT JSON (GF-3, NF-9). The briefing carries package data unchanged, and YAML
+can produce values JSON cannot hold: NaN and infinities (`.nan`, `.inf`), dates
+and datetimes, binary. This adapter DESCRIBES them instead of passing them on
+or converting them silently:
+
+    NaN / ±inf      -> {"type": "float", "value": "nan" | "inf" | "-inf"}
+    date            -> {"type": "date", "value": "2026-11-27"}
+    datetime        -> {"type": "datetime", "value": "2026-11-27T10:15:00"}
+    bytes           -> {"type": "bytes", "length": n}
+    anything else   -> {"type": "<python type name>"}
+
+The result always passes json.dumps(..., allow_nan=False). The domain is not
+changed: presentation is an adapter's concern.
+
+MARKDOWN is a bounded, human-readable presentation of the same result. It
+adds nothing that is not in the JSON.
+"""
+from __future__ import annotations
+
+import datetime as _dt
+import json
+from typing import Any, Mapping
+
+
+def to_strict_json_value(value: Any) -> Any:
+    if isinstance(value, bool) or value is None or isinstance(value, (str, int)):
+        return value
+    if isinstance(value, float):
+        if value != value:
+            return {"type": "float", "value": "nan"}
+        if value in (float("inf"), float("-inf")):
+            return {"type": "float", "value": "inf" if value > 0 else "-inf"}
+        return value
+    if isinstance(value, Mapping):
+        return {str(k): to_strict_json_value(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [to_strict_json_value(v) for v in value]
+    if isinstance(value, _dt.datetime):            # before date: datetime is a date subclass
+        return {"type": "datetime", "value": value.isoformat()}
+    if isinstance(value, _dt.date):
+        return {"type": "date", "value": value.isoformat()}
+    if isinstance(value, (bytes, bytearray)):
+        return {"type": "bytes", "length": len(value)}
+    return {"type": type(value).__name__}
+
+
+def dumps_strict(document: Any) -> str:
+    return json.dumps(to_strict_json_value(document), ensure_ascii=False, indent=2, allow_nan=False)
+
+
+def _clauses(item: Mapping[str, Any]) -> list[str]:
+    lines = []
+    for clause in item.get("extract") or []:
+        lines.append(f"> {clause.get('text')}")
+    return lines
+
+
+def render_markdown(document: Mapping[str, Any]) -> str:
+    """`document` is the strict-JSON envelope produced by the CLI."""
+    result = document["result"]
+    head = [f"- **Briefing ID:** `{document['briefing_id']}`",
+            f"- **Repository commit:** `{document['head_commit']}`",
+            f"- **Package sources:** {', '.join(f'`{s}`' for s in document['package_sources']) or 'none'}"]
+    if document["outcome"] == "refusal":
+        lines = ["# Engineering Briefing: REFUSED", "", *head, "",
+                 f"**Reason:** `{result['reason']}`", "", result["message"], "", "## Candidates", ""]
+        for c in result["candidates"]:
+            lines.append(f"- `{c['context']}`" + (f": {c['scope']}" if c.get("scope") else ""))
+        if not result["candidates"]:
+            lines.append("- (none)")
+        return "\n".join(lines) + "\n"
+
+    pkg = result["package"]
+    lines = [f"# Engineering Briefing: {result['context']}", "", *head,
+             f"- **Package:** `{pkg.get('package')}` ({pkg.get('knowledge_id')}), "
+             f"status: {pkg.get('status')}, reviewed at `{pkg.get('reviewed_at_commit')}`", "",
+             "## Notices", "", *[f"- {n}" for n in result["notices"]], "",
+             "## Resolution", "", *[f"- {r}" for r in result["resolution"]], "",
+             f"## Critical items ({len(result['critical'])})", ""]
+    for item in result["critical"]:
+        prov = item.get("provenance") or {}
+        lines += [f"### {item.get('id')} ({item.get('kind')})", "",
+                  f"Source: `{prov.get('file')}:{prov.get('line')}` at `{prov.get('commit')}`", "",
+                  *_clauses(item), "", f"Authority: {item.get('authority')}", ""]
+    lines += [f"## By reference ({len(result['by_reference'])})", ""]
+    lines += [f"- {i.get('id')}: `{i.get('source')}`" for i in result["by_reference"]] or ["- (none)"]
+    lines += ["", f"## Conflicts ({len(result['conflicts'])})", ""]
+    lines += [f"- {c.get('id', '?')}: {c.get('status', '')} {c.get('text', '')}".rstrip()
+              for c in result["conflicts"] if isinstance(c, Mapping)] or ["- (none)"]
+    lines += ["", f"## Gaps ({len(result['gaps'])})", ""]
+    lines += [f"- {g.get('id', '?')}: {g.get('text', '')}" for g in result["gaps"] if isinstance(g, Mapping)] or ["- (none)"]
+    if result.get("residuals_note"):
+        lines += ["", f"**Residuals:** {result['residuals_note']}"]
+    return "\n".join(lines) + "\n"
