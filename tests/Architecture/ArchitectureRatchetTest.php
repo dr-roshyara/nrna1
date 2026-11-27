@@ -38,17 +38,20 @@ final class ArchitectureRatchetTest extends TestCase
      * → 200 (+3 PBDIGIT-345 task 5c: the Platform-to-Identity ContactAccounts adapter, consumer-owned port, D-193 F-07)
      * → 201 (+1 PBDIGIT-345 task 6: the SignedInAccount adapter over Identity's CurrentAccount, E-1)
      * → 206 (+5 PBDIGIT-349 I-4: the IdentityBindings adapter over Identity's AccountDirectory and BindingResolution,
-     * consumer-owned port in Platform Infrastructure, D-363 (3), (4)).
+     * consumer-owned port in Platform Infrastructure, D-363 (3), (4))
+     * → 217 (+11 PBDIGIT-419 S-6c-1: founding step 6's two adapters in Platform Infrastructure, consumer-owned ports
+     * answered by Governance's founding commands (6) and Identity's IssueReference / IssueBootstrapClaim (5), D-433 Q-4).
      */
-    private const BASELINE_CEILING = 206;
+    private const BASELINE_CEILING = 217;
 
     /**
      * The same for the total of occurrences: without it, raising an existing entry's count would let a new occurrence
      * in silently (found 2026-11-13, Principal verification request). History: 264 at introduction → 267 (PBDIGIT-345
      * task 5c, the same 3 entries, 1 occurrence each) → 268 (task 6, the same 1 entry) → 273 (PBDIGIT-349 I-4, the
-     * same 5 entries, 1 occurrence each, D-363).
+     * same 5 entries, 1 occurrence each, D-363) → 284 (PBDIGIT-419 S-6c-1, the same 11 entries, 1 occurrence each,
+     * D-433).
      */
-    private const OCCURRENCE_CEILING = 273;
+    private const OCCURRENCE_CEILING = 284;
 
     private const CLASSES = [
         'genuine', 'genuine (legacy)', 'genuine (minor)', 'genuine (placement)', 'misplaced ownership',

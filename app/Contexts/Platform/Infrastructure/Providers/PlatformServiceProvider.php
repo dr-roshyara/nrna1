@@ -5,7 +5,16 @@ declare(strict_types=1);
 namespace App\Contexts\Platform\Infrastructure\Providers;
 
 use App\Contexts\Platform\Application\Ports\LegacyOrganisationRegister;
+use App\Contexts\Platform\Application\Ports\BootstrapClaims;
+use App\Contexts\Platform\Application\Ports\FounderDocuments;
+use App\Contexts\Platform\Application\Ports\FoundingRecordsProvisioner;
+use App\Contexts\Platform\Application\Ports\FoundingRegistrars;
+use App\Contexts\Platform\Application\Ports\FoundingStepLog;
 use App\Contexts\Platform\Application\Ports\RegistrarCodeDelivery;
+use App\Contexts\Platform\Application\Ports\RegistrarReferences;
+use App\Contexts\Platform\Infrastructure\GovernanceFoundingRecords;
+use App\Contexts\Platform\Infrastructure\IdentityFoundingRegistrar;
+use App\Contexts\Platform\Infrastructure\PostgresFoundingStepLog;
 use App\Contexts\Platform\Application\Ports\SyntheticPilots;
 use App\Contexts\Platform\Infrastructure\DevelopmentFileRegistrarCodeDelivery;
 use App\Contexts\Platform\Infrastructure\EnvironmentSyntheticPilots;
@@ -105,6 +114,14 @@ final class PlatformServiceProvider extends ServiceProvider
         // The registrar's code is delivered only by the development file delivery, only behind its flag (and that adapter
         // refuses to be built outside local / testing); otherwise the refusing default. tests/Architecture/
         // PlatformFoundingStep6LockTest.php guards both bindings.
+        // Founding step 6's other ports (D-433 Q-4): Governance's and Identity's own commands through consumer-owned
+        // ports (adapters in this context's Infrastructure), the central step log, and the dedicated process
+        $this->app->bind(FounderDocuments::class, GovernanceFoundingRecords::class);
+        $this->app->bind(FoundingRegistrars::class, GovernanceFoundingRecords::class);
+        $this->app->bind(RegistrarReferences::class, IdentityFoundingRegistrar::class);
+        $this->app->bind(BootstrapClaims::class, IdentityFoundingRegistrar::class);
+        $this->app->bind(FoundingStepLog::class, static fn (): PostgresFoundingStepLog => new PostgresFoundingStepLog(DB::connection()));
+        $this->app->bind(FoundingRecordsProvisioner::class, static fn ($app): ProcessOrganisationProvisioner => new ProcessOrganisationProvisioner($app->basePath()));
         $this->app->bind(SyntheticPilots::class, static fn ($app): EnvironmentSyntheticPilots => new EnvironmentSyntheticPilots(
             (string) $app->environment(), array_values((array) config('platform.synthetic_pilots', []))));
         $this->app->bind(RegistrarCodeDelivery::class, static fn ($app): RegistrarCodeDelivery => (bool) config('platform.registrar_code_delivery.development_file.enabled')

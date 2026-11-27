@@ -1440,5 +1440,82 @@
         "reason": "shared, re-pointed 'tenant' connection, contrary to D-222",
         "remediation": "per-organisation connection in PBDIGIT-345 (R-1); no workaround",
         "decision": "none"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\BootstrapFoundingRegistrar": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's FoundingRegistrars port answered by Governance's BootstrapFoundingRegistrar command in founding step 6 (D-433 Q-4, Q-6); no Governance table is read",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\BootstrapFoundingRegistrarHandler": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's FoundingRegistrars port answered by Governance's BootstrapFoundingRegistrar command in founding step 6 (D-433 Q-4, Q-6); no Governance table is read",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\FileFoundingDocument": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's FounderDocuments port answered by Governance's GB-1 filing command in founding step 6 (D-433 Q-4; D-431, D-432)",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\FileFoundingDocumentHandler": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's FounderDocuments port answered by Governance's GB-1 filing command in founding step 6 (D-433 Q-4; D-431, D-432)",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\OutcomeKind": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: reading the outcome of Governance's founding commands (recorded / replayed / refused) in the founding-step-6 adapter (D-433 Q-4)",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\GovernanceDays": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: the founding registrar's start date as a Governance Day through Governance's one conversion (D-412, D-415, D-422) in the founding-step-6 adapter (D-433 Q-4)",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Application\\IssueBootstrapClaim": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's BootstrapClaims port answered by Identity's IssueBootstrapClaim (S-6a, D-430) in founding step 6 (D-433 Q-4); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Application\\IssueBootstrapClaimCommand": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's BootstrapClaims port answered by Identity's IssueBootstrapClaim (S-6a, D-430) in founding step 6 (D-433 Q-4); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Application\\IssueReference": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: Platform's RegistrarReferences port answered by Identity's IssueReference for the entry founding:registrar (D-433 Q-4, Q-5); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Domain\\LocalEntryRef": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: the local entry founding:registrar passed to Identity's IssueReference (D-433 Q-5); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-433"
+    },
+    "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Domain\\OrganisationPersonRef": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-419 S-6c-1: the registrar's reference R passed to Identity's IssueBootstrapClaim (D-433 Q-6); guarded by PlatformIdentityBoundaryTest",
+        "remediation": "none",
+        "decision": "D-433"
     }
 }

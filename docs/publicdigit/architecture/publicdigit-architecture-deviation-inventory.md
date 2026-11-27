@@ -10,7 +10,7 @@ Each row is one violation: rule, file, exact dependency, number of occurrences. 
 |---|---|---|
 | A-1 Domain purity | 21 | 15 |
 | A-2 Application layer | 67 | 27 |
-| A-3 Cross-context imports | 92 | 58 |
+| A-3 Cross-context imports | 103 | 60 |
 | A-4 Delivery boundary | 22 | 16 |
 | A-5 Shared 'tenant' connection (D-222) | 4 | 4 |
 
@@ -208,6 +208,17 @@ Each row is one violation: rule, file, exact dependency, number of occurrences. 
 | `app/Contexts/Platform/Infrastructure/IdentitySignedInAccount.php` | `App\Contexts\Identity\Application\Ports\CurrentAccount` | 1 | legitimate (consumer-owned port) | PBDIGIT-345 task 6 (E-1): Platform's SignedInAccount port answered by Identity's CurrentAccount (D-226 §5a); guarded by PlatformIdentityBoundaryTest | none | none |
 | `app/Contexts/ReferenceGeography/Infrastructure/IdentityActingPerson.php` | `App\Contexts\Identity\Application\ActingContextRef` | 1 | published language (approved) | D-225 acting-person adapter; the only Identity import, guarded by IdentityG0ArchitectureTest | none | none |
 | `app/Contexts/ReferenceGeography/Infrastructure/IdentityActingPerson.php` | `App\Contexts\Identity\Domain\PlatformContext` | 1 | published language (approved) | D-225 acting-person adapter; the only Identity import, guarded by IdentityG0ArchitectureTest | none | none |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\BootstrapFoundingRegistrar` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's FoundingRegistrars port answered by Governance's BootstrapFoundingRegistrar command in founding step 6 (D-433 Q-4, Q-6); no Governance table is read | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\BootstrapFoundingRegistrarHandler` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's FoundingRegistrars port answered by Governance's BootstrapFoundingRegistrar command in founding step 6 (D-433 Q-4, Q-6); no Governance table is read | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\FileFoundingDocument` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's FounderDocuments port answered by Governance's GB-1 filing command in founding step 6 (D-433 Q-4; D-431, D-432) | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\FileFoundingDocumentHandler` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's FounderDocuments port answered by Governance's GB-1 filing command in founding step 6 (D-433 Q-4; D-431, D-432) | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\OutcomeKind` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: reading the outcome of Governance's founding commands (recorded / replayed / refused) in the founding-step-6 adapter (D-433 Q-4) | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php` | `App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: the founding registrar's start date as a Governance Day through Governance's one conversion (D-412, D-415, D-422) in the founding-step-6 adapter (D-433 Q-4) | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Application\IssueBootstrapClaim` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's BootstrapClaims port answered by Identity's IssueBootstrapClaim (S-6a, D-430) in founding step 6 (D-433 Q-4); guarded by PlatformIdentityBoundaryTest | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Application\IssueBootstrapClaimCommand` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's BootstrapClaims port answered by Identity's IssueBootstrapClaim (S-6a, D-430) in founding step 6 (D-433 Q-4); guarded by PlatformIdentityBoundaryTest | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Application\IssueReference` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's RegistrarReferences port answered by Identity's IssueReference for the entry founding:registrar (D-433 Q-4, Q-5); guarded by PlatformIdentityBoundaryTest | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Domain\LocalEntryRef` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: the local entry founding:registrar passed to Identity's IssueReference (D-433 Q-5); guarded by PlatformIdentityBoundaryTest | none | D-433 |
+| `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Domain\OrganisationPersonRef` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: the registrar's reference R passed to Identity's IssueBootstrapClaim (D-433 Q-6); guarded by PlatformIdentityBoundaryTest | none | D-433 |
 
 ## A-4 Delivery boundary
 
