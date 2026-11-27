@@ -35,6 +35,15 @@
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/context-route-reminder.sh \"$CLAUDE_TOOL_INPUT\""
           }
         ]
+      },
+      {
+        "matcher": "ExitPlanMode|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/knowledgeos/governance/engineering_path/eks_path.py briefing-reminder --observations \"$CLAUDE_PROJECT_DIR\"/engineering/verification/observations/briefing.jsonl --repo-root \"$CLAUDE_PROJECT_DIR\" --plan-glob 'docs/plans/*-plan.md' --plan-glob '.claude/plans/*.md' || true"
+          }
+        ]
       }
     ],
     "PostToolUse": [

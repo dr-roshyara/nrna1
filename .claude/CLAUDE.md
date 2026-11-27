@@ -12,6 +12,14 @@ Rule text, exception tiers (plan required/optional/not-required), and ratificati
 
 If you cannot yet name the paths, narrow the scope until you can. Never invent paths or a tier. The rules and tiers belong to PKS (`pks/engineering-path/`); do not redefine them here.
 
+**Engineering Briefing before planning (EKS-85; L1 instruction, not enforcement; Principal exception to the methodology freeze, 2026-11-27).** Every plan carries one plain-text line `Engineering briefing: …` on its own line (not in a heading or numbered list).
+1. For a product change, obtain a briefing for the **production-code paths of one bounded context** among the files you named (tests, docs and scripts lie under no context and are refused; several contexts are refused; brief each context separately, or use `--context <key>`): `npm run eks:briefing -- --package <knowledge package> --path <app path> [--path …] --task "<task>" --format markdown`. **`--package` is required (there is no default).** The only package today is the **non-authoritative** Membership pilot (`docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`); other contexts are refused (`MISSING_PACKAGE`) — expected.
+2. Record `Engineering briefing: <briefing_id> (<outcome>; scope: <arguments used>)` and state how its decisions, gaps and conflicts shape the plan. An item's authority is what its source states; *critical* is not authority. Read the source of every critical item you rely on.
+3. Exit 1 is a refusal: record its id, report the reason, and **do not invent architectural answers** for that scope; ask, or consult the governing record. Exit 2/3 is an error, not a briefing: record a skip with the error.
+4. Otherwise (no briefing obtained, or not a product change): `Engineering briefing: skipped — <reason>`.
+
+A recorded briefing shows that it was prepared, not that it was read or applied. How-to: `developer_guide/eks_briefing/04_agent_integration.md`.
+
 **Engineering Decisions (POINTER — this runtime binding is FROZEN; it grows no further):** Before acting, resolve the required Engineering Decisions. See `engineering/architecture/reference/Engineering_Decision_Model.md`. Canonical rules: `engineering/governance/STANDARDS_INDEX.md` → ES-001..ES-006. MEMORY carries hints; the ES documents are the truth.
 
 ---

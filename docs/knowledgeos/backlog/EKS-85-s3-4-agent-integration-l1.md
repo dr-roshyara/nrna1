@@ -2,7 +2,7 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** **DONE (built and tested; NOT ACTIVE until the Principal approves the CLAUDE.md text and the hook registration)** · RED `c816ed2f0` → GREEN `70767cec1`; **independent review: ACCEPT WITH CHANGES** (`20261128-0800-eks-85-independent-review.md`). **NF85-1 MAJOR on PROPOSAL A** (as written, it produces refusals for real Membership work, because tests and docs paths lie under no context): **stopped and reported** (§9). The reviewer's PROPOSAL A′ awaits the Principal. Minor findings are recorded as risks; EKS-96 is NOT authorised. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
+**Status:** **DONE · ACTIVE AT L1 (2026-11-27)**: A′ is in `.claude/CLAUDE.md`, and B (with `.claude/plans/*.md`) is in `.claude/settings.json`. The local briefing log is git-ignored. Activation review pending. *Superseded:* **DONE (built and tested; NOT ACTIVE until the Principal approves the CLAUDE.md text and the hook registration)** · RED `c816ed2f0` → GREEN `70767cec1`; **independent review: ACCEPT WITH CHANGES** (`20261128-0800-eks-85-independent-review.md`). **NF85-1 MAJOR on PROPOSAL A** (as written, it produces refusals for real Membership work, because tests and docs paths lie under no context): **stopped and reported** (§9). The reviewer's PROPOSAL A′ awaits the Principal. Minor findings are recorded as risks; EKS-96 is NOT authorised. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
 - **Dependency waiver:** EKS-84 is **waived as a prerequisite for sequencing only**. EKS-84 stays planned and NOT authorised; its scope is unchanged. EKS-85 does not touch the classifier or risk tiers.
 - **Approval gate (D-S3-5):** the exact `.claude/CLAUDE.md` text is presented to the Principal **before** it is written.
 - **Not authorised:** L2, L3, EKS-86, EKS-87.
@@ -134,6 +134,43 @@ A briefing id is the CLI's 32-hex `briefing_id`.
 **Smallest corrective action (proposed, not taken), one of:**
 - **(a)** The Principal runs a 2-minute *interactive* disposable session with the capture hook, which confirms or refutes `ExitPlanMode.tool_input.plan`. Then Stage 2.
 - **(b)** The Principal accepts the confirmed `Write → .claude/plans/*.md` route as the live contract. Stage 2 activates with it; ExitPlanMode coverage stays as unverified best effort (silent if the shape differs, never blocking; R-85a stays open).
+
+## Activation commission, Stage 2 (2026-11-27; Principal choice (b))
+
+**Decision:** the live-confirmed `Write → .claude/plans/*.md` route is the operational contract. `ExitPlanMode` coverage stays best effort and unverified (R-85a). EKS-96 is deferred.
+
+**Changes (one activation commit):**
+- `.claude/CLAUDE.md` +8 lines: A′ verbatim from the review, dated 2026-11-27, directly after the EKS-77 paragraph. No other line changed.
+- `.claude/settings.json` +9 lines: one new PreToolUse entry (`ExitPlanMode|Write`, globs `docs/plans/*-plan.md` and `.claude/plans/*.md`, `|| true`). **No existing line removed** (the diff contains additions only). The JSON is valid.
+- `.gitignore` +3 lines: `/engineering/verification/observations/briefing.jsonl` only. The other observation files are still not ignored (checked: assessments, decisions, lcom4, test-presence).
+- **The log is untracked** with `git rm --cached` (**Principal answer: "Untrack, keep history"**).
+  - **Why:** an ignore rule has no effect on a tracked file, and the EKS-85 dry-run commit had made it tracked. This was a discrepancy the commission did not foresee, so it was raised as a question before acting.
+  - **Kept:** the local file (2 records) and history (`70767cec1`).
+- **Guides:**
+  - `eks_briefing/04` (status ACTIVE; administrator instructions; active text; pitfalls widened);
+  - `eks_briefing/00`;
+  - a pointer row in `knowledgeos/00_index.md`.
+
+**Verification: test evidence.** Suite 330 passed (exit 0); architecture guards 11 passed.
+
+**Verification: active registration.** The command was extracted from `settings.json` and run with `bash -c` as Claude Code would run it:
+
+| Case | Result |
+|---|---|
+| 1. missing line (`.claude/plans`) | reminder |
+| 2. unknown id | reminder |
+| 3. referenced refusal | reminder (`UNRESOLVED_PATH`) |
+| 4. recorded valid reference | silent |
+| 5. `EKS_BRIEFING_HOOK=off` | silent |
+| 6. wrong project directory + garbage input | rc 0 |
+| 8. `docs/plans/*-plan.md` route | reminder |
+| unrelated `Write` | silent |
+| ExitPlanMode (simulated) | reminder |
+
+- **All runs exited 0.** The log was unchanged (sha256).
+- **`git check-ignore -v`:** `.gitignore:45:/engineering/verification/observations/briefing.jsonl`.
+
+**Verification: live operational evidence.** This is Stage 1 only: the `Write → .claude/plans` route, in disposable sessions. **The activated repository registration was not exercised in a live session within this commission.** The table above runs the identical command outside Claude Code.
 
 ## Purpose
 The agent obtains and applies a briefing at planning, extending the EKS-77 planning step (DEC-1 §10, L1).

@@ -14,6 +14,7 @@ explains the system those tools compose into.
 | 05 | [Activating a Commissioned Fresh Session (AST-019)](05_activate_commissioned_fresh_session_ast019.md) | `activate-commissioned-fresh-session.php` — the analyse→write path, why the authoritative fold travels forward, the **ownership-provenance defect class** (`ASD-001` + `F-1`), and how to build a fixture that can actually see it (`GO-26`…`GO-30`) |
 | 06 | [Research-Gate Instrument Trust (extended 1a)](06_research_gate_instrument_trust_extended_1a.md) | the temporary theory-extraction gate runner after IC-1…IC-8: `INCONCLUSIVE` for missing inputs, `GOVERNANCE_INOPERATIVE` (exit 3), activation pins, declared = implemented scope, canonical F-ids, and the fixtures-first way to add a check |
 | 07 | [`admit.py --audit` and VOID rows (L0-DEC-18)](07_admit_audit_void_rows.md) | the three receipt-stream shapes (receipt · VOID · unrecognised), fail-closed classification, and why a completed audit still reports STOP on the known 9-ID divergence (*completes ≠ passes*) |
+| → | [EKS Engineering Briefing — agent integration at L1 (EKS-85)](../eks_briefing/04_agent_integration.md) | *pointer, not a copy:* the active `.claude/CLAUDE.md` briefing instruction, the non-blocking plan-time reminder hook, the off switch `EKS_BRIEFING_HOOK=off`, and the local, git-ignored briefing log. The area index is `developer_guide/eks_briefing/00_index.md` |
 
 **The one sentence to understand before touching anything:**
 KnowledgeOS is measured by changes in engineering behavior, not by its own

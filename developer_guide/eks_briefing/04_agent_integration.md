@@ -1,6 +1,9 @@
 # 04 — Agent integration at L1: the briefing in the plan, and the plan-time reminder (EKS-85, S3.4)
 
-> **Status: BUILT AND TESTED, NOT ACTIVE.** The plan-line convention and the `briefing-reminder` hook command exist and are tested. **Neither the `.claude/CLAUDE.md` instruction nor the hook registration in `.claude/settings.json` is in force.** Both are proposals awaiting the Principal's approval (D-S3-5; EKS-85 clarification 2). They are reproduced at the end of this guide, marked **PROPOSAL**.
+> **Status: ACTIVE AT L1 (2026-11-27).** The Principal approved PROPOSAL A′ (the independent review's text, which fixes NF85-1) and PROPOSAL B, with `.claude/plans/*.md` coverage (activation commission, choice (b)). Both are now in `.claude/CLAUDE.md` and `.claude/settings.json`.
+> - **Live-verified route:** plan mode saves the plan with **`Write` → `.claude/plans/<generated>.md`**. A real hook received it, and the reminder reached the model without blocking (Claude Code 2.1.332; two disposable sessions; EKS-85 story, "Stage 1").
+> - **Not live-verified:** `ExitPlanMode` (it does not exist in non-interactive sessions). It stays registered as **best effort**: silent if its payload differs, and never blocking (R-85a).
+> - **Still L1:** an instruction plus a reminder, not enforcement. Nothing observes whether a briefing was read or applied.
 
 ## Purpose
 The engineering agent obtains an Engineering Briefing for the scope it is about to change **before** it plans, and its plan says so. That means one of:
@@ -95,47 +98,48 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q -p no
 - **An `Edit` to a plan file is not checked**, because an Edit carries only a fragment. Only `ExitPlanMode` and a whole-file `Write` are checked.
 - **A referenced refusal is reminded every time**, even when the plan already reports it. This is redundant, not wrong.
 - **A recorded id proves only that a briefing was prepared in this repository's log.** It does not prove the briefing fits the plan's scope, or that anyone read it.
-- **ExitPlanMode payload shape:** the plan text is read from `tool_input.plan`. If a Claude Code version carries it elsewhere, the hook stays **silent** and never blocks. Recorded as residual R-85a.
+- **ExitPlanMode payload shape (unverified live):** the plan text is read from `tool_input.plan`. If a Claude Code version carries it elsewhere, the hook stays **silent** and never blocks (R-85a). The live-verified route is `Write` to `.claude/plans/*.md`.
+- **The check is easy to satisfy** (review NF85-5):
+  - any recorded id silences it, whatever the plan's scope;
+  - ids are visible to anyone with the log;
+  - anyone can append a "prepared" line;
+  - any skip reason is accepted.
 
-## Administrator instructions
-These take effect **only after the Principal approves the proposals below**.
+  It catches a forgotten line or an invented id, nothing more. EKS-96 (precision fixes) is **deferred**.
+- **Markdown forms:** the line must be plain text on its own line. Numbered-list, heading, quote and table forms are not recognised (R-85g).
+- **The hook fires on every `Write`.** It starts Python once, about 90 ms, and stays silent unless the path matches a plan glob.
 
-- **Enable:**
-  1. Add the PreToolUse entry (proposal B) to `.claude/settings.json`.
-  2. Add the instruction (proposal A) to `.claude/CLAUDE.md`.
-  3. Commit both together.
-- **Disable for a session or shell:** `export EKS_BRIEFING_HOOK=off`. The hook then prints nothing and exits 0.
-- **Disable permanently / roll back:** remove the PreToolUse entry, and revert the instruction commit.
+## Administrator instructions (active since 2026-11-27)
+- **What is registered:**
+  - In `.claude/settings.json` → `hooks.PreToolUse`, one entry with matcher `ExitPlanMode|Write`:
+    ```
+    python3 "$CLAUDE_PROJECT_DIR"/scripts/knowledgeos/governance/engineering_path/eks_path.py briefing-reminder \
+      --observations "$CLAUDE_PROJECT_DIR"/engineering/verification/observations/briefing.jsonl \
+      --repo-root "$CLAUDE_PROJECT_DIR" --plan-glob 'docs/plans/*-plan.md' --plan-glob '.claude/plans/*.md' || true
+    ```
+  - The existing hooks are unchanged.
+  - The instruction is in `.claude/CLAUDE.md`, EP-01 section, directly after the EKS-77 risk-tier paragraph.
+- **Disable for a session or shell:** `export EKS_BRIEFING_HOOK=off`. The hook prints nothing and exits 0.
+- **Disable permanently / roll back:** remove that PreToolUse entry and the instruction paragraph (or revert the activation commit).
 - **Failure signals:**
-  - The hook never blocks. If Python is missing, the `|| true` keeps it non-blocking.
-  - No reminder ever appearing for plans without the line means the hook is not registered, is switched off, or the payload shape changed (R-85a).
-- **Log:** `engineering/verification/observations/briefing.jsonl` is written by `npm run eks:briefing` only (guide 02).
+  - The hook never blocks: it always exits 0, and if Python or the project directory is missing, `|| true` keeps it 0.
+  - No reminder ever appearing for a plan without the line means one of:
+    - the hook is not registered;
+    - it is switched off;
+    - the plan file lies outside the globs;
+    - the payload shape changed.
+- **Observation log:**
+  - `engineering/verification/observations/briefing.jsonl` is **local operational evidence, ignored by git** (Principal decision C; `.gitignore`).
+  - It was untracked with `git rm --cached` on 2026-11-27. The two dry-run records remain in history (commit `70767cec1`) and in the local file.
+  - It is written only by `npm run eks:briefing` (guide 02); the hook only reads it.
+  - **Each clone or worktree has its own log.** A briefing obtained in another worktree is unknown to this one, so the hook would report its id as unknown (R-85f).
+- **Packages:** the only package is the **non-authoritative** Membership pilot. Other contexts are refused (`MISSING_PACKAGE`) until real packages exist (Q1; R-85e).
 
-## PROPOSAL A — `.claude/CLAUDE.md` text (NOT ACTIVE; awaiting Principal approval, D-S3-5)
-To be inserted in the EP-01 section, directly after "Risk tier before planning (EKS-77 …)":
-
-> **Engineering Briefing before planning (EKS-85; L1 instruction, not enforcement).** When you plan a product change, after naming the files you intend to change:
-> 1. Obtain a briefing for that scope: `npm run eks:briefing -- --package <knowledge package> --path <path> [--path …] --task "<task>"` (or `--context` / `--ref`). The only package today is the **non-authoritative** Membership pilot (`docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`). Other scopes are refused; that is expected.
-> 2. Record it in the plan on its own line, `Engineering briefing: <briefing_id> (<outcome>; scope: <arguments used>)`, and state how its decisions, gaps and conflicts shape the plan. An item's authority is what its source states; *critical* is not authority. Read the source of every critical item you rely on.
-> 3. On a refusal, report it with its reason and **do not invent architectural answers** for that scope; ask, or consult the governing record.
-> 4. If you do not obtain one, write `Engineering briefing: skipped — <reason>`.
->
-> A recorded briefing shows that it was prepared, not that it was read. How-to: `developer_guide/eks_briefing/04_agent_integration.md`.
-
-## PROPOSAL B — `.claude/settings.json` hook registration (NOT ACTIVE; same approval gate)
-Add to `hooks.PreToolUse`:
-```json
-{
-  "matcher": "ExitPlanMode|Write",
-  "hooks": [{
-    "type": "command",
-    "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/knowledgeos/governance/engineering_path/eks_path.py briefing-reminder --observations \"$CLAUDE_PROJECT_DIR\"/engineering/verification/observations/briefing.jsonl --repo-root \"$CLAUDE_PROJECT_DIR\" --plan-glob 'docs/plans/*-plan.md' || true"
-  }]
-}
-```
+## ACTIVE TEXT A′ — `.claude/CLAUDE.md` (approved 2026-11-27)
+The exact text is in `.claude/CLAUDE.md` ("Engineering Briefing before planning (EKS-85 …)"). It was reproduced from the independent review (`docs/eks/architecture/brainstorming/20261128-0800-eks-85-independent-review.md`) with the date filled in. **The superseded PROPOSAL A was not activated** (NF85-1: it produced refusals for real Membership work).
 
 ## Traceability
 - **Story:** EKS-85 (S3.4).
-- **Commission:** "Principal DDD Architect Commission — AUTHORISE EKS-85" (2026-11-28); EKS-84 waived for sequencing.
+- **Commissions:** "Principal DDD Architect Commission — AUTHORISE EKS-85" (EKS-84 waived for sequencing); "EKS-85 Activation" (Stage 1); "EKS-85 Stage 2 Activation" (choice (b)), 2026-11-27.
 - **Decisions:** DEC-1 §10 (L1); D-S3-3 (pilot non-authoritative); D-S3-5 (CLAUDE.md gate).
-- **Commits:** RED `c816ed2f0`; GREEN, see the EKS-85 story.
+- **Commits:** RED `c816ed2f0`; GREEN `70767cec1`; Stage 1 evidence `4c0cf48ba`; activation, see the EKS-85 story.

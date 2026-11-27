@@ -1,6 +1,17 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-85 DONE (built, tested, NOT active): agent integration at L1; awaiting the Principal's approval of the CLAUDE.md text and the hook registration (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): EKS-85 ACTIVE AT L1: briefing instruction (A′) in `.claude/CLAUDE.md`, non-blocking plan-time reminder hook in `.claude/settings.json`, local briefing log git-ignored (CURRENT)
+
+- **Principal choice (b):**
+  - the live-confirmed `Write → .claude/plans/*.md` route is the contract;
+  - ExitPlanMode is best effort and unverified (R-85a);
+  - EKS-96 is deferred.
+- **Activation:** A′ verbatim after the EKS-77 paragraph; one new PreToolUse entry (existing hooks unchanged); `.gitignore` rule; the log untracked (`git rm --cached`; history and local file kept; Principal answer).
+- **Verified:** 330 tests; guards 11; the active command on 9 cases (all rc 0; log unchanged); `git check-ignore` effective.
+- **Activation review:** in progress. The stop rule applies.
+- **Next (Principal):** accept the activation; then **PKS package supply** (Q1: location, authority, ownership, maintenance, promotion) → the first authoritative package → EKS-84 → the canonical LCOM4 decision → EKS-86 → EKS-87. Nothing further is authorised.
+
+## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-85 DONE (built, tested, NOT active): agent integration at L1; awaiting the Principal's approval of the CLAUDE.md text and the hook registration
 
 - **EKS-85 (authorised; EKS-84 waived for sequencing):**
   - RED `c816ed2f0` → GREEN `70767cec1`;
