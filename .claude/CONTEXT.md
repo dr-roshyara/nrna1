@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): EKS-73 CLOSED; EKS-75 Stage 1 DONE (plan + RED); Stage 2 awaits a go
+
+- **EKS-73 CLOSED** by the Principal DDD Architect: *supportive on delivery, mixed on application; no adoption.* No further trials.
+- **EKS-75 Stage 1:** defect verified (absolute, `..` and outside paths fail open); plan `docs/plans/20261127-1540-eks-75-classifier-absolute-paths-plan.md`; 9 RED tests committed as strict `xfail` + 2 regression guards; suite 91 passed / 9 xfailed; calibration 74/74.
+- **Next (Principal):** Stage 2 go (fix in the adapter layer, remove the xfail markers, guide + README). PBDIGIT-415/417 deferred; DB-4 + I-6 go still open; the five-role operating-model question is a separate future review.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-73 variance check DONE; awaiting the Principal
 
 - **Report:** `docs/eks/architecture/brainstorming/20261127-1520-eks-73-variance-check-report.md`.

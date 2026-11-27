@@ -63,9 +63,9 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-70](EKS-70-fresh-review-for-pilot-readiness.md) | Fresh independent review of EKS-58 and EKS-59 for advisory-pilot readiness | **DONE** 2026-11-27 · ACCEPTANCE pending | verification (read-only) |
 | [EKS-71](EKS-71-minimum-corrections-for-advisory-pilot.md) | Minimum corrections for advisory-pilot readiness; EKS/PKS boundary; `pks/` under R-101 | **DONE** 2026-11-27 | correction + boundary (TDD) |
 | [EKS-72](EKS-72-engineering-path-adjustments-from-two-pilots.md) | Engineering-path adjustments from two pilots (one-approval model, quieter R2/R3 guidance, live frontend-ballot rule) | **DONE** 2026-11-27 | engineering-path calibration (TDD) |
-| [EKS-73](EKS-73-contextual-engineering-guidance-experiment.md) | Contextual engineering guidance experiment (PKS + EKS context vs the normal pathway) | **RUN 1 + VARIANCE CHECK DONE** 2026-11-27 · awaiting the Principal (close or one prospective trial) | validation experiment (no tooling) |
+| [EKS-73](EKS-73-contextual-engineering-guidance-experiment.md) | Contextual engineering guidance experiment (PKS + EKS context vs the normal pathway) | **CLOSED** 2026-11-27: supportive on delivery, mixed on application; no adoption | validation experiment (no tooling) |
 | [EKS-74](EKS-74-lcom4-measurement-availability.md) | LCOM4 measurement availability (computed on commit, not stored or delivered) | **DEFERRED** until EKS-73 is reviewed | observation-pipeline defect (candidate) |
-| [EKS-75](EKS-75-classifier-absolute-paths-fail-open.md) | The risk classifier fails open on absolute paths (R1 instead of R3) | **OPEN** · recorded, not authorised | engineering-path defect (TDD when authorised) |
+| [EKS-75](EKS-75-classifier-absolute-paths-fail-open.md) | The risk classifier fails open on absolute paths (R1 instead of R3) | **STAGE 1 DONE** 2026-11-27 (plan + RED) · Stage 2 awaits a go | engineering-path defect (TDD) |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 
