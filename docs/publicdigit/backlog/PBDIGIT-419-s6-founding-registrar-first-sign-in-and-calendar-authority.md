@@ -54,7 +54,9 @@
   - Identity + Platform unit 227 OK; Identity + Platform PostgreSQL 219 OK (evidence `23`).
 - [x] GB-1 plan approved and implementation authorised (**D-431**, story PBDIGIT-420). **GB-1 DONE** (D-432, merge `ff7adc131`)
 - [x] **Plan Rev 2 written** (§14 of the S-6 plan): S-6c-1 (founding step 6), S-6c-2 (synthetic-pilot command), S-6e-1 (published `FoundingRegistrarQuery` + the Organisation adapter), S-6e-2 (the registrar's calendar page). Decisions asked: Q-1, Q-4 … Q-8. **Not approved; no S-6c or S-6e code authorised**
-- [ ] Rev 2 approved → S-6c-1 … S-6e-2 implemented → accepted → merged
+- [x] Rev 2 **approved (D-433)**; S-6c-1 authorised
+- [ ] S-6c-1 implemented → reviewed → accepted → merged
+- [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
 - [ ] Implementation (needs the approved plan)

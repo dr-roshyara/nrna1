@@ -2,7 +2,7 @@
 
 **Status:**
 - **Rev 1 APPROVED (D-429, 2026-11-27).** S-6a accepted and merged (D-430); GB-1 accepted and merged (D-432); S-6d authorised, not started.
-- **Rev 2 (2026-11-27, §14 below): CANDIDATE, NOT APPROVED.** It plans S-6c and S-6e and asks the Principal Q-1 and Q-4 … Q-8. **No S-6c or S-6e code is authorised.**
+- **Rev 2 (2026-11-27, §14 below): APPROVED (D-433)** with Q-1 = A and Q-4 … Q-8 = (a). **S-6c-1 is authorised** (development and test, test-first); S-6c-2, S-6e-1 and S-6e-2 each need their own go.
 **Story:** PBDIGIT-419 · **Master plan:** rev 4 (D-411) slice S-6, amended by D-423 (minimum target), D-427 and D-428 (DB-4 resolved) · **Register row:** FWJ-S6
 
 ## 1. Objective
