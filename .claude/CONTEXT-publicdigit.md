@@ -9,7 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-11-27, latest, Session A): **D-423 minimum target; P2 ACCEPTED (D-424) and MERGED (`c18cdf2e1`); P3b split (D-425), P3b-1 in progress**
+## 📍 UPDATE (2026-11-27, latest, Session A): **D-426: P3b deferred in full (PBDIGIT-418); PBDIGIT-416 DONE; the calendar code for the minimum target is complete**
+- **D-426:** P3b-1 is deferred together with P3b-2, because nothing in the minimum target consumes it. Consumers take `GovernanceDays::dayOf(OrganisationCalendarQuery::today())` within their own slices.
+- **Next gate: DB-4** (name the pilot organisation and accept its D-200 (4) risk), then I-6, then S-6 with D-416. **No implementation is authorised.** **Next free: D-427, PBDIGIT-419.**
+- **Pending cleanup (needs a go):** the worktrees `../nrna1-pl13-p3a` and `../nrna1-pl13-p2`.
+
+### Earlier: D-423 minimum target; P2 ACCEPTED (D-424) and MERGED (`c18cdf2e1`); P3b split (D-425)
 - **D-423:** the minimum target is Membership → Newsletter → a root-level knowledge-sharing Forum (amends D-411 §8 and D-351's order). Source: the minimum target dependency audit.
 - **P2:** accepted, merged and verified in the main tree (Architecture only the 4 known failures; PostgreSQL 117 + 256 OK).
 - **D-425:** P3b-1 (Governance `OrganisationDays.today`) authorised; P3b-2 (the `UnitsAsAt` existence boundary) deferred.

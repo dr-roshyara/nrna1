@@ -9,6 +9,7 @@
   - **P3b-1:** Governance's `OrganisationDays::today` only (port, adapter over `OrganisationCalendarQuery::today()` and `GovernanceDays`, binding, baseline). **Authorised for development and test.**
   - **P3b-2:** the two-phase `UnitsAsAt` (§3 P3b), `existenceStart`, and the refusals `ExistenceNotEstablished` / `BeforeEstablishedExistence`. **DEFERRED; not in the minimum target (D-423).** The §3 P3b text below stays as the design for P3b-2.
   - **Until P3b-2:** D-336's restriction stays unenforced by the interim adapter, as D-336 (2) documents.
+- **D-426 (2026-11-27) amends D-425: P3b-1 is DEFERRED too.** No code was written. It has no consumer in the minimum target, since Communication and Deliberation take `GovernanceDays::dayOf(OrganisationCalendarQuery::today())` through published contracts, within their own slices. **All of P3b moves to PBDIGIT-418.** **The plan is COMPLETE for P1, P3a and P2**; its §3 P3b text stays as the design for PBDIGIT-418.
 - *(Note from the review follow-up, P3a-2: I-2's exemption for `DateOrdinal` is not used. That file contains nothing the guard forbids, so the guard scans it; an exemption is a permission, not an obligation.)*
 
 *(Until 2026-11-27 this plan was a candidate: "CANDIDATE — NOT ACCEPTED — IMPLEMENTATION NOT AUTHORISED".)*
@@ -525,8 +526,8 @@ The answers are Governance-owned types: `Day`, plus `Recorded(Day)` / `NotRecord
     - **The repository does not itself check a non-increasing `effective_from`:** the domain's `change()` refuses it before, and the trigger after (P2-9).
 - [x] P2 accepted (**D-424**, 3e2f8ae32) and merged (`c18cdf2e1`, `--no-ff` of `28fd4624e`; conflict only in `.claude/CONTEXT-publicdigit.md`, both entries kept); main-tree verification in evidence `25`
 - [x] P3b split (**D-425**): P3b-1 go given 2026-11-27; P3b-2 deferred
-- [ ] P3b-1 implemented → reviewed → accepted → merged
-- [ ] P3b-2 (deferred; needs its own go)
+- [x] P3b-1 **deferred by D-426** (no consumer in the minimum target; no code written)
+- [x] P3b-1 and P3b-2 moved to **PBDIGIT-418** (needs its own go); PBDIGIT-416 closed DONE for P3a and P2
 
 ## 14. First-review findings (F-1 … F-12) → resolution (Rev 2; Rev 2.1 / 2.2 changes marked)
 | Finding | Resolution | Where |

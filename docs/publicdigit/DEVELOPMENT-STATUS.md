@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `8ad918cf6` (2026-11-27): docs(eks): DEC-1 revision 3.2 records the Principal DDD Architect's residual concerns: effective primary input for v1 resolution, rule vs maintenance failure in the critical-extract falsifier, Membership pilot as a draft validation instance, EP-02 ownership before S2, commission/ratification process observation; standing integration check (extends P-9); decision form as practice, not a standard |
-| Commits | 335 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 24 (count only) |
-| Next free decision number | D-425 |
-| Backlog items | 263: open 167 · done 63 · other 33 |
+| HEAD | `4d165e7d9` (2026-11-27): docs(eks): S1 measurement baseline MS-1..MS-5b at HEAD 8ad918cf6: automated recall not measurable (history 0/3 vs 3/3 card), no pre-plan classification yet, 725 local test runs vs CI effectively absent, 9 corrections by type, LCOM4 x3, ~1 MB context with ~2 KB delivered (EKS-79) |
+| Commits | 337 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 31 (count only) |
+| Next free decision number | D-427 |
+| Backlog items | 264: open 166 · done 64 · other 34 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -154,7 +154,7 @@
   - Architecture: 415 tests, only the 4 known PBDIGIT-358 failures;
   - Organisation unit 88 OK; Governance unit 621 OK;
   - PostgreSQL: P2 + Governance 117 OK, Membership 256 OK.
-- [ ] **P3b-1** (Governance `OrganisationDays.today`; D-425): go given 2026-11-27, in progress. **P3b-2 (the `UnitsAsAt` existence boundary) deferred**
+- [x] **P3b deferred in full** (D-425, then **D-426**): P3b-1 has no consumer in the minimum target, and no code was written. Both parts move to **PBDIGIT-418**. **PBDIGIT-416 is DONE.** **The calendar code the minimum target needs is complete** (P1, P3a, P2). Consumers compute `GovernanceDays::dayOf(OrganisationCalendarQuery::today())` within their own slices.
 - ~~Principal accepts or rejects the plan~~ (done: D-421) · ~~Separate go per slice~~ (P3a given; P2 and P3b still open, above)
 
 **In parallel: DB-4 (C-1)**
@@ -246,6 +246,8 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (PBDIGIT-416 → DONE; Session A): D-426 recorded.** P3b-1 is deferred together with P3b-2, because it has no consumer in the minimum target. P3b moves to the new **PBDIGIT-418**, and PBDIGIT-416 is closed DONE for P3a and P2. The calendar code for Membership → Newsletter → root forum is complete. **Next gate: DB-4** (name the pilot organisation and accept its D-200 (4) risk), which unblocks I-6, S-6 and D-416. Documentation only; no code.
 
 - **2026-11-27 (PBDIGIT-416; Session A): PL-13 P2 implemented test-first in a worktree** (branch `organisation/pl13-p2-calendar-store`).
   - **What:** the Organisation calendar store in each organisation's own database (migration `…_500100`, append-only, `organisation_identity` foreign keys); IANA rules; the database clock (D-418); `today()`; `OrganisationServiceProvider` (`CalendarAuthority` NOT bound).

@@ -1,6 +1,6 @@
 # PBDIGIT-416: PL-13 P2/P3 — the Organisation calendar store, the date ↔ Day conversion and the existence boundary (gate GB-3)
 
-**Status:** OPEN (created 2026-11-27 by Session A) · `READY_FOR_AUTHORISATION` (plan Rev 2.3 **accepted**, D-421; port contract D-420) · **Implementation NOT authorised:** P3a, P2 and P3b each need their own go. · **Contexts:** Organisation (owner of the calendar facts), Governance (consumer) · **Kind:** story (first working journey, gate GB-3 of the master plan rev 4, D-411)
+**Status:** **DONE** (2026-11-27) for its delivered scope: P3a (D-422, merged `3ef8b165b`) and P2 (D-424, merged `c18cdf2e1`). **P3b (P3b-1 and P3b-2) is deferred by D-425 and D-426 and moved to PBDIGIT-418.** (Created 2026-11-27 by Session A; plan Rev 2.3 accepted, D-421; port contract D-420.) · **Contexts:** Organisation (owner of the calendar facts), Governance (consumer) · **Kind:** story (first working journey, gate GB-3 of the master plan rev 4, D-411)
 
 ## Business need
 - **The organisation's calendar:** an organisation's governance acts happen on the organisation's own calendar days.
@@ -48,8 +48,9 @@
 - [x] P2 go (the Principal, 2026-11-27) → **implemented and tested in worktree branch `organisation/pl13-p2-calendar-store`** (guide `organisation/03`; evidence `docs/publicdigit/organisation/evidence/2026-11-27-pl13-p2/`)
 - [x] P2 independent review: ACCEPT WITH CHANGES; P2-1 … P2-10 fixed in the worktree (TRUNCATE refused; exact-rule schema tests; clock planted fault; narrowed error classes)
 - [x] P2 **accepted (D-424)** and **merged** (`c18cdf2e1`); main-tree verification: Architecture only the 4 known failures; PostgreSQL P2 + Governance 117, Membership 256 OK (evidence `25`). **P2 is DONE.**
-- [ ] **P3b-1** (Governance `OrganisationDays.today`; D-425 splits P3b): go given 2026-11-27 → implemented → accepted → merged
-- **P3b-2** (the two-phase `UnitsAsAt` existence boundary, D-420): **DEFERRED by D-425**. Not in the minimum target (D-423); it needs its own later go. The story can close once P3b-1 is done, with P3b-2 moved to its own backlog item
+- [x] **P3b-1** (Governance `OrganisationDays.today`; D-425 split P3b): go given 2026-11-27, then **DEFERRED by D-426** before any code was written. It has no consumer in the minimum target: Communication and Deliberation compute the day as `GovernanceDays::dayOf(OrganisationCalendarQuery::today())` through published contracts, within their own slices.
+- [x] **P3b-2** (the two-phase `UnitsAsAt` existence boundary, D-420): **DEFERRED by D-425**.
+- [x] **P3b (both parts) moved to PBDIGIT-418.** **Story closed DONE** for P3a and P2. The calendar code the minimum target needs is complete (P1, P3a, P2; D-426 (2)).
 
 **Not in scope:**
 - the manifest update (PBDIGIT-414);
