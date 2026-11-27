@@ -55,7 +55,21 @@
 - [x] GB-1 plan approved and implementation authorised (**D-431**, story PBDIGIT-420). **GB-1 DONE** (D-432, merge `ff7adc131`)
 - [x] **Plan Rev 2 written** (§14 of the S-6 plan): S-6c-1 (founding step 6), S-6c-2 (synthetic-pilot command), S-6e-1 (published `FoundingRegistrarQuery` + the Organisation adapter), S-6e-2 (the registrar's calendar page). Decisions asked: Q-1, Q-4 … Q-8. **Not approved; no S-6c or S-6e code authorised**
 - [x] Rev 2 **approved (D-433)**; S-6c-1 authorised
-- [ ] S-6c-1 implemented → reviewed → accepted → merged
+- [x] S-6c-1 sub-steps 1–4 implemented test-first on branch `platform/s6c1-founding-step-6` (worktree `../nrna1-s6c1`, base `7cacda7e2`):
+
+  | Sub-step | Commit | What |
+  |---|---|---|
+  | 1 | `6e0522d9d` | the application sequence |
+  | 2 | `7bb568f24` | code delivery and the synthetic gate |
+  | 2b | `c984e6774` | the git-ignored code directory |
+  | 3 | `e81743258` | the step log |
+  | 4 | `64dcb8e03` | the cross-context adapters, the `--founding-records` mode, the end-to-end test, 11 baselined import exceptions, guide `platform/16` |
+
+  **Tests:**
+  - end-to-end 4 OK; regression Platform + Identity + Governance PostgreSQL 323 OK;
+  - unit 630 OK; worktree Architecture: no failures;
+  - planted faults F1 … F7 caught.
+- [ ] S-6c-1 sub-step 5 (evidence, close-out) → independent review → acceptance → merge
 - [ ] S-6c-2, S-6e-1, S-6e-2 (each needs its own go)
 - [x] GB-1 plan written: `docs/plans/20261127-1900-gb1-governance-filed-documents-plan.md` (story PBDIGIT-420); awaiting approval
 - [ ] S-6d implemented → reviewed → accepted → merged
