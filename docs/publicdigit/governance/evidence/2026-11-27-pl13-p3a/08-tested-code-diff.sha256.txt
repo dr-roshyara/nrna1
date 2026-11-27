@@ -1,0 +1,9 @@
+Tested files (untracked, under app/ and tests/):
+app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php
+tests/Architecture/GovernanceDayConversionGuardTest.php
+tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php
+Tracked changes under app/ and tests/: 0
+Hash (locale en_US.UTF-8):
+f0a640d46ab4de4698f89a99fb4b25261539b4de02f3cb4f7d50958d94021932  -
+Reproduced:
+f0a640d46ab4de4698f89a99fb4b25261539b4de02f3cb4f7d50958d94021932  -

@@ -1,0 +1,16 @@
+Planted fault (Session A, by a manual edit): GovernanceDays::MARCH_FIRST_OF_YEAR_ZERO_TO_DAY_ZERO 306 -> 305 (every dayOf result +1, dateOf shifted).
+25:    private const MARCH_FIRST_OF_YEAR_ZERO_TO_DAY_ZERO = 305;   // 0000-03-01 … 0001-01-01
+1) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_day_zero_is_the_first_of_january_of_year_one
+2) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_the_unix_epoch_is_day_719162
+3) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "ordinary date
+4) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "leap day, div
+5) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "leap day, div
+6) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "first leap da
+7) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "day after a c
+8) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "Gregorian ref
+9) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_dates_agree_with_the_oracle_both_ways with data set "last day of a
+10) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_the_last_supported_date
+11) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_over_the_first_years_and_their_leap_days
+12) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_around_century_and_quadricentennial_boundaries
+13) Tests\Unit\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDaysTest::test_round_trip_sampled_across_the_whole_range
+Tests: 27, Assertions: 32, Failures: 13.

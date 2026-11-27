@@ -1,0 +1,9 @@
+Review P3a-6: the post-commit recipe reproduces the pre-commit hash of 08.
+Command: bash docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/tested-diff-hash-committed.sh 4c1044dd7 5cf82b87e
+f0a640d46ab4de4698f89a99fb4b25261539b4de02f3cb4f7d50958d94021932  -
+Recorded in 08:
+f0a640d46ab4de4698f89a99fb4b25261539b4de02f3cb4f7d50958d94021932  -
+
+The follow-up commit's tested code (the guard test changed) is hashed after that commit with:
+  bash docs/publicdigit/governance/evidence/2026-11-27-pl13-p3a/tested-diff-hash-committed.sh 4c1044dd7 <follow-up commit>
+Its value is recorded in the final report and, for merge, recomputed by the merge check.

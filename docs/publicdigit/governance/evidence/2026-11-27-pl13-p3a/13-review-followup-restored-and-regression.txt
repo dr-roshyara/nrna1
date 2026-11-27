@@ -1,0 +1,9 @@
+Restored (manual edit: DateOrdinal removed again). DateOrdinal entries in the guard's ALLOWLIST: 0
+
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php tests/Architecture/GovernanceDayConversionGuardTest.php tests/Architecture/GovernanceOrganisationalPurityTest.php
+OK (42 tests, 11502 assertions)
+
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Application/Organisational tests/Unit/Contexts/Governance/Domain tests/Unit/Contexts/Governance/Infrastructure/Organisational
+OK (621 tests, 13498 assertions)
+
+Production code unchanged since 5cf82b87e (files changed under app/): 0

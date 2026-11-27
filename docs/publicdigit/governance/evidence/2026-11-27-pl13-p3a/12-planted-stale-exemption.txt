@@ -1,0 +1,4 @@
+Planted fault for P3a-2 (manual edit): DateOrdinal re-added to the allowlist. Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/GovernanceDayConversionGuardTest.php
+1) Tests\Architecture\GovernanceDayConversionGuardTest::test_every_allowlisted_file_still_needs_its_exemption
+stale exemption: app/Contexts/Membership/Infrastructure/Organisational/DateOrdinal.php no longer contains anything the guard forbids
+Tests: 10, Assertions: 37, Failures: 1.

@@ -1,0 +1,8 @@
+Restoration (manual edit 305 -> 306). Hash check against the pre-fault hashes:
+app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php: OK
+tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php: OK
+tests/Architecture/GovernanceDayConversionGuardTest.php: OK
+No residue of the planted value:
+0
+Restored run:
+OK (32 tests, 11473 assertions)

@@ -1,0 +1,8 @@
+Correction before GREEN (Session A, 2026-11-27): the RED run (01-red.txt, failure 14) showed the guard detecting
+  app/Contexts/Membership/Application/Organisational/Ports/StorableValidTime.php: offset 719_162 on line 25
+The allowlist named that file under Membership/Infrastructure/Organisational (wrong directory; the plan names it without a path).
+Corrected to Membership/Application/Organisational/Ports/StorableValidTime.php. The reason is unchanged: Membership's 1970-based storage bound
+(EP-Q6 = T1), not a Governance Day. No production code was written. Re-run of the guard only:
+1) Tests\Architecture\GovernanceDayConversionGuardTest::test_the_canonical_conversion_and_every_allowlisted_file_exist
+the guard names a file that does not exist (stale guard): app/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDays.php
+Tests: 5, Assertions: 11, Failures: 1.

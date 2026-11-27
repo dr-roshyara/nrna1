@@ -1,0 +1,24 @@
+Review P3a-7 (Session A, 2026-11-27): the commands behind 03 and 06, and the corrected label in 07.
+The committed files 00a … 09 are kept unchanged (their SHA256SUMS entries stay valid); this file completes them.
+All commands run from the worktree root of branch governance/pl13-p3a-governance-days; no .env, no database.
+
+03-green.txt (37 tests, 11 479 assertions = 27 conversion + 5 guard + 5 purity tests):
+  php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php \
+    tests/Unit/Contexts/Governance/Application/Organisational/PublishedLanguage/GovernanceDaysTest.php \
+    tests/Architecture/GovernanceDayConversionGuardTest.php \
+    tests/Architecture/GovernanceOrganisationalPurityTest.php
+
+06-governance-organisational-unit-regression.txt (621 tests):
+  php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php \
+    tests/Unit/Contexts/Governance/Application/Organisational \
+    tests/Unit/Contexts/Governance/Domain \
+    tests/Unit/Contexts/Governance/Infrastructure/Organisational
+
+07-architecture-suite-after.txt:
+  command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
+  label correction: the line "New P3a guard in the suite: 0" means
+    "GovernanceDayConversionGuardTest failures or errors in the suite: 0"
+  (it counted the guard's appearances in the failure/error list, which lists only failing tests).
+  The same count, correctly labelled, is in 14-review-followup-architecture-suite.txt.
+
+From 10 onwards every evidence file records its exact command at the top.
