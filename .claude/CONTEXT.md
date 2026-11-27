@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-27, EKS): foundational architecture discovery delivered (read-only)
+
+- **Report:** `docs/eks/architecture/brainstorming/20261127-1700-eks-foundational-architecture-discovery.md`.
+- **Finding:** no ratified "EKS" architecture; the decided base is the **AI Engineering Platform** (ADR-AIP-01 Baseline v1.0 = `engineering/architecture/baseline/Phase-02-Domain-Model.md`; AIP-02 "solely PublicDigit"; AIP-03 BC-7). BC-2 bootstrap and BC-1 packages do not deliver task knowledge; Tier-1 step gates not executable; CI idle since the last push (2026-11-16, 318 commits).
+- **Next (Principal):** S-1 decide what EKS denotes vs AIP-02 (product independence); S-2 get CI running (push is the Principal's act); S-3 validate EKS-77; then S-4 packages through the bootstrap.
+
 ## 📍 UPDATE (2026-11-27, EKS): EKS-77 DONE — classifier connected to the planning instructions
 
 - `.claude/CLAUDE.md` now tells every session: classify intended paths before planning (`npm run engineering-path:classify -- <paths>`), record the tier, act on it (R3 needs human approval), reclassify on scope change; the plan contents gain a **Risk tier** item. Instruction level only (methodology-freeze exception, Principal 2026-11-27).
