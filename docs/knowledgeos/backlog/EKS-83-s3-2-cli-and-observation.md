@@ -57,3 +57,8 @@ Make the briefing callable, and record every request as evaluation evidence.
 - **(b)** Capture **which items or sources the agent opened** (source reading versus extract consumption; S3.0 §2), so that S3.6 can tell them apart.
 - **(c)** The CLI builds `ScopeRequest`s. Malformed input is already refused as `INVALID_REQUEST` (EKS-88); the CLI must pass lists, never bare strings.
 - **Output-shape note:** since EKS-88, refusal candidates are `{context, scope}` objects.
+
+## Notes from the EKS-88 review (2026-11-28). Planning only; not authorised
+
+- **NF-9:** the briefing carries every raw value. Unquoted YAML dates or timestamps arrive as date objects, so the CLI's JSON serialisation must handle them, or the package must quote them.
+- **NF-12:** the output's `package` section is the raw package record. The context is at `package.scope.context` (and at the top-level `context`); there is no `package.context`.

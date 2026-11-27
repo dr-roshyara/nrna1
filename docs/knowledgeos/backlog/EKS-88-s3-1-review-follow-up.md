@@ -138,3 +138,11 @@ Make EKS-82's claim "the package is carried unchanged" true, and close the fail-
 - Non-`SourceError` loader exceptions propagate by design.
 - PostgreSQL gates are untouched and not relevant here.
 - The mutation run is a sample of 18 targeted mutants, not exhaustive.
+
+## Independent review (2026-11-28)
+
+`docs/eks/architecture/brainstorming/20261128-0010-eks-88-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human).
+- **RV-1 … RV-11 are verified as fixed or recorded.** RV-1 is confirmed.
+- **New findings are minor or nits:** NF-1, NF-2, NF-4 and NF-8 are minor.
+- **Follow-up:** EKS-89 (not authorised).
+- **NF-10:** the Scope wording "loader exceptions never escape" above is superseded by the stated interpretation: non-`SourceError` loader exceptions propagate. The Principal is to confirm.
