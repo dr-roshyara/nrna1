@@ -103,6 +103,7 @@ G-2 (if self-designation) ──▶ editor bound ──────────�
 
 ## 8. Scope exclusions for Phase 1 (unless a dependency is demonstrated)
 - **Unrelated features:** all Geography features; the Membership Forum; Newsletter S2 and beyond; a general CRM; general identity matching; a universal import platform; analytics.
+  - **Amended by D-423 (2026-11-27):** the minimum target is now Membership → Newsletter → a **root-level knowledge-sharing Forum**. That Forum is no longer excluded; it follows Newsletter Release 1 and needs its own Deliberation-context plan and go. Unit forums, notifications, challenges and wider deliberation stay excluded. The rest of this section is unchanged.
 - **Beyond the journey's needs:** every Governance query, Membership act or calendar feature the journey does not need; full production readiness of every context.
 - **Not here:** fixing the 4 known Architecture failures (tracked, PBDIGIT-358); the legacy newsletter (frozen, D-310, D-312, PBDIGIT-390).
 
