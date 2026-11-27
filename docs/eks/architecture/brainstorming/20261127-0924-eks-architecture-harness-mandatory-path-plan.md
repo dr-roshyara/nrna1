@@ -2,133 +2,157 @@
 
 | Field | Value |
 |---|---|
-| **Type** | Engineering plan (EP-01) · **rev 2** |
-| **Status** | Increments 1–3 **AUTHORISED (advisory only)** by the Principal, 2026-11-27 · Increment 4 **NOT AUTHORISED** |
+| **Type** | Engineering plan (EP-01) · **rev 3** (2026-11-27, evening): synchronised with what was actually delivered and learned |
+| **Status** | Increments 0–2 delivered and corrected; increment 3 replaced by **two real pilots**. **Further EKS increments are DEFERRED** (portfolio review, §9). Increment 4 (blocking) **NOT AUTHORISED** |
 | **Author** | AI (senior DDD architect / requirements engineer). `authority: generated`; never authoritative without human review. |
-| **Sources** | [`20261127_0921_architecture_rules.md`](20261127_0921_architecture_rules.md) (97 lessons) · [`20261127_0920_how_to_implement_architeture_rules_as_standard.md`](20261127_0920_how_to_implement_architeture_rules_as_standard.md) (AEH proposal) |
-| **Review** | [`20261127-0934-eks-mandatory-path-plan-independent-review.md`](20261127-0934-eks-mandatory-path-plan-independent-review.md) (EKS-57). **Its disagreements X-1…X-6 are binding on this rev.** |
-| **Backlog** | `docs/knowledgeos/backlog/EKS-57` … `EKS-65` |
-| **Placement** | **PENDING** (`doc-placement.php` exit 2, cross-product research). Kept here on the Principal's instruction; escalated. |
+| **Sources** | [`20261127_0921_architecture_rules.md`](20261127_0921_architecture_rules.md) (97 lessons, AI summary) · [`20261127_0920_how_to_implement_architeture_rules_as_standard.md`](20261127_0920_how_to_implement_architeture_rules_as_standard.md) (AEH proposal) · the book itself (Principal's copy, consulted for 10 chapters) |
+| **Reviews** | EKS-57 [`…0934…independent-review.md`](20261127-0934-eks-mandatory-path-plan-independent-review.md) (X-1…X-6) · EKS-66 [`…1030…independent-audit.md`](20261127-1030-eks-58-59-independent-audit.md) · EKS-70 [`…1120…fresh-review-pilot-readiness.md`](20261127-1120-eks-58-59-fresh-review-pilot-readiness.md) |
+| **Backlog** | `docs/knowledgeos/backlog/EKS-57` … `EKS-72` |
+| **Placement** | **PENDING** (`doc-placement.php` exit 2, cross-product research). Kept here on the Principal's instruction |
 
 ---
 
-## 1. Objective
+## 1. Objective (rev 3 wording)
 
-Make the EKS engineering path **mandatory and proportionate** for every change to PublicDigit. **Do not build a second governance system.** Existing EKS capabilities stay authoritative. New tooling **reports** first (pilot) and **blocks** only after trust, governance and evidence prerequisites are met.
+Make the engineering path **mandatory and proportionate** for every PublicDigit change, so that the **real problem is found before a change is called done**, without building a second governance system and without the path competing with product work.
 
-## 2. Two problems, kept apart
+**What "mandatory" means today, honestly:**
+
+| Level | What enforces it | Status |
+|---|---|---|
+| **1. Practice** | The Principal approves every change under the **one-approval model** (guide `engineering_path/04`): `classify` → EP-01 plan per tier → test-first → evidence → commit | **in use** (pilots 1 and 2) |
+| 2. Advisory automation | CI warn-only `check` (EKS-60/61) | **deferred** (§9) |
+| 3. Blocking enforcement | CI/pre-push gate with verified approval (EKS-64) | **blocked**: trusted approval (EKS-62), workflow-state boundary (EKS-63), D-2, ARB text (EKS-65) |
+
+**Lesson behind this wording (pilots and portfolio review):** the path is valuable for doing a change *right*; it does **not** choose the *right change*. That choice belongs to the Principal, informed by the Architecture-for-Flow maps and the strategic portfolio review.
+
+## 2. Two problems, kept apart (unchanged from rev 2)
 
 | | Problem A: architectural **reasoning** | Problem B: development **governance** |
 |---|---|---|
-| Question | Do developers and agents make good architectural decisions? | Does every change follow the required path within its authorised scope? |
-| Nature | Judgment | Mostly deterministic |
-| Delivered as | Principle registry (guidance) · `engineering-path` skill · EP-02 review dimensions | Classifier · contract validator · scope reconciliation · CI / git checks |
-| **Claim boundary** | **Never claims enforcement.** | **Proves record-format and file-scope facts only. Never proves good design, honest authorship or genuine approval.** |
+| Delivered as | principle registry (reference only); review questions | classifier, calibration check, EP-01 plans, one-approval model |
+| **Claim boundary** | **Never claims enforcement.** The 97 lessons inform judgment; they are **not a compliance checklist** (Principal, 2026-11-27) | **Proves file-location and record-format facts only.** Never proves good design, honest authorship or genuine approval |
 
-## 3. Background (verified)
+## 3. What changed since rev 2 (each change is evidenced)
 
-See review §2. In short:
-- The standards, the process (EP-01/02/03), the Operating Loop and a state machine already exist.
-- Of 15 Claude hook entries, 2 block.
-- Husky git hooks are active, and pre-push is a hard gate.
-- CI runs on GitHub Actions.
-- A hexagonal Python precedent exists: `commit_rule`.
-- Governance constraints: the methodology freeze, "ZERO new hooks", and the `workflow-state.php` Increment 2 boundary.
+1. **EKS/PKS boundary (EKS-71; ruling R-101).** EKS is **product-independent**. PublicDigit's risk rules, calibration evidence and principle mapping moved to **`pks/engineering-path/`**. EKS ships no product data and refuses to classify without it (exit 2). The boundary is guarded by tests; the suite passes outside this repository.
+2. **Audits changed the registry's standing.** The 97-lesson registry **overstated control**: "covered" really meant "a related file exists", and its rationales came from an AI summary rather than the book. Output now says *STRUCTURALLY VALID* and *home exists*. **Decision: keep it as a reference index; do not extend it** (EKS-67 remodel deferred).
+3. **The calibration check replaced real-path tests.** `rules check` verifies PKS's calibration (**74/74**) and that every pinned path exists. Its first run found **5 pinned paths that never existed**.
+4. **Pilots replaced the CI pilot (increment 3).** Two real changes used the path end to end:
+   - **PBDIGIT-396 F-2** (`23fe25383`, frontend, voting);
+   - **PBDIGIT-384** (`61e4de59b`, backend, Membership).
+5. **Calibration from the pilots (EKS-72):**
+   - the one-approval model is the standard working practice;
+   - quieter R2/R3 guidance;
+   - the **live frontend ballot is R2**.
+6. **npm entry points** (product-owned): `engineering-path:classify` / `:rules-check` / `:principles`.
 
-## 4. Scope and non-scope (this run)
+## 4. Scope (rev 3)
 
-**In scope (advisory):** EKS-58 principle registry · EKS-59 classifier · EKS-60 contract and file-scope reconciliation · EKS-61 pilot (CLI `check`/`report`, CI warn-only, skill, guides).
+**Delivered:** EKS-57, 58, 59, 66, 70, 71, 72 (and the npm entry points).
 
-**Out of scope:**
-- Any blocking behaviour.
-- Any new Claude Code hook.
-- Any change to `workflow-state.php` or to ES/EP text.
-- Reviewer agents.
-- Trust design.
+**Deferred:**
+- EKS-60 change contract; EKS-61 CI pilot;
+- EKS-67 registry remodel; EKS-68 observer scope;
+- the remainder of EKS-69 (tier-rule review beyond what EKS-71/72 delivered).
 
-These are EKS-62…65, or deferred until there is evidence.
+**Blocked:** EKS-62 trust · EKS-63 workflow-state · EKS-64 blocking · EKS-65 standards text.
 
-## 5. Design decisions
+**Not to start:** new hooks, new standards, new frameworks, reviewer agents.
 
-| # | Decision | Ref |
+## 5. Design decisions (rev 2 kept; rev 3 status)
+
+| # | Decision | Rev 3 status |
 |---|---|---|
-| DD-1 | Python package `scripts/knowledgeos/governance/engineering_path/`, structured hexagonally: `domain/` (pure, no I/O) · `application/` (use cases) · `adapters/` (yaml, git, cli) · `tests/`. Copies the `commit_rule` layout. | Review X-6, Python condition |
-| DD-2 | PHP EKS tools are consumed through adapters and never rewritten. This run consumes none. | ES-005.4 · X-4 |
-| DD-3 | The **change contract is a workflow artifact**: YAML front-matter on the EP-01 plan. It is linked to commits with the trailer `Change-Contract: <path>`. | Review §2 |
-| DD-4 | **Four scope dimensions** are declared in the contract: `files` · `functional` · `domain` · `operational`. **Only `files` is reconciled by machine.** The others must be present (structure) and are reviewed by humans. | Principal review §4.1 |
-| DD-5 | Rationale is validated for **presence and structure** (drivers ≥ 1, decision refs, alternatives ≥ 2 or `constrained_by`). **Quality is not validated.** | Principal review §4.2 |
-| DD-6 | The contract `status` is a *declared* value. Approval and authorisation fields are reported as **"declared, unverified"** until EKS-62 is decided. **There is no transition engine (X-4).** | Review §6 |
-| DD-7 | Risk tier = the highest tier matched by **config-driven path rules**. A declared tier may be higher than the derived one. A lower tier needs `downgrade_reason`. | rev 1 §5.2 |
-| DD-8 | Enforcement points, in order of trust: **CI** (all contributors) → **git pre-push** (admin opt-in) → **Claude skill** (procedure). The hook count is an implementation decision. | X-5 |
-| DD-9 | Opt-in enforcement switch `EKS_PATH_ENFORCE=1` exists in code but **defaults to off**. Turning it on in shared config is EKS-64 (blocked). | `commit_rule` precedent |
-| DD-10 | Metrics: only deterministic ones (tier distribution per commit; contract coverage of R2/R3 commits; scope deviations). Everything else is UNKNOWN. | X-3 |
-| DD-11 | The 97 lessons live **once**, in `data/principles.yaml`. This plan points to it and does not copy it. | ES-005.4 |
+| DD-1 | Hexagonal Python package `scripts/knowledgeos/governance/engineering_path/` | **delivered**; product-independent (EKS-71) |
+| DD-2 | PHP EKS tools consumed through adapters, never rewritten | holds (none consumed) |
+| DD-3…DD-6 | Change contract (front-matter, four scope dimensions, rationale structure, "declared, unverified") | **deferred** with EKS-60. **In practice the EP-01 plan serves as the contract** (pilots 1 and 2) |
+| DD-7 | Config-driven risk tiers, highest wins | **delivered**; the rules live in **`pks/engineering-path/risk_rules.yaml`** (R-101), not in EKS |
+| DD-8, DD-9 | CI → pre-push → skill; switch `EKS_PATH_ENFORCE` | **deferred** (no `check` command yet) |
+| DD-10 | Deterministic metrics only | **superseded** by the flow indicators in §8 |
+| DD-11 | The 97 lessons live once | **delivered**, in `pks/engineering-path/principles.yaml` (product mapping) |
+| **DD-12** (new) | **EKS never names a product**; products supply `--rules` / `--registry`; npm scripts are the product's entry point | **delivered** (EKS-71) |
+| **DD-13** (new) | **Calibration is product evidence, not EKS tests** (`rules check`) | **delivered** (EKS-71) |
 
-## 6. Risk tiers (summary; the rules live in `data/risk_rules.yaml`)
+## 6. Risk tiers (summary; the rules are PKS data)
 
-| Tier | Meaning | Contract |
+| Tier | Meaning | What the developer does |
 |---|---|---|
-| R0 | docs, non-architecture tests | no |
-| R1 | local production change (`app/**`, `resources/**`, `scripts/**`, `.claude/scripts/**`) | no (EP-01-Light) |
-| R2 | domain layers, contexts' domain/application, ports/contracts, migrations, routes, config, **architecture tests** | **yes** |
-| R3 | votes/results/codes/voter-slug models, tenant isolation, auth/policies, CI workflows, deployment | **yes** + human approver (verification: EKS-62) |
+| R0 | docs, ordinary tests | nothing extra |
+| R1 | local production change | EP-01-Light |
+| R2 | domain/application layers, ports, migrations, routes, config, architecture tests, **tests guarding voting/codes/eligibility/security/tenancy**, **the live frontend ballot** | EP-01 plan, test-first |
+| R3 | legacy vote casting/codes/results, voter eligibility, voting and tenancy middleware, anonymity tests, auth/policies, CI, the rule file itself | EP-01 plan + **human approval** |
 
-## 7. Requirements and traceability
+## 7. Requirements and traceability (rev 3 status)
 
-| REQ | Problem | Principle(s) | Requirement | Acceptance (test) | Story |
-|---|---|---|---|---|---|
-| REQ-01 | A | all | The registry holds exactly 97 canonical rows: one primary class, optional secondary references, an EKS home, and a rationale. NONE rows carry the NONE statement. | `test_principles.py` | EKS-58 |
-| REQ-02 | A | all | The registry validator rejects duplicates, gaps, unknown classes, empty homes, and NONE rows without the statement. | `test_principles.py` | EKS-58 |
-| REQ-03 | B | #67 #35 | Changed paths are classified into R0–R3 by config rules; highest tier wins; reasons are reported per path. | `test_classification.py` | EKS-59 |
-| REQ-04 | B | #67 | The task class has 8 values and is a declared contract field. | `test_contract.py` | EKS-59/60 |
-| REQ-05 | B | #52 #22 | Contract validator: required fields; rationale structure; tier ≥ derived tier unless `downgrade_reason`. | `test_contract.py` | EKS-60 |
-| REQ-06 | B | #35 | File-scope reconciliation: diff ⊆ allowed, diff ∩ prohibited = ∅, with out-of-scope paths listed. | `test_scope.py` | EKS-60 |
-| REQ-07 | B | #79 | Approval and authorisation are reported as *declared, unverified*; output never says "authorised". | `test_check_change.py` | EKS-60/61 |
-| REQ-08 | B | #35 #52 | `check` over a git range: tier → contract required? → found via trailer? → valid? → in scope? It gives an advisory verdict and exits 0 unless `EKS_PATH_ENFORCE=1`. | `test_check_change.py`, `test_cli.py` | EKS-61 |
-| REQ-09 | B | #10 | `report` gives, per commit in a range: tier and contract coverage, as JSON. No scores. | `test_report.py` | EKS-61 |
-| REQ-10 | B | #20 | A CI workflow runs `check` on PRs and pushes, warn-only (`continue-on-error`). | workflow file + `act`-free YAML test | EKS-61 |
-| REQ-11 | A | #30 #53 | The `engineering-path` skill gives the procedure (classify → contract → check) with pointers only. | review | EKS-61 |
-
-## 8. Metrics (pilot)
-
-| Metric | Source | Status |
+| REQ | Requirement | Status |
 |---|---|---|
-| Tier distribution per commit | `report` | implemented (EKS-61) |
-| R2/R3 contract coverage | `report` (trailer present) | implemented |
-| Scope deviation count | `check` over contracted ranges | implemented |
-| First-pass acceptance, review time, AI correction rate, clarification count | no record exists | **UNKNOWN**; needs a recording mechanism (backlog, not this run) |
+| REQ-01/02 | Registry: 97 rows; validator rejects malformed data | **done**; standing reduced to *reference* (§3.2) |
+| REQ-03 | Path classification, highest wins, reasons per path | **done**; calibrated (EKS-71/72) |
+| REQ-04 | Task class (8 values) | defined; **no consumer** yet |
+| REQ-05…08 | Contract validator, file-scope reconciliation, `check` | **deferred** (EKS-60/61) |
+| REQ-09 | `report` per commit | **deferred**; §8 indicators come from git and plans |
+| REQ-10 | CI warn-only | **deferred** |
+| REQ-11 | Procedure guidance | **delivered as guide `engineering_path/04`** (no skill needed so far) |
+| **REQ-12** (new) | EKS ships no product data; product supplies it | **done** (EKS-71) |
+| **REQ-13** (new) | Calibration evidence checked against real, existing paths | **done** (74/74) |
+| **REQ-14** (new) | Output never overstates (*STRUCTURALLY VALID*, *home exists*, no contract claims) | **done** (EKS-71/72) |
 
-**Pilot exit (for the EKS-64 decision):**
-- ≥ 10 R2/R3 changes observed with contracts.
-- False "contract required" rate < 5 % on human review of the sample.
-- Zero cases of the output stating authorisation.
+## 8. Evidence: what the path delivered (two pilots)
+
+| Indicator | Pilot 1: PBDIGIT-396 F-2 | Pilot 2: PBDIGIT-384 |
+|---|---|---|
+| Risk tier | R2 | R2 |
+| **Problems found before "done"** | 3 (Skip can be disabled; the real Skip label; the test rendered bare keys) | 2 (a second, deeper root cause; two weak assertions of our own) |
+| Late fixes after commit | 0 so far | 0 so far |
+| Principal round-trips | several | 1 approval + 1 justified stop |
+| Change size | 5 files + records | 2 files + records |
+| Agent implementation time | ≈ 2½ min | ≈ 12 min including the stop |
+| Follow-on work recorded, not absorbed | Nepali review | **PBDIGIT-415**, investigated (`afdfebfcc`) |
+
+**Proposed indicators for future changes** (no new tooling; from plans and git): problems found before done · fixes after commit · approval round-trips · files and contexts touched · lead time from story to commit.
 
 ## 9. Increments and progress
 
 | Inc | Story | Status |
 |---|---|---|
-| 0 | EKS-57 review + rev 2 + backlog | ✅ DONE 2026-11-27 |
-| 1 | EKS-58 principle registry | ✅ DONE 2026-11-27 (30 tests) |
-| 2 | EKS-59 classifier ✅ DONE 2026-11-27 · EKS-60 contract/scope ⬜ | ◐ |
-| 3 | EKS-61 warn-only pilot | ⬜ |
-| 4 | EKS-64 blocking | ⛔ BLOCKED (EKS-62, EKS-63, D-2, pilot evidence) |
-| — | EKS-62 trust · EKS-63 workflow-state · EKS-65 standards text | ⛔ BLOCKED (Principal / ARB) |
+| 0 | EKS-57 review, rev 2, backlog | ✅ 2026-11-27 |
+| 1 | EKS-58 principle registry | ✅, then audited (EKS-66, EKS-70); remodel **deferred** (EKS-67) |
+| 2 | EKS-59 classifier | ✅; corrected and calibrated (EKS-71, EKS-72) |
+| 2b | EKS-71 boundary + R-101 + npm entry points | ✅ (`9d284b213`, `4b728d25b`) |
+| 3 | ~~EKS-61 warn-only CI pilot~~ → **two real pilots** | ✅ (`23fe25383`, `61e4de59b`) |
+| 3b | EKS-72 adjustments from the pilots | ✅ (`322ba6780`) |
+| — | EKS-60 contract · EKS-61 CI | **DEFERRED** (portfolio review) |
+| 4 | EKS-64 blocking | ⛔ blocked (EKS-62, EKS-63, D-2, EKS-65) |
 
-## 10. Risks
+**Why EKS-60/61 are deferred, not cancelled.** The strategic portfolio review (2026-11-27) found that PublicDigit's constraint is **decision and acceptance throughput**, not engineering tooling. Today's EKS work consumed about 15 Principal review rounds in the same queue as product decisions. The pilots showed that the EP-01 plan already does the contract's job. **Re-open them only when evidence shows a change slipped through without the path** (a late fix, or a scope violation found after commit).
 
-| Risk | Mitigation |
+## 10. Risks (rev 3)
+
+| Risk | Status / mitigation |
 |---|---|
-| The pilot is ignored because it is advisory | CI annotation on every PR; `report` gives the baseline the EKS-64 decision needs |
-| Path rules mis-tier changes | Rules are config; human raise or downgrade with a reason; false-rate measured |
-| Output read as authorisation | Fixed wording "declared, unverified"; covered by a test (REQ-07) |
-| A second governance home creeps in | Skill and guides hold pointers; registry homes must resolve to existing files |
-| Python missing on a developer machine | The CLI is needed only for CI and opt-in pre-push; admin guide lists the install |
+| **EKS work competes with product decisions for the Principal's attention** | **Observed.** Mitigation: no new EKS increment; the path is used on product work only |
+| Path rules mis-tier changes | calibration 74/74; human raise or downgrade; new rules only from pilot evidence |
+| Output read as authorisation or control | fixed wording; tests (REQ-14) |
+| Registry read as a compliance checklist | reference only; no extension (§3.2) |
+| Coordination between concurrent AI sessions (ID collision, shared files) | **Observed.** Handled by practice: claim IDs by committing the backlog stub; never commit another session's uncommitted lines |
+| Python or `python3` missing on Windows | PKS README: run the long form with `python` or `py` |
 
 ## 11. Open questions
 
-**OQ-3/EKS-62** trust channel · **OQ-4/EKS-63** workflow-state boundary · **OQ-5** placement root for `docs/eks/` (PENDING) · **OQ-7** move this plan to `docs/plans/`?
+- **OQ-3 / EKS-62** trust channel · **OQ-4 / EKS-63** workflow-state boundary: blocked, not pursued now.
+- **OQ-5** placement root for `docs/eks/` (still PENDING) · **OQ-7** move this plan to `docs/plans/`?
+- **OQ-8** (new): adopt the proposed one-line *"serves journey / map component"* in EP-01 plans, linking delivery to the Architecture-for-Flow maps? (A proposal from the portfolio review; **not decided**.)
 
-## 12. Traceability
+## 12. Next step
 
-- Rev 1 (2026-11-27 09:24, never committed) is superseded by this rev 2. Its claims and their verdicts are recorded in the review, §3.
-- Rev 1's 97-lesson table moved to `scripts/knowledgeos/governance/engineering_path/data/principles.yaml` (EKS-58), with review §5 reclassifications applied.
+**No EKS increment is next.** The path is ready for advisory use and is now applied **to product work chosen by the Principal**. Per the portfolio review:
+1. **The Principal decides DB-4** (name the pilot organisation; the brief exists) and **answers whether legacy elections are live**.
+2. The next product change runs through the path (classify → EP-01 → test-first → evidence → commit) and records the §8 indicators.
+3. **Revisit this plan** after 2–3 further changes, or earlier if a late fix or a scope violation shows the path missed something.
+
+## 13. Traceability
+
+- Rev 1 (09:24, never committed): claims and verdicts in EKS-57 §3.
+- Rev 2 (09:34): commit `a1c8e3039`.
+- **Rev 3 (this):** synchronised after EKS-66 (`7fadb58ed`), EKS-70 (`a6015877b`), EKS-71 (`9d284b213`, `4b728d25b`), pilots (`23fe25383`, `61e4de59b`), EKS-72 (`322ba6780`), PBDIGIT-415 (`afdfebfcc`) and the portfolio review (2026-11-27, not saved as a file; read-only).
