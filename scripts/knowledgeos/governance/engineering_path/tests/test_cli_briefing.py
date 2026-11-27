@@ -751,14 +751,85 @@ def test_closed_stream_value_error_on_write_records_output_failed(capsys, env, m
     assert rc == 2 and [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
 
 
-# --- KF-8: the stdout's own error mode is respected ----------------------------------
+# --- KF-8 (EKS-93) was REVERSED by EKS-94 (LF-2): see the EKS-94 block below ----------
 
-def test_lossy_stdout_error_mode_chosen_by_the_caller_is_respected(capsys, env, monkeypatch):
-    (env / "package.yaml").write_text(PACKAGE + "note: café\n", encoding="utf-8")
-    fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii", errors="replace")
-    monkeypatch.setattr(sys, "stdout", fake)
-    rc = main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
-               "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
-               "--context", "alpha"])
+
+# =====================================================================================
+# EKS-94: EKS-93 review follow-up (docs/eks/architecture/brainstorming/20261128-0600-eks-93-independent-review.md)
+# LF-1: the Markdown display view reads ONLY a well-formed described mapping (keys exactly
+#       {type, entries}; entries exactly {key, key_type, value}); package data that merely
+#       contains such keys is shown as itself, never under a spoofed identity.
+# LF-2: the output must be representable EXACTLY in the stdout's encoding: the check is
+#       always strict, whatever error mode the stream has (reverses EKS-93's KF-8).
+# =====================================================================================
+
+RED94 = pytest.mark.xfail(strict=True, reason="EKS-94 RED: LF-1/LF-2 not yet implemented")
+
+_SPOOF = "  type: mapping\n  entries: [{key: id, key_type: str, value: D-FAKE}, {key: kind, key_type: str, value: spoofed}]\n"
+
+
+def _main_with_stdout(env, monkeypatch, stream):
+    monkeypatch.setattr(sys, "stdout", stream)
+    return main(["briefing", "--schema", str(env / "contexts.yaml"), "--repo-root", str(env),
+                 "--package", str(env / "package.yaml"), "--observations", str(env / "obs" / "briefing.jsonl"),
+                 "--context", "alpha"])
+
+
+@RED94
+def test_markdown_decision_with_type_and_entries_keys_keeps_its_identity(capsys, env):  # LF-1
+    (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n" + _SPOOF),
+                                      encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0
+    assert "### D-1 (invariant)" in out and "D-FAKE" not in out and "spoofed" not in out
+    assert "Clause of D-1." in out and "`docs/record.md:1` at `abc1234`" in out
+    assert "Authority: as the source states it" in out
+
+
+@RED94
+def test_markdown_gap_with_type_and_entries_keys_keeps_its_text(capsys, env):  # LF-1
+    (env / "package.yaml").write_text(
+        PACKAGE.replace("  type: missing\n", "  type: mapping\n  entries: [{key: id, key_type: str, value: G-FAKE}]\n"),
+        encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "- G-1: a gap" in out and "G-FAKE" not in out
+
+
+@RED94
+def test_markdown_does_not_read_malformed_entries_as_a_described_mapping(capsys, env):  # LF-1
+    (env / "package.yaml").write_text(PACKAGE.replace(
+        "conflicts: []",
+        "conflicts:\n- {type: mapping, entries: [{key: id, key_type: str, value: C-FAKE, note: x}]}"), encoding="utf-8")
+    rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "- C-FAKE" not in out
+
+
+def test_markdown_still_reads_a_well_formed_described_mapping(capsys, env):  # regression (KF-4 stays fixed)
+    (env / "package.yaml").write_text(PACKAGE.replace("  critical: true\n", "  critical: true\n  1: extra\n"),
+                                      encoding="utf-8")
+    out = run(capsys, env, "--context", "alpha", "--format", "markdown")[1]
+    assert "### D-1 (invariant)" in out and "non-text keys (see the JSON output): 1 (int)" in out
+
+
+@RED94
+@pytest.mark.parametrize("errors", ["replace", "backslashreplace", "ignore", "xmlcharrefreplace"])
+def test_lossy_stdout_error_mode_is_a_boundary_error_without_observation(capsys, env, monkeypatch, errors):  # LF-2
+    (env / "package.yaml").write_text(PACKAGE + "note: Größe ≤ 5\n", encoding="utf-8")
+    fake = io.TextIOWrapper(io.BytesIO(), encoding="ascii", errors=errors)
+    rc = _main_with_stdout(env, monkeypatch, fake)
+    err = capsys.readouterr().err
+    assert rc == 2 and "Traceback" not in err and "PYTHONIOENCODING=utf-8" in err
+    assert observations(env) == []
+    fake.flush()
+    assert fake.buffer.getvalue() == b""
+
+
+@pytest.mark.parametrize("errors", ["replace", "surrogateescape", "strict"])
+def test_non_strict_error_mode_with_exactly_encodable_output_succeeds(capsys, env, monkeypatch, errors):  # regression
+    (env / "package.yaml").write_text(PACKAGE + "note: Größe ≤ 5\n", encoding="utf-8")
+    fake = io.TextIOWrapper(io.BytesIO(), encoding="utf-8", errors=errors)
+    rc = _main_with_stdout(env, monkeypatch, fake)
     capsys.readouterr()
+    fake.flush()
     assert rc == 0 and [o["event"] for o in observations(env)] == ["prepared"]
+    assert _strict_loads(fake.buffer.getvalue().decode("utf-8"))["result"]["package"]["note"] == "Größe ≤ 5"
