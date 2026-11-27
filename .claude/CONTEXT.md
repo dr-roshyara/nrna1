@@ -1,6 +1,21 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) revision 3.5: closure package ready for the Principal's acceptance decision (CURRENT)
+## 📍 UPDATE (2026-11-27, EKS): S2 (EKS-80) ACCEPTED WITH CONDITIONS; S3 draft commission awaiting the Principal (CURRENT)
+
+- **S2 accepted** by the Principal at `0f3d8ff48` (contract v1 rev 3.5; Membership pilot rev 3.5, non-authoritative).
+  - **Conditions:** author-only verification of 3.5; AI-only reviews.
+  - **Deviations:** M-7, M-8; residuals non-exhaustive.
+  - **Open:** K-1, Q1, Q4. The S1 conclusions stand.
+- **S3: NOT AUTHORISED.** Draft commission: `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md`.
+  - **Slices:** S3.0 prerequisites → S3.1 core → S3.2 CLI and observation → S3.3 tier → S3.4 L1 integration → S3.5 LCOM4 (optional) → S3.6 evaluation.
+  - **Evidence:** LCOM4 has 3 implementations; only 2 observations (2026-08-04); nothing runs it.
+- **Next (Principal):**
+  - approve or amend the S3 draft;
+  - K-1, or the dual-reading design;
+  - confirm the pilot as a fixture;
+  - include S3.5 or not, and if so the LCOM4 canonical implementation.
+
+## 📍 UPDATE (2026-11-27, EKS, superseded by the entry above): S2 (EKS-80) revision 3.5: closure package ready
 
 - **Decision-quality review of 3.4:** advisory accept with conditions.
 - **M-1:** the working-tree contract had been overwritten by a stale 3.2 draft; restored to the committed 3.4, with a copy kept in the session scratchpad.

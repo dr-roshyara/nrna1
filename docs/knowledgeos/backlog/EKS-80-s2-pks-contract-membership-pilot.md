@@ -3,8 +3,8 @@
 **Raised:** 2026-11-27 · **Source:** DEC-1 (approved; revisions 3.1/3.2) §8, §14 · **Class:** architecture validation (no code)
 **Authorised by:** the Principal, 2026-11-27, accepting the Principal DDD Architect's recommendation: *"accept the S1 baseline, select Option A for EP-02 maintenance, and authorise S2 exactly within the commission"* ("I accept the recommendations written in the document").
 **EP-02 maintenance decision for the pilot: Option A** (the EP-02 knowledge-impact item; no named PKS maintainer). This is a validation hypothesis, tested in S3.
-**Status (current):** **REVISION 3.5 DELIVERED: S2 CLOSURE PACKAGE READY FOR THE PRINCIPAL'S ACCEPTANCE DECISION** 2026-11-27. **Not accepted** (acceptance is the Principal's). S3 is **NOT AUTHORISED**.
-- *Superseded status lines:* "delivered, incomplete" (revision 2), "revision 3 delivered" (3.1), "revision 3.3 delivered", "revision 3.4 delivered".
+**Status (current):** **DONE: ACCEPTED WITH CONDITIONS BY THE PRINCIPAL**, 2026-11-27, at commit `0f3d8ff48`. S3 is **NOT AUTHORISED**.
+- *Superseded status lines:* "delivered, incomplete" (revision 2), "revision 3 delivered" (3.1), "revision 3.3 delivered", "revision 3.4 delivered", "revision 3.5 delivered, closure package ready".
 
 ## Recorded contract decisions and refinements (the Principal's S2 reply, adopting DeepSeek's analysis with three refinements)
 
@@ -60,7 +60,52 @@
 - optionally, a review of 3.1;
 - acceptance.
 
-## S2 closure: integrity, revision 3.5 and acceptance package (2026-11-27): CURRENT
+## Principal acceptance of S2 (2026-11-27): CURRENT
+
+**Recorded from** the Principal's commission "EKS-80: Principal acceptance of S2 and S3 commissioning preparation" ("I accept the recommendations written in the document"). The decision, verbatim:
+
+> "I accept EKS-80 S2 with conditions, at commit 0f3d8ff48: Knowledge Package contract v1 (revision 3.5) and the Membership pilot (revision 3.5, a non-authoritative draft validation instance).
+> 
+> Conditions: the 3.5 corrections were verified only by the author, and all reviews were same-model-family AI reviews, not human.
+> 
+> Known deviations accepted: M-7 and M-8; the residual list is non-exhaustive.
+> 
+> K-1, Q1 and Q4 remain open.
+> 
+> The S1 conclusions stand.
+> 
+> S3 is not authorised by this acceptance; it requires a separate commission that includes the prerequisites and controls listed in EKS-80."
+
+**What was accepted:**
+- **Commit:** `0f3d8ff48`. Baseline verified before recording: the commit exists on `election-flow-updated`, and the S2 files are clean at it.
+- **Contract:** `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md`, revision 3.5 (blob `0c4405531`).
+- **Pilot:** `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`, revision 3.5 (blob `3ea1df246`). Non-authoritative.
+
+**Conditions:** the 3.5 corrections were verified only by the author; every review was a same-model-family AI review, not human.
+
+**Known deviations accepted:**
+- M-7 (Q1 cost note);
+- M-8 (K-1 context note);
+- the residual list is non-exhaustive (R-1 … R-9).
+
+**Open:** K-1, Q1, Q4.
+
+**S1 conclusions stand:**
+- no operational automated briefing;
+- no evidence yet of consistent pre-planning risk-tier classification;
+- effective context delivery incompletely established.
+
+**S3:** NOT AUTHORISED. A draft commission was prepared for Principal review: `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md`.
+- **No S3 story** is created before S3 is authorised (DEC-1 §14).
+- **S3 prerequisites:**
+  - authorisation;
+  - K-1, or a dual-reading design;
+  - a build-gate status check against plans and test runs;
+  - the pilot used as a non-authoritative fixture;
+  - the LCOM4 consolidation decision, if S3.5 is included.
+- **S3 controls:** as listed in the closure package below.
+
+## History: S2 closure package (2026-11-27; superseded as current state by the acceptance above)
 
 **Repository integrity (M-1):**
 - The working-tree contract had been overwritten at 18:31 with a stale "Revision 3.2" text.
