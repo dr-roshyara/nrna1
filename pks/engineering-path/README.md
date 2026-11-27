@@ -46,7 +46,7 @@ P=pks/engineering-path
 
 # before starting a change: how risky is it?
 python3 $EKS classify --rules $P/risk_rules.yaml $(git diff --name-only --no-renames main...HEAD)
-#   R0 routine · R1 EP-01-Light · R2/R3 plan required (EP-01); change contract not yet available (EKS-60)
+#   R0 routine · R1 EP-01-Light · R2 plan required (EP-01) · R3 plan required (EP-01); human approval required
 
 # after editing the rules (an R3 change): rules and calibration still agree?
 python3 $EKS rules check --rules $P/risk_rules.yaml        # → calibration: 67/67 as expected

@@ -115,6 +115,18 @@ rules:
       - ".claude/CLAUDE.md"
       - ".claude/settings.json"
 
+  # (EKS-72) The LIVE frontend ballot: the page VoteController renders, its post
+  # cards/confirmation, and the live verify step. They build the vote the voter
+  # submits. CLASSIFICATION ONLY: this changes no ballot policy, eligibility or
+  # election semantics. Not here: DemoVote/** (no real-election impact) and pages
+  # no controller renders (Create.vue, CreatePost.vue, CreateVotingform.vue).
+  - tier: R2
+    reason: live frontend ballot (builds the submitted vote)
+    patterns:
+      - "resources/js/Pages/Vote/CreateVotingPage.vue"
+      - "resources/js/Pages/Vote/components/**"
+      - "resources/js/Pages/Vote/Verify.vue"
+
   - tier: R3
     reason: vote anonymity and the voting record (ADR-T11)
     patterns:
@@ -257,3 +269,12 @@ calibration:
   - {path: "tests/Feature/Outbox/EventDispatchIsolationTest.php", tier: R0}
   # EKS-71: EKS's own layering guard, protected in THIS repository's rules
   - {path: "scripts/knowledgeos/governance/engineering_path/tests/test_architecture.py", tier: R2}
+  # EKS-72: the LIVE frontend ballot builds the vote the voter submits (pilot 1 finding: it was R1)
+  - {path: "resources/js/Pages/Vote/CreateVotingPage.vue", tier: R2}
+  - {path: "resources/js/Pages/Vote/components/PostSection.vue", tier: R2}
+  - {path: "resources/js/Pages/Vote/components/ConfirmationModal.vue", tier: R2}
+  - {path: "resources/js/Pages/Vote/Verify.vue", tier: R2}
+  # EKS-72: NOT escalated: demo path (no real-election impact), dashboard, preview
+  - {path: "resources/js/Pages/Vote/DemoVote/CreateVotingPage.vue", tier: R1}
+  - {path: "resources/js/Pages/Vote/Dashboard.vue", tier: R1}
+  - {path: "resources/js/Pages/Vote/BallotPreview.vue", tier: R1}

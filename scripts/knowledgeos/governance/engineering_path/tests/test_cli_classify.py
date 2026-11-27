@@ -46,15 +46,15 @@ class TestTruthfulOutput:
     def test_r3_states_what_is_actually_required(self, capsys, rules_file):
         rc, out = run(capsys, "classify", "--rules", str(rules_file), "docs/a.md", "src/Payments/Pay.php")
         assert rc == 0
-        assert "Risk tier: R3" in out
-        assert "plan required (EP-01); change contract not yet available (EKS-60)" in out
-        assert "change contract REQUIRED" not in out
+        # EKS-72: short guidance, substance kept (plan + human approval for R3); never claims a contract is required
+        assert "Risk tier: R3 (plan required (EP-01); human approval required)" in out
+        assert "contract" not in out
         assert "src/Payments/Pay.php" in out and "payments core" in out
 
     def test_r2_states_what_is_actually_required(self, capsys, rules_file):
         _, out = run(capsys, "classify", "--rules", str(rules_file), "routes/web.php")
-        assert "Risk tier: R2 (plan required (EP-01); change contract not yet available (EKS-60))" in out
-        assert "change contract REQUIRED" not in out
+        assert "Risk tier: R2 (plan required (EP-01))" in out
+        assert "contract" not in out   # EKS-72: the repeated EKS-60 text was noise (pilots 1 and 2)
 
     def test_r1_points_to_ep01_light(self, capsys, rules_file):
         _, out = run(capsys, "classify", "--rules", str(rules_file), "src/Other.php")

@@ -62,6 +62,7 @@ Backlog items for the EKS / KnowledgeOS platform. **A backlog item records a pro
 | [EKS-69](EKS-69-eks-59-acceptance-conditions.md) | EKS-59 acceptance conditions: tier rules review and guard-change discipline | BACKLOG · needs authorisation | correction + governance |
 | [EKS-70](EKS-70-fresh-review-for-pilot-readiness.md) | Fresh independent review of EKS-58 and EKS-59 for advisory-pilot readiness | **DONE** 2026-11-27 · ACCEPTANCE pending | verification (read-only) |
 | [EKS-71](EKS-71-minimum-corrections-for-advisory-pilot.md) | Minimum corrections for advisory-pilot readiness; EKS/PKS boundary; `pks/` under R-101 | **DONE** 2026-11-27 | correction + boundary (TDD) |
+| [EKS-72](EKS-72-engineering-path-adjustments-from-two-pilots.md) | Engineering-path adjustments from two pilots (one-approval model, quieter R2/R3 guidance, live frontend-ballot rule) | **DONE** 2026-11-27 | engineering-path calibration (TDD) |
 
 **EKS-66…69 added 2026-11-27** on the Principal's act accepting *"Principal DDD Architect review — EKS implementation in progress"*. Audit: `docs/eks/architecture/brainstorming/20261127-1030-eks-58-59-independent-audit.md`. **EKS-60 onward is paused** until the Principal accepts or returns the audit.
 

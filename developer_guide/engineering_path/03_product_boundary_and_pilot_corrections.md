@@ -36,7 +36,7 @@ pks/engineering-path/                       scripts/knowledgeos/governance/engin
 | 1 | Voting, eligibility and tenancy calibration (EKS-70 finding E59-1): legacy vote/code/result controllers and services, voter eligibility, voting middleware and tenancy middleware are R3. Tests guarding them are R2, chosen by directory and subject (never by "contains Vot"). Demo path, voter import and invitation are not escalated. | PKS |
 | 1 | Former EKS real-path tests became **calibration evidence** in the PKS rules file (`calibration:`, 67 cases). 5 original EKS-59 pins pointed at files that never existed; they were replaced by real files with the same intent. | PKS |
 | — | New generic command `rules check`: validates any product's rules and checks its calibration (each path must exist and get its expected tier). | EKS |
-| 2 | Truthful output: `STRUCTURALLY VALID`; `home exists` instead of `covered`; R2+ says *"plan required (EP-01); change contract not yet available (EKS-60)"*; JSON adds `contract_mechanism_available: false`. | EKS |
+| 2 | Truthful output: `STRUCTURALLY VALID`; `home exists` instead of `covered`; R2+ said *"plan required (EP-01); change contract not yet available (EKS-60)"*. **This was shortened by EKS-72** (guide 04) after two pilots found it noisy. JSON adds `contract_mechanism_available: false` (kept). | EKS |
 | 3 | EKS's own layering guard is R2 and the ineffective `scripts/**/tests/**` rule is removed. **Both live in PublicDigit's rules**, because EKS cannot know where it is installed. | PKS |
 | 4 | Resolver tests: `..` and absolute homes never resolve. The guide example uses `git diff --name-only --no-renames`. | EKS |
 

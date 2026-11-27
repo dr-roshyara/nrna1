@@ -28,13 +28,15 @@ from ..domain.classification import (
 from ..domain.principles import ControlClass, Coverage
 from .yaml_files import filesystem_home_resolver, load_yaml
 
-# What each tier asks of the developer TODAY. Truthful about what exists:
-# the change-contract mechanism (EKS-60) is not built yet.
+# What each tier asks of the developer TODAY, kept short (EKS-72: the repeated
+# "change contract not yet available (EKS-60)" was noise in pilots 1 and 2).
+# Truthful: nothing here mentions the contract mechanism, which does not exist
+# yet; the JSON field `contract_mechanism_available: false` still records that.
 TIER_GUIDANCE = {
     RiskTier.R0: "routine; no plan required",
     RiskTier.R1: "EP-01-Light",
-    RiskTier.R2: "plan required (EP-01); change contract not yet available (EKS-60)",
-    RiskTier.R3: "plan required (EP-01); change contract not yet available (EKS-60)",
+    RiskTier.R2: "plan required (EP-01)",
+    RiskTier.R3: "plan required (EP-01); human approval required",
 }
 
 COVERAGE_LABEL = {Coverage.COVERED: "home exists", Coverage.PLANNED: "planned", Coverage.NONE: "none"}

@@ -37,7 +37,7 @@ The engineering process applies more ceremony to riskier changes, so it first ne
 EKS=scripts/knowledgeos/governance/engineering_path/eks_path.py
 RULES=pks/engineering-path/risk_rules.yaml          # PublicDigit's rules (PKS)
 python3 $EKS classify --rules $RULES app/Models/Vote.php docs/a.md
-# Risk tier: R3 (plan required (EP-01); change contract not yet available (EKS-60))
+# Risk tier: R3 (plan required (EP-01); human approval required)
 #   R3  app/Models/Vote.php  ← vote anonymity and the voting record (ADR-T11)  [app/Models/*Vote*.php]
 #   R0  docs/a.md  ← documentation, plans and session records  [docs/**]
 
