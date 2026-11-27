@@ -26,7 +26,7 @@ from ..domain.classification import (
     parse_rules,
 )
 from ..domain.principles import ControlClass, Coverage
-from . import briefing_cli
+from . import briefing_cli, briefing_reminder
 from .repository_paths import PathRefused, to_repository_relative
 from .yaml_files import filesystem_home_resolver, load_yaml
 
@@ -91,6 +91,7 @@ def _parser() -> argparse.ArgumentParser:
     ck.add_argument("--repo-root", type=Path, default=Path.cwd())
 
     briefing_cli.add_parser(sub)  # EKS-83: the Engineering Briefing command
+    briefing_reminder.add_parser(sub)  # EKS-85: the non-blocking plan-time reminder hook
     return p
 
 
@@ -186,6 +187,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         args = _parser().parse_args(argv)
     except SystemExit as exc:  # argparse exits on usage errors
+        if argv and list(argv)[:1] == [briefing_reminder.COMMAND]:
+            return 0  # EKS-85: a hook must never exit 2 (a PreToolUse block), even when misconfigured
         return 2 if exc.code else 0
     if args.command == "principles":
         return _principles(args)
@@ -195,4 +198,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _rules_check(args)
     if args.command == "briefing":
         return briefing_cli.run(args)
+    if args.command == briefing_reminder.COMMAND:
+        return briefing_reminder.run(args)
     return 2

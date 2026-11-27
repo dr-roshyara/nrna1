@@ -23,8 +23,7 @@ from pathlib import Path
 
 import pytest
 
-# Stage B (RED) marked the defect tests strict xfail; stage C (GREEN) removes the marker.
-RED85 = pytest.mark.xfail(strict=True, reason="EKS-85 RED: plan briefing reminder not yet implemented")
+# Stage B (RED, c816ed2f0) marked 22 tests (37 cases) strict xfail; stage C (GREEN) removed the marker.
 
 ID_A = "0123456789abcdef0123456789abcdef"
 ID_B = "fedcba9876543210fedcba9876543210"
@@ -49,7 +48,6 @@ def _recorded(**entries):
 
 # --- domain: reading the plan's briefing line --------------------------------------------
 
-@RED85
 @pytest.mark.parametrize("line", [
     f"Engineering briefing: {ID_A} (briefing; scope: --path src/Alpha/X.py)",
     f"- Engineering briefing: {ID_A}",
@@ -61,13 +59,11 @@ def test_a_briefing_reference_is_read_in_its_common_forms(line):
     assert ref.status is _domain().PlanBriefingStatus.REFERENCED and ref.briefing_ids == (ID_A,)
 
 
-@RED85
 def test_several_references_are_all_read_in_order():
     ref = _domain().read_plan_briefing(f"Engineering briefing: {ID_A}\nEngineering briefing: {ID_B}\n")
     assert ref.briefing_ids == (ID_A, ID_B)
 
 
-@RED85
 @pytest.mark.parametrize("line", ["Engineering briefing: skipped — no package covers this scope",
                                   "Engineering briefing: skipped: trivial typo fix",
                                   "- **Engineering briefing:** Skipped - documentation only"])
@@ -76,15 +72,13 @@ def test_a_skip_with_a_reason_is_read(line):
     assert ref.status is _domain().PlanBriefingStatus.SKIPPED and ref.skip_reason
 
 
-@RED85
-@pytest.mark.parametrize("line", ["Engineering briefing: skipped", "Engineering briefing: skipped —",
+@pytest.mark.parametrize("line", ["Engineering briefing: skipped","Engineering briefing: skipped —",
                                   "Engineering briefing: done", "Engineering briefing: b-0001",
                                   "Engineering briefing:"])
 def test_a_line_with_neither_an_id_nor_a_skip_reason_is_incomplete(line):
     assert _domain().read_plan_briefing(line + "\n").status is _domain().PlanBriefingStatus.INCOMPLETE
 
 
-@RED85
 def test_a_plan_without_the_line_is_missing():
     ref = _domain().read_plan_briefing(f"# Plan\nWe considered the briefing {ID_A} informally.\n")
     assert ref.status is _domain().PlanBriefingStatus.MISSING and ref.briefing_ids == ()
@@ -92,7 +86,6 @@ def test_a_plan_without_the_line_is_missing():
 
 # --- application: reminders ---------------------------------------------------------------
 
-@RED85
 def test_a_missing_reference_gives_one_reminder_naming_the_expected_line():
     app = _application()
     reminders = app.plan_briefing_reminders("# Plan\n", _recorded())
@@ -100,33 +93,28 @@ def test_a_missing_reference_gives_one_reminder_naming_the_expected_line():
     assert "Engineering briefing:" in reminders[0].message
 
 
-@RED85
 def test_an_incomplete_line_gives_a_reminder():
     app = _application()
     assert [r.kind for r in app.plan_briefing_reminders("Engineering briefing: skipped\n", _recorded())] == [
         app.ReminderKind.INCOMPLETE]
 
 
-@RED85
 def test_a_recorded_briefing_reference_is_silent():
     app = _application()
     assert app.plan_briefing_reminders(f"Engineering briefing: {ID_A}\n", _recorded(**{ID_A: ("briefing", None)})) == []
 
 
-@RED85
 def test_a_skip_with_a_reason_is_silent():
     app = _application()
     assert app.plan_briefing_reminders("Engineering briefing: skipped — docs only\n", _recorded()) == []
 
 
-@RED85
 def test_an_id_the_log_has_never_recorded_is_reported():
     app = _application()
     reminders = app.plan_briefing_reminders(f"Engineering briefing: {ID_UNKNOWN}\n", _recorded(**{ID_A: ("briefing", None)}))
     assert [r.kind for r in reminders] == [app.ReminderKind.UNKNOWN_ID] and ID_UNKNOWN in reminders[0].message
 
 
-@RED85
 def test_a_referenced_refusal_is_reported_with_its_reason():
     app = _application()
     reminders = app.plan_briefing_reminders(
@@ -135,7 +123,6 @@ def test_a_referenced_refusal_is_reported_with_its_reason():
     assert "UNRESOLVED_PATH" in reminders[0].message and "invent" in reminders[0].message
 
 
-@RED85
 def test_each_reference_is_checked():
     app = _application()
     text = f"Engineering briefing: {ID_A}\nEngineering briefing: {ID_UNKNOWN}\n"
@@ -173,7 +160,6 @@ def _plan_exit(text):
     return {"hook_event_name": "PreToolUse", "tool_name": "ExitPlanMode", "tool_input": {"plan": text}}
 
 
-@RED85
 def test_hook_reminds_on_a_plan_without_a_reference_and_exits_0(repo):
     proc = _hook(repo, _plan_exit("# Plan\nDo things.\n"))
     assert proc.returncode == 0, proc.stderr
@@ -185,25 +171,21 @@ def test_hook_reminds_on_a_plan_without_a_reference_and_exits_0(repo):
     assert "decision" not in out and "permissionDecision" not in out["hookSpecificOutput"]  # never blocks
 
 
-@RED85
 def test_hook_is_silent_for_a_recorded_reference(repo):
     proc = _hook(repo, _plan_exit(f"Engineering briefing: {ID_A}\n"))
     assert proc.returncode == 0 and proc.stdout == ""
 
 
-@RED85
 def test_hook_reports_an_invented_reference(repo):
     proc = _hook(repo, _plan_exit(f"Engineering briefing: {ID_UNKNOWN}\n"))
     assert proc.returncode == 0 and ID_UNKNOWN in json.loads(proc.stdout)["hookSpecificOutput"]["additionalContext"]
 
 
-@RED85
 def test_hook_reports_a_referenced_refusal(repo):
     proc = _hook(repo, _plan_exit(f"Engineering briefing: {ID_B}\n"))
     assert proc.returncode == 0 and "MISSING_PACKAGE" in json.loads(proc.stdout)["hookSpecificOutput"]["additionalContext"]
 
 
-@RED85
 def test_hook_checks_a_written_plan_file_matching_the_glob(repo):
     payload = {"tool_name": "Write", "tool_input": {"file_path": str(repo / "plans" / "20261128-x-plan.md"),
                                                     "content": "# Plan\n"}}
@@ -211,7 +193,6 @@ def test_hook_checks_a_written_plan_file_matching_the_glob(repo):
     assert proc.returncode == 0 and "Engineering briefing:" in proc.stdout
 
 
-@RED85
 def test_hook_ignores_other_files_and_tools(repo):
     for payload in ({"tool_name": "Write", "tool_input": {"file_path": str(repo / "src" / "x.py"), "content": "x"}},
                     {"tool_name": "Edit", "tool_input": {"file_path": str(repo / "plans" / "a-plan.md")}},
@@ -220,13 +201,11 @@ def test_hook_ignores_other_files_and_tools(repo):
         assert proc.returncode == 0 and proc.stdout == "", payload
 
 
-@RED85
 def test_hook_is_switched_off_by_the_environment(repo):
     proc = _hook(repo, _plan_exit("# Plan\n"), env_extra={"EKS_BRIEFING_HOOK": "off"})
     assert proc.returncode == 0 and proc.stdout == ""
 
 
-@RED85
 @pytest.mark.parametrize("payload", ["", "not json", "[]", '{"tool_name": "ExitPlanMode"}',
                                      '{"tool_name": "ExitPlanMode", "tool_input": {"plan": 5}}'])
 def test_hook_never_fails_on_unexpected_input(repo, payload):
@@ -234,14 +213,12 @@ def test_hook_never_fails_on_unexpected_input(repo, payload):
     assert proc.returncode == 0 and "Traceback" not in proc.stderr
 
 
-@RED85
 @pytest.mark.parametrize("args", [[], ["--no-such-option"], ["--observations"]])
 def test_hook_never_exits_2_on_bad_arguments(repo, args):
     proc = _hook(repo, _plan_exit("# Plan\n"), args=args)
     assert proc.returncode == 0 and "Traceback" not in proc.stderr
 
 
-@RED85
 def test_hook_with_a_missing_log_reports_every_reference_as_unknown(repo):
     proc = _hook(repo, _plan_exit(f"Engineering briefing: {ID_A}\n"), args=[
         "--observations", str(repo / "obs" / "absent.jsonl"), "--repo-root", str(repo)])
