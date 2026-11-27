@@ -9,6 +9,20 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-11-27, latest, Session A): **PL-13 P2/P3 discovery done; PD-1 … PD-4 decided (D-415 … D-418), recorded only, not committed**
+- **Discovery report:** `docs/publicdigit/architecture/reviews/2026-11-27-pl-13-p2-p3-discovery-report.md`.
+- **Candidate plan:** `docs/plans/20261127-1139-pl-13-p2-p3-organisation-calendar-store-and-governance-day-plan.md`. **NOT ACCEPTED; nothing is authorised.**
+- **D-415:** P3 is split into P3a (the conversion, published from Governance Application/PublishedLanguage; this amends D-412's placement clause only) and P3b. **Proposed order:** P3a → P2 → P3b.
+- **D-416:** the calendar-recording authority is a separate follow-on, planned with S-6. D-376 stays in force.
+- **D-417:** when existence is not recorded, Governance fails closed (Unknown, waits).
+- **D-418:** the organisation's "now" is the organisation database's clock.
+- **Next (each needs a go):**
+  1. commit this recording;
+  2. an independent review of the candidate plan;
+  3. plan acceptance;
+  4. a P3a go.
+- **DB-4 is still OPEN. Next free decision: D-419.**
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **Phase 1 master plan accepted (D-411); DB-1 … DB-3 decided (D-412 … D-414); DB-4 open**
 - **The master execution plan:** `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, rev 4 (D-411).
   - **Use the D-393 slice ids only;** the brainstorm's labels are superseded.
