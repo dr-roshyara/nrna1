@@ -2,7 +2,7 @@
 
 **Raised:** 2026-11-27 · **Source:** S3 draft commission `docs/eks/architecture/brainstorming/20261127-2300-eks-s3-commission-draft.md` (approved with conditions); DEC-1 §7, §10–§12, §14; S2 acceptance (EKS-80, `0f3d8ff48`) · **Class:** S3 slice
 **Authorised by:** the Principal's commission "Principal DDD Architect Commission — EKS S3" (2026-11-27), decisions D-S3-1 … D-S3-6. The Principal's words: "I accept the recommendations written in the document".
-**Status:** **DONE (built and tested; NOT ACTIVE until the Principal approves the CLAUDE.md text and the hook registration)** · RED `c816ed2f0` → GREEN `70767cec1`; independent review pending. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
+**Status:** **DONE (built and tested; NOT ACTIVE until the Principal approves the CLAUDE.md text and the hook registration)** · RED `c816ed2f0` → GREEN `70767cec1`; **independent review: ACCEPT WITH CHANGES** (`20261128-0800-eks-85-independent-review.md`). **NF85-1 MAJOR on PROPOSAL A** (as written, it produces refusals for real Membership work, because tests and docs paths lie under no context): **stopped and reported** (§9). The reviewer's PROPOSAL A′ awaits the Principal. Minor findings are recorded as risks; EKS-96 is NOT authorised. *Superseded:* IN PROGRESS: AUTHORISED 2026-11-28 by the Principal ("Authorise EKS-85, waive the EKS-84 dependency"; "Principal DDD Architect Commission — AUTHORISE EKS-85").
 - **Dependency waiver:** EKS-84 is **waived as a prerequisite for sequencing only**. EKS-84 stays planned and NOT authorised; its scope is unchanged. EKS-85 does not touch the classifier or risk tiers.
 - **Approval gate (D-S3-5):** the exact `.claude/CLAUDE.md` text is presented to the Principal **before** it is written.
 - **Not authorised:** L2, L3, EKS-86, EKS-87.
@@ -98,6 +98,10 @@ A briefing id is the CLI's 32-hex `briefing_id`.
 - **R-85b:** an `Edit` to a plan file is not checked, only a whole `Write`.
 - **R-85c:** a referenced refusal is reminded even when the plan already reports it (redundant).
 - **R-85d:** a recorded id shows that a briefing was prepared in this log. It does not show that the briefing fits the plan's scope, or that it was read.
+- **R-85d (widened, NF85-5):** besides scope, the check is trivially satisfiable: ids in the committed log are public, anyone can append a "prepared" line, and any skip reason silences it.
+- **R-85f (NF85-3):** `UNKNOWN_ID` over-claims when the log is missing, unreadable, or in another worktree.
+- **R-85g (NF85-4):** numbered-list, heading, quote and table forms of the line are not recognised.
+- **Activation decisions (NF85-6, NF85-8):** live verification of R-85a; whether `.claude/plans/*.md` is in scope; whether the tracked `briefing.jsonl` is committed per story or ignored by git.
 - **R-85e (the PKS gap):** only the non-authoritative Membership pilot exists, so for every other context the instructed agent will receive refusals until real packages exist (Q1 unresolved).
 
 ## Purpose

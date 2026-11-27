@@ -9,8 +9,8 @@
   - 330 tests; mutation 10/10 (control 237);
   - dry run on the non-authoritative Membership pilot (first real records in `briefing.jsonl`).
 - **Not changed:** `.claude/CLAUDE.md`, `.claude/settings.json`. Proposals A and B are in guide 04.
-- **Independent review:** in progress. The stop rule applies.
-- **Next (Principal):** approve or amend proposals A and B; then EKS-84, the LCOM4 decision → EKS-86, EKS-87; real packages beyond the pilot (Q1).
+- **Independent review:** ACCEPT WITH CHANGES. **NF85-1 MAJOR**: proposal A, as written, gives refusals for real Membership work (tests and docs paths). **Stopped and reported.** The reviewer's A′ is in the review report. Minor findings are recorded as risks; EKS-96 is NOT authorised.
+- **Next (Principal):** decide A / A′ and B, plus the activation decisions (live check of R-85a, `.claude/plans` coverage, the tracked log); then EKS-84, the LCOM4 decision → EKS-86, EKS-87; real packages beyond the pilot (Q1).
 
 ## 📍 UPDATE (2026-11-28, EKS, superseded by the entry above): EKS-94 DONE and reviewed (ACCEPT): spoofing by package data with extra keys closed (LF-1; exact-shape residual R-94a remains), lossy stdout modes refused (LF-2); EKS-84 … EKS-87 NOT authorised
 
