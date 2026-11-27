@@ -105,3 +105,15 @@ A deterministic briefing use case: scope request → scope resolution → packag
 **Guide:** `developer_guide/eks_briefing/00_index.md` and `01_briefing_core.md`. No administrator instructions are needed: no hook, setting, script or configuration changed.
 
 **Not done (not authorised):** CLI, observation, risk tier, hooks, L1, LCOM4.
+
+## Independent review (2026-11-27)
+
+`docs/eks/architecture/brainstorming/20261127-2359-eks-s3-1-independent-review.md`: **ACCEPT WITH CHANGES** (fresh-context subagent, not human).
+
+**RV-1 (MAJOR):** the claim above, "carried unchanged", holds only for the carried subset.
+- These pilot fields are dropped: `product`, `revision`, `owner`, `maintenance`, `critical_rule`, `comparison_basis`, `authoritative_sources`, `conflicts_note`, `gaps_note`, `scope.paths`, `scope.legacy_note`, and per item `extract_note`.
+- The author reproduced it.
+
+**Other findings:** minor (RV-2 … RV-9) and nits.
+
+**Follow-up:** EKS-88 (not authorised). The story stays DONE as delivered, with this correction of its claim.
