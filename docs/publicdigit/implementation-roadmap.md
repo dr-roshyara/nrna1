@@ -107,7 +107,7 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | PL-10 | Organisation joining, invitations, affiliation (**not** membership) | Organisation | ID-04 | D-104 (workspace access), D-196 | PBDIGIT-367 (discovery only) | `NEEDS_TACTICAL_DESIGN` | no | design accepted | — |
 | PL-11 | Working-organisation selection and switching; zero, one or several organisations at login | Platform / Identity | PL-01, PL-10 | **B1 "approved earlier" in brainstorming S0; no D-number located in the register** | — | `NEEDS_BUSINESS_DECISION` (record B1 as a decision, or confirm it) | no | decision recorded; behaviour tested | Revision 1.3 §18.1 |
 | PL-12 | Organisation lifecycle (suspension, closure) | Organisation / Platform | PL-01 | — | — | `NOT_ANALYSED` | no | — | — |
-| PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | — (**brought forward by D-356**: before S3-1e and Newsletter R1) | D-239, **D-356** | — | `NEEDS_TACTICAL_DESIGN` (minimum calendar; own EP-01 plan; not authorised) **D-336, timing amended by D-356:** the minimum calendar capability (no longer S4) supplies the calendar and must implement and verify the refusal of days before registration in the interim `UnitsAsAt` contract (guide `organisation/01`). | no | calendar port; executors wired (MEM-06) | — |
+| PL-13 | Organisation calendar (time zone, "the date has arrived") | Organisation | — (**brought forward by D-356**: before S3-1e and Newsletter R1) | D-239, **D-356** | — | `NEEDS_TACTICAL_DESIGN` (minimum calendar; own EP-01 plan; not authorised) **D-336, timing amended by D-356:** the minimum calendar capability (no longer S4) supplies the calendar and must implement and verify the refusal of days before registration in the interim `UnitsAsAt` contract (guide `organisation/01`). **Update 2026-11-27:**<br>• **P1 ACCEPTED** for dev/test (D-394, merge `bef21b3a6`).<br>• **P2/P3:** discovery done; D-415 … D-419; candidate plan **Rev 2** (`f6b473023`, `docs/plans/20261127-1139-…-plan.md`), **NOT ACCEPTED**.<br>• **Open:** Rev 2 places the D-336 refusal in `RecordingPipeline`, but D-356 places it in the interim `UnitsAsAt` (correction pending). Then a second independent review. | no (P2/P3) | calendar port; executors wired (MEM-06) | P1: D-394 |
 | PL-14 | Service-provider roles: the Owner record (D-313), PublicDigit Governance Engineer charter and appointments (D-315), the Administrator model; Geography authority only by a D-84 steward appointment (D-314) | Platform | PL-06 (migration), Identity person reference | D-311, D-313 … D-326 | PBDIGIT-360 | `NEEDS_BUSINESS_DECISION` (**all business answers decided: D-316 … D-326** (O-6 deferred); open: the S-1 key question for the security review, B-6 initial Owner; proposal rev 8, self-authored, needs independent review) | no | design accepted; RED → GREEN; migration with administrator instructions | `architecture/reviews/2026-11-18-service-provider-roles-strategic-and-tactical-proposal.md` |
 
 ### C. Membership
@@ -235,6 +235,37 @@ Reference Geography production readiness (D-267 P-1 … P-5) runs in parallel th
 | QA-12 | Forum-journey boundary guards: a narrow, listed exception for Organisation's C1/C2 consumption (S4 entry); Deliberation and Communication reference neither Membership nor the legacy `members` table, in any layer (S5, S6 entry) | Architecture | ORG-01, FOR-01, COM-01 | D-210 §4, D-214 §5 | PBDIGIT-398 | `PLANNED_NOT_AUTHORISED` (review 2026-11-20, AF-05; **AF-09 resolved by P-2 = C ([PA] 2026-11-21): K-7 comes from S3-1d (GOV-04)**) | no | first RED of each slice; planted cases | review `architecture/reviews/2026-11-20-geographic-membership-forum-…` |
 | QA-13 | **Record synchronisation:** commit D-337 … D-340; correct the stale Identity and Governance status rows; correct the PBDIGIT-355 and 340 labels; track or explain the untracked review files; enter the Principal's [PA] answers | Project governance (Session A holds the files) | — | D-327, D-340 | PBDIGIT-400 | `PLANNED_NOT_AUTHORISED` | no | `git diff HEAD` clean for the record; rows cite D-327, D-340 | gap audit §6; post-audit verification 2026-11-21 |
 | QA-14 | Failed database COMMIT leaves the connection's transaction level open (Governance; Membership to confirm); availability only, integrity safe | Governance + Membership (Infrastructure) | — | D-340 (2) | PBDIGIT-399 | `PLANNED_NOT_AUTHORISED` | no | RED on the isolated cluster, then GREEN for both contexts | re-review 2026-11-21 finding 1 |
+
+### L. Phase 1: the first working journey (D-393; master plan rev 4, D-411) — added 2026-11-27
+
+**The master plan's table** (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`) **wins where they differ.** D-393 slice ids only. The rows add no scope.
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| FWJ-S1 | S-1: G-1 founding-registrar recording-authority adapter. **Not bound** (FWJ-GB1) | Governance | — | D-393, D-395 | — | `ACCEPTED` (as an adapter) | dev/test | — | merge `8eb3aab7b` |
+| FWJ-S2a1 | S-2a-1: G-4 register-package attestation, recording only | Governance | FWJ-S1 | D-396 … D-402 | PBDIGIT-413 (follow-up) | `ACCEPTED` | dev/test | — | merge `18da41b08` |
+| FWJ-S2a2 | S-2a-2: G-4 read side (citation lookup; `record-attested-membership` answer) | Governance | FWJ-S2a1 | D-403 … D-410 | — | `ACCEPTED` | dev/test | — | merge `7d029ebaf` |
+| FWJ-S2b | S-2b: G-5 standing determination (D-390) | Governance | FWJ-S1 | D-390 | — | `PLANNED_NOT_AUTHORISED` | no | its plan and go | — |
+| FWJ-S3 | S-3: Organisation person record (D-392 member number, D-413) and contacts; `IssueReference`; persistence | Organisation (+ Identity) | PL-13 P1; coordinated with PL-13 P2 (no order decided) | D-392, D-413 | — | `PLANNED_NOT_AUTHORISED` | no | its plan and go | — |
+| FWJ-S4 | S-4: Membership `RecordAttestedMembership` | Membership | FWJ-S2a2; **PL-13 P3 delivered** | D-406 | — | `BLOCKED_BY_DEPENDENCY` | no | its plan and go | — |
+| FWJ-S5 | S-5: Organisation import coordinator (package, snapshot, execution, resumption, report, held rows per D-414) | Organisation | FWJ-S2a2, FWJ-GB4, FWJ-S2b (termless rows), FWJ-S3, FWJ-S4, FWJ-GB5 | D-392, D-403, D-414 | — | `BLOCKED_BY_DEPENDENCY` | no | its plan and go | — |
+| FWJ-S6 | S-6: I-6 + Platform founding step 6 (registrar's first sign-in) | Identity, Platform | C-1 (DB-4), an I-6 go | D-200 (4), D-385 | — | `NEEDS_BUSINESS_DECISION` (DB-4: name the pilot and accept its risk) | no | — | — |
+| FWJ-S7 | S-7: Newsletter R1 | Communication (new) | FWJ-S5, FWJ-S6, PL-13 P3, `sendNewsletter` | D-367 | PBDIGIT-406 | `BLOCKED_BY_DEPENDENCY` | no | its own EP-01 plan | — |
+| FWJ-G2 | G-2 (conditional): D-391 self-designation citation and notice | Governance | FWJ-S1 | D-391 | — | `PLANNED_NOT_AUTHORISED` | no | only if needed | — |
+| FWJ-G3 | G-3 (conditional): claims officer and `manage-claims` | Governance | FWJ-S1 | D-386 | — | `PLANNED_NOT_AUTHORISED` | no | only if other officers must sign in | — |
+| FWJ-GB1 | GB-1: G-1 binding (`FiledDocuments` adapter; dev/test provider) | Governance | FWJ-S1 | — | — | `PLANNED_NOT_AUTHORISED` | no | any real recording | — |
+| FWJ-GB2 | GB-2: record PQ-2 (`Day` from 0001-01-01) | Governance | — | D-412 | — | `ACCEPTED` (decision) | — | — | D-412 |
+| FWJ-GB3 | GB-3: PL-13 P2/P3 | Organisation, Governance | PL-13 P1 | D-415 … D-419 | PBDIGIT-414 (side finding) | `NEEDS_TACTICAL_DESIGN` (candidate plan Rev 2, not accepted; D-356 correction pending; second review pending) | no | plan accepted, then a go per slice | Rev 2 `f6b473023` |
+| FWJ-GB4 | GB-4: by-package read (conflict detection across attestations) | Governance | FWJ-S2a2 | D-403 | — | `PLANNED_NOT_AUTHORISED` | no | its plan and go | — |
+| FWJ-GB5 | GB-5: MEM-12 Membership read contract | Membership | — | — | PBDIGIT-365 | `NEEDS_TACTICAL_DESIGN` (see MEM-12) | no | — | — |
+
+**Not part of this phase:** Geography expansion, the Membership Forum, broad governance enhancements and general production hardening stay in their own rows (§D–§K).
+
+### M. Rows added 2026-11-27 (outside Phase 1 scope)
+
+| ID | Capability | Owner | Depends on | Decisions | Backlog | Status | Auth | Done when | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| PL-15 | Governance's 4 organisation migrations (`400100` … `400400`) missing from the unsigned approval manifest | Platform / Governance | PL-05 | D-254, D-288 | PBDIGIT-414 | `PLANNED_NOT_AUTHORISED` | no | draft entries added; signing by the Human Arb Chief only | — |
 
 ## 4. Maintenance rules (every session, Session A and Session B)
 

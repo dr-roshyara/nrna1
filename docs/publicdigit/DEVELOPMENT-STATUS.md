@@ -6,7 +6,7 @@
 | **Read first** | **every session (Session A and Session B) starts by reading this file and the register** (MEMORY rule, 2026-11-18). |
 | **Updating** | §0 is regenerated automatically (`.claude/scripts/development-status-sync.php`, Stop hook). **The other sections are written by hand at the end of every session**, following register §4. |
 | **Authority** | **none.** It decides nothing. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog and the evidence folders win where they differ. |
-| **Last updated** (manual sections) | 2026-11-18, Session A: PBDIGIT-388 done; register created; sections A–G introduced |
+| **Last updated** (manual sections) | 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. (Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced) |
 
 **Eight different states, never merged:**
 - architecture accepted;
@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `cf02f7b22` (2026-11-26): docs(architecture): record D-392 (PDR-1: member number = organisation-local attribute of Organisation's person record; held when unreliable; no merging) and D-393 (first-working-journey plan APPROVED; S-1 G-1 recording-authority adapter authorised for development and test only); technical contract rev 2 (G-4/G-5 separated; typed basis reference); plan rev 2; brief status; status reconciled; next free D-394 |
-| Commits | 247 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 20 (count only) |
-| Next free decision number | D-394 |
-| Backlog items | 258: open 165 · done 62 · other 31 |
+| HEAD | `23fe25383` (2026-11-27): fix(voting): guide the voter on an empty ballot position, translated, Skip only when offered (PBDIGIT-396) |
+| Commits | 284 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 22 (count only) |
+| Next free decision number | D-420 |
+| Backlog items | 260: open 165 · done 62 · other 33 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -90,6 +90,63 @@
 | **Membership S2** | lifecycle after admission accepted with conditions (D-287); P-O-4 accepted (D-292); PBDIGIT-388 accepted (D-293) | open: P-O-1 (17 of 18), P-O-2 (S5, S6), P-O-3 (S3, S4, signed baseline), P-O-5 (counsel); the admission journey (decisions A-1, B-1, B-2, C-2, A-3 / Q-207); read contracts (MEM-12) |
 | **Reference Geography** | design closed (D-267); G-0 … G-8, G-M2 built; GEO-01 … 03 awaiting acceptance | P-1: the Owner is decided as a role (D-313), but **who** it is and its bootstrap are open (O-1); P-3 permissions; the baseline signature; data load |
 | **Frontend (Session B)** | PBDIGIT-380 **accepted (D-329)**; PBDIGIT-381 done (pre-push `verify.sh` green); PBDIGIT-392 **accepted (D-334)**; PBDIGIT-393 implemented (Vitest **493 / 3 / 3**: 2 known-red guidance assertions → PBDIGIT-396 F-2; 1 guard finding PBDIGIT-394) | **PBDIGIT-392 done**: Election tests load again (5 files); Suspend tests per D-330. **Open:** PBDIGIT-393 (18 stale vote-spec tests), PBDIGIT-394 (guard finding); then PBDIGIT-364 |
+
+### Phase 1 minimum working capability tracker (D-411; added 2026-11-27)
+**The working progress view for the first working journey** (master plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, rev 4, D-411):
+- the master plan's table wins where they differ;
+- **D-393 slice ids only**;
+- **no scope added; no sequence changed.**
+
+**Done:**
+
+| Slice / milestone | Status | Evidence |
+|---|---|---|
+| PDR-1 (member number = organisation-local attribute) | decided | D-392 |
+| PL-13 P1 (organisation calendar core) | ACCEPTED, dev/test | D-394, merge `bef21b3a6` |
+| Master plan rev 4 | ACCEPTED | D-411 |
+| DB-1 / PQ-2 (`Day` from 0001-01-01) · DB-2 (member numbers never reused) · DB-3 (held rows by cause) | decided | D-412 · D-413 · D-414 |
+| S-1 (G-1 recording-authority adapter) | ACCEPTED, dev/test, **as an adapter: not bound** (GB-1) | D-393, D-395, merge `8eb3aab7b` |
+| S-2a-1 (G-4 attestation recording) | ACCEPTED, dev/test | D-402, merge `18da41b08` |
+| S-2a-2 (G-4 read side) | ACCEPTED, dev/test | D-410, merge `7d029ebaf` |
+
+**Remaining slices:**
+
+| Slice | Scope | Status | Waits for |
+|---|---|---|---|
+| S-2b | G-5 standing determination | NOT AUTHORISED | S-1 |
+| S-3 | Organisation person record and contacts; `IssueReference`; persistence | NOT AUTHORISED | PL-13 P1 (done); shares a persistence path with P2 (**no order decided**) |
+| S-4 | Membership `RecordAttestedMembership` | NOT AUTHORISED | S-2a-2 (done); **PL-13 P3 delivered** |
+| S-5 | Organisation import coordinator (package, snapshot, execution, resumption, report, held rows) | NOT AUTHORISED | S-2a-2, GB-4, S-2b (termless rows), S-3, S-4, MEM-12 |
+| S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) | **BLOCKED BY DECISION** (DB-4 / C-1) | a named pilot organisation, its D-200 (4) risk acceptance, an I-6 go |
+| S-7 | Newsletter R1 | NOT AUTHORISED | S-5, S-6, PL-13 P3, `sendNewsletter` |
+| G-2 / G-3 (conditional) | D-391 self-designation safeguard / claims officer | NOT AUTHORISED | only if needed |
+
+**Gates:**
+
+| Gate | Requirement | Status |
+|---|---|---|
+| GB-1 | G-1 binding: a `FiledDocuments` adapter and a dev/test provider binding | NOT AUTHORISED |
+| GB-2 | record PQ-2 | DONE (D-412) |
+| GB-3 | PL-13 P2/P3 | **implementation NOT AUTHORISED; planning in progress** (see below) |
+| GB-4 | by-package read (conflict detection) | NOT AUTHORISED |
+| GB-5 | MEM-12 Membership read contract | NOT AUTHORISED |
+
+**Current planning work, GB-3 (PL-13 P2/P3):**
+- [x] Discovery report (2026-11-27)
+- [x] PD-1 … PD-4 decided: D-415 … D-418. D-417's outcome is corrected by **D-419** (no recorded existence → a named refusal, per D-371)
+- [x] Independent review of the candidate plan: REVISE, F-1 blocker (`f02e37ebd`)
+- [x] Rev 2 addressing F-1 … F-12, with F-1 option (a) (`f6b473023`); PBDIGIT-414 recorded
+- [ ] **Open finding on Rev 2 (Session A, 2026-11-27): D-356 places the D-336 refusal in the interim `UnitsAsAt`**, but Rev 2 placed it in `RecordingPipeline` and left `UnitsAsAt` unchanged. Rev 2 must be corrected before review (see the change log)
+- [ ] Second independent review
+- [ ] Principal accepts or rejects the plan
+- [ ] Separate go per slice (P3a, P2, P3b)
+
+**In parallel: DB-4 (C-1)**
+- [ ] Name the pilot organisation
+- [ ] Record the D-200 (4) risk acceptance
+- [ ] Resolve DB-4 formally (this blocks S-6, and so the first sign-in and the newsletter)
+
+**Deliberately outside this tracker** unless a slice or gate needs them: Geography expansion and production readiness; the Membership Forum; broad governance enhancements; general production hardening; unrelated backlog; future contexts.
 
 **Latest verified test evidence:**
 
@@ -173,6 +230,20 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-27 (no story; Session A): the first-journey tracker and the state since 2026-11-26.**
+  - **Accepted and merged:** S-2a-1 (D-402) and S-2a-2 (D-410); master plan rev 4 (D-411); DB-1 … DB-3 (D-412 … D-414). **DB-4 open.**
+  - **PL-13 P2/P3 (GB-3):**
+    - discovery; D-415 … D-418;
+    - review REVISE (`f02e37ebd`);
+    - Rev 2 (`f6b473023`);
+    - D-419 (corrects D-417 per D-371);
+    - PBDIGIT-414 (Governance organisation migrations missing from the approval manifest).
+  - **Open finding on Rev 2:**
+    - D-356 says "D-336's restriction that the interim `UnitsAsAt` refuses days before registration is delivered with it", and D-336 (3) asks for `UnitsAsAtContractTestCase` to be extended. Rev 2 put the refusal in `RecordingPipeline` instead. **Session A's error: D-356 was not checked.**
+    - **A fix within the accepted decisions:** the existence start is still read before the lock (D-339), passed to the interim adapter in-process, and refused there with a typed answer, plus the extended contract test.
+    - **It needs a go.**
+  - **Nothing implemented, nothing authorised.** The new §D tracker is the Phase 1 working view.
 
 - **2026-11-26 (no story; Session A): PL-13 P1 and first-journey S-1 accepted (D-394, D-395) and merged into `election-flow-updated`.**
   - **P1:** review committed (`73ccca30a`); merge `bef21b3a6`; post-merge Architecture 401 with only the 4 known failures (the 72 database-backed tests ran); Organisation unit 65 OK.
