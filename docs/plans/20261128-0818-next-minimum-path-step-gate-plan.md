@@ -1,6 +1,6 @@
 # Plan: the next step on the minimum path after S-4 — decision gate (D-438 Q-M4)
 
-**Status:** CANDIDATE — awaiting the Principal's decisions Q-N1 … Q-N4. **Nothing is authorised or implemented by this document.**
+**Status:** **DECIDED (D-442, 2026-11-28): Q-N1 … Q-N4 = (a).** Authorised: the GB-4 tactical design only (no code). *(Originally: CANDIDATE.)*
 **Story:** FWJ-DA (D-423, D-438) · **Master plan:** rev 4 (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`, D-411) · **Directed by:** D-438 (Q-M4: each later item is challenged against the minimum target when it is planned), D-441 (5).
 
 Engineering briefing: 7b0bfc6f5f844620a41ab87df553fa6b (refused: MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Governance/Application/Organisational/RegisterAttestationsByPackage.php --task "GB-4")
