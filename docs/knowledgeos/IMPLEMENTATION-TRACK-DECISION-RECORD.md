@@ -202,3 +202,15 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
   - kos-v11 conflicts in `.claude/` files;
   - file names in the S-series branch suggest sealed material (not opened), and the working branch is pushed publicly.
   - The options (archive, or a selective merge) are with the Principal.
+
+### I-018 (2026-11-28T11:39:41Z): the KnowledgeOS branches; kos-v11 ported selectively, the S-series archived
+
+- **Principal (verbatim, to the Governance Engineer):** "kos-v11 (b), s-series (a)"
+- **kos-v11-ddd-refinement, (b) a selective merge, done:** commit `7ec114ac7` on `election-flow-updated`.
+  - **Brought in:** the 70 files the branch added under `docs/knowledgeos/` (reviews, brainstorming, architecture) and `scripts/snf-research/`, each identical to the branch tip `e68aca8ba` (verified: no difference).
+  - **`docs/knowledgeos/brainstorming/00_INDEX.md`:** the current version kept whole, with the branch's appended "2026-08-22 SNF research simulation" section added after it.
+  - **Excluded, as decided:** the branch's `.claude/` files (MEMORY, CONTEXT, three August session logs), `.gitignore` and three plans.
+  - The branch and its worktree are kept as an archive (bundle `8beb1bae…`).
+  - Not a merge commit: git still lists the branch as unmerged; its content is in.
+- **s-series/s5-r7-v29-repair, (a) archived:** nothing merged; it stays local, with a bundle (`f37460e2…`). The uncommitted files in `../nrna1-s5-g1` belong to their owning session.
+- **Lane note:** none of the 70 files is on the theory lane's allowed list, so the Professor does not read them. Whether any should become sources is the deferred coverage question (C8).
