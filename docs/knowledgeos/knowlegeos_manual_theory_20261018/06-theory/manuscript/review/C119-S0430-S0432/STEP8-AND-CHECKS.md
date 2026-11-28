@@ -21,3 +21,6 @@ S0432 was opened and read before S0431: the window was first set from a listing 
 - **Self-corrections before commit:** "would be refused" (C3 challenge) restated to the book's integrity wording (§9.13 L51); a weak §1.16.1 mapping dropped.
 - **R2:** to run with the step-1 brief. **R3 (proposed):** none.
 - **Outside authors:** the book's author by role; titles, eponymous terms and named principles stay.
+
+## Rework (W9)
+Corrected after C118's settlement, before this brief, 2026-11-28T06:00:53Z–2026-11-28T06:01:26Z (tool time): the lineage's "validity" homonym (now "in part", §8.112 C1 as settled); C1's "g1 reads only polarity and liveness" (now: the class depends on purpose and rule version g, §9.18 L55–60); the kernel-list drift line (S0429's eight is one of four sets); g1's existential reading completed with "no refutation live". Applied C118's lesson: the definition homes of D terms named in §8.113 re-read (§9.13 L30, L50–51, L129; §9.15 L104, L108; §9.18 L55–60; §9.22.6).
