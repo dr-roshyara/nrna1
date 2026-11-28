@@ -5,7 +5,7 @@
 | Reading (S0474's start to S0477's close; `close_source.py` events) | 2026-11-28T12:47:28Z | see READ-LOG |
 | Drafting (to the draft's commit; during C136's review, W9) | | 2026-11-28T12:52:13Z |
 | Rework (W9, after C136's settlement) | 2026-11-28T13:38:13Z | 2026-11-28T13:41:52Z |
-| Reviewer step 1 | | |
+| Reviewer step 1 | 2026-11-28T13:42:01Z | |
 | Reviewer step 2 | | |
 | Settlement | | |
 | Gate wait | – | – |
