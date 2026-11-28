@@ -126,3 +126,34 @@
 - The 7–14-day bundled experiment: decisions stay one at a time.
 - A parallel priority queue (rank 5): theory turns already read up to 8 sources by search.
 - More writers or streams (rank 6): reviewers already run in parallel; one writer stays.
+
+## 6. Perplexity's reply to the same first prompt, with a follow-up on the coverage rule (2026-11-28): assessment
+
+*Input: Perplexity's answer to the first prompt, plus a second part on the coverage rule, pasted by the Principal; not saved in the repository. Data boundary held (self-contained prompt).*
+
+**Its errors.**
+- **Arithmetic.** It says the latest rate "would yield about 2,000–2,500 sources/day if sustained continuously". At about 13 an hour that is about 300 a day. Its own figure of 7.6 continuous days for 2,318 sources is right, and implies about 305 a day.
+- **The 23-day pause** is again attributed to theory turns (§1.1).
+- **Review tiering, and a diff of settled definitions,** carry the W-01 risk (§1.3, §1.5). Its "definition replay" rebuilds a definition from its source, which also checks the definition, not its uses.
+- **Active-learning figures** (63.9–91.7 % fewer items screened): [I] they come from systematic reviews, which look for a few relevant records among many irrelevant ones. This corpus is all on-topic internal documents, so the transfer is weak. The GE has not verified the citations. Guest, Bunce and Johnson (2006) is a real, standard reference on saturation.
+
+**A correction to the GE's own §4.1 (found while checking Perplexity's probe design).**
+- [V] Rulebook v1.4 §3 (L78): "When index order reaches a source read earlier out of order, it is re-read against the source, not only against the book."
+- So a sampled source is read twice under today's rule: once in the probe, and again when index order reaches it. **The claim "a bigger sample costs nothing extra" is wrong as the rule stands.**
+- Under today's rule, P1's extra cost is one re-read of each sampled source: about 6 hours for 80 sources, about 29 hours for 370.
+- Waiving the re-read for probe sources would be a separate decision. They were already read whole under full review, but the re-read also checks the book as it stands later.
+
+**What it adds.**
+1. **A random control stratum** beside the stratified draw, and a sequential rule: reduce only after two consecutive clean batches, with the control agreeing. [P] Folded into P1. This is compatible with the two-stage design (80, then up to 370).
+2. **"Deferred, not excluded."** Any tiered rule keeps a full log of deferred sources and a standing right to recall any of them. [P] A condition of any tiered rule.
+3. **The question that frames P1:** is the goal exhaustive coverage, or enough evidence for a defensible theory?
+   - [V] `RESEARCH-PURPOSE.md` L80 treats coverage as one component of a convergence vector (coverage, uncertainty, evidence, structure, provenance), with unseen knowledge to be estimated.
+   - [V] Coverage in index order is a Rulebook rule (§3 L78), third in priority after critical problems and new theory (L45).
+   - [D] **Which governs is the Principal's question, and it should be answered before P1 is designed.**
+4. **Timing.** [V] Rulebook L45: "Optimisation happens at fixed points, with each consolidation evaluation, on evidence; not by rule changes between them." [I] All of P1–P5 belong to the S0403–S0427 gate, which is now.
+
+**Not taken up:**
+- A separate probe branch, outside the book: it would double the integration work.
+- Larger windows (10–20): W3 already allows up to 10; there is no evidence that more is safe.
+- Record hygiene by content-addressed artifacts: a small gain, with a risk to reconstruction; E4 already reduces commits.
+- Decision packets: one decision at a time is the Principal's chosen way of working; the evidence shows the lost time was idle days (§1.1).
