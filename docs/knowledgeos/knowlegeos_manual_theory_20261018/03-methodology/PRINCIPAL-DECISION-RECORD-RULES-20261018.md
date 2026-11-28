@@ -1356,3 +1356,8 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   7. item 3 stays (ii).
 - **The GE's clarification:** "completed and verified" means the Professor's own settlement checks (R3, mechanical checks). The GE's later check does not hold reading (W10: reading continues after a settlement with no question pending).
 - **Status:** binding on the Professor once sent (not yet reported).
+
+## Addendum 2026-11-28T10:25:59Z: the settlement approval sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent" — for the approval message the Governance Engineer gave (the adviser's text, with the clarification that the GE's check does not hold reading).
+- **In force for the Professor from receipt.**
