@@ -1,6 +1,6 @@
 # PBDIGIT-427: S-3 — the Organisation person record, organisation-local member number and contacts
 
-**Status:** NEW (created 2026-11-28 by Session A) · **not authorised** (FWJ-S3 `PLANNED_NOT_AUTHORISED`; step 2 of D-442's order) · **Context:** Organisation (owner), with one call to Identity (`IssueReference`) · **Consumers:** S-5 (the import coordinator: corresponds register rows to persons), later S-7 (the newsletter sends to the contact address) · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** NEW (created 2026-11-28 by Session A) · **AUTHORISED for development and test (D-446)** (step 2 of D-442's order) · **Context:** Organisation (owner), with one call to Identity (`IssueReference`) · **Consumers:** S-5 (the import coordinator: corresponds register rows to persons), later S-7 (the newsletter sends to the contact address) · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 ## Why
 A party joins PublicDigit with its existing member register. Before S-5 can import that register, the Organisation needs a place to hold each person it knows:
@@ -25,7 +25,7 @@ A tactical design plan (EP-01), built on a canonical-discovery inventory of what
 - [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-canonical-discovery-inventory.md`): the PL-13 P2 ordering question is **moot** (P2 accepted D-424, merged `c18cdf2e1`; S-3 reuses its Organisation migration folder and provider). `IssueReference(O, E) → R` exists in Identity (no R → E lookup); `founding:registrar` must be adopted (D-433 Q-5); member number per D-392 / D-413 (no format decided); minimum fields only proposed (TC-8). Eight open questions for the plan.
 - [x] **Tactical design plan written** (`docs/plans/20261128-1124-s3-organisation-person-record-tactical-design-plan.md`, CANDIDATE, R2): decided rules, implementation choices and nine questions Q-S3-1 … Q-S3-9 with options and recommendations
 - [x] **Independent review: APPROVE WITH CHANGES** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-plan-independent-review.md`); S3P-1 … S3P-14 all accepted → **plan Rev 2** (Q-S3-8 withdrawn as decided by D-414; new Q-S3-10, Q-S3-11; Q-S3-7 split)
-- [ ] The Principal's answers and approval (a D-number)
+- [x] **Plan Rev 2 approved, implementation authorised (D-446)**
 - [ ] Implementation test-first in its own worktree → independent review → acceptance → merge → main-tree verification
 
 ## Acceptance (when authorised)

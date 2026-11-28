@@ -1,6 +1,6 @@
 # Plan: S-3 — the Organisation person record, member number and contact (tactical design)
 
-**CANDIDATE Rev 2 — for the Principal's review. No code, no migration, no implementation authorised.**
+**ACCEPTED Rev 2; IMPLEMENTATION AUTHORISED (D-446, 2026-11-28):** all recommended answers adopted (Q-S3-1 a, Q-S3-2 a, Q-S3-3 a/ii, Q-S3-4 a, Q-S3-5 a, Q-S3-6 a, Q-S3-7a a, Q-S3-7b, Q-S3-9 a, Q-S3-10 a, Q-S3-11 a). *(Originally: CANDIDATE.)*
 **Rev 2 (2026-11-28):** revised after the independent review (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-plan-independent-review.md`, APPROVE WITH CHANGES; S3P-1 … S3P-14 all accepted, see §13). Rev 1: `fb7c70c34`.
 **Story:** PBDIGIT-427 · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-canonical-discovery-inventory.md` · **Order:** step 2 of D-442 (after GB-4, accepted D-444) · **Master plan:** S-3, A-7, A-8 (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md`; its S-3 / GB-3 wording is stale, see PBDIGIT-424 item 13).
 
