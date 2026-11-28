@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0453–S0477, fixed before the run (2026-11-28). Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	sufficient state	\bsufficient states?\b	§9.20 Th1 (L67, definitional sufficiency); §9.20.5 (L102, the frame; L111, Question O (c): the record a minimal state for Req's core)
+T02	cache	\bcach(e|es|ed|ing)\b	§9.20 Th3 (L90; R + C, a store of derived values outside 𝒮)
+T03	covers (the relation)	\bcovers (as given|relation|is a given)\b|\bthe covers\b	§9.13 L98 (a given input); §9.20 L63 (not recorded; T10-11)
+T04	supersession	\bsupersed(e|es|ed|ing)\b|\bsupersession\b	I-7; §9.10 L105 (required, not admitted; T9-21)
+T05	refuse-everything	\brefuse[- ](everything|all)\b	F-vac (§9.10 L173: fails O1–O4, "nothing accepted"); §9.13 R5 (constant answerers fail Q1)
+T06	decision policy	\bdecision polic(y|ies)\b	§8.126 C2 (thresholds on estimated quantities, outside D)
+T07	producer's context	\bproducer'?s context\b	§8.112 C2 (method and parameters; no field)
+T08	common-mode	\bcommon[- ]mode\b	§8.06 C2 (CON-0126: disagreement, never shared blindness, for deterministic checks)
+T09	credence	\bcredences?\b	§8.121 C1 and its homonym note (L24): the record keeps no credence
+T10	discarding for a purpose	\bdiscard(s|ed|ing)? for a purpose\b	§8.122 C1 (a withdrawal in form; removal records no purpose)
+T11	minimal state	\bminimal (state|realisation|realization)s?\b	§9.20.5 (L102, L111)
+T12	one voice	\bone voice\b	§8.06 C1 (shared working context and information lineage), as §8.130's forward note applies it

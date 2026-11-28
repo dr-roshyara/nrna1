@@ -1,0 +1,6 @@
+# K6 follow-up (carry item 1): the five terms of the S0428–S0452 list whose uses outside Ch. 8 §8.112–§8.120, Ch. 9 and BOOK-OUTLINE were not judged there (373 lines). Rows copied verbatim. Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T03	no counterpart	\bno counterparts?\b	§8.102 C4
+T05	warrant	\bwarrants?\b	§8.106 C2; THEORY-MAP, the warrant display fork; T9-20 (no guard on adoption)
+T07	not attested	\bnot attested\b	§9.18 L69; §9.18.5 (v)
+T09	contested	\bcontested\b	§9.18 L67 (both surely live; T9-17 (b))
+T10	tombstone	\btombston(e|es|ed|ing)\b	§9.13 L59 (identity, kind and required fields kept, content dropped); §9.18.7 (record-keeping, changes no value)
