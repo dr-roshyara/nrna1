@@ -311,3 +311,39 @@ These are the **20 files left untracked after the third intake** (`6709f276`), w
 - The **topological lens** (#20) is used analytically throughout the critique but is **not** an admitted research family — the file says so itself. No register row was added.
 - Files #4 and #5 contain **implementation-first material** (a Constitutional DSL grammar, a regex intent parser, numeric evidence weighting). They sit inside the brainstorming corpus and are contrary to several invariants. Kept and tagged as counterexamples; relocation or explicit quarantine is left to the human.
 - **No file's content was edited.** Renames only. `timestamp_source: filesystem-mtime` for every entry in this batch.
+
+---
+
+# 2026-08-22 SNF research simulation — Phase 1 pilot (experiment record)
+
+> **Commission:** *KOS-SNF Research Simulation Refinement / Phase 1* (HPA, 2026-08-22) —
+> repair the experimental apparatus, run a gated 100-case pilot, and STOP before any
+> architecture action. Full record: `KOS-SNF-RESEARCH-REFINEMENT-001.md` (this folder).
+
+This section is **NOT an intake batch** and is **NOT part of the frozen classifier**. It is
+an **experiment record**: new research-produced artifacts (report + corpus + result/metrics
+JSONs + reproducible runner). **No admissions · no new lens rows · register 25+4 unchanged ·
+P4 gate unchanged · KnowledgeOS architecture untouched.** SNF stays a candidate mechanism set
+behind the semantic-interpretation boundary — subordinate to
+`candidate → measurement → evidence → Port Contract/Governance`.
+
+| Artifact | Role | sha256 (prefix) |
+|---|---|---|
+| `KOS-SNF-RESEARCH-REFINEMENT-001.md` | 18-section report with PILOT COMPLETE block | — |
+| `KOS-SNF-pilot-100.json` | hand-written gold corpus (100 cases, 20×5) | `dd03c0baeaea` |
+| `KOS-SNF-pilot-results.json` | per-case/per-mechanism verdicts + consensus | `1f639703d21a` |
+| `KOS-SNF-pilot-metrics.json` | measurement vector + abstention + calibration | `7170e2cd6aec` |
+| `scripts/snf-research/run-pilot.py` | reproducible runner (seeded, byte-identical) | — |
+
+**Pilot conclusion (verbatim, §18 of the report):** apparatus **VALID** · research question
+**REQUIRES REFINEMENT** · **no winner selected, no architecture decision made**.
+
+---
+
+# 2026-08-22 fourth intake (1 file — rename only, mtime-stamped)
+
+| # | Old name | Renamed file | mtime | Size | Note (descriptive only) |
+|---|---|---|---|---|---|
+| 1 | `Not yet. **I would not start implementin` | `_misc/20260822-174800-kernel-implementation-timing-gates-k0-k1-k2-language-choice.md` | 2026-08-22 17:48:00 | 36893 | 📋 **sequencing / implementation-timing note** — *"I would not start implementing the KnowledgeOS kernel while the SNF semantic contract is still experimentally unresolved"* · gates **K0** (research apparatus valid) · **K1** (semantic boundary sufficiently stable) · **K2** (kernel constitution) · language-choice discussion · **EKS/PKS as archaeological evidence for the kernel, not the kernel** · roadmap. Kept in `_misc/` where it was placed; relocation left to the human (house rule) |
+
+**Rename only — content untouched, nothing deleted.** **Not an architectural act:** v1.1 is untouched (the recorded stopping point stands — no v1.1 modification, no SNF-competition implementation), register 25+4 unchanged · Constitution FROZEN · research CLOSED · v0.4 / OQ-4 unauthorized.
