@@ -1,0 +1,16 @@
+# C119 (S0430, S0432): stage times (K5 / C2) and dependency record (W10)
+
+| Stage | Start (UTC) | End (UTC) |
+|---|---|---|
+| Drafting (read + draft) | 2026-11-28T05:50:17Z | 2026-11-28T05:53:54Z |
+| Reviewer step 1 | | |
+| Reviewer step 2 | | |
+| Settlement | | |
+| Gate wait | – | – |
+
+## Open questions at drafting (W10)
+- **B-05** (the register's INVALID scale; pending with the Principal): **independent** — no register status changes; no cited concept INVALID (CON-0125, CON-0191, CON-0193 PROVISIONAL; CON-0120, CON-0127, CON-0209 VALIDATED).
+- *D-05 answered (2026-11-28); C4 relies on it as decided.*
+
+## Deviation
+- S0432 was opened and read before S0431 (window first set from a listing in file order). S0431 read whole afterwards; the window restated before any commit; next sources now taken from `close_source.py --position`.
