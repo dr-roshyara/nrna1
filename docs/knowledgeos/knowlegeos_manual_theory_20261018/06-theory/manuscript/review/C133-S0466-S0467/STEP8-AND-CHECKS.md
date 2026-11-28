@@ -12,3 +12,4 @@
   - No "no home" where Ch. 0 or Req names a requirement.
 - **Project-rule influence (D-T1):** none identified (header line).
 - **Mechanical checks:** `mechanical_checks.py --files 08.127`: 0 unresolved; dups 0.
+- **Rework after C132's settlement (W9, before W's step 1):** the §8.127 header was reworked to the settled §8.126. A C1 line now records that S0466's filtering is computed at query time and does not change its authoritative state. This is checked against §8.126 C1's "queries that change the state"; the text contains the line.
