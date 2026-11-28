@@ -1,10 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, KnowledgeOS manual theory): consolidation gate S0453–S0477 reached; reading stopped (CURRENT for this lane)
+## 📍 UPDATE (2026-11-28, KnowledgeOS manual theory): consolidation S0453–S0477 settled; reading resumes at S0479 (CURRENT for this lane)
 
-- **Research (Professor):** windows C127–C137 settled (§8.121–§8.131); S0477 closes the range S0453–S0477 (S0458, S0461 not on the allowed list; `close_source.py`: 23 of 25 read in order).
-- **Carry items for the consolidation:** 1–12 in `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0453-S0477.md` (9–12 added today: F-vac wording, §8.95 C5 as a cache home, a selection disposition, "Rejected is an outcome" on §1.6 L51; settled sections not edited).
-- **Next action:** the consolidation S0453–S0477, prepared with the Governance Engineer; the Principal's approval as for S0428–S0452. Reading does not continue past S0477 before it settles.
+- **Research (Professor):** windows C127–C137 settled (§8.121–§8.131). Consolidation S0453–S0477 **settled** (proposal `00bb15fa3`, the Principal's answers 1–7): Ch. 4 and Ch. 5 rotated (third cycle); CON-0050, 0052, 0053, 0145 → PROVISIONAL; CON-0113 restated to its refuted reading, INVALID kept; §9.20.3's field list corrected; Ch. 4–5 summaries written unchecked.
+- **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
+- **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
 ## 📍 UPDATE (2026-11-28, EKS): EKS is in evaluation mode; three items await the Principal (CURRENT)
 
