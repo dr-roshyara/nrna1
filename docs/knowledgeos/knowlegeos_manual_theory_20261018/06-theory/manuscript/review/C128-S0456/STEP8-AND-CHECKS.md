@@ -12,3 +12,4 @@
 - **Mechanical checks:**
   - `mechanical_checks.py --files 08.122`: 54 resolved references, 0 unresolved; dups 0.
   - `undefined_terms.py --no-corpus --scope 08.122`: no tier A, B or C candidate.
+- **Rework after C127's settlement (W9, before W's step 1):** C1 and C2 were reworked to the settled §8.121 C2 (traceability agreed; g1 neither averages nor weighs) and C3 (item and entry identity, §8.104 C2). The index row and the map line were reworked with them (commit `781b33b90`).
