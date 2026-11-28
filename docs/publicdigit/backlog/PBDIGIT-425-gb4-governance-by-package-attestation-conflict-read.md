@@ -11,7 +11,8 @@ A published Governance read: for one organisation and one package id, every reco
 ## Progress
 - [x] Tactical design (D-442) → Rev 2 accepted, implementation authorised (D-443)
 - [x] **Implemented test-first** on branch `governance/gb4-by-package-conflict-read` (`c90651dfe`; tested-code hash `8f0154a8…` = committed): `RegisterPackageAttestations::list` (one close), `PackageAttestationReader::readWithin` (internal), the answer types, the port method and its jsonb adapter; C-2 refuses `conflicting-attestations` within its single close. Unit 18, PostgreSQL 8, architecture 3; planted faults P1, P3–P6 caught (P2 not observable, disclosed); regression clean apart from known baselines. Guide `developer_guide/governance/26_gb4_by_package_conflict_read.md`; evidence `docs/publicdigit/governance/evidence/2026-11-28-pbdigit425-gb4/`.
-- [ ] Independent review → the Principal's acceptance → merge → main-tree verification
+- [x] **Independent review: ACCEPT WITH CHANGES** (2026-11-28, `docs/publicdigit/architecture/reviews/2026-11-28-pbdigit425-gb4-independent-implementation-review.md`): §8a single close and the contract confirmed sound; GB4-1 major latent fail-open (a non-string `package` escapes the type-strict match), GB4-2 … GB4-5 minor, GB4-6 … GB4-11 observations / nits. Disposition of the findings awaits the Principal.
+- [ ] Findings disposition → the Principal's acceptance → merge → main-tree verification
 
 ## Acceptance (when implemented, after approval)
 Test-first; PostgreSQL tests on the isolated harness incl. organisation isolation; architecture guards; an independent review; the Principal's acceptance; guide `developer_guide/governance/<next>_gb4_by_package_conflict_read.md`.
