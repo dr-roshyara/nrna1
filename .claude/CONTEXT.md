@@ -9,7 +9,7 @@
   - Baseline and transition rows recorded (`acb3847f3`).
   - Cohort 0/10: tasks enter after D-444. E-12 communication and P-6 added.
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
-- **EKS-102** (EKS–AI knowledge communication investigation): the Principal's priority. **Plan revision 2 awaiting review.**
+- **EKS-102:** report `38b4f658b`; review **ACCEPT WITH CHANGES** (CR-1 … CR-7). **Awaiting the Principal's decision** (the review's §5 draft); then EKS-101.
   - Verified: GB-4 was refused `MISSING_PACKAGE`.
   - Verified: S-3 was refused `UNRESOLVED_PATH` because `bounded-contexts.yaml` has no Organisation, Identity, Platform or ReferenceGeography context.
 - **The GF97-1 interim rule still applies.** No push.

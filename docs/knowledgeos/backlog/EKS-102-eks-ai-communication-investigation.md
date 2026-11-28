@@ -7,7 +7,7 @@
   - GB-4 `MISSING_PACKAGE`;
   - the Forum gate skipped;
   - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
-- **Status:** **IN PROGRESS · APPROVED** (Principal Review — EKS-102 Revision 2, 2026-11-28; read-only transcripts approved; **first in order, before EKS-101**). *Superseded:* PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
+- **Status:** **REPORT DELIVERED; independent review: ACCEPT WITH CHANGES** (7 MAJOR, CR-1 … CR-7; no BLOCKER). **Stopped at the Principal's decision.** *Superseded:* IN PROGRESS · APPROVED (Principal Review — EKS-102 Revision 2, 2026-11-28; read-only transcripts approved; **first in order, before EKS-101**). *Superseded:* PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
@@ -29,3 +29,16 @@ Answer the Principal's ten questions with evidence. Separate **knowledge**, **de
 2. An independent read-only review, recorded verbatim.
 3. Updates: the story, CONTEXT, the session log.
 4. Stop at the Principal's decision.
+
+## Outcome (2026-11-28)
+- **Report:** `docs/eks/architecture/brainstorming/20261128-1300-eks-ai-communication-investigation.md` (`38b4f658b`).
+- **Review (verbatim):** `20261128-1400-eks-102-independent-review.md`.
+- **The diagnosis holds:** EKS is not the agent's knowledge channel; `--ref` is package-bound; no new capability is justified yet.
+- **Corrections required:**
+  - **CR-1:** five unmapped folders, including `Election`.
+  - **CR-2, CR-3:** D-388 and D-405 were cited and misapplied: application fidelity, not retrieval.
+  - **CR-4:** B threshold (a) is unmeasurable.
+  - **CR-5:** E would erase the refusal record that EKS-100 E-4 and the EKS-99 hold depend on.
+  - **CR-6:** process cost overstated.
+  - **CR-7:** a Principal judgement was labelled [V].
+- **No revision started** (stop per the commission). No implementation.
