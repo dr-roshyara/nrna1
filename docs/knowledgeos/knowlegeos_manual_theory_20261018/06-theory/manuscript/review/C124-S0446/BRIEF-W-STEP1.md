@@ -28,4 +28,4 @@ It is on `docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLO
 - No corpus text to any outside service. Edit nothing. Do not reproduce any private person's name. **The outside-authors rule:** persons named as people in prose are referred to by role; eponymous technical terms and bibliographic citations stay unchanged; paths and filenames are quoted unchanged.
 
 ## Hand-back
-Begin "C124 STEP 1: BLIND INVENTORY". numbered items with line numbers; distinctions, rules, claims, contradictions, changes over time, open questions; [I] for your own judgements. Then a lineage note. End with every file you opened, and the commands you ran.
+Begin "C124 STEP 1: BLIND INVENTORY". Numbered items with line numbers; distinctions, rules, claims, contradictions, changes over time, open questions; [I] for your own judgements. Then a lineage note. End with every file you opened, and the commands you ran.
