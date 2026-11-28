@@ -4,8 +4,8 @@
 |---|---|---|
 | Drafting (read + draft) | 2026-11-28T05:38:37Z | 2026-11-28T05:46:28Z |
 | Reviewer step 1 | 2026-11-28T05:47:16Z | 2026-11-28T05:49:19Z |
-| Reviewer step 2 | 2026-11-28T05:50:03Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T05:50:03Z | 2026-11-28T05:58:53Z |
+| Settlement | 2026-11-28T05:58:53Z | 2026-11-28T06:00:45Z |
 | Gate wait | – | – |
 
 ## Open questions at drafting (W10)
