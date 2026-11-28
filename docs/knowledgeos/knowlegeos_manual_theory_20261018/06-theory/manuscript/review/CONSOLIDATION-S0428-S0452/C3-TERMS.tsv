@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0428–S0452, fixed before the run (2026-11-28). Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	the identity link	\bidentity[- ]links?\b	§9.12 L29 (I11, the actor–holder link)
+T02	not built	\bnot built\b	BOOK-OUTLINE §3, the "not built" row (D-4: "in the estate", §8.26 C6, against "in D", §8.104 C3)
+T03	no counterpart	\bno counterparts?\b	§8.102 C4
+T04	current authority	\bcurrent authority\b	§9.10 Q1 (T/F/U)
+T05	warrant	\bwarrants?\b	§8.106 C2; THEORY-MAP, the warrant display fork; T9-20 (no guard on adoption)
+T06	field minimality	\b(field|state|primitive|axiom) minimality\b	§9.22.6 L161 (D-05: the P-field criterion; state minimality §9.21 L111)
+T07	not attested	\bnot attested\b	§9.18 L69; §9.18.5 (v)
+T08	supported (g1's class)	\bsupported by recorded evidence\b|\bclass "?supported"?\b	§9.18 L68 (some support surely live, no refutation possibly live; authorised producers only, §9.18.5 (iv))
+T09	contested	\bcontested\b	§9.18 L67 (both surely live; T9-17 (b))
+T10	tombstone	\btombston(e|es|ed|ing)\b	§9.13 L59 (identity, kind and required fields kept, content dropped); §9.18.7 (record-keeping, changes no value)
+T11	producer authorisation	\b(authori[sz]ed|unauthori[sz]ed) producers?\b|\bproducer'?s? authori[sz]ation\b	§9.18.5 (iv) (T9-12 (c))
+T12	check–act gap	\bcheck[–-]act\b|\btime[- ]of[- ]check\b	§8.86 C4; §9.15 K1, K6
