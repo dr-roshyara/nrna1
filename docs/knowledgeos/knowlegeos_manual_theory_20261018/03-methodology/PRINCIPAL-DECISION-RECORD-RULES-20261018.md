@@ -1305,3 +1305,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim, to the Governance Engineer):** "sent" — for the start message the Governance Engineer gave, unchanged: "Proceed with the S0428–S0452 consolidation now, with the inputs you listed (B-05 re-grade of the Ch. 0–1 rows with a note on each, C97 W-04 verification, D-4's convention, D-05 progress, the C3 term concordance, the K5 stage-time report, the K9 similarity distribution) and the D-T1 disclosure clause in every brief. This is a test consolidation: after committing the scope and briefs with a neutral subject, stop and report; reviewers start only after the Governance Engineer has seen the briefs and prepared the copy (consolidation brief template §1.2 item 4)."
 - **No new decision:** the Rulebook requires the consolidation; the inputs were verified against the records by the GE.
 - **Next:** the Professor commits the scope and briefs and stops. The GE then checks them, runs D-T2, and builds and seals the copy (option (a), K1). The Principal then authorises dispatch.
+
+## Addendum 2026-11-28T09:26:45Z: K11, token measurement, approved (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's "Accept K11", within the boundary the GE proposed.
+- **K11 (as proposed by the GE):** "at every consolidation the GE reports token use for the block — calls, fresh input, cached-context read, cache creation and output, for the Professor's session and its reviewer sub-sessions — taken only from the usage fields of the session files, with tokens per 1,000 lines and per finding; per-window figures marked approximate; no money figures unless from an official price list. Measurement only."
+- **Baseline [V]:** measured 2026-11-28 from the usage fields only, deduplicated per call:
+  - **before v3** (27 Nov 20:15–22:03Z, S0403–S0427): Professor 156 and reviewers 278 calls; cached read 118 M; cache creation 2.2 M; output 0.65 M;
+  - **v3 block** (28 Nov 05:38–09:00Z, S0428–S0452, including theory turn 3 and the C3 pass): 407 and 549 calls; cached read 273 M; cache creation 4.9 M; output 1.33 M.
+  - The Professor's context re-read per call: about 482 k (27 Nov) and about 472 k (28 Nov).
+  - The blocks are cut by time, not attributed window by window.
+- **Linked:** the lean, fresh research sessions are included as an option in the D-T3 investigation (after S0452; not authorised).
+- **Nature:** the GE's own task; nothing to send.

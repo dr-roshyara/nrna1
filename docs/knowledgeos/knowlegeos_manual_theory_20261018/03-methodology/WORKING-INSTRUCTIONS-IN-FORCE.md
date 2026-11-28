@@ -49,6 +49,7 @@
 | K8 | **Housekeeping (C5):** consolidation scope from settled window records; normally two commits per window (draft with step-8 record before step 1; settlement); reconstructable and traceable; correction commits allowed | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 | K9 | **Near-duplicate measurement:** per source, its highest text similarity to an earlier-read source (tool, percentage, naming that source); measurement only; distribution reported at S0428–S0452 | next window on (sent 2026-11-28) | 2026-11-28T07:10:36Z |
 | K10 | **Context disclosure (D-T1):** every lane review report opens with its starting context (instruction files, repository state, commit subjects, other prompts) and whether any was used; the Professor marks project-rule influence in drafts and settlements; measurement only | 2026-11-28 (sent) | 2026-11-28T07:37:38Z |
+| K11 | **Token measurement (GE):** at every consolidation, block token use (calls; fresh input; cached read; cache creation; output) for the Professor's session and its reviewer sub-sessions, from usage fields only; per 1,000 lines and per finding; per-window figures approximate; no money figures without an official price list; measurement only | 2026-11-28 | 2026-11-28T09:26:45Z |
 | X1 | **Standing conditions R1–R5** for the efficiency initiative (ledger non-authoritative; extraction independence; fixed classification; reversibility; isolation of method changes): `PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §4a | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 
 ## Chapter 10 and theory turns
@@ -75,3 +76,4 @@
 | 2026-11-28 | K1 amended: the planted-gap test needs the Principal's decision before it is commissioned |
 | 2026-11-28 | K9 added: near-duplicate measurement (sent) |
 | 2026-11-28 | K10 added (context disclosure, D-T1); K1 carries D-T2 for S0452 |
+| 2026-11-28 | K11 added: token measurement (GE) |
