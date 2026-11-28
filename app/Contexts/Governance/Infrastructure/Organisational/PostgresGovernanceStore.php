@@ -93,15 +93,25 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
     }
 
     /**
-     * GB-4 (PBDIGIT-425; D-443 Q-G5): a jsonb containment scan of this organisation's resolutions — no migration, no
-     * index (pilot scale). The `organisation_id` filter is the second isolation guard (after the routed connection);
-     * exact byte match on the package id (D-401). The bound value is passed as a JSON parameter, never interpolated.
+     * GB-4 (PBDIGIT-425; D-443 Q-G5): a scan of this organisation's resolutions — no migration, no index (pilot scale).
+     * It NARROWS to a superset; the application's reader decides part by part. GB4-1: a part matches when its package is
+     * the string itself (`->>`, exact bytes under a deterministic collation, D-401) OR is a JSON number or boolean, whose
+     * string form the reader compares exactly as C-1/C-2 read it — a number-typed package can never hide a conflict.
+     * The `organisation_id` filter is the second isolation guard (after the routed connection and the schema). The
+     * package id is a bound parameter, never interpolated.
      */
     public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
     {
-        $needle = json_encode([['type' => 'attest-register-package', 'content' => ['package' => $package]]], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
-        $rows = $this->db->select('SELECT * FROM gov_resolutions WHERE organisation_id = ? AND parts @> ?::jsonb ORDER BY decision_day, id',
-            [$organisation->value(), $needle]);
+        $rows = $this->db->select(<<<'SQL'
+            SELECT r.* FROM gov_resolutions r
+            WHERE r.organisation_id = ?
+              AND EXISTS (
+                SELECT 1 FROM jsonb_array_elements(r.parts) AS e(part)
+                WHERE e.part->>'type' = 'attest-register-package'
+                  AND (e.part->'content'->>'package' = ? OR jsonb_typeof(e.part->'content'->'package') IN ('number', 'boolean'))
+              )
+            ORDER BY r.decision_day, r.id
+            SQL, [$organisation->value(), $package]);
 
         return array_values(array_map(static fn (object $row) => GovernanceRecordDecoder::resolution($organisation, $row), $rows));
     }

@@ -1,0 +1,21 @@
+# 09 review fixes GREEN
+## Unit + architecture (GB-4 tests, C-1, existing C-2, read side)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+.......................................................           55 / 55 (100%)
+Time: 00:00.038, Memory: 14.00 MB
+OK (55 tests, 737 assertions)
+
+## PostgreSQL (isolated harness), PostgresPackageAttestationsTest — 11 (the 1 deprecation is pre-existing, see 03)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDD                                                       11 / 11 (100%)
+
+Time: 00:16.621, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 11, Assertions: 31, Deprecations: 1.

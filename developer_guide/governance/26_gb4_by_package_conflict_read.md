@@ -1,6 +1,6 @@
 # 26. GB-4: the by-package read of register attestations, and C-2's conflict refusal
 
-**Story:** PBDIGIT-425 · **Status:** implemented and tested on branch `governance/gb4-by-package-conflict-read`; **awaiting independent review and the Principal's acceptance** (not accepted, not merged); development and test only · **Plan:** `docs/plans/20261128-0838-gb4-governance-by-package-conflict-read-tactical-design-plan.md` (Rev 2, accepted **D-443**) · **Decisions:** D-357, D-366, D-397, D-399, D-401, D-403, D-405, D-407, D-408, D-442, D-443.
+**Story:** PBDIGIT-425 · **Status:** implemented and tested on branch `governance/gb4-by-package-conflict-read`; independent review **ACCEPT WITH CHANGES** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit425-gb4-independent-implementation-review.md`), findings GB4-1 … GB4-11 followed up test-first (see "Review follow-up"); **awaiting the Principal's acceptance** (not accepted, not merged); development and test only · **Plan:** `docs/plans/20261128-0838-gb4-governance-by-package-conflict-read-tactical-design-plan.md` (Rev 2, accepted **D-443**) · **Decisions:** D-357, D-366, D-397, D-399, D-401, D-403, D-405, D-407, D-408, D-442, D-443.
 
 ## Purpose (business)
 A party joins with its existing member register, attested by a resolution part (S-2a). Two attestations of the **same package id with different package fingerprints** mean the package's identity is broken: nobody may import from it (D-397). Governance's earlier reads (C-1 lookup, C-2 authority answer) looked at **one cited part only** and could not see such a conflict (D-403). GB-4 lets Governance see every attestation of a package, and makes C-2 itself refuse a conflicted package. It is the prerequisite D-403 set for the import coordinator S-5.
@@ -22,7 +22,7 @@ A party joins with its existing member register, attested by a resolution part (
 **The public read** (`RegisterPackageAttestations::list`):
 1. A malformed package id (not 1–128 printable ASCII, D-401) throws `\InvalidArgumentException` before any read.
 2. **Close, then read** (D-357, D-366): one `KnowledgeBoundaryQuery::asKnownNow`. Not closed → `unknown` / `boundary-not-closed`, nothing read.
-3. `PackageAttestationReader::readWithin` lists every recorded `attest-register-package` part of this organisation naming exactly this package. An attestation of the package whose content does not read → `unknown` / `basis-not-established` (fail closed, Q-G3).
+3. `PackageAttestationReader::readWithin` lists every recorded `attest-register-package` part of this organisation naming exactly this package — **as C-1 and C-2 read the package** (a scalar's string form: a JSON number `123` is package `"123"`, `true` is `"1"`; GB4-1). An attestation of the package whose content does not read → `unknown` / `basis-not-established` (fail closed, Q-G3).
 4. The outcome:
 
 | Outcome | When |
@@ -32,7 +32,7 @@ A party joins with its existing member register, attested by a resolution part (
 | `conflicting` | different package fingerprints for the same package id (D-397) |
 | `unknown` | `boundary-not-closed` (transient: retry) or `basis-not-established` (permanent until new evidence) |
 
-**Each item** carries exactly: `resolutionRef`, `partRef`, `package`, `packageFingerprint`, `snapshot`, `snapshotFingerprint`, `referenceDate`, `validationVersion`, `decisionDay`, `effectiveDay` (Governance ordinals) — the D-407 allow-list. **Never** the recorder, recording authority, sitting date, minutes, evidence, competence evaluation or personal data. Items are ordered by decision day, resolution id, part id.
+**Each item** carries exactly: `resolutionRef`, `partRef`, `package`, `packageFingerprint`, `snapshot`, `snapshotFingerprint`, `referenceDate`, `validationVersion`, `decisionDay`, `effectiveDay` (Governance ordinals) — the D-407 allow-list. **Never** the recorder, recording authority, sitting date, minutes, evidence, competence evaluation or personal data. Items are ordered by decision day (numerically), then resolution id and part id **byte-wise** (`strcmp`; `"10"` before `"9"`; GB4-8).
 
 **C-2 under Option A** (`AttestedMembershipAuthorityCheck::check`):
 1. One close, inside `AttestationCitationReader` (unchanged); not closed → `unknown` / `boundary-not-closed` with **no read at all**.
@@ -56,15 +56,21 @@ if (count(array_unique(array_map(static fn ($a): string => $a->packageFingerprin
 
 ## Organisation isolation
 - The routed store refuses any organisation other than the routed one (`NotTheRoutedOrganisation`), and each organisation's attestations live in its own database.
-- The SQL also filters on `organisation_id` (a second guard). **Disclosed:** this second guard cannot be demonstrated by a test, because each organisation's database holds only its own rows; it is defence in depth.
+- **The schema itself refuses another organisation's rows** (tested, GB4-4): `organisation_identity` holds exactly one row, and `gov_organs` / `gov_resolutions` reference it.
+- The SQL also filters on `organisation_id` (a third guard). **Disclosed:** removing it (planted fault P2) cannot be observed without disabling those constraints, so P2 was not run; the filter is defence in depth behind the schema.
 
 ## Design notes and limits
-- **No migration, no index** (Q-G5): `parts @> ?::jsonb` scans the organisation's resolutions; fine at pilot scale. An index is a later, separately approved organisation migration (production readiness).
-- **No day parameter** (Q-G6): the read reports recorded facts at the closed boundary; day rules belong to C-2 (D-406).
-- **The package-id rule** (D-401) is repeated in the read service as the same pattern as the Domain's private `RegisterAttestation` identifier rule, because GB-4's approved boundary excludes Domain changes.
+- **No migration, no index** (Q-G5): an `EXISTS (… jsonb_array_elements(parts) …)` scan of the organisation's resolutions; fine at pilot scale. The SQL **narrows to a superset** (the package as a string, or any number / boolean package); the reader decides part by part (GB4-1). An index is a later, separately approved organisation migration (production readiness).
+- **No day parameter** (Q-G6): the read reports **everything recorded through `closedThrough`, and possibly later facts too** (reads follow the close; GB4-7). `none` / `consistent` therefore also hold at the boundary; `conflicting` may rest on a fact recorded after it — the safe direction (§8a). Day rules belong to C-2 (D-406).
+- **The package-id rule** (D-401) is repeated in the read service as the same pattern as the Domain's private `RegisterAttestation` identifier rule, because GB-4's approved boundary excludes Domain changes. An architecture test pins the two patterns equal (GB4-9).
 - **Published language (D-408):** the new types are **not** listed in `published-language.json` yet; the first consuming context (S-5) lists what it imports.
 - **C-2's meaning changed (D-443 Q-G1):** "Authorised" now also means "no package-fingerprint conflict known at this answer's boundary". It is still not a promise about later attestations.
 - **Performance:** under Option A, C-2 performs one package scan per question (one per imported row in S-5).
+
+## Limits disclosed by the review
+- **Decode-level damage raises, never answers (GB4-5).** A matching resolution that cannot be decoded at all (e.g. an unknown competence kind, a missing `content`) throws out of `list()` and C-2 — never an answer, never Authorised (C-1/C-2 already behave so for a damaged cited row). Since GB-4 it reaches **every** question about that package, including C-2 for a healthy citation: one damaged attestation blocks the package until repaired. Tested on PostgreSQL.
+- **Unattributable parts (GB4-6).** Fail-closed (Q-G3) covers parts that name this package. An attest part whose `package` key is missing, or holds an array/object, names no package, so no by-package read sees it. Making the Domain accept only string content is backlog **PBDIGIT-426** (outside GB-4's boundary).
+- **The port name (GB4-11).** The plan named the port method `findAttestationsOfPackage(): list<…>`; the implementation is `findResolutionsAttestingPackage(): list<Resolution>` (the reader extracts the parts). A naming deviation only.
 
 ## How to use (for S-5, later)
 - Before a run: call `RegisterPackageAttestations::list` for the package; refuse the run on `conflicting`; retry on `boundary-not-closed`; refuse on `basis-not-established`; report the items (and decide, in S-5's own plan, what to do with reported snapshot / reference-date differences — Q-G2 left that to S-5).
@@ -72,14 +78,15 @@ if (count(array_unique(array_map(static fn ($a): string => $a->packageFingerprin
 - Never call either read inside an open transaction: the boundary close refuses one (`LogicException`).
 
 ## Testing
-- **Unit** (`tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php`, 12): consistent with the allow-listed fields only; none; two and three fingerprints conflict; other differences and duplicates reported, not a conflict; every attestation counts whatever its effect day or competence; unreadable fails closed; unclosed boundary reads nothing; exactly one close; another organisation never appears; deterministic order; malformed package ids refused before any read.
-- **Unit** (`AttestedMembershipConflictRefusalTest.php`, 6): C-2 refuses a conflicted package; closes exactly once and reads twice within it; an unclosed boundary reads nothing; unreadable package evidence fails closed; other differences do not refuse; C-2 never names the public read.
-- **PostgreSQL** (`tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php`, 8): jsonb matching and order; conflicting fingerprints; isolation both ways; an unreadable stored attestation; a busy boundary; no Governance fact recorded and an open transaction refused; C-2 refuses a conflict; **C-2 sees a conflict committed after its close but before its package read** (a seam between the reads).
+- **Unit** (`tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php`, 15): consistent with the allow-listed fields only; none; two and three fingerprints conflict; other differences and duplicates reported, not a conflict; every attestation counts whatever its effect day or competence; unreadable fails closed; unclosed boundary reads nothing; exactly one close; another organisation never appears; deterministic order; malformed package ids refused before any read.
+- **Unit** (`AttestedMembershipConflictRefusalTest.php`, 8): C-2 refuses a conflicted package; closes exactly once and reads twice within it; an unclosed boundary reads nothing; unreadable package evidence fails closed; other differences do not refuse; C-2 never names the public read.
+- **PostgreSQL** (`tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php`, 11): jsonb matching and order; conflicting fingerprints; isolation both ways; an unreadable stored attestation; a busy boundary; no Governance fact recorded and an open transaction refused; C-2 refuses a conflict; **C-2 sees a conflict committed after its close but before its package read** (a seam between the reads).
   ```
   MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534… MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php
   ```
-- **Architecture** (`tests/Architecture/GovernancePackageAttestationsReadTest.php`, 3): the item exposes exactly the D-407 allow-list; the internal reader never closes the boundary; C-2 reads the package within its own close and never through the public read.
-- **Planted faults, each caught and restored:** P1 the fingerprint comparison removed; P3 the public read skips its boundary-closed check; P4 a recorder field added to the item; P5 C-2's conflict check removed; P6 C-2 calls the public read (a second close). **P2 (the SQL `organisation_id` filter removed) was not run:** it cannot be observed while each organisation's database holds only its own rows.
+- **Review follow-up** (2026-11-28): unit +5 (numeric and boolean packages for the public read and C-2, byte order, two questions → two boundaries), PostgreSQL +3 (number/boolean packages, an undecodable resolution raises, the schema refuses foreign rows), architecture +2 (the answer's five fields; the package-id rule equals the Domain's). RED for GB4-1 and GB4-8 only (C-2 answered Authorised before the fix); the others pinned behaviour that already held. Planted faults F1 … F6 caught; **F2 (the SQL superset removed) and F3 (C-2 reads the package before the cited part) are caught only by the PostgreSQL suite** (GB4-3). Evidence 08 … 12.
+- **Architecture** (`tests/Architecture/GovernancePackageAttestationsReadTest.php`, 5): the item exposes exactly the D-407 allow-list; the answer exactly its five fields; the package-id rule equals the Domain's; the internal reader never closes the boundary; C-2 reads the package within its own close and never through the public read.
+- **Planted faults, each caught and restored:** P1 the fingerprint comparison removed; P3 the public read skips its boundary-closed check; P4 a recorder field added to the item; P5 C-2's conflict check removed; P6 C-2 calls the public read (a second close). **P2 (the SQL `organisation_id` filter removed) was not run:** the schema refuses another organisation's rows in this database (tested), so it cannot be observed without disabling those constraints.
 - **Evidence:** `docs/publicdigit/governance/evidence/2026-11-28-pbdigit425-gb4/`.
 
 ## Pitfalls

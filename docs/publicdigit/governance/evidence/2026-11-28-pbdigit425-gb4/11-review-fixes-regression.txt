@@ -1,0 +1,14 @@
+# 11 regression after the review fixes — only known baselines
+## Governance unit (tests/Unit/Contexts/Governance): 782 tests; the 13 errors are the legacy GeoUnit baseline (GeoUnitQueryFilterTest 6, GovernanceGeoUnitResponseTest 7)
+Tests: 782, Assertions: 14117, Errors: 13, Deprecations: 4.
+      6 Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest
+      7 Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest
+
+## Architecture suite (worktree): no failures; the 72 errors are all SQLSTATE 08006 (no database in the worktree — the known worktree baseline)
+Tests: 436, Assertions: 2592, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+errors carrying 08006: 72 of 72
+
+## PostgreSQL (isolated harness) Governance + Membership features: 389 (386 + the 3 new); the 17 are PBDIGIT-421's pre-existing legacy committee failures
+Tests: 389, Assertions: 17915, Errors: 13, Failures: 4, Deprecations: 1.
+     11 Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest
+      6 Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest

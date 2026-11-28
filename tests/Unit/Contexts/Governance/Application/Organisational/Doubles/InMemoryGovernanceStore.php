@@ -96,7 +96,10 @@ final class InMemoryGovernanceStore implements OrganRepository, PositionReposito
                 continue;
             }
             foreach ($resolution->parts() as $part) {
-                if ($part->type === \App\Contexts\Governance\Domain\Organisational\PartType::AttestRegisterPackage && ($part->content['package'] ?? null) === $package) {
+                // the same superset as the PostgreSQL scan (GB4-1): the string itself, or any number / boolean
+                $named = $part->content['package'] ?? null;
+                if ($part->type === \App\Contexts\Governance\Domain\Organisational\PartType::AttestRegisterPackage
+                    && ($named === $package || is_int($named) || is_float($named) || is_bool($named))) {
                     $out[] = $resolution;
                     break;
                 }

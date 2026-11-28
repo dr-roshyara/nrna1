@@ -1,4 +1,5 @@
 # 05 planted faults (each reverted by deliberate Edit; grep confirms none left). P2 (the SQL organisation_id filter removed) NOT run: not observable while each organisation's database holds only its own rows (disclosed)
+# CORRECTION (independent review GB4-4, 2026-11-28): "not observable" stands, but for a stronger, now-tested reason — the schema refuses another organisation's rows in this database (organisation_identity holds one row; gov_organs / gov_resolutions reference it). All faults here ran on unit/architecture tests only; PostgreSQL-level faults are in 10.
 ## P1: the fingerprint comparison removed (public read)
 test_two_package_fingerprints_for_the_same_package_id_conflict_d397
 test_three_attestations_with_two_fingerprints_conflict

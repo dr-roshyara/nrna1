@@ -89,6 +89,38 @@ final class AttestedMembershipConflictRefusalTest extends AttestationReadSideTes
         $this->assertSame(AuthorityVerdict::Authorised, $this->check()->verdict);
     }
 
+    /** GB4-1: a conflicting attestation whose package is stored as a JSON number is still that package (as C-1 reads it). */
+    public function test_a_conflict_stored_with_a_numeric_package_still_refuses_gb4_1(): void
+    {
+        $this->recordAttestation('res-1', override: ['package' => '123'], decisionDay: 40);
+        $this->recordAttestation('res-2', override: ['package' => 123, 'packageFingerprint' => self::OTHER_FP], decisionDay: 41);
+
+        $answer = (new AttestedMembershipAuthorityCheck($this->knowledge(), $this->resolutions()))
+            ->check(self::t(), 'res-1', 'p-att', '123', self::PACKAGE_FP, self::SNAPSHOT, self::SNAPSHOT_FP, 41);
+
+        $this->assertSame([AuthorityVerdict::NotAuthorised, 'conflicting-attestations'], [$answer->verdict, $answer->reason], 'never fail open');
+    }
+
+    /**
+     * GB4-2 (plan §12 2a, last bullet): the public read and C-2 asked one after the other are two questions with two
+     * closes; each answer carries its own closedThrough and stands alone — nothing merges or reuses the other's boundary.
+     */
+    public function test_the_public_read_and_c2_asked_in_turn_each_carry_their_own_boundary_gb4_2(): void
+    {
+        $this->record();
+        $this->boundaryStep = 2;
+        $knowledge = $this->knowledge();
+        $resolutions = $this->resolutions();
+
+        $listed = (new \App\Contexts\Governance\Application\Organisational\RegisterPackageAttestations($knowledge, $resolutions))->list(self::t(), self::PACKAGE);
+        $checked = (new AttestedMembershipAuthorityCheck($knowledge, $resolutions))
+            ->check(self::t(), 'res-1', 'p-att', self::PACKAGE, self::PACKAGE_FP, self::SNAPSHOT, self::SNAPSHOT_FP, 41);
+
+        $this->assertSame([1_005, 1_007], [$listed->closedThrough, $checked->closedThrough], 'two questions, two boundaries');
+        $this->assertSame(2, $this->knowledgeCalls, 'one close each; C-2 does not reuse the public read\'s boundary');
+        $this->assertSame(AuthorityVerdict::Authorised, $checked->verdict);
+    }
+
     public function test_c2_never_calls_the_public_package_read(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 6) . '/app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php');

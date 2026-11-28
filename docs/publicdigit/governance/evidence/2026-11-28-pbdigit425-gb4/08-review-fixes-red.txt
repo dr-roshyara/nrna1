@@ -1,0 +1,89 @@
+# 08 review fixes RED (independent review 2026-11-28; GB4-1, GB4-8) — the tests written before the fix
+## Unit: GB4-1 numeric/boolean package (public read and C-2 — C-2 answered Authorised: the fail-open reproduced); GB4-8 byte order
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+...........FFF......F..                                           23 / 23 (100%)
+Time: 00:00.032, Memory: 14.00 MB
+There were 4 failures:
+1) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterPackageAttestationsTest::test_a_package_stored_as_a_json_number_is_that_package_and_its_conflict_is_seen_gb4_1
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #2920 (Conflicting, 'conflicting')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #2921 (Consistent, 'consistent')
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php:158
+2) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterPackageAttestationsTest::test_a_package_stored_as_a_boolean_is_read_as_c1_and_c2_read_it_gb4_1
+(string) true is "1"
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #2920 (Conflicting, 'conflicting')
++App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #2921 (Consistent, 'consistent')
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php:168
+3) Tests\Unit\Contexts\Governance\Application\Organisational\RegisterPackageAttestationsTest::test_ids_are_ordered_byte_wise_never_numerically_gb4_8
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => '10',
+-    1 => '9',
+-    2 => '1000',
+-    3 => '1e3',
++    0 => '9',
++    1 => '10',
++    2 => '1e3',
++    3 => '1000',
+ ]
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php:179
+4) Tests\Unit\Contexts\Governance\Application\Organisational\AttestedMembershipConflictRefusalTest::test_a_conflict_stored_with_a_numeric_package_still_refuses_gb4_1
+never fail open
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #2990 (NotAuthorised, 'not-authorised'),
+-    1 => 'conflicting-attestations',
++    0 => App\Contexts\Governance\Application\Organisational\PublishedLanguage\AuthorityVerdict Enum #2989 (Authorised, 'authorised'),
++    1 => null,
+ ]
+<worktree>/tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipConflictRefusalTest.php:101
+FAILURES!
+Tests: 23, Assertions: 199, Failures: 4.
+
+## PostgreSQL (isolated harness): GB4-1 — the jsonb scan missed the number-typed res-b (consistent instead of conflicting)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDFDDD                                                       11 / 11 (100%)
+
+Time: 00:18.571, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Governance\Organisational\PostgresPackageAttestationsTest::test_gb4_1_a_package_stored_as_a_json_number_or_boolean_is_found_and_its_conflict_refuses
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #5765 (Conflicting, 'conflicting'),
++    0 => App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsOutcome Enum #5761 (Consistent, 'consistent'),
+     1 => Array &1 [
+         0 => 'res-a',
+-        1 => 'res-b',
+     ],
+ ]
+
+<worktree>/tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php:208
+
+FAILURES!
+Tests: 11, Assertions: 29, Failures: 1, Deprecations: 1.
+
+## Not RED (disclosed): GB4-2 (two questions, two boundaries), GB4-4 (schema refuses foreign rows), GB4-5 (undecodable resolution raises), GB4-9/GB4-10 (architecture pins) passed on first run: they pin behaviour that already held; their power is shown by planted faults (10) where applicable

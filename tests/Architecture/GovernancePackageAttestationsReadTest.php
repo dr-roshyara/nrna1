@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Tests\Architecture;
 
 use App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestation;
+use App\Contexts\Governance\Application\Organisational\PublishedLanguage\PackageAttestationsAnswer;
+use App\Contexts\Governance\Application\Organisational\RegisterPackageAttestations;
+use App\Contexts\Governance\Domain\Organisational\RegisterAttestation;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -33,6 +36,23 @@ final class GovernancePackageAttestationsReadTest extends TestCase
 
         $this->assertSame(['resolutionRef', 'partRef', 'package', 'packageFingerprint', 'snapshot', 'snapshotFingerprint', 'referenceDate',
             'validationVersion', 'decisionDay', 'effectiveDay'], $fields);
+    }
+
+    /** GB4-10: the answer itself is pinned too — a recorder field added to it is caught structurally, not only by value. */
+    public function test_the_published_answer_exposes_exactly_its_five_fields(): void
+    {
+        $fields = array_map(static fn (\ReflectionProperty $p): string => $p->getName(), (new \ReflectionClass(PackageAttestationsAnswer::class))->getProperties());
+
+        $this->assertSame(['outcome', 'reason', 'closedThrough', 'package', 'attestations'], $fields);
+    }
+
+    /** GB4-9: the read's package-id rule is the Domain's D-401 identifier rule — the copy may never drift. */
+    public function test_the_read_service_package_id_rule_equals_the_domain_identifier_rule_d401(): void
+    {
+        $read = (new \ReflectionClassConstant(RegisterPackageAttestations::class, 'PACKAGE_ID'))->getValue();
+        $domain = (new \ReflectionClassConstant(RegisterAttestation::class, 'IDENTIFIER'))->getValue();
+
+        $this->assertSame($domain, $read);
     }
 
     public function test_the_internal_reader_never_closes_the_knowledge_boundary(): void

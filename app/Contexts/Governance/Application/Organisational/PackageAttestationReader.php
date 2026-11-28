@@ -36,8 +36,8 @@ final readonly class PackageAttestationReader
         $found = [];
         foreach ($this->resolutions->findResolutionsAttestingPackage($organisation, $package) as $resolution) {
             foreach ($resolution->parts() as $part) {
-                if ($part->type !== PartType::AttestRegisterPackage || ($part->content[RegisterAttestation::PACKAGE] ?? null) !== $package) {
-                    continue;   // the repository narrows; each part is re-checked here
+                if ($part->type !== PartType::AttestRegisterPackage || self::packageOf($part->content) !== $package) {
+                    continue;   // the repository narrows to a superset; THIS is the decision, part by part
                 }
                 $attestation = RegisterAttestation::fromPart($part);
                 if ($attestation === null) {
@@ -48,9 +48,24 @@ final readonly class PackageAttestationReader
                     $resolution->decisionDate()->ordinal(), $part->effectiveOn->ordinal());
             }
         }
+        // GB4-8: decision day numerically, then the ids BYTE-WISE (strcmp) — never PHP's numeric-string comparison
         usort($found, static fn (PackageAttestation $a, PackageAttestation $b): int
-            => [$a->decisionDay, $a->resolutionRef, $a->partRef] <=> [$b->decisionDay, $b->resolutionRef, $b->partRef]);
+            => ($a->decisionDay <=> $b->decisionDay) ?: strcmp($a->resolutionRef, $b->resolutionRef) ?: strcmp($a->partRef, $b->partRef));
 
         return $found;
+    }
+
+    /**
+     * GB4-1: the package a part names, read EXACTLY as RegisterAttestation::fromPart (and so C-1 and C-2) reads it — a
+     * scalar's string form (a JSON number 123 is "123", true is "1"). A non-scalar cannot name a package: such a part is
+     * not attributable to any package (disclosed limit, GB4-6).
+     *
+     * @param array<array-key, mixed> $content
+     */
+    private static function packageOf(array $content): ?string
+    {
+        $value = $content[RegisterAttestation::PACKAGE] ?? '';
+
+        return is_scalar($value) ? (string) $value : null;
     }
 }

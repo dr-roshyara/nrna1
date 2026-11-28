@@ -143,6 +143,42 @@ final class RegisterPackageAttestationsTest extends AttestationReadSideTestCase
         $this->assertSame(['res-c', 'res-a', 'res-b'], array_map(static fn ($a) => $a->resolutionRef, $this->list()->attestations));
     }
 
+    /**
+     * GB4-1 (independent review): C-1 and C-2 read a part's package as `(string) content['package']` (RegisterAttestation::
+     * fromPart), so a package stored as the JSON number 123 IS package "123". The by-package read must see it exactly as
+     * they do — otherwise a conflicting attestation stored that way is invisible and C-2 authorises (fail open).
+     */
+    public function test_a_package_stored_as_a_json_number_is_that_package_and_its_conflict_is_seen_gb4_1(): void
+    {
+        $this->recordAttestation('res-1', override: ['package' => '123'], decisionDay: 40);
+        $this->recordAttestation('res-2', override: ['package' => 123, 'packageFingerprint' => self::OTHER_FP], decisionDay: 41);
+
+        $answer = $this->list('123');
+
+        $this->assertSame(PackageAttestationsOutcome::Conflicting, $answer->outcome);
+        $this->assertSame(['res-1', 'res-2'], array_map(static fn ($a) => $a->resolutionRef, $answer->attestations));
+        $this->assertSame(['123', '123'], array_map(static fn ($a) => $a->package, $answer->attestations), 'reported as C-1 reads it');
+    }
+
+    public function test_a_package_stored_as_a_boolean_is_read_as_c1_and_c2_read_it_gb4_1(): void
+    {
+        $this->recordAttestation('res-1', override: ['package' => '1'], decisionDay: 40);
+        $this->recordAttestation('res-2', override: ['package' => true, 'packageFingerprint' => self::OTHER_FP], decisionDay: 41);
+
+        $this->assertSame(PackageAttestationsOutcome::Conflicting, $this->list('1')->outcome, '(string) true is "1"');
+    }
+
+    /** GB4-8: ids are ordered byte-wise (strcmp), never numerically — "10" before "9", "1000" and "1e3" distinct and stable. */
+    public function test_ids_are_ordered_byte_wise_never_numerically_gb4_8(): void
+    {
+        $this->recordAttestation('9', decisionDay: 40);
+        $this->recordAttestation('10', decisionDay: 40);
+        $this->recordAttestation('1e3', decisionDay: 41);
+        $this->recordAttestation('1000', decisionDay: 41);
+
+        $this->assertSame(['10', '9', '1000', '1e3'], array_map(static fn ($a) => $a->resolutionRef, $this->list()->attestations));
+    }
+
     public function test_a_malformed_package_id_is_refused_before_any_read_d401(): void
     {
         foreach (['', str_repeat('p', 129), "pkg 001", "pkg\u{e9}"] as $package) {
