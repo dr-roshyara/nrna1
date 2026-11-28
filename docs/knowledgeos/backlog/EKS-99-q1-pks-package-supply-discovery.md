@@ -102,3 +102,6 @@ After the proposal and the independent review are recorded. The Principal ratifi
 - **Author's confirmation of the review:** QS-1, QS-2 and QS-12 spot-checked and confirmed. No disagreements.
 - **Stop:** the commission says to stop on a new MAJOR finding, so revision 4 was not started.
 - **No implementation and no promotion.**
+
+## Principal decision (2026-11-28, Principal Review — EKS-100, Q-5)
+**HELD.** No ratification and no implementation pending operational evidence from EKS-100 (E-4 `MISSING_PACKAGE` and E-10). If a material need emerges earlier, the evidence is presented for a separate Principal decision. Revision 3 and its review stand as the record.

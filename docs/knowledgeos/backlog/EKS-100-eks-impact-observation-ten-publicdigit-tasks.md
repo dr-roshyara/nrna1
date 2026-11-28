@@ -5,7 +5,7 @@
   - "Keep EKS alive, freeze unnecessary expansion, and make PublicDigit the proving ground for its value";
   - the "10-task experiment" with "a simple structured observation table".
 - **Class:** evaluation (observational). **Not** an EKS capability.
-- **Status:** **PLANNED · PLAN AWAITING PRINCIPAL REVIEW.** Plan: `docs/plans/20261128-1102-eks-impact-observation-plan.md`. Nothing is recorded until the plan is approved.
+- **Status:** **IN PROGRESS · AUTHORISED** (Principal Review — EKS-100, 2026-11-28: approved with refinements; plan §11). *Superseded:* PLANNED · PLAN AWAITING PRINCIPAL REVIEW. Plan: `docs/plans/20261128-1102-eks-impact-observation-plan.md`. Nothing is recorded until the plan is approved.
 
 ## Purpose
 Gather evidence on whether EKS helps PublicDigit delivery, measured by the delivery work rather than by EKS stories. The evidence then informs which EKS investments, if any, are justified (R-37/R-38: expansion only on demonstrated need).

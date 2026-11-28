@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's review.** Nothing is recorded before approval |
+| **Status** | **APPROVED WITH REFINEMENTS** (Principal Review — EKS-100, 2026-11-28; §11). *Superseded:* CANDIDATE: awaiting the Principal's review |
 | **Story** | `docs/knowledgeos/backlog/EKS-100-eks-impact-observation-ten-publicdigit-tasks.md` |
 | **Source** | the Principal's assessment "EKS: Where we stand today …" (2026-11-28), recommendations accepted |
 | **Risk tier** | `npm run engineering-path:classify` on the intended paths (the story; the observation document) → **R0**, documentation only. This plan exists because the Principal asked for plan review |
@@ -114,7 +114,8 @@ The same E-columns (excluding E-3 … E-5, which did not exist) for the **last 1
 - [ ] T-14 Report; mark EKS-100 DONE; Principal decision on EKS investments.
 
 ## 7. Progress
-- 2026-11-28: plan and story written. **Awaiting review.**
+- 2026-11-28: plan and story written; reviewed.
+- 2026-11-28: **approved with refinements (§11).** T-1 in progress.
 
 ## 8. Risks
 | Risk | Mitigation |
@@ -139,3 +140,20 @@ The Principal reviews this plan. On approval: T-1 … T-3.
 - EKS-100.
 - Related: EKS-87 (controlled evaluation, not authorised); EKS-99 (Q1); EKS-86, EKS-84 (LCOM4 delivery); D-S3-4.
 - The Principal's assessment of 2026-11-28.
+
+## 11. Principal decision (2026-11-28, "Principal Review — EKS-100", verbatim in substance)
+
+| Q | Decision |
+|---|---|
+| **Q-1 Columns** | **Approved**, unchanged in number. **E-8:** each classification records (a) the exact review finding, (b) the specific existing decision, requirement or boundary allegedly contradicted, (c) the evidence reference, (d) confirmed or disputed. **E-10:** records the need, the stage, the missing source or capability, its consequence (delay / intervention / rework / misunderstanding / none), and its kind (EKS / PublicDigit knowledge / implementation). **An E-10 entry is never automatically an EKS backlog item** |
+| **Q-2 Baseline** | **Approved:** the last ten qualifying commissions before the activation boundary. Labelled a **historical descriptive baseline**: not a benchmark, no causal comparison |
+| **Q-3 Placement** | **Approved:** `docs/eks/evaluation/20261128-eks-impact-observation.md` |
+| **Cohort** | A task **enters** when a decision-record entry authorises its development and test. It **stays open** until final acceptance, cancellation or explicit termination. **Difficult, delayed or unsuccessful tasks are never silently excluded** |
+| **Q-4 D-S3-4** | **Authorised as a separate, narrowly scoped decision commission** (canonical LCOM4). It is the one bounded exception to the expansion freeze. It does **not** authorise EKS-84, EKS-86, implementation, methodology changes or other EKS expansion |
+| **Q-5 EKS-99** | **Held:** no ratification and no implementation pending operational evidence. If a material need emerges earlier, present the evidence and request a separate Principal decision |
+| **Scope** | No new scripts, hooks, dashboards, configuration, enforcement or methodology change. Evidence columns sourced; Principal columns never inferred; negative, null and incomplete results reported honestly. **PublicDigit delivery is the objective; EKS supports it** |
+
+**Author's interpretation of the cohort rule (recorded, the Principal may correct it):** in the decision record, entry is a row that says a slice is **AUTHORISED** (or gives an explicit implementation GO), and final acceptance is a row "**ACCEPTED for development and test**".
+- Where one row authorises several slices, each slice is a task.
+- Where no separate authorising row exists, the entry is recorded as "not a separate row", with the authority the acceptance row cites.
+- **Transition tasks:** S-4 (D-439 → D-441) and GB-4 (D-443 → D-444) entered after the activation boundary but before this approval. They are recorded as evidence-only **transition rows**, outside both the ten and the baseline, so that they are not silently excluded.
