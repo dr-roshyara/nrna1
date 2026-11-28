@@ -157,3 +157,18 @@
 - Larger windows (10–20): W3 already allows up to 10; there is no evidence that more is safe.
 - Record hygiene by content-addressed artifacts: a small gain, with a risk to reconstruction; E4 already reduces commits.
 - Decision packets: one decision at a time is the Principal's chosen way of working; the evidence shows the lost time was idle days (§1.1).
+
+## 7. ChatGPT's review of Perplexity's reply (2026-11-28): assessment
+
+*Input: pasted by the Principal; not saved in the repository.*
+
+- **A false premise.** ChatGPT treats P2 ("the continuous-reading rule") as already in force. [V] It is not: the Principal has not approved it to the Governance Engineer, and it has not been sent to the Professor. Its conclusions that P2 "already resolves" the bottleneck are conditional on that approval.
+- **Confirmed:** Perplexity's arithmetic error (about 310 a day at the latest rate, run continuously), as in §6.
+- **Adopted: three separate decisions.**
+  - [P] **Coverage** (must every source be read?), **ordering** (which next?) and **review depth** (how hard is each checked?) are decided separately, never as one tiered policy.
+  - This sharpens the coverage question in §6, item 3.
+- **Adopted: measure the baseline before any experiment.**
+  - [P] Run with P2 in force and P4's stage timing, then run one experiment at a time.
+  - This matches Rulebook L45 (optimisation at fixed points, on evidence).
+- **Not adopted as "now": record hygiene.** The frozen copies serve the planted-gap audit, so changing their storage is its own decision.
+- **[I] Returns from further consultation are now small.** Five adviser outputs agree on the direction. What remains is the Principal's decisions.
