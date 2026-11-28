@@ -77,3 +77,18 @@ The Principal reviews this plan. On approval: T-1 … T-4.
 - EKS-74, EKS-86, EKS-84.
 - The S3 commission draft (P-5; SC-2); DEC-1 §11.
 - Principal Review — EKS-100, Q-4.
+
+## 10. Handover after EKS-102 (2026-11-28; prepared under "EKS-102 Final Closure and EKS-101 Handover", not executed)
+
+| Item | State |
+|---|---|
+| **Decision to be made** | **D-S3-4:** the canonical LCOM4 implementation (SC-2; DEC-1 §11), so that EKS-86's decision dependency is removed. EKS-86 also depends on EKS-84 (NOT AUTHORISED) |
+| **Authorisation** | Principal Review — EKS-100, Q-4 (2026-11-28): "a separate, narrowly scoped commission to resolve the canonical LCOM4 implementation decision … the one bounded exception to the EKS expansion freeze … must not authorise EKS-84, EKS-86, implementation, methodology changes or unrelated EKS expansion." Order: after EKS-102 (Principal Review — EKS-102 Revision 2) |
+| **Plan status** | **This plan is CANDIDATE: not yet reviewed or approved.** Open questions Q-1 (method, including read-only runs of the two collectors and two PHP unit tests) and Q-2 (the real-code set) need the Principal's answer before T-1 |
+| **Scope** | discovery of roles, callers and tests; conformance against KOS-LCOM4-CONTRACT-001 fixtures and `expected.json`; agreement of the PHP and Python collectors on real code; options O-1 … O-3 (or others the evidence supports); decision text; independent review |
+| **Evidence already identified** | contract KOS-LCOM4-CONTRACT-001 (PO/ARB D-1 … D-4, 2026-08-16); `scripts/observations/examples/lcom4/` (fixtures and `expected.json`); `Lcom4Collector.php` (PHP AST reference); `lcom4_collector.py` (independent Python, its own scanner; KOS-CONTRACT-NEUTRALITY-001); `Capabilities/Cohesion/Domain/Lcom4.php` (graph algorithm only); `tests/Unit/Lcom4CollectorTest.php`, `Lcom4VerificationSuiteTest.php`; `lcom4.jsonl` (2 rows); EKS-74 (DEFERRED: availability, persistence); EKS-86 |
+| **Preconditions** | EKS-102 formally closed by the Principal; this plan approved (Q-1, Q-2) |
+| **Forbidden** | any change, migration, retirement or consolidation of an LCOM4 implementation; EKS-84, EKS-86, EKS-74; thresholds; CLAUDE.md, hooks, npm scripts, settings; EKS-100 changes; database-touching runs; push |
+| **Principal decision points** | approve the plan; choose the real-code set; then decide D-S3-4 on the proposal and review |
+| **Deliverables** | the discovery and decision proposal (`docs/eks/architecture/brainstorming/…-eks-d-s3-4-canonical-lcom4-decision-proposal.md`); a verbatim independent review; story, CONTEXT and session log |
+| **Verification** | `git status` after every probe (no stream or file written); conformance outputs kept in scratch; every claim sourced; [V]/[I]/[P]/[R] labels |
