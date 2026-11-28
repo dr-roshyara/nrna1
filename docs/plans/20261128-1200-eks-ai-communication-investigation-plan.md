@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE, REVISION 2: awaiting the Principal's review.** Revision 2 (2026-11-28) re-scopes to the Principal's "EKS–AI Knowledge Communication Investigation", with the PublicDigit developer's experience as primary evidence (§0) |
+| **Status** | **APPROVED** (Principal Review — EKS-102 Revision 2, 2026-11-28; §9). *Superseded:* CANDIDATE, REVISION 2. Revision 2 (2026-11-28) re-scopes to the Principal's "EKS–AI Knowledge Communication Investigation", with the PublicDigit developer's experience as primary evidence (§0) |
 | **Story** | `docs/knowledgeos/backlog/EKS-102-eks-ai-communication-investigation.md` |
 | **Risk tier** | read-only investigation and documents → R0 |
 | **Baseline** | HEAD `f76f7e99f` |
@@ -122,14 +122,48 @@ Two columns are added, both within the approved rules (sourced or Principal-only
 | Personal data in transcript excerpts | counts and engineering excerpts only; no names or e-mails |
 | Probes writing observation records | the briefing CLI appends to its observation file: probes use a scratch `--observations` path outside the repository |
 
-## 7. Open questions (Principal)
-- ~~Q-1~~ **Applied:** the EKS-100 amendment (E-12, P-6) follows the recommendation the Principal accepted ("add a small observation … to EKS-100"), committed with this plan. The Principal may still adjust the wording.
-- **Q-2:** approve read-only use of local session transcripts as evidence (as in EKS-76)?
-- **Q-3:** order of work. The Principal now prioritises this investigation "over further EKS expansion". EKS-101 is a decision, not expansion, and is independent. **Proposed:** EKS-102 first (the Principal's priority), EKS-101 next; or both in parallel, since they touch different files.
-- **Q-4:** the developer's written report: provide its text, or approve locating it in the transcripts (with Q-2)?
+## 7. Open questions: resolved by the Principal (2026-11-28)
+- **Q-1 (EKS-100 amendment):** applied at `1daac8caa` (E-12, P-6: EKS-100 plan §12; observation document §2). Remains approved; **no further expansion of EKS-100.**
+- **Q-2 (transcripts):** **approved, read-only**, limited to EKS–AI communication evidence. Engineering counts and short relevant excerpts only. No unrelated personal or conversation content. Transcripts are not modified, and their content is not used to change authority, methodology or decisions.
+- **Q-3 (order):** **EKS-102 first, then EKS-101. Not in parallel.** (This supersedes the earlier proposals "EKS-101 first" and "or both in parallel".)
+- **Q-4 (developer's report):** locate it in the approved transcripts. **If it cannot be verified, mark it unavailable; never reconstruct it.**
 
 ## 8. Next actions
-The Principal reviews this plan (and EKS-101's). On approval: T-0 … T-5.
+T-1 … T-5, then stop for the Principal's decision. EKS-101 follows afterwards.
+
+## 9. Principal decision (2026-11-28, Principal Review — EKS-102 Revision 2: APPROVED)
+
+**Scope:** a read-only investigation. Start from EKS-76 and the real PublicDigit cases. Distinguish coverage, delivery, routing, retrieval and communication problems. Examine the package model's rationale.
+
+**Alternatives to compare, not predetermined:**
+- **A:** more packages;
+- **B:** governed retrieval;
+- **C:** hybrid;
+- **D:** PKS data corrections;
+- **E:** better use of existing mechanisms.
+
+**Questions to answer:**
+- what EKS knows;
+- what the AI can ask;
+- what EKS can answer;
+- where the AI receives knowledge today;
+- what the communication contract lacks;
+- the smallest justified change.
+
+**"No new capability is needed" is a legitimate conclusion.**
+
+**Not authorised:**
+- implementation;
+- a new CLI, API, MCP interface, script, hook or dashboard;
+- configuration or CLAUDE.md changes;
+- methodology changes, package creation, EKS-99 expansion;
+- changes to decisions or authority, architecture ratification.
+
+**Deliverables:**
+- the report, separating verified facts, inferences, hypotheses and recommendations;
+- an independent read-only review;
+- documentation updates;
+- **stop** at the Principal.
 
 ## Traceability
 - EKS-102.

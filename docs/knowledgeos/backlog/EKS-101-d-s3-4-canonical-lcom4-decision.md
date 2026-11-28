@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-28.
 - **Authority:** the Principal Review — EKS-100 (2026-11-28), Q-4: "I authorise a separate, narrowly scoped commission to resolve the canonical LCOM4 implementation decision. This is the one bounded exception to the EKS expansion freeze. The commission must not authorise EKS-84, EKS-86, implementation, methodology changes or unrelated EKS expansion."
 - **Class:** architecture decision (SC-2; DEC-1 §11 "Duplicate implementations: investigate and consolidate").
-- **Status:** **PLANNED · PLAN AWAITING PRINCIPAL REVIEW** (`docs/plans/20261128-1130-d-s3-4-canonical-lcom4-decision-plan.md`).
+- **Status:** **PLANNED · AUTHORISED as a decision commission; queued after EKS-102** (the Principal, 2026-11-28: "EKS-102 first, followed by EKS-101. Do not execute them in parallel"); plan awaiting review (`docs/plans/20261128-1130-d-s3-4-canonical-lcom4-decision-plan.md`).
 
 ## The gap, in the Principal's words
 "I have implemented LCOM4, but it is not usable. The system does not provide the measurement."

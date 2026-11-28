@@ -7,14 +7,14 @@
   - GB-4 `MISSING_PACKAGE`;
   - the Forum gate skipped;
   - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
-- **Status:** **PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW** (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
+- **Status:** **IN PROGRESS · APPROVED** (Principal Review — EKS-102 Revision 2, 2026-11-28; read-only transcripts approved; **first in order, before EKS-101**). *Superseded:* PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
 - **EKS-01** (BACKLOG): governed-knowledge distribution.
 - **EKS-85 / EKS-97:** the L1 briefing instruction and the reminder hook, which postdate EKS-76.
 - **EKS-99:** package supply (HELD).
-- **EKS-100:** the observation, to which this commission adds the communication columns.
+- **EKS-100:** the observation; communication columns E-12 and P-6 added at `1daac8caa`.
 
 ## Purpose
 Answer the Principal's ten questions with evidence. Separate **knowledge**, **delivery** and **communication** problems. Name the **smallest justified** change for a real PublicDigit commission, or "none". The answer feeds a later Principal decision.
