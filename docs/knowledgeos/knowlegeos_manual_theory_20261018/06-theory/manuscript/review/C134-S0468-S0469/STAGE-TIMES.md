@@ -2,10 +2,10 @@
 
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
-| Drafting (reading and drafting; tool time from S0468's start; during C133's review, W9) | 2026-11-28T12:01:29Z | 2026-11-28T12:03:45Z |
+| Drafting (interval between `close_source.py` events, S0468's start to S0469's close; not the time to read and draft; during C133's review, W9) | 2026-11-28T12:01:29Z | 2026-11-28T12:03:45Z |
 | Reviewer step 1 | 2026-11-28T12:13:21Z | 2026-11-28T12:16:00Z |
-| Reviewer step 2 | 2026-11-28T12:16:30Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T12:16:30Z | 2026-11-28T12:24:32Z |
+| Settlement | 2026-11-28T12:24:32Z | 2026-11-28T12:31:21Z |
 | Gate wait | – | – |
 
 ## Notes
@@ -13,7 +13,7 @@
 
 ## Open questions (W10 / C1)
 - **Item 3 (ii), enforcement (§9.23.6):** independent.
-- **C133 (§8.127, in review):** C1 cites §8.127 C2. Re-check after C133 settles (W9).
+- **C133 (§8.127):** settled before step 1; C1 cites its settled C2 *(updated at settlement, W-20)*.
 - **D-05:** independent. **T10-11:** C1's reuse with covers and the link as given.
 
 ## Source similarity (K9)

@@ -2,17 +2,20 @@
 
 - **Sources:** S0470 and S0471, each read whole and closed with `close_source.py` full. Quotes checked: 0; failed: 0. Tag/register problems: none.
 - **Order:** from `close_source.py --position`. S0472 would pass the cap.
-- **Standing checks applied, with line evidence (§8.129 line numbers):**
-  - Pipelines without an act: L91 (S0471's ACCEPT → ASSESSMENT → KNOWLEDGE, conditional on standing; the router's "decides" a mechanism choice); L61 (S0470's "do not admit the result", sense unstated). S0470's adaptive loop ends in RESULT (S0470 L1028–1058), a producer's output; it is not given its own line in the section.
-  - The vacuous case: L62 (S0470's READY-only must-nots) and L97 (S0471's P2); both note that F-vac reaches the core, not a router.
-  - Values and decisions: L89 (§8.120 C1; the loss function a value).
-  - Authorization against Q3: L56 (missing authority gives F; Q3's "not found" is not "unauthorized"); L134 (the challenge).
-  - Stored state against §9.20 Th3: L94 (S0471's persisted state and assessment).
-  - Axis check (C133's lesson): L92 (smoothing on the evidential axis; g1 has no valid time).
-  - T10-11 premise: L7 (not reached).
+- **Standing checks applied, with line evidence (§8.129 line numbers, after the W9 rework):**
+  - Pipelines, enumerated (C134's lesson: an enumeration, not a sample). Method: each source searched for accept/adopt/decide/decision/persist/store/admit/approve/select and its arrow chains read; each flow ending in a result, acceptance, selection, storage or decision given a disposition. S0470: 13 sites (L67–75, with L61 "admit" and the NO_BASIS and gate lines of C1). S0471: 16 sites (L111–120, with L104 ACCEPT → KNOWLEDGE, L102 the router's "decides"). Flows ending in inference alone are named as mechanisms, with examples (L67, L111). *This shows the enumeration was made by that method; whether it is complete is for review.*
+  - A source's own status labels (C134 W-02): S0471's "Definitely adopt" (L118); S0470's candidate principle is labelled a candidate by the source (L1634).
+  - The vacuous case: L66 and L110, now through O1–O4 and Q1 (F-vac §9.10 L173; §9.13 R5) (C134 W-13).
+  - Values and decisions: L102 (§8.120 C1); L116 (`selected_action`).
+  - Authorization against Q3, with covers as given (C134 W-04): L60; L7.
+  - Stored state against §9.20 Th3: L107; L116.
+  - Axis check (C133's lesson): L105.
+  - The sources' own tensions (C134 W-12): L17–21.
+  - T10-11 premise: L7.
   - Relation kinds by kind: none in these sources.
   - Sections cited, never THEMES.
+- **Rework after C134's settlement (W9, before W's step 1):** header (L5, L7); lineage tensions (L17–21); C1 (L60, L66, L67–75); C3 (L110, L111–120); home rows. The draft's first count of sites ("twelve", "twenty") was wrong and was corrected to 13 and 16 before commit.
 - **Persons by role:** S0471's author named only in a heading the section cites by line (L1707), not quoted.
 - **Project-rule influence (D-T1):** none identified (header line).
-- **Mechanical checks:** `mechanical_checks.py --files 08.129`: 115 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.129`: no tier-A term first in 08.129.
+- **Mechanical checks:** `mechanical_checks.py --files 08.129`: 137 resolved, 0 unresolved; dups 0 (after the rework). `undefined_terms.py --no-corpus --scope 08.129`: no tier-A term first in 08.129.
 - **Quote count:** `close_source.py` counts only `[Snnnn Lnn]` quotations (0 here). The section's "(Lnn)" quotations are for checking by hand at review.
