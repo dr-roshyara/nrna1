@@ -11,3 +11,6 @@
   - Restatements counted once (S0457 with S0459; S0460 with S0454–S0455).
 - **Project-rule influence (D-T1):** none identified (header line).
 - **Mechanical checks:** `mechanical_checks.py --files 08.123`: 77 references resolved, 0 unresolved; dups 0.
+- **Rework after C128's settlement (W9, before W's step 1):**
+  - The §8.123 header (C128 now settled) and the search-multiplicity line of §8.123.3 were reworked to the settled §8.122 C2.
+  - C128's lessons were checked against §8.123: CON-0141 is cited only for the kernel's stored standing (C2), which is the kernel's own derived value. No producer object is given g1's traceability.
