@@ -1342,3 +1342,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - a v4 only on evidence and the Principal's decision.
 - **Nature:** no new rule; it confirms the existing sequence.
 - **The GE's note:** the adviser's "Priority 3" (the GE taking over report collection and hashes) would move duties the Rulebook gives the Professor (reports saved verbatim with sha256 at receipt). It is a candidate for D-T3, not a change now.
+
+## Addendum 2026-11-28T10:25:16Z: item 3 (ii); the S0428–S0452 settlement proposal approved (recorded by the Governance Engineer)
+
+- **Item 3 (sent earlier; the Professor's proposal `22a6ff380` quotes it):** "Item 3: (ii). The question whether origin or another member should cover evidence entries stays open as an enforcement choice; do not treat it as closed by AoT ruling (b). The settled derivation in §9.23 (under reading (b) a forged evidence entry breaks AoT) stands; keep the R3 note, marked as interpretation, and state that enforcement is open." With it, the one-off step: the settlement proposed first, then reviewed by the Principal (this consolidation only).
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's approval message for settlement proposal `22a6ff380`, with seven answers and execution constraints:
+  1. CON-0037 and CON-0067 both PROVISIONAL;
+  2. W8 as approved 2026-11-11: a role column filled from roles the integration confirms, no invented roles; Ch. 2 and Ch. 3 tagged at this rotation;
+  3. K3 summaries of Ch. 2 and Ch. 3 written now and marked unchecked;
+  4. the 373 lines left for the next consolidation, neither accepted nor rejected;
+  5. two items recorded as open, no edit;
+  6. **the GE compares the decision record with `WORKING-INSTRUCTIONS-IN-FORCE.md`;**
+  7. item 3 stays (ii).
+- **The GE's clarification:** "completed and verified" means the Professor's own settlement checks (R3, mechanical checks). The GE's later check does not hold reading (W10: reading continues after a settlement with no question pending).
+- **Status:** binding on the Professor once sent (not yet reported).
