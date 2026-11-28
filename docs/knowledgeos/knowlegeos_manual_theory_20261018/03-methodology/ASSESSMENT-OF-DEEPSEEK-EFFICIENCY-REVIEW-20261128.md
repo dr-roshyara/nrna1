@@ -68,3 +68,29 @@
 - **Core vs supporting share:** most claims since C112 are tagged supporting or record. Counting it exactly is the S0427 consolidation's role report (W8).
 - **Planted-gap true-positive rate:** scored by the GE against sealed keys (`PLANTED-GAP-RESULT.md` in each consolidation folder).
 - **Definition of "new concept":** a new row in `06-theory/CONCEPT-REGISTER.tsv`. P1 fixes it in writing before the draw.
+
+## 4. Follow-up reply (2026-11-28): assessment
+
+*Input: DeepSeek's reply to the GE's follow-up (corrections plus four questions), pasted by the Principal; not saved in the repository.*
+
+**What holds.**
+- **[V, arithmetic] The statistics are right.** With 0 events in n sources, the one-sided upper bound is about 3/n at 95 % (the rule of three) and about 3.7/n at 97.5 %. At n = 80 that is about 4.6 % a source, too weak to license a coverage change; about 370 sources give 1 %. DeepSeek's attribution of the 3.7 factor to Cochrane is not verified by the GE.
+- The false-pass modes are real: a rising threshold for "new", and new ideas absorbed as restatements.
+- The permanent random-audit tranche is a sound condition for any tiered depth.
+- The concordance form of P3 is sound.
+- **"Stop on the condition, not on the owner's absence"** matches P2.
+
+**What it misses, and the improvements.**
+1. **[I] A bigger sample costs nothing extra.** Every sampled source must be read anyway and counts towards coverage, so P1 only *reorders* reading. The cost of n = 370 rather than 80 is the time until the decision (about 30 hours of reading at 4.7 min a source), not extra work.
+   - [P] **A two-stage sequential test:**
+     - Stage A: 80 sources. If any new core concept appears, stop, and full coverage stays.
+     - Stage B: only if A is clean, extend to about 370.
+2. **[V] A blind coder already exists.** Every window has the reviewer's blind step-1 inventory, written before the reviewer sees the draft.
+   - [P] The absorption check compares, for C112–C117 and every test window, the inventory's ideas against the register and the draft's dispositions. Any idea the inventory treats as new that the draft files as a restatement is listed and judged.
+   - This uses records that already exist, and can start now.
+3. **[I] Reading is also the book's audit.** W-01 was found because a new window cited old settled text. Reading fewer sources means fewer occasions to re-examine the book.
+   - [P] Any tiered rule therefore requires P3, the term-usage concordance, to be in force first.
+4. **Threshold drift.** Re-reading 30 old sources (DeepSeek) costs about 2.5 hours.
+   - [P] The cheaper first step is to write the test's definition of "new concept" down before the draw: a new register row, or a reviewer-confirmed idea with no register home. Then check the register's last 20 additions against that written bar.
+5. **Method status.** "Read whole, in index order" is Rulebook v1.4 §3. A tiered rule would be a working instruction under v1.4 decided by the Principal, as W3 and W8 were, not a Rulebook v1.5.
+6. **Auto-stop list.** Critical findings and access deviations are already stop conditions. New items: the planted-gap floor, the term-audit ceiling, and stream conflict (only if turns ever run in parallel). These belong with P2.
