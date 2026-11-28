@@ -217,3 +217,20 @@
   - ledger–book inconsistencies.
 - **Not yet:** dropping book sections for non-theory windows. That is a separate decision after the pilot and after P3.
 - **Scope creep:** the consultations have widened at each round, from speed to coverage to a new pipeline. [I] The Principal's goal is the theory (RESEARCH-PURPOSE); every adopted change should be justified by that goal.
+
+## 9. ChatGPT's review of DeepSeek's follow-up (2026-11-28): assessment
+
+*Input: pasted by the Principal; not saved in the repository.*
+
+**Adopted.**
+1. **Disagreement by category, not one agreement rate** (for the blind-inventory comparison in §4, item 2). A "new theory vs restatement" disagreement, or a missed critical distinction, is reported on its own line.
+2. **P3's first scope:** 10–20 high-risk terms, including "the identity link". Each use is classified as consistent, ambiguous, inconsistent or contextually qualified; false positives and misses are recorded.
+3. **Neyman allocation deferred.** Proportional allocation, with any oversampling documented, and results reported per stratum. This agrees with §6.
+4. **Severity as well as frequency** in any saturation result.
+5. **Threshold drift checked across finding categories,** not only on register additions. [P] The cheap version uses the existing blind step-1 inventories: compare, early windows against late, how inventory-flagged ideas were disposed of in the draft. No re-reading.
+
+**Not adopted.**
+- **"Material conflict with the canonical theory → stop."** Most windows record some disagreement with the book, so this would stop nearly every window. Critical findings are already a stop condition.
+- **A 10-window block combining five changes** (extraction pilot, term audit, mechanical checks, drift test, measurement). This contradicts ChatGPT's own earlier advice to test one change at a time (§7), because effects could not be attributed. [P] Measurement (P4) and the additive checks (P3, E2) can run together, since they change no output. The extraction pilot is separate, 2–3 windows in shadow (§8).
+
+**False premise, a third time.** ChatGPT calls P2 "your already adopted rule" and "already implemented". [V] It is in no record, and the Professor has not received it (§7).
