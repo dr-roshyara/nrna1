@@ -1361,3 +1361,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Principal (verbatim, to the Governance Engineer):** "sent" — for the approval message the Governance Engineer gave (the adviser's text, with the clarification that the GE's check does not hold reading).
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T10:29:20Z: strategic direction, a knowledge-production system, not process maintenance (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's evaluation of the programme, whose conclusion is: "KnowledgeOS should ultimately become a knowledge-production system, not a knowledge-process-maintenance system," offered "as a recommendation for your approval".
+- **Recorded as the Principal's strategic direction for the next phase. It is not a rule.** No working instruction changes. Its practical consequences run through the decisions already taken:
+  - keep v3 stable;
+  - settle S0428–S0452 and resume at S0453;
+  - D-T3 as a bounded investigation, to which the GE adds a cost breakdown (intellectual work against verification, administration, coordination and methodology, including the GE's own share);
+  - no new large verification experiment without a stated hypothesis;
+  - more weight on derivation, theoretical gaps and the central thesis.
+- **The GE's qualifications:**
+  1. The planted-gap test at every second consolidation is a Rulebook v1.4 rule. Changing its frequency is a separate decision, best taken with the D-T3 evidence.
+  2. **External validation** (the adviser's largest scientific gap) meets the standing rule "no corpus or book text to outside services". Any external review by other models or by people needs the Principal's decision on what may leave the lane.
+  3. The adviser's 1–10 scores are its own judgement, not measurements.
