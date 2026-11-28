@@ -7,7 +7,7 @@
   - GB-4 `MISSING_PACKAGE`;
   - the Forum gate skipped;
   - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
-- **Status:** **REPORT DELIVERED; independent review: ACCEPT WITH CHANGES** (7 MAJOR, CR-1 … CR-7; no BLOCKER). **Stopped at the Principal's decision.** *Superseded:* IN PROGRESS · APPROVED (Principal Review — EKS-102 Revision 2, 2026-11-28; read-only transcripts approved; **first in order, before EKS-101**). *Superseded:* PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
+- **Status:** **CLOSURE IN REVIEW.** The Principal: EKS-102 ACCEPT WITH CHANGES (2026-11-28). The report has been corrected (revision 2) and a context-map proposal prepared. A closure review is pending. *Superseded:* REPORT DELIVERED; review ACCEPT WITH CHANGES (7 MAJOR). *Superseded:* IN PROGRESS · APPROVED (Principal Review — EKS-102 Revision 2, 2026-11-28; read-only transcripts approved; **first in order, before EKS-101**). *Superseded:* PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
@@ -42,3 +42,14 @@ Answer the Principal's ten questions with evidence. Separate **knowledge**, **de
   - **CR-6:** process cost overstated.
   - **CR-7:** a Principal judgement was labelled [V].
 - **No revision started** (stop per the commission). No implementation.
+
+## Closure (2026-11-28; commission "EKS-102 Closure and PKS Context-Map Proposal")
+- **Principal disposition: ACCEPT WITH CHANGES.**
+  - **Accepted:** the diagnosis; correcting CR-1 … CR-17; a context-map **proposal only**.
+  - **Not authorised:** applying the context map; changing A′; governed retrieval; MCP/API; packages; expanding EKS-99.
+  - EKS-101 comes after closure.
+- **Report revision 2:** same file. It carries CR-1 … CR-17 and a seven-category failure taxonomy. D-388/D-405 are reclassified as interpretation/application failures; the E recommendation is withdrawn; the threshold is removed.
+- **Context-map proposal:** `docs/eks/architecture/brainstorming/20261128-1500-pks-context-map-correction-proposal.md`.
+  - Four contexts proposed: identity, organisation, platform, reference geography.
+  - Election left unmapped pending an Election/Voting context-model decision (EL-3).
+  - Q-1 … Q-6 for the Principal.
