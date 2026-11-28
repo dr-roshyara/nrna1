@@ -4,8 +4,8 @@
 |---|---|---|
 | Drafting (tool time from this file's creation) | 2026-11-28T06:52:36Z | 2026-11-28T06:56:25Z |
 | Reviewer step 1 | 2026-11-28T06:56:25Z | 2026-11-28T06:59:06Z |
-| Reviewer step 2 | 2026-11-28T06:59:06Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T06:59:06Z | 2026-11-28T07:09:08Z (report saved) |
+| Settlement | 2026-11-28T07:09:08Z | 2026-11-28T07:11:22Z |
 | Gate wait | – | – |
 
 ## Open questions and turn 3 (W10 / C1)
