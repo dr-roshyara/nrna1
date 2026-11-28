@@ -1169,3 +1169,8 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. **K1 is amended for S0428–S0452:** the GE prepares the protocol and presents its protocol, scope, purpose, safeguards and intended evidentiary value **for the Principal's decision before anything is commissioned or executed**. K1's earlier "without a separate go-ahead" no longer applies. The key and the plant details stay sealed from the Professor and the reviewers as before.
   4. B-05 stays open.
 - **Status:** the short message to the Professor is approved; it is binding once sent (not yet reported).
+
+## Addendum 2026-11-28T06:03:12Z: three-item message sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent" — for the three-item message (the C6 notice; the D-05 clarification; the bounded C97 W-04 verification), unchanged.
+- **In force for the Professor from receipt.**
