@@ -1140,3 +1140,22 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Approved and sent line:** "C3: (a). Run the term-usage concordance now as a supplementary pass on the S0403–S0427 consolidation, by a fresh reviewer on the working book, for 10–20 high-risk terms starting with 'the identity link', including the section-only lines that cite the W-01 claims. Separate report in the consolidation folder with the three parts (searched, confirmed, found outside the list); the settlement is amended only by notes. Reading continues meanwhile. C3 then runs in the S0428–S0452 consolidation as normal. D-05 was answered separately (b); the working instructions now carry W10 and K5–K8."
 - **Basis:** the Professor's question (C3 timing), raised because the consolidation settled (`86d40f9ba`) before C3 was sent. The note of 2026-11-28 above ("C3 first runs at S0428–S0452") is superseded: C3's first run is this supplementary pass.
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T06:00:40Z: C6 disposition; a preservation question kept for later (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "if you agree with the prompt follow . if you disagree , wite first the disagreement parts and follow the rest :", followed by a pasted coordination instruction, "Instruction to Governance Engineer — C6 Report Disposition and Research Continuation". [R] The text appears to be adviser-drafted; the Principal adopted it by reference, subject to the GE's disagreements.
+- **Adopted (C6 disposition):**
+  - The C6 report (`03-methodology/C6-DRIFT-AND-ABSORPTION-REPORT-20261128.md`, `0741e7d93`) is accepted and archived as a descriptive, retrospective diagnostic, with its limits, uncertainty and access record.
+  - It is **not** evidence of saturation, extraction reliability, efficiency, theoretical completeness or methodological superiority.
+  - It authorizes **none** of the following: reduced coverage, reviewer involvement or settlement; a saturation or extraction-reliability claim; a coverage-policy change; a method experiment; a change to the Research Purpose; progression into C7–C10.
+- **Adopted (preservation question, future diagnostic only):** "Are refinements, qualifications, boundary conditions, exceptions and other substantive knowledge contributions adequately preserved when an inventory item is mapped to an existing theoretical home in the book?"
+  - It is not a proven defect, and no intervention is authorized by it.
+  - The distinctions to keep: restatement against refinement; fully, partially or distributedly preserved; rejected or qualified at settlement; an unverified apparent omission; an uncertain mapping.
+- **The GE's disagreements with the pasted text (applied as below, not as written):**
+  1. The C6 disposition is the GE's record, not the Professor's (C6 is GE work). The Professor is told only that it changes nothing in its work.
+  2. **D-05:** the pasted text says to record any field that fails the test "as open". That would make every field pass again, the vacuity D-05 removed. Under the line as sent, a field that is none of read, required or open is reported as **excess**. It is **not deleted**: removing a field would be a theory change for the Principal. It is also not relabelled as open.
+  3. **No complete re-sent instruction set.** C1–C5, D-05, C3 (a) and the S0428 resumption were already sent and are recorded above. Re-sending them as a new full text would create two texts for one rule. The message to the Professor adds only what is new and cites the records.
+- **Verified by the GE:**
+  - the decision entries for the package, its sending, D-05 and C3 (a) exist (addenda 2026-11-28T05:34:35Z, 05:35:44Z, 05:37:08Z, 05:39:50Z);
+  - `WORKING-INSTRUCTIONS-IN-FORCE.md` carries W1 amended, W10, K5–K8 and X1, with K6 updated for the supplementary pass;
+  - Rulebook v1.4 has no rule requiring a wait at a settled gate: consolidations are enforced by the reading tool before the next source (L145), and the Principal decides rules (L125). C1 operates after settlement, so it is consistent.

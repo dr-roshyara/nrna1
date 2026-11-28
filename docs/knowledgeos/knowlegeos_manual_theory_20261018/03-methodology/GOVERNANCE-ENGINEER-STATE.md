@@ -53,6 +53,9 @@
 
 ## Next actions (Governance Engineer)
 
+- *(2026-11-28T06:00:40Z)* **Kept for later (future diagnostic, no intervention authorized):** whether refinements, qualifications, boundary conditions and exceptions are preserved when an inventory item is mapped to an existing home (from C6; decision record of the same time). Natural home: the C7 ledger pilot's reconciliation, if C7 is later approved.
+- *(2026-11-28T06:00:40Z)* Prepare the S0428–S0452 planted-gap test (K1). Check the supplementary C3 pass on S0403–S0427 when it reports. Bring B-05 when the Professor puts it.
+
 - **Two theory-turn commissions PREPARED** (`COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md`; not issued) for dispatch at the S0402 gate: R2 (A and the output forms, T9-22), then R1 (derivation chain, unit of derivation first); reading pauses during the chain. Strategy paper folds in R3; review-quality analysis folds in R5.
 - **S0378–S0402 planted-gap test scored: blind 2 of 4** (`PLANTED-GAP-RESULT.md`); next: the Principal authorises stage 2 (settlement under the guard).
 - **At the S0378–S0402 consolidation:** planted-gap draft key and check brief **prepared in the GE scratchpad** (`pg5/`; not in the repository; four plants, re-verified at build); check the ten-source trial's report (S0383–S0392, S0393–S0402; misses per source, settlement-introduced errors, findings per 1,000 lines, minutes per source vs C89–C105); confirm the §8.10/§8.100 test exists and passes before any 08.1xx file enters the frozen copy; `02-FILES.jsonl` do-not-open **in force** (template updated). Ten-source trial **in force** for S0383–S0402.
