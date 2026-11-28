@@ -1,0 +1,50 @@
+@startuml kernel-candidates-by-evidence
+title KnowledgeOS kernel candidates graded by evidence — RPA v2 of S0187 §8 (a hypothesis, not a design)
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+package "Kernel candidate (hypothesis)" {
+  package "A · evidenced by executable code\n(.claude/scripts/workflow-state.php)" #E3F2E3 {
+    [Governed work record\n(one record per work item)] as GW
+    [Lifecycle: append-only transitions,\nstate = fold of the log] as LC
+    [Authority record: grants,\nGovernance sole writer,\neach grant cites a human act] as AU
+    [Ownership & handoff\n(mutation owner; token)] as OW
+  }
+  package "B · conceptual / practised, no generic mechanism" #FFF6D5 {
+    [Evidence & provenance] as EV
+    [Verification protocol\n(result, status, failure)] as VE
+    [Session / execution identity\n(self-declared today)] as ID
+  }
+  package "C · speculative, undefined" #F3E0E0 {
+    [Policy / invariants (generic)] as PO
+    [Event / notification protocol] as EN
+    [Composition] as CO
+  }
+}
+
+package "Domains (depend on the kernel, never the reverse)" {
+  [EKS: engineering knowledge,\nADR, reviews, checks] as EKS
+  [PKS: product knowledge] as PKS
+}
+
+package "Adapters (outside the kernel)" {
+  [Files in the repository:\nYAML · Markdown · JSON records\n(today's canonical store)] as GIT
+}
+
+EKS --> GW
+EKS --> EV
+PKS ..> GW : untested\n(criterion 1)
+GW ..> GIT : stored via
+
+note right of LC
+  An event log already exists
+  (transitions), but no event bus
+  or notification protocol.
+end note
+note bottom of GW
+  The strongest candidates (A) live
+  today in the Claude runtime folder,
+  which S0187 says must stay outside
+  the kernel.
+end note
+@enduml
