@@ -14,4 +14,4 @@
 - **D-05:** one-voice evidence on the P-field boundary (C1).
 
 ## Source similarity (K9)
-- S0464: S0430	0.5 (source, %). Recorded in `tmp/corpus-reading/SOURCE-SIMILARITY.tsv`.
+- S0464 0.5% (S0430). Recorded in `tmp/corpus-reading/SOURCE-SIMILARITY.tsv`.
