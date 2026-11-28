@@ -1,0 +1,14 @@
+# C3 / K6 term list, fixed before the run (R3), 2026-11-28. Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	the identity link	\bidentity[- ]links?\b	§9.12 L29 (I11, the actor–holder link)
+T02	meaning-identity	\bmeaning[- ]identit(y|ies)\b	§8.109 C1 (not built in D)
+T03	item identity	\bitem identit(y|ies)\b|identity of (an |the )?items?\b	§9.10 L33; §9.13 L52; §8.95 C3 (k a governed input; assigner has no field)
+T04	unrecorded input	\bunrecorded inputs?\b	§9.18.2; §10.5 L246 (I11, covers, θ)
+T05	not built	\bnot built\b	§8.104 C3 as restated (absent from D; not excluded)
+T06	no counterpart	\bno counterparts?\b	§8.102 C4
+T07	current authority	\bcurrent authority\b	§9.10 Q1 (T/F/U)
+T08	valid act	\bvalid acts?\b|\bvalidity of (an |the )?acts?\b	§1.6 (recognition vs validity; DB-1); §0.6 as restated (A-01)
+T09	covers	\bcovers? (pair|relation|clause)s?\b|\bthe covers\b	§9.13 R2 (d)
+T10	root act	\broot acts?\b	§1.14.1 Root-acts bullet; §9.13.2
+T11	field minimality	\b(field|state|primitive) minimality\b	§9.22.6 (D-05, 2026-11-28: P-field's test; state minimality §9.21 L111)
+T12	D_W	\bD_W\b|\bD_S\b	§9.18.4 (D_W the evidence area; D_S standing)
+T13	warrant	\bwarrants?\b	§8.106 C2; THEORY-MAP warrant display fork (T9-20)

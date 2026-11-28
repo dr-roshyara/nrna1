@@ -14,3 +14,7 @@ snapshot	baseline	dated	time	temporal	drift	as-of
 supersede	supersession	replace	version	amend	erratum
 owner	ownership	steward	responsible	accountable
 invariant	rule	law	constraint	must
+# Term-usage concordance sets (K6, 2026-11-28): the FIRST entry is the concordance term; term_concordance.py searches the others as exact phrases.
+the identity link	actor–holder link	actor-holder link	I11	identity input
+meaning-identity	sameness of meaning	same meaning	mean the same
+item identity	item identifier	identity assignment
