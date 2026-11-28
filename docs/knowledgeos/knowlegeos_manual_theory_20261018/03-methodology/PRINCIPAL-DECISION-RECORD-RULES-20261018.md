@@ -1091,3 +1091,22 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Approved line (for the Professor):** "Consolidation S0403–S0427: start now. It has no planted-gap test (Rulebook v1.4: every second consolidation; the next is S0428–S0452, which the Governance Engineer prepares under K1). W-01's repair rule goes into the commissions: the reviewers rebuild the list of affected lines from the working book and report any line W's list missed."
 - **Basis [V]:** Rulebook v1.4 ("a planted-gap test at every second consolidation"); ACCESS-RECORD: tests at S0278–S0302, S0328–S0352, S0378–S0402; S0353–S0377 without one. The Professor's option (a), waiting for a K1 confirmation, rested on a test this consolidation does not have; the Governance Engineer's own task list had the same error, corrected here.
 - **Status:** binding on the Professor once sent (not yet reported).
+
+## Addendum 2026-11-28T05:34:35Z: efficiency package approved, Phase 1 (C1–C5), C6 and R1–R5 (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve the package and write what I should write professor agian."
+- **Approved:** the decision package in `03-methodology/PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §10 (commit `fd9338baf`):
+  - **C1** continuous reading, with the dependency boundary;
+  - **C2** stage timing for 10 windows;
+  - **C3** term-usage concordance, with its three-part report;
+  - **C4** mechanical checks;
+  - **C5** housekeeping;
+  - **C6** the GE's descriptive drift and absorption check;
+  - **R1–R5** as standing conditions for the efficiency initiative.
+- **Lines:** as in §10 and the combined message given to the Principal in this session.
+- **Basis:** seven adviser outputs and their assessment (`ASSESSMENT-OF-DEEPSEEK-EFFICIENCY-REVIEW-20261128.md`); the strategy proposal v1–v3; Rulebook v1.4 L45 (optimisation at fixed points).
+- **Not decided:** C7 (after about 10 baseline windows), C8, C9, C10.
+- **Status:**
+  - C6 is the GE's and starts now.
+  - **C1–C5 bind the Professor once sent** (not yet reported); they are then entered as working instructions under Rulebook v1.4, with no new Rulebook version.
+  - The consolidation-start line (addendum above) goes in the same message.
