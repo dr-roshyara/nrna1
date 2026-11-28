@@ -1174,3 +1174,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Principal (verbatim, to the Governance Engineer):** "sent" — for the three-item message (the C6 notice; the D-05 clarification; the bounded C97 W-04 verification), unchanged.
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T06:09:58Z: planted-gap protocol for S0428–S0452 decided (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve (a)" — option (a) of the Governance Engineer's protocol, held in `00-access/` (sha256 recorded in the access record of the same time).
+- **Effect:** the Governance Engineer prepares, seals, checks and scores the planted-gap test of the S0428–S0452 consolidation under that protocol (K1 as amended 2026-11-28). The Principal hears the score before stage 2.
+- **Nothing is sent to the Professor**, beyond what Rulebook v1.4 §12 already requires of it: freeze the book, two-stage settlement, neutral commits.
