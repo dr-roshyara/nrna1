@@ -1,0 +1,185 @@
+# What we can change in the research and knowledge-extraction strategy
+
+| Field | Value |
+|---|---|
+| Status | **The Governance Engineer's proposal**, on the Principal's request of 2026-11-28 ("now after analysing all prepare a document on what we can change to our current research and knowlege extraction strategy."). **It decides nothing.** Each change reaches the Principal as a separate decision, one at a time, with a copy-ready line. Under Rulebook v1.4 L45 ("Optimisation happens at fixed points, with each consolidation evaluation, on evidence"), the S0403–S0427 gate is the place to decide |
+| Inputs | Seven adviser outputs (DeepSeek ×2, ChatGPT ×4, Perplexity ×1) and their assessment, `ASSESSMENT-OF-DEEPSEEK-EFFICIENCY-REVIEW-20261128.md` §1–§9; `PAPER-READING-STRATEGY-AND-EFFICIENCY-20261111.md` (E1–E5); `RULEBOOK-v1.4.md`; `06-theory/RESEARCH-PURPOSE.md`; the read log and START-TIMES; the C112–C117 settlements; C115 W-01 |
+| Labels | **[V]** checked in the records · **[I]** interpretation · **[P]** proposal · **[D]** the Principal's decision · **[U]** unknown |
+
+---
+
+## 1. Where we stand
+
+- **[V] Coverage.** 416 of 2,734 allowed sources have been read whole, in order (S0001–S0427, none skipped), plus 36 out of order. 2,318 remain.
+- **[V] Speed.** S0403–S0427 took **1 h 47 min for 23 sources**, about **4.7 min a source**, read, reviewed and settled, with overlapping windows (E1). These sources were about twice the average length.
+- **[V] Where the time went.** From 4 to 26 November no reading happened, and the lane has commits on only three of those days. Both theory turns ran and settled on one day (2026-11-11). **[I] The calendar loss was idle days, not reading, review or theory turns.**
+- **[V] Yield.** The concept register has held at 265 since 2026-10-26, about 250 sources ago. The last four windows recorded "no new concept".
+- **[V] Quality.** The last six windows had 108 findings (15–20 each). The one critical finding (C115 W-01) was a definition **used in the wrong sense across about 20 settled sections**, unchanged in the register. It passed one consolidation and was found while reviewing a window whose only claim was tagged supporting.
+- **[V] Detection.** The planted-gap scores were 3 of 4, 3 of 4 and 2 of 4. Stale cross-references were missed 3 times in 4.
+
+## 2. What the seven adviser outputs showed
+
+**Agreed by all (not independent evidence: same prompt, same figures):**
+- do not change the coverage rule yet; test first;
+- add mechanical checks;
+- keep blind-first review, planted-gap tests, access rules and the Principal's authority.
+
+**Corrected by the Governance Engineer against the records:**
+1. The 23-day pause was **idle days**, not theory turns (§1). Running theory turns alongside reading would have saved about one day.
+2. **A lighter review for supporting-only windows would have missed W-01.**
+3. **W-01 was a misuse of an unchanged definition.** Checks that fire on a *change* of definition (register diff, dependency graph) would not have caught it.
+4. A saturation sample of 80 bounds the new-concept rate only below about 4.6 % a source; about 370 are needed for 1 %.
+5. Under Rulebook §3 (L78), a source read out of order is **read again** when index order reaches it, so a saturation sample is not free.
+6. ChatGPT's later answers treat the continuous-reading rule (P2) as adopted. **It is not.**
+
+**What the advisers added that we keep:**
+- **separate the three questions of coverage, ordering and review depth;**
+- measure the baseline first, then make one change at a time;
+- a term-usage concordance (P3);
+- a random control group and two clean batches in a row before any reduction;
+- "deferred, not excluded";
+- report the severity of findings, not only their counts;
+- disagreements reported by type;
+- **a structured knowledge ledger**, so that two independent extractions can be compared.
+
+## 3. Principles for the changes
+
+1. **Coverage, ordering and review depth are three separate decisions.** None is changed through another.
+2. **Measure first, then change one thing at a time.** Changes that alter no output (measurement, additive checks) may run together. Changes that alter output are tested one at a time, in shadow where possible.
+3. **Additive before subtractive.** Checks and structure come before any reduction in reading or review.
+4. **Reading is also how the book is audited.** Errors in settled text are found when new windows cite it (W-01). Anything that reduces reading or book-writing needs **P3 in force first**, to replace that audit.
+5. **The Principal decides every change to the method.** An adviser or a rule of thumb never does.
+6. **The goal is the theory** (RESEARCH-PURPOSE's five deliverables). Throughput serves it and is never traded against review quality.
+
+## 4. The changes, in four phases
+
+### Phase 1: run continuously, and measure (decide at this gate)
+
+**C1. Continuous reading (P2).**
+- **What:** reading no longer waits at a consolidation that needs no decision, or while an unrelated question to the Principal is pending.
+- **Why [V]:** the calendar loss is idle days and waiting.
+- **Risk:** a pending answer could change text that later windows rely on. Those windows stop, and the report names them.
+- **Measure:** sources per calendar day; hours blocked.
+- **Copy-ready:**
+  > "From the S0403–S0427 consolidation on: when a consolidation settles with no critical finding and no question for the Principal, report and continue reading without waiting. While a question to the Principal is pending, reading also continues, except the windows that rely on the text or method the question concerns; the report names those windows. Critical findings and the other stop conditions still stop the work."
+
+**C2. Stage timing (P4, with E5).**
+- **What:** for the next 10 windows, record timestamps for each stage: read/draft, step 1, step 2, settlement, gate wait. Also classify each finding as found at the window review, at the consolidation, or both (E5).
+- **Why:** every adviser asked for the stage split, and no record has it [U].
+- **Risk:** none; it adds a few lines per window.
+- **Copy-ready:**
+  > "For the next 10 windows, record start and end times for drafting, reviewer step 1, step 2, settlement and any gate wait, and for each finding whether it was found at the window review, the consolidation, or both. Report at the S0428–S0452 consolidation."
+
+**C3. Term-usage concordance (P3).**
+- **What:** at each consolidation, for 10–20 high-risk defined terms (starting with "the identity link"):
+  1. a tool lists every use in the working book;
+  2. a reviewer marks each use as consistent, ambiguous, inconsistent or contextually qualified against the recorded definition;
+  3. inconsistent uses get correction notes.
+- **Why [V]:** this is W-01's failure class, which no existing check covers.
+- **Risk:** false positives, which are recorded.
+- **Measure:** flags, confirmed drift, misses.
+- **Copy-ready:**
+  > "From the S0403–S0427 consolidation, a term-usage concordance: for 10–20 high-risk defined terms, starting with 'the identity link', a tool lists every use in the working book and the consolidation reviewers mark each as consistent, ambiguous, inconsistent or qualified against its definition; inconsistent uses get correction notes. False positives and misses are reported."
+
+**C4. Mechanical checks (E2, extended).**
+- **What:** before every review and settlement, a tool checks:
+  - that every § reference resolves to an existing heading (E2);
+  - for duplicate section identifiers;
+  - that every reviewed window has a settlement giving every finding a disposition.
+- **Why [V]:** stale pointers were missed 3 times in 4. The quote, tag and undefined-term checks already exist.
+- **Copy-ready:**
+  > "The Professor adds to the step-8 tools: every § reference must resolve to an existing heading or be listed with its reason; no duplicate section identifiers; every reviewed window has a settlement with a disposition for every finding. They run before every review and settlement from the next window."
+
+**C5. Housekeeping (E3, E4).** Consolidation scope is built from the window records, and each window has two commits. Unchanged from the 2026-11-11 paper; small gain, no risk.
+
+### Phase 2: structure and self-checks, no reduction (after about 10 windows of the Phase 1 baseline)
+
+**C6. A drift and absorption check from existing records.**
+- **What:** compare each window's blind step-1 inventory, written before the reviewer sees the draft, with the draft's dispositions.
+  - **Absorption:** list every idea the inventory treats as new that the draft files as a restatement.
+  - **Drift:** compare those rates between early windows and late windows.
+- Disagreements are reported **by type**: new vs restatement; refinement vs restatement; a missed critical distinction.
+- **Why:** this tests whether "no new concept" reflects the corpus or a rising bar. **It needs no re-reading.**
+- **Risk:** the inventories differ in format over time, so only a comparable subset is used, and the subset is stated.
+- **Copy-ready:**
+  > "The Governance Engineer compares the blind step-1 inventories of C89–C117 with each window's dispositions, reporting by type every idea the inventory treats as new and the draft files as restatement, and whether that rate changes over time. Report before any saturation test is designed."
+
+**C7. Knowledge-ledger shadow pilot.**
+- **What:** for 2–3 windows, the Professor also writes a small structured ledger per source: location, unit text, a disposition in the book's existing vocabulary, and concept references. The blind reviewer writes the same format **before** seeing it. **The book, review and settlement are unchanged.**
+- **Why:**
+  - it makes yield measurable as new, refines, qualifies, contradicts and reinforces per 100 sources;
+  - two independent extractions give an agreement rate and a capture–recapture estimate of what both missed, which `RESEARCH-PURPOSE.md` L80 already asks for;
+  - it prepares a later choice to write book sections only when theory changes.
+- **Risk:**
+  - a second record can disagree with the book, so a consistency check is part of the pilot;
+  - **the schema is itself a model of knowledge,** so it stays minimal and is never cited as theory.
+- **Measure:** extra minutes per source; agreement by type; ledger–book inconsistencies; whether it yields C9's measures.
+- **Copy-ready:**
+  > "Run a shadow knowledge-ledger pilot on 2–3 windows after the Phase 1 baseline: the Professor writes a minimal per-source ledger (location, unit, disposition in the book's vocabulary, concept references) and the blind reviewer writes the same before seeing it; book, review and settlement unchanged. Report extra time, agreement by type, ledger–book inconsistencies and the yield counts."
+
+### Phase 3: the coverage question (after Phase 2 reports)
+
+**C8. What governs coverage? [D]**
+- [V] RESEARCH-PURPOSE (L80) treats coverage as **one component of a convergence vector** (coverage, uncertainty, evidence, structure, provenance), with unseen knowledge to be estimated.
+- [V] The Rulebook makes reading in index order the coverage line (§3 L78), third in priority after critical problems and new theory (L45).
+- **Options:**
+  - **(a)** Full coverage remains a requirement of the research. The saturation test then only informs **ordering**.
+  - **(b)** Coverage is one measure of sufficiency. A pre-registered test may justify **deferring** (never excluding) parts of the corpus.
+- **Recommendation:** decide after C6 and C7 report, because they show whether "no new concept" is trustworthy.
+
+**C9. Saturation test (P1), designed for the answer to C8.**
+- **Sample:**
+  - **stage A,** about 80 sources from S0428–S2734, stratified by index quartile and folder, plus a random control group;
+  - **stage B,** up to about 370, only if stage A is clean.
+- **Measures per 100 sources:**
+  - new concepts;
+  - refinements, qualifications and contradictions (from C7 if adopted);
+  - substantive corrections to settled core text;
+  - critical findings;
+  - severity as well as count.
+- **Thresholds are fixed before the draw.** Reduce only after two clean batches in a row, with the control group agreeing.
+- **Cost:** one extra read per sampled source under §3 L78, about 6 hours for 80 and 29 hours for 370, unless the Principal waives the re-read for test sources.
+
+### Phase 4: experiments on depth and synthesis (only on Phase 1–3 evidence)
+
+**C10.** Each of these is a **separate shadow trial**, considered only after Phases 1–3:
+- **lighter review for some windows:** shadow only, and never decided by tag alone, because of W-01;
+- **book sections only for windows that change theory:** needs C3 in force and C7's results;
+- **a different reading order:** needs C8's answer;
+- **tiered depth with a permanent random audit:** only under C8 (b) and a passed C9.
+
+## 5. What does not change
+
+- Every source is read whole, in index order, until the Principal decides C8 otherwise.
+- Blind-first review; no git history for reviewers; review by sessions independent of the drafting process.
+- Planted-gap tests at every second consolidation; the next is S0428–S0452, prepared by the GE under K1.
+- Access discipline: the allowed list only; never sealed, hold-out or quarantine material; **no corpus or book text to outside services**. Adviser prompts carry process facts only.
+- Critical findings and the other stop conditions stop the work.
+- One writer of the book (the Professor); the Principal decides.
+
+## 6. What it could mean for time [I]
+
+| | Estimate |
+|---|---|
+| Reading, review and settlement at 4.7 min a source | about 180 hours for 2,318 sources |
+| Consolidations: about 93 more, about 40 min each, plus about 50 min for each of about 46 planted-gap tests | about 100 hours |
+| Total running time | **about 280 hours, about 35 working days of 8 hours** (about 100 sources on a reading day) |
+| What Phase 1 changes | the idle days and gate waits, which were most of the calendar so far, not the hours |
+| What could shorten the hours | C10 changes (Phase 4), and a C8 (b) answer backed by a passed C9 |
+
+**[U]** The stage split, and how the 4.7 minutes holds on average-length sources, are unknown until C2 reports.
+
+## 7. Decision order (one at a time)
+
+| # | Decision | When |
+|---|---|---|
+| 1 | **C1** continuous reading | now |
+| 2 | **C2** stage timing | now |
+| 3 | **C3** term-usage concordance | now, at this consolidation |
+| 4 | **C4** mechanical checks, with **C5** housekeeping | now |
+| 5 | the A_T axiom-independence theory turn (from the earlier gate list) | at this gate; runs without pausing reading if C1 is in force |
+| 6 | **C6** drift and absorption check | after this consolidation |
+| 7 | **C7** ledger shadow pilot | after about 10 windows of baseline |
+| 8 | **C8** what governs coverage | after C6 and C7 report |
+| 9 | **C9** saturation test | after C8 |
+| 10 | **C10** experiments | on evidence, one at a time |
