@@ -25,3 +25,15 @@
 **Professor's defects:** the decided status of G-kind not re-read in §9.21 before writing; §9.16 R5 not searched for P-loss; origin restated in the encoding without saying so. **Lesson:** before claiming a premise is decided, read its decision line.
 
 **Under check:** §9.23.5 items 1–3, by reviewer B (`BRIEF-CHECK.md`); they settle after the check.
+
+## The limited check (reviewer B, 2026-11-28): the three claims settle
+
+*Report `CHECK-REPORT-B.md` (sha256 in `SHA256-CHECK-B.txt`); script `CHECK-B-check3.py`.*
+
+| Item | Verdict | Correction applied |
+|---|---|---|
+| 1 origin's two readings | holds with a correction | under reading 2, origin's whole record half for acts follows from AoT (not only the entry half); Th1 favours reading 1 only weakly, with §9.10 L110 and G-kind pointing to reading 2; the choice put to the Principal |
+| 2 law 2 from AoT without origin | holds with a correction | the derivation's premises written out (R5's two conditions; Φ reads only acts, Int for transfers and designations; W's sink property; the stutter) |
+| 3 the evidence-entry gap | holds with a correction | stated as conditional on reading 1; on reading 2 it closes; G8, the recorder and status fields and the kernel attestation checked: none refuses it |
+
+**§9.23 is settled.** **One question goes to the Principal** (§9.23.6): which reading of AoT the book holds, and, under reading 1, whether origin or another member should cover evidence entries.
