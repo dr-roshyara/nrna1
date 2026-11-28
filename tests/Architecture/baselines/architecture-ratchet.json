@@ -1510,5 +1510,26 @@
         "reason": "PBDIGIT-419 S-6c-1: the registrar's reference R passed to Identity's IssueBootstrapClaim (D-433 Q-6); guarded by PlatformIdentityBoundaryTest",
         "remediation": "none",
         "decision": "D-433"
+    },
+    "A-3|app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php|App\\Contexts\\Identity\\Application\\IdentityUnavailable": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-427 S-3: Identity's unavailability mapped to Organisation's PersonReferenceUnavailable (the record waits; no R invented) (D-446 Q-S3-5); guarded by OrganisationPersonRecordBoundaryTest",
+        "remediation": "none",
+        "decision": "D-446"
+    },
+    "A-3|app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php|App\\Contexts\\Identity\\Application\\IssueReference": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-427 S-3: Organisation's PersonReferences port answered by Identity's IssueReference for a person record's entry (D-446 Q-S3-5; pattern of D-433 Q-4); guarded by OrganisationPersonRecordBoundaryTest",
+        "remediation": "none",
+        "decision": "D-446"
+    },
+    "A-3|app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php|App\\Contexts\\Identity\\Domain\\LocalEntryRef": {
+        "count": 1,
+        "class": "legitimate (consumer-owned port)",
+        "reason": "PBDIGIT-427 S-3: the record's entry E passed to Identity's IssueReference as its LocalEntryRef (D-446 Q-S3-5); guarded by OrganisationPersonRecordBoundaryTest",
+        "remediation": "none",
+        "decision": "D-446"
     }
 }

@@ -1,0 +1,17 @@
+# 12 tested-code hash after the review follow-up, and risk tier
+git diff 95bfc46a4 -- app tests config database resources routes (staged = tested tree) | sha256sum
+sha256: c2604d3e503c21bef4d69cb3e9791cf5192c83b114015330543122a0c737e27f  -
+(verify after commit: git diff 95bfc46a4 HEAD -- app tests config database resources routes | sha256sum)
+Risk tier: R2 (plan required (EP-01))
+  R2  app/Contexts/Organisation/Application/People/AdoptFoundingRegistrarEntryHandler.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Organisation/Application/People/IssuePersonReferenceHandler.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Organisation/Application/People/RecordPersonHandler.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Organisation/Application/People/ReferenceCompletion.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Organisation/Domain/People/PersonRecord.php  ← domain or application layer of a bounded context  [app/Contexts/*/Domain/**]
+  R2  tests/Architecture/OrganisationPersonRecordCallerTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R1  app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php  ← local production or tooling change  [app/**]
+  R0  tests/Feature/Contexts/Organisation/People/PostgresImplementationReviewFollowUpTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Organisation/People/Domain/ReservedRecordingKeyTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+Within D-446 / D-447: no change outside the Organisation context and its tests; no migration change in the follow-up; ratchet unchanged (219 / 286).

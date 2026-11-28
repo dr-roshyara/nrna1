@@ -3,6 +3,7 @@
 The Organisation bounded context (S4: units, hierarchy, belonging, placement) is **not built yet**. What exists:
 - one published-language class used by Governance's interim adapter;
 - **since PL-13 P1, the organisation calendar's domain and application core**;
+- **since S-3 (branch, not merged), the person record:** member number, contact, Identity's reference, and the published contact read (guide 04);
 - **since PL-13 P2, its first Infrastructure:** the PostgreSQL store in each organisation's own database, the IANA rules, the database clock, and `OrganisationServiceProvider`. It is development and test only, and no calendar fact can be recorded outside tests yet (D-376, D-416).
 
 | # | Guide | Status |
@@ -10,5 +11,6 @@ The Organisation bounded context (S4: units, hierarchy, belonging, placement) is
 | 01 | [Root-unit identity (published language) and the obligations it gives S4](01_root_unit_identity.md) | 2026-11-19, D-280, D-336 |
 | 02 | [The organisation calendar, P1: time zone and established existence](02_pl13_p1_organisation_calendar.md) | 2026-11-26, D-369 … D-382; P1 accepted and merged (D-394) |
 | 03 | [PL-13 P2: the calendar store, real zone rules, the database clock and `today()`](03_pl13_p2_organisation_calendar_store.md) | 2026-11-27, plan Rev 2.3 (D-421); implemented on branch `organisation/pl13-p2-calendar-store`; independent review ACCEPT WITH CHANGES, findings fixed; **accepted (D-424) and merged (`c18cdf2e1`)** |
+| 04 | [S-3: the Organisation person record, member number and contact](04_s3_person_record_member_number_contact.md) | 2026-11-28, plan Rev 2 (D-446); implemented on branch `organisation/s3-person-record`; independent review ACCEPT WITH CHANGES, **S3I-1 … S3I-7 fixed test-first (D-447)**; awaiting the Principal's acceptance; development and test only |
 
-**Traceability:** D-114, D-276, D-280, D-336, D-369 … D-382, D-418, D-421 · register rows ORG-01 … ORG-03, PL-13.
+**Traceability:** D-446 (S-3), D-114, D-276, D-280, D-336, D-369 … D-382, D-418, D-421 · register rows ORG-01 … ORG-03, PL-13.

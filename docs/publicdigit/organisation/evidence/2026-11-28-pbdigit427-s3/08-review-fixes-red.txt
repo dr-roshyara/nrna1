@@ -1,0 +1,114 @@
+# 08 review follow-up RED (D-447): tests written before the fixes
+## Unit: S3I-2 (reserved key ×3, Domain ×1), S3I-3 (raced R save ×2), S3I-4 (pending replay) fail; 4 characterisation tests (S3I-6 (4)(5)(6), S3I-8 / D-447 (1)) pass — they pin paths that were already correct
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+FFFFFF....F                                                       11 / 11 (100%)
+Time: 00:00.028, Memory: 14.00 MB
+There were 7 failures:
+1) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_the_registrars_reserved_key_is_refused_before_adoption_s3i2
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2853 (InvalidInput, 'invalid-input')
++App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2860 (Recorded, 'recorded')
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php:29
+2) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_the_reserved_key_never_returns_the_registrars_record_s3i2
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2853 (InvalidInput, 'invalid-input')
++App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2516 (AlreadyRecorded, 'already-recorded')
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php:41
+3) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_an_adoption_conflict_without_a_registrar_record_fails_closed_s3i2
+Failed asserting that exception of type "App\Contexts\Organisation\Application\People\PersonRecordIntegrityFailure" is thrown.
+4) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_a_reference_save_raced_by_a_contact_change_is_retried_once_s3i3
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2851 (Issued, 'issued')
++App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2852 (StoreUnavailable, 'store-unavailable')
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php:68
+5) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_a_reference_save_that_keeps_losing_is_concurrent_change_s3i3
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2844 (ConcurrentChange, 'concurrent-change')
++App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2852 (StoreUnavailable, 'store-unavailable')
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php:86
+6) Tests\Unit\Contexts\Organisation\People\Application\ImplementationReviewFollowUpTest::test_an_adoption_replay_with_r_still_pending_says_so_s3i4
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2840 (AdoptedReferencePending, 'adopted-reference-pending')
++App\Contexts\Organisation\Application\People\PersonCommandOutcome Enum #2839 (AlreadyAdopted, 'already-adopted')
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/ImplementationReviewFollowUpTest.php:95
+7) Tests\Unit\Contexts\Organisation\People\Domain\ReservedRecordingKeyTest::test_recording_refuses_the_registrars_reserved_key
+Failed asserting that exception of type "App\Contexts\Organisation\Domain\People\PersonRecordRefused" is thrown.
+FAILURES!
+Tests: 11, Assertions: 16, Failures: 7.
+
+## PostgreSQL: S3I-1 — payload text containing a constraint name turned a duplicate key into a false integrity failure
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EDD                                                                 3 / 3 (100%)
+
+Time: 00:13.256, Memory: 24.00 MB
+
+There was 1 error:
+
+1) Tests\Feature\Contexts\Organisation\People\PostgresImplementationReviewFollowUpTest::test_a_refusal_is_mapped_from_the_servers_constraint_never_from_payload_text_s3i1
+App\Contexts\Organisation\Application\People\PersonRecordIntegrityFailure: Two person records would carry the same issued reference.
+
+<worktree>/app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php:116
+<worktree>/tests/Feature/Contexts/Organisation/People/PostgresImplementationReviewFollowUpTest.php:42
+
+Caused by
+Illuminate\Database\UniqueConstraintViolationException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "org_person_records_key_unique"
+DETAIL:  Key (organisation_id, recording_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, key-1) already exists. (Connection: org_0b9e7a526c1d4f7e9a3b2d5c8e1f4a60, Host: 127.0.0.1, Port: 35475, Database: platform_pg_org_a, SQL: INSERT INTO org_person_records (organisation_id, entry, recording_key, name, contact_email, contact_set_by, contact_set_at,
+                            import_package, import_row, person_ref, version)
+                         VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, person:bait0, key-1, x org_person_records_ref_unique, ?, ?, CASE WHEN ?::text IS NULL THEN NULL ELSE clock_timestamp() END, ?, ?, ?, 1))
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+<worktree>/app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php:81
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+<worktree>/app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php:79
+<worktree>/tests/Feature/Contexts/Organisation/People/PostgresImplementationReviewFollowUpTest.php:42
+
+Caused by
+PDOException: SQLSTATE[23505]: Unique violation: 7 ERROR:  duplicate key value violates unique constraint "org_person_records_key_unique"
+DETAIL:  Key (organisation_id, recording_key)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, key-1) already exists.
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:584
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:573
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:537
+<worktree>/app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php:81
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Concerns/ManagesTransactions.php:35
+<worktree>/app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php:79
+<worktree>/tests/Feature/Contexts/Organisation/People/PostgresImplementationReviewFollowUpTest.php:42
+
+ERRORS!
+Tests: 3, Assertions: 2, Errors: 1, Deprecations: 1.
+
+## S3I-5: the tripwire gap shown with a temporary probe coordinator inside Application/People/
+== S3I-5 RED: a probe coordinator inside Application/People/ names RecordPersonHandler — the tripwire (directory allow-list) does NOT catch it ==
+OK (1 test, 1 assertion)
+== S3I-5 GREEN: exact-file allow-list — the same probe is now caught ==
+1) Tests\Architecture\OrganisationPersonRecordCallerTest::test_nothing_in_app_or_routes_calls_s3s_commands_before_s5
++    0 => 'app/Contexts/Organisation/Application/People/S5ProbeCoordinator.php → RecordPersonHandler',
+Tests: 1, Assertions: 1, Failures: 1.
+== probe removed; tripwire on the clean tree: ==
+OK (1 test, 1 assertion)

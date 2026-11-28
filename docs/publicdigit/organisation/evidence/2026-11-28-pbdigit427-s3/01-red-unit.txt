@@ -1,0 +1,191 @@
+# 01 RED: Domain (18) and Application (28) unit tests written before any production class — all error with 'class not found'
+## Domain
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+EEEEEEEEEEEEEEEEEE                                                18 / 18 (100%)
+Time: 00:00.028, Memory: 14.00 MB
+There were 18 errors:
+1) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_a_recorded_person_carries_exactly_what_it_was_given
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:31
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:43
+2) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_a_record_may_have_no_number_no_name_no_contact_and_no_origin
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:59
+3) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_recording_never_creates_the_founding_registrar_entry_q_s3_6
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+4) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_adopting_the_founding_registrar_creates_its_record_without_name_number_or_contact_q_s3_6
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:77
+5) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_the_founding_registrars_record_refuses_a_contact_q_s3_11
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+6) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_a_number_is_assigned_once_and_then_never_changes_q_s3_10
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:31
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:94
+7) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_a_record_created_with_a_number_cannot_take_another_q_s3_10
+PHPUnit\Framework\Exception: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+Caused by
+ReflectionException: Class "App\Contexts\Organisation\Domain\People\PersonRecordRefused" does not exist
+8) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_a_contact_is_replaced_in_place_q_s3_7a
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:31
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:111
+9) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_the_issued_reference_is_set_once_q_s3_4
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:31
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:122
+10) Tests\Unit\Contexts\Organisation\People\Domain\PersonRecordTest::test_reconstitution_rebuilds_a_stored_record_exactly
+Error: Class "App\Contexts\Organisation\Domain\People\PersonRecord" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php:133
+11) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_a_member_number_is_1_to_64_printable_ascii_characters_q_s3_1
+Error: Class "App\Contexts\Organisation\Domain\People\MemberNumber" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:35
+12) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_member_numbers_compare_exactly_case_and_leading_zeros_count_q_s3_1
+Error: Class "App\Contexts\Organisation\Domain\People\MemberNumber" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:45
+13) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_a_person_entry_is_1_to_128_non_space_characters_and_knows_the_registrar_entry
+Error: Class "App\Contexts\Organisation\Domain\People\PersonEntry" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:53
+14) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_a_name_is_trimmed_non_empty_and_at_most_200_characters
+Error: Class "App\Contexts\Organisation\Domain\People\PersonName" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:65
+15) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_a_contact_email_must_be_a_valid_address
+Error: Class "App\Contexts\Organisation\Domain\People\ContactEmail" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:73
+16) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_an_import_origin_is_a_package_and_a_row_both_opaque_and_printable
+Error: Class "App\Contexts\Organisation\Domain\People\ImportOrigin" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:82
+17) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_an_issued_person_ref_is_32_lower_case_hex
+Error: Class "App\Contexts\Organisation\Domain\People\IssuedPersonRef" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:92
+18) Tests\Unit\Contexts\Organisation\People\Domain\PersonValuesTest::test_a_recording_key_is_1_to_128_printable_ascii_characters
+Error: Class "App\Contexts\Organisation\Domain\People\RecordingKey" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Domain/PersonValuesTest.php:100
+ERRORS!
+Tests: 18, Assertions: 0, Errors: 18.
+
+## Application
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+EEEEEEEEEEEEEEEEEEEEEEEEEEEE                                      28 / 28 (100%)
+Time: 00:00.025, Memory: 14.10 MB
+There were 28 errors:
+1) Tests\Unit\Contexts\Organisation\People\Application\PersonContactQueryTest::test_the_contact_for_a_known_reference
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+2) Tests\Unit\Contexts\Organisation\People\Application\PersonContactQueryTest::test_a_record_without_a_contact_and_an_unknown_reference
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+3) Tests\Unit\Contexts\Organisation\People\Application\PersonContactQueryTest::test_an_unavailable_store_is_unavailable_never_no_contact
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+4) Tests\Unit\Contexts\Organisation\People\Application\PersonContactQueryTest::test_a_malformed_reference_is_refused_before_any_read
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+5) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_a_waiting_record_is_given_its_reference_on_retry_and_the_retry_is_idempotent
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+6) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_issuing_for_an_unknown_record_or_while_identity_is_down
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+7) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_a_contact_is_set_replaced_or_left_unchanged_q_s3_7a
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+8) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_the_registrars_record_takes_no_contact_q_s3_11
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+9) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_set_contact_refusals
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+10) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_a_number_is_assigned_once_to_a_record_without_one_q_s3_10
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+11) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_a_number_ever_held_by_another_record_is_refused_d413
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+12) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_a_number_taken_concurrently_is_refused_s3p6
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+13) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_assign_refusals
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+14) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_adoption_creates_the_registrars_record_with_the_reference_identity_already_issued_q_s3_6
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+15) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_adoption_is_idempotent_and_waits_when_identity_is_down
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+16) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_adoption_raced_by_another_adoption_is_already_adopted
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+17) Tests\Unit\Contexts\Organisation\People\Application\PersonRecordCommandsTest::test_records_of_another_organisation_are_never_seen
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+18) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_a_person_is_recorded_and_then_given_identitys_reference
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+19) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_the_same_recording_key_returns_the_same_record_and_creates_no_second_s3p5
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+20) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_the_same_import_origin_under_another_key_returns_the_existing_record
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+21) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_a_number_held_by_another_record_is_refused_and_nothing_is_written_d413
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+22) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_a_number_taken_by_a_concurrent_writer_is_refused_s3p6
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+23) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_the_same_key_taken_by_a_concurrent_writer_returns_that_record_s3p6
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+24) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_identity_unavailable_leaves_the_record_committed_and_waiting_with_no_invented_reference
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+25) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_an_unavailable_store_writes_nothing_and_asks_identity_nothing
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+26) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_invalid_input_writes_nothing
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+27) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_a_reference_already_on_another_record_fails_closed
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+28) Tests\Unit\Contexts\Organisation\People\Application\RecordPersonHandlerTest::test_the_entry_is_the_generators_never_derived_from_the_input_s3p13
+Error: Interface "App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository" not found
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/Doubles/InMemoryPersonRecordRepository.php:27
+<worktree>/tests/Unit/Contexts/Organisation/People/Application/PeopleTestCase.php:36
+ERRORS!
+Tests: 28, Assertions: 0, Errors: 28.

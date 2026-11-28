@@ -1,0 +1,8 @@
+# 04 Architecture: S-3 guards, the ratchet (+3: 219 / 286, D-446 Q-S3-5) and the Organisation guards
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+.................................                                 33 / 33 (100%)
+Time: 00:01.849, Memory: 18.00 MB
+OK (33 tests, 1587 assertions)
+
+Ratchet entries added (A-3, class 'legitimate (consumer-owned port)', decision D-446): IdentityPersonReferences.php → Identity\Application\IssueReference, Identity\Application\IdentityUnavailable, Identity\Domain\LocalEntryRef. Deviation inventory regenerated with the test's own command.
