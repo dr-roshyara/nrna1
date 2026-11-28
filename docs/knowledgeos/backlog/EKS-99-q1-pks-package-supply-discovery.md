@@ -6,7 +6,7 @@
   - the EKS-85 and EKS-97 reviews (refusals everywhere outside the non-authoritative Membership pilot);
   - "Principal DDD Architect Commission — Q1 PKS Package-Supply Architecture Discovery" (2026-11-27).
 - **Class:** strategic architecture discovery (PKS supply for EKS).
-- **Status:** **REVISION 3 DELIVERED (2026-11-28); fresh independent review pending.** Commission "EKS-99 Q1 Targeted Revision 3" (the Principal returned revision 2 in full): proposal revision only. *Superseded:* REVISION 2 DELIVERED (`e62cf705d`); independent review: ACCEPT WITH CHANGES (`20261128-0900-eks-99-q1-revision-2-independent-review.md`; 3 new MAJOR QR-1 … QR-3, no BLOCKER). Stopped per the commission (new MAJOR). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* REVISION 2 DELIVERED (2026-11-28); fresh independent review pending. Commission "Principal DDD Architect Commission — EKS-99 Q1 Narrow Revision": proposal revision only; no implementation, no promotion. *Superseded:* PROPOSAL DELIVERED; independent review: RETURN FOR REVISION (`20261127-2359-eks-99-q1-independent-review.md`; narrow revision, not new discovery). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* IN PROGRESS: AUTHORISED 2026-11-27: **discovery and decision proposal only.** No implementation, no package promotion, no change to the briefing engine, the classifier, the bindings or the hook. No ratification. *Same decision:* EKS-97 ACCEPTED; EKS-98 DEFERRED.
+- **Status:** **REVISION 3 DELIVERED (`549a74223`); independent review: ACCEPT WITH CHANGES** (`20261128-1000-eks-99-q1-revision-3-independent-review.md`; 3 new MAJOR QS-1 … QS-3, no BLOCKER). Stopped per the commission (new MAJOR). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* REVISION 3 DELIVERED (2026-11-28); fresh independent review pending. Commission "EKS-99 Q1 Targeted Revision 3" (the Principal returned revision 2 in full): proposal revision only. *Superseded:* REVISION 2 DELIVERED (`e62cf705d`); independent review: ACCEPT WITH CHANGES (`20261128-0900-eks-99-q1-revision-2-independent-review.md`; 3 new MAJOR QR-1 … QR-3, no BLOCKER). Stopped per the commission (new MAJOR). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* REVISION 2 DELIVERED (2026-11-28); fresh independent review pending. Commission "Principal DDD Architect Commission — EKS-99 Q1 Narrow Revision": proposal revision only; no implementation, no promotion. *Superseded:* PROPOSAL DELIVERED; independent review: RETURN FOR REVISION (`20261127-2359-eks-99-q1-independent-review.md`; narrow revision, not new discovery). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* IN PROGRESS: AUTHORISED 2026-11-27: **discovery and decision proposal only.** No implementation, no package promotion, no change to the briefing engine, the classifier, the bindings or the hook. No ratification. *Same decision:* EKS-97 ACCEPTED; EKS-98 DEFERRED.
 
 ## Purpose
 EKS can consume **authoritative, traceable, maintained and sufficiently fresh** knowledge for bounded-context work. Today it can only consume one non-authoritative pilot, named by hand. This story produces the evidence and an ADR-level proposal for the Principal to ratify or reject.
@@ -84,3 +84,21 @@ After the proposal and the independent review are recorded. The Principal ratifi
   - No disagreements.
 - **Stop:** the commission says to stop on a new MAJOR finding, so no corrective revision 3 was started.
 - **No implementation, no package promotion, and no change to the pilot, the sources, the engine, the hook or the bindings.**
+
+## Revision 3 (2026-11-28)
+
+**Commission:** "EKS-99 Q1 Targeted Revision 3" (the Principal returned revision 2 in full).
+
+- **Revision 3:** `549a74223`.
+- **Independent review: ACCEPT WITH CHANGES** (`20261128-1000-eks-99-q1-revision-3-independent-review.md`, verbatim).
+  - **QR-2** is resolved: HEAD-only approval verification, downgrade instead of refusal, selected context only.
+  - **QR-1, QR-3, QR-5, QR-13 and QR-18** are partly resolved.
+  - **New MAJOR:**
+    - **QS-1:** placement tilts again. R-101 §1 was used as a placement text, against R-101 §5 and revision 2's own QF-3 correction. The L-PKS recommendation fails R-37 and DEC-1's burden of proof.
+    - **QS-2:** the "distinct name" is a terminology workaround. S2 v1 itself calls the artefact a "Knowledge Package".
+    - **QS-3:** PD-10 proves integrity, not authenticity. A committing agent can produce a verified approval.
+  - 9 MINOR and 1 NIT findings.
+  - **Most of the proposal can be ratified now** (the review's §6 draft). PD-4 should be decided on the reviewer's corrected question. PD-10 should be ratified only as an integrity and traceability control.
+- **Author's confirmation of the review:** QS-1, QS-2 and QS-12 spot-checked and confirmed. No disagreements.
+- **Stop:** the commission says to stop on a new MAJOR finding, so revision 4 was not started.
+- **No implementation and no promotion.**

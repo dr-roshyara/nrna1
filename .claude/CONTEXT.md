@@ -1,6 +1,21 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 2 delivered; independent review ACCEPT WITH CHANGES (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 3 delivered; independent review ACCEPT WITH CHANGES (CURRENT)
+
+- **The Principal returned revision 2 in full.** Revision 3: `549a74223`. Review: `docs/eks/architecture/brainstorming/20261128-1000-eks-99-q1-revision-3-independent-review.md`.
+- **New MAJOR findings:**
+  - **QS-1:** the placement matrix tilts toward `pks/` by using R-101 §1 as a placement text (R-101 §5 says it is not one).
+  - **QS-2:** a "distinct name" does not dissolve the Constitution l.87 conflict.
+  - **QS-3:** PD-10 gives integrity, not authenticity.
+- **Stopped** per the commission. **Awaiting the Principal:**
+  - (a) ratify on the review's §6 draft, deciding PD-4 on the corrected question ("is a briefing index a Knowledge Package under Constitution l.87?") and PD-10 as an integrity control; or
+  - (b) return for a revision 4.
+- **Nothing ratified, implemented or promoted.** EKS-86 is blocked on D-S3-4 and on EKS-84.
+- **The GF97-1 interim rule still applies.** No push.
+
+---
+
+## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 2 delivered; independent review ACCEPT WITH CHANGES (superseded by the revision-3 entry above)
 
 - **Revision 2:** `e62cf705d`. **Review:** `docs/eks/architecture/brainstorming/20261128-0900-eks-99-q1-revision-2-independent-review.md`.
 - **New MAJOR findings:**
