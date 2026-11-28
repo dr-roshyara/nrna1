@@ -1187,3 +1187,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **[I] Status:** taken as approved and sent, as with earlier lines repeated back. To be corrected if the line was not sent.
 - **Nature:** this is no new rule. It applies Rulebook v1.4 L119 to the rows the Professor named (B-05, consolidation S0403–S0427).
 - **Basis [V]:** at this time the register has 97 INVALID rows. The bases of CON-0028 and CON-0054 state "not disproved: unsupported", and those of CON-0012 and CON-0025 rest on missing records. CON-0266 is refuted in the book.
+
+## Addendum 2026-11-28T06:18:04Z: theory turn 3 (independence of A_T) approved, alongside reading (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve (a) for theory turn 3"
+- **Approved line (for the Professor):** "Theory turn 3 (independence of A_T), as written in `03-methodology/COMMISSION-AT-INDEPENDENCE-THEORY-TURN-PROPOSED-20261128.md`: commit the research question first; for each member of A_T and each step law held in A_T, give an independence model or a derivation, or mark it open with what was tried, including the three candidate dependences of §9.22 L168; at most 8 sources by logged search; three blind-first reviewers (two kos-lane-reviewer on different models, one kos-theory-reviewer; none on an outside service); nothing is removed from A_T, and any derived member is reported for my decision; origin stays a premise. Run it alongside reading: before each window record 'independent of turn 3' or 'waits on turn 3'. Report when it settles."
+- **Basis:** the proposed commission (`690ada20e`); deliverable 1, the second half of primitive minimality; Rulebook v1.4 §12b.
+- **New with this turn:** a theory turn runs alongside reading instead of pausing it. Windows that would rely on A_T's membership wait (as under W10).
+- **Status:** binding on the Professor once sent (not yet reported). The commission file's status line says "proposed"; it stands as the approved text by this entry.
