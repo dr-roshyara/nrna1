@@ -3,7 +3,7 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0453's start) | 2026-11-28T10:40:11Z | 2026-11-28T10:45:18Z |
-| Reviewer step 1 | | |
+| Reviewer step 1 | 2026-11-28T10:45:28Z | |
 | Reviewer step 2 | | |
 | Settlement | | |
 | Gate wait | – | – |
