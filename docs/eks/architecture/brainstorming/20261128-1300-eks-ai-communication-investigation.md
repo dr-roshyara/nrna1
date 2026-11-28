@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | **Status** | **INVESTIGATION REPORT · REVISION 2 (corrected) · NOT A DECISION.** Read-only; nothing was built or changed |
-| **Revision history** | **2** (2026-11-28): corrected against the independent review CR-1 … CR-17 (`20261128-1400-eks-102-independent-review.md`), under the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" (ACCEPT WITH CHANGES). **1:** `38b4f658b`, readable at that commit |
+| **Revision history** | **2.1** (2026-11-28): closure-review fixes CL-6, CL-7, CL-11 (and the CL-10 wording), under the commission "EKS-102 Closure and Election Mapping Revision" (`20261128-1600-eks-102-closure-review.md`). **2** (2026-11-28): corrected against the independent review CR-1 … CR-17 (`20261128-1400-eks-102-independent-review.md`), under the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" (ACCEPT WITH CHANGES). **1:** `38b4f658b`, readable at that commit |
 | **Principal disposition** | EKS-102 ACCEPT WITH CHANGES. The diagnosis is accepted subject to these corrections. No capability, no A′ change, no retrieval commission. Context-map correction: **proposal only** (`20261128-1500-pks-context-map-correction-proposal.md`) |
 | **Prepared by** | Claude Code (Opus 5.5), the EKS session. **Not independent** of EKS |
 | **Placement** | EKS proposal convention; `doc-placement` exit 2 (PENDING) |
@@ -28,7 +28,8 @@
 | CR-12 | Developer's report: only "every attempt was refused or skipped" is shown wrong. "Two inventory agents" matches the two described as inventories | 2.2 |
 | CR-13 | Window end corrected | header |
 | CR-14 | D is a **context-map decision**, not a data change, and is **not** needed for B | 6 |
-| CR-15 | A's cost was a first-time cost. The D-388 omission is also a **curation** gap | 6 |
+| CR-15 | A's cost was a first-time cost. *(Its second half, "the D-388 omission is also a curation gap", is withdrawn under CL-6)* | 6 |
+| CL-6, CL-7, CL-11 (closure review) | Revision 2.1: the curation claim withdrawn; [V]/[I]/[H] separated in §1; the taxonomy attribution corrected and "delivery/communication" replaced by category 2 | 1, 3, 4, 6 |
 | CR-16 | Clock stated | header |
 | CR-17 | "Instructions that give answers are used" relabelled [I]. The mandated briefing was invoked every time it was required | 2.1 |
 
@@ -40,11 +41,11 @@
 - it was **skipped once correctly** (Forum decision gate);
 - it was **probed once during Q&A** (S-3, a non-existent Organisation path: the schema has no Organisation context).
 
-**[V]** The knowledge that drove the work came from **five discovery subagents** (141 tool calls), the decision record, plans and code. EKS's only query option, `--ref`, answers only for the **16 of 444** decisions held in the one package.
+**[V]** The agent's knowledge accesses went through **five discovery subagents** (141 tool calls), the decision record, plans and code. **[I]** These sources, rather than EKS, supplied the knowledge the work relied on. **[V]** EKS's only query option, `--ref`, answers only for the **16 of 444** decisions held in the one package.
 
 **[I]** EKS is therefore **not the agent's primary knowledge channel**.
 
-**[V]** The two errors the S-4 review confirmed (S4-1 D-405, S4-2 D-388) concerned decisions the plan **had cited**. They are **interpretation/application** failures, which no retrieval mechanism would by itself have prevented.
+**[V]** The two errors the S-4 review confirmed (S4-1 D-405, S4-2 D-388) concerned decisions the plan **had cited**. **[I]** They are therefore **interpretation/application** failures (D-388 also authority/conflict). **[H]** No retrieval mechanism would by itself have prevented them.
 
 **[R]** No new EKS capability. Keep A′ and EKS-100 unchanged. Prepare a **context-map correction proposal** (separate document; not applied). Governed retrieval stays a candidate **without** a threshold.
 
@@ -101,13 +102,13 @@ Product session `1956815c` is the only session with product work in the window. 
 |---|---|---|---|
 | 1 EKS → AI: delivery | briefing (A′), CLAUDE.md, classifier, reminders | Membership only | **2 delivery** (coverage of packages); **6 routing** (unmapped contexts) |
 | 2 AI → EKS: request | `--ref` / `--context` / `--path`, package-bound | no: lookups go to subagents | **3 retrieval** (beyond packages). *Not shown to have caused an error in the window* |
-| 3 EKS → AI: resolution | honest refusals with candidate contexts | partly: no pointer to where knowledge lives | delivery/communication |
+| 3 EKS → AI: resolution | honest refusals with candidate contexts | partly: no pointer to where knowledge lives | **2 delivery** (the refusal delivers no pointer to the knowledge) |
 | 4 AI → EKS: feedback | none in EKS; plans, backlog and decision rows instead | outside EKS (EKS-76 OG-6) | by design (C-4) |
 | 5 governed evolution | Principal-recorded rows; reviews | yes, outside EKS | — |
 
 ## 4. Failure taxonomy and the observed cases
 
-**The seven categories** (the Principal's five, plus two):
+**The seven categories.** The Principal's review of EKS-102 named five failure modes (1 … 5). The Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" §3 set all seven as the categories the report must use:
 1. knowledge absence;
 2. knowledge delivery failure;
 3. retrieval failure;
@@ -142,7 +143,7 @@ Product session `1956815c` is the only session with product work in the window. 
 
 | Option | Addresses (taxonomy) | Evidence for | Evidence against / cost | Assessment [I] |
 |---|---|---|---|---|
-| **A. More packages** | 2 delivery (curated sets) | S-4 used its briefing. The D-388 omission is also a **curation** gap | the first package's many revisions were a **first-time** cost (CR-15). Lookup stays limited to the curated set. Freshness decays (19 rows behind). EKS-99 HELD | not now; possibly for high-traffic contexts later |
+| **A. More packages** | 2 delivery (curated sets) | S-4 used its briefing. *(Revision 1's "the D-388 omission is also a curation gap" is withdrawn (CL-6): the plan cited D-388, so a package would not have prevented that error)* | the first package's many revisions were a **first-time** cost (CR-15). Lookup stays limited to the curated set. Freshness decays (19 rows behind). EKS-99 HELD | not now; possibly for high-traffic contexts later |
 | **B. Governed retrieval** | 3 retrieval | five discovery subagents (141 calls) located decisions | **no observed error attributable to missing retrieval** (§4). It does not address category 4 or 5. A new capability (R-37/R-38) | **a candidate only.** No evidence-based threshold exists (CR-4). Any future proposal must keep provenance, the record's own status caveats, verbatim text, citing/superseding traceability, retrieval ≠ interpretation, proposal ≠ decision |
 | **C. Hybrid** | 2 + 3 | — | the largest scope | not now |
 | **D. Context-map correction** | 6 routing | five unmapped folders; S-3 probe | **a context-map decision, not a data patch** (CR-14): Election's three structures, owners, knowledge-lint vocabulary. **Not needed for B.** Applying it **during EKS-100** turns `UNRESOLVED_PATH` into `MISSING_PACKAGE` for those contexts, which changes the observed refusal reasons | **proposal only** (separate document); timing for the Principal |
@@ -165,7 +166,7 @@ Product session `1956815c` is the only session with product work in the window. 
 1. **No new EKS capability.** No MCP, API, retrieval engine or new packages.
 2. **A′ and EKS-100 unchanged** while the observation runs (CR-5). Reconsider A′ at EKS-100's close, keeping step 3's guard.
 3. **Context-map correction: proposal only**, `docs/eks/architecture/brainstorming/20261128-1500-pks-context-map-correction-proposal.md`. Not applied.
-4. **Governed retrieval:** a candidate without a threshold (CR-4). Any future threshold must use EKS-100's approved columns and count only retrieval failures (decisions the plan did **not** cite), not application failures.
+4. **Governed retrieval:** a candidate without a threshold (CR-4). *The following is a constraint on any future threshold, **not** a threshold (CL-10):* any future threshold must use EKS-100's approved columns and count only retrieval failures (decisions the plan did **not** cite), not application failures.
 5. **Treat the failure taxonomy (§4) as a standing lesson.** A remedy must name which category it addresses.
 6. **EKS-101 next**, after the Principal closes EKS-102.
 
