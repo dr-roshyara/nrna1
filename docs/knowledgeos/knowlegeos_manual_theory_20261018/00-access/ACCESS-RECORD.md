@@ -696,3 +696,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **Principal (verbatim, to the Governance Engineer):** "approve (a)" — option (a) of `00-access/GE-PREP-20261128.md` (sha256 `eab4dac5766f8558ece99df8ef699382782e6b36853f6bcc779bc266d311ed0c`), §6.
 - **Approved line:** "Planted-gap test S0428–S0452: (a). Four plants: a stale pointer and a wrong-sense use of a defined term (scored as tool checks of C4 and C3), a scope overstatement and a decided/open misstatement (scored as reviewer judgement); planted, sealed, checked and scored by the Governance Engineer under the safeguards of its protocol; results as counts; I hear the score before stage 2."
 - Kept here, not in the decision record, because the line names the classes. The decision record carries a neutral entry.
+
+## Entry 2026-11-28T06:10:49Z: GE preparation document, reporting addendum
+- `00-access/GE-PREP-20261128.md` now has a reporting addendum: detection and disposition are kept separate, and each of the two tracks has its own categories. New sha256 `3800129f918fbc33dc05e6c0689ff2d689fab44aedc7267ba02058502113cf72` (earlier `eab4dac5…`, at decision time). The decision (a) is unchanged.
