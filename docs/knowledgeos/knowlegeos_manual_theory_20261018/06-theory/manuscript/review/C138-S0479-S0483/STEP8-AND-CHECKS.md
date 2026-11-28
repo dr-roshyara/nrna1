@@ -1,0 +1,32 @@
+# C138 (S0479–S0483): step-8 record and checks (K7), before W's step 1
+
+- **Sources:** S0479–S0483, each read whole and closed with `close_source.py` full. Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none. S0478 is not on the allowed list.
+- **Order:** from `close_source.py --position`. The first window after the consolidation S0453–S0477 (settled 2026-11-28); the gate stands at 5 of 25.
+- **Pipelines, enumerated (C134–C137 lessons; the list is the enumeration).** Method: each source searched for accept/adopt/decide/decision/knowledge/canonical/persist/store/authori/select/promote/action/result/validat/classif/truth, and its arrow chains read; each flow ending in a result, acceptance, selection, validation, classification, decision, meaning or knowledge given a disposition (§8.132 line numbers in brackets).
+  - S0479 (7): L20–54; L193–211; L310–331; L333–335; L401–405; L562–586; L596–625 [all L69].
+  - S0480 (8): L23–60; L172–202; L216–244; L290–324; L417; L588–637; L650–685; L765–781 [all L87].
+  - S0481 (8): L23–36; L133–147; L209–223; L325–336; L364–385; L405–422; L444–471; L475–493 [all L87].
+  - S0482 (9): L50–62; L104–114; L128–154; L281–293; L555–575; L579–591; L651–658; L712–738; L746–783 [all L113].
+  - S0483 (7): L7–24; L88–105; L409–419; L466–499; L515–527; L551–594; L664–680 [all L113].
+  - *39 in all. Flows ending in inference alone (C137 W-10): S0480 L216–244 ends in root candidates and L290–324 in a distribution, both listed with C2's disposition (candidates; weights with no counterpart); no other flow ends in inference alone. Whether the list is complete is for review.*
+- **Standing checks applied, with line evidence (§8.132 line numbers):**
+  - A term read in its source's sense (C135 W-01): "Zero" in two senses (L83); "semantic identity" (L63); "validate" (L80ff); "invariants" (L35).
+  - A settled section that already decided the case (C136 W-01; C137 W-01): §8.32 C6 for expression against meaning (C1, L62); §8.130 C3 for evidence separation and agreement across paths (C3, L104–105); §8.131 C3 for the record's representations (L64); §8.62 C5 for the times (L66).
+  - A home's scope (C136): §9.10 L33–35 (t and s are of the authority question, not content) at L66; CON-0126 proved for deterministic checks, an analogy for random outcomes (L105).
+  - Placement (C135 W-04): no source places a mechanism in the kernel; the statistical levels are mechanisms outside D (§8.132.3).
+  - Open forks before closing sentences (C135 W-03): T9-14 and T9-08 at L7 and L63.
+  - Homes cited for what they say (C135 W-09): §8.45 C2 (corrected before commit from C4), §5.4 Z1, §9.18 L200, §9.20 L48 (R3 note on I2).
+  - The sources' tensions within and across files (C135 W-02): L20–27, including the quantifier change on Zero across one line.
+  - The vacuous case (C136 W-05): L86 (S0480 L636 through O1–O4 and Q1).
+  - Agreement and common-mode error (C136 W-08): L105.
+  - One voice (§8.06 C1): the five as one line (L18); S0483 with S0469 and S0472 (L18, L104); "not a further voice" for §8.32 C6 (L62).
+  - Values and decisions: C1 (promotion, synthesis), C3 (the loop; §8.120 C1).
+  - Authorization against Q3: no grant claim.
+  - Stored state against §9.20 Th3: not raised by these sources.
+  - Axis check (C133): C1's four times against t and s (L66); no evidential valid time claimed.
+  - D-05 (carry item 4): touched in direction only (header L6; L66).
+  - Persons by role: *The Solution Mindset*'s author is not named in §8.132 (the quotation at C3 uses "[the author]").
+  - Sections cited, never THEMES.
+- **Project-rule influence (D-T1):** none on content (L9).
+- **Mechanical checks:** `mechanical_checks.py --files 08.132`: 153 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.132`: no tier-A term first in 08.132.
+- **Corrections before commit:** §8.45 C2 (the draft said C4) for the survey sense of Zero; "(§9.19)" as the home of the book's invariants withdrawn, replaced by I-0 and I-7 as examples.
