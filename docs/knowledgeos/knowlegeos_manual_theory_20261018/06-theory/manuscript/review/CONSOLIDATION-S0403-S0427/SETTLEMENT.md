@@ -65,3 +65,25 @@
 
 - Report to the Principal: the questions D-05 (field minimality) and B-05 (the register's INVALID scale), one at a time.
 - Reading resumes at S0428 under the standing instruction. The next consolidation, S0428–S0452, carries a planted-gap test prepared by the Governance Engineer under K1.
+
+## Note (2026-11-28): the C3 supplementary term-usage concordance (the Principal's C3 (a))
+
+*Added as a note; the settlement above is not rewritten. Commission `C3-COMMISSION.md`; tool lists `C3-CONCORDANCE-LIST.md` (732 lines, 13 terms, `C3-TERMS.tsv`) and `C3-SECTION-ONLY-LIST.md` (190 lines); report `C3-CONCORDANCE-REPORT.md` (sha256 in `SHA256-C3-REPORT.txt`).*
+
+- **Search coverage:** 13 terms, their inflections and recorded synonyms; 124 + 25 files; every listed line marked; no line had moved. *Limit (the reviewer's):* unflagged lines of T06, T07, T09–T13 were judged on the line excerpt.
+- **Confirmed among the listed uses:** 607 consistent, 10 ambiguous, 13 inconsistent, 85 qualified, 17 false positives. Section-only: 188 not affected, 2 affected, 0 cannot tell.
+- **Applied, each line with a note:**
+  - **W-01 residuals the repair in §1 missed (high):** §8.103 L22 (C3-01), §8.103 L56 (C3-02, whose body still carried the misreading under a note that denied it).
+  - **§8.104 C3's two classes carried through:** §8.104 L64 history closed and L65 joined to the one class (C3-03); THEORY-MAP L278 "three classes" → two (C3-04).
+  - **Other corrections:**
+    - §8.103 L36 (C3-05);
+    - §8.77 L60 (C3-06);
+    - stale "Q4 not built" against U2 in §8.39 L62, §8.48 L78, §8.49 L73, §8.50 L84, L86, §8.51 L75, §8.52 L57 and §8.57 L46 (C3-07);
+    - §1.3 L13 (C3-08, as A-01);
+    - BOOK-OUTLINE's CON-0054 row split from a root-acts row, §9.10 L131, §5.2 L39 (C3-09);
+    - THEORY-MAP L460 (C3-10);
+    - §10.5 L205 (C3-11).
+  - **Drift found outside the lists:** §8.109 L30 (D-1, a reading note); §9.12 L29 (D-2, I11 defined at §9.13 L98 since turn 4); register CON-0054's home → the Genesis bullet (D-3).
+  - **Recorded, not applied:** D-4. "Not built" carries two senses, "not implemented in the estate" (§8.26 C6) and "no operation or field in D" (§8.104 C3). The qualified forms ("in the estate" / "in D", as §8.105 L32 does for "no counterpart") are recommended for new text from C120 on. Settled lines are not swept; a sweep would need its own commission.
+- **What this shows about §1.** The W-01 repair rested on the reviewers' lexical search and missed two lines in one section, one of them a line it had annotated. The concordance found both, which is the purpose C3 states. The W-01 final count becomes **26 lines** (24 + C3-01, C3-02).
+- **For C2 (K5), where each finding was found:** C3-01 to C3-11 and D-1 to D-4 were found at the consolidation (by its supplementary pass), not at a window review.

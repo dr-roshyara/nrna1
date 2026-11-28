@@ -115,7 +115,8 @@ Each law or concept of Ch. 0 and Ch. 1 is classed by **form** (prohibition: what
 | CON-0019 governance-act progression · CON-0020 / CON-0163 evidential progression | §1.6 | definition | K? | — |
 | CON-0024 mission vs constraint · CON-0025 enacted mission · CON-0027, CON-0028 identities · CON-0051 platform-cost metric | §0.2 | observation (INVALID) | O | — |
 | CON-0026 authority system · CON-0044 external authority | §1.11 | definition | A | — |
-| CON-0054 genesis | §1.14.1 root acts | definition (INVALID) | K? (root acts) | a recorded root act |
+| CON-0054 genesis (gap) | §1.14.1 Genesis bullet | definition (INVALID; not disproved, B-05) | — | none: genesis is an evidence prerequisite (CON-0266) *(consolidation S0403–S0427, C3-09: was "CON-0054 genesis | §1.14.1 root acts | … | K? (root acts) | a recorded root act; CON-0054 keeps the gap, B-04")* |
+| root acts | §1.14.1 Root-acts bullet | stipulation | K? | a recorded root act (O4) |
 | CON-0076 responsibility vs component | §1.8 | definition | D | — |
 | CON-0084 runtime adapter | §1.5 | definition (INVALID) | A | — |
 
