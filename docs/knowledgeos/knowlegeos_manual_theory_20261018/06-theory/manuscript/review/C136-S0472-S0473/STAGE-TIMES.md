@@ -4,10 +4,13 @@
 |---|---|---|
 | Drafting (S0472's start to the draft's commit; during C135's review, W9) | 2026-11-28T12:31:40Z | |
 | Rework (W9, after C135's settlement) | 2026-11-28T12:43:00Z | 2026-11-28T12:47:11Z |
-| Reviewer step 1 | | |
-| Reviewer step 2 | | |
+| Reviewer step 1 | 2026-11-28T12:47:21Z | 2026-11-28T12:51:16Z |
+| Reviewer step 2 | 2026-11-28T12:51:16Z | |
 | Settlement | | |
 | Gate wait | – | – |
+
+## Notes
+- W's step-1 disclosure: it used the project instruction file once, to know that "EP-01" is also an engineering-process identifier (the homonym §8.130 records under D-T1); nothing else (STEP1-INVENTORY, disclosure).
 
 ## Open questions (W10 / C1)
 - **Item 3 (ii), enforcement (§9.23.6):** independent.
