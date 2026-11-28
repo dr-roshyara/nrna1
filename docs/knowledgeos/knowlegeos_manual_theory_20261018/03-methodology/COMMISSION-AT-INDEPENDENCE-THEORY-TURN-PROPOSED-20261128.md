@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed by the Governance Engineer for the Principal's decision.** It is not issued and binds no one. Written after the Principal asked for a theory-first next phase (2026-11-28; milestone note §7). It follows the method of `COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md` (Rulebook v1.4 §12b) |
+| Status | **Approved by the Principal, option (a), 2026-11-28** (decision record); dependency wording refined the same day (§5). *Originally proposed by the Governance Engineer for the Principal's decision.* Written after the Principal asked for a theory-first next phase (2026-11-28; milestone note §7). It follows the method of `COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md` (Rulebook v1.4 §12b) |
 | Deliverable | 1, the primitives: the second half of primitive minimality ("the independence of A_T's members", RESEARCH-PURPOSE L46). It also bears on deliverable 2, because the step laws are held as axioms |
 | Labels | **[V]** read in the book · **[P]** proposal |
 
@@ -56,6 +56,8 @@
   - Under W10, a reading window waits only if its draft would rely on A_T's membership, for example a window that maps a candidate onto a step law.
   - The Professor records "independent of turn 3" or "waits on turn 3" before each window, as for pending questions.
 - *The alternative:* pause reading for the turn, as before. [V] Turns 1 and 2 each took less than a day of work (both settled 2026-11-11).
+
+*(Refined 2026-11-28 on the Principal's instruction, replacing the dependency wording above: running turn 3 alongside reading does **not** automatically hold every window that maps a source onto a step law. Before each window, the Professor assesses and records the window's dependency on turn 3 under C1 (W10). Independent windows continue. **A window is held only where a material dependency on turn 3's pending result is established and recorded**, with the reason. Decided 2026-11-28: option (a), approved.)*
 
 ## 6. Options for the Principal
 

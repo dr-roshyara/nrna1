@@ -1195,3 +1195,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Basis:** the proposed commission (`690ada20e`); deliverable 1, the second half of primitive minimality; Rulebook v1.4 §12b.
 - **New with this turn:** a theory turn runs alongside reading instead of pausing it. Windows that would rely on A_T's membership wait (as under W10).
 - **Status:** binding on the Professor once sent (not yet reported). The commission file's status line says "proposed"; it stands as the approved text by this entry.
+
+## Addendum 2026-11-28T06:20:19Z: reconciliation; B-05 precision; research framing; turn-3 dependency refined; branches to be presented (recorded by the Governance Engineer)
+
+- **Principal (pasted to the Governance Engineer, quoted in part):** "I agree with your reconciliation." … "My approval of option (a) stands. … Proceed alongside reading within the commissioned scope and safeguards." … "B-05: Apply Rulebook v1.4 L119 as written. I approve the proposed precision clarification: treat unverifiability as missing support only where the row's basis demonstrates that no support was found; otherwise assess the row on its basis and record the reasoning. This is clarification of application, not a new rule or blanket re-grade." … "Research framing: I accept your assessment and approve the proposed replacement in your milestone note §7. Make only this amendment to your own note. Do not amend the Research Purpose, Rulebook or working instructions, and do not lift the methodological freeze." … "Turn 3 running alongside reading does not automatically block every window that maps a source onto a step law. Assess and record the dependency before each window under C1. Continue windows that are independent; hold only a window where a material dependency on the pending Turn 3 result is established and recorded." … "KnowledgeOS branches: Do not implement or approve the branches yet. Present branches 1 and 2 …"
+- **Effects:**
+  1. Turn 3 (a) stands. Its dependency wording is refined in the commission (§5 note) as instructed.
+  2. **B-05 precision approved.** It is an application of L119, not a new rule.
+  3. **Milestone note §7 amended,** and nothing else changed. The Research Purpose, Rulebook, working instructions and the methodology freeze are untouched.
+  4. The branches will be presented for decision; nothing is done to them.
+- **To send to the Professor:** turn 3 with the refined dependency, and the B-05 precision. Binding once sent (not yet reported).

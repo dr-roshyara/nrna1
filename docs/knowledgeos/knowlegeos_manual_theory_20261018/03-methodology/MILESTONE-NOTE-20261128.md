@@ -63,4 +63,4 @@
 
 ## 7. Position
 
-Efficiency serves the theory and never trades against review quality or coverage without a recorded decision. **The next milestone is a theory one: the independence of A_T and the next laws of the chain**, with the process evidence (the term concordance, the planted-gap test and stage timing) gathered alongside.
+The theory is the goal. Inquiry into the research method (detection tests, timing, the C6 diagnostic) is legitimate work that produces evidence for the Principal's method decisions (Rulebook L45); it is not a deliverable and authorizes nothing by itself. Efficiency never trades against review quality or coverage without a recorded decision. The lane's own records may serve as a test case of the theory, under the same review as any other case. *(Amended 2026-11-28 on the Principal's approval; earlier wording: "Efficiency serves the theory and never trades against review quality or coverage without a recorded decision.")* **The next milestone is a theory one: the independence of A_T and the next laws of the chain**, with the process evidence (the term concordance, the planted-gap test and stage timing) gathered alongside.
