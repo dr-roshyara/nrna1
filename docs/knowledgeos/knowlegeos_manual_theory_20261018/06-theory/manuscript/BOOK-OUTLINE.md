@@ -110,16 +110,16 @@ Each law or concept of Ch. 0 and Ch. 1 is classed by **form** (prohibition: what
 | PKS concept vocabulary | §1.15 | definition | A | — |
 | atomic change; pinning; reproducibility | §1.16 | must-do | K? | record act and transitions atomically; pin references |
 | who may reject; who may read (OQ-25) | §1.17 | open | K? | a read-access rule (open) |
-| CON-0012 decision-readiness · CON-0013 engineer decision · CON-0014 governance decision | §1.17.1 | definition | A (0013) / K? (0014) / — (0012 INVALID) | — |
+| CON-0012 decision-readiness · CON-0013 engineer decision · CON-0014 governance decision | §1.17.1 | definition | A (0013) / K? (0014) / — (0012 PROVISIONAL; consolidation S0428–S0452, I-02) | — |
 | CON-0015 freeze · CON-0023 qualification | §1.14.5, §1.14.4 | definition (INVALID) | — | — |
 | CON-0016 authority pair · CON-0017 provenance · CON-0018 standing | §1.2 | definition | K? | — |
 | CON-0019 governance-act progression · CON-0020 / CON-0163 evidential progression | §1.6 | definition | K? | — |
-| CON-0024 mission vs constraint · CON-0025 enacted mission · CON-0027, CON-0028 identities · CON-0051 platform-cost metric | §0.2 | observation (INVALID) | O | — |
+| CON-0024 mission vs constraint · CON-0025 enacted mission · CON-0027, CON-0028 identities · CON-0051 platform-cost metric | §0.2 | observation (CON-0027 INVALID; CON-0024, 0025, 0028, 0051 PROVISIONAL, consolidation S0428–S0452) | O | — |
 | CON-0026 authority system · CON-0044 external authority | §1.11 | definition | A | — |
 | CON-0054 genesis (gap) | §1.14.1 Genesis bullet | definition (INVALID; not disproved, B-05) | — | none: genesis is an evidence prerequisite (CON-0266) *(consolidation S0403–S0427, C3-09: was "CON-0054 genesis | §1.14.1 root acts | … | K? (root acts) | a recorded root act; CON-0054 keeps the gap, B-04")* |
 | root acts | §1.14.1 Root-acts bullet | stipulation | K? | a recorded root act (O4) |
 | CON-0076 responsibility vs component | §1.8 | definition | D | — |
-| CON-0084 runtime adapter | §1.5 | definition (INVALID) | A | — |
+| CON-0084 runtime adapter | §1.5 | definition (PROVISIONAL; consolidation S0428–S0452, C-04) | A | — |
 
 ### Ch. 6
 
@@ -210,6 +210,7 @@ All chapters therefore tie on their last full review. The order breaks the tie b
 | S0375 (held at S0377: the tool's gate counts allowed sources) | Ch. 9; with Ch. 8 §8.82–§8.98 and the T9-02 turn (§9.20), written in this span | **done** (consolidation S0353–S0377; six reviewers and an integration; Ch. 9 defects: A 17, B 11, C 15, D 14 (D-13 rejected: this row was due at settlement), plus 4 found by the integration review; one critical, C-F2, §9.16 R2 (a), scope narrowed; no register status change) |
 | S0400 (held at S0402: the tool's gate counts allowed sources) | **Ch. 10** (the second cycle: last reviewed in full at S0226–S0252; with the Ch. 10 changes of 2026-11-03, consequences 1–6 and plan steps 1–2); with Ch. 8 §8.100–§8.105, written in this span | **done** (consolidation S0378–S0402, a planted-gap check, blind 2 of 4; Ch. 10 defects: A 16 (A-01 a plant), B 19 (B-11 merged with B-01), plus 3 found by the integration review; one question to the Principal, A-02; Ch. 8 §8.100–§8.105: C 12, D 13 (D-01 a plant), plus 1; settled 2026-11-06) |
 | S0425 (held at S0427: the tool's gate counts allowed sources) | **Ch. 0, Ch. 1** (the third cycle: last reviewed in full at S0253–S0277); with Ch. 8 §8.106–§8.111, written in this span, the Principal's decisions of 2026-11-27 as applied, and the W-01 repair | **done** (consolidation S0403–S0427, no planted-gap test; four reviewers and an integration; Ch. 0 defects 5, Ch. 1 defects 24 (A 3, B 21); Ch. 8 §8.106–§8.111: C 10 (C-11 rejected), D 15; integration I-01–I-06; W-01 repaired on 24 lines, 7 of them missed by W's list; register: CON-0054 split (CON-0266), CON-0236 restricted, no status change; two questions for the Principal (D-05, B-05)) |
+| S0450 (held at S0452: the tool's gate counts allowed sources) | **Ch. 2, Ch. 3** (the third cycle: last reviewed in full at S0278–S0302); with Ch. 8 §8.112–§8.120, written in this span, the Ch. 0–1 re-grade (Rulebook v1.4 L119), the AoT ruling and the Principal's item 3 answer as applied | **done** (consolidation S0428–S0452; reviewers A–E and an integration; 60 findings at the consolidation, none critical; 18 concepts → PROVISIONAL; W8 role column added and Ch. 2–3 tagged; K3 summaries of Ch. 2–3 written, unchecked; settled 2026-11-28) |
 
 Ch. 7 is retired (DB-6). The inherited quote failures of the baseline are worked through with the chapter of their rotation (entry 60). Ch. 1 had six (in §1.2, §1.6, §1.8, §1.11); at the consolidation S0201–S0225 the quote check finds none left there (§1.2 7/0, §1.6 3/0, §1.8 9/0, §1.11 6/0; C F-05).
 

@@ -11,3 +11,21 @@
 - **Interruption (usage limit):** all five reviewers stopped early on the 5-hour usage limit (HTTP 429), before delivering. Their saved work was kept; each was resumed with a one-line message to continue its own commission under the same rules (2026-11-28T09:52:43Z). No new reviewer was started; no information beyond the commission was given.
 - **Reports saved (2026-11-28T10:01:40Z):** REPORT-A–E with SHA256-REPORT-A–E.txt; integration dispatched next.
 - **Integration report saved (2026-11-28T10:15:40Z);** the review stage is complete. Settlement awaits the Principal.
+
+## Settlement applied (2026-11-28)
+
+- The settlement was applied per the Principal's approval of `22a6ff380` (answers 1–7). The record is `06-theory/manuscript/review/CONSOLIDATION-S0428-S0452/SETTLEMENT.md`.
+- **Stage-2 guard, checked in the working book before closing.**
+  - A-06 §2.4 L26: no "§2.13(c)".
+  - B-01 §3.6 L86: reads "unadopted".
+  - E-04 §8.119 L34: the planted clause is absent.
+  - All three: no change. Each line differs from the frozen copy only by the plant.
+- **Checks (R3, mechanical), all on the working book:**
+  - `mechanical_checks.py --files <49 changed files>`: 2 unresolved references, both on lines the settlement did not touch (01.99 L25 §1.13.1 C1; 09.00 L42 §1.14 C4). Duplicates: 0.
+  - `mechanical_checks.py --reviews`: 121 window folders with a report.
+  - `register_home_check.py`: 242 homes, **0 flags**.
+  - `undefined_terms.py`: tier A 36. No new technical term was introduced by the settlement.
+  - `inbound_citations.py` for CON-0037 and CON-0067: 6 concept citers each, all consistent with PROVISIONAL. §9.23.5, §9.23.6, §9.22.6 and §8.90.3: 0 claim citers.
+  - Search for the re-graded concepts with an invalid mark (✗ or "· invalid") outside change logs: none.
+  - Search for an unqualified "gap closes" about the evidence entry: none. The two hits are unrelated (§1.13 mint; §8.13).
+- **Noted, not edited (outside the settlement's scope):** THEORY-MAP's "Chapters (2026-11-28)" line still reads 8 (§8.1–8.111) and 9 (§9.1–9.22). Owed at the next window's map update.
