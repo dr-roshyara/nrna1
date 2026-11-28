@@ -19,7 +19,7 @@ A tactical design plan (EP-01), built on a canonical-discovery inventory of what
 - persistence;
 - a test-first list.
 
-It must also lay out the **ordering options with PL-13 P2** (the shared Organisation storage path; "no ordering is decided", master plan :57, :69) for the Principal to decide.
+~~It must also lay out the ordering options with PL-13 P2~~ — **moot** (inventory): P2 came first (D-424) and S-3 reuses its skeleton, as PL-13 plan :73, :449 foresaw ("whichever comes second reuses the skeleton"). The master plan's :57, :69 wording is stale (to PBDIGIT-424).
 
 ## Progress
 - [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-canonical-discovery-inventory.md`): the PL-13 P2 ordering question is **moot** (P2 accepted D-424, merged `c18cdf2e1`; S-3 reuses its Organisation migration folder and provider). `IssueReference(O, E) → R` exists in Identity (no R → E lookup); `founding:registrar` must be adopted (D-433 Q-5); member number per D-392 / D-413 (no format decided); minimum fields only proposed (TC-8). Eight open questions for the plan.
