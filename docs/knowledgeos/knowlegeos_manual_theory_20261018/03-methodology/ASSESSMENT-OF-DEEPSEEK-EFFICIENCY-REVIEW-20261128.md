@@ -94,3 +94,35 @@
    - [P] The cheaper first step is to write the test's definition of "new concept" down before the draw: a new register row, or a reviewer-confirmed idea with no register home. Then check the register's last 20 additions against that written bar.
 5. **Method status.** "Read whole, in index order" is Rulebook v1.4 §3. A tiered rule would be a working instruction under v1.4 decided by the Principal, as W3 and W8 were, not a Rulebook v1.5.
 6. **Auto-stop list.** Critical findings and access deviations are already stop conditions. New items: the planted-gap floor, the term-audit ceiling, and stream conflict (only if turns ever run in parallel). These belong with P2.
+
+## 5. ChatGPT's reply to the same first prompt (2026-11-28): assessment
+
+*Input: ChatGPT's answer to `PROMPT-DEEPSEEK-EFFICIENCY-REVIEW-20261128.md` (the first prompt only, without the GE's corrections), pasted by the Principal; not saved in the repository. **Data boundary held:** the prompt is self-contained and carries no corpus or book text, so sending it to a second outside service keeps the standing rule.*
+
+**Agreement with DeepSeek is not independent evidence.** [I] Both advisers had the same prompt and the same figures, so where they agree, that shows the prompt's figures point one way, not that the conclusion is confirmed.
+
+**Errors it repeats (it did not have the corrections):**
+- It says the 23-day pause happened "during two theory turns" (§1.1: idle days).
+- It ranks review overhead as the dominant inefficiency, which the figures do not show (its own "missing" list admits the stage split is unknown).
+- Its review tiering (rank 3) carries the W-01 risk (§1.3), although it names "hidden core-theory implications in apparently supporting material" as the risk.
+- Its definition-propagation graph (rank 8) triggers on a *change* of definition, which W-01 was not (§1.5).
+
+**What it adds, and the improvements:**
+1. **Read during pending decisions** (rank 1).
+   - [P] **P2 extended:** reading also continues while a question to the Principal is pending, unless the question concerns the reading method or text the next windows rely on.
+   - Critical findings and the other stop conditions still stop the work.
+2. **Measures beyond "new concept"** (§3.B).
+   - [P] P1 also counts **contradictions of settled claims** and **substantive corrections to settled core text** per 100 sources.
+   - This answers its own point that concept saturation is not corpus saturation.
+3. **More mechanical checks** (rank 2).
+   - [P] E2's pointer check is extended to duplicate section identifiers and settlement completeness: every reviewed window has its settlement, and every finding has a disposition.
+4. **"Which sections rely on this term"** (rank 8, re-aimed).
+   - [P] A citation list per defined term serves the W-01 repair and P3's concordance; it is not a separate registry.
+5. **What "100 a day" means** (its "missing" list).
+   - [V] The 4.7 min a source on 2026-11-27 is read, reviewed and settled, measured from first start to last settlement (START-TIMES.tsv; `ed5bd2642`).
+   - [P] The Principal's target is to be stated in the same terms.
+
+**Not taken up:**
+- The 7–14-day bundled experiment: decisions stay one at a time.
+- A parallel priority queue (rank 5): theory turns already read up to 8 sources by search.
+- More writers or streams (rank 6): reviewers already run in parallel; one writer stays.
