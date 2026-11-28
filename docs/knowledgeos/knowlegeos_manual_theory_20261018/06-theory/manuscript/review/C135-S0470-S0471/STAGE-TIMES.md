@@ -3,10 +3,13 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (S0470's start to the draft's commit; during C134's review, W9) | 2026-11-28T12:13:55Z | 2026-11-28T12:21:00Z |
-| Reviewer step 1 | | |
-| Reviewer step 2 | | |
+| Reviewer step 1 | 2026-11-28T12:31:39Z | 2026-11-28T12:35:07Z |
+| Reviewer step 2 | 2026-11-28T12:35:07Z | |
 | Settlement | | |
 | Gate wait | – | – |
+
+## Notes
+- W's step-1 disclosure: the recent commit subjects shown at its start named §8.129 as the section for these sources; W did not open it (STEP1-INVENTORY §0).
 
 ## Open questions (W10 / C1)
 - **Item 3 (ii), enforcement (§9.23.6):** independent.
