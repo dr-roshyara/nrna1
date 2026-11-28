@@ -107,9 +107,9 @@ The same E-columns (excluding E-3 … E-5, which did not exist) for the **last 1
 - **Proposed:** `docs/eks/evaluation/20261128-eks-impact-observation.md`, beside the existing `docs/eks/` convention. **The Principal confirms or names another location** (open question Q-3).
 
 ## 6. Task checklist (after approval)
-- [ ] T-1 Create the observation document: columns, method, limitations, empty rows 1–10.
-- [ ] T-2 Baseline: identify the 10 pre-activation acceptances; fill the E-columns with sources.
-- [ ] T-3 Commit (EKS-100).
+- [x] T-1 Create the observation document: columns, method, limitations, empty rows 1–10 (`072fdbdf4`).
+- [x] T-2 Baseline: the 10 pre-activation entries; E-columns filled with sources; transition rows S-4 and GB-4 with E-12 (2026-11-28).
+- [x] T-3 Commit (EKS-100).
 - [ ] T-4 … T-13 One row per accepted task (commit per batch).
 - [ ] T-14 Report; mark EKS-100 DONE; Principal decision on EKS investments.
 
