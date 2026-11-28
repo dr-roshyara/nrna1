@@ -1,0 +1,25 @@
+# 13 main-tree verification after the merge (D-444): election-flow-updated, merge 990143a44 (--no-ff of 7dfaf29f1)
+## Code brought in = tested code: git diff HEAD^1 HEAD -- app tests config database resources | sha256sum
+aecd7db14d257418ab0c95555edd4e5fa4f7c9fa374a0d53668f27c013e7515e  -   (= 12)
+No migration in the merge; no planted fault in app/ (grep); evidence checksums 01-12 verified (sha256sum -c).
+
+## GB-4 + C-1 + C-2 unit and the GB-4 architecture guard: OK (48 tests, 687 assertions)
+
+## Governance unit (tests/Unit/Contexts/Governance): only the 13 legacy GeoUnit errors
+Tests: 782, Assertions: 14117, Errors: 13, Deprecations: 4.
+      6 Tests\Unit\Contexts\Governance\Application\GeoUnitQueryFilterTest
+      7 Tests\Unit\Contexts\Governance\Application\GovernanceGeoUnitResponseTest
+
+## Architecture suite (main tree): only the 4 known PBDIGIT-358 failures
+Tests: 448, Assertions: 2987, Failures: 4, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+Tests\Architecture\Election\ElectionLifecycleStateConsistencyTest::test_lifecycle_engine_computes_voting_active_state_when_voting_window_is_open
+Tests\Architecture\ElectionStateMachineConsistencyTest::test_engine_uses_election_clock_service_for_voting_window
+Tests\Architecture\GovernanceRuntime\ConstitutionalBoundaryTest::test_code_creation_is_preparatory_allowed_during_setup
+Tests\Architecture\Phase_C25_SovereigntyLeakagePreventionTest::no_new_denial_reason_hardcoding
+
+## PostgreSQL (isolated harness) Governance + Membership features: 389; only PBDIGIT-421's 17 (exit 2 from those)
+Tests: 389, Assertions: 17889, Errors: 13, Failures: 4, Deprecations: 1.
+     11 Tests\Feature\Contexts\Membership\CommitteeAssociationRepositoryTest
+      6 Tests\Feature\Contexts\Membership\CommitteeMembershipApplicationTest
+
+Production: not authorised (D-444 (5)). The GB-4 branch and worktree are kept (not removed) until explicitly authorised.
