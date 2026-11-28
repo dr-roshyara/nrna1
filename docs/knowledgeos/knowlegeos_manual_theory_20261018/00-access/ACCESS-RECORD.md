@@ -688,3 +688,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **What:** one of the helper's coders ran a line count using a `*.md` wildcard inside single window review folders. This counted the lines of BRIEF, STEP8 and STOP-W01 files, which were outside the helper's file list. Their content was neither shown nor used.
 - **Not touched:** no corpus source, nothing in `00-access/`, no planted-gap or frozen-copy file, no git history, nothing sent to an outside service.
 - **Disposition:** minor (A6). Recorded; no stop; nothing relied on.
+
+## Entry 2026-11-28T06:04:59Z: GE preparation document
+- `00-access/GE-PREP-20261128.md`, sha256 `eab4dac5766f8558ece99df8ef699382782e6b36853f6bcc779bc266d311ed0c`. A protocol for the Principal's decision under K1 (amended 2026-11-28). Nothing is built or planted.
