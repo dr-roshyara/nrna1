@@ -1,0 +1,15 @@
+| model | AoT | origin | P-loss | guard | law7 | law8 | law10a | law6 | P-loss(H) | guard(v8) |
+| BASE (all members) | Y | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-amend (AoT?) | n | Y | Y | Y | n | Y | Y | n | Y | Y |
+| M-forge (origin) | Y | n | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-drop (P-loss) | n | Y | n | Y | Y | Y | Y | Y | n | Y |
+| M-reuse (guard) | Y | Y | Y | n | Y | Y | Y | Y | Y | n |
+| M-erase (7 vs 8) | n | Y | Y | Y | n | Y | n | Y | n | Y |
+| M-double (AoT granularity) | n | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-renumber (7 vs 10a) | n | n | Y | Y | Y | Y | n | Y | Y | Y |
+| M-late (tomb on later step) | n | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-idem (O1 idempotence) | n | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-acceptdrop | n | Y | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-Wdouble (W batch) | n | n | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-Wforge | Y | n | Y | Y | Y | Y | Y | Y | Y | Y |
+| M-reuse-after-tomb | Y | Y | Y | Y | Y | Y | Y | Y | Y | n |
