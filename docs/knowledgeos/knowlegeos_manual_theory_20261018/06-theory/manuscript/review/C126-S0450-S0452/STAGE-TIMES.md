@@ -4,8 +4,8 @@
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0450's start) | 2026-11-28T07:52:51Z | 2026-11-28T07:57:01Z |
 | Reviewer step 1 | 2026-11-28T08:02:44Z | 2026-11-28T08:05:03Z |
-| Reviewer step 2 | 2026-11-28T08:05:15Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T08:05:15Z | 2026-11-28T08:57:58Z (report saved) |
+| Settlement | 2026-11-28T08:57:58Z | 2026-11-28T08:59:38Z |
 | Gate wait | – | – |
 
 ## Open questions (W10 / C1)
