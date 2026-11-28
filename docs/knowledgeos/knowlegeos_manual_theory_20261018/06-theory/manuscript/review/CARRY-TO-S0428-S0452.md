@@ -25,3 +25,11 @@
 | CON-0017 provenance; CON-0020 evidential progression | basis names no failing check (CON-0017) or a counterexample answered by a restatement (CON-0020) | reassess from the row's history |
 | CON-0015, 0018, 0021, 0022, 0023, 0027, 0033, 0044, 0051 | definition fails, several senses, counterexample, or consistency fails | stay INVALID (demonstrated defects) |
 | CON-0266 | refuted in the book | stays INVALID |
+
+## 6. Source similarity (the Principal's instruction, 2026-11-28)
+
+"From the next window, record for each source its highest text similarity to an earlier-read source (by a tool, as a percentage, naming that source). Measurement only; reading and review are unchanged. Report the distribution at the S0428–S0452 consolidation."
+
+- **Tool:** `tmp/tools/source_similarity.py` (word 5-shingle containment of the source in each earlier-read source, as a percentage; Jaccard alongside; every file checked against CORPUS-ALLOWED.tsv and the deny list before opening). Validation run (not a record): S0405 → 38.0% in S0397, the edited merge §8.106 found by comparison; S0439 → 2.6% in S0428.
+- **Record:** `tmp/corpus-reading/SOURCE-SIMILARITY.tsv`, one row per source, run at each source's close, from window C123 (S0441) onward. Kept outside the review folders; reading, drafting and review unchanged.
+- **Due at the consolidation:** the distribution over S0441–S0452 (C122's S0440 was drafted before the instruction and is not recorded; it can be added on request).
