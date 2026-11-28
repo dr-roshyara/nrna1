@@ -13,3 +13,16 @@
   - Sections cited, never THEMES.
 - **Project-rule influence (D-T1):** none identified (header line).
 - **Mechanical checks:** `mechanical_checks.py --files 08.128`: 0 unresolved; dups 0.
+- **Line evidence for the standing checks (added after C133's settlement, per its lesson; §8.128 line numbers):**
+  - pipelines: L55 (S0468 "Decision", conditional on a recorded act) and L88 (S0469's governance-routed flow);
+  - vacuity: L89 (F-vac);
+  - values and decisions: L50, L82 (§8.120 C1);
+  - authorization against Q3: L29 (table) and C2's grant lines;
+  - stored state: C1's divergence bullet (§9.20 Th1, Th3);
+  - T10-11: L7, L52;
+  - relation kinds: L86.
+- **Rework after C133's settlement (W9, before W's step 1):**
+  - The §8.128 header was reworked to the settled §8.127.
+  - C1's L55 already states the ladder's divergence conditionally.
+  - C133's axis lesson was checked: C1's reuse is on Q1's answers at the same cut; no evidential reading with a valid time is claimed.
+- **Quote count:** `close_source.py` counts only `[Snnnn Lnn]` quotations (0 here). The section's "(Lnn)" quotations are for checking by hand at review.
