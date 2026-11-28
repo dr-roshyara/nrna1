@@ -3,7 +3,7 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0464's start; during C130's review, W9) | 2026-11-28T11:24:45Z | 2026-11-28T11:26:21Z |
-| Reviewer step 1 | | |
+| Reviewer step 1 | 2026-11-28T11:36:28Z | |
 | Reviewer step 2 | | |
 | Settlement | | |
 | Gate wait | – | – |
