@@ -21,6 +21,7 @@
 | W8 | **Role classification:** approved 2026-11-11 as in `ROLE-CLASSIFICATION-PROPOSAL.md` (sent 2026-11-11; applies when reading resumes at S0403): items tagged by role from the next window; supporting devices and estate records one line with their home; themes and summaries mark roles; register role column filled on next review; reviewers check tags (a wrong tag is a miss); effect reported at S0403–S0427 | 2026-11-03 (sent, reported by the Professor) | 2026-11-03T06:53:59Z |
 | W9 | **Overlapping windows (E1):** the Professor may read and draft the next window while reviewers check the current one; the next brief only after the current window settles and lists its changes; drafts relying on changed text corrected before their brief; rework minutes reported per window | 2026-11-27 (sent) | 2026-11-27, E1 addendum |
 | W10 | **Continuous reading (C1):** after a consolidation settles with no critical finding and no question for the Principal, report and continue; while a question is pending, reading continues, and a window waits only if its draft would rely on a definition, method rule, theory or architecture decision, or reading of a source or settled text the question could change; before each window, record "independent of" or "waits on" each open question, with the reason; critical findings and other stop conditions still stop | S0403–S0427 consolidation on (sent 2026-11-28) | 2026-11-28T05:35:44Z |
+| W11 | **Verdict-status rule as applied (B-05):** Rulebook v1.4 L119 applied chapter by chapter with the rotation; INVALID = a demonstrated defect; a fault of support only = PROVISIONAL; 'unverifiable' counts as missing support only where the row's basis shows no support was found; refuted readings stay INVALID; a note on each re-grade | 2026-11-28 | 2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z |
 
 ## Review and access
 
@@ -44,7 +45,7 @@
 | K3 | **Chapter summaries** in `06-theory/manuscript/SUMMARIES/NN.SUMMARY.md` (metadata, never cited); block summaries for Ch. 8 and Ch. 9; checked only for chapters in scope | from S0378–S0402 | 2026-11-03T01:59:49Z |
 | K4 | **Themes list** `SUMMARIES/THEMES.md` (metadata; drafts cite sections) | S0353–S0377 on | 2026-11-03T02:51:10Z |
 | K5 | **Stage timing (C2):** for 10 windows, start and end times of drafting, step 1, step 2, settlement and gate wait; each finding marked window, consolidation or both; reported at S0428–S0452 | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
-| K6 | **Term-usage concordance (C3):** 10–20 high-risk defined terms (first: "the identity link"); a tool lists exact term, inflections and recorded synonyms with file and line; reviewers mark consistent, ambiguous, inconsistent or qualified; correction notes; three-part report (searched; confirmed; found outside the list) | first run: supplementary pass on S0403–S0427 (2026-11-28); then every consolidation | 2026-11-28T05:35:44Z |
+| K6 | **Term-usage concordance (C3):** 10–20 high-risk defined terms (first: "the identity link"); a tool lists exact term, inflections and recorded synonyms with file and line; reviewers mark consistent, ambiguous, inconsistent or qualified; correction notes; three-part report (searched; confirmed; found outside the list) *Follow-up: the 373 lines unjudged at S0428–S0452 are judged at the next consolidation (2026-11-28)* | first run: supplementary pass on S0403–S0427 (2026-11-28); then every consolidation | 2026-11-28T05:35:44Z |
 | K7 | **Mechanical checks (C4):** § references resolve or are listed with a reason; no duplicate section identifiers; every reviewed window settled with a disposition for every finding; run before every review and settlement | next window on | 2026-11-28T05:35:44Z |
 | K8 | **Housekeeping (C5):** consolidation scope from settled window records; normally two commits per window (draft with step-8 record before step 1; settlement); reconstructable and traceable; correction commits allowed | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 | K9 | **Near-duplicate measurement:** per source, its highest text similarity to an earlier-read source (tool, percentage, naming that source); measurement only; distribution reported at S0428–S0452 | next window on (sent 2026-11-28) | 2026-11-28T07:10:36Z |
@@ -58,6 +59,7 @@
 |---|---|---|---|
 | T1 | **Ch. 10:** consequences 1–6 and plan steps 1–2 applied, reviewed at S0378–S0402; T10-15 prepared, not run; **stage 1 not prepared** | 2026-11-03 | 2026-11-03T03:54:51Z; 2026-10-31T15:16:17Z |
 | T2 | **Chain after the S0378–S0402 consolidation:** turn 1 (A and output forms, T9-22), then turn 2 (derivation chain); reading pauses; commissions `COMMISSIONS-CHAIN-R2-R1-THEORY-TURNS-20261103.md` (prepared, not issued). **Turn 1 issued 2026-11-11 (sent), three Claude reviewers, none on an outside service; turn 1 settled 2026-11-11 (`98bf4789a`); Question O (c) decided; turn 2 issued 2026-11-11 (sent) and settled (`18eee3c37`); chain complete; reading resumed at S0403 (2026-11-27)** | after S0402 | 2026-11-03T04:02:46Z |
+| T3 | **Theory turn 3 (independence of A_T), alongside reading:** approved (a); a window waits only where a material dependency on the turn's pending result is established and recorded; settled 2026-11-28 with option (c); AoT reading (b) as fidelity; G/U3 and enforcement of item 3 open. *Ch. 10 revision turn (T10-15, T10-17–T10-21) scheduled after the S0428–S0452 consolidation settles (I-017)* | 2026-11-28 | 2026-11-28T06:18:04Z; 2026-11-28T06:20:19Z; 2026-11-28T07:54:52Z |
 
 ## Change log of this index
 
@@ -77,3 +79,4 @@
 | 2026-11-28 | K9 added: near-duplicate measurement (sent) |
 | 2026-11-28 | K10 added (context disclosure, D-T1); K1 carries D-T2 for S0452 |
 | 2026-11-28 | K11 added: token measurement (GE) |
+| 2026-11-28 | Compared with the decision record (the Principal's item 6): every index row's record timestamp found; added W11 (verdict-status rule as applied) and T3 (turn 3; Ch. 10 turn scheduled); K6 follow-up noted |
