@@ -28,3 +28,9 @@
 - **Project-rule influence (D-T1):** none on content (L10).
 - **Mechanical checks:** `mechanical_checks.py --files 08.131`: 0 unresolved; dups 0 (after the rework). `undefined_terms.py --no-corpus --scope 08.131`: no tier-A term first in 08.131.
 - **Rework after C136's settlement (W9, before W's step 1):** header (L3, L5); lineage (L15, L19); C1 (L58); C2 (stability bullet; L101, the trivial case); C3 (L119, invariance split); the title, the C3 heading, the index row and the map line.
+- **Settlement (W-10): sites added by the re-run of the stated method** (dispositions in §8.131 v2, C1–C3 "pipelines"):
+  - S0474: L105–113.
+  - S0475: L47–55; L325–335; L464–472; L500–504 (negated); L524–530; L566–572. L416–420 ends in inference alone (a mechanism).
+  - S0476: L202–206; L270–280; L366–368; L372–382; L404–406.
+  - S0477: L161–167; L293–304; L607–615; L852–854; L874–897.
+  - *With the 36 listed above: 57 sites. The draft's "none ends in inference alone" was false (S0475 L416–420).*

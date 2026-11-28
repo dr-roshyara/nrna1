@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-11-28, KnowledgeOS manual theory): consolidation gate S0453–S0477 reached; reading stopped (CURRENT for this lane)
+
+- **Research (Professor):** windows C127–C137 settled (§8.121–§8.131); S0477 closes the range S0453–S0477 (S0458, S0461 not on the allowed list; `close_source.py`: 23 of 25 read in order).
+- **Carry items for the consolidation:** 1–12 in `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0453-S0477.md` (9–12 added today: F-vac wording, §8.95 C5 as a cache home, a selection disposition, "Rejected is an outcome" on §1.6 L51; settled sections not edited).
+- **Next action:** the consolidation S0453–S0477, prepared with the Governance Engineer; the Principal's approval as for S0428–S0452. Reading does not continue past S0477 before it settles.
+
 ## 📍 UPDATE (2026-11-28, EKS): EKS is in evaluation mode; three items await the Principal (CURRENT)
 
 - **Strategy (the Principal, accepted):** keep EKS and freeze expansion; PublicDigit delivery is the proving ground.
