@@ -164,3 +164,21 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
   - no reference model, tactical design or code;
   - completing the refresh opens no later stage.
 - **GE's own gap recorded:** this record and the state were not kept between 2026-10-31 and 2026-11-28.
+
+### I-016 (2026-11-28T06:42:02Z): step 1 of Option B authorised (re-basing the candidates list)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's text "Principal instruction — Authorise Step 1. Decision: Authorise Step 1 of Option B. The Governance Engineer is authorised to begin re-basing `IMPLEMENTATION-CANDIDATES-S0200.md` on the current research", its seven scope items and its boundaries.
+- **Scope:**
+  - re-base the **existing** list in place, with no replacement artifact;
+  - per candidate, keep the research basis, the claims and sources, the stability level, dependencies, open questions, and research-supported versus speculative;
+  - list the material changes since 2026-10-29;
+  - no technology or tactical choices;
+  - submit to the Professor without interrupting theory turn 3;
+  - report to the Principal.
+- **Boundaries:**
+  - no stage 1, no reference model, no code;
+  - no Rulebook, Research Purpose or working-instruction change;
+  - no new stream or document;
+  - the re-basing is not an authorisation to build.
+- **Started:** the GE has commissioned a draft from a helper on the current book; the GE checks the draft against the book before the file is revised.
+- **Also noted:** the bundle backup is still outstanding and separate; the filename correction `.env.back_20260419_0138` is accepted.
