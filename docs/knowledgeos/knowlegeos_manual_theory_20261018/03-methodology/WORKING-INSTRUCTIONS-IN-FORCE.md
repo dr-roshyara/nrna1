@@ -69,4 +69,4 @@
 | 2026-11-11 | T2: turn 1 settled; Question O (c); turn 2 approved for dispatch |
 | 2026-11-11 | T2: turn 2 issued (the Principal: "sent") |
 | 2026-11-27 | W9 overlapping windows added; T2 chain complete, reading resumed |
-- 2026-11-28: W1 amended; W10, K5–K8 and X1 added (efficiency package, sent).
+| 2026-11-28 | W1 amended; W10, K5–K8 and X1 added (efficiency package, sent) |
