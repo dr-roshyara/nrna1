@@ -1133,3 +1133,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Basis:** `review/CONSOLIDATION-S0403-S0427/SETTLEMENT.md` (`86d40f9ba`), D-05; §9.22 L67 (P-field).
 - **The GE's own error:** the deliverable-1 line of 2026-11-27 (addendum "deliverable 1 retyped, option (ii)"), drafted by the GE, said field minimality was "settled for Req's core by Question O (c)". Under (c) every field passes the removal model, so "settled" held only vacuously. This decision replaces that reading.
 - **In force for the Professor from receipt.** B-05 (the register's INVALID scale) is open, and reading does not wait for it.
+
+## Addendum 2026-11-28T05:39:50Z: C3 timing, option (a), a supplementary concordance pass on S0403–S0427 (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve , and sent" — for the line the Governance Engineer gave, unchanged.
+- **Approved and sent line:** "C3: (a). Run the term-usage concordance now as a supplementary pass on the S0403–S0427 consolidation, by a fresh reviewer on the working book, for 10–20 high-risk terms starting with 'the identity link', including the section-only lines that cite the W-01 claims. Separate report in the consolidation folder with the three parts (searched, confirmed, found outside the list); the settlement is amended only by notes. Reading continues meanwhile. C3 then runs in the S0428–S0452 consolidation as normal. D-05 was answered separately (b); the working instructions now carry W10 and K5–K8."
+- **Basis:** the Professor's question (C3 timing), raised because the consolidation settled (`86d40f9ba`) before C3 was sent. The note of 2026-11-28 above ("C3 first runs at S0428–S0452") is superseded: C3's first run is this supplementary pass.
+- **In force for the Professor from receipt.**
