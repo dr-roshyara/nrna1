@@ -12,3 +12,6 @@
 - **AoT's reading** (§9.23.6, with the Principal): **independent.** C3's removal line uses law 7 and the tombstone clause (settled on either reading); the one-utterance line uses Question G only as undecided.
 - **C122 (§8.116, in review):** independent except the lineage line (S0441 continues S0440's adviser line); no claim cites §8.116. Re-check after C122 settles (W9).
 - **D-05, B-05:** independent.
+
+## Rework (W9)
+- After C122's settlement (W-07: g1 restated without producer authorisation; W-11: §9.23.5's claims settled), §8.117 C1's g1 sentence and its home row were corrected before W's step 1. The header does not cite §9.23.5; no change there. Rework: 2026-11-28T07:21:52Z (C122's report saved) – 2026-11-28T07:25:17Z (tool time; settlement and rework run together).
