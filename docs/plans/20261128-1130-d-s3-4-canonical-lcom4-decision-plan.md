@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's review** |
+| **Status** | **APPROVED** (Principal DDD Architect Commission — EKS-101 Canonical LCOM4 Decision (D-S3-4), 2026-11-28; Q-1 and Q-2 approved with conditions, §11). *Superseded:* CANDIDATE |
 | **Story** | `docs/knowledgeos/backlog/EKS-101-d-s3-4-canonical-lcom4-decision.md` |
 | **Authority** | Principal Review — EKS-100, Q-4 (2026-11-28): a bounded decision commission; the one exception to the freeze |
 | **Risk tier** | documentation and read-only measurement → R0 (nothing under `app/` or `scripts/` changes) |
@@ -92,3 +92,13 @@ The Principal reviews this plan. On approval: T-1 … T-4.
 | **Principal decision points** | approve the plan; choose the real-code set; then decide D-S3-4 on the proposal and review |
 | **Deliverables** | the discovery and decision proposal (`docs/eks/architecture/brainstorming/…-eks-d-s3-4-canonical-lcom4-decision-proposal.md`); a verbatim independent review; story, CONTEXT and session log |
 | **Verification** | `git status` after every probe (no stream or file written); conformance outputs kept in scratch; every claim sourced; [V]/[I]/[P]/[R] labels |
+
+## 11. Principal decision on Q-1 and Q-2 (2026-11-28)
+- **Q-1 (method): approved with preconditions.**
+  - Read-only execution of the PHP reference collector, the Python independent collector and the two PHP unit tests, **only after** inspecting each one's execution path for writes (database, filesystem, caches, fixtures, external services).
+  - **What is not demonstrably read-only is not executed;** it is inspected and reported.
+  - Nothing is altered to make execution possible.
+- **Q-2 (candidate universe): approved.**
+  - `app/Contexts/Membership/Domain` plus the classes recorded in `lcom4.jsonl`, reconciled first: enumerate, find overlap and duplicates, record exclusions with reasons.
+  - No silent expansion. The registry is **not** treated as authoritative where it conflicts with the source.
+- **Scope:** a decision study only. No implementation, collector, test, fixture, hook, MCP/API, CLAUDE.md/A′ or EKS-100 change; no push.
