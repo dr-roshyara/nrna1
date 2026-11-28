@@ -3,8 +3,8 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (tool time from this file's creation) | 2026-11-28T06:59:16Z | 2026-11-28T07:04:13Z |
-| Reviewer step 1 | 2026-11-28T07:12:33Z | |
-| Reviewer step 2 | | |
+| Reviewer step 1 | 2026-11-28T07:12:33Z | 2026-11-28T07:14:38Z |
+| Reviewer step 2 | 2026-11-28T07:15:19Z | |
 | Settlement | | |
 | Gate wait | – | – |
 
