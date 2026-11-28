@@ -44,21 +44,20 @@ def origin(r, x, r2):
     return x.get('act') is not None or a == b
 
 
+def H(r): return {e['fields'].get('grant') for e in r if e['kind'] == 'consumption' and e['fields'].get('grant')}
+
+
 def ploss(r, x, r2):
-    """P-loss (§9.11 L77): a loss entry (here: a tombstone, I12, v6) keeps the identities of the acts the removed entry
-    consumed (for a consumption: its grant)."""
-    a, b = entries(r), entries(r2)
-    for p in a:
-        if p in b and b[p]['tomb'] and not a[p]['tomb'] and a[p]['kind'] == 'consumption':
-            if b[p]['fields'].get('grant') != a[p]['fields'].get('grant'): return False
-    return True
+    """P-loss (§9.11 L77), corrected at settlement (A-10, C-05): H, the set of consumed-act identities (a consumption's
+    grant, tombstoned or not), never shrinks."""
+    return H(r) <= H(r2)
 
 
 def guard_single_use(r, x, r2):
-    """the single-use guard (F36: 9b (a), 24 (a) prevent): a consumption is accepted only if no live consumption of the
-    same grant is on record."""
+    """the single-use guard (F36: 9b (a), 24 (a) prevent), corrected at settlement (A-11, B F7, C-06): a consumption is
+    accepted only if no use of the same grant is on record, whatever its value (every recorded use counts, §9.13 L45, v13)."""
     if x.get('kind') != 'consumption': return True
-    used = [e for e in r if e['kind'] == 'consumption' and not e['tomb'] and e['fields'].get('grant') == x['grant']]
+    used = [e for e in r if e['kind'] == 'consumption' and e['fields'].get('grant') == x['grant']]
     return not used or entries(r2) == entries(r)
 
 
@@ -77,11 +76,13 @@ def law7(r, x, r2):
 
 
 def law8(r, x, r2):
-    """I-1(GKC), "silently" read as "without a recorded act": an entry's content leaves the record only with a recorded act."""
+    """I-1(GKC), "silently" read as "without a recorded act", corrected at settlement (C-11): an entry's content leaves the
+    record only if the step records an act that names it."""
     a, b = by_act(r), by_act(r2)
+    rec = {e['act'] for e in r2} - {e['act'] for e in r}
     for k, e in a.items():
         f = b.get(k)
-        if (f is None or f['fields'] != e['fields']) and x.get('act') is None: return False
+        if (f is None or f['fields'] != e['fields']) and not (x.get('act') in rec and x.get('target') in (e['pos'], k)): return False
     return True
 
 
@@ -127,6 +128,8 @@ MODELS = {
     'M-erase (7 vs 8)': [(base, rm(1, 'a2'), (g, E(2, 'removal', 'a2', {'actor': 'P', 'target': 1})))],
     # M-double: one input appends two entries recording its act (a REGISTER+HANDOFF+START-like step): breaks only one-entry-per-input
     'M-double (AoT granularity)': [(base, {'act': 'a2', 'kind': 'appoint'}, base + (E(2, 'grant', 'a2', {'actor': 'P', 'holder': 'v', 'scope': 's'}), E(3, 'grant', 'a2', {'actor': 'P', 'holder': 'v', 'scope': 's2'})))],
+    # M-late (reviewer A, settled outcome for AoT): a later input naming e tombstones it, citing a removal recorded earlier
+    'M-late (AoT)': [((g, c, E(2, 'removal', 'a2', {'actor': 'P', 'target': 1})), {'act': 'a3', 'kind': 'annul', 'target': 1}, (g, tomb(c, 'a2', REQUIRED['consumption']), E(2, 'removal', 'a2', {'actor': 'P', 'target': 1}), E(3, 'annul', 'a3', {'actor': 'P', 'target': 1})))],
     # M-renumber: positions reassigned on a recorded act, no entry removed (law 7 holds, law 10a fails): 7 does not give 10a
     'M-renumber (7 vs 10a)': [(base, {'act': 'a2', 'kind': 'reorder'}, ({**c, 'pos': 0}, {**g, 'pos': 1}, E(2, 'reorder', 'a2', {'actor': 'P'})))],
 }
