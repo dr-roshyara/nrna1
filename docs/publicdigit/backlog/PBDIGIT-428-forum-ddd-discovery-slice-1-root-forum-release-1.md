@@ -32,7 +32,7 @@ Its deliverables:
 **Boundary:** agenda pathways (who may put a matter on a congress or committee agenda, and on what threshold) are **Governance's constitutional rules**. Forum discovery frames them as questions; it does not decide them.
 
 ## Progress
-- [ ] Canonical-discovery inventory (F-01 … F-12 mapped to COVERED / PARTIAL / OPEN with citations)
+- [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit428-forum-canonical-discovery-inventory.md`): F-01, F-02, F-07, F-10 (for R1) and F-12 COVERED; F-03 … F-06, F-08, F-09, F-11 PARTIAL; no Deliberation code exists. **An earlier discovery story exists: PBDIGIT-347** (hybrid forum; Q-D1 … Q-D5 open). Ten tensions found, two of which block a root-Forum R1 design (D-423 (3) "read-only first" undecided against "knowledge-sharing"; D-423's exclusion of moderation infrastructure against D-150 / D-158 / D-167). **Scope re-set awaits the Principal** (no plan written).
 - [ ] Discovery plan (EP-01) → the Principal's review and approval
 - [ ] Slice 1 discovery record → independent review → the Principal's decisions (D-numbers)
 
