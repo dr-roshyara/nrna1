@@ -47,6 +47,7 @@
 | K6 | **Term-usage concordance (C3):** 10–20 high-risk defined terms (first: "the identity link"); a tool lists exact term, inflections and recorded synonyms with file and line; reviewers mark consistent, ambiguous, inconsistent or qualified; correction notes; three-part report (searched; confirmed; found outside the list) | first run: supplementary pass on S0403–S0427 (2026-11-28); then every consolidation | 2026-11-28T05:35:44Z |
 | K7 | **Mechanical checks (C4):** § references resolve or are listed with a reason; no duplicate section identifiers; every reviewed window settled with a disposition for every finding; run before every review and settlement | next window on | 2026-11-28T05:35:44Z |
 | K8 | **Housekeeping (C5):** consolidation scope from settled window records; normally two commits per window (draft with step-8 record before step 1; settlement); reconstructable and traceable; correction commits allowed | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
+| K9 | **Near-duplicate measurement:** per source, its highest text similarity to an earlier-read source (tool, percentage, naming that source); measurement only; distribution reported at S0428–S0452 | next window on (sent 2026-11-28) | 2026-11-28T07:10:36Z |
 | X1 | **Standing conditions R1–R5** for the efficiency initiative (ledger non-authoritative; extraction independence; fixed classification; reversibility; isolation of method changes): `PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §4a | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 
 ## Chapter 10 and theory turns
@@ -71,3 +72,4 @@
 | 2026-11-27 | W9 overlapping windows added; T2 chain complete, reading resumed |
 | 2026-11-28 | W1 amended; W10, K5–K8 and X1 added (efficiency package, sent) |
 | 2026-11-28 | K1 amended: the planted-gap test needs the Principal's decision before it is commissioned |
+| 2026-11-28 | K9 added: near-duplicate measurement (sent) |

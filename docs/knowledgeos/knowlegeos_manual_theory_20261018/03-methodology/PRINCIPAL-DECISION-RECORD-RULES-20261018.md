@@ -1246,3 +1246,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Basis:** the Professor's stop report (turn 3, a critical finding confirmed against §9.21 L12, L22, L51; commits `e79aeb7b8`, `7641c32fa`).
 - **Later decisions (one at a time, after settlement):** Question G / U3 (one entry per input); the evidence-invention gap.
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T07:10:36Z: near-duplicate measurement sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "i have sent the lines to measure duplicate"
+- **Sent line (as given by the GE):** "From the next window, record for each source its highest text similarity to an earlier-read source (by a tool, as a percentage, naming that source). Measurement only; reading and review are unchanged. Report the distribution at the S0428–S0452 consolidation."
+- **Nature:** an additive measurement (R5), with no method change. **[V] Basis:** no remaining allowed source is byte-identical to an earlier one (sha256 column of `CORPUS-ALLOWED.tsv`, checked 2026-11-28), so repetition is near-duplication.
+- **Purpose:** with C2's stage timing, this gives evidence for the S0452 gate, where the GE will propose an agreement-gated review depth as a shadow trial (C10; not authorised).
+- **In force for the Professor from receipt.**
