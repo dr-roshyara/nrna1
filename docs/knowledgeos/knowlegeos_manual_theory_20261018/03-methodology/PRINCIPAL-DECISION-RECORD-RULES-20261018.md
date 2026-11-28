@@ -1226,3 +1226,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (pasted to the Governance Engineer, quoted in part):** "No push of election-flow-updated before the S0452 planted-gap scoring is completed. Preserve the blindness of the test. This is a temporary safeguard pending scoring, not a permanent repository policy." … "Proposal 1 — kos-v11-ddd-refinement: approve option (b). Do not push the six commits. Create a verified local Git bundle backup outside the repository …" … "Public repository: Do not change its visibility or perform further publication actions. Prepare a bounded security and exposure assessment … Do not delete, rewrite, force-push, or otherwise modify public history."
 - **Bundle:** the GE session's attempts to write the bundle (outside the repository, and in the scratchpad) were refused by the session's permission controls. A command was given to the Principal to run. **Not yet created.**
 - **Exposure assessment:** delivered to the Principal in the session, from file names only (no file opened). Not written to the repository, because the repository is public. No visibility change, no publication, and no history change was made.
+
+## Note 2026-11-28T06:52:45Z (Governance Engineer): Req's call identity "per state" — the evidence for its communication
+
+- **Principal (verbatim, to the Governance Engineer):** "I cannot reliably confirm from memory whether I sent the exact line … Please verify this against the communication/decision records … If the evidence cannot establish that it was communicated, record it as unverified rather than asking me to reconstruct it from memory."
+- **Evidence found [V]:**
+  - The Professor's commit `82ec6bdab` (2026-11-27T21:02:43+01:00), "Req's call identity decided per state — §9.22 updated; A_T stands as premises".
+  - The Professor's session-log addendum of the same day (`.claude/sessions/2026-11-27.md`, "Req's call identity decided (the Professor)"): **"Decision (the Principal, 2026-11-27): 'Req's call identity: (b) per state.'"**, the line verbatim, attributed to the Principal.
+  - The Professor's session receives the Principal's decisions only through the Principal.
+- **Status: communication VERIFIED by the receiving record.** The Professor received the exact line and recorded it as the Principal's decision on 2026-11-27.
+  - **Not verified:** the Principal's own words to the Governance Engineer. This record has none for this decision.
+  - The addendum of 2026-11-27T20:09:13Z ("recorded as reported … awaiting the Principal's confirmation") is hereby closed on documentary evidence, not on recollection.
+  - Nothing needs re-sending.
