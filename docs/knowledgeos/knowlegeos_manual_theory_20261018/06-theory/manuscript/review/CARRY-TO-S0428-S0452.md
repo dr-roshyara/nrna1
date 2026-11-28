@@ -9,3 +9,19 @@
 | 3 | K5 / C2 stage-timing report for the first 10 windows (C118–C127) | WORKING-INSTRUCTIONS K5 | collecting |
 | 4 | **B-05, answered by the Rulebook** (the Principal, 2026-11-28): Rulebook v1.4's verdict-status rule (L119) already decides it: INVALID means a demonstrated defect; a concept whose only fault is missing support or unverifiability is PROVISIONAL. Apply chapter by chapter with the rotation: **the rows homed in Ch. 0–1** (rotated at S0403–S0427), including CON-0012, CON-0025, CON-0028 and CON-0054, are re-graded with a note on each **at the latest at this consolidation**; rows in other chapters at their next rotation; refuted readings such as CON-0266 stay INVALID. *The Professor's note:* the question should not have been put; the rule was in force (Rulebook L119). | the Principal; Rulebook v1.4 L119 | **to do** (Ch. 0–1 rows) |
 | 5 | D-05 as clarified: P-field outcomes per field of Req's core; an excess field (none of read, required or genuinely open) reported, never deleted or relabelled; removal is the Principal's | §9.22.6 | in progress |
+
+## Item 4, preliminary classification (the Professor, 2026-11-28; final re-grade at the consolidation, each with a note)
+
+*Rule (Rulebook v1.4 L119): INVALID = a demonstrated defect; only missing support (or unverifiability) = PROVISIONAL. Rows homed in Ch. 0–1 with status INVALID, judged on their recorded basis:*
+
+| Row | Recorded fault | Preliminary |
+|---|---|---|
+| CON-0012 decision-readiness | unsupported; unverifiable | → PROVISIONAL |
+| CON-0028 KnowledgeOS (product) | not verifiable in scope | → PROVISIONAL |
+| CON-0054 genesis (gap) | support fails (n = 1; classified differently by two sources) | → PROVISIONAL |
+| CON-0024 mission vs constraint | one case, no counterexample attempt; a tension (not shown as a contradiction) | → PROVISIONAL, likely; check the tension |
+| CON-0025 enacted mission | no ratification record; unverified artifacts; **and** a conflict with CON-0027's purpose | reassess: stays INVALID only if the conflict is a demonstrated inconsistency |
+| CON-0084 runtime adapter | not instantiated, redundant at n = 1, refutation deferred; senses separated | reassess: likely PROVISIONAL |
+| CON-0017 provenance; CON-0020 evidential progression | basis names no failing check (CON-0017) or a counterexample answered by a restatement (CON-0020) | reassess from the row's history |
+| CON-0015, 0018, 0021, 0022, 0023, 0027, 0033, 0044, 0051 | definition fails, several senses, counterexample, or consistency fails | stay INVALID (demonstrated defects) |
+| CON-0266 | refuted in the book | stays INVALID |
