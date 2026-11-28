@@ -711,3 +711,12 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
   - C5: line counts unchanged;
   - C6: no signal in the reviewers' folder (search for plant, key, test and seeded terms: none).
 - **Tool sanity on the copy:** `term_concordance.py` runs from the copy; `mechanical_checks.py --root <copy>` runs.
+
+## Entry 2026-11-28T09:42:45Z: custody copy verified; pre-dispatch re-check
+- **Principal's custody copy** of the key and manifest made outside the repository. The Principal reports both sha256 values matching this record (`a8dfe718…`, `f09c3cec…`).
+- **Re-check after the note correction (`43621ac11`):**
+  - the copy is unchanged against the manifest;
+  - there is no signal in the reviewers' folder;
+  - nothing uncommitted under `00-access/` or `06-theory/`;
+  - the recent commit subjects are neutral.
+- **D-T2: PASS.** Ready for dispatch.
