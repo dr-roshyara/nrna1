@@ -1,6 +1,7 @@
 # Plan: GB-4 — Governance's by-package read of register attestations (tactical design)
 
-**CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION.** D-442 (Q-N4) authorises this design only. The Principal decides Q-G1 … Q-G7 below.
+**CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION.** D-442 (Q-N4) authorises this design only.
+**Rev 2 (2026-11-28):** the Principal approved the **design direction Q-G1 … Q-G6 = (a)** (the Principal DDD Architect's review, adopted by the Principal; recorded here and in PBDIGIT-425 only — no decision number, as directed) and required one clarification before implementation: **knowledge-boundary coherence** between C-2's citation read and the package read. That clarification is §8a below, **resolved from existing decisions** (D-357, D-366, D-399). **Implementation stays unauthorised** until the Principal reviews this revision and authorises it separately (Q-G7).
 **Story:** PBDIGIT-425 · **Gate:** `docs/plans/20261128-0818-next-minimum-path-step-gate-plan.md` (D-442) · **Master plan:** rev 4 GB-4 (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md:70, :81`)
 
 Engineering briefing: 7b0bfc6f5f844620a41ab87df553fa6b (refused: MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Governance/Application/Organisational/RegisterAttestationsByPackage.php --task "GB-4")
@@ -73,12 +74,29 @@ GB-4 adds **one published Governance read**: for one organisation and one packag
 | Impact on S-5 | S-5 still calls GB-4 upfront to refuse the whole run and report; C-2 is the second line at each row (also closes the re-ask race per row) | S-5 alone carries the obligation, and the race must be handled by re-asking |
 | Alignment | Extends D-403's C-2 meaning ("Authorised" would then imply "no package conflict known at the boundary") — an explicit change for the Principal | Keeps D-403's wording as is |
 
-**Recommendation: Option A.** It makes D-397's refusal un-bypassable at the single authority gate, and handles the race per row. It is a deliberate change of C-2's meaning, so it needs the Principal's decision (Q-G1). Not decided here.
+**Recommendation: Option A.** It makes D-397's refusal un-bypassable at the single authority gate, and handles the race per row. It is a deliberate change of C-2's meaning, so it needs the Principal's decision (Q-G1). **Rev 2: the Principal approved Option A as the design direction.**
+
+## 8a. Knowledge-boundary coherence (Rev 2; the Principal's required clarification)
+**The question.** Under Option A, C-2 combines its citation read with a package read. If each closed the boundary separately, C-2 would merge answers from two knowledge states. How is that prevented?
+
+**1. How C-2 obtains its answer today.** `AttestedMembershipAuthorityCheck::check` → `AttestationCitationReader::read`: **one** `KnowledgeBoundaryQuery::asKnownNow` (→ `GovernanceKnowledge::closeThenRead`); only if Closed (`closedThrough ≥ requestedAt`), it reads the one cited resolution and part (`AttestationCitationReader.php`; `KnowledgeBoundaryQuery.php`).
+**2. How GB-4's public read closes and reads.** The same way: one `asKnownNow`, then (only if Closed) the package scan.
+**3. Can two reads carry different `closedThrough` values?** **Yes, if they are two calls.** D-366: "under D-357 each query answers as known at its own moment: identical boundary values across separate calls are not required". So C-2 calling GB-4's *public* read would close twice and hold two values.
+**4. May such answers be combined into one C-2 answer?** **No — and they will not be.** D-366 and the code's own contract ("each question closes, then reads, once … asked together at one τ read one boundary", `KnowledgeBoundaryQuery.php` docblock; D-216 G-Q1 (a)) make **one question = one close**. C-2 under Option A remains **one question**: it closes **once**, and performs **both** reads (the cited part, then the package's attestations) **after that single close**. Its answer carries that one `closedThrough`. GB-4's public read, asked separately by S-5, is a **different question** with its own moment (D-357); its answer is never merged into C-2's.
+**5. How an inconsistent or under-established state cannot yield Authorised.**
+   - **Mechanism (existing, no new abstraction):** the package scan is an internal reading step that takes an **already-closed** `KnowledgeBoundary` (a sibling of `AttestationCitationReader`, which itself already reads after one close). Both C-2 and GB-4's public read call that step; only the public read closes for itself. C-2 never calls the public read.
+   - **Why reading after the close is sound (monotonicity):** attestations are immutable and never withdrawn, superseded or annulled (D-397, D-399; the `gov_resolutions` trigger forbids update and delete). A read made after the close sees every attestation committed at or before `closedThrough` (that is what "closed" means, A-01) **plus possibly later ones** — never fewer. A later attestation can therefore only **reveal** a conflict (→ refusal, the safe direction), never hide one. This is the same "close, then read the current state" C-1 and C-2 already rely on (D-357 Q-S3D-2).
+   - **Order:** the part is read first, then the package; both after the single close.
+   - **The remaining race** (a conflicting attestation committed after C-2's reads finished) is outside any one answer: the answer is "as known at its own moment" (D-357), consumers store the answer they act on (D-357), and C-2 is asked again per row (S-5 re-asks at execution, discovery §7 row 13). Under Option A each row's C-2 answer re-checks the package.
+**6. If the boundary cannot be closed or the package evidence cannot be established.** Not closed → C-2 answers `unknown` / `boundary-not-closed` **before any read** (unchanged). An attestation of the package whose content does not read → C-2 answers `unknown` / `basis-not-established` (fail closed, Q-G3; D-357 Q-S3D-4: an unestablished basis never yields Authorised). A package conflict → `not-authorised` / `conflicting-attestations`. Only a Closed boundary + a readable, matching cited part + a package read with no fingerprint conflict + established competence yields Authorised.
+**7. Existing mechanism, no new model.** Yes: `KnowledgeBoundaryQuery` (one close per question), D-366 (close then read; separate calls need not agree), D-357 (as known at the query moment; refuse rather than guess), D-399 (immutability → monotone reads). No change to the knowledge-boundary model, no new consistency rule, no snapshot or transaction across reads.
+
+**Verdict:** resolved from existing accepted decisions; no Principal clarification is needed beyond reviewing this section.
 
 ## 9. Proposed tactical model
 - **No new aggregate, entity or domain event.** Attestations are already modelled (`Resolution`, `RegisterAttestation`); GB-4 is a **read**.
-- **New:** one Application read service (`RegisterPackageAttestations`), one published answer + outcome enum (`PackageAttestationsAnswer`, `PackageAttestationsOutcome`), one repository method (port + Postgres adapter). Reuse `KnowledgeBoundaryQuery` and `RegisterAttestation::fromPart`; factor the shared close-then-read step out of `AttestationCitationReader` only if it removes duplication without changing C-1/C-2 behaviour.
-- **If Q-G1 = A:** C-2 gains one step after its part is found and valid: call the by-package read for that part's package; `conflicting` → `not-authorised` / `conflicting-attestations`; `unknown` → `unknown` with the same reason (fail closed).
+- **New:** one Application read service (`RegisterPackageAttestations`, the published read: closes once, then reads), one **internal** reading step that reads a package's attestations **within an already-closed boundary** (`PackageAttestationReader::readWithin(KnowledgeBoundary $closed, TenantId, string $package)`, not published — a sibling of `AttestationCitationReader`), one published answer + outcome enum (`PackageAttestationsAnswer`, `PackageAttestationsOutcome`), one repository method (port + Postgres adapter). Reuse `KnowledgeBoundaryQuery` and `RegisterAttestation::fromPart`. No change to C-1.
+- **Q-G1 = A (approved direction):** C-2 keeps its **single** close (inside `AttestationCitationReader`). After its part is found, valid and matching, it calls `PackageAttestationReader::readWithin` with **the same closed boundary**; `conflicting` → `not-authorised` / `conflicting-attestations`; unreadable package evidence → `unknown` / `basis-not-established` (fail closed). It never calls the public read (§8a). To pass the closed boundary on, `AttestationCitationReading` already carries it (it is constructed with the boundary in every case).
 
 ## 10. Proposed implementation boundary
 Governance only: `Application/Organisational/{RegisterPackageAttestations, PublishedLanguage/PackageAttestationsAnswer, PublishedLanguage/PackageAttestationsOutcome, Ports/ResolutionRepository}`, `Infrastructure/Organisational/PostgresGovernanceStore` (one method), and — only if Q-G1 = A — `AttestedMembershipAuthorityCheck`. No other context's code; no migration; no write path.
@@ -106,7 +124,14 @@ Governance only: `Application/Organisational/{RegisterPackageAttestations, Publi
 - under Q-G1 = A: C-2 on a part whose package is conflicting → `not-authorised` / `conflicting-attestations`; C-2 when the by-package read is unknown → `unknown`;
 - deterministic item order (Q-G4).
 
-**3. Technical safeguards:** architecture guards (Governance purity unchanged; the new answer imports only Governance and Shared; no Domain change); planted faults (the conflict comparison removed; the organisation filter removed; the boundary close skipped; a recorder field added to an item; under A, C-2's conflict step removed).
+**2a. Boundary coherence (§8a; derived from D-357, D-366, D-399):**
+- C-2 closes the knowledge boundary **exactly once** per answer, also under Option A (a counting `GovernanceKnowledge` fake: one `closeThenRead` per `check`); its answer's `closedThrough` is that close's value;
+- C-2 never calls the public `RegisterPackageAttestations::list` (an architecture/unit guard on the call path);
+- a conflicting attestation committed **after the close but before the package read** is seen and refuses (PostgreSQL, a seam between the reads) — the monotone, safe direction;
+- boundary not closed → C-2 `unknown` / `boundary-not-closed` with **no** read at all (no part read, no package read);
+- the public read and C-2 asked one after the other may report different `closedThrough` values, and each answer stands alone (no merge).
+
+**3. Technical safeguards:** architecture guards (Governance purity unchanged; the new answer imports only Governance and Shared; no Domain change); planted faults (the conflict comparison removed; the organisation filter removed; the boundary close skipped; a recorder field added to an item; under A, C-2's conflict step removed; **under A, C-2 calling the public read — a second close — instead of the internal step**).
 
 **4. Existing regression:** C-1 and C-2 unit and PostgreSQL tests (`AttestationReadSideTest`, `RegisterAttestationLookupTest`, `AttestedMembershipAuthorityCheckTest`, `PostgresRegisterAttestationReadSideTest`); S-4's adapter tests (D-441); Governance and Membership PostgreSQL suites; the architecture suite (main tree: only the 4 PBDIGIT-358 failures).
 
@@ -117,6 +142,8 @@ Governance only: `Application/Organisational/{RegisterPackageAttestations, Publi
 1. RED: unit tests for the read (fakes) and the answer's invariants. 2. GREEN: answer, outcome, read service. 3. RED/GREEN: the repository method on PostgreSQL (isolated harness), incl. isolation and boundary. 4. If Q-G1 = A: RED/GREEN C-2's conflict step; S-4 adapter regression. 5. Architecture guard; planted faults; regression; evidence; guide `developer_guide/governance/<next>_gb4_by_package_conflict_read.md`; commit. 6. Independent review → Principal acceptance → merge.
 
 ## 15. Principal decision questions
+**Rev 2 status:** Q-G1 … Q-G6 — **design direction approved = (a)** (2026-11-28; recorded in this plan and PBDIGIT-425 only). §8a — the boundary-coherence clarification — **resolved from existing decisions; awaiting the Principal's review**. **Q-G7 — open: implementation is not authorised.** No other question remains.
+
 - **Q-G1 — C-2 and conflicts (D-403).** **(a, recommended) Option A:** C-2 also refuses on a package conflict (`conflicting-attestations`). (b) Option B: C-2 unchanged; S-5 alone refuses. *Blocks: the C-2 part of the implementation.*
 - **Q-G2 — the undecided differences.** **(a, recommended)** GB-4 reports snapshot / reference-date / version differences and identical duplicates as `consistent` with the differences visible; whether S-5 refuses them is decided when S-5 is planned. (b) Treat any difference in the six fields as `conflicting` now. *Blocks: the outcome rule.*
 - **Q-G3 — which parts count.** **(a, recommended)** every recorded `attest-register-package` part of the package counts, whatever its effect day or competence (package identity is a fact, not an authority question); an unreadable one makes the answer `unknown` / `basis-not-established` (fail closed). (b) Count only parts in effect / with established competence.
