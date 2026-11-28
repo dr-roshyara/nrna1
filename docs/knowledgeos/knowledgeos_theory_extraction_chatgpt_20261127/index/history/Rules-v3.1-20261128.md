@@ -1,0 +1,1116 @@
+# KnowledgeOS Corpus Study Rulebook
+
+Working protocol — Rules 1–31 | Version 3.1 (Rules 1–16 of version 2 unchanged; operational Rules 17–31; Rules 20–28 and 31.2 revised in v3.1)
+
+> **Document control (RPA note, not part of the rulebook text).**
+> - **Version 3.1, 2026-11-28.**
+>   - The Principal (verbatim): "read …/brainstorming/update_rules.md and update the rules". That file is ChatGPT's review of v3 and of the instruction v2.
+>   - **Rules 20–28 revised; Rule 31.2 clarified.** All other rules unchanged.
+>   - The disposition of the review's 27 points, and the RPA's refinements RF-1 to RF-4, are in `index/rulebook-v3.1-review-disposition.md`.
+>   - Version 3 is kept at `index/history/Rules-v3-20261128.md` (sha256 `bca79fdb…`).
+> - **Version 3, 2026-11-28.**
+>   - The Principal (verbatim): "read analyse and update the rule book", with ChatGPT's gap analysis (round 2, G-01 to G-25).
+>   - Rules 1–16 are version 2's text, **unchanged**.
+>   - **Part VII (Rules 17–30, Protocol A: S → R), Part VIII (Rule 31, Protocol B: R → K) and Appendix A are new.** The RPA drafted them from the gap analysis; the disposition of every gap, and the RPA's refinements DR-1 to DR-9, are in `index/rulebook-v3-gap-disposition.md`.
+>   - Version 2 is kept at `index/history/Rules-v2-20261128.md` (sha256 `c289dfcc…`).
+>   - **The Principal may strike or amend any new rule.**
+> - **Version 2 (the history below still applies):**
+> - Revised version, provided by the Principal on 2026-11-28 with the instruction "read and update accordingly".
+> - It supersedes the first version, kept unchanged at `_archive/2026-11-28-pre-rulebook-v2/00_workspace_management/history/Rules-v1-20261128-superseded.md` (sha256 `61fbfa7f…`).
+> - The text below is the Principal's, persisted as given, with one exception: the Rule 16 lifecycle diagram arrived as unreadable style code, so it is reconstructed as text from the node labels it contained.
+> - **Status: IN FORCE for this workspace.** The Principal, 2026-11-28 (verbatim): "yes, in force; archive old contents; follow your recommendations".
+> - **One RPA change, under that instruction:** the heading read "Rules 1–14", but the text has Rules 1–16; it now reads "Rules 1–16". No rule text was changed.
+> - Decisions on the open points (layout, work across sources, batches in git, missing metadata) are in `index/decisions.md`.
+
+This rulebook defines how KnowledgeOS corpus sources are packaged, studied, researched, independently verified, challenged, persisted and progressively transformed into refined topic-oriented knowledge.
+
+**Fundamental principle: Source preservation → Deep research → Independent verification → Adversarial review → Refined knowledge development.**
+
+# Part I — Corpus and Research Units
+
+## Rule 1 — Source Batch Creation and Packaging
+
+Claude Code CLI prepares corpus batches for study.
+
+- Normally, batches should contain approximately 2,000–3,000 lines.
+- A batch is a packaging and transport unit, not a research unit.
+- Preserve source identity, source ordering, original paths and content integrity.
+- Source boundaries must remain identifiable.
+- If an individual source/document exceeds 3,000 lines, it remains a single source and must not be split solely to satisfy the batch size.
+- Batch preparation must not modify the original source content.
+
+**A batch does not define the unit of research. An individual source/document defines the unit of research.**
+
+## Rule 2 — Source Identity (S-Series)
+
+Every original corpus source must have a stable source identity.
+
+- `S0001`, `S0002`, `S0003`, etc.
+- Each source identity refers to one identifiable source/document.
+- Source identity must remain stable.
+- Original source metadata, location, title, author, date and other available provenance must be retained.
+- A source must not be silently replaced, merged or modified during research.
+
+The S-series represents the original corpus, not derived research or refined knowledge.
+
+# Part II — Deep Source Research
+
+## Rule 3 — Source-by-Source Deep Study
+
+ChatGPT acts as the Principal DDD Architect and research partner.
+
+- Study one source at a time.
+- Read the source in its original order.
+- Deeply analyse the source before proceeding to the next source.
+- Do not treat a batch as a single research object.
+- Do not prematurely synthesise findings from sources that have not yet been studied.
+- Retain research questions that require later sources, without silently importing later knowledge into earlier source analysis.
+
+The study must examine relevant aspects of the source, including:
+
+- Problem and context.
+- Actors, needs and motivations.
+- Concepts and terminology.
+- Definitions.
+- Claims and principles.
+- Reasoning and derivation.
+- Relationships between concepts.
+- Theory and explanatory models.
+- Assumptions and constraints.
+- Trade-offs and limitations.
+- Evidence and validation.
+- Architecture and systems thinking.
+- Evolution of ideas and contradictions.
+- Uncertainty and incomplete information.
+- Open research questions.
+- Potential KnowledgeOS implications.
+
+The analysis must adapt to the actual source. Not every source will contain every dimension.
+
+## Rule 4 — Source Fidelity and Analytical Discipline
+
+The research must distinguish:
+
+1. What the source explicitly states.
+2. What the source demonstrates or provides evidence for.
+3. What can reasonably be derived from the source.
+4. What is the researcher's interpretation.
+5. What remains unclear or uncertain.
+6. What requires further investigation.
+
+Sources may be:
+
+- Incomplete.
+- Interim.
+- Context-dependent.
+- Superseded.
+- Contradictory.
+- Part of a larger intellectual or technical development.
+- Dependent on other documents.
+
+The researcher must not automatically treat the source as complete, authoritative or universally applicable.
+
+Absence of information is not automatically a defect.
+
+## Rule 5 — Research Analysis Dimensions
+
+The deep study should reconstruct knowledge rather than merely summarise content.
+
+Where relevant, research must explore:
+
+### A. Problem reconstruction
+
+What problem is the author attempting to solve, and why?
+
+### B. Conceptual reconstruction
+
+What concepts, definitions, models and relationships form the intellectual structure?
+
+### C. Reasoning reconstruction
+
+How does the author arrive at their claims, principles and conclusions?
+
+### D. Theory reconstruction
+
+What explanatory model, underlying theory, assumptions and propositions are present?
+
+### E. Architecture reconstruction
+
+Where applicable, reconstruct:
+
+- Capabilities and responsibilities.
+- Systems and components.
+- Boundaries.
+- Bounded contexts.
+- Relationships.
+- Aggregates, entities and value objects.
+- Events.
+- Ports, adapters and layers.
+- Invariants.
+- Architectural constraints.
+- Design decisions and rationale.
+
+Architecture must be explained, not merely enumerated.
+
+### F. Critical reconstruction
+
+Identify strengths, weaknesses, assumptions, limitations, alternative interpretations, contradictions and areas requiring further research.
+
+### G. Knowledge derivation
+
+Identify potential knowledge contributions without prematurely deciding where they belong in the K-series.
+
+## Rule 6 — External and Independent Knowledge
+
+ChatGPT may use knowledge outside the corpus when it materially improves the research.
+
+This includes:
+
+- Independent theoretical knowledge.
+- Academic research.
+- Standards.
+- Technical documentation.
+- Industry practice.
+- Alternative models and theories.
+- Counterarguments.
+- Validation of source claims.
+- Identification of outdated or questionable assumptions.
+- Improved approaches and potential implications.
+
+Three evidence layers must remain distinguishable:
+
+| Layer | Meaning |
+|---|---|
+| **A — Corpus Evidence** | Evidence and claims grounded in the original corpus source |
+| **B — Research Analysis** | Researcher's interpretation, reasoning, derivation, critique and hypotheses |
+| **C — External Research** | Independently sourced publications, standards, documentation and external evidence |
+
+Substantive external claims must be traceable to their sources where external research is undertaken.
+
+External knowledge must not silently replace the source's position.
+
+External research, analysis and recommendations are not KnowledgeOS decisions.
+
+# Part III — Research Record (R-Series)
+
+## Rule 7 — Research Record Identity and Purpose
+
+Each source receives a source-specific research record.
+
+Examples:
+
+- `S0001` → `R0001`
+- `S0002` → `R0002`
+- `S0003` → `R0003`
+
+**R0001 is the deep research record of S0001.**
+
+The R-series represents research artefacts, not topic knowledge artefacts.
+
+The research record must preserve the intellectual and analytical work performed on the individual source.
+
+It is not merely:
+
+- A short summary.
+- A chapter summary.
+- A collection of quotations.
+- An extraction of bullet points.
+- A topic document.
+- A ratified theory.
+- A decision record.
+
+## Rule 8 — R-Series Research Record Creation
+
+R0001 should be created after the source has been deeply studied and the research analysis is sufficiently developed to be documented.
+
+The research record should be structured according to the knowledge actually found in the source.
+
+Possible sections include:
+
+1. Research Record Identity.
+2. Source Identity and Provenance.
+3. Research Overview.
+4. Problem and Context.
+5. Concepts and Definitions.
+6. Claims and Principles.
+7. Reasoning and Derivation.
+8. Theory and Explanatory Models.
+9. Architecture and Systems.
+10. Evidence and Validation.
+11. Assumptions, Constraints and Trade-offs.
+12. Critical Analysis.
+13. Independent Knowledge and External Research.
+14. Uncertainty and Open Questions.
+15. KnowledgeOS Implications.
+16. Potential Knowledge Derivations.
+17. Corpus References.
+18. Research Conclusion.
+
+These are logical possibilities, not mandatory sections.
+
+R-series documents must:
+
+- Preserve substantive research findings.
+- Preserve reasoning and derivation.
+- Preserve distinctions and definitions.
+- Preserve evidence and provenance.
+- Preserve criticism and limitations.
+- Preserve uncertainty and disagreements.
+- Preserve open research questions.
+- Preserve potential implications and recommendations.
+- Avoid inventing content to populate empty sections.
+- Avoid changing the source's meaning to fit a template.
+
+The structure may be refined or reorganised as appropriate.
+
+## Rule 9 — Research Persistence Agent (RPA)
+
+The user designates Claude Code CLI as the Research Persistence Agent (RPA).
+
+### ChatGPT responsibilities
+
+ChatGPT acts as research and analytical partner:
+
+- Deep source study.
+- Reconstruction of knowledge.
+- Research and interpretation.
+- Critical analysis.
+- Theory reconstruction.
+- External research where useful.
+- Architectural analysis.
+- Derivation and recommendations.
+- Challenge reports.
+- Research refinement.
+
+### RPA responsibilities
+
+Claude Code CLI acts as persistence and verification agent:
+
+- Persist ChatGPT's research outputs.
+- Preserve research fidelity.
+- Maintain provenance.
+- Structure research artefacts.
+- Validate references and structure.
+- Independently verify the research.
+- Maintain revisions.
+- Maintain traceability.
+- Report persistence and validation.
+- Evaluate research challenges.
+- Update artefacts where justified.
+
+### Principal responsibilities
+
+The Principal (user) retains authority over:
+
+- Research direction.
+- Corpus selection.
+- Priorities.
+- Approval.
+- Acceptance.
+- Rejection.
+- KnowledgeOS decisions.
+- Advancement of research and knowledge development.
+
+RPA is not the Principal.
+
+RPA does not have authority to silently change research conclusions, invent evidence, discard disagreements, ratify theories or make KnowledgeOS decisions.
+
+## Rule 10 — RPA Independent AI Verification
+
+RPA must conduct independent AI-based verification of the research artefact.
+
+Verification should examine:
+
+- Source fidelity.
+- Accuracy of quotations and references.
+- Completeness of analysis.
+- Missing or overlooked material.
+- Logical consistency.
+- Unsupported claims.
+- Reasoning and derivation.
+- Definitions and terminology.
+- Theoretical coherence.
+- Architectural plausibility.
+- Alternative interpretations.
+- Counterarguments.
+- Relevant external context.
+- Uncertainty and limitations.
+
+RPA must produce a separate verification report containing, where applicable:
+
+- Confirmed findings.
+- Errors.
+- Omissions.
+- Source fidelity issues.
+- Reasoning concerns.
+- Alternative interpretations.
+- External findings.
+- Disagreements.
+- Unresolved questions.
+
+**Independent verification must remain independent. RPA must not silently rewrite ChatGPT's research into its own interpretation.**
+
+AI agreement does not constitute acceptance.
+
+## Rule 11 — Preservation of Research, Verification and Provenance
+
+RPA must maintain distinct artefacts and their relationships.
+
+### A. ChatGPT Research Analysis
+
+The original research analysis, faithfully persisted.
+
+### B. RPA Independent Verification Report
+
+The separate verification analysis produced by RPA.
+
+### C. Consolidated Research Record
+
+The R-series research record linking the original analysis, verification and revisions.
+
+The consolidated research record must retain the origins and distinctions of contributions.
+
+### D. Source and Provenance Record
+
+The original source identity, location, metadata, reference information and traceability.
+
+The research record must remain auditable.
+
+Disagreements must not be silently resolved through merging.
+
+## Rule 12 — Principal-Led Adversarial Research Review
+
+After the RPA persists the research and independent verification, the Principal initiates a second-round review by sending the persisted research artefact back to ChatGPT.
+
+ChatGPT acts as an adversarial reviewer, not as the defender of its earlier analysis.
+
+The challenge should examine:
+
+- Completeness.
+- Source accuracy.
+- Source support.
+- Reasoning.
+- Definitions.
+- Conceptual precision.
+- Theory and coherence.
+- Boundaries and scope.
+- Assumptions.
+- Architecture.
+- Relationships and invariants.
+- External research.
+- Alternatives and counterarguments.
+- RPA verification quality.
+- Uncertainty and open questions.
+- Potential knowledge derivations.
+
+ChatGPT produces a separate challenge report containing relevant:
+
+- Issues.
+- Omissions.
+- Corrections.
+- Unsupported claims.
+- Objections.
+- Alternative interpretations.
+- Additional research.
+- Architecture concerns.
+- Recommendations.
+- Unresolved disagreements.
+
+The challenge report must not silently overwrite the existing research record.
+
+## Rule 13 — RPA Challenge Evaluation and Research Revision
+
+RPA evaluates the adversarial challenge against the available source, research, evidence and verification results.
+
+RPA must:
+
+- Evaluate each challenge.
+- Determine whether evidence supports it.
+- Correct research where justified.
+- Incorporate valid omissions or corrections.
+- Preserve disagreements.
+- Reject challenges where justified, with reasons.
+- Maintain traceability from challenge to revision.
+- Update the research record.
+- Report the revision.
+
+The revision report should identify:
+
+- Changes incorporated.
+- Corrections made.
+- New content added.
+- Challenges rejected and reasons.
+- Unresolved disagreements.
+- Open questions.
+- Revision/version.
+- Updated persistence location.
+
+The process may iterate where necessary.
+
+The objective is research quality, not automatic consensus.
+
+# Part IV — Knowledge Development (K-Series)
+
+## Rule 14 — Knowledge Domains and Refined Knowledge Documents (K-Series)
+
+The K-series represents progressive, refined and topic-oriented KnowledgeOS knowledge.
+
+**K-series is not a collection of source summaries. It is a structured knowledge system progressively developed through research.**
+
+### 14.1 — Knowledge domain identity
+
+A K identifier represents a knowledge domain or managed knowledge collection.
+
+Examples:
+
+- `K0001` — Strategic Domain-Driven Design
+- `K0002` — Domain Modeling
+- `K0003` — Architecture Governance
+- `K0004` — Knowledge Engineering
+
+These examples are illustrative. Knowledge domains and their boundaries must emerge from the research and knowledge-development process, rather than being predetermined.
+
+### 14.2 — A knowledge domain is not necessarily one document
+
+A knowledge domain may contain multiple independently maintained topic documents.
+
+For example:
+
+**K0001 — Strategic Domain-Driven Design** (knowledge domain: a managed collection of related knowledge)
+
+Possible topic documents:
+
+- K0001.01 — Domain Discovery
+- K0001.02 — Bounded Context Identification
+- K0001.03 — Context Mapping
+- K0001.04 — Core Domain and Domain Complexity
+- K0001.05 — Strategic Design Principles
+- K0001.06 — Domain Boundaries and Alignment
+
+This structure is illustrative. Topics, subdivisions and document identities should be established as the knowledge develops. The initial research must not be forced into a predetermined structure.
+
+### 14.3 — Purpose of K documents
+
+K documents are refined knowledge artefacts.
+
+They should:
+
+- Be organised by topic.
+- Be coherent and readable.
+- Present refined knowledge rather than raw research.
+- Synthesise relevant contributions from multiple R records.
+- Combine compatible knowledge where justified.
+- Preserve distinctions where concepts differ.
+- Maintain traceability to research records and original sources.
+- Incorporate validated refinements over time.
+- Document unresolved questions and limitations where relevant.
+- Evolve as additional corpus research and external evidence contribute.
+
+### 14.4 — K documents are not R documents
+
+| R-Series | K-Series |
+|---|---|
+| Deep study of a specific source | Refined knowledge about a topic |
+| Source-specific | Topic-specific |
+| Research-oriented | Knowledge-oriented |
+| Preserves analytical journey | Presents refined understanding |
+| Includes source interpretation and critique | Synthesises relevant contributions |
+| Preserves uncertainty and research findings | Maintains knowledge gaps and limitations |
+| Research artefact | Evolving knowledge artefact |
+
+### 14.5 — K-series must not be prematurely structured
+
+The complete K-series structure must not be predetermined before the corpus has been studied.
+
+Knowledge domains, subdivisions and document boundaries may emerge through:
+
+- Research.
+- Repeated concepts.
+- Relationships between concepts.
+- Theoretical development.
+- Cross-source synthesis.
+- Contradictions.
+- Knowledge gaps.
+- Research findings.
+- Principal direction.
+
+The structure may be reorganised when justified, while preserving identity, provenance and evolution.
+
+### 14.6 — Multiple research records may contribute
+
+A K document may receive contributions from multiple R records.
+
+An R record may contribute to multiple K documents.
+
+Not every R record must contribute to a K document.
+
+Research findings must not be automatically consolidated without a justified knowledge-development process.
+
+### 14.7 — Knowledge refinement and provenance
+
+K documents must preserve traceability.
+
+Where substantive knowledge is derived, it must be possible to identify, where applicable:
+
+- Research record(s) that contributed.
+- Original source(s).
+- External references.
+- Relevant derivations.
+- Refinements.
+- Significant disagreements.
+- Limitations.
+
+The K document should not become a flat document in which the origins and evidential basis of its knowledge have been lost.
+
+### 14.8 — Knowledge domain management
+
+A K knowledge domain may maintain supporting artefacts such as:
+
+- Domain index or overview.
+- Topic documents.
+- Relationship map.
+- Source and research provenance.
+- Knowledge gaps.
+- Evolution history.
+- Research status.
+- Relevant cross-domain links.
+
+The supporting structure should be proportional to the size and complexity of the domain.
+
+# Part V — Research and Knowledge Governance
+
+## Rule 15 — Corpus References and Research Relationships
+
+Each R research record must include Corpus References where relevant.
+
+References should identify:
+
+- Source ID.
+- Source title.
+- Repository path or source location.
+- Relevant relationship.
+- Relationship evidence or rationale, where useful.
+
+Possible relationships include:
+
+- Supports.
+- Challenges.
+- Contrasts.
+- Extends.
+- Depends on.
+- Clarifies.
+- Supersedes.
+- Related context.
+
+Relationships must be evidence-based.
+
+References must not be invented, and sources must not be automatically merged.
+
+K documents should maintain corresponding provenance and references to their contributing research records.
+
+## Rule 16 — Review, Acceptance and Authority
+
+The process has three roles.
+
+| Role | Responsibility |
+|---|---|
+| **ChatGPT** | Deep research, analysis, interpretation, external research, challenge and recommendations |
+| **RPA** | Persistence, independent verification, technical validation, revision and traceability |
+| **Principal** | Direction, authority, review, acceptance, rejection and decisions |
+
+### Research lifecycle
+
+*(Reconstructed as text from the node labels of the original diagram.)*
+
+```
+S — Original Source
+  → ChatGPT Deep Research
+  → R — Research Record
+  → RPA Independent Verification
+  → Principal-led Adversarial Review
+  → RPA Evaluation and Revision
+  → Principal Review and Direction
+  → K — Refined Knowledge Development
+```
+
+This represents the general workflow. Review or revision may repeat.
+
+**Research verification is not acceptance. Research acceptance is not a KnowledgeOS decision. Knowledge development is not automatically ratification.**
+
+# Part VI — The Complete KnowledgeOS Research Model
+
+## S-Series
+
+**Original corpus**
+
+Source documents remain identifiable and unchanged.
+
+## R-Series
+
+**Source-specific research**
+
+Deep study, reconstruction, interpretation, criticism, verification and research evolution.
+
+## K-Series
+
+**Progressive refined knowledge**
+
+Topic-oriented knowledge domains containing coherent, maintainable knowledge documents, progressively developed through multiple research records.
+
+| Series | What it represents | Example |
+|---|---|---|
+| S | Original source | S0001 |
+| R | Deep research of a source | R0001 |
+| K | Evolving knowledge domain | K0001 |
+| K document | Coherent topic within a knowledge domain | K0001.01 |
+
+## The governing principle of KnowledgeOS Corpus Study
+
+The original corpus is preserved as source material. Each source is studied deeply and independently, producing a traceable research record. Research is independently verified and adversarially reviewed. Validated research contributions progressively develop refined, coherent, topic-oriented knowledge domains and documents. Research, interpretation, external evidence, knowledge refinement and decisions remain distinguishable, traceable and governed.
+
+*Version 2 closed with: "Status: Revised working rulebook. It should be treated as the current consolidated proposal, pending your formal approval." The Principal then put it in force (D-02); version 3 amends it (D-03).*
+
+---
+
+# Part VII — Protocol A: Corpus Research (S → R) — Operational Rules (version 3)
+
+*These rules make Rules 1–16 executable. Where a rule below is more specific than Rules 1–16, it governs how the earlier rule is carried out; it does not change the earlier rule's intent.*
+
+**Stage map of the whole rulebook:**
+
+| Stage | Rules |
+|---|---|
+| 1 Source governance | 1, 2, 17, 18, 19 |
+| 2 Source study | 3–6, 20–25 |
+| 3 R research record | 7–11, 26–28 |
+| 4 Adversarial research review | 12, 13, 29 |
+| 5 K knowledge development | 14, 31 |
+| 6 Research governance | 15, 16, 30, Appendix A |
+
+## Rule 17 — Source Access and Data Handling
+
+1. Only sources on `index/CORPUS-ALLOWED.tsv` may be studied. Sealed, hold-out, quarantined or otherwise restricted material is never studied, packaged or sent anywhere.
+2. **The Principal decides** whether a source may be supplied to an external research system, such as ChatGPT, subject to confidentiality, licensing, privacy and any other applicable restriction.
+3. Corpus text leaves the workspace **only in batches built under Rule 1**, with their provenance, and is not shared onward.
+4. Before corpus text is first supplied to an external system, the Principal confirms that system's data-handling settings.
+5. External research (Rule 6) never overrides a source-access restriction.
+6. The manual-theory lane's book, register and file summaries (`docs/knowledgeos/knowlegeos_manual_theory_20261018/`) are not inputs to this study.
+
+## Rule 18 — Source Identity, Versions and Edge Cases
+
+1. An S identifier refers to **one source instance: the content whose sha256 is recorded on the allowed list.**
+2. If the file on disk no longer matches its recorded sha256, the source has a **version question**:
+   - it is not packaged or studied until the Principal rules;
+   - the ruling may be to study the current content under the same S identifier, with the change recorded, or to give it a distinct identity.
+3. Multi-part, revised, assembled or multi-author sources keep the default mapping `Sxxxx → Rxxxx`. Any exception is documented in the R record and in `index/decisions.md`.
+4. Source identity is never changed for research convenience.
+
+## Rule 19 — Study Order
+
+1. **The Principal determines the study order.** The default is source-ID order (`S0001`, `S0002`, …).
+2. The RPA may recommend a sequence and identify dependencies. It does not change the approved sequence without the Principal's direction.
+3. Study order confers no authority on a source.
+
+## Rule 20 — Source Readiness and Completeness Gate *(revised v3.1)*
+
+**20.1 The RPA's mechanical checks, done when the batch is built:**
+- the source identity;
+- the path and sha256 against the allowed list;
+- the line count;
+- intact source boundaries;
+- any content the batch format cannot render: images, embedded binaries, diagrams given only as code.
+
+These are recorded in `index/batch-ledger.jsonl`.
+
+**20.2 The researcher's readiness declaration,** at the start of each analysis:
+1. the source ID, path and **sha256 as given in the batch header**: the source instance under Rule 18;
+2. the source's extent, in numbered lines;
+3. the lines actually read;
+4. anything unreadable, missing, truncated or not rendered;
+5. the three classifications in 20.4;
+6. whether the researcher has seen other corpus material in the same working session (Rule 21.4).
+
+**20.3 Coverage is actual, never inferred.**
+- The declaration reflects reading actually performed in this session. It is never inferred from batch metadata, a stated length, an earlier analysis or an assumption.
+- No line, section, diagram, table or other content is claimed as read unless it was examined.
+- If actual coverage cannot be established reliably, the declaration says "coverage uncertain", and the source is not declared fully read.
+
+**20.4 Three separate classifications:**
+
+| Dimension | Values |
+|---|---|
+| **Reading coverage** | complete · partial · unable to establish |
+| **Source completeness** | apparently complete · known to be incomplete (for example, it says parts are missing or forthcoming) · uncertain |
+| **Rendering or access condition** | fully accessible · material limitation (named) · technically impaired |
+
+The dimensions are independent. For example, a source can be fully read, known to be incomplete, and contain one unrendered image.
+
+**20.5 Source boundaries.**
+- The selected source runs from its own header to the next source header, or to the end of the batch.
+- Only its numbered lines are counted and cited.
+- The batch's overall line count is never used as the source's extent.
+
+**20.6 Partial study is never represented as complete study.** The RPA checks the declaration and the citations against the batch, and reports any inconsistency. It cannot prove that a model read every line (Rule 27.2).
+
+## Rule 21 — Sequential Study, Non-Textual Content and Source Isolation *(revised v3.1)*
+
+**21.1 Sequential study.** A source that cannot be read in one pass is studied in this order:
+1. read it sequentially, in manageable portions, in the original order;
+2. develop a provisional understanding, and note emerging concepts, claims, relationships and questions;
+3. revisit earlier interpretations when later material changes them;
+4. reconcile the whole source before the final analysis.
+
+**21.2 Reconciliation.** The final analysis is produced only after this source-wide reconciliation, and states what it covered. This is a protocol, not a fixed portion size.
+
+**21.3 Non-textual content.**
+- Diagrams, tables, figures, code, mathematical notation and similar elements are part of the source where they contribute to its meaning.
+- They are examined and reconstructed where accessible. A diagram given as code, such as PlantUML, is read from that code.
+- Their content is never inferred from a caption or file name alone.
+- If they cannot be examined, the limitation and its effect on the analysis are reported.
+
+**21.4 Source isolation.**
+- The research reconstructs the selected source from the material within that source.
+- Findings, interpretations or conclusions from other corpus sources, from earlier sessions, or from K documents are **not used to establish what this source means**. The exceptions are where the source itself establishes the relationship, or the Principal authorises cross-source research (an RX record).
+- Prior knowledge may shape questions, but it is never silently attributed to the source. Where prior corpus knowledge materially influences the analysis, that influence is declared separately.
+- **Corpus study takes place in a working session that has not been given other corpus or workspace material, or one whose exposure is declared** (Rule 20.2, item 6).
+
+## Rule 22 — Claims, Support and Source-First Critique *(revised v3.1)*
+
+**22.1 No upgrading.** A claim must never be upgraded in transcription: "the author argues that X causes Y" must not become "X causes Y".
+
+**22.2 The terms describe aspects of a statement and can coexist:**
+
+| Term | Meaning |
+|---|---|
+| **Claim** | what the source asserts |
+| **Evidence** | what supports or demonstrates the claim, and of what kind: empirical, argument, example, anecdote, citation |
+| **Inference** | what follows by reasoning |
+| **Assumption** | what is presumed, not established |
+
+They are distinguished where it matters, not tabulated for every claim.
+
+**22.3 Support status**, used where it matters:
+- supported by evidence presented in the source;
+- supported by reasoning or argument;
+- supported by cited evidence not examined in this study;
+- evidence insufficient in the source;
+- **support not established within the source**;
+- contradicted by evidence examined;
+- uncertain.
+
+"Not established within the source" does not mean false, or unsupported in the wider literature.
+
+**22.4 Evidence layers, rigorous but readable.**
+- Corpus evidence [A], research analysis [B] and external research [C] are distinguished throughout.
+- Explicit labels are used where needed to prevent ambiguity, above all for important claims, conclusions, interpretations, critiques and recommendations.
+- A paragraph or section that is uniformly of one layer may carry one label. Mixed content is labelled explicitly.
+
+**22.5 Reconstruct before evaluating.**
+- The source's contribution is reconstructed on its own terms before it is evaluated.
+- Criticism rests on the source, on stated reasoning, or on relevant external evidence.
+- A source is never judged merely by whether it fits current KnowledgeOS preferences, current architectural practice, or the researcher's preferred framework.
+
+## Rule 23 — Evidence Locators *(revised v3.1)*
+
+**23.1 Every substantive source-derived finding carries a locator** precise enough for another researcher to check it without rereading the whole source. For corpus sources, the locator is `[Sxxxx Lnnnn]` or `[Sxxxx Lnnnn–Lnnnn]`, against the line-numbered batch.
+
+**23.2 Locator precision.**
+- Cite the **smallest practical range** that supports the statement.
+- Distributed support is cited as separate ranges.
+- A heading line is not cited for a claim made elsewhere.
+- Locators are exact: never approximate, inferred or fabricated, and never used to imply support the cited lines do not give.
+
+**23.3 Quotations** are verbatim and in quotation marks.
+
+**23.4 Other sources.** Sources without line structure use the best available locator: page, section, heading, paragraph, figure or table.
+
+**23.5 Proportion.** Locators are proportional to a claim's significance. Artificial citation density is not required.
+
+**23.6 References to other corpus documents.**
+- Only relationships the selected source itself evidences are recorded.
+- A citation of, or reference to, another document establishes a **citation relationship**, not a substantive one such as "supports" or "depends on".
+- Where the referenced document has not been studied, the relationship is recorded as **provisional**, based only on the selected source's description.
+
+## Rule 24 — External Research Method *(revised v3.1)*
+
+**24.1 Supplementary.** The primary objective of an R study is to reconstruct its source.
+- External research is supplementary and must not displace that reconstruction.
+- It is used only where it materially clarifies, validates, challenges, contextualises or extends the analysis, and it stays separately identifiable.
+- It is not required for every source.
+
+**24.2 Question-driven and proportionate.**
+- External research starts from a stated question.
+- Where an important claim is investigated, counterevidence and competing interpretations are considered, not only confirmation.
+- No review is called exhaustive unless its scope and method justify it.
+- The reliability of a source is distinguished from the content of the claim it makes.
+
+**24.3 Record.** Where external research is undertaken, the analysis records, in proportion:
+- the question;
+- the sources, with **enough bibliographic or URL information to identify and independently retrieve each one, appropriate to its type** (DOI, edition and page, standard version, institution, retrieval date for web pages);
+- their type and credibility;
+- the findings and any conflicting evidence;
+- the limits of the search, including failed searches;
+- how the findings influenced the analysis.
+
+**24.4 Integrity.**
+- References, publication details, URLs, findings and citations are never invented. Missing metadata is stated as missing.
+- **Where no external research is undertaken, the analysis says so** ("No external research undertaken").
+- Model knowledge used without external sources is layer B, not C.
+
+## Rule 25 — Research Completion Assessment *(revised v3.1)*
+
+**25.1 The assessment.** Each analysis ends with a short, proportionate assessment answering:
+1. Has the principal contribution been reconstructed?
+2. Are the central concepts and reasoning understood?
+3. Have the important claims been separated from interpretation?
+4. Is the evidence preserved, with locators?
+5. Are the material limits identified?
+6. Are the important unresolved questions recorded?
+7. Are source-access or reading limits still material?
+
+**25.2 Completion is not certainty.**
+- Completion does not require resolving all uncertainty, validating every claim, agreeing with the source, establishing universal applicability, or doing external research.
+- It requires an adequate, transparent and proportionate reconstruction, with material limits and unresolved issues identified.
+- If the study is not yet adequate, the assessment says what is missing.
+
+**25.3 No knowledge-development decisions in an R study.**
+- The analysis may identify potential knowledge contributions: topics, concepts, principles, questions, relationships.
+- It does **not** create, approve, ratify, consolidate or assign any contribution to a K domain or K document. That is Protocol B (Rule 31).
+
+## Rule 26 — RPA Operations: Persistence, Adaptation, Modification *(revised v3.1)*
+
+**26.1 Three operations:**
+
+| Operation | What is permitted |
+|---|---|
+| **Faithful persistence** | ChatGPT's analysis is saved verbatim, with its sha256, as `research/Rxxxx/chatgpt-analysis.md`. **It is immutable: never edited, corrected or overwritten** |
+| **Structural adaptation** | organising, formatting and restructuring content in the consolidated record without changing its substantive meaning. Every material adaptation is listed in the record |
+| **Intellectual modification** | changing an interpretation, reasoning, conclusion or substantive claim. **Only through an explicit revision** under Rules 13, 28 and 29, with provenance and rationale |
+
+**26.2 Fixed sequence. No step corrects an earlier one silently.**
+- **A. Original analysis:** saved verbatim and immutable.
+- **B. Independent verification:** a separate report of findings and limits.
+- **C. Initial consolidation (`Rxxxx.md` v1):** links A and B. Corrections suggested by B appear as documented verification findings, not as silent edits.
+
+All three precede the adversarial review.
+
+**26.3 The consolidated record:**
+- preserves the substance of the original analysis;
+- never silently omits a material finding or changes a conclusion;
+- keeps verification findings traceable;
+- identifies every change;
+- never shrinks into a summary.
+
+**26.4 Voice.** The RPA's own findings appear only in its verification report, or in clearly marked RPA sections of the consolidated record, in its own words (Rule 11).
+
+## Rule 27 — Verification Independence, Target and Severity *(revised v3.1)*
+
+**27.1 Against the source.** The RPA verifies against the source, not only against the analysis. It inspects the cited lines and the surrounding source itself, and assesses:
+- whether the important claims are supported;
+- whether the interpretation is defensible;
+- whether material was omitted;
+- whether the conclusions are warranted.
+
+**27.2 Limits.**
+- The RPA's independence is of process, not of kind: it is also a language model, and it also persists the record.
+- Its verification is never described as human verification or as proof.
+- Each report states what the RPA could not inspect. That always includes the fact that it **cannot prove that the researcher actually read every declared line** (Rule 20.6).
+
+**27.3 Severity of each finding, with a reason:**
+
+| Severity | Meaning |
+|---|---|
+| **Critical** | a failure of integrity, source fidelity or reasoning that affects the validity of the research |
+| **Major** | a significant omission, error or weakness that needs correction or further research |
+| **Moderate** | a meaningful issue that does not invalidate the research |
+| **Minor** | a limited issue with small effect |
+| **Observation** | an improvement, an alternative interpretation, or a note |
+
+Severities are justified, not assigned mechanically.
+
+**27.4 Each report names its exact target:**
+- the R identifier and the source identifier;
+- the batch identifier and the source sha256;
+- the **exact artefact verified, with its version and sha256**: the original analysis, or a named version of the consolidated record, which is then a separate target;
+- the date, the scope and the limits.
+
+## Rule 28 — R Record Lifecycle, Verification Status, Principal Disposition and Versions *(revised v3.1)*
+
+**28.1 Stage:** where the record is in the process. It is shown in the record's header and in `index/research-index.md`.
+
+| Stage | Meaning |
+|---|---|
+| **Study in progress** | the source is being read |
+| **Analysis produced** | ChatGPT's analysis exists and is ready for persistence |
+| **Persisted, verification pending** | the analysis and provenance are saved |
+| **Verification complete, challenge pending** | the RPA's verification status is *complete* (28.1a); adversarial review is pending. **This says nothing about what the verification found** |
+| **Challenge or revision in progress** | a challenge is being evaluated, or a revision made |
+| **Revision complete** | the latest round is closed (Rule 29.3) |
+
+A record may return to an earlier stage when new evidence or review warrants it.
+
+**28.1a Verification status and result:** two further fields, shown beside the stage.
+
+| Field | Values |
+|---|---|
+| **Verification status** (of the process) | **complete** · **incomplete** (named parts not verified) · **blocked** (required evidence inaccessible) |
+| **Verification result** (what was found) | the highest severity found, with a count per severity (Rule 27.3), or "no findings" |
+
+- An incomplete or blocked verification never produces the stage "Verification complete". It records what was verified, what was not and why, whether the record may proceed, and whether the Principal's direction is needed.
+
+**28.2 Principal disposition:** a separate field. It is empty until the Principal decides, and its value is recorded with the Principal's words.
+
+| Disposition | Meaning |
+|---|---|
+| **Accepted for research purposes** | the record is a satisfactory research artefact |
+| **Further research required** | more study is needed |
+| **Rejected** | the record is not accepted |
+| **Deferred** | the decision is postponed |
+| **Approved for knowledge-development consideration** | the record may be **considered as a potential source** of K contributions (Rule 31) |
+
+- **"Approved for knowledge-development consideration" makes a record eligible to be considered.** It admits, approves or incorporates no finding into any K document. Each contribution is still assessed under Rule 31.2, within Principal-approved K development.
+- Stage, verification fields and disposition are independent. None sets another.
+
+**28.3 Status words carry no more certainty than the evidence.** "Verification complete" means the RPA completed verification under Rule 27, not that the research is true or free of findings.
+
+**28.4 Versions and change control:**
+- **Convention:**
+  - `Rxxxx.md` **v1** is the initial consolidation, after verification;
+  - **v2** follows the first challenge and its justified revisions;
+  - **vN** follows later revisions.
+- Every R record, verification report, challenge report and revision report has a version number and, where it has changed, a revision log: date, reason, what changed, the related challenge or verification, and the outcome.
+- Before a material revision, the current version is copied to `research/Rxxxx/history/Rxxxx-vN.md`.
+- The original analysis (Rule 26.1) and each verification report are never overwritten. A later verification is a new report.
+- Reports name the version they examined. No material revision destroys an earlier state. Git history is welcome when the Principal commits; this rule does not depend on it.
+
+## Rule 29 — Challenge Disposition and Stop Conditions
+
+**29.1 Disposition.** Every challenge in a challenge report receives one, with its reasoning and evidence:
+- **accepted**;
+- **partially accepted**;
+- **rejected**;
+- **unresolved**;
+- **deferred pending further research**.
+
+**"Unresolved" is a legitimate research outcome.**
+
+**29.2 Unresolved and deferred challenges** remain visible in the R record's open questions until they are settled.
+
+**29.3 Stop conditions.** A review cycle may stop when:
+- the material challenges have been evaluated;
+- critical and major issues have been addressed or are explicitly retained;
+- the remaining disagreements are documented;
+- the research limits are understood;
+- further review is not reasonably expected to improve the record materially.
+
+**The Principal may direct further review at any time.** The aim is sufficient quality and transparent uncertainty, not AI consensus.
+
+## Rule 30 — Continuity and Handover
+
+1. `index/research-index.md` shows for each R record:
+   - its stage, disposition and current version;
+   - the open challenges;
+   - the next action.
+2. When a study or review is interrupted, or spans several sessions, the RPA keeps a short handover note in the record's folder (`research/Rxxxx/handover.md`). It covers:
+   - reading coverage;
+   - the artefacts produced and their status;
+   - pending challenges and revisions;
+   - open questions;
+   - the Principal's directions;
+   - the next action.
+3. A new session starts from the index and the handover note, never from memory. **Provisional findings are never treated as final.**
+
+---
+
+# Part VIII — Protocol B: Knowledge Development (R → K) (version 3)
+
+## Rule 31 — K-Series Knowledge Development
+
+*R and K are different intellectual processes. The main risk in R is misreading a source; the main risk in K is false synthesis. This rule sets the governance of K now. The detailed synthesis method is deferred (31.7), per Rule 14.5.*
+
+**31.1 Proposal and approval.**
+- ChatGPT or the RPA may **propose** a K domain or topic document. A proposal states:
+  - the evidence for the topic: the contributing R records and the repeated concepts, relationships or questions;
+  - its intended boundary;
+  - what it would exclude.
+- **The Principal approves its creation.** Nothing is created in `knowledge/` without that approval.
+
+**31.2 Admission of contributions.** *(clarified v3.1)*
+- **Only R records with the disposition "Approved for knowledge-development consideration" may be considered as sources of contributions** (Rule 28.2). That disposition makes a record eligible; it admits no finding by itself.
+- Each contribution is assessed for:
+  - topic relevance;
+  - strength of evidence;
+  - provenance;
+  - conceptual compatibility;
+  - value;
+  - conflicts;
+  - scope;
+  - **its kind: finding, interpretation, hypothesis, recommendation, or established knowledge.**
+- Not every finding is admitted. The assessment is recorded.
+
+**31.3 Contradictions and no false consensus.**
+- Where material positions conflict, a K document preserves:
+  - each position;
+  - its evidence, context, assumptions and boundaries;
+  - its implications.
+- It may conclude that one position is better supported, that both hold in different contexts or at different levels, that the conflict is unresolved, or that more research is needed.
+- **It never harmonises a difference away.**
+
+**31.4 K verification.**
+- Proportionate to the document's maturity and importance.
+- The RPA verifies:
+  - fidelity to the contributing R records, and to the sources where needed;
+  - correctness of the synthesis;
+  - coherence and boundaries;
+  - evidence strength;
+  - traceability;
+  - preservation of contradictions;
+  - absence of unsupported generalisation.
+- A mature or consequential K document may also receive a Principal-led adversarial review (Rule 12), with dispositions under Rule 29.
+
+**31.5 K status.** Shown at the top of every K domain and K document:
+- **proposed**;
+- **in development**;
+- **initial synthesis**;
+- **verified**;
+- **Principal-reviewed**;
+- **maintained**;
+- **superseded**;
+- **archived**.
+
+A status never implies more certainty than the evidence.
+
+**31.6 Evolution and change control.**
+- A material change records:
+  - the triggering research;
+  - the contributions involved;
+  - what changed, and why;
+  - new evidence;
+  - superseded conclusions;
+  - remaining uncertainty;
+  - the version.
+- Earlier versions are kept, as in Rule 28.4.
+- Domains and topics may be reorganised, merged or split, without losing identity or provenance.
+
+**31.7 Deferred.** The detailed method for constructing a K document and judging synthesis quality is written when the first K proposal exists, and refined from that experience. The Principal approves it.
+
+---
+
+# Appendix A — Glossary (version 3)
+
+| Term | Meaning |
+|---|---|
+| **S record** | the identity and provenance of one original source instance (Rules 2, 18) |
+| **Batch** | a transport package of whole sources, line-numbered, never a research unit (Rule 1) |
+| **Research analysis** | ChatGPT's analysis of one source, persisted verbatim (Rules 3–6, 26) |
+| **Verification report** | the RPA's independent, source-based examination of an analysis or record (Rules 10, 27) |
+| **R record** | the consolidated, versioned, source-specific research artefact (Rules 7, 8, 11, 28) |
+| **RX record** | a cross-source research record, for analysis spanning several sources; it never replaces R records (`index/decisions.md` D-02) |
+| **Challenge report** | ChatGPT's adversarial review of a persisted record (Rule 12) |
+| **Revision report** | the RPA's disposition of each challenge and the resulting changes (Rules 13, 29) |
+| **Stage** | where an R record is in the process (Rule 28.1) |
+| **Verification status / result** | whether verification was complete, incomplete or blocked / the highest severity found (Rule 28.1a) |
+| **Source isolation** | studying a source from its own material, with any outside influence declared (Rule 21.4) |
+| **Principal disposition** | the Principal's governed decision on an R record (Rule 28.2) |
+| **Knowledge contribution** | a finding from an admitted R record, proposed for a K document (Rule 31.2) |
+| **K domain / K document** | a managed knowledge collection / a topic-specific refined knowledge artefact (Rules 14, 31) |

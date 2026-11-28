@@ -1,0 +1,10 @@
+# Generated source packages copy corpus text that is already in the repository; never commit them.
+batches/*
+# ...but keep the original source-ID list (the Principal, 2026-11-28: "keep batches/CORPUS-ALLOWED.tsv ias orginal source of source id")
+!batches/CORPUS-ALLOWED.tsv
+# Test scratch and caches
+tools/tests/_tmp/
+__pycache__/
+# Archived batches and packs also copy corpus text: never commit them (D-19)
+_archive/**/BATCH*.md
+_archive/**/PACK-*.md

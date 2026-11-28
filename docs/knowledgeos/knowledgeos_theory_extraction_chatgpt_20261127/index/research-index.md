@@ -1,0 +1,27 @@
+# Research index
+
+*One row per research record (Rules 7, 11, 28, 30). Rows are added only when a record exists. **Stage** and **Principal disposition** are separate fields (Rule 28). Verification is not acceptance.*
+
+| R record | Source | List position | Version | Stage (Rule 28.1) | Verification status / result (Rule 28.1a) | Principal disposition (Rule 28.2) | Open challenges | Next action |
+|---|---|---|---|---|---|---|---|---|
+| [R0042](../research/R0042/R0042.md) | S0042 · `docs/knowledgeos/README.md` | 1 | v2 | **Verification complete, challenge pending** | complete / main issue: dependency gap | — | none yet | **the Principal** sends `research/R0042/R0042.md` to ChatGPT for adversarial review (Rule 12) |
+| [R0066](../research/R0066/R0066.md) | S0066 · `docs/knowledgeos/developer_guide/developer-guide-set-up-ai-agents-with-knowledgeos.md` | 2 | v1 | **written**: merged with ChatGPT's analysis; dependencies read | ChatGPT verification review received | — (none recorded) | none recorded | the Principal records a disposition |
+| [R0081](../research/R0081/R0081.md) | S0081 · `docs/knowledgeos/architecture/README.md`; **covers S0083, S0086, S0085, S0084** (positions 4–7) | 3 | v2 | **closed** (D-14): merged, verified; diagrams optimised and rendered | — | — | none | v2 hypotheses go to a separate architecture review |
+| [R0098](../research/R0098/R0098.md) | S0098 · `docs/knowledgeos/brainstorming/20260819-104748-ai-engineering-lifecycle-five-responsibilities-governance.md` | 8 | v1 | **closed** (D-16): merged with ChatGPT's analysis; state machine checked against `.claude/scripts/workflow-state.php`; diagram rendered | ChatGPT review: accepted as a research record, no reopening | accepted as research record (D-16) | none | none; the theory candidate *authority is recorded, never inferred* is to be tested against later sources |
+| [R0186](../research/R0186/R0186.md) | S0186 · `docs/knowledgeos/architecture/20260821_2032_EKS Current Architecture Baseline.md` | 9 | v1.1 | **reviewed** (Rule 26.7): merged with ChatGPT's analysis; dependencies checked (a system-of-record quotation found in no source, attributed to certified material); diagram rendered; updated on ChatGPT's review | ChatGPT review: accept as research record, no reopening | — | none | commit, then the next source |
+
+**The first cycle (D-05, D-06): S0042 → R0042 → K0042.** R0042 v1 exists (2026-11-28).
+
+## Issued sources (Rule 19.4; `tools/next_source.py`)
+
+| Source | List position | Lines | Original file | Issued |
+|---|---|---|---|---|
+| S0042 | 1 | 19 | `docs/knowledgeos/README.md` (sha256 `aea26b96…`) | 2026-11-28; studied: R0042 v1 |
+
+*No copies of sources are made (D-09). Batches and packages are archived in `_archive/`.*
+
+## References
+
+### Workspace records
+- R0042 · `research/R0042/R0042.md` (RPA) · `research/R0042/S0042-chatgpt.md` (ChatGPT)
+- `index/source-ledger.jsonl` · `batches/CORPUS-ALLOWED.tsv` (the source of IDs and file names; sha256 `1f8e7638…c5c1`) · `Rules.md` · `tools/next_source.py`

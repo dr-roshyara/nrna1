@@ -1,0 +1,32 @@
+@startuml session-state-machine
+title Session lifecycle as implemented (workflow-state.php, Increment 1, 2026-08-14)
+hide empty description
+[*] --> CREATED : REGISTER\n(role fixed, predecessor, context)
+CREATED --> ACTIVE : START\n[humanAct AND recorded handoff to this session]
+ACTIVE --> HANDED_OFF : HANDOFF\n[by mutation owner; token + tokenRef]
+ACTIVE --> STOPPED : STOP\n[recorded reason]
+STOPPED --> ACTIVE : CONTINUATION\n[recorded by governance or human]
+ACTIVE --> COMPLETED : COMPLETE\n[recorded by governance or human]
+ACTIVE --> FAILED : FAIL
+ACTIVE --> CANCELLED : CANCEL
+COMPLETED --> [*]
+FAILED --> [*]
+CANCELLED --> [*]
+HANDED_OFF --> [*] : successor session is\nREGISTERed, then STARTed
+note right of CREATED
+  No REGISTERED, STARTED or SUPERSEDED state.
+  Unknown transitions (ownership claim,
+  role change) are refused.
+end note
+note left of COMPLETED
+  Guards check recorded facts, not source
+  states: COMPLETE, FAIL and CANCEL are
+  accepted from any state while the work
+  item is not STOPPED. Arrows from ACTIVE
+  show the normal case only.
+end note
+note bottom of STOPPED
+  Sticky: while the work item is STOPPED,
+  only CONTINUATION is accepted.
+end note
+@enduml

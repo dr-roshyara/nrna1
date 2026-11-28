@@ -1,0 +1,35 @@
+@startuml current-eks-boundary
+title Current EKS (2026-08-21): what is evidenced vs what is proposed — RPA v2 of S0186 §26
+skinparam componentStyle rectangle
+skinparam shadowing false
+
+actor "Human\n(engineer, architect,\nGovernance, PO/ARB)" as H
+actor "AI process\n(identity self-declared)" as A
+
+package "CURRENT — evidenced" {
+  folder "Git repository\nYAML · Markdown · JSONL\n(canonical representation)" as Repo
+  component "Workflow engine\n.claude/scripts/workflow-state.php" as WE
+  database "Work-item record (JSON)\nsessions  ≠  grants\n(two never-merged records)" as Rec
+  component "Scripts / hooks\n(placement, assurance,\nknowledge & DDD checks)" as Scr
+}
+
+package "PROPOSED / REJECTED FOR NOW — not current" #EEEEEE {
+  component "PostgreSQL as\nsystem of record" as PG
+  component "Graph · search · vector\n(only ever as rebuildable\nprojections, if built)" as Proj
+  component "Event bus · microservices ·\nagent runtime · Business Translator" as Svc
+}
+
+H --> Repo : writes records
+A --> Repo : writes records
+H --> WE : recorded human acts\n(START, grants via Governance)
+A --> WE : register · hand off\n(refused if illegal)
+WE --> Rec : append-only transitions
+Scr --> Repo : read · check · place
+Repo ..> Proj : would derive\n(nothing may depend on them)
+
+note bottom of Rec
+  Illegal transitions are refused,
+  but nothing is physically prevented
+  (Increment 2 not authorised).
+end note
+@enduml
