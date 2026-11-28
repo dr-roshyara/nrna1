@@ -1205,3 +1205,18 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. **Milestone note §7 amended,** and nothing else changed. The Research Purpose, Rulebook, working instructions and the methodology freeze are untouched.
   4. The branches will be presented for decision; nothing is done to them.
 - **To send to the Professor:** turn 3 with the refined dependency, and the B-05 precision. Binding once sent (not yet reported).
+
+## Addendum 2026-11-28T06:23:48Z: message sent; branches: proposal 2 done, proposal 1 checks reported and push withheld (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent the message to professor . Proposal 1 — approve the push of kos-v11-ddd-refinement, conditional on completing and reporting the content scan of all six commits, confirming the remote destination and verifying the repository's privacy status. Exclude the uncommitted yes.md deletion. Do not push until these checks are completed and reported. Proposal 2 — approved. Proceed with the safe deletion of the two fully merged branches and the specified worktree, using the safeguards described. Report the result."
+- **Sent:** the two-item message (turn 3 approved with the refined dependency; B-05 applied with its precision). In force for the Professor from receipt.
+- **Proposal 2, done [V]:**
+  - the untracked `PART-B-RERUN-2.md` was removed by name after an equal sha256 check (`c731f7ea…` both);
+  - `git worktree remove .claude/worktrees/auditor-part-b-rerun-2` ran without force;
+  - `git branch -d` removed `worktree-auditor-part-b-rerun-2` (was `e698cfdbb`) and `worktree-agent-a06fb77a90832b56c` (was `5b20253b1`).
+- **Proposal 1, checks [V]:**
+  - **content:** 5 files, all under `docs/knowledgeos/reviews/`, 581 added lines; a secret and e-mail pattern scan of the added lines found 0 matches;
+  - **destination:** `origin` = `git@github.com:dr-roshyara/nrna1.git`, upstream `refs/heads/kos-v11-ddd-refinement`, fast-forward;
+  - **privacy: the repository is PUBLIC** (GitHub API: private=false, visibility=public; `gh` not authenticated, so the public endpoint was used).
+- **Push withheld:** the checks are reported, and the push waits for the Principal in light of the public status.
+- **Observation for the Principal [V]:** `origin/election-flow-updated` already contains the lane, including `CORPUS-ALLOWED.tsv` and the methodology files. The local branch is 566 commits ahead. [I] Pushing the current branch would publish `00-access/GE-PREP-20261128.md` (the planted-gap protocol) before the S0452 scoring.
