@@ -12,4 +12,12 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 interface ResolutionRepository
 {
     public function findResolution(TenantId $organisation, ResolutionId $id): ?Resolution;
+
+    /**
+     * GB-4 (PBDIGIT-425; D-403, D-443): every recorded Resolution of ONE organisation holding at least one
+     * `attest-register-package` part whose content names exactly this package id. Callers re-check each part.
+     *
+     * @return list<Resolution>
+     */
+    public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array;
 }

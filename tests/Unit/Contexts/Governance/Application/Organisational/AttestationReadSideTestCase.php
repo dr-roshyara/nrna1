@@ -99,7 +99,29 @@ abstract class AttestationReadSideTestCase extends TestCase
 
                 return $this->inner->findResolution($organisation, $id);
             }
+
+            public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
+            {
+                $this->reads++;
+
+                return $this->inner->findResolutionsAttestingPackage($organisation, $package);
+            }
         };
+    }
+
+    /**
+     * GB-4 (PBDIGIT-425): records a further resolution with one attest part, through the domain's own recording rules.
+     *
+     * @param array<string, string> $override fields replacing the six attested fields (D-398)
+     */
+    protected function recordAttestation(string $resolution, string $part = 'p-att', array $override = [], int $decisionDay = 40, int $effectiveOn = 41,
+        string $org = self::ORG, ?CompetenceEvaluation $evaluation = null): void
+    {
+        $organ = $this->organ($org);
+        $recorded = Resolution::record(ResolutionId::fromString($resolution), self::t($org), $organ->id(), self::sitting($decisionDay), Day::of($decisionDay),
+            ['evidence:procedure-1'], PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'),
+            [Part::of(PartId::fromString($part), PartType::AttestRegisterPackage, array_replace(self::attestation(), $override), Day::of($effectiveOn), $evaluation ?? self::workedOut())], $organ);
+        $this->commit($org, organs: [$organ], resolutions: [$recorded]);
     }
 
     protected function organ(string $org = self::ORG): Organ

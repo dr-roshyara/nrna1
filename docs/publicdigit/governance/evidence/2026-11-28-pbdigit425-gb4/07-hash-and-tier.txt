@@ -1,0 +1,18 @@
+# 07 tested-code hash (diff against base e136866ca + untracked, roots app tests config database resources) and risk tier
+sha256: 8f0154a8410c78c6bbb7ab060de1c4269ed6239d8fa9cc58aed787a656c47eab  -
+Risk tier: R2 (plan required (EP-01))
+  R2  app/Contexts/Governance/Application/Organisational/AttestedMembershipAuthorityCheck.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/PackageAttestationReader.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/Ports/ResolutionRepository.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/PublishedLanguage/PackageAttestation.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/PublishedLanguage/PackageAttestationsAnswer.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/PublishedLanguage/PackageAttestationsOutcome.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  app/Contexts/Governance/Application/Organisational/RegisterPackageAttestations.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  tests/Architecture/GovernancePackageAttestationsReadTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R1  app/Contexts/Governance/Infrastructure/Organisational/PostgresGovernanceStore.php  ← local production or tooling change  [app/**]
+  R1  app/Contexts/Governance/Infrastructure/Organisational/RoutedGovernanceStore.php  ← local production or tooling change  [app/**]
+  R0  tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTestCase.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipConflictRefusalTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/Doubles/InMemoryGovernanceStore.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]

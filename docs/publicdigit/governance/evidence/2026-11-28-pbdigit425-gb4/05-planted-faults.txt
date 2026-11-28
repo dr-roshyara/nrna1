@@ -1,0 +1,21 @@
+# 05 planted faults (each reverted by deliberate Edit; grep confirms none left). P2 (the SQL organisation_id filter removed) NOT run: not observable while each organisation's database holds only its own rows (disclosed)
+## P1: the fingerprint comparison removed (public read)
+test_two_package_fingerprints_for_the_same_package_id_conflict_d397
+test_three_attestations_with_two_fingerprints_conflict
+test_every_recorded_attestation_counts_whatever_its_effect_day_or_competence_qg3
+Tests: 18, Assertions: 191, Failures: 3.
+## P3: the public read skips its boundary-closed check
+test_an_unclosed_boundary_is_unknown_and_nothing_is_read
+LogicException: The package attestations are read only within a closed knowledge boundary (D-357, D-366).
+Tests: 12, Assertions: 175, Errors: 1.
+## P4: a recorder field added to the published item — architecture guard
+test_the_published_item_exposes_exactly_the_d407_allow_list
+Tests: 3, Assertions: 9, Failures: 1.
+## P5: C-2's conflict check removed — unit
+test_a_package_whose_fingerprints_conflict_is_not_authorised_with_conflicting_attestations
+Tests: 6, Assertions: 13, Failures: 1.
+## P6: C-2 calls the public read (a second close) — unit and architecture
+test_c2_closes_the_boundary_exactly_once_and_reads_both_within_it
+test_c2_never_calls_the_public_package_read
+test_c2_reads_the_package_within_its_own_close_never_through_the_public_read
+Tests: 9, Assertions: 18, Failures: 3.

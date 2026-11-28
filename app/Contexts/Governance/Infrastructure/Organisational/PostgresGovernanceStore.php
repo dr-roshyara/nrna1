@@ -92,6 +92,20 @@ class PostgresGovernanceStore implements OrganRepository, PositionRepository, Re
         return $row === null ? null : GovernanceRecordDecoder::resolution($organisation, $row);
     }
 
+    /**
+     * GB-4 (PBDIGIT-425; D-443 Q-G5): a jsonb containment scan of this organisation's resolutions — no migration, no
+     * index (pilot scale). The `organisation_id` filter is the second isolation guard (after the routed connection);
+     * exact byte match on the package id (D-401). The bound value is passed as a JSON parameter, never interpolated.
+     */
+    public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
+    {
+        $needle = json_encode([['type' => 'attest-register-package', 'content' => ['package' => $package]]], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
+        $rows = $this->db->select('SELECT * FROM gov_resolutions WHERE organisation_id = ? AND parts @> ?::jsonb ORDER BY decision_day, id',
+            [$organisation->value(), $needle]);
+
+        return array_values(array_map(static fn (object $row) => GovernanceRecordDecoder::resolution($organisation, $row), $rows));
+    }
+
     public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
     {
         $row = $this->db->selectOne('SELECT * FROM gov_founding_registrars WHERE organisation_id = ?', [$organisation->value()]);

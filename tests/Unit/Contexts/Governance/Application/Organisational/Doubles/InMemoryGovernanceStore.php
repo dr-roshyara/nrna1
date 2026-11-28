@@ -87,6 +87,25 @@ final class InMemoryGovernanceStore implements OrganRepository, PositionReposito
         return $this->resolutions[$organisation->value() . '|' . $id->value()] ?? null;
     }
 
+    /** GB-4: this organisation's resolutions with an attest part naming the package (exact match), as the jsonb filter does. */
+    public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
+    {
+        $out = [];
+        foreach ($this->resolutions as $key => $resolution) {
+            if (!str_starts_with($key, $organisation->value() . '|')) {
+                continue;
+            }
+            foreach ($resolution->parts() as $part) {
+                if ($part->type === \App\Contexts\Governance\Domain\Organisational\PartType::AttestRegisterPackage && ($part->content['package'] ?? null) === $package) {
+                    $out[] = $resolution;
+                    break;
+                }
+            }
+        }
+
+        return $out;
+    }
+
     public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
     {
         return $this->registrars[$organisation->value()] ?? null;

@@ -31,13 +31,15 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * | `competence-undetermined`    | Unknown       | no: a recorded gap; only a new resolution changes it    |
  * | `no-such-attestation`        | NotAuthorised | no                                                      |
  * | `attestation-does-not-match` | NotAuthorised | no                                                      |
+ * | `conflicting-attestations`   | NotAuthorised | no: the package id carries different fingerprints (GB-4, D-443) |
  * | `part-not-yet-in-effect`     | NotAuthorised | no for this d; a later d may succeed                    |
  * | `before-decision`            | NotAuthorised | no for this d; a d on or after the decision day may     |
  * | `competence-not-established` | NotAuthorised | no                                                      |
  *
  * Obligations of every consumer (plan rev 6 §7):
- * - **Authorised is not a no-conflict statement**: this evaluates the cited part only. Conflict detection across
- *   attestations is a separate Governance capability, a prerequisite of S-5 (D-403).
+ * - **Since GB-4 (D-443 Q-G1 = A), Authorised also means "no package-fingerprint conflict known at this answer's
+ *   boundary"**: the package's attestations are read within the same single close. It is still not a promise about later
+ *   attestations (D-357): ask again at execution. The full list is the separate published read RegisterPackageAttestations.
  * - Pass the fingerprints you **recomputed** from the package you hold, never values copied from the lookup (D-398).
  * - **Impose your own upper bound on d** (D-406 (6); for Membership, D-205 (1)). **Governance does not enforce, and
  *   does not claim to enforce, any downstream temporal rule** (D-406 (9)). Repeated questions are answered again (rule 8).
@@ -76,6 +78,17 @@ final readonly class AttestedMembershipAuthorityCheck
         // D-397, D-398: exact equality with the caller's (recomputed) values; nothing is computed, the reference date is not compared
         if (!$reading->attestation->attests($package, $packageFingerprint, $snapshot, $snapshotFingerprint)) {
             return AuthorityAnswer::notAuthorised($through, 'attestation-does-not-match');
+        }
+
+        // GB-4 (D-443 Q-G1 = A, §8a): the package's other attestations, read WITHIN THE SAME closed boundary — no second
+        // close, never the public by-package read (D-366: one question, one close). Different package fingerprints for this
+        // package id refuse (D-397); unreadable evidence of this package fails closed (Q-G3)
+        $packageAttestations = (new PackageAttestationReader($this->resolutions))->readWithin($reading->boundary, $organisation, $package);
+        if ($packageAttestations === null) {
+            return AuthorityAnswer::unknown($through, 'basis-not-established');
+        }
+        if (count(array_unique(array_map(static fn ($a): string => $a->packageFingerprint, $packageAttestations))) > 1) {
+            return AuthorityAnswer::notAuthorised($through, 'conflicting-attestations');
         }
 
         // D-406 rules 3, 4: on or after the part's effective day AND the organ's decision day (inclusive); no upper bound (rule 5)
