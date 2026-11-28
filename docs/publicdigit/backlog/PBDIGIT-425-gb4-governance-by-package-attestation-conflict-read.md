@@ -1,0 +1,17 @@
+# PBDIGIT-425: GB-4 — Governance's by-package read of register attestations (conflict detection)
+
+**Status:** NEW (created 2026-11-28 by Session A) · **Tactical design authorised (D-442 Q-N4); implementation NOT authorised** · **Context:** Governance (owner) · **Consumer:** Organisation's import coordinator S-5 (not built) · **Minimum journey:** Membership → Newsletter → root Forum (D-423), step 1 of D-442's order.
+
+## Why
+A party joins with its existing register, attested by a resolution part (S-2a). Governance's existing reads (C-1 lookup, C-2 authority answer) read **exactly one cited part**; they "neither discover a package's attestations nor detect conflicts" (D-403). D-397 requires every consumer to **refuse conflicting package fingerprints for the same package id** and never choose silently between attestations. D-403 makes a Governance read **by package** a prerequisite of S-5: "S-5 must not be authorised for execution before that capability exists."
+
+## What (to be designed; plan `docs/plans/20261128-0838-gb4-governance-by-package-conflict-read-tactical-design-plan.md`)
+A published Governance read: for one organisation and one package id, every recorded attestation of that package, closed against the organisation's knowledge boundary (D-357, D-366), with a verdict on the one decided conflict (different package fingerprints). Plus the decision D-403 left open: whether C-2 itself refuses on a conflict.
+
+## Acceptance (when implemented, after approval)
+Test-first; PostgreSQL tests on the isolated harness incl. organisation isolation; architecture guards; an independent review; the Principal's acceptance; guide `developer_guide/governance/<next>_gb4_by_package_conflict_read.md`.
+
+## Not in scope
+S-5, S-3, S-6e, MEM-12, S-7, S-2b; any migration or index; withdrawal / supersession (D-399); production.
+
+**Traceability:** D-357, D-366, D-396 … D-399, D-401, D-403, D-405, D-407, D-408, D-438, D-442 · master plan rev 4 GB-4 (MP:70, :81).
