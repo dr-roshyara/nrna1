@@ -1220,3 +1220,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - **privacy: the repository is PUBLIC** (GitHub API: private=false, visibility=public; `gh` not authenticated, so the public endpoint was used).
 - **Push withheld:** the checks are reported, and the push waits for the Principal in light of the public status.
 - **Observation for the Principal [V]:** `origin/election-flow-updated` already contains the lane, including `CORPUS-ALLOWED.tsv` and the methodology files. The local branch is 566 commits ahead. [I] Pushing the current branch would publish `00-access/GE-PREP-20261128.md` (the planted-gap protocol) before the S0452 scoring.
+
+## Addendum 2026-11-28T06:28:13Z: no push before the S0452 scoring; bundle backup (option (b)); a repository exposure assessment (recorded by the Governance Engineer)
+
+- **Principal (pasted to the Governance Engineer, quoted in part):** "No push of election-flow-updated before the S0452 planted-gap scoring is completed. Preserve the blindness of the test. This is a temporary safeguard pending scoring, not a permanent repository policy." … "Proposal 1 — kos-v11-ddd-refinement: approve option (b). Do not push the six commits. Create a verified local Git bundle backup outside the repository …" … "Public repository: Do not change its visibility or perform further publication actions. Prepare a bounded security and exposure assessment … Do not delete, rewrite, force-push, or otherwise modify public history."
+- **Bundle:** the GE session's attempts to write the bundle (outside the repository, and in the scratchpad) were refused by the session's permission controls. A command was given to the Principal to run. **Not yet created.**
+- **Exposure assessment:** delivered to the Principal in the session, from file names only (no file opened). Not written to the repository, because the repository is public. No visibility change, no publication, and no history change was made.
