@@ -1,0 +1,4 @@
+ORrec+L7+L6e+L10s => TMk fails in: {'unchanged(new act dropped)': 179, 'unchanged(none-input)': 27}
+ORbook+L7+L6e+L10s+PL+GS+L8 => TMk fails in: {'unchanged(new act dropped)': 179, 'unchanged(none-input)': 27, 'two new entries: grant/evid': 8, 'appends non-act entry not carried': 140, 'two new entries: adopt/evid': 9, 'two new entries: removal/evid': 41, 'two new entries: use/evid': 10}
+ORrec+L7+L6e+L10s+REC => TMk fails in: {'unchanged(none-input)': 27}
+ORrec+L7+L6e+L10s+REC+ONE => TMk fails in: {'unchanged(none-input)': 27}

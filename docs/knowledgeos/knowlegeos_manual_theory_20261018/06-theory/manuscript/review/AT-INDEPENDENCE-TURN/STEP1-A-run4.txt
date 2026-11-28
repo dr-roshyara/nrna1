@@ -1,0 +1,5 @@
+L7 => PL : 0
+L8 => PL : 15
+TMk => REC : 0
+ORrec => law4a : 0
+L7+L10s+ORrec+GS+PL+L8+L6e => TMk : 206

@@ -1,0 +1,39 @@
+states (K0-reachable, depth<=5): 77  all in D: True
+forge      steps=  71 broken: {'TMk': 71, 'ORbook': 71, 'ORrec': 71, 'law4a': 71, 'TMk_strict': 71}
+fev        steps=  71 broken: {'TMk': 71, 'ORrec': 71, 'TMk_strict': 71}
+stutter    steps=  76 broken: {'TMloose': 76, 'TMk_strict': 76}
+hdel       steps=  41 broken: {'TMk': 41, 'L7': 41, 'TMloose': 41, 'TMk_strict': 41}
+ins        steps= 146 broken: {'TMk': 146, 'GS': 37, 'L10s': 146, 'TMloose': 146, 'TMk_strict': 146}
+2use       steps=  21 broken: {'GS': 21}
+rewrite    steps=  71 broken: {'TMk': 71, 'ORbook': 71, 'L7': 71, 'L8': 71, 'L6e': 71, 'TMloose': 71, 'ORrec': 71, 'law2': 71, 'TMk_strict': 71}
+edit_named steps=  37 broken: {'TMk': 37, 'L7': 37, 'L8': 29, 'L6e': 37, 'TMloose': 37, 'law2': 29, 'TMk_strict': 37}
+K0 steps 212 broken: {}
+mutation steps (in D): 5738
+TMk                                    => ORbook    : counterexamples 0
+TMk                                    => PL        : counterexamples 0
+TMk                                    => L7        : counterexamples 0
+TMk                                    => L8        : counterexamples 0
+TMk                                    => L10s      : counterexamples 0
+TMk                                    => L6e       : counterexamples 0
+TMk                                    => law2      : counterexamples 0
+TMk                                    => law4a     : counterexamples 0
+TMk                                    => ORrec     : counterexamples 0
+TMloose                                => ORbook    : counterexamples 1300  e.g. [] --g1--> ['r0'] contents=['c']
+TMloose                                => PL        : counterexamples 0
+TMloose                                => L7        : counterexamples 0
+TMloose                                => L10s      : counterexamples 0
+TMloose                                => L6e       : counterexamples 0
+TMloose                                => law2      : counterexamples 0
+L7                                     => L8        : counterexamples 0
+L8                                     => L7        : counterexamples 115  e.g. ['r0', 'g1', 'a1'] --m1--> ['r0', 'g1', 'm1'] contents=['c', 'c', 'c']
+L7                                     => L10s      : counterexamples 522  e.g. ['r0', 'g1'] --g2--> ['r0', 'g2', 'g1'] contents=['c', 'c', 'c']
+L7                                     => L6e       : counterexamples 0
+law2                                   => law4a     : counterexamples 1921  e.g. [] --r0--> ['r0', 'g1'] contents=['c', 'c']
+law4a                                  => law2      : counterexamples 1837  e.g. ['r0'] --r0--> [] contents=[]
+ORbook                                 => law4a     : counterexamples 0
+ORrec+L7+L6e+L10s                      => TMk       : counterexamples 206  e.g. [] --r0--> [] contents=[]
+ORbook+L7+L6e+L10s+PL+GS+L8            => TMk       : counterexamples 414  e.g. [] --r0--> [] contents=[]
+ORrec+L7+L6e+L10s                      => TMk_strict: counterexamples 297  e.g. [] --r0--> [] contents=[]
+ORrec+L8+L6e+L10s+PL+GS                => TMk       : counterexamples 214  e.g. [] --r0--> [] contents=[]
+ORrec+L7+L6e+L10w                      => TMk       : counterexamples 475  e.g. [] --r0--> [] contents=[]
+TMloose+L7+L6e+L10s+PL+GS+L8           => ORbook    : counterexamples 1210  e.g. [] --g1--> ['r0'] contents=['c']
