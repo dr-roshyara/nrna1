@@ -1125,3 +1125,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - [V] The Professor opened consolidation S0403–S0427 at 2026-11-27T22:15:57Z (`89c147aba`), and its settlement quotes the approved line's wording ("no planted-gap test …; the next, S0428–S0452, is prepared by the Governance Engineer under K1"; W-01's reviewers rebuilding the list).
 - [I] So the consolidation-start line (addendum "consolidation S0403–S0427 starts now") reached the Professor on 2026-11-27, before the Principal's "sent" of 2026-11-28, which covered it again in the combined message. The earlier sending was not reported to the Governance Engineer.
 - **Consequence:** the consolidation was opened and settled (`86d40f9ba`, 2026-11-28T05:14:35Z) **before** C1–C5 were sent. So C3 (the term-usage concordance) did not run at this consolidation. Its first run is the S0428–S0452 consolidation.
+
+## Addendum 2026-11-28T05:37:08Z: D-05, option (b); reading resumes at S0428 (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve and sent" — for the line the Governance Engineer gave, unchanged.
+- **Approved and sent line:** "D-05: (b). Field minimality is P-field's test: each field is read by a clause of CE*, required by a decision, or recorded as open; a field that is none of these is excess. Minimality is settled only when every field of Req's core has an outcome; until then report it as in progress, with the fields tested. Resume reading at S0428 now under W10: record each window as independent of D-05 and B-05 unless it relies on them, and put B-05 to the Principal while reading continues. Please also update the stale counts at THEORY-MAP L461 and L469 yourself."
+- **Basis:** `review/CONSOLIDATION-S0403-S0427/SETTLEMENT.md` (`86d40f9ba`), D-05; §9.22 L67 (P-field).
+- **The GE's own error:** the deliverable-1 line of 2026-11-27 (addendum "deliverable 1 retyped, option (ii)"), drafted by the GE, said field minimality was "settled for Req's core by Question O (c)". Under (c) every field passes the removal model, so "settled" held only vacuously. This decision replaces that reading.
+- **In force for the Professor from receipt.** B-05 (the register's INVALID scale) is open, and reading does not wait for it.
