@@ -1119,3 +1119,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. C1–C5 and R1–R5.
 - **In force for the Professor from receipt.** Entered in `WORKING-INSTRUCTIONS-IN-FORCE.md`: W1 amended, plus rows W10, K5–K8 and X1.
 - [R] The Principal reports that the Professor "has finished its work and [is] waiting for the decision". What it wrote is to be pasted next and is not yet seen by the Governance Engineer.
+
+## Note 2026-11-28 (Governance Engineer): when the consolidation-start line was actually sent
+
+- [V] The Professor opened consolidation S0403–S0427 at 2026-11-27T22:15:57Z (`89c147aba`), and its settlement quotes the approved line's wording ("no planted-gap test …; the next, S0428–S0452, is prepared by the Governance Engineer under K1"; W-01's reviewers rebuilding the list).
+- [I] So the consolidation-start line (addendum "consolidation S0403–S0427 starts now") reached the Professor on 2026-11-27, before the Principal's "sent" of 2026-11-28, which covered it again in the combined message. The earlier sending was not reported to the Governance Engineer.
+- **Consequence:** the consolidation was opened and settled (`86d40f9ba`, 2026-11-28T05:14:35Z) **before** C1–C5 were sent. So C3 (the term-usage concordance) did not run at this consolidation. Its first run is the S0428–S0452 consolidation.
