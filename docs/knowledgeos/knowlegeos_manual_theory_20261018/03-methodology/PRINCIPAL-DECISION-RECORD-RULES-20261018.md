@@ -1159,3 +1159,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - the decision entries for the package, its sending, D-05 and C3 (a) exist (addenda 2026-11-28T05:34:35Z, 05:35:44Z, 05:37:08Z, 05:39:50Z);
   - `WORKING-INSTRUCTIONS-IN-FORCE.md` carries W1 amended, W10, K5–K8 and X1, with K6 updated for the supplementary pass;
   - Rulebook v1.4 has no rule requiring a wait at a settled gate: consolidations are enforced by the reading tool before the next source (L145), and the Principal decides rules (L125). C1 operates after settlement, so it is consistent.
+
+## Addendum 2026-11-28T06:02:14Z: GE corrections accepted; C97 W-04 check bounded; planted-gap test S0452 needs a decision first; B-05 open (recorded by the Governance Engineer)
+
+- **Principal (pasted to the Governance Engineer, quoted in part):** "I agree with your three corrections." … "A field that is neither read by a clause of CE*, required by a decision, nor genuinely recorded as open must be reported as excess. It must not be deleted or relabelled as open. Removal remains a Principal decision." … "Proceed with the short additional Professor communication … subject to keeping the W-04 check bounded to verification of application and evidence. C97 W-04 must not be presumed defective merely because C6 identified it as possibly not fully applied. Record the verification outcome and any uncertainty." … "Keep the planted-gap test for S0452 separate. Do not commission or execute it until its protocol, scope, purpose, safeguards and intended evidentiary value are presented for my decision." … "B-05 remains a separate pending matter. Do not infer or implement a decision before it is presented and decided."
+- **Effects:**
+  1. The D-05 clarification ("excess", not deleted, not relabelled) is confirmed.
+  2. The C97 W-04 check is bounded to verifying application and evidence, with the outcome and any uncertainty recorded; no defect is presumed.
+  3. **K1 is amended for S0428–S0452:** the GE prepares the protocol and presents its protocol, scope, purpose, safeguards and intended evidentiary value **for the Principal's decision before anything is commissioned or executed**. K1's earlier "without a separate go-ahead" no longer applies. The key and the plant details stay sealed from the Professor and the reviewers as before.
+  4. B-05 stays open.
+- **Status:** the short message to the Professor is approved; it is binding once sent (not yet reported).

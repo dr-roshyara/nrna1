@@ -39,7 +39,7 @@
 
 | # | Instruction | In force since | Record |
 |---|---|---|---|
-| K1 | **Planted-gap preparation off the critical path:** the GE prepares before the gate, builds and seals at the gate, runs the independent check without a separate go-ahead; the Principal hears the result before reviewers start | S0378–S0402 | 2026-11-03T02:42:46Z (S2) |
+| K1 | **Planted-gap preparation off the critical path:** the GE prepares before the gate, builds and seals at the gate, runs the independent check without a separate go-ahead; the Principal hears the result before reviewers start *Amended 2026-11-28: from S0428–S0452 the protocol, scope, purpose, safeguards and evidentiary value go to the Principal for a decision before anything is commissioned or executed* | S0378–S0402 | 2026-11-03T02:42:46Z (S2); 2026-11-28T06:02:14Z |
 | K2 | **Per-window report** of findings and misses, and restatement counts | S0353–S0377 on | 2026-11-03T01:32:13Z; 02:51:10Z |
 | K3 | **Chapter summaries** in `06-theory/manuscript/SUMMARIES/NN.SUMMARY.md` (metadata, never cited); block summaries for Ch. 8 and Ch. 9; checked only for chapters in scope | from S0378–S0402 | 2026-11-03T01:59:49Z |
 | K4 | **Themes list** `SUMMARIES/THEMES.md` (metadata; drafts cite sections) | S0353–S0377 on | 2026-11-03T02:51:10Z |
@@ -70,3 +70,4 @@
 | 2026-11-11 | T2: turn 2 issued (the Principal: "sent") |
 | 2026-11-27 | W9 overlapping windows added; T2 chain complete, reading resumed |
 | 2026-11-28 | W1 amended; W10, K5–K8 and X1 added (efficiency package, sent) |
+| 2026-11-28 | K1 amended: the planted-gap test needs the Principal's decision before it is commissioned |
