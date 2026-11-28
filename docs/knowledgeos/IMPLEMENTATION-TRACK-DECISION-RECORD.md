@@ -190,3 +190,15 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
   - the Ch. 10 revision turn and the Professor's confirmation of the re-based candidates list (revision 2, `093fa8eae`) are issued after the S0428–S0452 consolidation settles;
   - then the Architect's part-1 review, the Principal's baseline acceptance, and the Auditor's rerun;
   - **stage 1 stays separate.**
+
+### Note 2026-11-28T10:59:35Z (Governance Engineer): the KnowledgeOS branches backed up as bundles
+
+- **Made by the Principal** outside the repository (`$HOME/kos-backups/`).
+  - **kos-v11-ddd-refinement:** sha256 `8beb1bae…ddc1fa`; tip `e68aca8ba`; complete history. It includes the 6 commits not on the remote.
+  - **s-series/s5-r7-v29-repair:** sha256 `f37460e2…abacbe`; tip `7ba2b33a2`; complete history; it has no remote.
+- **Verified by the GE:** both bundles verify, and both tips equal the branch tips.
+- **Not covered:** the uncommitted and untracked files in the `../nrna1-s5-g1` worktree. They belong to their owning session.
+- **Not decided:** merging. The GE's verification found:
+  - kos-v11 conflicts in `.claude/` files;
+  - file names in the S-series branch suggest sealed material (not opened), and the working branch is pushed publicly.
+  - The options (archive, or a selective merge) are with the Principal.
