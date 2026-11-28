@@ -1317,3 +1317,18 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - The blocks are cut by time, not attributed window by window.
 - **Linked:** the lean, fresh research sessions are included as an option in the D-T3 investigation (after S0452; not authorised).
 - **Nature:** the GE's own task; nothing to send.
+
+## Addendum 2026-11-28T09:40:24Z: the D-T3 investigation mandate, intellectual efficiency (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "do you agree with this? if you agree follow the prompt instructions and suggestions . if you disagree, write your disagreements first and then start implementing the agreed parts." It came with four adviser texts, including "GE Investigation Mandate — D-T3: Professor Intellectual Efficiency".
+- **Adopted:** the D-T3 investigation mandate.
+  - **Objective:** measure whether repeated context consumption and administrative overhead can be reduced, so that more of the Professor's capacity goes to reading, analysis, derivation and book integration.
+  - **GE tasks:** the baseline (K11); separating the Professor's and the reviewers' use; the startup context; lean, fresh, task-oriented sessions with the lane's authoritative records as context; setup overhead; quality, traceability and coherence; a report to the Principal.
+  - **Constraints:** measurement and investigation only; no change to the Rulebook, reading method, reviewer independence or settlement; no deletion of records; no measure accepted only because it reduces tokens.
+- **The GE's qualifications:**
+  1. It starts **after** the S0428–S0452 consolidation settles. No session change during the planted-gap test.
+  2. The settlement, stage-time, brief and commit records are Rulebook safeguards, not overhead to cut. Reducing them would be a method decision at a gate.
+  3. The "Intellectual Capacity Principle" stays a **proposal**, assessed in the D-T3 report, not adopted.
+  4. The 27/28 Nov token blocks are not like-for-like (turn 3 and the C3 pass ran in the second).
+  5. An experiment with a lean Professor session needs its own authorisation before it is run. The mandate covers investigation and design.
+- **Merged with:** D-T3 as approved earlier (instruction loading, reviewer-role fit), into one investigation.

@@ -58,6 +58,8 @@
 
 ## Next actions (Governance Engineer)
 
+- *(2026-11-28T09:40:24Z)* **After S0452 settles: the D-T3 investigation** (decision record of the same time): the K11 baseline; the startup context (about 470 k tokens re-read per Professor call); lean, fresh sessions with the authoritative records; setup overhead; quality, traceability and coherence; how instruction files load and reviewer-role fit. Report with options. Any experiment run needs its own authorisation; the 'Intellectual Capacity Principle' is assessed, not adopted.
+
 - *(2026-11-28T07:54:52Z)* **After the S0452 consolidation settles:** issue the Ch. 10 revision-turn commission (T10-15, T10-17–T10-21; D1–D3 as stated premises; baseline version; two blind reviewers; the Architect's part-1 review; the Principal's acceptance) and the candidates-list confirmation (I-017). Before that, update the candidates list's A_T row for turn 3 (AoT independent; the step laws derived; AoT reading (b), fidelity; G/U3 open).
 
 - *(2026-11-28T07:26:09Z)* **Principal (verbatim): "bring it with the review-quality analysis".** Include in the review-quality analysis (authorised 2026-11-01) an assessment of the project tooling's effect on the research sessions. Evidence: the EKS/PublicDigit hooks in `.claude/settings.json` (developer-guide, CONTEXT/status/TODO reminders, test-presence observation, design gate); the about 1 MB SessionStart context; `CLAUDE.md` rules (e.g. the methodology freeze) reaching the Professor's and reviewers' decisions. Options to bring: a lean context for research sessions, excluding the lane from PublicDigit reminders, and keeping `CLAUDE.md`'s PublicDigit rules out of reviewer sessions. A tooling change under the freeze is the Principal's decision.
