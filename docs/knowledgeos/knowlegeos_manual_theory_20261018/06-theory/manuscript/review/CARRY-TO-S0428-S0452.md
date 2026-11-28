@@ -12,12 +12,12 @@
 
 ## Item 4, preliminary classification (the Professor, 2026-11-28; final re-grade at the consolidation, each with a note)
 
-*Rule (Rulebook v1.4 L119): INVALID = a demonstrated defect; only missing support (or unverifiability) = PROVISIONAL. Rows homed in Ch. 0–1 with status INVALID, judged on their recorded basis:*
+*Rule (Rulebook v1.4 L119, as the Principal directed on 2026-11-28): INVALID = a demonstrated defect; a concept whose only fault is missing support = PROVISIONAL. "Unverifiable" counts as missing support **only where the row's basis shows no support was found**; otherwise the row is assessed on its basis and the reasoning recorded. An application of an existing rule, not a blanket re-grade. Rows homed in Ch. 0–1 with status INVALID, judged on their recorded basis:*
 
 | Row | Recorded fault | Preliminary |
 |---|---|---|
-| CON-0012 decision-readiness | unsupported; unverifiable | → PROVISIONAL |
-| CON-0028 KnowledgeOS (product) | not verifiable in scope | → PROVISIONAL |
+| CON-0012 decision-readiness | unsupported (no governing record; an unsampled generalization); support found: S0017's own term, S0023 one instance | reassess on its basis; PROVISIONAL if the only fault is missing support |
+| CON-0028 KnowledgeOS (product) | not verifiable in scope; but support was found (the charter quoted by S0019, L42) | reassess on its basis (not automatically PROVISIONAL) |
 | CON-0054 genesis (gap) | support fails (n = 1; classified differently by two sources) | → PROVISIONAL |
 | CON-0024 mission vs constraint | one case, no counterexample attempt; a tension (not shown as a contradiction) | → PROVISIONAL, likely; check the tension |
 | CON-0025 enacted mission | no ratification record; unverified artifacts; **and** a conflict with CON-0027's purpose | reassess: stays INVALID only if the conflict is a demonstrated inconsistency |
