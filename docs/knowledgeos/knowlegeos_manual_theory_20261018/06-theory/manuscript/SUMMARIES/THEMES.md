@@ -2,7 +2,7 @@
 
 *Metadata, not book text (the Principal, 2026-11-03, decision 5).*
 - It lists sections and never states a result of its own; the sections win, and drafts cite the sections, never this list.
-- First version written at the consolidation S0353–S0377, for the themes that recur in S0353–S0377 (windows C89–C105); updated at the settlement of the consolidation S0378–S0402 (rows 11, 15 extended; 18, 19 added).
+- First version written at the consolidation S0353–S0377, for the themes that recur in S0353–S0377 (windows C89–C105); updated at the settlement of the consolidation S0378–S0402 (rows 11, 15 extended; 18, 19 added); updated at the settlement of the consolidation S0403–S0427 (rows 18, 19 extended; 20 added; row 19 restated for W-01).
 - Sections settled at that consolidation may restate the entries below; this list is updated at its settlement.
 
 | # | Theme | Settled in (sections, with their own labels) | Open, and where |
@@ -24,5 +24,6 @@
 | 15 | Lenses as sources of questions | §8.93 C5; §8.89 C4; §8.51 C1; §8.33; §8.101 C1; §8.103 C1; §8.105 C1 | — |
 | 16 | A guard on a documented path as evidence for the practised path | §8.98 C5; §8.29 C5 | observation, no map home (§8.98 C5) |
 | 17 | Merging records of several applications: in D only if the union also meets D's designation clauses | §9.16 R2 (a) (restated at the consolidation S0353–S0377, C-F2); §9.17 R3 (c) | T9-18 (identity used by R2) |
-| 18 | Agreement counted as convergence within one commission or one adviser | §8.33 C3 (both halves); §8.31 C4; §8.101 C1; §8.103 C1, C3; §8.104 C1 (one commission; topics are its agenda, positions partly led); §8.105 C4 (artificial coherence) | — |
-| 19 | Hidden interpretation in the kernel: enforced over recorded fields, an unrecorded input, or not built | §8.94 C6; §8.103 C3; §8.104 C3 (three classes); §9.13.2; §9.18.2 | the identity link's supplier (§9.13 L327) |
+| 18 | Agreement counted as convergence within one commission or one adviser | §8.33 C3 (both halves); §8.31 C4; §8.101 C1; §8.103 C1, C3; §8.104 C1 (one commission; topics are its agenda, positions partly led); §8.105 C4 (artificial coherence); §8.108 L7, §8.111 L6 and THEORY-MAP's warrant-fork note (one adviser's line, S0403–S0426: one voice) | — |
+| 19 | Hidden interpretation in the kernel: enforced over recorded fields, or not built *(consolidation S0403–S0427, W-01: was "an unrecorded input"; the identity link is I11, the actor–holder link, §9.12 L29; the Principal, 2026-11-27)* | §8.94 C6; §8.103 C3; §8.104 C3 (two classes, as restated); §8.109 C1 (the variance test: met vacuously for standing, not reached for identity); §9.13.2; §9.18.2 | who assigns item identifiers (not built; §8.95 C3; §9.13 L52) *(consolidation S0403–S0427, W-01: was "the identity link's supplier (§9.13 L327)"; the identity link is I11, the actor–holder link, §9.12 L29; the Principal, 2026-11-27)* |
+| 20 | Evidence about a set of claims, against per-item evidence | §8.110 C2 (per-item evidence stated, not derived; joint evidence a candidate case); §8.111 C1 (elimination the clear case; disjunctive support a relation between claims); §9.18 L133 (the falsifier) | whether the domain needs set-level evidence: T9-24 |

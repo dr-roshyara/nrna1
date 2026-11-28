@@ -10,9 +10,9 @@
 - **The Principal's decisions of 2026-11-27, as applied:**
   - `chapter_09/09.22-…` the passages that record them: L18 (item 4), L60 (result), L106 (class K), L118 and L122 (rows 7 and 10a), L160–170 (§9.22.6: Req's call identity; deliverable 1; T9-03);
   - `chapter_09/09.00-index.md` row 9.22 (L32); `chapter_09/09.99-change-log.md` L108–109; `chapter_09/TODO.md` T9-03 (L13);
-  - `06-theory/RESEARCH-PURPOSE.md`: deliverable 1's restatement (L35–36) and the minimality test (L46).
+  - `06-theory/RESEARCH-PURPOSE.md`: deliverable 1's restatement (L35–36) and the minimality test (L46). *(At settlement, I-06: the restatement is at L37.)*
   - The question for each: does it record the decision as made, and nothing beyond it?
-- **THEORY-MAP:** the window lines C112–C117 (L280–285), the reading position (L460), the turn-2 line (L468), and the notes on the open warrant display fork (L476–482).
+- **THEORY-MAP:** the window lines C112–C117 (L280–285), the reading position (L460), the turn-2 line (L468), and the notes on the open warrant display fork (L476–482). *(At settlement, I-06: L476–479 are other forks, L480 is a heading; the warrant-fork notes are L481–482.)*
 - **Chapter summary** (K3): `SUMMARIES/08.SUMMARY.md` block 5 (§8.106–§8.111), written for this consolidation: does each statement restate a settled section, without adding a result? *Unchecked, listed by name:* blocks 1–3 (not yet written), `SUMMARIES/09.SUMMARY.md`, `SUMMARIES/10.SUMMARY.md` (chapters not in scope), `SUMMARIES/THEMES.md` (updated at settlement, K4). There is no summary of Ch. 0 or Ch. 1 yet: say so if one is due.
 - **SEQ order** of Ch. 0 and Ch. 1: does each follow a reading order in which nothing is used before it is introduced?
 

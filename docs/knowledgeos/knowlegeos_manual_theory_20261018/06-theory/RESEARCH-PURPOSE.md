@@ -43,7 +43,7 @@ Orientation in the corpus: S0167 (`docs/knowledgeos/brainstorming/_misc/20260819
 ## The test for every concept and every source
 
 - Does it belong to the **kernel** or to an **application**? Mark it.
-- Is it **minimal**? A primitive must not be derivable from other primitives. *For the primitives as restated (2026-11-27): field minimality (settled for Req's core by Question O (c), §9.21) and the independence of A_T's members (open).*
+- Is it **minimal**? A primitive must not be derivable from other primitives. *For the primitives as restated (2026-11-27): field minimality (settled for Req's core by Question O (c), §9.21) and the independence of A_T's members (open).* *(consolidation S0403–S0427, D-05: "settled" holds in §9.21 L111's sense, under which every field passes (§9.22 L67; P-field's degeneracy under (c), §9.22 L179), so it excludes no field; which test "field minimality" names is a question put to the Principal)*
 - Is it **stable**? Would it survive a change of AI model, tool or product?
 - Does it answer part of the central question (validity, ownership, trust)?
 - *Candidate operational form of the first test (direction, EXT-008 L249–254; KR-06, EXT-010 L338; not yet adopted):* "Can higher-level applications preserve the kernel's defining invariants without this capability?" If yes, probably outside the kernel; if no, a kernel candidate (EXT-008 L252–254). It is three separate questions, which must not be merged (review EXT-DIRECTION, finding 3):
