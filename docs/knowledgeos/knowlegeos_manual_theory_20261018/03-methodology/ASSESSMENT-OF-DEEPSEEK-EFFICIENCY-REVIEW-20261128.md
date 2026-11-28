@@ -172,3 +172,48 @@
   - This matches Rulebook L45 (optimisation at fixed points, on evidence).
 - **Not adopted as "now": record hygiene.** The frozen copies serve the planted-gap audit, so changing their storage is its own decision.
 - **[I] Returns from further consultation are now small.** Five adviser outputs agree on the direction. What remains is the Principal's decisions.
+
+## 8. ChatGPT's "knowledge-extraction pipeline" challenge (2026-11-28): assessment
+
+*Input: pasted by the Principal, who asked the GE to "take role of principle reviewer and read the challenge and analyse". The GE reviews it; the GE decides nothing.*
+
+**The proposal.**
+- A structured **knowledge ledger** per source: units with location, type, concept references, relations and status.
+- A **knowledge-change classification**: new, reinforces, refines, contradicts, qualifies, redundant.
+- **Extraction separated from synthesis:** only windows that change theory get a book section.
+- A pilot on 10 windows.
+
+**What is already in place [V].**
+- The reviewer's blind **step-1 inventory** is already a per-source extraction: numbered points with line references, written before the reviewer sees the draft (for example `review/C115-S0416-S0420/STEP1-INVENTORY.md`).
+- The one-line items of each window (§8.1xx.3) already carry a disposition against the book: agree, agree in form, in part, no counterpart, disagree. That is close to the proposed classification.
+- The concept register, THEORY-MAP and THEMES are already indexes; W8 already reduced supporting items to one line.
+- [I] **So the proposal mostly formalizes and makes machine-readable what the lane already writes in prose.** It is not a new layer from nothing.
+
+**What is new and valuable [I].**
+1. **Yield becomes measurable.** Counts of refines, qualifies and contradicts per 100 sources answer the weakness of the saturation test (§4, §5: "no new concept" is not "nothing new") without a separate probe metric.
+2. **Two independent extractions of the same source** (the Professor's ledger and the reviewer's blind inventory, in one schema) can be compared mechanically.
+   - That gives a measured agreement rate.
+   - It also gives a capture–recapture estimate of units missed, which `RESEARCH-PURPOSE.md` L80 already asks for ("unseen knowledge … estimated … by capture–recapture between independent researchers").
+   - Neither of the earlier advisers saw this use.
+3. **Synthesis need not happen at reading frequency.** This is a real lever on the Professor's time, and it follows the direction of W8.
+
+**Risks and corrections [I].**
+1. **A second representation is a new defect class.** The ledger and the book can disagree, so a consistency check between them is needed from day one.
+2. **The schema is itself a model of knowledge.** In a lane theorizing knowledge governance, a fixed extraction schema (claim, rule, mechanism, …) can pre-shape what the theory finds.
+   - [P] Keep the schema minimal: location, unit text, the book's existing disposition vocabulary, concept references.
+   - Neither the schema nor its categories may be cited as theory.
+3. **The book also audits itself while windows are reviewed.** W-01 was found by a full review of a window that changed no core theory. Windows that no longer produce a book section lose that occasion, so P3 (term-usage audit) must be in force first. This is the same condition as for tiered coverage (§4, item 3).
+4. **Blind-first must stay.** The reviewer extracts before seeing the Professor's ledger, or the agreement measure is worthless.
+5. **No backfill is implied.** S0001–S0427 have no ledger, so yield comparisons begin at the pilot.
+6. **A false premise again:** it assumes the "new non-blocking consolidation rule" (P2) is in force; it is not (§7).
+7. **Method status.** A pilot is a working instruction under Rulebook v1.4, decided by the Principal at a gate (L45). It is not a Rulebook change.
+
+**Assessment.**
+- Worth a **shadow pilot, smaller and later than proposed:** 2–3 windows after the P2/P4 baseline, with the ledger produced **alongside** the unchanged process.
+- **Measures:**
+  - extra minutes per source;
+  - agreement between the Professor's ledger and the blind inventory;
+  - whether the ledger yields P1's measures;
+  - ledger–book inconsistencies.
+- **Not yet:** dropping book sections for non-theory windows. That is a separate decision after the pilot and after P3.
+- **Scope creep:** the consultations have widened at each round, from speed to coverage to a new pipeline. [I] The Principal's goal is the theory (RESEARCH-PURPOSE); every adopted change should be justified by that goal.
