@@ -1,0 +1,18 @@
+# 03 PostgreSQL (isolated harness)
+## RED: the 19 PostgreSQL tests before the Infrastructure existed (class not found)
+     14 Error: Class "App\Contexts\Organisation\Infrastructure\People\PostgresPersonRecordRepository" not found
+      1 Tests: 19, Assertions: 1, Errors: 18, Failures: 1, Deprecations: 1.
+
+## GREEN: S-3 (19) + P2 calendar (40), after the migration's FROM-free rewrite — the single deprecation is the pre-existing harness one
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD       59 / 59 (100%)
+
+Time: 01:24.176, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 59, Assertions: 205, Deprecations: 1.
