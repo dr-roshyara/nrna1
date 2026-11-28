@@ -5,13 +5,13 @@
 | Status | **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
 | Authority | **None of its own.** Each instruction's authority is its entry in `PRINCIPAL-DECISION-RECORD-RULES-20261018.md` (cited by addendum time). If this index and the record differ, the record wins and this index is corrected |
 | Rulebook | v1.4 in force; **no v1.5** |
-| Updated | 2026-11-27 |
+| Updated | 2026-11-28 |
 
 ## Reading and windows
 
 | # | Instruction (short form) | In force since | Record |
 |---|---|---|---|
-| W1 | **Standing instruction:** the Professor reads without a per-window go-ahead, stopping at each consolidation gate and on stop conditions | 2026-11-02 | 2026-11-02T01:21:05Z |
+| W1 | **Standing instruction:** the Professor reads without a per-window go-ahead, stopping on stop conditions. *Gate stop replaced by W10 from the S0403–S0427 consolidation* | 2026-11-02; amended 2026-11-28 | 2026-11-02T01:21:05Z; 2026-11-28T05:35:44Z |
 | W2 | **Window size:** at most 5 sources in index order (v1.4 §3), from one conversation (siblings first), ≈ 4,000 lines max; every source read full | 2026-11-03 (C101, C106) | 2026-11-03T01:32:13Z; 2026-11-03T02:51:10Z |
 | W3 | **Window size after the trial (approved 2026-11-11; sent; applies when reading resumes at S0403):** up to ten sources per window within the 4,000-line cap for coherent series, review split into two commissions above five; other windows at most five; re-checked at the S0403–S0427 consolidation. *Supersedes W2's limit of five for coherent series.* Earlier trial: S0383–S0402 windows up to 10 sources S0383–S0402 windows up to 10 sources within the 4,000-line cap, review split into two commissions; trial measures reported at the S0378–S0402 consolidation. *Split as C107 S0383–S0391, C108 S0392, C109 S0393–S0396, C110 S0397, C111 S0398–S0402 (applied); the S0403–S0427 clause (up to ten within the cap) **sent** (reported by the Professor, 2026-11-03)* | 2026-11-03; 2026-11-11 | 2026-11-03T04:10:18Z; 04:11:03Z; 2026-11-11T15:45:26Z |
 | W4 | **Section numbers:** Ch. 8 continues §8.100 onward (08.100-…); 08.99 stays the change log; tools parse 2–3 digits, sort numerically; test `tmp/tools/test_section_numbers.py` | 2026-11-03 | 2026-11-03T03:58:14Z |
@@ -20,6 +20,7 @@
 | W7 | **Implementation ideas** may be noted in `07-implementation-ideas/IDEAS-LOG.md` (outside the book; never cited; not reviewed) | 2026-11-03 | 2026-11-03T02:57:42Z; 03:38:47Z |
 | W8 | **Role classification:** approved 2026-11-11 as in `ROLE-CLASSIFICATION-PROPOSAL.md` (sent 2026-11-11; applies when reading resumes at S0403): items tagged by role from the next window; supporting devices and estate records one line with their home; themes and summaries mark roles; register role column filled on next review; reviewers check tags (a wrong tag is a miss); effect reported at S0403–S0427 | 2026-11-03 (sent, reported by the Professor) | 2026-11-03T06:53:59Z |
 | W9 | **Overlapping windows (E1):** the Professor may read and draft the next window while reviewers check the current one; the next brief only after the current window settles and lists its changes; drafts relying on changed text corrected before their brief; rework minutes reported per window | 2026-11-27 (sent) | 2026-11-27, E1 addendum |
+| W10 | **Continuous reading (C1):** after a consolidation settles with no critical finding and no question for the Principal, report and continue; while a question is pending, reading continues, and a window waits only if its draft would rely on a definition, method rule, theory or architecture decision, or reading of a source or settled text the question could change; before each window, record "independent of" or "waits on" each open question, with the reason; critical findings and other stop conditions still stop | S0403–S0427 consolidation on (sent 2026-11-28) | 2026-11-28T05:35:44Z |
 
 ## Review and access
 
@@ -42,6 +43,11 @@
 | K2 | **Per-window report** of findings and misses, and restatement counts | S0353–S0377 on | 2026-11-03T01:32:13Z; 02:51:10Z |
 | K3 | **Chapter summaries** in `06-theory/manuscript/SUMMARIES/NN.SUMMARY.md` (metadata, never cited); block summaries for Ch. 8 and Ch. 9; checked only for chapters in scope | from S0378–S0402 | 2026-11-03T01:59:49Z |
 | K4 | **Themes list** `SUMMARIES/THEMES.md` (metadata; drafts cite sections) | S0353–S0377 on | 2026-11-03T02:51:10Z |
+| K5 | **Stage timing (C2):** for 10 windows, start and end times of drafting, step 1, step 2, settlement and gate wait; each finding marked window, consolidation or both; reported at S0428–S0452 | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
+| K6 | **Term-usage concordance (C3):** 10–20 high-risk defined terms (first: "the identity link"); a tool lists exact term, inflections and recorded synonyms with file and line; reviewers mark consistent, ambiguous, inconsistent or qualified; correction notes; three-part report (searched; confirmed; found outside the list) | S0403–S0427 consolidation on | 2026-11-28T05:35:44Z |
+| K7 | **Mechanical checks (C4):** § references resolve or are listed with a reason; no duplicate section identifiers; every reviewed window settled with a disposition for every finding; run before every review and settlement | next window on | 2026-11-28T05:35:44Z |
+| K8 | **Housekeeping (C5):** consolidation scope from settled window records; normally two commits per window (draft with step-8 record before step 1; settlement); reconstructable and traceable; correction commits allowed | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
+| X1 | **Standing conditions R1–R5** for the efficiency initiative (ledger non-authoritative; extraction independence; fixed classification; reversibility; isolation of method changes): `PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §4a | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 
 ## Chapter 10 and theory turns
 
@@ -63,3 +69,4 @@
 | 2026-11-11 | T2: turn 1 settled; Question O (c); turn 2 approved for dispatch |
 | 2026-11-11 | T2: turn 2 issued (the Principal: "sent") |
 | 2026-11-27 | W9 overlapping windows added; T2 chain complete, reading resumed |
+- 2026-11-28: W1 amended; W10, K5–K8 and X1 added (efficiency package, sent).

@@ -1110,3 +1110,12 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - C6 is the GE's and starts now.
   - **C1–C5 bind the Professor once sent** (not yet reported); they are then entered as working instructions under Rulebook v1.4, with no new Rulebook version.
   - The consolidation-start line (addendum above) goes in the same message.
+
+## Addendum 2026-11-28T05:35:44Z: efficiency package and consolidation start sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent . and acutally it has finished its work and waiting for the decision. i paste what it worte in next prompt."
+- **Sent, unchanged:** the combined two-part message the Governance Engineer gave:
+  1. consolidation S0403–S0427 starts now, with no planted-gap test and with W-01's repair rule;
+  2. C1–C5 and R1–R5.
+- **In force for the Professor from receipt.** Entered in `WORKING-INSTRUCTIONS-IN-FORCE.md`: W1 amended, plus rows W10, K5–K8 and X1.
+- [R] The Principal reports that the Professor "has finished its work and [is] waiting for the decision". What it wrote is to be pasted next and is not yet seen by the Governance Engineer.
