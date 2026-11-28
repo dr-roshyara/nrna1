@@ -24,7 +24,8 @@ A tactical design plan (EP-01), built on a canonical-discovery inventory of what
 ## Progress
 - [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-canonical-discovery-inventory.md`): the PL-13 P2 ordering question is **moot** (P2 accepted D-424, merged `c18cdf2e1`; S-3 reuses its Organisation migration folder and provider). `IssueReference(O, E) → R` exists in Identity (no R → E lookup); `founding:registrar` must be adopted (D-433 Q-5); member number per D-392 / D-413 (no format decided); minimum fields only proposed (TC-8). Eight open questions for the plan.
 - [x] **Tactical design plan written** (`docs/plans/20261128-1124-s3-organisation-person-record-tactical-design-plan.md`, CANDIDATE, R2): decided rules, implementation choices and nine questions Q-S3-1 … Q-S3-9 with options and recommendations
-- [ ] Independent review → the Principal's answers and approval (a D-number)
+- [x] **Independent review: APPROVE WITH CHANGES** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit427-s3-plan-independent-review.md`); S3P-1 … S3P-14 all accepted → **plan Rev 2** (Q-S3-8 withdrawn as decided by D-414; new Q-S3-10, Q-S3-11; Q-S3-7 split)
+- [ ] The Principal's answers and approval (a D-number)
 - [ ] Implementation test-first in its own worktree → independent review → acceptance → merge → main-tree verification
 
 ## Acceptance (when authorised)
