@@ -12,3 +12,6 @@
 - **AoT's reading** (§9.23.6): independent (no A_T member, removal or evidence-entry gap used).
 - **C124 (§8.118, in review):** independent (no claim cites §8.118). Re-check after C124 settles (W9).
 - **D-05, B-05:** independent.
+
+## Rework (W9)
+- After C124's settlement (W-02: g1's class conditions; W-03: assumptions in two readings; W-09: the refutation condition; W-15: `about`'s home), §8.119 C2's abstention and reliability lines, C3's assumptions line, the home row, a pointer and the coverage line were corrected before W's step 1. Rework: 2026-11-28T07:49:11Z – 2026-11-28T07:51:07Z (tool time; settlement and rework run together).
