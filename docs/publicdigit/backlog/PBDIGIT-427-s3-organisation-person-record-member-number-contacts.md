@@ -1,0 +1,35 @@
+# PBDIGIT-427: S-3 — the Organisation person record, organisation-local member number and contacts
+
+**Status:** NEW (created 2026-11-28 by Session A) · **not authorised** (FWJ-S3 `PLANNED_NOT_AUTHORISED`; step 2 of D-442's order) · **Context:** Organisation (owner), with one call to Identity (`IssueReference`) · **Consumers:** S-5 (the import coordinator: corresponds register rows to persons), later S-7 (the newsletter sends to the contact address) · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+
+## Why
+A party joins PublicDigit with its existing member register. Before S-5 can import that register, the Organisation needs a place to hold each person it knows:
+- an **organisation-local member number** (D-392), which is never reused as an identity (D-413);
+- the **minimum person data** and a **contact address**, which is never the login address (master plan A-7, TC-8).
+
+Without it, S-5 has nothing to correspond register rows to, and the newsletter (S-7) has no address to send to.
+
+## What (to be designed first; plan to follow)
+A tactical design plan (EP-01), built on a canonical-discovery inventory of what already exists (Organisation context, PL-13 P1/P2, `IssueReference`, D-392, D-413, D-414), covering:
+- the person-record aggregate;
+- its value objects and ports;
+- the minimum fields;
+- the member-number rules;
+- the Identity call;
+- persistence;
+- a test-first list.
+
+It must also lay out the **ordering options with PL-13 P2** (the shared Organisation storage path; "no ordering is decided", master plan :57, :69) for the Principal to decide.
+
+## Progress
+- [ ] Canonical-discovery inventory
+- [ ] Tactical design plan → independent review → the Principal's approval (a D-number)
+- [ ] Implementation test-first in its own worktree → independent review → acceptance → merge → main-tree verification
+
+## Acceptance (when authorised)
+Test-first; PostgreSQL tests on the isolated harness, including organisation isolation; architecture guards (Organisation owns the record; no cross-context persistence access; no login address used as contact); an independent review; the Principal's acceptance; a developer guide; administrator instructions only if new runtime setup is introduced.
+
+## Not in scope
+S-5 (the import), S-6e, MEM-12, S-7, the Forum; production; any personal data beyond the decided minimum.
+
+**Traceability:** D-392, D-413, D-414, D-423, D-442 · master plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md` (A-7, A-8, S-3 :57, GB-3 :69) · roadmap FWJ-S3.

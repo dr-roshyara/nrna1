@@ -1,0 +1,49 @@
+# PBDIGIT-428: Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded
+
+**Status:** NEW (created 2026-11-28 by Session A) · **discovery only: no code, no implementation authorised** · **Context:** Deliberation / Forum (owner, as already decided; confirmed by the inventory) · **Origin:** the Principal DDD Architect's review "PublicDigit Forum — DDD Discovery, Democratic Deliberation & Idea-to-Agenda" and the operating-protocol response (2026-11-28), both adopted by the Principal; run **in parallel with S-3** (the Principal, 2026-11-28: "Both in parallel") · **Minimum journey:** the root Forum is the last step (D-423, D-442).
+
+## Why
+The Forum should be PublicDigit's **deliberative engine**: members learn, discuss, develop ideas and prepare matters for legitimate formal decision. Earlier work decided the Forum's structure and access (about 40 decisions mention the Forum or Deliberation). It did not fully discover the Forum as a democratic deliberation capability, or the boundary between deliberation and formal decision-making. Building the root Forum without that discovery risks:
+- treating popularity as authority;
+- moderators acquiring decision power;
+- proposals changing silently after submission;
+- Governance's agenda rules being decided inside the Forum.
+
+## What
+**Slice 1, discovered now:** what root Forum Release 1 needs. Built on a canonical-discovery inventory of the existing decisions (consume or extend, never re-create). The discovery areas:
+- F-01 purpose and boundaries;
+- F-02 member participation;
+- F-03 topics and discussion;
+- F-07 legitimacy safeguards;
+- F-09 the Governance handoff boundary;
+- F-10 moderation and accountability;
+- F-12 the minimum R1 scope.
+
+Its deliverables:
+- the ubiquitous-language additions;
+- the context-map position;
+- member journeys for R1;
+- the legitimacy invariants;
+- the R1 scope and an explicit deferred list;
+- numbered decision questions for the Principal.
+
+**Slice 2, recorded and not planned now:** the idea → proposal → agenda lifecycle (F-04 to F-06, F-08) and knowledge preservation (F-11). It is part of R1 only if the Principal decides so.
+
+**Boundary:** agenda pathways (who may put a matter on a congress or committee agenda, and on what threshold) are **Governance's constitutional rules**. Forum discovery frames them as questions; it does not decide them.
+
+## Progress
+- [ ] Canonical-discovery inventory (F-01 … F-12 mapped to COVERED / PARTIAL / OPEN with citations)
+- [ ] Discovery plan (EP-01) → the Principal's review and approval
+- [ ] Slice 1 discovery record → independent review → the Principal's decisions (D-numbers)
+
+## Acceptance
+- An inventory-grounded discovery record, with every claim cited and decided rules kept apart from proposals.
+- Questions numbered for the Principal.
+- An independent review.
+- The Principal's decisions recorded.
+- No implementation.
+
+## Not in scope
+Forum implementation; UI design; Governance's agenda rules; Slice 2 design; analytics; geography-scoped forums.
+
+**Traceability:** D-423, D-442; the existing Forum / Deliberation decisions (inventory to list them).
