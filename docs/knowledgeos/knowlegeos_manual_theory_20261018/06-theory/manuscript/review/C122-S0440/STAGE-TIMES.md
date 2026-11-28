@@ -13,4 +13,4 @@
 - **D-05, B-05:** independent (no field of Req's core tested; no register row graded).
 
 ## Rework (W9)
-- After C121's settlement (W-01: RV-F1 is a check–act gap and law 12's two conditions), §8.116 C2's version-check paragraph, its heading and role, the home row, plain-language item 2 and the C2 challenge were corrected before W's step 1. Rework: 2026-11-28T07:16Z – 2026-11-28T07:12:15Z (tool time).
+- After C121's settlement (W-01: RV-F1 is a check–act gap and law 12's two conditions), §8.116 C2's version-check paragraph, its heading and role, the home row, plain-language item 2 and the C2 challenge were corrected before W's step 1. Rework: 2026-11-28T07:11:22Z (C121's settlement written) – 2026-11-28T07:12:15Z (tool time; the first-entered start, 07:16Z, was a slip, corrected here).
