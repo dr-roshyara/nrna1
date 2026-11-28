@@ -1332,3 +1332,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. The 27/28 Nov token blocks are not like-for-like (turn 3 and the C3 pass ran in the second).
   5. An experiment with a lean Professor session needs its own authorisation before it is run. The mandate covers investigation and design.
 - **Merged with:** D-T3 as approved earlier (instruction loading, reviewer-role fit), into one investigation.
+
+## Addendum 2026-11-28T09:52:30Z: the efficiency package (v3) stays the baseline; D-T3 then a possible v4 (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's recommendation: "Keep V3 as the baseline. Complete S0452. Then use D-T3 as the first evidence-driven improvement initiative toward V4."
+- **Effect:**
+  - the working instructions in force since 2026-11-28 (C1–C5, K5–K11, X1) stay unchanged through the S0428–S0452 consolidation;
+  - after it settles, D-T3 investigates (decision record entry "the D-T3 investigation mandate");
+  - a v4 only on evidence and the Principal's decision.
+- **Nature:** no new rule; it confirms the existing sequence.
+- **The GE's note:** the adviser's "Priority 3" (the GE taking over report collection and hashes) would move duties the Rulebook gives the Professor (reports saved verbatim with sha256 at receipt). It is a candidate for D-T3, not a change now.
