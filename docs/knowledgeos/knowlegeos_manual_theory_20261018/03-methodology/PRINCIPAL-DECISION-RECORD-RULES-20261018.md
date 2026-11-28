@@ -1283,3 +1283,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **The GE's change to the Professor's proposed line:** "the entry" became "the entry or entries", and a sentence was added that the reading fixes fidelity, not granularity. This keeps Question G / U3 open; turn 3's critical finding was treating one entry per input as decided.
 - **Open:** Question G / U3 (one entry per input), to be brought separately.
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T07:52:10Z: Question G / U3, option (c), left open (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "Question G / U3: (c). Left open until the existence-and-uniqueness turn (deliverable 5, T9-04), where (a) one entry per input and (b) batching are presented with their consequences; no change now."
+- **Basis:** §9.21 L22, L45 (G and batching unfixed; the options bear on minimality, existence and uniqueness, "not on any answer"); §9.19.4 L164; the models COARSE-T and COARSE.
+- **Effect:** none on the book now. A record-only decision; nothing to send.
+- **Carried to:** the existence-and-uniqueness theory turn (deliverable 5, T9-04), when proposed.
