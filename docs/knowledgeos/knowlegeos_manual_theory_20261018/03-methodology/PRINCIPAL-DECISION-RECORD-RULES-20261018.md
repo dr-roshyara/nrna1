@@ -1299,3 +1299,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - The GE prepares the commission and the candidates-list confirmation, for issue after the S0428–S0452 consolidation settles.
   - **Stage 1 stays a separate decision.**
 - **Also in:** implementation-track decision record I-017.
+
+## Addendum 2026-11-28T09:14:49Z: the S0428–S0452 consolidation started (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent" — for the start message the Governance Engineer gave, unchanged: "Proceed with the S0428–S0452 consolidation now, with the inputs you listed (B-05 re-grade of the Ch. 0–1 rows with a note on each, C97 W-04 verification, D-4's convention, D-05 progress, the C3 term concordance, the K5 stage-time report, the K9 similarity distribution) and the D-T1 disclosure clause in every brief. This is a test consolidation: after committing the scope and briefs with a neutral subject, stop and report; reviewers start only after the Governance Engineer has seen the briefs and prepared the copy (consolidation brief template §1.2 item 4)."
+- **No new decision:** the Rulebook requires the consolidation; the inputs were verified against the records by the GE.
+- **Next:** the Professor commits the scope and briefs and stops. The GE then checks them, runs D-T2, and builds and seals the copy (option (a), K1). The Principal then authorises dispatch.
