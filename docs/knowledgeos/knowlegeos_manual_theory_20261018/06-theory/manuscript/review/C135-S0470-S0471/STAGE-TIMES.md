@@ -2,10 +2,12 @@
 
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
-| Drafting (S0470's start to the draft's commit; during C134's review, W9) | 2026-11-28T12:13:55Z | 2026-11-28T12:21:00Z |
+| Reading (S0470's start to S0471's close; `close_source.py` events) | 2026-11-28T12:13:55Z | 2026-11-28T12:15:16Z |
+| Drafting (S0471's close to the draft's first commit; during C134's review, W9) | 2026-11-28T12:15:16Z | 2026-11-28T12:21:00Z |
+| Rework (W9, after C134's settlement, before W's step 1) | 2026-11-28T12:24:32Z | 2026-11-28T12:31:21Z |
 | Reviewer step 1 | 2026-11-28T12:31:39Z | 2026-11-28T12:35:07Z |
-| Reviewer step 2 | 2026-11-28T12:35:07Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T12:35:07Z | 2026-11-28T12:42:43Z |
+| Settlement | 2026-11-28T12:42:43Z | 2026-11-28T12:47:11Z |
 | Gate wait | – | – |
 
 ## Notes
