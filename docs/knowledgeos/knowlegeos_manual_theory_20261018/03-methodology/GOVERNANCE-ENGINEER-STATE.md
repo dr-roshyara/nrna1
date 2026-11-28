@@ -58,6 +58,8 @@
 
 ## Next actions (Governance Engineer)
 
+- *(2026-11-28T07:26:09Z)* **Principal (verbatim): "bring it with the review-quality analysis".** Include in the review-quality analysis (authorised 2026-11-01) an assessment of the project tooling's effect on the research sessions. Evidence: the EKS/PublicDigit hooks in `.claude/settings.json` (developer-guide, CONTEXT/status/TODO reminders, test-presence observation, design gate); the about 1 MB SessionStart context; `CLAUDE.md` rules (e.g. the methodology freeze) reaching the Professor's and reviewers' decisions. Options to bring: a lean context for research sessions, excluding the lane from PublicDigit reminders, and keeping `CLAUDE.md`'s PublicDigit rules out of reviewer sessions. A tooling change under the freeze is the Principal's decision.
+
 - *(2026-11-28T06:00:40Z)* **Kept for later (future diagnostic, no intervention authorized):** whether refinements, qualifications, boundary conditions and exceptions are preserved when an inventory item is mapped to an existing home (from C6; decision record of the same time). Natural home: the C7 ledger pilot's reconciliation, if C7 is later approved.
 - *(2026-11-28T06:00:40Z)* Prepare the S0428–S0452 planted-gap test (K1). Check the supplementary C3 pass on S0403–S0427 when it reports. Bring B-05 when the Professor puts it.
 
