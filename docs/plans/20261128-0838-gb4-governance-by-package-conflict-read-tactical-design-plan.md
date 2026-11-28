@@ -1,6 +1,6 @@
 # Plan: GB-4 — Governance's by-package read of register attestations (tactical design)
 
-**CANDIDATE — NOT AUTHORISED FOR IMPLEMENTATION.** D-442 (Q-N4) authorises this design only.
+**ACCEPTED; IMPLEMENTATION AUTHORISED (D-443, 2026-11-28).** *(Originally: CANDIDATE — not authorised for implementation; D-442 Q-N4 authorised the design only.)*
 **Rev 2 (2026-11-28):** the Principal approved the **design direction Q-G1 … Q-G6 = (a)** (the Principal DDD Architect's review, adopted by the Principal; recorded here and in PBDIGIT-425 only — no decision number, as directed) and required one clarification before implementation: **knowledge-boundary coherence** between C-2's citation read and the package read. That clarification is §8a below, **resolved from existing decisions** (D-357, D-366, D-399). **Implementation stays unauthorised** until the Principal reviews this revision and authorises it separately (Q-G7).
 **Story:** PBDIGIT-425 · **Gate:** `docs/plans/20261128-0818-next-minimum-path-step-gate-plan.md` (D-442) · **Master plan:** rev 4 GB-4 (`docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md:70, :81`)
 
