@@ -11,3 +11,4 @@
 | 5 | K3 summaries of Ch. 2 and Ch. 3: written **unchecked**; verify at the chapters' next required verification or rotation | the Principal's answer 3 | unchecked |
 | 6 | Item 3 (ii): whether origin or another member should cover evidence entries (enforcement). Open; recorded at §9.23.6 | the Principal, 2026-11-28 | open (the Principal's) |
 | 7 | The decision record against WORKING-INSTRUCTIONS-IN-FORCE: the Governance Engineer's comparison, reported separately; does not hold reading | the Principal's answer 6 | with the Governance Engineer |
+| 8 | §8.121 C3 cites S0455 L227 for contextual identity; contextual identity is at L228 (L18), L227 being transformational (C129 W-15). A line slip in a settled section; correct at the consolidation | `C129-S0457-S0460/SETTLEMENT.md` (W-15) | open |

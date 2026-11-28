@@ -10,3 +10,6 @@
   - Restatements counted once.
 - **Project-rule influence (D-T1):** none identified (header line).
 - **Mechanical checks:** `mechanical_checks.py --files 08.124`: 76 references resolved, 0 unresolved; dups 0.
+- **Rework after C129's settlement (W9, before W's step 1):**
+  - §8.124's header, home table, C1 (the inquiry's result decided by the core is now a divergence; §8.95 C4; §8.40 C3) and C2 (validity merging §8.95 C4's senses) were reworked to the settled §8.123 C2. The index row was reworked with them.
+  - C129's lessons were checked. C2's kernel-type home is §9.1 C6. No "no home" claim is made where Ch. 0 or Req names a requirement: item-to-item relations are checked against §8.88 C2 (iii), and supersession appears as §8.35 C1.
