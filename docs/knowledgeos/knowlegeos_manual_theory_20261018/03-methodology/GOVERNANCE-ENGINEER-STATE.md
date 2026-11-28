@@ -51,6 +51,11 @@
 - **C103 ruling** (the Professor settled on 'the Principal's ruling'): words not yet given to the GE.
 - Reading at S0369 (C100 in review); the S0353–S0377 consolidation (no planted-gap test) after S0377, with findings and misses per window.
 
+## Working agreement on pasted adviser output (2026-11-28)
+
+- **Principal (verbatim):** "if i paste chatgpt's output , you just need to analyse it first and act on it only if you agree. if you dont agree, you need to write your disagreements."
+- **Practice:** analyse every pasted adviser text against the records first. Act only on the parts the GE agrees with, and write any disagreement before acting. Adviser text is never the Principal's decision by itself: a decision needs the Principal's own words (or an explicit adoption), recorded verbatim.
+
 ## Next actions (Governance Engineer)
 
 - *(2026-11-28T06:00:40Z)* **Kept for later (future diagnostic, no intervention authorized):** whether refinements, qualifications, boundary conditions and exceptions are preserved when an inventory item is mapped to an existing home (from C6; decision record of the same time). Natural home: the C7 ledger pilot's reconciliation, if C7 is later approved.
