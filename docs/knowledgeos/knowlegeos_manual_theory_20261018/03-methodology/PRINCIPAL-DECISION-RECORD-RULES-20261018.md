@@ -1180,3 +1180,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim, to the Governance Engineer):** "approve (a)" — option (a) of the Governance Engineer's protocol, held in `00-access/` (sha256 recorded in the access record of the same time).
 - **Effect:** the Governance Engineer prepares, seals, checks and scores the planted-gap test of the S0428–S0452 consolidation under that protocol (K1 as amended 2026-11-28). The Principal hears the score before stage 2.
 - **Nothing is sent to the Professor**, beyond what Rulebook v1.4 §12 already requires of it: freeze the book, two-stage settlement, neutral commits.
+
+## Addendum 2026-11-28T06:16:51Z: B-05 answered by the existing Rulebook rule (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** the Principal's message consisted of the line the Governance Engineer gave, unchanged: "B-05: Rulebook v1.4 already decides it (the verdict-status rule, L119): INVALID means a demonstrated defect; a concept whose only fault is missing support or unverifiability is PROVISIONAL. Apply it chapter by chapter with the rotation: the rows homed in Ch. 0–1, rotated at S0403–S0427, including CON-0012, CON-0025, CON-0028 and CON-0054, are re-graded with a note on each at the latest at the S0428–S0452 consolidation; rows in other chapters at their next rotation. Refuted readings such as CON-0266 stay INVALID."
+- **[I] Status:** taken as approved and sent, as with earlier lines repeated back. To be corrected if the line was not sent.
+- **Nature:** this is no new rule. It applies Rulebook v1.4 L119 to the rows the Professor named (B-05, consolidation S0403–S0427).
+- **Basis [V]:** at this time the register has 97 INVALID rows. The bases of CON-0028 and CON-0054 state "not disproved: unsupported", and those of CON-0012 and CON-0025 rest on missing records. CON-0266 is refuted in the book.
