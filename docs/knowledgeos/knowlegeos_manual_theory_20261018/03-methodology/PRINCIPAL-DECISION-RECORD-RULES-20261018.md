@@ -1238,3 +1238,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - **Not verified:** the Principal's own words to the Governance Engineer. This record has none for this decision.
   - The addendum of 2026-11-27T20:09:13Z ("recorded as reported … awaiting the Principal's confirmation") is hereby closed on documentary evidence, not on recollection.
   - Nothing needs re-sending.
+
+## Addendum 2026-11-28T06:53:52Z: theory turn 3 settlement, option (c) (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve (c) for turn 3 and sent"
+- **Approved and sent line:** "Turn 3: (c). Settle §9.23 now for the outcomes all three reviewers support (AoT independent; origin and the guard set independent; laws 6, 7, 8, 10a and P-loss derived, with §9.16 R5 cited; law 8 from law 7; law 10a from AoT; laws 4a and 2 independent of each other; the one-entry premise left to Question G/U3; the four mis-statements corrected with notes). The claims new at settlement — origin's two readings, law 2 across steps from AoT without origin, and the gap that no member of A_T stops the kernel inventing evidence entries — are marked 'new at settlement, under check' and go to one of the three reviewers for a check limited to them; they settle after that check. Resume reading at S0437 now, recording each window's dependency on turn 3 under C1."
+- **Basis:** the Professor's stop report (turn 3, a critical finding confirmed against §9.21 L12, L22, L51; commits `e79aeb7b8`, `7641c32fa`).
+- **Later decisions (one at a time, after settlement):** Question G / U3 (one entry per input); the evidence-invention gap.
+- **In force for the Professor from receipt.**
