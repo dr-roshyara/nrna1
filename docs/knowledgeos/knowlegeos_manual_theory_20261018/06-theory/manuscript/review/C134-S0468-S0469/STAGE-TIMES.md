@@ -3,10 +3,13 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0468's start; during C133's review, W9) | 2026-11-28T12:01:29Z | 2026-11-28T12:03:45Z |
-| Reviewer step 1 | 2026-11-28T12:13:21Z | |
-| Reviewer step 2 | | |
+| Reviewer step 1 | 2026-11-28T12:13:21Z | 2026-11-28T12:16:00Z |
+| Reviewer step 2 | 2026-11-28T12:16:30Z | |
 | Settlement | | |
 | Gate wait | – | – |
+
+## Notes
+- W's step-1 disclosure: the git status shown at its start listed §8.128's filename; W did not open it and flagged its ranking of three themes as possibly influenced (STEP1-INVENTORY §0).
 
 ## Open questions (W10 / C1)
 - **Item 3 (ii), enforcement (§9.23.6):** independent.
