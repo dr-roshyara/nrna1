@@ -6,7 +6,7 @@
   - the EKS-85 and EKS-97 reviews (refusals everywhere outside the non-authoritative Membership pilot);
   - "Principal DDD Architect Commission — Q1 PKS Package-Supply Architecture Discovery" (2026-11-27).
 - **Class:** strategic architecture discovery (PKS supply for EKS).
-- **Status:** **REVISION 2 DELIVERED (2026-11-28); fresh independent review pending.** Commission "Principal DDD Architect Commission — EKS-99 Q1 Narrow Revision": proposal revision only; no implementation, no promotion. *Superseded:* PROPOSAL DELIVERED; independent review: RETURN FOR REVISION (`20261127-2359-eks-99-q1-independent-review.md`; narrow revision, not new discovery). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* IN PROGRESS: AUTHORISED 2026-11-27: **discovery and decision proposal only.** No implementation, no package promotion, no change to the briefing engine, the classifier, the bindings or the hook. No ratification. *Same decision:* EKS-97 ACCEPTED; EKS-98 DEFERRED.
+- **Status:** **REVISION 2 DELIVERED (`e62cf705d`); independent review: ACCEPT WITH CHANGES** (`20261128-0900-eks-99-q1-revision-2-independent-review.md`; 3 new MAJOR QR-1 … QR-3, no BLOCKER). Stopped per the commission (new MAJOR). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* REVISION 2 DELIVERED (2026-11-28); fresh independent review pending. Commission "Principal DDD Architect Commission — EKS-99 Q1 Narrow Revision": proposal revision only; no implementation, no promotion. *Superseded:* PROPOSAL DELIVERED; independent review: RETURN FOR REVISION (`20261127-2359-eks-99-q1-independent-review.md`; narrow revision, not new discovery). Awaiting the Principal's decision; **nothing ratified.** *Superseded:* IN PROGRESS: AUTHORISED 2026-11-27: **discovery and decision proposal only.** No implementation, no package promotion, no change to the briefing engine, the classifier, the bindings or the hook. No ratification. *Same decision:* EKS-97 ACCEPTED; EKS-98 DEFERRED.
 
 ## Purpose
 EKS can consume **authoritative, traceable, maintained and sufficiently fresh** knowledge for bounded-context work. Today it can only consume one non-authoritative pilot, named by hand. This story produces the evidence and an ADR-level proposal for the Principal to ratify or reject.
@@ -33,7 +33,7 @@ EKS can consume **authoritative, traceable, maintained and sufficiently fresh** 
 ## Method notes
 - **No code is written,** so test-first does not apply, and there is no developer guide: no implementation step happens. The proposal states how each future implementation slice would be test-first.
 - **Methodology freeze:** this is not a protocol refinement. PublicDigit implementation exposed a genuine deficiency: the briefings are refused or non-authoritative outside the pilot.
-- **Relation to the LCOM4 gap:** EKS-86 needs a governed package supply in which to deliver the measurement. Q1 is upstream of it.
+- **Relation to the LCOM4 gap (corrected, QF-13/QR-15):** EKS-86 is blocked on the canonical LCOM4 decision (D-S3-4), not on Q1. Q1 is upstream only of EKS-86's use outside Membership. *Superseded wording:* "Q1 is upstream of it."
 
 ## Outcome (2026-11-27)
 
@@ -64,3 +64,23 @@ EKS can consume **authoritative, traceable, maintained and sufficiently fresh** 
 
 ## Stop
 After the proposal and the independent review are recorded. The Principal ratifies or rejects.
+
+## Revision 2 (2026-11-28)
+
+**Commission:** "Principal DDD Architect Commission — EKS-99 Q1 Narrow Revision": proposal revision only.
+
+- **Revision 2:** `e62cf705d`. Its §0 maps QF-1 … QF-16 to changes. It adds PD-10 (approval reference), PD-11 (supplied set ≠ stored set) and PD-12 (product vocabularies as inputs).
+- **Independent review: ACCEPT WITH CHANGES** (`20261128-0900-eks-99-q1-revision-2-independent-review.md`, verbatim).
+  - QF-1, QF-6 and QF-8 are only partly resolved; the others are resolved.
+  - **New MAJOR:**
+    - **QR-1:** the PD-4 matrix omits DEC-1 §8, the Documentation Roots ADR, R-40 and a `docs/publicdigit` option.
+    - **QR-2:** the `APPROVAL_UNVERIFIED` refusal is history-dependent and its scope is unspecified.
+    - **QR-3:** the caller can extend or override the npm-script inputs.
+  - 10 MINOR and 5 NIT findings.
+  - **Partial ratification is possible:** the principles, plus PD-1, 2, 3, 5, 6, 8, 9, 11 and 12 (some with conditions), and PD-7's dimensions without its refusal clause.
+- **Author's confirmation of the review:**
+  - QR-6 confirmed: `test_refs` had 0 commits; E-16's "1" was wrong.
+  - QR-1's DEC-1 §8 point confirmed.
+  - No disagreements.
+- **Stop:** the commission says to stop on a new MAJOR finding, so no corrective revision 3 was started.
+- **No implementation, no package promotion, and no change to the pilot, the sources, the engine, the hook or the bindings.**

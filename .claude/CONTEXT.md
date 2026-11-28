@@ -1,6 +1,21 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-27, EKS): EKS-97 ACCEPTED, EKS-98 DEFERRED; EKS-99 Q1 package-supply proposal RETURNED FOR REVISION by the independent review (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 2 delivered; independent review ACCEPT WITH CHANGES (CURRENT)
+
+- **Revision 2:** `e62cf705d`. **Review:** `docs/eks/architecture/brainstorming/20261128-0900-eks-99-q1-revision-2-independent-review.md`.
+- **New MAJOR findings:**
+  - **QR-1:** the PD-4 location matrix is incomplete (DEC-1 §8, the Documentation Roots ADR, R-40, a `docs/publicdigit` option).
+  - **QR-2:** the `APPROVAL_UNVERIFIED` refusal is history-dependent and its scope is unspecified.
+  - **QR-3:** the caller can extend or override the npm-script inputs.
+- **Stopped** per the commission. **Awaiting the Principal:**
+  - (a) partial ratification (the principles, plus PD-1, 2, 3, 5, 6, 8, 9, 11, 12 and PD-7's dimensions), with a narrow revision 3 for PD-4, PD-10 and PD-7's refusal clause; or
+  - (b) return the whole proposal for revision 3.
+- **Nothing ratified, implemented or promoted.** EKS-86 stays blocked on D-S3-4 (the canonical LCOM4 decision).
+- **The GF97-1 interim rule still applies.** No push.
+
+---
+
+## 📍 UPDATE (2026-11-27, EKS): EKS-97 ACCEPTED, EKS-98 DEFERRED; EKS-99 Q1 package-supply proposal RETURNED FOR REVISION by the independent review (superseded by the 2026-11-28 entry above)
 
 - **EKS-99 (Q1, discovery and proposal only):**
   - proposal `3d14ccce1` (PD-1 … PD-9);
