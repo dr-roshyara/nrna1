@@ -8,6 +8,11 @@ A party joins with its existing register, attested by a resolution part (S-2a). 
 ## What (to be designed; plan `docs/plans/20261128-0838-gb4-governance-by-package-conflict-read-tactical-design-plan.md`)
 A published Governance read: for one organisation and one package id, every recorded attestation of that package, closed against the organisation's knowledge boundary (D-357, D-366), with a verdict on the one decided conflict (different package fingerprints). Plus the decision D-403 left open: whether C-2 itself refuses on a conflict.
 
+## Progress
+- [x] Tactical design (D-442) → Rev 2 accepted, implementation authorised (D-443)
+- [x] **Implemented test-first** on branch `governance/gb4-by-package-conflict-read` (`c90651dfe`; tested-code hash `8f0154a8…` = committed): `RegisterPackageAttestations::list` (one close), `PackageAttestationReader::readWithin` (internal), the answer types, the port method and its jsonb adapter; C-2 refuses `conflicting-attestations` within its single close. Unit 18, PostgreSQL 8, architecture 3; planted faults P1, P3–P6 caught (P2 not observable, disclosed); regression clean apart from known baselines. Guide `developer_guide/governance/26_gb4_by_package_conflict_read.md`; evidence `docs/publicdigit/governance/evidence/2026-11-28-pbdigit425-gb4/`.
+- [ ] Independent review → the Principal's acceptance → merge → main-tree verification
+
 ## Acceptance (when implemented, after approval)
 Test-first; PostgreSQL tests on the isolated harness incl. organisation isolation; architecture guards; an independent review; the Principal's acceptance; guide `developer_guide/governance/<next>_gb4_by_package_conflict_read.md`.
 
