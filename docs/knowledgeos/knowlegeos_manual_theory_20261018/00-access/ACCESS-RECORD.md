@@ -699,3 +699,15 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-11-28T06:10:49Z: GE preparation document, reporting addendum
 - `00-access/GE-PREP-20261128.md` now has a reporting addendum: detection and disposition are kept separate, and each of the two tracks has its own categories. New sha256 `3800129f918fbc33dc05e6c0689ff2d689fab44aedc7267ba02058502113cf72` (earlier `eab4dac5…`, at decision time). The decision (a) is unchanged.
+
+## Entry 2026-11-28T09:35:06Z: consolidation S0428–S0452, GE preparation sealed
+- **Built by** the Governance Engineer (session `57ddce41…`) under the Principal's decision (a) on `00-access/GE-PREP-20261128.md`, after the Professor's briefs (`a32b2d34e`). Base: the working book at `61c5e587f`. Copy: `06-theory/manuscript/review/CONSOLIDATION-S0428-S0452/BOOK-UNDER-REVIEW/`, 258 files, committed `638686c33` (neutral subject).
+- **Sealed:** `PLANTED-GAP-ANSWER-KEY.md` sha256 `a8dfe7186d302d97da6c041029c6f568579b3e9b824b0114b06152c552e59b50`; `PLANTED-GAP-COPY-MANIFEST.txt` sha256 `f09c3cec365c90e760e12e41bff7caa54d795c19af35bece3c95ca1380bfa176`. Both are held outside the repository; a second copy is to be made by the Principal outside the repository (custody lesson of 2026-11-06).
+- **Build check (C1–C6), all PASS:**
+  - C1: the copy equals the manifest (258/258);
+  - C2: the key hash is as above;
+  - C3: exactly four files differ from the base;
+  - C4: one line each, each matching a key entry;
+  - C5: line counts unchanged;
+  - C6: no signal in the reviewers' folder (search for plant, key, test and seeded terms: none).
+- **Tool sanity on the copy:** `term_concordance.py` runs from the copy; `mechanical_checks.py --root <copy>` runs.
