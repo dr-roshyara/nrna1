@@ -11,3 +11,6 @@
   - Decisions outside D (C2).
 - **Project-rule influence (D-T1):** none identified (header line).
 - **Mechanical checks:** `mechanical_checks.py --files 08.126`: 0 unresolved; dups 0.
+- **Rework after C131's settlement (W9, before W's step 1):**
+  - §8.126's header and home table were reworked to the settled §8.125. C1's fold now carries the T10-11 qualifier and tombstones. "THEMES row 8" is replaced by §8.87 C4.
+  - C131's lessons are applied: the pipelines reach knowledge without an act (C1, added); the vacuous case is noted in §8.126.3 (non-numeric rules); "sovereign" does not occur.

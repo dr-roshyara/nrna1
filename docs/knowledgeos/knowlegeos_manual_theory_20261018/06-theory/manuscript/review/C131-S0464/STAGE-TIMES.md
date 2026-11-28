@@ -4,8 +4,8 @@
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0464's start; during C130's review, W9) | 2026-11-28T11:24:45Z | 2026-11-28T11:26:21Z |
 | Reviewer step 1 | 2026-11-28T11:36:28Z | 2026-11-28T11:38:55Z (inventory saved) |
-| Reviewer step 2 | 2026-11-28T11:38:55Z | |
-| Settlement | | |
+| Reviewer step 2 | 2026-11-28T11:38:55Z | 2026-11-28T11:48:16Z (report saved) |
+| Settlement | 2026-11-28T11:48:16Z | 2026-11-28T11:48:16Z |
 | Gate wait | – | – |
 
 ## Open questions (W10 / C1)
