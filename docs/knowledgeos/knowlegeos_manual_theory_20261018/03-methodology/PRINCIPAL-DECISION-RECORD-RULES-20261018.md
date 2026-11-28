@@ -1269,3 +1269,8 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - **D-T1** binds the Professor once sent (not yet reported); entered as working instruction K10.
   - **D-T2** is the GE's own task at the S0452 gate; added to K1.
   - D-T3 stays a later proposal.
+
+## Addendum 2026-11-28T07:43:34Z: D-T1 sent (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "sent" — for the D-T1 message the Governance Engineer gave, unchanged.
+- **In force for the Professor from receipt** (K10).
