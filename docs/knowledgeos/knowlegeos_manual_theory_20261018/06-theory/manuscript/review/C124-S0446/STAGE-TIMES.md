@@ -12,3 +12,6 @@
 - **AoT's reading** (§9.23.6): independent (no claim maps to an A_T member or the evidence-entry gap).
 - **C123 (§8.117, in review):** independent (no claim cites §8.117; §8.118.4 names S0443's line only as coverage). Re-check after C123 settles (W9).
 - **D-05, B-05:** independent.
+
+## Rework (W9)
+- After C123's settlement: §8.118.4's coverage line and the header's C123 dependency updated to the settled §8.117 C2. Checked against C123's lessons (removal against annulment, Ch. 1's axioms, settled findings on an asset): none applies to §8.118. Rework: 2026-11-28T07:35:50Z – 2026-11-28T07:39:12Z (tool time; settlement and rework run together).
