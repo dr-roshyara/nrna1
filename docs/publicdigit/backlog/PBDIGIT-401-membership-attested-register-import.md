@@ -1,6 +1,8 @@
 # PBDIGIT-401: membership entry by attested import of an existing register (MEM-16)
 
-**Status:** NEW (created 2026-11-21 by Session C; revised 2026-11-21 under the Principal's **Option A** ruling, review IR-P-03) · `NEEDS_BUSINESS_DECISION` · **Context:** Membership (with Identity for account linking) · **D-266 phase:** **S2. It does not depend on Organisation S4.** Official placement is a later, separate Organisation fact (PBDIGIT-403 S4-e) · **Not authorised.**
+**Status update (2026-11-28, Session A):** the Membership side of the attested import is built — **S-4 `RecordAttestedMembership` ACCEPTED (D-441)**, merged `60ce8d932` (design D-438, D-439, D-440; guide `developer_guide/membership/45_s4_record_attested_membership.md`). The questions below were since answered by D-387 … D-389, D-413, D-414 (Organisation coordinates the import, S-5; Membership owns the facts). **Remaining for this story:** S-5 (the coordinator) and the read side (S-2b, MEM-12), each with its own gate. *(Records correction of this framing: PBDIGIT-424.)*
+
+**Status (original):** NEW (created 2026-11-21 by Session C; revised 2026-11-21 under the Principal's **Option A** ruling, review IR-P-03) · `NEEDS_BUSINESS_DECISION` · **Context:** Membership (with Identity for account linking) · **D-266 phase:** **S2. It does not depend on Organisation S4.** Official placement is a later, separate Organisation fact (PBDIGIT-403 S4-e) · **Not authorised.**
 
 > **Option A (Principal ruling, 2026-11-21; not yet a D-number):**
 > - registration is a **Membership fact**; official placement is an **Organisation fact**;
