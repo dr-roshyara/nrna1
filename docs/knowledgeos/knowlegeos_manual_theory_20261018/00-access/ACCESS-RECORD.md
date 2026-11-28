@@ -720,3 +720,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
   - nothing uncommitted under `00-access/` or `06-theory/`;
   - the recent commit subjects are neutral.
 - **D-T2: PASS.** Ready for dispatch.
+
+## Entry 2026-11-28T10:20:28Z: consolidation S0428–S0452, key released after scoring
+- **Released by** the Governance Engineer once all six reports were saved and their hashes re-verified (A–E `af13d1ced`, integration `687e00912`): `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt`, copied unedited into the review folder, hashes equal to the sealing entry. **Blind 3 of 4** (P3 missed). Result: `PLANTED-GAP-RESULT.md`.
