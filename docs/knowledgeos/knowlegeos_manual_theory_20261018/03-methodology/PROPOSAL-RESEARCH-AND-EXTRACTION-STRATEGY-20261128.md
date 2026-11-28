@@ -183,3 +183,30 @@
 | 8 | **C8** what governs coverage | after C6 and C7 report |
 | 9 | **C9** saturation test | after C8 |
 | 10 | **C10** experiments | on evidence, one at a time |
+
+## 8. The final change points, for review
+
+*Added on the Principal's request ("include the final change points to review"). One row per change: what is done today, what would change, and what it touches. Mark each as approve, change or reject; nothing applies until approved and sent.*
+
+| # | Change point | Today | After the change | Touches | Kind | Phase |
+|---|---|---|---|---|---|---|
+| C1 | Continuous reading | Reading stops at every consolidation gate until the Principal answers | Reading continues through a gate that needs no decision, and while an unrelated question is pending; affected windows are named and wait | Working instruction W1 (new row) | operation | 1 |
+| C2 | Stage timing, and where each finding was found | Only overall start and stop times per source | Times per stage for 10 windows; each finding marked window, consolidation or both | Window records; per-window report (K2) | measurement | 1 |
+| C3 | Term-usage concordance | No check of how defined terms are used | 10–20 high-risk terms checked at each consolidation; inconsistent uses corrected with notes | Consolidation commissions; a new tool | additive check | 1 |
+| C4 | Mechanical checks (E2+) | Quotes, tags, undefined terms checked | Also § references, duplicate section numbers, settlement completeness | Step-8 tools | additive check | 1 |
+| C5 | Housekeeping (E3, E4) | Consolidation scope rebuilt by hand; 2–3 commits per window | Scope built from window records; two commits per window | Consolidation preparation; commits | administration | 1 |
+| C6 | Drift and absorption check | Not done | The GE compares blind inventories with draft dispositions, by type and over time; no re-reading | GE analysis only | measurement | 2 |
+| C7 | Knowledge-ledger shadow pilot | Knowledge exists only in book prose and inventories | 2–3 windows also produce a minimal structured ledger by the Professor and the blind reviewer; book unchanged | Window process during the pilot | experiment | 2 |
+| C8 | What governs coverage | Rulebook: every source whole, in index order | (a) unchanged, or (b) coverage is one measure of sufficiency; deferral allowed after a passed test | Rulebook §3 reading; RESEARCH-PURPOSE L80 | **method decision [D]** | 3 |
+| C9 | Two-stage saturation test | Not done | 80 sources, then up to 370, with a control group; thresholds fixed in advance; re-read cost stated | Reading order during the test | experiment | 3 |
+| C10 | Depth and synthesis experiments | Full review of every window; a book section per window | Shadow trials, one at a time: lighter review; sections only when theory changes; reading order; tiered depth | Review and book process | experiments | 4 |
+
+**Not proposed, after review:**
+- running theory turns in parallel as a separate stream: about one day of gain;
+- lighter review chosen by tag alone, and checks that fire only on a change of definition: either would have missed W-01;
+- a bundled multi-change block, and a stop on any disagreement with the book;
+- moving the frozen copies out of the repository;
+- larger windows beyond W3;
+- an active-learning ranking of sources.
+
+**Unchanged, under every change point:** full reading until C8; blind-first review; planted-gap tests; access rules (no corpus or book text to outside services); stop on critical findings; one writer; the Principal decides.
