@@ -5,7 +5,7 @@
 | Status | **The Governance Engineer's proposal**, on the Principal's request of 2026-11-28 ("now after analysing all prepare a document on what we can change to our current research and knowlege extraction strategy."). **It decides nothing.** Each change reaches the Principal as a separate decision, one at a time, with a copy-ready line. Under Rulebook v1.4 L45 ("Optimisation happens at fixed points, with each consolidation evaluation, on evidence"), the S0403–S0427 gate is the place to decide |
 | Inputs | Seven adviser outputs (DeepSeek ×2, ChatGPT ×4, Perplexity ×1) and their assessment, `ASSESSMENT-OF-DEEPSEEK-EFFICIENCY-REVIEW-20261128.md` §1–§9; `PAPER-READING-STRATEGY-AND-EFFICIENCY-20261111.md` (E1–E5); `RULEBOOK-v1.4.md`; `06-theory/RESEARCH-PURPOSE.md`; the read log and START-TIMES; the C112–C117 settlements; C115 W-01 |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[P]** proposal · **[D]** the Principal's decision · **[U]** unknown |
-| Revision | **v2 (2026-11-28)**, after an adviser review titled "Principal DDD Architect Review" (ChatGPT, pasted by the Principal; advisory, no lane role). Changed: C3, C5, C6, C7, C8, C9, §6, and the new §4a (conditions R1–R5). The GE's disagreements with that review are recorded first, in §9 |
+| Revision | **v2 (2026-11-28)**, after an adviser review titled "Principal DDD Architect Review" (ChatGPT, pasted by the Principal; advisory, no lane role). Changed: C3, C5, C6, C7, C8, C9, §6, and the new §4a (conditions R1–R5). The GE's disagreements with that review are recorded first, in §9. **v3 (2026-11-28):** the adviser's review of v2 accepted all four disagreements and asked for three clarifications, all agreed and applied: C1's dependency boundary, C3's three-part report, and C6's non-authority. R1–R5 are proposed as standing conditions for the whole efficiency initiative. The decision package is in §10 |
 
 ---
 
@@ -60,9 +60,16 @@
 - **What:** reading no longer waits at a consolidation that needs no decision, or while an unrelated question to the Principal is pending.
 - **Why [V]:** the calendar loss is idle days and waiting.
 - **Risk:** a pending answer could change text that later windows rely on. Those windows stop, and the report names them.
+- *(v3)* **The dependency boundary.** A window waits only if its draft would rely on something the pending question could change:
+  - a definition;
+  - a method rule;
+  - a theory or architecture decision;
+  - a reading of a source or of settled text that the question puts in doubt.
+
+  Before drafting each window, the Professor checks it against every open question and records "independent of Q-n", or "waits on Q-n" with the reason. **A question existing somewhere in the research does not stop unrelated windows.**
 - **Measure:** sources per calendar day; hours blocked.
-- **Copy-ready:**
-  > "From the S0403–S0427 consolidation on: when a consolidation settles with no critical finding and no question for the Principal, report and continue reading without waiting. While a question to the Principal is pending, reading also continues, except the windows that rely on the text or method the question concerns; the report names those windows. Critical findings and the other stop conditions still stop the work."
+- **Copy-ready (v3):**
+  > "From the S0403–S0427 consolidation on: when a consolidation settles with no critical finding and no question for the Principal, report and continue reading without waiting. While a question to the Principal is pending, reading also continues; a window waits only if its draft would rely on a definition, method rule, theory or architecture decision, or reading of a source or settled text that the pending question could change. Before each window, record 'independent of' or 'waits on' each open question, with the reason. Critical findings and the other stop conditions still stop the work. This replaces the gate stop in W1; W1 is otherwise unchanged."
 
 **C2. Stage timing (P4, with E5).**
 - **What:** for the next 10 windows, record timestamps for each stage: read/draft, step 1, step 2, settlement, gate wait. Also classify each finding as found at the window review, at the consolidation, or both (E5).
@@ -79,8 +86,12 @@
 - **Why [V]:** this is W-01's failure class, which no existing check covers.
 - **Risk:** false positives, which are recorded.
 - **Measure:** flags, confirmed drift, misses.
-- **Copy-ready:**
-  > "From the S0403–S0427 consolidation, a term-usage concordance: for 10–20 high-risk defined terms, starting with 'the identity link', a tool lists every use in the working book and the consolidation reviewers mark each as consistent, ambiguous, inconsistent or qualified against its definition; inconsistent uses get correction notes. False positives and misses are reported."
+- *(v3)* **Reported in three separate parts**, so that the search is not mistaken for a complete semantic audit:
+  1. **search coverage:** the terms, forms and synonyms searched, and the files covered;
+  2. **confirmed concordance findings:** what the reviewers verified among the listed uses;
+  3. **review-discovered drift:** problems found outside the tool's list.
+- **Copy-ready (v3):**
+  > "From the S0403–S0427 consolidation, a term-usage concordance: for 10–20 high-risk defined terms, starting with 'the identity link', a tool lists every use of the exact term, its inflections and its recorded synonyms in the working book, with file and line, and the consolidation reviewers mark each as consistent, ambiguous, inconsistent or qualified against its definition; inconsistent uses get correction notes. The report keeps three parts separate: what the tool searched, the findings confirmed among its listed uses, and any drift found outside its list. False positives are reported."
 
 **C4. Mechanical checks (E2, extended).**
 - **What:** before every review and settlement, a tool checks:
@@ -113,9 +124,10 @@
   - the limits of comparability: source kinds, window length, inventory format, role distribution, the theory's maturity and changes in vocabulary;
   - which differences are descriptive only.
 - **A change in the absorption rate is not, by itself, evidence of drift or of saturation.**
-- *(v2)* **Timing:** it changes no output and needs no new reading, so it can run during Phase 1 (see §9, disagreement 3).
-- **Copy-ready:**
-  > "The Governance Engineer compares the blind step-1 inventories of C89–C117 with each window's dispositions, reporting by type every idea the inventory treats as new and the draft files as restatement, and whether that rate changes over time. Report before any saturation test is designed."
+- *(v3)* **No authority.** The C6 analysis is descriptive and diagnostic. It does not establish saturation, does not certify the reliability of extraction, and does not authorize any reduction in reading, coverage or review depth. Those remain separate decisions for the Principal.
+- *(v2)* **Timing:** it changes no output and needs no new reading, so it can run during Phase 1 (see §9, disagreement 3; accepted by the adviser, v3).
+- **Copy-ready (v3; for the Governance Engineer, nothing to send to the Professor):**
+  > "The Governance Engineer compares the blind step-1 inventories of C89–C117 with each window's dispositions, reporting by type every idea the inventory treats as new and the draft files as restatement, and whether that rate changes over time, with the populations compared and the limits of comparability. The analysis is descriptive: it does not establish saturation, certify extraction reliability, or authorize any reduction in reading, coverage or review. Report before any saturation test is designed."
 
 **C7. Knowledge-ledger shadow pilot.**
 - **What:** for 2–3 windows, the Professor also writes a small structured ledger per source: location, unit text, a disposition in the book's existing vocabulary, and concept references. The blind reviewer writes the same format **before** seeing it. **The book, review and settlement are unchanged.**
@@ -296,3 +308,19 @@
 - C9 deferred, with its seven prerequisites;
 - the time figure as a planning estimate;
 - the conditions R1–R5 (§4a).
+
+## 10. The decision package (v3)
+
+*The adviser recommends "Approve Phase 1 + C6 now". These are the lines, unchanged from the sections above. Each takes effect only when the Principal approves it to the Governance Engineer, and, for the Professor's items, when it is sent.*
+
+| # | Change | To whom | Line |
+|---|---|---|---|
+| 1 | C1 continuous reading | Professor | C1, copy-ready (v3) |
+| 2 | C2 stage timing | Professor | C2, copy-ready |
+| 3 | C3 term-usage concordance | Professor (in the S0403–S0427 consolidation commissions) | C3, copy-ready (v3) |
+| 4 | C4 mechanical checks | Professor | C4, copy-ready |
+| 5 | C5 housekeeping | Professor | "Consolidation scope is built from the settled window records; a window normally has two commits, the draft with its step-8 record before the reviewer's step 1, and the settlement; what must hold is that every window can be reconstructed and traced; correction commits are allowed." |
+| 6 | C6 drift and absorption check | Governance Engineer | C6, copy-ready (v3) |
+| 7 | R1–R5 as standing conditions | both | "R1–R5 (§4a of the strategy proposal) apply to every change made under this efficiency initiative." |
+
+**Deferred, each a separate later decision:** C7 (after about 10 baseline windows), C8, C9, C10.
