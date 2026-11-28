@@ -1254,3 +1254,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Nature:** an additive measurement (R5), with no method change. **[V] Basis:** no remaining allowed source is byte-identical to an earlier one (sha256 column of `CORPUS-ALLOWED.tsv`, checked 2026-11-28), so repetition is near-duplication.
 - **Purpose:** with C2's stage timing, this gives evidence for the S0452 gate, where the GE will propose an agreement-gated review depth as a shadow trial (C10; not authorised).
 - **In force for the Professor from receipt.**
+
+## Addendum 2026-11-28T07:28:26Z: commission, the effects of project tooling and loaded context on the lane (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's commission "Response and Commission — EKS Research-Lane Impact and Review-Quality Analysis".
+- **Commission:** analysis and recommendation only. No change to settings, `CLAUDE.md`, CONTEXT, hooks, reviewer configuration, research tooling or the method.
+- **Delivered:** `03-methodology/ANALYSIS-TOOLING-AND-CONTEXT-EFFECTS-20261128.md`. It proposes D-T1 (a disclosure rule, measurement), D-T2 (a repository-state check before the S0452 reviewers) and D-T3 (a test, then a proposal after S0452). **None is in force.**
