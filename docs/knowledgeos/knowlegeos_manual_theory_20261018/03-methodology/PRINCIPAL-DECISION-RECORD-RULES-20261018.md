@@ -1274,3 +1274,12 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Principal (verbatim, to the Governance Engineer):** "sent" — for the D-T1 message the Governance Engineer gave, unchanged.
 - **In force for the Professor from receipt** (K10).
+
+## Addendum 2026-11-28T07:51:02Z: AoT reading (b), as fidelity, not granularity (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "approve and sent to professor"
+- **Approved and sent line:** "AoT reading: (b), as fidelity, not granularity: append-or-tombstone appends exactly the entry or entries the input carries and nothing else; it states nothing about how many entries an input carries (Question G / U3 stays open). Record that origin's record half for acts follows from it and that the evidence-entry gap closes; origin stays a premise for what does not follow; nothing removed from A_T."
+- **Basis:** §9.23.5 items 1 and 3, and §9.23.6 (settled turn 3, `449573011`, `faeed4742`). The book's evidence for (b): §9.10 L110; §9.19.4 L160. Th1's wording favours (a) "only weakly".
+- **The GE's change to the Professor's proposed line:** "the entry" became "the entry or entries", and a sentence was added that the reading fixes fidelity, not granularity. This keeps Question G / U3 open; turn 3's critical finding was treating one entry per input as decided.
+- **Open:** Question G / U3 (one entry per input), to be brought separately.
+- **In force for the Professor from receipt.**
