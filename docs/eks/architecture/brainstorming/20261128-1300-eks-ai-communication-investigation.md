@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **INVESTIGATION REPORT · REVISION 2 (corrected) · NOT A DECISION.** Read-only; nothing was built or changed |
-| **Revision history** | **2.1** (2026-11-28): closure-review fixes CL-6, CL-7, CL-11 (and the CL-10 wording), under the commission "EKS-102 Closure and Election Mapping Revision" (`20261128-1600-eks-102-closure-review.md`). **2** (2026-11-28): corrected against the independent review CR-1 … CR-17 (`20261128-1400-eks-102-independent-review.md`), under the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" (ACCEPT WITH CHANGES). **1:** `38b4f658b`, readable at that commit |
+| **Status** | **INVESTIGATION REPORT · REVISION 2.2 · ACCEPTED (second closure review) · NOT A DECISION.** Read-only; nothing was built or changed |
+| **Revision history** | **2.2** (2026-11-28): second-closure-review nits CM-12 (status, structure count, E-4 wording) and CM-13 (attribution source). **2.1** (2026-11-28): closure-review fixes CL-6, CL-7, CL-11 (and the CL-10 wording), under the commission "EKS-102 Closure and Election Mapping Revision" (`20261128-1600-eks-102-closure-review.md`). **2** (2026-11-28): corrected against the independent review CR-1 … CR-17 (`20261128-1400-eks-102-independent-review.md`), under the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" (ACCEPT WITH CHANGES). **1:** `38b4f658b`, readable at that commit |
 | **Principal disposition** | EKS-102 ACCEPT WITH CHANGES. The diagnosis is accepted subject to these corrections. No capability, no A′ change, no retrieval commission. Context-map correction: **proposal only** (`20261128-1500-pks-context-map-correction-proposal.md`) |
 | **Prepared by** | Claude Code (Opus 5.5), the EKS session. **Not independent** of EKS |
 | **Placement** | EKS proposal convention; `doc-placement` exit 2 (PENDING) |
@@ -92,7 +92,7 @@ Product session `1956815c` is the only session with product work in the window. 
 - **Context schema** `docs/knowledge/schema/bounded-contexts.yaml`: unchanged since `faa8d61e2` (**2026-06-27**).
   - **15 folders** under `app/Contexts/`; **10** are mapped, and an 11th key maps the root `app/Domain/Election`.
   - **Five are unmapped:** **Identity, Organisation, Platform, ReferenceGeography, Election**. All five were created **after** the schema (Election 2026-07-08; the others 2026-11-12 … 11-19).
-  - "Election" has three structures (`app/Contexts/Election`, `app/Contexts/Elections`, `app/Domain/Election`). Analysed in the proposal.
+  - "Election" has **six** related structures (`app/Application/Election`, `app/Models/Election`, `app/Domain/Election`, `app/Contexts/Election`, `app/Contexts/Elections`, `app/Domain/Voting`). Analysed in the proposal, revision 3.
 - **Packages:** 1 (Membership pilot; 16 decisions; non-authoritative; **19** record commits and rows behind at `b43fa9c1c`).
 - **Reusable parts noticed (not proposed):** `scripts/lib/EngineeringKnowledge/Capabilities/ReferenceIntegrity` reads markdown table rows behind a port (PHP).
 
@@ -108,7 +108,7 @@ Product session `1956815c` is the only session with product work in the window. 
 
 ## 4. Failure taxonomy and the observed cases
 
-**The seven categories.** The Principal's review of EKS-102 named five failure modes (1 … 5). The Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" §3 set all seven as the categories the report must use:
+**The seven categories.** **[P] Attributed to the Principal's text** (the Principal's messages in this session, 2026-11-28; not stored in the repository, CM-13): the Principal's review of EKS-102 ("Five distinct knowledge-system failure modes") named 1 … 5; the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" §3 ("Refine the diagnosis") listed all seven:
 1. knowledge absence;
 2. knowledge delivery failure;
 3. retrieval failure;
@@ -146,7 +146,7 @@ Product session `1956815c` is the only session with product work in the window. 
 | **A. More packages** | 2 delivery (curated sets) | S-4 used its briefing. *(Revision 1's "the D-388 omission is also a curation gap" is withdrawn (CL-6): the plan cited D-388, so a package would not have prevented that error)* | the first package's many revisions were a **first-time** cost (CR-15). Lookup stays limited to the curated set. Freshness decays (19 rows behind). EKS-99 HELD | not now; possibly for high-traffic contexts later |
 | **B. Governed retrieval** | 3 retrieval | five discovery subagents (141 calls) located decisions | **no observed error attributable to missing retrieval** (§4). It does not address category 4 or 5. A new capability (R-37/R-38) | **a candidate only.** No evidence-based threshold exists (CR-4). Any future proposal must keep provenance, the record's own status caveats, verbatim text, citing/superseding traceability, retrieval ≠ interpretation, proposal ≠ decision |
 | **C. Hybrid** | 2 + 3 | — | the largest scope | not now |
-| **D. Context-map correction** | 6 routing | five unmapped folders; S-3 probe | **a context-map decision, not a data patch** (CR-14): Election's three structures, owners, knowledge-lint vocabulary. **Not needed for B.** Applying it **during EKS-100** turns `UNRESOLVED_PATH` into `MISSING_PACKAGE` for those contexts, which changes the observed refusal reasons | **proposal only** (separate document); timing for the Principal |
+| **D. Context-map correction** | 6 routing | five unmapped folders; S-3 probe | **a context-map decision, not a data patch** (CR-14): Election's six related structures (proposal rev 3), owners, knowledge-lint vocabulary. **Not needed for B.** Applying it **during EKS-100** turns `UNRESOLVED_PATH` into `MISSING_PACKAGE` for those contexts, which **flips the EKS-100 E-4 value** ("refused for lack of a package": no → yes) for tasks such as S-3 | **proposal only** (separate document); **apply only after EKS-100 closes** |
 | **E. Existing mechanisms** | — | subagents work; instruction-carried steps are used | ~~amend A′ to skip uncovered contexts~~ **withdrawn (CR-5):** it would erase the refusal record that EKS-100 E-4 and the EKS-99 hold depend on, and drop A′ step 3's guard | **keep A′ and EKS-100 unchanged** |
 
 ## 7. Answers to the Principal's questions
