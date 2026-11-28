@@ -9,13 +9,12 @@
   - Baseline and transition rows recorded (`acb3847f3`).
   - Cohort 0/10: tasks enter after D-444. E-12 communication and P-6 added.
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
-- **EKS-102 closure:** report rev 2 + context-map proposal (`2ec6aa3e4`); closure review **ACCEPT WITH CHANGES** (`20261128-1600-eks-102-closure-review.md`).
-  - Report accepted.
-  - Proposal: four contexts accepted as a decision basis; the Election part returned. D-214 ratified the baseline; the 2026-08-01 AKT routing said "do not fix by adding a key"; deptrac/EM-ARCH-001 and `app/Domain/Voting` were omitted.
-  - Apply only after EKS-100 closes (S-3 is an open cohort task).
-  - **Awaiting the Principal;** then EKS-101.
-  - Verified: GB-4 was refused `MISSING_PACKAGE`.
-  - Verified: S-3 was refused `UNRESOLVED_PATH` because `bounded-contexts.yaml` has no Organisation, Identity, Platform or ReferenceGeography context.
+- **EKS-102 closure revision** (`4abb63708`): report rev 2.1 and proposal rev 2 (four contexts plus the Election/Voting mapping analysis). Second closure review (`20261128-1700-…`):
+  - report **ACCEPT**;
+  - four contexts **ACCEPT** (apply after EKS-100);
+  - Election mapping **ACCEPT WITH CHANGES**: CM-1 MAJOR, `app/Application/Election` (the lifecycle authority under ACCEPTED ADR_20260807_1500) is missing from the ARB question.
+  - Anonymity observation (`app/Domain/Voting` BallotCollection voter+selection): reported; Q-7, framing per CM-7.
+  - **Awaiting the Principal:** close EKS-102; fix CM-1 … CM-8 before routing to the ARB; then EKS-101.
 - **The GF97-1 interim rule still applies.** No push.
 
 ---
