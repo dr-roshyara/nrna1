@@ -39,7 +39,7 @@
 
 | # | Instruction | In force since | Record |
 |---|---|---|---|
-| K1 | **Planted-gap preparation off the critical path:** the GE prepares before the gate, builds and seals at the gate, runs the independent check without a separate go-ahead; the Principal hears the result before reviewers start *Amended 2026-11-28: from S0428–S0452 the protocol, scope, purpose, safeguards and evidentiary value go to the Principal for a decision before anything is commissioned or executed* | S0378–S0402 | 2026-11-03T02:42:46Z (S2); 2026-11-28T06:02:14Z |
+| K1 | **Planted-gap preparation off the critical path:** the GE prepares before the gate, builds and seals at the gate, runs the independent check without a separate go-ahead; the Principal hears the result before reviewers start *Amended 2026-11-28: from S0428–S0452 the protocol, scope, purpose, safeguards and evidentiary value go to the Principal for a decision before anything is commissioned or executed* *D-T2 (2026-11-28): before the S0452 reviewers start, the GE verifies and records that the repository state visible to them names no `00-access/` file and carries no lane signal* | S0378–S0402 | 2026-11-03T02:42:46Z (S2); 2026-11-28T06:02:14Z |
 | K2 | **Per-window report** of findings and misses, and restatement counts | S0353–S0377 on | 2026-11-03T01:32:13Z; 02:51:10Z |
 | K3 | **Chapter summaries** in `06-theory/manuscript/SUMMARIES/NN.SUMMARY.md` (metadata, never cited); block summaries for Ch. 8 and Ch. 9; checked only for chapters in scope | from S0378–S0402 | 2026-11-03T01:59:49Z |
 | K4 | **Themes list** `SUMMARIES/THEMES.md` (metadata; drafts cite sections) | S0353–S0377 on | 2026-11-03T02:51:10Z |
@@ -48,6 +48,7 @@
 | K7 | **Mechanical checks (C4):** § references resolve or are listed with a reason; no duplicate section identifiers; every reviewed window settled with a disposition for every finding; run before every review and settlement | next window on | 2026-11-28T05:35:44Z |
 | K8 | **Housekeeping (C5):** consolidation scope from settled window records; normally two commits per window (draft with step-8 record before step 1; settlement); reconstructable and traceable; correction commits allowed | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 | K9 | **Near-duplicate measurement:** per source, its highest text similarity to an earlier-read source (tool, percentage, naming that source); measurement only; distribution reported at S0428–S0452 | next window on (sent 2026-11-28) | 2026-11-28T07:10:36Z |
+| K10 | **Context disclosure (D-T1):** every lane review report opens with its starting context (instruction files, repository state, commit subjects, other prompts) and whether any was used; the Professor marks project-rule influence in drafts and settlements; measurement only | once sent (approved 2026-11-28) | 2026-11-28T07:37:38Z |
 | X1 | **Standing conditions R1–R5** for the efficiency initiative (ledger non-authoritative; extraction independence; fixed classification; reversibility; isolation of method changes): `PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §4a | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
 
 ## Chapter 10 and theory turns
@@ -73,3 +74,4 @@
 | 2026-11-28 | W1 amended; W10, K5–K8 and X1 added (efficiency package, sent) |
 | 2026-11-28 | K1 amended: the planted-gap test needs the Principal's decision before it is commissioned |
 | 2026-11-28 | K9 added: near-duplicate measurement (sent) |
+| 2026-11-28 | K10 added (context disclosure, D-T1); K1 carries D-T2 for S0452 |

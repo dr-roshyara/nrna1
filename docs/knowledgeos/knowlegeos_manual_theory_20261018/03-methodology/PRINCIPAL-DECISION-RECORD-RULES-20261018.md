@@ -1260,3 +1260,12 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's commission "Response and Commission — EKS Research-Lane Impact and Review-Quality Analysis".
 - **Commission:** analysis and recommendation only. No change to settings, `CLAUDE.md`, CONTEXT, hooks, reviewer configuration, research tooling or the method.
 - **Delivered:** `03-methodology/ANALYSIS-TOOLING-AND-CONTEXT-EFFECTS-20261128.md`. It proposes D-T1 (a disclosure rule, measurement), D-T2 (a repository-state check before the S0452 reviewers) and D-T3 (a test, then a proposal after S0452). **None is in force.**
+
+## Addendum 2026-11-28T07:37:38Z: D-T1 and D-T2 approved; D-T3 as planned (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's copy-ready decision: "Approve D-T1 and D-T2. D-T1 is approved as a measurement-only disclosure rule. Every lane review report must disclose its starting context, including instruction files, repository state, commit subjects and other relevant prompts, and state whether these were used. The Professor records any project-rule influence in drafts and settlements. D-T2 is approved for the S0452 planted-gap test only. Before reviewers start, the GE verifies and records that the repository state visible to reviewers exposes no 00-access/ filenames and carries no lane signal. D-T3 remains as planned … No tooling, instruction-file or reviewer-configuration change is authorised before that proposal is reviewed. No change to reading, research methodology, review depth or the current sequence."
+- **Basis:** `03-methodology/ANALYSIS-TOOLING-AND-CONTEXT-EFFECTS-20261128.md` (`f19dbaa7b`).
+- **Effects:**
+  - **D-T1** binds the Professor once sent (not yet reported); entered as working instruction K10.
+  - **D-T2** is the GE's own task at the S0452 gate; added to K1.
+  - D-T3 stays a later proposal.
