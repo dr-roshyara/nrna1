@@ -1,0 +1,21 @@
+# C137 (S0474–S0477): step-8 record and checks (K7), before W's step 1
+
+- **Sources:** S0474–S0477, each read whole and closed with `close_source.py` full. Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none.
+- **Order:** from `close_source.py --position`. S0477 closes the range S0453–S0477.
+- **Standing checks applied, with line evidence (§8.131 line numbers):**
+  - Pipelines, enumerated (C134–C135 lessons). Method: each source searched for accept/adopt/decide/decision/knowledge/canonical/persist/store/record transition/authori/select/promote/action/result and the classification words, and its arrow chains read; each flow ending in a result, acceptance, selection, storage, classification, decision or knowledge given a disposition. Count: 36 sites, 5 in S0474, 14 in S0475, 8 in S0476, 9 in S0477; disposed of at L64 (C1: 7), L88–100 (C2: 14) and L125 (C3: 15). *The first draft counted C3 as fourteen; corrected to fifteen before commit. Whether the enumeration is complete is for review.*
+  - A term read in its source's sense (C135 W-01): C1's "state" (L58); C2's "knowledge state" (L81).
+  - Placement (C135 W-04): no source places a mechanism in the kernel; S0475's estimator and stack are mapped as producers' content (C2).
+  - Open forks before closing sentences (C135 W-03): T9-14 and T9-08 at L8 and L119.
+  - Homes cited for what they say (C135 W-09): §8.95 C1 L33 for "history is the record"; §9.20 L78 for the transition map; §8.87 C4 for confidence.
+  - The sources' tensions, within and across files (C135 W-02): L20 onward.
+  - Values and decisions: C1 (the loop), C2 (§8.120 C1; §8.126 C2).
+  - Authorization against Q3: no grant claim; recommend against authorise mapped to A1 (C2).
+  - Stored state against §9.20 Th3: C1 (the summary as a cache), C2 (persisted transitions).
+  - Axis check (C133): C1's Q1 at an earlier valid time; no evidential valid time is claimed.
+  - The vacuous case: the sources state no must-never rule set for a core; not reached.
+  - Relation kinds by kind: C2 ("depends on"), C3 (relationships).
+  - Persons by role: the stochastic-control book's author is not named in §8.131.
+  - Sections cited, never THEMES.
+- **Project-rule influence (D-T1):** none on content (L10).
+- **Mechanical checks:** `mechanical_checks.py --files 08.131`: 118 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.131`: no tier-A term first in 08.131.
