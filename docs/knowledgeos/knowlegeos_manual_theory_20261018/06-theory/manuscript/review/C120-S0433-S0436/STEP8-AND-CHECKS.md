@@ -22,3 +22,6 @@
 - **K7 (`mechanical_checks.py --files <§8.114>`):** § references 60 resolved, 0 unresolved; duplicate section and subsection numbers 0.
 - **R2, R3:** to run with the step-1 brief; R3 proposed: none.
 - **Outside authors:** the books' authors by role.
+
+## Rework (W9)
+Corrected after C119's settlement (`1d9facd58`), before this brief, 2026-11-28T06:18:23Z–2026-11-28T06:18:51Z (tool time): S0433's bridge rule given C119's two readings (as an admission guard decided against, T9-20; as a display rule a new version g, the Principal's), in the home table, §8.114.1 item 1, C1's heading and Int, §8.114.4 and the index row; §8.114.3's mapping to §8.113 C2 restated as settled. C119's lesson applied: the settled sentences §8.114 paraphrases re-read (§9.15 R6 L127; §8.97 C3; §8.111 C1 L28 and C2; §9.22.6 with D-05 as clarified); every claim heading splits report and mapping.

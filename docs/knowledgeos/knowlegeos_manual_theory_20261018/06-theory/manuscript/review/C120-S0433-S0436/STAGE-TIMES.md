@@ -3,7 +3,7 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (read + draft) | 2026-11-28T06:01:56Z | 2026-11-28T06:06:57Z |
-| Reviewer step 1 | | |
+| Reviewer step 1 | 2026-11-28T06:18:51Z | |
 | Reviewer step 2 | | |
 | Settlement | | |
 | Gate wait | – | – |
