@@ -146,3 +146,21 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
 - **Not met:** §5a start condition (1), "the stage-1 package is being prepared". **§5a does not start** until it is.
 - **Not decided here:** the adoption of a mission (T0-02); any kernel specification or Constitution; any file grant (I-009: decided file by file at the stage-1 package); stage 1; any change to the Architect's mandate or scope; implementation.
 - **Notification:** recorded here, which the Architect's start command reads first; a copy-ready notice given to the Principal for the Architect's session, delivered only when the Principal confirms.
+
+### I-015 (2026-11-28T06:40:08Z): the bridge reactivated, Option B (software-blueprint investigation)
+
+- **Principal (adopted by reference, 2026-11-28):** the Principal pasted an adviser's analysis containing "Principal Decision — Reactivation of the KnowledgeOS Implementation Bridge. Decision: Accept Option B — Refresh the existing implementation bridge", with the instruction to the Governance Engineer: "If you agree with the prompt follow." The GE agrees.
+- **Basis:** `knowlegeos_manual_theory_20261018/03-methodology/INVESTIGATION-SOFTWARE-BLUEPRINT-20261128.md` (`bb11b1e21`): the bridge has stalled at stages 0 and 0b since 2026-10-31.
+- **Authorised:**
+  1. The GE re-bases `IMPLEMENTATION-CANDIDATES-S0200.md` on the current book (Ch. 9 incl. §9.18–§9.22, Ch. 10, the decisions since 2026-10-29, D-05, the W-01 repair). It keeps source traceability and the stability levels, separates research-supported candidates (S1 and above) from speculative ones (S0), and submits the list for the Professor's confirmation.
+  2. After theory turn 3 settles, the Ch. 10 revision turn (T10-17–T10-21) is scheduled, closing with a baseline version.
+  3. The GE updates this record and the track's state.
+  4. The Verification Auditor's planned rerun is done against that baseline, under its mandate.
+- **Boundaries:**
+  - no new stream or blueprint artifact;
+  - no amendment to the Rulebook, the Research Purpose or the working instructions;
+  - theory turns and C1 reading keep priority;
+  - **stage 1 stays a separate Principal decision**;
+  - no reference model, tactical design or code;
+  - completing the refresh opens no later stage.
+- **GE's own gap recorded:** this record and the state were not kept between 2026-10-31 and 2026-11-28.
