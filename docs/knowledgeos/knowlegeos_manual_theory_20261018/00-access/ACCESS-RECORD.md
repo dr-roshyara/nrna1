@@ -683,3 +683,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **Minor (A6), reported by the Professor:** at step 2 reviewer A ran one `grep -rn` over its own scratch copy of allowed files; recorded, no stop. B's full report taken from its transcript (hand-back was a summary).
 - **Critical findings C-01, C-02:** v2 reflects both (A_T named as premises; rows 2, 7, 8, 10a re-marked) [V, read in §9.22 v2].
 - **Observation [I]:** the settlement took about 2.5 min for 49 findings (2 critical) and a 272-line rewrite; the draft 143 lines in about 3 min. The record does not show phase minutes; nothing found wrong in the dispositions checked.
+
+## Entry 2026-11-28T05:52:42Z: C6 analysis (GE-commissioned helper): a minor access deviation, recorded under A6
+- **What:** one of the helper's coders ran a line count using a `*.md` wildcard inside single window review folders. This counted the lines of BRIEF, STEP8 and STOP-W01 files, which were outside the helper's file list. Their content was neither shown nor used.
+- **Not touched:** no corpus source, nothing in `00-access/`, no planted-gap or frozen-copy file, no git history, nothing sent to an outside service.
+- **Disposition:** minor (A6). Recorded; no stop; nothing relied on.
