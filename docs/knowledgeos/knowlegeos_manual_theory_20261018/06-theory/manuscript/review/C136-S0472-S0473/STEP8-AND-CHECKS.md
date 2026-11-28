@@ -17,3 +17,7 @@
 - **Project-rule influence (D-T1):** none on content; one identifier homonym (EP-nn) recorded at L9.
 - **Mechanical checks:** `mechanical_checks.py --files 08.130`: 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.130`: no tier-A term first in 08.130.
 - **Rework after C135's settlement (W9, before W's step 1):** header (L5); lineage across files (L21); §8.95 C5 re-homed to §8.87 C4 (C1; §8.130.3); inference as a governed domain capability, placement (L87; C135 W-04); G9's admission sense and S0473's "before adoption" (L84–85); role tags of the subdomains, the flexibility ladder and the domain-capability line (§8.130.3; C135 W-05). Open forks checked (C135 W-03): no closing sentence on versions or supersession; T9-21 one voice (§8.130.4).
+- **Settlement (W-06): the enumerated sites, one per line** (dispositions in §8.130 C1–C3, v2):
+  - S0472: L42–69; L351–363; L566–574; L636–639; L1071–1097; L1159–1173; L1204–1212; L1274–1284 *(added at review)*; L1288–1294; L1367–1375; L1407–1423; L1607; L1646–1660; L1758–1776; L1788–1826; L1834–1851; L1863–1881; L2097–2149; L2228–2239; L2245. *Twenty.*
+  - S0473: L45–61; L222; L382; L458–463; L701–702; L767–783; L797–811; L1008–1014; L1068–1071; L1083–1093; L1179–1191; L1214–1226; L1283; L1320–1328; L1402–1411; L1459; L1534–1578; L1596–1618; L1628–1650; L1666–1682; L1696. *Twenty-one; four (L1008–1014, L1083–1093, L1179–1191, L1402–1411) named at review.*
+  - *The draft's "nineteen / seventeen" had no list and did not reconcile (W-06).*

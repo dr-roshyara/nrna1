@@ -4,6 +4,7 @@
 |---|---|---|
 | Reading (S0474's start to S0477's close; `close_source.py` events) | 2026-11-28T12:47:28Z | see READ-LOG |
 | Drafting (to the draft's commit; during C136's review, W9) | | 2026-11-28T12:52:13Z |
+| Rework (W9, after C136's settlement) | 2026-11-28T13:38:13Z | 2026-11-28T13:41:52Z |
 | Reviewer step 1 | | |
 | Reviewer step 2 | | |
 | Settlement | | |
@@ -13,7 +14,7 @@
 
 ## Open questions (W10 / C1)
 - **Item 3 (ii), enforcement (§9.23.6):** independent.
-- **C136 (§8.130, in review):** §8.131 does not cite §8.130. Re-check after C136 settles (W9).
+- **C136 (§8.130):** settled; §8.131 reworked against its lessons before step 1 (W9). §8.131 cites §8.130 C1 for the "canonical" homonym only.
 - **D-05:** independent. **T10-11:** C1's sufficiency of the record holds with covers and the link as given.
 - **T9-14, T9-08:** checked, not decided (C3).
 - **Consolidation:** S0477 closes the range S0453–S0477 (S0458 and S0461 not on the allowed list); `close_source.py` reports 23 of 25 read in order.

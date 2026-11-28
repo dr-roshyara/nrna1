@@ -2,20 +2,29 @@
 
 - **Sources:** S0474–S0477, each read whole and closed with `close_source.py` full. Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none.
 - **Order:** from `close_source.py --position`. S0477 closes the range S0453–S0477.
+- **Pipelines, enumerated (C134–C136 lessons; the list is the enumeration).** Method: each source searched for accept/adopt/decide/decision/knowledge/canonical/persist/store/record transition/authori/select/promote/action/result and the classification words, and its arrow chains read; each flow ending in a result, acceptance, selection, storage, classification, decision or knowledge given a disposition (§8.131 line numbers in brackets).
+  - S0474 (5): L69 [L64]; L79–95 [L64]; L117–133 [L64]; L141–155 [L64]; L163 [L64].
+  - S0475 (14): L63–71 [L88ff]; L91–99 [L88ff]; L113–121 [L88ff]; L149–161 [L88ff]; L203–210 [L88ff]; L237–243 [L88ff]; L489–496 [L88ff]; L534–540 [L88ff]; L665–675 [L88ff]; L703–717 [L88ff]; L741–751 [L88ff]; L765–798 [L88ff]; L852–876 [L88ff]; L880 [L88ff].
+  - S0476 (8): L153–162 [L64]; L793–834 [L64]; L328–346 [L126]; L446–458 [L126]; L494–501 [L126]; L606 [L126]; L697–736 [L126]; L840 [L126].
+  - S0477 (9): L436–447; L492–506; L510; L532–551; L561–575; L688–702; L722–768; L899–924; L962–987 [all L126].
+  - *36 in all. The first draft counted C3 as fourteen; corrected to fifteen before commit. Flows ending in inference alone are not listed (none in these sources ends in inference alone without a further decision or knowledge node). Whether the list is complete is for review.*
 - **Standing checks applied, with line evidence (§8.131 line numbers):**
-  - Pipelines, enumerated (C134–C135 lessons). Method: each source searched for accept/adopt/decide/decision/knowledge/canonical/persist/store/record transition/authori/select/promote/action/result and the classification words, and its arrow chains read; each flow ending in a result, acceptance, selection, storage, classification, decision or knowledge given a disposition. Count: 36 sites, 5 in S0474, 14 in S0475, 8 in S0476, 9 in S0477; disposed of at L64 (C1: 7), L88–100 (C2: 14) and L125 (C3: 15). *The first draft counted C3 as fourteen; corrected to fifteen before commit. Whether the enumeration is complete is for review.*
   - A term read in its source's sense (C135 W-01): C1's "state" (L58); C2's "knowledge state" (L81).
-  - Placement (C135 W-04): no source places a mechanism in the kernel; S0475's estimator and stack are mapped as producers' content (C2).
-  - Open forks before closing sentences (C135 W-03): T9-14 and T9-08 at L8 and L119.
-  - Homes cited for what they say (C135 W-09): §8.95 C1 L33 for "history is the record"; §9.20 L78 for the transition map; §8.87 C4 for confidence.
-  - The sources' tensions, within and across files (C135 W-02): L20 onward.
+  - A settled section that already decided the case (C136 W-01): §8.122 C1 for a producer's representation (L119) and a producer's recorded summary (L58).
+  - A home's scope (C136): Th3 and CON-0141 for the kernel's own derived values only (L58, L119).
+  - Placement (C135 W-04): no source places a mechanism in the kernel; S0475's estimator and stack are producers' content (C2).
+  - Open forks before closing sentences (C135 W-03): T9-14 and T9-08 at L8 and L120.
+  - Homes cited for what they say (C135 W-09): §8.95 C1 L33 for "history is the record" (L60); §9.20 L78; §8.87 C4.
+  - The sources' tensions within and across files (C135 W-02): L20 onward; one voice with S0469–S0473 through S0474's handover (L15, L19; C136 W-11).
+  - The vacuous case (C136 W-05): L101 (S0475's must-nevers through O1–O4 and Q1).
+  - Agreement and common-mode error (C136 W-08): §8.06 C2 at C2's stability bullet.
   - Values and decisions: C1 (the loop), C2 (§8.120 C1; §8.126 C2).
   - Authorization against Q3: no grant claim; recommend against authorise mapped to A1 (C2).
-  - Stored state against §9.20 Th3: C1 (the summary as a cache), C2 (persisted transitions).
-  - Axis check (C133): C1's Q1 at an earlier valid time; no evidential valid time is claimed.
-  - The vacuous case: the sources state no must-never rule set for a core; not reached.
+  - Stored state against §9.20 Th3: C1, C2.
+  - Axis check (C133): C1's Q1 at an earlier valid time; no evidential valid time claimed.
   - Relation kinds by kind: C2 ("depends on"), C3 (relationships).
   - Persons by role: the stochastic-control book's author is not named in §8.131.
   - Sections cited, never THEMES.
 - **Project-rule influence (D-T1):** none on content (L10).
-- **Mechanical checks:** `mechanical_checks.py --files 08.131`: 118 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.131`: no tier-A term first in 08.131.
+- **Mechanical checks:** `mechanical_checks.py --files 08.131`: 0 unresolved; dups 0 (after the rework). `undefined_terms.py --no-corpus --scope 08.131`: no tier-A term first in 08.131.
+- **Rework after C136's settlement (W9, before W's step 1):** header (L3, L5); lineage (L15, L19); C1 (L58); C2 (stability bullet; L101, the trivial case); C3 (L119, invariance split); the title, the C3 heading, the index row and the map line.
