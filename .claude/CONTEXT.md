@@ -1,6 +1,22 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 3 delivered; independent review ACCEPT WITH CHANGES (CURRENT)
+## 📍 UPDATE (2026-11-28, EKS): EKS is in evaluation mode; three items await the Principal (CURRENT)
+
+- **Strategy (the Principal, accepted):** keep EKS and freeze expansion; PublicDigit delivery is the proving ground.
+- **EKS-99:** HELD pending evidence.
+- **EKS-100** (impact observation): AUTHORISED and IN PROGRESS.
+  - Document: `docs/eks/evaluation/20261128-eks-impact-observation.md`.
+  - Baseline and transition rows recorded (`acb3847f3`).
+  - Cohort 0/10: tasks enter after D-444. E-12 communication and P-6 added.
+- **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
+- **EKS-102** (EKS–AI knowledge communication investigation): the Principal's priority. **Plan revision 2 awaiting review.**
+  - Verified: GB-4 was refused `MISSING_PACKAGE`.
+  - Verified: S-3 was refused `UNRESOLVED_PATH` because `bounded-contexts.yaml` has no Organisation, Identity, Platform or ReferenceGeography context.
+- **The GF97-1 interim rule still applies.** No push.
+
+---
+
+## 📍 UPDATE (2026-11-28, EKS): EKS-99 Q1 revision 3 delivered; independent review ACCEPT WITH CHANGES (superseded by the entry above)
 
 - **The Principal returned revision 2 in full.** Revision 3: `549a74223`. Review: `docs/eks/architecture/brainstorming/20261128-1000-eks-99-q1-revision-3-independent-review.md`.
 - **New MAJOR findings:**
