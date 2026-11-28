@@ -1,6 +1,6 @@
 # PBDIGIT-428: Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded
 
-**Status:** NEW (created 2026-11-28 by Session A) · **discovery only: no code, no implementation authorised** · **Context:** Deliberation / Forum (owner, as already decided; confirmed by the inventory) · **Origin:** the Principal DDD Architect's review "PublicDigit Forum — DDD Discovery, Democratic Deliberation & Idea-to-Agenda" and the operating-protocol response (2026-11-28), both adopted by the Principal; run **in parallel with S-3** (the Principal, 2026-11-28: "Both in parallel") · **Minimum journey:** the root Forum is the last step (D-423, D-442).
+**Status:** NEW (created 2026-11-28 by Session A) · **RE-SCOPED 2026-11-28 by the Principal ("R1 decision gate (Recommended)"): a root-Forum R1 decision gate, not a new discovery — gate plan `docs/plans/20261128-1103-forum-r1-decision-gate-plan.md` (CANDIDATE); the review's idea → agenda material goes to PBDIGIT-347 as input** · **no code, no implementation authorised** · **Context:** Deliberation / Forum (owner, as already decided; confirmed by the inventory) · **Origin:** the Principal DDD Architect's review "PublicDigit Forum — DDD Discovery, Democratic Deliberation & Idea-to-Agenda" and the operating-protocol response (2026-11-28), both adopted by the Principal; run **in parallel with S-3** (the Principal, 2026-11-28: "Both in parallel") · **Minimum journey:** the root Forum is the last step (D-423, D-442).
 
 ## Why
 The Forum should be PublicDigit's **deliberative engine**: members learn, discuss, develop ideas and prepare matters for legitimate formal decision. Earlier work decided the Forum's structure and access (about 40 decisions mention the Forum or Deliberation). It did not fully discover the Forum as a democratic deliberation capability, or the boundary between deliberation and formal decision-making. Building the root Forum without that discovery risks:
@@ -33,8 +33,9 @@ Its deliverables:
 
 ## Progress
 - [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit428-forum-canonical-discovery-inventory.md`): F-01, F-02, F-07, F-10 (for R1) and F-12 COVERED; F-03 … F-06, F-08, F-09, F-11 PARTIAL; no Deliberation code exists. **An earlier discovery story exists: PBDIGIT-347** (hybrid forum; Q-D1 … Q-D5 open). Ten tensions found, two of which block a root-Forum R1 design (D-423 (3) "read-only first" undecided against "knowledge-sharing"; D-423's exclusion of moderation infrastructure against D-150 / D-158 / D-167). **Scope re-set awaits the Principal** (no plan written).
-- [ ] Discovery plan (EP-01) → the Principal's review and approval
-- [ ] Slice 1 discovery record → independent review → the Principal's decisions (D-numbers)
+- [x] Gate plan written (Q-F1 … Q-F4, each with options and a recommendation)
+- [ ] The Principal's answers → one D-number → records actions (§6 of the plan) → story done
+- ~~Slice 1 discovery record~~ (superseded by the re-scope; the existing decisions already cover it)
 
 ## Acceptance
 - An inventory-grounded discovery record, with every claim cited and decided rules kept apart from proposals.
