@@ -44,7 +44,10 @@ final readonly class RecordPersonHandler
             $name = $command->name === null ? null : PersonName::fromString($command->name);
             $number = $command->memberNumber === null ? null : MemberNumber::fromString($command->memberNumber);
             $contact = $command->contactEmail === null ? null : ContactEmail::fromString($command->contactEmail);
-            if (($command->importPackage === null) !== ($command->importRow === null)) {
+            // S3I-2: the registrar's reserved key is never a caller's — refused before any lookup, so a replay can never
+            // return the registrar's record (plan §7: RecordPerson never yields founding:registrar)
+            if ($key->value() === PersonRecord::REGISTRAR_RECORDING_KEY
+                || ($command->importPackage === null) !== ($command->importRow === null)) {
                 return PersonCommandResult::of(O::InvalidInput);
             }
             $origin = $command->importPackage === null ? null : ImportOrigin::of($command->importPackage, (string) $command->importRow);

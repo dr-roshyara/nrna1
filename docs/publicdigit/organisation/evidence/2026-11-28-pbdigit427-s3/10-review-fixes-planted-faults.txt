@@ -1,0 +1,8 @@
+# 10 review follow-up planted faults (deliberate Edit, caught, restored)
+== F10 (RecordPerson's reserved-key guard removed; the Domain guard remains) and F11 (no retry in ReferenceCompletion) — unit ==
+1) Application\ImplementationReviewFollowUpTest::test_the_registrars_reserved_key_is_refused_before_adoption_s3i2
+1) Application\ImplementationReviewFollowUpTest::test_the_reserved_key_never_returns_the_registrars_record_s3i2
+2) Application\ImplementationReviewFollowUpTest::test_a_reference_save_raced_by_a_contact_change_is_retried_once_s3i3
+Tests: 57, Assertions: 164, Errors: 1, Failures: 2.
+== F10, F11 restored; grep finds no planted fault; probe file gone ==
+(S3I-5's probe: see 08 — not caught before the fix, caught after, then removed.)

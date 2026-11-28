@@ -111,20 +111,29 @@ final class PostgresPersonRecordRepository implements PersonRecordRepository
             });
         } catch (QueryException $e) {
             if ((string) ($e->errorInfo[0] ?? $e->getCode()) === '23505') {
-                $message = $e->getMessage();
-                if (str_contains($message, 'org_person_records_ref_unique')) {
-                    throw new PersonRecordIntegrityFailure('Two person records would carry the same issued reference.', 0, $e);
-                }
-                throw new PersonRecordConflict(match (true) {
-                    str_contains($message, 'org_member_numbers_number_pk') => PersonRecordConflictKind::MemberNumberTaken,
-                    str_contains($message, 'org_member_numbers_one_per_record') => PersonRecordConflictKind::StaleVersion,
-                    default => PersonRecordConflictKind::AlreadyRecorded,
-                }, $e);
+                // S3I-1: the constraint is read from the SERVER's first message line and matched exactly — never by
+                // searching the whole message, which also carries the bound values (payload text) and the DETAIL line
+                $kind = match (self::violatedConstraint($e)) {
+                    'org_member_numbers_number_pk' => PersonRecordConflictKind::MemberNumberTaken,
+                    'org_member_numbers_one_per_record' => PersonRecordConflictKind::StaleVersion,
+                    'org_person_records_pk', 'org_person_records_key_unique', 'org_person_records_origin_unique' => PersonRecordConflictKind::AlreadyRecorded,
+                    'org_person_records_ref_unique' => throw new PersonRecordIntegrityFailure('Two person records would carry the same issued reference.', 0, $e),
+                    default => throw new PersonRecordIntegrityFailure('A unique rule this store does not know refused the write (fail closed).', 0, $e),
+                };
+                throw new PersonRecordConflict($kind, $e);
             }
             throw new PersonStoreUnavailable('The person store cannot be written.', 0, $e);
         } catch (\PDOException $e) {
             throw new PersonStoreUnavailable('The person store cannot be written.', 0, $e);
         }
+    }
+
+    /** The constraint named in the server's own first line ('ERROR:  duplicate key value violates unique constraint "…"'), or null. */
+    private static function violatedConstraint(QueryException $e): ?string
+    {
+        $first = strtok((string) ($e->errorInfo[2] ?? ''), "\n");
+
+        return is_string($first) && preg_match('/^ERROR:\s+duplicate key value violates unique constraint "([a-z0-9_]+)"$/', $first, $m) === 1 ? $m[1] : null;
     }
 
     /** @param list<string> $bindings */

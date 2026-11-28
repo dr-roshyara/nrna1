@@ -17,7 +17,7 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  * S-3 (D-446 Q-S3-5 a; D-389, D-392 (5)): Organisation's PersonReferences port answered by IDENTITY's own application
  * service IssueReference — never by Identity's tables. The consumer-owned-port pattern of Platform's
  * IdentityFoundingRegistrar (D-433 Q-4), accepted by D-446 as meeting D-389's "published ports" for this operation;
- * recorded in the architecture-ratchet baseline under D-446 and guarded by OrganisationIdentityBoundaryTest.
+ * recorded in the architecture-ratchet baseline under D-446 and guarded by OrganisationPersonRecordBoundaryTest.
  * IdentityUnavailable becomes Organisation's PersonReferenceUnavailable: the record waits; no R is invented.
  */
 final class IdentityPersonReferences implements PersonReferences

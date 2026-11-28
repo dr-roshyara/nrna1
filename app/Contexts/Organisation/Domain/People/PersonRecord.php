@@ -43,6 +43,9 @@ final class PersonRecord
         if ($entry->isFoundingRegistrar()) {
             throw new PersonRecordRefused('The founding registrar\'s entry is adopted, never recorded (D-446 Q-S3-6).');
         }
+        if ($key->value() === self::REGISTRAR_RECORDING_KEY) {
+            throw new PersonRecordRefused('The registrar\'s recording key is reserved for adoption (D-447, S3I-2).');
+        }
 
         return new self($organisation, $entry, $key, $name, $number, $contact, $contact === null ? null : ContactSource::RecordPerson, $origin, null);
     }

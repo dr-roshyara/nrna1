@@ -41,6 +41,7 @@ final readonly class IssuePersonReferenceHandler
             ReferenceCompletion::ISSUED => PersonCommandResult::forRecord(O::Issued, $record),
             ReferenceCompletion::ALREADY_HAD => PersonCommandResult::forRecord(O::AlreadyIssued, $record),
             ReferenceCompletion::IDENTITY_UNAVAILABLE => PersonCommandResult::forRecord(O::IdentityUnavailable, $stored->record),
+            ReferenceCompletion::CONCURRENT_CHANGE => PersonCommandResult::of(O::ConcurrentChange),   // S3I-3: retryable, correctly named
             default => PersonCommandResult::of(O::StoreUnavailable),
         };
     }

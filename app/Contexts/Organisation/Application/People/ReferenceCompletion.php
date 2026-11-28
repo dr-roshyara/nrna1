@@ -23,6 +23,7 @@ final readonly class ReferenceCompletion
     public const ALREADY_HAD = 'already-had';
     public const IDENTITY_UNAVAILABLE = 'identity-unavailable';
     public const STORE_UNAVAILABLE = 'store-unavailable';
+    public const CONCURRENT_CHANGE = 'concurrent-change';
 
     public function __construct(private PersonRecordRepository $repository, private PersonReferences $references)
     {
@@ -47,24 +48,42 @@ final readonly class ReferenceCompletion
         } catch (PersonReferenceUnavailable) {
             return [$stored->record, self::IDENTITY_UNAVAILABLE];
         }
-        $record = $stored->record;
-        $record->attachPersonRef($ref);
-        try {
-            $this->repository->save($record, $stored->version);
-        } catch (PersonRecordConflict) {
-            // a concurrent completion stored R first (Identity's R for this entry is the same R): read what is stored
+        // S3I-3: a stale version (a concurrent completion, or a concurrent contact change) is re-read; if R is not yet
+        // stored, the save is retried ONCE on the fresh version; if it loses again → concurrent-change (never "store
+        // unavailable"). Identity's R for this entry is the same R on every call (idempotent issuance).
+        $current = $stored;
+        for ($attempt = 1; ; $attempt++) {
+            $record = $current->record;
+            $record->attachPersonRef($ref);
             try {
-                $now = $this->repository->find($organisation, $entry);
+                $this->repository->save($record, $current->version);
+
+                return [$record, self::ISSUED];
+            } catch (PersonRecordConflict) {
+                try {
+                    $now = $this->repository->find($organisation, $entry);
+                } catch (PersonStoreUnavailable) {
+                    return [self::withoutReference($current->record), self::STORE_UNAVAILABLE];
+                }
+                if ($now === null) {
+                    return [null, self::STORE_UNAVAILABLE];
+                }
+                if ($now->record->personRef() !== null) {
+                    return [$now->record, self::ALREADY_HAD];
+                }
+                if ($attempt >= 2) {
+                    return [$now->record, self::CONCURRENT_CHANGE];
+                }
+                $current = $now;
             } catch (PersonStoreUnavailable) {
-                return [$stored->record, self::STORE_UNAVAILABLE];
+                return [self::withoutReference($record), self::STORE_UNAVAILABLE];
             }
-
-            return $now !== null && $now->record->personRef() !== null ? [$now->record, self::ALREADY_HAD] : [$now?->record, self::STORE_UNAVAILABLE];
-        } catch (PersonStoreUnavailable) {
-            return [PersonRecord::reconstitute($record->organisation(), $record->entry(), $record->recordingKey(), $record->name(), $record->memberNumber(),
-                $record->contactEmail(), $record->contactSource(), $record->importOrigin(), null), self::STORE_UNAVAILABLE];
         }
+    }
 
-        return [$record, self::ISSUED];
+    private static function withoutReference(PersonRecord $record): PersonRecord
+    {
+        return PersonRecord::reconstitute($record->organisation(), $record->entry(), $record->recordingKey(), $record->name(), $record->memberNumber(),
+            $record->contactEmail(), $record->contactSource(), $record->importOrigin(), null);
     }
 }

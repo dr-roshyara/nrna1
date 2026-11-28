@@ -37,6 +37,11 @@ final readonly class AdoptFoundingRegistrarEntryHandler
                     if ($conflict->kind !== PersonRecordConflictKind::AlreadyRecorded) {
                         throw $conflict;
                     }
+                    // S3I-2: a concurrent adoption explains the conflict only if the registrar's record now exists;
+                    // anything else (e.g. the reserved key held by another record) is an integrity failure — fail closed
+                    if ($this->repository->find($organisation, $entry) === null) {
+                        throw new PersonRecordIntegrityFailure('The registrar\'s reserved recording key is held by another record.', 0, $conflict);
+                    }
                 }
             }
         } catch (PersonStoreUnavailable) {
@@ -47,7 +52,8 @@ final readonly class AdoptFoundingRegistrarEntryHandler
             return PersonCommandResult::of(O::StoreUnavailable);
         }
         if (!$created) {
-            return PersonCommandResult::forRecord(O::AlreadyAdopted, $record);
+            // S3I-4: a replay says whether R is still pending
+            return PersonCommandResult::forRecord($record->personRef() === null ? O::AdoptedReferencePending : O::AlreadyAdopted, $record);
         }
 
         return $status === ReferenceCompletion::ISSUED || $status === ReferenceCompletion::ALREADY_HAD

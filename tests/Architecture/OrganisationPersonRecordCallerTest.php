@@ -15,7 +15,14 @@ final class OrganisationPersonRecordCallerTest extends TestCase
 {
     private const HANDLERS = ['RecordPersonHandler', 'IssuePersonReferenceHandler', 'SetContactEmailHandler', 'AssignMemberNumberHandler', 'AdoptFoundingRegistrarEntryHandler'];
 
-    private const ALLOWED_DIR = 'app/Contexts/Organisation/Application/People/';
+    /** S3I-5: exactly the five handler files (each names only itself) — not the whole directory, where S-5's coordinator may land */
+    private const ALLOWED = [
+        'app/Contexts/Organisation/Application/People/RecordPersonHandler.php',
+        'app/Contexts/Organisation/Application/People/IssuePersonReferenceHandler.php',
+        'app/Contexts/Organisation/Application/People/SetContactEmailHandler.php',
+        'app/Contexts/Organisation/Application/People/AssignMemberNumberHandler.php',
+        'app/Contexts/Organisation/Application/People/AdoptFoundingRegistrarEntryHandler.php',
+    ];
 
     public function test_nothing_in_app_or_routes_calls_s3s_commands_before_s5(): void
     {
@@ -28,7 +35,7 @@ final class OrganisationPersonRecordCallerTest extends TestCase
                     continue;
                 }
                 $path = substr($file->getPathname(), strlen($root) + 1);
-                if (str_starts_with($path, self::ALLOWED_DIR)) {
+                if (in_array($path, self::ALLOWED, true)) {
                     continue;
                 }
                 $code = '';

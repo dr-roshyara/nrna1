@@ -1,0 +1,28 @@
+# 09 review follow-up GREEN
+## Unit (57)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+.........................................................         57 / 57 (100%)
+Time: 00:00.026, Memory: 14.00 MB
+OK (57 tests, 170 assertions)
+
+## PostgreSQL (22; the single deprecation is the pre-existing harness one)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDD                                            22 / 22 (100%)
+
+Time: 00:40.623, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 22, Assertions: 86, Deprecations: 1.
+
+## Architecture (S-3 guards, ratchet unchanged at 219 / 286)
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+Runtime:       PHP 8.5.11
+...............................                                   31 / 31 (100%)
+Time: 00:01.835, Memory: 18.00 MB
+OK (31 tests, 1585 assertions)
