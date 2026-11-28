@@ -3,8 +3,8 @@
 | Stage | Start (UTC) | End (UTC) |
 |---|---|---|
 | Drafting (reading and drafting; tool time from S0448's start) | 2026-11-28T07:39:35Z | 2026-11-28T07:41:32Z |
-| Reviewer step 1 | 2026-11-28T07:52:10Z | |
-| Reviewer step 2 | | |
+| Reviewer step 1 | 2026-11-28T07:52:10Z | 2026-11-28T07:54:51Z |
+| Reviewer step 2 | 2026-11-28T07:54:56Z | |
 | Settlement | | |
 | Gate wait | – | – |
 
