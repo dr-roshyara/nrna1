@@ -52,6 +52,7 @@
 | Method, binding and evidence | §1.11; §6.1 | ✓ (CON-0072, CON-0075) |
 | Capabilities are not kernel operators | §9.3 C4 (CON-0111) | ✓ (restricted) |
 | "Kernel" as a homonym (F14) | §6.1 C4; §6.4 C6 | recorded |
+| **"Not built" as a homonym (D-4, consolidation S0403–S0427; convention recorded before the S0428–S0452 consolidation, for its check):** "not implemented in the estate" (§8.26 C6) against "no operation or field in D" (§8.104 C3) | §8.26 C6; §8.104 C3; §8.105 L32 (the qualified form, for "no counterpart") | **convention:** new text writes "not built in the estate" or "not built in D" (or "no field in D"), as in §8.112–§8.120; settled lines are not swept (a sweep needs its own commission) |
 | Contexts, types, splits, admission | §6.2–6.4 | ~ |
 | No second authoritative home (CON-0139 ✗ as "never copies"); the direction law: applications → kernel only | §6.6 C1, C8 | ~ (C12; direction law a candidate for deliverable 3) |
 | Owned vs preserved invariants: a candidate test for boundary question 2 | §6.5 C2 (CON-0132) | ~ (T3) |
