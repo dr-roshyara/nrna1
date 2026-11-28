@@ -2,12 +2,54 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's review** |
+| **Status** | **CANDIDATE, REVISION 2: awaiting the Principal's review.** Revision 2 (2026-11-28) re-scopes to the Principal's "EKS–AI Knowledge Communication Investigation", with the PublicDigit developer's experience as primary evidence (§0) |
 | **Story** | `docs/knowledgeos/backlog/EKS-102-eks-ai-communication-investigation.md` |
 | **Risk tier** | read-only investigation and documents → R0 |
 | **Baseline** | HEAD `f76f7e99f` |
 
 Engineering briefing: skipped — not a product change (a read-only EKS investigation)
+
+## 0. Revision 2: the developer's evidence and the refined question
+
+**The refined objective (the Principal, accepted):** determine whether the current package-dependent briefing is sufficient for real PublicDigit development, or whether EKS lacks an effective, governed knowledge interaction and retrieval capability. **Investigation only.**
+
+**Primary evidence, verified at HEAD `1daac8caa`** (`briefing.jsonl` and the plans' `Engineering briefing:` lines):
+
+| When (UTC) | Work | Outcome | Precise cause [VERIFIED] |
+|---|---|---|---|
+| 11-27 21:46, 21:54 | S-4 (Membership) gate and design | **briefing** (pilot) | the only context with a package |
+| 11-28 07:17 | GB-4 (Governance), cited by two plans | **refused `MISSING_PACKAGE`** | `app/Contexts/Governance` **is** in the schema, but no package covers it |
+| 11-28 (plan 1103) | Forum R1 decision gate (Deliberation) | **skipped** | decision-only work: a **correct skip under A′**, not a failure. "No package covers Deliberation" is also stated |
+| 11-28 10:09 | S-3 (Organisation) | **refused `UNRESOLVED_PATH`** | **not a package problem:** the product schema `docs/knowledge/schema/bounded-contexts.yaml` has **no context for `app/Contexts/Organisation`**. 15 folders exist under `app/Contexts/`; **Identity, Organisation, Platform and ReferenceGeography** have no `code_path` |
+
+**Diagnosis [INFERRED]:** of four product attempts since activation, two delivered (Membership only) and two were dead ends. The two dead ends have **different causes**:
+- a **knowledge-coverage** gap (no Governance package);
+- a **routing** gap in the product's own context schema (Organisation unmapped).
+
+The second is a **PKS input gap**, not an EKS design flaw. That distinction is exactly what this investigation must make for every case.
+
+**The developer's written report** (the Principal's source) is **not in the repository**. The investigation asks the Principal for its text, or locates it read-only in the session transcripts (Q-2).
+
+**Additional disagreements and cautions:**
+
+| # | Point | Position |
+|---|---|---|
+| C-6 | **"Why a package, when the knowledge exists in the repository?" has a recorded answer** | S2/DEC-1 introduced packages because the decision record is a **484 KB log with no structured status or supersession** (G-2), with an unresolved authority conflict (K-1). A raw retrieval would hand agents proposed, superseded or provisional rows without telling them apart. The investigation must test that reason against the evidence; it must not assume packages are unnecessary, nor that they are required |
+| C-7 | **Not every refusal is the same failure** | Each case is classified as: knowledge coverage / routing (product schema) / retrieval / communication / correct skip. The Organisation case suggests some fixes are **product data (PKS)**, not EKS architecture |
+| C-8 | **A mandatory step that is usually a dead end costs trust** | A′ makes the attempt mandatory at L1. If most product contexts refuse, agents learn to treat it as ritual. The investigation reports this cost. **Any change to A′ is a separate Principal decision** |
+| C-9 | **Do not answer missing packages with more packages** (the Principal) | Agreed. The options compared include (a) packages per context, (b) governed retrieval over the existing records with provenance and status caveats, (c) a hybrid where packages are curated views and retrieval is the default door, (d) product-schema fixes only. Each is judged on the real cases |
+
+**Revised questions** (in addition to Q-1 … Q-10 in §2):
+- **Q-11:** for each observed case, which knowledge did the developer actually use, where did it come from, and could EKS have served it with provenance?
+- **Q-12:** is package-dependent delivery a **deliberate requirement** (S2, DEC-1, EKS-80), and what risk does it control?
+- **Q-13:** what is the **minimum communication contract** that would have turned GB-4 and S-3 into useful answers without weakening authority and provenance?
+- **Q-14:** which gaps are **PKS data** (schema, packages) and which are **EKS capability**?
+
+**Constraints (the Principal):**
+- no implementation, methodology change, hook or configuration change;
+- no package creation and no EKS-99 expansion;
+- no architecture decision without Principal approval;
+- repository evidence plus the developer's actual experience.
 
 ## 1. Senior DDD Architect review of the assessment
 
@@ -83,7 +125,8 @@ Two columns are added, both within the approved rules (sourced or Principal-only
 ## 7. Open questions (Principal)
 - ~~Q-1~~ **Applied:** the EKS-100 amendment (E-12, P-6) follows the recommendation the Principal accepted ("add a small observation … to EKS-100"), committed with this plan. The Principal may still adjust the wording.
 - **Q-2:** approve read-only use of local session transcripts as evidence (as in EKS-76)?
-- **Q-3:** order of work. EKS-101 (LCOM4 decision) and EKS-102 are both awaiting plan review. Proposed: EKS-101 first (a decision the Principal has already authorised and the named gap), then EKS-102.
+- **Q-3:** order of work. The Principal now prioritises this investigation "over further EKS expansion". EKS-101 is a decision, not expansion, and is independent. **Proposed:** EKS-102 first (the Principal's priority), EKS-101 next; or both in parallel, since they touch different files.
+- **Q-4:** the developer's written report: provide its text, or approve locating it in the transcripts (with Q-2)?
 
 ## 8. Next actions
 The Principal reviews this plan (and EKS-101's). On approval: T-0 … T-5.

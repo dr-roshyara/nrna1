@@ -1,9 +1,13 @@
-# EKS-102 — EKS ↔ AI communication: investigation of what exists (read-only; nothing is built)
+# EKS-102 — EKS–AI knowledge communication investigation: is package-dependent briefing sufficient for real PublicDigit work? (read-only; nothing is built)
 
 - **Raised:** 2026-11-28.
 - **Source:** the Principal's assessment "The missing piece may be the communication mechanism between EKS and the AI engineering agent" (2026-11-28, accepted). It proposes the five-function loop (delivery, request, resolution, feedback, governed evolution) and its ten questions, and says: "investigation, not the next feature to build".
 - **Class:** investigation (read-only). **Not a capability story.** It is recorded as a backlog item because the repository rule requires discovered work to be tracked ("Discovered work never becomes a sentence in a reply"), not because anything is to be built.
-- **Status:** **PLANNED · PLAN AWAITING PRINCIPAL REVIEW** (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
+- **Re-scoped (2026-11-28):** the Principal's "EKS–AI Knowledge Communication Investigation", prioritised over further EKS expansion, with the PublicDigit developer's experience as primary evidence:
+  - GB-4 `MISSING_PACKAGE`;
+  - the Forum gate skipped;
+  - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
+- **Status:** **PLANNED · PLAN (REVISION 2) AWAITING PRINCIPAL REVIEW** (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
