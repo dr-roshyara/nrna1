@@ -7,7 +7,7 @@
   - GB-4 `MISSING_PACKAGE`;
   - the Forum gate skipped;
   - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
-- **Status:** **CLOSURE PENDING THE PRINCIPAL.** The final closure review (`20261128-1800-eks-102-final-closure-review.md`) found the closure "NOT READY yet, but two bounded actions make it ready": the CF-1 amendment (or the Principal making it a precondition of routing Q-4), and the bookkeeping, now done. Current status only; the history is in the "Closure history" section below.
+- **Status:** **DONE · CLOSED** (2026-11-28, by the Principal's act: "Authorise the CF-1 amendment, then close EKS-102"). The CF-1 amendment was made in proposal rev 3.1. **Closing record:** report rev 2.2 (`20261128-1300-…`) and the context-map proposal rev 3.1 (`20261128-1500-…`). **Carried forward, not done here:** the four contexts (apply after EKS-100 closes; Q-2, Q-6); the ARB question §3.7 (ready; **routing needs a separate Principal act**, Q-4); Q-3; Q-5; Q-7; CF-2 … CF-13 (not enacted). Next: EKS-101.
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
@@ -61,6 +61,7 @@ Answer the Principal's ten questions with evidence. Separate **knowledge**, **de
 | Report rev 2.1 + proposal rev 2 | `4abb63708` | second closure review (CM) `20261128-1700-…`: report ACCEPT; §2 ACCEPT; Election ACCEPT WITH CHANGES (CM-1 MAJOR) |
 | Report rev 2.2 + proposal rev 3 | `c7a704089` | final closure review (CF) `20261128-1800-…`: report ACCEPT; §2 ACCEPT; Election ACCEPT WITH CHANGES (CF-1 MAJOR: live ballot store missing); bookkeeping incomplete |
 | EKS-101 handover | `065711593` (plan §10) | ACCEPT |
-| Bookkeeping | this commit | session log, CONTEXT, index, this section; report status relabelled (CF-7) |
+| Bookkeeping | `ec68ea719` | session log, CONTEXT, index, this section; report status relabelled (CF-7) |
+| CF-1 amendment + **closure** | proposal rev 3.1 (this commit) | the Principal: "Authorise the CF-1 amendment, then close EKS-102". **CLOSED** |
 
 **Not enacted, awaiting the Principal:** CF-1 … CF-5 and CF-8 … CF-13 (content amendments to the proposal and report).

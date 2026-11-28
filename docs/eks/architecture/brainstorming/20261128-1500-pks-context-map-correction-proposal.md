@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **PROPOSAL · REVISION 3 · NOT APPLIED · NOT RATIFIED.** Revision 3 (2026-11-28) answers the second closure review (`20261128-1700-eks-102-second-closure-review.md`, CM-1 … CM-15), under the commission "EKS-102 Final Closure and EKS-101 Handover". **The ARB question (§3.7) is ready for routing; it has not been routed** |
+| **Status** | **PROPOSAL · REVISION 3.1 · NOT APPLIED · NOT RATIFIED.** Revision 3.1 (2026-11-28): the CF-1 amendment authorised by the Principal ("Authorise the CF-1 amendment, then close EKS-102"); the live ballot store is added to §3.3, §3.4 (6), §3.5 Q2 and ARB questions 4–5. Revision 3 (2026-11-28) answers the second closure review (`20261128-1700-eks-102-second-closure-review.md`, CM-1 … CM-15), under the commission "EKS-102 Final Closure and EKS-101 Handover". **The ARB question (§3.7) is ready for routing; it has not been routed** |
 | **History** | revision 2: `4abb63708` · revision 1: `2ec6aa3e4` |
 | **Principal disposition so far** | §2 (four contexts) accepted as a decision basis; **applied only after EKS-100 closes**. §3 (Election/Voting) accepted with changes, which this revision makes |
 | **Subject** | `docs/knowledge/schema/bounded-contexts.yaml`: PKS vocabulary, owned by the Knowledge Manager (OWNERS) |
@@ -25,6 +25,7 @@
 | CM-10 | ADR_1722 "UNDECIDED" is at l.290 |
 | CM-11 | The hexagonal baseline's "rev3" premise is checked (§3.4 (1)) |
 | CM-15 | lint l.462 and schema l.116–121 are noted (§2.3) |
+| **CF-1 (MAJOR; rev 3.1)** | The live ballot store is added. The test's "Election-owned" classification of the ballot store is recorded as conflict §3.4 (6). ARB Q4 is non-exhaustive, and Q5 asks how the test relates to D-214. CF-2 … CF-13 are not enacted (not authorised) |
 
 ## 1. Current state [V]
 - **The schema:** 12 keys, unchanged since `faa8d61e2` (2026-06-27). It has one `code_path` string per key (EKS `parse_context_map`, `domain/briefing.py:260–276`). Its header "Mirrors the real bounded contexts in app/Contexts/ …" is no longer true.
@@ -107,6 +108,7 @@
 | **`app/Domain/Election`** | 109 files, 41 commits; from 2025-09 | referenced by 74 `app/` files | **[V]** The lifecycle domain (StateMachine, Constitution, Events, Replay, Services/ElectionLifecycleEngine port), **and** `Security` (68 namespace declarations). **[I]** Security covers voting-session security and trust (trust, legitimacy, device and IP evidence, divergence ledgers), including a `BallotAuthorization` part (CM-6). D-289: "Election is the live production system" [V] |
 | **`app/Contexts/Election`** | 100 files, 15 commits; 2026-07-08 → 2026-08-19 | referenced by 1 `app/` file (AuditCleanup), 39 test files; reads `App\Models\Election` (3) | **[V]** The greenfield Election context:<br>• deptrac paths and layers (ADR-T7, **Accepted**);<br>• GreenfieldCoreArchitectureTest;<br>• PushB loop "Election reacts" (**FROZEN**);<br>• PB-004 (CLOSED);<br>• EM-ARCH-001 Model A operating core (**APPROVED PO/ARB**);<br>• **EM-ARCH-002 boundary authorised by the PO/ARB** ("Scope: Application orchestration only. Frozen Model A Domain Core unchanged … **No lifecycle ownership.**", registration l.7);<br>• EM-IMPL-001 OperatingCore baseline (56 files, ratified registration);<br>• WP-7 EPW (R-66 ACCEPTED).<br>**Its own ACL docblock disclaims lifecycle ownership** (`LegacyElectionExistenceAdapter.php:14–15`) |
 | **`app/Contexts/Elections`** | 82 files, 24 commits; 2026-05-18 → 2026-10-26 | referenced by 19 `app/` files; uses `App\Domain\Election` (14 uses in 11 files) | **[V]** Electorate side (voter assignment, admission, eligibility, entitlement) and `Domain/Ballot` validation and cast authorisation. The schema key `elections` covers it. Governed by tests (VotingEntitlementSinglePointTest, VoterAdmissionDomainPurityTest). ADR_1722 l.193 (PROPOSED): not the Election BC "absent an explicit ADR" |
+| **Live ballot store** (supporting; CF-1): `App\Models\Vote`, `Result`, `BaseVote`, `BaseResult`, `Code`, the Demo variants (`DemoVote`, `DemoResult`, `DemoCode`); the `votes`, `results` and `codes` tables; `app/Services/Voting` (7 files); `app/Services/RealVotingService.php`; `VoteController`, `Demo/DemoVoteController`, `DeligateVoteController` | — | **[V]** `use App\Models\Vote;` in 20 `app/` files, `Result` in 9, `Code` in 16 | **[V] Where anonymous ballots are actually stored and cast today.** `BaseVote.php` l.22 and l.45: "NO user_id in database (votes are anonymous!)". **[V]** MembershipElectionBoundaryTest l.65–77 classes these tables and models as **"Election-owned"**, while D-214 assigns ballots to **Voting** (§3.4 (6)). No ratified or accepted document places them in a context. **[I]** This is where the ADR-T11 anonymity invariant is exercised in production |
 | **`app/Domain/Voting`** | 19 files, 1 commit (2026-05-11) | **no `app/` importer**; 3 test files | **[V]** A voting and quorum engine (`VotingEngine`, `QuorumCalculator`, quorum rules) and a "governance semantic" layer. **No authority associates it with either context.** **[I]** Its purpose (anonymous ballots vs named organ votes) is undetermined (§3.6) |
 
 ### 3.4 Conflicts and ambiguities [V/I]
@@ -120,12 +122,13 @@
 3. **Tests versus placement.** MembershipElectionBoundaryTest treats `Contexts/Election`, `Contexts/Elections` and `Domain/Election` (and the `votes`/`results` tables) as "Election-owned". It does not include `Application/Election`. The placement ADR is PROPOSED.
 4. **Classification labels.** The schema key `election` ("root domain", maturity "core") and the portal hub ("The core domain") vs D-211: Voting is Core, Election lifecycle is Supporting.
 5. **Registry vs deptrac.** The deptrac-governed context has no key; the lifecycle authority (`Application/Election`) is in no registry key.
+6. **The ballot store vs the ratified Voting context (CF-1).** **[V]** MembershipElectionBoundaryTest (l.65–77) classes the `votes`, `results` and `codes` tables, and `Vote`, `Result`, `BaseVote`, `Code` and their Demo variants, as "Election-owned". **[V]** D-214 assigns ballots to **Voting**, a distinct Core context. **[I]** The test encodes a pre-D-214 boundary reading for the ballot store; which governs the store's mapping is for the ARB.
 
 ### 3.5 The ten questions
 | # | Question | Answer |
 |---|---|---|
 | 1 | Ratified contexts | Election (lifecycle) and Voting (anonymous ballots), D-214 [V] |
-| 2 | Structures associated with each | **Election lifecycle authority:** `Application/Election` (facade, engine; ADR_20260807_1500 ACCEPTED), over `Domain/Election` and `Models/Election`. **Election greenfield (operating core, reaction, committee, EPW):** `Contexts/Election`, which disclaims lifecycle ownership. **Electorate:** `Contexts/Elections`. **Ballot / voting-related functions:** `Contexts/Elections/Domain/Ballot`, `Application/Election/BallotAuthorization`, `Domain/Election/Security` (part). **Voting context:** no structure is associated by any authority. `Domain/Voting`: undetermined |
+| 2 | Structures associated with each | **Election lifecycle authority:** `Application/Election` (facade, engine; ADR_20260807_1500 ACCEPTED), over `Domain/Election` and `Models/Election`. **Election greenfield (operating core, reaction, committee, EPW):** `Contexts/Election`, which disclaims lifecycle ownership. **Electorate:** `Contexts/Elections`. **Ballot / voting-related functions:** the **live ballot store** (`Models\Vote`, `Result`, `Code` and their tables; `Services/Voting`; `RealVotingService`; the vote controllers), `Contexts/Elections/Domain/Ballot`, `Application/Election/BallotAuthorization`, `Domain/Election/Security` (part). **Voting context:** no structure is associated with it by any ratified or accepted document. The ballot store is classed "Election-owned" by a test (§3.4 (6)). `Domain/Voting`: undetermined |
 | 3 | Evidence | §3.3 |
 | 4 | Ambiguous | conflicts §3.4 (1) to (3); the home of ballot functions; `Domain/Voting` |
 | 5 | Legacy / transitional / greenfield | `Models/Election`: legacy model, live. `Application/Election` and `Domain/Election`: live lifecycle (D-289). `Contexts/Election`: greenfield. `Contexts/Elections`: live, test-governed. `Domain/Voting`: unreferenced |
@@ -149,8 +152,8 @@
 > 1. Which of `app/Application/Election`, `app/Domain/Election`, `app/Models/Election`, `app/Contexts/Election` and `app/Contexts/Elections` implement the **Election** bounded context?
 > 2. Where does election-lifecycle authority currently reside? Is ADR_20260807_1500 (ACCEPTED: the `ElectionLifecycle` facade is the single source of truth) the governing statement, and how does it relate to `Contexts/Election`'s authorised boundary ('No lifecycle ownership') and the hexagonal baseline §11?
 > 3. Which structures are implementation, legacy, transitional or compatibility structures?
-> 4. Where do the ballot- and voting-related functions reside today (`Contexts/Elections/Domain/Ballot`, `Application/Election/BallotAuthorization`, parts of `Domain/Election/Security`)?
-> 5. Which of those functions belong to **Voting** under D-214?
+> 4. Where do the ballot- and voting-related functions reside today? The list is non-exhaustive: the **live ballot store** (`App\Models\Vote`, `Result`, `BaseVote`, `Code` and Demo variants; the `votes`, `results` and `codes` tables; `app/Services/Voting`; `RealVotingService`; the vote controllers), `Contexts/Elections/Domain/Ballot`, `Application/Election/BallotAuthorization`, parts of `Domain/Election/Security`.
+> 5. Which of those functions belong to **Voting** under D-214, given that `MembershipElectionBoundaryTest` currently classes the ballot store as Election-owned?
 > 6. What is the architectural status and purpose of `app/Domain/Voting` (anonymous ballots, or named organ votes)?
 > 7. How should the identified structures be mapped once decided? (The **PKS vocabulary representation** then follows as a Knowledge Manager decision, subject to the Principal. It is not asked of the ARB, CM-8.)"
 

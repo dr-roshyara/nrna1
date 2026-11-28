@@ -9,12 +9,9 @@
   - Baseline and transition rows recorded (`acb3847f3`).
   - Cohort 0/10: tasks enter after D-444. E-12 communication and P-6 added.
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
-- **EKS-102 final closure** (`c7a704089`: proposal rev 3, report rev 2.2; `065711593`: EKS-101 handover in plan §10). Final review (`20261128-1800-…`):
-  - report ACCEPT (Principal acceptance pending);
-  - four contexts ACCEPT (apply after EKS-100);
-  - Election ACCEPT WITH CHANGES. **CF-1 MAJOR:** the live ballot store (`Models\Vote`, `Result`, `Code`, the `votes`/`results` tables, `Services/Voting`) is missing from the ARB ballot questions.
-  - The ARB question is ready and **not routed**.
-  - **Awaiting the Principal:** close EKS-102 (CF-1 amendment, or make it a precondition of routing Q-4); Q-4; Q-7; then approve the EKS-101 plan (Q-1, Q-2).
+- **EKS-102: DONE · CLOSED** (2026-11-28, by the Principal's act). CF-1 amended in proposal rev 3.1: the live ballot store is in the ARB question.
+  - **Carried forward:** the four contexts (apply after EKS-100 closes; Q-2, Q-6); the ARB question §3.7 (ready; **routing needs a separate Principal act**, Q-4); Q-3, Q-5, Q-7; CF-2 … CF-13 (not enacted).
+- **Next: EKS-101** (canonical LCOM4, D-S3-4). Its plan is CANDIDATE; the handover is in plan §10. **The Principal answers plan Q-1 (method, incl. read-only PHP unit tests) and Q-2 (code set) before T-1.**
 - **The GF97-1 interim rule still applies.** No push.
 
 ---
