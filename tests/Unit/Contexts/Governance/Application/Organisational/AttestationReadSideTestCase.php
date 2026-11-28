@@ -52,6 +52,7 @@ abstract class AttestationReadSideTestCase extends TestCase
     protected int $knowledgeCalls = 0;
     protected int $resolutionReads = 0;
     protected bool $closed = true;
+    protected int $boundaryStep = 0;
 
     protected function setUp(): void
     {
@@ -63,22 +64,27 @@ abstract class AttestationReadSideTestCase extends TestCase
         return TenantId::fromString($org);
     }
 
-    /** The knowledge boundary: closed (1_005 ≥ 1_000) unless $this->closed is false; counts every close-then-read. */
+    /**
+     * The knowledge boundary: closed (1_005 ≥ 1_000) unless $this->closed is false; counts every close-then-read. With
+     * $this->boundaryStep > 0, every further close moves closedThrough on by that step (GB4-2: later questions, later boundaries).
+     */
     protected function knowledge(): KnowledgeBoundaryQuery
     {
         $calls = &$this->knowledgeCalls;
         $closed = &$this->closed;
+        $step = &$this->boundaryStep;
 
-        return new KnowledgeBoundaryQuery(new class ($calls, $closed) implements GovernanceKnowledge {
-            public function __construct(private int &$calls, private bool &$closed)
+        return new KnowledgeBoundaryQuery(new class ($calls, $closed, $step) implements GovernanceKnowledge {
+            public function __construct(private int &$calls, private bool &$closed, private int &$step)
             {
             }
 
             public function closeThenRead(TenantId $organisation): BoundaryReading
             {
                 $this->calls++;
+                $through = 1_005 + ($this->calls - 1) * $this->step;
 
-                return new BoundaryReading(1_000, $this->closed ? 1_005 : 999);
+                return new BoundaryReading(1_000, $this->closed ? $through : 999);
             }
         });
     }
@@ -99,7 +105,29 @@ abstract class AttestationReadSideTestCase extends TestCase
 
                 return $this->inner->findResolution($organisation, $id);
             }
+
+            public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
+            {
+                $this->reads++;
+
+                return $this->inner->findResolutionsAttestingPackage($organisation, $package);
+            }
         };
+    }
+
+    /**
+     * GB-4 (PBDIGIT-425): records a further resolution with one attest part, through the domain's own recording rules.
+     *
+     * @param array<string, mixed> $override fields replacing the six attested fields (D-398); GB4-1 tests store a non-string package
+     */
+    protected function recordAttestation(string $resolution, string $part = 'p-att', array $override = [], int $decisionDay = 40, int $effectiveOn = 41,
+        string $org = self::ORG, ?CompetenceEvaluation $evaluation = null): void
+    {
+        $organ = $this->organ($org);
+        $recorded = Resolution::record(ResolutionId::fromString($resolution), self::t($org), $organ->id(), self::sitting($decisionDay), Day::of($decisionDay),
+            ['evidence:procedure-1'], PersonRef::fromString('P-registrar'), PositionId::fromString('registrar'),
+            [Part::of(PartId::fromString($part), PartType::AttestRegisterPackage, array_replace(self::attestation(), $override), Day::of($effectiveOn), $evaluation ?? self::workedOut())], $organ);
+        $this->commit($org, organs: [$organ], resolutions: [$recorded]);
     }
 
     protected function organ(string $org = self::ORG): Organ

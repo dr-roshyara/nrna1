@@ -1,0 +1,11 @@
+# 02 GREEN — unit 18; Governance unit suite: 777 tests, the 13 errors are the legacy GeoUnit tests that boot Laravel (identical count on the main tree: 759 tests, 13 errors); no existing C-1/C-2 test fails
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..................                                                18 / 18 (100%)
+
+Time: 00:00.024, Memory: 14.00 MB
+
+OK (18 tests, 192 assertions)
+Tests: 777, Assertions: 14108, Errors: 13, Deprecations: 4.

@@ -1,0 +1,14 @@
+# 03 PostgreSQL (isolated harness) — 8 green on their first run: the adapter was written with the unit GREEN, so this is verification; proof is the planted faults (05)
+# CORRECTION (independent review GB4-3, 2026-11-28): no planted fault in 05 was run against this PostgreSQL suite, so "proof is the planted faults (05)" overstated it for this layer. PostgreSQL-level faults F2 and F3 were run afterwards and caught: see 10.
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDD                                                            8 / 8 (100%)
+
+Time: 00:20.763, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 8, Assertions: 21, Deprecations: 1.

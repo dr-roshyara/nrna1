@@ -73,6 +73,12 @@ final class RoutedGovernanceStore implements OrganRepository, PositionRepository
         return $this->on($organisation)->findResolution($organisation, $id);
     }
 
+    /** GB-4: on the routed organisation's own database only (another organisation raises, as findResolution does). */
+    public function findResolutionsAttestingPackage(TenantId $organisation, string $package): array
+    {
+        return $this->on($organisation)->findResolutionsAttestingPackage($organisation, $package);
+    }
+
     public function findFoundingRegistrar(TenantId $organisation): ?FoundingRegistrar
     {
         return $this->on($organisation)->findFoundingRegistrar($organisation);

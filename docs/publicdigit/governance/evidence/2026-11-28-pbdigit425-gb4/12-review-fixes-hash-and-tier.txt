@@ -1,0 +1,13 @@
+# 12 tested-code hash after the review fixes (git diff e136866ca over the working tree, roots app tests config database resources; no untracked files in those roots) and the fix's risk tier
+sha256: aecd7db14d257418ab0c95555edd4e5fa4f7c9fa374a0d53668f27c013e7515e  -
+(verify after commit: git diff e136866ca HEAD -- app tests config database resources | sha256sum)
+Risk tier: R2 (plan required (EP-01))
+  R2  app/Contexts/Governance/Application/Organisational/PackageAttestationReader.php  ← domain or application layer of a bounded context  [app/Contexts/*/Application/**]
+  R2  tests/Architecture/GovernancePackageAttestationsReadTest.php  ← architecture fitness functions and invariant guards  [tests/Architecture/**]
+  R1  app/Contexts/Governance/Infrastructure/Organisational/PostgresGovernanceStore.php  ← local production or tooling change  [app/**]
+  R0  tests/Feature/Contexts/Governance/Organisational/PostgresPackageAttestationsTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/AttestationReadSideTestCase.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/AttestedMembershipConflictRefusalTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/Doubles/InMemoryGovernanceStore.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+  R0  tests/Unit/Contexts/Governance/Application/Organisational/RegisterPackageAttestationsTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
+Within D-443's approved boundary: no Domain change, no migration, no new binding, no published-language change.

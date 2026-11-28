@@ -1,0 +1,2 @@
+# 04 architecture: GB-4 guard 3; Governance guards + ratchet 54; full Architecture suite (worktree): no failures, every one of the 72 errors is the baseline SQLSTATE 08006
+Tests: 434, Assertions: 2590, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
