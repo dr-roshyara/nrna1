@@ -1,0 +1,32 @@
+# 11 planted faults after the review (each reverted by deliberate Edit; grep confirms none left; the planted caller file deleted)
+## G3 (D-205 (1) pre-check removed), G5 (held collapsed), G6 (reason dropped) — unit
+1) Tests\Unit\Contexts\Membership\Application\Organisational\RecordAttestedMembershipTest::test_a_membership_taking_effect_after_its_recording_date_is_refused_d205_1
+2) Tests\Unit\Contexts\Membership\Application\Organisational\RecordAttestedMembershipTest::test_different_facts_for_a_recorded_holder_are_held_and_nothing_is_overwritten_d440
+3) Tests\Unit\Contexts\Membership\Application\Organisational\RecordAttestedMembershipTest::test_the_authoritys_reason_reaches_the_caller_on_a_refusal_s4_1
+Tests: 20, Assertions: 53, Failures: 3.
+## G2 (Governance import in Application), G4 (a caller in app/) — architecture
+1) Tests\Architecture\MembershipSlice1aBoundaryTest::test_the_application_layer_depends_only_on_itself_the_kernel_and_the_shared_tenant_id
+2) Tests\Architecture\MembershipSlice1aBoundaryTest::test_no_governance_election_or_finance_vocabulary_in_membership
+3) Tests\Architecture\MembershipAttestedRecordingCallerTest::test_nothing_in_app_calls_s4s_handler_before_s5
+Tests: 6, Assertions: 8, Failures: 3.
+## G1 (day conversion −1) alone — now caught by the exact-effective-day test (review S4-5c)
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDFDDDDDD                                                           9 / 9 (100%)
+
+Time: 00:22.028, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_recording_date_exactly_on_the_effective_day_authorises_s4_5c
+the day before is refused (above); the day itself is authorised: both sides of the conversion
+Failed asserting that false is true.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:121
+
+FAILURES!
+Tests: 9, Assertions: 35, Failures: 1, Deprecations: 1.

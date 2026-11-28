@@ -71,7 +71,8 @@ final class DecideAndAppend
             $authorisation = $this->authority->check($tenant, $asked);
             $refusal = self::authorisationRefusal($asked, $authorisation);
             if ($refusal !== null) {
-                return CommandOutcome::refused($refusal);
+                // FWJ S-4 review S4-1 (D-405): the authority's reason travels with the refusal, unchanged (additive)
+                return CommandOutcome::refused($refusal, $authorisation->evidence()->basis()?->reason());
             }
             if ($member === null) {
                 $member = $create === null ? ApplicationRefusal::MemberNotFound : $create();

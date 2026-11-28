@@ -1,4 +1,8 @@
 [
+    "App\\Contexts\\Governance\\Application\\Organisational\\AttestedMembershipAuthorityCheck",
+    "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\AuthorityAnswer",
+    "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\AuthorityVerdict",
+    "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\GovernanceDays",
     "App\\Contexts\\Membership\\Domain\\Member\\MemberId",
   "App\\Contexts\\Organisation\\Application\\Published\\RootUnitIdentity",
     "App\\Contexts\\Platform\\Application\\Published\\RoutedOrganisation",

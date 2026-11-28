@@ -55,6 +55,8 @@ final class InterimRoleAuthority implements AuthorityCheckPort
             MembershipAct::CorrectMembershipRecord, MembershipAct::VoidMembershipRecord => [self::LIFECYCLE_RULE, false],
             // S2-6 (D-257): push only; the part carries the organ's competence. No role ever grants these here.
             MembershipAct::ExcludeMember, MembershipAct::AnnulMembershipAct => [self::LIFECYCLE_RULE, false],
+            // FWJ S-4 (D-396, D-439): authority comes only from the cited attested part's own check; no role grants it
+            MembershipAct::RecordAttested => [self::LIFECYCLE_RULE, false],
         };
         // S2-3a (D-238): the basis says what this is: a technical role check (interim role), or a denial and why.
         $basis = $granted

@@ -7,6 +7,7 @@ namespace Tests\Unit\Contexts\Membership\Infrastructure\Organisational;
 use App\Contexts\Membership\Application\Organisational\Ports\AuthorityDecision;
 use App\Contexts\Membership\Application\Organisational\Ports\AuthorityRequest;
 use App\Contexts\Membership\Application\Organisational\Ports\MembershipAct;
+use App\Contexts\Membership\Domain\Organisational\AttestedCitation;
 use App\Contexts\Membership\Domain\Organisational\AuthorityOutcome;
 use App\Contexts\Membership\Domain\Organisational\CompetenceKind;
 use App\Contexts\Membership\Domain\Organisational\PersonRef;
@@ -51,7 +52,18 @@ final class InterimRoleAuthorityTest extends TestCase
             new AuthorityRequest($act, 'user-7', PersonRef::fromString('P1'), null, TimePoint::of(20_000), null, 'req-1',
                 $act === MembershipAct::RecordDeath || $correcting ? 'evidence:test' : null,   // S2-3b death, S2-5a Correct / Void: evidence
                 null, $correcting || $act === MembershipAct::AnnulMembershipAct ? 'E1' : null, $act === MembershipAct::CorrectMembershipRecord ? TimePoint::of(20_001) : null,
-                $pushed ? 'part-1' : null));
+                $pushed ? 'part-1' : null,
+                // FWJ S-4 (D-439): the attested act always cites its one attested part
+                $act === MembershipAct::RecordAttested ? AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64), 19_990) : null));
+    }
+
+    public function test_recording_an_attested_membership_is_never_granted_by_an_interim_role(): void
+    {
+        // FWJ S-4 (D-396, D-439): its authority comes only from the attested part's own check, never from a role
+        foreach (['owner', 'admin', 'member'] as $role) {
+            $decision = self::ask(['O1' => ['user-7' => $role]], MembershipAct::RecordAttested);
+            $this->assertFalse($decision->evidence()->result(), $role);
+        }
     }
 
     /** @return array<string, array{string}> */

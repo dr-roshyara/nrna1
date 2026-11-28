@@ -112,7 +112,8 @@ final class AuthorityContractTest extends TestCase
     {
         $this->assertSame(['admit-member', 'record-resignation', 'record-death', 'renew-membership', 'suspend-membership', 'restore-membership',
             'correct-membership-record', 'void-membership-record',   // S2-5a: D-208 §2's names, exactly
-            'exclude-member', 'annul-membership-act'],   // S2-6 (D-257): D-208 §2.2 and §2.5, the two pushed acts
+            'exclude-member', 'annul-membership-act',    // S2-6 (D-257): D-208 §2.2 and §2.5, the two pushed acts
+            'record-attested-membership'],              // FWJ S-4 (D-396, D-439): Governance's name for the attested act
             array_map(static fn (MembershipAct $a) => $a->value, MembershipAct::cases()));
     }
 

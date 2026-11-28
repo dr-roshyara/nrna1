@@ -133,6 +133,16 @@ class MembershipServiceProvider extends ServiceProvider
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedPushReceiptStore::class);
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\GroupAppendPort::class,   // PBDIGIT-354 S2-6c (D-177 C-3)
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedGroupAppend::class);
+        // FWJ S-4 (D-439): ONLY S-4's handler is given the Governance attested-part adapter; AuthorityCheckPort itself stays
+        // unbound, so every other act is unchanged (MEM-05). The check instant is the application clock in microseconds.
+        $this->app->bind(\App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority::class,
+            static fn ($app): \App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority
+                => new \App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority(
+                    $app->make(\App\Contexts\Governance\Application\Organisational\AttestedMembershipAuthorityCheck::class),
+                    static fn (): int => (int) floor(microtime(true) * 1_000_000)));
+        $this->app->when(\App\Contexts\Membership\Application\Organisational\RecordAttestedMembershipHandler::class)
+            ->needs(\App\Contexts\Membership\Application\Organisational\Ports\AuthorityCheckPort::class)
+            ->give(\App\Contexts\Membership\Infrastructure\Adapters\Governance\GovernanceAttestedMembershipAuthority::class);
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\HeldPartStorePort::class,   // PBDIGIT-354 S2-6b (D-246)
             \App\Contexts\Membership\Infrastructure\Organisational\RoutedHeldPartStore::class);
         $this->app->bind(\App\Contexts\Membership\Application\Organisational\Ports\MemberOfFactPort::class,

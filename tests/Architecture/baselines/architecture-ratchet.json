@@ -1476,13 +1476,6 @@
         "remediation": "none",
         "decision": "D-433"
     },
-    "A-3|app/Contexts/Platform/Infrastructure/GovernanceFoundingRecords.php|App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\GovernanceDays": {
-        "count": 1,
-        "class": "legitimate (consumer-owned port)",
-        "reason": "PBDIGIT-419 S-6c-1: the founding registrar's start date as a Governance Day through Governance's one conversion (D-412, D-415, D-422) in the founding-step-6 adapter (D-433 Q-4)",
-        "remediation": "none",
-        "decision": "D-433"
-    },
     "A-3|app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php|App\\Contexts\\Identity\\Application\\IssueBootstrapClaim": {
         "count": 1,
         "class": "legitimate (consumer-owned port)",

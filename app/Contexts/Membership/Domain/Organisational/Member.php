@@ -199,6 +199,47 @@ final readonly class Member
     }
 
     /**
+     * FWJ S-4 (D-384, D-388, D-439, D-440): record a membership from an attested register part — add-only. A holder who
+     * already has a recorded fact is never overwritten: identical attested facts (start, term, citation) → already
+     * recorded; anything else → held. Otherwise the Admit is decided exactly as decideAdmit decides it, with the
+     * caller-supplied recording date as the decision date (D-205 (1)).
+     *
+     * @throws \InvalidArgumentException when the provenance is not an attested-part provenance
+     */
+    public function decideAttestedAdmit(FactId $id, TimePoint $effectiveAt, TimePoint $recordingDate, ?TimePoint $initialTermUntil, Provenance $provenance): Decision
+    {
+        $citation = $provenance->citation();
+        if ($provenance->kind() !== ProvenanceKind::Attested || $citation === null) {
+            throw new \InvalidArgumentException('An attested membership cites its attested part.');
+        }
+        $correspondence = $this->attestedCorrespondence($effectiveAt, $initialTermUntil, $citation);
+        if ($correspondence !== null) {
+            return Decision::refused($correspondence);
+        }
+
+        return $this->decideAdmit($id, $effectiveAt, $recordingDate, $initialTermUntil, $provenance);
+    }
+
+    /**
+     * D-388 (D-440 (1)): how an attested row corresponds to this Member. Null when nothing is recorded yet; already
+     * recorded when an attested Admit with the same start, term and citation exists; held otherwise.
+     */
+    public function attestedCorrespondence(TimePoint $effectiveAt, ?TimePoint $initialTermUntil, AttestedCitation $citation): ?RefusalReason
+    {
+        if ($this->log === []) {
+            return null;
+        }
+        foreach ($this->facts() as $fact) {
+            if ($fact instanceof Admit && $citation->equals($fact->provenance()->citation()) && $fact->effectiveAt()->equals($effectiveAt)
+                && ($fact->initialTermUntil() === null ? $initialTermUntil === null : $initialTermUntil !== null && $fact->initialTermUntil()->equals($initialTermUntil))) {
+                return RefusalReason::MembershipAlreadyRecorded;
+            }
+        }
+
+        return RefusalReason::MembershipHeldDifferentFacts;
+    }
+
+    /**
      * @param TimePoint $decisionDate as in decideAdmit (D-5(a) Z1)
      * @throws \InvalidArgumentException as in decideAdmit
      */

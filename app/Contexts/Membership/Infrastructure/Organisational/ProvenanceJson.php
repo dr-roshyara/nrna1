@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Contexts\Membership\Infrastructure\Organisational;
 
+use App\Contexts\Membership\Domain\Organisational\AttestedCitation;
 use App\Contexts\Membership\Domain\Organisational\AuthorityBasis;
 use App\Contexts\Membership\Domain\Organisational\AuthorityEvidence;
 use App\Contexts\Membership\Domain\Organisational\AuthorityOutcome;
@@ -37,7 +38,39 @@ final class ProvenanceJson
                 'checkedAt' => $e->checkedAt()->ordinal(),
                 'competenceVerified' => $e->competenceVerified(),
             ] + ($e->basis() === null ? [] : ['basis' => self::encodeBasis($e->basis())]),
-        ], JSON_THROW_ON_ERROR);
+        ] + ($p->citation() === null ? [] : ['citation' => get_object_vars($p->citation())]), JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * FWJ S-4 (D-397, D-439 T-6): the cited attested part, stored only when present. Older attested history has no key and
+     * is read back exactly as before (Provenance::attested, no citation, no evidence).
+     *
+     * @param array<string, mixed> $d
+     */
+    private static function attested(array $d): Provenance
+    {
+        if (!array_key_exists('citation', $d)) {
+            return Provenance::attested(self::string($d, 'actorOrSource'), self::string($d, 'importer'), self::nullableString($d, 'note'));
+        }
+        $c = self::object($d['citation'], 'attested citation');
+        $evidence = self::evidence($d['authorityEvidence'] ?? null)
+            ?? throw new \UnexpectedValueException('A stored attested citation has no authority evidence.');
+        if (!is_int($c['registerReferenceDate'] ?? null)) {
+            throw new \UnexpectedValueException("Stored attested citation has no integer 'registerReferenceDate'.");
+        }
+        try {
+            $citation = AttestedCitation::of(self::string($c, 'resolutionRef'), self::string($c, 'partRef'), self::string($c, 'package'),
+                self::string($c, 'packageFingerprint'), self::string($c, 'snapshot'), self::string($c, 'snapshotFingerprint'), $c['registerReferenceDate']);
+            $provenance = Provenance::attestedByPart($citation, self::string($d, 'importer'), $evidence, self::nullableString($d, 'note'));
+        } catch (\InvalidArgumentException $x) {
+            throw new \UnexpectedValueException('Stored attested citation is invalid: ' . $x->getMessage(), 0, $x);
+        }
+        // review S4-14: the stored source must be the one the citation implies; a mismatch is damage, never silently rebuilt
+        if (self::string($d, 'actorOrSource') !== $provenance->actorOrSource()) {
+            throw new \UnexpectedValueException('A stored attested source does not match its citation.');
+        }
+
+        return $provenance;
     }
 
     /**
@@ -100,7 +133,7 @@ final class ProvenanceJson
                 self::nullableString($d, 'declarationRef'),
             ),
             ProvenanceKind::Rule => Provenance::rule(self::string($d, 'ruleRef'), self::string($d, 'ruleVersion')),
-            ProvenanceKind::Attested => Provenance::attested(self::string($d, 'actorOrSource'), self::string($d, 'importer'), self::nullableString($d, 'note')),
+            ProvenanceKind::Attested => self::attested($d),
         };
     }
 
