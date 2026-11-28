@@ -7,7 +7,7 @@
   - GB-4 `MISSING_PACKAGE`;
   - the Forum gate skipped;
   - S-3 `UNRESOLVED_PATH` (cause verified: the product context schema has no Organisation context).
-- **Status:** **CLOSURE CORRECTIONS DELIVERED; final closure review pending** (commission "EKS-102 Final Closure and EKS-101 Handover": proposal revision 3 fixes CM-1 … CM-11 and CM-15; report 2.2 fixes CM-12 and CM-13). Current status only. The full history is in the sections below and in the review records `20261128-1400`, `-1600` and `-1700`.
+- **Status:** **CLOSURE PENDING THE PRINCIPAL.** The final closure review (`20261128-1800-eks-102-final-closure-review.md`) found the closure "NOT READY yet, but two bounded actions make it ready": the CF-1 amendment (or the Principal making it a precondition of routing Q-4), and the bookkeeping, now done. Current status only; the history is in the "Closure history" section below.
 
 ## Builds on (canonical discovery; not repeated)
 - **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
@@ -51,5 +51,16 @@ Answer the Principal's ten questions with evidence. Separate **knowledge**, **de
 - **Report revision 2:** same file. It carries CR-1 … CR-17 and a seven-category failure taxonomy. D-388/D-405 are reclassified as interpretation/application failures; the E recommendation is withdrawn; the threshold is removed.
 - **Context-map proposal:** `docs/eks/architecture/brainstorming/20261128-1500-pks-context-map-correction-proposal.md`.
   - Four contexts proposed: identity, organisation, platform, reference geography.
-  - Election left unmapped pending an Election/Voting context-model decision (EL-3).
+  - Election left unmapped. *(EL-3, "decide the context model", was **withdrawn** in proposal rev 2 under CL-1: D-214 already ratified the model.)*.
   - Q-1 … Q-6 for the Principal.
+
+## Closure history (2026-11-28)
+| Step | Commit / record | Outcome |
+|---|---|---|
+| Report rev 2 + proposal rev 1 | `2ec6aa3e4` | closure review (CL) `20261128-1600-…`: report ACCEPT; proposal Election part returned |
+| Report rev 2.1 + proposal rev 2 | `4abb63708` | second closure review (CM) `20261128-1700-…`: report ACCEPT; §2 ACCEPT; Election ACCEPT WITH CHANGES (CM-1 MAJOR) |
+| Report rev 2.2 + proposal rev 3 | `c7a704089` | final closure review (CF) `20261128-1800-…`: report ACCEPT; §2 ACCEPT; Election ACCEPT WITH CHANGES (CF-1 MAJOR: live ballot store missing); bookkeeping incomplete |
+| EKS-101 handover | `065711593` (plan §10) | ACCEPT |
+| Bookkeeping | this commit | session log, CONTEXT, index, this section; report status relabelled (CF-7) |
+
+**Not enacted, awaiting the Principal:** CF-1 … CF-5 and CF-8 … CF-13 (content amendments to the proposal and report).

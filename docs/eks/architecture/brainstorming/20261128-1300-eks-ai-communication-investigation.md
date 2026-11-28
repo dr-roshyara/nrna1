@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **INVESTIGATION REPORT · REVISION 2.2 · ACCEPTED (second closure review) · NOT A DECISION.** Read-only; nothing was built or changed |
+| **Status** | **INVESTIGATION REPORT · REVISION 2.2 · reviewer verdict ACCEPT (second and final closure reviews); Principal acceptance pending · NOT A DECISION.** Read-only; nothing was built or changed |
 | **Revision history** | **2.2** (2026-11-28): second-closure-review nits CM-12 (status, structure count, E-4 wording) and CM-13 (attribution source). **2.1** (2026-11-28): closure-review fixes CL-6, CL-7, CL-11 (and the CL-10 wording), under the commission "EKS-102 Closure and Election Mapping Revision" (`20261128-1600-eks-102-closure-review.md`). **2** (2026-11-28): corrected against the independent review CR-1 … CR-17 (`20261128-1400-eks-102-independent-review.md`), under the Principal's commission "EKS-102 Closure and PKS Context-Map Proposal" (ACCEPT WITH CHANGES). **1:** `38b4f658b`, readable at that commit |
 | **Principal disposition** | EKS-102 ACCEPT WITH CHANGES. The diagnosis is accepted subject to these corrections. No capability, no A′ change, no retrieval commission. Context-map correction: **proposal only** (`20261128-1500-pks-context-map-correction-proposal.md`) |
 | **Prepared by** | Claude Code (Opus 5.5), the EKS session. **Not independent** of EKS |

@@ -9,12 +9,12 @@
   - Baseline and transition rows recorded (`acb3847f3`).
   - Cohort 0/10: tasks enter after D-444. E-12 communication and P-6 added.
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
-- **EKS-102 closure revision** (`4abb63708`): report rev 2.1 and proposal rev 2 (four contexts plus the Election/Voting mapping analysis). Second closure review (`20261128-1700-…`):
-  - report **ACCEPT**;
-  - four contexts **ACCEPT** (apply after EKS-100);
-  - Election mapping **ACCEPT WITH CHANGES**: CM-1 MAJOR, `app/Application/Election` (the lifecycle authority under ACCEPTED ADR_20260807_1500) is missing from the ARB question.
-  - Anonymity observation (`app/Domain/Voting` BallotCollection voter+selection): reported; Q-7, framing per CM-7.
-  - **Awaiting the Principal:** close EKS-102; fix CM-1 … CM-8 before routing to the ARB; then EKS-101.
+- **EKS-102 final closure** (`c7a704089`: proposal rev 3, report rev 2.2; `065711593`: EKS-101 handover in plan §10). Final review (`20261128-1800-…`):
+  - report ACCEPT (Principal acceptance pending);
+  - four contexts ACCEPT (apply after EKS-100);
+  - Election ACCEPT WITH CHANGES. **CF-1 MAJOR:** the live ballot store (`Models\Vote`, `Result`, `Code`, the `votes`/`results` tables, `Services/Voting`) is missing from the ARB ballot questions.
+  - The ARB question is ready and **not routed**.
+  - **Awaiting the Principal:** close EKS-102 (CF-1 amendment, or make it a precondition of routing Q-4); Q-4; Q-7; then approve the EKS-101 plan (Q-1, Q-2).
 - **The GF97-1 interim rule still applies.** No push.
 
 ---
