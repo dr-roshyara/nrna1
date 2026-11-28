@@ -1290,3 +1290,12 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Basis:** §9.21 L22, L45 (G and batching unfixed; the options bear on minimality, existence and uniqueness, "not on any answer"); §9.19.4 L164; the models COARSE-T and COARSE.
 - **Effect:** none on the book now. A record-only decision; nothing to send.
 - **Carried to:** the existence-and-uniqueness theory turn (deliverable 5, T9-04), when proposed.
+
+## Addendum 2026-11-28T07:54:52Z: the Chapter 10 revision turn, option (b), after the S0452 consolidation (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I follow the recommendation of the chatgpt." It came with the adviser's recommendation "Approve (b)" and the copy-ready line: "Chapter 10 revision turn: (b). Issued after the S0428–S0452 consolidation settles; the GE prepares the commission (T10-15, T10-17–T10-21; D1–D3 as stated premises; ending in a baseline version; two blind reviewers, then the Architect's part-1 review, then my acceptance) and the candidates-list confirmation for that time."
+- **Effect:**
+  - Nothing is sent now.
+  - The GE prepares the commission and the candidates-list confirmation, for issue after the S0428–S0452 consolidation settles.
+  - **Stage 1 stays a separate decision.**
+- **Also in:** implementation-track decision record I-017.

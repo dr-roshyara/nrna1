@@ -182,3 +182,11 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
   - the re-basing is not an authorisation to build.
 - **Started:** the GE has commissioned a draft from a helper on the current book; the GE checks the draft against the book before the file is revised.
 - **Also noted:** the bundle backup is still outstanding and separate; the filename correction `.env.back_20260419_0138` is accepted.
+
+### I-017 (2026-11-28T07:54:52Z): step 2 of Option B scheduled
+
+- **Principal:** adopted the adviser's recommendation (see the research decision record of the same time): "Chapter 10 revision turn: (b). Issued after the S0428–S0452 consolidation settles; the GE prepares the commission (T10-15, T10-17–T10-21; D1–D3 as stated premises; ending in a baseline version; two blind reviewers, then the Architect's part-1 review, then my acceptance) and the candidates-list confirmation for that time."
+- **Effect:**
+  - the Ch. 10 revision turn and the Professor's confirmation of the re-based candidates list (revision 2, `093fa8eae`) are issued after the S0428–S0452 consolidation settles;
+  - then the Architect's part-1 review, the Principal's baseline acceptance, and the Auditor's rerun;
+  - **stage 1 stays separate.**
