@@ -1,6 +1,6 @@
 # Plan: the root-Forum Release 1 decision gate (PBDIGIT-428)
 
-**CANDIDATE — for the Principal's review. Decisions only; no design, no code, no implementation authorised.**
+**DECIDED (D-445, 2026-11-28): M-1 = (b), M-2 = (a), M-3 = (b).** *(Originally: CANDIDATE — for the Principal's review.)* No design, no code, no implementation authorised.
 **Story:** PBDIGIT-428 (re-scoped 2026-11-28 by the Principal: "R1 decision gate (Recommended)") · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-28-pbdigit428-forum-canonical-discovery-inventory.md` · **Origin:** the Principal DDD Architect's Forum review and operating-protocol response (2026-11-28), adopted by the Principal · **Runs in parallel with:** S-3 (PBDIGIT-427; the Principal: "Both in parallel").
 
 Engineering briefing: skipped — not a product change (a decision gate; no production path is changed), and no knowledge package covers the Deliberation context.
@@ -111,8 +111,8 @@ Quotations are verbatim.
 ## 7. Task checklist
 - [x] Canonical-discovery inventory saved and committed (`efa39dc81`)
 - [x] This gate plan
-- [ ] The Principal answers M-1 … M-3 → recorded as one D-number (next free: D-445)
-- [ ] PBDIGIT-347 input appended; PBDIGIT-424 items appended; FWJ-F1 roadmap row updated; PBDIGIT-428 marked done
+- [x] The Principal answered M-1 = (b), M-2 = (a), M-3 = (b) → **D-445**
+- [x] PBDIGIT-347 input appended (`315ec8f6e`); PBDIGIT-424 items 13–17 appended; FWJ-F1 roadmap row updated; PBDIGIT-428 done
 
 ## 8. Risks
 - **Over-reading D-423 (2):** including moderation work beyond what an accepted rule names. M-2 (a) lists only named items.
