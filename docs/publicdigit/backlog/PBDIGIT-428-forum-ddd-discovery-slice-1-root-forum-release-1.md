@@ -33,7 +33,7 @@ Its deliverables:
 
 ## Progress
 - [x] **Canonical-discovery inventory** (`docs/publicdigit/architecture/reviews/2026-11-28-pbdigit428-forum-canonical-discovery-inventory.md`): F-01, F-02, F-07, F-10 (for R1) and F-12 COVERED; F-03 … F-06, F-08, F-09, F-11 PARTIAL; no Deliberation code exists. **An earlier discovery story exists: PBDIGIT-347** (hybrid forum; Q-D1 … Q-D5 open). Ten tensions found, two of which block a root-Forum R1 design (D-423 (3) "read-only first" undecided against "knowledge-sharing"; D-423's exclusion of moderation infrastructure against D-150 / D-158 / D-167). **Scope re-set awaits the Principal** (no plan written).
-- [x] Gate plan written (Q-F1 … Q-F4, each with options and a recommendation)
+- [x] Gate plan written: three unresolved matters M-1 (knowledge-sharing vs read-only), M-2 (the moderation minimum), M-3 (D-423 (3) sequencing), each with references, consequence, options, trade-offs, a recommendation and the decision required; **not implementation authorisation; D-442's order unchanged; S-3 stays the priority**
 - [ ] The Principal's answers → one D-number → records actions (§6 of the plan) → story done
 - ~~Slice 1 discovery record~~ (superseded by the re-scope; the existing decisions already cover it)
 

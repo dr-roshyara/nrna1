@@ -24,57 +24,69 @@ Answer the questions that block a root-Forum Release 1 tactical design, **using 
 - **PBDIGIT-347** is the existing discovery story for the wider hybrid forum (Q-D1 … Q-D5 open). The review's idea → proposal → agenda material is added there as input (§6); it is not R1.
 - **Two conflicts block an R1 design** (inventory §F 1–2), as set out in §3.
 
-## 3. The two conflicts, stated from the decisions
+## 3. The three unresolved matters
 
-**C-A — a "knowledge-sharing" Forum that nobody can post in.**
-- D-423 defines the target as "a root-level knowledge-sharing Forum".
-- D-150: a forum without a designated moderator is read-only. "No unmoderated posting; no assumed moderator."
-- D-357 (Q-S3D-5): coverage is direct only, so each forum needs its own moderator.
-- D-360 (1): forum moderator authority was deferred "to the Forum phase".
-- D-423 (3) recommends "read-only first", but has not decided it.
+Every reference below was verified in the repository. Abbreviations:
+- **DR** is the decision register `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`.
+- **D-158 design** is `docs/publicdigit/reviews/2026-11-10-newsletter-and-forum-design-minimum-package.md`.
 
-A read-only root Forum without a moderator **holds no content at all**. It would deliver access and visibility, but no knowledge sharing.
+Quotations are verbatim.
 
-**C-B — D-423 (2) excludes "moderation infrastructure … unless an accepted rule requires it", and accepted rules require it once posting opens.**
-- D-150: posting opens only once a competent committee designates a moderator covering the forum at a sitting.
-- D-158's accepted design (`docs/publicdigit/reviews/2026-11-10-newsletter-and-forum-design-minimum-package.md`):
-  - every moderation act can be challenged (:37);
-  - a `ModerationAct` requires `AuthorityCheck(moderate(forum))` = Authorised at the act's time (:114).
-- D-167: a challenge "is recorded and waits" until a reviewing body is named (design :185).
+### M-1 — A "knowledge-sharing" Forum that, under the accepted rules, nobody can post in
+**Records in tension:**
+- **D-423** (DR:2608): "a root-level knowledge-sharing Forum".
+- **D-150** (DR:1011): "A forum for which no moderator is designated … is read-only … posting opens once a competent committee designates a moderator covering it at a sitting. No unmoderated posting; no assumed moderator."
+- **D-357 (Q-S3D-5)** (DR:2255): "forum coverage is direct only (each forum needs its own designated moderator; otherwise read-only, D-150)".
+- **D-360 (1)** (DR:2272): forum moderator authority "deferred to the Forum phase".
 
-So the exclusion bites only while R1 stays read-only.
+**Consequence:** until a moderator covers the root Forum and moderator authority exists, the Forum holds **no content at all**. A Forum without posting delivers access and visibility, but it shares no knowledge. D-423's stated target would then not be met within the minimum journey.
 
-## 4. Questions for the Principal (each with options and a recommendation)
-
-### Q-F1 — What does root-Forum R1 deliver?
-| Option | Meaning | Consequence |
+| Option | Meaning | Trade-off |
 |---|---|---|
-| (a) Read-only only | The root Forum exists and is readable by everyone (D-152); no posting in R1 | Smallest; no moderation work; **but no knowledge is shared**, so D-423's goal is not met; posting becomes a later release |
-| (b) Posting in one slice | R1 includes moderator coverage, posting and the minimal moderation rules (Q-F2) | Meets the goal; one larger slice |
-| **(c) Two slices, both in the minimum target** | **R1a:** the root Forum, read-only (access, visibility, reading). **R1b:** moderator coverage and posting (Q-F2). Each slice has its own plan, test-first build, review and acceptance | Meets the goal in small, verifiable steps (D-423 (3)'s "read-only first", then posting) |
+| (a) The minimum target is met by a readable Forum | R1 = the root Forum, readable by everyone (D-152); posting is a later release | Smallest. But the "knowledge-sharing" in D-423 is not delivered; this reinterprets D-423's target |
+| **(b) Posting belongs to the minimum target** | The minimum journey ends with a root Forum members can post in, under D-150's moderator rule | Delivers D-423's target as written. Needs the moderation minimum (M-2) inside the minimum journey |
 
-**Recommendation: (c).** It keeps D-423 (3)'s order, and each step delivers something verifiable. It also meets the "knowledge-sharing" target at the end of the minimum journey, not in a later release.
+**Principal Architect recommendation:** (b). D-423 names a knowledge-sharing Forum; only posting delivers it.
 
-### Q-F2 — When posting opens (R1b, or (b)), which moderation rules are "required by an accepted rule" (D-423 (2))?
-| Option | Included |
-|---|---|
-| **(a) The minimum each accepted rule requires** | A forum-moderator designation and **direct coverage** check (D-150, D-357; T-1 `OfficeCoverageAsAt`, D-216, not built yet). Moderator **authority** `AuthorityCheck(moderate(forum))` (K-5; D-360 deferred it to this phase). A recorded **`ModerationAct`** with reason and basis (hide, restore, lock, link duplicates; never deletion of history; D-158 design :94, :114). A **challenge recorded and waiting**, with no reviewing workflow (D-167, D-71) |
-| (b) Moderator only, no moderation acts in R1 | A designated moderator opens posting (D-150), but cannot act on posts yet | Smaller, but a moderator who cannot hide a post makes D-150's "no unmoderated posting" hollow, and it departs from D-158 §3.3 |
+**Decision required:** does the minimum target include posting in the root Forum, (a) or (b)?
 
-**Recommendation: (a).** Each item is named by an accepted rule. Nothing else is added: no notifications, no reporting queue, no reviewing body, no unit forums.
+### M-2 — D-423 excludes "moderation infrastructure", but accepted rules require moderation once posting opens
+**Records in tension:**
+- **D-423 (2)** (DR:2608): "Not included unless an accepted rule requires it: unit forums, notifications, challenges, moderation infrastructure, wider deliberation. The accepted Forum rules apply unchanged (D-150 … D-153, D-158, D-161, D-168, D-357, D-360)."
+- **D-150** (above): posting needs a designated, covering moderator.
+- **D-158 design** :37: "every moderation act can be challenged"; :94: moderation acts are "Hide, restore, lock, link duplicates; each with a reason", never "Deletion of history"; :114: a `ModerationAct` needs "`AuthorityCheck(moderate(forum))` = Authorised at the act's time, stored as basis".
+- **D-167** (DR:1124): "a moderation challenge is **recorded and waits** until the rules or a designation name the reviewing body".
+- **D-71** (DR:646): a challenged moderation decision stays effective meanwhile.
 
-### Q-F3 — Which context name do the code and records use?
-- The ratified baseline and D-214 say **"Deliberation"**.
-- The model document §36 calls the name provisional, pending the Principal's choice (:499, :515).
-- D-146 says "Membership Forum"; the register at :2186 says "Forum".
+**Consequence:** this matters only if M-1 = (b). Once posting opens, D-423's own "unless an accepted rule requires it" clause brings in exactly what D-150, D-158 and D-167 name. The question is how far that reaches.
 
-**Recommendation:** confirm **Deliberation** as the bounded-context name (`app/Contexts/Deliberation`), with "Forum" as the product name the member sees.
+| Option | Included when posting opens | Trade-off |
+|---|---|---|
+| **(a) Exactly what an accepted rule names** | A forum-moderator designation and direct-coverage check (D-150, D-357; T-1 `OfficeCoverageAsAt`, D-216, **not built**). Moderator authority `AuthorityCheck(moderate(forum))` (K-5; deferred by D-360 to this phase). A recorded `ModerationAct` with reason and basis (hide, restore, lock, link duplicates). A challenge **recorded and waiting**, with no reviewing workflow (D-167, D-71) | Faithful to every accepted rule; a larger slice. Explicitly no notifications, no reporting queue, no reviewing body, no unit forums |
+| (b) A moderator only, no moderation acts in the minimum | A designated moderator opens posting (D-150); acts come later | Smaller. But a moderator who cannot hide a post makes D-150's "no unmoderated posting" hollow, and it departs from the accepted D-158 design (:114) |
 
-### Q-F4 — When is the R1 Forum tactical design written?
-- (a) Now, in parallel with S-3.
-- **(b) After this gate, but after S-7's plan (Newsletter R1), following D-442's order. The Forum stays last.**
+**Principal Architect recommendation:** (a). Each item is named by an accepted rule, and nothing else is added.
 
-**Recommendation: (b).** The Forum follows Newsletter R1 (D-423 (1)). The gate's answers are recorded now, so nothing blocks the Forum when its turn comes.
+**Decision required:** when posting opens, is the moderation minimum (a) or (b)?
+
+### M-3 — D-423 (3): "read-only first" is recommended but not decided
+**Record:** **D-423 (3)** (DR:2608): "Sequencing — recommended, not decided here. Read-only first: D-150 allows a forum without a moderator to be read-only. Posting comes later, with moderator coverage (S3-1d-3, deferred by D-360). The Principal decides this when the Forum slice is planned."
+
+**Consequence:** this decides how the Forum's own work is sliced. **It does not move the Forum within D-442's order:** the Forum stays after S-7 (D-423 (1), D-442).
+
+| Option | Meaning | Trade-off |
+|---|---|---|
+| **(a) Two slices, read-only first** | **R1a:** the root Forum, readable (access, visibility, reading). **R1b:** moderator coverage, posting and the M-2 minimum. Each with its own plan, test-first build, review and acceptance; both inside the minimum target if M-1 = (b) | Small, verifiable steps; exactly D-423 (3)'s recommendation. R1a alone shares no knowledge |
+| (b) One slice | Read-only and posting together | Fewer gates; one larger, riskier slice |
+
+**Principal Architect recommendation:** (a).
+
+**Decision required:** confirm D-423 (3)'s sequencing, (a) or (b).
+
+### Noted, not asked now
+- **The context name** (the ratified baseline :89 and D-214 say "Deliberation"; the model document §36 calls it provisional, :499 and :515) is settled in the Forum's own tactical design. Recommendation for then: `Deliberation` in the code, "Forum" for members.
+- **No change to D-442's order.** The Forum's tactical design is written at its turn, after S-7's plan. S-3 stays the priority.
+
 
 ## 5. What this gate does not decide (left as is)
 - The wider hybrid forum (Q-D1 … Q-D5, PBDIGIT-347): topics, Q&A, ideas, supports, following, public reading.
@@ -99,17 +111,17 @@ So the exclusion bites only while R1 stays read-only.
 ## 7. Task checklist
 - [x] Canonical-discovery inventory saved and committed (`efa39dc81`)
 - [x] This gate plan
-- [ ] The Principal answers Q-F1 … Q-F4 → recorded as one D-number (next free: D-445)
+- [ ] The Principal answers M-1 … M-3 → recorded as one D-number (next free: D-445)
 - [ ] PBDIGIT-347 input appended; PBDIGIT-424 items appended; FWJ-F1 roadmap row updated; PBDIGIT-428 marked done
 
 ## 8. Risks
-- **Over-reading D-423 (2):** including moderation work beyond what an accepted rule names. Q-F2 (a) lists only named items.
+- **Over-reading D-423 (2):** including moderation work beyond what an accepted rule names. M-2 (a) lists only named items.
 - **The review's material being treated as decided.** It is recorded as input to PBDIGIT-347, labelled undecided.
 
 ## 9. Open questions
-Q-F1 … Q-F4 above. Nothing else is invented.
+M-1 … M-3 above. Nothing else is invented.
 
 ## 10. Next actions
-On the Principal's answers: record the D-number, do the §6 records actions, mark PBDIGIT-428 done. The R1 Forum tactical design follows at its turn (Q-F4).
+On the Principal's answers: record the D-number, do the §6 records actions, mark PBDIGIT-428 done. The R1 Forum tactical design follows at its turn (after S-7's plan, D-442); this gate authorises no implementation and changes no sequencing.
 
 **Traceability:** D-51, D-52, D-54, D-55, D-71, D-146, D-150 … D-153, D-158, D-161, D-164, D-167, D-168, D-214, D-216, D-349, D-357, D-360, D-423, D-442 · PBDIGIT-347, PBDIGIT-405, PBDIGIT-424, PBDIGIT-428 · roadmap FWJ-F1.
