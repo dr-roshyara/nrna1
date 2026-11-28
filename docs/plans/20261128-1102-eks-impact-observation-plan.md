@@ -157,3 +157,17 @@ The Principal reviews this plan. On approval: T-1 … T-3.
 - Where one row authorises several slices, each slice is a task.
 - Where no separate authorising row exists, the entry is recorded as "not a separate row", with the authority the acceptance row cites.
 - **Transition tasks:** S-4 (D-439 → D-441) and GB-4 (D-443 → D-444) entered after the activation boundary but before this approval. They are recorded as evidence-only **transition rows**, outside both the ten and the baseline, so that they are not silently excluded.
+
+## 12. Amendment (2026-11-28): communication observations
+**Source:** the Principal's communication assessment, accepted: "add a small observation, not a new infrastructure feature, to EKS-100". Wording: EKS-102 plan §3.
+
+- **E-12, Communication.** Sub-items (a) … (g), each yes / no / not available, with its source:
+  - (a) relevant knowledge received;
+  - (b) needed but unavailable;
+  - (c) a query mechanism existed;
+  - (d) the agent queried or attempted retrieval through an EKS command (classifier calls are not logged → "not available");
+  - (e) the answer was traceable;
+  - (f) a manual search **only if the plan or review states it**;
+  - (g) impact.
+- **P-6 (Principal only):** did the agent come back to you with a question EKS could have answered?
+- **Report:** each need is classified as a **knowledge**, **delivery** or **communication** problem, with its evidence.

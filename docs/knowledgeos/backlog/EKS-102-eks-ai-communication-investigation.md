@@ -1,0 +1,27 @@
+# EKS-102 — EKS ↔ AI communication: investigation of what exists (read-only; nothing is built)
+
+- **Raised:** 2026-11-28.
+- **Source:** the Principal's assessment "The missing piece may be the communication mechanism between EKS and the AI engineering agent" (2026-11-28, accepted). It proposes the five-function loop (delivery, request, resolution, feedback, governed evolution) and its ten questions, and says: "investigation, not the next feature to build".
+- **Class:** investigation (read-only). **Not a capability story.** It is recorded as a backlog item because the repository rule requires discovered work to be tracked ("Discovered work never becomes a sentence in a reply"), not because anything is to be built.
+- **Status:** **PLANNED · PLAN AWAITING PRINCIPAL REVIEW** (`docs/plans/20261128-1200-eks-ai-communication-investigation-plan.md`).
+
+## Builds on (canonical discovery; not repeated)
+- **EKS-76** (DONE, 2026-11-27): an operational-gap investigation over 39 session transcripts. Gaps OG-1 … OG-7. Root cause: "none is connected to the moment an agent decides". OG-6: "no feedback loop in use".
+- **EKS-01** (BACKLOG): governed-knowledge distribution.
+- **EKS-85 / EKS-97:** the L1 briefing instruction and the reminder hook, which postdate EKS-76.
+- **EKS-99:** package supply (HELD).
+- **EKS-100:** the observation, to which this commission adds the communication columns.
+
+## Purpose
+Answer the Principal's ten questions with evidence. Separate **knowledge**, **delivery** and **communication** problems. Name the **smallest justified** change for a real PublicDigit commission, or "none". The answer feeds a later Principal decision.
+
+## Non-goals
+- No new interface (CLI, API, MCP), hook, script, binding or CLAUDE.md change.
+- No implementation of any recommendation.
+- No reopening of the methodology.
+
+## Deliverables
+1. An investigation report with evidence labels.
+2. An independent read-only review, recorded verbatim.
+3. Updates: the story, CONTEXT, the session log.
+4. Stop at the Principal's decision.
