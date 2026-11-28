@@ -10,7 +10,7 @@ Each row is one violation: rule, file, exact dependency, number of occurrences. 
 |---|---|---|
 | A-1 Domain purity | 21 | 15 |
 | A-2 Application layer | 67 | 27 |
-| A-3 Cross-context imports | 102 | 60 |
+| A-3 Cross-context imports | 105 | 61 |
 | A-4 Delivery boundary | 22 | 16 |
 | A-5 Shared 'tenant' connection (D-222) | 4 | 4 |
 
@@ -218,6 +218,9 @@ Each row is one violation: rule, file, exact dependency, number of occurrences. 
 | `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Application\IssueReference` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: Platform's RegistrarReferences port answered by Identity's IssueReference for the entry founding:registrar (D-433 Q-4, Q-5); guarded by PlatformIdentityBoundaryTest | none | D-433 |
 | `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Domain\LocalEntryRef` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: the local entry founding:registrar passed to Identity's IssueReference (D-433 Q-5); guarded by PlatformIdentityBoundaryTest | none | D-433 |
 | `app/Contexts/Platform/Infrastructure/IdentityFoundingRegistrar.php` | `App\Contexts\Identity\Domain\OrganisationPersonRef` | 1 | legitimate (consumer-owned port) | PBDIGIT-419 S-6c-1: the registrar's reference R passed to Identity's IssueBootstrapClaim (D-433 Q-6); guarded by PlatformIdentityBoundaryTest | none | D-433 |
+| `app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php` | `App\Contexts\Identity\Application\IdentityUnavailable` | 1 | legitimate (consumer-owned port) | PBDIGIT-427 S-3: Identity's unavailability mapped to Organisation's PersonReferenceUnavailable (the record waits; no R invented) (D-446 Q-S3-5); guarded by OrganisationPersonRecordBoundaryTest | none | D-446 |
+| `app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php` | `App\Contexts\Identity\Application\IssueReference` | 1 | legitimate (consumer-owned port) | PBDIGIT-427 S-3: Organisation's PersonReferences port answered by Identity's IssueReference for a person record's entry (D-446 Q-S3-5; pattern of D-433 Q-4); guarded by OrganisationPersonRecordBoundaryTest | none | D-446 |
+| `app/Contexts/Organisation/Infrastructure/People/IdentityPersonReferences.php` | `App\Contexts\Identity\Domain\LocalEntryRef` | 1 | legitimate (consumer-owned port) | PBDIGIT-427 S-3: the record's entry E passed to Identity's IssueReference as its LocalEntryRef (D-446 Q-S3-5); guarded by OrganisationPersonRecordBoundaryTest | none | D-446 |
 
 ## A-4 Delivery boundary
 

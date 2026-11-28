@@ -12,6 +12,12 @@ use App\Contexts\Organisation\Infrastructure\Calendar\OrganisationDatabaseClock;
 use App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules;
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedEstablishedExistenceRepository;
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedOrganisationTimeZoneRepository;
+use App\Contexts\Organisation\Application\People\Ports\PersonEntryGenerator;
+use App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository;
+use App\Contexts\Organisation\Application\People\Ports\PersonReferences;
+use App\Contexts\Organisation\Infrastructure\People\IdentityPersonReferences;
+use App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository;
+use App\Contexts\Organisation\Infrastructure\People\UuidPersonEntryGenerator;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -24,7 +30,10 @@ use Illuminate\Support\ServiceProvider;
  * - **`CalendarAuthority` is NOT bound** (D-376, D-416): the calendar commands cannot be wired outside tests until the
  *   calendar-recording authority (planned with S-6) is decided and built.
  * - Development and test only (D-288), like the Governance organisational provider; production is locked.
- * S-3 (the Organisation person record) adds its own bindings here later.
+ * - **S-3 (PBDIGIT-427; D-446):** the person-record ports → the ROUTED PostgreSQL store, Identity's IssueReference behind
+ *   Organisation's own PersonReferences port (Q-S3-5), and the opaque `person:<uuid>` entry generator (S3P-13). The
+ *   published `PersonContactQuery` autowires from these. The S-3 handlers have NO actor-facing caller until S-5
+ *   (Q-S3-9; guarded by OrganisationPersonRecordCallerTest).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -34,5 +43,9 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(EstablishedExistenceRepository::class, RoutedEstablishedExistenceRepository::class);
         $this->app->bind(ZoneRules::class, PhpIanaZoneRules::class);
         $this->app->bind(OrganisationClock::class, OrganisationDatabaseClock::class);
+
+        $this->app->bind(PersonRecordRepository::class, RoutedPersonRecordRepository::class);
+        $this->app->bind(PersonReferences::class, IdentityPersonReferences::class);
+        $this->app->bind(PersonEntryGenerator::class, UuidPersonEntryGenerator::class);
     }
 }
