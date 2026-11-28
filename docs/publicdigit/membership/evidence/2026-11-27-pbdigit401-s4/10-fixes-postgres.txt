@@ -1,0 +1,71 @@
+# 10 review fixes — PostgreSQL adapter + assembled path: first run 2 errors in the TEST setup (the ledger's organisations FK row missing; the gap attestation reused resolution res-att) — fixed in the test, no product change; then 9 green
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+EDDEDDDDD                                                           9 / 9 (100%)
+
+Time: 00:14.937, Memory: 26.00 MB
+
+There were 2 errors:
+
+1) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_the_assembled_path_records_the_fact_with_its_citation_in_the_ledger
+Illuminate\Database\QueryException: SQLSTATE[23503]: Foreign key violation: 7 ERROR:  insert or update on table "org_memberships" violates foreign key constraint "org_memberships_organisation_id_foreign"
+DETAIL:  Key (organisation_id)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60) is not present in table "organisations". (Connection: pgsql, Host: 127.0.0.1, Port: 46519, Database: membership_pg_isolated, SQL: INSERT INTO org_memberships (organisation_id, id, person_ref, version, created_at)
+             VALUES (0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60, M-P1, P1, 0, now())
+             ON CONFLICT DO NOTHING
+             RETURNING id)
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:838
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<worktree>/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php:120
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:79
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:73
+<worktree>/app/Contexts/Membership/Application/Organisational/DecideAndAppend.php:78
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:48
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:92
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:98
+
+Caused by
+PDOException: SQLSTATE[23503]: Foreign key violation: 7 ERROR:  insert or update on table "org_memberships" violates foreign key constraint "org_memberships_organisation_id_foreign"
+DETAIL:  Key (organisation_id)=(0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60) is not present in table "organisations".
+
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:425
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:827
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:794
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:411
+<worktree>/vendor/laravel/framework/src/Illuminate/Database/Connection.php:357
+<worktree>/app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php:120
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:79
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:73
+<worktree>/app/Contexts/Membership/Application/Organisational/DecideAndAppend.php:78
+<worktree>/app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php:48
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:92
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:98
+
+2) Tests\Feature\Contexts\Membership\Organisational\GovernanceAttestedMembershipAuthorityTest::test_a_declared_competence_gap_is_undetermined_never_authorised_s4_5b
+App\Contexts\Governance\Application\Organisational\Ports\ConcurrentChange: concurrent change of gov_resolutions_pkey
+
+<worktree>/app/Contexts/Governance/Infrastructure/Organisational/PostgresGovernanceStore.php:184
+<worktree>/tests/Feature/Contexts/Governance/Organisational/GovernancePostgresTestCase.php:157
+<worktree>/tests/Feature/Contexts/Membership/Organisational/GovernanceAttestedMembershipAuthorityTest.php:125
+
+ERRORS!
+Tests: 9, Assertions: 31, Errors: 2, Deprecations: 1.
+
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDD                                                           9 / 9 (100%)
+
+Time: 00:16.186, Memory: 26.00 MB
+
+OK, but there were issues!
+Tests: 9, Assertions: 36, Deprecations: 1.

@@ -1,0 +1,19 @@
+# 13 review fixes — finding → fix map, tested-code hash (fix delta against 92a808a15)
+sha256: 37ac1c6174e4ef2e9cc694f2a075e31bee877fee107b0ce08a38e23601ca61bd  -
+S4-1  major  reason lost            FIXED  CommandOutcome::authorityReason() (additive; DecideAndAppend passes the basis reason); unit + PostgreSQL; G6 caught.
+S4-2  major  held vs already        FIXED  D-440 (1): Member::attestedCorrespondence / decideAttestedAdmit — identical → already recorded, different → held; G5 caught.
+S4-3  major  reference date         FIXED  D-440 (2): stored in AttestedCitation (and ProvenanceJson); disclosed as caller-supplied; S-5 obligation (D-387).
+S4-4  major  T-1 disclosure         FIXED  guide names the D-406 (3)/(4) effect; tripwire MembershipAttestedRecordingCallerTest (no caller in app/ before S-5); G4 caught.
+S4-5  major  plan §6 tests          FIXED  assembled PostgreSQL path (handler + adapter + PostgresMemberRepository, read back); competence-undetermined; exact effective day (both sides of the conversion, G1 caught); missing planted faults G2, G3 run.
+S4-6  minor  race reason            FIXED  the add-only check repeated in decideAttestedAdmit on the loaded Member; unit race test.
+S4-7  minor  transaction/exceptions DOCUMENTED as S-5 obligations (command docblock, guide); not mapped.
+S4-8  minor  evidence units         FIXED  gday labels; organ, evaluated day echo, basis kind kept.
+S4-9  minor  S-5 preconditions      FIXED  guide: D-387 and D-403.
+S4-10 minor  equality boundaries    FIXED  unit test.
+S4-11 nit    docblock               FIXED  moved to governanceDay().
+S4-12 nit    hard-coded offset      FIXED  test comment: deliberate oracle.
+S4-13 nit    "without asking"       FIXED  claim dropped (no spy); comment.
+S4-14 nit    decode/evidence        FIXED  attestedByPart refuses non-authorising evidence; ProvenanceJson refuses a source/citation mismatch.
+S4-15 obs.   plan differences       FIXED/DISCLOSED  decideAttestedAdmit added; Admit fact kind and D-345-by-type disclosed in the guide.
+S4-16 obs.   global listing         DISCLOSED in the guide (D-408, D-415).
+Not accepted, not merged; acceptance would be D-441.

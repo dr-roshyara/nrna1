@@ -53,15 +53,17 @@ final class RecordAttestedMembershipHandler
                 $command->initialTermUnlimited => RefusalReason::OpenEndedTermNeedsDetermination,
                 // D-205 (1) before anyone is asked and before a Member exists (decideAdmit checks it again)
                 $command->effectiveAt > $command->recordingDate => RefusalReason::EffectiveDateAfterDecisionDate,
-                $command->effectiveAt > $command->registerReferenceDate => RefusalReason::EffectiveDateAfterRegisterReferenceDate,
-                // "already recorded" = a recorded fact, not merely a Member row (the loop creates the Member after the
-                // authorisation, so an earlier run refused later may have left one without facts)
-                $existing !== null && $existing->log() !== [] => RefusalReason::MembershipAlreadyRecorded,
+                $command->effectiveAt > $command->citation->registerReferenceDate => RefusalReason::EffectiveDateAfterRegisterReferenceDate,
+                // D-388 / D-440 (1): already recorded (identical facts) or held (different) — decided by the Member on its
+                // recorded facts, so a Member row without facts never blocks; checked again in decide (a concurrent
+                // import, review S4-6)
+                $existing !== null && $existing->attestedCorrespondence(TimePoint::of($command->effectiveAt), $until, $command->citation) !== null
+                    => $existing->attestedCorrespondence(TimePoint::of($command->effectiveAt), $until, $command->citation),
                 default => new AuthorityRequest(MembershipAct::RecordAttested, $command->importer, $person, null,
                     TimePoint::of($command->recordingDate), null, $command->idempotencyKey, citation: $command->citation),
             },
             fn (): ?Member => $this->repository->findByHolder($tenant, $person),
-            static fn (Member $member, AuthorityEvidence $evidence): Decision => $member->decideAdmit(
+            static fn (Member $member, AuthorityEvidence $evidence): Decision => $member->decideAttestedAdmit(
                 FactId::fromString($command->factId),
                 TimePoint::of($command->effectiveAt),
                 TimePoint::of($command->recordingDate),

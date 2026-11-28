@@ -7,14 +7,15 @@ namespace App\Contexts\Membership\Application\Organisational;
 use App\Contexts\Membership\Domain\Organisational\AttestedCitation;
 
 /**
- * PBDIGIT-401 / FWJ S-4 (D-384, D-389, D-439): record ONE row of an attested register as a membership fact — not an
- * admission. The caller (later S-5, Organisation's coordinator) supplies:
- * - `effectiveAt`, `recordingDate`, `registerReferenceDate`: Membership day ordinals (days since 1970-01-01).
- *   `recordingDate` is the caller-supplied recording date (D-439 T-1; as in every Membership act) and the day the
- *   authority is evaluated for (T-2); `registerReferenceDate` is the day the register was declared true as of (TD-2, T-3);
+ * PBDIGIT-401 / FWJ S-4 (D-384, D-389, D-439, D-440): record ONE row of an attested register as a membership fact — not
+ * an admission. The caller (later S-5, Organisation's coordinator) supplies:
+ * - `effectiveAt`, `recordingDate`: Membership day ordinals (days since 1970-01-01). `recordingDate` is the
+ *   CALLER-SUPPLIED recording date (D-439 T-1; as in every Membership act) and the day the authority is evaluated for (T-2);
  * - `initialTermUntil`: the term's end, or null for "no term recorded" (D-390); `initialTermUnlimited` is refused (T-5);
- * - `citation`: the one attested part, with the fingerprints the caller recomputed (D-397, D-398);
+ * - `citation`: the one attested part, with the fingerprints the caller recomputed (D-397, D-398) and the register's
+ *   reference date (TD-2; CALLER-SUPPLIED, stored for audit, D-440 (2));
  * - `importer`, `note`: who imported the row, and an optional note (no personal data).
+ * The caller must not wrap the call in a transaction: Governance's check refuses to run inside one (review S4-7).
  */
 final readonly class RecordAttestedMembership
 {
@@ -27,7 +28,6 @@ final readonly class RecordAttestedMembership
         public int $recordingDate,
         public ?int $initialTermUntil,
         public bool $initialTermUnlimited,
-        public int $registerReferenceDate,
         public AttestedCitation $citation,
         public string $importer,
         public ?string $note,

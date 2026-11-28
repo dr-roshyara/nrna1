@@ -36,7 +36,7 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 final class GovernanceAttestedMembershipAuthority implements AuthorityCheckPort
 {
-    /** Membership day 0 is 1970-01-01; this is that civil day as a Governance day (D-412). */
+    /** The reason for every act other than `record-attested-membership` (this adapter answers that one only). */
     private const OTHER_ACTS = 'not-record-attested-membership';
 
     /** @param \Closure(): int $clock the check instant (microseconds since the Unix epoch) */
@@ -56,7 +56,10 @@ final class GovernanceAttestedMembershipAuthority implements AuthorityCheckPort
         return $this->decision($request, self::basis($request, $answer), $answer->ruleRef ?? 'governance:record-attested-membership', $answer->policyVersion ?? 'n/a');
     }
 
-    /** The same civil day as a Governance ordinal (Governance's own conversion; 1970-01-01 anchors Membership days). */
+    /**
+     * The same civil day as a Governance ordinal. Membership day 0 is 1970-01-01; Governance counts from 0001-01-01; the
+     * offset is taken from Governance's own published conversion, never hard-coded (D-412, D-415).
+     */
     private static function governanceDay(int $membershipDay): int
     {
         return GovernanceDays::dayOf(1970, 1, 1) + $membershipDay;
@@ -70,10 +73,15 @@ final class GovernanceAttestedMembershipAuthority implements AuthorityCheckPort
             if ($kind === null) {
                 return AuthorityBasis::of(AuthorityOutcome::Undetermined, 'competence-kind-not-recognised', $request->at, null, $decisionRef, []);
             }
+            // review S4-8: Governance's days keep their unit in the label (gday = Governance ordinal, from 0001-01-01), and
+            // the organ, the evaluated day (D-406 (2) echo) and the basis kind are kept
             $evidence = array_values(array_filter([
+                $a->organRef === null ? null : 'organ:' . $a->organRef,
                 $a->sittingRef === null ? null : 'sitting:' . $a->sittingRef,
-                $a->decisionDay === null ? null : 'decision-day:' . $a->decisionDay,
-                $a->effectiveDay === null ? null : 'effective-day:' . $a->effectiveDay,
+                $a->day === null ? null : 'evaluated-gday:' . $a->day,
+                $a->decisionDay === null ? null : 'decision-gday:' . $a->decisionDay,
+                $a->effectiveDay === null ? null : 'effective-gday:' . $a->effectiveDay,
+                $a->basisKind === null ? null : 'basis:' . $a->basisKind->value,
                 $a->closedThrough === null ? null : 'closed-through:' . $a->closedThrough,
                 $a->ruleDocumentFingerprint === null ? null : 'rule-document:' . $a->ruleDocumentFingerprint,
             ]));

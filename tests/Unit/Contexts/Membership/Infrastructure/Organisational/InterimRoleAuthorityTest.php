@@ -54,7 +54,7 @@ final class InterimRoleAuthorityTest extends TestCase
                 null, $correcting || $act === MembershipAct::AnnulMembershipAct ? 'E1' : null, $act === MembershipAct::CorrectMembershipRecord ? TimePoint::of(20_001) : null,
                 $pushed ? 'part-1' : null,
                 // FWJ S-4 (D-439): the attested act always cites its one attested part
-                $act === MembershipAct::RecordAttested ? AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64)) : null));
+                $act === MembershipAct::RecordAttested ? AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64), 19_990) : null));
     }
 
     public function test_recording_an_attested_membership_is_never_granted_by_an_interim_role(): void

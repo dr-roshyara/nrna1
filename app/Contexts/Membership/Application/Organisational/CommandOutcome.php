@@ -13,6 +13,7 @@ final readonly class CommandOutcome
         private ?Appended $appended,
         private ?RefusalReason $domainRefusal,
         private ?ApplicationRefusal $applicationRefusal,
+        private ?string $authorityReason = null,
     ) {
     }
 
@@ -26,9 +27,14 @@ final readonly class CommandOutcome
         return new self(null, $reason, null);
     }
 
-    public static function refused(ApplicationRefusal $reason): self
+    /**
+     * @param string|null $authorityReason FWJ S-4 review S4-1 (D-405, additive): the authority's own reason for a
+     *                                     NotAuthorised / Undetermined answer, carried unchanged so the caller can tell a
+     *                                     transient answer from a permanent one
+     */
+    public static function refused(ApplicationRefusal $reason, ?string $authorityReason = null): self
     {
-        return new self(null, null, $reason);
+        return new self(null, null, $reason, $authorityReason);
     }
 
     public function isAppended(): bool
@@ -49,5 +55,11 @@ final readonly class CommandOutcome
     public function applicationRefusal(): ?ApplicationRefusal
     {
         return $this->applicationRefusal;
+    }
+
+    /** The authority's reason on an authority refusal (D-405), unchanged; null otherwise. */
+    public function authorityReason(): ?string
+    {
+        return $this->authorityReason;
     }
 }

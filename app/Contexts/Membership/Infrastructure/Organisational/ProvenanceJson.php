@@ -55,14 +55,22 @@ final class ProvenanceJson
         $c = self::object($d['citation'], 'attested citation');
         $evidence = self::evidence($d['authorityEvidence'] ?? null)
             ?? throw new \UnexpectedValueException('A stored attested citation has no authority evidence.');
+        if (!is_int($c['registerReferenceDate'] ?? null)) {
+            throw new \UnexpectedValueException("Stored attested citation has no integer 'registerReferenceDate'.");
+        }
         try {
             $citation = AttestedCitation::of(self::string($c, 'resolutionRef'), self::string($c, 'partRef'), self::string($c, 'package'),
-                self::string($c, 'packageFingerprint'), self::string($c, 'snapshot'), self::string($c, 'snapshotFingerprint'));
+                self::string($c, 'packageFingerprint'), self::string($c, 'snapshot'), self::string($c, 'snapshotFingerprint'), $c['registerReferenceDate']);
+            $provenance = Provenance::attestedByPart($citation, self::string($d, 'importer'), $evidence, self::nullableString($d, 'note'));
         } catch (\InvalidArgumentException $x) {
             throw new \UnexpectedValueException('Stored attested citation is invalid: ' . $x->getMessage(), 0, $x);
         }
+        // review S4-14: the stored source must be the one the citation implies; a mismatch is damage, never silently rebuilt
+        if (self::string($d, 'actorOrSource') !== $provenance->actorOrSource()) {
+            throw new \UnexpectedValueException('A stored attested source does not match its citation.');
+        }
 
-        return Provenance::attestedByPart($citation, self::string($d, 'importer'), $evidence, self::nullableString($d, 'note'));
+        return $provenance;
     }
 
     /**

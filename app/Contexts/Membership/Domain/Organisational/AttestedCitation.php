@@ -21,6 +21,8 @@ final readonly class AttestedCitation
         public string $packageFingerprint,
         public string $snapshot,
         public string $snapshotFingerprint,
+        /** D-440 (2): the day the register was declared true as of (TD-2), in Membership days; CALLER-SUPPLIED, stored for audit */
+        public int $registerReferenceDate,
     ) {
         foreach ([$resolutionRef, $partRef, $package, $snapshot] as $ref) {
             if (trim($ref) === '' || $ref !== trim($ref)) {
@@ -34,15 +36,16 @@ final readonly class AttestedCitation
         }
     }
 
-    public static function of(string $resolutionRef, string $partRef, string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint): self
+    public static function of(string $resolutionRef, string $partRef, string $package, string $packageFingerprint, string $snapshot, string $snapshotFingerprint, int $registerReferenceDate): self
     {
-        return new self($resolutionRef, $partRef, $package, $packageFingerprint, $snapshot, $snapshotFingerprint);
+        return new self($resolutionRef, $partRef, $package, $packageFingerprint, $snapshot, $snapshotFingerprint, $registerReferenceDate);
     }
 
     public function equals(?self $other): bool
     {
         return $other !== null && $this->resolutionRef === $other->resolutionRef && $this->partRef === $other->partRef
             && $this->package === $other->package && $this->packageFingerprint === $other->packageFingerprint
-            && $this->snapshot === $other->snapshot && $this->snapshotFingerprint === $other->snapshotFingerprint;
+            && $this->snapshot === $other->snapshot && $this->snapshotFingerprint === $other->snapshotFingerprint
+            && $this->registerReferenceDate === $other->registerReferenceDate;
     }
 }

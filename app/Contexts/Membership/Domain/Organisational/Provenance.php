@@ -52,6 +52,10 @@ final readonly class Provenance
      */
     public static function attestedByPart(AttestedCitation $citation, string $importer, AuthorityEvidence $authorityEvidence, ?string $note = null): self
     {
+        if (!$authorityEvidence->result()) {
+            throw new \InvalidArgumentException('An attested membership rests on an authorisation, never on a refusal (review S4-14).');
+        }
+
         return new self(ProvenanceKind::Attested, $citation->resolutionRef . '/' . $citation->partRef, $authorityEvidence, null, null, null, $importer, $note, $citation);
     }
 

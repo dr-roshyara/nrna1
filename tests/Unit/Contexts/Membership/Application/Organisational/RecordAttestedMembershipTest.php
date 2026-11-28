@@ -60,18 +60,19 @@ final class RecordAttestedMembershipTest extends TestCase
         };
     }
 
-    private static function citation(): AttestedCitation
+    /** D-440 (2): the register's reference date (TD-2, a Membership day) travels and is stored with the citation */
+    private static function citation(int $referenceDate = 30): AttestedCitation
     {
-        return AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64));
+        return AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64), $referenceDate);
     }
 
     /** effectiveAt 10, recorded on day 40, register true as of day 30, a finite term to day 400 */
     private function record(string $person = 'P1', string $key = 'k1', int $effectiveAt = 10, int $recordingDate = 40, int $referenceDate = 30,
-        ?int $until = 400, bool $unlimited = false, ?AttestedCitation $citation = null)
+        ?int $until = 400, bool $unlimited = false, ?AttestedCitation $citation = null, ?RecordAttestedMembershipHandler $handler = null)
     {
-        return (new RecordAttestedMembershipHandler($this->repo, $this->authority))->handle(new RecordAttestedMembership(
-            'O1', $person, 'M-' . $person, 'A-' . $person, $effectiveAt, $recordingDate, $until, $unlimited, $referenceDate,
-            $citation ?? self::citation(), 'importer-1', 'synthetic register row', $key));
+        return ($handler ?? new RecordAttestedMembershipHandler($this->repo, $this->authority))->handle(new RecordAttestedMembership(
+            'O1', $person, 'M-' . $person, 'A-' . $person . '-' . $key, $effectiveAt, $recordingDate, $until, $unlimited,
+            $citation ?? self::citation($referenceDate), 'importer-1', 'synthetic register row', $key));
     }
 
     private function member(string $person = 'P1')
@@ -148,16 +149,104 @@ final class RecordAttestedMembershipTest extends TestCase
         $this->assertNull($this->member()->log()[0]->fact()->initialTermUntil(), 'no term recorded; never open-ended (D-390)');
     }
 
-    public function test_a_holder_with_a_recorded_membership_is_reported_already_recorded_and_nothing_is_overwritten_t4(): void
+    public function test_the_same_attested_facts_again_are_already_recorded_and_nothing_is_added_d440(): void
     {
         $this->record('P1', 'k1');
         $before = $this->member()->version();
 
-        $outcome = $this->record('P1', 'k2', effectiveAt: 5);
+        $outcome = $this->record('P1', 'k2');
 
-        $this->assertSame(RefusalReason::MembershipAlreadyRecorded, $outcome->domainRefusal());
+        $this->assertSame(RefusalReason::MembershipAlreadyRecorded, $outcome->domainRefusal(), 'D-388: correspondence with identical facts');
         $this->assertCount(1, $this->authority->requests, 'not asked again');
-        $this->assertSame($before, $this->member()->version(), 'no fact added, nothing overwritten (D-388)');
+        $this->assertSame($before, $this->member()->version(), 'no fact added');
+    }
+
+    public function test_different_facts_for_a_recorded_holder_are_held_and_nothing_is_overwritten_d440(): void
+    {
+        $this->record('P1', 'k1');
+        $before = $this->member()->version();
+
+        foreach (['another start' => ['effectiveAt' => 5], 'another term' => ['until' => 500], 'no term' => ['until' => null],
+            'another part' => ['citation' => AttestedCitation::of('resolution-R1', 'part-P2', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64), 30)]] as $what => $change) {
+            $outcome = $this->record('P1', 'k-' . $what, ...$change);
+            $this->assertSame(RefusalReason::MembershipHeldDifferentFacts, $outcome->domainRefusal(), "{$what}: D-388 held");
+        }
+        $this->assertCount(1, $this->authority->requests);
+        $this->assertSame($before, $this->member()->version(), 'nothing overwritten (D-388)');
+    }
+
+    public function test_a_concurrent_import_of_the_same_holder_is_reported_already_recorded_not_overlapping_s4_6(): void
+    {
+        // review S4-6: while this command is being authorised, another import records the same holder with the same facts
+        $repo = $this->repo;
+        $inner = null;
+        $racing = new class ($this->authority, static function () use (&$inner): void { $inner(); }) implements AuthorityCheckPort {
+            private bool $raced = false;
+
+            public function __construct(private readonly AuthorityCheckPort $real, private readonly \Closure $race)
+            {
+            }
+
+            public function check(TenantId $tenant, AuthorityRequest $request): AuthorityDecision
+            {
+                if (!$this->raced) {
+                    $this->raced = true;
+                    ($this->race)();
+                }
+
+                return $this->real->check($tenant, $request);
+            }
+        };
+        $inner = fn () => $this->record('P1', 'k-inner');
+
+        $outcome = $this->record('P1', 'k-outer', handler: new RecordAttestedMembershipHandler($repo, $racing));
+
+        $this->assertSame(RefusalReason::MembershipAlreadyRecorded, $outcome->domainRefusal(), 'the add-only rule, not a ledger overlap, answers');
+        $this->assertCount(1, $this->member()->log());
+    }
+
+    public function test_the_authoritys_reason_reaches_the_caller_on_a_refusal_s4_1(): void
+    {
+        $this->authority->outcome = AuthorityOutcome::NotAuthorised;
+
+        $outcome = $this->record();
+
+        $this->assertSame(ApplicationRefusal::NotAuthorised, $outcome->applicationRefusal());
+        $this->assertSame('part-not-found', $outcome->authorityReason(), 'D-405: the reason carried unchanged to S-5');
+    }
+
+    public function test_a_start_on_the_recording_date_or_on_the_reference_date_is_accepted_s4_10(): void
+    {
+        $this->assertTrue($this->record('P1', 'k1', effectiveAt: 40, recordingDate: 40, referenceDate: 45)->isAppended(), 'effectiveAt = recording date');
+        $this->assertTrue($this->record('P2', 'k2', effectiveAt: 30, recordingDate: 40, referenceDate: 30)->isAppended(), 'effectiveAt = reference date');
+    }
+
+    public function test_the_reference_date_is_stored_with_the_citation_d440(): void
+    {
+        $this->record(referenceDate: 33);
+
+        $citation = $this->member()->log()[0]->fact()->provenance()->citation();
+        $this->assertSame(33, $citation?->registerReferenceDate);
+        $this->assertSame(33, ProvenanceJson::decode(ProvenanceJson::encode($this->member()->log()[0]->fact()->provenance()))->citation()?->registerReferenceDate);
+    }
+
+    public function test_attested_provenance_never_carries_a_refusal_as_evidence_s4_14(): void
+    {
+        $refused = AuthorityEvidence::of('importer-1', 'attested-part', 'rule', 'v1', false, Instant::of(1), false,
+            AuthorityBasis::of(AuthorityOutcome::NotAuthorised, 'x', TimePoint::of(40), null, null, []));
+
+        $this->expectException(\InvalidArgumentException::class);
+        \App\Contexts\Membership\Domain\Organisational\Provenance::attestedByPart(self::citation(), 'importer-1', $refused);
+    }
+
+    public function test_a_stored_attested_source_that_does_not_match_its_citation_is_refused_s4_14(): void
+    {
+        $this->record();
+        $json = json_decode(ProvenanceJson::encode($this->member()->log()[0]->fact()->provenance()), true);
+        $json['actorOrSource'] = 'tampered/source';
+
+        $this->expectException(\UnexpectedValueException::class);
+        ProvenanceJson::decode(json_encode($json));
     }
 
     public function test_a_repeat_with_the_same_key_answers_the_same_and_asks_once(): void
@@ -213,9 +302,9 @@ final class RecordAttestedMembershipTest extends TestCase
 
     public function test_a_citation_names_exactly_one_part_with_sha256_fingerprints(): void
     {
-        foreach ([['', 'p', 'k', 'sha256:' . str_repeat('a', 64), 's', 'sha256:' . str_repeat('b', 64)],
-            ['r', 'p', 'k', 'md5:abc', 's', 'sha256:' . str_repeat('b', 64)],
-            ['r', 'p', 'k', 'sha256:' . str_repeat('a', 64), 's', 'sha256:' . str_repeat('B', 64)]] as $i => $args) {
+        foreach ([['', 'p', 'k', 'sha256:' . str_repeat('a', 64), 's', 'sha256:' . str_repeat('b', 64), 30],
+            ['r', 'p', 'k', 'md5:abc', 's', 'sha256:' . str_repeat('b', 64), 30],
+            ['r', 'p', 'k', 'sha256:' . str_repeat('a', 64), 's', 'sha256:' . str_repeat('B', 64), 30]] as $i => $args) {
             try {
                 AttestedCitation::of(...$args);
                 $this->fail("case {$i} accepted");
