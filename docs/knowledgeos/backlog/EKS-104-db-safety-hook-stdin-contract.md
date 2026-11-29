@@ -190,3 +190,28 @@ Commissioned per the Principal's "Principal Commission — EKS-104 Gate 1.7 Inde
 13. **Commits:** RED `3b5245b4d`; GREEN `44c5a4ba2`; documentation and records: the commit that adds this report.
 14. **Working tree:** only other sessions' pre-existing files remain uncommitted.
 15. **Excluded scope not changed:** `settings.json`, CLAUDE.md, EKS-100 … 103 and 105 files, PublicDigit, and the Gate 1.7 report are not modified.
+
+### Addendum: mapping to the 20 deliverable items of the reissued Gate 1.8 commission
+The Principal's second Gate 1.8 commission text arrived after the slice was already implemented. Engineering did **not** re-implement it. This addendum only supplies the items the report above did not state explicitly.
+
+**Already covered by the report:** items 1–2 (commission and objective), 6–16 (findings addressed and not addressed, RED, GREEN, regression, entry-point evidence, test limitations, documentation, EKS-106, files changed, commits).
+
+**Supplied here:**
+
+| Item | Content |
+|---|---|
+| 3 | **HEAD before implementation:** `f8d29f952` [V] |
+| 4 | **Working-tree baseline:** 35 pre-existing uncommitted files, all from other sessions (manual-theory lane, membership, PublicDigit status, session files, `settings.local.json`, the test-presence stream); none touched [V] |
+| 5 | **Authorised files:** `.claude/scripts/db-safety-check.sh`, `.claude/scripts/tests/test_db_safety_check.py`, guide 07, guide 03, `.claude/scripts/README.md`, the plan, this story, the backlog index, EKS-106, the session log, CONTEXT |
+| 17 | **Final working tree:** only other sessions' files uncommitted (36 at re-check; HEAD `fd4f49b12`, another session's commit) [V] |
+| 18 | **Protected workstreams:** no EKS-100 … 103 or 105 file and no PublicDigit file appears in `3b5245b4d`, `44c5a4ba2` or `e5218ffc6` [V] |
+| 19 | **`settings.json`:** no commit since `3b5245b4d^` touches it [V] |
+| 20 | **Excluded items not implemented:** `onFailure`, Q-2, EKS-106 and EKS-107 are not implemented. There is no environment hardening, no new exemption and no coverage expansion. F-7 is recorded as a limitation in guide 07, not hardened. |
+
+**Correction outcome [V, implementer]:** F-1 is corrected. A stdin **read error** now blocks, through the configured hook command.
+
+**Technical dependency on Q-2, reported (the commission's "stop and report" clause):**
+- With the decider reading stdin directly, a read *error* is distinguishable and blocks.
+- An *empty* stdin (EOF with no bytes) cannot be told apart from empty input, so it still takes the Q-2 path: no pattern, warning, **fail-open**.
+- The former F-1 trigger (`cat` unavailable) can no longer produce empty input, because the shell no longer reads stdin.
+- Whether empty stdin should block is exactly Q-2. It is **not decided by engineering** [P].
