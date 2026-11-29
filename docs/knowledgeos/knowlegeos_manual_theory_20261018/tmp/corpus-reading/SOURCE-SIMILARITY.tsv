@@ -42,3 +42,9 @@ logged_utc	s_id	window	best_source	containment_pct	jaccard_pct	second_source	sec
 2026-11-28T22:44:04Z	S0485	C139	S1375	0.5	0.2	S0383	0.4	504	1127	word-5-shingle containment v1
 2026-11-28T22:44:05Z	S0486	C139	S0303	0.6	0.3	S0295	0.4	505	2327	word-5-shingle containment v1
 2026-11-28T22:44:06Z	S0488	C139	S0397	0.4	0.0	S0456	0.3	506	2868	word-5-shingle containment v1
+2026-11-29T02:36:40Z	S0490	C140	S0577	2.2	0.3	S0480	0.7	507	538	word-5-shingle containment v1
+2026-11-29T02:36:41Z	S0492	C140	S0406	0.7	0.2	S0404	0.6	508	873	word-5-shingle containment v1
+2026-11-29T02:36:42Z	S0493	C140	S0438	0.5	0.2	S0429	0.5	509	2019	word-5-shingle containment v1
+2026-11-29T02:36:43Z	S0494	C140	S0493	0.9	0.5	S0484	0.3	510	1918	word-5-shingle containment v1
+2026-11-29T02:36:44Z	S0495	C140	S0494	0.5	0.2	S0484	0.3	511	1519	word-5-shingle containment v1
+2026-11-29T02:36:46Z	S0496	C140	S0495	0.6	0.3	S0494	0.4	512	1372	word-5-shingle containment v1

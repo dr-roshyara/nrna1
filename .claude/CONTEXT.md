@@ -1,9 +1,9 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): C138 settled (§8.132); C139 read and drafted, rework pending (CURRENT for this lane)
+## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): C138 and C139 settled (§8.132, §8.133); C140 read and drafted, rework pending (CURRENT for this lane)
 
-- **Reading:** C138 (S0479–S0483) **settled** (§8.132, W-01–W-20, 4 high). C139 (S0484, S0485, S0486, S0488; S0487 not allowed) read whole under W9; §8.133 drafted, uncommitted, to be reworked against C138's lessons before W's step 1. Consolidation gate: 9 of 25 after C139's sources. Carry item 9 added (§9.20 anchors book-wide).
-- **Next action:** rework §8.133, commit, dispatch C139 step 1.
+- **Reading:** C138 (S0479–S0483) settled (§8.132, W-01–W-20, 4 high). C139 (S0484, S0485, S0486, S0488) settled (§8.133, W-01–W-15, 2 high). C140 (S0490, S0492–S0496; S0491 not allowed) read whole under W9; §8.134 drafted, uncommitted, to be reworked against C139's lessons before W's step 1. Consolidation gate: 15 of 25 after C140's sources. Carry item 9 open (§9.20 anchors book-wide).
+- **Next action:** rework §8.134, commit, dispatch C140 step 1.
 
 ### Earlier (2026-11-28): consolidation S0453–S0477 settled; reading resumes at S0479
 
