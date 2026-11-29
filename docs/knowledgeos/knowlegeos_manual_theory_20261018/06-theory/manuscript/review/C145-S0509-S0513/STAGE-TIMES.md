@@ -7,7 +7,7 @@
 | W10 dependency record, open forks included, before the window | 2026-11-29T07:55Z | 2026-11-29T07:56Z (`W10-DEPENDENCY.md`, `b4bed749f`) |
 | Reading (S0509's start to S0513's close; `close_source.py` events; during C144's review, W9) | 2026-11-29T07:56:17Z | 2026-11-29T07:57:44Z (READ-LOG) |
 | Drafting (during C144's review, W9) | 2026-11-29T07:58Z | 2026-11-29T08:00Z |
-| Rework (W9, after C144's settlement) | – | – |
+| Rework (W9, after C144's settlement `6d57e6403`) | 2026-11-29T08:10Z | 2026-11-29T08:11Z |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -19,7 +19,7 @@
 - **Ledger:** the description of §8.123 C1 in row L8 was corrected to the claim's own heading ("a small constitutional boundary with cognition outside"), and the row's form changed to "agreed in direction only".
 
 ## O-2 measures (TRIAL-DESIGN §4), at draft
-- Section length: 158 lines (`wc -l`). Prose claims: C1–C3. Agreement-ledger rows: 8 (L1–L8).
+- Section length: 158 lines at draft, 159 after rework (`wc -l`). Prose claims: C1–C3. Agreement-ledger rows: 8 (L1–L8).
 
 ## Open questions and forks (W10 / C1)
 - Recorded before the window with the open forks; every item is independent. Checked against the draft in its header:
