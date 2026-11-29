@@ -2,7 +2,16 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **DIAGNOSIS AND PROPOSAL · NOT A DECISION.** "EKS Developer Commission — Operational Architecture and Functionability Diagnosis" (2026-11-29): investigation and proposal only; **implementation authority NOT GRANTED** |
+| **Status** | **DIAGNOSIS AND PROPOSAL · REVISION 2 · NOT A DECISION.** Revision 1 (`d9d247f2f`) answered "EKS Developer Commission — Operational Architecture and Functionability Diagnosis". **Revision 2** adds what the Principal's review of the EKS-103 plan requires (2026-11-29):
+• the lane comparison in the Principal's dimensions (§15);
+• a five-way classification of architectural elements (§16);
+• the full Slice 1 design (§17);
+• an eight-class observation model (§18);
+• a failing-test specification (§19);
+• transcript evidence (§20);
+• the author's disagreement on Slice 0 (§21);
+• an independent review (recorded separately).
+**Implementation authority NOT GRANTED** |
 | **Prepared by** | Claude Code (Opus 5.5), the EKS session; not independent. The role audit and the capability inventory were done by two read-only subagents; the author spot-checked the hook delivery mechanisms and `db-safety-check.sh` |
 | **Evidence** | repository at HEAD `e8dd82b35` (2026-11-29); EKS-76, EKS-100, EKS-101, EKS-102 records. **No session transcripts** (not granted). The Claude Code hooks reference (code.claude.com/docs/en/hooks) was used for delivery semantics |
 | **Labels** | [V] verified · [I] inference · [H] hypothesis · [R] recommendation · [P] Principal decision |
@@ -175,6 +184,7 @@ CI: knowledge-lint/graph (only on docs/knowledge changes; none this month) · de
 | **RC-4 No activation or consumption records** for most capabilities | classify has no log; reminders write flags only; briefing `agent_use` not observed | effectiveness unmeasurable; reminders' value unknown |
 | **RC-5 Learning loop without an owner or trigger** | one cycle on 2026-08-04 | feedback absent |
 | **RC-6 Integration is Claude-hook-centric; CLI capabilities are under-advertised to other runtimes** | AGENTS.md names only session-bootstrap | other AI runtimes get almost nothing |
+| **RC-8 (revision 2, [I]) Edit-time capabilities are bound to the main checkout, while product code is written in worktrees** | §20: 10 PreToolUse deliveries against 1,757 writes | reminders almost never fire during product development |
 | **RC-7 Safety hook input contract wrong** | `db-safety-check.sh` reads `$1`; `CLAUDE_TOOL_INPUT` undocumented; local execution: empty argument → exit 0 | the development database is likely unprotected by the hook |
 
 ## 9. Target operational architecture (Deliverable 8): the smallest one [R]
@@ -260,3 +270,188 @@ CI: knowledge-lint/graph (only on docs/knowledge changes; none this month) · de
 - The decision record (D-439 … D-448); the plans and reviews of S-4, GB-4 and S-3.
 - EKS-76, EKS-100, EKS-101, EKS-102 records.
 - Claude Code hooks reference (code.claude.com/docs/en/hooks).
+
+---
+
+# Revision 2 (2026-11-29): additions required by the Principal's review of the EKS-103 plan
+
+## 15. Lane comparison (the Principal's dimensions) [V unless marked]
+
+| Dimension | KnowledgeOS research lane | PublicDigit product lane |
+|---|---|---|
+| Primary purpose | research, theory extraction, knowledge governance, EKS development | operational product engineering |
+| Role activation (actual) | `/role-*` skills and `kos-*` agents invoked by the human; workflow-engine REGISTERs (architecture 32, verification 29, implementation 11, governance 3) on 22 KOS-* items; **no activity after 2026-09-27**. The theory-extraction workspace runs a different, document-defined role split (Principal / ChatGPT / RPA, its `Rules.md` Rule 9) | no role construct. The main session plans and implements under EP-01; the **Principal decides** (decision rows); **fresh sub-agents review** (55 review files, Oct–Nov) |
+| Capability execution (actual) | workflow engine, grants (144), placement resolver, write guard (session-specific) | classifier (instruction), briefing (6 runs), test presence (every commit), reminders (once per day or session); observation advisories not delivered |
+| Workflow integration | the engine is the lifecycle (START needs a handoff and a human act; closure by governance), when used | plan → Principal approval row → implementation → independent review → acceptance row; **not modelled by any EKS mechanism** |
+| Evidence delivery | lane reports → decision record → Principal | EKS outputs reach the **planning** agent only (CLI stdout); the **reviewer receives no EKS input** (§5; §20) |
+| Feedback | decision-record dispositions; ChatGPT challenge rounds (theory workspace) | review findings → Principal rows → fixes; **nothing flows back into EKS** |
+| Operational effectiveness | not measured | not measured (EKS-100 started) |
+
+**[I] Neither lane is "more mature" in general.** Each operates the mechanism it actually uses:
+- **the research lane:** document-defined roles and, until September, the workflow engine;
+- **the product lane:** plans, decision rows and independent review.
+
+EKS's governance mechanisms were built for, and only connected to, the first.
+
+## 16. Architectural elements: five-way classification (the Principal's scale)
+
+| Element of the target (§9) | Classification | Evidence | Why an existing mechanism does / does not suffice |
+|---|---|---|---|
+| Task context | **exists, not operationally connected** | plans carry tier, briefing line and cited `D-` ids (S-4 plan: 28 distinct ids) | **reuse the plan;** only a reader is missing. A new task store is **not justified** |
+| Capability contract | **exists partially / inconsistently** | each EKS CLI has its own argument and exit-code conventions (briefing: 0/1/2/3; classify: printed tier) | **reuse:** state the contract per command in code and tests. A registry is **not justified** (R-42; AIP-04 discovery first) |
+| Decision evidence retrieval | **missing and demonstrated to be necessary** | `--ref` resolves only package-held ids (EKS-102 §2.3); review receives nothing; S4-1 / S4-2 caught only after implementation | the briefing cannot serve it without packages (EKS-99 held). A **small new command** is the minimum |
+| Delivery to the planning agent | **exists and works operationally** | CLI stdout; `additionalContext` (3 reminders) | reuse |
+| Delivery to the reviewer | **missing; necessary** | reviews are sub-agents briefed by text; no EKS artifact in any brief (§20) | **reuse the review brief as the channel:** a brief template line, no hook, no new mechanism |
+| Session-start knowledge | **exists, not operationally connected** (truncated to a 2,000-character preview) | hooks reference cap; EKS-76 | reuse the hook with < 10k characters (Slice 2; EKS-100 timing) |
+| Post-edit observation delivery | **exists, not operationally connected** (PostToolUse plain stdout) | hooks reference; `claude-code-trigger.sh` | reuse the hook with `additionalContext` (Slice 2) |
+| Run observation | **exists partially** (briefing and test presence log; classify does not) | `briefing.jsonl`, `test-presence.jsonl` | reuse the JSONL observation convention |
+| Consumption evidence | **missing; necessary** to measure anything | `agent_use: "not observed"` everywhere | the cheapest form is **citation of an output id in the consumer's artifact**, counted from the repository. No new infrastructure |
+| Role runtime for Verification | **exists as an unnamed practice** | 55 review files; briefs vary | reuse the practice; add a **brief contract** (Slice 3) |
+| Role runtime for Knowledge / Communication | **not justified by evidence** (now) | no product need observed | defer |
+| Capability registry; MCP/API; orchestration engine; new agents | **not justified by evidence** | — | — |
+
+## 17. Vertical Slice 1: "Decision evidence delivered to the independent review" (design only)
+
+**Trigger (a defined engineering event):** a PublicDigit slice enters **independent review**, i.e. the commissioning session writes the review brief. The brief instructs the reviewer to run the capability (or the commissioning session runs it and attaches the artifact path). **No hook.**
+
+**Input (already present in the work):**
+- **The plan path:** the decision references are the `D-<n>[a-z]?` tokens cited in the plan.
+- **The designated decision record path(s):** a **product input** (R-101: PKS supplies, EKS stays product-independent). EKS hard-codes none.
+- **The commit:** HEAD by default.
+
+**Capability (read-only, deterministic):** `eks_path.py decision-evidence` (Python EKS, hexagonal: the domain parses rows; the adapter reads files at a commit).
+1. Extract the cited ids from the plan; **list them with the plan lines** where they occur.
+2. For each id, locate **table rows whose first cell is exactly that id** in the designated record(s).
+3. Emit the row **verbatim** (no paraphrase, no normalisation beyond what the record contains), with `file:line@commit`, the **record's header status line** verbatim, and the row's own capacity/date cell verbatim.
+4. **Later references:** rows **after** it whose text cites the id, **listed with their ids and lines, and with a flag when their text contains amend/supersede/replace/withdraw/revoke/defer wording**. This is a *wording match*, explicitly **not** a supersession claim.
+5. **Classify each id's resolution** (below). Never judge compliance.
+
+**Resolution outcomes (the Principal's failure distinctions):**
+
+| Outcome | Condition | Output |
+|---|---|---|
+| `RESOLVED` | exactly one matching row | verbatim row + provenance |
+| `NOT_FOUND` | no matching row in any designated record | the id, plan lines, "not found in <records>" |
+| `SOURCE_UNAVAILABLE` | a designated record is missing or unreadable at the commit | which record, why; **exit 2** for the run |
+| `AMBIGUOUS` | more than one matching row (in one or across records) | all candidates, verbatim, no choice |
+| `LATER_REFERENCES` | resolved, and later rows cite it with amend-type wording | the row plus the later rows' ids and lines; the label says "later references with amend-type wording; supersession not determined" |
+| `CONFLICT_SIGNAL` | the plan cites two ids where one later row's amend-type wording names the other | both rows and the linking row, verbatim; "possible conflict; not adjudicated" |
+
+`CONFLICT_SIGNAL` is the smallest mechanical approximation of the D-388/D-439 case. **[H]** Whether it fires usefully must be shown on real plans, so it can be dropped if it is noise.
+
+**Output:**
+- a **Markdown** artifact for the reviewer;
+- **JSON** with the same content;
+- an **evidence id** (hash of plan path + cited ids + commit + record paths).
+
+**Delivery:**
+- the reviewer's tool output (if the reviewer runs it); or
+- the artifact path written into the brief by the commissioning session.
+
+**Both channels reach the consumer** (CLI stdout; the brief text).
+
+**Consumer:** the independent reviewer (and the planning agent, if run at plan time).
+
+**Feedback:**
+- one **observation row** per run (§18);
+- **consumption = the review report cites the evidence id**, which a counting command checks from the repository (no transcripts needed).
+
+**Authority boundary:** the capability **records, never decides**. It never says "the plan complies" or "D-x is superseded"; amend-type wording is shown, not interpreted (R0188; EKS-102 C-3).
+
+## 18. Eight-class observation model (for Slice 1; independent of EKS-102's taxonomy)
+
+| # | Class | Observable evidence | Classification rule | Cannot be inferred | Example | Ambiguity with |
+|---|---|---|---|---|---|---|
+| O-1 | **not activated** | a review report exists for a slice whose plan cites `D-` ids, but no observation row for that plan and commit | review exists ∧ no run row | why (forgotten, judged unnecessary) | GB-4-like review without a run | O-2 if a run exists for another plan |
+| O-2 | **activated incorrectly** | a run row whose plan path ≠ the reviewed plan, or a commit unrelated to the reviewed branch | row present ∧ inputs mismatch the review | intent | run on an old plan revision | O-3 |
+| O-3 | **incomplete context** | the run's cited-id set ≠ the ids in the plan at the review commit | set difference ≠ ∅ | whether the missing ids mattered | the plan was revised after the run | O-2 |
+| O-4 | **execution failure** | exit 2/3, or any `SOURCE_UNAVAILABLE` outcome | exit code or outcome | — | the record moved | — |
+| O-5 | **unusable artifact** | the run succeeded but the artifact is empty for ids that exist, or has outcomes contradicted by a check | per-outcome verification fails | usability to a human | parser misses suffixed ids | O-4 |
+| O-6 | **wrong or no delivery** | no evidence id in the review brief, and the reviewer did not run it | brief lacks the id ∧ no reviewer-side run | — | artifact produced but not passed | O-7 |
+| O-7 | **delivered but not consumed** | the evidence id is in the brief, but the review report cites neither the id nor any of its rows | delivered ∧ no citation | **whether the reviewer read it**: **delivery ≠ consumption**; absence of citation ≠ non-reading | — | O-8 |
+| O-8 | **consumed without value** | the report cites the evidence id, **and** a decision-misapplication finding on a cited id is **later** confirmed (acceptance-row fix) that the review missed | citation ∧ later-confirmed miss | that the evidence caused anything (correlation only) | — | — |
+
+**Success** is the absence of O-1 … O-8, with the report citing the evidence id. **Value** (beyond the model) is judged by the Principal (EKS-100 P-columns).
+
+**Measurement limits:**
+- citation is a proxy for consumption;
+- "value" is not provable from artifacts;
+- small n.
+
+## 19. Failing-test specification (RED first; to be refined against the code when authorised)
+
+| # | Test (fails today: no command exists) | Fixture | Expectation |
+|---|---|---|---|
+| T-1 | an unresolvable reference | plan cites `D-999`; the record lacks it | `NOT_FOUND`, with plan lines |
+| T-2 | source unavailable | the designated record path is absent at the commit | `SOURCE_UNAVAILABLE`; exit 2; no partial "resolved" output |
+| T-3 | ambiguous status | the record header reads "PROPOSED … not ratified" | header status shown **verbatim**; no derived status word |
+| T-4 | later amend-type references | a row cites `D-388` with "amends"/"refines" wording | `LATER_REFERENCES`, listing the row id and line; **no** "superseded" claim |
+| T-5 | conflict signal | plan cites `D-1` and `D-2`; a later row says "D-2 refines D-1" | `CONFLICT_SIGNAL` with all three rows verbatim; "not adjudicated" |
+| T-6 | incomplete evidence | plan cites `D-1`, `D-1a` (suffixed) and `D-84a` | all three handled; suffixed ids not truncated to `D-1` / `D-84` |
+| T-7 | duplicate rows | two rows with first cell `D-5` | `AMBIGUOUS`, both rows, no choice |
+| T-8 | verbatim fidelity | a row with Markdown, `<br>` and quotes | artifact text byte-equal to the source cell(s) |
+| T-9 | traceability | any resolved id | `file:line@commit` present, and `git show <commit>:<file>` line equals the emitted row |
+| T-10 | delivery and consumption observation | a run writes one observation row; the consumption checker reports `delivered` only when the id is in a given brief, and `consumed` only when cited in a given report | delivery is never counted as consumption |
+| T-11 | product independence | no PublicDigit path or record name in EKS code; the record path is an input | architecture guard test |
+| T-12 | false-positive guard | `D-` tokens in code spans (e.g. `PD-1`, `GD-2`, `TDD-3`) | not treated as decision ids |
+| T-13 | determinism | the same inputs at the same commit | identical artifact and evidence id |
+
+The architecture guards follow the existing EKS conventions (domain stdlib-only, application without I/O, adapters do I/O; `tests/test_architecture.py`).
+
+## 20. Transcript evidence (read-only; the Principal's conditions applied)
+
+**Method:**
+- A read-only subagent streamed 16 session transcripts from 2026-11-20 onward. The EKS investigation session was excluded.
+- Two **product** sessions were analysed in depth (`1956815c`: 526 MB, 66 subagents; `7d2eabfc`: 46 MB). Three KnowledgeOS sessions were analysed for role and workflow counts only.
+- Privacy: engineering excerpts only, of 30 words or fewer, and no personal data.
+- EKS-102's findings and EKS-100 were not touched.
+
+| Capability / role | Observed activations | Delivered to the model (observed) | Consumption (observed) |
+|---|---|---|---|
+| Risk classifier | **28** (product, all from 2026-11-27) | yes (CLI output) | **yes:** tiers cited in plans and evidence (14 of 20 plans since 11-20) |
+| `eks:briefing` | **4** (2 succeeded, 2 refused) | yes | 6 plan lines; **reviewers: 0** |
+| Briefing-reminder hook | 3 | yes (additional context) | refusal reported afterwards (**inferred**; it was already in the command output) |
+| Discipline-gate / DDD reminders | 4 / 3 | yes | **none observed** (0 mentions) |
+| Context-route reminder | 0 | — | — |
+| Observe trigger (PostToolUse) | **77** | **not observed** (plain hook output) | unattributable |
+| Session-start injection | 23 deliveries (analysed sessions) | **2 KB preview of 0.9–1 MB; full file opened 0 times** | none |
+| Stop reminders | about 874 | user-facing | unattributable |
+| `doc-placement.php` | 12 | yes | unclear |
+| bootstrap / workflow-state / next-actor / observe / operating-model / lint / graph / LCOM4 / rules / principles | **0** | — | — |
+| `/role-*` skills | **0** | — | — |
+| `kos-*` agents | 51, **KnowledgeOS lane only** | yes | lane only |
+| Product independent reviewers | about 30 review subagents | **EKS input in briefs: 0 of 47** subagent briefs | **reports citing EKS output: 0** |
+| Knowledge discovery | about 13 + 9 discovery or inventory subagents | — | vs 4 briefing calls |
+| DB-safety hook | **0 outputs; 0 destructive commands issued** in the window | — | **never put to the test.** Transcripts can neither confirm nor refute inertness (blocks from another hook are visible, so a block would have been seen) |
+
+**New findings:**
+- **[V]** **Hooks were nearly silent against the write volume:** 10 PreToolUse deliveries against **1,757 writes** (206 new `app/`/`tests/` files) in `1956815c`.
+  - **[I] Likely cause: development happens in git worktrees outside the project folder** (e.g. `nrna1-s3`, `nrna1-gb4`), which path-based hook matchers and script checks do not see.
+  - **If confirmed, this is a further activation root cause (RC-8): the edit-time capabilities are bound to the main checkout, not to where product code is written.**
+- **[V]** The **classifier is the one capability with clear observed consumption.** It is instruction-carried, fast, returns an answer, and is cited. This supports the §9 principle that a capability is used when it answers a need at the point of work.
+- **[V]** **Review receives no EKS input.** 0 of 47 briefs, and 0 reports citing EKS output. This confirms the Slice 1 gap directly.
+- **[V]** **Context compaction** (8 post-compaction starts in `1956815c`) breaks continuity. The agent's own claim "every attempt was refused" was wrong because the earlier successful briefings were lost to compaction. **Agent self-reports are not evidence of EKS use** (as EKS-100 already assumes).
+
+**Limitations:**
+- 2 product sessions, one dominant.
+- EKS tooling existed only from 2026-11-27 (about 1.5 days of briefing evidence).
+- Silent successful hooks leave no record.
+- Regex counts.
+- Worktree effects are inferred.
+- Reviewer reads of plan files were not traced.
+
+## 21. Disagreement: Slice 0 (DB-safety hook) should not wait for Gate 2
+
+**The Principal's register says** "Production changes: not authorised" and "EKS-103 implementation: not authorised". **I disagree on one item.**
+- **The DB-safety hook (RC-7) is not an EKS feature.** It is an existing safeguard for the development database, which the project calls sacred, and it is very probably inert today (§1.7).
+- **Waiting for Gate 2 leaves the database unguarded** for the whole of EKS-103 and EKS-101.
+- **[R] A separate, immediate Principal decision on Slice 0 only:**
+  - read the hook input from stdin;
+  - fail closed if it cannot be parsed;
+  - test-first, with a live check;
+  - no EKS-100 effect (it changes no knowledge delivery).
+- **If the Principal prefers to wait,** the interim mitigation is behavioural: no destructive artisan command is run in any session. That is already a standing rule in CLAUDE.md.
+
+**Agreed without reservation:**
+- EKS-101's LV fixes and P-1 … P-6 are **not** handled in parallel: file separation is not decision separation (my earlier proposal was wrong).
+- No EKS-103 implementation before Gate 1.
