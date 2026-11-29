@@ -278,3 +278,18 @@ The Principal's second Gate 1.8 commission text arrived after the slice was alre
     - G19-6: the addendum's [V] labels.
     - G19-7: the read-error message does not name the input as a possible cause.
 12. **EKS-104 remains NOT accepted,** pending the Principal's focused verification of this correction and Gate 2.0.
+
+## G19-2 focused independent verification (summary; the report governs)
+- **Report:** `docs/eks/architecture/brainstorming/20261129-2330-eks-104-g19-2-focused-verification.md` (sha256 `88950124…14a1d`, committed unchanged).
+- **Verdict:** **VERIFIED WITH OBSERVATIONS — G19-2 RESOLVED.** The evidence supports proceeding to Gate 2.0 as far as G19-2 is concerned. No acceptance decision was made.
+- **Verified [V by the verifier]:**
+  - `6fed79159` has the single parent `ef1427156`, matching the reported baseline. It changes three files; no later commit touches them.
+  - Each attribution in the corrected row is supported by its own record (Gate 1.7 E-7/F-1; Gate 1.8 `44c5a4ba2`, implementer; Gate 1.9 key result 1, E-3/E-4). The other items are still supported by Gate 1.7.
+  - Nothing was credited back retrospectively. The Gate 1.7 and 1.9 report hashes match.
+  - Scope is clean. The 12 report claims are accurate; items 3 and 9 cannot be reconstructed from history but are consistent with the working tree.
+- **Non-blocking observations:**
+  - **O-1:** the row says "blocks" without the G19-1 and G19-3 qualifications.
+  - **O-2:** guide 07 lines 9 and 171 still say Gate 1.9 is pending (same class as G19-5).
+  - **O-3:** the "[V, implementer]" label (same class as G19-6).
+  - **O-4:** the baseline count cannot be reconstructed.
+- **Status:** **EKS-104 NOT accepted.** Ready for the Principal's Gate 2.0 decision.

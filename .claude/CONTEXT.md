@@ -32,7 +32,11 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
-  - **EKS-104: Gate 1.9 independent verification ACCEPT WITH CHANGES** (`20261129-2300-eks-104-gate-1-9-independent-verification.md`).
+  - **EKS-104: READY FOR GATE 2.0 (not accepted).**
+    - G19-2 was corrected (`6fed79159`).
+    - The focused verification returned VERIFIED WITH OBSERVATIONS — G19-2 RESOLVED (`20261129-2330-…`; 4 non-blocking observations).
+    - Open matters: Q-2 together with `onFailure`; G19-1; G19-3 … G19-7 with O-1 … O-4; hardening; EKS-106; EKS-107.
+  - Previous state: **EKS-104: Gate 1.9 independent verification ACCEPT WITH CHANGES** (`20261129-2300-eks-104-gate-1-9-independent-verification.md`).
     - 0 MAJOR. G19-2 is required: one evidence label in guide 07.
     - G19-1: a partial read via a split non-blocking pipe still falls open, which ties to Q-2.
     - `onFailure` is supported by the installed version [D]. Adopting it would also decide Q-2.
