@@ -236,3 +236,18 @@ Source: R7 contract `prompts/20260926_2400_p3b-agent-contract-r7-addendum.md`, l
   - The verifier checks neither. So under protocol compliance, predecessor relations are date-ordered (Q3-A), while the contract's reading rule says they carry no precedence.
   - H2 takes its orientation from dates, which makes it sensitive to exactly this compliance.
 - **The contract's only worked example** points a contradiction from a later point to an earlier one. A habit of naming the earlier source as the target would bias non-predecessor relations forward as well. This is a **plausible convention effect, not shown.**
+
+### Q4 addendum (r4): the source of the birth inputs, re-read by Session A
+
+**Source:** P3b protocol §9.8, step 5 (l.567–585), VERIFIED today: "births ← inspect each CANDIDATE-\*-BIRTH against its SOURCE ROW AND FILE (§14.2): ESTABLISHED-\*-BIRTH[S] | MOVED[S_earlier, quote] | UNORDERED-BLOCK[block] | BIRTH-UNRESOLVED-MTIME-ONLY[S] | NOT-EVIDENCED-IN-CAPTURE". The extraction code (`prereg_v2.py` `h4_dated`) takes, per kind, the earliest A.10-dated S-id cited in `births` (VERIFIED earlier today).
+
+**What this adds (DERIVED):**
+- **The kind label comes from the mechanical detector's candidate** (CANDIDATE-*KIND*-BIRTH). Step 5 gives the agent no rule for re-classifying kinds. **The agent decides *which source* establishes the birth**, including `MOVED[S_earlier, …]`, which re-assigns the birth to an **earlier** source. Through that source, the agent decides the date H4 uses.
+- So the agent's main influence on H4 is on the **dates** (birth-source selection and MOVED), not mainly on the kind labels. **The C1 model for H4 must therefore cover birth-source/date decisions**, not only "agent classification of kinds" as v1.8 CA-8's example suggests.
+- **A directional concern (plausible, not shown).** MOVED moves births *earlier* only. If agents move early-kind births (lexical, conceptual) more readily than late ones, because early mentions are easier to find in older files, that alone would produce an H4-type order.
+- **Counterpoint.** Each MOVED must cite a quote from the earlier source, which is checkable evidence. If the earlier source genuinely contains the birth, the move corrects the detector and is not an artefact.
+- **Status:**
+  - Q4's answer is unchanged: C1 or an equivalent validated audit is required (SOURCE).
+  - Its scope is sharpened: the audit must cover MOVED and birth-source decisions.
+  - Whether MOVED creates a kind-order artefact is **OPEN** and empirical (it needs S5 data).
+- **Correction to my own earlier wording.** "Birth kinds are agent-confirmed classifications" (§3 finding 4, Q4) is imprecise. The *kinds* come from the detector; the agent confirms or moves the *source* and hence the date.
