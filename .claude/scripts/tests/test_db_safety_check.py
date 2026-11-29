@@ -401,7 +401,62 @@ def test_decision_codes_map_to_hook_exit_codes(tmp_path, code, expected):
     assert r.returncode == expected
 
 
+# --- stdin read failure is fail-closed (Gate 1.8, Gate 1.7 F-1) ----------------
+
+def _run_configured_with(stdin_handle, path: str) -> subprocess.CompletedProcess:
+    env = _clean_env()
+    env["PATH"] = path
+    return subprocess.run(
+        [_which("bash"), "-c", _configured_hook_command()],
+        stdin=stdin_handle, capture_output=True, text=True, env=env, timeout=30, cwd=REPO,
+    )
+
+
+def test_stdin_read_error_blocks_through_configured_hook(tmp_path):
+    """A read error on stdin (here: stdin is a directory, EISDIR) must block,
+    never reach the fail-open 'unreadable input' warning (exit 1)."""
+    fd = os.open(str(tmp_path), os.O_RDONLY)
+    try:
+        r = _run_configured_with(fd, os.environ["PATH"])
+    finally:
+        os.close(fd)
+    assert r.returncode == 2, r.stderr
+    assert "decision mechanism" in r.stderr
+
+
+def test_protected_command_blocks_without_cat_on_path(tmp_path):
+    """Gate 1.7 probe: with `cat` unavailable the old shell read produced empty
+    input and a protected command exited 1. The read must not depend on it."""
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    for tool in ("bash", "python3", "dirname"):
+        (bindir / tool).symlink_to(_which(tool))
+    stdin_file = tmp_path / "payload.json"
+    stdin_file.write_text(payload("php artisan db:wipe"), encoding="utf-8")
+    with open(stdin_file, "rb") as fh:
+        r = _run_configured_with(fh, str(bindir))
+    assert r.returncode == 2, r.stderr
+
+
+def test_input_specific_crash_message_does_not_claim_global_lockout(tmp_path):
+    """Gate 1.7 F-3: a crash caused by one input must not assert that every
+    Bash call is blocked."""
+    d = copy_scripts(tmp_path)
+    (d / SCRIPT_PY.name).write_text("raise RuntimeError('boom')\n")
+    r = run_copy(d, payload("git status"))
+    assert r.returncode == 2
+    assert "Every Bash call is blocked" not in r.stderr
+    assert "this call" in r.stderr.lower()
+
+
 # --- documentation corresponds to the implementation ---------------------------
+
+def test_guide_07_documents_entry_point_failures_as_non_blocking():
+    """Gate 1.7 F-2(a): the guide must not claim the entry script fails closed."""
+    guide = GUIDE_07.read_text(encoding="utf-8")
+    assert "or the script not run" not in guide
+    for marker in ("entry script missing", "CLAUDE_PROJECT_DIR", "timeout"):
+        assert marker in guide, f"guide 07 does not document: {marker}"
 
 def test_decision_codes_in_code_match_guide_07():
     m = re.search(r"^ALLOW, BLOCK, WARN = (\d+), (\d+), (\d+)$", SCRIPT_PY.read_text(), re.MULTILINE)
