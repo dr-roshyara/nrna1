@@ -1,6 +1,6 @@
 # Plan: S-6e — the calendar-recording authority and the time zone (tactical design)
 
-**CANDIDATE Rev 2.1 — independently validated (APPROVE WITH CHANGES; corrections applied here); awaiting the Principal's decisions. Not approved. No code, no migration, no implementation authorised.**
+**APPROVED Rev 2.1 (D-452, 2026-11-29): Q-E1 a, Q-E2 the named UTC−12 exception for both acts, Q-E3 a, Q-E4 a, Q-E5 a, D-S1 A, D-S2 (a) propagate, D-S2 (b) propagate. Test-first implementation authorised (development and test only) in `../nrna1-s6e`; stop for the Principal's acceptance; no merge or production action without a separate act.** *(Was: CANDIDATE Rev 2.1, independently validated.)*
 **Independent validation of Rev 2:** `docs/publicdigit/architecture/reviews/2026-11-29-pbdigit419-s6e-plan-rev2-independent-validation.md` (S6EV-1 … S6EV-15).
 **Story:** PBDIGIT-419 (the S-6 epic; S-6e is its slice, so no new story is created) · **Scope (D-449):** S-6e-1 plus recording the **time zone only**, proven end to end by a test; the page and the established-existence flow are deferred to S-6c-2b · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-29-s6e-canonical-discovery-inventory.md` · **S-6 plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §14.4 Q-1, §14.5, R-4 · **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-11-29-pbdigit419-s6e-plan-independent-review.md` (APPROVE WITH CHANGES; S6EP-1 … S6EP-14) · **Order:** step 3 of D-442 (unchanged by D-451, which concerns B0 only).
 
@@ -273,7 +273,7 @@ Stop, keep what is committed, and report with a revised plan if:
 - [x] Plan Rev 2 (`45c404ca8`)
 - [x] Independent validation of Rev 2: APPROVE WITH CHANGES (S6EV-1 … S6EV-15; S6EP: 12 resolved, 2 partially → completed in Rev 2.1; no scope added)
 - [x] Plan Rev 2.1 (this): S6EV corrections applied; S6EV-3 folded into D-S2 (a); S6EV-15 → PBDIGIT-430 (outside S-6e)
-- [ ] The Principal decides Q-E1 … Q-E5, D-S1, D-S2 and approves Rev 2.1 → recorded under the next free D-number at that time; implementation authorised
+- [x] The Principal decided Q-E1 … Q-E5, D-S1, D-S2 as recommended and approved Rev 2.1 → **D-452**; implementation authorised
 - [ ] Implementation test-first in worktree `../nrna1-s6e` → evidence → guide → independent review → acceptance → merge → main-tree verification
 
 **Traceability:** D-148, D-167, D-239, D-288, D-356, D-357, D-366, D-376, D-381, D-391 (5), D-408, D-412, D-415, D-416, D-418, D-424, D-426, D-431, D-433 (Q-1, Q-4, Q-6), D-436, D-439, D-441, D-442, D-446, D-448, D-449, D-451 · PBDIGIT-419 · S-6 plan §14.4 Q-1, §14.5, R-4 · inventory and independent review 2026-11-29.
