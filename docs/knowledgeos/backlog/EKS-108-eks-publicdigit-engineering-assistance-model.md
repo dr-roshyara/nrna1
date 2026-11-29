@@ -42,6 +42,16 @@
     2. **Full Architecture suite WAIVED for B0 only.** This is scope-specific: B0 changes tests and documentation, not production code. It is not a general waiver, and the same grounds do not apply to production-code changes.
     3. **Independent read-only B0 review commissioned.** B0 is **not accepted and not merged** until that review and the Principal's acceptance.
     - Recording these as PublicDigit decision rows is PublicDigit-lane work.
+  - **Independent B0 review** (`docs/publicdigit/architecture/reviews/2026-11-29-pbdigit429-b0-independent-review.md`, sha256 `9712246c…`, committed unchanged in `7057076f6`): **APPROVE WITH CHANGES.** 0 BLOCKER, 0 MAJOR, 3 MINOR, 2 NIT; no scope violation, safety concern or unresolved test defect.
+    - **The reviewer's own isolated re-run:** 6 tests, 63 assertions, exit 0. The guard refusal path was confirmed. All checksums OK. Regression: 15 failures, identical to the base.
+    - **Findings:**
+      - **F-1:** the T-3 planted fault exercised a refusal, not the plan's "append", so the guide wording is inaccurate.
+      - **F-2:** T-7 is narrower than plan Rev 3 §6 (non-routed calls only), and the narrowing is not recorded as a deviation.
+      - **F-3:** T-4's per-organisation database and T-5's unreadable-registry property rest on code reasoning, not planted faults.
+      - **F-4, F-5:** guide citation and assertion-count NITs.
+    - **Gate deviation:** judged technically justified (`membership-pg.sh:106–111`).
+    - **Not verified by the reviewer:** the planted-fault source edits, the order of the gate check in time, the evidence's origin, the 56-file database-free run, and the secrets scan.
+    - **EKS-108 [I]:** the independent reviewer found no defect that changes B0's correctness. Its findings concern **evidence precision**: a fault exercising a different path than claimed, a test narrower than its plan, and properties shown by reasoning. This is n = 1; no causal claim about EKS.
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
 
 ## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)
