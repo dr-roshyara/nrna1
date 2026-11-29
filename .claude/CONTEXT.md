@@ -1,11 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): C138–C141 settled (§8.132–§8.135); consolidation gate S0478–S0502 reached; reading stopped (CURRENT for this lane)
+## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503 (CURRENT for this lane)
 
-- **Reading:** windows C138–C141 settled (§8.132–§8.135; findings 20, 15, 19, 17; high 4, 2, 3, 1). S0502 closes the range S0478–S0502 (21 of 25; S0478, S0487, S0489, S0491 not allowed). Reading stops until the consolidation S0478–S0502 is settled.
-- **Carried:** `CARRY-TO-S0478-S0502.md` items 1–10 (the 455 concordance lines; notes; one-liners; D-05; unchecked summaries; item 3 (ii); the time-table note; the quote tool; §9.20 anchors book-wide; "about itself" cited to §9.18.5 (v)).
-- **Consolidation S0478–S0502 (the Principal's instruction of 2026-11-29):** scope, reviewer note, commissions A–F, integration, term lists prepared (`review/CONSOLIDATION-S0478-S0502/`); rotation Ch. 6 and Ch. 8 §8.00–§8.30; a planted-gap test under protocol (a), the Governance Engineer building and sealing the copy; 00-access notes committed before the freeze.
-- **Next action:** the Principal's approval of the briefs (and of reviewer F, the one departure from the form); the Governance Engineer's copy and D-T2 check; then dispatch.
+- **Settled:** proposal `060bdd077` approved by the Principal with D-1–D-6, applied and checked (`review/CONSOLIDATION-S0478-S0502/SETTLEMENT.md`). CON-0267, CON-0268 new (PROVISIONAL, valid cores of CON-0119, CON-0122); CON-0085, CON-0086 → PROVISIONAL (W11); eight → VALIDATED; CON-0242's role unassigned (D-4). Register 268: 65 V, 134 P, 69 I. Ch. 6 and Ch. 8 §8.00–§8.30 rotated (third cycle); carry items 3, 9, 10 applied; Ch. 6 summary and Ch. 8 block 1 written unchecked. Stage-2 guard kept. Checks: R1 0 flags; mechanical 6 unresolved, all pre-existing; R3 clean; undefined terms unchanged.
+- **Carried:** `review/CARRY-TO-S0503-S0527.md` items 1–10 (window-inventory check of §8.132–§8.135; 08.00 L51–139 content; E's 266 sampled lines; old item 2 with the note texts attached; unchecked summaries; item 3 (ii); access note; quote tool; D-05's I2; roles of CON-0242, 0267, 0268).
+- **Next action:** reading under W10 from S0503.
+
+### Earlier (2026-11-29): C138–C141 settled (§8.132–§8.135); consolidation S0478–S0502 run (`3f812c677`), planted-gap scored (`85f004d6c`), settlement proposal (`060bdd077`)
 
 ### Earlier (2026-11-28): consolidation S0453–S0477 settled; reading resumes at S0479
 
