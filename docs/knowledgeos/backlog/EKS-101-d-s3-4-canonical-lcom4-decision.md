@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-28.
 - **Authority:** the Principal Review — EKS-100 (2026-11-28), Q-4: "I authorise a separate, narrowly scoped commission to resolve the canonical LCOM4 implementation decision. This is the one bounded exception to the EKS expansion freeze. The commission must not authorise EKS-84, EKS-86, implementation, methodology changes or unrelated EKS expansion."
 - **Class:** architecture decision (SC-2; DEC-1 §11 "Duplicate implementations: investigate and consolidate").
-- **Status:** **IN PROGRESS · APPROVED** (2026-11-28: plan Q-1 and Q-2 approved with conditions by the Principal's commission "EKS-101 Canonical LCOM4 Decision (D-S3-4)"). A decision study only. *Superseded:* PLANNED · AUTHORISED as a decision commission; queued after EKS-102
+- **Status:** **PROPOSAL DELIVERED; independent verification ACCEPT WITH CHANGES** (`20261129-0900-eks-101-independent-verification.md`; 3 MAJOR LV-1 … LV-3, text only; measurements reproduced exactly). Awaiting the Principal: authorise the LV fixes, then decide P-1 … P-6. *Superseded:* IN PROGRESS · APPROVED
 
 ## The gap, in the Principal's words
 "I have implemented LCOM4, but it is not usable. The system does not provide the measurement."
@@ -36,3 +36,12 @@ Produce the evidence and a decision proposal so that the Principal can decide:
 
 ## Acceptance
 The Principal has the evidence and a decision text, and can decide D-S3-4 without further discovery.
+
+## Outcome (2026-11-28/29)
+- **Decision study and proposal:** `docs/eks/architecture/brainstorming/20261128-1900-eks-d-s3-4-canonical-lcom4-decision-proposal.md` (`878c36dc3`).
+- **Independent verification:** ACCEPT WITH CHANGES.
+  - LV-1: the authority comes from the conformance-method ruling, not OQ-4.
+  - LV-2: the artifact-update grant already exists.
+  - LV-3: "C target" means the design only; the engine language is still open.
+  - LV-4 … LV-15: minor and nits.
+- **Nothing implemented.**

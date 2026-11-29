@@ -23,7 +23,9 @@
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
 - **EKS-102: DONE · CLOSED** (2026-11-28, by the Principal's act). CF-1 amended in proposal rev 3.1: the live ballot store is in the ARB question.
   - **Carried forward:** the four contexts (apply after EKS-100 closes; Q-2, Q-6); the ARB question §3.7 (ready; **routing needs a separate Principal act**, Q-4); Q-3, Q-5, Q-7; CF-2 … CF-13 (not enacted).
-- **Next: EKS-101** (canonical LCOM4, D-S3-4). Its plan is CANDIDATE; the handover is in plan §10. **The Principal answers plan Q-1 (method, incl. read-only PHP unit tests) and Q-2 (code set) before T-1.**
+- **EKS-101** (D-S3-4): proposal `878c36dc3`; independent verification **ACCEPT WITH CHANGES** (LV-1 … LV-3 MAJOR, text only).
+  - Recommendation: contract-canonical; A interim reference; C target design; B diagnostic.
+  - **Awaiting the Principal:** authorise the LV fixes; decide P-1 … P-6.
 - **The GF97-1 interim rule still applies.** No push.
 
 ---
