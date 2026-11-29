@@ -97,6 +97,42 @@ Sources: the plan history, the review records, commit counts, the implementer's 
 - **C-2** if the Principal prefers a smaller, lower-risk first run.
 - Either way, the product task needs its own authorisation (its plan and go). EKS-108 authorises only the EAC and the measurement.
 
+## 3b. Track B: context map diagnostic (amendment, 2026-11-29; the Principal's "investigate the EKS Context Map … as a diagnosis")
+
+**What "the Context Map" is [V].**
+- It is `docs/knowledge/schema/bounded-contexts.yaml`, which the briefing reads through `context_map_loader` (`adapters/briefing_cli.py:59`).
+- It was last changed in `faa8d61e2` (**2026-06-27**).
+- Of the 15 folders under `app/Contexts/`, five are unmapped: Identity, Organisation, Platform, ReferenceGeography, Election (EKS-102 §2.4).
+- **One knowledge package exists:** Membership, with 16 of about 448 decisions, non-authoritative.
+- **A correction proposal exists:** `20261128-1500-pks-context-map-correction-proposal.md`, revision 3.1, **not applied**; carried forward to "after EKS-100 closes".
+
+**Agreed:**
+- a read-only diagnostic of the end-to-end capability, run on the same real task;
+- the five failure layers (knowledge, mapping, selection, delivery, application);
+- the two tracks are complementary.
+
+**Disagreements and refinements:**
+
+| # | Point | Position |
+|---|---|---|
+| Z-1 | **CM-1 … CM-9 as a fresh investigation** | **Mostly answered already.** EKS-102 covered CM-1 … CM-3, plus CM-5 and CM-6 in general: mapping staleness, package coverage of 16 of 444, refusal behaviour, and a seven-category failure taxonomy. EKS-103 covered CM-7 (delivery chain RC-1; reviewers 0 of 47). Repeating that would be the "another research round" risk. **Open, and task-specific:** CM-4, CM-5, CM-6 and CM-8 *on this task*, and the comparison with the EAC. Track B covers only those, citing EKS-102 and EKS-103 for the rest. |
+| Z-2 | **Ordering and author bias** | The existing mechanism runs **before** the EAC is written, and its output is recorded **verbatim and uncorrected**. Otherwise the EAC author's knowledge would leak into the judgement of the map. |
+| Z-3 | **The context-map correction must not be applied during the experiment** | Applying EKS-102's proposal now would change a variable mid-experiment and contaminate EKS-100. It stays unapplied (consistent with its own "after EKS-100" carry-forward). |
+| Z-4 | **The task choice decides what Track B can show** | **C-1 (Membership)** has a package, so Track B tests the mechanism where it is strongest, which is a fair test. **C-2 (S-2b, Governance)** would give a predictable `MISSING_PACKAGE` refusal, which only re-shows EKS-102. **This favours C-1.** |
+
+**Track B protocol (read-only; no change to the map, packages, hooks or the CLI):**
+1. **B-1:** run `npm run engineering-path:classify` and `npm run eks:briefing` (`--package` the Membership pilot; `--path` the task's planned paths; `--task` its title) **before** the EAC. Record the exact commands and outputs in the EKS-108 record.
+2. **B-2:** assess the output per layer:
+   - mapping (did the paths resolve to the right context?);
+   - selection (which decisions and constraints; status shown?);
+   - completeness (omissions against the sources the EAC later cites);
+   - conflicts and unknowns surfaced.
+3. **B-3:** delivery. The briefing output goes **only** where the EAC goes (the commission), so delivery is held constant. It is labelled as briefing output inside the EAC appendix, or kept separate, as the Principal decides (Q-5).
+4. **B-4:** in the evaluation, compare the briefing output with the EAC (what the existing mechanism supplied, missed or got wrong) and name the failing layer, with evidence. Recommend the smallest correction. **Nothing is implemented.**
+
+**New open question:**
+- **Q-5:** should the briefing output be **included** in the commission next to the EAC, or **recorded only**? Including it tests their joint value, but blurs which one helped. Recording only keeps the EAC test clean. **Recommendation [R]: record only.**
+
 ## 4. Deliverables of EKS-108
 1. This plan (revision 2), once approved.
 2. The EAC for the chosen task, committed under EKS documentation and placed via `doc-placement.php`.
