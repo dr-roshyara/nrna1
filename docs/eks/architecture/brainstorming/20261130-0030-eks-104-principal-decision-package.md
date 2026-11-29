@@ -3,6 +3,7 @@
 - **Status:** **PROPOSAL. No Principal decision has been recorded.** EKS-104 is **NOT ACCEPTED; the Principal's decision is pending.**
 - **Prepared by:** the EKS session, as Implementation Engineer and record maintainer, under "Principal Commission — EKS-104 Gate 2.0 Principal Decision and Controlled Closure Preparation".
 - **Not an acceptance assessment.** That is the independent Gate 2.0 review: `20261130-0000-eks-104-gate-2-0-acceptance-review.md`. This package points to it rather than restating it.
+- **Revision 2.** D-1 … D-6 from the decision-readiness review (`20261130-0100-eks-104-decision-readiness-review.md`) are applied, as commissioned in "Principal Commission — Correct EKS-104 Decision Package Following Decision-Readiness Review". Revision 1 is commit `99c84069d`.
 
 ## 1. Current-state verification (by this session, 2026-11-30, HEAD `6f826fed9`)
 | Check | Result |
@@ -23,25 +24,45 @@
   - **Partial: fail-closed (PD-104-2).** It holds for the decision script only. Entry-point and runtime failures do not block.
 
 ## 3. Proposed Principal decision wording [R — for the Principal to adopt, amend or reject]
-> **PD-104-G2.0.** The Principal accepts EKS-104 (EKS-103 Slice 0: the DB-safety PreToolUse hook reads the documented stdin JSON contract) **within its bounded scope**, as delivered at commits `973fda8e2` … `6fed79159` and independently verified at Gates 1.5, 1.7, 1.9, G19-2 and 2.0.
+> **PD-104-G2.0.** The Principal accepts the **bounded engineering deliverable** of EKS-104 (EKS-103 Slice 0: the DB-safety PreToolUse hook reads the documented stdin JSON contract).
+>
+> **Delivered by these EKS-104 commits only** (D-2). No other session's commit is part of this acceptance.
+> - first round: `973fda8e2`, `9530854c8`;
+> - Gate 1.6: `4f17bb935`, `d3219f77d`, `7f0025b91`;
+> - Gate 1.8: `3b5245b4d`, `44c5a4ba2`, `e5218ffc6`;
+> - G19-2: `6fed79159`.
+>
+> **Evidence (D-3):**
+> - **Gate 1.5:** initial independent verification of the first round, superseded by the Gate 1.6 changes.
+> - **Gate 1.7:** independent verification of the Gate 1.6 state.
+> - **Gate 1.9:** independent verification of the Gate 1.8 state.
+> - **G19-2:** focused independent verification of the provenance correction.
+> - **Gate 2.0:** independent **acceptance review**, not a verification gate (it made one targeted test run). It recommended acceptance with explicit residual risks.
 >
 > **Acceptance covers:**
 > - the hook reads `tool_input.command` from stdin;
 > - the protected command set as implemented, with `db:seed` in the deny list;
 > - no textual testing exemption;
-> - fail-closed behaviour of the **decision script**;
+> - fail-closed behaviour of the **decision script**, for the failure modes verified at Gate 1.9;
 > - the documentation of what was implemented and verified.
+>
+> **Partially satisfied criteria (D-4).** The Principal notes that Gate 2.0 assessed two criteria as **PARTIALLY SATISFIED**, and they are not reclassified:
+> - **A-3, input handled safely.** Empty or partially read input without a visible pattern fails open (R-1, R-2). This follows the approved OD-16 design.
+> - **A-13, PD-104-2 fail-closed.** It holds for the decision script only. Failures of the entry script and the runtime do not block (R-6).
+> - Gate 2.0 attributes both to reserved policy matters, not to implementation defects.
 >
 > **Acceptance does not:**
 > - assert that the hook or the database is fully protected;
 > - resolve, close or authorise any item in §4;
 > - authorise `onFailure`, changes to `settings.json`, changes to other hooks, or any expansion of the hook.
 >
-> **Residual risks accepted for now and recorded:** §4, R-1 … R-9. Each stays open under its own owner and decision.
+> **Residual risks (D-1).** Residual risks R-1 … R-9 (§4) are **acknowledged and recorded**.
+> - Accepting the engineering deliverable does **not** formally accept, mitigate or close any individual risk.
+> - Each risk stays open until the Principal disposes of it separately: formal risk acceptance, mitigation, transfer to a backlog item, or closure.
 
 The Principal may instead decline, or return the work with named changes.
 
-## 4. Residual-risk register (kept; none resolved or downgraded by acceptance)
+## 4. Residual-risk register (acknowledged and recorded; none accepted, resolved or downgraded by accepting the deliverable)
 | # | Risk | Status | Decision owner / home |
 |---|---|---|---|
 | R-1 | **Q-2 and `onFailure`, decided together.** Empty or unreadable input without a pattern warns (fail-open). `onFailure: "block"` would also block that warning, and would close most entry-point failures, but not an empty entry script (exit 0). Supported by the installed version [D]; never exercised. | open | Principal |
@@ -59,14 +80,20 @@ The Principal may instead decline, or return the work with named changes.
 ## 5. Proposed record changes — applied ONLY after an explicit Principal acceptance
 | Record | Proposed change |
 |---|---|
-| `docs/knowledgeos/backlog/EKS-104-…md` | Status becomes **DONE · ACCEPTED (bounded) by the Principal, <date>**, citing PD-104-G2.0 verbatim. Add the §4 register as "Residual risks accepted for now". |
-| `docs/knowledgeos/backlog/00_index.md` | EKS-104 row becomes **DONE · ACCEPTED (bounded) with explicit residual risks**. EKS-106 and EKS-107 rows unchanged. |
-| `.claude/CONTEXT.md` | EKS-104 marked done. The open residual decisions (R-1, R-7, R-8, R-9) are listed under the Principal's open decisions. |
+| `docs/knowledgeos/backlog/EKS-104-…md` | Status becomes **DONE · ACCEPTED (bounded deliverable) by the Principal, <date>**, citing PD-104-G2.0 verbatim. Add the §4 register as "Residual risks R-1 … R-9: acknowledged and recorded; each open until separately disposed of" (D-1). |
+| `docs/knowledgeos/backlog/00_index.md` | EKS-104 row becomes **DONE · ACCEPTED (bounded deliverable); residual risks R-1 … R-9 open**. EKS-106 and EKS-107 rows unchanged. |
+| `.claude/CONTEXT.md` | EKS-104 marked done (bounded deliverable). **All of R-1 … R-9 stay listed as open (D-5)**, grouped by the decision they await:<br>• Principal policy decisions: R-1 (Q-2 with `onFailure`; R-2 follows it), R-6, R-7, R-9.<br>• Separate backlog items: R-8 (EKS-106, EKS-107).<br>• Awaiting a decision on whether to commission a documentation and test-quality slice: R-3, R-4, R-5. |
 | `.claude/sessions/<date>.md` | A closure entry: decision, commit, the register kept. |
 | `docs/plans/20261129-1700-…-plan.md` | Status becomes **CLOSED (accepted, bounded)**. DD-1 and DD-5 marked superseded only if the Principal includes RV-2; otherwise that is left to R-4. |
-| Residual-risk home | No separate risk-register file exists for EKS-104. The register lives in the story. **Optional [R]:** a follow-up backlog item for R-3 … R-5 (one documentation and test-quality slice), and an EKS-103 item for RV-4. Each needs its own authorisation. |
+| Residual-risk home | No separate risk-register file exists for EKS-104; the register lives in the story. No new risk-management structure is created. |
 
-There is no change to code, tests, `settings.json`, other hooks or EKS-100 … 103/105, and no push.
+There is no change to code, tests, `settings.json`, other hooks or EKS-100 … 103/105, and no push. **Closure creates no backlog item and authorises no work (D-6).**
+
+## 5a. Follow-up proposals — NOT part of closure; each needs separate Principal authority (D-6) [R]
+- **P-1:** one documentation and test-quality slice for R-3 … R-5 (G19-3 … G19-7, O-1 … O-4, RV-2).
+- **P-2:** an EKS-103 diagnosis of the other PreToolUse hooks that pass `$CLAUDE_TOOL_INPUT` (RV-4). Diagnose across the hook inventory before any correction.
+- **P-3:** R-1 decision support for Q-2 with `onFailure` (including a safe exercise of `onFailure`), if the Principal wants evidence before deciding.
+- EKS-106, EKS-107 and hardening (R-8, R-9) remain their own items. Closing EKS-104 does not advance them.
 
 ## 6. Evidence
 This package rests on the four verification reports listed in §1, the story's gate sections and the commit history. Labels: [V] verified by this session's commands in §1; [I] interpretation; [R] recommendation; [D] documented only. No [P] appears, because no Principal decision has been supplied.
