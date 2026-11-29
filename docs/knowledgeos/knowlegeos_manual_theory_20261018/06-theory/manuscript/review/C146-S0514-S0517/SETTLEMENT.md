@@ -29,7 +29,7 @@ Every cited home was read before a finding was accepted.
 | W-12, W-13, W-14 | normal (role) | **Accepted.** |
 | W-15 | normal | **Accepted.** Routed; STEP8 corrected. |
 | W-16 | normal | **Accepted.** |
-| W-17 | normal | **Accepted.** THEORY-MAP's position line corrected; the W10/STAGE-TIMES minute difference (08:16Z against 08:17Z) is recorded here: the record was written at 08:16Z by STAGE-TIMES; the W10 file's own stamp is a minute late. The filename keeps "entry", which is now right. |
+| W-17 | normal | **Accepted.** THEORY-MAP's position line corrected; the W10 file's stamp (08:17Z) and STAGE-TIMES (08:16Z; reading from 08:16:25Z) differ by a minute; which is right cannot be shown from the records, and both are kept. The filename keeps "entry", which is now right. |
 | W-18 | normal | **Accepted.** |
 | W-19 | normal | **Accepted.** §9.20 Th3 dropped; slips listed as source defects. |
 | W-20 | normal | **Accepted.** §8.136 C3 and §8.89 C5 headings checked. |
