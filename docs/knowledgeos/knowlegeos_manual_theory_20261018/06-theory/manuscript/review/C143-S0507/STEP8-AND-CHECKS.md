@@ -33,3 +33,10 @@
 - **O-2 measures at the brief:** section 151 lines; prose claims C1–C3; ledger rows 16 (L1–L16); each row's home read before the row was written.
 - **Project-rule influence (D-T1):** none on content (header).
 - **Mechanical checks:** `mechanical_checks.py --files 08.137`: 119 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.137`: tier A 0. `register_home_check.py`: 0 flags.
+
+## Corrections at settlement (review C143; the lines above are kept as written)
+- **W-14:** "seventeen non-collapses" is wrong: there are **eighteen** (L3064–3098, one every second line).
+- **W-10:** "L1903–1913 (lineage traced back; ledger L2 in form)" is wrong. The lineage maps to Q2, the lineage of acts (§9.10 Q2; §8.46 C4); it is now in C1 and C2.
+- **W-21:** (a)'s L101–109 ("a modelling lens") and Model B (L998–1009) are not read as derived; they now have their own disposition. The other six knowledge-state chains are unchanged. W confirmed the 43 sites.
+- **W's mechanical count** (121 resolved against 119 here): not explained; after settlement the tool gives 179 resolved, 0 unresolved, on the settled text.
+- **Checks after settlement:** quotations by script: 74, 0 mismatches. `mechanical_checks.py --files 08.137`: 179 resolved, 0 unresolved. `inbound_citations.py` on §8.137 C1–C3: no claim-level citing line.

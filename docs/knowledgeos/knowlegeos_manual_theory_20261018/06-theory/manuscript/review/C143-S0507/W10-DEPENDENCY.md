@@ -40,3 +40,6 @@ The title suggests a review of a dynamic knowledge model, continuing the S0503�
 | 10. Roles of CON-0242, 0267, 0268 | **independent** | Not used in a mapping. |
 
 **Result:** S0507 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C143, W-03; the record above is kept as written)
+F6 (one governance dimension, or standing and lifecycle split apart), F24 (conflicting claims: preserve or supersede?) and T0-07 (the knowledge-state list) were reached by S0507 and **were not listed**. Each is **independent**: §8.137 maps them as open (C2, "Status orthogonality and lifecycle"; ledger L4) and decides none. Item 3 (ii) was also misdescribed: who may record evidence is decided (§9.18.5 (iv)); item 3 (ii) is only the enforcement question (§9.23.6, L94). W10's "each open question" covers the open forks a window may reach; from C144 on they are listed too. This applies W10 as written and changes no rule.
