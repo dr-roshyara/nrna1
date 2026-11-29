@@ -142,7 +142,16 @@ Sources: the plan history, the review records, commit counts, the implementer's 
 6. A commit per step; stop at the Principal.
 
 ## 5. Task checklist (after approval and Q-1, Q-2)
-- [ ] T-1 Write the EAC for the chosen task; record preparation effort; commit.
+**The Principal, 2026-11-29: "EKS-108: task C-1, Q-5 record only; authorise GB-5/MEM-12 planning".** In detail:
+- Q-2 = C-1;
+- Q-5 = record only;
+- GB-5 / MEM-12 **planning** is authorised; **implementation is not**.
+
+- [x] T-0b Track B step B-1 run before the EAC: `docs/eks/evaluation/20261129-eks-108-track-b-existing-mechanism-output.md` (classifier R1/R0; briefing with 16 critical items, all labelled PROPOSED; recorded verbatim, not delivered).
+- [x] T-1 EAC written: `docs/eks/evaluation/20261129-eks-108-eac-gb5-mem12.md`.
+  - Preparation took about 10 minutes of discovery (19:12–19:23 UTC), plus the Track B run, and excludes the session's prior context.
+  - Placement is `PENDING` (doc-placement unruled for cross-product research).
+  - **Finding during preparation:** MEM-12's two scopes (PBDIGIT-424 item 9). D-442 Q-N2 points the journey at the standing projection (scope B).
 - [ ] T-2 The Principal (or the task's commissioning session) launches the fresh implementing session with the EAC in its commission. **EKS-108 does not implement the product task.**
 - [ ] T-3 Collect the evidence table when the task reaches its review.
 - [ ] T-4 Report; independent review; commit; stop.

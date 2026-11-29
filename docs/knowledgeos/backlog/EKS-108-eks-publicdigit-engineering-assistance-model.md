@@ -6,7 +6,8 @@
   - the Principal's analysis "EKS should become an Engineering Knowledge and Architecture Guidance System" (2026-11-29);
   - the Principal's review of `docs/eks/architecture/brainstorming/20261127-1350-eks-vision-to-implementation-gap-analysis.md`: *"intelligence before infrastructure … commission the manual Engineering Assignment Context experiment … No implementation of EKS infrastructure yet."*
 - **Class:** experiment (documents only). R0. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md` (revision 2).
-- **Status:** **PLAN REVISION 2 APPROVED** (2026-11-29).
+- **Status:** **IN PROGRESS.** Task C-1 (GB-5 / MEM-12), Q-5 record only, MEM-12 **planning** authorised by the Principal (2026-11-29). Track B output recorded; EAC written. **Next:** a fresh implementing session plans MEM-12 with the EAC in its commission.
+- **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
   - Q-1: option A. Q-3: approved. Q-4: evidence first; the EKS-104 case study comes in the evaluation.
   - **Waiting on Q-2:** the Principal's choice of task among C-1 (GB-5 / MEM-12, recommended), C-2 (S-2b) and C-3 (F1, not recommended).
   - Nothing is executed yet.
