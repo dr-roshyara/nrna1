@@ -32,7 +32,8 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
-  - **EKS-104: READY FOR GATE 2.0 (not accepted).**
+  - **EKS-104: Gate 2.0 review — RECOMMEND ACCEPT WITH EXPLICIT RESIDUAL RISKS** (independent reviewer; `20261130-0000-…`). The Principal's acceptance decision is pending. Residual risks: Q-2 with `onFailure`; G19-1; entry-point and runtime layers; EKS-106; EKS-107; hardening.
+  - Previous state: **EKS-104: READY FOR GATE 2.0 (not accepted).**
     - G19-2 was corrected (`6fed79159`).
     - The focused verification returned VERIFIED WITH OBSERVATIONS — G19-2 RESOLVED (`20261129-2330-…`; 4 non-blocking observations).
     - Open matters: Q-2 together with `onFailure`; G19-1; G19-3 … G19-7 with O-1 … O-4; hardening; EKS-106; EKS-107.

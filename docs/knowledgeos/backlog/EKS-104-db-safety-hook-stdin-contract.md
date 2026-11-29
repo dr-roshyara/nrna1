@@ -293,3 +293,28 @@ The Principal's second Gate 1.8 commission text arrived after the slice was alre
   - **O-3:** the "[V, implementer]" label (same class as G19-6).
   - **O-4:** the baseline count cannot be reconstructed.
 - **Status:** **EKS-104 NOT accepted.** Ready for the Principal's Gate 2.0 decision.
+
+## Gate 2.0 acceptance review (independent reviewer's proposal; the report governs; the Principal decides)
+- **Who wrote it.** The commission addressed "Claude Code". The EKS session, as the implementer, gave the review to an independent reviewer so that engineering does not assess its own work for acceptance. That reviewer wrote only the report.
+- **Report:** `docs/eks/architecture/brainstorming/20261130-0000-eks-104-gate-2-0-acceptance-review.md` (sha256 `bc09c53d…27a7c`, committed unchanged).
+- **Recommendation:** **RECOMMEND ACCEPT WITH EXPLICIT RESIDUAL RISKS.**
+- **Criteria:** 16 of 19 satisfied and 2 partially satisfied; none fail or are unverified; 1 is the acceptance decision itself.
+  - Partial: stdin handled "safely". Empty or partial input with no pattern fails open (Q-2), as the approved OD-16 design specifies.
+  - Partial: PD-104-2 fail-closed. It holds for the decision script only; entry-point and runtime failures need `onFailure` (F-2b).
+- **Basis [V by the reviewer]:**
+  - the report hashes match;
+  - the implementation at HEAD equals what Gate 1.9 verified;
+  - the deny-list entries are present (matching is documented only);
+  - a targeted run passes 101 tests;
+  - a live block was observed.
+- **Residual risks (not resolved by acceptance):**
+  - Q-2 and `onFailure`, decided together. `onFailure` would not cover an empty entry script, which exits 0.
+  - G19-1, G19-3 … G19-7, O-1 … O-4.
+  - The entry-point and runtime failure layers.
+  - Deny-list matching is untested.
+  - EKS-106; EKS-107 (CLAUDE.md:432); BASH_ENV/PATH hardening.
+- **Reviewer observations, not findings against the implementation:**
+  - RV-1: Gate 1.9 §11 misnames the commit that last changed `settings.json` (it was `9530854c8`).
+  - RV-2: the plan's DD-1 and DD-5 are not marked as superseded.
+  - RV-4: the other PreToolUse hooks still pass `$CLAUDE_TOOL_INPUT`. That belongs to EKS-103, not EKS-104.
+- **Follow-up:** seven separate workstreams are proposed in the report's §10. None is a prerequisite, and none is authorised.
