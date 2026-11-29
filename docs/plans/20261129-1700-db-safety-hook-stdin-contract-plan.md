@@ -52,6 +52,44 @@ Make the PreToolUse DB-safety hook read its documented input, stdin JSON, so tha
 - [x] T-4 Developer guide 07 with the administrator note; updated the README, guide 03 and the index.
 - [x] T-5 Committed; reported to the Principal.
 
+## Gate 1.6 corrective round (2026-11-29; Principal Commission "EKS-104 Corrective Round", PD-104-1 … PD-104-6)
+
+**Authority.** The Principal pasted the commission with the instruction to follow it "if you agree". The engineering session therefore treats PD-104-1 … PD-104-5 as enacted. PD-104-6 means the testing workflow stays unresolved.
+
+**Risk tier.** Classifier: `.sh`, `.py` and tests are **R1**. `settings.json` does **not** change in this round.
+
+Engineering briefing: skipped — not a product change (AI-runtime tooling)
+
+### Design for this round
+- **GD-1, exemption removed (PD-104-1, PD-104-3).**
+  - No token unlocks a protected segment: `--env=testing`, `APP_ENV=testing`, `DB_DATABASE=…` or anything else.
+  - The block message no longer recommends `--env=testing`. It points to `php artisan test`, the only sanctioned path.
+- **GD-2, a decision protocol that cannot collide with interpreter codes (PD-104-2; F-2, F-12).**
+  - The Python decision script exits with dedicated codes: **10 = allow, 11 = block, 12 = warn** (unreadable input with no pattern).
+  - The shell maps 10 → 0, 11 → 2, 12 → 1.
+  - **Every other outcome is treated as "decision mechanism failed" and blocks (exit 2):**
+    - python3 absent;
+    - decision script missing or unreadable (checked before invocation);
+    - interpreter exit 0, 1 or 2, a crash, or a signal.
+  - Python's own codes (1 for an exception, 2 for "can't open file") and a PATH shim exiting 0 can therefore never be read as a decision.
+- **GD-3, grep fallback removed (F-3).**
+  - It could not implement the policy: no abbreviations, and it fails open without grep.
+  - Under PD-104-2 the unavailable mechanism blocks, so no fallback is represented as equivalent protection.
+  - **Consequence [R]:** if python3 or the decision script breaks, every Bash call is blocked until it is repaired. The message says how to repair it.
+- **GD-4, unreadable input.**
+  - Unchanged policy: if the raw text holds a pattern, block; otherwise warn (exit 1, **fail-open**). It is named fail-open in the docs.
+  - **Not decided by PD-104; it remains a Principal question (Q-2).**
+  - Stdin is read as bytes and decoded with replacement, so invalid UTF-8 no longer raises (F-11).
+- **GD-5, no pattern changes.**
+  - The protected set stays as in the first round.
+  - The new gaps (F-4, F-6) and the observed over-blocking from `migrate … --seed` spanning a segment are **pinned by tests and documented**, and go to the backlog (PD-104-5).
+
+### Task checklist (Gate 1.6)
+- [ ] G-1 Rewrite the tests to the corrected contract; RED; commit.
+- [ ] G-2 Implement GD-1 … GD-4; GREEN; commit.
+- [ ] G-3 Documentation: guide 07, guide 03 §3, README, story, this plan, index, CONTEXT. Backlog: EKS-106 (coverage gaps) and EKS-107 (testing-database execution policy). Implementation report; commit.
+- [ ] G-4 Stop for the Gate 1.7 independent verification. Do not commission it.
+
 ## Risks
 | Risk | Mitigation |
 |---|---|
