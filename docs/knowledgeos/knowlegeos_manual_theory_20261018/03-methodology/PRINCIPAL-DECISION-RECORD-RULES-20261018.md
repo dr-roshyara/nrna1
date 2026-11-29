@@ -1396,3 +1396,18 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. "Most findings appear to agree with existing book locations" misreads the GE's figure: agreement wording outnumbers divergence wording about 3:1 in §8.121–§8.133; findings were not classified that way.
   3. The consolidation is not "C142"; C-numbers name windows.
 - **Status:** binding on the Professor once sent.
+
+## Addendum 2026-11-29T05:25:21Z: a Rule Optimization Review after the S0478–S0502 settlement (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "work as senior DDD architetc . REad the analysis of chatgpt , analyse it and if you agree follow the prompt. i follow it. if you disagree write your disagreement first". It came with the adviser's analysis "What this means for KnowledgeOS — and can we optimize the Rules?".
+- **Adopted by reference (direction, not a rule):**
+  1. settle S0478–S0502 first; no change to the Rulebook or the working instructions during the settlement;
+  2. then a **Rule Optimization Review**: inventory of the rules in force (purpose, authority, enforcement); burden analysis; candidates each with evidence, risk, safeguards, expected saving and reversibility; one bounded trial at a time; evaluation; the Principal's decision per candidate;
+  3. the aim is "knowledge production per unit of operational effort"; epistemic safeguards (blind inventory, source-based reasoning, qualification, concept identity and status, full review where required, independence, frozen copy and access, the Principal's settlement authority, traceability) are not optimised away.
+- **The GE's disagreements (recorded, not adopted):**
+  1. **Not every defect class is mechanical.** Status against meaning, open against decided (where the TODO tables hold a status) and stale references can be checked by tools. A **dropped qualifier is judgement**; at most a heuristic can flag qualifiers removed between settled versions. It is the class missed at S0402, S0452 and S0502.
+  2. **The largest cost is in the windows, not in consolidation preparation.** Review step 2 and settlement dominate window time; preparing S0478–S0502 took minutes and its reviews about 37 minutes. The agreement-ledger trial (deferred 2026-11-29) is the larger lever and belongs in the review.
+  3. **No new rule taxonomy:** the lane already separates the Rulebook, working instructions, decision record, proposals and reports; the layers are mapped onto these.
+  4. **One investigation, not two:** D-T3 (context overhead, lean sessions, instruction loading) is folded into the burden analysis.
+  5. **Who runs it:** the GE inventories and measures in the repository; the adviser receives process facts only (no corpus or book text to outside services). Any Rulebook change is a separate decision (no v1.5 by this direction).
+- **Status:** direction for the next phase; nothing is sent to the Professor and nothing changes now.
