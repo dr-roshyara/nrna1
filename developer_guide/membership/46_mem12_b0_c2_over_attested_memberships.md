@@ -1,6 +1,6 @@
 # 46. B0: checking that C2 reports attested memberships correctly (GB-5 / MEM-12, Membership side only)
 
-**Story:** PBDIGIT-429 · **Status:** implemented on branch `membership/pbdigit429-b0-c2-attested-evidence`. **It awaits an independent review and the Principal's acceptance.** It is not accepted. · **Plan:** `docs/plans/20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md` (Rev 3, approved by D-450; D-451 lets it run before S-5).
+**Story:** PBDIGIT-429 · **Status:** implemented on branch `membership/pbdigit429-b0-c2-attested-evidence`. The independent review (`docs/publicdigit/architecture/reviews/2026-11-29-pbdigit429-b0-independent-review.md`) gave **APPROVE WITH CHANGES**. This guide was corrected for its findings F-1 to F-5. **It awaits the Principal's acceptance.** It is not accepted. · **Plan:** `docs/plans/20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md` (Rev 3, approved by D-450; D-451 lets it run before S-5).
 
 ## Purpose
 The newsletter (S-7) will send only to members in good standing. Standing reaches a newsletter **only through Organisation**:
@@ -47,7 +47,7 @@ Instants are scripted ledger-clock readings in µs. Rows are recorded through `R
 | T-4 | `test_pbdigit429_t4_attested_memberships_of_two_organisations_never_cross` | Organisations A and B are both routed, with different terms (to 2025-10-04 and 2025-01-12). In each organisation:<br>• its own holder shows its own term;<br>• the other organisation's holder is an empty `seq 0` item;<br>• asking for the other organisation is `CROSS_ORGANISATION`.<br>This holds in both directions. |
 | T-5 | `test_pbdigit429_t5_an_organisation_holding_attested_facts_is_refused_when_not_a_routed_ledger` | A with attested facts is answered while it is routed.<br>After `markMigrationFailed` it gets `SOURCE_NOT_LEDGER`.<br>With the registry table renamed, the call raises `QueryException`: never a refusal, never "not a member" (K-5). |
 | T-6 | `MembershipLedgerIsolationTest`, unchanged | No code outside `app/Contexts/Membership/`, under `app`, `routes`, `config` or `database`, names a Membership `Organisational` type (C2's included) or an `org_membership*` table. **So no second reader or authority of Membership facts exists today.**<br>It does not scan `tests/`. It cannot see a context re-deriving "in force" from data it obtained legitimately. |
-| T-7 | `test_t7_c2_over_attested_memberships_writes_no_fact_and_no_c1_event` | The counts of `org_membership_facts` and of `MembershipCoverageResolved` outbox rows are `[1, 1]` before three C2 calls and `[1, 1]` after them. |
+| T-7 | `test_t7_c2_over_attested_memberships_writes_no_fact_and_no_c1_event` | The counts of `org_membership_facts` and of `MembershipCoverageResolved` outbox rows are `[1, 1]` before three C2 calls and `[1, 1]` after them. The three calls are all **non-routed**: τ now, τ before the recording, and an unknown holder. **This is narrower than plan Rev 3 §6** (see "Deviation" below). |
 
 ## Why characterisation tests, and how their RED was shown
 The code under test already existed, so the tests passed at once. Each one's ability to fail was shown by a **planted fault** in production code. Each fault was applied in the worktree, the test was run, it failed, and the file was restored with `git checkout -- <file>`. **No fault was committed.**
@@ -56,11 +56,32 @@ The code under test already existed, so the tests passed at once. Each one's abi
 |---|---|---|
 | F-T1: C2 ignores τ (`knownAt(Instant::of(PHP_INT_MAX))`) | `CoverageKnownAt::item` | T-1, "not yet known at τ₀" |
 | F-T2: a missing term read as open-ended (`inForceIntervals()` returns `coverage()`) | `ResolvedMember` | T-2 |
-| F-T3: an import appends over a recorded membership (`attestedCorrespondence` returns null) | `Member` | T-3 |
-| F-T4: no organisation check | `CoverageKnownAt::answer` | T-4, "B asked while routed to A" |
+| F-T3: `attestedCorrespondence` returns null, so the already-recorded / held check is skipped | `Member` | T-3, at the refusal-reason assertion (`:150`). **No append happened.** The handler fell through to a different refusal, `overlapping_membership_periods`, instead of `membership_already_recorded` (`ev-fault-t3/suite.txt`). The plan's named fault, "a handler that appends on 'already recorded'", was **not exercised**, and the C2-equality assertion (`:154`) was **never shown to fail**. If a real append happened, it would read the ledger clock while `record()` has scripted no reading, so the test would fail through the clock harness, not through the C2 comparison. That is reasoning, not demonstration. |
+| F-T4: no organisation check | `CoverageKnownAt::answer` | T-4, at the `CROSS_ORGANISATION` assertion ("B asked while routed to A"). The actual refusal was **`SOURCE_NOT_LEDGER`**, because a second layer, the routed ledger source, refused (`ev-fault-t4/suite.txt`). F-T4 targets the organisation check. It is **not** the plan's named fault ("a repository bound to one fixed connection"). |
 | F-T5: every organisation is a ledger (`isLedger` returns true) | `RegistryRoutedLedgerSource` | T-5, "no longer a registry-routed ledger" |
 | F-T7: C2 writes a `MembershipCoverageResolved` outbox row | `LedgerClockCloserBoundary::closeOrRead` | T-7, "C2 is read-only" |
 | (T-6) | the test's own planted-fault case `test_the_scanner_detects_…` | T-6 |
+
+The evidence folders contain test output only, not the planted diffs. The run `ev-fault-t2` is invalid: the edit had not applied, and it passed. The T-2 fault evidence is `ev-fault-t2b`.
+
+### What each claim rests on (after the independent review, F-1 and F-3)
+| Claim | Demonstrated by execution and a planted fault | Supported by code inspection and reasoning only | Not independently demonstrated |
+|---|---|---|---|
+| T-3: an identical or different row is refused with its own reason | yes (F-T3, caught at the refusal reason) | — | — |
+| T-3: such a row changes nothing C2 states | the GREEN run asserts it | a real append would hit the empty scripted readings | **the C2-equality assertion was never shown to fail** |
+| T-4: asking for another organisation is refused | partly. The GREEN run asserts `CROSS_ORGANISATION`. With F-T4 the test failed, but the call was still refused by a second layer (`SOURCE_NOT_LEDGER`). | the organisation check comes first in `CoverageKnownAt::answer` (:68–71) | **that the refusal is still `CROSS_ORGANISATION` when the second layer is also absent** |
+| T-4: each organisation reads only its own database (own term, other holder empty) | the GREEN run asserts it, with different terms per organisation | a repository bound to the wrong database would show the other term or a non-empty item, and the own-term assertion (`MembershipThroughRoutingTest.php`:654) would fail | **no planted fault** ("a repository bound to one fixed connection" was not planted) |
+| T-5: a non-ledger organisation is refused `SOURCE_NOT_LEDGER` | yes (F-T5) | — | — |
+| T-5: an unreadable registry raises (never a refusal, never "not a member") | the GREEN run asserts the `QueryException` | a swallowed error would give a refusal or a completed answer, and either reaches `$this->fail` | **no planted fault** |
+
+### Deviation: T-7 is narrower than plan Rev 3 §6 (F-2)
+**What the plan says:** plan Rev 3 §6 T-7 counts facts and `MembershipCoverageResolved` outbox rows *"before and after the C2 calls of T-1…T-4"*.
+
+**What T-7 verified:** it is a stand-alone test. Around three **non-routed** C2 calls on the isolated default connection (τ now, τ before the recording, an unknown holder), the fact count and the `MembershipCoverageResolved` outbox count do not change. F-T7 showed that the check can fail.
+
+**What T-7 did not verify:** read-only behaviour of the **routed** C2 path with the production bindings, as used in T-4 and T-5. No before/after count surrounds those calls.
+
+**Status:** this is a verification-scope deviation from the approved plan. It is recorded here for the Principal. It is not repaired in B0: no test was broadened or added. Extending the counts to the routed calls would need a later authorised slice.
 
 ## How to run (database isolation is mandatory)
 Run the PostgreSQL tests **only** through the throwaway-cluster harness. Never use the default `phpunit.xml`: its bootstrap targets `nrna_test`, and `Tests\TestCase` resets with migrate:fresh.
@@ -110,12 +131,14 @@ vendor/bin/phpunit -c phpunit.xml tests/Architecture/MembershipLedgerIsolationTe
 - **A future consumer of C2 will collide with `MembershipLedgerIsolationTest`.** The guard forbids C2's PublishedLanguage namespace outside Membership. That is an architecture decision for K-4's plan (plan F-2, R-2). **Do not weaken the guard here.**
 
 ## Testing evidence
-See the PBDIGIT-429 completion report:
+The run evidence is in `docs/eks/evaluation/20261129-eks-108-pbdigit429-b0-evidence/`, on the main line. Its placement is PENDING, per its README. The independent review is `docs/publicdigit/architecture/reviews/2026-11-29-pbdigit429-b0-independent-review.md` (APPROVE WITH CHANGES).
 
-- the green run (6 tests, 63 assertions; exit 0) and the six planted-fault runs (each exit 1, each the named test);
+- the green run (6 tests, 63 assertions; exit 0) and the six planted-fault runs (each exit 1 on the named test; see the fault table above for what each actually exercised);
 - T-6 green (2 tests);
 - the database-free architecture tests (56 files, `ArchitectureRatchetTest` included) green;
 - the Membership and Platform PostgreSQL regression on the isolated cluster: 428 tests, 15 failures. The **identical 15 failures** appear at the base commit `9a04e0cf9` (422 tests), in timing, organisation-entry HTTP, outage and routing tests that B0 does not change. **No new failure.** The six new tests pass.
+  - **Assertion counts differ.** The B0 run made 18 285 assertions over 428 tests; the base run made 18 288 over 422. The six new tests add 63, so the older tests made about 66 fewer assertions on the B0 run.
+  - **That difference is observed but unexplained.** The repository evidence does not establish its cause. The no-new-failure conclusion rests on the identical failure set, not on the assertion counts.
 
 **Traceability:**
 - PBDIGIT-429; plan Rev 3 §6 (T-1…T-7); D-450 (B-1, B-2); D-451;
