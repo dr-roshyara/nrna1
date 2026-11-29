@@ -1,0 +1,14 @@
+# 02 — FoundingRegistrarEligibility: RED first (Class "…FoundingRegistrarEligibility" not found, 6 errors), then GREEN; FoundingRegistrarRecordingAuthority delegates; pinned characterisation unchanged and green
+
+# Fault 12 — the extraction drops the office check (planted, then reverted)
+-        if (!$registrar->office->equals($request->recordingAuthority)) {
++        if (false && !$registrar->office->equals($request->recordingAuthority)) {   // PLANTED FAULT 12
+1) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_another_office_is_refused
+2) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_s6e_characterisation_exact_answer_and_read_sequence with data set "another office" ('aaaaaaaa-1111-4111-8111-111111111111', 'P-registrar', 'treasurer-office', 100, App\Contexts\Governance\Application\Organisational\Ports\AnswerKind Enum (Refused, 'refused'), 'the recording office is not t...office', [])
+3) Tests\Unit\Contexts\Governance\Infrastructure\Organisational\FoundingRegistrarRecordingAuthorityTest::test_s6e_characterisation_exact_answer_and_read_sequence with data set "another office AND a day before commencement: the office refusal wins" ('aaaaaaaa-1111-4111-8111-111111111111', 'P-registrar', 'treasurer-office', 99, App\Contexts\Governance\Application\Organisational\Ports\AnswerKind Enum (Refused, 'refused'), 'the recording office is not t...office', [])
+FAILURES!
+Tests: 27, Assertions: 62, Failures: 3.
+
+## after revert (green re-run)
+0
+OK (33 tests, 88 assertions)
