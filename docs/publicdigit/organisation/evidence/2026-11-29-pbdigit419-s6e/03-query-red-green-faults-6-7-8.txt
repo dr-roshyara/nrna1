@@ -1,0 +1,32 @@
+# 03 — FoundingRegistrarQuery: RED first (Class not found: 12 errors, 1 failure of 13), then GREEN; planted faults 6, 7, 8
+
+## Fault 6 — the query skips the documents-filed check
+-            && $this->firstUnfiledDocument($organisation, $registrar) === null;
++            && true;   // PLANTED FAULT 6: documents check skipped
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_the_registrar_on_the_commencement_day_with_both_documents_is_true_and_the_close_comes_first
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_unfiled_statutes_are_false
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_an_unfiled_naming_decision_is_false
+4) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarEligibilityTest::test_is_eligible_needs_registrar_holder_commencement_and_both_documents
+Tests: 19, Assertions: 43, Failures: 4.
+
+## Fault 7 — the query skips the from (commencement) check
+-            && $this->hasCommenced($registrar, $day)
++            && true   // PLANTED FAULT 7: the from (commencement) check skipped
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_a_day_before_commencement_is_false_and_no_document_is_read
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarEligibilityTest::test_is_eligible_needs_registrar_holder_commencement_and_both_documents
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarEligibilityTest::test_is_eligible_reads_documents_only_after_holder_and_commencement_pass
+Tests: 19, Assertions: 41, Failures: 3.
+
+(fault 8 planted in the new, untracked FoundingRegistrarQuery.php: 'if (!$this->knowledge->asKnownNow($organisation)->isClosed())' replaced by 'if (false)')
+## Fault 8 — the query skips the boundary close
+1) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_the_registrar_on_the_commencement_day_with_both_documents_is_true_and_the_close_comes_first
+2) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_another_person_is_false_and_no_document_is_read
+3) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_a_day_before_commencement_is_false_and_no_document_is_read
+4) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_a_boundary_not_closed_is_false_and_nothing_is_read
+5) Tests\Unit\Contexts\Governance\Application\Organisational\FoundingRegistrarQueryTest::test_the_registrar_of_one_organisation_is_false_for_another_and_only_that_organisation_is_read
+Tests: 13, Assertions: 19, Failures: 5.
+
+## after reverting all three (green re-run)
+app/Contexts/Governance/Application/Organisational/FoundingRegistrarEligibility.php:0
+app/Contexts/Governance/Application/Organisational/FoundingRegistrarQuery.php:0
+OK (46 tests, 108 assertions)
