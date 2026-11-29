@@ -3,7 +3,8 @@
 - **Raised:** 2026-11-29.
 - **Source:** "Principal Commission — EKS-103 Gate 1 Actions", decision **PD-2** (Slice 0 authorised, narrowly bounded). Finding: EKS-103 RC-7 and review OD-1 (the deny list partly guards the database; the hook layer is inert).
 - **Class:** implementation, R2 (`.claude/settings.json` is the AI runtime binding). Plan: `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
-- **Status:** **GATE 1.6 CORRECTIVE IMPLEMENTATION COMPLETE; awaiting Gate 1.7 independent verification. Not accepted.** See "Gate 1.6 implementation report" below.
+- **Status:** **GATE 1.7 INDEPENDENT VERIFICATION: ACCEPT WITH CHANGES.** 0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT. Report: `docs/eks/architecture/brainstorming/20261129-2100-eks-104-gate-1-7-independent-verification.md` (sha256 `bf07a338…4c57b`; committed unchanged). **Not accepted.** Waiting for the Principal's Gate 1.8 decision.
+- **Status history:** Gate 1.6 corrective implementation complete (see "Gate 1.6 implementation report" below).
 - **Previous status (Gate 1.5):** **IMPLEMENTED; independent verification ACCEPT WITH CHANGES** (Gate 1.5: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`; 1 MAJOR F-1, 6 MINOR, 5 NIT). **Not accepted.** Waiting for the Principal to decide the corrective actions. RED `973fda8e2`, GREEN `9530854c8`. *(Corrected per F-9: the earlier "VERIFIED" was the implementer's own evidence.)*
 
 ## Principal review of the execution (2026-11-29, "Principal review: Claude Developer + EKS Engineer execution")
@@ -119,3 +120,31 @@ No other hook, no hook redesign, no change to the testing-environment exemption 
 - EKS-107: the test-database workflow; CLAUDE.md still recommends a command that both layers refuse.
 - EKS-106: the coverage gaps.
 - The blind spot of the test-presence observer for `.claude/` tooling: recorded as an observation only.
+
+## Gate 1.7 — independent verification (summary; the report governs)
+Commissioned per the Principal's "Principal Commission — EKS-104 Gate 1.7 Independent Verification". The verifier wrote only its report, and the EKS session committed it unchanged.
+
+**Held [V by the verifier]:**
+- Commit order: `4f17bb935` → `d3219f77d` → `7f0025b91`. The EKS-104 files at HEAD are identical to `7f0025b91`.
+- No protected workstream and no `settings.json` change.
+- All 13 Gate 1.5 leak forms plus 11 new ones are blocked (PD-104-1 and PD-104-3 met).
+- Every named failure of the decision script blocks.
+- RED 29/68 and GREEN 95/97 reproduced; 97/97 at HEAD; the test breakdown is confirmed.
+
+**Findings:**
+
+| ID | Sev | Finding | Kind |
+|---|---|---|---|
+| F-1 | MAJOR | `INPUT="$(cat)"` is unchecked. If the read fails, Python gets empty input and takes the fail-open warning path, so a protected command is not blocked. This breaks PD-104-2. | in scope; fix required |
+| F-2 | MAJOR | Failures at the hook's **entry point** (the shell script missing, unreadable, empty or truncated; `CLAUDE_PROJECT_DIR` unset; the process killed; a timeout) do not block, and no document says so. Guide 07's row "script not run → 2" is wrong for the entry script. | document now (required). Adding `"onFailure": "block"` is a Principal decision (R2, `settings.json`; version support must be checked first). |
+| F-3 | MINOR | The block message claims a global lockout when a single input caused the crash | wording |
+| F-4 | MINOR | The plan's Risks table still says "The testing exemption still applies" | stale document |
+| F-5 | MINOR | The backlog index description for EKS-104 still says "per-segment testing exemption … 57 tests" | stale document |
+| F-6 | MINOR | EKS-106 is missing gaps (`mi''grate:fresh`, glob, brace expansion, `printf` construction, non-artisan database clients or raw SQL) | record only |
+| F-7 | MINOR | `BASH_ENV` can make a protected command pass; only trust in PATH is documented | document |
+| F-8 … F-11 | NIT | the story labels the implementer's evidence [V]; tests use `bash -c` where Claude Code uses `sh -c`; duplicate JSON keys (the last value wins); some pinning tests missing | — |
+
+**The verifier's recommendation for Gate 1.8:**
+- Authorise one small corrective slice: F-1, F-2(a) (document), F-4, F-5 and F-6. It would touch only the shell script, its test and the documents; `settings.json` stays unchanged.
+- Follow it with a focused re-check.
+- **Principal decisions still open:** `onFailure` (F-2b), Q-2, EKS-106, EKS-107, and whether to harden the hook's environment.
