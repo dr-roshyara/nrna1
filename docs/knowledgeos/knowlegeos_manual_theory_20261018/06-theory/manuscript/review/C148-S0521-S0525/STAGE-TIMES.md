@@ -8,8 +8,8 @@
 | Reading (S0521's start to S0525's close; `close_source.py` events; while C147 awaited its review, W9) | 2026-11-29T20:59:27Z | 2026-11-29T21:00Z (READ-LOG) |
 | Drafting (W9) | 2026-11-29T21:00Z | 2026-11-29T21:04Z |
 | Rework (W9, after C147's settlement `d1863902b`) | 2026-11-29T21:13Z (after the C147 settlement commit) | 2026-11-29T21:15Z |
-| Reviewer step 1 | 2026-11-29T21:16Z (dispatch; BRIEF-W-STEP1.md, `6fbfdb814`) | – |
-| Reviewer step 2 | – | – |
+| Reviewer step 1 | 2026-11-29T21:16Z (dispatch; BRIEF-W-STEP1.md, `6fbfdb814`) | 2026-11-29T21:19Z (the inventory's save; harness: 163,292 ms, 11 tool calls) |
+| Reviewer step 2 | 2026-11-29T21:20Z (BRIEF-W-STEP2.md) | – |
 | Settlement | – | – |
 | Gate wait | – | – |
 
