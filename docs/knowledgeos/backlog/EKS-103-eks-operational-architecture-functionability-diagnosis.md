@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-29.
 - **Source:** the Principal DDD Architect analysis "How to make EKS functionable" (2026-11-29). Its thesis: "EKS has knowledge, rules, roles and tools, but lacks a reliable operational path connecting them to the development activity where they are needed." It recommends commissioning "an evidence-based EKS Operational Architecture and Functionability Diagnosis".
 - **Class:** investigation (read-only), with a vertical-slice **design** as an output. **Not** an implementation story.
-- **Status:** **REPORT DELIVERED; awaiting the Principal** (`docs/eks/architecture/brainstorming/20261129-1300-eks-operational-architecture-diagnosis.md`). Root causes RC-1 … RC-7; slices 0 … 4 proposed; PD-1 … PD-8. **Urgent safety finding:** the DB-safety hook very probably never receives the command (RC-7; Slice 0). Nothing implemented. *Superseded:* IN PROGRESS · COMMISSIONED
+- **Status:** **REVISION 2 DELIVERED; independent review ACCEPT WITH CHANGES** (`20261129-1500-eks-103-independent-review.md`; 10 MAJOR OD-1 … OD-10; no BLOCKER). **Stopped at Gate 1** (the Principal). Current status only; the history is below.
 
 ## Purpose
 Diagnose the **operational chain** of each EKS capability and role in PublicDigit development:
@@ -35,3 +35,48 @@ From that, propose the **minimal operational architecture** and a **first vertic
 5. Vertical-slice 1 design with RED test list.
 6. Independent review.
 7. Stop at the Principal's decision.
+
+## Principal decision on the EKS-103 plan (2026-11-29; recorded per OD-4)
+The Principal's review "Principal Architect review — proposed EKS-103" (pasted in the EKS session, 2026-11-29). Decision register, verbatim in substance:
+
+| Decision | Status |
+|---|---|
+| D-1 to D-5 plan | Approved in principle |
+| Lane comparison | Approved |
+| Minimal operational architecture analysis | Approved |
+| Vertical slice 1 design | Approved |
+| Eight-class observation design | Approved |
+| Failing test specification | Approved |
+| Independent review, verbatim | Approved |
+| Read-only transcript inspection | Approved with conditions (read-only; relevant sessions only; EKS-102 boundaries and privacy minimisation; EKS-102 and EKS-100 untouched; no transcript-derived implementation; limitations and sampling bias reported; observed vs inferred) |
+| EKS-103 as next priority | Approved |
+| Parallel EKS-101 implementation | Not authorised by this decision |
+| EKS-103 implementation | Not authorised |
+| Production changes | Not authorised |
+
+**The Principal's ten failure cases for Slice 1 tests:**
+1. Referenced decision cannot be resolved.
+2. Source is unavailable.
+3. Decision status is ambiguous.
+4. Decision has been superseded.
+5. Multiple relevant decisions create a conflict.
+6. Evidence is incomplete.
+7. Evidence package is delivered to the wrong destination or not delivered.
+8. Evidence is delivered but consumption cannot be established.
+9. Evidence assembly changes or paraphrases authoritative content improperly.
+10. Output cannot be traced back to the original authoritative source.
+
+**Sequence:** Phase 1 EKS-103 → Gate 1 (Principal review) → Phase 2 EKS-101 disposition → Gate 2 implementation authorisation.
+
+## Outcome so far
+- **Revision 1:** `d9d247f2f`.
+- **Revision 2:** `29b3f9c2a` (§15–§21; transcript evidence §20).
+- **Independent review: ACCEPT WITH CHANGES.**
+  - **OD-1:** the deny list partly guards the database; the hook layer is inert.
+  - **OD-2:** test presence misses product commits in worktrees (37 of 40); RC-8 is verified at git level.
+  - **OD-3:** the reminders' denominator.
+  - **OD-4:** traceability (addressed by this section).
+  - **OD-5 … OD-8:** Slice 1 design.
+  - **OD-9:** documentation-based claims labelled [V].
+  - **OD-10:** observation streams are not committed.
+- **The author's disagreement (§21):** Slice 0 should be decided separately and now. The reviewer agrees, with corrected framing.

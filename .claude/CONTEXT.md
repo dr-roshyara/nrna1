@@ -24,10 +24,14 @@
 - **EKS-101** (D-S3-4, canonical LCOM4 decision): authorised as a bounded decision commission. **Plan awaiting review.**
 - **EKS-102: DONE · CLOSED** (2026-11-28, by the Principal's act). CF-1 amended in proposal rev 3.1: the live ballot store is in the ARB question.
   - **Carried forward:** the four contexts (apply after EKS-100 closes; Q-2, Q-6); the ARB question §3.7 (ready; **routing needs a separate Principal act**, Q-4); Q-3, Q-5, Q-7; CF-2 … CF-13 (not enacted).
-- **EKS-103 diagnosis delivered** (`20261129-1300-eks-operational-architecture-diagnosis.md`).
-  - **Root causes:** model-unreachable delivery channels (SessionStart 983 KB → 2,000-character preview; PostToolUse stdout; exit-1 stderr; Stop `systemMessage`); no product task model; roles bound to the KnowledgeOS lane; no consumption records.
-  - **⚠ Safety (RC-7):** `db-safety-check.sh` reads `$1="$CLAUDE_TOOL_INPUT"`, an undocumented variable; with an empty argument it allows `migrate:fresh`. **Slice 0 is proposed as urgent.**
-  - **Awaiting the Principal:** PD-1 … PD-8.
+- **EKS-103 at Gate 1:** report rev 2 (`29b3f9c2a`); independent review **ACCEPT WITH CHANGES** (`20261129-1500-eks-103-independent-review.md`; 10 MAJOR).
+  - **Key verified findings:**
+    - delivery channels do not reach the model;
+    - reviewers get no EKS input (0 of 47 briefs);
+    - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
+  - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1).
+  - **Slice 1 needs revision 3** before implementation (OD-5 … OD-13).
+  - **Awaiting the Principal:** PD-1, PD-2 (Slice 0, separately), revision 3 authorisation.
 - **EKS-101** (D-S3-4): proposal `878c36dc3`; independent verification **ACCEPT WITH CHANGES** (LV-1 … LV-3 MAJOR, text only).
   - Recommendation: contract-canonical; A interim reference; C target design; B diagnostic.
   - **Awaiting the Principal:** authorise the LV fixes; decide P-1 … P-6.
