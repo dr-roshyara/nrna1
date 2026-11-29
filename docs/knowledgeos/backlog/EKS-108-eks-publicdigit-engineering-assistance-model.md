@@ -7,6 +7,15 @@
   - the Principal's review of `docs/eks/architecture/brainstorming/20261127-1350-eks-vision-to-implementation-gap-analysis.md`: *"intelligence before infrastructure … commission the manual Engineering Assignment Context experiment … No implementation of EKS infrastructure yet."*
 - **Class:** experiment (documents only). R0. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md` (revision 2).
 - **Status:** **IN PROGRESS.** Task C-1 (GB-5 / MEM-12), Q-5 record only, MEM-12 **planning** authorised by the Principal (2026-11-29). Track B output recorded; EAC written. **Next:** a fresh implementing session plans MEM-12 with the EAC in its commission.
+- **Principal act on the B0 plan (2026-11-29, adopted from "Principal DDD Architect — Assessment of the EKS Engineer's Report"):**
+  - **Approves B0 Rev 3** (`2cffd88c1`) with B-1 and B-2:
+    - **B-1:** retain T-1 … T-7.
+    - **B-2:** B0 evidence is limited to the Membership-side contribution relevant to A-9 and must not claim A-9 as fully satisfied.
+  - **Story:** use a new PublicDigit story, not PBDIGIT-365. PBDIGIT-429 is proposed; the PublicDigit lane must confirm the actual id.
+  - **Implementation authorised once the story id is confirmed,** subject to a mandatory pre-test gate: positively verify that the Membership Postgres test harness connects to an isolated test database, not the development database. If this cannot be confirmed, no test runs; stop and report.
+  - **Same implementing session.** Scope is T-1 … T-7 and the bounded developer-guide change only.
+- **Gate status (EKS session, 2026-11-29):** **no B0 story exists yet** (the highest is PBDIGIT-428), so implementation has **not** started.
+  - Recording the decision row and updating the plan status are PublicDigit-lane work, not done here.
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
 
 ## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)
