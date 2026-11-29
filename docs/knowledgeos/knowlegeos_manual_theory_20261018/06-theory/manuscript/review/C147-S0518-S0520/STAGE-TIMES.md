@@ -9,8 +9,8 @@
 | Drafting (during C146's review, W9) | 2026-11-29T08:57Z | 2026-11-29T08:59Z |
 | Rework (W9, after C146's settlement `1fe7b37e7`) | 2026-11-29T09:12Z | 2026-11-29T09:14Z |
 | Reviewer step 1 | 2026-11-29T09:14Z (dispatch; BRIEF-W-STEP1.md, `ccd7dde13`) | 2026-11-29T21:02Z (the inventory's save; the first run stopped on an API usage limit after S0518 L1–560; resumed at 20:59Z; harness for the resumed run: 152,568 ms, 4 tool calls) |
-| Reviewer step 2 | 2026-11-29T21:03Z (BRIEF-W-STEP2.md) | – |
-| Settlement | – | – |
+| Reviewer step 2 | 2026-11-29T21:03Z (BRIEF-W-STEP2.md) | 2026-11-29T21:12Z (REVIEW-REPORT.md; harness: 523,114 ms, 38 tool calls) |
+| Settlement | 2026-11-29T21:12Z | 2026-11-29T21:14Z (SETTLEMENT.md and the settlement commit) |
 | Gate wait | – | – |
 
 ## Notes
@@ -31,3 +31,5 @@
 
 ## Rework (after C146's settlement)
 - C146 W-01 (identity for every entry), W-02 (divergence grounded in D's fields), W-19 (§9.20 Th3 dropped), W-09 (trivial case for must-nevers) and W-15 (▼ counted; modality and anchors routed) applied. Quotations 63 by script, 61 match and two by hand. Section length 154 lines.
+
+*Correction at settlement (W-16): the notes' "59 quotations" and "150 lines" were taken at draft; at the brief they were 63 and 154 (rework section).*

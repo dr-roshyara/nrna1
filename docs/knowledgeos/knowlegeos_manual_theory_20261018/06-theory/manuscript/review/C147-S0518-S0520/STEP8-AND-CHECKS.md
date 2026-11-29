@@ -31,3 +31,10 @@
   - Role tags for mappings: supporting/viewpoint; schemas application; research plans record.
   - Voices: lineage; the books' authors by role; one quotation shortened to drop an author's name.
 - **Mechanical checks:** `mechanical_checks.py --files 08.141`: 138 resolved, 0 unresolved. `undefined_terms.py --no-corpus --scope 8.141`: tier A 0 in §8.141. `register_home_check.py`: 0 flags. Section length 154 lines.
+
+## Corrections at settlement (review C147; the lines above are kept as written)
+- **W-16:** the arrow counts were wrong. Re-run by the stated method: S0518's first part 23 sites by line (11 ranges), S0519 29, S0520 9; 61 by line. Every listed site and route held. "ten information-theory concepts (S0518 L518–538)": the table has 13 rows (L526–538).
+- **W-04, W-05:** "A home holds the phrase cited for it" failed for §8.121 C1 (the phrase is in C3) and §8.28 C1 ("evaluates and records" is at §8.51 C5, citing §9.13). Both corrected.
+- **W-06:** D-05 is at RESEARCH-PURPOSE L46, not L49.
+- **W-17:** S0519 has 1,445 lines.
+- **Checks after settlement:** quotations by script 74 (±2 lines); 70 match and four were matched by hand (S0518 L637, L670; §8.89 L63; S0519 L862–864: the script read another source's ID on the same line); `mechanical_checks.py --files 08.141`: 162 resolved, 0 unresolved; `--files 08.140`: 135 resolved, 0 unresolved; `undefined_terms.py --no-corpus --scope 8.141`: tier A 0 in §8.141; `inbound_citations.py` on §8.141 C1–C3: citing lines in §8.142 (C148, a draft), corrected in its rework.

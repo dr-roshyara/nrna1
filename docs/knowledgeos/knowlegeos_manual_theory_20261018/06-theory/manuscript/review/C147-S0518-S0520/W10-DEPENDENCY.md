@@ -39,3 +39,6 @@
 | **T9-08, T10-11** | **independent** | Not suggested by the titles. |
 
 **Result:** S0518 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C147, W-06; the record above is kept as written)
+- D-05 is recorded at RESEARCH-PURPOSE **L46**; the row above cites L49, the candidate operational form. No claim of §8.141 relies on D-05's outcome (W's W10 check).
