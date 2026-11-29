@@ -6,7 +6,10 @@
   - the Principal's analysis "EKS should become an Engineering Knowledge and Architecture Guidance System" (2026-11-29);
   - the Principal's review of `docs/eks/architecture/brainstorming/20261127-1350-eks-vision-to-implementation-gap-analysis.md`: *"intelligence before infrastructure … commission the manual Engineering Assignment Context experiment … No implementation of EKS infrastructure yet."*
 - **Class:** experiment (documents only). R0. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md` (revision 2).
-- **Status:** **PLAN REVISION 2 AWAITING PRINCIPAL APPROVAL.** Nothing is executed.
+- **Status:** **PLAN REVISION 2 APPROVED** (2026-11-29).
+  - Q-1: option A. Q-3: approved. Q-4: evidence first; the EKS-104 case study comes in the evaluation.
+  - **Waiting on Q-2:** the Principal's choice of task among C-1 (GB-5 / MEM-12, recommended), C-2 (S-2b) and C-3 (F1, not recommended).
+  - Nothing is executed yet.
 
 ## Business need
 EKS should help PublicDigit engineers implement under PublicDigit's own architectural authority. The question is whether a hand-assembled, task-specific Engineering Assignment Context (EAC), given to a fresh implementing session, measurably improves real PublicDigit engineering. If it does, later EKS increments have evidence behind them; if it does not, nothing was built.

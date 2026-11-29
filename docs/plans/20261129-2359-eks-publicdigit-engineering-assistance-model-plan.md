@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE, revision 2: awaiting the Principal's approval.** Approval applies to this plan. |
+| **Status** | **APPROVED, revision 2** (the Principal, 2026-11-29: "Principal DDD Architect Review — EKS-108 Report"; "I follow the writing").<br>• **Q-3:** approved with Y-1 … Y-7.<br>• **Q-4:** evidence first. The EKS-104 case study is narrow, written by an independent author, and placed in the **evaluation after the experiment** (not T-0). Phase B is deferred.<br>• **Q-1:** option A (inside the EKS-100 cohort; the EAC is recorded in E-12).<br>• **Q-2:** candidates below; **the Principal chooses.** No infrastructure is authorised. |
 | **Story** | `docs/knowledgeos/backlog/EKS-108-eks-publicdigit-engineering-assistance-model.md` |
 | **Supersedes** | Revision 1 of this plan (`1c53bc0b4`): an assistance-model design. It is re-scoped to the experiment on the Principal's review of the gap analysis (2026-11-29). |
 | **Risk tier** | **R0** for EKS-108's own work (documents only). The PublicDigit task used in the experiment carries **its own** story, plan and tier. |
@@ -75,6 +75,27 @@ Labels follow Y-4. Preparation effort is recorded (Y-5).
 Sources: the plan history, the review records, commit counts, the implementer's report and the Principal's judgement. **No new observation tooling.**
 
 **E-5 Report.** The table, the comparison with its limitations (Y-3), and what was learned. **No claim of causality.** Then the Principal reviews and decides whether any EKS increment is justified.
+
+## 3a. Q-2 task candidates (read-only examination, 2026-11-29)
+**Source:** `docs/publicdigit/implementation-roadmap.md` §L (Phase 1, the first working journey). The master plan wins where it differs. Status as recorded there [V]; the latest decision row is D-448.
+
+**Criteria (the Principal's):** real value; one bounded slice; architecture relevance; existing evidence; an observable outcome; manageable risk. Also needed: **not yet started**, so that the EAC can precede the implementer's discovery.
+
+| # | Candidate | Roadmap state [V] | Fit | Note |
+|---|---|---|---|---|
+| **C-1** | **GB-5 / MEM-12: Membership read contract** (member and administrator reads of S2 facts) | `NEEDS_TACTICAL_DESIGN`; consumer request PBDIGIT-365; MEM-12 carries a record correction (M-S1 "never authorised") | **High architecture relevance.** This is the contract through which other contexts (Newsletter, Forum, the frontend) read membership authority, the Principal's own example. Knowledge is scattered (P-14, ID-05/D-365, the consumer requirements, the correction), which is **exactly what an EAC should help with**. | The dependency audit (D-438) challenges later gates "when planned", so whether S-5 needs GB-5 may itself be part of the task. It needs its own planning authorisation. |
+| **C-2** | **S-2b: G-5 standing determination** (Governance) | `PLANNED_NOT_AUTHORISED`; a prerequisite of S-5 (termless rows) | **Bounded, with one main decision anchor (D-390).** Lower risk and a smaller EAC. | Less scattered knowledge, so the EAC's benefit may be less visible. It needs its own go. |
+| C-3 | F1: root-level Forum | `NEEDS_TACTICAL_DESIGN`; D-445: posting plus the moderation minimum in **one slice**; topics open (Q-D4) | Architecture-relevant | **Not recommended:** too large and not yet bounded (an open question remains) |
+
+**Excluded:**
+- S-5 and S-7: `BLOCKED_BY_DEPENDENCY`.
+- S-6c-2b and S-6e: deferred, or need a decision (Q-1 of D-416).
+- S-3, S-4, GB-1, GB-4: already accepted.
+
+**Engineering recommendation [R]:**
+- **C-1** as the experiment task: it tests the EAC where knowledge retrieval matters most.
+- **C-2** if the Principal prefers a smaller, lower-risk first run.
+- Either way, the product task needs its own authorisation (its plan and go). EKS-108 authorises only the EAC and the measurement.
 
 ## 4. Deliverables of EKS-108
 1. This plan (revision 2), once approved.
