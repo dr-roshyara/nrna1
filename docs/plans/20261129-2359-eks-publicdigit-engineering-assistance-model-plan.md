@@ -102,6 +102,21 @@ Sources: the plan history, the review records, commit counts, the implementer's 
 - **Q-1:** EKS-100: option A, B or C (Y-2)?
 - **Q-2:** which task?
 - **Q-3:** approve this revision with Y-1 … Y-7?
+- **Q-4: sequencing conflict between two Principal texts of 2026-11-29.**
+  - "EKS-104 closure — confirmed as the new baseline" proposes:
+    - Phase A: assess EKS, with EKS-104 as the case study;
+    - Phase B: design the EKS–PublicDigit boundary;
+    - Phase C: a pilot on the Membership → Newsletter → Forum journey;
+    - Phase D;
+    - all as a new, separate investigation item.
+  - The gap-analysis review ("intelligence before infrastructure") puts the manual EAC experiment on one task first, and defers architecture work until there is evidence.
+  - **Engineering recommendation [R]:**
+    - **Keep the EAC experiment first,** as this revision does.
+    - **Add Phase A as a small retrospective case study inside EKS-108 (T-0),** written by an **independent reviewer**. The EKS session implemented EKS-104, so its own assessment would be a self-assessment.
+    - **Defer Phase B** until the EAC evidence exists.
+    - **Keep the pilot to one task** (Y-1 / X-5); the whole journey is too large to learn from.
+    - **Open no new item** (ES-005.4: one direction, one item).
+  - The Principal decides which text governs.
 
 ## Traceability
 - The gap analysis of 2026-11-27.
