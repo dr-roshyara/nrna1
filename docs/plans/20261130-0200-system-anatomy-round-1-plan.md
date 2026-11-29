@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's approval** |
+| **Status** | **ROUND 1 COMPLETED AND ACCEPTED** (P-109-1, 2026-11-29): Revision 3, `21648490a`, is the read-only baseline. **Round 2 awaits a separate Principal decision; not authorised.** Scope and exclusions below are unchanged. (Plan approved by the Principal's Round 1 commission, 2026-11-29.) |
 | **Story** | `docs/knowledgeos/backlog/EKS-109-system-anatomy-registry-reconciliation.md` |
 | **Risk tier** | R0 (documents only) |
 
@@ -48,9 +48,10 @@ Engineering briefing: skipped — not a product change (a read-only inventory of
 5. Have an independent reviewer check the table against the repository; the review is recorded verbatim.
 
 ## 3. Deliverables and checklist (after approval)
-- [ ] T-1 Anatomy table and drift list (`docs/eks/architecture/brainstorming/…-system-anatomy-round-1.md`); commit.
-- [ ] T-2 Independent check; record it; commit.
-- [ ] T-3 Round 2 questions; stop at the Principal.
+- [x] T-1 Anatomy table and drift list (`docs/eks/architecture/brainstorming/20261130-0230-eks-109-system-anatomy-round-1.md`).
+  - Revision 1 `9ab9a822d`, Revision 2 `51ee59561`, Revision 3 `21648490a`.
+- [x] T-2 Independent check: T-2 review `8f323694f` (RETURN FOR CORRECTION) and the focused re-check `932eaf7aa` (ACCEPT WITH REMAINING CORRECTIONS).
+- [x] T-3 Round 2 questions Q-R2-1 … Q-R2-6, stopped at the Principal. **P-109-1: Round 1 accepted; Round 2 not authorised.**
 
 ## 4. Risks
 | Risk | Mitigation |

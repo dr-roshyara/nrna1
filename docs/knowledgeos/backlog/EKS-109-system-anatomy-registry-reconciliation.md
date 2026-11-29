@@ -3,7 +3,31 @@
 - **Raised:** 2026-11-29.
 - **Source:** the Principal's "isolate, understand, connect" analysis (2026-11-29): *"Start with Round 1: System Anatomy … a verified inventory of the actual PKS, EKS and Claude Code integration components, using repository evidence."*
 - **Class:** investigation (read-only). R0. Plan: `docs/plans/20261130-0200-system-anatomy-round-1-plan.md`.
-- **Status:** **PLAN AWAITING PRINCIPAL APPROVAL.** Nothing executed.
+- **Status:** **ROUND 1 ACCEPTED (baseline only)** — Principal decision **P-109-1**, 2026-11-29. **Round 2 NOT AUTHORISED.**
+- **Status history:** plan approved by the Principal's Round 1 commission (2026-11-29). T-1 Revision 1 (`9ab9a822d`) → T-2 independent review, RETURN FOR CORRECTION (`8f323694f`) → Revision 2 (`51ee59561`) → focused independent re-check, ACCEPT WITH REMAINING CORRECTIONS (`932eaf7aa`) → Revision 3 (`21648490a`), bounded corrections with no further review by commission.
+
+## Principal decision P-109-1 (2026-11-29, "Principal Commission — EKS-109 Round 1 Revision 3 Acceptance and Record Synchronization")
+**Accepted:** `docs/eks/architecture/brainstorming/20261130-0230-eks-109-system-anatomy-round-1.md`, **Revision 3, commit `21648490a`**. It is the accepted read-only baseline for EKS-109 Round 1 (System Anatomy and Registry Reconciliation).
+
+**This acceptance is limited to the report and its findings as a baseline. It does NOT constitute:**
+- acceptance of every architectural interpretation in the report;
+- resolution of Q-R2-1 … Q-R2-6;
+- authorisation to remediate RD-1 … RD-10;
+- authorisation to modify or re-register assets;
+- authorisation to change hooks, settings, scripts or architecture;
+- authorisation for Round 2;
+- authorisation to change PKS or PublicDigit architecture.
+
+**The Principal's position on the Round 2 questions (recorded, not decided):**
+
+| Question | Position |
+|---|---|
+| Q-R2-1: where EKS belongs | investigate in Round 2 |
+| Q-R2-3: ADR-C3, registry-first scope for hook wiring | investigate in Round 2 |
+| Q-R2-6: AST-017 … 019 in BC-7 / CAP-14 | keep explicit; investigate separately, after BC-7's responsibility and boundaries |
+| Q-R2-2, Q-R2-4, Q-R2-5 | defer |
+
+**Next:** return to the PublicDigit delivery priority (the minimum target journey). Revisit Round 2 when there is a genuine architectural need and sufficient priority.
 
 ## Business need
 Before redesigning anything, every PKS, EKS and Claude Code integration element must be classified correctly as one of: responsibility, capability, component, asset, mechanism or knowledge artefact. Each needs a purpose, a boundary and a contract.

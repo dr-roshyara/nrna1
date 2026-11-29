@@ -32,6 +32,12 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
+  - **EKS-109 Round 1 ACCEPTED (baseline only)**, P-109-1, 2026-11-29.
+    - Report: `docs/eks/architecture/brainstorming/20261130-0230-eks-109-system-anatomy-round-1.md`, Rev 3 `21648490a`.
+    - **Round 2 not authorised.** Q-R2-1 (where EKS belongs) and Q-R2-3 (ADR-C3) are marked "investigate when authorised"; Q-R2-6 separately; Q-R2-2, 4 and 5 deferred.
+    - No remediation of RD-1 … RD-10.
+    - Next priority: PublicDigit delivery.
+  - **EKS-108:** plan revision 2 approved. Waiting for the Principal's task choice (Q-2) and Q-5.
   - **EKS-104: DONE · ACCEPTED (bounded deliverable)** by the Principal, 2026-11-29 (PD-104-G2.0; the wording is in the story).
     - **Residual risks R-1 … R-9 stay open.** Acknowledged and recorded, not accepted; grouped by the decision they await:
       - **Principal policy decisions:** R-1 (Q-2 with `onFailure`; R-2 / G19-1 follows it), R-6 (entry-point and runtime failure layers), R-7 (deny-list matching untested), R-9 (BASH_ENV and PATH trust).
