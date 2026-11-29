@@ -4,12 +4,19 @@ Input contract (Claude Code hooks, documented): a JSON object on stdin; the
 shell command is ``tool_input.command``. No argument and no environment
 variable is consulted.
 
-Exit codes returned to the shell entry point:
-  0  allow
-  2  block (stderr is shown to the model by Claude Code)
-  3  input could not be understood and carries no protected pattern;
-     the shell maps this to exit 1 (non-blocking, shown to the user)
-Any other code (an interpreter crash) makes the shell fall back to a raw scan.
+Decision protocol (Gate 1.6, PD-104-2). Dedicated exit codes that no Python
+interpreter failure produces, so a failure can never be read as a decision:
+  10  allow
+  11  block (the shell exits 2; stderr is shown to the model)
+  12  input could not be understood and carries no protected pattern
+      (the shell exits 1: a non-blocking warning shown to the user;
+      this case is FAIL-OPEN by design and an open Principal question)
+Anything else — including Python's own 0, 1 (exception) and 2 (cannot open
+file) — makes the shell block: the decision mechanism failed (fail-closed).
+
+There is NO testing exemption (PD-104-1, PD-104-3): no text in the command
+(``--env=testing``, ``APP_ENV=testing``, a database name, a comment …) can
+unlock a protected segment. Test-database safety is not inferred from text.
 
 The detector never executes the command. It matches text, conservatively:
 a pattern anywhere in a segment (quoted, echoed or wrapped) counts.
@@ -20,16 +27,13 @@ import json
 import re
 import sys
 
-ALLOW, BLOCK, UNREADABLE = 0, 2, 3
+ALLOW, BLOCK, WARN = 10, 11, 12
 
 _SUBSTRINGS = ("migrate:fresh", "migrate:refresh", "db:wipe", "db:seed")
 _MIGRATE_SEED = re.compile(r"\bmigrate\S*\b.*?--seed(?:er)?\b", re.IGNORECASE)
 _SEGMENT_SPLIT = re.compile(r"&&|\|\||[;|&\n]")
 _NAMESPACED_TOKEN = re.compile(r"(?<![\w-])([a-z]+):([a-z]+)(?![\w:-])", re.IGNORECASE)
 _ABBREVIABLE = {"migrate": ("fresh", "refresh"), "db": ("wipe", "seed")}
-_TESTING_SCOPE = re.compile(
-    r"--env[= ]testing\b|\bAPP_ENV=testing\b|\bDB_DATABASE=\S*test", re.IGNORECASE
-)
 
 
 def _abbreviated(segment: str) -> str | None:
@@ -57,10 +61,10 @@ def protected_pattern(segment: str) -> str | None:
 
 
 def find_violation(command: str) -> tuple[str, str] | None:
-    """Return (segment, pattern) of the first unexempted protected segment."""
+    """Return (segment, pattern) of the first protected segment. No exemption."""
     for segment in _SEGMENT_SPLIT.split(command):
         pattern = protected_pattern(segment)
-        if pattern and not _TESTING_SCOPE.search(segment):
+        if pattern:
             return segment.strip(), pattern
     return None
 
@@ -79,7 +83,7 @@ def extract_command(raw: str) -> str | None:
     return command if isinstance(command, str) else None
 
 
-def _block(command: str, segment: str, pattern: str, note: str = "") -> int:
+def _block(segment: str, pattern: str, note: str = "") -> int:
     lines = [
         "",
         "BLOCKED: destructive database command detected (db-safety-check)",
@@ -90,10 +94,12 @@ def _block(command: str, segment: str, pattern: str, note: str = "") -> int:
         lines.append(f"   Note:    {note}")
     lines += [
         "",
-        "   This targets the MAIN database. To proceed in the SAME command segment:",
-        "     add --env=testing  (php artisan migrate:fresh --env=testing)",
-        "     or APP_ENV=testing (APP_ENV=testing php artisan migrate:fresh)",
-        "   Prefer 'php artisan test' (RefreshDatabase handles the test DB).",
+        "   Destructive database commands are blocked. This hook has no testing",
+        "   exemption: no flag, variable or database name in the command unlocks it.",
+        "   Use 'php artisan test' (RefreshDatabase manages the test database).",
+        "   Any other reset needs a human decision outside the agent session.",
+        "   If the command only MENTIONS a pattern (grep, commit message, echo),",
+        "   pass the text through a file instead.",
         "",
     ]
     print("\n".join(lines), file=sys.stderr)
@@ -104,32 +110,29 @@ def decide(raw: str) -> int:
     command = extract_command(raw)
     if command is not None:
         hit = find_violation(command)
-        return _block(command, *hit) if hit else ALLOW
+        return _block(*hit) if hit else ALLOW
     # Unexpected input: scan the raw text so a protected command never slips
     # through a contract change; otherwise warn visibly without blocking.
     hit = find_violation(raw)
     if hit:
-        return _block(raw, *hit, note="hook input was not the documented JSON; raw text scanned")
+        return _block(*hit, note="hook input was not the documented JSON; raw text scanned")
     print(
         "db-safety-check: hook input was not the documented JSON "
         "(stdin object with tool_input.command); no protected pattern found, "
-        "command not blocked. Check the hook configuration.",
+        "command NOT blocked (fail-open). Check the hook configuration.",
         file=sys.stderr,
     )
-    return UNREADABLE
+    return WARN
 
 
 def main() -> int:
-    raw = sys.stdin.read()
-    try:
-        return decide(raw)
-    except Exception:  # never let a bug become an allow
-        hit = find_violation(raw) if isinstance(raw, str) else None
-        if hit:
-            return _block(raw, *hit, note="internal error; raw text scanned")
-        print("db-safety-check: internal error; no protected pattern in raw input.", file=sys.stderr)
-        return UNREADABLE
+    raw = sys.stdin.buffer.read().decode("utf-8", errors="replace")
+    return decide(raw)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:  # not a decision: the shell blocks (fail-closed)
+        print(f"db-safety-check: decision script error: {exc!r}", file=sys.stderr)
+        sys.exit(1)

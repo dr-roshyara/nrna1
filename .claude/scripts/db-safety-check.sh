@@ -1,41 +1,50 @@
 #!/usr/bin/env bash
 # Database Safety Check Hook (PreToolUse, matcher Bash|PowerShell)
-# Blocks destructive database commands unless the same command segment is
-# scoped to the testing database.
+# Blocks destructive database commands. There is NO testing exemption
+# (EKS-104 Gate 1.6, PD-104-1): no text in the command unlocks a block.
 #
-# Input contract (EKS-104, Claude Code hooks documentation): the tool call
-# arrives as JSON on STDIN; the command is tool_input.command. Arguments and
-# environment variables are NOT read. (Until 2026-11-29 this script read "$1",
-# filled from the undocumented $CLAUDE_TOOL_INPUT, which is empty: the hook
-# allowed everything — EKS-103 RC-7.)
+# Input contract (Claude Code hooks documentation): the tool call arrives as
+# JSON on STDIN; the command is tool_input.command. Arguments and environment
+# variables are NOT read.
 #
 # Protected: migrate:fresh, migrate:refresh, db:wipe, db:seed, migrate … --seed,
 # and abbreviated artisan names (migrate:f, db:w …). Decision logic lives in
-# db_safety_check.py; tests: .claude/scripts/tests/test_db_safety_check.py.
+# db_safety_check.py; tests: .claude/scripts/tests/test_db_safety_check.py;
+# guide: developer_guide/ai_platform/07_db_safety_hook_stdin_contract.md.
 #
-# Exit codes (Claude Code semantics): 2 blocks (stderr shown to the model);
-# 1 is a non-blocking warning shown to the user (unreadable input, no pattern);
-# 0 allows.
+# Hook exit codes (Claude Code semantics):
+#   0  allow                                   (decision 10)
+#   2  block; stderr is shown to the model     (decision 11, or ANY failure of
+#      the decision mechanism: fail-closed, PD-104-2)
+#   1  non-blocking warning shown to the user  (decision 12: unreadable input
+#      without a protected pattern; fail-open)
 set -u
 
 HERE="$(dirname "${BASH_SOURCE[0]}")"
+DECIDER="$HERE/db_safety_check.py"
 INPUT="$(cat)"
 
-if command -v python3 >/dev/null 2>&1; then
-  printf '%s' "$INPUT" | python3 -I "$HERE/db_safety_check.py"
-  rc=$?
-  case "$rc" in
-    0|2) exit "$rc" ;;
-    3)   exit 1 ;;
-  esac
-  # Any other code means the decision script itself failed: fall through.
-fi
-
-# Fallback (python3 missing or crashed): conservative raw-text scan, no
-# testing exemption.
-if printf '%s' "$INPUT" | grep -qiE 'migrate:fresh|migrate:refresh|db:wipe|db:seed|migrate[^;&|]*--seed'; then
-  echo "BLOCKED: destructive database command detected (db-safety-check fallback; python3 unavailable)" 1>&2
+fail_closed() {
+  {
+    echo ""
+    echo "BLOCKED: db-safety-check decision mechanism unavailable ($1)."
+    echo "   Every Bash call is blocked until this is repaired (fail-closed, PD-104-2)."
+    echo "   Repair: restore $DECIDER and make sure python3 is on PATH,"
+    echo "   then check from a terminal: python3 -m pytest .claude/scripts/tests -q"
+    echo ""
+  } 1>&2
   exit 2
-fi
-echo "db-safety-check: python3 unavailable; raw scan found no protected pattern (command not blocked)" 1>&2
-exit 1
+}
+
+command -v python3 >/dev/null 2>&1 || fail_closed "python3 not found on PATH"
+[ -f "$DECIDER" ] || fail_closed "decision script missing: $DECIDER"
+[ -r "$DECIDER" ] || fail_closed "decision script unreadable: $DECIDER"
+
+printf '%s' "$INPUT" | python3 -I "$DECIDER"
+rc=$?
+case "$rc" in
+  10) exit 0 ;;
+  11) exit 2 ;;
+  12) exit 1 ;;
+esac
+fail_closed "decision script returned $rc, which is not a decision"
