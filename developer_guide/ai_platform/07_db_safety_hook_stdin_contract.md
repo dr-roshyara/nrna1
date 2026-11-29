@@ -73,7 +73,7 @@ def find_violation(command):
 
 | Layer | Failure | Result | Blocks? |
 |---|---|---|---|
-| 1. Decision script (`db_safety_check.py`) | python3 absent; script missing, unreadable, crashing or with a syntax error; an invalid code; a signal; a stdin read error | the shell exits 2 | **yes** [V, Gate 1.7] |
+| 1. Decision script (`db_safety_check.py`) | python3 absent; script missing, unreadable, crashing or with a syntax error; an invalid code; a signal; a stdin read error | the shell exits 2 | **yes**. Evidence differs by item: everything except the stdin read error is [V, Gate 1.7]. **Stdin read error:** Gate 1.7 found that it did *not* block (exit 1, F-1); Gate 1.8 implemented the correction (implementer evidence); Gate 1.9 independently verified that it blocks [V, Gate 1.9]. |
 | 2. Shell entry script (`db-safety-check.sh`) | **entry script missing** (exit 127); unreadable (126); empty (0); truncated (for example 11); the shell process killed | the hook exits with a non-decision code | **no: non-blocking, the command runs** [V exits, Gate 1.7; D semantics] |
 | 3. Claude Code runtime | `CLAUDE_PROJECT_DIR` unset (127); hook **timeout** (default 600 s, none configured); the hook not executed at all | non-blocking by Claude Code's documented semantics | **no** [D] |
 

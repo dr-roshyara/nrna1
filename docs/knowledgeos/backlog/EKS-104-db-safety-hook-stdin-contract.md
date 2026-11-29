@@ -249,3 +249,32 @@ The Principal's second Gate 1.8 commission text arrived after the slice was alre
 | G19-7 | NIT | The stdin read-error block message does not name the input as a possible cause | recommended |
 
 **Verifier's note for the Principal.** `onFailure: "block"` would also turn exit 1 (the Q-2 warning) into a block. Adopting it would therefore decide Q-2 as a side effect, so decide the two together.
+
+## G19-2 corrective pass (Principal Commission "EKS-104 G19-2 Bounded Evidence-Provenance Correction")
+1. **Objective.** Correct the evidence attribution for "a stdin read error blocks" in guide 07. G19-2 only.
+2. **Baseline HEAD:** `ef1427156` (another session's commit).
+3. **Baseline working tree:** 34 pre-existing uncommitted entries, all from other sessions. None is in the authorised files.
+4. **Correction.** Guide 07, failure-layer table, row "1. Decision script". The evidence cell is split by item.
+5. **Before and after:**
+   - **Before:** "**yes** [V, Gate 1.7]" for the whole row, including the stdin read error.
+   - **After:** everything except the stdin read error stays [V, Gate 1.7]. The stdin read error is now attributed as follows:
+     - Gate 1.7 found that it did *not* block (exit 1, F-1);
+     - Gate 1.8 implemented the correction (implementer evidence);
+     - Gate 1.9 independently verified that it blocks [V, Gate 1.9].
+   - This follows the Gate 1.9 report's G19-2 corrective action, and history is not rewritten.
+6. **Files changed:** `developer_guide/ai_platform/07_db_safety_hook_stdin_contract.md` (1 line); this story; `.claude/sessions/2026-11-29.md`.
+7. **Diff verification:** `git diff --stat` shows 1 insertion and 1 deletion in guide 07. No other guide content changed [V, implementer].
+8. **Commit:** the commit that adds this section.
+9. **Final working tree:** only other sessions' entries remain uncommitted.
+10. **Excluded scope untouched:**
+    - unchanged: `settings.json`, CLAUDE.md, `db-safety-check.sh`, `db_safety_check.py`, the tests, EKS-100 … 103 and 105, PublicDigit;
+    - not decided: `onFailure`, Q-2, environment hardening, EKS-106, EKS-107;
+    - not addressed: G19-1, G19-3, and G19-4 … G19-7. No tests were re-run: documentation only, as commissioned.
+11. **Outstanding Gate 1.9 findings:**
+    - G19-1: the partial read through a split non-blocking pipe (Q-2 / `onFailure`).
+    - G19-3: the read-error test fails at Python start-up.
+    - G19-4: guide 03 has stale counts and message text.
+    - G19-5: guide 07's opening line and the "`onFailure` support must be checked" wording are stale.
+    - G19-6: the addendum's [V] labels.
+    - G19-7: the read-error message does not name the input as a possible cause.
+12. **EKS-104 remains NOT accepted,** pending the Principal's focused verification of this correction and Gate 2.0.
