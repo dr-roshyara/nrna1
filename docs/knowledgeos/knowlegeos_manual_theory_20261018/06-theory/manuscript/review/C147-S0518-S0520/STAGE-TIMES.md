@@ -7,7 +7,7 @@
 | W10 dependency record, open forks included, before the window | 2026-11-29T08:53Z | 2026-11-29T08:53Z (`W10-DEPENDENCY.md`, `559b0d355`) |
 | Reading (S0518's start to S0520's close; `close_source.py` events; during C146's step 1, W9) | 2026-11-29T08:53:21Z | 2026-11-29T08:54Z (READ-LOG) |
 | Drafting (during C146's review, W9) | 2026-11-29T08:57Z | 2026-11-29T08:59Z |
-| Rework (W9, after C146's settlement) | – | – |
+| Rework (W9, after C146's settlement `1fe7b37e7`) | 2026-11-29T09:12Z | 2026-11-29T09:14Z |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -28,3 +28,6 @@
 ## Source similarity (K9)
 - S0518 43.1% (S0516); S0519 0.5% (S0517); S0520 0.3% (S0399).
 - **K9 rows** appended to `tmp/corpus-reading/SOURCE-SIMILARITY.tsv` at drafting, stamped with the tool runs' minute (08:54Z).
+
+## Rework (after C146's settlement)
+- C146 W-01 (identity for every entry), W-02 (divergence grounded in D's fields), W-19 (§9.20 Th3 dropped), W-09 (trivial case for must-nevers) and W-15 (▼ counted; modality and anchors routed) applied. Quotations 63 by script, 61 match and two by hand. Section length 154 lines.
