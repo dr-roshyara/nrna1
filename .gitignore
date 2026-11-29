@@ -43,3 +43,7 @@ docs/knowledgeos/chronological-read/P3B-ABSENCE-SEARCH.jsonl
 
 # EKS-85: the Engineering Briefing observation log is local operational evidence (Principal decision C)
 /engineering/verification/observations/briefing.jsonl
+
+# Python (scripts/snf-research research runner; from kos-v11-ddd-refinement, 2026-11-29)
+__pycache__/
+*.pyc
