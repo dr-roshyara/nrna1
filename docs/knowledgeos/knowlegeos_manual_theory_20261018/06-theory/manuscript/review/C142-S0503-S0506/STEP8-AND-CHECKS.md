@@ -31,3 +31,10 @@
 - **Project-rule influence (D-T1):** none on content (L10). The sources' mentions of the estate's "frozen" architecture and of an election example are recorded as records of the estate.
 - **Mechanical checks:** `mechanical_checks.py --files 08.136`: 155 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.136`: tier A 0. `register_home_check.py`: 0 flags (no concept homed here).
 - **Rework before W's step 2** (W9; the step-1 inventory is blind and does not see it): the "Pipelines, enumerated" bullet in C2 (L87), with the C2 heading, the home row and the index row; reference rows extended. The draft's commit was `f7a6c7e5a`; the rework is committed before the step-2 brief.
+
+## Corrections at settlement (review C142; the lines above are kept as written)
+- **W-04:** the check "Queries that change the state: none in S0503–S0506" is **false**. S0503's Transform(K_t, E_t, Q_t, W_t) with (Q_t) = questions/challenges (L479–492) is one; it is now in §8.136 C1.
+- **W-07:** the enumeration missed S0503 L713–729, a \downarrow chain of questions; it is now in §8.136.3. Seven dispositions pointed to §8.136.3, "C1" or "lineage" without a line there; they are now in §8.136.3 (producer's chains) or C2 (pipelines). "59 in all, plus S0505 L7" counts S0505 L7 twice: the total is **60** with S0503 L713–729. The quotation counts differ by stage: 59 at the first check (STAGE-TIMES) and 67 after the rework added the pipelines bullet (this record). 74 after settlement, all matching.
+- **W-06:** the pipeline count is now six, under one reading, and S0503 L291–297 is moved to the narratives.
+- **W-09:** the must-never check is now applied to "Never delete it" (§8.136 C1, history).
+- **Checks after settlement:** `mechanical_checks.py --files 08.136 08.00`: 800 resolved, 0 unresolved, dups 0. Quotations by script: 74, 0 mismatches. `register_home_check.py`: 0 flags.

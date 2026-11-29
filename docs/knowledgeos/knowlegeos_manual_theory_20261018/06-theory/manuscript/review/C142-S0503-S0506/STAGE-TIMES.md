@@ -7,8 +7,8 @@
 | Drafting (to the draft's commit; the consolidation S0478–S0502 settled, no window under review) | 2026-11-29T06:08Z | 2026-11-29T06:12Z (the draft's file time) |
 | Rework before step 2 (pipelines enumerated; STEP8) | 2026-11-29T06:58Z | 2026-11-29T07:00Z (`b7bd48d81`) |
 | Reviewer step 1 | 2026-11-29T06:57Z (dispatch; BRIEF-W-STEP1.md) | 2026-11-29T07:01Z (the inventory's save; harness: 162,741 ms, 10 tool calls) |
-| Reviewer step 2 | – | – |
-| Settlement | – | – |
+| Reviewer step 2 | 2026-11-29T07:01Z (BRIEF-W-STEP2.md) | 2026-11-29T07:13Z (REVIEW-REPORT.md; harness: 721,755 ms, 59 tool calls) |
+| Settlement | 2026-11-29T07:13Z | 2026-11-29T07:18Z (SETTLEMENT.md and the settlement commit) |
 | Gate wait | – | – |
 
 ## Notes
