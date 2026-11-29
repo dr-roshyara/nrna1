@@ -9,8 +9,8 @@
 | Drafting (during C143's review, W9) | 2026-11-29T07:34Z | 2026-11-29T07:37Z |
 | Rework (W9, after C143's settlement `eec0db16c`) | 2026-11-29T07:50Z | 2026-11-29T07:52Z |
 | Reviewer step 1 | 2026-11-29T07:52Z (dispatch; BRIEF-W-STEP1.md) | 2026-11-29T07:55Z (the inventory's save; harness: 145,508 ms, 10 tool calls) |
-| Reviewer step 2 | 2026-11-29T07:56Z (BRIEF-W-STEP2.md) | – |
-| Settlement | – | – |
+| Reviewer step 2 | 2026-11-29T07:56Z (BRIEF-W-STEP2.md) | 2026-11-29T08:07Z (REVIEW-REPORT.md; harness: 683,330 ms, 51 tool calls) |
+| Settlement | 2026-11-29T08:07Z | 2026-11-29T08:10Z (SETTLEMENT.md and the settlement commit) |
 | Gate wait | – | – |
 
 ## Notes

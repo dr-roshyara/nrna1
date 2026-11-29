@@ -35,3 +35,12 @@
 - **O-2 measures at the brief:** 149 lines; prose claims C1–C3; ledger rows 11 (L1–L8, L10–L12; L9 moved to prose).
 - **Project-rule influence (D-T1):** none on content (header).
 - **Mechanical checks:** `mechanical_checks.py --files 08.138`: 120 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.138`: tier A 0 (at draft). `register_home_check.py`: 0 flags.
+
+## Corrections at settlement (review C144; the lines above are kept as written)
+- **W-09:** "Queries that change the state: none" is **false**. Submitting a question creates a QuestionSpecification and an event, QuestionSubmitted (L1202–1212, L1442). This is now in §8.138 C2.
+- **W-24:**
+  - Quotation counts: 38 at the first check (STAGE-TIMES), 44 after rework, 58 after settlement, all matching.
+  - "Six aggregates" is five aggregate candidates plus a read model (L1228).
+  - Two more sites, R2's quotations of `KnowledgeState "1" o-- "*" Topic` (L627–629, L1248–1252), assigned to ledger L2: 23 sites.
+  - The home list omitted §8.126 C2, §8.17 C5 and §1.5; the first two were found wanting (W-01, W-13) and replaced.
+  - W's mechanical rerun gave 123 resolved; after settlement the tool gives 146 resolved, 0 unresolved.
