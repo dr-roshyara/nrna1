@@ -8,6 +8,35 @@
 - **Class:** experiment (documents only). R0. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md` (revision 2).
 - **Status:** **IN PROGRESS.** Task C-1 (GB-5 / MEM-12), Q-5 record only, MEM-12 **planning** authorised by the Principal (2026-11-29). Track B output recorded; EAC written. **Next:** a fresh implementing session plans MEM-12 with the EAC in its commission.
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
+
+## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)
+- **Fresh implementing session:** wrote `docs/plans/20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md`, committed unchanged.
+  - **Scope:** it recommends scope B0, an evidence slice with tests only and no production code expected.
+  - **Requests five Principal decisions,** P-1 … P-5.
+
+| # | Metric | Observation |
+|---|---|---|
+| 1 | Discovery effort | about 35 tool calls (self-reported; the harness counted 39) |
+| 2 | Architecture issues found before implementation | **1 major: the EAC's framing ("Owner: Membership"; "Newsletter must know who is a member") pointed toward a Membership read model that Newsletter reads. That breaks D-210 / M-TDD-01 rev 4 :77, "Communication and Deliberation never read Membership: they receive standing through Organisation"** [V, checked by the EKS session]. The implementer caught it. Also: "identical facts" is already closed by D-440 (1) / D-441. |
+| 3 | Principal round-trips | pending (plan not yet reviewed) |
+| 4 | Plan revisions | pending |
+| 5 | Unnecessary rediscovery | about 10 calls to find the deciding sources the EAC did not name |
+| 6 | Knowledge omissions (in the EAC) | D-210 and its direction rule; blueprint rev 4 §0.1/§5.1; C1/C2 spec §7/§11 (D-162); D-161, D-213, D-367 and `StandingRequirement.php`; TC-9 #4's meaning (D-388); the current status of GB-4, S-3, S-6e, S-5; no C1 consumer, no K-4 and no `MembershipCoveragePort` in code; C2 not in `published-language.json` |
+| 7 | EAC errors | the tier (said R1; Application and architecture-test paths are **R2**, verified); the ownership / framing (row 2); "`Application/Projections/` already exists" pointed to an irrelevant legacy projector |
+| 8 | Usefulness (implementer's assessment) | useful: the authorisation wording, D-442 Q-N2, the scope (A) / (B) split, the D-438 challenge, the pointers to C2 / D-219 / D-103 / M-S1, and the Q-need question, which "led straight to the answer" |
+| 9 | EAC preparation effort | about 11 minutes, plus the Track B run; excludes prior context |
+
+**Track B (B-2, interim) [V]:** the existing briefing **did list D-210** among its 16 critical items. Its extract, however, quoted only clauses (3) build gates and (6) "no implementation is authorised". The deciding direction rule lives in the accepted text (M-TDD-01 rev 4 §4), not in the decision row.
+
+**[I] What this suggests:**
+- The mechanism's selection reached the right decision, but row-level extraction missed the operative content.
+- The EAC author saw the D-210 heading and still missed its relevance.
+
+**[I] Lesson so far:**
+- The deciding constraint was one hop away from the decision row, in the accepted design text.
+- Neither the hand-written EAC nor the briefing delivered it.
+- The independent implementer found it through its own discovery.
+- n = 1; no causal claim.
   - Q-1: option A. Q-3: approved. Q-4: evidence first; the EKS-104 case study comes in the evaluation.
   - **Waiting on Q-2:** the Principal's choice of task among C-1 (GB-5 / MEM-12, recommended), C-2 (S-2b) and C-3 (F1, not recommended).
   - Nothing is executed yet.
