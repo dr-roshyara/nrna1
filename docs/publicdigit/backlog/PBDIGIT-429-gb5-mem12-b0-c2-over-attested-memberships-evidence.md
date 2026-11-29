@@ -1,6 +1,6 @@
 # PBDIGIT-429: GB-5 / MEM-12 B0 — evidence that C2 reports attested memberships correctly (Membership side only)
 
-**Status:** `READY — plan approved (D-450, recording the Principal's act of 2026-11-29); not started` · created 2026-11-29 by Session A (PublicDigit lane) · **Context:** Membership (owner; tests and evidence only) · **Implementing session:** the EKS-108 implementing session (the Principal's act: "same implementing session") · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** `READY — plan approved (D-450, recording the Principal's act of 2026-11-29); may run before S-5 (D-451); not started` · created 2026-11-29 by Session A (PublicDigit lane) · **Context:** Membership (owner; tests and evidence only) · **Implementing session:** the EKS-108 implementing session (the Principal's act: "same implementing session") · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 **Not PBDIGIT-365.** PBDIGIT-365 belongs to M-S1 ("My membership", scope A of MEM-12), which is not part of B0 (plan §10 F-4).
 
@@ -41,7 +41,7 @@ Each of T-1 … T-5 and T-7 is a characterisation test over existing code; its a
 
 ## Gates before any test runs
 1. **Mandatory database-isolation gate (the Principal's act, 2026-11-29):** before the first test run, **positively verify** that the Membership PostgreSQL harness (`scripts/testing/membership-pg.sh`) connects to an isolated test database and not the development database. **If this cannot be confirmed, no test runs: stop and report.** The verification is recorded in the evidence.
-2. **Sequencing — open, not resolved by this story (see Discrepancies):** plan §8 places B0 after S-5 in D-442's order and says running earlier "needs its own Principal decision" (§10 F-1). S-5 is not yet authorised.
+2. **Sequencing — resolved (D-451, 2026-11-29):** B0 may run before S-5 (plan §10 F-1), for this story only. D-442's order for the actual MEM-12 standing work is unchanged; S-5 is not authorised by it.
 
 ## Acceptance criteria (plan §6 "Done when")
 - [ ] Database-isolation gate verified and recorded before the first test run.
@@ -58,11 +58,11 @@ Each of T-1 … T-5 and T-7 is a characterisation test over existing code; its a
 - [x] Plan Rev 1 → Rev 3 by the EKS-108 implementing session (`189f4508c`, `ca2dbbb1c`, `2cffd88c1`).
 - [x] The Principal approved Rev 3 with B-1 and B-2 (2026-11-29; evidence EKS-108 commit `2a538ea57`) — recorded as **D-450**.
 - [x] Story created (this file), Session A.
-- [ ] Sequencing question (Discrepancies 1) answered by the Principal.
+- [x] Sequencing question (Discrepancies 1) answered by the Principal: **D-451**, B0 may run before S-5.
 - [ ] Implementation (separate commission, EKS-108 implementing session).
 
 ## Discrepancies recorded at creation (not resolved here)
-1. **Sequencing.** The approval says implementation is authorised once the story id is confirmed; plan Rev 3 §8 says B0 runs after S-5 and an earlier run needs its own decision (F-1). The act does not say whether it also decides F-1. Whether B0 may run before S-5 is a question for the Principal.
+1. **Sequencing.** The approval says implementation is authorised once the story id is confirmed; plan Rev 3 §8 says B0 runs after S-5 and an earlier run needs its own decision (F-1). The act does not say whether it also decides F-1. **Resolved by D-451 (2026-11-29): B0 may run before S-5.**
 2. **Guide index.** `developer_guide/membership/00_index.md` carries another session's uncommitted guide-44 row (and the guide-45 row is still pending, CONTEXT-publicdigit). The guide-46 row must not sweep that change into a B0 commit.
 
-**Traceability:** D-450 (records the Principal's act) · plan Rev 3 `2cffd88c1` · EKS-108 `2a538ea57` · D-442, D-210, D-161, D-162, D-440, D-441, D-390 · master plan A-9 (MP:35), GB-5 (MP:71) · roadmap FWJ-GB5.
+**Traceability:** D-450 (records the Principal's act) · D-451 (sequencing F-1) · plan Rev 3 `2cffd88c1` · EKS-108 `2a538ea57` · D-442, D-210, D-161, D-162, D-440, D-441, D-390 · master plan A-9 (MP:35), GB-5 (MP:71) · roadmap FWJ-GB5.
