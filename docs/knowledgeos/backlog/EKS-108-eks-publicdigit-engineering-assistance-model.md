@@ -1,37 +1,33 @@
-# EKS-108 — The EKS–PublicDigit engineering assistance model and its first pilot (DESIGN ONLY)
+# EKS-108 — EKS–PublicDigit engineering assistance: the manual Engineering Assignment Context experiment
 
 - **Raised:** 2026-11-29.
-- **Source:** the Principal's analysis "EKS should become an Engineering Knowledge and Architecture Guidance System" (2026-11-29). In its words: "design the EKS–PublicDigit engineering assistance model and its first pilot, before commissioning any implementation".
-- **Class:** architecture design (documents only). R0 by the classifier. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md`.
-- **Status:** **PLAN AWAITING PRINCIPAL APPROVAL.** Nothing is designed or built yet.
+- **Re-scoped:** 2026-11-29 to the manual EAC experiment, on the Principal's review of the gap analysis.
+- **Source:**
+  - the Principal's analysis "EKS should become an Engineering Knowledge and Architecture Guidance System" (2026-11-29);
+  - the Principal's review of `docs/eks/architecture/brainstorming/20261127-1350-eks-vision-to-implementation-gap-analysis.md`: *"intelligence before infrastructure … commission the manual Engineering Assignment Context experiment … No implementation of EKS infrastructure yet."*
+- **Class:** experiment (documents only). R0. Plan: `docs/plans/20261129-2359-eks-publicdigit-engineering-assistance-model-plan.md` (revision 2).
+- **Status:** **PLAN REVISION 2 AWAITING PRINCIPAL APPROVAL.** Nothing is executed.
 
 ## Business need
-EKS should help PublicDigit engineers implement under PublicDigit's own architectural authority, answering five questions before and during implementation:
-1. what are we building;
-2. where does it belong;
-3. which accepted rules and decisions apply;
-4. how should it be implemented and verified;
-5. what evidence shows it is correct.
+EKS should help PublicDigit engineers implement under PublicDigit's own architectural authority. The question is whether a hand-assembled, task-specific Engineering Assignment Context (EAC), given to a fresh implementing session, measurably improves real PublicDigit engineering. If it does, later EKS increments have evidence behind them; if it does not, nothing was built.
 
-EKS guides, constrains, reviews and verifies. It never invents or changes PublicDigit's architecture.
-
-## Boundary (from the Principal's analysis)
+## Boundary
 | Owner | Owns |
 |---|---|
-| PublicDigit (the Principal / Product Owner) | the domain, business rules, product decisions, product architecture, scope and exceptions |
-| EKS | engineering practice, architectural guidance, verification, and the engineering learning loop |
-| PublicDigit engineer (agent) | the authorised implementation, tests, reporting, and raising architecture questions |
+| PublicDigit (the Principal) | the domain, business rules, decisions, architecture, scope |
+| EKS | engineering practice, guidance, verification, learning |
+| The implementing agent | the authorised implementation under the task's own plan |
 
-## Non-goals
-- no implementation and no new EKS capability built;
-- no new protocol (the methodology freeze);
-- no change to EKS-100's cohort or observation;
-- no review of PublicDigit's architecture;
-- no reopening of EKS-104.
+## Not authorised
+- the Python context assembler;
+- a knowledge registry;
+- semantic search;
+- a workflow engine;
+- new hooks;
+- EKS restructuring;
+- the session-injection fix (separate: EKS-103 RC-1);
+- any EKS-100 change unless the Principal decides one (Q-1).
 
-## Deliverables (after plan approval)
-1. The assistance model: roles, the knowledge sources and their authority status, and the per-phase interaction (intake → … → knowledge capture), with governance proportional to risk.
-2. A canonical-discovery map: which parts exist (briefing, the Membership package draft, EKS-99 Q1, the Slice 1 design, the classifier, A′ plan lines), and which parts are missing.
-3. The design of the first pilot: one bounded Membership task; the brief contents; the delivery channel; the review; what is measured; how EKS-100 is kept clean.
-4. Principal decisions required.
-5. An independent review, recorded verbatim. Then stop.
+## Revision history
+- **Revision 1 (`1c53bc0b4`):** an assistance-model design with a pilot (disagreements X-1 … X-7).
+- **Revision 2:** the experiment only (disagreements Y-1 … Y-7). The broader model design is deferred until there is evidence.

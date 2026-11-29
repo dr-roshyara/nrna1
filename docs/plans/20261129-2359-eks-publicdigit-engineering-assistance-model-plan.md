@@ -1,82 +1,111 @@
-# EKS–PublicDigit engineering assistance model and first pilot: plan (EKS-108)
+# EKS-108: the manual Engineering Assignment Context experiment (plan, revision 2)
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's approval.** Approval applies to this plan, not just to the idea. |
+| **Status** | **CANDIDATE, revision 2: awaiting the Principal's approval.** Approval applies to this plan. |
 | **Story** | `docs/knowledgeos/backlog/EKS-108-eks-publicdigit-engineering-assistance-model.md` |
-| **Risk tier** | **R0**: documents only. Classifier run on `docs/knowledgeos/backlog/EKS-108-…`, `docs/plans/…-plan.md` |
+| **Supersedes** | Revision 1 of this plan (`1c53bc0b4`): an assistance-model design. It is re-scoped to the experiment on the Principal's review of the gap analysis (2026-11-29). |
+| **Risk tier** | **R0** for EKS-108's own work (documents only). The PublicDigit task used in the experiment carries **its own** story, plan and tier. |
 
-Engineering briefing: skipped — not a product change (an EKS architecture design; no production code)
+Engineering briefing: skipped — not a product change (an EKS experiment design and a hand-written context document; no production code)
 
-## 1. Senior DDD Architect review of the Principal's analysis
+## 1. Direction (the Principal, 2026-11-29)
+- **The gap analysis** (`docs/eks/architecture/brainstorming/20261127-1350-eks-vision-to-implementation-gap-analysis.md`) is accepted as the basis for the next architectural direction. It is **not** ratified as an architecture.
+- **Working vision:** PKS knows the product; EKS knows how to engineer; AI agents use both; the Principal keeps architectural authority.
+- **Next experiment:** a **manual, one-page Engineering Assignment Context (EAC)** for one real, bounded PublicDigit task. It is handed to a **fresh** implementing session and measured lightly. The Principal then reviews and decides.
+- **Not authorised:** the Python context assembler, a registry, semantic search, a workflow engine, new enforcement hooks, EKS restructuring.
+
+## 2. Senior DDD Architect review: agreements and disagreements
 
 **Agreed:**
-- **The boundary.** PublicDigit owns its architecture; EKS guides, constrains and verifies. This matches R-101 (PKS supplies and EKS stays product-independent) and the "records, never decides" rule.
-- **Retrieve knowledge when it is relevant, not load it indiscriminately.** EKS-103 measured the alternative: the session injection is about 983 KB, of which only a 2 KB preview reaches the model.
-- **Proportional governance.** EKS-104 shows what the full gate sequence costs: twelve-plus commits and five verifications for a 60-line hook. That rigour should be reserved for high-risk changes.
-- **Pilot before building.** A capability should earn its place through evidence.
+- intelligence before infrastructure;
+- the EAC as an experiment, not a mandated document;
+- the assembler explicitly not authorised;
+- the session-injection problem kept separate;
+- a fresh implementing session;
+- a simple evidence table.
 
-**Disagreements and corrections (stated first):**
+All of this is consistent with EKS-103's finding that delivery, not knowledge, is the gap (RC-1).
+
+**Disagreements and refinements:**
 
 | # | Point | Position |
 |---|---|---|
-| X-1 | **It reads as greenfield.** "Build a knowledge layer", "implementation architecture brief" | **Most of it exists; extend, never duplicate (ES-005.4).**<br>• `eks:briefing` with knowledge packages.<br>• The Membership pilot package draft (`20261127-2130-eks-s2-membership-pilot-package-draft.md`, non-authoritative).<br>• EKS-99 Q1, PKS package supply: **held**.<br>• The EKS-103 Slice 1 revision 3 design: decision evidence for review, awaiting Gate 2.<br>• The risk classifier and the A′ plan lines.<br>The "brief" is roughly briefing + decision evidence + the plan. The design must start from this inventory. |
-| X-2 | **The gap is delivery, not knowledge** | EKS-103's verified root causes are operational: output channels that never reach the model (RC-1); reviewers received 0 of 47 EKS inputs; worktree blindness (RC-8). A brief nobody receives repeats the LCOM4 pattern.<br>**The pilot must define and observe the delivery channel first.** EKS-104 itself shows a channel that worked: content written into the commission text of a subagent. |
-| X-3 | **EKS-100 contamination** | EKS-100 observes the next ten PublicDigit tasks under the current EKS. Its cohort is open, with 0 of 10 entered. An EKS-assisted pilot changes what the agent receives, which would contaminate that cohort (the CL-5 lesson).<br>**The Principal decides the sequencing:** run the pilot after EKS-100, or exclude pilot tasks from the cohort and mark them. It is not decided by this plan. |
-| X-4 | **The authority status of "constraints"** | The Principal's examples ("Membership authority must not be duplicated in Newsletter" …) must trace to accepted decisions. The main decision record's header reads **"PROPOSED discovery evidence. Not accepted, not ratified."**, while individual rows carry their own capacity (for example "[D][PO]").<br>EKS must show each constraint's **source status verbatim** and must never upgrade a proposal into a rule (EKS-102 C-3). |
-| X-5 | **Pilot size** | "Membership → Newsletter → Forum" is a journey, not a pilot. **One bounded Membership task** with its own story is enough to learn from. |
-| X-6 | **Methodology freeze** | CLAUDE.md freezes protocol refinement except where PublicDigit implementation exposes a genuine deficiency. This direction is justified by PublicDigit delivery, so it fits, but the design must add **no new protocol**. It reuses EP-01, the plan lines and the commission. |
-| X-7 | **The P1 item** | "EKS-104 decision and bounded closure" is already done (`a1e106af3`). |
+| Y-1 | **"A separate, bounded work item"** | EKS-108, raised the same day and not yet approved, has the same direction. **It is re-scoped instead of duplicated.** The broader assistance-model design (revision 1 §2) is deferred until the experiment's evidence justifies it. |
+| Y-2 | **EKS-100 cohort** | The EAC task is a PublicDigit task after D-444, so it falls inside EKS-100's cohort rule. Handing it an EAC changes what the agent receives. **This plan does not decide the conflict.**<br>• **Option A:** enter it as a cohort task, with the EAC recorded in E-12 (received / mechanism). This needs no amendment to EKS-100.<br>• **Option B:** exclude and mark it.<br>• **Option C:** wait until the cohort closes.<br>The Principal decides (Q-1). |
+| Y-3 | **The comparison baseline is weak** | "Pilots 1 and 2" are two different, earlier tasks, so the comparison is illustrative, not controlled. The report must say so, and must not claim causality (the EKS-100 / EKS-87 line). EKS-100's retrospective baseline rows can be cited as extra context, not as a control. |
+| Y-4 | **Two label systems** | The EAC's DECLARED / OBSERVED / EVALUATED / INFERRED / UNKNOWN follows the PKS vocabulary for **product facts**. The project's [V]/[I]/[H]/[R]/[P]/[D] stay for **engineering claims**. Each label system keeps one meaning. The EAC also gives each declaration's **source status verbatim** (for example, the decision record is "PROPOSED … not ratified"). An INFERRED item is never turned into DECLARED. |
+| Y-5 | **The cost of the EAC itself** | If writing the EAC needs heavy discovery, the cost only moves from the implementing session to the EAC author. **EAC preparation effort is measured** as a metric (the Principal's criterion 6: "whether assembling it manually is too costly"). |
+| Y-6 | **Author bias** | The EKS session writing the EAC has absorbed much context. Mitigations:<br>• the EAC cites sources, never memory;<br>• the implementing session is fresh, and the brief tells it to verify, not trust;<br>• **knowledge omissions** are recorded when the implementer finds a needed source the EAC missed. |
+| Y-7 | **The session-injection measurement** | The analysis says 912 KB; EKS-103 measured about 983 KB later. It is the same problem (EKS-103 RC-1). It stays separate and does not block the experiment. |
 
-## 2. Questions the design answers
-1. **The model.** Who does what in each of the nine phases. Which existing EKS capability serves each phase, and which phases have none.
-2. **Knowledge sources.** Which PublicDigit sources are authoritative for strategic DDD, identity, membership and governance, and what their status is. How a constraint is cited with that status.
-3. **Delivery.** How the brief reaches the engineering agent and the reviewer (commission text vs. briefing CLI vs. a hook), and how delivery is observed (the EKS-103 consumption ladder).
-4. **The pilot.** One Membership task:
-   - which task (the Principal chooses, from the roadmap);
-   - what the brief contains;
-   - what the EKS review checks;
-   - what is measured, against which baseline;
-   - success and stop criteria.
-5. **Interaction with EKS-100, EKS-103 Slice 1 and EKS-99 Q1:** does the pilot use Slice 1's minimal decision evidence, and does it un-hold Q1?
-6. **Proportionality.** Which change classes get a light brief, and which get the full gate sequence.
+## 3. The experiment
+**E-1 Task selection.**
+- One real, bounded PublicDigit task with its own approved story and plan.
+- The gap analysis named "S-6 once DB-4 and the I-6 go exist, or the next D-411 slice".
+- The Principal chooses (Q-2). The EKS session may list candidates from the roadmap and backlog if asked.
 
-## 3. Method
-- **Read only:**
-  - the EKS capabilities and their documents (briefing, packages, the classifier, Slice 1 revision 3, EKS-99 Q1);
-  - the PublicDigit roadmap and the authoritative architecture sources (located, not reviewed);
-  - EKS-100, 102, 103 and 104 evidence.
-- **No code, no hook change, no package authoring.**
-- **Documentation placement:** resolved by `php scripts/doc-placement.php`. The default is `docs/eks/architecture/brainstorming/`, as for EKS-103.
+**E-2 Writing the EAC.** One page, in seven sections:
+1. task and business outcome;
+2. product architecture context (PKS: owning context, accepted decisions with status verbatim, invariants; sources cited, not copied);
+3. current implementation evidence;
+4. engineering guidance (EKS: only what is relevant);
+5. architectural reasoning (options, the simplest adequate approach, risks);
+6. scope and authority (exclusions, Principal decisions, stop conditions);
+7. verification and evidence.
 
-## 4. Deliverables
-1. The design document, labelled [V]/[I]/[H]/[R]/[P]: the model, the discovery map, the pilot design and the decisions.
-2. An independent read-only review, recorded verbatim.
-3. Story, CONTEXT and session-log updates; a commit per step; **stop** at the Principal.
+Labels follow Y-4. Preparation effort is recorded (Y-5).
 
-## 5. Task checklist (after approval)
-- [ ] T-1 Canonical-discovery map (X-1).
-- [ ] T-2 Assistance model and delivery design (X-2).
-- [ ] T-3 Knowledge-source authority map (X-4).
-- [ ] T-4 Pilot design (X-3, X-5).
-- [ ] T-5 Decisions register; commit.
-- [ ] T-6 Independent review; record it; commit; stop.
+**E-3 Delivery.** The EAC text goes **into the commission** of a fresh implementing session. Not a path alone: this is the channel EKS-104 showed works. The implementing session follows that task's own EP-01 plan as usual. EKS-108 does not alter the product workflow.
+
+**E-4 Measurement.** One evidence table per task:
+
+| # | Metric |
+|---|---|
+| 1 | Discovery effort |
+| 2 | Architecture issues found before implementation |
+| 3 | Principal round-trips |
+| 4 | Plan revisions |
+| 5 | Unnecessary rediscovery |
+| 6 | Knowledge omissions |
+| 7 | Implementation rework |
+| 8 | The agent's usefulness assessment |
+| 9 | EAC preparation effort |
+
+Sources: the plan history, the review records, commit counts, the implementer's report and the Principal's judgement. **No new observation tooling.**
+
+**E-5 Report.** The table, the comparison with its limitations (Y-3), and what was learned. **No claim of causality.** Then the Principal reviews and decides whether any EKS increment is justified.
+
+## 4. Deliverables of EKS-108
+1. This plan (revision 2), once approved.
+2. The EAC for the chosen task, committed under EKS documentation and placed via `doc-placement.php`.
+3. The evidence table and the experiment report.
+4. An independent read-only review of the report, recorded verbatim.
+5. Story, CONTEXT and session-log updates.
+6. A commit per step; stop at the Principal.
+
+## 5. Task checklist (after approval and Q-1, Q-2)
+- [ ] T-1 Write the EAC for the chosen task; record preparation effort; commit.
+- [ ] T-2 The Principal (or the task's commissioning session) launches the fresh implementing session with the EAC in its commission. **EKS-108 does not implement the product task.**
+- [ ] T-3 Collect the evidence table when the task reaches its review.
+- [ ] T-4 Report; independent review; commit; stop.
 
 ## 6. Risks
 | Risk | Mitigation |
 |---|---|
-| Another design round with no delivery | The pilot is the output. The design stays bounded to what the pilot needs. |
-| EKS presenting proposals as constraints | Source status is shown verbatim (X-4) |
-| Contaminating EKS-100 | Principal decision Q-1 |
-| Building a platform by enthusiasm | Canonical discovery first; nothing is built in EKS-108 |
+| The EAC becomes a document factory | One task, one page; abandoned or changed if it does not help (the Principal's §6.B) |
+| Contaminating EKS-100 | Q-1 |
+| Over-reading n = 1 | Y-3: illustrative only |
+| EAC errors steering the implementer wrongly | Sources are cited, and the implementer verifies them; omissions and errors are recorded as findings |
 
 ## 7. Open questions (Principal)
-- **Q-1:** the pilot relative to EKS-100: after the cohort, or excluded and marked?
-- **Q-2:** which Membership task becomes the pilot? Or should the design propose candidates?
-- **Q-3:** may the pilot use the EKS-103 Slice 1 minimal decision evidence, which needs its own Gate 2? Or should it start with the briefing alone plus commission-text delivery?
-- **Q-4:** approve this plan with disagreements X-1 … X-7?
+- **Q-1:** EKS-100: option A, B or C (Y-2)?
+- **Q-2:** which task?
+- **Q-3:** approve this revision with Y-1 … Y-7?
 
 ## Traceability
-- The Principal's analysis of 2026-11-29.
-- EKS-100, EKS-102, EKS-103 (RC-1, RC-8; Slice 1), EKS-104, EKS-99 Q1.
-- R-101; ES-005.4; the methodology freeze (CLAUDE.md).
+- The gap analysis of 2026-11-27.
+- The Principal's review of it (2026-11-29).
+- Revision 1 (`1c53bc0b4`).
+- EKS-100, EKS-103 (RC-1), EKS-104 (delivery via commission text).
+- R-101; ES-005.4.
