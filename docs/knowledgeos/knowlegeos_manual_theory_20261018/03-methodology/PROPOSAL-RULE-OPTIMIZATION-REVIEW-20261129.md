@@ -62,3 +62,20 @@ No corpus or book text leaves the lane; an adviser receives process facts only.
 ## 5. Not optimised away
 
 Blind step-1 inventory; reading every allowed source whole; source-based claims and labels; concept identity and status rules (W11); full review where required; the frozen copy, access rules and planted-gap blindness; the Principal's settlement authority; traceability and dated history.
+
+## 6. O-1 result (the Governance Engineer, 2026-11-29)
+
+**Cause found [V]: the computer was asleep.** Both lost stages coincide with system suspend, to the minute (system journal, `PM: suspend entry/exit`; the Professor's session and reviewer transcripts, timestamps and entry types only, no content read):
+
+| Stage | Stall in the reviewer's transcript (UTC) | System suspended (UTC) |
+|---|---|---|
+| C138 step 2 | 22:55:17 → 00:32:30 (an API request open across the gap) | 22:55:47 → 00:29:35 |
+| C139 step 1 | 00:44:37 → 02:36:15 | 00:44:58 → 02:33:20 |
+
+- In both cases work resumed within three minutes of wake-up. Neither stall was review work, a harness fault or a rate limit.
+- C139's reviewer ended its first turn with almost no output just before the suspend (00:44:37); the Professor re-prompted it after wake-up, which is why "the first save's time was overwritten".
+- [V] Since 2026-11-26 the machine was suspended 14 times for more than 10 minutes (27.1 hours in all). Any lane work running at those times stops; [I] most overnight suspends are intended.
+
+**Consequence for the review:** the window cycle's real cost is about 17–18 minutes per 6 sources (C140, C141). Elapsed-time figures must exclude suspend periods; the journal gives them.
+
+**Remedy (the Principal's, not a rule):** while the Professor works unattended, keep the machine awake (power settings, or start the session under `systemd-inhibit --what=sleep`). No lane rule changes. O-1 is closed.
