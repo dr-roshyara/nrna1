@@ -18,8 +18,8 @@
 |---|---|---|
 | 1 | Discovery effort | about 35 tool calls (self-reported; the harness counted 39) |
 | 2 | Architecture issues found before implementation | **1 major: the EAC's framing ("Owner: Membership"; "Newsletter must know who is a member") pointed toward a Membership read model that Newsletter reads. That breaks D-210 / M-TDD-01 rev 4 :77, "Communication and Deliberation never read Membership: they receive standing through Organisation"** [V, checked by the EKS session]. The implementer caught it. Also: "identical facts" is already closed by D-440 (1) / D-441. |
-| 3 | Principal round-trips | pending (plan not yet reviewed) |
-| 4 | Plan revisions | pending |
+| 3 | Principal round-trips | **1** so far. The Principal's plan review (RC-1 … RC-7) was relayed unchanged in substance to the **same implementing session**, so this metric measures the implementer. |
+| 4 | Plan revisions | **1**: Rev 2, the same file, revision history at top.<br>• Scope narrowed to B0 (tests only, no production path).<br>• Tier corrected to **R0**, because the new fitness test was dropped and the existing `MembershipLedgerIsolationTest` reused.<br>• Decisions reduced to B-1 and B-2; future items moved to §10.<br>• §13 EAC feedback kept unchanged (verified by section diff); §14 addendum added.<br>• About 14 tool calls (self-reported; harness 18). |
 | 5 | Unnecessary rediscovery | about 10 calls to find the deciding sources the EAC did not name |
 | 6 | Knowledge omissions (in the EAC) | D-210 and its direction rule; blueprint rev 4 §0.1/§5.1; C1/C2 spec §7/§11 (D-162); D-161, D-213, D-367 and `StandingRequirement.php`; TC-9 #4's meaning (D-388); the current status of GB-4, S-3, S-6e, S-5; no C1 consumer, no K-4 and no `MembershipCoveragePort` in code; C2 not in `published-language.json` |
 | 7 | EAC errors | the tier (said R1; Application and architecture-test paths are **R2**, verified); the ownership / framing (row 2); "`Application/Projections/` already exists" pointed to an irrelevant legacy projector |
