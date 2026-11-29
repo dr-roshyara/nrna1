@@ -1,5 +1,6 @@
 [
     "App\\Contexts\\Governance\\Application\\Organisational\\AttestedMembershipAuthorityCheck",
+    "App\\Contexts\\Governance\\Application\\Organisational\\FoundingRegistrarQuery",
     "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\AuthorityAnswer",
     "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\AuthorityVerdict",
     "App\\Contexts\\Governance\\Application\\Organisational\\PublishedLanguage\\GovernanceDays",

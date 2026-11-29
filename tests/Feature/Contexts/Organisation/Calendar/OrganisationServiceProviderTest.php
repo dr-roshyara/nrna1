@@ -10,6 +10,7 @@ use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationClock;
 use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository;
 use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRules;
 use App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery;
+use App\Contexts\Organisation\Infrastructure\Calendar\GovernanceFoundingRegistrarCalendarAuthority;
 use App\Contexts\Organisation\Infrastructure\Calendar\OrganisationDatabaseClock;
 use App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules;
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedEstablishedExistenceRepository;
@@ -21,7 +22,8 @@ use Tests\Support\PlatformPgIsolatedDatabases;
 /**
  * PL-13 P2 (plan Rev 2.3 §3 P2 "Bindings"; D-288, D-376, D-416): the Organisation provider binds the calendar ports to
  * the routed PostgreSQL adapters, the IANA rules and the organisation database's clock, and the published query
- * resolves. `CalendarAuthority` is NOT bound: the calendar commands cannot be wired outside tests (D-376, D-416).
+ * resolves. Since S-6e (D-452) `CalendarAuthority` is bound to exactly the Governance-backed founding-registrar adapter;
+ * no production code calls the calendar commands yet (OrganisationCalendarCallerTest).
  * Booted Laravel, so it runs in the isolated harness only.
  */
 final class OrganisationServiceProviderTest extends MembershipPostgresTestCase
@@ -48,8 +50,10 @@ final class OrganisationServiceProviderTest extends MembershipPostgresTestCase
         self::assertInstanceOf(OrganisationCalendarQuery::class, app(OrganisationCalendarQuery::class));
     }
 
-    public function test_the_calendar_authority_is_not_bound(): void
+    /** S-6e (D-452; S-6 plan R-4, S6EP-4): REPLACES "the calendar authority is not bound" — bound to exactly the decided adapter */
+    public function test_the_calendar_authority_is_bound_to_exactly_the_governance_founding_registrar_adapter(): void
     {
-        self::assertFalse(app()->bound(CalendarAuthority::class), 'D-376 / D-416: no production authority to record calendar facts');
+        self::assertTrue(app()->bound(CalendarAuthority::class));
+        self::assertSame(GovernanceFoundingRegistrarCalendarAuthority::class, app(CalendarAuthority::class)::class);
     }
 }
