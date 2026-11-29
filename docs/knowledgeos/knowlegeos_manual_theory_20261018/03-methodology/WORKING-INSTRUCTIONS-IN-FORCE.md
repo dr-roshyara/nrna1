@@ -5,7 +5,7 @@
 | Status | **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
 | Authority | **None of its own.** Each instruction's authority is its entry in `PRINCIPAL-DECISION-RECORD-RULES-20261018.md` (cited by addendum time). If this index and the record differ, the record wins and this index is corrected |
 | Rulebook | v1.4 in force; **no v1.5** |
-| Updated | 2026-11-28 |
+| Updated | 2026-11-29 |
 
 ## Reading and windows
 
@@ -18,7 +18,7 @@
 | W5 | **Changed sources:** source closing checks the allowed list's disk status; S0386 used as on disk; **S2444 needs a ruling before it is opened** (access record) | 2026-11-03 | 2026-11-03T05:40:25Z |
 | W6 | **Time records:** Reading · Drafting · Waiting · Settlement · Rework, non-overlapping | 2026-11-01 | 2026-11-01T17:32:50Z |
 | W7 | **Implementation ideas** may be noted in `07-implementation-ideas/IDEAS-LOG.md` (outside the book; never cited; not reviewed) | 2026-11-03 | 2026-11-03T02:57:42Z; 03:38:47Z |
-| W8 | **Role classification:** approved 2026-11-11 as in `ROLE-CLASSIFICATION-PROPOSAL.md` (sent 2026-11-11; applies when reading resumes at S0403): items tagged by role from the next window; supporting devices and estate records one line with their home; themes and summaries mark roles; register role column filled on next review; reviewers check tags (a wrong tag is a miss); effect reported at S0403–S0427 | 2026-11-03 (sent, reported by the Professor) | 2026-11-03T06:53:59Z |
+| W8 | **Role classification:** approved 2026-11-11 as in `ROLE-CLASSIFICATION-PROPOSAL.md` (sent 2026-11-11; applies when reading resumes at S0403): items tagged by role from the next window; supporting devices and estate records one line with their home; themes and summaries mark roles; register role column filled on next review; reviewers check tags (a wrong tag is a miss); effect reported at S0403–S0427 | 2026-11-11 (sent; applies from S0403) | 2026-11-11T15:46:09Z (approval); 2026-11-03T06:53:59Z (the commission to propose it) |
 | W9 | **Overlapping windows (E1):** the Professor may read and draft the next window while reviewers check the current one; the next brief only after the current window settles and lists its changes; drafts relying on changed text corrected before their brief; rework minutes reported per window | 2026-11-27 (sent) | 2026-11-27, E1 addendum |
 | W10 | **Continuous reading (C1):** after a consolidation settles with no critical finding and no question for the Principal, report and continue; while a question is pending, reading continues, and a window waits only if its draft would rely on a definition, method rule, theory or architecture decision, or reading of a source or settled text the question could change; before each window, record "independent of" or "waits on" each open question, with the reason; critical findings and other stop conditions still stop | S0403–S0427 consolidation on (sent 2026-11-28) | 2026-11-28T05:35:44Z |
 | W11 | **Verdict-status rule as applied (B-05):** Rulebook v1.4 L119 applied chapter by chapter with the rotation; INVALID = a demonstrated defect; a fault of support only = PROVISIONAL; 'unverifiable' counts as missing support only where the row's basis shows no support was found; refuted readings stay INVALID; a note on each re-grade | 2026-11-28 | 2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z |
@@ -80,3 +80,4 @@
 | 2026-11-28 | K10 added (context disclosure, D-T1); K1 carries D-T2 for S0452 |
 | 2026-11-28 | K11 added: token measurement (GE) |
 | 2026-11-28 | Compared with the decision record (the Principal's item 6): every index row's record timestamp found; added W11 (verdict-status rule as applied) and T3 (turn 3; Ch. 10 turn scheduled); K6 follow-up noted |
+| 2026-11-29 | W8 row corrected: in force 2026-11-11 (the approval), not 2026-11-03 (the commission to propose a classification); found at the S0478–S0502 settlement |
