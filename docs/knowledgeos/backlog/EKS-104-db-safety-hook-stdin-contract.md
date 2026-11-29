@@ -3,7 +3,11 @@
 - **Raised:** 2026-11-29.
 - **Source:** "Principal Commission — EKS-103 Gate 1 Actions", decision **PD-2** (Slice 0 authorised, narrowly bounded). Finding: EKS-103 RC-7 and review OD-1 (the deny list partly guards the database; the hook layer is inert).
 - **Class:** implementation, R2 (`.claude/settings.json` is the AI runtime binding). Plan: `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
-- **Status:** **GATE 1.8 BOUNDED CORRECTIVE IMPLEMENTATION COMPLETE; awaiting Gate 1.9 independent verification. Not accepted.** See "Gate 1.8 implementation report" below.
+- **Status:** **GATE 1.9 INDEPENDENT VERIFICATION: ACCEPT WITH CHANGES.**
+  - Findings: 0 BLOCKER, 0 MAJOR, 3 MINOR, 4 NIT. One correction is required: the G19-2 evidence label in guide 07.
+  - Report: `docs/eks/architecture/brainstorming/20261129-2300-eks-104-gate-1-9-independent-verification.md` (sha256 `e024cfa7…09a1`, committed unchanged).
+  - **Not accepted.** Waiting for the Principal's Gate 2.0 decision.
+- **Status history:** Gate 1.8 bounded corrective implementation complete (see "Gate 1.8 implementation report" below).
 - **Previous status, Gate 1.7: INDEPENDENT VERIFICATION ACCEPT WITH CHANGES.** 0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT. Report: `docs/eks/architecture/brainstorming/20261129-2100-eks-104-gate-1-7-independent-verification.md` (sha256 `bf07a338…4c57b`; committed unchanged). **Not accepted.** Waiting for the Principal's Gate 1.8 decision.
 - **Status history:** Gate 1.6 corrective implementation complete (see "Gate 1.6 implementation report" below).
 - **Previous status (Gate 1.5):** **IMPLEMENTED; independent verification ACCEPT WITH CHANGES** (Gate 1.5: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`; 1 MAJOR F-1, 6 MINOR, 5 NIT). **Not accepted.** Waiting for the Principal to decide the corrective actions. RED `973fda8e2`, GREEN `9530854c8`. *(Corrected per F-9: the earlier "VERIFIED" was the implementer's own evidence.)*
@@ -215,3 +219,33 @@ The Principal's second Gate 1.8 commission text arrived after the slice was alre
 - An *empty* stdin (EOF with no bytes) cannot be told apart from empty input, so it still takes the Q-2 path: no pattern, warning, **fail-open**.
 - The former F-1 trigger (`cat` unavailable) can no longer produce empty input, because the shell no longer reads stdin.
 - Whether empty stdin should block is exactly Q-2. It is **not decided by engineering** [P].
+
+## Gate 1.9 — independent verification (summary; the report governs)
+**Held [V by the verifier]:**
+- **F-1 at the configured entry point,** under both `sh -c` and `bash -c`:
+  - read errors block: a directory, a bad descriptor, a closed stdin, a non-blocking pipe with no data;
+  - missing `cat` or `dirname` blocks.
+- **Empty stdin exits 1** (the Q-2 warning, fail-open): `/dev/null`, a dead writer, a closed pty.
+- **No regressions:**
+  - 21 testing-text forms, 23 protected, wrapped or abbreviated forms, and PowerShell are all blocked;
+  - decision codes map correctly, and every decider failure mode blocks;
+  - invalid UTF-8, NUL bytes and deep nesting are handled;
+  - no exemption has reappeared;
+  - a live block was observed.
+- **Tests:** RED 4/97, GREEN 100/101 and final 101/101 reproduced; the breakdown is confirmed.
+- **Scope:** clean. The Gate 1.7 report hash matches.
+- **`onFailure` [D]:** Claude Code 2.1.332 is installed; the documentation requires 2.1.295 or later; not exercised.
+
+**Findings:**
+
+| ID | Sev | Finding | Required? |
+|---|---|---|---|
+| G19-1 | MINOR | A payload split across two writes into a non-blocking pipe yields a partial read. A protected command in the second part then exits 1 (induced [V]; realism [H]). Closed by Q-2 or `onFailure`. | Principal decision |
+| G19-2 | MINOR | Guide 07 labels "a stdin read error blocks" as [V, Gate 1.7]; Gate 1.7 found the opposite | **required** (label only) |
+| G19-3 | MINOR | The read-error test uses a directory, which fails at Python start-up, not in the decider's read; no committed test covers an error raised by the read itself | recommended |
+| G19-4 | NIT | Guide 03 still says "97 tests … 15 copies" and quotes the old message text | recommended |
+| G19-5 | NIT | Guide 07 line 3 still says "after the Gate 1.6 corrective round"; it also says `onFailure` support "must be checked first" | recommended |
+| G19-6 | NIT | The addendum `f1c496fc7` labels implementer evidence [V] (the same pattern as F-8) | recommended |
+| G19-7 | NIT | The stdin read-error block message does not name the input as a possible cause | recommended |
+
+**Verifier's note for the Principal.** `onFailure: "block"` would also turn exit 1 (the Q-2 warning) into a block. Adopting it would therefore decide Q-2 as a side effect, so decide the two together.
