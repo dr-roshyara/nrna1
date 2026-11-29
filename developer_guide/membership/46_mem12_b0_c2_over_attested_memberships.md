@@ -115,7 +115,7 @@ See the PBDIGIT-429 completion report:
 - the green run (6 tests, 63 assertions; exit 0) and the six planted-fault runs (each exit 1, each the named test);
 - T-6 green (2 tests);
 - the database-free architecture tests (56 files, `ArchitectureRatchetTest` included) green;
-- the Membership and Platform PostgreSQL regression on the isolated cluster.
+- the Membership and Platform PostgreSQL regression on the isolated cluster: 428 tests, 15 failures. The **identical 15 failures** appear at the base commit `9a04e0cf9` (422 tests), in timing, organisation-entry HTTP, outage and routing tests that B0 does not change. **No new failure.** The six new tests pass.
 
 **Traceability:**
 - PBDIGIT-429; plan Rev 3 §6 (T-1…T-7); D-450 (B-1, B-2); D-451;
