@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED, EP-01 plan, Rev 2.** It awaits the Principal's decision (§9). It writes no code, tests, migrations or decision rows. **Implementation is not authorised.** |
+| **Status** | **PROPOSED, EP-01 plan, Rev 3 (final for the Principal's act).** §9 holds B-1 and B-2 in the form the Principal has directed. They still await the Principal's formal act and are not recorded as decision rows. It writes no code, tests, migrations or decision rows. **Implementation is not authorised.** |
 | **Authorisation** | The Principal, 2026-11-29, in the EKS session (EKS-108): *"authorise GB-5/MEM-12 planning"*. This covers **planning only**. On Rev 1, the Principal endorsed the **B0 direction for refinement** and commissioned this review-and-correction round. Neither act is recorded as a decision row yet. The roadmap and master plan still show GB-5 as NOT AUTHORISED (MP:71), and D-442 (Q-N4) and D-448 (5) list MEM-12 as not authorised. |
 | **Baseline** | Branch `election-flow-updated`. Rev 1 was committed as `189f4508c`. |
 | **Author** | A fresh implementing session, working read-only. **This is not an independent review.** |
@@ -23,6 +23,11 @@
   - **RC-6 (decisions):** §9 now holds only the decisions B0 needs (B-1, B-2). Everything else moved to §10, including Rev 1's P-3 (K-4), P-4 (records) and P-5 (story). K-4 is a **recommended backlog item**; this plan does not create it.
   - **RC-7 (traceability):** §11 gives each critical claim its operative source, line number and authority class.
   - **EAC feedback:** §13 is kept exactly as written in Rev 1. §14 is a clearly marked Rev 2 addendum.
+- **Rev 3** aligns the plan with the Principal's direction. Rev 2 was committed as `ca2dbbb1c`. Changes:
+  - **B-1:** retain T-1…T-7, including T-5. Option (b), "without T-5", is removed. T-5's note "the Principal may drop it" is removed.
+  - **B-2:** the B0 evidence counts **only as the Membership-side contribution relevant to A-9**. B0 never claims that A-9 is satisfied. This is now stated in the objective (§1), the scope (§3), the "Done when" list (§6), §9 and the traceability table (§11). Option (b), "it meets A-9 fully", is removed.
+  - Both B-1 and B-2 are shown as Principal-directed and **awaiting the Principal's formal act**. Neither is recorded as a decision row.
+  - **Nothing else changed:** the architecture direction, D-442 sequencing, risks R-1…R-5, §13 and §14.
 
 ## 1. Objective
 
@@ -36,7 +41,7 @@ Produce **evidence, from tests only**, that Membership's existing published read
 
 The evidence also shows that **no second Membership authority exists**.
 
-This is the Membership half of the standing read that the minimum journey needs for **A-9** (MP:35). B0 **does not** deliver A-9's consumer side, the Newsletter audience, or A-11.
+**The A-9 boundary (B-2):** this evidence is **only the Membership-side contribution relevant to A-9** (MP:35). **B0 does not satisfy A-9 and never claims to.** Organisation K-4 and Communication (Newsletter) further downstream lie outside B0. So do the Newsletter audience and A-11.
 
 ## 2. Background (verified in the repository)
 
@@ -93,7 +98,9 @@ The rule runs **Membership → Organisation → Communication**. Membership is *
 - **Running** the existing `MembershipLedgerIsolationTest` unchanged as the T-6 evidence.
 - A developer guide.
 
-**No production code. No change to the C2 contract. No new architecture test.**
+**No production code. No change to the C2 contract. No new architecture test. No new Membership read model. No weakening of `MembershipLedgerIsolationTest` or any other isolation or architecture constraint.**
+
+**The B0 output is evidence for the Membership-side contribution relevant to A-9 only. It is not a claim that A-9 is satisfied (B-2).**
 
 **Not in B0:**
 - M-S1 (scope A);
@@ -146,7 +153,7 @@ Engineering briefing: 610c79b0df2144d4a36e739433919e86 (delivered, exit 0; scope
 | **T-2** | Record an attested member with `initialTermUntil = null` ("no term recorded", D-390).<br>Assert `coverage = [[e, null)]` and **`inForce = []`**, from `Admit.php`:10–11: *"the period's term is empty and the member is Lapsed"*.<br>**If the result differs, stop.** That would be a D-390 / D-346 conflict for the Principal, not something to fix in B0. | D-390; D-442 Q-N3 (termless members are outside the audience) | a resolver that treats a null term as open-ended |
 | **T-3** | After T-1, (a) repeat the identical row (expect `membership_already_recorded`) and (b) send the same holder with a different term (expect `membership_held_different_facts`).<br>In both cases C2 at a later closed τ gives an item **equal** to T-1's: same `seq`, same intervals. | an import never changes recorded facts (D-388, D-440 (1)) | a handler that appends on "already recorded" |
 | **T-4** | Two routed organisations A and B, each with its own attested member: R_A in A, R_B in B.<br>While routed to A:<br>• `byPersonRefs(A, [R_B])` gives the empty item, `seq = 0`;<br>• `byPersonRefs(B, …)` is refused with **CROSS_ORGANISATION**.<br>While routed to B, the mirror image holds.<br>Each answer's facts come only from its own organisation's database. | tenant isolation (CLAUDE.md RULE 9; D-111, D-164) | a repository bound to one fixed connection |
-| **T-5** | An organisation **holding attested facts** stops being registry-routable: **SOURCE_NOT_LEDGER**. A registry that cannot answer **raises**; it never produces a refusal or "not a member" (K-5).<br>*Why this is not redundant with the t7 tests at :228 and :282:* the gate runs before any fact is read (`CoverageKnownAt.php`:72–73), so its behaviour does not depend on the kind of fact. T-5 is kept only so that A-9's evidence names the attested path in one place. **The Principal may drop it (B-1).** | D-160, D-219 (1) | a source port that answers true for every organisation |
+| **T-5** | An organisation **holding attested facts** stops being registry-routable: **SOURCE_NOT_LEDGER**. A registry that cannot answer **raises**; it never produces a refusal or "not a member" (K-5).<br>*Why this is not redundant with the t7 tests at :228 and :282:* the gate runs before any fact is read (`CoverageKnownAt.php`:72–73), so its behaviour does not depend on the kind of fact. T-5 is retained (B-1) so that the Membership-side evidence names the attested path in one place. | D-160, D-219 (1) | a source port that answers true for every organisation |
 | **T-6** | **No new test.** Run `tests/Architecture/MembershipLedgerIsolationTest.php` **unchanged**, including its planted-fault self-test, and record the result as evidence.<br>**Exact boundary of what it proves:**<br>• no code under `app`, `routes`, `config` or `database` outside `app/Contexts/Membership/` names a Membership `Organisational` type (C2's types included) or an `org_membership*` table. So today **no second reader or authority** of Membership facts exists, and nothing reads Membership directly. Communication and Deliberation do not exist yet.<br>**What it does not prove:**<br>• it does not scan `tests/`;<br>• it cannot detect a context that re-derives "in force" from data it obtained legitimately. Rev 1's T-6(c) is therefore **dropped**: it cannot be tested statically. | no second Membership authority (D-103; CR-02:37; spec :120) | the test's own planted-fault case (`test_the_scanner_detects_…`, :51) |
 | **T-7** | Count the rows in `org_membership_facts` and the `outbox_events` rows of type `MembershipCoverageResolved` before and after the C2 calls of T-1…T-4. **They are equal.** | C2 is read-only (extends `PostgresCoverageKnownAtTest`:181 to the attested path) | a C2 that appends or writes an event |
 
@@ -159,7 +166,7 @@ Engineering briefing: 610c79b0df2144d4a36e739433919e86 (delivered, exit 0; scope
 - an independent review is held;
 - the Principal accepts.
 
-Whether this evidence counts as meeting A-9 is the Principal's call (B-2).
+**"Done" for B0 means the Membership-side evidence is complete. It does not mean A-9 is satisfied (B-2).** A-9 cannot be satisfied inside B0, because its consumer side (Organisation K-4, then Communication) is outside B0.
 
 ## 7. Design decisions (proposed)
 
@@ -177,15 +184,22 @@ Whether this evidence counts as meeting A-9 is the Principal's call (B-2).
 - **B0 runs in its D-442 position, after S-5.** Rev 1's "any time before S-7" is withdrawn. Running it earlier would be a reorder and needs its own Principal decision (§10, F-1).
 - **Approving B0 does not authorise** S-5, S-6e, S-7, S-2b, K-4 or any Newsletter delivery. Each keeps its own gate.
 
-## 9. Decisions required for B0 (RC-6)
+## 9. Decisions required for B0 (RC-6; Rev 3: aligned with the Principal's direction)
 
-- **B-1: approve this plan as B0.**
-  - **(a, recommended)** Approve T-1…T-7 as written.
-  - (b) Approve without T-5, since T-5 is a regression check of the gate on the attested path.
-  - **Implementation still needs a separate go**, at B0's D-442 position.
-- **B-2: what the B0 evidence counts for.**
-  - **(a, recommended)** It is the **Membership side** of A-9 only. A-9 is met when a consumer (K-4) reads it.
-  - (b) It meets A-9 fully.
+Both decisions are **directed by the Principal and await the Principal's formal act.** This plan records neither as decided, and neither is a decision row.
+
+- **B-1: test scope.**
+  - Approve B0 with **T-1…T-7, all retained, including T-5**.
+  - B0 stays bounded: tests only, against the existing Membership-side contract (C2, with C1 checked as untouched in T-7).
+  - It adds no production code, no new Membership read model and no contract change.
+  - It does not weaken `MembershipLedgerIsolationTest` or any other isolation or architecture constraint.
+  - It includes none of K-4, Newsletter, M-S1, S-2b, S-5, S-6e or S-7.
+  - **Stop rule:** if any test needs a production change, an architectural change, a new contract or a decision outside this commission, stop and report it (§3).
+  - **Implementation still needs a separate go**, at B0's D-442 position (§8).
+- **B-2: the A-9 boundary.**
+  - The B0 evidence is **evidence for the Membership-side contribution relevant to A-9 only**.
+  - **B0 must not claim that A-9 is satisfied.**
+  - Organisation K-4 and Communication further downstream remain outside B0.
 
 ## 10. Future / not for B0 (no decision requested now)
 
@@ -225,7 +239,7 @@ Authority classes: **AD** = accepted decision · **DF** = documented fact (code 
 | The existing no-second-authority guard and its boundary | `MembershipLedgerIsolationTest.php` (FORBIDDEN list; scan roots; :51, :70) | DF |
 | No C1 consumer, K-4, Communication or Deliberation in code | repository search, 2026-11-29 | DF |
 | A K-4 consumer will collide with the isolation guard | `MembershipLedgerIsolationTest.php` FORBIDDEN + spec §7 | I |
-| C2 is enough for the Membership side of A-9 | §2.2 | I (B-2) |
+| The B0 evidence is the Membership-side contribution relevant to A-9 only; A-9 is not satisfied by B0 | MP:35 (A-9 wording); CR-02:37; M-TDD-01 :61, :77; the Principal's direction on B-2 (pending a formal act) | I (directed by the Principal; B-2 awaits the act) |
 | Exact interval shapes in T-1/T-2 at run time | — | U, until the tests run |
 | Who places imported persons in the root scope for K-4 | — | U (F-2) |
 
