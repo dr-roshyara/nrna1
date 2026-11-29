@@ -729,3 +729,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **C140:** the reviewer listed a book folder (names only) and used one wildcard over an allowed file. Neither reached a file outside the allowed set (the Professor's report). Recorded; no action.
 - **S0478–S0502: a planted-gap test under protocol (a)** (the Principal's adoption; K1 cadence). The GE builds and seals the copy; the key stays outside the repository until scoring.
 - **D-T2 for S0478–S0502:** before reviewers start, D-T2 also checks for **untracked** files under `00-access/`; none may remain (the Principal's adoption, 2026-11-29T03:52:46Z).
+
+## Entry 2026-11-29T04:16:06Z: consolidation S0478–S0502, copy built and sealed (protocol (a))
+- **Base:** working book at `e8dd82b35` (no lane change since the approved briefs `7046a5bca`). **Copy:** `ff4fc26ea`, 277 files, at `06-theory/manuscript/review/CONSOLIDATION-S0478-S0502/BOOK-UNDER-REVIEW/`.
+- **Sealed, outside the repository** (GE scratchpad `pg7/out/`): `PLANTED-GAP-ANSWER-KEY.md` sha256 `62dc40ad68b162172aece172005073fc4a57ff6d261565e175bdc9b4aa2fefa2`; `PLANTED-GAP-COPY-MANIFEST.txt` sha256 `52426a0f8eabd4a596e506cca44cd8c5750fdb42b77dbab1978fc0c35cb98968`. The Principal's custody copy: pending.
+- **Independent build check:** the copy equals its manifest; exactly 4 files differ from the base, one line each; line counts unchanged; every difference matches a key entry; no signal added (the same 9 book files contain the searched words as in the S0453–S0477 copy; the reviewers' folder has none); the C4 and C3 tools run on the copy and list the tool-track lines. **PASS.**
