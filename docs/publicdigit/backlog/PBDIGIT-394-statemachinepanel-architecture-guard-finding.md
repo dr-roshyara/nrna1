@@ -1,6 +1,6 @@
 # PBDIGIT-394: The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`)
 
-**Status:** **BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition.** No code changed. A new decision is needed · **Context:** frontend architecture guard, Election · **Kind:** guard finding
+**Status:** **DEFERRED: OUT OF SCOPE (Principal, 2026-11-29: "election is out of scope")**, consistent with D-146 (Election and Voting are outside the minimum package). No work until Election returns to scope; the proposal below (one `canVote` field, then the frontend change) is kept for that time. The guard's one known failure remains and is **not** to be fixed by weakening the guard. *Previously:* BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition. No code changed · **Context:** frontend architecture guard, Election · **Kind:** guard finding
 
 ## Investigation (2026-11-19, option B conditionally authorised: "use an existing server-supplied flag; otherwise stop and report")
 

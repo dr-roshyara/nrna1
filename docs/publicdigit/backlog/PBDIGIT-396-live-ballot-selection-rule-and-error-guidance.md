@@ -1,6 +1,6 @@
 # PBDIGIT-396: Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip"
 
-**Status:** OPEN for **F-1** · **F-2 DONE** (2026-11-27; see F-2 below) · found 2026-11-19 by Session B while rewriting the vote specs (PBDIGIT-393) · **Context:** legacy vote casting (`resources/js/Pages/Vote/CreateVotingPage.vue`, the live ballot rendered by `VoteController.php:458`) · **Kind:** product findings in a vote-casting area · **NOT authorised:** no voting behaviour was changed; a Principal decision is needed
+**Status:** **F-1 DEFERRED: OUT OF SCOPE (Principal, 2026-11-29: "election is out of scope"; consistent with D-146)**. The finding is kept as evidence; no decision or work until Election and Voting return to scope · **F-2 DONE** (2026-11-27; see F-2 below) · found 2026-11-19 by Session B while rewriting the vote specs (PBDIGIT-393) · **Context:** legacy vote casting (`resources/js/Pages/Vote/CreateVotingPage.vue`, the live ballot rendered by `VoteController.php:458`) · **Kind:** product findings in a vote-casting area · **NOT authorised:** no voting behaviour was changed; a Principal decision is needed
 
 ## F-1: the displayed and the enforced selection rule differ (business impact: high)
 - **What the voter is told:** for an election whose `selection_constraint_type` is `maximum` (the default from `Election::getSelectionConstraintType()`), the page says "Select up to {max} candidate(s) per post" (`CreateVotingPage.vue:101-102`).
