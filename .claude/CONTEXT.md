@@ -1,9 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): C138–C140 settled (§8.132–§8.134); C141 read and drafted; consolidation gate S0478–S0502 reached with C141 (CURRENT for this lane)
+## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): C138–C141 settled (§8.132–§8.135); consolidation gate S0478–S0502 reached; reading stopped (CURRENT for this lane)
 
-- **Reading:** C138, C139, C140 settled (§8.132, §8.133, §8.134). C141 (S0497–S0502; S0497 an outside article, recorded) read whole under W9; §8.135 drafted, uncommitted, to be reworked against C140's lessons before W's step 1. S0502 closes the range S0478–S0502 (21 of 25; S0478, S0487, S0489, S0491 not allowed). Carry items 9 (§9.20 anchors) and 10 ("about itself" cited to §9.18.5 (v)) open.
-- **Next action:** rework §8.135, commit, C141 review and settlement; then stop at the consolidation gate and report to the Principal.
+- **Reading:** windows C138–C141 settled (§8.132–§8.135; findings 20, 15, 19, 17; high 4, 2, 3, 1). S0502 closes the range S0478–S0502 (21 of 25; S0478, S0487, S0489, S0491 not allowed). Reading stops until the consolidation S0478–S0502 is settled.
+- **Carried:** `CARRY-TO-S0478-S0502.md` items 1–10 (the 455 concordance lines; notes; one-liners; D-05; unchecked summaries; item 3 (ii); the time-table note; the quote tool; §9.20 anchors book-wide; "about itself" cited to §9.18.5 (v)).
+- **Next action:** the Principal's instruction for the consolidation S0478–S0502 (scope with the Governance Engineer; rotation per BOOK-OUTLINE).
 
 ### Earlier (2026-11-28): consolidation S0453–S0477 settled; reading resumes at S0479
 

@@ -32,3 +32,5 @@
 - **Project-rule influence (D-T1):** none on content (L9); the "EP-01" homonym recorded.
 - **Mechanical checks:** `mechanical_checks.py --files 08.135`: 160 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.135`: no tier-A term first in 08.135.
 - **Rework after C140's settlement (W9, before W's step 1):** header (§8.37); C1 (route for standing; observation ≠ inference a divergence for content; EKI-3 scoped; Q_t; architectures retagged); C2 (recurrence scoped; Zero's trivial case; architectures retagged); §8.135.3 (negative knowledge restated).
+- **Settlement (W-13): sites added by the re-run of the stated method:** S0498 L102–104 (Y ⇒ X); S0500 L196–200 (¬Proven ⇏ False), L236–246 (No evidence ⇏ False, negated); S0501 L418–421 (the EKI-08 formula, read by its prose), L573–584 (K_t → K_{t+1}). *59 sites in all.* STEP8's "six modal statuses" holds only for S0501 L62 (five at L463–465 and L716). Checks re-run on the settled text: 187 resolved, 0 unresolved, dups 0; no tier-A term first in 08.135.
+
