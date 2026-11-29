@@ -734,3 +734,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **Base:** working book at `e8dd82b35` (no lane change since the approved briefs `7046a5bca`). **Copy:** `ff4fc26ea`, 277 files, at `06-theory/manuscript/review/CONSOLIDATION-S0478-S0502/BOOK-UNDER-REVIEW/`.
 - **Sealed, outside the repository** (GE scratchpad `pg7/out/`): `PLANTED-GAP-ANSWER-KEY.md` sha256 `62dc40ad68b162172aece172005073fc4a57ff6d261565e175bdc9b4aa2fefa2`; `PLANTED-GAP-COPY-MANIFEST.txt` sha256 `52426a0f8eabd4a596e506cca44cd8c5750fdb42b77dbab1978fc0c35cb98968`. The Principal's custody copy: pending.
 - **Independent build check:** the copy equals its manifest; exactly 4 files differ from the base, one line each; line counts unchanged; every difference matches a key entry; no signal added (the same 9 book files contain the searched words as in the S0453–S0477 copy; the reviewers' folder has none); the C4 and C3 tools run on the copy and list the tool-track lines. **PASS.**
+
+## Entry 2026-11-29T04:26:58Z: custody copy verified; D-T2 PASS (S0478–S0502)
+- **Principal's custody copy** of the key and manifest made outside the repository (`~/kos-backups/pg-S0502/`). Both sha256 values as printed by the Principal equal the sealing entry (`62dc40ad…`, `52426a0f…`).
+- **Pre-dispatch re-check:** the copy `ff4fc26ea` unchanged against the manifest; nothing tracked-modified or untracked under `00-access/` anywhere in the repository; nothing uncommitted under `06-theory/`; recent commit subjects neutral; no signal in the reviewers' folder.
+- **D-T2: PASS.** Reviewers A–F may be dispatched.
