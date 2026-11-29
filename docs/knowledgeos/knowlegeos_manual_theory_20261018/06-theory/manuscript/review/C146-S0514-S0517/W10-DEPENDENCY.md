@@ -45,3 +45,7 @@
 - **Reached and not listed:** **T9-03** (two notions of minimality), by S0514's falsification lenses (L184–204), found in rework. In prose (C1), decided by nothing in §8.140.
 - **Listed and found reached in rework:** T0-07, by S0514's status lists (L620–668, L814–817). In prose (C1).
 - **D-05's field minimality:** not reached; no source proposes a minimal field set.
+
+## Annotation at settlement (review C146, W-03, W-21; the record above is kept as written)
+- **D-05 was reached,** contrary to the rework annotation's "not reached": I2's reason field by "based on what reasons" (S0515 L784), and time fields by S0514 L599–609, L676–683, S0515 L904–905 and S0517 L597. The row above already said "Input … if a source proposes time or reason fields". AG2's reason clause now waits on D-05.
+- **F23** was not reached; the draft's header said "marginally" with no trust content in the passage.

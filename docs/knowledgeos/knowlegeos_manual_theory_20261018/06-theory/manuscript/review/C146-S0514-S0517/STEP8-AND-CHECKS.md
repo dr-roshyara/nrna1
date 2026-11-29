@@ -31,3 +31,10 @@
   - Voices: lineage (two voices, one line of support); the books' authors by role.
 - **At the brief:** 143 lines (`wc -l`); prose claims C1–C3; prose agreements AG1–AG8.
 - **Mechanical checks:** `mechanical_checks.py --files 08.140`: 105 resolved, 0 unresolved. `undefined_terms.py --no-corpus --scope 8.140`: tier A 0 in §8.140. `register_home_check.py`: 0 flags.
+
+## Corrections at settlement (review C146; the lines above are kept as written)
+- **W-01:** the rework line "Identity's divergence restricted to acts (§9.16 L93 speaks of an act's identity); an evidence entry's identity is a generic clause (§9.18 L232–234), its derivation not stated there" is **false**: §9.18 L91 states the content-derived identity of every entry, as do §8.39 C3 (a), §1.10 L35 and §8.139 C1. The restriction is reverted.
+- **W-09:** "the lenses are placement tests, not removal tests, so CON-0099's trivial case does not apply to them" and "no must-never is claimed beyond … AG3 … AG8" are **false**: the lenses only exclude, so an empty kernel passes them, and AG7 is a must-never met trivially (§8.137 C3).
+- **W-15:** the enumeration counted → ► ↓ but not ▼. By the same method with ▼, six more blocks: S0515 L220–233, L270–285; S0517 L259–280, L426–449, L453–459, L463–474. Now routed in C2's chains bullet and C3's diagrams bullet; S0517 L599 (modal-status) is now cited in C3.
+- **W-17:** the quotation counts in STAGE-TIMES (40, one mismatch, at draft) and here (45 at the brief) were taken at different times; both stand as records of their times.
+- **Checks after settlement:** quotations by script 55 (±2 lines), 54 match and one (S0514 L115–119, a list) by hand, after two quotations were corrected to the source's words; `mechanical_checks.py --files 08.140`: 133 resolved, 0 unresolved; `undefined_terms.py --no-corpus --scope 8.140`: tier A 0 in §8.140; `inbound_citations.py` on §8.140 C1–C3 and AG7: citing lines only in §8.141 (C147, a draft written during this review), corrected in its rework.
