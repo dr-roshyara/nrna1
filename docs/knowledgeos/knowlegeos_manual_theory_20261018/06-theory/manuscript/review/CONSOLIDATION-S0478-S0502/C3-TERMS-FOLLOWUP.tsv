@@ -1,0 +1,3 @@
+# K6 follow-up (carry item 1): the two terms of the S0453–S0477 list whose uses outside Ch. 4, Ch. 5, Ch. 8 §8.121–§8.131, Ch. 9, BOOK-OUTLINE and the register were not judged there (455 lines then). Rows copied verbatim. Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T04	supersession	\bsupersed(e|es|ed|ing)\b|\bsupersession\b	I-7; §9.10 L105 (required, not admitted; T9-21)
+T12	one voice	\bone voice\b	§8.06 C1 (shared working context and information lineage), as §8.130's forward note applies it

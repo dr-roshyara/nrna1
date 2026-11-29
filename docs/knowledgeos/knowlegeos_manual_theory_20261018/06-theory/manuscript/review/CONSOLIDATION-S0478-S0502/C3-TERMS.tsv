@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0478–S0502, fixed before the run (2026-11-29). Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	observational equivalence	\bobservational(ly)? equivalen(t|ce)\b	§9.20.5 L104 (the frame; Req's observers); §8.131 C3
+T02	minimal realisation	\bminimal[- ]realis(ation|ed)\b|\bminimal[- ]realiz(ation|ed)\b	§9.20.5 L104; Question O (c), §9.20 L113
+T03	governed identifier	\bgoverned identifiers?\b	§9.10 L93 (an assumption on inputs, under the candidates); §8.32 C6
+T04	transcription completeness	\btranscription[- ]complete(ness)?\b	§8.40 C2 (F closed-world for authority)
+T05	closed-world	\bclosed[- ]world\b	§8.40 C2
+T06	the fold	\bthe fold\b	§8.126 C1 (a state update as the fold over the record, agreed trivially)
+T07	trivial case	\btrivial cases?\b	F-vac (§9.10 L173); §9.13 R5 (constant answerers)
+T08	research plan	\bresearch plans?\b	§8.128.3 (the estate's research plan; no standing; record); C138 settlement, W-17
+T09	source kind (route of knowing)	\bsource kind\b|\broute of knowing\b	§9.18 L82; §10.2 G7 (not carried)
+T10	erst	\berst\b	§9.18.4 L113 (restoration, cites the withdrawal; order by citation)
+T11	annulment	\bannul(ment|ments|led|s)?\b	§9.18.4 (standing's annulment; correcting a mis-recorded entry)
+T12	uncertainty (against U)	\buncertain(ty)?\b	§8.131 C1 (a homonym, agreed only in form); §8.31 ("not a degree of confidence")

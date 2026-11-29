@@ -4,7 +4,8 @@
 
 - **Reading:** windows C138–C141 settled (§8.132–§8.135; findings 20, 15, 19, 17; high 4, 2, 3, 1). S0502 closes the range S0478–S0502 (21 of 25; S0478, S0487, S0489, S0491 not allowed). Reading stops until the consolidation S0478–S0502 is settled.
 - **Carried:** `CARRY-TO-S0478-S0502.md` items 1–10 (the 455 concordance lines; notes; one-liners; D-05; unchecked summaries; item 3 (ii); the time-table note; the quote tool; §9.20 anchors book-wide; "about itself" cited to §9.18.5 (v)).
-- **Next action:** the Principal's instruction for the consolidation S0478–S0502 (scope with the Governance Engineer; rotation per BOOK-OUTLINE).
+- **Consolidation S0478–S0502 (the Principal's instruction of 2026-11-29):** scope, reviewer note, commissions A–F, integration, term lists prepared (`review/CONSOLIDATION-S0478-S0502/`); rotation Ch. 6 and Ch. 8 §8.00–§8.30; a planted-gap test under protocol (a), the Governance Engineer building and sealing the copy; 00-access notes committed before the freeze.
+- **Next action:** the Principal's approval of the briefs (and of reviewer F, the one departure from the form); the Governance Engineer's copy and D-T2 check; then dispatch.
 
 ### Earlier (2026-11-28): consolidation S0453–S0477 settled; reading resumes at S0479
 
