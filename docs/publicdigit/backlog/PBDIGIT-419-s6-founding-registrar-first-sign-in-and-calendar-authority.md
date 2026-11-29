@@ -94,3 +94,10 @@
 - [ ] Implementation (needs the approved plan)
 
 **Traceability:** D-148, D-196, D-198 … D-200, D-244, D-385, D-411, D-416, D-418, D-423, D-427, D-428 · PBDIGIT-406 (the newsletter epic, which depends on this) · register row FWJ-S6.
+
+## S-6e (added 2026-11-29; D-442 step 3)
+- **Scope narrowed (D-449):** S-6e-1 (`FoundingRegistrarQuery`, the Organisation `CalendarAuthority` adapter and binding, the absence guard replaced) **plus the time zone only**, proven end to end by a test. S-6e-2's page and the established-existence flow are deferred to S-6c-2b.
+- **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-29-s6e-canonical-discovery-inventory.md` (`386e879d1`): `today()` already exists; S-6e is the recording authority.
+- **Tactical design:** `docs/plans/20261129-1516-s6e-calendar-recording-authority-tactical-design-plan.md` — CANDIDATE Rev 1 (R2), questions Q-E1 … Q-E5. **Implementation not authorised.**
+- [x] Inventory · [x] scope (D-449) · [x] plan Rev 1 · [ ] independent plan review · [ ] the Principal's answers and approval · [ ] implementation test-first · [ ] review · [ ] acceptance · [ ] merge
+
