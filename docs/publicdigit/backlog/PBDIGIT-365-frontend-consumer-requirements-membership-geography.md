@@ -1,6 +1,7 @@
 # PBDIGIT-365: Frontend consumer requirements for Membership and Reference Geography (F0)
 
 **Status:** **Request handed over, awaiting Session A / Principal** (2026-11-16). Not Done.
+**Update 2026-11-29:** for the Membership screens this request is **superseded by PBDIGIT-431** (`docs/publicdigit/frontend/2026-11-29-frontend-requirements-minimum-capability.md`), written against D-351 … D-451. The Geography part is outside Session B's current scope (the minimum capability, D-423).
 **Context:** frontend (consumer of Membership and Reference Geography) · **Kind:** consumer request (documentation only) · **Session:** B (frontend)
 **Plan:** `docs/plans/20261116-1012-frontend-membership-geography-plan.md`, phase F0.
 
