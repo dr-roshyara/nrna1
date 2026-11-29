@@ -5,12 +5,13 @@
 | Reading (S0490's start to S0496's close; `close_source.py` events; during C139's review, W9) | see READ-LOG | see READ-LOG |
 | Drafting (during C139's review, W9) | 2026-11-29 | 2026-11-29 |
 | Rework (W9, after C139's settlement `ce5a55879`) | 2026-11-29 | 2026-11-29 (the draft's commit `dd33222cc`) |
-| Reviewer step 1 | 2026-11-29 (after `dd33222cc`) | 2026-11-29T03:13:21Z (the inventory's save) |
-| Reviewer step 2 | 2026-11-29T03:13:21Z | 2026-11-29 (the report's save) |
-| Settlement | 2026-11-29 | 2026-11-29 |
+| Reviewer step 1 | 2026-11-29T03:09Z (BRIEF-W-STEP1.md) | 2026-11-29T03:13:21Z (the inventory's save) |
+| Reviewer step 2 | 2026-11-29T03:13Z (BRIEF-W-STEP2.md) | 2026-11-29T03:22Z (REVIEW-REPORT.md) |
+| Settlement | 2026-11-29T03:22Z | 2026-11-29T03:26Z (SETTLEMENT.md) |
 | Gate wait | – | – |
 
 ## Notes
+- *End times completed to the minute on 2026-11-29 from file times (the Principal's instruction); file times are the save times of the named files, in UTC.* **Reviewer run time (logged by the harness, not a lane measure):** Logged for the reviewer agent (cumulative): 191,704 ms after step 1 (10 tool calls); 531,025 ms after step 2 (42 tool calls). Step 2's share by difference: about 339,321 ms (5.7 min).
 - W's step-1 disclosure: the commit subject naming §8.134 was seen; W did not open the draft.
 - *Each of S0490 and S0492–S0496 was read whole between its start and close events.*
 

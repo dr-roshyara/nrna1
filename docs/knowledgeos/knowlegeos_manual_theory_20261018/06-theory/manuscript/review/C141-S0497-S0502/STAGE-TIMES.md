@@ -5,12 +5,13 @@
 | Reading (S0497's start to S0502's close; `close_source.py` events; during C140's review, W9) | see READ-LOG | see READ-LOG |
 | Drafting (during C140's review, W9) | 2026-11-29 | 2026-11-29 |
 | Rework (W9, after C140's settlement `b3db2ec93`) | 2026-11-29 | 2026-11-29 (the draft's commit `bfc2fbdcc`) |
-| Reviewer step 1 | 2026-11-29 (after `bfc2fbdcc`) | 2026-11-29T03:31:41Z (the inventory's save) |
-| Reviewer step 2 | 2026-11-29T03:31:41Z | 2026-11-29 (the report's save; file time in REVIEW-REPORT.md) |
-| Settlement | 2026-11-29 | 2026-11-29 (SETTLEMENT.md's file time) |
+| Reviewer step 1 | 2026-11-29T03:28Z (BRIEF-W-STEP1.md) | 2026-11-29T03:31:41Z (the inventory's save) |
+| Reviewer step 2 | 2026-11-29T03:32Z (BRIEF-W-STEP2.md) | 2026-11-29T03:42Z (REVIEW-REPORT.md) |
+| Settlement | 2026-11-29T03:42Z | 2026-11-29T03:45Z (SETTLEMENT.md) |
 | Gate wait | – | – |
 
 ## Notes
+- *End times completed to the minute on 2026-11-29 from file times (the Principal's instruction); file times are the save times of the named files, in UTC.* **Reviewer run time (logged by the harness, not a lane measure):** Logged for the reviewer agent (cumulative): 186,634 ms after step 1 (10 tool calls); 576,005 ms after step 2 (34 tool calls). Step 2's share by difference: about 389,371 ms (6.5 min).
 - W's step-1 disclosure: the commit subject naming §8.135 was seen; W did not open the draft. W noted the source label "EP-01" against the estate's label in its starting context.
 - *Each of S0497–S0502 was read whole between its start and close events.*
 - No read-ahead: S0502 closes the range S0478–S0502; the consolidation gate follows C141's settlement.
