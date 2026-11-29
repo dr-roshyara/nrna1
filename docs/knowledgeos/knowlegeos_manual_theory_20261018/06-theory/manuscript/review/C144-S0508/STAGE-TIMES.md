@@ -7,7 +7,7 @@
 | W10 dependency record, before the window | 2026-11-29T07:33Z | 2026-11-29T07:33Z (`W10-DEPENDENCY.md`, `5f83693bd`) |
 | Reading (S0508's start to its close; `close_source.py` events; during C143's review, W9) | 2026-11-29T07:33:42Z | 2026-11-29T07:34:23Z (READ-LOG) |
 | Drafting (during C143's review, W9) | 2026-11-29T07:34Z | 2026-11-29T07:37Z |
-| Rework (W9, after C143's settlement) | – | – |
+| Rework (W9, after C143's settlement `eec0db16c`) | 2026-11-29T07:50Z | 2026-11-29T07:52Z |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -20,7 +20,7 @@
 - **Ledger.** A row (L12) whose home I had not read before writing it was removed before commit (O-2 §1: every home read before the row is written).
 
 ## O-2 measures (TRIAL-DESIGN §4), at draft
-- Section length 145 lines (`wc -l`); prose claims C1–C3; agreement-ledger rows 11 (L1–L11).
+- Section length 145 lines at draft, 149 after rework (`wc -l`); prose claims C1–C3; agreement-ledger rows 11 at draft (L1–L11), 11 after rework (L9 moved to prose, L12 added).
 
 ## Open questions (W10 / C1)
 - Recorded before the window in `W10-DEPENDENCY.md`; every item is independent. Checked against the draft in its header:

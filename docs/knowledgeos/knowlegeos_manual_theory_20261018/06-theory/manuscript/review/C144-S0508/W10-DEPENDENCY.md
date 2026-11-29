@@ -40,3 +40,8 @@ The title suggests a diagram model of the knowledge space continuing S0507. **Th
 | 10. Roles of CON-0242, 0267, 0268 | **independent** | Not used in a mapping. |
 
 **Result:** S0508 waits on none of these. Reading begins.
+
+## Annotation in rework (after C143's settlement, C143 W-01 and W-03 applied; the record above is kept as written)
+- **Open forks reached by S0508, not listed above:** F24 (conflicting claims: preserve or supersede?), F19 (uniqueness or aggregation), F13 (the kernel's attribute set), T0-07 (the knowledge-state list), and F22 (plane or context) marginally. Each is **independent**: §8.138 maps them as open, in prose, and decides none.
+- **Item 3 (ii)** is the enforcement question only (§9.23.6, L94). Who may record evidence is decided (§9.18.5 (iv)).
+- W10's "each open question" covers the open forks a window may reach, applied as written; no rule changes.
