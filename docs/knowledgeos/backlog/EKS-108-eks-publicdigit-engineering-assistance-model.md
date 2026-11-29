@@ -51,7 +51,19 @@
       - **F-4, F-5:** guide citation and assertion-count NITs.
     - **Gate deviation:** judged technically justified (`membership-pg.sh:106–111`).
     - **Not verified by the reviewer:** the planted-fault source edits, the order of the gate check in time, the evidence's origin, the 56-file database-free run, and the secrets scan.
-    - **EKS-108 [I]:** the independent reviewer found no defect that changes B0's correctness. Its findings concern **evidence precision**: a fault exercising a different path than claimed, a test narrower than its plan, and properties shown by reasoning. This is n = 1; no causal claim about EKS.
+  - **Documentation correction (Principal Option A):** commit `b86e8bdd8` on the B0 branch.
+    - **Boundary [V]:** guide 46 only (+29 / −6); the branch diff is still the 4 files; the worktree is clean; the review is unchanged.
+    - **Findings addressed:**
+      - **F-1:** the T-3 fault is described as the refusal it was.
+      - **F-2:** an explicit "Deviation: T-7 is narrower than plan Rev 3 §6" section.
+      - **F-3:** each claim classified as demonstrated / reasoning only / not independently demonstrated.
+      - **F-4:** the evidence folder is cited.
+      - **F-5:** the assertion difference is recorded as "observed but unexplained".
+    - **The implementer also corrected two over-generalisations in its own earlier report** (how F-T3 and F-T4 were caught) and two off-by-one citations in the review.
+    - **About 17 tool calls.**
+    - **Still not fault-demonstrated:** the T-7 routed path; T-4's own-database property; T-5's raise; the T-3 C2-equality assertion.
+    - **Awaiting the Principal's acceptance.**
+  - **EKS-108 [I]:** the independent reviewer found no defect that changes B0's correctness. Its findings concern **evidence precision**: a fault exercising a different path than claimed, a test narrower than its plan, and properties shown by reasoning. This is n = 1; no causal claim about EKS.
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
 
 ## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)
