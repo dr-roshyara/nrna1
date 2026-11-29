@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-29.
 - **Source:** the Principal DDD Architect analysis "How to make EKS functionable" (2026-11-29). Its thesis: "EKS has knowledge, rules, roles and tools, but lacks a reliable operational path connecting them to the development activity where they are needed." It recommends commissioning "an evidence-based EKS Operational Architecture and Functionability Diagnosis".
 - **Class:** investigation (read-only), with a vertical-slice **design** as an output. **Not** an implementation story.
-- **Status:** **PLANNED · PLAN AWAITING PRINCIPAL REVIEW** (`docs/plans/20261129-1100-eks-operational-architecture-diagnosis-plan.md`).
+- **Status:** **IN PROGRESS · COMMISSIONED** ("EKS Developer Commission — Operational Architecture and Functionability Diagnosis", 2026-11-29: investigation and proposal only; implementation authority NOT GRANTED). Transcripts are not used (not granted); the traces use recorded repository evidence and the EKS-102 findings. *Superseded:* PLANNED · PLAN AWAITING PRINCIPAL REVIEW (`docs/plans/20261129-1100-eks-operational-architecture-diagnosis-plan.md`).
 
 ## Purpose
 Diagnose the **operational chain** of each EKS capability and role in PublicDigit development:
