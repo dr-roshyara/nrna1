@@ -7,7 +7,7 @@
 | W10 dependency record, before the window | 2026-11-29T07:01Z | 2026-11-29T07:02Z (`W10-DEPENDENCY.md`, `da745f19f`) |
 | Reading (S0507's start to its close; `close_source.py` events; during C142's review, W9) | 2026-11-29T07:02:15Z | 2026-11-29T07:02:45Z (READ-LOG) |
 | Drafting (during C142's review, W9) | 2026-11-29T07:03Z | 2026-11-29T07:06Z |
-| Rework (W9, after C142's settlement) | – | – |
+| Rework (W9, after C142's settlement `2186e4d2d`) | 2026-11-29T07:18Z | 2026-11-29T07:19Z (the rework commit) |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -18,7 +18,7 @@
 - After drafting I checked the quotations by script (52 quotations, ±2 lines). One wrong anchor was corrected: the authority questions are at L931–932, not L926–927.
 
 ## O-2 measures (TRIAL-DESIGN §4), at draft
-- Section length: 149 lines (`wc -l`). Prose claims: C1–C3. Agreement-ledger rows: 16 (L1–L16).
+- Section length: 149 lines at draft, 151 after rework (`wc -l`). Prose claims: C1–C3. Agreement-ledger rows: 16 (L1–L16).
 
 ## Open questions (W10 / C1)
 - Recorded before the window in `W10-DEPENDENCY.md`; every item there is independent. Checked against the draft in its header:
