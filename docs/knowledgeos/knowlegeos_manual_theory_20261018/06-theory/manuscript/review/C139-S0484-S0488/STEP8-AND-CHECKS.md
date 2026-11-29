@@ -1,0 +1,30 @@
+# C139 (S0484–S0488): step-8 record and checks (K7), before W's step 1
+
+- **Sources:** S0484, S0485, S0486, S0488, each read whole and closed with `close_source.py` full (during C138's review, W9). Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none. S0487 is not on the allowed list.
+- **Order:** from `close_source.py --position`. The second window of S0478–S0502; the gate stands at 9 of 25.
+- **Pipelines, enumerated, by keyword and by arrow chain (C137 W-10; C138 W-14; the list is the enumeration).** Method: each source searched for accept/adopt/decide/decision/knowledge/canonical/store/authori/select/promote/action/result/validat/classif/truth; then every fenced block and LaTeX line holding an arrow (↓ → ▼ ► \rightarrow) listed by script and read; each flow ending in a result, acceptance, selection, validation, classification, decision, belief or knowledge given a disposition (§8.133 line numbers in brackets).
+  - S0485 (11): L15–19; L23–33; L119–123; L127–144; L174–196; L208–226; L232–251; L265–287; L328–341; L393–431; L485–538 [L65].
+  - S0484 (16): L18–52; L66–78; L120–131; L151–171; L265–273; L335–340; L358–371; L398–409; L423–458; L482–502; L525–535; L559–577; L591–597; L631–643; L683–730; L750–762 [L85].
+  - S0486 (20): L19–33; L39–51; L91–97; L130–135; L159–173; L191–220; L263–280; L307–317; L359–363; L367–381; L395–405; L414–436; L448–468; L514–530; L655–671; L683–697; L729–743; L798–806; L810–857; L899–981 [L85].
+  - S0488 (10): L78–86; L368–378; L487–498; L820–830; L842–879; L913–931; L977–989; L1115–1153; L1188–1204; L1216–1234 [L108].
+  - *57 in all: 38 by keyword in the first draft, 19 added in rework by the arrow-chain script (C1 3, C2 13, C3 3). Blocks with arrows not listed: S0484 L243–245, L653–667 and L793–803; S0486 L85–87 (negated), L345–351, L482–486, L524–530 (with L514), L562–575; S0488 L243–248 (a coherence cycle). Flows ending in inference alone: S0485 L208–226 and S0486 L130–135, listed with C1's and C2's dispositions. Whether the list is complete is for review.*
+- **Standing checks applied, with line evidence (§8.133 line numbers):**
+  - The same line's own recent windows searched by term (C138 W-02): header L3 (Zero at §8.129, §8.130, §8.132; absence at §8.129 C1); L61.
+  - Count the source's items (C138 W-03): S0488's twelve "is not" items (§8.133.3); the vector's seven components at L413 and L719 (lineage).
+  - A settled section that already decided the case (C136 W-01; C137 W-01): §8.126 C1 (L101), §8.126 C3 (L81), §8.39 C2 (L104), §9.18 L100 and §8.56 (L61).
+  - A home's scope (C138 W-08, W-09): g1's U only, objects differ (L81); the minimal-realisation frame once the observers are fixed (L83).
+  - Homes cited for what they say: §9.10 L57 for "not found is not unauthorized" (L61); §9.18.4 (L104).
+  - Anchors after the C-04 shift (C138 W-05): §9.20 L80 (L84).
+  - Research plans as records (C138 W-17): S0485's architecture, S0484/S0486's stack and experiments, S0488's framework, the cross-book matrix (§8.133.3).
+  - The sources' tensions within and across files: L19 onward (Zero; frequency; the frozen stack; S0488's four wordings and two vectors).
+  - The vacuous case: L64.
+  - One voice (§8.06 C1): the four with S0479–S0483 (lineage); S0484 with S0471 (lineage); S0488 with S0465 (L101).
+  - Values and decisions: C2, C3 (A1; §8.120 C1). Authorization against Q3: L61 (axis split).
+  - Stored state against §9.20 Th3: L101.
+  - Axis check (C133): L61 (evidence against authority); L104 (validity for authority, none for evidence).
+  - Persons by role: the three books' authors are not named in §8.133.
+  - Sections cited, never THEMES.
+- **Project-rule influence (D-T1):** none on content (L9).
+- **Mechanical checks:** `mechanical_checks.py --files 08.133`: 132 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.133`: no tier-A term first in 08.133.
+- **Corrections before commit:** a source-defect line cited a line beyond S0488's end ("L1549"); replaced by the actual artefacts.
+- **Rework after C138's settlement (W9, before W's step 1):** title; header (the line's recent windows); lineage (Zero as four more phrasings); C1 (§8.129 C1 for absence; the plan retagged record); C2 (g1's U only, objects differ, §9.13 R2 dropped; the frame once observers are fixed; §9.20 L80; the stack and experiments retagged record); C3 (the framework retagged record); §8.133.3 (the matrix retagged record; S0488's twelve items); pipelines (19 sites by arrow chain).
