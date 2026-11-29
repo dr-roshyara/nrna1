@@ -7,7 +7,7 @@
 | W10 dependency record, open forks included, before the window | 2026-11-29T09:14Z | 2026-11-29T09:14Z (`W10-DEPENDENCY.md`; committed at 20:59Z, `e85497a5c`, after a path error left it uncommitted) |
 | Reading (S0521's start to S0525's close; `close_source.py` events; while C147 awaited its review, W9) | 2026-11-29T20:59:27Z | 2026-11-29T21:00Z (READ-LOG) |
 | Drafting (W9) | 2026-11-29T21:00Z | 2026-11-29T21:04Z |
-| Rework (W9, after C147's settlement) | – | – |
+| Rework (W9, after C147's settlement `d1863902b`) | 2026-11-29T21:16Z | 2026-11-29T21:15Z |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -29,3 +29,6 @@
 
 ## Source similarity (K9)
 - S0521 0.6% (S0513); S0522 0.6% (S0436); S0523 0.4% (S0521); S0524 0.4% (S0523); S0525 8.7% (S0524).
+
+## Rework (after C147's settlement)
+- C147 W-01 (hedges; kernel homonym), W-02 (§8.89 C5, §2.8), W-21 ((v) by analogy; D's kinds), W-14 (one tag per object) and W-16 (arrow sites as sites) applied. Quotations 50 by script, all match. Section length 144 lines.
