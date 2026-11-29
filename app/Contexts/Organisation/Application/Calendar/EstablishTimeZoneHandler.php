@@ -19,7 +19,8 @@ use App\Contexts\Organisation\Domain\Calendar\ZoneId;
  * Order: (1) read the clock ONCE; (2) ask the authority; refusal → nothing read or written; (3) the shape and the
  * zone's existence; (4) an early, friendly refusal if a history exists; (5) create through the port, whose contract is
  * the real guarantee (a concurrent winner → AlreadyEstablished). A store failure → Unavailable, nothing written.
- * Not wired outside tests: CalendarAuthority has no production implementation in EP-01.
+ * Not called outside tests: since S-6e CalendarAuthority has one production implementation (D-452), but no production
+ * code calls this handler until the page or S-6c-2b is authorised (caller tripwire, D-452 Q-E4).
  */
 final class EstablishTimeZoneHandler
 {
@@ -39,7 +40,8 @@ final class EstablishTimeZoneHandler
             return CalendarCommandOutcome::Unavailable;
         }
 
-        if (!$this->authority->mayRecord($command->organisation, $command->actor, CalendarAct::EstablishTimeZone)) {
+        // D-452 Q-E1 (a): the authority is asked about the same instant that will be recorded; its exceptions propagate (D-S2)
+        if (!$this->authority->mayRecord($command->organisation, $command->actor, CalendarAct::EstablishTimeZone, $at)) {
             return CalendarCommandOutcome::NotAuthorised;
         }
 

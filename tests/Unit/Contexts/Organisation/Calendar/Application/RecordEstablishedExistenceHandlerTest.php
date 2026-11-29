@@ -131,6 +131,20 @@ final class RecordEstablishedExistenceHandlerTest extends TestCase
         $this->assertSame(CalendarAct::RecordEstablishedExistence, $authority->asked[0][2]);
     }
 
+    public function test_s6e_the_authority_is_asked_with_the_one_instant_the_handler_read_and_before_any_repository_call(): void
+    {
+        $seenRepositoryCalls = null;
+        $authority = new StubCalendarAuthority(true, function () use (&$seenRepositoryCalls): void {
+            $seenRepositoryCalls = $this->repo->calls;
+        });
+
+        $this->assertSame(CalendarCommandOutcome::Recorded, $this->handler(authority: $authority)->handle(self::command()));
+
+        $this->assertSame(1, $this->clock->calls, 'D-452 Q-E1 (a): no second clock read for the authority');
+        $this->assertSame(F::micros('2026-01-10T12:00:00Z'), $authority->asked[0][3]->epochMicros(), 'the authority day is tied to the recorded instant');
+        $this->assertSame([], $seenRepositoryCalls, 'the authority is asked before any repository access');
+    }
+
     public function test_a_concurrent_recording_that_wins_after_find_is_refused_by_the_port_and_not_overwritten(): void
     {
         $winner = EstablishedExistence::record(F::orgA(), CalendarDate::of(1990, 1, 2), EstablishmentBasis::FoundingEstablished, [EvidenceRef::fromString('other')], ConflictDeclaration::noneKnown(), F::registrar(), Instant::fromEpochMicros(1));

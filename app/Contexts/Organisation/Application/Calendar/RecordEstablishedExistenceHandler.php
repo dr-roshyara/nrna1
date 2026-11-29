@@ -40,7 +40,8 @@ final class RecordEstablishedExistenceHandler
             return CalendarCommandOutcome::Unavailable;
         }
 
-        if (!$this->authority->mayRecord($command->organisation, $command->actor, CalendarAct::RecordEstablishedExistence)) {
+        // D-452 Q-E1 (a): the authority is asked about the same instant that will be recorded; its exceptions propagate (D-S2)
+        if (!$this->authority->mayRecord($command->organisation, $command->actor, CalendarAct::RecordEstablishedExistence, $at)) {
             return CalendarCommandOutcome::NotAuthorised;
         }
 

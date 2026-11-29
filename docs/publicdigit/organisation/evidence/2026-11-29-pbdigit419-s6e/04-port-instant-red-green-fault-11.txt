@@ -1,0 +1,14 @@
+# 04 — Q-E1 (a): mayRecord(…, Instant $at). RED first: the two new handler tests errored (asked[0][3] undefined: 2 errors). GREEN: Organisation unit 147 OK. Planted fault 11.
+
+## Fault 11 — a handler asks the authority after a repository read
++        $this->repository->find($command->organisation);   // PLANTED FAULT 11: a repository read before the authority
+1) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_unavailable_store_on_find_returns_unavailable_and_attempts_no_write
+1) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_an_empty_zone_is_an_invalid_shape
+2) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_a_denied_actor_is_refused_without_any_repository_call_and_the_question_was_asked
+3) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_s6e_the_authority_is_asked_with_the_one_instant_the_handler_read_and_before_any_repository_call
+4) Tests\Unit\Contexts\Organisation\Calendar\Application\EstablishTimeZoneHandlerTest::test_a_concurrent_establishment_that_wins_after_find_is_refused_by_the_port_not_by_find
+Tests: 10, Assertions: 25, Errors: 1, Failures: 4.
+
+## after revert
+0
+OK (147 tests, 434 assertions)
