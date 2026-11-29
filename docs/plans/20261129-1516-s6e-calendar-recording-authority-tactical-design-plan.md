@@ -1,202 +1,256 @@
 # Plan: S-6e — the calendar-recording authority and the time zone (tactical design)
 
-**CANDIDATE Rev 1 — for review and the Principal's approval. No code, no migration, no implementation authorised.**
-**Story:** PBDIGIT-419 (the S-6 epic; S-6e is its slice, so no new story is created) · **Scope (D-449):** S-6e-1 plus recording the **time zone only**, proven end to end by a test; the page and the established-existence record are deferred to S-6c-2b · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-29-s6e-canonical-discovery-inventory.md` · **S-6 plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §14.4 Q-1, §14.5 · **Order:** step 3 of D-442.
+**CANDIDATE Rev 2 — for independent validation and the Principal's decisions. Not approved. No code, no migration, no implementation authorised.**
+**Story:** PBDIGIT-419 (the S-6 epic; S-6e is its slice, so no new story is created) · **Scope (D-449):** S-6e-1 plus recording the **time zone only**, proven end to end by a test; the page and the established-existence flow are deferred to S-6c-2b · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-29-s6e-canonical-discovery-inventory.md` · **S-6 plan:** `docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-authority-plan.md` §14.4 Q-1, §14.5, R-4 · **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-11-29-pbdigit419-s6e-plan-independent-review.md` (APPROVE WITH CHANGES; S6EP-1 … S6EP-14) · **Order:** step 3 of D-442 (unchanged by D-451, which concerns B0 only).
 
 Engineering briefing: 8e9099926f4b4a169d13115017f7b138 (refused: UNRESOLVED_PATH; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Infrastructure/Calendar/GovernanceFoundingRegistrarCalendarAuthority.php --task "S-6e-1 calendar-recording authority")
 
-**How the briefing shapes this plan.** No knowledge package maps an Organisation or Governance path, so the briefing was refused. **No architectural answer is invented:** every rule below cites a decision or the inventory's file:line evidence, and every gap is a numbered question (§6).
+Engineering briefing: aa54721ede5045c0857dfd59a8074d75 (refused: MISSING_PACKAGE, "no knowledge package for context 'governance'"; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Governance/Application/Organisational/FoundingRegistrarQuery.php --task "S-6e-1 FoundingRegistrarQuery and shared eligibility rule"; Rev 2, S6EP-11)
 
-**Risk tier: R2 (EP-01 plan required),** from `npm run engineering-path:classify` over the intended paths (§8):
-- **R2:** the Governance published query; the architecture guards; `published-language.json`.
-- **R1:** the Organisation adapter and both providers.
-- **R0:** ordinary tests.
-- **No R3 path; no migration.**
+**How the briefings shape this plan.** Both contexts were briefed separately (EKS-85) and both were refused. **No architectural answer is invented:** every rule cites a decision or file:line evidence; every open point is a numbered decision (§6).
 
-**Why R2 and not lower:** the slice opens a production write path that is closed today. `CalendarAuthority` has been deliberately unbound since D-376, and the guard that enforces this would be **replaced**. A wrong authority answer would let someone other than the founding registrar fix the organisation's time zone, and with it every later local date, and every "today", that Membership, the Newsletter and the Forum will rely on.
+## Revision history
+- **Rev 1** (`d296139b2`): design, Q-E1 … Q-E5.
+- **Rev 2** (this): addresses the independent review S6EP-1 … S6EP-14 and the Principal DDD Architect's review of it (mandatory corrections 1–10). Changes:
+  - **S6EP-1:** the reuse mechanism is named — **extraction** of a shared Governance Application rule (recommended), or a guarded copy — as an explicit approval gate **D-S1** (§6). `FoundingRegistrarRecordingAuthority.php` is listed in §8; the tier is reclassified (still R2).
+  - **S6EP-2:** Q-E2 rewritten against D-356, D-426 (1) and D-239; the rule is proposed as a **named, single-purpose exception**, computed through the existing `ZoneRules::localDateOf` with `Etc/GMT+12`; the delay figure corrected to **up to about 26 hours**.
+  - **S6EP-3:** an exception → outcome table (§5.4) with the open policy points as decision **D-S2**.
+  - **S6EP-4:** the second absence assertion (`OrganisationServiceProviderTest.php:51-53`) and the "no implementation" docblocks are listed and replaced by positive assertions.
+  - **S6EP-5:** the day rule for `RecordEstablishedExistence` is part of Q-E2.
+  - **S6EP-6, S6EP-7:** isolation cases, the end-to-end harness, the positive database-isolation gate, the routing state and the no-open-transaction rule are specified (§7); stop conditions added (§9).
+  - **S6EP-8:** planted faults added; "the bootstrap binding is never read" becomes an Architecture assertion.
+  - **S6EP-9:** objective qualified; the hard-coded next D-number removed.
+  - **S6EP-10 … S6EP-14:** query placement (§5.1), briefing record (above), clock-read wording (Q-E1), the `bool` limit (§5.4), and the mutual published-language imports and concurrent B0 (§4, §10).
 
 ## 1. Objective (business)
-Today, no real organisation has a "today": `OrganisationCalendarQuery::today()` answers `NotEstablished`, because nothing outside tests may record a time zone (D-416). S-6e lets **the founding registrar, and only the founding registrar** (D-381), establish the organisation's time zone. After that, `today()` answers with a date.
+Today, no real organisation has a "today": `OrganisationCalendarQuery::today()` answers `NotEstablished`, because nothing may record a time zone (D-416). S-6e builds and binds the authority that lets **the founding registrar, and only the founding registrar** (D-381), establish the organisation's time zone, and **proves in the end-to-end test** that afterwards `today()` answers with a date.
 
-S-5 needs exactly this for its guard "recording date ≤ the organisation's today" (D-439 T-1, D-441 (3)), and later S-7 needs it for "in good standing today" (gate plan :23).
+**What S-6e does not deliver (S6EP-9):** with the caller tripwire (Q-E4), no production code calls the calendar commands, so **outside tests no organisation obtains a "today" after S-6e either**. D-416's recorded consequence still holds in practice until the page (S-6e-2) or S-6c-2b is authorised. S-5's guard "recording date ≤ the organisation's today" (D-439 T-1, D-441 (3)) can then rely on a built and proven authority; S-7 later needs "in good standing today" (gate plan :23).
 
 ## 2. Background: verified state and decided rules
-**Already built (consumed, not changed):**
+**Already built (consumed; changed only where §8 says):**
 | Element | Evidence |
 |---|---|
-| `OrganisationCalendarQuery::today(TenantId): LocalDateAnswer` (date or refused `NotEstablished` / `BeforeCalendar` / `Unavailable`) | `app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php:58-75`; accepted with P2 (D-424); "the calendar code the minimum target needs is complete" (D-426 (2)) |
-| `EstablishTimeZone` and its handler: one clock read, then `CalendarAuthority::mayRecord`, before any repository access | `Application/Calendar/EstablishTimeZoneHandler.php:35-44` |
-| `CalendarAuthority::mayRecord(TenantId, ActorId, CalendarAct): bool`, **no implementation in `app/`** | `Ports/CalendarAuthority.php:18-21`; `tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php` |
-| The founding-registrar rule: holder; office; day not before `from`; statutes and naming decision filed; otherwise undetermined or refused | `app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php:44-74` (bound since GB-1, D-431) |
-| `GovernanceDays::dayOf(y, m, d)` (published language) | `…/PublishedLanguage/GovernanceDays.php:33` (D-412, D-415, D-439) |
+| `OrganisationCalendarQuery::today(TenantId): LocalDateAnswer` (a date, or refused `NotEstablished` / `BeforeCalendar` / `Unavailable`); `NotTheRoutedOrganisation` propagates (I-6) | `app/Contexts/Organisation/Application/Published/OrganisationCalendarQuery.php:27, :58-75`; D-424; D-426 (2) |
+| `EstablishTimeZoneHandler` / `RecordEstablishedExistenceHandler`: read the clock once (`$at`), then `mayRecord`, before any repository access; **no catch around `mayRecord`** | `Application/Calendar/EstablishTimeZoneHandler.php:35-44`; `RecordEstablishedExistenceHandler.php:35-44` |
+| `CalendarCommandOutcome` already has `NotAuthorised` and `Unavailable` | `Application/Calendar/CalendarCommandOutcome.php:15, :20` |
+| `CalendarAuthority::mayRecord(TenantId, ActorId, CalendarAct): bool`, **unbound** | `Ports/CalendarAuthority.php:20`; `tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php`; `tests/Feature/Contexts/Organisation/Calendar/OrganisationServiceProviderTest.php:51-53` |
+| `ZoneRules::localDateOf(ZoneId, Instant): CalendarDate` — the single instant → date conversion; the IANA adapter knows the tzdb fixed-offset zones (`Etc/GMT+12` is listed under `ALL_WITH_BC`, checked 2026-11-29) | `Ports/ZoneRules.php:27`; `Infrastructure/Calendar/PhpIanaZoneRules.php:19, :37` |
+| The founding-registrar rule, in **Governance Infrastructure**: no registrar → undetermined; holder; **office**; day not before `from`; statutes and naming decision filed → undetermined | `app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php:42-71` (bound since GB-1, D-431) |
+| Its ports are Governance **Application** ports: `FoundingRegistrarRepository::findFoundingRegistrar`, `FiledDocuments::isFiled` | `Application/Organisational/Ports/FoundingRegistrarRepository.php:13`; `Ports/FiledDocuments.php:18` |
+| The published-query precedent `AttestedMembershipAuthorityCheck`: closes the boundary first (`KnowledgeBoundaryQuery`), malformed input throws `\InvalidArgumentException` before any read, "ask outside your own transaction"; class in `Application/Organisational/`, answer types in `PublishedLanguage/` | `Application/Organisational/AttestedMembershipAuthorityCheck.php` docblock items 1–2; `tests/Architecture/baselines/published-language.json:2-4` |
+| The boundary close throws `\LogicException` inside an open transaction | `Infrastructure/Organisational/GovernanceDecisionLogCloser.php:36-37` |
+| `GovernanceDays::dayOf(y, m, d)` (published) | `…/PublishedLanguage/GovernanceDays.php:33` (D-412, D-415) |
 | The registrar's Governance `PersonRef` **is** Identity's R | D-433 Q-6 |
-| Merge state (verified 2026-11-29): S-1, S-2a-1/2, GB-1, P2, P3a, S-6c-1, S-6c-2a, S-6d, S-4, GB-4, S-3 are all ancestors of `election-flow-updated` | `git merge-base --is-ancestor` |
 
-**Decided rules this slice obeys:**
-- **D-381:** the founding registrar is the authority basis for the initial time zone and the established existence. Any later administrator office is deferred.
-- **D-416:** a separate capability; any new Governance published query needs its own approval. **D-433 Q-1 = A gives that approval:** `FoundingRegistrarQuery` ("is this `PersonRef` the organisation's recorded founding registrar on this day, with its documents filed?"), listed in `published-language.json`, plus an Organisation Infrastructure adapter implementing `CalendarAuthority`. Organisation's Domain and Application import nothing new (D-376). The `ActorId` carries R.
-- **D-391 (5):** the bootstrap binding is never cited as authority.
-- **D-426 (1):** consumers treat `NotEstablished` as undetermined: wait or refuse, never default.
-- **S-6 plan R-4:** the absence guard is **replaced, never deleted**.
-- **D-449 (this gate):** scope is S-6e-1 plus the time zone only.
+**Decided rules this slice obeys:** D-381 (the registrar is the authority basis for both calendar acts); D-416 and D-433 Q-1 = A (the published `FoundingRegistrarQuery` + an Organisation Infrastructure adapter; Organisation's Domain and Application import nothing new, D-376; `ActorId` carries R); D-391 (5) (the bootstrap binding is never cited as authority); D-426 (1) (`NotEstablished` is undetermined: wait or refuse, never default); D-357, D-366 (close, then read); S-6 plan R-4 (the absence guard is **replaced, never deleted**); D-449 (scope).
 
 ## 3. Scope
 **In:**
-- **Governance:** `FoundingRegistrarQuery` (published; Application), reusing the founding-registrar rule; its `published-language.json` entry.
-- **Organisation Infrastructure:**
-  - `GovernanceFoundingRegistrarCalendarAuthority` implementing `CalendarAuthority`;
-  - its binding in `OrganisationServiceProvider`.
-- **Guards:**
-  - `OrganisationCalendarAuthorityAbsenceTest` replaced by `OrganisationCalendarAuthorityBindingTest`: **exactly one** implementation, this adapter, bound;
-  - a caller tripwire for the calendar handlers (Q-E4).
-- **One end-to-end test** on PostgreSQL. A founded synthetic organisation (S-6c-1's path) has its registrar establish the time zone through the production wiring, and then `today()` answers a date. Nobody else can do it.
+- **Governance:**
+  - `FoundingRegistrarQuery` (published; Application) and its `published-language.json` entry;
+  - **if D-S1 = (A):** the extracted internal rule `FoundingRegistrarEligibility` (Application) and the **behaviour-preserving** delegation from `FoundingRegistrarRecordingAuthority` to it.
+- **Organisation:**
+  - `GovernanceFoundingRegistrarCalendarAuthority` (Infrastructure) implementing `CalendarAuthority`, and its binding in `OrganisationServiceProvider`;
+  - **if Q-E1 = (a):** `CalendarAuthority::mayRecord` gains `Instant $at`, and the two P1 handlers pass the `$at` they already read;
+  - the "no implementation" docblocks updated (`CalendarAuthority.php:14-16`, `EstablishTimeZoneHandler.php:22`, `OrganisationServiceProvider.php:30-31`).
+- **Guards:** the absence guards replaced by positive "exactly this one" guards (R-4; both sites, S6EP-4); the caller tripwire (Q-E4); the boundary assertions (§5.5).
+- **One end-to-end test** on the isolated PostgreSQL cluster (§7.4).
 - Guide, evidence.
 
-**Out:**
-- The page (S-6e-2), the HTTP edge, the established-existence recording flow, and S-6c-2b: deferred by D-449.
-- S-5, including its guard and its comparison type (an S-5 plan item).
-- Any change to time-zone rules, `today()`, Governance Days or the calendar model.
-- A later administrator office (D-381).
-- Production (D-288).
+**Out:** the page (S-6e-2), the HTTP edge, the established-existence flow and S-6c-2b (D-449); S-5 and its comparison type; any change to the time-zone rules, `today()`, Governance Days or the calendar model; any redesign of the Governance registrar model (D-S1 extracts, it does not redesign); a later administrator office (D-381); production (D-288); anything of B0 (PBDIGIT-429).
 
 ## 4. Strategic DDD check
 1. **Owner:** Organisation owns `CalendarAuthority` and the calendar facts (D-376). Governance owns the founding-registrar fact and publishes the query (D-433).
-2. **Another context affected:** Governance, through one new published query (approved, D-433). Identity is not touched: R arrives as the `ActorId` value (D-433 Q-6).
-3. **Published Language:** yes. `FoundingRegistrarQuery` is added to `published-language.json`. Organisation consumes it, and `GovernanceDays`, which is already published.
+2. **Another context affected:** Governance, through one new published query (approved, D-433) and, if D-S1 = (A), an internal refactor of one GB-1 class. Identity is not touched (R arrives as the `ActorId` value, D-433 Q-6).
+3. **Published Language:** yes — `FoundingRegistrarQuery` is listed; `GovernanceDays` is already listed.
 4. **Ownership change:** none.
-5. **Context-map change:** none new. Governance → Organisation is "whether the actor may act" (AuthorityCheck pattern, ratified baseline :154).
+5. **Context-map change:** none new. "Governance → Organisation: whether the actor may act" exists (`docs/publicdigit/architecture/publicdigit-strategic-ddd-baseline.md:154`; `…-rev3.md:133`).
+
+**Mutual published-language use (S6EP-14).** After S-6e, Organisation Infrastructure imports Governance published language, while Governance Infrastructure already imports Organisation's published `RootUnitIdentity` (`InterimRootUnitsAsAt.php:11`). Both directions go through published language only and form no class cycle; this is stated so that context-map readers do not misread it.
 
 ## 5. Tactical design (proposed)
-- **`FoundingRegistrarQuery::isFoundingRegistrar(TenantId $organisation, string $personRef, int $day): bool`**, in `Governance/Application/Organisational/PublishedLanguage/`:
-  - It answers `true` only when a founding registrar is recorded for the organisation, the person is its holder, the day is not before its `from`, and its statutes and naming decision are filed. These are the same rules as `FoundingRegistrarRecordingAuthority`, shared through the existing ports `FoundingRegistrarRepository` and `FiledDocuments`, not copied.
-  - Everything else is `false`, including undetermined: fail closed (D-167, D-357).
-  - Whether it closes the knowledge boundary first: Q-E5.
-  - **The office check is not part of it.** The question is "is this person the registrar", with no recording office involved (D-433 wording).
-- **`GovernanceFoundingRegistrarCalendarAuthority implements CalendarAuthority`**, in `Organisation/Infrastructure/Calendar/`:
-  - It turns the `ActorId` value (R) into the query's `personRef`;
-  - it works out **the day** (Q-E1, Q-E2);
-  - it asks the query, and returns its answer.
-  - **Acts it authorises:** Q-E3.
-  - It never reads the bootstrap binding (D-391 (5)).
-- **Binding:** `CalendarAuthority` → the adapter, in `OrganisationServiceProvider`; development and test only (D-288).
-- **Guards:**
-  - **Binding guard:** exactly one class in `app/` implements `CalendarAuthority`, it is this adapter, and the provider binds it. This replaces the absence test (R-4).
-  - **Caller tripwire:** nothing in `app/` or `routes/` names `EstablishTimeZoneHandler` or `RecordEstablishedExistenceHandler`, until the page or S-6c-2b is authorised (Q-E4).
-  - **Published language:** the new query is listed.
-  - **Boundary:** the adapter imports only Governance published language.
-- **Failure semantics:**
 
-| Situation | Outcome |
-|---|---|
-| The query cannot read the store | `false`: not authorised, nothing written. The handler's existing outcome is `NotAuthorised`; whether a distinct "unavailable" is needed is Q-E5 |
-| The registrar is not yet recorded or the documents are not filed | `false` (D-167: the act waits) |
-| Not the registrar | `false` |
+### 5.1 `FoundingRegistrarQuery` (Governance, published)
+- **Signature (D-433 Q-1, approved):** `isFoundingRegistrar(TenantId $organisation, string $personRef, int $day): bool`.
+- **Placement (S6EP-10):** `app/Contexts/Governance/Application/Organisational/FoundingRegistrarQuery.php`, following the **code convention** of the only existing published query (`AttestedMembershipAuthorityCheck`: query class in `Application/Organisational/`, answer types in `PublishedLanguage/`). S-6 plan §14.3 said `PublishedLanguage/`; Rev 2 departs from that location only, because the query returns `bool` and has no answer type to place. **Disclosed for the Principal's approval of Rev 2.**
+- **Behaviour, in order:**
+  1. Malformed request (an empty `personRef`, a negative day) → `\InvalidArgumentException` before any read (precedent item 1).
+  2. **Close, then read** the knowledge boundary (Q-E5; D-357, D-366) through `KnowledgeBoundaryQuery`. Not closed → `false`.
+  3. Evaluate the shared rule (§5.2) **without the office check** (the question is "is this person the registrar", D-433 wording): `true` only when a registrar is recorded, the person is its holder, the day is not before `from`, and both documents are filed. Everything else → `false` (fail closed; D-167 "waits" collapses into `false`, §5.4).
+- Must be asked **outside any open transaction** (the close throws otherwise, §5.4).
 
-  **No change to `EstablishTimeZoneHandler`'s outcomes** beyond what Q-E1 requires.
+### 5.2 The shared rule (decision D-S1)
+**(A, recommended) Extract.** A new **internal** (not published) Governance Application class `FoundingRegistrarEligibility`, using only the existing Application ports `FoundingRegistrarRepository` and `FiledDocuments`, in **two steps**, so that the existing authority keeps its exact order of checks and reads:
+- `holderOf(TenantId, PersonRef): ` the recorded registrar if this person holds it, else a "no registrar" or "not the holder" result;
+- `commencedAndFiled(FoundingRegistrar, Day): ` "before commencement", "document `d` not filed", or "eligible".
 
-## 6. Questions for the Principal (with options and a recommendation)
+`FoundingRegistrarRecordingAuthority::check` becomes: `holderOf` → **its own office check** (unchanged) → `commencedAndFiled` → the same `RecordingAnswer` kinds and reason strings as today. `FoundingRegistrarQuery` uses: close → `holderOf` → `commencedAndFiled`.
+- **Behaviour preservation is proven, not asserted:** before the extraction, characterisation tests pin `FoundingRegistrarRecordingAuthority`'s answers (kind **and** reason text) for every branch of `:44-61`, including office mismatch combined with a day before `from` (the office refusal must still win), and the read sequence (no `isFiled` read when the holder or office check refuses). They stay green unchanged after the extraction.
+- **Consequence:** scope widens into a class accepted with GB-1 (D-431); paths added in §8; tier re-run (still R2).
+- **Stop:** if the extraction cannot keep every pinned answer and the read sequence, stop and report (§9).
 
-**Q-E1: where does the adapter get the moment it checks against?**
-`mayRecord` has no instant. The handler has already read the organisation database's clock once (D-418; P1's "read the clock once").
-- **(a)** Extend the port to `mayRecord(TenantId, ActorId, CalendarAct, Instant $at)`. The handler passes the instant it already read: one clock read, one moment for the whole act. This changes an Organisation Application port; its callers are the two P1 handlers and the test doubles.
-- (b) The adapter reads the clock itself, a second read. That gives two moments for one act.
-- (c) The adapter checks no day at all, only "is the registrar, documents filed". This departs from D-433's "on this day", so it would need you to amend that.
+**(B) Guarded copy.** The query re-implements holder / `from` / documents. Parity fixtures must cover every branch of `:44-61` except the office branch. This deviates from S-6 plan §14.4 ("its implementation reuses that rule") and leaves two implementations to keep consistent.
+
+### 5.3 `GovernanceFoundingRegistrarCalendarAuthority` (Organisation Infrastructure)
+- Constructor: `FoundingRegistrarQuery`, `ZoneRules` (an Organisation Application port; no new import).
+- `mayRecord(TenantId $organisation, ActorId $actor, CalendarAct $act, Instant $at): bool` (Q-E1 = a):
+  1. **Acts (Q-E3):** `EstablishTimeZone` and `RecordEstablishedExistence`, per D-381. Any other act → `false`.
+  2. **The day (Q-E2):** `ZoneRules::localDateOf(ZoneId::fromString('Etc/GMT+12'), $at)` → `GovernanceDays::dayOf(y, m, d)`. No hand-written offset arithmetic.
+  3. Ask `FoundingRegistrarQuery::isFoundingRegistrar($organisation, $actor->value(), $day)` with **the same** `TenantId`, and return the answer, except as §5.4 says.
+- It never reads the bootstrap binding (D-391 (5)) and imports no Identity type (§5.5).
+- **Binding:** `CalendarAuthority` → the adapter in `OrganisationServiceProvider`; development and test only (D-288).
+
+### 5.4 Exception and outcome policy (S6EP-3; open points are decision D-S2)
+| # | Situation | Source | Proposed treatment | Decided by |
+|---|---|---|---|---|
+| 1 | No registrar; not the holder; day before `from`; a document not filed | the rule (§5.2) | `false` → `NotAuthorised`; nothing written | D-167, D-357 |
+| 2 | Boundary **not closed** (a concurrent close holds the head; the committed boundary does not cover now) | `KnowledgeBoundaryQuery` returns not-closed | `false` → `NotAuthorised`; a retry may succeed | D-357, D-366 |
+| 3 | Boundary close **inside an open transaction** | `GovernanceDecisionLogCloser.php:36-37` (`\LogicException`) | **propagates** — a programming error, never converted. Prevented by construction: the handlers ask before any write and outside any transaction; a test proves it | — (programming error) |
+| 4 | `TenantId` is not the routed organisation | routed repositories (`NotTheRoutedOrganisation`, I-6) | **propagates**, as `today()` does (`OrganisationCalendarQuery.php:27`) | **D-S2 (b)** |
+| 5 | `ActorId` value is not a usable `PersonRef` | `PersonRef::fromString` (`\InvalidArgumentException` on empty) | cannot occur: `ActorId` already refuses empty (`Shared/Domain/ValueObjects/ActorId.php:11-12`), the only `PersonRef` refusal. Any other string is simply "not the holder" → row 1. A test pins it | — |
+| 6 | A stored registrar record that does not reconstitute | `FoundingRegistrar::reconstitute` (`InconsistentStoredRecord`) | **propagates** — an integrity failure, never "not authorised" | — (invariant) |
+| 7 | **Store failure** (Governance or Organisation database) | infrastructure exceptions; Governance declares no "unavailable" exception today | **D-S2 (a):** (i) **propagates** (recommended; the S-4 adapter precedent, `GovernanceAttestedMembershipAuthority` catches nothing; fail closed holds because the check runs before any write); or (ii) the adapter maps it to a new declared `CalendarAuthorityUnavailable` and the handlers return the existing `Unavailable`; or (iii) `false` (`NotAuthorised`) — not recommended: it hides an outage as a refusal | **D-S2 (a)** |
+| 8 | Any other exception (programming or invariant error) | — | **propagates**; never caught generically, never converted to `false` or `true` | — |
+
+**The contract stays `bool`** (D-433). Disclosed limit (S6EP-13): `false` collapses "waits" (D-167: undetermined, retry may succeed) and "refused" into one answer, so the handler cannot tell "retry later" from "never". No production caller exists in S-6e (Q-E4); a richer answer, if the page needs one, is a later decision.
+
+### 5.5 Guards
+- **Binding guard (R-4), two sites (S6EP-4):**
+  - `tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php` → `OrganisationCalendarAuthorityBindingTest.php`: exactly one class in `app/` implements `CalendarAuthority`, it is this adapter, and `OrganisationServiceProvider` binds it.
+  - `tests/Feature/Contexts/Organisation/Calendar/OrganisationServiceProviderTest.php:51-53` `test_the_calendar_authority_is_not_bound` → **replaced** by "bound to exactly `GovernanceFoundingRegistrarCalendarAuthority`". Neither assertion is deleted without its replacement.
+- **Caller tripwire (Q-E4):** nothing in `app/` or `routes/` names `EstablishTimeZoneHandler`, `RecordEstablishedExistenceHandler`, `EstablishTimeZone` or `RecordEstablishedExistence`, other than the handlers, their commands and the provider; exact allow-list (as `OrganisationPersonRecordCallerTest`).
+- **Boundary (structural, S6EP-8):** the adapter imports only Governance published language and Organisation Application/Domain types; **no Identity type and no bootstrap-binding type** (replacing Rev 1's unit test "the bootstrap binding is never read", which a fake cannot observe).
+- **No hand-written conversion:** no new `DateTimeZone`, `setTimezone` or offset arithmetic outside `PhpIanaZoneRules` (consistent with `OrganisationCalendarNoLegacyTimezoneTest`; extend its scan to the new file if it does not already cover it).
+- **Published language:** `FoundingRegistrarQuery` listed; the ratchet does not grow (A-3 allows the listed import).
+
+## 6. Decisions for the Principal (options, evidence, recommendation — none is decided here)
+
+**Q-E1: the moment the check uses.** `mayRecord` has no instant (`CalendarAuthority.php:20`); D-433 Q-1 asks "on this day".
+- **(a)** Extend the port with `Instant $at`; the handlers pass the `$at` they already read. The check's day is then tied to the recorded instant. *Honest wording (S6EP-12):* under Q-E5 (a) the Governance boundary close reads the database clock separately, so the act is not literally "one clock read"; what (a) guarantees is that the **authority day and the recorded instant are the same moment**. Callers: the two P1 handlers and the test doubles.
+- (b) The adapter reads the clock itself: two moments for one act.
+- (c) No day: departs from D-433 ("on this day"), so it would amend D-433.
 
 **Recommendation: (a).**
 
-**Q-E2: which day stands for that moment?** Before the time zone exists, the organisation has no local date. That absence is exactly what this act ends.
-- **(a)** The **earliest local date anywhere on Earth** at that instant: the calendar date at UTC−12:00, converted with `GovernanceDays::dayOf`. If the registrar's `from` is not after that date, it is not after the date in any time zone, so the check **never accepts an act made before the registrar's commencement**. It may refuse for at most about a day after commencement in far-eastern zones, and a retry later succeeds: fail closed.
-- (b) The UTC date. This is simpler, but it can accept an act up to 12 hours before commencement in western zones.
-- (c) The date in the zone being established. The authority check runs before the zone is validated, and the port carries no zone; it would need a wider port change.
+**Q-E2: which day stands for that moment — for both acts (S6EP-2, S6EP-5).**
+*The tension.* Before the zone exists the organisation has no local date. D-356 forbids informal or temporary instant → date conversions; D-426 (1) forbids consumers of "today" from using "UTC or server date" or "any other conversion"; D-239 is the earlier rule they build on; `OrganisationCalendarNoLegacyTimezoneTest` states "the local date comes only from the zone recorded in the calendar". None of them addresses an **authority check made before any zone exists**: the conflict is one of principle, not of text. Any rule here therefore needs the Principal to record it **as a named exception**.
+- **(a, recommended) "Earliest local date" rule, as a named single-purpose exception:**
+  - **Rule:** the authority day is the calendar date of `$at` in `Etc/GMT+12` (UTC−12, the earliest local date on Earth), computed **only** through `ZoneRules::localDateOf` and converted with `GovernanceDays::dayOf`.
+  - **Why it is safe:** if `from` is not after the UTC−12 date, it is not after the date in any zone, so the check **never accepts an act made before commencement anywhere**.
+  - **Cost:** a correct refusal can persist for **up to about 26 hours** after local commencement (zones reach UTC+14, e.g. `Pacific/Kiritimati`); a retry later succeeds — fail closed.
+  - **Scope of the exception (to be stated in the decision):** (1) the founding-registrar calendar-authority check only, for the two calendar acts; (2) it narrowly overrides D-356 and D-426 (1) (and D-239 as their basis) for that check alone; (3) it is computed through the existing `ZoneRules` conversion, with no hand-written conversion; (4) it is **not a precedent** for any other Organisation feature, and never a fallback for `today()`.
+  - **Existence act (S6EP-5):** the **same rule** applies to `RecordEstablishedExistence`, even though a zone may exist by then — one rule, no zone read in the adapter, no second temporal rule invented.
+- (b) The UTC date: can accept up to 12 hours before commencement in western zones; closest to what D-426 (1) forbids.
+- (c) The date in the zone being established: the port would carry the zone and the handler would validate it first (`ZoneRules::isKnown` reads no stored state, so P1's "refusal → nothing read or written" survives); but the actor being checked would choose the zone that decides their own authority. For the existence act, (c) would read the recorded zone.
 
-**Recommendation: (a).** This is a rule for one act only, the initial establishment, so it is recorded as an implementation choice for your approval, not as a general time rule.
+**Recommendation: (a), recorded as the named exception above, for both acts.**
 
-**Q-E3: does the adapter authorise `RecordEstablishedExistence` too?**
-- **(a)** Yes. D-381 names the registrar for both acts. Nothing calls existence recording in S-6e (Q-E4), so this only states the decided rule.
-- (b) No. Refuse existence until its own slice. This would add a restriction that no decision names.
+**Q-E3: does the adapter authorise `RecordEstablishedExistence`?** D-381 names the registrar for both acts; D-449 leaves D-381 unchanged and defers only the existence **flow**.
+- **(a)** Yes, with the Q-E2 day rule. Nothing calls it in S-6e (Q-E4).
+- (b) No — a restriction no decision names.
+
+**Recommendation: (a) (confirmation).**
+
+**Q-E4: containment.** Precedent: S-3 (`OrganisationPersonRecordCallerTest`, D-446 Q-S3-9), S-4 (D-439, D-441 (3)). Today no `app/` or `routes/` file names either handler (grep, review §10).
+- **(a)** The caller tripwire (§5.5); S-6e is proven by the end-to-end test only, as S-6c-2a was.
+- (b) None: a production caller could appear without the page's checks.
 
 **Recommendation: (a).**
 
-**Q-E4: containment.**
-- **(a)** A caller tripwire: no production code calls the calendar handlers until the page or S-6c-2b is authorised, as for S-3 and S-4. S-6e is proven by the end-to-end test only, as S-6c-2a was.
-- (b) No tripwire.
+**Q-E5: close, then read.** D-357 and D-366 ("every Governance query … close then read") largely settle it; the published precedent does so. The internal `FoundingRegistrarRecordingAuthority` does not close (it is not a published query) and is not changed in this respect.
+- **(a)** Yes, with §5.4 rows 2–3 (not closed → `false`; inside a transaction → propagates as a programming error).
+- (b) No — needs an exception decision.
 
-**Recommendation: (a).**
+**Recommendation: (a) (confirmation).**
 
-**Q-E5: does `FoundingRegistrarQuery` close the knowledge boundary first (D-357, D-366)?**
-- **(a)** Yes, like every Governance published query since S3-1d: close, then read. If the boundary is not closed, the answer is `false` (fail closed); the act waits and a retry may succeed. The query must therefore not run inside an open transaction. The handler calls the authority outside its own transaction (`EstablishTimeZoneHandler.php:35-44`); this is to be verified by a test.
-- (b) No, and say why. Founding facts are written at provisioning before `operational`, but D-357 makes no exception for them.
+**D-S1: extract or copy the rule (S6EP-1) — a scope approval gate.** (A) extract `FoundingRegistrarEligibility`, behaviour-preserving, into the accepted GB-1 class (§5.2); (B) a guarded copy, deviating from S-6 plan §14.4. **Recommendation: (A).** Until the Principal approves (A), no extraction is made.
 
-**Recommendation: (a).**
+**D-S2: exception policy (S6EP-3).** (a) store failure (§5.4 row 7): **(i) propagate** (recommended), (ii) map to a declared `CalendarAuthorityUnavailable` → `Unavailable`, or (iii) `false`; (b) tenant mismatch (row 4): **propagate** (recommended, as `today()`), or `false`. Rows 1, 2, 3, 5, 6, 8 follow decided rules or are programming / invariant errors.
 
-**Not asked (decided or out of scope):**
-- R as the `ActorId` (D-433 Q-1, Q-6);
-- the query's existence and its publication (D-433 Q-1);
-- S-5's comparison type, a calendar date or a Governance Day (S-5's plan);
-- the page and existence recording (D-449).
+**Not asked (decided or out of scope):** R as the `ActorId` (D-433 Q-1, Q-6); the query's existence, `bool` signature and publication (D-433 Q-1); S-5's comparison type (S-5's plan); the page and the existence flow (D-449).
 
 ## 7. Test-first verification matrix (RED first)
-- **Unit, Governance (`FoundingRegistrarQueryTest`):** `true` only when all conditions hold. `false` when there is no registrar, another person, a day before `from`, or a document not filed. `false` when the boundary is not closed (Q-E5). **Parity** with `FoundingRegistrarRecordingAuthority` on the same fixtures.
-- **Unit, Organisation (adapter, with a fake query):**
-  - R passes through as `personRef`;
-  - the day is the UTC−12 date of the instant (Q-E2), including at the day boundaries (UTC 11:59 and 12:00);
-  - each `CalendarAct` per Q-E3;
-  - the bootstrap binding is never read.
-- **Unit, the port change (Q-E1):** the P1 handlers pass the instant they read; still one clock read; their existing tests stay green.
-- **PostgreSQL, end to end:**
-  - A synthetic organisation founded through S-6c-1's path has its registrar (R) establish `Europe/Berlin` through the production container. Then `today()` answers a date.
-  - Another person is refused, an act before commencement is refused, and an act with documents unfiled is refused. Nothing is recorded in each case.
-  - Organisation isolation.
-- **Architecture:**
-  - the binding guard (exactly one implementation, bound);
-  - the caller tripwire;
-  - `FoundingRegistrarQuery` listed in published language;
-  - the adapter imports only Governance published language;
-  - the ratchet does not grow.
-- **Planted faults:**
-  - the adapter always says yes;
-  - the day uses UTC instead of UTC−12;
-  - a second implementation of `CalendarAuthority`;
-  - a handler wired to a route;
-  - the query skips the "documents filed" check.
-- **Regression:**
-  - Organisation, Governance, Identity and Platform, unit and PostgreSQL;
-  - Architecture (main tree: only PBDIGIT-358's 4).
+Characterisation tests of existing code are shown able to fail by planted faults; new code starts RED.
 
-## 8. Intended paths (classified R2 above)
-- `app/Contexts/Governance/Application/Organisational/PublishedLanguage/FoundingRegistrarQuery.php`
-- `app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php` (if it needs a binding)
-- `app/Contexts/Organisation/Infrastructure/Calendar/GovernanceFoundingRegistrarCalendarAuthority.php`
-- `app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php`
-- If Q-E1 = (a): `app/Contexts/Organisation/Application/Calendar/Ports/CalendarAuthority.php` and the two P1 handlers. **This is an Application-layer change (R2), to be reclassified when Q-E1 is decided.**
-- `tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php` → `OrganisationCalendarAuthorityBindingTest.php`; a caller tripwire; `tests/Architecture/baselines/published-language.json`
-- Tests under `tests/Unit/Contexts/Governance/…`, `tests/Unit/Contexts/Organisation/Calendar/…`, `tests/Feature/Contexts/Organisation/Calendar/…`
+### 7.1 Governance, unit
+- **Characterisation first (D-S1 = A):** `FoundingRegistrarRecordingAuthority` — kind and reason for: no registrar; another person; office mismatch; office mismatch **and** day before `from` (office wins); day before `from`; statutes not filed; naming decision not filed; all good. Read sequence: no `isFiled` call after a holder or office refusal. Green before and after the extraction, unchanged.
+- **`FoundingRegistrarQueryTest`:** `true` only when all hold; `false` for no registrar, another person, a day before `from` (and `true` on the day itself), each document unfiled; **the office is not checked** (a registrar whose office differs from any request still answers `true`); boundary not closed → `false`; malformed input (empty ref, negative day) → `\InvalidArgumentException` before any read; the close happens before the first read (call order on fakes).
+- **Two organisations:** a registrar recorded in A is `false` for the same `personRef` asked about B.
 
-## 9. Task checklist
-- [x] Project state verified; inventory saved (`386e879d1`)
-- [x] Scope decided (D-449)
-- [x] This plan (CANDIDATE Rev 1)
-- [ ] Independent review of this plan
-- [ ] The Principal answers Q-E1 … Q-E5 and approves → a D-number (next free D-450); implementation authorised
-- [ ] Implementation test-first in worktree `../nrna1-s6e` → evidence → guide → independent review → acceptance → merge → main-tree verification
+### 7.2 Organisation, unit (fake query, fixed `ZoneRules` double plus the real `PhpIanaZoneRules` for the date cases)
+- R passes through unchanged as `personRef`; the same `TenantId` is passed.
+- **The day:** `$at` = commencement day 11:59:59 UTC → the previous UTC−12 date (refused for `from` = that day); 12:00:00 UTC → that date (accepted); and a UTC+14 example showing the ~26-hour refusal window.
+- Both `CalendarAct`s authorised per Q-E3; nothing else exists to refuse, but an unknown act path is unreachable by enum.
+- §5.4: each row has a test — row 1–2 → `false`; row 4, 6, 7 (per D-S2), 8 → propagates (an exception from the fake is not caught and never becomes `true`).
+- **Handlers (Q-E1):** each P1 handler passes the `$at` it read (one `now()` call); `mayRecord` is called before any repository call; on `false` nothing is read or written; their existing tests stay green after the signature change.
+
+### 7.3 Architecture
+The binding guard (both sites, §5.5); the caller tripwire; the boundary assertion (no Identity, no bootstrap-binding import in the adapter); no hand-written conversion in the adapter; `FoundingRegistrarQuery` listed; ratchet ceilings unchanged.
+
+### 7.4 PostgreSQL, end to end (S6EP-7)
+- **Harness:** `scripts/testing/membership-pg.sh` (isolated podman PostgreSQL 15 on 127.0.0.1, random port and password), with the isolated cluster of `FoundingStep6EndToEndTest` (`PlatformPgIsolatedDatabases::isIsolatedRun`, `:43`, `:59`), so the organisation is founded through **S-6c-1's real path** (filing, `BootstrapFoundingRegistrar` with person = R).
+- **Positive database-isolation gate (stop condition):** before the first run, confirm from the harness output and the test's own assertion that the connected database is the isolated one (container and database name), not the development database. **A skipped test is not a pass:** the evidence must show the end-to-end tests ran (not skipped).
+- **Routing:** after step 6 the test takes the organisation to `operational` with the existing Platform path (D-433 Q-4: routing outside provisioning starts at `operational`), then routes the calendar command in-process. *(U: the exact helper is confirmed at RED; if routing to `operational` needs a production change, stop — §9.)*
+- **No open transaction** wraps the act (the close would throw; §5.4 row 3); the test does not use a transaction-wrapping trait for this case.
+- **Cases:** (1) R establishes `Europe/Berlin` through the production container → `Recorded`; then `today()` answers a date; (2) another person → `NotAuthorised`, nothing recorded; (3) an act on a day before commencement (fixed clock) → `NotAuthorised`, nothing recorded; (4) a document unfiled → `NotAuthorised`; (5) **isolation (S6EP-6):** organisations A and B founded with registrars R_A and R_B; R_A acting on B → `NotAuthorised`, nothing recorded in **either** database; B's `today()` still `NotEstablished` after A's zone is set; (6) a `TenantId` that is not the routed organisation → propagates per D-S2 (b), nothing recorded.
+
+### 7.5 Planted faults (each must turn a test RED; reverted; recorded)
+1. the adapter always says yes; 2. the day uses UTC instead of UTC−12; 3. hand-written offset arithmetic instead of `ZoneRules` (Architecture); 4. a second implementation of `CalendarAuthority`; 5. a handler wired to a route; 6. the query skips the "documents filed" check; 7. **the query skips the `from` check**; 8. **the query skips the boundary close**; 9. **the adapter catches an exception and returns `true`**, and separately **swallows it as `false`** where D-S2 says propagate; 10. **the adapter passes a different `TenantId`**; 11. **a handler asks the authority after a repository read**; 12. (D-S1 = A) **the extraction drops the office check** from `FoundingRegistrarRecordingAuthority`; 13. the adapter imports an Identity type (Architecture).
+
+### 7.6 Regression
+Organisation, Governance, Identity and Platform, unit and PostgreSQL (known: Governance unit 13 legacy GeoUnit errors; PostgreSQL PBDIGIT-421's 17); Architecture (main tree: only PBDIGIT-358's 4).
+
+## 8. Intended paths (classifier run 2026-11-29: **R2**)
+| Path | Tier | Condition |
+|---|---|---|
+| `app/Contexts/Governance/Application/Organisational/FoundingRegistrarQuery.php` | R2 | — |
+| `app/Contexts/Governance/Application/Organisational/FoundingRegistrarEligibility.php` | R2 | D-S1 = (A) |
+| `app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php` (GB-1, accepted) | R1 | D-S1 = (A) |
+| `app/Contexts/Governance/Infrastructure/Organisational/GovernanceOrganisationalServiceProvider.php` | R1 | if a binding is needed |
+| `app/Contexts/Organisation/Infrastructure/Calendar/GovernanceFoundingRegistrarCalendarAuthority.php` | R1 | — |
+| `app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php` | R1 | — |
+| `app/Contexts/Organisation/Application/Calendar/Ports/CalendarAuthority.php`, `EstablishTimeZoneHandler.php`, `RecordEstablishedExistenceHandler.php` | R2 | Q-E1 = (a) |
+| `tests/Architecture/OrganisationCalendarAuthorityAbsenceTest.php` → `OrganisationCalendarAuthorityBindingTest.php`; the caller tripwire (e.g. `OrganisationCalendarCallerTest.php`); `tests/Architecture/baselines/published-language.json` | R2 | — |
+| `tests/Feature/Contexts/Organisation/Calendar/OrganisationServiceProviderTest.php` | R0 | — |
+| unit and feature tests under `tests/Unit/Contexts/{Governance,Organisation}/…`, `tests/Feature/Contexts/Organisation/Calendar/…`; test doubles implementing `CalendarAuthority` (e.g. `StubCalendarAuthority`) | R0 | — |
+
+No R3 path, no migration. Reclassify if a path outside this table becomes necessary (that is a stop condition, §9).
+
+## 9. Stop conditions (S6EP-7, review §9)
+Stop, keep what is committed, and report with a revised plan if:
+- the extraction (D-S1 = A) cannot keep every pinned answer and the read sequence of `FoundingRegistrarRecordingAuthority`;
+- the end-to-end harness cannot **positively** confirm the isolated database, or the end-to-end tests would only be skipped;
+- routing the founded organisation to `operational` in the test needs a production change;
+- any `app/` or `routes/` caller of the calendar handlers is found;
+- a path outside §8, a contract change beyond Q-E1, or a decision not listed in §6 is needed.
 
 ## 10. Risks
 | Risk | Impact | Control |
 |---|---|---|
-| The wrong person fixes the time zone | Every later local date is wrong | Founding-registrar rule; fail closed; end-to-end refusal tests; planted "always yes" fault |
-| The authority accepts before commencement | An act without authority | Q-E2 (a), with day-boundary tests |
-| The guard is weakened when replaced | Silent extra implementations | An "exactly one" guard; planted second-implementation fault |
-| A production caller appears too early | The calendar is written without the page's checks | Caller tripwire |
-| The port change (Q-E1 a) ripples | P1 tests break | A small, enumerated set of callers; regression |
+| The wrong person fixes the time zone | Every later local date is wrong | The founding-registrar rule; fail closed; end-to-end refusal and isolation tests; faults 1, 6, 7, 10 |
+| The authority accepts before commencement | An act without authority | Q-E2 (a); boundary-instant tests; fault 2 |
+| The extraction changes GB-1 behaviour | Recording authority silently changes | Characterisation tests first; fault 12; stop condition |
+| **An exception escapes or is disguised** (S6EP-3) | An outage reads as a refusal, or an error as authority | §5.4 table, one test per row; fault 9 |
+| **A hand-written date conversion appears** (D-356) | A second conversion path | `ZoneRules` only; Architecture assertion; fault 3 |
+| The guard is weakened when replaced | Silent extra implementations | "Exactly one" guards at both sites; fault 4 |
+| A production caller appears too early | The calendar is written without the page's checks | Caller tripwire; fault 5 |
+| The port change (Q-E1 a) ripples | P1 tests break | Enumerated callers and doubles; regression |
+| **Concurrent B0 (PBDIGIT-429)** (S6EP-14) | Textual conflicts in shared Architecture baselines | B0 is Membership tests only (D-451 (3)); S-6e touches no Membership path; check `published-language.json` and ratchet files for conflicting edits before merge |
 
-**Residual:** synthetic, development and test only. No organisation outside tests is founded until S-6c-2b. A later administrator office is still undefined (D-381).
+**Residual:** synthetic, development and test only. No organisation outside tests gets a "today" until the page or S-6c-2b (§1). A later administrator office is still undefined (D-381). The `bool` limit (§5.4).
 
 ## 11. Administrator instructions
 **None:** no runtime setting and no migration. Production stays locked (D-288).
 
-## 12. Next actions
-1. An independent review of this plan.
-2. The Principal's answers to Q-E1 … Q-E5, and approval.
-3. Implementation test-first, only after that approval.
+## 12. Task checklist and next actions
+- [x] Project state verified; inventory saved (`386e879d1`)
+- [x] Scope decided (D-449)
+- [x] Plan Rev 1 (`d296139b2`)
+- [x] Independent review of Rev 1: APPROVE WITH CHANGES (report above)
+- [x] Plan Rev 2 (this)
+- [ ] Independent validation of Rev 2 (a fresh reviewer: findings resolved, no scope added)
+- [ ] The Principal decides Q-E1 … Q-E5, D-S1, D-S2 and approves Rev 2 → recorded under the next free D-number at that time; implementation authorised
+- [ ] Implementation test-first in worktree `../nrna1-s6e` → evidence → guide → independent review → acceptance → merge → main-tree verification
 
-**Traceability:** D-148, D-167, D-288, D-357, D-366, D-376, D-381, D-391 (5), D-408, D-412, D-415, D-416, D-418, D-424, D-426, D-433 (Q-1, Q-6), D-436, D-439, D-441, D-442, D-448, D-449 · PBDIGIT-419 · S-6 plan §14.4 Q-1, §14.5 · inventory 2026-11-29.
+**Traceability:** D-148, D-167, D-239, D-288, D-356, D-357, D-366, D-376, D-381, D-391 (5), D-408, D-412, D-415, D-416, D-418, D-424, D-426, D-431, D-433 (Q-1, Q-4, Q-6), D-436, D-439, D-441, D-442, D-446, D-448, D-449, D-451 · PBDIGIT-419 · S-6 plan §14.4 Q-1, §14.5, R-4 · inventory and independent review 2026-11-29.
