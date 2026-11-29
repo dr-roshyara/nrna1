@@ -39,3 +39,9 @@
 | **T9-08, T10-11, F22** | **independent** | Not suggested by the titles. |
 
 **Result:** S0514 waits on none of these for reading. Reading begins.
+
+## Annotation at rework (after C145's settlement `0ff1df966`; the record above is kept as written)
+- **O-2:** rejected before C146's brief (the Governance Engineer's classification under TRIAL-DESIGN-O2 §9; the Principal, 2026-11-29). The draft's form waited on this, as recorded above; its eight ledger rows are rewritten as prose agreements AG1–AG8, with no claim changed.
+- **Reached and not listed:** **T9-03** (two notions of minimality), by S0514's falsification lenses (L184–204), found in rework. In prose (C1), decided by nothing in §8.140.
+- **Listed and found reached in rework:** T0-07, by S0514's status lists (L620–668, L814–817). In prose (C1).
+- **D-05's field minimality:** not reached; no source proposes a minimal field set.
