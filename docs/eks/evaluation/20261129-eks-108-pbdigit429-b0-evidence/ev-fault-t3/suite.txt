@@ -1,0 +1,24 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:12.115, Memory: 28.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t3_already_recorded_and_held_rows_change_nothing_c2_states_d388_d440
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Membership\Domain\Organisational\RefusalReason Enum #13122 (MembershipAlreadyRecorded, 'membership_already_recorded')
++App\Contexts\Membership\Domain\Organisational\RefusalReason Enum #13080 (OverlappingMembershipPeriods, 'overlapping_membership_periods')
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php:150
+
+FAILURES!
+Tests: 1, Assertions: 8, Failures: 1, Deprecations: 1.

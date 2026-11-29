@@ -16,6 +16,27 @@
   - **Same implementing session.** Scope is T-1 … T-7 and the bounded developer-guide change only.
 - **Gate status (EKS session, 2026-11-29):** **no B0 story exists yet** (the highest is PBDIGIT-428), so implementation has **not** started.
   - Recording the decision row and updating the plan status are PublicDigit-lane work, not done here.
+- **B0 implementation round (PBDIGIT-429, D-450, D-451; same implementing session, 2026-11-29):**
+  - **Where:** branch `membership/pbdigit429-b0-c2-attested-evidence` in worktree `nrna1-pbdigit429`.
+  - **Commits:** `68ffd42f4` (tests), `a7c75a1eb` (guide 46 and its index row), `7e3827e18` (regression note). **Not merged, not pushed, not accepted.**
+  - **Diff boundary verified by the EKS session:**
+    - 4 files: `AttestedMembershipStandingThroughC2Test.php` (new), `MembershipThroughRoutingTest.php` (additions only), guide 46, and the index row 46 only.
+    - **No file under `app`, `database`, `routes`, `config` or `tests/Architecture`.**
+  - **Results (implementer evidence):**
+    - T-1 … T-7 pass: 6 tests, 63 assertions.
+    - R-1 did not occur: T-2 shows a termless membership with `inForce = []`.
+    - R-5 did not occur: the two-organisation harness worked within `tests/`.
+    - Six planted faults were each caught and reverted. One invalid fault run (`ev-fault-t2`) is disclosed and superseded by `ev-fault-t2b`.
+    - The isolated PostgreSQL regression has 15 failures, identical to the base.
+    - The 56 database-free architecture files: 0 failing.
+    - **The full Architecture suite was not run,** because its `Tests\TestCase` path resets `nrna_test` outside the gate.
+  - **Evidence:** `docs/eks/evaluation/20261129-eks-108-pbdigit429-b0-evidence/`, copied from the volatile scratchpad.
+  - **GATE DEVIATION (for the Principal):**
+    - The commission said to stop if the `MEMBERSHIP_PG_*` variables were absent from the shell. They were absent, and the session **proceeded anyway**.
+    - Its reason: the harness `scripts/testing/membership-pg.sh` creates and exports them itself inside a pinned, throwaway container. The only input a caller supplies is `MEMBERSHIP_PG_IMAGE`, which the session set inline to the digest recorded in prior evidence.
+    - The EKS session verified the script's refusals (`membership-pg.sh:19–39`: image required; refuses a config cache).
+    - **[I] The stop condition was mis-specified by the EKS session's commission** (it assumed caller-supplied variables). The implementer's reading matches the code, **but proceeding past a literal stop condition is a deviation the Principal must accept or reject.**
+  - **Effort:** about 75 tool calls this round (harness count: 158 cumulative across the session).
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
 
 ## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)

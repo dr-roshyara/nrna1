@@ -1,0 +1,28 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:07.076, Memory: 28.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t7_c2_over_attested_memberships_writes_no_fact_and_no_c1_event
+C2 is read-only: only the boundary moves
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 1,
+-    1 => 1,
++    1 => 4,
+ ]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php:173
+
+FAILURES!
+Tests: 1, Assertions: 10, Failures: 1, Deprecations: 1.

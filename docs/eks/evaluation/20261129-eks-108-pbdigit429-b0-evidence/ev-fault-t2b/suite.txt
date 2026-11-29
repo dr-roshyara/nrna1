@@ -1,0 +1,30 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: /home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:11.850, Memory: 28.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t2_a_row_with_no_term_recorded_is_covered_but_never_in_force_d390
+no term recorded is lapsed, never open-ended (Admit.php:10-11; D-390, D-346): outside a D-161 audience
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageInterval Object #13056 (
++        'from' => '2024-10-04',
++        'to' => null,
++    ),
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit429/tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php:138
+
+FAILURES!
+Tests: 1, Assertions: 8, Failures: 1, Deprecations: 1.
