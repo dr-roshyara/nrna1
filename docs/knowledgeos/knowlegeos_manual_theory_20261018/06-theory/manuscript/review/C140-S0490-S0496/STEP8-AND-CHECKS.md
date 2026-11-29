@@ -31,3 +31,5 @@
 - **Mechanical checks:** `mechanical_checks.py --files 08.134`: 142 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.134`: no tier-A term first in 08.134.
 - **Corrections before commit:** the earlier-use note for "testimony" (§5.6 is the Principal's testimony, another sense).
 - **Rework after C139's settlement (W9, before W's step 1):** header; C1 (the trivial case); C3 (not input to T9-15); §8.134.3 (no single score met vacuously; S0494's K(t) and S0495's KnowledgeState retagged application); pipelines (2 inline sites).
+- **Settlement (W-08, W-13):** S0496's list holds six kinds of unknown beside "Known". Sites added by the re-run of the arrow-block method: S0493 L19–25 (rejected chain), L509–517 (lineage to "CURRENT KNOWLEDGE"); S0495 L388–396 (knowledge ↕ action). S0496 L152–168 is two blocks (L152–158, L162–168). *72 sites in all.* Checks re-run on the settled text: 196 resolved, 0 unresolved, dups 0; no tier-A term first in 08.134.
+
