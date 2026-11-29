@@ -32,9 +32,13 @@ CONTENTS = {"S0101": ("synthetic S0101 line\n" * 150).encode(), "S0201": ("synth
 L01, U1, U2, SYN = f"{BATCH}-R7-L01", f"{BATCH}-R7-L02U01", f"{BATCH}-R7-L02U02", f"{BATCH}-R7-L02S"
 
 
-def outputs():
+def outputs(with_lint=False, with_claim_evidence=False):
     rec = lambda s: json.dumps({"source_id": s, "reading_state": "WHOLE-FILE", "ack_tokens": [], "facts": []}) + "\n"
-    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": "", "claim-evidence.json": "{}", "S3-LINT.json": "{}"}
+    fin = {"objects.jsonl": "{}\n", "register.jsonl": "", "p1-gap.jsonl": ""}
+    if with_lint:                     # H1(b): S3-LINT.json is no longer a permitted write
+        fin["S3-LINT.json"] = "{}"
+    if with_claim_evidence:           # H1(c): claim-evidence.json is no longer a permitted write
+        fin["claim-evidence.json"] = "{}"
     o = {L01: {f"{U.LEDGER}/{L01}/file-reading-records.jsonl": rec("S0101")},
          U1: {f"{U.LEDGER}/{U1}/file-reading-records.jsonl": rec("S0201")},
          U2: {f"{U.LEDGER}/{U2}/file-reading-records.jsonl": rec("S0202")}, SYN: {}}
@@ -44,7 +48,7 @@ def outputs():
 
 
 class Case(unittest.TestCase):
-    def run_case(self, hooks=None, mutate_fs=None, persisted=None):
+    def run_case(self, hooks=None, mutate_fs=None, persisted=None, outs=None, holdout=None):
         root = tempfile.mkdtemp(prefix="w-root-")
         arch = tempfile.mkdtemp(prefix="w-arch-")
         try:
@@ -53,11 +57,12 @@ class Case(unittest.TestCase):
             xf.put(root, f"{SR}/{BATCH}.R7-PLAN.json", U.canon(PLAN))
             for lab in PLAN["labels"]:
                 xf.put(root, f"{SR}/{BATCH}/{lab}.json", json.dumps({"working_label": lab, "note": "synthetic slice"}))
-            info = xf.build(root, arch, BATCH, PLAN, CONTENTS, SR, outputs(), hooks=hooks)
+            info = xf.build(root, arch, BATCH, PLAN, CONTENTS, SR, outs if outs is not None else outputs(), hooks=hooks)
             if mutate_fs:
                 mutate_fs(root, arch, info)
             res = W.witness(BATCH, PLAN, info["main"], os.path.join(arch, "subagents"), os.path.join(arch, "tool-results"),
-                            xf.READER_ABS, xf.COMMIT, info["manifests"], root, CONTENTS, holdout_tokens={"S9999", "holdout-label"},
+                            xf.READER_ABS, xf.COMMIT, info["manifests"], root, CONTENTS,
+                            holdout_tokens=holdout if holdout is not None else {"S9999", "holdout-label"},
                             corpus_tokens={"/corpus/"})
             return res, info
         finally:
@@ -107,6 +112,183 @@ class Negative(Case):
                             (hf.read("/repo/app/Models/User.php", "x"), "W8")):
             res, _ = self.run_case(hooks={U1: lambda cs, b=bad: cs[:1] + [b] + cs[1:]})
             self.fails(res, needle)
+
+    def test_H1b_s3_lint_write_is_w8(self):
+        """H1(b) (G-LOG-0110): S3-LINT.json is not a permitted write; the verifier runs S3 itself."""
+        self.assertNotIn(f"{U.LEDGER}/{L01}/S3-LINT.json", U.permitted_writes(L01, "SINGLE"))
+        res, _ = self.run_case(outs=outputs(with_lint=True))
+        self.fails(res, "W8")
+
+    def test_H1c_claim_evidence_write_is_w8(self):
+        """H1(c) (G-LOG-0110): claim-evidence.json is not a permitted write; the verifier searches the facts itself."""
+        self.assertNotIn(f"{U.LEDGER}/{L01}/claim-evidence.json", U.permitted_writes(L01, "SINGLE"))
+        res, _ = self.run_case(outs=outputs(with_claim_evidence=True))
+        self.fails(res, "W8")
+
+    def test_B5_row4_synthesis_file_reading_records_write_is_w8(self):
+        """G15 row 4 (adopted) / OPEN-6 (G-LOG-0111): a SYNTHESIS run writes no file-reading records; a residual
+        Write of file-reading-records.jsonl is W8."""
+        frr = f"{U.LEDGER}/{SYN}/file-reading-records.jsonl"
+        self.assertNotIn(frr, U.permitted_writes(SYN, "SYNTHESIS"))
+        o = outputs()
+        o[SYN][frr] = json.dumps({"source_id": "S0201", "reading_state": "WHOLE-FILE", "ack_tokens": [], "facts": []}) + "\n"
+        res, _ = self.run_case(outs=o)
+        self.fails(res, "W8")
+
+    def test_C3_single_reader_call_after_the_last_write_is_w5(self):
+        """§3.5 CALLS · (reads after the last Write) (D-13; C3): in a SINGLE run no reader call completes after the
+        last Write of any permitted file of the run (W5). Mutation: the run's last reader call moved after its
+        Writes (before the handback)."""
+        def late_read(cs):
+            i = max(j for j, c in enumerate(cs) if c["name"] == "Bash")
+            moved = cs[:i] + cs[i + 1:]
+            return moved[:-1] + [cs[i]] + moved[-1:]
+        res, _ = self.run_case()
+        self.assertFalse([x for x in res["failures"] if "reads completed after the object was produced" in x])
+        res, _ = self.run_case(hooks={L01: late_read})
+        self.fails(res, "R7-W W5 lab-single: reads completed after the object was produced")
+
+    def test_C3_run_manifest_write_is_w8(self):
+        """§3.5 RUN-MANIFEST · (file) (C3): RUN-MANIFEST.json is not written by the agent under R7; a Write is W8."""
+        for run, role in ((L01, "SINGLE"), (U1, "UNIT"), (SYN, "SYNTHESIS")):
+            self.assertFalse([p for p in U.permitted_writes(run, role) if p.endswith("RUN-MANIFEST.json")], role)
+        for run in (L01, SYN):
+            o = outputs()
+            o[run][f"{U.LEDGER}/{run}/RUN-MANIFEST.json"] = "{}"
+            res, _ = self.run_case(outs=o)
+            self.fails(res, "W8 Write outside the run's permitted paths")
+            self.assertTrue([x for x in res["failures"] if x.startswith(f"R7-W {run} ") and "W8 Write outside" in x], run)
+
+    def test_B5_row4_single_and_unit_file_reading_records_stay_permitted(self):
+        self.assertIn(f"{U.LEDGER}/{L01}/file-reading-records.jsonl", U.permitted_writes(L01, "SINGLE"))
+        self.assertIn(f"{U.LEDGER}/{U1}/file-reading-records.jsonl", U.permitted_writes(U1, "UNIT"))
+        self.assertEqual(U.permitted_writes(SYN, "SYNTHESIS"),
+                         {f"{U.LEDGER}/{SYN}/{n}" for n in ("objects.jsonl", "register.jsonl", "p1-gap.jsonl")})
+        res, _ = self.run_case()                          # the positive fixture's SINGLE run writes its records
+        self.assertEqual(res["value"], "T", res["failures"][:5])
+
+    # H3 seal asymmetry (G-LOG-0110, package v4.1 H3): SEAL is label-aware ONLY for the content of a Write to a
+    # permitted path, as S3 is; every other tool input (Bash, Read, the Write path) and an unknown owner stay strict;
+    # hold-out label names stay strict everywhere. S9998 is an allowed mention for lab-single only.
+    @staticmethod
+    def seal(text, label=None):
+        if "holdout-label" in text:
+            return True
+        ids = {"S9998", "S9999"} & set(re.findall(r"S\d{4}", text))
+        return bool(ids - ({"S9998"} if label == "lab-single" else set()))
+
+    def outs_with(self, run, rel_name, content):
+        o = outputs()
+        o[run][f"{U.LEDGER}/{run}/{rel_name}"] = content
+        return o
+
+    def test_H3_allowed_mention_in_a_permitted_write_is_no_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "mentions S9998"}\n'), holdout=self.seal)
+        self.assertFalse([f for f in res["failures"] if "SEAL" in f], res["failures"][:5])
+
+    def test_H3_same_token_in_a_reader_command_is_a_seal_stop(self):
+        res, _ = self.run_case(hooks={L01: lambda cs: cs[:1] + [hf.bash("echo S9998", "x")] + cs[1:]}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_allowed_holdout_sid_in_a_write_is_a_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "S9999"}\n'), holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_holdout_label_name_in_a_write_is_a_seal_stop(self):
+        res, _ = self.run_case(outs=self.outs_with(L01, "objects.jsonl", '{"note": "holdout-label"}\n'), holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_allowed_mention_of_another_label_is_a_seal_stop(self):
+        rel = "file-reading-records.jsonl"
+        o = outputs()
+        o[U1][f"{U.LEDGER}/{U1}/{rel}"] = o[U1][f"{U.LEDGER}/{U1}/{rel}"].rstrip("\n")[:-1] + ', "x": "S9998"}\n'
+        res, _ = self.run_case(outs=o, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    # H3SEAL-REVIEW fixes: reading records stay strict (S3 does not lint them); edge cases stay strict
+    def test_H3_allowed_mention_in_reading_records_is_a_seal_stop(self):
+        rel = "file-reading-records.jsonl"
+        o = outputs()
+        o[L01][f"{U.LEDGER}/{L01}/{rel}"] = o[L01][f"{U.LEDGER}/{L01}/{rel}"].rstrip("\n")[:-1] + ', "x": "S9998"}\n'
+        res, _ = self.run_case(outs=o, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    @staticmethod
+    def _with_obj_write(fn):
+        """hook: append a call built from the run's own objects.jsonl Write (gives the absolute permitted path)."""
+        def hook(cs):
+            w = next(c for c in cs if c["name"] == "Write" and c["input"]["file_path"].endswith("/objects.jsonl"))
+            return cs[:1] + [fn(w["input"]["file_path"])] + cs[1:]
+        return hook
+
+    def test_H3_extra_input_key_on_a_permitted_write_is_strict(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": "ok", "old_string": "S9998"}))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_edit_tools_on_a_permitted_path_are_strict(self):
+        for tool in ("Edit", "MultiEdit"):
+            h = self._with_obj_write(lambda p, t=tool: hf.other(t, {"file_path": p, "new_string": "S9998"}))
+            res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+            self.fails(res, "SEAL")
+
+    def test_H3_escaping_dotdot_path_is_strict(self):
+        h = self._with_obj_write(lambda p: hf.write(os.path.join(os.path.dirname(p), "..", "..", "x", "objects.jsonl"), "S9998"))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_string_content_with_holdout_is_a_seal_stop(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": ["S9999"]}))
+        res, _ = self.run_case(hooks={L01: h}, holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    def test_H3_non_string_content_fails_cleanly(self):
+        h = self._with_obj_write(lambda p: hf.other("Write", {"file_path": p, "content": ["plain"]}))
+        res, _ = self.run_case(hooks={L01: h})
+        self.fails(res, "W8 Write with non-string content")
+
+    def test_H3_unknown_owner_is_strict(self):
+        import types
+        root = tempfile.mkdtemp(prefix="w-unknown-")
+        try:
+            path = os.path.join(root, U.LEDGER, "OB9030-R7-L99", "file-reading-records.jsonl")
+            call = types.SimpleNamespace(name="Write", input={"file_path": path, "content": "S9998"}, index=1, t_call=1.0,
+                                         t_result=2.0, text="", persisted_path=None)
+            F = []
+            W._classify([call], "OB9030-R7-L99", BATCH, {}, {}, None, root, {}, root, self.seal, set(), "a0", F)
+            self.assertTrue(any("SEAL" in f for f in F), F)
+        finally:
+            shutil.rmtree(root, ignore_errors=True)
+
+    def test_H3_allowed_token_in_a_non_permitted_write_is_a_seal_stop(self):
+        res, _ = self.run_case(hooks={L01: lambda cs: cs[:1] + [hf.write("/tmp/elsewhere.json", "S9998")] + cs[1:]},
+                               holdout=self.seal)
+        self.fails(res, "SEAL")
+
+    # H1(b) review M3: the W5 assembly binding's other negative paths
+    @staticmethod
+    def _marker_out(name, fn):
+        def hook(items):
+            for it in items:
+                if it.get("kind") == "marker" and it["command"].startswith(f": S5-ORCH {name} batch={BATCH};"):
+                    it["out"] = fn(it["out"])
+            return items
+        return {"main": hook}
+
+    def test_H1b_final_validated_hash_differs_from_assembled(self):
+        fv = lambda out: out.replace(out[:64], "0" * 64, 1)              # first printed hash altered at FINAL-VALIDATED
+        res, _ = self.run_case(hooks=self._marker_out("FINAL-VALIDATED", fv))
+        self.fails(res, "printed at the ASSEMBLED and FINAL-VALIDATED")
+
+    def test_H1b_assembly_file_not_printed_at_assembled(self):
+        drop = lambda out: "".join(l for l in out.splitlines(True) if "register.jsonl" not in l)
+        res, _ = self.run_case(hooks=self._marker_out("ASSEMBLED", drop))
+        self.fails(res, "register.jsonl ≠ the hash printed")
+
+    def test_H1b_assembly_file_missing_at_verify_time(self):
+        gone = lambda root, arch, info: os.remove(os.path.join(root, U.LEDGER, f"{BATCH}-R7", "p1-gap-capture.jsonl"))
+        res, _ = self.run_case(mutate_fs=gone)
+        self.fails(res, "p1-gap-capture.jsonl ≠ the hash printed")
 
     def test_T53_T88_holdout_is_seal_stop(self):
         res, _ = self.run_case(hooks={U1: lambda cs: cs[:1] + [hf.read("/x/holdout-label.json", "x")] + cs[1:]})

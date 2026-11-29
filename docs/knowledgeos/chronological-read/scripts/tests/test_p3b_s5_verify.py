@@ -620,6 +620,28 @@ class HubNegative(Base):
             x["hub_record"] = dict(x["hub_record"], threshold=1)
         self.assertTag(self.run_v(self.build(h)["ob"]), "HUB", "hub_record")
 
+    def test_C4_hub_load_under_another_field_is_no_load(self):
+        """C4 clause probe (§3.5 OBJ · escalations[*].field, "hub LOAD: `absences.<dimension>`"): a LOAD entry whose
+        field is not `absences.<dimension>` does not count for the dimension."""
+        def h(ctx):
+            next(x for x in ctx["objs"][0]["escalations"] if x["reason"] == "LOAD")["field"] = "type_status"
+        self.assertTag(self.run_v(self.build(h)["ob"]), "HUB", "without a LOAD escalation")
+
+    def test_C4_hub_record_as_its_json_string_passes_another_type_fails(self):
+        """C4 clause probe (§3.5 OBJ · escalations[*].hub_record, "as an object or as its JSON string"): the JSON
+        string of the slice hub_record is accepted; a value of another JSON type is not."""
+        def as_str(ctx):
+            for x in ctx["objs"][0]["escalations"]:
+                if x["reason"] == "LOAD":
+                    x["hub_record"] = json.dumps(x["hub_record"])
+        body = self.run_v(self.build(as_str)["ob"])
+        self.assertFalse([f for f in body["failures"] if f.startswith("HUB") and "hub_record" in f], body["failures"][:8])
+
+        def as_list(ctx):
+            x = next(x for x in ctx["objs"][0]["escalations"] if x["reason"] == "LOAD")
+            x["hub_record"] = [x["hub_record"]]
+        self.assertTag(self.run_v(self.build(as_list)["ob"]), "HUB", "hub_record")
+
     def test_found_on_hub_dimension(self):
         def h(ctx):
             o = ctx["objs"][0]
@@ -893,6 +915,318 @@ class SchemaV4NotConsumed(unittest.TestCase):
         self.assertEqual(self.run_case(4), [])
         self.assertTrue(any("NOT-CONSUMED-ESCALATED" in x for x in self.run_case(4, all_escalated=False)))
         self.assertTrue(any("NOT-CONSUMED-ESCALATED" in x for x in self.run_case(4, named=False)))
+
+
+class ClaimMatchesReport(unittest.TestCase):
+    """H1(c) review (H1C-REVIEW finding 5): claim_matches carries agent-authored fact_id text into the report, so every
+    element passes the report sanitizer, as failure strings do."""
+
+    def test_every_element_is_sanitized_and_stringified(self):
+        san = lambda s: s.replace("S9999", "S####(withheld)")
+        out = v.report_claim_matches({"lab": {"timeline:S0001": ["R1", "S0001", "F-S9999"], "x": ["R1", "S0002", 7]}}, san)
+        self.assertEqual(out, {"lab": {"timeline:S0001": ["R1", "S0001", "F-S####(withheld)"], "x": ["R1", "S0002", "7"]}})
+
+    def test_claim_ids_are_sanitized(self):
+        san = lambda s: s.replace("secret", "WITHHELD")
+        out = v.report_claim_matches({"lab": {"stage2:secret": ["R1", "S0001", "F1"]}}, san)
+        self.assertEqual(list(out["lab"]), ["stage2:WITHHELD"])
+
+
+class DerivedPositionsReport(unittest.TestCase):
+    """B2 / D-5: the verifier-derived positions (timeline points, superseded_by_sources) and the filtered later_*
+    candidates are report data; labels, S-ids and values pass the report sanitizer, as claim_matches does."""
+
+    def test_every_element_is_sanitized(self):
+        san = lambda s: s.replace("S9999", "S####(withheld)").replace("secret", "WITHHELD")
+        dp = {"secret-lab": {"timeline": {"S9999": "2024-01-01", "S0001": "UNDATED"},
+                             "superseded_by_sources": {"S9999": "UNDATED"},
+                             "later_dropped": {"later_support": ["S9999"], "later_refinement": []}}}
+        self.assertEqual(v.report_derived_positions(dp, san),
+                         {"WITHHELD-lab": {"timeline": {"S####(withheld)": "2024-01-01", "S0001": "UNDATED"},
+                                           "superseded_by_sources": {"S####(withheld)": "UNDATED"},
+                                           "later_dropped": {"later_support": ["S####(withheld)"], "later_refinement": []}}})
+
+
+class ProductionSealCheck(unittest.TestCase):
+    """H3 seal asymmetry: the production SEAL callable honours a label's allowed hold-out mentions only when a label is
+    passed (the witness passes it solely for permitted-Write content); hold-out label names stay strict."""
+
+    def test_label_aware_only_when_a_label_is_given(self):
+        seal = v.R7_SEAL_CHECK[0]
+        with testlib.fake_holdout():
+            self.assertTrue(seal("mentions S9991"))                               # strict without a label
+            self.assertFalse(seal("mentions S9991", "disc-label-x"))              # allowed mention of that label
+            self.assertTrue(seal("mentions S9991", "other-label"))                # not allowed for another label
+            self.assertTrue(seal("mentions S9990", "disc-label-x"))               # never allowed
+            self.assertTrue(seal("zz-fake-holdout-alpha", "disc-label-x"))        # label names strict everywhere
+            self.assertTrue(seal("see S9990-S9991", "disc-label-x"))             # a range over a non-allowed id
+
+
+class MalformedToolArtifactRefusal(unittest.TestCase):
+    """H3 parse robustness: a corrupt TOOL artifact is a refusal (OSError subclass caught by main), not a BATCH-FAIL."""
+
+    def test_tool_loaders_raise_the_refusal(self):
+        sp = importlib.util.spec_from_file_location("r7v_h3", os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "p3b_s5_r7_verify.py"))
+        r7v = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(r7v)
+        d = tempfile.mkdtemp(prefix="tool-art-")
+        try:
+            p = os.path.join(d, "INPUT-MANIFESTS.json")
+            open(p, "w").write("{broken")
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(p)
+            q = os.path.join(d, "READ-LOG.jsonl")
+            open(q, "w").write('{"a": 1}\n{broken\n')
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._jl(q)
+            self.assertTrue(issubclass(r7v.MalformedToolArtifact, OSError))
+            w = os.path.join(d, "WITNESS-DIGESTS.json")                    # H3HKP-REVIEW 5: wrong shape → refusal
+            open(w, "w").write("[1, 2]")
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(w)
+            b = os.path.join(d, "R7-PLAN.json")                            # non-UTF-8 → refusal
+            open(b, "wb").write(b'{"a": "\xff\xfe"}')
+            with self.assertRaises(r7v.MalformedToolArtifact):
+                r7v._js(b)
+            g = os.path.join(d, "file-reading-records.jsonl")              # agent file: non-UTF-8 → [PARSE]
+            open(g, "wb").write(b'{"source_id": "S1"}\n\xff\xfe\n')
+            F = []
+            out = r7v._jl_agent(g, F, "R7-E R1: file-reading-records.jsonl")
+            self.assertTrue([f for f in F if "[PARSE]" in f])
+            self.assertIsInstance(out, list)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_read_jsonl_non_object_lines_are_parse_errors(self):
+        d = tempfile.mkdtemp(prefix="objs-")
+        try:
+            p = os.path.join(d, "objects.jsonl")
+            open(p, "w").write('{"working_label": "a"}\n7\n"text"\n[1]\n')
+            out = v.read_jsonl(p)
+            self.assertEqual(sum(1 for r in out if "__parse_error__" in r), 3)
+            self.assertTrue(all(isinstance(r, dict) for r in out))
+            q = os.path.join(d, "register.jsonl")                    # H3HKP-RECHECK: undecodable text stays scannable
+            open(q, "wb").write(b'{"x": "S9990 \xff"}\n')
+            bad = v.read_jsonl(q)
+            self.assertIn("S9990", bad[0]["__raw__"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+class DuplicateKeysRow8(unittest.TestCase):
+    """B3 / G1.5 row 8 (CONTRACT-WINS, G-LOG-0111): no key may occur twice in one JSON object (no last-wins). In an
+    agent file-reading-records.jsonl a duplicate is an R7-E [PARSE] failure; in the object, register and P1-gap files
+    read by the verifier at R7 it is a SCHEMA parse error. Revisions <= 6 keep the historical reader (last-wins)."""
+    DUP = '{"source_id": "S1", "facts": [{"fact_id": "F1", "fact_id": "F2"}]}\n'
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="dupkey-")
+
+    def tearDown(self):
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def r7v(self):
+        sp = importlib.util.spec_from_file_location("r7v_dup", os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "p3b_s5_r7_verify.py"))
+        m = importlib.util.module_from_spec(sp)
+        sp.loader.exec_module(m)
+        return m
+
+    def test_frr_duplicate_key_is_a_parse_failure_and_the_line_is_dropped(self):
+        g = os.path.join(self.d, "file-reading-records.jsonl")
+        open(g, "w").write('{"source_id": "S2", "facts": []}\n' + self.DUP + '{"source_id": "S1", "source_id": "S3"}\n')
+        F = []
+        out = self.r7v()._jl_agent(g, F, "R7-E R1: file-reading-records.jsonl")
+        self.assertEqual(F, ["R7-E R1: file-reading-records.jsonl line 2: duplicate key [PARSE]",
+                             "R7-E R1: file-reading-records.jsonl line 3: duplicate key [PARSE]"])
+        self.assertEqual(out, [{"source_id": "S2", "facts": []}])
+
+    def test_read_jsonl_duplicate_key_only_when_asked(self):
+        p = os.path.join(self.d, "objects.jsonl")
+        open(p, "w").write('{"working_label": "a"}\n{"working_label": "a", "working_label": "b"}\n')
+        out = v.read_jsonl(p, no_dup=True)
+        self.assertEqual(out[0], {"working_label": "a"})
+        self.assertEqual(out[1]["__parse_error__"], "objects.jsonl:2: duplicate key")
+        hist = v.read_jsonl(p)                                       # revisions <= 6: unchanged (last-wins)
+        self.assertEqual(hist[1], {"working_label": "b"})
+
+
+class TestPlanDerived(unittest.TestCase):
+    """B1 (G-LOG-0111; G1.5 table D-7, package v4.1 §3 H1 row 74): the verifier hashes the canonical JSON of the §13.10a
+    test-plan fields already in the register record. `test_plan_sha256` is no longer an agent-required field: an
+    agent-written value is ignored (neither required nor compared). Synthetic records only."""
+    RID = "OB9001-R7:OB9001:1001"
+
+    def rec(self, **kw):
+        r = {"rs_id": self.RID, "kind": "HYPOTHESIS", "lifecycle_stage": "TEST-DEFINED", "statement": "synthetic claim X",
+             "claim_type": "STRUCTURAL", "competing_hypotheses": ["synthetic rival Y"],
+             "contradicting_evidence": [{"population": "P", "method": "LEXICAL", "search_terms": ["t"], "termination_bound": 3}],
+             "falsification_condition": "one counterexample in P", "temporal_scope": "ACROSS-TIME",
+             "research_time": "2026-10-01T00:00:00Z"}
+        r.update(kw)
+        return r
+
+    def test_test_defined_record_without_the_field_passes_g09(self):
+        F, h = v.test_plan_check(self.RID, self.rec())
+        self.assertEqual(F, [])
+        self.assertRegex(h, r"^[0-9a-f]{64}$")
+
+    def test_agent_written_value_is_ignored(self):
+        _, want = v.test_plan_check(self.RID, self.rec())
+        for agent in ("not-a-hash", "0" * 64, want):
+            F, h = v.test_plan_check(self.RID, self.rec(test_plan_sha256=agent))
+            self.assertEqual((F, h), ([], want), agent)
+
+    def test_computed_hash_is_deterministic_and_covers_only_the_plan(self):
+        r = self.rec()
+        h = v.test_plan_sha256(r)
+        self.assertEqual(h, v.test_plan_sha256(dict(reversed(list(r.items())))))          # key order is irrelevant
+        plan = {k: r[k] for k in v.TEST_PLAN + v.TEST_PLAN_OPTIONAL if k in r}
+        self.assertEqual(h, hashlib.sha256(c.canon(plan).encode("utf-8")).hexdigest())
+        self.assertEqual(h, v.test_plan_sha256(self.rec(research_time="2027-01-01T00:00:00Z")))   # not a plan field
+        self.assertNotEqual(h, v.test_plan_sha256(self.rec(statement="synthetic claim Z")))
+        self.assertNotEqual(h, v.test_plan_sha256(self.rec(counterexample_search={"population": "P", "method": "LEXICAL"})))
+
+    def test_record_missing_the_test_plan_fields_still_fails(self):
+        r = self.rec()
+        del r["statement"], r["temporal_scope"]
+        F, h = v.test_plan_check(self.RID, r)
+        self.assertIsNone(h)
+        self.assertEqual(len(F), 1)
+        self.assertTrue(F[0].startswith(f"G-09 {self.RID}: TEST-DEFINED without the §13.10a test-plan fields"), F)
+        self.assertIn("statement", F[0])
+        self.assertIn("temporal_scope", F[0])
+
+    def test_plan_scope_is_the_rev3_profile_kinds(self):
+        """Review finding 1: rev3 puts the test plan in the HYPOTHESIS / STRUCTURE-CANDIDATE profile (schema E
+        "profile (HYPOTHESIS / STRUCTURE-CANDIDATE)", §13.6 table, §13.10 'every HYPOTHESIS, STRUCTURE-CANDIDATE and
+        THEORY-CANDIDATE'); another kind at TEST-DEFINED carries no plan and is not failed for lacking one."""
+        sc = self.rec(kind="STRUCTURE-CANDIDATE")
+        del sc["statement"]
+        self.assertEqual(len(v.test_plan_check(self.RID, sc)[0]), 1)
+        self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "kind": "OBSERVATION",
+                                                      "lifecycle_stage": "TEST-DEFINED"}), ([], None))
+
+    def test_below_test_defined_has_no_plan(self):
+        self.assertEqual(v.test_plan_check(self.RID, {"rs_id": self.RID, "lifecycle_stage": "HYPOTHESIS-STATED"}), ([], None))
+
+
+class B4G12Rows10And11b(unittest.TestCase):
+    """B4 / G1.5 rows 10 (CODE-WINS) and 11b (CONTRACT-WINS), G-LOG-0111: at R7 G-12 loads the ONE pointer list of
+    Reconstruction (POINTER ∪ POINTER7, case-insensitive, whitespace-normalized), searches both rsid forms on the full
+    text, keeps the research_time ban and the >= 40-character statement rule, and strips ONLY anchored quotes."""
+    PH = "see the register entry"
+    TLQ = ("timeline", 0, "states", "quote")
+    ST = "a register statement of the batch that is long enough to count"
+    PTR = "G-12 lab: pointer phrase in layer A outside an anchored quote"
+    RID = "G-12 lab: register id in layer A (full text"
+    STM = "G-12 lab: register statement text in a layer-A field outside an anchored quote"
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, SCRIPTS)
+        import p3b_s5_r7_reconstruction as C
+        cls.C = C
+
+    def o(self, q=None, **extra):
+        return dict({"working_label": "lab", "timeline": [{"source_id": "S0001", "states": {"epistemic_class": "SOURCE",
+                                                                                            "quote": q or self.PH}}]},
+                    **extra)
+
+    def g12(self, o, anchored=frozenset(), statements=()):
+        return v.g12_layer_a_r7(o, "lab", "B-R7", "B", [" ".join(s.split()) for s in statements], anchored, self.C)
+
+    def has(self, F, needle):
+        return [x for x in F if x.startswith(needle)]
+
+    def test_union_equals_both_old_lists(self):
+        phrases = ("see register", "see the register", "research register", "research-register", "register record",
+                   "register id", "register entry", "rs_id", "rs-id", "rs id", "rsid", "cf register", "cf. register",
+                   "cf the register", "cf. the register", "register OBSERVATION", "register GAP",
+                   "register SUGGESTION-RESEARCH", "register METHODOLOGICAL-DEFICIENCY", "Register Hypothesis",
+                   "registered", "the register", "registry id", "see registers", "cf. registry")
+        for p in phrases:
+            self.assertEqual(bool(self.C.POINTER_R7.search(p)), bool(v.POINTER.search(p) or self.C.POINTER7.search(p)), p)
+
+    def test_anchored_quote_with_a_pointer_phrase_passes(self):
+        self.assertEqual(self.g12(self.o(), {self.TLQ}), [])
+
+    def test_the_same_phrase_unanchored_fails(self):
+        self.assertTrue(self.has(self.g12(self.o()), self.PTR))
+
+    def test_a_quote_key_at_a_non_anchored_location_fails(self):
+        o = self.o(absences={"formal": {"resolution": "ESCALATED", "supplied_by": {"source_id": "S0001", "quote": self.PH}}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}), self.PTR))
+        o = self.o(status_basis={"x": {"quote": self.PH}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}), self.PTR))
+
+    def test_any_other_field_fails(self):
+        self.assertTrue(self.has(self.g12(self.o(note=self.PH), {self.TLQ}), self.PTR))
+
+    def test_union_and_whitespace_normalization(self):
+        for t in ("cf. register", "rs-id 4", "research-register", "see\nthe   register", "register\tOBSERVATION"):
+            self.assertTrue(self.has(self.g12(self.o(note=t), {self.TLQ}), self.PTR), repr(t))
+
+    def test_rsid_both_forms_on_the_full_text_even_in_an_anchored_quote(self):
+        for q in ("B:3", "B#3", "B-R7:B:4"):
+            self.assertTrue(self.has(self.g12(self.o(q), {self.TLQ}), self.RID), q)
+            self.assertTrue(self.has(self.g12(self.o(note=q), {self.TLQ}), self.RID), q)
+
+    def test_research_time_ban_kept(self):
+        self.assertEqual(self.has(self.g12(self.o(research_time="2026"), {self.TLQ}), "G-12 lab: research_time"),
+                         ["G-12 lab: research_time in a layer-A record"])
+
+    def test_register_statement_rule_restricted_to_anchored_quotes(self):
+        self.assertEqual(self.g12(self.o(self.ST), {self.TLQ}, [self.ST]), [])
+        self.assertTrue(self.has(self.g12(self.o(self.ST), set(), [self.ST]), self.STM))
+        o = self.o("x", absences={"formal": {"resolution": "ESCALATED", "supplied_by": {"quote": self.ST}}})
+        self.assertTrue(self.has(self.g12(o, {self.TLQ}, [self.ST]), self.STM))
+        self.assertTrue(self.has(self.g12(self.o("x", note=f"  {self.ST}  "), {self.TLQ}, [self.ST]), self.STM))
+
+    def test_strip_quotes_unchanged_for_earlier_revisions(self):
+        o = self.o(note="n", absences={"formal": {"supplied_by": {"quote": self.PH}}})
+        self.assertNotIn(self.PH, json.dumps(v.strip_quotes(o)))
+
+    def test_review_2a_format_characters_do_not_hide_a_phrase(self):
+        for t in ("see​register", "see‍the register", "regis­ter id"):
+            self.assertTrue(self.has(self.g12(self.o(note=t), {self.TLQ}), self.PTR), repr(t))
+
+    def test_review_1_undetermined_anchoring_is_never_a_failure(self):
+        und = []
+        F = v.g12_layer_a_r7(self.o(), "lab", "B-R7", "B", [], {self.TLQ}, self.C, undetermined={self.TLQ}, und_out=und)
+        self.assertEqual(F, [])
+        self.assertTrue(self.has(und, self.PTR))
+        und = []
+        F = v.g12_layer_a_r7(self.o(self.ST), "lab", "B-R7", "B", [self.ST], {self.TLQ}, self.C,
+                             undetermined={self.TLQ}, und_out=und)
+        self.assertEqual(F, [])
+        self.assertTrue(self.has(und, self.STM))
+        und = []                                            # definite (outside the six locations): F, never U
+        F = v.g12_layer_a_r7(self.o(note=self.PH), "lab", "B-R7", "B", [], {self.TLQ}, self.C,
+                             undetermined={self.TLQ}, und_out=und)
+        self.assertTrue(self.has(F, self.PTR))
+        self.assertFalse(self.has(und, self.PTR))
+        und = []                                            # register ids: definite on the full text
+        F = v.g12_layer_a_r7(self.o("B#3"), "lab", "B-R7", "B", [], {self.TLQ}, self.C, undetermined={self.TLQ},
+                             und_out=und)
+        self.assertTrue(self.has(F, self.RID))
+        self.assertEqual(und, [])
+
+    def test_review_6_fid_test_uses_the_anchored_strip_at_r7(self):
+        FID_NEEDLE = "G-01 lab: F-id "
+        o = self.o("F0007 cited", status_basis={"x": {"quote": "F0008"}})
+        F = v.fid_layer_a_r7(o, "lab", {self.TLQ}, self.C)
+        self.assertEqual(len(F), 1, F)
+        self.assertTrue(F[0].startswith(FID_NEEDLE) and "F0008" in F[0] and "outside an anchored quote" in F[0])
+        self.assertEqual(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", {self.TLQ}, self.C), [])
+        self.assertEqual(len(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", set(), self.C)), 1)
+        self.assertEqual(len(v.fid_layer_a_r7(self.o("x", note="F0009"), "lab", {self.TLQ}, self.C)), 1)
+        und = []
+        self.assertEqual(v.fid_layer_a_r7(self.o("F0007 cited"), "lab", {self.TLQ}, self.C, undetermined={self.TLQ},
+                                          und_out=und), [])
+        self.assertEqual(len(und), 1)
+        self.assertIsNone(v.FID.search(json.dumps(v.strip_quotes(o))))           # revisions <= 6: unchanged
 
 
 if __name__ == "__main__":

@@ -762,7 +762,7 @@ class EndToEnd(Base):
     def prompts(self, w):
         ctx = O._context(B, w.root)
         return {run: O.render_prompt(run, B, ctx["plan"], {"entries": []}, "/abs/p3b_read_source.py", "0" * 40, w.root,
-                                     slice_text=ctx["slices"][lab])
+                                     slice_text=ctx["slices"][lab], model_id=O.V.MODEL_IDS[-1])
                 for run, (lab, _, _) in sorted(ctx["owners"].items())}
 
     def test_failed_x_retire_new_attempt_prepared_prompts_identical(self):

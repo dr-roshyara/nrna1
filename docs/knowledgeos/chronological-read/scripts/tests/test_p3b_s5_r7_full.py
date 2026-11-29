@@ -445,7 +445,7 @@ class DC3DecidedBinary(R7):
         st["readlog_mut"] = lambda run, rows: [x for x in rows if x["source_ids"] != [s]] if run == sgl else rows
         for r in st["records"][sgl]:
             if r["source_id"] == s:
-                r.update(reading_state="NOT-CONSUMED", ack_tokens=[], facts=[])
+                r.update(reading_state="NOT-CONSUMED", facts=[])          # no ack_tokens: closed record (B3 row 7a)
         o = obj(st, SGL_LAB)
         for d in o.get("stage2_dispositions") or []:
             if d.get("source_id") == s:
@@ -643,12 +643,39 @@ class Evidence(R7):
             o["timeline_summary"]["current_lifecycle"] = "SUPERSEDED (fixture)"
         self.fails(m, "E", "claim lifecycle:")
 
-    def test_T17_claim_evidence_repointed(self):
+    def test_H3_malformed_reading_records_fail_cleanly(self):
+        """H3 parse robustness: a malformed line in an agent's file-reading-records.jsonl is a coded R7-E failure."""
         def m(st):
             sgl = runs(st)[3]
-            for cid in st["claims"][sgl]:
-                st["claims"][sgl][cid] = [{"run": sgl, "source_id": "S0000", "fact_id": "F999"}]
-        self.fails(m, "E", "has no valid evidence path")
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write("{not json\n")
+        self.fails(m, "E", "[PARSE]")
+
+    def test_H3_non_object_reading_record_fails_cleanly(self):
+        """H3: a JSON line that parses but is not an object reaches S1/facts only after filtering (no exception)."""
+        def m(st):
+            sgl = runs(st)[3]
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write('["not", "an", "object"]\n')
+        self.fails(m, "E", "[PARSE]")
+
+    def test_T17_fact_on_unwitnessed_bytes_cannot_satisfy_a_claim(self):
+        """T17 re-expressed for H1(c) (no agent claim map): a fact whose quote is not on a page witnessed by its owning
+        run cannot satisfy a claim; the verifier's own search reports UNANCHORED."""
+        def m(st):
+            sgl = runs(st)[3]
+            for rec in st["records"][sgl]:
+                for f in rec.get("facts") or []:
+                    f["quote"] = "a sentence that occurs on no witnessed page"
+        body = self.fails(m, "E", "has no valid evidence path")
+        self.assertTrue(any("UNANCHORED" in x for x in body["failures"]))
+
+    def test_H1c_claim_matches_reported_for_audit(self):
+        body = self.passes()
+        self.assertTrue(body["claim_matches"])
+        for lab, ms in body["claim_matches"].items():
+            for cid, (run, sid, fid) in ms.items():
+                self.assertTrue(run and sid and fid is not None, (lab, cid))
 
     def test_T29_quote_on_unwitnessed_pages(self):
         def m(st):
@@ -745,12 +772,54 @@ class Reconstruction(R7):
         self.passes(st=st)
 
     def test_T45_T74_lateness_without_established_precedence(self):
+        """B2 / D-5 (V29-PENDING OPEN 3, A-47): later_* are candidates; an entry without verifier-derived ESTABLISHED
+        precedence is filtered and reported (derived_positions), the batch passes."""
+        got = {}
+
         def m(st):
             o = obj(st, SGL_LAB)
             p = next(x for x in o["timeline"] if x["change_vs_previous"] == "EXTENDS")
             p["date_applies_to_file"] = "NOT-CONFIRMED"
             o["timeline_summary"]["later_refinement"] = [p["source_id"]]
-        self.fails(m, "R", "without ESTABLISHED precedence")
+            got["sid"] = p["source_id"]
+        body = self.passes(mutate=m)
+        dp = body["derived_positions"][SGL_LAB]
+        self.assertEqual(dp["later_dropped"]["later_refinement"], [got["sid"]])
+        self.assertEqual(dp["timeline"][got["sid"]], "UNDATED")
+
+    def test_D5_derived_positions_reported_on_the_positive_control(self):
+        body = self.passes()
+        self.assertTrue(body["derived_positions"])
+        for lab, dp in body["derived_positions"].items():
+            self.assertEqual(set(dp), {"timeline", "superseded_by_sources", "later_dropped"}, lab)
+
+    def test_D6_agent_edge_class_absent_passes_stray_one_fails_row_7a(self):
+        """D-6 + B3 row 7a (G-LOG-0111): the agent writes no edge_class (the positive control carries none); a stray
+        edge_class is an unknown key of the closed dependency_edges[*] element → R7-U."""
+        def m(st):
+            for o in st["ctx"]["objs"]:
+                for e in o.get("dependency_edges") or []:
+                    e.pop("edge_class", None)
+        self.passes(mutate=m)
+
+        def bad(st):
+            e = next(e for o in st["ctx"]["objs"] for e in o.get("dependency_edges") or [])
+            e["edge_class"] = "R1-STRUCTURAL"
+        self.fails(bad, "U", "unknown key(s) in a closed element (row 7a)")
+
+    def test_row19_rejected_by_non_retracts_member_not_whole(self):
+        """B2 / row 19: the direct check fires for a rejected_by member whose point is NOT RETRACTS (no claim says
+        whole) when its source is not WHOLE-FILE."""
+        def m(st):
+            o = obj(st, SGL_LAB)
+            s = o["timeline"][1]["source_id"]
+            o["timeline_summary"]["rejected_by"] = [s]
+            sgl = runs(st)[3]
+            for r in st["records"][sgl]:
+                if r["source_id"] == s:
+                    r["reading_state"] = "READ-PARTIAL"
+            o["escalations"].append({"field": "reading", "reason": "CONTRACT-DEVIATION", "detail": f"{s} read partially"})
+        self.fails(m, "E", "lacks WHOLE-FILE with complete witnessed coverage (row 19")
 
     def test_T46_T47_T48_contradiction_target(self):
         other = obj(contra(), REV_LAB)["timeline"][0]["source_id"]                     # a point of ANOTHER object
@@ -810,6 +879,170 @@ class Reconstruction(R7):
                         f["quote"] = f["quote"].upper()
         body = self.fails(m, "E", "quote not anchored", st=st)
         self.assertEqual(body["predicates"]["R"], "T")
+
+
+class B3Wiring(R7):
+    """B3 (G-LOG-0111): the new CONTRACT-WINS checks reach the production verifier's R7 path."""
+
+    def test_row34_and_31a_object_checks_fail_U(self):
+        self.fails(lambda st: obj(st, SGL_LAB).update(analysis_date="1 Oct 2026"), "U", "analysis_date is not YYYY-MM-DD")
+        self.fails(lambda st: obj(st, SGL_LAB).update(track_composition={"TRACK-Z": 1}), "U", "(row 31d)")
+
+    def test_register_checks_fail_U(self):
+        def m(st):
+            for r in st["ctx"]["reg"]:
+                r["research_time"] = "yesterday"
+        self.assertTrue(base()["ctx"]["reg"])
+        self.fails(m, "U", "research_time is not an ISO-8601 datetime (row 34)")
+
+    def annex_e(self, o):
+        import p3b_s5_r7_orchestrate as O
+        o["author_role"] = O.EMPTY_AUTHOR_ROLE
+        o["generation_parameters"] = {"producer": O.EMPTY_PRODUCER, "producer_sha256": "0" * 64,
+                                      "rule": O.EMPTY_OBJECT_V1, "mode": O.EMPTY_MODE}
+
+    def test_row34_annex_e_role_on_the_empty_label_passes(self):
+        self.passes(mutate=lambda st: self.annex_e(obj(st, FX.EMPTY_LAB)))
+
+    def test_row34_annex_e_role_on_a_non_empty_label_fails_U(self):
+        self.fails(lambda st: self.annex_e(obj(st, SGL_LAB)), "U",
+                   "the Annex E EMPTY-object author_role on a label whose plan path is not EMPTY (row 34)")
+
+    def test_row8_frr_duplicate_key_fails_E_parse(self):
+        def m(st):
+            sgl = runs(st)[3]
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, sgl, "file-reading-records.jsonl"),
+                                                       "a", encoding="utf-8").write('{"source_id": "S0001", "source_id": "S0002"}\n')
+        self.fails(m, "E", "duplicate key [PARSE]")
+
+    def test_row7a_frr_record_closed_fails_E(self):
+        def m(st):
+            sgl = runs(st)[3]
+            st["records"][sgl][0]["ack_tokens"] = ["ACK-000000000000"]
+        self.fails(m, "E", "file-reading record: 1 unknown key(s) in a closed element (row 7a)")
+
+    def test_row37_pair_check_quote_not_witnessed_fails_E(self):
+        def m(st):
+            for recs in st["records"].values():
+                for r in recs:
+                    for ck in r.get("pair_evidence_checks") or []:
+                        ck["quote"] = "a sentence that no witnessed page carries"
+        self.assertTrue(any(ck for recs in base()["records"].values() for r in recs for ck in r["pair_evidence_checks"]))
+        self.fails(m, "E", "quote not anchored on a page witnessed by the owning run (row 37)")
+
+    def test_row8_assembly_duplicate_key_is_a_schema_parse_error(self):
+        def m(st):
+            st["post"] = lambda root, adir, info: open(os.path.join(root, U.LEDGER, FX.R7, "register.jsonl"), "a",
+                                                       encoding="utf-8").write('{"rs_id": "x", "rs_id": "y"}\n')
+        body = FX.verify(base(), m)
+        self.assertTrue(any(x.startswith("SCHEMA parse register.jsonl:") and x.endswith(": duplicate key")
+                            for x in body["failures"]))
+
+
+class B4LayerAPointers(R7):
+    """B4 / G1.5 rows 10, 11, 11b (G-LOG-0111) through the production verifier: a pointer phrase that the source itself
+    carries may be quoted at an anchored quote location (S3 and G-12 skip that value only); the same phrase anywhere
+    else, or in a quote the verifier does not anchor, fails both; register ids fail on the full text."""
+    PH = "see the register entry"
+    PTR = "pointer phrase in layer A outside an anchored quote"
+    STATE = None
+
+    def st_phrase(self):
+        if B4LayerAPointers.STATE is None:
+            s = obj(base(), SGL_LAB)["timeline"][0]["source_id"]
+            unit = f"synthetic {s} {FX.marker(s)} {self.PH}; ref {FX.OB}#3; cites F0007\n"
+            raw = (unit * (3000 // len(unit) + 1)).encode("utf-8")
+
+            def mut(ctx, plan):
+                o = next(x for x in ctx["objs"] if x["working_label"] == SGL_LAB)
+                o["timeline"][0]["states"]["quote"] = self.PH
+            B4LayerAPointers.STATE = (FX.base(pre_obj_mut=mut, overrides={s: raw}), s)
+        return B4LayerAPointers.STATE
+
+    def tagged(self, body, tag, needle):
+        return [x for x in body["failures"] if x.startswith(tag) and needle in x]
+
+    def test_anchored_quote_carrying_a_pointer_phrase_passes(self):
+        st, s = self.st_phrase()
+        self.assertEqual(obj(st, SGL_LAB)["timeline"][0]["states"]["quote"], self.PH)
+        self.passes(st=st)
+
+    def test_the_same_phrase_unanchored_fails_G12_and_S3(self):
+        def m(st):
+            obj(st, SGL_LAB)["timeline"][0]["states"]["quote"] = self.PH      # default bytes: not in the source
+        body = self.fails(m, "R", self.PTR)
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_the_phrase_under_a_non_anchored_quote_key_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": self.PH})
+        self.assertTrue(obj(st, SGL_LAB)["absences"])
+        body = self.fails(m, "R", self.PTR, st=st)
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_register_id_hash_form_in_an_anchored_quote_fails_on_the_full_text(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            obj(x, SGL_LAB)["timeline"][0]["states"]["quote"] = f"ref {FX.OB}#3"
+        body = self.fails(m, "R", "register id in layer A (full text", st=st)
+        self.assertTrue(self.tagged(body, "G-12 ", "register id in layer A (full text"))
+        self.assertTrue(self.tagged(body, "R7-R S3 ", "register id in layer A (full text"))
+
+    # B4 review fixes: finding 1 (W = U: anchoring cannot be evaluated) and finding 6 (G-01 F-ids at R7)
+    def no_archive(self, x):
+        x["no_archive"] = True
+
+    def undetermined(self, st, mutate):
+        body = FX.verify(st, mutate)
+        self.assertEqual(body["result"], "BATCH-UNDETERMINED", [x[:160] for x in body["failures"][:8]])
+        return body
+
+    def test_review_1_no_archive_anchored_location_phrase_is_undetermined(self):
+        st, s = self.st_phrase()
+        body = self.undetermined(st, self.no_archive)
+        self.assertFalse([x for x in body["failures"] if self.PTR in x])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): G-12 ") and self.PTR in n])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): R7-R S3 ") and self.PTR in n])
+        self.assertEqual(body["predicates"]["R"], "U")
+
+    def test_review_1_no_archive_phrase_outside_the_six_locations_still_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            self.no_archive(x)
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": self.PH})
+        body = FX.verify(st, m)
+        self.assertEqual(body["result"], "BATCH-FAIL")
+        self.assertTrue(self.tagged(body, "G-12 ", self.PTR) and self.tagged(body, "R7-R S3 ", self.PTR))
+
+    def test_review_6_fid_in_an_anchored_quote_passes_and_is_undetermined_without_witness(self):
+        st, s = self.st_phrase()
+        q = lambda x: obj(x, SGL_LAB)["timeline"][0]["states"].update(quote="cites F0007")
+        self.passes(st=st, mutate=q)
+        body = self.undetermined(st, lambda x: (q(x), self.no_archive(x)))
+        self.assertFalse([x for x in body["failures"] if x.startswith("G-01 ")])
+        self.assertTrue([n for n in body["notes"] if n.startswith("UNDETERMINED (no witness): G-01 ")])
+
+    def test_review_6_fid_under_a_non_anchored_quote_key_fails(self):
+        st, s = self.st_phrase()
+
+        def m(x):
+            o = obj(x, SGL_LAB)
+            dim = sorted(o["absences"])[0]
+            o["absences"][dim] = dict(o["absences"][dim], resolution="ESCALATED",
+                                      supplied_by={"source_id": s, "quote": "cites F0007"})
+        body = FX.verify(st, m)
+        self.assertEqual(body["result"], "BATCH-FAIL")
+        self.assertTrue(self.tagged(body, "G-01 ", "outside an anchored quote"))
 
 
 if __name__ == "__main__":

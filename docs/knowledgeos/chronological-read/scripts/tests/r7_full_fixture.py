@@ -98,7 +98,7 @@ def sanitize(o, L):
                                  current_lifecycle="ACTIVE (baseline fixture)")
     o["superseded_by_sources"] = []
     for ed in o.get("dependency_edges") or []:
-        ed["edge_class"] = "R1-STRUCTURAL"
+        ed.pop("edge_class", None)                       # B3 row 7a / D-6: no agent edge_class (closed element)
         ed["source_id"] = sorted(rows)[0]
         ed["quote"] = marker(ed["source_id"])
     o["census_reading_disagreements"] = [dict(x, quote=marker(x["source_id"])) for x in o.get("census_reading_disagreements") or []
@@ -174,8 +174,8 @@ def base(pre_obj_mut=None, overrides=None):
         o = next(x for x in ctx["objs"] if x["working_label"] == lab)
         reading = [r for r, d in L["runs"].items() if d["role"] in ("UNIT", "SINGLE")]
         owner_of = {s: r for r in reading for s in L["runs"][r]["files"]}
-        recs = {r: {s: {"source_id": s, "reading_state": "WHOLE-FILE", "ack_tokens": toks(s), "facts": [],
-                        "pair_evidence_checks": []} for s in L["runs"][r]["files"]} for r in reading}
+        recs = {r: {s: {"source_id": s, "reading_state": "WHOLE-FILE", "facts": [],          # B3 row 7a: closed
+                        "pair_evidence_checks": []} for s in L["runs"][r]["files"]} for r in reading}    # (no ack_tokens)
         cmap, n = {}, 0
         for cl in U.claims(REG, o):
             s = cl["source"]
@@ -219,9 +219,8 @@ def run_outputs(st):
                 files[f"{U.LEDGER}/{run}/objects.jsonl"] = json.dumps(o, sort_keys=True, ensure_ascii=False) + "\n"
                 files[f"{U.LEDGER}/{run}/register.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in reg)
                 files[f"{U.LEDGER}/{run}/p1-gap.jsonl"] = "".join(json.dumps(x, sort_keys=True) + "\n" for x in gap)
-                files[f"{U.LEDGER}/{run}/claim-evidence.json"] = json.dumps(st["claims"].get(run, {}), sort_keys=True)
-                files[f"{U.LEDGER}/{run}/S3-LINT.json"] = json.dumps(
-                    st.get("lint_override", {}).get(run) or {"result": "PASS", "records_sha256": U.sha(U.canon([o] + reg + gap))})
+                # H1(b)/(c): no S3-LINT.json and no claim-evidence.json (not agent writes; the verifier runs S3 and
+                # searches the facts itself). st["claims"] stays as the fixture's own record of the intended support.
             out[run] = files
     return out
 

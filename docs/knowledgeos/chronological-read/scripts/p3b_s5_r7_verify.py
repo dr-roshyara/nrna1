@@ -12,9 +12,13 @@ Theory object. Called by p3b_s5_verify.verify for contract revision 7.
 import importlib.util
 import json
 import os
+import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 CR = os.path.dirname(_HERE)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (one shared instance: report `evaluated`, G-LOG-0110 H4)
 
 
 def _load(name):
@@ -52,18 +56,95 @@ def _value(fails, undetermined=False):
     return "F" if fails else ("U" if undetermined else "T")
 
 
+class MalformedToolArtifact(OSError):
+    """H3 parse robustness (G-LOG-0110): a tool artifact (plan, INPUT-MANIFESTS, R7-PROVENANCE, WITNESS-DIGESTS,
+    READ-LOG) that does not parse is an integrity refusal (class S), surfaced through the verifier's refusal path
+    (main catches OSError) — never a retirable BATCH-FAIL and never a raw exception."""
+
+
+def _tool_refusal(path, why):
+    return MalformedToolArtifact(f"tool artifact {os.path.basename(path)} does not parse ({why})")
+
+
 def _jl(path):
+    """A TOOL-written JSONL artifact: every line a JSON object, UTF-8; anything else is a refusal (class S)."""
     if not path or not os.path.isfile(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(x) for x in f if x.strip()]
+    try:
+        with open(path, encoding="utf-8") as f:
+            out = [json.loads(x) for x in f if x.strip()]
+    except json.JSONDecodeError as e:
+        raise _tool_refusal(path, e.msg) from None
+    except UnicodeDecodeError:
+        raise _tool_refusal(path, "not UTF-8") from None
+    if any(not isinstance(x, dict) for x in out):
+        raise _tool_refusal(path, "a line is not a JSON object")
+    return out
 
 
 def _js(path):
+    """A TOOL-written JSON artifact: a JSON object, UTF-8; anything else is a refusal (class S)."""
     if not path or not os.path.isfile(path):
         return None
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, encoding="utf-8") as f:
+            out = json.load(f)
+    except json.JSONDecodeError as e:
+        raise _tool_refusal(path, e.msg) from None
+    except UnicodeDecodeError:
+        raise _tool_refusal(path, "not UTF-8") from None
+    if not isinstance(out, dict):
+        raise _tool_refusal(path, "not a JSON object")
+    return out
+
+
+class _DuplicateKey(ValueError):
+    pass
+
+
+def _no_dup(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise _DuplicateKey(k)
+        out[k] = v
+    return out
+
+
+class _NonFinite(ValueError):
+    pass
+
+
+def _no_nonfinite(name):
+    """json parse_constant: NaN, Infinity and -Infinity are not JSON values of an agent line (C3; §3.5 ALL ·
+    (line format))."""
+    raise _NonFinite(name)
+
+
+def _jl_agent(path, F, tag):
+    """H3: an AGENT-authored JSONL file; a line that does not parse (JSON or UTF-8) is a coded failure (F), never an
+    exception. Non-object lines are returned and reported by E.record_violations. B3 (G1.5 row 8, G-LOG-0111): a key
+    that occurs twice in any object of a line is a [PARSE] failure too (no last-wins); the line is dropped. C3
+    (G-LOG-0110/0111; §3.5 ALL · (line format)): NaN / Infinity / -Infinity is a [PARSE] failure; the line is dropped."""
+    if not path or not os.path.isfile(path):
+        return None
+    out = []
+    with open(path, "rb") as f:
+        for n, raw in enumerate(f, 1):
+            if not raw.strip():
+                continue
+            EVC.add("E.agent_lines_parsed")
+            try:
+                out.append(json.loads(raw.decode("utf-8"), object_pairs_hook=_no_dup, parse_constant=_no_nonfinite))
+            except _DuplicateKey:
+                F.append(f"{tag} line {n}: duplicate key [PARSE]")
+            except _NonFinite:
+                F.append(f"{tag} line {n}: NaN or Infinity [PARSE]")
+            except UnicodeDecodeError:
+                F.append(f"{tag} line {n}: not UTF-8 [PARSE]")
+            except json.JSONDecodeError:
+                F.append(f"{tag} line {n}: malformed JSON [PARSE]")
+    return out
 
 
 def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_records, resolver_factory, files_meta,
@@ -104,6 +185,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
                 [(e.get("category"), e.get("path")) for e in m.get("entries") or []]:
             FU.append(f"R7-U inputs {run}: the frozen input manifest ≠ the Universe derivation of I(run)")
         for e in m.get("entries") or []:
+            EVC.add("U.input_manifest_entries")
             p = os.path.join(root, e.get("path") or "")
             if not os.path.isfile(p):          # RC-03 (G-LOG-0092): an absent file is a failed check, never a skipped one
                 FU.append(f"R7-U inputs {run}: {e.get('path')} missing at verification (frozen-integrity failure)")
@@ -114,10 +196,17 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         st_ = open(sp, encoding="utf-8").read().rstrip("\n") if os.path.isfile(sp) else None
         vt_ = open(vp, encoding="utf-8").read() if os.path.isfile(vp) else None
         if st_ is not None:
+            EVC.add("U.slice_views")
             FU += U.slice_view_violations(st_, vt_, f"{batch}/{lab}")
     by_obj = {o.get("working_label"): o for o in objs}
     for o in objs:
-        FU += U.validation_violations(o) + U.typing_violations(reg, o) + U.meta_violations(reg, o)
+        s1k = U.stage1_ledger_keys(slices.get(o.get("working_label")) or {}, o.get("working_label"))   # H3 (row 23)
+        FU += U.validation_violations(o) + U.typing_violations(reg, o, stage1_keys=s1k) + U.meta_violations(reg, o)
+    for r in reg_records:                              # B3 (G-LOG-0111): G1.5 rows 7a, 31b, 32a-e, 34 (register)
+        FU += U.register_violations(r, f"{batch}-R7", batch)
+    for g in gap_records:                              # B3: G1.5 row 34 (P1-gap generation_parameters); C3: §3.5
+        glab = g.get("working_label")                  # GAP · source_id, GAP · dimension (the label's slice DIMENSIONs)
+        FU += U.gap_violations(g, U.slice_dimensions(slices.get(glab) if isinstance(glab, str) else None))
     # ------------------------------------------------------------ Witness
     arch = os.path.join(archive_root or mhdr.get("r7_archive") or DEFAULT_ARCHIVE, batch)
     main_path, sub_dir, tr_dir = os.path.join(arch, "main.jsonl"), os.path.join(arch, "subagents"), os.path.join(arch, "tool-results")
@@ -137,6 +226,7 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         adir = os.path.join(ldir, f"{batch}-R7")
         cw = open(os.path.join(adir, "WITNESS.jsonl"), "rb").read() if os.path.isfile(os.path.join(adir, "WITNESS.jsonl")) else None
         cd = _js(os.path.join(adir, "WITNESS-DIGESTS.json"))
+        EVC.add("W.w7_freeze_comparisons", 2)
         if cw != wb:
             FW.append("R7-W W7: the committed WITNESS.jsonl ≠ the witness re-derived from the archive")
         if cd != dg:
@@ -147,11 +237,17 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
             if ub is None or ud is None:
                 FW.append("R7-W W7: the unit-validation witness freeze is missing")
             else:
+                EVC.add("W.w7_freeze_comparisons")
                 FW += W.monotonicity_violations(ub, wb, ud, dg)
     # ------------------------------------------------------------ Evidence + Reconstruction (per label)
     cov = E.coverage(reads)
     cov_by_label = {}
     binary_decided = {}                               # v2.6-DC3: conforming decided binaries per label (G-04 coverage)
+    claim_matches = {}                                # H1(c): {label: {claim id: [run, source, fact_id]}} for audit
+    derived_pos = {}                                  # v2.9 D-5: {label: C.derived_positions(...)} for audit
+    anchored_quotes = {}                              # v2.9 rows 11 / 11b: {label: anchored-quote paths of the object}
+    anchoring_open = {}                               # B4 review 1: {label: paths whose anchoring is open (W = U)}
+    RU = []                                           # B4 review 1: anchoring-dependent R hits under W = U (value U)
     all_logs = []
     for run in owners:
         all_logs += _jl(logical(root, f"{LEDGER}/{run}/READ-LOG.jsonl")) or []
@@ -173,25 +269,40 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         rows = set(L["row_sources"])
         claims = U.claims(reg, obj)
         final_records = [obj] + reg_by.get(lab, []) + gap_by.get(lab, [])
-        FR += C.s3_violations(final_records, lab, final or f"{batch}-R7", batch, quarantine_hits, None, layer_a={0})
+        if w_undetermined:                       # B4 review 1: W = U, anchoring cannot be evaluated — the six
+            aq = E.location_paths(obj)           # locations are stripped for the definite (F) tests and their
+            anchoring_open[lab] = set(aq)        # anchoring-dependent hits go to the undetermined channel (U)
+        else:
+            aq = E.anchored_quote_paths(obj, contents, reads, reading)   # v2.9 G1.5 rows 11 / 11b (G-LOG-0111)
+            anchoring_open[lab] = set()
+        anchored_quotes[lab] = aq                                        # G-12 (row 11b) strips only these
+        FR += C.s3_violations(final_records, lab, final or f"{batch}-R7", batch, quarantine_hits, None, layer_a={0},
+                              anchored={0: aq})
+        RU += C.s3_anchoring_undetermined(obj, lab, final or f"{batch}-R7", batch, aq, anchoring_open[lab])
         FR += C.edge_and_s2_violations(obj, rows)
         FR += C.summary_violations(obj, files_meta) + C.lifecycle_violations(obj, files_meta)
+        derived_pos[lab] = C.derived_positions(obj, files_meta)          # v2.9 D-5 / row 22: verifier-derived, reported
+        if L["path"] != "EMPTY" and obj.get("author_role") != U.AUTHOR_ROLE \
+                and obj.get("author_role") == U.annex_e_constants()[0]:   # B3 row 34: the Annex E role is tool-only
+            FU.append(f"R7-U {lab}: the Annex E EMPTY-object author_role on a label whose plan path is not EMPTY "
+                      f"(row 34)")
         if L["path"] == "EMPTY":
             FR += C.empty_violations(obj, claims)
             continue
         records_by_run, states = {}, {}
         for run in sorted(reading):
-            recs = _jl(logical(root, f"{LEDGER}/{run}/file-reading-records.jsonl")) or []
-            records_by_run[run] = recs
+            recs = _jl_agent(logical(root, f"{LEDGER}/{run}/file-reading-records.jsonl"), FE,       # H3: agent file
+                             f"R7-E {run}: file-reading-records.jsonl") or []
             FE += E.record_violations(run, set(L["runs"][run]["files"]), recs, cov, contents, reads)
-            for x in recs:
+            records_by_run[run] = E._well_formed_records(recs)          # downstream (facts, S1) sees objects only
+            for x in records_by_run[run]:
                 if x.get("source_id") in set(L["runs"][run]["files"]):
                     states[x["source_id"]] = x.get("reading_state")
         cov_by_label[lab] = {s: {"complete": v["complete"], "have": v["have"], "n": v["n"], "bad": 0}
                              for (r, s), v in cov.items() if r in reading}
         idx = E.facts_index(records_by_run, contents, reads)
-        claim_map = _js(logical(root, f"{LEDGER}/{final}/claim-evidence.json")) or {}
-        FE += E.claim_violations(claims, claim_map, idx, states, cov, reading, lab)
+        FE += E.claim_violations(claims, idx, states, cov, reading, lab,                # H1(c): verifier-side search
+                                 matches=claim_matches.setdefault(lab, {}))
         FE += E.quote_violations(obj, contents, reads, reading)
         s2f = set() if slices[lab].get("hub") else set(slices[lab].get("stage2_files") or [])     # AF-1 (G-LOG-0101)
         bdF, b_ok, b_fh = E.binary_decision_violations(obj, L.get("binary_decisions") or {}, states, reads, reading, claims,
@@ -200,16 +311,16 @@ def verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg_records, gap_r
         binary_decided[lab] = sorted(b_ok)
         FE += E.reading_rule_violations(obj, states, claims, frozenset(b_fh))
         FE += E.census_violations(obj, states, cov, idx, reading, frozenset(b_fh))
+        FE += E.rejected_by_violations(obj, states, cov, reading)                  # v2.9 G1.5 row 19: direct check
         all_recs = [x for rs in records_by_run.values() for x in rs]
         FR += C.s1_violations(slices[lab].get("p3a_pairs") or [], lab, set(L["files"]), all_recs, contents, obj, reg_by.get(lab, []))
-        lint = _js(logical(root, f"{LEDGER}/{final}/S3-LINT.json")) or {}
-        if lint.get("result") != "PASS" or lint.get("records_sha256") != U.sha(U.canon(final_records)):
-            FR.append(f"R7-R S3 {lab}: pre-submit lint report missing, not PASS, or not bound to the submitted records")
     if w_undetermined:
         # Evidence is derived from the witness: without it, E cannot be evaluated (U), never F from absent reads
         FE = []
-    preds = {"U": _value(FU), "W": _value(FW, w_undetermined), "E": _value(FE, w_undetermined), "R": _value(FR)}
+    preds = {"U": _value(FU), "W": _value(FW, w_undetermined), "E": _value(FE, w_undetermined), "R": _value(FR, bool(RU))}
     if w_undetermined:
         FW.append("R7-W UNVERIFIABLE-WITNESS: the transcript archive is absent (W = U; E = U)")
     return {"verdict": compose(preds), "predicates": preds, "failures": {"U": FU, "W": FW, "E": FE, "R": FR},
-            "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided}
+            "reads": reads, "coverage_by_label": cov_by_label, "stages": stages, "binary_decided": binary_decided,
+            "claim_matches": claim_matches, "derived_positions": derived_pos, "anchored_quotes": anchored_quotes,
+            "anchoring_open": anchoring_open, "undetermined": RU}

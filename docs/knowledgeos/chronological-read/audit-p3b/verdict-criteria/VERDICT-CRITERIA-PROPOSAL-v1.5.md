@@ -1,0 +1,451 @@
+# Scientific verdict criteria for the S-Series programme — v1.5
+
+> # ⛔ PROPOSAL — NOT APPROVED FOR EXECUTION
+
+| | |
+|---|---|
+| **Kind** | Research proposal (decision package). It defines **when** each programme-level outcome may be stated. It is not a theory, not a protocol change, not an authorization |
+| **Authority** | Drafted under G-LOG-0140 (2026-10-13): drafting and independent review only. **Nothing here is in force until a separate human act adopts it** |
+| **Version** | v1.5 applies the three minor fixes of the round-6 focused verification of v1.4 (sha256 `1a43b205995f5376…`; PASS-WITH-MINOR-FIX, no material finding). v1.4 repaired v1.3 (sha256 `bd4f3d42dc4a9f65…`) after the round-5 re-review returned NEEDS-REVISION (3 MATERIAL, 3 MINOR). v1.3 repaired v1.2 (sha256 `eca0b5500c2ca069…`) after round 4 (4 MATERIAL, 3 MINOR). v1.2 repaired v1.1 (sha256 `ae6c7e15f1d59de0…`) after round 3 (2 MATERIAL, 5 MINOR). v1.1 repaired v1 (sha256 `1839b8387dc7c0b8…`) after round 2 (5 MATERIAL, 6 MINOR). v1 repaired v0 (sha256 `009458e621cc6258…`) after round 1 (9 MATERIAL, 7 MINOR). Record: `VERDICT-CRITERIA-REVIEW.md`. Repair maps: §14 (round 1), §15 (round 2), §16 (round 3), §17 (round 4), §18 (round 5), §19 (round 6) |
+| **Inputs used** | governing documents only: OP = `prompts/S-SERIES-OPERATING-PROTOCOL.md`; ARCH = `prompts/KNOWLEDGEOS-RESEARCH-ARCHITECTURE.md` v1.2; P3b = `prompts/20260924_2311_p3b-phase1-continuation-protocol-v1.7.md`; ADD = `prompts/20260924_1625_p3b-H19-holdout-addendum-v1.5.md`; B1 = `audit-p3b/20260927_B1-EXPERIMENT-DESIGN-FREEZE-PROPOSAL.md` (Freeze 1); `research/prereg_v2.py` (frozen, G-LOG-0137); LDG = `research/RESEARCH-LEDGER.md`; TT = `audit-p3b/theory-track/THEORY-TRACK-PROTOCOL-v1.md` (DRAFT); GL = PROD `P3B-GOVERNANCE-LOG.md`; AUD = `audit-p3b/verdict-criteria/CRITICAL-PATH-AUDIT-2026-10-13-RECORD.md` |
+| **Not used** | corpus content, S5 data or outputs, ledgers, slices, witness archives, hold-out or seal-list contents, `_batch_input*` |
+| **Frozen artifacts** | unchanged. Where a criterion needs something the frozen design does not give, it is listed as a dependency (§9, §12), not added to the frozen design |
+
+Labels: **FACT** (cited), **DERIVED** (mechanical consequence of cited facts), **PROPOSAL** (new, needs a human act), **HUMAN** (a decision the documents cannot settle).
+
+---
+
+## 1. What is already authorized (FACT)
+
+| Outcome | Status in the governing documents |
+|---|---|
+| `ROBUST THEORY FOUND` | named as a legitimate outcome (OP §0 l.12; §27 l.273). **No criteria anywhere** (AUD report 1, A.4) |
+| `NO COHERENT THEORY FOUND` | same (OP l.12, l.273; LDG l.5). **No criteria** |
+| `OPEN — INSUFFICIENT EVIDENCE` | **not defined** in OP, ARCH, P3b, LDG or GL (AUD report 1, A.4). OP l.12 names only the two outcomes above. → **a PROPOSAL** needing an explicit act (V-1) |
+
+**Timing (FACT and reconciliation).** TT §9 (l.301) defers verdict criteria to the post-S5b synthesis charter of G-LOG-0028 (non-normative, GL l.596). G-LOG-0140 (a later human act) authorizes drafting the criteria now, before any S5 data. This proposal defines the decision rule only. The synthesis *method* stays with the charter. If adopted, TT §9's deferral would be superseded for the decision rule (V-6).
+
+Constraining facts:
+
+- **F1.** OP pipeline order (§13 l.151-153): … theory candidate → **independent corroboration** → canonical theory → final verdict.
+- **F2.** P3b §13.9a STATUS ∈ {SUPPORTED-IN-CORPUS, REFUTED-IN-CORPUS, UNDETERMINED-FROM-CORPUS, ROUTED-TO-GOVERNANCE}; "Absence of contradiction is never confirmation"; "'Not found' is never 'false'" (l.1370-1373). For CROSS-OBJECT findings, SUPPORTED-IN-CORPUS "is not available at freeze" (L-1, l.1365).
+- **F3.** P3b §13.9b ladder PATTERN-OBSERVED → RECURRENT → DISCRIMINATING → PREDICTIVE → THEORY-SUPPORTED. PREDICTIVE needs a confirmed H-19 prediction. Non-EMPIRICAL-GENERALIZATION claims top out at DISCRIMINATING. "No level … means 'verified' or canonical" (l.1379-1399).
+- **F4.** ARCH RA-15: A SOURCE-SUPPORTED, B RECONSTRUCTION-VALID, C THEORY-CONSISTENT, D INDEPENDENTLY CORROBORATED ("Phase 2 — and rarely"), never collapsed; "Repetition NEVER raises maturity" (l.392-424). RA-4: Layer 5 unreachable from both contexts (l.123, l.295).
+- **F5.** H-16: N_support = 2 (GL G-LOG-0041 §P, l.797).
+- **F6.** B1 §2: R2 is computed "for each pre-registered hypothesis H" (B1 l.48-50). R2-INVARIANT iff the test decision agrees and the 95% CI of the paired effect difference contains 0. R2-FRAGILE "cannot rise above EXPLORATORY". B1 §4: a candidate advances only if it beats Model 0, every listed reconstruction-artifact model and the competing model. B1 §5: "anything not in §3" is exploratory, "never cited as confirmation" (l.82).
+- **F7.** prereg_v2 (frozen): confirmatory {H1, H2, H4}, Holm α = 0.05; exploratory {H3, H5}, BH q = 0.05. NR-P exists for H2 only, "licensed only at that effect: 'no forward share as large as 0.7'" (G-LOG-0133). NR, NR-U, UNT and DATA-DEFECT read **OPEN**, and "H1 and H4 non-rejections read OPEN". H1 under D0 licenses only "… source/agent unresolved" (prereg_v2 l.80).
+- **F8.** H-19 is sealed: "no unseal, no S5c scoring, no use of H-19 predictions"; "S5c requires a separate human decision" (GL l.848, P3B-ESC-0001, a recorded **seal breach**). After a breach "the human then decides whether predictions may still be scored" (ADD §6 l.162-163). "One unseal, no changes after". A PREDICTION-FAILED "blocks PREDICTIVE … It is never read as REFUTED-IN-CORPUS" (ADD l.268-270). ADD §8: 26 components / 45 labels; ≥ 5 P-components needed; "UNDERPOWERED is never evidence of absence"; "weak by construction"; 96% periphery (L-9); prior exposure (L-11). B1 §6 calls the hold-out "the corroboration set" (B1 l.87).
+- **F9.** "Measured" = VERIFIED → §21 AUDITED → H-06 ACCEPTED (OP §21 l.215). "Never interpret reliability as validity" (OP l.190).
+- **F10.** Temporal scope (P3b §14.4c, A.10): UNORDERED → "no temporal claim at all". WITHIN-SLICE [t] support and refutation come only from sources dated ≤ t. ACROSS-TIME is a research-time construct. Only 916 files meet the file-level dated-position conditions, so at least 1,863 of 2,779 have no dated position.
+- **F11.** Absence-based statements are restricted to non-hub labels (P3b §23 item 3b).
+- **F12.** G-LOG-0028 (non-normative): a synthesis methodology charter "after S5b, informed by the empirical results of S5a and S5b" (GL l.596).
+- **F13.** OP §23 (l.235): a material unresolved scientific interpretation needs a human gate. OP l.191: no rule changes after results except a governed, disclosed re-registration. ARCH §7: canonicalization is "later, by governance".
+
+## 2. Object of the verdict and six layers that are never merged
+
+**P-1 (object, PROPOSAL).** The verdict is a statement **about this corpus's discovery population under this method**: whether a coherent, falsifiable theory is recoverable from it and survives attack. It is never a statement that a theory is true of the knowledge-management domain, of other projects, or of the world (TT l.62-66; OP l.15).
+
+**P-2 (layers, PROPOSAL).** Per core claim, report the highest layer reached in each row. The rows are never summed.
+
+| Layer | Question | Instrument | Never implies |
+|---|---|---|---|
+| **L-H** historical reconstruction | did the corpus state this, when, with what provenance? | RA-15 A + B; §13.9 OBSERVED; temporal scope (F10) | that the statement is correct |
+| **L-C** internal consistency | jointly satisfiable, non-vacuous, falsifiable? | §13.11; OP §14-15; a satisfiability witness | fit to the data |
+| **L-E** empirical support in corpus | does the corpus's record exhibit it, beyond Model 0, artifacts and competitors? | prereg Holm REJ + B1 §4; or §13.9a + §13.9b | generalization beyond the checked population |
+| **L-R** reproducibility | does it survive a re-reading? | B1 R1/R2 (prereg hypotheses only), θ_D | validity (F9) |
+| **L-P** out-of-sample validation | does a prediction persisted before unseal hold on the sealed hold-out? | §13.9b PREDICTIVE via ADD §7 | corroboration from outside the programme (§5.3) |
+| **L-J** final judgment | does the human adopt the computed outcome? | governance act (F13) | canonical status (RA-4) |
+
+**Disclosed overlap.** Under V-7 (a), one confirmed prediction is used for both L-R (CA-6 for Kind K) and L-P (CA-9). Such a K claim therefore carries one observation in two rows, and the report must say so. A Kind P claim keeps the two rows separate (R2 and no L-P).
+
+## 3. Definitions (PROPOSAL)
+
+- **Claim kinds.**
+  - **Kind P:** a confirmatory prereg_v2 hypothesis (H1, H2, H4).
+  - **Kind K:** a P3b CORPUS candidate record at TEST-DEFINED or later, with `claim_type`, `temporal_scope`, population and a persisted `test_plan_sha256` (§13.10a). Its subtypes are K-EG (`claim_type` = EMPIRICAL-GENERALIZATION) and K-other.
+  - Exploratory results (H3, H5, BH findings) and CROSS-OBJECT single findings (F2) are **neither** kind and are never core.
+- **Theory candidate T:** a registered set of claims that shares one formal object (OP §14: empirical object, domain, codomain, relation, assumptions) and has a stated scope. Its full claim set, before any admission test, must be connected through that object and have at least k_min claims. A set failing this is an **isolated regularity**, not a candidate. It is reported under §6.5 and is never a disposal obligation. Every such exclusion ruling (J1) is audited by an independent reviewer (J5).
+- **Registration deadline (PROPOSAL P-5; basis B1 §6 l.87: the hold-out is opened "only after a candidate theory is frozen (statement, formal object, predictions, falsifiers, thresholds, all hashed)").** T is registered by hashing its claim set, formal-object hash, scope and J1 record. This must happen **before the confirmatory outcome of any of its claims is seen**. For a candidate containing Kind P claims, that means **before any S5 data are seen**: S5a/S5b analysts see the data that determine H2 and H4 before the prereg_v2 outputs exist (round-5 finding 5; G-LOG-0140). For K-EG claims, it means before the unseal. A T registered later is flagged `POST-HOC-ASSEMBLED`, by analogy with POST-HOC-NARROWED (§13.10a). It can never satisfy §5.2 R1, and it is **reported but blocks nothing**: N3 and N5 range only over candidates registered under P-5. Registrations cannot be withdrawn. **Operational consequences (declared; this neither schedules nor authorizes any prereg_v2 run):**
+  - candidates using H2 or H4 must be registered before any S5 data are seen, i.e. from the pre-registered hypotheses alone;
+  - mixed P+K candidates therefore cannot qualify: their K records exist only after S5b (OP §20). This is declared;
+  - candidates containing Kind P claims are generated under the same approved charter procedure as any other candidate, so N2 (d) covers them.
+  The kind P extension of the deadline goes beyond B1 l.87, which speaks only of the unseal. Its basis is OP l.191 (no choice after results), applied to the assembly of T.
+- **Core:** the claims of T that meet every admission condition applicable to their kind (§4).
+- **Coherent core:** a core that is (a) jointly satisfiable, by a script-checked witness model or a SAT/SMT certificate; (b) free of any recorded derived contradiction; (c) connected through T's formal object; and (d) of size ≥ **k_min** (V-3).
+- **Qualifying negative finding:** a claim-level finding of type (i), (iii), (iv), (v) or (vi) in §6.2 N3. It is recorded on the claim whatever the claim's role in T.
+- **Residual completion C\*(T):** T minus every claim carrying a qualifying negative finding. Every other claim is treated as admitted, **including K-other claims**: they cannot be core under V-2 (i)/(ii) (P-4), but they are not refuted. Removing them would let a method limit dispose of a theory, and would make `claim_type`, declared after S5 at TEST-DEFINED, a lever (P3b l.1393-1394). This covers claims pending under any OPEN code, **terminal evidence codes included**, and claims that currently fail a condition without a qualifying finding (e.g. H1 under CA-8 until the C1 model, or R2-FRAGILE). An evidential gap or a method limit never removes a claim; only a qualifying finding does. No recomputation loop is needed: the findings are claim-level, so C\*(T) is computed once.
+- **Disposal:** T is disposed iff C\*(T) has no coherent core (§6.2 N3). **Consequences:**
+  - findings on peripheral claims never dispose of T while another coherent core survives in C\*(T);
+  - a claim pending under a terminal code (e.g. `SCORING-UNAVAILABLE` after the one unseal) stays in C\*(T) for ever. Its candidate can then be neither ROBUST nor disposed, and the outcome is OPEN with a terminal code (§11.3).
+- **Search adequacy:** coverage (census scope, terminal predicate, scope exclusions), power (pre-registered, never post hoc) and **generation sensitivity** (the recovery procedure finds a planted positive, §6.2 N2 d).
+
+## 4. Admission conditions by claim kind (PROPOSAL)
+
+| # | Condition | Kind P: instrument | Kind K: instrument | Gap → reason code |
+|---|---|---|---|---|
+| CA-1 | **Provenance:** measured data only (F9), discovery population, RA-15 A/B for source-derived elements, `[C]/[S]/[E]` labels (ARCH §2B) | prereg inputs from H-06-accepted labels | P3b record basis | — |
+| CA-2 | **Pre-registration** before the data | prereg_v2 frozen (G-LOG-0137) | §13.10a earlier-run plan; no POST-HOC-NARROWED record without independent support | — |
+| CA-3 | **Formal, falsifiable, non-vacuous** | frozen statistic and Model 0 (B1 §3); not UNT/VAC | §13.11 formal object; refuting observation named | — |
+| CA-4 | **In-corpus support** | Holm **REJ**, licensed reading only (F7) | STATUS = SUPPORTED-IN-CORPUS (§13.9a, N_support = 2) | — |
+| CA-5 | **Beyond Model 0, artifacts, competitors** | B1 §4 three-way comparison. For H2, the licensed reading carries the frozen caveat "partly method-constrained … need not be a property of the domain" (prereg_v2 l.26, l.82-83), which the report must keep | evidence level ≥ DISCRIMINATING (§13.9b) plus §13.9a condition 3. B1 §4's artifact models are **not defined** for K records → V-7 (CA-5 part) | K: `CRITERIA` until V-7 |
+| CA-6 | **Reproducibility** (B1 l.53: "A theory needs both" R1 and R2) | R1: θ_D reported per decision field and within the V-5 adequacy rule; **and** R2-INVARIANT with the V-8 precision requirement | R1: the same θ_D rule (V-5) for the fields its records rest on; **and** the V-7 (CA-6 part) instrument. Under V-7 (a) the CA-9 prediction serves, with the overlap disclosed in §2 | P: `CRITERIA` until V-5 and V-8; K: `CRITERIA` until V-5 and V-7; θ_D exceeded → `INSTRUMENT` |
+| CA-7 | **No unresolved in-scope counterexample** | — (statistical claim; contradictions enter via CA-4) | no REFUTED-IN-CORPUS in scope; contradictions resolved by an audited non-applicability check (§21 item 6) | — |
+| CA-8 | **Attributable to the source, not the agent** | the licensed reading must not say "source/agent unresolved". H1 under D0 fails | the same test applied to the record's interpretation | `INSTRUMENT` until an observation-process model (TODO C1) |
+| CA-9 | **Out-of-sample** (required for K claims, P-4) | not applicable: predictions sit only in the TEST-DEFINED plans of CORPUS candidates (ADD §7 l.167-168). B1 §6 speaks of the predictions of a frozen candidate theory; under ADD those are its K-EG claims' predictions | K-EG: PREDICTIVE (≥ 1 CONFIRMED, none FAILED, ADD §7 minima, Holm over all persisted predictions). K-other cannot meet it | `SCORING-UNAVAILABLE` while S5c is prohibited or ruled not scoreable; terminal after the one unseal |
+
+**Confirmatory status of Kind K (DERIVED, with one HUMAN point).** B1 §5 calls "anything not in §3" exploratory (F6). §13.9a is a rule check without a family-wise error rate. **PROPOSAL P-4:** a K claim is confirmatory evidence only through PREDICTIVE, because ADD §7's Holm over all persisted predictions is its error control. Without CA-9, K claims are reported at L-E but cannot be core. This applies under every V-2 option except (iii) QUALIFIED. Whether B1 §5 was meant to cover P3b CORPUS records is not settled by the documents (V-7).
+
+**Always excluded from the core (DERIVED):** exploratory results; R2-FRAGILE claims; pilot and development evidence (F9); theory-track outputs (TT §9: reproduction, not RA-15 D; the track issues no verdict); external-theory correspondence (§13.9a condition 6); ML outputs (OP §18).
+
+## 5. `ROBUST THEORY FOUND`
+
+### 5.1 Definition (PROPOSAL)
+Some registered theory candidate has a **coherent core** in which every claim meets every admission condition applicable to its kind under the adopted V-2 option, stated over its declared population and temporal scope.
+
+### 5.2 Necessary and sufficient conditions
+- **R1:** a candidate T registered under P-5, not `POST-HOC-ASSEMBLED`.
+- **R2:** a coherent core of size ≥ k_min.
+- **R3:** every core claim meets CA-1…CA-8 for its kind.
+- **R4:** the out-of-sample requirement of the adopted V-2 option. Under V-2 (i): every K claim in the core is K-EG and meets CA-9; a core of Kind P claims only is admissible, with the §5.7 wording for it. Under V-2 (ii) (recommended): additionally, the core contains ≥ 1 K-EG claim.
+- **R5:** a complete verdict record, with the mechanical part reproduced by an independent reviewer.
+- **R6:** the human adopts the outcome (L-J).
+
+Necessary: each of R1–R6. Sufficient: all of them, and only for the scoped statement of §5.7.
+
+### 5.3 Evidence, provenance and corroboration
+- Inputs: measured S5 data, S5a/S5b CORPUS records, prereg_v2 outputs, R2 results, and H-19 scoring output where applicable, all with hashes.
+- **P-3 (PROPOSAL; partly HYPOTHESIS).** Within-corpus §9E.3 independence (N_support = 2) is **corpus-internal replication**: required, but not claimed as RA-15 D. Hypothesis, not established: all corpus sources come from one programme, so ARCH's first D-defeating test ("same author / programme / day", l.422) may defeat D for every within-corpus pair. ARCH says D is earned "rarely", not never, so the reading is left to V-4.
+- B1 l.87 calls the hold-out "the corroboration set". P-3 reports it as **out-of-sample validation within the same programme** (L-P), carrying the ADD §8 limitations. The two wordings are compatible only if "corroboration" in B1 is read as out-of-sample, not RA-15 D. That reading is recorded here and goes to V-4.
+
+### 5.4 Chronology, formalization, falsification
+- Each core claim carries its computed `temporal_scope` (F10). WITHIN-SLICE claims are stated "at [t], the corpus shows …". ACROSS-TIME claims are stated as research-time constructs. An UNORDERED claim may be core only if it makes no temporal assertion.
+- Counterexample searches are recorded with their search space and coverage. "No counterexample found is not a proof unless the search was exhaustive" (OP l.174). A universal core claim is stated over the checked finite population (LDG l.9).
+
+### 5.5 Counterexamples, contradictions, vacuity, competitors
+- A verified in-scope counterexample removes the claim from the core (CA-7).
+- A narrowed restatement is a new POST-HOC-NARROWED record (§13.10a). After the unseal it cannot meet CA-9 (ADD l.268), so as a K claim it can never be core.
+- UNT and VAC fail CA-3.
+- An undiscriminated surviving competitor makes the distinguishing claims fail CA-4/CA-5. ROBUST may then rest only on a **competitor-invariant core**: claims entailed by every surviving competitor, each pre-registered and admitted on its own.
+
+### 5.6 Missing evidence and uncertainty
+- An admission condition that cannot be evaluated counts as **not met**, and the gap is reported under its reason code (§7.2). It is never assumed met.
+- Uncertainty reported per core claim: p and Holm level, effect size with CI, the R2 CI, θ_D estimate and bound, the ADD §7 posterior, coverage counts and exclusions (hubs, FIREWALL-BLOCKED, undated, CROSS-OBJECT).
+
+### 5.7 Permitted and prohibited conclusions
+- **Permitted (exact form):** "Within the discovery population of this corpus, under method [version], the claims C₁…C_k form a coherent, falsifiable theory candidate that survived the pre-registered attack."
+- **If the core contains Kind P claims only, add:** "No out-of-sample test of this theory was possible or performed. Its claims rest on pre-registered confirmatory tests of the corpus's reconstruction under family-wise error control, with the licensed readings [incl. H2's frozen caveat 'partly method-constrained … need not be a property of the domain']."
+- **If the core contains K-EG claims, add:** "Its empirical generalizations were confirmed on a small sealed hold-out of the same programme (26 components, mostly periphery; the test is weak by construction; the researchers had prior exposure). The hold-out followed a recorded seal breach, which the human ruled scoreable on [act]." Then the scope: population, temporal scope, exclusions.
+- **Prohibited:**
+  - that the theory is true of the domain or of other organisations;
+  - that it is canonical, a specification, or implementation-ready (RA-4; P3b l.1397);
+  - "independently corroborated", unless V-4 grants D;
+  - any statement beyond the stated scope;
+  - for ACROSS-TIME constructs, that they existed historically;
+  - that non-core claims of T are supported.
+
+### 5.8 Reproduction
+The verdict record (§8.3) gives hashes and per-condition evidence pointers. A reviewer recomputes the mechanical conditions (CA-2, CA-4 rule checks, CA-5, CA-6, CA-9, coherence a) and audits the recorded human judgments J1–J3.
+
+### 5.9 Reachable now?
+**No.** DERIVED: CA-1 needs measured S5 data, and S5 is not authorized (G3–G5). Several conditions are open: CA-6 (V-5 for both; V-8 for P, V-7 for K) and CA-8 for H1. For any K claim in a core, CA-9 needs S5c and a scoreability ruling.
+
+### 5.10 Witness: ROBUST is reachable in principle (synthetic, hypothetical; no data)
+Take a T with three K-EG claims, all within scope, dated where they make temporal claims, and registered under P-5 before the unseal (a mixed P+K candidate cannot qualify, P-5):
+- **c₁ (K-EG):** the same as c₂.
+- **c₂ (K-EG):** SUPPORTED-IN-CORPUS; DISCRIMINATING; a persisted prediction scored PREDICTION-CONFIRMED with no failures, after an S5c act and a scoreable ruling.
+- **c₃ (K-EG):** the same as c₂.
+
+If {c₁, c₂, c₃} are jointly satisfiable and connected, and k_min ≤ 3, then R1–R5 hold.
+
+The witness also needs CA-8 for c₁, c₂ and c₃, which holds only once the C1 model exists (for Kind K, CA-8 is `INSTRUMENT` until then). It assumes **V-7 (a)**:
+- CA-5 for K: DISCRIMINATING plus §13.9a conditions (3) and (4) serve as the K analogue of B1 §4;
+- CA-6 for K: the confirmed prediction serves, with the overlap disclosed.
+
+**The decisions that make this witness possible:** S5 authorization; V-5; V-7 (a); the C1 model; S5c with a "scoreable" ruling and at least three scoreable, confirmed predictions (with k_min ≤ 2, two suffice). V-8 is not needed, because the witness contains no Kind P claim. Under V-2 (i), a core of Kind P claims alone (H2 and H4, registered under P-5 before any S5 data) also serves if k_min ≤ 2, whatever happens to the scoring. H2 keeps its method-constrained caveat.
+
+## 6. `NO COHERENT THEORY FOUND`
+
+### 6.1 Definition (PROPOSAL)
+An **adequate, completed** search under the approved procedure produced no P-5-registered candidate with a coherent core that meets the conditions applicable to its claims (N5), and every P-5-registered candidate was disposed of: after removing its claims with qualifying negative findings, no coherent core remains (N3). It reports what this search found. It refutes no unexamined theory.
+
+### 6.2 Necessary and sufficient conditions
+- **N1 Completion:** the P3b terminal predicate holds (§23 items 1–4); S5a and S5b are complete; the recovery pass under an approved charter ran over the discovery population.
+- **N2 Adequacy.** All four parts are fixed before S5 data:
+  - (a) coverage at census scope (NEGATIVE-BOUNDED does not count) with the scope exclusions stated (F11, F2);
+  - (b) power: a non-rejection is a ground only if it is a pre-registered powered non-rejection;
+  - (c) instrument adequacy: a reconstruction-disagreement rule (V-5);
+  - (d) **generation sensitivity**: on synthetic material only, the recovery procedure recovers a planted coherent candidate at a rate fixed in advance (V-9).
+- **N3 Disposal.** For every candidate T registered under P-5, the residual completion C\*(T) (§3) has no coherent core. The qualifying claim-level negative findings are:
+  - (i) a REFUTED-IN-CORPUS claim within scope. A POST-HOC-NARROWED version is a new record outside T's hashed set. It does not rescue T, and it can enter only a new candidate registered under P-5;
+  - (ii) *(set-level, not a claim finding)*: C\*(T) is jointly unsatisfiable and has no coherent sub-core of size ≥ k_min. This is the case N3 tests for directly;
+  - (iii) not falsifiable as stated, after a recorded formalization attempt with reviewer concurrence (J3);
+  - (iv) **NR-P**, only for a claim asserting an effect ≥ π = 0.7 (G-LOG-0133: the licence is "no forward share as large as 0.7");
+  - (v) the claim fails B1 §4 against an artifact model **and** a pre-registered, powered artifact-favouring criterion holds (the N2 b standard). A plain failure to beat the artifact model is `POWER`, not a ground;
+  - (vi) **PREDICTION-FAILED** on a K-EG claim, **only if** V-10 fixes, before any S5 data, a power requirement for the scoring test at the pre-registered margin θ. Without it, a FAILED is `POWER`: ADD §7 tests FAILED without power, and ADD §8 calls the test "weak by construction". A qualifying FAILED is a failed out-of-sample prediction, never read or reported as REFUTED-IN-CORPUS (ADD l.270); the claim's STATUS is untouched.
+- **Not grounds:**
+  - R2-FRAGILE (`INSTRUMENT`);
+  - NR, NR-U, UNT, VAC, DATA-DEFECT (`POWER`/`INSTRUMENT`);
+  - an unpowered B1 §4 failure or PREDICTION-FAILED (`POWER`);
+  - UNDERPOWERED or NOT-SCOREABLE scoring (`SCORING-UNAVAILABLE`; "never evidence of absence", ADD §8);
+  - any finding that leaves a coherent core in C\*(T).
+- **N4 Nothing pending:** no candidate registered under P-5 is undisposed because of a missing stage, evidence, threshold or ruling.
+- **N5:** no candidate registered under P-5 has a coherent core that meets §5.2 R3–R4 under the adopted V-2 option.
+- Sufficient: N1–N5 plus the verdict record and the human act.
+
+**Mutual exclusivity (DERIVED, by construction).** ROBUST needs some candidate with a qualifying coherent core. Those core claims carry no qualifying negative finding (each finding contradicts CA-3, CA-4, CA-5, CA-7 or CA-9), so they all lie in C\*(T). C\*(T) then has a coherent core, and T is not disposed (N3 fails). N5 also fails. A failing peripheral claim (case 15) leaves the core in C\*(T).
+
+### 6.3 Evidence and chronology
+- Measured data only.
+- A refutation needs a verified PRIMARY in-scope source (§13.9a).
+- A WITHIN-SLICE claim is refuted only by sources dated ≤ t. An UNORDERED claim is refuted only by order-independent counterexamples (§14.4c rule 3). A later contradiction of a WITHIN-SLICE claim records change over time, not refutation.
+
+### 6.4 Missing evidence
+Any dependence of a disposal on missing evidence fails N4 and gives OPEN. An empty result is NCTF **only** when N2 (a)–(d) hold.
+
+### 6.5 Permitted and prohibited conclusions
+- **Permitted (exact form):** "Within the discovery population of this corpus, under method [version], the completed search, shown sensitive to planted candidates at [rate], found no coherent, falsifiable theory candidate that survived the pre-registered attack. Candidates and grounds: [list]. Surviving isolated regularities (not a theory): [list]. Scope exclusions: [list]."
+- **Prohibited:**
+  - "the corpus contains no theory";
+  - "KnowledgeOS is false";
+  - "the authors had no theory";
+  - any statement about unprocessed, excluded or hold-out material;
+  - reading an OPEN-read non-rejection, R2-FRAGILE or UNDERPOWERED as absence;
+  - reporting PREDICTION-FAILED as a refutation.
+
+### 6.6 Reachable now?
+**No.** DERIVED: N1 needs S5, S5a/S5b and an approved charter; N2 (c) needs V-5; N2 (d) needs V-9.
+
+### 6.7 Witness: NCTF is reachable in principle (synthetic, hypothetical)
+- N1 holds; N2 (a)–(d) hold.
+- Two candidates are registered:
+  - T₁: a claim that belongs to every coherent core of C\*(T₁) is REFUTED-IN-CORPUS by a dated PRIMARY source within scope (ground i).
+  - T₂: its claims are jointly unsatisfiable, and no satisfiable, connected subset has k_min claims (ground ii).
+- No other candidate is registered, so N3–N5 hold.
+
+(Ground (iv) cannot fire on the frozen H2, which asserts a forward share > ½, not ≥ 0.7 (prereg_v2 l.81-83). It applies only to a separately pre-registered claim asserting an effect ≥ π.)
+
+## 7. `OPEN — INSUFFICIENT EVIDENCE` (PROPOSAL; V-1)
+
+### 7.1 Definition
+The outcome whenever neither §5 nor §6 holds. It is the default before evaluation. It is a legitimate result, never a hidden positive or negative.
+
+### 7.2 Reason codes (one or more, each with its resolving evidence; a code marked *terminal* cannot be resolved inside this programme)
+
+| Code | Fires when | Resolving evidence |
+|---|---|---|
+| `STAGE` | a required stage is unauthorized or unexecuted (S5, S5a/S5b, charter, S5c) | authorization and completion |
+| `COVERAGE` | search incomplete (terminal predicate unmet; NEGATIVE-BOUNDED; thread- or subset-scoped); generation sensitivity N2 (d) not shown | census-scope completion; V-9 result |
+| `SCOPE` | the decisive material is outside a claimable scope: hub labels for absence claims (F11), FIREWALL-BLOCKED dimensions, CROSS-OBJECT single findings (F2, L-1); a theory whose coherent part rests on K-other claims, which cannot be core under V-2 (i)/(ii) (P-4; *terminal*) | none within P3b (L-1); a later protocol |
+| `POWER` | decisive test NR, NR-U, UNT or VAC; NR-P against a claim below π; the dated subset too small; an unpowered PREDICTION-FAILED or B1 §4 failure | pre-registered powered data. *Terminal* after the one unseal for a PREDICTION-FAILED under V-10 (a) |
+| `INSTRUMENT` | R2-FRAGILE; θ_D rule undecided or exceeded; source/agent unresolved (CA-8); DATA-DEFECT | R2/θ_D results; the C1 model |
+| `UNDISCRIMINATED` | an undiscriminated surviving competitor, with no qualifying competitor-invariant core | a pre-registered discriminating test |
+| `UNCORROBORATED` | a coherent core containing K claims meets CA-1…CA-8 but not CA-9 | PREDICTIVE under an authorized S5c. *Terminal* after the one unseal for cores without a confirmed prediction |
+| `SCORING-UNAVAILABLE` | S5c prohibited; the ADD §6 ruling is "not scoreable"; the claim's prediction UNDERPOWERED or NOT-SCOREABLE | an S5c act and a scoreable ruling. *Terminal* once ruled not scoreable, or after the one unseal. A K claim carrying it stays in C\*(T): its candidate is neither ROBUST nor disposed (§3, §11.3). Kind P cores are unaffected under V-2 (i) |
+| `POST-HOC-ASSEMBLED` | the only qualifying cores belong to candidates registered after their claims' confirmatory outcomes were seen (P-5) | *terminal* for that candidate; a fresh candidate needs fresh pre-registered claims |
+| `UNORDERED` | the decisive content is temporal and rests on undated material | dated evidence |
+| `CRITERIA` | a needed rule or threshold is undecided (V-2…V-11, k_min) | the human act |
+| `HUMAN-REJECTED` | the human rejects the computed outcome at J4 | the recorded reasons; resolution only by a disclosed re-evaluation, never by changing the criteria after results |
+
+### 7.3 Term discipline (RA-9)
+Bare "OPEN" already has three meanings:
+- prereg_v2 hypothesis readings (l.159-161);
+- the ledger's status-path exit (LDG l.56);
+- this programme outcome.
+
+The programme outcome is always written in full, `OPEN — INSUFFICIENT EVIDENCE`, with its codes. A hypothesis-level OPEN maps to `POWER` (NR, NR-U, UNT) or `INSTRUMENT` (DATA-DEFECT).
+
+### 7.4 Permitted and prohibited conclusions
+- **Permitted:** "No verdict can yet be reached. Reasons: [codes]. In-corpus findings so far: [per-claim layers]."
+- **Prohibited:**
+  - reading `UNCORROBORATED` as "robust in corpus";
+  - reading `POWER`, `COVERAGE`, `SCOPE` or `SCORING-UNAVAILABLE` as "no theory";
+  - stating the outcome without its codes.
+
+### 7.5 Reachable now?
+**Yes, and it is the only reachable outcome now:** `OPEN — INSUFFICIENT EVIDENCE` with codes `STAGE`, `CRITERIA` and `SCORING-UNAVAILABLE`.
+
+## 8. Decision procedure
+
+### 8.1 Order
+1. Evaluate the admission conditions per claim (§4), mechanically where possible.
+2. Per candidate, compute the core and check coherence.
+3. If §5.2 R1–R5 hold for some candidate, the computed outcome is ROBUST.
+4. Else, if N1–N5 hold, NCTF.
+5. Else OPEN with every applicable code.
+6. The human adopts or rejects the computed outcome (J4). On rejection, the outcome is `OPEN — INSUFFICIENT EVIDENCE` with `HUMAN-REJECTED` and the recorded reasons. The criteria are never changed after results (OP l.191).
+
+### 8.2 Human-judgment points (recorded and auditable)
+- **J1:** connectedness through T's formal object, where it is not machine-checkable.
+- **J2:** non-applicability checks of contradictions (already audited, §21 item 6).
+- **J3:** reviewer concurrence for ground (iii).
+- **J4:** final adoption.
+- **J5:** independent audit of every J1 ruling that a claim set is an isolated regularity, not a candidate (§3).
+
+### 8.3 Verdict record
+- **Per candidate:**
+  - id and formal-object hash;
+  - claims, each with its kind, `test_plan_sha256` or prereg hash, `claim_type`, `temporal_scope`, STATUS, `evidence_level`, RA-15 A–D, prereg outcome and Holm level;
+  - the B1 §4, R2 (with CI and precision) and θ_D results, plus H-19 scoring;
+  - per-condition booleans with evidence pointers;
+  - the core, the coherence witness, the qualifying negative findings, C\*(T) and the disposal result.
+- **Programme:** the computed outcome, the codes, the criteria version and sha256, instrument hashes and the J4 act reference.
+- A verdict script is **not** implemented (tooling is not authorized). It is a later EP-01 item.
+
+## 9. Thresholds (no new number without a basis)
+
+| Threshold | Value | Basis | Status |
+|---|---|---|---|
+| α (confirmatory, Holm) | 0.05 | G-LOG-0118; B1 §5 | FACT, frozen |
+| q (exploratory, BH) | 0.05 | B1 §5; prereg_v2 | FACT, frozen; never confirmation |
+| N_support | 2 | H-16, G-LOG-0041 §P | FACT |
+| NR-P (H2) | power ≥ 0.8 at π = 0.7; licence limited to effects ≥ 0.7 | G-LOG-0133 | FACT, frozen |
+| R2-INVARIANT | decision agrees and 95% CI contains 0 | B1 §2 | FACT, frozen |
+| H-19 scoring minima | ≥ 5 P-components with a baseline; n_s ≥ 10; Holm over persisted predictions | ADD §7 l.223, l.247 | FACT |
+| Vacuity guards | as frozen in prereg_v2 | B1 §3 | FACT |
+| **k_min** | 2 recommended | definitional: a theory relates claims under a shared formal object; one claim is a regularity | **HUMAN V-3** |
+| **R2 precision** (CA-6, Kind P) | **no value proposed** | the "CI contains 0" rule rewards low power. A maximum CI half-width or equivalence margin must come from a pre-data synthetic study of the replicate design | **HUMAN V-8** |
+| **θ_D adequacy** (N2 c) | **no value proposed** | needs a pre-data attenuation analysis on synthetic data (like pass 0c) | **HUMAN V-5** |
+| **Generation sensitivity** (N2 d) | **no value proposed** | needs a pre-data planted-candidate study on synthetic material | **HUMAN V-9** |
+| "agreement ≥ 0.90" (B1 §1 c) | metric unnamed | used for θ_E naming only. Not used here | open elsewhere (AUD report 2) |
+
+## 10. Adversarial test cases
+
+| # | Case | Proposed outcome | Basis |
+|---|---|---|---|
+| 1 | No theory-bearing material within the permitted scope | Full discovery population with N1 and N2 (a)–(d) met: NCTF (no candidates; the sensitivity check rules out a blind procedure). Partial scope, or today's state: OPEN (`COVERAGE`/`STAGE`). Without N2 (d): OPEN (`COVERAGE`) | N2 d; §6.4 |
+| 2 | Coherent as formalized, no independent empirical support | OPEN: `UNCORROBORATED` if CA-1…CA-8 hold; otherwise the code of whichever condition fails | TT non-equivalence 3 |
+| 3 | Contradicted by a verified in-scope source | The claim leaves the core (CA-7). ROBUST only if a coherent core of size ≥ k_min remains. It is finding (i); T is disposed if C\*(T) then has no coherent core. A narrowed version is a new record, never core as a K claim after the unseal | §13.9a; §13.10a; ADD l.268 |
+| 4 | Two plausible competing models | OPEN (`UNDISCRIMINATED`), or ROBUST on a pre-registered competitor-invariant core only, with both models reported | §13.9a condition 3; B1 §4 |
+| 5 | Depends on undated or unordered material | No temporal claim → OPEN (`UNORDERED`). An order claim on the dated subset needs power there (`POWER` otherwise) | F10 |
+| 6 | Evidence cannot distinguish the explanations | OPEN (`UNDISCRIMINATED`). Never NCTF (N4) | N3/N4 |
+| 7 | Validation stage unauthorized or unexecuted | OPEN (`STAGE`; `SCORING-UNAVAILABLE` for S5c) | §5.6 |
+| 8 | Survives bounded checks, not shown beyond the domain | ROBUST only in the scoped form of §5.7. Wider statements are prohibited | OP l.174; LDG l.9; P-1 |
+| 9 | H1 rejects Model 0 under D0 | H1 cannot be a core claim (CA-8). The programme outcome follows from the remaining claims; if H1 was decisive, the code is `INSTRUMENT` | prereg_v2 l.80 |
+| 10 | Theory track and S5 agree | L-R evidence only; no condition is raised | TT §9; RA-15 |
+| 11 | Many CORPUS candidates; one passes in corpus by chance | P-4: K claims are core only through CA-9, under Holm over all predictions. QUALIFIED loses this control | ADD §7; B1 §5 |
+| 12 | PREDICTION-FAILED on a core K-EG claim | Fails CA-9, so that claim is never core. It is finding (vi) only if V-10's pre-data power requirement is met. Otherwise `POWER` (terminal after the unseal), and the claim stays in C\*(T). Never reported as a refutation; STATUS untouched | ADD l.258-270, §8 |
+| 13 | The human rejects the computed outcome at J4 | OPEN (`HUMAN-REJECTED`) with reasons | §8.1 step 6 |
+| 14 | The ADD §6 ruling is "not scoreable", or no prediction is scoreable after the one unseal | Under V-2 (i), a Kind P core is judged exactly as it would be with scoring; the scoring branch has no effect on it. K claims carry terminal `SCORING-UNAVAILABLE`; their candidates are neither ROBUST nor disposed → OPEN for them | F8; ADD §8; §11.3 |
+| 15 | A qualifying core plus one non-core failing claim | ROBUST. The failing claim is removed, the core stays in C\*(T), and neither N3 nor N5 holds | §6.2 exclusivity |
+| 16 | The only surviving candidates are prereg hypotheses | Under V-2 (i), ROBUST is possible, if registered under P-5 before any S5 data, if k_min is met by Kind P claims alone: H2 and H4 at most, since H1 fails CA-8. H2 keeps its frozen caveat "partly method-constrained … need not be a property of the domain" (prereg_v2 l.82-83) in the permitted wording, with "no out-of-sample test". Under V-2 (ii), R4 fails → OPEN (`UNCORROBORATED`) | §4; V-2 |
+
+## 11. Self-attack
+
+1. **G-LOG-0028 and TT §9 timing.** Addressed in §1: decision rule now, method later. V-6 limits later changes (item 9 below).
+2. **QUALIFIED is a forking path.** §13.9a has no family-wise error rate. P-4 is the defence, and QUALIFIED drops it.
+3. **Symmetry, and the declared residual effects.** Both outcomes need unrun stages and both are reachable in principle (witnesses §5.10, §6.7). Neither V-2 option makes the standard for a core depend on which predictions are persisted. Under (i), a Kind P core is judged without scoring. Under (ii), a Kind P core is never enough. It therefore cannot be steered by choosing which predictions to persist (round-3 B-1). The declared residual effects:
+   - (a) Under V-2 (i), without scoring, ROBUST rests on Kind P claims only: H2 and H4 at most, with H2 method-constrained. That is a narrow theory, by the deliberate cost of P-4.
+   - (b) Without scoring, candidates containing K-EG claims can be neither ROBUST nor disposed. Their terminal codes keep them in C\*(T). Any such candidate therefore blocks NCTF, and the programme outcome is OPEN with terminal codes. This is symmetric: a K claim neither supports nor refutes a theory without its out-of-sample test.
+   - (c) Under V-10 (a), a PREDICTION-FAILED is terminal `POWER` and has the same blocking effect.
+   - (d) **Kind P claims can confirm but, with today's frozen instruments, never be disposed of.** Finding (iv) cannot fire on the frozen H2 (it asserts > ½, not ≥ 0.7). H4 has no NR-P (G-LOG-0133). (v) needs a powered artifact-favouring criterion that no frozen instrument contains. So a registered candidate built from H2/H4 claims blocks NCTF unless it is jointly unsatisfiable (ground ii). v1.2's "this is symmetric" was wrong for Kind P. The remedy is V-11: a pre-data, powered disconfirmation criterion for Kind P claims. Under G-LOG-0133 (GL l.2121-2125: H1/H4 non-rejections read OPEN; NR-P for H4 "not decided"; any effect "only through the new pre-registration version, review, freeze and human act"), this requires **a new pre-registration version**, not an interpretation rule outside prereg_v2. Without V-11, NCTF is unreachable while such a candidate is registered, and this is declared, not hidden.
+   - (e) K-other claims stay in C\*(T) (§3). A candidate whose coherent part rests on K-other claims can be neither ROBUST (under V-2 (i)/(ii)) nor disposed of, short of a qualifying finding. It blocks NCTF, and the outcome is OPEN with the terminal code `SCOPE` (method limit). v1.3's removal rule is withdrawn.
+   - (f) **Under the recommended V-2 (ii), with S5c prohibited (GL l.848):** ROBUST is unreachable. NCTF is reachable only if every P-5 candidate is disposed of by a qualifying finding. With (d) and (e), that is narrow too. The likely outcome while S5c stays prohibited is therefore `OPEN — INSUFFICIENT EVIDENCE`, which is honest about what can and cannot be shown.
+4. **RA-15 D in a single-programme corpus.** This is a hypothesis (§5.3), left to V-4.
+5. **Circularity of framework-shaped measurement.** For example, the H4 birth kinds are agent classifications in the corpus's own categories. CA-5 and CA-8 address this partly. The residual is `INSTRUMENT` until the C1 model exists.
+6. **Coherence decidability.** A coherent but non-formalizable theory fails CA-3 → OPEN, unless J3 establishes ground (iii). This cost is accepted, because the goal is a falsifiable theory.
+7. **NCTF is relative to the procedure.** N2 (d) bounds blindness of the procedure only for planted candidates like the synthetic ones. The §6.5 wording states the rate.
+8. **R2 rewards low power** (v0 §11.8 was wrong). CA-6 now needs a precision requirement (V-8) and the θ_D adequacy rule (V-5). ROBUST and NCTF face the **same** instrument standard. Until both rules exist, CA-6 is `CRITERIA`, and an unreliable or imprecise instrument can neither certify nor refute.
+9. **Rule changes after results.** v0 let the charter "add stricter conditions" after S5a/S5b, which could only work against ROBUST. Now: the charter may add conditions only before any S5 data are seen, or by a disclosed re-registration that a reviewer checks for symmetric effect on both outcomes.
+10. **Decision load and timing.** Eleven human decisions are needed, and **all must be taken before any S5 data are seen** (OP l.191; G-LOG-0140 "before any S5 data"). Both V-2 options are independent of the scoring branch, so the ADD §6 ruling reopens nothing. A decision taken after S5 data is a disclosed re-registration under V-6, never a silent choice. The studies behind V-5, V-8, V-9, V-10 (b) and V-11 are synthetic and pre-data. Each needs its own act, and V-11 also needs a new pre-registration version.
+
+## 12. Human decisions (one at a time; none taken by this document)
+
+| # | Decision | Options | Recommendation |
+|---|---|---|---|
+| **V-1** | Adopt the three outcomes, including `OPEN — INSUFFICIENT EVIDENCE` with its codes | adopt / two outcomes only | **adopt**: otherwise incomplete states are forced into outcomes they do not support |
+| V-2 | Out-of-sample requirement for ROBUST (before S5 data) | (i) every K claim in a core is K-EG and meets CA-9; a core of Kind P claims only is admissible, with the "no out-of-sample test" wording. **This departs from** OP §27 (FORMALIZE → CORROBORATE → … CONCLUDE), OP §13 / F1 (independent corroboration before the verdict) and B1 l.9 / l.87 (H-19 as the corroboration set). Adopting it would be a recorded departure / (ii) a core must contain ≥ 1 K-EG claim with CA-9. This follows the **order** of those sources (OP §27; B1 l.87). It does not supply *independent* corroboration in OP §13's or RA-15 D's sense, because the hold-out comes from the same programme (§5.3, V-4), and under V-4's recommended reading ("not D") no option can supply that. It makes ROBUST depend on S5c being authorized and scoreable: if it never is, ROBUST is unreachable, and NCTF is reachable only through qualifying findings (§11.3 f) / (iii) QUALIFIED: K claims core without CA-9 | Both (i) and (ii) are independent of the scoring branch and cannot be steered through which predictions are persisted. **(ii)** is recommended as consistent with the governing sources, its consequence declared; (i) only by an explicit, recorded departure. Never (iii). This is the central judgement of the package |
+| V-3 | k_min | 2 / 1 / other with a basis | 2 |
+| V-4 | RA-15 D for within-corpus sources, and the reading of B1's "corroboration set" | not D, out-of-sample only (P-3) / can be D | not D |
+| V-5 | θ_D adequacy rule, for **both** ROBUST (CA-6, R1) and NCTF (N2 c) | a pre-data synthetic attenuation analysis by **separate act**, then a rule / no rule (neither ROBUST nor NCTF reachable) | the analysis |
+| V-6 | Relation to the charter | additions only before S5 data or by a disclosed, symmetric re-registration / free | the former |
+| V-7 | Kind K: B1 §5 coverage, the CA-5 artifact analogue and the CA-6 instrument | (a) P-4 (K is core only through PREDICTIVE); CA-5 for K = DISCRIMINATING plus §13.9a conditions (3) and (4), the pre-registered control comparison standing in for B1 §4's artifact models; CA-6 for K = the confirmed prediction, the hold-out labels being processed afresh under the same contract, with the L-R/L-P overlap disclosed / (b) as (a) for B1 §5 and CA-6, but CA-5 for K needs a pre-data K artifact-model specification (separate act) / (c) a pre-data replicate-run stability rule for CA-6 (separate act, extra runs) | (a), with its limits stated: same model; the control comparison is not a full B1 §4 artifact model; one observation in two rows |
+| V-8 | Precision requirement for R2 | a pre-data synthetic study by separate act, then a margin / none (CA-6 unmet for Kind P) | the study |
+| V-9 | Generation-sensitivity check for NCTF | a pre-data planted-candidate study by separate act, including planted sets that are not connected, to test the J1 exclusion rulings / none (NCTF unreachable) | the study |
+| V-11 | Pre-data powered disconfirmation criterion for Kind P claims (H2, H4) | a synthetic power study, then a **new pre-registration version** under G-LOG-0133's procedure (version, review, freeze, human act), before any S5 data, fixing which non-rejection or artifact result disposes of an H2/H4 claim / none (declared: NCTF is unreachable while an H2/H4 candidate is registered, §11.3 d) | the study, if Kind P candidates are expected |
+| V-10 | Is PREDICTION-FAILED a disposal ground (vi)? (before S5 data) | (a) no: a FAILED is `POWER` and the candidate stays undisposed / (b) yes, only with a pre-data power requirement for the ADD §7 test at margin θ (synthetic study, separate act), and only as "failed prediction", never refutation | (a), unless the human commissions (b)'s study. Without power, a FAILED from a test that is "weak by construction" is not evidence of absence |
+
+**Adoption act text:** "Adopt VERDICT-CRITERIA-PROPOSAL v[n] (sha256 …) with [options] as the pre-registered verdict rule of the S-Series programme. It authorizes no stage, read, run, study or unseal." Any study named in V-5, V-8, V-9, V-10 (b) or V-11 needs its own act.
+
+## 13. What this proposal does not authorize
+
+No corpus read; no S5, S5a/S5b, S5c or run-3; no hold-out access or unseal; no study of V-5, V-8, V-9, V-10 (b) or V-11; no new pre-registration version; no change to ARCH, P3b, ADD, B1, prereg_v1/v2, Freeze 1/2 or the theory-track drafts; no verdict script or other tooling; no canonicalization or implementation-readiness claim (RA-4).
+
+## 14. Repair map (review of v0)
+
+| Finding | Class | Repair |
+|---|---|---|
+| 1 exclusivity proof invalid | MATERIAL | §3 core-critical; N3 grounds only against core-critical claims or T; N5 added; case 15 (superseded in v1.2, §16) |
+| 2 conditions not jointly evaluable | MATERIAL | §4 kind table with gaps → codes; P-4; V-7, V-8; witnesses §5.10 and §6.7 |
+| 3 R2-FRAGILE as ground | MATERIAL | removed from grounds → `INSTRUMENT` |
+| 4 NR-P over-read | MATERIAL | ground (iv) limited to claims asserting ≥ π |
+| 5 R2 rewards low power | MATERIAL | CA-6 precision requirement (V-8); §11.8 |
+| 6 NCTF with zero candidates | MATERIAL | N2 (d) generation sensitivity (V-9); case 1 |
+| 7 case 12 contradicted ADD | MATERIAL | ground (vi) is "failed prediction", never REFUTED-IN-CORPUS; V-10 alternative |
+| 8 STRICT and the breach | MATERIAL | V-2 decided after the ADD §6 ruling (superseded in v1.1 by a pre-data conditional, and in v1.2 by the branch-independent V-2 (i), §16); fallback (b); §5.7 wording carries the breach and ADD §8 limits; `SCORING-UNAVAILABLE` (terminal); case 14 |
+| 9 one-directional change after results | MATERIAL | V-6 and §11.9 |
+| 10 P-3 labelled DERIVED | MINOR | relabelled HYPOTHESIS/PROPOSAL; B1 l.87 reconciled |
+| 11 F10 undated count | MINOR | 916 dated; ≥ 1,863 not |
+| 12 missing codes | MINOR | `SCOPE`, `SCORING-UNAVAILABLE`, `HUMAN-REJECTED` |
+| 13 case 9 level mix | MINOR | reworded |
+| 14 TT §9 not reconciled | MINOR | §1 timing |
+| 15 V-5 study authorization | MINOR | separate act stated (V-5, V-8, V-9, §13) |
+| 16 R4 a choice | MINOR | folded into V-2 (a)/(b); case 16 (superseded in v1.2, §16) |
+
+## 15. Repair map (round-2 re-review of v1)
+
+| Finding | Class | Repair |
+|---|---|---|
+| B1 trivially satisfiable core-critical | MATERIAL | §3: optimistic completion; core-critical means "in every coherent core of the completion" (superseded in v1.2, §16) |
+| B2 CA-5 for K has no settling option | MATERIAL | V-7 options now cover CA-5 for K: (a) the control-comparison analogue, (b) a K artifact-model spec. The witness (§5.10) states that it assumes V-7 (a) |
+| B3 ground (vi) unpowered | MATERIAL | ground (vi) only with V-10's pre-data power requirement, otherwise `POWER`; V-10 recommendation is now (a) "no"; case 12 |
+| B4 rule choices after results | MATERIAL | §11.10: all ten decisions before S5 data; V-2 is a pre-registered conditional; V-10 is pre-data (superseded in v1.2, §16) |
+| B5 asymmetry after the unseal | MATERIAL | fallback V-2 (b) also applies when no prediction is scoreable after the unseal; `SCORING-UNAVAILABLE` row; case 14; §11.3 declares the residual asymmetry (superseded in v1.2, §16) |
+| m1 T₂ misdescribed H2; H2 caveat | MINOR | §6.7: T₂ replaced with a ground (ii) example; note that ground (iv) cannot fire on the frozen H2; H2 caveat added in CA-5, case 16 and §5.10 |
+| m2 ground (v) overreads | MINOR | ground (v) needs a powered, pre-registered artifact-favouring criterion; otherwise `POWER` |
+| m3 no ground or code for a disconnected or below-k_min set | MINOR | §3: such a set is an isolated regularity, not a candidate |
+| m4 L-R/L-P double count | MINOR | disclosed in §2, the CA-6 row and V-7 (a) |
+| m5 wording in N5 and `UNCORROBORATED` | MINOR | N5 refers to R3–R4 under V-2; `UNCORROBORATED` terminal note |
+| m6 witness silent on CA-8 for K | MINOR | §5.10 states that the C1 model is needed |
+
+## 16. Repair map (round-3 re-review of v1.1)
+
+| Finding | Class | Repair |
+|---|---|---|
+| B-1 V-2 branch steerable; Kind P core depends on unrelated K predictions | MATERIAL | V-2 redesigned. (i), recommended, is branch-independent: Kind P cores are admissible whatever the scoring; K claims need CA-9. (ii) and (iii) are offered with their consequences. R4, §5.7 wording, §5.10, cases 14 and 16, and §11.3 updated |
+| B-2 no freeze of T before outcomes | MATERIAL | P-5 registration deadline (B1 l.87): T hashed before its claims' confirmatory outcomes are seen; otherwise `POST-HOC-ASSEMBLED`, which cannot meet R1. Operational consequence stated |
+| B-3 circular core-critical/ground | MINOR | "core-critical" replaced by claim-level qualifying findings and a once-computed residual completion C\*(T). N3 and exclusivity rewritten |
+| B-4 incomplete asymmetry; terminal codes | MINOR | §11.3 (b) and (c) declared; `SCORING-UNAVAILABLE` and `POWER` (FAILED) marked terminal; the C\*(T) consequence stated |
+| B-5 J1 exclusion route | MINOR | J5 independent audit; V-9 includes not-connected planted sets |
+| B-6 leftover text and formatting | MINOR | §2 table restored; §5.7 Kind-P-only wording; R4 forms per V-2 option |
+| B-7 CA-9 basis | MINOR | cites ADD §7 l.167-168; notes the B1 §6 wording |
+
+## 17. Repair map (round-4 re-review of v1.2)
+
+| Finding | Class | Repair |
+|---|---|---|
+| B-1 late registration blocks NCTF | MATERIAL | P-5: POST-HOC-ASSEMBLED candidates are reported but block nothing; N3 and N5 range over P-5-registered candidates only; registrations cannot be withdrawn |
+| B-2 Kind P candidates cannot be disposed of | MATERIAL | declared in §11.3 (d); new V-11 (pre-data powered disconfirmation for H2/H4, by separate act); K-other removed from C\*(T) as structurally ineligible (§3, §11.3 e) (K-other removal and the V-11 route superseded in v1.4, §18) |
+| B-3 ROBUST lacked R1/θ_D | MATERIAL | CA-6 needs R1 (θ_D within the V-5 rule) and R2 for both kinds; V-5 now governs both outcomes; §11.8 |
+| B-4 V-2 options not honest | MATERIAL | V-2 states that both options are branch-independent and that (i) departs from OP §27, F1 and B1 l.9/l.87. Recommendation changed to (ii), with its consequence declared; flagged as the central judgement |
+| B-5 operational consequence | MINOR | P-5: "neither schedules nor authorizes"; mixed P+K timing and N2 (d) coverage declared; basis for the P extension (OP l.191) |
+| B-6 stale text | MINOR | §6.7 now uses C\*(T₁); §11.10 rewritten; §15 B4 row marked superseded |
+| B-7 definition gaps | MINOR | C\*(T) wording covers retained failing claims; ground (i) narrowed-version wording |
+
+## 18. Repair map (round-5 re-review of v1.3)
+
+| Finding | Class | Repair |
+|---|---|---|
+| 1 K-other removal disposes without evidence | MATERIAL | removal withdrawn; K-other claims stay in C\*(T); §11.3 (e) declares the NCTF blocking and the terminal `SCOPE` code; `SCOPE` row extended |
+| 2 N4 and §6.1 not restricted | MATERIAL | both range over P-5-registered candidates |
+| 3 V-11 route misstated | MATERIAL | V-11 and §11.3 (d) now require a new pre-registration version under G-LOG-0133 (GL l.2121-2125) |
+| 4 V-2 recommendation not carried through | MINOR | R4 relabelled; §11.3 opening, (a) and the new (f) declare the (ii) consequences; "follows those sources" qualified (order only, not independent corroboration) |
+| 5 Kind P deadline leaks | MINOR | P-5: candidates with Kind P claims are registered before any S5 data; mixed P+K candidates are declared impossible |
+| 6 stale lists | MINOR | §5.9 adds V-5; the study lists in §11.10, the adoption text and §13 include V-10 (b) and V-11 |
+
+## 19. Repair map (round-6 focused verification of v1.4: PASS-WITH-MINOR-FIX)
+
+| Finding | Class | Repair |
+|---|---|---|
+| B-1 §5.10 witness was a mixed P+K candidate | MINOR | witness now uses three K-EG claims registered before the unseal; dependency list adjusted (V-8 dropped; three confirmed predictions, two if k_min ≤ 2) |
+| B-2 old Kind P deadline in §5.10 and case 16 | MINOR | both now read "before any S5 data" |
+| B-3 V-2 row pre-empted V-4 | MINOR | "under V-4's recommended reading ('not D') no option can supply that" |

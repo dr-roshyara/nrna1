@@ -37,9 +37,11 @@ Checks (any FAIL fails the batch; the tag prefixes each failure line):
   D-23       (G-08, OMQ-07 mapping (2)) when the object's earliest evidence has d23_track A: no birth, FOUND, edge,
              status or CONTESTED rests solely on a d23_track-B source (FOUND allowed only with relative_timing
              LATER-THAN-FIRST-APPEARANCE, §14.5).
-  G-09       no STATUS; register lifecycle ≤ TEST-DEFINED; HYPOTHESIS / STRUCTURE-CANDIDATE profile at TEST-DEFINED
-             with test_plan_sha256; GAP has a §13.4 gap_status; SUGGESTION / DEFICIENCY execution_impact; null field ⇒
-             SCHEMA-LIMITATION escalation + SCHEMA-LIMITATION record (G-LOG-0023 b); checklist_examined 1..23.
+  G-09       no STATUS; register lifecycle ≤ TEST-DEFINED; HYPOTHESIS / STRUCTURE-CANDIDATE profile at TEST-DEFINED;
+             R7: a TEST-DEFINED record carries the §13.10a test-plan fields, whose test_plan_sha256 the verifier
+             derives (report key test_plan_sha256; an agent-written value is ignored, G-LOG-0111); revisions ≤ 6:
+             TEST-DEFINED with a sha256 test_plan_sha256; GAP has a §13.4
+             gap_status; SUGGESTION / DEFICIENCY execution_impact; null field ⇒ SCHEMA-LIMITATION escalation + SCHEMA-LIMITATION record (G-LOG-0023 b); checklist_examined 1..23.
   G-11       record_status PROPOSED.
   G-12       no register id, pointer, research_time or register statement text in layer-A fields; no research
              epistemic class in status_basis; PROPOSED:* topics defined.
@@ -53,7 +55,8 @@ Checks (any FAIL fails the batch; the tag prefixes each failure line):
   SEMANTIC   Tier Z: null, ROW-0, the exact H-11a note; Tier U: ROW-1..ROW-4 (ROW-0 only when the slice's mechanical
              rule is ROW-0); ROW-3/ROW-4 = slice semantic_status_mechanical; ROW-1/ROW-2 need d4/d5 evidence.
   AUDIT      cited S-ids only from the slice or non-refused reads of this batch.
-  QUARANTINE outputs and every file of the materialized slice directory scanned with c.quarantine_hits; non-refused
+  QUARANTINE outputs and every file of the materialized slice directory scanned with c.quarantine_hits (<label>.json
+             and, revision 7, <label>.view.txt with that label's context, R2b; every other file without); non-refused
              reads counted with the scanner's count_holdout_sids; a slice with family_md_status "QUARANTINED
              (addendum §6)" must carry an empty family_md. Counts only; any hit fails (→ P3B-ESC). This module never
              obtains the hold-out lists itself (H-19 guard): report strings are sanitized through the same helpers.
@@ -81,10 +84,12 @@ def _load(name, fname):
 sys.path.insert(0, _HERE)
 import p3b_s5_ops_lib as ops  # noqa: E402  (shared common instance: the scanner and the test fixtures use the same one)
 import p3b_s5_quarantine_scan as qs  # noqa: E402  (count-only hold-out helpers; this module never touches the lists)
+import p3b_s5_r7_counters as EVC  # noqa: E402  (R7 report `evaluated`: per-check evaluated-item counters, G-LOG-0110 H4)
 
 c = ops.load_common()
 prep = _load("p3b_s5_prepare", "p3b_s5_prepare.py")
 reader = _load("p3b_read_source", "p3b_read_source.py")      # page definition shared with the reader (single source)
+r5 = _load("p3b_s5_r5", "p3b_s5_r5.py")                      # birth_basis shared with S2 and the R7 claims (single source)
 CR, canon, sha256_bytes, s3 = c.CR, c.canon, c.sha256_bytes, c.s3
 E, SCHEMA = prep.ENUMS, prep.SCHEMA
 TIER_Z_NOTE = prep.TIER_Z_NOTE
@@ -99,6 +104,18 @@ REG_KINDS = {"OBSERVATION": "B", "GAP": "B", "SUGGESTION-RESEARCH": "C", "SUGGES
              "STRUCTURE-CANDIDATE": "C", "SCHEMA-LIMITATION": "B", "METHODOLOGICAL-DEFICIENCY": "B"}   # §13.2
 PROFILE = ("falsification_condition", "validation_question", "competing_hypotheses", "contradicting_evidence",
            "temporal_scope", "claim_type", "evidence_level")                                          # §13.6
+# H1 (G-LOG-0111; G1.5 D-7): the §13.10a test plan as carried by the §13.6 record — statement, claim_type, competing
+# hypotheses, the B search record (population / method / search terms / termination bound), temporal_scope and the
+# falsification condition (the STATUS decision rule) are required at TEST-DEFINED; the §13.10 C/D plans are hashed
+# when present. The verifier hashes them itself; an agent-written test_plan_sha256 is ignored (not required).
+TEST_PLAN = ("statement", "claim_type", "competing_hypotheses", "contradicting_evidence", "falsification_condition",
+             "temporal_scope")
+TEST_PLAN_OPTIONAL = ("discriminating_evidence", "counterexample_search")
+# The plan belongs to the rev3 HYPOTHESIS / STRUCTURE-CANDIDATE profile only (schema E "profile (HYPOTHESIS /
+# STRUCTURE-CANDIDATE)" … "test_plan_sha256 (if TEST-DEFINED)"; §13.6 table; §13.10 "every HYPOTHESIS,
+# STRUCTURE-CANDIDATE and THEORY-CANDIDATE" — THEORY-CANDIDATE is an epistemic class of these kinds). rev3 names no
+# field for the structural "X as a mechanical definition" (§13.10a), so none is added to the hashed set.
+TEST_PLAN_KINDS = ("HYPOTHESIS", "STRUCTURE-CANDIDATE")
 EPISTEMIC = {"SOURCE", "INFERENCE", "RESEARCH-OBSERVATION", "DOMAIN-INTERPRETATION", "RESEARCH-SUGGESTION",
              "HYPOTHESIS", "THEORY-CANDIDATE", "EXTERNAL-THEORY-COMPARISON", "VERIFIED", "GOVERNANCE"}  # §11.1
 LAYER_BC_CLASSES = {"RESEARCH-OBSERVATION", "RESEARCH-SUGGESTION", "HYPOTHESIS", "THEORY-CANDIDATE"}
@@ -114,7 +131,9 @@ RUN_RE = r"-R2(?:\.\d+|S)?"                              # primary · re-run (§
 # transcript archive root. Mutable one-element holders so the synthetic test fixture can substitute them.
 R7_CORPUS_RX = re.compile(r"\bgit\s+(show|cat-file|log\s+[^;&|\n]*-p|grep)\b|\bp3b_discovery_io\b|\bread_many\s*\(|"
                           r"\bdiscovery_resolver\s*\(|docs/knowledgeos/[^\s'\"]*[*?\[]|\bopen\s*\(")   # R5 OUTSIDE/GLOB + R6
-R7_SEAL_CHECK = [lambda text: any(c.quarantine_hits(text))]
+# H3 (G-LOG-0110): `label` is passed only for permitted-Write content; quarantine_hits then honours that label's allowed
+# hold-out mentions (as S3 does). Without a label the check is strict; hold-out label names are strict either way.
+R7_SEAL_CHECK = [lambda text, label=None: any(c.quarantine_hits(text, label))]
 R7_CORPUS_CHECK = [lambda text: bool(R7_CORPUS_RX.search(text))]
 R7_ARCHIVE = [None]
 # §14.5: the one optional absence key; read from the imported contract schema E when it documents it
@@ -179,10 +198,24 @@ def page_coverage(entries):
     return out
 
 
-def birth_basis(v):
-    """The S-id a birth value rests on: ESTABLISHED, MOVED (first bracket argument) and BIRTH-UNRESOLVED-MTIME-ONLY."""
-    m = re.match(r"(?:ESTABLISHED-[A-Z]+-BIRTH|MOVED|BIRTH-UNRESOLVED-MTIME-ONLY)\[(S\d{4})", v if isinstance(v, str) else "")
-    return m.group(1) if m else None
+birth_basis = r5.birth_basis      # ESTABLISHED, MOVED (first bracket argument), BIRTH-UNRESOLVED-MTIME-ONLY (G1.5 D-11)
+
+
+def test_plan_sha256(r):
+    """H1 (G1.5 D-7): sha256 of the canonical JSON of the record's §13.10a test-plan fields (TEST_PLAN, plus
+    TEST_PLAN_OPTIONAL when present). Disclosed: a post-run hash attests consistency, not pre-registration order."""
+    return sha256_bytes(canon({k: r[k] for k in TEST_PLAN + TEST_PLAN_OPTIONAL if k in r}).encode("utf-8"))
+
+
+def test_plan_check(rid, r):
+    """G-09 at TEST-DEFINED (TEST_PLAN_KINDS): the test-plan fields must be present; returns (failures, derived
+    test_plan_sha256 | None). An agent-written test_plan_sha256 is neither required nor compared (G-LOG-0111)."""
+    if r.get("lifecycle_stage") != "TEST-DEFINED" or r.get("kind") not in TEST_PLAN_KINDS:
+        return [], None
+    miss = [k for k in TEST_PLAN if k not in r]
+    if miss:
+        return [f"G-09 {rid}: TEST-DEFINED without the §13.10a test-plan fields {miss}"], None
+    return [], test_plan_sha256(r)
 
 
 def strip_quotes(x):
@@ -191,6 +224,55 @@ def strip_quotes(x):
     if isinstance(x, list):
         return [strip_quotes(v) for v in x]
     return x
+
+
+def g12_layer_a_r7(o, lab, run, batch, statements, anchored, C, undetermined=frozenset(), und_out=None):
+    """G-12 layer A at contract revision 7 — v2.9 G1.5 rows 10 (CODE-WINS) and 11b (CONTRACT-WINS), G-LOG-0111.
+    C is the R7 Reconstruction module: its ONE pointer list (POINTER ∪ POINTER7, case-insensitive, whitespace-
+    normalized) and both register-id forms `[<run>:]<B>:<n>` / `<B>#<n>` on the FULL text, as S3. Only the values at
+    the anchored-quote paths `anchored` (E.anchored_quote_paths, computed once in the R7 verifier) are stripped for the
+    pointer and the >= 40-character register-statement tests; every other `quote` key stays scanned. `statements` are
+    whitespace-normalized. The research_time key ban is kept.
+    B4 review 1: `undetermined` = the paths whose anchoring is open (W = U; `anchored` then holds them, optimistic).
+    A pointer / statement hit that appears only when those paths are scanned is appended to `und_out`, never to F."""
+    F = []
+    m = C.rsid_r7(run, batch).search(C.pointer_text(o))
+    if m:
+        F.append(f"G-12 {lab}: register id in layer A (full text, row 10) ({m.group(0)!r})")
+    if "research_time" in keys_of(o):
+        F.append(f"G-12 {lab}: research_time in a layer-A record")
+
+    def dependent(strip):                        # {test: message} of the anchoring-dependent tests
+        out, kept = {}, C.strip_paths(o, strip)
+        m = C.pointer_hit(kept)
+        if m:
+            out["pointer"] = (f"G-12 {lab}: pointer phrase in layer A outside an anchored quote ({m.group(0)!r}; "
+                              f"rows 10/11b)")
+        nq = [" ".join(s.split()) for s in strings(kept)]
+        if any(st in s for st in statements for s in nq):
+            out["statement"] = f"G-12 {lab}: register statement text in a layer-A field outside an anchored quote (row 11b)"
+        return out
+    aset, uset = set(anchored or ()), set(undetermined or ())
+    definite = dependent(aset)
+    F += list(definite.values())
+    if uset and und_out is not None:
+        und_out += [msg for k, msg in dependent(aset - uset).items() if k not in definite]
+    return F
+
+
+def fid_layer_a_r7(o, lab, anchored, C, undetermined=frozenset(), und_out=None):
+    """G-01 F-ids at contract revision 7 (B4 review finding 6): searched on the object with only the anchored quotes
+    stripped (the same set as g12_layer_a_r7), so an F-id under any other `quote` key fails. Revisions <= 6 keep
+    strip_quotes. Under W = U an F-id that appears only in an anchoring-open quote goes to `und_out`, never to F."""
+    aset, uset = set(anchored or ()), set(undetermined or ())
+    m = FID.search(json.dumps(C.strip_paths(o, aset), ensure_ascii=False))
+    if m:
+        return [f"G-01 {lab}: F-id {m.group(0)} outside an anchored quote (row 11b)"]
+    if uset and und_out is not None:
+        m = FID.search(json.dumps(C.strip_paths(o, aset - uset), ensure_ascii=False))
+        if m:
+            und_out.append(f"G-01 {lab}: F-id {m.group(0)} outside an anchored quote (row 11b)")
+    return []
 
 
 def strings(x):
@@ -221,16 +303,62 @@ def keys_of(x):
     return out
 
 
-def read_jsonl(path):
+class DuplicateKey(ValueError):
+    pass
+
+
+def no_dup_hook(pairs):
+    """json object_pairs_hook: a key that occurs twice in one JSON object raises (no last-wins; G1.5 row 8)."""
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise DuplicateKey(k)
+        out[k] = v
+    return out
+
+
+class NonFinite(ValueError):
+    pass
+
+
+def no_nonfinite_hook(name):
+    """json parse_constant: NaN, Infinity and -Infinity raise (R7 only; C3, §3.5 ALL · (line format))."""
+    raise NonFinite(name)
+
+
+def read_jsonl(path, no_dup=False):
+    """Every returned item is a dict; a line that is not UTF-8, not JSON, or not a JSON object becomes a
+    `__parse_error__` record (reported as SCHEMA parse), never an exception (H3 parse robustness, G-LOG-0110).
+    `no_dup` (R7 only; B3, G1.5 row 8, G-LOG-0111): a duplicate key in any object of a line is a parse error too;
+    and (C3, G-LOG-0110/0111; §3.5 ALL · (line format)) so is NaN / Infinity / -Infinity; revisions <= 6 keep
+    json.loads (last-wins, non-finite constants accepted), unchanged."""
     out = []
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
-            for n, line in enumerate(f, 1):
-                if line.strip():
-                    try:
-                        out.append(json.loads(line))
-                    except json.JSONDecodeError as e:
-                        out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: {e.msg}", "__raw__": line})
+        with open(path, "rb") as f:
+            for n, raw in enumerate(f, 1):
+                if not raw.strip():
+                    continue
+                try:
+                    line = raw.decode("utf-8")
+                    x = json.loads(line, object_pairs_hook=no_dup_hook, parse_constant=no_nonfinite_hook) if no_dup \
+                        else json.loads(line)
+                except DuplicateKey:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: duplicate key", "__raw__": line})
+                    continue
+                except NonFinite:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: NaN or Infinity", "__raw__": line})
+                    continue
+                except UnicodeDecodeError:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not UTF-8",      # text stays scannable
+                                "__raw__": raw.decode("utf-8", "replace")})
+                    continue
+                except json.JSONDecodeError as e:
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: {e.msg}", "__raw__": line})
+                    continue
+                if not isinstance(x, dict):
+                    out.append({"__parse_error__": f"{os.path.basename(path)}:{n}: not a JSON object", "__raw__": line})
+                    continue
+                out.append(x)
     return out
 
 
@@ -307,6 +435,7 @@ def verify(batch, root=None, run=None):
     if not re.fullmatch(re.escape(batch) + RUN_RE, run) and run not in (f"{batch}-R5", f"{batch}-R6", f"{batch}-R7"):
         raise Refused(f"bad run id {run!r} for {batch}")                                  # R5 withdrawn; R6 superseded
     san = Sanitizer()
+    ev_tok = EVC.begin()                      # R7 `evaluated` (G-LOG-0110 H4): counts only, never a verdict input
     files = c.files_meta()                    # discovery rows only (the common module applies the filter)
     firewall = {s for s, f in files.items() if f.get("status") == "FIREWALL-LIMITED"}
     hub_list = c.hubs()
@@ -383,7 +512,9 @@ def verify(batch, root=None, run=None):
         if not os.path.isfile(fp):
             continue
         stem = fname[:-5] if fname.endswith(".json") else None
-        nl, nf = c.quarantine_hits(read_text(fp), stem if stem in labels else None)
+        if rev7 and fname.endswith(".view.txt"):       # R2b (G-LOG-0110, R2a finding): the SLICE-VIEW of <label> gets
+            stem = fname[:-len(".view.txt")]           # the label context of <label>.json (allowed mentions as S3 / W8;
+        nl, nf = c.quarantine_hits(read_text(fp), stem if stem in labels else None)    # label names stay strict)
         sq_l, sq_f, sq_n = sq_l + nl, sq_f + nf, sq_n + (1 if nl or nf else 0)
     if sq_l or sq_f:
         F.append(f"QUARANTINE {sq_n} materialized slice-directory file(s) carry {sq_l} hold-out label name(s) and {sq_f} "
@@ -407,7 +538,10 @@ def verify(batch, root=None, run=None):
             inputs.append(p)
         elif n != "READ-LOG.jsonl" and n != "p1-gap-capture.jsonl" and n != "register.jsonl":
             F.append(f"G-02 {n} missing")
-    objs, reg, gap = (read_jsonl(paths[n]) for n in ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl"))
+    objs, reg, gap = (read_jsonl(paths[n], no_dup=rev7)                  # B3 row 8: no-duplicate-keys at R7 only
+                      for n in ("objects.jsonl", "register.jsonl", "p1-gap-capture.jsonl"))
+    if rev7:
+        EVC.add("V.output_lines_parsed", len(objs) + len(reg) + len(gap))
     readlog = read_jsonl(paths["READ-LOG.jsonl"])
     F += ["SCHEMA parse " + r["__parse_error__"] for r in objs + reg + gap + readlog if "__parse_error__" in r]
     unparsed = [r["__raw__"] for r in objs + reg + gap + readlog if "__raw__" in r]
@@ -415,7 +549,7 @@ def verify(batch, root=None, run=None):
     reg = [r for r in reg if "__parse_error__" not in r]
     gap = [g for g in gap if "__parse_error__" not in g]
     rlog = [e for e in readlog if "__parse_error__" not in e]
-    r7res = None
+    r7res, r7c, r7_und = None, None, []           # r7_und: B4 review 1, anchoring-dependent hits under W = U
     if rev7 and not run.endswith("-R7"):         # mismatch already recorded as an R7 failure; probe no path
         r6_fail, r6_cov, blog = [], {}, []
         foreign = list(rlog)
@@ -423,6 +557,7 @@ def verify(batch, root=None, run=None):
         _r7s = importlib.util.spec_from_file_location("p3b_s5_r7_verify", os.path.join(_HERE, "p3b_s5_r7_verify.py"))
         r7v = importlib.util.module_from_spec(_r7s)
         _r7s.loader.exec_module(r7v)
+        r7c = r7v.C                              # B4 (rows 10 / 11b): G-12 loads Reconstruction's one pointer list
         r7res = r7v.verify_r7(batch, root, mhdr, entry, labels, slices, objs, reg, gap, c.dio.discovery_resolver, files,
                               logical, c.quarantine_hits, R7_SEAL_CHECK[0], R7_CORPUS_CHECK[0], R7_ARCHIVE[0],
                               mhdr.get("slice_root", SLICE_ROOT))
@@ -487,6 +622,8 @@ def verify(batch, root=None, run=None):
         tracks = sl.get("source_tracks") or {}
         prov = lambda s: (meta.get(s) or {}).get("provenance") or "UNKNOWN"
         hub = sl.get("hub") is True
+        if hub:
+            EVC.add("V.hub_labels")
         # ------------------------------------------------ SCHEMA (exact keys + shapes)
         keys = set(o)
         miss = [k for k in obj_keys if k not in keys]
@@ -608,20 +745,30 @@ def verify(batch, root=None, run=None):
                 F.append(f"G-12 {lab}: status_basis.{fld} rests on layer-B/C class {sb.get('epistemic_class')}")
         # ------------------------------------------------ G-12
         txt, ptxt = json.dumps(o, ensure_ascii=False), json.dumps(strip_quotes(o), ensure_ascii=False)
-        rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
-        m = rsid.search(txt) or POINTER.search(ptxt)
-        if m:
-            F.append(f"G-12 {lab}: register id or pointer in layer A ({m.group(0)!r})")
-        if "research_time" in keys_of(o):
-            F.append(f"G-12 {lab}: research_time in a layer-A record")
-        nq = [" ".join(s.split()) for s in strings(strip_quotes(o))]
-        for st in statements:
-            if any(st in s for s in nq):
-                F.append(f"G-12 {lab}: register statement text in a layer-A field")
-                break
-        mf = FID.search(ptxt)
-        if mf:
-            F.append(f"G-01 {lab}: F-id {mf.group(0)} outside a quote")
+        if rev7:                                 # B4: G1.5 rows 10 / 11b (G-LOG-0111); revisions ≤ 6 below, unchanged
+            if r7c is None:
+                r7c = _load("p3b_s5_r7_reconstruction", "p3b_s5_r7_reconstruction.py")
+            aq7 = ((r7res or {}).get("anchored_quotes") or {}).get(lab) or set()
+            open7 = ((r7res or {}).get("anchoring_open") or {}).get(lab) or set()     # B4 review 1 (W = U)
+            EVC.add("V.g12_objects")
+            F += g12_layer_a_r7(o, lab, run, batch, statements, aq7, r7c, undetermined=open7, und_out=r7_und)
+            EVC.add("V.g01_fid_objects")
+            F += fid_layer_a_r7(o, lab, aq7, r7c, undetermined=open7, und_out=r7_und)  # B4 review 6
+        else:
+            rsid = re.compile(r"\b(?:" + re.escape(run) + r":)?" + re.escape(batch) + r":\d+\b")
+            m = rsid.search(txt) or POINTER.search(ptxt)
+            if m:
+                F.append(f"G-12 {lab}: register id or pointer in layer A ({m.group(0)!r})")
+            if "research_time" in keys_of(o):
+                F.append(f"G-12 {lab}: research_time in a layer-A record")
+            nq = [" ".join(s.split()) for s in strings(strip_quotes(o))]
+            for st in statements:
+                if any(st in s for s in nq):
+                    F.append(f"G-12 {lab}: register statement text in a layer-A field")
+                    break
+            mf = FID.search(ptxt)
+            if mf:
+                F.append(f"G-01 {lab}: F-id {mf.group(0)} outside a quote")
         # ------------------------------------------------ semantic_status
         mech = sl.get("semantic_status_mechanical") or {}
         ss, rule, note = o.get("semantic_status"), o.get("semantic_status_rule"), o.get("semantic_status_note")
@@ -922,6 +1069,7 @@ def verify(batch, root=None, run=None):
     reg_core = [k for k in SCHEMA["register_record"] if not k.startswith("profile") and k not in ("gap_status", "proposed_topic_definitions")]
     seen_ids = collections.Counter()
     kinds = collections.Counter()
+    plan_sha = {}                        # rs_id -> the verifier's test_plan_sha256 (TEST-DEFINED records; report data)
     for r in reg:
         rid = r.get("rs_id")
         seen_ids[rid] += 1
@@ -965,10 +1113,17 @@ def verify(batch, root=None, run=None):
             m2 = [k for k in PROFILE if k not in r]
             if m2:
                 F.append(f"G-09 {rid}: missing {m2}")
-        if kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD", "METHODOLOGICAL-DEFICIENCY") and "execution_impact" not in r:
+        if kind in ("SUGGESTION-RESEARCH", "SUGGESTION-METHOD", "METHODOLOGICAL-DEFICIENCY") and "execution_impact" not in r \
+                and not rev7:                                       # R7: a failure (B3 row 32c, U.register_violations)
             N.append(f"{rid}: {kind} without execution_impact (G-09; field not in contract section E, reported only)")
-        if r.get("lifecycle_stage") == "TEST-DEFINED" and not (isinstance(r.get("test_plan_sha256"), str) and HEX64.fullmatch(r["test_plan_sha256"])):
-            F.append(f"G-09 {rid}: TEST-DEFINED without a sha256 test_plan_sha256")
+        if rev7:                                                    # H1 (G-LOG-0111, G1.5 D-7): derived, not attested
+            tp_fail, tp_sha = test_plan_check(rid, r)
+            F += tp_fail
+            if tp_sha:
+                EVC.add("V.test_plans_hashed")
+                plan_sha[str(rid)] = tp_sha
+        elif r.get("lifecycle_stage") == "TEST-DEFINED" and not (isinstance(r.get("test_plan_sha256"), str) and HEX64.fullmatch(r["test_plan_sha256"])):
+            F.append(f"G-09 {rid}: TEST-DEFINED without a sha256 test_plan_sha256")      # revisions ≤ 6 unchanged
         defs = r.get("proposed_topic_definitions") or {}
         for tp in r.get("topics") or []:
             if isinstance(tp, str) and tp.startswith("PROPOSED:") and not (isinstance(defs, dict) and defs.get(tp)):
@@ -1067,6 +1222,7 @@ def verify(batch, root=None, run=None):
         for x in F:
             t = x.split(" ", 1)[0]
             if no_witness and t in ("G-04", "READ-COVERAGE", "AUDIT"):
+                EVC.add("V.u_channel_notes")
                 N.append("UNDETERMINED (no witness): " + x)          # read-dependent gate without its input → U, never F
                 continue
             p = "U" if t in ("SLICES", "SCHEMA", "G-01", "G-02", "G-07", "R7-U") else \
@@ -1081,6 +1237,14 @@ def verify(batch, root=None, run=None):
                 by_pred[k] = r7res["failures"][k] + by_pred[k]
                 if by_pred[k] and not (k == "W" and preds[k] == "U" and all("UNVERIFIABLE-WITNESS" in y for y in by_pred[k])):
                     preds[k] = "F"
+            # B4 review 1: anchoring-dependent layer-A hits under W = U (S3 from verify_r7; G-12 / G-01 here) are
+            # undetermined — a note and a U value of the owning predicate, never F
+            for x in (r7res.get("undetermined") or []) + r7_und:
+                EVC.add("V.u_channel_notes")
+                N.append("UNDETERMINED (no witness): " + x)
+                p = "U" if x.split(" ", 1)[0] == "G-01" else "R"
+                if preds[p] == "T":
+                    preds[p] = "U"
         verdict = r7v.compose(preds) if r7res is not None else "BATCH-FAIL"
         F = [x for k in ("U", "W", "E", "R") for x in by_pred[k]]
     # ---------------------------------------------------------------- report
@@ -1117,7 +1281,31 @@ def verify(batch, root=None, run=None):
             "reading_bytes": cost, "manifest_output_sha256": mhdr.get("output_sha256")}
     if rev7:
         body["predicates"] = preds
+        body["test_plan_sha256"] = dict(sorted((san(k), h) for k, h in plan_sha.items()))     # H1: verifier-derived
+        body["claim_matches"] = report_claim_matches((r7res or {}).get("claim_matches") or {}, san)   # H1(c), audit
+        body["derived_positions"] = report_derived_positions((r7res or {}).get("derived_positions") or {}, san)  # D-5
+    evaluated = EVC.report(EVC.end(ev_tok))           # G-LOG-0110 H4: check ids and counts only (sorted, sanitized)
+    if rev7:
+        body["evaluated"] = evaluated
     return body, inputs
+
+
+def report_claim_matches(matches, san):
+    """H1(c): the verifier's claim matches as report data. fact_id is agent-authored free text and stage-2 claim ids
+    embed source text, so every element passes the report sanitizer (as failure strings do) and is stringified."""
+    return {san(str(lab)): {san(str(cid)): [san(str(x)) for x in m] for cid, m in ms.items()}
+            for lab, ms in matches.items()}
+
+
+def report_derived_positions(dp, san):
+    """v2.9 D-5 / row 22: the verifier-derived positions and filtered later_* candidates as report data (R7 only).
+    Labels, S-ids and values pass the report sanitizer and are stringified, as for claim_matches."""
+    return {san(str(lab)): {"timeline": {san(str(s)): san(str(v)) for s, v in (d.get("timeline") or {}).items()},
+                            "superseded_by_sources": {san(str(s)): san(str(v))
+                                                      for s, v in (d.get("superseded_by_sources") or {}).items()},
+                            "later_dropped": {f: [san(str(s)) for s in xs]          # B2 review 2: the DROPPED set
+                                              for f, xs in (d.get("later_dropped") or {}).items()}}
+            for lab, d in dp.items()}
 
 
 def hub_rec_eq(v, rec):

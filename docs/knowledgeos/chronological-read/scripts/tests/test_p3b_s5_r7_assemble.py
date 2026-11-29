@@ -392,7 +392,7 @@ class RecordIds(unittest.TestCase):
         m = {"entries": [{"category": "SLICE-VIEW", "path": "x/view.txt"}]}
         seen = set()
         for run, (lab, role, files) in sorted(owners.items()):
-            p = O.render_prompt(run, OB, PLAN, m, xf.READER_ABS, xf.COMMIT, "/root")
+            p = O.render_prompt(run, OB, PLAN, m, xf.READER_ABS, xf.COMMIT, "/root", model_id=MODEL)
             self.assertEqual(p.split("\n", 1)[0], xf.binding(run, OB, lab))
             self.assertEqual(p.count("S5-RUN-BINDING"), 1)
             L = IDX[lab]
@@ -415,11 +415,75 @@ class RecordIds(unittest.TestCase):
         run = final_run(label_with("reg"))
         lab = U.run_owner(PLAN)[run][0]
         m = {"entries": [{"category": "SLICE-VIEW", "path": "x/view.txt"}]}
-        p = O.render_prompt(run, OB, PLAN, m, xf.READER_ABS, xf.COMMIT, "/root")
+        p = O.render_prompt(run, OB, PLAN, m, xf.READER_ABS, xf.COMMIT, "/root", model_id=MODEL)
         rest = [l for l in p.split("\n") if l not in self.block(p)]
         self.assertEqual(rest[0], xf.binding(run, OB, lab))
         self.assertEqual(len(p.split("\n")) - len(rest), 3)
         self.assertEqual(sum(1 for l in rest if l.strip().startswith("python3 -B ")), 1)
+
+
+# ================================================================================================ B5: pointer lines (G-LOG-0111)
+# v2.9 draft Part 3 (exact text). PL-1 is filled with the orchestrator's served id; PL-1/PL-2 only where object, register
+# and P1-gap records are written (SINGLE, SYNTHESIS); PL-5 only for SINGLE; PL-3, PL-4, PL-6 for every role.
+PL2 = "model_id rule: R7 addendum §3.5, row OBJ, REG, GAP · model_id."
+PL3 = "File edits: R7 addendum §3.5, row CALLS · (file edits)."
+PL4 = "Read range: R7 addendum §3.5, row CALLS · (Read)."
+PL5 = "Reader calls after writing (SINGLE): R7 addendum §3.5, row CALLS · (reads after the last Write)."
+PL6 = "Agent-output schema: R7 addendum §3.5 (the annex between the R7-ANNEX markers)."
+M_VIEW = {"entries": [{"category": "SLICE-VIEW", "path": "x/view.txt"}]}
+
+
+class PointerLines(unittest.TestCase):
+    def render(self, run, model_id=MODEL):
+        return O.render_prompt(run, OB, PLAN, M_VIEW, xf.READER_ABS, xf.COMMIT, "/root", model_id=model_id)
+
+    def test_B5_row6_model_id_line_carries_the_passed_served_id(self):
+        """G15 row 6 (EXPOSE): SINGLE and SYNTHESIS prompts carry exactly one `model_id: <served id>` line, the id the
+        orchestrator passed in (each served id of the model rule passes through unchanged); UNIT prompts carry none."""
+        seen = set()
+        for mid in O.V.MODEL_IDS:
+            for run, (lab, role, _) in sorted(U.run_owner(PLAN).items()):
+                lines = self.render(run, mid).split("\n")
+                got = [l for l in lines if l.startswith("model_id:")]
+                if role in ("SINGLE", "SYNTHESIS"):
+                    seen.add(role)
+                    self.assertEqual(got, [f"model_id: {mid}"], role)
+                    self.assertEqual(lines.count(PL2), 1, role)
+                else:
+                    self.assertEqual(got, [], role)
+                    self.assertNotIn(PL2, lines, role)
+        self.assertEqual(seen, {"SINGLE", "SYNTHESIS"})
+
+    def test_B5_row6_a_final_prompt_without_a_served_id_is_refused(self):
+        for run, (lab, role, _) in sorted(U.run_owner(PLAN).items()):
+            if role == "UNIT":
+                self.render(run, None)                    # a UNIT run writes no record with model_id
+                continue
+            for bad in (None, "", "claude-opus-5-5 ", "some-other-model"):
+                with self.assertRaises(O.Refused):
+                    self.render(run, bad)
+
+    def test_B5_H5_pointer_lines_by_role(self):
+        for run, (lab, role, _) in sorted(U.run_owner(PLAN).items()):
+            lines = self.render(run).split("\n")
+            for pl in (PL3, PL4, PL6):
+                self.assertEqual(lines.count(pl), 1, role)
+            self.assertEqual(lines.count(PL5), 1 if role == "SINGLE" else 0, role)
+            no_other = next(i for i, l in enumerate(lines) if l.startswith("NO other tool calls"))
+            self.assertTrue(all(lines.index(pl) < no_other for pl in (PL3, PL4, PL6)), role)
+
+    def test_B5_row4_prompt_write_list(self):
+        """Row 4 / OPEN-6: the SYNTHESIS write list names no file-reading-records.jsonl; SINGLE and UNIT keep it."""
+        for run, (lab, role, _) in sorted(U.run_owner(PLAN).items()):
+            p = self.render(run)
+            wl = p.split("WRITE ONLY these files", 1)[1].split("\n")[1:]
+            wl = [l.strip() for l in wl if l.startswith("  /root/")]
+            frr = f"/root/{U.LEDGER}/{run}/file-reading-records.jsonl"
+            if role == "SYNTHESIS":
+                self.assertNotIn(frr, wl)
+                self.assertEqual(len(wl), 3)
+            else:
+                self.assertIn(frr, wl)
 
 
 # ================================================================================================ record identity (verifier facts)
@@ -460,17 +524,17 @@ class RecordIdentity(unittest.TestCase):
         self.assertEqual(body["result"], "BATCH-FAIL")
         self.assertTrue(failures(body, "repeated"))
 
-    def test_T114_claim_ref_run_is_the_assembly_id_fails(self):
-        def m(st):
-            renumber_a(st)
-            run, cm = next((r, c) for r, c in sorted(st["claims"].items()) if c)
-            for refs in cm.values():
-                for ref in refs:
-                    ref["run"] = R7
-                break
-        body = FX.verify(STATE, m)
-        self.assertEqual(body["result"], "BATCH-FAIL")
-        self.assertTrue(failures(body, "R7-E"))
+    def test_T114_claim_support_is_a_reading_run_never_the_assembly_id(self):
+        """T114 re-expressed for H1(c): the agent writes no claim refs any more, so a ref naming the assembly id cannot
+        occur. The property it protected — claim support comes from a fact-owning READING run, never from the record
+        run_id `<B>-R7` — now holds for the verifier's own matches."""
+        body = FX.verify(STATE, renumber_a)
+        matches = body.get("claim_matches") or {}
+        self.assertTrue(matches)
+        runs_ = {run for ms in matches.values() for run, _, _ in ms.values()}
+        self.assertNotIn(R7, runs_)
+        owners = U.run_owner(STATE["plan"])
+        self.assertTrue(all(owners[r][1] in ("UNIT", "SINGLE") for r in runs_), runs_)
 
     def test_T115_out_of_range_n_passes_the_verifier_alone(self):
         """B's probe (probe_overflow_novacuous): a non-colliding out-of-range n is invisible to the verifier, so the
@@ -730,7 +794,10 @@ class Witnessing(unittest.TestCase):
 
 
 class Order(unittest.TestCase):
-    def test_T_05_a_permuted_register_block_fails_the_s3_lint_binding(self):
+    def test_T_05_a_permuted_register_block_fails_the_assembly_binding(self):
+        """H1(b) (G-LOG-0110): the agent-attested S3-LINT binding is gone. The assembled batch is bound instead by the
+        witness (W5): its assembly files must equal the hashes printed at the ASSEMBLED and FINAL-VALIDATED markers.
+        A post-assembly permutation therefore still fails, now as a tool-derived W5 failure."""
         lab = label_with("reg", min_n=2)
 
         def post(root, adir, info, out):
@@ -741,7 +808,11 @@ class Order(unittest.TestCase):
             put_lines(root, rel, ls)
         body, _ = materialize(post=post)
         self.assertEqual(body["result"], "BATCH-FAIL")
-        self.assertTrue(failures(body, "R7-R S3"))
+        self.assertTrue([f for f in failures(body, "R7-W W5") if "register.jsonl" in f and "printed" in f])
+
+    def test_T_05_unmodified_assembly_passes_the_binding(self):
+        body, _ = materialize()
+        self.assertFalse([f for f in failures(body, "R7-W W5") if "printed" in f])
 
 
 class ResidualEG5c(unittest.TestCase):
@@ -972,6 +1043,24 @@ class Refusals(unittest.TestCase):
             ls = lines_of(root, rel)
             put_lines(root, rel, ls + [json.dumps(dict(json.loads(ls[0]), working_label=EMPTY))])
             self.refused(root, "R3′")
+
+    def test_R3_prime_missing_malformed_and_mismatch_are_distinguishable(self):
+        """Brief r4 R2 (run-1 evaluation obs. 3): an absent key, a non-string or empty value and another label are
+        three distinct R3′ diagnostics; the first token stays `R3′` (the frozen A1 row names it)."""
+        for kind, name in (("reg", "register.jsonl"), ("gap", "p1-gap.jsonl")):
+            lab = label_with(kind)
+            rel = f"{U.LEDGER}/{final_run(lab)}/{name}"
+            for sub, mut in (("[MISSING]", lambda r: {k: v for k, v in r.items() if k != "working_label"}),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=None)),
+                             ("[MALFORMED]", lambda r: dict(r, working_label="")),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=7)),
+                             ("[MALFORMED]", lambda r: dict(r, working_label=[lab])),     # right value, wrong type
+                             ("[MISMATCH]", lambda r: dict(r, working_label=EMPTY))):
+                root = work()
+                ls = lines_of(root, rel)
+                put_lines(root, rel, [json.dumps(mut(json.loads(ls[0])))] + ls[1:])
+                msg = self.refused(root, "R3′")
+                self.assertTrue(msg.startswith(f"R3′ {sub} "), msg[:160])
 
     def test_R3_prime_a_record_naming_another_agent_label(self):
         a = label_with("reg")

@@ -1,0 +1,12 @@
+# Key names on agent-authored artifacts (names only; no code behaviour). Source: FIELD-INVENTORY column 2, backticked identifiers.
+CALLS: content_match
+CE: run
+FRR: ack_tokens, basis, birth_kind, change_candidate, concepts, contradicts_source, dimension, fact_id, facts[], finding, kind, lifecycle, quote, reading_state, source_id, supports, target_label, type, what_says_this
+FRR, CE, LINT: fact_id, main
+GAP: found_via
+OBJ: absences, absences.<dim>, absences.<dim>.supplied_by.anchor, anti_projection, best_historical_date_basis, births, births.<kind>, bool, by_dimension, census_reading_disagreements[*].anchor, change_vs_previous, checklist_examined, contradicted_by, contradicted_by[], corpus_status, current_lifecycle, date_applies_to_file, dependency_edges[].edge_class, dependency_edges[].kind, detail, epistemic_class, escalations[*].field, escalations[], evidence_presentation, field, finding, hindsight_dependency[*], hit_key, hub, hub_record, in_checklist, mathematical_status, mtime_block, negative_label, object_record, offsets, order_evidence, pair_breakdown, population_basis, position, primary_layer, proposed_by, quote, reason, record_status, relative_timing, resolution, secondary_roles[], semantic_evidence, source_id, source_meta, sources, stage1_terms, stage2_dispositions[*].hit_key, stage2_dispositions[], states.epistemic_class, status, status_basis, status_basis.<field>, status_basis.<field>.sources[*], superseded_by_sources, superseded_by_sources[], supplied_by.quote, term_index, tier, timeline.states.quote, timeline[*].date_basis, timeline[*].states.step, timeline_summary, tool, type_status, what_says_this
+OBJ, REG: detail, topics
+OBJ, REG, GAP: batch_id, contract_sha256, generation_parameters, input_manifest_sha256, model_id, run_id
+OBJ, REG, GAP, CALLS: p3b_read_source.py
+REG: epistemic_class, evidence_kind, gap_status, historical_anchor, kind, lens, lifecycle_stage, origin, output_layer, proposed_topic_definitions, research_time, scale, test_plan_sha256
+REG, GAP: gap_id, rs_id

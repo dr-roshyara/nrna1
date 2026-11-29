@@ -1,0 +1,130 @@
+# P1–P3 pre-registration decision package (H5 · H2/H3 · H1 source vs agent)
+
+> **Draft · decides and authorizes nothing · P3 section PENDING REVIEW.** Prepared 2026-10-11 by a worker session for the human project owner. It selects no option, changes no frozen artifact (`prereg_v1.py`, `RESEARCH-LEDGER.md`, `SENSITIVITY-v1.md` untouched) and is not evidence about S5. Labels: **FACT** = in a cited artifact (for study figures: computed and, for P1/P2, independently reviewed); **DERIVED** = arithmetic or logic from cited facts; **INFERENCE** = judgement. All study results are synthetic.
+
+## 1. Evidence
+
+| Artifact | sha256 | Review verdict |
+|---|---|---|
+| `research/prereg_v1.py` (frozen instrument) | `eb6291abfe0653ea0a5dcaee8c0dcaf04ab6d47ecf40b3cb960dda103ac1a1f5` (verified) | frozen; not under review here |
+| `research/RESEARCH-LEDGER.md` | `0cd31b9533d93b6f20e296bfa261e4f20a57ebd7bf1f9dcf62a57c22db1b0c8f` | — |
+| `research/SENSITIVITY-v1.md` (proposals P1–P3) | `ded0a41a68cfec76a5dd807b8caa413de79479ba2d086e1b944852eddda067b0` | PASS_WITH_LIMITATIONS (ledger :60) |
+| P1: `h5-design-v1/H5-DESIGN-v1.1.md` | `ae3c964762eb6aa729a2b53425950138b1c2813334f1381ed797e82572ba97f5` (verified) | v1 REPAIR_REQUIRED (`ed43e22c…`) → v1.1 **PASS_WITH_LIMITATIONS** (`c4a56d9d…`; N-1–N-3 MINOR open) |
+| P1: `P1-H5-DECISION-PACKAGE.md` (orchestrator) | `4274278a0dfdf4f5a380cc8d232a12a30e2c8f05ee93d587c392d45e813251ac` | not reviewed; reused below with corrections (§3.0) |
+| P2: `p2-testability-v1/P2-TESTABILITY-v1.1.md` | `9ba31c9e85f7c83fa7c5cd16f45d3ad5e9a1d6c058cc82a326cb107623dfcd61` (verified) | v1 REPAIR_REQUIRED (`6d2f8d2b…`) → v1.1 **PASS_WITH_LIMITATIONS** (`c30c7e30…`; N1 MINOR, N2–N3 INFO) |
+| P3: `p3-source-agent-v1/P3-SOURCE-AGENT-v1.md` | `7c583244e29d8cb56be1553fe4134c32a753124d9b8028cefa9a2f2d55e7d8a5` (verified) | **PENDING REVIEW.** A file `p3-source-agent-v1-review/P3-SOURCE-AGENT-v1-REVIEW.md` (`265625ec…f3ac4a`) existed at drafting time; per instruction it was **not consumed**. §5 must be revised against it |
+| Governance: `P3B-GOVERNANCE-LOG.md` G-LOG-0117 | (entry read only) | Decision D **OPEN**: "H5 and P1–P3 are unresolved; the frozen scientific design is unchanged by this act" |
+
+## 2. Common facts (what is frozen now)
+
+- **FACT — hypothesis wording** (`RESEARCH-LEDGER.md:14-18`): H1 "timeline is a transition system with a unique initial FIRST" (status HYPOTHESIS, *confounded*); H2 "contradiction is acyclic and runs forward in A.10 time"; H3 "label dependency graph is a DAG"; H4 birth-kind time chain; H5 "FOUND absence dimensions form a closure system (implications A ⇒ B)".
+- **FACT — statistics and Model 0** (`prereg_v1.py:6-15`, code :38-124): H1 T = adjacent equal classes, M0 within-object tail permutation (:38-48); H2 T = forward relations, M0 random orientation (:119-124); H3 T = #2-cycles + #3-cycles, M0 degree-preserving swaps (:52-73); H4 Kendall S (:77-92); H5 T = exact single-premise implications with support ≥ 3, M0 curveball (:96-115). p = (1 + #{T* ≥ T})/(B+1), upper tail only (:33-34). B = 999, seed 20260927 (:145).
+- **FACT — testability guards:** H3 UNTESTABLE if < 10 internal edges (:154); H2 UNTESTABLE if < 5 dated relations (:179). No other guard.
+- **FACT — multiplicity:** confirmatory family {H1..H5}, Holm (:17); `run()` applies Holm **over the tested hypotheses only** (:181-184), so the family is 3–5 at run time. BH is declared for exploratory use (:18, :136-142) but `run()` never calls it.
+- **FACT — α is not fixed by the instrument:** `run()` returns p and p_holm, no α. α = 0.05 is an assumption taken from `SENSITIVITY-v1.md:15` (also stated in P2 v1.1 :13).
+- **FACT — ledger pre-registration intent not yet operational** (`RESEARCH-LEDGER.md:25-29, 47, 51`): "H1 against a null model of the agent's class choice"; H5 "with a Benjamini–Hochberg correction"; registry fields "reconstruction-artifact models" and "R2 replicate stability".
+- **FACT — validity window:** P1–P3 "are human decisions, valid only before any S5 data are seen" (`RESEARCH-LEDGER.md:69`; `SENSITIVITY-v1.md:88`); G-LOG-0117 leaves Decision D OPEN.
+- **DERIVED — what any amendment needs:** a new instrument version (`prereg_v2` or equivalent; `prereg_v1.py` itself stays frozen), re-freeze (sha recorded), an independent review of the new version, and a human act — **all before any S5 data exist**. Wording-only changes (e.g. ledger readings) still change the pre-registration and need the same act.
+
+## 3. P1 — what H5 claims and how it is tested
+
+**Defect (FACT).** (i) H5 as worded cannot fail: valid implications of any binary context always form a closure system (H5 review Q1; v1.1 Finding 1). (ii) The frozen test tests only "more exact single-premise implications (support ≥ 3) than the margins explain" (`prereg_v1.py:96-102`). (iii) Its power for near-implications is ≈ 0 at n ≈ 1975 (v1.1 :58-69; `SENSITIVITY-v1.md` ledger row :66).
+
+### 3.0 Corrections to the existing P1 package (DERIVED, against v1.1 and its re-review)
+- **C-1.** Package fact 3 ("power 0.97–1.00 … up to ε = 5 %") holds only for BASE and RARE. In CEIL (near-ceiling consequent) power at k = 1 is 0.56/0.23 at ε = 1 % and 0.04/0.00 at ε = 2 % (h₀ 0.7/0.8, e₀ = 10; v1.1 :66-69).
+- **C-2.** Its recommendation "h₀ = 0.8 (≤ 17 % violations even for rare consequents)" is wrong at the limit: the admitted rate (1−h₀)(1−p_b) → 20 % as p_b → 0 (h₀ 0.8) and → 30 % (h₀ 0.7); 17 % / 25.5 % is the p_b = 0.15 value (re-review N-1).
+- **C-3.** Two figures hold only for h₀ ∈ {0.7, 0.8}, e₀ = 10 (re-review N-2): "min-p within 0.11 of loev" (with e₀ = 5 the gap reaches 0.37) and "α/5 vs α/6 differs by ≤ 0.05" (up to 0.13 for other variants).
+- **C-4.** "Falls further as n grows" for (a): point estimates are 0.01/0.02/0.00 at n = 500/1975/5000 (ε = 0.5 %), i.e. ≈ 0 throughout rather than a clear trend (v1.1 :76).
+
+### 3.1 Decision items
+**P1-1 Wording of H5** (prerequisite; review F-2).
+| Option | Estimand | Notes |
+|---|---|---|
+| 1a | excess of exact single-premise implications (support ≥ 3) over curveball M0 | matches frozen test |
+| 1b | excess of pairs with Loevinger H ≥ h₀ (strong margin-normalised pairwise dependence, either direction, near-equivalences included) | matches (b); not "approximate closure" (F-1) |
+| 1c | multi-premise closure beyond pairwise structure | **no test exists**; needs a new design study before freezing |
+
+**P1-2 Statistic.** All options: Model 0 = frozen curveball; extra agent runs = 0; size conservative but shown mostly in degenerate nulls (T* ≈ 0) plus one reviewer probe (R = 60, SE ≈ 0.02).
+| Option | Rejection licenses | Non-rejection licenses | Untestable | Cost / amendment |
+|---|---|---|---|---|
+| (a) keep `exact_s3` | more zero-violation pairs than margins explain | "no evidence of an excess … (low power for rare antecedents, ≈ 0 for ε ≥ 0.5 %)" — never "no excess" (N-3) | no guard exists; DERIVED: always computed | no code change; wording amendment of ledger H5 + null reading |
+| (b-add) H5 + H5′ = `loev(h₀,s₀,e₀)` | H5′: ≥ 1 pair (existence) with H ≥ h₀ beyond margins | "no evidence of strong pairwise dependence" (power ≈ 1 BASE/RARE, weak CEIL ≥ 1 %) | — | new statistic in v2; family worst case 6 (Holm α/6); H2 power −0.01 to −0.04 (MC, B = 999); H1/H4 at α/6 not simulated |
+| (b-sub) `loev` replaces exact | as H5′ | as H5′; exact claim dropped | — | code change; family worst case 5 |
+| (b-combine) `minp(exact, loev)` | either excess exact implications or strong dependence, not which | both unsupported | — | code change; family worst case 5; power within 0.11 of loev only at e₀ = 10 (C-3); size ≤ 0.014 at 0.05 |
+
+**P1-3 h₀** (only if any (b)): a construct choice, not an estimated optimum (F-5). Admitted violation rate (1−h₀)(1−p_b): h₀ 0.7 → 25.5/15/6/1.5 % at p_b 0.15/0.5/0.8/0.95; h₀ 0.8 → 17/10/4/1 % (DERIVED; limit 30 %/20 % at p_b → 0). Study values 0.7–0.8 are descriptive and post-hoc.
+**P1-4 Frozen parameters** (only if any (b)): s₀ (inert in grid, ≤ 0.05 effect), e₀ (10 sits at a post-hoc grid edge; excludes rare⇒near-ceiling pairs, the pilot's own pattern; a count, so stringency changes with n), D and the dimension list, B = 999.
+**P1-5 Effect size:** pre-register number and list of qualifying pairs with BH over pairs (ledger :29 already asks BH) — yes / no. Without it a (b) rejection is an existence test (one pair suffices).
+**P1-6 Artefact check:** make a "reconstruction-artifact model" check (ledger :47) a condition for any positive H5 reading — yes / no. Specificity against non-row-sum dependence (multi-dimensional latent structure, template artefacts) is **untested** (F-3); no artefact model has been specified or simulated yet (DERIVED: choosing "yes" requires one to be designed before freezing).
+
+**Limitations carried (re-review):** synthetic D = 10 (pilot 12), deterministic plants, three profiles, R = 100; full run never re-run; chains start at X_obs; JSON `falsifier.selected` carries the F-7 tie-break defect (correct value `loev_h0.7_s30_e10`).
+
+**INFERENCE — orchestrator's recommendation (from `P1-H5-DECISION-PACKAGE.md`, not the reviewers'; reproduced only for transparency):** 1b; (b-combine); h₀ = 0.8, e₀ = 10, with effect size and artefact check; batch with P2/P3. Its stated h₀ rationale is corrected by C-2.
+
+## 4. P2 — H2/H3 testability and verdict rule
+
+**Defect (FACT).** `run()` reports UNTESTABLE and applies Holm over tested hypotheses (`prereg_v1.py:154, 179, 181`), but no pre-registered rule says how UNTESTABLE outcomes and the reduced family enter the verdict (`SENSITIVITY-v1.md:98`). Further (P2 v1.1, reviewed): H3 is upper-tailed on 2-/3-cycles only, so T = 0 ⇒ p = 1 and it can never support "DAG" (:65-67); H2 at α/5 needs m ≥ 28/66/262 for power 0.8 at π = .8/.7/.6, UMP floor at α 16/37/153 (:51-57); the guard m ≥ 5 admits m where rejection at α/5–α/4 is impossible or near-impossible (all-forward m = 6 rejects with prob .051 at α/5, re-review F5); the "acyclic" half of H2 is untested by any frozen statistic (review F11).
+
+### 4.1 Decision items (no recommendation)
+**P2-1 Verdict / family rule.** α = 0.05 assumed; FWER figures at λ = 6, pool A (v1.1 :122-127).
+| Rule | Estimand / mechanics | FWER (sim) | P(H2 UNT) | Assumption | Cost / amendment |
+|---|---|---|---|---|---|
+| R1 Holm over tested (frozen behaviour) | random family 3–5 | .039 | .20 | **premise**: p_i valid conditional on other hypotheses' inclusion events — imposed by the simulation, untested; may fail since H2's m and H4's births share `file_position` | no code change; pre-register UNT → OPEN wording |
+| R2 threshold m ≥ m_min (66 at π = .7, α/5) | H2 UNT before T is seen if m < m_min | .044 | 1.0 in scenario | same premise; m_min depends on a pre-chosen π | small code change (guard) |
+| R2b floor m ≥ 7 | removes slots impossible at α/5 | .042 | .61 | same premise; at Holm level α, m = 5–6 could still reject → discards possible rejections | small code change |
+| R3 fixed family of 5, UNT enters with p = 1 | Holm over fixed m | .034 | .20 (still read UNT/OPEN, not NR) | only marginal validity; robust to dependent inclusion | small code change; −0.01 to −0.04 power for others |
+Excluded by the study: X1 (drop H3 when T = 0 / "VAC") exceeds α (.0535 at q = .01, stylized) and gives 0.70–0.99 false H3 rejection given kept; X2 (test H2 only if share > ½) T-dependent, not shown to inflate. R2's H2 power loss .40 → 0 is built into the scenario (F6).
+**P2-2 Parameters** (only if R2/R2b): π for m_min (post-hoc .7 in study) and the Holm level used. **P2-3 Outcome vocabulary:** adopt REJ / NR-P (power ≥ 0.8 at a pre-registered effect, at the applying Holm level) / NR-U / UNT / VAC, with readings: REJ H2 = forward share > ½ beyond M0 (at π ≈ .6 ≈ 40 % backward), REJ H3 = excess short cycles = evidence against H3; NR-P H3 is **not** support for a DAG; NR-U/UNT/VAC = OPEN. Post-hoc power not admissible for NR-P. Requires pre-registered effect sizes (π; k cycles).
+**P2-4 H3 statistic:** (i) keep frozen (test can only count against H3) or (ii) amend statistic/tail to allow support for "DAG" — no such test designed or validated; would need a design study.
+**P2-5 Descriptive H3 reading:** report observed acyclic yes/no separately from the M0 test (cyclic incl. 4+-cycles ⇒ descriptively falsified) — yes / no; and whether to grade an acyclic graph by P0(acyclic) (VAC ≥ 0.95; "not surprising" 0.05–0.95; "surprising" < 0.05). Grading is outside the frozen test: an unfrozen lower-tail check needing a validity check (chain restarts at observed graph) (N1). Synthetic: VAC in 1/30 cells, < .05 in 2/30 (borderline, N2).
+**P2-6 H2 wording:** keep "acyclic and runs forward" (acyclic half untested) or reword to the tested forward-share claim.
+**Limitations carried:** synthetic er/skew generators, U⁴ alternative, 800-value H3 pools, R = 50 at E ≥ 100; density cut-off "≈ 0.32" (F9 partial); no evidence about S5's m or graph density.
+
+## 5. P3 — separating source from agent for H1 (**every statement PENDING REVIEW**)
+
+**Defect (FACT, frozen documents).** H1's M0 is a within-object permutation (`prereg_v1.py:6-7, 42-48`), not the "null model of the agent's class choice" the ledger pre-registers (:27); the ledger marks H1 *confounded* by agent default class (:14); SENSITIVITY-v1 :86 states the identifiability limit. **[PENDING REVIEW] Study 3a:** frozen H1 rejects with probability 1.00 (α and α/5) under a pure agent repetition habit (ρ_S = 0, ρ_A ≥ .1, n = 1975); with m = 0, (ρ_S = r, ρ_A = 0) and (0, r) give the same single-run law (§1 algebra), so single-run designs are unidentified.
+
+### 5.1 Decision items (no recommendation) — PENDING REVIEW
+**P3-1 Decision rule.** Under every option a non-rejection reads "source/agent unresolved", never "agent artefact".
+| Option | Rejection licenses | Assumptions | Limitations (study 3c–3d) | Cost |
+|---|---|---|---|---|
+| D0 H1 only | "serial dependence present in reconstructed sequences; source/agent unresolved" | none beyond frozen H1 | no source claim possible | wording amendment only; 0 extra runs |
+| D1 replicate test R (HMM LR, ρ_S = 0 vs ≥ 0) | "source-attributable" | independent agent runs; (S)+(A) model | in-model size ≤ .10 at α = .05 (chi-bar); κ = 0.5 → .94–1.0, first_bias → .24–.28 false rejection; hetero ρ_A loses power | new code; f·n extra reconstructions |
+| D2 control test C (shuffled source, excess statistic, sign-flip) | "source-attributable" | agent kernel and class marginal equal on shuffled input | control ρ_A ×0.5 → .22–1.0 false rejection; f ≥ .5 needed for ρ_S ≤ .1 in most cells | new code + order-shuffled source packets (prep cost not modelled); f·n extra |
+| D3 both, R **and** C | "source-attributable" | both sets | fails only if both artefact types present (INFERENCE; joint rate not computed) | 2f·n extra; power ≤ C's |
+Not usable per study: single-run LR (f = 0): size 0.16, 0.60 under hetero runs.
+**P3-2 f and α for the P3 test** (grid f ∈ .05/.1/.2/.5; R power ≥ 0.8 at f = .05–.2 for ρ_S ≥ .05, m ≤ .15; C needs ≈ 2–>10× R's f). **P3-3 Run-independence mechanism** (D1/D3): separate sessions, prompt or seed variation — must be specified; κ near 1 (e.g. deterministic decoding, identical prompt) makes R attribute habit to source and is undetectable from pairs (falsifier (i)). **P3-4 p-value method** (D1/D3): asymptotic chi-bar (size up to .10 at .05; .075 at .01, n = 200) vs parametric bootstrap (not run; compute cost unknown). **P3-5 Misspecification checks** to pre-register (first_bias, κ, control habit shift) — which, and as gate or report. **P3-6 Multiplicity placement** — see §6.
+**Limitations carried (study §8; review pending):** one synthetic habit mechanism; PI, timeline lengths and testable n (objects with ≥ 3-point timelines) assumed — at n = 200, R reaches 0.8 at ρ_S = .05 only in one cell; R = 50/80 (SE ≤ .07); frozen H1 run at B = 99; all model/statistic choices post-hoc; full run took 6.8 h vs 17 min projected (cause unknown).
+
+## 6. Cross-cutting interactions
+
+- **X-1 α (FACT/DERIVED).** No α is frozen (§2). Every power figure in P1–P3 assumes α = 0.05. An amendment that does not fix α leaves all three decisions' readings undefined.
+- **X-2 Family size × rule (DERIVED).** Worst-case Holm family = 5 + [P1 b-add: +1] + [P3 test in family: +1]. Under P2-R3 the family is fixed, so P1 b-add ⇒ always 6 and P3-in-family ⇒ 6 or 7; under R1/R2/R2b these are worst cases only. H2's α/5 m_min (66 at π = .7) rises at α/6 or α/7 (not computed); H1 and H4 at α/6 were never simulated; H2 MC power loss α/5 → α/6 is 0.01–0.04.
+- **X-3 P3 multiplicity placement (INFERENCE; options, none selected).** (i) P3 test as a new confirmatory hypothesis (family +1); (ii) a gate applied only to the wording of an H1 rejection, at a pre-registered level outside the family; (iii) replace H1's estimand with ρ_S. FWER validity of (ii) under Holm needs explicit specification and review; none was simulated.
+- **X-4 P2 premise × P3 (INFERENCE).** R1/R2/R2b need conditional independence across hypotheses' inclusion events; P3 replicate/control runs add data that H1 and any P3 test share, adding dependence that R3 tolerates and the others assume away.
+- **X-5 P3 cost × S5 scope (DERIVED / INFERENCE).** At the study's 5.01 labels/batch, S5 ≈ 1975/5.01 ≈ 394 batches (DERIVED; the actual S5 batch plan was not read). f = .05/.1/.2/.5 adds ≈ 20/39/79/197 batches (≈ 5/10/20/50 %); D3 doubles. INFERENCE: these are additional production agent runs; whether G3/G5 as scoped (G-LOG-0117 lists G3 open items incl. "adoption of the r5 execution environment for production S5"; G3–G5 not authorized) covers them is not determinable from the inputs and is a human scope question. INFERENCE: a pinned model and fixed session settings (G-LOG-0117 proposal 10, rehearsal) bear on P3-3 (run correlation κ).
+- **X-6 Joint freeze (DERIVED).** P1–P3 change the same instrument and the same family; freezing one alone fixes the family before the others are known. All three (plus X-1) must be frozen together in one new version, independently reviewed and approved by a human act, before any S5 data. P3 is additionally blocked until its independent review is consumed.
+
+## 7. Exact human decision form (one line per item; tick one option each)
+
+- **X-1 α:** 0.05 / other: ___
+- **X-6 Packaging:** one joint amendment for P1–P3 (after P3 review) / P1 frozen alone / other
+- **P1-1 H5 wording:** 1a exact single-premise / 1b strong pairwise dependence H ≥ h₀ / 1c multi-premise closure (new design study)
+- **P1-2 Statistic:** (a) keep exact / (b-add) H5 + H5′ / (b-sub) loev only / (b-combine) minp(exact, loev)
+- **P1-3 h₀ (if b):** 0.7 / 0.8 / other: ___ (admitted violations up to 30 % / 20 % as p_b → 0)
+- **P1-4 Frozen parameters (if b):** s₀ ___ · e₀ ___ · D and dimension list ___ · B = 999 yes/no
+- **P1-5 Effect size (count + list, BH over pairs):** yes / no
+- **P1-6 Artefact check as condition for positive reading:** yes (design required) / no
+- **P2-1 Verdict rule:** R1 Holm over tested / R2 threshold m_min / R2b floor m ≥ 7 / R3 fixed family, UNT p = 1
+- **P2-2 (if R2/R2b):** π for m_min ___ · Holm level ___
+- **P2-3 Outcome vocabulary REJ/NR-P/NR-U/UNT/VAC with readings + pre-registered effects:** adopt / adopt modified / no
+- **P2-4 H3 statistic:** keep frozen (evidence against only) / commission design for a supporting test
+- **P2-5 Descriptive H3 reading:** acyclic yes/no only / plus P0(acyclic) grading (unfrozen check; validity study) / neither
+- **P2-6 H2 wording:** keep / reword to forward-share claim
+- **P3-1 Decision rule (PENDING REVIEW):** D0 / D1 replicate / D2 control / D3 both
+- **P3-2 f and α for P3 test (if D1–D3):** f = ___ · α = ___
+- **P3-3 Run-independence mechanism (if D1/D3):** ___
+- **P3-4 p-value (if D1/D3):** chi-bar / parametric bootstrap
+- **P3-5 Misspecification checks:** first_bias · κ · control shift — gate / report / none
+- **P3-6 Multiplicity placement (if D1–D3):** in family / gate outside family / replace H1 estimand
+- **X-5 S5 scope:** extra P3 runs within G3/G5 as drafted / G3/G5 scope to be amended / defer

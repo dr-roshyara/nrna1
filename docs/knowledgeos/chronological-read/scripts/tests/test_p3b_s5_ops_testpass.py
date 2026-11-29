@@ -150,5 +150,63 @@ class Record(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(d, "f.json")))
 
 
+def r7_rec(i, **kw):
+    """A synthetic R7 TEST-DEFINED HYPOTHESIS register record carrying the §13.10a plan fields (no agent hash)."""
+    r = {"rs_id": f"OB9001-R7:OB9001:{1001 + i}", "run_id": "OB9001-R7", "kind": "HYPOTHESIS",
+         "lifecycle_stage": "TEST-DEFINED", "scale": "OBJECT", "statement": f"synthetic claim {i}",
+         "claim_type": "STRUCTURAL", "competing_hypotheses": ["rival"], "contradicting_evidence": [{"population": "P"}],
+         "falsification_condition": "one counterexample", "temporal_scope": "ACROSS-TIME"}
+    r.update(kw)
+    return r
+
+
+class R7DerivedTestPlan(unittest.TestCase):
+    """B1 review finding 2 (G-LOG-0111; G1.5 D-7): under R7 the frame takes the VERIFIER-derived test_plan_sha256 and
+    never requires or persists an agent-written value; revisions <= 6 keep the agent field (unchanged)."""
+    v = T.ops.load_script("p3b_s5_verify")
+
+    def test_r7_frame_uses_the_derived_hash_and_ignores_the_agent_value(self):
+        recs = [r7_rec(0), r7_rec(1, test_plan_sha256="f" * 64)]
+        fr = tp.build_frame(recs)
+        got = {r["rs_id"]: r["test_plan_sha256"] for r in fr["rows"]}
+        self.assertEqual(got, {r["rs_id"]: self.v.test_plan_sha256(r) for r in recs})
+        self.assertNotIn("f" * 64, got.values())
+
+    def test_r7_record_without_plan_fields_refused(self):
+        bad = r7_rec(0)
+        del bad["statement"]
+        with self.assertRaises(c.S5Error):
+            tp.build_frame([bad])
+
+    def test_r7_frame_skips_kinds_outside_the_test_plan_kinds(self):
+        """B2 review item 1 (fixed in B3): at R7 the frame holds only verify.TEST_PLAN_KINDS (HYPOTHESIS /
+        STRUCTURE-CANDIDATE), consistent with the verifier (no plan, no hash for any other kind); revisions <= 6 keep
+        every TEST-DEFINED record."""
+        self.assertEqual(self.v.TEST_PLAN_KINDS, ("HYPOTHESIS", "STRUCTURE-CANDIDATE"))
+        recs = [r7_rec(0), r7_rec(1, kind="OBSERVATION"), r7_rec(2, kind="STRUCTURE-CANDIDATE"),
+                r7_rec(3, kind="SUGGESTION-METHOD")]
+        fr = tp.build_frame(recs)
+        self.assertEqual([r["rs_id"] for r in fr["rows"]], [recs[0]["rs_id"], recs[2]["rs_id"]])
+        self.assertFalse(tp.in_frame(recs[1]))
+        old = dict(recs[1], run_id="OB9001-R2", rs_id="OB9001-R2:OB9001:1", test_plan_sha256="a" * 64)
+        self.assertTrue(tp.in_frame(old))                          # revisions <= 6: no kind gate (unchanged)
+
+    def test_r7_manifest_records_the_derived_hash(self):
+        d = T.tmpdir("manifest-r7")
+        man = os.path.join(d, "P3B-INPUT-MANIFEST.json")
+        with open(man, "w") as f:
+            json.dump({"header": {}, "body": {}}, f)
+        recs = [r7_rec(i, test_plan_sha256="e" * 64) for i in range(6)]
+        fr = tp.build_frame(recs)
+        sec = tp.record_plans(tp.plan(fr, {}), fr, man)
+        derived = {r["rs_id"]: self.v.test_plan_sha256(r) for r in recs}
+        self.assertEqual(sec["test_plan_sha256"], {k: derived[k] for k in sec["test_plan_sha256"]})
+
+    def test_pre_r7_keeps_the_agent_field(self):
+        fr = tp.build_frame(reg())
+        self.assertEqual({r["rs_id"]: r["test_plan_sha256"] for r in fr["rows"]},
+                         {r["rs_id"]: r["test_plan_sha256"] for r in reg() if r["rs_id"].startswith("OB")})
+
+
 if __name__ == "__main__":
     unittest.main()

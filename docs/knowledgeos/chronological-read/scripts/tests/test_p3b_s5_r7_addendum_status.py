@@ -28,6 +28,13 @@ class AddendumStatus(unittest.TestCase):
         self.assertIn("Activated (G-LOG-0102); bound as v2.8 (G-LOG-0106)", s)
         self.assertIn("this status line authorizes nothing by itself", s)
 
+    def test_v29_status_is_a_draft_for_g3_not_bound_to_production(self):
+        """C1 (G-LOG-0110/0111): the v2.9 merge leads the status with the draft status; the v2.8 history stays."""
+        s = status_block()
+        self.assertTrue(s.split("\n", 3)[2].startswith(
+            "**Status: R7 v2.9 — DRAFT for G3 (engineering on branch s-series/s5-r7-v29-repair); not bound to production.**"))
+        self.assertIn("**History (v2.8.1, bound in production): R7 v2.8 — ACCEPTED R7 (G-LOG-0092)", s)
+
 
 if __name__ == "__main__":
     unittest.main()

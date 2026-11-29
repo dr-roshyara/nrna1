@@ -21,7 +21,8 @@ by record id; fixed share s = 20% (prefix = ceil(0.2 N), computed in integers); 
                 escalation is written for the human BEFORE running; the test waits for the human's recorded budget
                 (or a §19.4/§23 stop-the-line). A CORPUS read budget raises on overrun unless a human budget is given.
   (g) record    `test_plan_sha256` of every prefix record into the `s5_test_pass` section of P3B-INPUT-MANIFEST.json
-                (§13.10a), before the testing run; the section is written once.
+                (§13.10a), before the testing run; the section is written once. R7 records: the verifier-derived
+                hash (plan_sha; G-LOG-0111), never the agent's field; revisions <= 6: the record's field.
 
   p3b_s5_testpass.py frame REGISTER_FILE [...] --out FRAME.json
   p3b_s5_testpass.py plan FRAME.json [--loads LOADS.json] [--escalations ESC.jsonl] --out PLAN.json
@@ -31,6 +32,7 @@ import argparse
 import json
 import os
 import random
+import re
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +45,8 @@ SHARE_NUM, SHARE_DEN = 1, 5                  # s = 20 %, fixed (MINOR-8)
 LOAD_MAX = 4081                              # T4 figure (v1.7 §19.4)
 READ_CAP = 8_633_127                         # 8.63 MB per test (plan §C.2)
 SECTION = "s5_test_pass"
+R7_RUN = re.compile(r"OB\d{4}-R7")
+_VERIFY = [None]                             # p3b_s5_verify, loaded on first R7 record (its test_plan_check)
 
 
 class EscalationRequired(c.S5Error):
@@ -51,19 +55,45 @@ class EscalationRequired(c.S5Error):
 
 # ---------------------------------------------------------------- (a) frame
 def in_frame(rec):
+    """B3 (B2 review item 1, G-LOG-0111): at R7 only verify.TEST_PLAN_KINDS (HYPOTHESIS / STRUCTURE-CANDIDATE) enter
+    the frame, consistent with the verifier (no test plan, no hash for any other kind). Revisions <= 6: unchanged."""
     return (rec.get("lifecycle_stage") == "TEST-DEFINED" and rec.get("scale") != "CORPUS"
-            and not ops.is_comparison(rec) and not ops.is_reanalysis(rec) and bool(rec.get("rs_id")))
+            and not ops.is_comparison(rec) and not ops.is_reanalysis(rec) and bool(rec.get("rs_id"))
+            and (not is_r7(rec) or rec.get("kind") in _verify().TEST_PLAN_KINDS))
+
+
+def is_r7(rec):
+    """An R7 register record: assembled run id `<B>-R7` (R7 §2.6)."""
+    return bool(R7_RUN.fullmatch(str(rec.get("run_id") or "")))
+
+
+def _verify():
+    if _VERIFY[0] is None:
+        _VERIFY[0] = ops.load_script("p3b_s5_verify")
+    return _VERIFY[0]
+
+
+def plan_sha(rec):
+    """The test_plan_sha256 the frame carries. R7 (G-LOG-0111, G1.5 D-7): the VERIFIER-derived hash of the §13.10a
+    plan fields (p3b_s5_verify.test_plan_check; None when the plan fields are missing or the kind has no plan); an
+    agent-written value is never read. Revisions <= 6: the record's own field, unchanged."""
+    if not is_r7(rec):
+        return rec.get("test_plan_sha256")
+    return _verify().test_plan_check(rec.get("rs_id"), rec)[1]
 
 
 def build_frame(records):
-    rows = sorted(({"rs_id": r["rs_id"], "scale": r.get("scale"), "test_plan_sha256": r.get("test_plan_sha256"),
+    rows = sorted(({"rs_id": r["rs_id"], "scale": r.get("scale"), "test_plan_sha256": plan_sha(r),
                     "record_sha256": ops.canon_hash(r)} for r in records if in_frame(r)), key=lambda x: x["rs_id"])
     ids = [x["rs_id"] for x in rows]
     if len(set(ids)) != len(ids):
         raise c.S5Error("duplicate rs_id in the test-pass frame")
     missing = [x["rs_id"] for x in rows if not x["test_plan_sha256"]]
     if missing:
-        raise c.S5Error(f"{len(missing)} TEST-DEFINED record(s) lack test_plan_sha256 (§13.9)")
+        r7 = any(is_r7(r) for r in records if r.get("rs_id") in set(missing))
+        raise c.S5Error(f"{len(missing)} TEST-DEFINED record(s) lack test_plan_sha256 (§13.9)" +
+                        ("; R7: no verifier-derivable §13.10a test plan (plan fields missing, or a kind other than "
+                         "HYPOTHESIS / STRUCTURE-CANDIDATE)" if r7 else ""))
     return {"n": len(rows), "rows": rows, "frame_sha256": ops.canon_hash(rows)}
 
 

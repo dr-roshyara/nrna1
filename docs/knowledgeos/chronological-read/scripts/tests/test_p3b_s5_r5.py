@@ -214,6 +214,19 @@ class ReadingStateAndEmpty(unittest.TestCase):
     def test_off_scale_state(self):
         self.assertEqual(len(r5.reading_state_violations({}, {"S0001": "SKIMMED"})), 1)
 
+    def test_birth_scope_is_birth_cited_under_r7_only(self):
+        """B1 review finding 6 (G-LOG-0111; G1.5 row 23 / D-11): under revision 7 the births whole-file rule checks
+        birth_cited() only; earlier revisions keep the every-token behaviour."""
+        obj = {"births": {"lexical": "MOVED[S0001, 'was S0009']", "formal": "ESCALATED[G-08: sole basis S0006 is UNKNOWN]",
+                          "conceptual": "ESCALATED[TIMESTAMP-ANOMALY: S0007 predates S0001]"}}
+        states = {"S0001": "WHOLE-FILE", "S0006": "READ-PARTIAL", "S0007": "READ-PARTIAL", "S0009": "READ-PARTIAL"}
+        self.assertEqual(r5.reading_state_violations(obj, states, rev=7), ["births.formal: cites non-WHOLE-FILE source S0006"])
+        old = r5.reading_state_violations(obj, states)
+        self.assertEqual(old, r5.reading_state_violations(obj, states, rev=6))
+        self.assertEqual(sorted(old), ["births.conceptual: cites non-WHOLE-FILE source S0007",
+                                       "births.formal: cites non-WHOLE-FILE source S0006",
+                                       "births.lexical: cites non-WHOLE-FILE source S0009"])
+
     def test_empty_label(self):
         good = {"births": {k: "NOT-EVIDENCED-IN-CAPTURE" for k in ("lexical", "conceptual")},
                 "absences": {"d": {"resolution": "ESCALATED"}},
@@ -294,6 +307,31 @@ class Safeguards(unittest.TestCase):
         obj = {"births": {"lexical": "MOVED[S0009, 'q']", "formal": "BIRTH-UNRESOLVED-MTIME-ONLY[S0001]",
                           "operational": "NOT-EVIDENCED-IN-CAPTURE"}}
         self.assertEqual(r5.s2_violations(obj, {"S0001"}), ["S2: births.lexical cites S0009, not a row source of the label"])
+
+    def test_s2_scope_is_the_birth_basis_plus_the_g08_named_id(self):
+        """B1 (G-LOG-0111; G1.5 table row 23, CONTRACT-WINS): S2 checks the birth_basis() S-id (the same as the BIRTH
+        claims, D-11) plus the id an ESCALATED[G-08] value names; S-ids in a MOVED quote or a TIMESTAMP-ANOMALY reason
+        are not citations. Revision 7 only (review finding 7)."""
+        obj = {"births": {"lexical": "MOVED[S0001, 'was S0009 in S0008']",
+                          "conceptual": "ESCALATED[TIMESTAMP-ANOMALY: S0007 predates S0001]",
+                          "formal": "ESCALATED[G-08: sole basis S0006 is UNKNOWN]",
+                          "operational": "ESTABLISHED-OPERATIONAL-BIRTH[S0005]", "governance": "NOT-EVIDENCED-IN-CAPTURE"}}
+        self.assertEqual(r5.s2_violations(obj, {"S0001"}, rev=7),
+                         ["S2: births.formal cites S0006, not a row source of the label",
+                          "S2: births.operational cites S0005, not a row source of the label"])
+        self.assertEqual(r5.s2_violations(obj, {"S0001", "S0005", "S0006"}, rev=7), [])
+        obj["births"]["lexical"] = "MOVED[S0009, 'from S0001']"
+        self.assertEqual(r5.s2_violations(obj, {"S0001", "S0005", "S0006"}, rev=7),
+                         ["S2: births.lexical cites S0009, not a row source of the label"])
+
+    def test_s2_pre_r7_keeps_the_token_behaviour(self):
+        """B1 review finding 7: revisions 5/6 (no rev, or rev < 7) check every S-id token of a births value, as before."""
+        obj = {"births": {"lexical": "MOVED[S0001, 'was S0009']", "conceptual": "ESCALATED[TIMESTAMP-ANOMALY: S0007 predates S0001]"}}
+        want = ["S2: births.lexical cites S0009, not a row source of the label",
+                "S2: births.conceptual cites S0007, not a row source of the label"]
+        self.assertEqual(r5.s2_violations(obj, {"S0001"}), want)
+        self.assertEqual(r5.s2_violations(obj, {"S0001"}, rev=6), want)
+        self.assertEqual(r5.s2_violations(obj, {"S0001"}, rev=7), [])
 
     def test_s3_lint(self):
         obj = {"working_label": "lab", "timeline": [], "note": "see the register record"}

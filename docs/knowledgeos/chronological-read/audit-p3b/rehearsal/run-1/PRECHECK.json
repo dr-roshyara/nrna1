@@ -1,0 +1,46 @@
+{
+ "batch": "OB9100",
+ "checks": {
+  "addendum.bytes_hash_to_v29": true,
+  "addendum.constant_is_v29": true,
+  "addendum.manifest_bound": true,
+  "addendum.rev3_contract_bound": true,
+  "annex_guard": true,
+  "isolation.dispatch_root_check_branch_reader": true,
+  "isolation.harness_reader_resolves_env_cr_activated": true,
+  "isolation.paths": true,
+  "isolation.r7_archive_is_env_archive": true,
+  "isolation.reader_abs_is_harness_reader": true,
+  "model_id": true,
+  "seam.diff_exactly_at_declared_lines": true,
+  "state.bound_to_manifest": true,
+  "state.chain": true,
+  "state.may_start_attempt": true,
+  "state.prepared_at_r7": true,
+  "tools.activation_commit_exists": true,
+  "tools.activation_trees_equal_branch": true,
+  "tools.sha256_equal_branch": true,
+  "tools.worktree_unmodified": true
+ },
+ "env": "/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/s5-rehearsal/OB9100-r1/env",
+ "failed": [],
+ "isolation_violations": [],
+ "may_start_attempt": true,
+ "result": "PASS",
+ "seam_diff_lines": [
+  130,
+  222
+ ],
+ "tool_sha256_frozen": {
+  "p3b_read_source.py": "f4be32e51389d16e76ab1402b39c04653d2ddab1eb51d7ccc0a0114b7c3546eb",
+  "p3b_s5_common.py": "57d6f3850c17774f76456e7d0f7064a608f8959c530122a28bf36b79c7d5f2cb",
+  "p3b_s5_r7_orchestrate.py": "a285aee293b295835f453b612156820f0d3a159275a6d6bc718461261b4fab02",
+  "p3b_s5_r7_universe.py": "15d5eb4ab7c87d68b73b7e74de628e2b5dee013e7c2235cd86328b2d0a3e8a27",
+  "p3b_s5_r7_verify.py": "d2691e4af9313ae4ef46a56fbd52f31312ba16ee7cbf77e8bd97fa1357759137",
+  "p3b_s5_r7_witness.py": "5622ba778f8bdad117b84b6c01bf1176ede9cfbac510b3f1d252185b4e9ce4af",
+  "p3b_s5_state.py": "7aea0addab9253b722b646b9c0f7d45202e286e59470b2358f300571262733f5",
+  "p3b_s5_verify.py": "238bf4870b92de2640c79761f6fc634213b65aac343859a803227bfae46b7c4f"
+ },
+ "tools_checked": 99,
+ "tools_differing": []
+}

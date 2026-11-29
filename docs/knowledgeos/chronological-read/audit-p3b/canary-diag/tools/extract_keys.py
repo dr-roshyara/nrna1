@@ -1,6 +1,9 @@
 """Static key/literal extraction over the R7 verifier path (function-scoped). Prints file:line func kind literal."""
 import ast, sys, os
-CR = "/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/docs/knowledgeos/chronological-read/scripts"
+# H-4 (review H): the scripts path is a parameter; the default is the scripts directory of the SAME checkout as this
+# tool (CR/audit-p3b/canary-diag/tools → CR/scripts), never a hard-coded production path.
+CR = (sys.argv[1] if len(sys.argv) > 1 else
+      os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "scripts")))
 # functions reached from verify_r7 / p3b_s5_verify.verify on the rev7 path
 REACHED = {
  "p3b_s5_r7_verify.py": None,

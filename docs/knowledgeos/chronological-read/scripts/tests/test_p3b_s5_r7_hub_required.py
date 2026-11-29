@@ -28,6 +28,7 @@ OB = "OB9999"
 READER_ABS = "/repo/docs/knowledgeos/chronological-read/scripts/p3b_read_source.py"
 COMMIT = "c0ffee0000000000000000000000000000000000"
 SLICE_ROOT = "slices-synthetic"
+MODEL_ID = O.V.MODEL_IDS[-1]                         # B5 (G15 row 6): the served id passed to render_prompt
 
 
 def canon(x):
@@ -302,7 +303,11 @@ def manifest_of(lab):
 # shorter than the offset, stop paging that file." (its final "." replaced); restoring the previous STOP line reproduces
 # d8a8ddb4995e9ca2e394eba4ccf23819348af71cb727e9e962c6fed0e93c1730, and removing the STOP line and the 2 suffixes
 # reproduces e75cf840e8496b1b49a27cbf6fdecb27dd96c65dd925caa638408daa813cc0eb (both verified, with and without a slice).
-HEAD_UNIT_PROMPT_SHA256 = "c83bbac1b88a01e71008a8dc9d66f776605ea0658d9678db58ddddc8cfcf04c7"
+# Updated 2026-10-01 (B5, G-LOG-0111; v2.9 draft Part 3): the only change is three added pointer lines PL-3, PL-4, PL-6
+# ("File edits: …", "Read range: …", "Agent-output schema: …") just before "NO other tool calls"; a UNIT prompt carries no
+# model_id line (PL-1/PL-2 are SINGLE/SYNTHESIS only) and no PL-5 (SINGLE only). Removing exactly those three lines
+# reproduces the previous golden c83bbac1b88a01e71008a8dc9d66f776605ea0658d9678db58ddddc8cfcf04c7 (verified).
+HEAD_UNIT_PROMPT_SHA256 = "e6123a28a67f37b660c3a7df599a84420049783fdd2206d53e2ff6f534ff121e"
 OLD_PAGING = ["Page every input with offset/limit until the whole file has been displayed: at most 25 lines per Read for the",
               "SLICE-VIEW (read the view, not the raw SLICE), at most 300 lines per Read for every other input."]
 
@@ -319,9 +324,10 @@ class Prompt(unittest.TestCase):
         lab = U.run_owner(self.plan)[run][0]
         with testlib.fake_holdout():
             if slice_text is None:
-                return O.render_prompt(run, OB, self.plan, manifest_of(lab), READER_ABS, COMMIT, "/root")
+                return O.render_prompt(run, OB, self.plan, manifest_of(lab), READER_ABS, COMMIT, "/root",
+                                       model_id=MODEL_ID)
             return O.render_prompt(run, OB, self.plan, manifest_of(lab), READER_ABS, COMMIT, "/root",
-                                   slice_text=slice_text)
+                                   slice_text=slice_text, model_id=MODEL_ID)
 
     def test_E8_non_hub_prompt_is_byte_identical(self):
         run = f"{OB}-R7-L02"
