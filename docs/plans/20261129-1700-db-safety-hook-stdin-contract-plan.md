@@ -92,10 +92,30 @@ Engineering briefing: skipped — not a product change (AI-runtime tooling)
 
 **Open question Q-2 (Principal):** should unreadable hook input without a pattern stay fail-open (a warning), or block?
 
+## Gate 1.8 corrective slice (2026-11-29; "Principal Commission — EKS-104 Gate 1.8 Bounded Corrective Implementation")
+- **Scope:** Gate 1.7 F-1, F-2(a), F-3, F-4, F-5, F-6. `settings.json` unchanged.
+- **Excluded:** F-2(b) `onFailure`, Q-2, EKS-106 implementation, EKS-107, environment hardening.
+- **Risk tier:** R1 (`.sh` and tests). Engineering briefing: skipped — not a product change (AI-runtime tooling).
+- **Starting HEAD:** `f8d29f952`. 35 pre-existing uncommitted files from other sessions, untouched.
+
+### Design
+- **GD-6, F-1.** The shell no longer reads stdin. The decider inherits the hook's stdin and reads it itself. A read error raises inside Python, exits 1 (not a decision), and the shell blocks.
+  - This was preferred over checking `$(cat)`, because it removes the intermediate read altogether, as the commission prefers.
+  - The decision protocol (10/11/12) is unchanged.
+- **GD-7, F-3.** The fail-closed message says "this call is blocked" and explains that only a persistent cause blocks every call.
+  - It keeps the phrase "decision mechanism", which the existing failure tests check.
+
+### Task checklist
+- [x] H-1 RED `3b5245b4d`: 4 failed, 97 passed.
+- [x] H-2 GREEN `44c5a4ba2`: 100 of 101.
+- [x] H-3 Documentation and EKS-106 recording; 101 of 101.
+- [ ] H-4 Gate 1.9 independent verification: commissioned by the Principal, not by engineering.
+
 ## Risks
 | Risk | Mitigation |
 |---|---|
-| False positives (`echo`, grep, docs text containing a pattern) | Accepted as the conservative choice. The block message names the pattern. The testing exemption still applies. |
+| False positives (`echo`, grep, docs text containing a pattern) | Accepted as the conservative choice. The block message names the pattern. **There is no testing exemption** (removed at Gate 1.6, PD-104-1); text that only mentions a pattern goes through a file. |
+| Entry-point and runtime failures (entry script missing, unreadable or truncated; `CLAUDE_PROJECT_DIR` lost; timeout) are non-blocking (Gate 1.7 F-2) | Documented in guide 07 (failure layers). Closing it needs `onFailure` in `settings.json`: Principal decision F-2(b), not taken. |
 | False negatives (obfuscation: `mi''grate:fresh`, variables built from pieces, base64, scripts) | Stated as a limitation. The hook is a guard rail, not a sandbox. |
 | A settings edit during a session | Claude Code reads hooks at session start. The new script also works with the old command line, because it ignores `$1` and reads stdin. |
 

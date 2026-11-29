@@ -32,7 +32,13 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
-  - **EKS-104 (Slice 0): Gate 1.7 independent verification ACCEPT WITH CHANGES** (`20261129-2100-eks-104-gate-1-7-independent-verification.md`). F-1 MAJOR: an unchecked stdin read falls to fail-open. F-2 MAJOR: entry-point failures do not block and are undocumented. **Not accepted.** Gate 1.8 decisions: a corrective slice (F-1, F-2a, F-4, F-5, F-6); `onFailure` (R2); Q-2; EKS-106; EKS-107.
+  - **EKS-104: Gate 1.8 corrective slice DONE; awaiting Gate 1.9 independent verification; not accepted.**
+    - F-1 fixed: the decider reads stdin, so a read error blocks.
+    - F-2(a) documented: the three failure layers; entry-point and runtime failures are non-blocking.
+    - F-3 to F-6 corrected.
+    - 101 of 101 tests (RED `3b5245b4d`, GREEN `44c5a4ba2`).
+    - Open Principal decisions: `onFailure`, Q-2, EKS-106, EKS-107, environment hardening.
+  - Previous state: **EKS-104 (Slice 0): Gate 1.7 independent verification ACCEPT WITH CHANGES** (`20261129-2100-eks-104-gate-1-7-independent-verification.md`). F-1 MAJOR: an unchecked stdin read falls to fail-open. F-2 MAJOR: entry-point failures do not block and are undocumented. **Not accepted.** Gate 1.8 decisions: a corrective slice (F-1, F-2a, F-4, F-5, F-6); `onFailure` (R2); Q-2; EKS-106; EKS-107.
   - Previous state: Gate 1.6 corrective round done.
     - PD-104-1 … PD-104-6 applied: the textual testing exemption is removed; the decision mechanism fails closed (codes 10/11/12); the grep fallback is removed.
     - Tests: 97 of 97 (RED `4f17bb935`, GREEN `d3219f77d`).

@@ -3,7 +3,8 @@
 - **Raised:** 2026-11-29.
 - **Source:** "Principal Commission — EKS-103 Gate 1 Actions", decision **PD-2** (Slice 0 authorised, narrowly bounded). Finding: EKS-103 RC-7 and review OD-1 (the deny list partly guards the database; the hook layer is inert).
 - **Class:** implementation, R2 (`.claude/settings.json` is the AI runtime binding). Plan: `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
-- **Status:** **GATE 1.7 INDEPENDENT VERIFICATION: ACCEPT WITH CHANGES.** 0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT. Report: `docs/eks/architecture/brainstorming/20261129-2100-eks-104-gate-1-7-independent-verification.md` (sha256 `bf07a338…4c57b`; committed unchanged). **Not accepted.** Waiting for the Principal's Gate 1.8 decision.
+- **Status:** **GATE 1.8 BOUNDED CORRECTIVE IMPLEMENTATION COMPLETE; awaiting Gate 1.9 independent verification. Not accepted.** See "Gate 1.8 implementation report" below.
+- **Previous status, Gate 1.7: INDEPENDENT VERIFICATION ACCEPT WITH CHANGES.** 0 BLOCKER, 2 MAJOR, 5 MINOR, 4 NIT. Report: `docs/eks/architecture/brainstorming/20261129-2100-eks-104-gate-1-7-independent-verification.md` (sha256 `bf07a338…4c57b`; committed unchanged). **Not accepted.** Waiting for the Principal's Gate 1.8 decision.
 - **Status history:** Gate 1.6 corrective implementation complete (see "Gate 1.6 implementation report" below).
 - **Previous status (Gate 1.5):** **IMPLEMENTED; independent verification ACCEPT WITH CHANGES** (Gate 1.5: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`; 1 MAJOR F-1, 6 MINOR, 5 NIT). **Not accepted.** Waiting for the Principal to decide the corrective actions. RED `973fda8e2`, GREEN `9530854c8`. *(Corrected per F-9: the earlier "VERIFIED" was the implementer's own evidence.)*
 
@@ -148,3 +149,44 @@ Commissioned per the Principal's "Principal Commission — EKS-104 Gate 1.7 Inde
 - Authorise one small corrective slice: F-1, F-2(a) (document), F-4, F-5 and F-6. It would touch only the shell script, its test and the documents; `settings.json` stays unchanged.
 - Follow it with a focused re-check.
 - **Principal decisions still open:** `onFailure` (F-2b), Q-2, EKS-106, EKS-107, and whether to harden the hook's environment.
+
+## Gate 1.8 implementation report (the implementer's evidence; not independent verification)
+1. **Commission.** "Principal Commission — EKS-104 Gate 1.8 Bounded Corrective Implementation". The objective is to close the Gate 1.7 findings F-1, F-2(a), F-3, F-4, F-5 and F-6.
+2. **Addressed:**
+   - **F-1:** the shell no longer reads stdin; the decider does, so a read error blocks.
+   - **F-2(a):** guide 07 now has a three-layer failure table, the row "script not run → 2" is removed, and an administrator note on silent allow is added. Guide 03 and the README are qualified.
+   - **F-3:** the message is reworded.
+   - **F-4:** the plan's Risks table is corrected.
+   - **F-5:** the index description is corrected.
+   - **F-6:** EKS-106 G-8 … G-12 recorded.
+3. **Not addressed, and why:**
+   - Out of scope: F-2(b) `onFailure` (a Principal decision; `settings.json` unchanged), Q-2, EKS-106 implementation, EKS-107.
+   - Documented only, not hardened: F-7 (`BASH_ENV`). It is added to guide 07's environment-trust pitfall, as the Principal's review allowed ("documented observation or risk").
+   - Not in the commission's list: F-8 (the [V] labels in the Gate 1.6 report), F-9 (`bash -c` vs `sh -c`; documented in guide 07 only), F-10, F-11. Left as they are.
+4. **Files changed:**
+   - `.claude/scripts/db-safety-check.sh`
+   - `.claude/scripts/tests/test_db_safety_check.py`
+   - `developer_guide/ai_platform/07_…`, `03_runtime_mechanics.md`
+   - `.claude/scripts/README.md`
+   - the plan; this story; `docs/knowledgeos/backlog/00_index.md`; EKS-106
+   - `.claude/CONTEXT.md`; `.claude/sessions/2026-11-29.md`
+   - `db_safety_check.py` and `settings.json` are **unchanged**.
+5. **Tests written (4):**
+   - `test_stdin_read_error_blocks_through_configured_hook`
+   - `test_protected_command_blocks_without_cat_on_path`
+   - `test_input_specific_crash_message_does_not_claim_global_lockout`
+   - `test_guide_07_documents_entry_point_failures_as_non_blocking`
+6. **RED** `3b5245b4d`: 4 failed, 97 passed. Both F-1 tests exited **1** (the fail-open warning) for the protected and unreadable cases. Implementer-run.
+7. **GREEN** `44c5a4ba2`: 100 of 101 pass. The remaining one is the guide check, closed by the documentation commit. Implementer-run.
+8. **Full regression** after the documentation commit: **101 of 101** pass. Implementer-run.
+9. **Entry-point evidence:** both F-1 tests run **the configured hook command** from `settings.json`, with a controlled stdin (a directory file descriptor) or PATH (no `cat`). This session's ordinary Bash calls pass through the live hook (allow path).
+10. **Test limitations:**
+    - The F-3 test and the failure modes use script copies.
+    - The read-error test induces `EISDIR` only; other read errors (EIO) are not induced.
+    - Layer 2 and 3 failures (entry script missing, timeout) are documented, not tested. They are non-blocking by Claude Code's design [D, Gate 1.7 V for exit codes].
+    - The configured-hook tests use `bash -c`.
+11. **Documentation corrections:** see 2. Guide 07 now gives test totals of 6 + 71 + 2 + 1 + 16 + 5 = 101.
+12. **EKS-106:** G-8 … G-12 added, recording only.
+13. **Commits:** RED `3b5245b4d`; GREEN `44c5a4ba2`; documentation and records: the commit that adds this report.
+14. **Working tree:** only other sessions' pre-existing files remain uncommitted.
+15. **Excluded scope not changed:** `settings.json`, CLAUDE.md, EKS-100 … 103 and 105 files, PublicDigit, and the Gate 1.7 report are not modified.

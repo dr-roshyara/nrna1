@@ -85,7 +85,8 @@ sequenceDiagram
 
 **Gate 1.6 (2026-11-29).**
 - The textual testing exemption is **removed**. No flag, variable or database name unlocks a block.
-- Any failure of the decision mechanism **blocks**.
+- Any failure of the **decision script** blocks: python3 absent; the script missing, unreadable or crashing; an invalid code; a signal; and, since Gate 1.8, a stdin read error.
+- Failures of the **entry script** itself, of `CLAUDE_PROJECT_DIR`, or a hook **timeout** do **not** block: Claude Code treats them as non-blocking hook errors (Gate 1.7 F-2). See the failure layers in guide 07.
 - 97 tests: 71 run through the configured hook command, and 15 run against script copies for the failure modes.
 
 See [07](07_db_safety_hook_stdin_contract.md). The diagram above shows the Gate 1.6 behaviour. The "four manual test cases" sentence before this note is history: one of its cases relied on the exemption, which no longer exists.

@@ -16,6 +16,13 @@
 | G-5 | Quoted or split names: `db:"wipe"`, `migrate:'fresh'`, `migrate\:fresh`, `art\isan` | yes, if the shell resolves them [I] | |
 | G-6 | Names built from variables or by `eval`, base64, scripts, `composer run` | yes [I] | not decidable from text |
 | G-7 | Possible `migr --seed` abbreviation of `migrate` | [H] | |
+| G-8 | `mi''grate:fresh` (empty quotes split the name) | yes, if the shell resolves it [I] | listed in guide 07; added after Gate 1.7 F-6 |
+| G-9 | Glob in the command or the artisan path (`php artis?n migrate:f`) | yes [I] | Gate 1.7 F-6 |
+| G-10 | Brace expansion (`migrate:{fresh,}`) | yes [I] | Gate 1.7 F-6 |
+| G-11 | Names constructed with `$(printf …)` | yes [I] | Gate 1.7 F-6; same class as G-6 |
+| G-12 | Non-artisan database clients and raw SQL (`psql … DROP DATABASE`, `mysql`, `dropdb`) and tinker statements | yes [I] | Gate 1.7 F-6. A different class: the hook only knows artisan command names. |
+
+*G-8 … G-12 were added at Gate 1.8 as a recording task only, per Gate 1.7 F-6. Nothing is implemented.*
 
 ## Boundary (PD-104-5)
 - The hook must **not** become a general shell parser.

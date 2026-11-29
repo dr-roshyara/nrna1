@@ -6,7 +6,7 @@
 - what happens when its own decision mechanism fails;
 - how to test and extend it.
 
-**Status.** Gate 1.6 corrective implementation, awaiting independent verification (Gate 1.7). **Not accepted.**
+**Status.** The Gate 1.8 corrective implementation is complete (Gate 1.7 F-1, F-2a, F-3, F-4, F-5, F-6). It awaits the Gate 1.9 independent verification. **Not accepted.**
 
 **Where it fits.** It is AI-runtime tooling (`.claude/scripts/`), not product code, and lies under no bounded context. It is one of two layers:
 - **Layer 1, `permissions.deny`** in `.claude/settings.json`. Claude Code matches it with prefix patterns such as `Bash(php artisan db:wipe*)`. Its matching is Claude Code–internal and **not tested here [D]**.
@@ -17,9 +17,9 @@
 |---|---|
 | `.claude/settings.json` (PreToolUse, matcher `Bash\|PowerShell`) | `bash "$CLAUDE_PROJECT_DIR"/.claude/scripts/db-safety-check.sh` (no argument) |
 | `.claude/settings.json` `permissions.deny` | `migrate:fresh*`, `migrate:refresh*`, `db:wipe*`, `migrate --seed*`, `db:seed*` |
-| `.claude/scripts/db-safety-check.sh` | Entry point. Reads stdin, checks that the decision mechanism is present, maps decisions to hook exit codes, and blocks on any failure. |
-| `.claude/scripts/db_safety_check.py` | The decision logic (stdlib only) |
-| `.claude/scripts/tests/test_db_safety_check.py` | 97 tests (see Testing) |
+| `.claude/scripts/db-safety-check.sh` | Entry point. Checks that the decision mechanism is present, runs it **with the hook's stdin** (the shell does not read stdin itself), maps decisions to hook exit codes, and blocks on any failure of the decision mechanism. It cannot block its own failures (see the failure layers). |
+| `.claude/scripts/db_safety_check.py` | The decision logic (stdlib only); reads stdin |
+| `.claude/scripts/tests/test_db_safety_check.py` | 101 tests (see Testing) |
 
 ## Design decisions
 - **The defect (EKS-103 RC-7, review OD-1).** Until 2026-11-29 the hook read `"$1"`, filled from the undocumented `$CLAUDE_TOOL_INPUT`. The argument was empty, so the hook allowed every command.
@@ -62,11 +62,23 @@ def find_violation(command):
 | 10 | 0 | allow |
 | 11 | 2 | block; stderr is shown to the model |
 | 12 | 1 | unreadable input without a pattern; non-blocking warning to the user (**fail-open**) |
-| anything else (0, 1, 2, other codes, a signal), or the script not run | 2 | **decision mechanism failed: block (fail-closed)**, with a repair message |
+| anything else (0, 1, 2, other codes, a signal) | 2 | **decision mechanism failed: block (fail-closed)**, with a repair message |
 | python3 not on PATH | 2 | as above |
 | `db_safety_check.py` missing or unreadable | 2 | as above, naming the file |
+| stdin cannot be read (a read error inside the decider) | 2 | as above. Since Gate 1.8 the shell no longer reads stdin itself. The former unchecked `$(cat)` let a read failure fall into the fail-open warning (Gate 1.7 F-1). |
 
-**Consequence [R].** If python3 or the decision script breaks, every Bash call is blocked until the fault is repaired. A human repairs it from a terminal: restore the file, put python3 on PATH, and run the tests.
+**Consequence [R].** If the cause is persistent (python3 or the decision script broken), every Bash call is blocked until the fault is repaired. If the cause is input-specific, only that call is blocked. A human repairs a persistent fault from a terminal: restore the file, put python3 on PATH, and run the tests.
+
+**Failure layers (Gate 1.7 F-2): what fails closed, and what does not.** Fail-closed holds only where this hook's own code runs.
+
+| Layer | Failure | Result | Blocks? |
+|---|---|---|---|
+| 1. Decision script (`db_safety_check.py`) | python3 absent; script missing, unreadable, crashing or with a syntax error; an invalid code; a signal; a stdin read error | the shell exits 2 | **yes** [V, Gate 1.7] |
+| 2. Shell entry script (`db-safety-check.sh`) | **entry script missing** (exit 127); unreadable (126); empty (0); truncated (for example 11); the shell process killed | the hook exits with a non-decision code | **no: non-blocking, the command runs** [V exits, Gate 1.7; D semantics] |
+| 3. Claude Code runtime | `CLAUDE_PROJECT_DIR` unset (127); hook **timeout** (default 600 s, none configured); the hook not executed at all | non-blocking by Claude Code's documented semantics | **no** [D] |
+
+- Layers 2 and 3 are **not** closed by this hook. The `permissions.deny` prefixes remain the only other layer.
+- Claude Code documents an `"onFailure": "block"` hook option. Adopting it is a `settings.json` (R2) change and **a Principal decision (F-2b), not taken**. Support in the installed version must be checked first.
 
 ## Testing
 ```bash
@@ -77,9 +89,12 @@ python3 -m pytest .claude/scripts/tests -q
 |---|---|---|
 | Configuration and deny-list presence | 6 | reads `settings.json` only. The presence of the deny strings is tested, not Claude Code's matching. |
 | Protected forms, PowerShell, block message, wrappers and compounds, abbreviations, testing-text leaks (13), allowed commands, documented over-blocking, documented coverage gaps, unreadable input | 71 | **the configured hook command** from `settings.json`, with stdin JSON |
+| Stdin read failure (Gate 1.8, F-1): stdin is a directory (read error); `cat` absent from PATH | 2 | **the configured hook command**, with a controlled stdin or PATH |
 | Legacy argument ignored | 1 | the script, invoked directly |
-| Decision-mechanism failures and code mapping | 15 | a **copy** of both scripts in a temporary directory, with a modified PATH or file. The configured command cannot be broken safely. |
-| Documentation matches the code | 4 | reads the guides and the README |
+| Decision-mechanism failures and code mapping; input-specific crash message (Gate 1.8, F-3) | 16 | a **copy** of both scripts in a temporary directory, with a modified PATH or file. The configured command cannot be broken safely. |
+| Documentation matches the code (including the failure layers, Gate 1.8 F-2a) | 5 | reads the guides and the README |
+
+**Total: 101 tests** (Gate 1.8): 6 + 71 + 2 + 1 + 16 + 5. The configured-hook tests run the command with `bash -c`, while Claude Code uses `sh -c` [D]. Gate 1.7 found the results agree (F-9, NIT; not changed).
 
 Every command is a synthetic string. The hook never executes it, and neither do the tests.
 
@@ -114,8 +129,19 @@ The tests that pin the documented gaps fail when a gap is closed. That is delibe
   - Non-Bash tools.
 - **This is a guard rail, not a sandbox.** It cannot interpret arbitrary shell. Making it a shell parser is explicitly out of scope (PD-104-5).
 - **Fail-open on unreadable input without a pattern.** See the design decisions.
-- **Trust in PATH.** A program named `python3` that exits 10 would allow everything. The hook trusts the PATH it is given.
-- **Regex cost.** About 10 seconds for a 128 KB command [V, Gate 1.5]. Unrealistic for normal use.
+- **Trust in the hook's process environment (Gate 1.7 F-7; recorded, not hardened).**
+  - A program named `python3` on PATH that exits 10 would allow everything.
+  - So would a `BASH_ENV` file defining a `python3` function that returns 10.
+  - The hook trusts the environment Claude Code starts it with. An agent's own Bash calls do not normally control that environment [I].
+  - Hardening, such as `env -i` or an absolute interpreter path, is a Principal decision.
+- **Regex cost.** About 10–15 seconds for a command of roughly 125 KB [V, Gate 1.5 and Gate 1.7].
+  - A hook timeout is **non-blocking** (see the failure layers), so roughly 780 KB or more of crafted single-segment text would fail open [I, Gate 1.7].
+  - Unrealistic for a single tool call today.
+- **Not only artisan.** The hook only recognises the artisan command names above. These are not covered (EKS-106):
+  - non-artisan database clients and raw SQL (`psql … DROP DATABASE`, `mysql`, `dropdb`);
+  - tinker statements;
+  - glob (`artis?n`) and brace expansion;
+  - names constructed with `$(printf …)`.
 - **Policy conflicts still open (EKS-107).**
   - CLAUDE.md recommends `php artisan migrate:refresh --env=testing`, but both the deny list and this hook refuse it.
   - The sanctioned path today is `php artisan test`.
@@ -133,16 +159,18 @@ The tests that pin the documented gaps fail when a gap is closed. That is delibe
        | bash .claude/scripts/db-safety-check.sh; echo "exit=$?"   # expect exit=2
      ```
 3. **Requirement.** python3 on PATH, and `db_safety_check.py` next to the shell script. Without either, **all Bash calls are blocked**: that is fail-closed by design.
-4. **"decision mechanism unavailable" on every call** means python3 or the decision script is broken. Repair it from a terminal, then run `python3 -m pytest .claude/scripts/tests -q`.
-5. **Exit-1 warnings on every Bash call** mean the hook input contract has changed. Investigate; do not silence them.
+4. **"decision mechanism failed" on every call** means python3 or the decision script is broken. Repair it from a terminal, then run `python3 -m pytest .claude/scripts/tests -q`. On a single call it is more likely an input-specific failure.
+5. **Silent allow, not lockout.** If `db-safety-check.sh` itself is missing, unreadable, empty or truncated, if `CLAUDE_PROJECT_DIR` is lost, or if the hook times out, Claude Code treats the hook failure as **non-blocking**, and commands run unchecked by this hook (failure layers 2 and 3).
+   - Check that the entry script exists, and re-run the safe verification in step 2 after any change to `.claude/`.
+6. **Exit-1 warnings on every Bash call** mean the hook input contract has changed. Investigate; do not silence them.
 
 ## Evidence
 - First round: RED `973fda8e2`, GREEN `9530854c8`.
 - Gate 1.5 independent verification: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`, ACCEPT WITH CHANGES.
-- Gate 1.6 (the implementer's evidence; independent verification is pending):
-  - RED `4f17bb935`: 29 failed, 68 passed.
-  - GREEN `d3219f77d`: 95 of 97; the 2 documentation checks pass with this guide's commit.
-  - Live block in the EKS session: `echo "php artisan migrate:fresh # --env=testing"` was blocked.
+- Gate 1.6: RED `4f17bb935` (29 failed, 68 passed); GREEN `d3219f77d`; documentation `7f0025b91`. All three were reproduced independently at Gate 1.7: `docs/eks/architecture/brainstorming/20261129-2100-eks-104-gate-1-7-independent-verification.md`, ACCEPT WITH CHANGES.
+- Gate 1.8 (the implementer's evidence; Gate 1.9 independent verification pending):
+  - RED `3b5245b4d`: 4 failed, 97 passed. The F-1 tests exited 1, fail-open.
+  - GREEN `44c5a4ba2`: 100 of 101; the guide check passes with this guide's commit.
 - [D] Deny-list matching is Claude Code–internal and documented only.
 
-**Traceability:** EKS-104; EKS-103 RC-7; Gate 1 PD-2; Gate 1.5 F-1 … F-12; Gate 1.6 PD-104-1 … PD-104-6; plan `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
+**Traceability:** EKS-104; EKS-103 RC-7; Gate 1 PD-2; Gate 1.5 F-1 … F-12; Gate 1.6 PD-104-1 … PD-104-6; Gate 1.7 F-1 … F-11; Gate 1.8 commission; plan `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
