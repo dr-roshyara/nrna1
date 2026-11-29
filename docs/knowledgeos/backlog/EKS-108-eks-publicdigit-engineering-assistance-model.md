@@ -37,6 +37,11 @@
     - The EKS session verified the script's refusals (`membership-pg.sh:19–39`: image required; refuses a config cache).
     - **[I] The stop condition was mis-specified by the EKS session's commission** (it assumed caller-supplied variables). The implementer's reading matches the code, **but proceeding past a literal stop condition is a deviation the Principal must accept or reject.**
   - **Effort:** about 75 tool calls this round (harness count: 158 cumulative across the session).
+  - **Principal decisions (2026-11-29, adopted from "the Principal DDD Architect analysis of the B0 report"):**
+    1. **Gate deviation ACCEPTED.** The stop condition rested on a wrong assumption about how the harness obtains its variables. **Lesson for future commissions:** test the actual safety property (the harness's refusals and identity checks, and the confirmed `current_database()`), not the presence of shell variables.
+    2. **Full Architecture suite WAIVED for B0 only.** This is scope-specific: B0 changes tests and documentation, not production code. It is not a general waiver, and the same grounds do not apply to production-code changes.
+    3. **Independent read-only B0 review commissioned.** B0 is **not accepted and not merged** until that review and the Principal's acceptance.
+    - Recording these as PublicDigit decision rows is PublicDigit-lane work.
 - **Status history:** PLAN REVISION 2 APPROVED (2026-11-29).
 
 ## Interim evidence: planning phase (2026-11-29; recorded by the EKS session, not yet independently evaluated)
