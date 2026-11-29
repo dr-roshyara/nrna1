@@ -30,3 +30,11 @@
 - **Project-rule influence (D-T1):** none on content (L9).
 - **Mechanical checks:** `mechanical_checks.py --files 08.132`: 153 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.132`: no tier-A term first in 08.132.
 - **Corrections before commit:** §8.45 C2 (the draft said C4) for the survey sense of Zero; "(§9.19)" as the home of the book's invariants withdrawn, replaced by I-0 and I-7 as examples.
+- **Settlement (W-14): sites added by the re-run of the stated method** (dispositions in §8.132 v2):
+  - S0479: L413–419; L453–461 (C1).
+  - S0480: L530–568 (C2).
+  - S0482: L70–80; L86–98; L411–413 (C3).
+  - S0483: L183–191; L193–203 (C3).
+  - *With the 39 listed above: 47 sites.*
+- **Settlement (W-05):** §8.132's §9.20 anchors moved to L80, L104, L113; checks re-run: 209 resolved, 0 unresolved; no tier-A term first in 08.132.
+
