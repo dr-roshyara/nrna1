@@ -1,57 +1,41 @@
 #!/usr/bin/env bash
-# Database Safety Check Hook
-# Blocks destructive database commands unless targeting the test database.
+# Database Safety Check Hook (PreToolUse, matcher Bash|PowerShell)
+# Blocks destructive database commands unless the same command segment is
+# scoped to the testing database.
 #
-# Intercepted patterns:
-#   migrate:fresh, migrate:refresh, db:seed, migrate --seed
+# Input contract (EKS-104, Claude Code hooks documentation): the tool call
+# arrives as JSON on STDIN; the command is tool_input.command. Arguments and
+# environment variables are NOT read. (Until 2026-11-29 this script read "$1",
+# filled from the undocumented $CLAUDE_TOOL_INPUT, which is empty: the hook
+# allowed everything — EKS-103 RC-7.)
 #
-# Allowed when ANY of:
-#   - APP_ENV=testing is set
-#   --env=testing is passed to artisan
-#   DB_DATABASE contains "test"
-set -euo pipefail
+# Protected: migrate:fresh, migrate:refresh, db:wipe, db:seed, migrate … --seed,
+# and abbreviated artisan names (migrate:f, db:w …). Decision logic lives in
+# db_safety_check.py; tests: .claude/scripts/tests/test_db_safety_check.py.
+#
+# Exit codes (Claude Code semantics): 2 blocks (stderr shown to the model);
+# 1 is a non-blocking warning shown to the user (unreadable input, no pattern);
+# 0 allows.
+set -u
 
-COMMAND="$1"
+HERE="$(dirname "${BASH_SOURCE[0]}")"
+INPUT="$(cat)"
 
-# Patterns that are DANGEROUS to run on the main database
-DANGEROUS_PATTERNS=(
-  "migrate:fresh"
-  "migrate:refresh"
-  "db:seed"
-  "migrate --seed"
-)
+if command -v python3 >/dev/null 2>&1; then
+  printf '%s' "$INPUT" | python3 -I "$HERE/db_safety_check.py"
+  rc=$?
+  case "$rc" in
+    0|2) exit "$rc" ;;
+    3)   exit 1 ;;
+  esac
+  # Any other code means the decision script itself failed: fall through.
+fi
 
-for pattern in "${DANGEROUS_PATTERNS[@]}"; do
-  if echo "$COMMAND" | grep -qiE "$pattern"; then
-    # Check if testing environment is explicitly specified
-    if echo "$COMMAND" | grep -qiE "(APP_ENV=testing|--env=testing|DB_DATABASE.*test)"; then
-      exit 0
-    fi
-
-    # Claude Code hook semantics: only exit code 2 blocks a PreToolUse tool
-    # call (stderr becomes the reason shown to the model). Exit 1 is a
-    # NON-blocking warning — the command still runs. This branch previously
-    # used `exit 1`, so the "BLOCKED" message was cosmetic only; the
-    # destructive command executed regardless. Fixed 2026-07-12.
-    {
-      echo ""
-      echo "⚠️  BLOCKED: Destructive database command detected"
-      echo "   Command: $COMMAND"
-      echo "   Pattern: $pattern"
-      echo ""
-      echo "   This targets the MAIN database. To proceed:"
-      echo "     ✅ Add --env=testing  (e.g. php artisan migrate:fresh --env=testing)"
-      echo "     ✅ Set APP_ENV=testing (e.g. APP_ENV=testing php artisan migrate:fresh)"
-      echo ""
-      echo "   Tip: Use 'php artisan test' instead — it handles DB setup automatically."
-      echo ""
-    } 1>&2
-    exit 2
-  fi
-done
-
-# No dangerous pattern matched — explicit success. Without this, the
-# script's exit code falls through to the last executed command (the final
-# failed grep match), which is non-zero and would surface as a spurious
-# non-blocking warning on every ordinary command.
-exit 0
+# Fallback (python3 missing or crashed): conservative raw-text scan, no
+# testing exemption.
+if printf '%s' "$INPUT" | grep -qiE 'migrate:fresh|migrate:refresh|db:wipe|db:seed|migrate[^;&|]*--seed'; then
+  echo "BLOCKED: destructive database command detected (db-safety-check fallback; python3 unavailable)" 1>&2
+  exit 2
+fi
+echo "db-safety-check: python3 unavailable; raw scan found no protected pattern (command not blocked)" 1>&2
+exit 1

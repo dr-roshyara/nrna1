@@ -56,7 +56,7 @@ sequenceDiagram
     participant Pre as PreToolUse (Bash|PowerShell)
     participant Gate as db-safety-check.sh
     Eng->>Pre: runs e.g. "php artisan migrate:fresh"
-    Pre->>Gate: command string passed as $1
+    Pre->>Gate: hook JSON on stdin (tool_input.command) — since EKS-104; before that "$1", which was empty
     Gate->>Gate: match against DANGEROUS_PATTERNS
     alt matches AND no --env=testing/APP_ENV=testing/DB_DATABASE test
         Gate-->>Pre: exit 2, message on stderr
@@ -67,6 +67,8 @@ sequenceDiagram
     end
 ```
 **Evidence:** `.claude/scripts/db-safety-check.sh`. **Fixed 2026-07-12:** this gate previously used `exit 1` on the blocked branch — confirmed via Claude Code's own hook documentation that only `exit 2` blocks a PreToolUse call; `exit 1` is non-blocking. The gate had been printing "BLOCKED" while the destructive command ran anyway. Verified post-fix with four manual test cases (dangerous / dangerous-with-testing-flag / safe / empty input) — all four now behave correctly.
+
+> **Correction 2026-11-29 (EKS-104).** Those manual tests passed the command as an argument, which is not how Claude Code calls hooks. Claude Code sends the tool call as **JSON on stdin**; the configured `"$CLAUDE_TOOL_INPUT"` argument (undocumented) was empty. So the gate allowed every real call, and only `permissions.deny` protected the database (EKS-103 RC-7). The hook now reads stdin, protects `db:wipe` and `db:seed` as well, applies the testing exemption per command segment, and is covered by 57 tests run through the configured hook command. See [07](07_db_safety_hook_stdin_contract.md).
 
 ## 4. Merge gate
 

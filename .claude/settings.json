@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/db-safety-check.sh \"$CLAUDE_TOOL_INPUT\""
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/scripts/db-safety-check.sh"
           }
         ]
       },
@@ -148,6 +148,7 @@
       "Bash(php artisan migrate:refresh*)",
       "Bash(php artisan db:wipe*)",
       "Bash(php artisan migrate --seed*)",
+      "Bash(php artisan db:seed*)",
       "Read(.env)",
       "Read(.env.back*)",
       "Read(.env.backup*)",

@@ -46,11 +46,11 @@ Make the PreToolUse DB-safety hook read its documented input, stdin JSON, so tha
   - Edit with the Edit tool only. Settings take effect after a session restart.
 
 ## Task checklist
-- [ ] T-1 Story and plan.
-- [ ] T-2 RED tests through the configured hook command; commit RED.
-- [ ] T-3 Implement `db_safety_check.py` and the shell entry point; update `settings.json`; GREEN.
-- [ ] T-4 Developer guide and administrator note; update `.claude/scripts/README.md` and `developer_guide/ai_platform/03_runtime_mechanics.md`.
-- [ ] T-5 Commit; report to the Principal.
+- [x] T-1 Story and plan.
+- [x] T-2 RED tests through the configured hook command; committed RED (`973fda8e2`; 44 failed, 13 passed).
+- [x] T-3 Implemented `db_safety_check.py` and the shell entry point; updated `settings.json`. GREEN: 57/57. Live block verified in the session.
+- [x] T-4 Developer guide 07 with the administrator note; updated the README, guide 03 and the index.
+- [x] T-5 Committed; reported to the Principal.
 
 ## Risks
 | Risk | Mitigation |
