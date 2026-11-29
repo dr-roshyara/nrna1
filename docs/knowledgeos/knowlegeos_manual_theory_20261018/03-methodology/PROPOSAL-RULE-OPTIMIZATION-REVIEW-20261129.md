@@ -1,0 +1,64 @@
+# Rule Optimization Review: plan and first candidates (proposal)
+
+| Field | Value |
+|---|---|
+| Status | **Proposed by the Governance Engineer for the Principal's decision.** Written under the Principal's direction of 2026-11-29 (decision record, "a Rule Optimization Review after the S0478–S0502 settlement"). **It changes no rule.** Rulebook v1.4 and the working instructions stay in force; each candidate below needs its own decision |
+| Aim | knowledge production per unit of operational effort, without weakening the safeguards listed in §5 |
+| Labels | **[V]** measured in the records · **[I]** interpretation · **[U]** not established |
+
+## 1. Evidence so far (the baseline)
+
+**Window cycle, C138–C141** (stage times recorded to the minute, `review/C138…C141/STAGE-TIMES.md`) [V]:
+
+| Window | Sources | Reading | Step 1 | Step 2 | Settlement | Note |
+|---|---|---|---|---|---|---|
+| C138 | 5 | 1.5 min | ~3.5 min | **109 min** | 3 min | step 2 elapsed |
+| C139 | 4 | <1 min | **~118 min** | 10 min | 18 min | step 1 elapsed |
+| C140 | 6 | seconds | 4 min | 9 min | 4 min | — |
+| C141 | 6 | seconds | 4 min | 10 min | 3 min | — |
+
+- [V] In the two normal windows, review and settlement take about **17–18 minutes for 6 sources** (about 3 minutes per source).
+- [V] **Two of four windows lost about two hours each to one stage.** C139's step 1 logged ~115 minutes for 10 tool calls. The time is elapsed, not work; [U] what filled it (a paused session, a waiting background agent, a rate limit).
+- [V] Reading itself is about 1% of window time. Near-duplicate text is rare (median 0.5% overlap, 55 sources). Agreement wording outnumbers divergence about 3:1 in §8.121–§8.133.
+
+**Consolidation S0478–S0502** (`00-access/consolidations/S0478-S0502/TIME-TABLE.md`) [V]:
+- six reviewers in parallel, 8–17 minutes each; integration 19 minutes; dispatch to integration report 37 minutes;
+- reviewer runs used 215k–326k tokens each (seven runs, about 2.0M tokens), much of it context loaded at start [I];
+- planted-gap: blind 3 of 4; the scope-qualifier class missed for the third test running (S0402, S0452, S0502).
+
+**Context loaded into every reviewer** [V] (reviewers' own disclosures, D-T1): three CLAUDE.md files (mostly PublicDigit product rules), a git-status snapshot, commit subjects, MCP-server notes. None used as evidence.
+
+## 2. Method
+
+1. **Inventory** (GE, in the repository): every rule in force (Rulebook v1.4, the 26 rows of `WORKING-INSTRUCTIONS-IN-FORCE.md`, the reviewer note and instructions, the brief template), each with purpose, authority, where it is enforced (a person, a tool, nobody), and what it costs per window or per consolidation.
+2. **Burden analysis:** stage times (already recorded), token use per run (usage fields only, K11), and the D-T3 questions (context overhead, instruction loading).
+3. **Candidates:** each with hypothesis, measure, safeguard kept, expected saving and how to reverse it (§3).
+4. **One bounded trial at a time**, evaluated against the baseline above, then the Principal's decision.
+
+No corpus or book text leaves the lane; an adviser receives process facts only.
+
+## 3. Candidates, in proposed order
+
+| # | Candidate | Hypothesis | Measure | Safeguard kept | Kind |
+|---|---|---|---|---|---|
+| **O-1** | **Find the lost hours** (C138 step 2, C139 step 1) | elapsed stalls, not review work, are the largest single time loss | for each stage: start, tool calls, last tool call, save time; whether a background agent waited | none touched; diagnosis only | investigation, **no rule** |
+| **O-2** | **Agreement ledger** in window sections | recording repeated agreement as rows (source line → book home → qualification) shortens drafts and the review surface without losing refinements | per window: section length, step-2 time, findings, refinements lost (checked against the blind step-1 inventory); 5 windows against C138–C141 | blind inventory, full reading, divergences in full prose | **trial**, needs a decision |
+| **O-3** | **Qualifier preservation** | a targeted step or tool pointer raises detection of dropped qualifiers | the planted-gap series; the test design is proposed to the Principal under `00-access/` only, so that it stays blind | the test's blindness and protocol (a) | **trial**, needs a decision |
+| **O-4** | **Consolidation coverage table** generated from SCOPE | gaps (unread index lines, inventories unchecked) become visible before the integration, not after | gaps found at integration; one consolidation | full review where required | small; brief-template change |
+| **O-5** | **Lean reviewer context** (D-T3) | reviewers started without the PublicDigit instruction files use fewer tokens and carry no project-rule risk | tokens per run; D-T1 disclosures; findings | independence, blind inventory | investigation first (how instruction files load), then a proposal |
+| **O-6** | **Housekeeping** (K8): tools honour `--help`; the GE's G4 check covers files a brief names outside the copy | removes two repeated access deviations | deviations disclosed per consolidation | — | no decision needed beyond K8 |
+
+**Why this order** [I]: O-1 can recover hours at no risk and changes nothing. O-2 targets the largest recurring cost. O-3 targets the largest recurring quality weakness, and the next test is its natural measure. O-4–O-6 are small.
+
+**Not proposed:** fewer reviewers, sampling in place of full review, skipping consolidations, changing the planted-gap cadence. None has evidence behind it.
+
+## 4. Decisions for the Principal
+
+1. **Approve the review as planned** (inventory, burden analysis, candidates, one trial at a time).
+2. **Start O-1 now**, a diagnosis by the GE from the records only, alongside reading.
+3. **O-2 next:** the GE writes the trial design (5 windows) for a separate decision once O-1 reports.
+4. **O-3:** decided before the next planted-gap test is built; its design is put to the Principal under `00-access/`.
+
+## 5. Not optimised away
+
+Blind step-1 inventory; reading every allowed source whole; source-based claims and labels; concept identity and status rules (W11); full review where required; the frozen copy, access rules and planted-gap blindness; the Principal's settlement authority; traceability and dated history.
