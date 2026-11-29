@@ -8,7 +8,7 @@
 | Reading (S0514's start to S0517's close; `close_source.py` events; during C145's review, W9) | 2026-11-29T08:16:25Z | 2026-11-29T08:17:16Z (READ-LOG) |
 | Drafting (during C145's review, W9) | 2026-11-29T08:17Z | 2026-11-29T08:19Z |
 | Rework (W9, after C145's settlement `0ff1df966` and the Principal's O-2 decision) | 2026-11-29T08:45Z (the first rework script's save) | 2026-11-29T08:52Z |
-| Reviewer step 1 | – | – |
+| Reviewer step 1 | 2026-11-29T08:53Z (dispatch; BRIEF-W-STEP1.md, `1973973da`) | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
 | Gate wait (the Principal's decision on O-2, asked at C145's settlement) | 2026-11-29T08:32Z | before 08:45Z (the answer's minute is not recorded) |
