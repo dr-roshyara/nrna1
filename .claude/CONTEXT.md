@@ -32,7 +32,12 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
-  - **EKS-104 (Slice 0) IMPLEMENTED. Gate 1.5 independent verification: ACCEPT WITH CHANGES** (`20261129-1900-eks-104-independent-verification.md`; F-1 MAJOR, exemption leaks such as `# --env=testing`). Not accepted. Corrective actions CA-1 … CA-5 await the Principal. The DB-safety hook reads stdin JSON; `db:seed` is in the deny list; 57 tests; a live block was observed (RED `973fda8e2`, GREEN `9530854c8`). Guide `developer_guide/ai_platform/07_…`.
+  - **EKS-104 (Slice 0): Gate 1.6 corrective round DONE; awaiting Gate 1.7 independent verification. Not accepted.**
+    - PD-104-1 … PD-104-6 applied: the textual testing exemption is removed; the decision mechanism fails closed (codes 10/11/12); the grep fallback is removed.
+    - Tests: 97 of 97 (RED `4f17bb935`, GREEN `d3219f77d`).
+    - New backlog items: EKS-106 (coverage gaps) and EKS-107 (testing-database policy).
+    - Open question Q-2: unreadable input without a pattern stays fail-open.
+    - History: the Gate 1.5 verification (`20261129-1900-…`) found F-1 MAJOR. The DB-safety hook reads stdin JSON; `db:seed` is in the deny list; 57 tests; a live block was observed (RED `973fda8e2`, GREEN `9530854c8`). Guide `developer_guide/ai_platform/07_…`.
   - **Slice 1 revision 3 design:** `docs/eks/architecture/brainstorming/20261129-1800-eks-103-slice-1-revision-3-design.md`. CONFLICT_SIGNAL removed. Waiting on Principal decisions PD-S1-1…4; implementation not authorised (proposed story EKS-105).
   - **Slice 1 needs revision 3** before implementation (OD-5 … OD-13).
   - **Awaiting the Principal:** PD-1, PD-2 (Slice 0, separately), revision 3 authorisation.

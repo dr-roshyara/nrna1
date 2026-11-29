@@ -3,7 +3,8 @@
 - **Raised:** 2026-11-29.
 - **Source:** "Principal Commission — EKS-103 Gate 1 Actions", decision **PD-2** (Slice 0 authorised, narrowly bounded). Finding: EKS-103 RC-7 and review OD-1 (the deny list partly guards the database; the hook layer is inert).
 - **Class:** implementation, R2 (`.claude/settings.json` is the AI runtime binding). Plan: `docs/plans/20261129-1700-db-safety-hook-stdin-contract-plan.md`.
-- **Status:** **IMPLEMENTED; independent verification ACCEPT WITH CHANGES** (Gate 1.5: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`; 1 MAJOR F-1, 6 MINOR, 5 NIT). **Not accepted.** Waiting for the Principal to decide the corrective actions. RED `973fda8e2`, GREEN `9530854c8`. *(Corrected per F-9: the earlier "VERIFIED" was the implementer's own evidence.)*
+- **Status:** **GATE 1.6 CORRECTIVE IMPLEMENTATION COMPLETE; awaiting Gate 1.7 independent verification. Not accepted.** See "Gate 1.6 implementation report" below.
+- **Previous status (Gate 1.5):** **IMPLEMENTED; independent verification ACCEPT WITH CHANGES** (Gate 1.5: `docs/eks/architecture/brainstorming/20261129-1900-eks-104-independent-verification.md`; 1 MAJOR F-1, 6 MINOR, 5 NIT). **Not accepted.** Waiting for the Principal to decide the corrective actions. RED `973fda8e2`, GREEN `9530854c8`. *(Corrected per F-9: the earlier "VERIFIED" was the implementer's own evidence.)*
 
 ## Principal review of the execution (2026-11-29, "Principal review: Claude Developer + EKS Engineer execution")
 The Principal rated the execution disciplined, but not yet acceptable as a security control. The review raised four concerns:
@@ -47,3 +48,74 @@ No other hook, no hook redesign, no change to the testing-environment exemption 
 - The deny list holds the four earlier artisan entries plus `db:seed`.
 - The report states the coverage that the tests demonstrate, the limitations, and the false-positive and false-negative risks.
 - The Principal accepts. Engineering does not accept its own work.
+
+## Gate 1.6 — Principal decisions (2026-11-29, "Principal Commission — EKS-104 Corrective Round")
+| Decision | Content |
+|---|---|
+| PD-104-1 | Remove the textual testing exemption; do not patch individual leaks |
+| PD-104-2 | Fail closed when the protection logic is missing or unusable |
+| PD-104-3 | Do not infer test-database safety from the command text |
+| PD-104-4 | Bounded documentation correction |
+| PD-104-5 | Coverage gaps go to a separate backlog item (EKS-106); EKS-104 does not expand |
+| PD-104-6 | The testing workflow stays unresolved (EKS-107); no new mechanism |
+
+**Engineering position** (in the plan's Gate 1.6 section):
+- Agreed with every decision.
+- **Choices made within them:**
+  - GD-2: dedicated decision codes 10/11/12, so that interpreter codes can never be read as a decision.
+  - GD-3: the grep fallback is removed, not repaired. Under PD-104-2, a mechanism that cannot implement the policy blocks.
+  - GD-4: unreadable input with no pattern stays **fail-open**. PD-104 did not decide this; it is open question Q-2.
+
+## Gate 1.6 implementation report (the implementer's evidence; not verification)
+
+| Item | Evidence |
+|---|---|
+| RED | `4f17bb935`: 29 failed, 68 passed [V] |
+| GREEN (code) | `d3219f77d`: 95 of 97. The 2 remaining were documentation checks [V]. |
+| GREEN (all) | with the documentation commit: **97 of 97** [V] |
+| Live | `echo "php artisan migrate:fresh # --env=testing"` blocked in the EKS session; the message no longer recommends a testing flag [V] |
+| Destructive execution | none. Synthetic strings only. |
+
+**Test composition (97).**
+- 6 read the configuration.
+- **71 run through the configured hook command:**
+  - 13 testing-text forms that used to leak;
+  - 9 allowed commands;
+  - 3 documented over-blocking cases;
+  - 6 documented coverage gaps, pinned as *not* blocked.
+- 1 invokes the script directly (legacy argument).
+- 15 run against script copies for failure modes:
+  - python3 absent;
+  - script missing, unreadable, crashing, or with a syntax error;
+  - invalid codes 0/1/2/3/7/13;
+  - a signal;
+  - the 10/11/12 mapping.
+- 4 check that the documentation matches the code.
+
+**Hook failure behaviour.** Any failure of the decision mechanism blocks (exit 2, "decision mechanism unavailable").
+
+**Fallback.** None. The grep fallback was removed.
+
+**Unreadable input.** A raw pattern blocks; otherwise exit 1 (fail-open).
+
+**Files changed:**
+- `.claude/scripts/db-safety-check.sh`, `.claude/scripts/db_safety_check.py`, `.claude/scripts/tests/test_db_safety_check.py`;
+- developer guide 07 (rewritten), guide 03 §3 (diagram and note), guide index;
+- `.claude/scripts/README.md`;
+- this story, the plan, the backlog index;
+- the new EKS-106 and EKS-107 items;
+- CONTEXT and the session log.
+
+`settings.json` **unchanged**.
+
+**Test limitations.**
+- The deny list's matching is not tested.
+- The failure-mode tests run copies, not the configured command; breaking the live hook safely is not possible.
+- The unreadable-script test is skipped when running as root.
+- Coverage-gap tests pin behaviour; they do not protect.
+
+**Unresolved policy issues (for the Principal).**
+- Q-2: unreadable input stays fail-open.
+- EKS-107: the test-database workflow; CLAUDE.md still recommends a command that both layers refuse.
+- EKS-106: the coverage gaps.
+- The blind spot of the test-presence observer for `.claude/` tooling: recorded as an observation only.

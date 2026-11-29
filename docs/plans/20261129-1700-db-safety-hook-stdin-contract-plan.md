@@ -85,10 +85,12 @@ Engineering briefing: skipped — not a product change (AI-runtime tooling)
   - The new gaps (F-4, F-6) and the observed over-blocking from `migrate … --seed` spanning a segment are **pinned by tests and documented**, and go to the backlog (PD-104-5).
 
 ### Task checklist (Gate 1.6)
-- [ ] G-1 Rewrite the tests to the corrected contract; RED; commit.
-- [ ] G-2 Implement GD-1 … GD-4; GREEN; commit.
-- [ ] G-3 Documentation: guide 07, guide 03 §3, README, story, this plan, index, CONTEXT. Backlog: EKS-106 (coverage gaps) and EKS-107 (testing-database execution policy). Implementation report; commit.
-- [ ] G-4 Stop for the Gate 1.7 independent verification. Do not commission it.
+- [x] G-1 Tests rewritten; RED `4f17bb935` (29 failed, 68 passed).
+- [x] G-2 GD-1 … GD-4 implemented; GREEN `d3219f77d` (95 of 97; the 2 documentation checks pass after G-3).
+- [x] G-3 Documentation and backlog (EKS-106, EKS-107); implementation report in the story; 97 of 97 pass.
+- [ ] G-4 Gate 1.7 independent verification: the Principal commissions it. Engineering does not.
+
+**Open question Q-2 (Principal):** should unreadable hook input without a pattern stay fail-open (a warning), or block?
 
 ## Risks
 | Risk | Mitigation |
