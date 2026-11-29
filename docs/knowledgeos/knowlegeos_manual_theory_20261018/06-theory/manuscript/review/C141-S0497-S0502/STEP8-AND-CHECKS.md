@@ -1,0 +1,34 @@
+# C141 (S0497–S0502): step-8 record and checks (K7), before W's step 1
+
+- **Sources:** S0497, S0498, S0499, S0500, S0501, S0502, each read whole and closed with `close_source.py` full (during C140's review, W9). Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none. S0497 is a saved outside article, recorded, not a voice.
+- **Order:** from `close_source.py --position`. The fourth window of S0478–S0502; S0502 closes the range (21 of 25 read in order; S0478, S0487, S0489, S0491 not on the allowed list).
+- **Pipelines, enumerated, by keyword, by arrow block and inline (C137 W-10; C138–C140 W-13/W-14; the list is the enumeration).** S0501 has no fenced blocks (its text is rendered), so its chains are inline and grouped by passage (§8.135 line numbers in brackets).
+  - S0498 (12): L74 (inline); L134–142; L164–172; L200–206; L210–233; L339–347; L418–428; L497–521; L539–565; L569–575; L585–591; L599–625 [L73].
+  - S0499 (14): L61–78; L92–110; L121; L146–162; L166–176; L283–291; L309–321; L379–395; L405–417; L473–477; L481–492; L559–609; L633–637; L641–649 [L73].
+  - S0500 (8): L103–106; L188–192; L486–489; L499–518; L561–563; L577 (inline); L581–603; L627–641 [L73].
+  - S0501 (10): L11–25; L41–56; L88–97; L153–167; L201–215; L288–294; L302–316; L393–409; L616–632; L666–702 [L95].
+  - S0502 (10): L12; L31–43; L53–66; L133; L140–147; L180–186; L203–215; L237–253; L359–369; L444–498 [L95].
+  - S0497: none (an outside article with no arrow chains).
+  - *54 in all. Negated or rejected chains (S0498 L339–347; S0499 L633–637; S0500 L188–192; S0502 L249–253 within L237–253) are listed with their disposition. Whether the list is complete is for review.*
+- **Standing checks applied, with line evidence (§8.135 line numbers):**
+  - The same line's recent windows searched by term (C138 W-02): header L3 (non-observation, Zero, the vector, §8.37's pramāṇa line).
+  - Count the source's items (C138 W-03): six pramāṇas; EKI-1–7 and two EKI-08s; four values; six modal statuses.
+  - A source's own words before a phrase the line used elsewhere (C139 W-01): the four values mapped to g1 only (L63).
+  - Reasons for non-observation against T9-15 (C139 W-03): L64.
+  - Must-nevers before the trivial case (C139 W-04): L72.
+  - A settled homonym stays a homonym (C140 W-01): §8.135.3, S0499's negative knowledge.
+  - Observation ≠ inference lists a divergence for content (C140 W-03): L66.
+  - Keeping history holds for entries and D's fields (C140 W-04): L72 (EKI-3), C2 (recurrence).
+  - The world's knowability declined (C140 W-07): §8.135.3.
+  - Queries that change the state (C140 W-14): C1 pipelines (S0499 L405–417).
+  - Zero's trivial case without fixed observers (C139 W-05; C140 W-06): L94.
+  - Architectures tagged application (C140 W-17): C1, C2.
+  - Anchors after the C-04 shift (C138 W-05): §9.20 L80, L104.
+  - A home contains the phrase it is cited for (C140 W-15): §9.18 L66–70, L82, L100, L177 checked; §10.2 G7 (L220) checked.
+  - One voice (§8.06 C1): the five replies with S0479–S0496; S0501 and S0502 probably two candidates for one prompt (lineage); S0497 not a voice.
+  - Values and decisions: C1 (UNDETERMINED → DO NOT APPROVE; A1; §8.126 C2). Authorization against Q3: no grant claim.
+  - Persons by role: no author named in §8.135.
+  - Sections cited, never THEMES.
+- **Project-rule influence (D-T1):** none on content (L9); the "EP-01" homonym recorded.
+- **Mechanical checks:** `mechanical_checks.py --files 08.135`: 160 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.135`: no tier-A term first in 08.135.
+- **Rework after C140's settlement (W9, before W's step 1):** header (§8.37); C1 (route for standing; observation ≠ inference a divergence for content; EKI-3 scoped; Q_t; architectures retagged); C2 (recurrence scoped; Zero's trivial case; architectures retagged); §8.135.3 (negative knowledge restated).
