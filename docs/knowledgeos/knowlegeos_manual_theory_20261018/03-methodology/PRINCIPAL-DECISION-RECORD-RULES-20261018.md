@@ -1375,3 +1375,25 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. The planted-gap test at every second consolidation is a Rulebook v1.4 rule. Changing its frequency is a separate decision, best taken with the D-T3 evidence.
   2. **External validation** (the adviser's largest scientific gap) meets the standing rule "no corpus or book text to outside services". Any external review by other models or by people needs the Principal's decision on what may leave the lane.
   3. The adviser's 1–10 scores are its own judgement, not measurements.
+
+## Addendum 2026-11-29T03:52:46Z: S0453–S0477 settlement approval (recorded late by the Governance Engineer)
+
+- **Evidence:** the Governance Engineer drafted an approval of settlement proposal `00bb15fa3` with answers 1–7 (CON-0113 (i); §9.20.3 as a correction with an R3 note; Ch. 4–5 summary unchecked; 455 lines carried, judged in full next time, the "one line" synonym only if shown in the "one voice" sense and narrowly; "required and not admitted"; §9.16/§9.18.7 to Ch. 9's rotation; item 7 noted by the GE). The Professor applied a settlement at `6a15865a0` (2026-11-28T22:34:59Z).
+- **The Principal's words:** not recorded; the GE asked whether the line was sent verbatim and has no answer. **Status: approval evidenced by the applied settlement; the wording actually sent is [U].** The GE has not compared the applied settlement with the seven answers line by line.
+
+## Addendum 2026-11-29T03:52:46Z: consolidation S0478–S0502 with a planted-gap test (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "work as senior DDD architetc . REad the analysis of chatgpt , analyse it and if you agree follow the prompt. i follow it. if you disagree write your disagreement first". It came with the adviser's analysis of 29 November recommending approval.
+- **Adopted by reference:**
+  1. prepare the consolidation S0478–S0502 from the settled records C138–C141 and carry items 1–10, next chapters in rotation per BOOK-OUTLINE, in the form of S0428–S0452;
+  2. a planted-gap test under protocol (a) (K1 cadence: every second consolidation); the GE builds and seals the copy; the key stays outside the repository until scoring;
+  3. **D-T2 tightened:** the check also covers untracked files under `00-access/`; any such file is committed before the freeze;
+  4. briefs to the Principal before reviewers start; reading stays stopped at S0502;
+  5. C138–C141's step-2 and settlement end times completed from file times and logged run times; from now on, end times to the minute;
+  6. no change to the Rulebook, the reading method, review safeguards or the settlement method.
+- **Deferred:** the agreement-ledger trial (after this consolidation and the timing baseline); the lighter-review trial (C10), not alongside it.
+- **The GE's disagreements with the adviser's text (recorded, not adopted):**
+  1. C141 W-01 is already linked to the open question T9-15 in the settled §8.135; it needs no separate follow-up item. The adviser's three conditions for informative absence are the adviser's own and do not enter the book as content.
+  2. "Most findings appear to agree with existing book locations" misreads the GE's figure: agreement wording outnumbers divergence wording about 3:1 in §8.121–§8.133; findings were not classified that way.
+  3. The consolidation is not "C142"; C-numbers name windows.
+- **Status:** binding on the Professor once sent.

@@ -723,3 +723,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-11-28T10:20:28Z: consolidation S0428–S0452, key released after scoring
 - **Released by** the Governance Engineer once all six reports were saved and their hashes re-verified (A–E `af13d1ced`, integration `687e00912`): `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt`, copied unedited into the review folder, hashes equal to the sealing entry. **Blind 3 of 4** (P3 missed). Result: `PLANTED-GAP-RESULT.md`.
+
+## Entry 2026-11-29T03:52:46Z: notes from S0453–S0477 and C140; D-T2 tightened for S0502
+- **S0453–S0477 (settlement item 7):** the Professor's time table under `00-access/` stayed untracked until the integration, so its **path** (not its content) appeared in the reviewers' git status. No planted-gap test ran at that consolidation; no harm to blindness. Committed since.
+- **C140:** the reviewer listed a book folder (names only) and used one wildcard over an allowed file. Neither reached a file outside the allowed set (the Professor's report). Recorded; no action.
+- **S0478–S0502 (planted-gap test):** before reviewers start, D-T2 also checks for **untracked** files under `00-access/`; none may remain (the Principal's adoption, 2026-11-29T03:52:46Z).
