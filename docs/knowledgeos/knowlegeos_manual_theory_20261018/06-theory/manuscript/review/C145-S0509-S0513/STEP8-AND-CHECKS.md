@@ -30,3 +30,11 @@
   - One voice: lineage; the books' author by role.
 - **O-2 measures at the brief:** 159 lines; prose claims C1–C3; ledger rows 8 (L1–L8).
 - **Mechanical checks:** `mechanical_checks.py --files 08.139`: 113 resolved, 0 unresolved. `undefined_terms.py --no-corpus --scope 08.139`: tier A 0 (at draft). `register_home_check.py`: 0 flags.
+
+## Corrections at settlement (review C145; the lines above are kept as written)
+- **W-01:** "Must-nevers and the trivial case: … (C1, via the ten principles)" is **false**: C1 had no trivial-case check. The sources' removal test meets CON-0099's trivial case, now in C2.
+- **W-17:**
+  - Ten claimed places were not in the section; they are now routed explicitly in C2's pipelines bullet.
+  - Quotation counts: 39 at the first check (STAGE-TIMES), 45 at the brief, 72 after settlement, all matching.
+  - The item count missed S0512's "five dimensions" against six or seven (now in the lineage).
+- **Checks after settlement:** `mechanical_checks.py --files 08.139`: 133 resolved, 0 unresolved. `inbound_citations.py` on §8.139 C1–C3: claim-level lines only in §8.140 (a draft), whose points still hold.

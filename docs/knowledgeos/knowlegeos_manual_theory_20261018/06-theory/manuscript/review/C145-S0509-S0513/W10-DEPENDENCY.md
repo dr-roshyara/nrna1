@@ -41,3 +41,11 @@
 | **T9-08, T10-11** | **independent** | Not suggested by the titles. |
 
 **Result:** S0509 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C145, W-01, W-02, W-13; the record above is kept as written)
+- **Reached and not listed:**
+  - D-05's **field minimality**, in progress (RESEARCH-PURPOSE L49): a claim and a ledger row had presented it as settled; this is now corrected (C2).
+  - **T9-03** (two notions of minimality).
+  - **T0-07** (the knowledge-state list).
+  - **T10-11** (covers and the link as unversioned inputs).
+- Each is now in prose and decided by nothing in §8.139. D-05 is not only I2's time and reason fields: it also covers the minimality of Req's core.
