@@ -1426,3 +1426,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - R3 and mechanical checks; report; **reading resumes at S0503 under W10 only after successful implementation and verification; on any failed check, stop and report.**
 - **The GE's note:** the first adviser text's deferral of D-4 and D-5 is not adopted (superseded). The W8 date in the working-instructions index is the GE's to correct.
 - **Status:** binding on the Professor once sent.
+
+## Addendum 2026-11-29T06:05:29Z: S0478–S0502 settlement accepted; reading resumes at S0503 (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "work as senior DDD architetc . Read the analysis of chatgpt , analyse it and if you agree follow the prompt. i follow it. if you disagree write your disagreement first". It came with the adviser's agreement to the GE's verification, adding D-6 and the W10 dependency record to the line.
+- **Adopted by reference:** settlement `3be5dff26` accepted (verified by the GE: D-1–D-6 as applied, D-6 at SETTLEMENT L14; register 268 = 65 VALIDATED, 134 PROVISIONAL, 69 INVALID; stage-2 guard held; clean tree); the six deviations in SETTLEMENT §4 accepted; reading resumes at S0503 under W10, with the usual per-window dependency record; no methodology change. The GE prepares the Rule Optimization Review proposal separately (evidence-based; proposes, enacts nothing).
+- **Status:** binding on the Professor once sent.
