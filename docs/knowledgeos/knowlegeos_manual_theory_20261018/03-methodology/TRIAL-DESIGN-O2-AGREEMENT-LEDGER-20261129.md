@@ -58,3 +58,17 @@ Per trial window, against the baseline: section length (lines); drafting, step-2
 > "O-2 trial approved as designed in `TRIAL-DESIGN-O2-AGREEMENT-LEDGER-20261129.md`: five windows from the next window after this decision; stop and failure rules as §5; evaluated by the Governance Engineer with the S0503–S0527 consolidation."
 
 Alternatives: (b) approve with changes; (c) not now.
+
+## 9. The Governance Engineer's classification under §5 (2026-11-29T08:43:47Z)
+
+Checked in the review reports of the first three trial windows:
+
+| Window | Finding | Kind under §5 | Counts |
+|---|---|---|---|
+| C143 (S0507) | W-03, high: rows L4 and L10 map ideas onto **open forks** (F24, F6) as agreement; §1 requires prose for anything touching an open question | omission / should have been prose (an open fork shown as agreed) | yes |
+| C144 (S0508) | W-01, high: row L6 "agreed, qualification none" drops the source's regime-relative strength; its home does not say what the row claims | qualification lost | yes |
+| C145 (S0509–S0513) | W-01, high: row L4 "agreed in form" for a test the book says decides necessity, not placement | qualification lost / should have been prose | yes |
+
+**The rejection condition of §5 is met: three of three windows** (two needed). No critical finding, so the stop-at-once rule did not fire. Findings also rose against the baseline (C143 26 with 3 high, C144 24 with 2 high, against 15–20 in C138–C141); the ledger rows carried most of them (wrong homes, qualifiers missing, "agreed" where a restriction applies).
+
+**Ruling: O-2 is rejected.** Windows return to prose from C146. Ledger rows already settled in C143–C145 stay as settled text and are checked by the S0503–S0527 consolidation (§6); the full evaluation, with times, is reported with it.
