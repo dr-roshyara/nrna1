@@ -1,0 +1,46 @@
+@startuml observation-runtime-as-run
+title Observation runtime: designed pipeline vs what runs (scripts/observations/, checked 2026-11-29) — RPA v2 of S0191 §3
+skinparam componentStyle rectangle
+skinparam shadowing false
+left to right direction
+
+package "Triggers (adapters)" {
+  [Commit: .husky/post-commit\n→ git-hooks/post-commit] as T1 #E3F2E3
+  [File save: FileSaveTrigger.php,\nwatch.php] as T2
+  [VS Code: vscode-knowledgeos] as T3
+}
+note bottom of T2
+  "ObservationTrigger" is a named
+  capability, not a code type.
+end note
+
+[ChangeSet\n(final class)] as CS
+[ObservationRuntime\n(final class)] as RT
+[Collectors:\nLCOM4 · test-presence] as COL
+[RecommendationEngine\n+ recommendation-rules.yaml] as RE
+[Decision → Outcome → Assessment\n(recommendation-decide, outcome-record, assess)] as LOOP #F3E0E0
+[Presentation:\nterminal · Claude session · VS Code · dashboard] as PR
+
+[test-presence observer\n(every commit)] as TP #E3F2E3
+
+T1 --> TP : always
+T1 --> CS : only if app/*.php changed
+T2 --> CS
+T3 --> CS
+CS --> RT
+RT --> COL
+COL --> RE : observations
+RE --> LOOP : recommendations
+RE --> PR
+TP --> PR
+
+note bottom of TP
+  test-presence.jsonl:
+  680 entries, latest 2026-11-29
+end note
+note bottom of LOOP
+  recommendations.jsonl 10 · outcomes.jsonl 1 ·
+  assessments.jsonl 1 — all on 2026-08-04,
+  none since. Implemented, used once.
+end note
+@enduml
