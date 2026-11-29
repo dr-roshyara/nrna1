@@ -5,7 +5,7 @@
 | W10 dependency record, before the window | 2026-11-29T06:06Z | 2026-11-29T06:07Z (`W10-DEPENDENCY.md`, commit `bb513eafc`) |
 | Reading (S0503's start to S0506's close; `close_source.py` events) | 2026-11-29T06:07:31Z | 2026-11-29T06:08:11Z (READ-LOG) |
 | Drafting (to the draft's commit; the consolidation S0478–S0502 settled, no window under review) | 2026-11-29T06:08Z | 2026-11-29T06:12Z (the draft's file time) |
-| Rework before step 2 (pipelines enumerated; STEP8) | 2026-11-29T06:58Z | 2026-11-29T07:00Z () |
+| Rework before step 2 (pipelines enumerated; STEP8) | 2026-11-29T06:58Z | 2026-11-29T07:00Z (`b7bd48d81`) |
 | Reviewer step 1 | 2026-11-29T06:57Z (dispatch; BRIEF-W-STEP1.md) | 2026-11-29T07:01Z (the inventory's save; harness: 162,741 ms, 10 tool calls) |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
