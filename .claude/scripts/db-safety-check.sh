@@ -22,15 +22,18 @@ set -u
 
 HERE="$(dirname "${BASH_SOURCE[0]}")"
 DECIDER="$HERE/db_safety_check.py"
-INPUT="$(cat)"
+# stdin is NOT read here: the decider reads the hook JSON itself, so a read
+# error raises inside Python and is not a decision → blocked below
+# (Gate 1.8, Gate 1.7 F-1; the former unchecked INPUT="$(cat)" fell open).
 
 fail_closed() {
   {
     echo ""
-    echo "BLOCKED: db-safety-check decision mechanism unavailable ($1)."
-    echo "   Every Bash call is blocked until this is repaired (fail-closed, PD-104-2)."
-    echo "   Repair: restore $DECIDER and make sure python3 is on PATH,"
-    echo "   then check from a terminal: python3 -m pytest .claude/scripts/tests -q"
+    echo "BLOCKED: db-safety-check decision mechanism failed ($1)."
+    echo "   This call is blocked (fail-closed, PD-104-2)."
+    echo "   If the cause is persistent (python3 or $DECIDER broken),"
+    echo "   every Bash call will be blocked until it is repaired. Check from a"
+    echo "   terminal: python3 -m pytest .claude/scripts/tests -q"
     echo ""
   } 1>&2
   exit 2
@@ -40,7 +43,7 @@ command -v python3 >/dev/null 2>&1 || fail_closed "python3 not found on PATH"
 [ -f "$DECIDER" ] || fail_closed "decision script missing: $DECIDER"
 [ -r "$DECIDER" ] || fail_closed "decision script unreadable: $DECIDER"
 
-printf '%s' "$INPUT" | python3 -I "$DECIDER"
+python3 -I "$DECIDER"
 rc=$?
 case "$rc" in
   10) exit 0 ;;
