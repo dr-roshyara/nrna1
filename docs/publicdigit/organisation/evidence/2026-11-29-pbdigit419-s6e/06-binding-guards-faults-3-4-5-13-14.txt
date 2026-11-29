@@ -29,3 +29,9 @@ OK (14 tests, 46 assertions)
 $ php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
 Tests: 453, Assertions: 2845, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
 errors are the known worktree baseline: 72 × SQLSTATE[08006] (no PostgreSQL outside the harness); failures: 0
+
+## Correction note (after commit 8f9bfbded)
+Reverting faults 3/13/14 by hand left two formatting slips in the working tree (two `use` statements joined on one
+line in FoundingRegistrarEligibility.php; one blank line dropped in the adapter). The COMMITTED files never contained
+them. Both files were restored from the commit (`git checkout --`), and the affected tests re-run green:
+Organisation unit + Governance founding-registrar unit + the four guards: OK (220 tests, 616 assertions).
