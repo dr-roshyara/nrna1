@@ -1,0 +1,33 @@
+# C140 (S0490–S0496): step-8 record and checks (K7), before W's step 1
+
+- **Sources:** S0490, S0492, S0493, S0494, S0495, S0496, each read whole and closed with `close_source.py` full (during C139's review, W9). Quotes checked: 0 (the tool counts only `[Snnnn Lnn]` quotations; the section's "(Lnn)" quotations are for checking by hand at review); failed: 0. Tag/register problems: none. S0491 is not on the allowed list.
+- **Order:** from `close_source.py --position`. The third window of S0478–S0502; the gate stands at 15 of 25 after these sources.
+- **Pipelines, enumerated, by keyword, by arrow block and inline (C137 W-10; C138 W-14; C139 W-14; the list is the enumeration).** Method: each source searched for the result, acceptance, selection, validation, classification, decision and knowledge words; every fenced block and LaTeX line holding an arrow listed by script and read; lines outside blocks holding → or \rightarrow listed by script (§8.134 line numbers in brackets).
+  - S0490 (4): L15–25; L105–118; L168–172; L176–201 [L70].
+  - S0492 (7): L26–46 (two blocks); L145–155; L175–185; L218–237; L261–269; L357–397 [L70].
+  - S0493 (20): L53–68; L78–98; L126–128; L132–144; L152–168; L180 (inline); L218–235; L330–332; L338–363; L449–461; L465–473; L493–503; L602–610; L614–644; L648–660; L709–744; L773–783; L801–813; L817–829; L839–881 [L95].
+  - S0494 (12): L17–19; L25–35; L118–133; L169–183; L197–211; L241–265; L436–448; L528–544; L577–601; L637–661; L708–713; L729–748 [L95].
+  - S0495 (11): L31–45; L68–78; L176–186; L190–192; L304–320; L380–384; L417–431; L435–445; L483–493; L541–591; L689 (inline) [L118].
+  - S0496 (15): L11–23; L27–43; L65–77; L138–146; L152–168; L208–216; L222–232; L267–283; L287–335; L339–350; L404–420; L424–430; L434–440; L466–476 [L118].
+  - *69 in all: 67 in the first draft, 2 inline added in rework. Rejected chains ("world → knowledge", "WORD → CONCEPT", "ancient metaphor → …" and others) are listed with their disposition. S0494 L104 (a heading) and L768 (the proposed table, record) are covered by L118–133 and §8.134 C2. Whether the list is complete is for review.*
+- **Standing checks applied, with line evidence (§8.134 line numbers):**
+  - The same line's recent windows searched by term (C138 W-02): header L3 (Zero, the knowledge vector, decay).
+  - Count the source's items (C138 W-03): S0496's seven unknown states and four U kinds (C3); S0493's lens table (§8.134.3).
+  - A source's own words before a phrase the line used elsewhere (C139 W-01): "partial" not used; U's candidates claimed only for g1 (C3).
+  - No single score met vacuously by D (C139 W-02): §8.134.3 (S0492, S0495).
+  - Reasons for non-observation against T9-15 (C139 W-03): C3's kinds of unknown, not input (none splits never examined from examined).
+  - Must-nevers before a trivial case (C139 W-04): L63 (S0490 L101; S0492 L141).
+  - A settled section that already decided the case: §8.40 C3 (L89), §8.126 C1 (C1), §8.39 C1 (C2), §8.40 C1 (C3).
+  - Anchors after the C-04 shift (C138 W-05): §9.20 L80.
+  - Research plans as records; design and research candidates as application (C138 W-17; C139 W-09, W-10): C2 (S0494's table); §8.134.3 (S0494 K(t); S0495 KnowledgeState); C3 (S0495 L689).
+  - The sources' tensions within and across files: L20 onward (S0490's facts; S0494 → S0493 demotion; validation of one lens by another; Zero; confidence).
+  - One voice (§8.06 C1): the six with S0479–S0488 (lineage); conversation order S0494 → S0493 against file time.
+  - Values and decisions: C1, C2 (A1; §8.120 C1). Authorization against Q3: C2's "Am I authorized to act?".
+  - Stored state against §9.20 Th3: C1, C2.
+  - Axis check (C133): C1 (validity for content against I3; evidence without a validity period).
+  - Persons by role: no author named in §8.134.
+  - Sections cited, never THEMES.
+- **Project-rule influence (D-T1):** none on content (L9).
+- **Mechanical checks:** `mechanical_checks.py --files 08.134`: 142 resolved, 0 unresolved; dups 0. `undefined_terms.py --no-corpus --scope 08.134`: no tier-A term first in 08.134.
+- **Corrections before commit:** the earlier-use note for "testimony" (§5.6 is the Principal's testimony, another sense).
+- **Rework after C139's settlement (W9, before W's step 1):** header; C1 (the trivial case); C3 (not input to T9-15); §8.134.3 (no single score met vacuously; S0494's K(t) and S0495's KnowledgeState retagged application); pipelines (2 inline sites).
