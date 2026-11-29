@@ -11,9 +11,10 @@
 • transcript evidence (§20);
 • the author's disagreement on Slice 0 (§21);
 • an independent review (recorded separately).
-**Implementation authority NOT GRANTED** |
+**Implementation authority NOT GRANTED.**
+**Revision 2.1 (2026-11-29): evidence corrections per Gate 1 PD-1. Read §22 first.** It corrects §1.7, §2, §4, §5, §8, §20 and §21 where they overstate. §17–§19 are superseded by `20261129-1800-eks-103-slice-1-revision-3-design.md`. |
 | **Prepared by** | Claude Code (Opus 5.5), the EKS session; not independent. The role audit and the capability inventory were done by two read-only subagents; the author spot-checked the hook delivery mechanisms and `db-safety-check.sh` |
-| **Evidence** | repository at HEAD `e8dd82b35` (2026-11-29); EKS-76, EKS-100, EKS-101, EKS-102 records. **No session transcripts** (not granted). The Claude Code hooks reference (code.claude.com/docs/en/hooks) was used for delivery semantics |
+| **Evidence** | repository at HEAD `e8dd82b35` (2026-11-29); EKS-76, EKS-100, EKS-101, EKS-102 records. **No session transcripts** (not granted). *Superseded: the Principal later granted read-only transcript access with conditions (EKS-103 story, decision register). §20 uses it. See §22 C-4.* The Claude Code hooks reference (code.claude.com/docs/en/hooks) was used for delivery semantics |
 | **Labels** | [V] verified · [I] inference · [H] hypothesis · [R] recommendation · [P] Principal decision |
 | **Scope** | EKS only. PublicDigit is the environment; **its architecture is not reviewed** |
 | **Protected** | EKS-100, EKS-101 and EKS-102 are untouched; no CLAUDE.md, A′, hook or code change |
@@ -455,3 +456,27 @@ The architecture guards follow the existing EKS conventions (domain stdlib-only,
 **Agreed without reservation:**
 - EKS-101's LV fixes and P-1 … P-6 are **not** handled in parallel: file separation is not decision separation (my earlier proposal was wrong).
 - No EKS-103 implementation before Gate 1.
+
+---
+
+# Revision 2.1 (2026-11-29): evidence corrections (Gate 1, PD-1)
+
+## 22. Corrigendum (the earlier text stays as history; where they differ, this section governs)
+
+The Principal accepted the diagnosis at Gate 1 (PD-1), **subject to these evidence corrections**. They follow the independent review (`20261129-1500-eks-103-independent-review.md`).
+
+| # | Where | Was | Corrected statement | Label | Review |
+|---|---|---|---|---|---|
+| C-1 | §1.7, RC-7, §21 ("unguarded"; "only interim protection is behavioural") | The database was unguarded. | **The hook layer was inert; the permission layer was partial.** `permissions.deny` blocked the artisan `migrate:fresh*`, `migrate:refresh*`, `db:wipe*` and `migrate --seed*` prefixes. It did **not** block `db:seed`, env-prefixed, wrapped or sail forms, or other runtimes. Its handling of compound commands is Claude Code–internal and was not tested. **Status since EKS-104 (`9530854c8`):** the hook reads stdin; `db:seed` is in the deny list; 57 tests; a live block was observed. | [V] (settings, tests, live block); deny-list matching internals [D] | OD-1 |
+| C-2 | §1 list, §4 row "Test presence" ("691 rows, current"; "works") | Test presence works and is current. | **Withdrawn.** Test presence observed **3 of the last 40 product-code commits**. All 37 misses were side-branch (worktree) commits; 40/40 recent main-branch commits were observed. The worktree copies of the stream stay at 58 rows. "691" is the uncommitted working-tree count, fed mainly by docs and KnowledgeOS commits (the committed copy has 58). **RC-8 is therefore [V] at git level** (test presence; `observe.php` post-commit). The worktree *cause* is a strong inference [I]. | [V] git level; [I] cause | OD-2, OD-15 |
+| C-3 | RC-8, §20 ("10 deliveries vs 1,757 writes") | Hooks were nearly silent against write volume. | **The denominator was wrong.** The discipline and DDD reminders fire at most once per calendar day (shared across sessions), and context-route once per session. The fair measure is *days fired vs days with eligible writes*; it has not been computed. **Mechanism [V] from code:** the scripts `cd` to the main checkout and strip `getcwd()`, so absolute worktree paths never match `^app/`. **Magnitude [I].** | mechanism [V]; magnitude [I] | OD-3 |
+| C-4 | Header "Evidence"; §14 "No transcripts"; PD-8 | No transcripts were used. | Transcript access was **granted with conditions** by the Principal's plan review (recorded in the EKS-103 story's decision register). §20 uses 16 transcripts under those conditions. PD-8 is **moot**. The header and §14 statements are history. | [V] | OD-4 |
+| C-5 | §1 items 2–4, RC-1, and `CLAUDE_TOOL_INPUT` being undocumented | Labelled [V]. | **Relabelled [D] (documentation-based)**: PostToolUse stdout does not reach the model, exit-1 stderr is user-only, and `systemMessage` is user-facing. Item 1 (SessionStart preview) stays [V] through the §20 transcript observation. **The stdin contract is now [V] live** (EKS-104: the hook reading stdin blocked a real call in this session; exit-2 stderr reached the model). The rest still awaits a harmless live channel probe, which is the first RED step of Slice 2. | [D] / [V] as stated | OD-9 |
+| C-6 | §8 RC table | Root causes listed independently; "never checked" | RC-1, RC-7 and RC-8 share **one root**: hook and git adapters were never tested against the runtime's real input, output and working-directory behaviour. "Never checked" is too strong: exit-2 semantics were fixed on 2026-07-12, and the sibling hooks read stdin. §2 omitted `project-knowledge-guard.sh` (exit 2, which reaches the model) and the `session-id-log` hooks. | [V] | OD-11 |
+| C-7 | §5 S-3 row ("ritual") | The S-3 briefing line was ritual. | **[I], not [V].** The cited refusal (`UNRESOLVED_PATH`) is genuine, and the plan explains how it shaped the plan. "Probe" and "ritual" are interpretation. | [I] | OD-14 |
+| C-8 | Header evidence commit `e8dd82b35` | It was the evidence base. | That commit is stale for revision 2. Revision 2 = `29b3f9c2a`; this corrigendum = the commit that adds it. The observation streams are uncommitted or gitignored, so counts from them are **working-tree observations**, not commit-pinned evidence. | [V] | OD-10, OD-15 |
+| C-9 | §16 "decision evidence retrieval … demonstrated necessary" | It was demonstrated necessary. | **[H].** The S-4 review found S4-1 and S4-2 without EKS. Necessity is argued on determinism, provenance and temporal pinning, against a reuse-first alternative (A0). See the Slice 1 revision 3 design, §1. | [H] | OD-8 |
+| C-10 | §17–§19 | The Slice 1 design | **Superseded** by `20261129-1800-eks-103-slice-1-revision-3-design.md` (it addresses OD-5, 6, 7, 10, 12 and 13). | — | PD-3 |
+| C-11 | §3 / §20 units | Mixed units | 30 reviewers, 47 briefs and 55 review files are different units: subagents, commission texts and saved reports. Ratios are only meaningful within one unit. | [V] | OD-17 |
+
+**New observation from EKS-104 (PKS observation, not a finding).** The test-presence post-commit observer reported "production files changed: 0 · test files changed: 0" for the EKS-104 commits. Those commits changed a hook script and its tests under `.claude/scripts/`. The observer's classification excludes `.claude/` tooling, so tooling tests are invisible to it. One occurrence; not promoted.

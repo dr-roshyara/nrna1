@@ -3,7 +3,7 @@
 - **Raised:** 2026-11-29.
 - **Source:** the Principal DDD Architect analysis "How to make EKS functionable" (2026-11-29). Its thesis: "EKS has knowledge, rules, roles and tools, but lacks a reliable operational path connecting them to the development activity where they are needed." It recommends commissioning "an evidence-based EKS Operational Architecture and Functionability Diagnosis".
 - **Class:** investigation (read-only), with a vertical-slice **design** as an output. **Not** an implementation story.
-- **Status:** **REVISION 2 DELIVERED; independent review ACCEPT WITH CHANGES** (`20261129-1500-eks-103-independent-review.md`; 10 MAJOR OD-1 … OD-10; no BLOCKER). **Stopped at Gate 1** (the Principal). Current status only; the history is below.
+- **Status:** **GATE 1 ACTED (2026-11-29).** The diagnosis is accepted subject to evidence corrections (PD-1), which are delivered as a §22 corrigendum (rev 2.1). Slice 0 is implemented as **EKS-104** (PD-2) and awaits the Principal's acceptance. The Slice 1 revision 3 design is delivered (PD-3, design only; `20261129-1800-eks-103-slice-1-revision-3-design.md`). **Waiting on:** the Principal's decisions PD-S1-1…4, then Gate 2. Current status only; the history is below.
 
 ## Purpose
 Diagnose the **operational chain** of each EKS capability and role in PublicDigit development:
@@ -80,3 +80,11 @@ The Principal's review "Principal Architect review — proposed EKS-103" (pasted
   - **OD-9:** documentation-based claims labelled [V].
   - **OD-10:** observation streams are not committed.
 - **The author's disagreement (§21):** Slice 0 should be decided separately and now. The reviewer agrees, with corrected framing.
+
+## Gate 1 (the Principal, 2026-11-29: "Principal Commission — EKS-103 Gate 1 Actions")
+
+| Decision | Content | Delivered |
+|---|---|---|
+| PD-1 | Diagnosis accepted, subject to evidence corrections; RC-8 is a core finding | report §22 corrigendum C-1 … C-11 |
+| PD-2 | Slice 0 authorised, bounded to the DB-safety hook | EKS-104: RED `973fda8e2`, GREEN `9530854c8`; awaiting acceptance |
+| PD-3 | Slice 1 revision 3, design only | `20261129-1800-eks-103-slice-1-revision-3-design.md`: CONFLICT_SIGNAL removed; profile-driven extraction; commit-pinned evidence; consumption ladder; failure model F-1 … F-16; tests T-1 … T-31 (S-4 golden and temporal) |
