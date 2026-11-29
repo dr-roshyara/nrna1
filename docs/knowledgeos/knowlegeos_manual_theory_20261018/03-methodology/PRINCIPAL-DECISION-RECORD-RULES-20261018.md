@@ -1411,3 +1411,18 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. **One investigation, not two:** D-T3 (context overhead, lean sessions, instruction loading) is folded into the burden analysis.
   5. **Who runs it:** the GE inventories and measures in the repository; the adviser receives process facts only (no corpus or book text to outside services). Any Rulebook change is a separate decision (no v1.5 by this direction).
 - **Status:** direction for the next phase; nothing is sent to the Professor and nothing changes now.
+
+## Addendum 2026-11-29T05:31:51Z: S0478–S0502 settlement proposal approved (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "work as senior DDD architetc . REad the analysis of chatgpt , analyse it and if you agree follow the prompt. i follow it. if you disagree write your disagreement first". It came with two adviser texts; the second, written after the GE's recommendation, supersedes the first (which deferred D-4 and D-5).
+- **Adopted by reference (the second text's instruction):** proposal `060bdd077` approved subject to successful implementation and verification:
+  - D-1 CON-0267, CON-0268 PROVISIONAL, as-stated meanings and histories of CON-0119, CON-0122 kept under INVALID;
+  - D-2 CON-0085, CON-0086 → PROVISIONAL (W11);
+  - D-3 the eight upgrades to VALIDATED, premises and scopes kept;
+  - D-4 CON-0242's role left blank (not confirmed by the integration; no role inferred; no status or meaning change);
+  - D-5 the item's kind recorded as open counts as "genuinely open" under D-05, on its recorded basis (DC-5; S0353–S0377 D-10); not a general exception;
+  - D-6 an observation only; no change to review methodology;
+  - coverage dispositions as proposed, the closure of sampled source checks resting explicitly on the window-level checks;
+  - R3 and mechanical checks; report; **reading resumes at S0503 under W10 only after successful implementation and verification; on any failed check, stop and report.**
+- **The GE's note:** the first adviser text's deferral of D-4 and D-5 is not adopted (superseded). The W8 date in the working-instructions index is the GE's to correct.
+- **Status:** binding on the Professor once sent.
