@@ -214,3 +214,11 @@ All in `knowlegeos_manual_theory_20261018/03-methodology/PRINCIPAL-DECISION-RECO
   - Not a merge commit: git still lists the branch as unmerged; its content is in.
 - **s-series/s5-r7-v29-repair, (a) archived:** nothing merged; it stays local, with a bundle (`f37460e2…`). The uncommitted files in `../nrna1-s5-g1` belong to their owning session.
 - **Lane note:** none of the 70 files is on the theory lane's allowed list, so the Professor does not read them. Whether any should become sources is the deferred coverage question (C8).
+
+### I-019 (2026-11-29T08:16:50Z): kos-v11-ddd-refinement verified and merged
+- **Principal (verbatim):** "lets first verify and merge .claude/worktrees/kos-v11-ddd".
+- **Verified [V]:** of the branch's 83 changed files, 73 were already identical in the main line (the I-018 port `7ec114ac7`). The remaining 10 were ported in `a92d68259`: three plans (new), the branch's text for the session logs of 2026-08-22/23/24 (appended verbatim), its CONTEXT text (appended to `CONTEXT-ARCHIVE-2026-07-08.md`, the archive for entries up to 2026-08-30), and the `.gitignore` Python lines. A line-by-line check found every branch line present in the main line, except two items deliberately left out:
+  - the `.gitignore` guard for chat-output strays: its patterns now match 13 tracked files under `docs/`;
+  - the branch's four `MEMORY.md` lines (HPA directives of 2026-08-23: "inform, never initiate"; the SNF track stopped; the kernel depends on the contract): kept in the 2026-08-23 session log, **not** added to `MEMORY.md`, which all sessions load. For the Principal's decision.
+- **Merged:** `96c197cc6`, strategy *ours* (records the branch as merged; changes no file). `git branch --merged` now lists it.
+- **Not yet done (needs the Principal):** removing the worktree `.claude/worktrees/kos-v11-ddd` (one uncommitted deletion of `yes.md`, excluded since I-018) and the branch. The verified bundle `~/kos-backups/kos-v11-ddd-refinement.bundle` remains.
