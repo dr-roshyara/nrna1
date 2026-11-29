@@ -32,7 +32,16 @@
     - **RC-8: worktree-based product work escapes test presence (37 of 40 product commits unobserved) and the edit-time hooks.**
   - **DB safety:** the hook layer is inert; the deny list blocks four commands but not `db:seed` or wrapped forms (OD-1). **Superseded by EKS-104 below.**
 - **Gate 1 acted (2026-11-29).** PD-1: diagnosis accepted subject to corrections (report §22 corrigendum, rev 2.1). PD-2: Slice 0 authorised. PD-3: Slice 1 revision 3 is design only.
-  - **EKS-104: Gate 2.0 review — RECOMMEND ACCEPT WITH EXPLICIT RESIDUAL RISKS** (independent reviewer; `20261130-0000-…`). The Principal's acceptance decision is pending. Residual risks: Q-2 with `onFailure`; G19-1; entry-point and runtime layers; EKS-106; EKS-107; hardening.
+  - **EKS-104: DONE · ACCEPTED (bounded deliverable)** by the Principal, 2026-11-29 (PD-104-G2.0; the wording is in the story).
+    - **Residual risks R-1 … R-9 stay open.** Acknowledged and recorded, not accepted; grouped by the decision they await:
+      - **Principal policy decisions:** R-1 (Q-2 with `onFailure`; R-2 / G19-1 follows it), R-6 (entry-point and runtime failure layers), R-7 (deny-list matching untested), R-9 (BASH_ENV and PATH trust).
+      - **Separate backlog items:** R-8 (EKS-106 coverage gaps; EKS-107 testing-database policy).
+      - **Awaiting a decision on whether to commission a documentation and test-quality slice:** R-3, R-4, R-5.
+    - **Proposals not authorised:**
+      - P-1: the documentation and test slice;
+      - P-2: an EKS-103 diagnosis of the other hooks passing `$CLAUDE_TOOL_INPUT`;
+      - P-3: R-1 decision support.
+  - Previous state: **EKS-104: Gate 2.0 review recommended acceptance with explicit residual risks.**
   - Previous state: **EKS-104: READY FOR GATE 2.0 (not accepted).**
     - G19-2 was corrected (`6fed79159`).
     - The focused verification returned VERIFIED WITH OBSERVATIONS — G19-2 RESOLVED (`20261129-2330-…`; 4 non-blocking observations).

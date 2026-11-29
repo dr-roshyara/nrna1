@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED BY COMMISSION** (PD-2, 2026-11-29). This plan restates the authorised scope; it adds nothing. Any deviation means stop and ask. |
+| **Status** | **CLOSED (accepted, bounded deliverable).** The Principal accepted it on 2026-11-29 (PD-104-G2.0; see the story). Residual risks R-1 … R-9 stay open in the story. DD-1 and DD-5 (superseded at Gate 1.6) are not marked here: RV-2 is left to R-4.<br>Originally **APPROVED BY COMMISSION** (PD-2, 2026-11-29). This plan restates the authorised scope; it adds nothing. Any deviation means stop and ask. |
 | **Story** | `docs/knowledgeos/backlog/EKS-104-db-safety-hook-stdin-contract.md` |
 | **Starting commit** | `65bd64f24` |
 | **Risk tier** | **R2** (classifier output; see below) |
