@@ -8,8 +8,8 @@
 | Reading (S0518's start to S0520's close; `close_source.py` events; during C146's step 1, W9) | 2026-11-29T08:53:21Z | 2026-11-29T08:54Z (READ-LOG) |
 | Drafting (during C146's review, W9) | 2026-11-29T08:57Z | 2026-11-29T08:59Z |
 | Rework (W9, after C146's settlement `1fe7b37e7`) | 2026-11-29T09:12Z | 2026-11-29T09:14Z |
-| Reviewer step 1 | 2026-11-29T09:14Z (dispatch; BRIEF-W-STEP1.md, `ccd7dde13`) | – |
-| Reviewer step 2 | – | – |
+| Reviewer step 1 | 2026-11-29T09:14Z (dispatch; BRIEF-W-STEP1.md, `ccd7dde13`) | 2026-11-29T21:02Z (the inventory's save; the first run stopped on an API usage limit after S0518 L1–560; resumed at 20:59Z; harness for the resumed run: 152,568 ms, 4 tool calls) |
+| Reviewer step 2 | 2026-11-29T21:03Z (BRIEF-W-STEP2.md) | – |
 | Settlement | – | – |
 | Gate wait | – | – |
 
