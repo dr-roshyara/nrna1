@@ -97,3 +97,12 @@ Risks: lost traceability (S-1), tool errors in generated records (S-2), lost con
 - Each pilot window records which changes were applied and any deviation (one line), so that the **combined outcome** is judged and **attribution** to single changes is stated only as far as the evidence allows.
 - Five windows are a pilot, not proof; findings are judged by severity and significance, not count; a two-source recall probe is a limited measure; tokens measure cost, not quality; the 25% threshold is a pilot target, not a standard.
 - A successful pilot is a **candidate for the Principal's ratification**, never an automatic amendment of v1.4.
+
+## 12. Correction (2026-11-30, on the Principal's objection)
+
+**The Principal (verbatim):** "but that is night time. you must ignore this period while evaluating . i cant work day and night."
+
+**Corrected:** machine sleep while the Principal is away (nights, breaks) is **not a loss**; it is the working day's boundary. §1's "elapsed time lost" row, §2 item 1 and §9's "large and certain" elapsed gain overstated it. From now on:
+- **Measures use active time only:** time while the machine is awake and the Professor is working; suspend periods are excluded, and elapsed time per day is not used as a measure of efficiency.
+- **P-1 is optional:** useful only when the Principal wants work to continue during an absence; it is not an efficiency gain of the method.
+- **What remains of the time levers:** the active work itself (context size, P-3; administration, S-1, S-2, A-1; drafting order, E-2) and decision waits during working hours (P-2).
