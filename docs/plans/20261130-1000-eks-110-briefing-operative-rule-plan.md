@@ -60,8 +60,12 @@ Mutation check (the planted-fault discipline from EKS-108): for T-5 and T-8, sho
 - [x] RED: T-1 … T-11; commit `9fe6438aa` (34 strict xfail, 1 regression).
 - [x] GREEN: D-1 … D-4; commit `3f6b5d7a2` (368 passed, T-8 xfail). Mutants (check removed; fuzzy compare) each fail 4 tests.
 - [x] Package content D-5 (revision 3.6); T-8 and T-9 green; 369 passed. Removing the clause fails T-8. T-9 finding: **none**; all 34 existing clauses were already verbatim at their cited lines (some only after the documented bold removal).
-- [ ] Developer guide (`developer_guide/eks_briefing/…`, next number) and the index; commit.
-- [ ] Independent read-only review; record it verbatim; stop at the Principal.
+- [x] Developer guide `developer_guide/eks_briefing/05_extract_verification.md` and the index; commit `990148a67`.
+- [x] Independent read-only review: **ACCEPT WITH CONDITIONS**, recorded verbatim in `docs/eks/evaluation/20261130-eks-110-independent-review.md`. **Stopped at the Principal.**
+  - Findings F-1 … F-8 are open; none is fixed without authorisation.
+  - F-2 is confirmed by the author: the heading is at line 75, not 76.
+  - F-5 (lifecycle sync) is done in this commit.
+  - F-6 is recorded here: Markdown uses `(quoted from …)`, not `Source: …`; the commit is `99dad696b` rather than "current"; the check runs in `prepare_briefing`, not in the loader or a `verify` mode.
 
 ## 5. Risks
 | Risk | Mitigation |
