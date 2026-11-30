@@ -67,6 +67,20 @@ Mutation check (the planted-fault discipline from EKS-108): for T-5 and T-8, sho
   - F-5 (lifecycle sync) is done in this commit.
   - F-6 is recorded here: Markdown uses `(quoted from …)`, not `Source: …`; the commit is `99dad696b` rather than "current"; the check runs in `prepare_briefing`, not in the loader or a `verify` mode.
 
+## 4a. Correction round 1 (Principal, 2026-11-30: core approved in principle; acceptance withheld)
+Authorised: F-1, F-2, F-3, F-4, F-7, F-8 of the independent review. Tests first; scope stays inside EKS-110; stop after a focused independent review.
+
+| # | Correction | Test first |
+|---|---|---|
+| F-1 | A cited `file` or `commit` containing NUL (or any character git cannot take as an argument) → line absent → `SOURCE_UNAVAILABLE` refusal (exit 1), never exit 3 | CLI: NUL in a clause source → exit 1, recorded |
+| F-2 | Package `selection_basis`: "line 76" → "line 75" (the heading). The only package change | — (content) |
+| F-3 | The cited id is resolved with `git rev-parse --verify --quiet --end-of-options <id>^{commit}`. Accepted only if the result is a commit **and its full id starts with the cited id** (case-insensitive). This rejects branch and tag names, annotated tags, trees and ambiguous short ids. Lines are read from the resolved full id. | Throwaway repo: branch `beef`, annotated tag id, tree id → absent; unique short and full ids → read |
+| F-4 | (a) A file's final newline does not create an extra empty line. (b) `--repo-root` not inside a git work tree → `VerificationUnavailable` (exit 2, no observation), checked once before any line is read. After resolution succeeds, a failing `cat-file` means the file is absent at that commit. Corrupt-object faults cannot be told apart reliably; the guide documents this. | Line past a trailing newline → absent; non-repo root → exit 2 |
+| F-7 | Guide: VERBATIM proves textual fidelity only. A fragment can pass while omitting meaning-changing context, and bold removal can join characters. | — (docs) |
+| F-8 | The misleading `*Operative rule.*` case is replaced by a test that single `*` is kept. The git-adapter test uses a throwaway repo, so it no longer skips. A CLI test for an absent cited line (exit 1, recorded). The guide notes that the pilot tests need full git history. | as listed |
+
+**Not done (constraint):** converting the package's short ids to full ids would be an unrelated package correction. Short ids remain safe through F-3's resolution check, and an ambiguous id fails closed.
+
 ## 5. Risks
 | Risk | Mitigation |
 |---|---|

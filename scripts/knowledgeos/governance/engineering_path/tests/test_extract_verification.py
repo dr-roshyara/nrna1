@@ -132,12 +132,12 @@ def test_t4_text_at_the_cited_line_is_verbatim(line):
     "Operative rules.",            # one word altered
     "operative rule.",             # case is not normalised
     "Operative  rule.",            # whitespace is not normalised
-    "*Operative rule.*" + "",      # only bold (**) is removed; this matches, see below
+    "*Operative* rule.",           # single * (italics) is NOT removed: only ** is (F-8)
+    "__Operative__ rule.",         # other Markdown emphasis is not removed
 ])
 def test_t5_altered_text_is_a_mismatch_never_fuzzy(line):
     d = _domain()
-    expected = d.ExtractStatus.VERBATIM if line == "*Operative rule.*" else d.ExtractStatus.MISMATCH
-    assert d.check_clause("Operative rule.", line) is expected
+    assert d.check_clause("Operative rule.", line) is d.ExtractStatus.MISMATCH
 
 
 def test_t5_mismatch_refuses_the_briefing_naming_item_clause_and_source():
@@ -242,24 +242,99 @@ def test_t9_every_clause_in_the_pilot_package_is_verbatim_in_git():
     assert checks and bad == []
 
 
-def test_git_adapter_reads_a_line_and_refuses_what_is_not_there():
-    lines = _git_lines()
-    head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True,
-                          check=True).stdout.strip()
-    rel = "scripts/knowledgeos/governance/engineering_path/eks_path.py"
-    first = (REPO / rel).read_text(encoding="utf-8").split("\n")[0] if not _dirty(rel) else None
-    if first is not None:
-        assert lines(rel, head, 1) == first
-    assert lines(rel, head, 10_000) is None                   # beyond the end
-    assert lines("no/such/file.md", head, 1) is None           # absent at the commit
-    assert lines(rel, "0" * 40, 1) is None                     # no such commit
-    assert lines(rel, "--output=/tmp/x", 1) is None            # never passed to git as an option
-    assert lines(rel, "HEAD", 1) is None                       # only hexadecimal commit ids
+def _git(root, *a):
+    return subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                           "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false",
+                           *a], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def _dirty(rel):
-    return bool(subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--", rel],
-                               capture_output=True, text=True).stdout.strip())
+@pytest.fixture
+def repo(tmp_path):
+    """A throwaway repository (F-8: deterministic, never skipped): a.md with three lines
+    and a final newline; CRLF file; a branch named like a hex id; an annotated tag."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    _git(root, "init", "-q")
+    (root / "a.md").write_text("line one\nline **two**\nline three\n", encoding="utf-8")
+    (root / "crlf.md").write_bytes(b"first\r\nsecond\r\n")
+    _git(root, "add", "a.md", "crlf.md")
+    _git(root, "commit", "-q", "-m", "one")
+    head = _git(root, "rev-parse", "HEAD")
+    _git(root, "branch", "beef")
+    _git(root, "tag", "-a", "-m", "t", "v1")
+    return root, head
+
+
+def _lines_in(root):
+    from ..adapters.git_source_lines import git_source_lines
+    return git_source_lines(root)
+
+
+def test_git_adapter_reads_lines_by_full_and_short_commit_id(repo):
+    root, head = repo
+    lines = _lines_in(root)
+    assert [lines("a.md", head, n) for n in (1, 2, 3)] == ["line one", "line **two**", "line three"]
+    assert lines("a.md", head[:9], 1) == "line one"
+    assert lines("a.md", head.upper(), 1) == "line one"
+    assert lines("crlf.md", head, 2) == "second"
+
+
+def test_git_adapter_refuses_what_is_not_there(repo):
+    root, head = repo
+    lines = _lines_in(root)
+    assert lines("a.md", head, 0) is None
+    assert lines("a.md", head, 100) is None
+    assert lines("no/such.md", head, 1) is None
+    assert lines("a.md", "0" * 40, 1) is None
+    assert lines("a.md", "--output=/tmp/x", 1) is None
+    assert lines("a.md", "HEAD", 1) is None
+    assert lines("-a.md", head, 1) is None
+
+
+@RED
+def test_f4_a_final_newline_is_not_an_extra_empty_line(repo):
+    root, head = repo
+    assert _lines_in(root)("a.md", head, 4) is None
+
+
+@RED
+def test_f3_a_branch_named_like_a_hex_id_is_not_a_commit(repo):
+    root, head = repo
+    assert not head.startswith("beef")          # the branch points at a commit with another id
+    assert _lines_in(root)("a.md", "beef", 1) is None
+
+
+@RED
+def test_f3_an_annotated_tag_id_is_not_a_commit(repo):
+    root, _ = repo
+    tag = _git(root, "rev-parse", "v1")
+    assert _lines_in(root)("a.md", tag, 1) is None
+
+
+@RED
+def test_f3_a_tree_id_is_not_a_commit(repo):
+    root, _ = repo
+    tree = _git(root, "rev-parse", "HEAD^{tree}")
+    assert _lines_in(root)("a.md", tree, 1) is None
+
+
+@RED
+def test_f1_nul_in_a_cited_file_is_absent_not_a_crash(repo):
+    root, head = repo
+    assert _lines_in(root)("docs/rec\0ord.md", head, 1) is None
+
+
+def test_f1_nul_in_a_cited_commit_is_absent(repo):  # regression: the hex check already refuses it
+    root, _ = repo
+    assert _lines_in(root)("a.md", "\0", 1) is None
+
+
+@RED
+def test_f4_a_root_outside_any_git_work_tree_is_verification_unavailable(tmp_path):
+    d = _domain()
+    lines = _lines_in(tmp_path)
+    with pytest.raises(d.VerificationUnavailable):
+        lines("a.md", "abc1234", 1)
 
 
 # --- T-10, T-11 -----------------------------------------------------------------------------
@@ -316,4 +391,57 @@ def test_cli_git_not_runnable_is_a_boundary_error_exit_2_without_observation(tmp
     def broken(file, commit, line):
         raise d.VerificationUnavailable("git is not runnable")
     rc, out, err, obs = _cli(tmp_path, monkeypatch, capsys, broken)
+    assert rc == 2 and out == "" and obs == [] and "verif" in err
+
+
+# --- correction round 1: the CLI with the REAL git adapter (no seam patched) -----------------
+
+def _cli_real(tmp_path, monkeypatch, capsys, package_text, root):
+    from ..adapters import briefing_cli
+    from ..adapters.cli import main
+    from .test_cli_briefing import SCHEMA as CLI_SCHEMA
+    monkeypatch.setattr(briefing_cli, "_head_commit", lambda r: "h" * 40)
+    (tmp_path / "contexts.yaml").write_text(CLI_SCHEMA, encoding="utf-8")
+    (tmp_path / "package.yaml").write_text(package_text, encoding="utf-8")
+    obs = tmp_path / "obs.jsonl"
+    rc = main(["briefing", "--schema", str(tmp_path / "contexts.yaml"), "--repo-root", str(root),
+               "--package", str(tmp_path / "package.yaml"), "--observations", str(obs), "--context", "alpha"])
+    out = capsys.readouterr()
+    lines = obs.read_text(encoding="utf-8").splitlines() if obs.exists() else []
+    return rc, out.out, out.err, [json.loads(x) for x in lines]
+
+
+def _cli_package(head, file="a.md", line=1, text="line one"):
+    from .test_cli_briefing import PACKAGE
+    pkg = PACKAGE.replace("text: Clause of D-1.", f"text: {text}")
+    return pkg.replace("provenance: {file: docs/record.md, line: 1, commit: 'abc1234', capacity_date: direct}",
+                       f'provenance: {{file: "{file}", line: {line}, commit: \'{head}\', capacity_date: direct}}')
+
+
+def test_cli_real_git_verbatim_clause_is_briefed(tmp_path, monkeypatch, capsys, repo):
+    root, head = repo
+    rc, out, err, obs = _cli_real(tmp_path, monkeypatch, capsys, _cli_package(head), root)
+    assert rc == 0, err
+
+
+def test_cli_absent_cited_line_is_a_recorded_source_unavailable_exit_1(tmp_path, monkeypatch, capsys, repo):
+    root, head = repo
+    rc, out, err, obs = _cli_real(tmp_path, monkeypatch, capsys, _cli_package(head, line=99), root)
+    assert rc == 1 and json.loads(out)["result"]["reason"] == "SOURCE_UNAVAILABLE"
+    assert [o["reason"] for o in obs] == ["SOURCE_UNAVAILABLE"]
+
+
+@RED
+def test_f1_cli_nul_in_a_cited_file_is_a_recorded_refusal_not_exit_3(tmp_path, monkeypatch, capsys, repo):
+    root, head = repo
+    rc, out, err, obs = _cli_real(tmp_path, monkeypatch, capsys, _cli_package(head, file="a\\0.md"), root)
+    assert rc == 1 and "internal error" not in err, err
+    assert [o["reason"] for o in obs] == ["SOURCE_UNAVAILABLE"]
+
+
+@RED
+def test_f4_cli_root_outside_a_git_work_tree_is_exit_2_without_observation(tmp_path, monkeypatch, capsys):
+    plain = tmp_path / "plain"
+    plain.mkdir()
+    rc, out, err, obs = _cli_real(tmp_path, monkeypatch, capsys, _cli_package("abc1234"), plain)
     assert rc == 2 and out == "" and obs == [] and "verif" in err
