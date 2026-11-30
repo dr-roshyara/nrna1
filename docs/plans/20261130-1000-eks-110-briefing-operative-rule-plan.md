@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED** (Principal, 2026-11-30: Q-1 approved; Q-2 keep 3; Q-3 both if the limit permits, revised to (3)+(6)+:77 by the Principal during implementation). **IN PROGRESS** |
+| **Status** | **APPROVED** (Principal, 2026-11-30: Q-1 approved; Q-2 keep 3; Q-3 both if the limit permits, revised to (3)+(6)+:77 by the Principal during implementation). **COMPLETE: ACCEPTED BY PRINCIPAL, 2026-11-30.** |
 | **Story** | `docs/knowledgeos/backlog/EKS-110-briefing-delivers-the-operative-rule.md` |
 | **Risk tier** | **R1** (EP-01-Light). Classifier run on `engineering_path/domain/briefing.py`, `adapters/briefing_output.py`, `adapters/package_files.py`, `tests/test_briefing.py` and the package draft. |
 | **Baseline** | HEAD at plan time; the EKS suite has **334 tests passing** |

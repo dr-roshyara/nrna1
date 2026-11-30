@@ -3,7 +3,10 @@
 - **Raised:** 2026-11-30.
 - **Source:** EKS-108 evidence and the Principal's "start A" direction (2026-11-29/30): fix briefing extraction first.
 - **Class:** EKS implementation, Python, TDD. Risk tier **R1** (classifier). Plan: `docs/plans/20261130-1000-eks-110-briefing-operative-rule-plan.md`.
-- **Status:** **IMPLEMENTED; REVIEWED (ACCEPT WITH CONDITIONS); AWAITING PRINCIPAL ACCEPTANCE** (2026-11-30).
+- **Status:** **FINAL STATUS: ACCEPTED BY PRINCIPAL — 2026-11-30. CLOSED.**
+  - Principal: "EKS-110: ACCEPT … Do not reopen EKS-110. Do not implement EKS-111."
+  - Not merged or pushed.
+- **History:** implemented; reviewed ACCEPT WITH CONDITIONS; correction round 1; focused review ACCEPT.
   - Plan approved 2026-11-30.
   - Commits: RED `9fe6438aa` · GREEN `3f6b5d7a2` · content `231e6f579` · guide `990148a67`.
   - Independent review: `docs/eks/evaluation/20261130-eks-110-independent-review.md`, with findings F-1 … F-8.
