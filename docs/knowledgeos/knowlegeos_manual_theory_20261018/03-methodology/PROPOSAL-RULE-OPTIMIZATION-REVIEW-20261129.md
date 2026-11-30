@@ -112,7 +112,7 @@ Ten sources studied by both this lane (the book) and the Principal's alternative
 | O-2 | agreement ledger | **closed, rejected** (TRIAL-DESIGN-O2 §9) | none |
 | O-8 | independent-reader cross-check | **done** (§7): precision strong, recall per source weaker | decide the recall probe (below) |
 | **O-16** | **recall per source** *(new, from O-8)* | 52 theory-relevant ideas found only by the alternative in 10 sources, part attribution, part genuine misses | a **recall probe**: the Professor re-reads named source lines only (no alternative text) and judges whether the book lacks something; one small batch |
-| O-3 | semantic-constraint preservation | the planted-gap misses (S0402, S0452, S0502) and O-2's rejection; **O-8 adds:** the book's drafts keep qualifiers well (2 against 19), so the weakness is the **review's detection** of a dropped constraint, not drafting | one check in step 2, anchored in the blind inventory: does each mapped claim keep the inventory item's constraints (scope, condition, modality, status, confidence, time, causal strength)? Measured by the next planted-gap test |
+| O-3 | semantic-constraint preservation | the planted-gap misses (S0402, S0452, S0502) and O-2's rejection; **O-8 adds:** the book's drafts keep qualifiers well (2 against 19), so the weakness is the **review's detection** of a dropped constraint, not drafting | one check in step 2, anchored in the blind inventory: does each mapped claim keep the inventory item's constraints (scope, condition, modality, status, confidence, time, causal strength)? How it is measured is put to the Principal under `00-access/` only |
 | O-7 | administration in book sections | unmeasured | count findings on header and process text at the S0503–S0527 consolidation |
 | O-10 | control orchestration (one claim checked by many tools) | hypothesis | measure with O-7: findings raised by more than one control, findings between controls |
 | O-12 | falsification quality | needs measurement | only if reviews show weak challenges accepted |
@@ -125,4 +125,4 @@ Ten sources studied by both this lane (the book) and the Principal's alternative
 
 **Protected, not optimised:** index-order coverage, source-first reconstruction, blind inventory, independent reviewers, anchors and provenance, falsification and boundary testing, dependency reassessment, coverage disposition, settlement, planted-gap testing, theory-first priority.
 
-**Staging:** (1) O-8 done; O-16 probe if approved. (2) O-3 check, measured at the next planted-gap test. (3) O-7 and O-10 measured at the S0503–S0527 consolidation. (4) O-11, O-12 only on evidence. (5) The rest at the fixed point, together.
+**Staging:** (1) O-8 done; O-16 probe if approved. (2) O-3 check, its measurement design under `00-access/`. (3) O-7 and O-10 measured at the S0503–S0527 consolidation. (4) O-11, O-12 only on evidence. (5) The rest at the fixed point, together.
