@@ -37,3 +37,8 @@
 | **F24, F19, F6, T0-07, T9-21 with I-7, G7, T9-08, F37, T9-14, F23** | **independent** | Mapped as open, "not decided here", in prose, if reached. |
 
 **Result:** S0526 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C149, W-12, W-06, W-15; the record above is kept as written)
+- **F22** was listed and is reached: CE's placement is F22's row (THEORY-MAP L141); C1's divergence for standing waits on it. **T10-11** was listed and is reached.
+- **Not listed and reached:** T9-04 (uniqueness of the minimal kernel), by "the minimum preservation boundary" (S0526 L611); D-05's I2 reason, by episode A's "why superseded" (S0526 L468). Both in prose, not decided.
+- g1's placement is decided (U2, §9.18 L273); no claim relies on T10-21 (5).

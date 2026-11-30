@@ -29,3 +29,9 @@
   - Role tags: one tag per object.
   - Voices: lineage; outside authors by role.
 - **Mechanical checks:** `mechanical_checks.py --files 08.143`: resolved 95; unresolved 0; other address forms counted, not checked: 7. Section length 123 lines. `undefined_terms.py --no-corpus --scope 8.143`: tier A 0 in §8.143. `register_home_check.py`: 0 flags.
+
+## Corrections at settlement (review C149; the lines above are kept as written)
+- **W-12:** "T10-11 (not in the record's tables)" and "T10-21 (5) and CE's placement (not listed)" are **false**: the W10 record's second table lists F15, F22, T10-11 and T9-03, and CE's placement is F22's row (THEORY-MAP L141). F22 was listed and is reached.
+- **W-01:** the rework line "standing evaluated by CE*, CE's placement and T10-21 (5) open" carried a stale home (§9.18 L151); g1 is placed in the kernel by U2 (§9.18 L273). §8.142, settled one window earlier on the same stale home, is corrected at this settlement.
+- **W-06:** "Must-nevers and the trivial case" checked only the "no truth engine" side; the other side, preservation alone with ∅ the only minimal set (CON-0099), is now in C1.
+- **Checks after settlement:** quotations by script 48 (±2 lines), 45 match and three were matched by hand (S0526 L302, L327; S0527 L111: the script took the first anchor of a group); `mechanical_checks.py --files 08.143`: 115 resolved, 0 unresolved; `--files 08.142`: 129 resolved, 0 unresolved; `undefined_terms.py --no-corpus --scope 8.143`: tier A 0 in §8.143; `inbound_citations.py` on §8.143 C1–C3: no claim-level citing lines.

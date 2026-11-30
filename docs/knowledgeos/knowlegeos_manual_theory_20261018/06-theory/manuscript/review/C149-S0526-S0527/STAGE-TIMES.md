@@ -9,8 +9,8 @@
 | Drafting (W9) | 2026-11-29T21:17Z | 2026-11-29T21:19Z |
 | Rework (W9, after C148's settlement `b2d3bb010`) | after the C148 settlement commit `b2d3bb010` (minute not recorded) | 2026-11-30T00:46Z |
 | Reviewer step 1 | 2026-11-30T00:46Z (dispatch; BRIEF-W-STEP1.md, `71abb590c`) | 2026-11-30T00:49Z (the inventory's save; harness: 139,078 ms, 7 tool calls) |
-| Reviewer step 2 | 2026-11-30T00:50Z (BRIEF-W-STEP2.md) | – |
-| Settlement | – | – |
+| Reviewer step 2 | 2026-11-30T00:50Z (BRIEF-W-STEP2.md) | 2026-11-30T07:42Z (REVIEW-REPORT.md; harness: 24,779,094 ms, 37 tool calls, for steps 1–2 together; how much of it was review work is not known from the records) |
+| Settlement | 2026-11-30T07:42Z | 2026-11-30T07:46Z (SETTLEMENT.md and the settlement commit; one command ran in the wrong folder and wrote two record files at the repository root, moved into this folder before commit) |
 | Gate wait | – | – |
 
 ## Notes
@@ -21,7 +21,7 @@
 
 ## Open questions and forks (W10 / C1)
 - Recorded before the window with the open forks; every item is independent. Checked against the draft in its header:
-  - **Reached as input, in prose:** D-05 (lists of what the record must hold), T10-11 (not listed in the record's first table; listed as "if reached"), F36, F13, T9-03, T9-21 with I-7, T9-15, F9, F12; F15 marginally.
+  - **Reached as input, in prose:** D-05 (lists of what the record must hold), T10-11, F36, F13, T9-03, T9-21 with I-7, T9-15, F9, F12; F15 marginally.
   - **Not reached:** item 3 (ii), F22, F24, F19, F6, T0-07, G7, T9-08, F37, T9-14, F23.
 - **Consolidation:** `close_source.py` reports 25 of 25 read in order since S0502; DUE. No further source is read before the consolidation S0503–S0527.
 
