@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **IMPLEMENTED; correction round 1 done; re-review ACCEPT** (`docs/eks/evaluation/20261130-eks-117-correction-round-1-re-review.md`); **awaiting Principal acceptance.** Approved 2026-11-30: Q-1 yes; Q-2 methodology-freeze exception for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active (done, partly; see §5b F-3). |
+| **Status** | **IMPLEMENTED; correction round 1 done; re-review ACCEPT** (`docs/eks/evaluation/20261130-eks-117-correction-round-1-re-review.md`); **COMPLETE: ACCEPTED BY THE PRINCIPAL (2026-11-30).** Approved 2026-11-30: Q-1 yes; Q-2 methodology-freeze exception for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active (done, partly; see §5b F-3). |
 | **Story** | `docs/knowledgeos/backlog/EKS-117-eks-contribution-visible-to-the-human.md` |
 | **Risk tier** | **R2**. Classifier, 2026-11-30: `.claude/CLAUDE.md` (R2, "engineering governance and the AI runtime binding"); `scripts/knowledgeos/governance/engineering_path/adapters/briefing_output.py` and `tests/test_cli_briefing.py` (R1); `developer_guide/eks_briefing/04_agent_integration.md` (R0). |
 | **Baseline** | EKS suite: 400 passed |
