@@ -21,3 +21,10 @@
 
 ## 3. Carried
 `review/CARRY-TO-S0528-S0552.md` (items 1–9), including the Principal's L-3 (b) on the review design from S0528–S0552.
+
+## 4. Correction after the settlement (2026-11-30, at C150's first close)
+`close_source.py` refused to log S0528 on two settlement defects, which the settlement's checks did not cover:
+- six status tags outside the home sections still read "provisional" for CON-0191 and CON-0261 (§8.51 L38; §10.1 L54 (two), L67; §10.2 L83, L84): now "validated";
+- CON-0271–CON-0278 had TODO item IDs (T9-17, T9-03, …) in `idea_ids`, which the tool reads as a theory-turn review; set to `CONS-S0503-S0527`, with the TODO item moved to `follow_up`.
+
+The tool then passed, and `register_home_check.py` still gives 0 flags. Lesson: run `close_source.py`'s tag check (or a dry run) in the settlement's checks.
