@@ -36,3 +36,7 @@
 | **T9-08** | **independent** | Not suggested by the titles. |
 
 **Result:** S0528 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C150, W-03, W-17; the record above is kept as written)
+- **Reached and not listed:** G7 (the operations list), F9 and F12 ("Agent / epistemic participant"), T9-13 (the class after removal of an evidence entry). Each is in prose and decided by nothing in §8.144.
+- T10-21 was named "not reached" in the draft's header without being in this record; it is not reached.
