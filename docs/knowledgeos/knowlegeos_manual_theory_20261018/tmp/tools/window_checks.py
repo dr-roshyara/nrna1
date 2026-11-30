@@ -10,6 +10,7 @@ Controls, each run as its own tool or function, its command and exit code record
   Q    corpus_quote_check.py <section>                 (quotes in the form "…" [Snnnn Lx]); plus a count of quoted
        strings in any other form, which this control does not check
   M    mechanical_checks.py --files <section>          (K7)
+  (each run appends a line to STAGE-EVENTS.tsv beside --out: the first run marks the end of drafting)
   T    the read-log tag check: status tags against the register, and VALIDATED rows of T/BRANCH origin against their
        review, as close_source.py does it at every close (logic reproduced here, so it can run at any time)
 """
@@ -111,4 +112,10 @@ summary.append(('T', f'{len(bad)} problem(s)'))
 
 head = ['## Summary', '', '| Control | Result |', '|---|---|'] + [f'| {k} | {v} |' for k, v in summary] + ['']
 out.write_text('\n'.join(rep[:4] + head + rep[4:]) + '\n', encoding='utf-8')
+ev = out.parent / 'STAGE-EVENTS.tsv'   # pilot S-2: each run logs itself; the first run marks the end of drafting
+new = not ev.exists()
+with open(ev, 'a', encoding='utf-8') as fh:
+    if new:
+        fh.write('stage\tevent\tutc\n')
+    fh.write(f'check\tCHECK-REPORT generated (window_checks.py)\t{datetime.datetime.now(datetime.timezone.utc):%Y-%m-%dT%H:%M:%SZ}\n')
 print('\n'.join(f'{k}: {v}' for k, v in summary))
