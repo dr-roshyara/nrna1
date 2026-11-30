@@ -944,10 +944,8 @@ def test_t6_refusal_markdown_has_no_verification_section(capsys, env):  # regres
 # record", built only from fields the result already holds, so the human can see what EKS
 # supplied. It records preparation and printing only, never use (measurement boundary).
 # Plan: docs/plans/20261130-2300-eks-117-eks-contribution-record-plan.md
-# Stage 1 (RED) marked the defect tests strict xfail; stage 2 removes the markers.
+# Stage 1 (RED, 8713b6af9) marked the defect tests strict xfail; stage 2 removed the markers.
 # =====================================================================================
-
-EKS117_RED = pytest.mark.xfail(strict=True, reason="EKS-117 RED: no contribution record yet")
 RECORD_HEADING = "## EKS contribution record"
 BOUNDARY = ("This records what EKS prepared and printed. It is not evidence that it was read, "
             "understood, followed, implemented or effective.")
@@ -958,7 +956,6 @@ def _record(out):
     return out[out.index(RECORD_HEADING):]
 
 
-@EKS117_RED
 def test_t1_briefing_ends_with_a_faithful_contribution_record(capsys, env):
     _with_test_refs(env, "test_refs:\n- tests/A.php\n- tests/B.php\n")
     rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
@@ -972,7 +969,6 @@ def test_t1_briefing_ends_with_a_faithful_contribution_record(capsys, env):
     assert "0 conflict(s)" in rec and "1 gap(s)" in rec      # PACKAGE: no conflicts, one gap
 
 
-@EKS117_RED
 def test_t2_refusal_record_names_the_reason_and_supplies_nothing(capsys, env):
     rc, out, _ = run(capsys, env, "--path", "src/Gamma/X.php", "--format", "markdown")
     assert rc == 1
@@ -983,7 +979,6 @@ def test_t2_refusal_record_names_the_reason_and_supplies_nothing(capsys, env):
     assert "critical item" not in rec
 
 
-@EKS117_RED
 def test_t3_authority_is_the_package_status_verbatim_plus_existing_notices(capsys, env):
     rc, out, _ = run(capsys, env, "--context", "alpha", "--format", "markdown")
     rec = _record(out)
@@ -993,14 +988,12 @@ def test_t3_authority_is_the_package_status_verbatim_plus_existing_notices(capsy
     assert "Absent from the extract does not mean inapplicable." in rec
 
 
-@EKS117_RED
 def test_t4_boundary_sentence_in_briefing_and_refusal(capsys, env):
     for argv in (("--context", "alpha"), ("--path", "src/Gamma/X.php")):
         _, out, _ = run(capsys, env, *argv, "--format", "markdown")
         assert BOUNDARY in _record(out)
 
 
-@EKS117_RED
 def test_t5_task_text_never_appears_in_the_record(capsys, env):
     marker = "SECRET-TASK-MARKER-7f3a"
     for argv in (("--context", "alpha"), ("--path", "src/Gamma/X.php")):

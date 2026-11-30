@@ -29,6 +29,8 @@ import datetime as _dt
 import json
 from typing import Any, Mapping
 
+from ..domain.briefing import ABSENT_IS_NOT_INAPPLICABLE, CRITICAL_IS_NOT_AUTHORITY
+
 
 def to_strict_json_value(value: Any) -> Any:
     if isinstance(value, bool) or value is None or isinstance(value, (str, int)):
@@ -117,6 +119,40 @@ def _clauses(item: Mapping[str, Any], item_prov: Mapping[str, Any]) -> list[str]
     return lines
 
 
+RECORD_BOUNDARY = ("This records what EKS prepared and printed. It is not evidence that it was read, "
+                   "understood, followed, implemented or effective.")
+
+
+def _contribution_record(document: Mapping[str, Any]) -> list[str]:
+    """EKS-117 (audit RC-H; DEC-1 §8 "agent and human"): a fixed record of what EKS supplied,
+    built ONLY from fields the envelope already holds. It records preparation and printing,
+    never use (the measurement boundary). No task text (data minimisation)."""
+    result = document["result"]
+    lines = ["", "## EKS contribution record", "",
+             f"- **Contribution:** {document['outcome']} `{document['briefing_id']}` "
+             f"at repository commit `{document['head_commit']}`"]
+    if document["outcome"] == "refusal":
+        lines += [f"- **Delivery status:** refusal, reason `{result['reason']}`: nothing was supplied",
+                  f"- **Scope:** not resolved; {len(result['candidates'])} candidate context(s) named",
+                  f"- **Sources:** package files {', '.join(f'`{s}`' for s in document['package_sources']) or 'none'}"]
+    else:
+        pkg = result["package"]
+        critical = [str(_view(i).get("id")) for i in result["critical"]]
+        by_ref = [str(_view(i).get("id")) for i in result["by_reference"]]
+        conflicts, gaps = _entries(result.get("conflicts")), _entries(result.get("gaps"))
+        lines += [
+            "- **Delivery status:** briefing (prepared and printed)",
+            f"- **Scope:** context `{result['context']}`; " + ("; ".join(result["resolution"]) or "no resolution lines"),
+            f"- **Supplied:** {len(critical)} critical item(s): {', '.join(critical) or 'none'}; "
+            f"{len(by_ref)} by reference: {', '.join(by_ref) or 'none'}; "
+            f"{len(_entries(pkg.get('test_refs')))} verification reference(s)",
+            f"- **Sources and authority:** package `{pkg.get('package')}` ({pkg.get('knowledge_id')}), "
+            f"status: {pkg.get('status')}. {CRITICAL_IS_NOT_AUTHORITY}",
+            f"- **Limitations:** {len(conflicts)} conflict(s) and {len(gaps)} gap(s) (listed above). "
+            f"{ABSENT_IS_NOT_INAPPLICABLE}"]
+    return lines + ["", RECORD_BOUNDARY]
+
+
 def render_markdown(document: Mapping[str, Any]) -> str:
     """`document` is the strict-JSON envelope produced by the CLI."""
     result = document["result"]
@@ -130,6 +166,7 @@ def render_markdown(document: Mapping[str, Any]) -> str:
             lines.append(f"- `{c['context']}`" + (f": {c['scope']}" if c.get("scope") else ""))
         if not result["candidates"]:
             lines.append("- (none)")
+        lines += _contribution_record(document)   # EKS-117
         return "\n".join(lines) + "\n"
 
     pkg = result["package"]
@@ -165,4 +202,5 @@ def render_markdown(document: Mapping[str, Any]) -> str:
               for g in gaps] or ["- (none)"]
     if result.get("residuals_note"):
         lines += ["", f"**Residuals:** {result['residuals_note']}"]
+    lines += _contribution_record(document)   # EKS-117
     return "\n".join(lines) + "\n"
