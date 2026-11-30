@@ -89,6 +89,16 @@ These steps explain the **active** instruction in `.claude/CLAUDE.md` ("Engineer
 2. **Record it in the plan:** `Engineering briefing: <briefing_id> (<outcome>; scope: <arguments used>)`. Then state how its decisions, gaps and conflicts shape the plan.
    - An item's authority is what its source states; *critical* is not authority.
    - **Read the governing source of every critical item you rely on.** An extract is a selection, not the whole decision.
+   - **Show the human what EKS supplied (EKS-117).** The Markdown briefing, and a refusal, ends with an **EKS contribution record**:
+     - identity (briefing id and repository commit);
+     - delivery status (briefing, or refusal and its reason);
+     - scope;
+     - what was supplied (critical ids, by-reference ids, the count of verification references);
+     - sources and authority (the package's own status, verbatim, and the existing notice);
+     - limitations (conflict and gap counts);
+     - a boundary sentence.
+
+     **Copy that record unedited into the plan and into the handover report**, and report any EKS hook reminder you received. The record is built only from fields the result already holds. It never contains the task text. It records what EKS **prepared and printed**, not that anything was read, followed or effective (the measurement boundary; `agent_use` stays "not observed").
 3. **Exit 1 is a refusal:** record its id, report the reason, and **do not invent architectural answers** for that scope; ask, or consult the governing record. **Exit 2 or 3 is an error, not a briefing:** record a skip that names the error.
 4. **Otherwise** (no briefing obtained, or not a product change): `Engineering briefing: skipped — <reason>`.
 

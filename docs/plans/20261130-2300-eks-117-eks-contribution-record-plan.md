@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 methodology-freeze exception GRANTED for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active.** EKS-99 Q1 to be prepared after EKS-117. IN PROGRESS. |
+| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 methodology-freeze exception GRANTED for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active.** EKS-99 Q1 to be prepared after EKS-117. IMPLEMENTED; independent review next. |
 | **Story** | `docs/knowledgeos/backlog/EKS-117-eks-contribution-visible-to-the-human.md` |
 | **Risk tier** | **R2**. Classifier, 2026-11-30: `.claude/CLAUDE.md` (R2, "engineering governance and the AI runtime binding"); `scripts/knowledgeos/governance/engineering_path/adapters/briefing_output.py` and `tests/test_cli_briefing.py` (R1); `developer_guide/eks_briefing/04_agent_integration.md` (R0). |
 | **Baseline** | EKS suite: 400 passed |
@@ -49,10 +49,16 @@ Every briefing or refusal prints one faithful, fixed-form record of what EKS sup
 The CLAUDE.md sentence is verified by reading and by guide 04. There is no product-text test (EKS-71 boundary).
 
 ## 4. Task checklist (after approval)
-- [ ] RED (T-1 … T-5 strict xfail; T-6, T-7 green); commit.
-- [ ] GREEN D-1; T-8; T-9 recorded; commit.
-- [ ] D-2 CLAUDE.md sentence, **only if Q-2 is granted**; commit separately.
-- [ ] Guide 04 and index; commit.
+- [x] RED `8713b6af9`: T-1 … T-5 strict xfail; T-6 green (401 passed, 5 xfailed).
+- [x] GREEN `c87e59030`: D-1; 406 passed.
+  - **T-8:** with the record removed, T-1 … T-5 fail and T-6 passes.
+  - **T-9 (real pilot):** the record shows 16 critical ids, 10 verification references and "draft-validation-instance (NOT authoritative)".
+  - **Slip fixed against the test:** the boundary sentence was first wrapped in italics, so the output did not end with it.
+- [x] D-2 `9509151d6`: one line in the `.claude/CLAUDE.md` EKS-85 section, item 2 (Q-2 granted). The briefing-reminder tests pass (43).
+- [x] Q-3 `126ef569f`: MEMORY rule retired **after** D-2 was active, for briefings, refusals and hook reminders.
+  - **Deviation (recorded):** the clause "a rule applied because of EKS" is **kept** until the channel-2 decision. Retiring it would decide channel 2 silently.
+  - Only that section changed (87 sections before and after).
+- [x] Guide 04 (the "Show the human what EKS supplied" step) and index row 04.
 - [ ] Independent read-only review; stop at the Principal.
 
 ## 5. Risks
