@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 methodology-freeze exception GRANTED for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active.** EKS-99 Q1 to be prepared after EKS-117. IMPLEMENTED; independent review **ACCEPT WITH CONDITIONS** (`docs/eks/evaluation/20261130-eks-117-independent-review.md`): F-1 refusal record says "Scope: not resolved", which is false for post-resolution refusals (MISSING_PACKAGE, MALFORMED_PACKAGE, SOURCE_UNAVAILABLE, EXTRACT_NOT_VERBATIM); F-2 test gaps; F-3/F-4 MEMORY deviation needs a Principal ruling. **Stopped at the Principal.** |
+| **Status** | **IMPLEMENTED; correction round 1 done; re-review ACCEPT** (`docs/eks/evaluation/20261130-eks-117-correction-round-1-re-review.md`); **awaiting Principal acceptance.** Approved 2026-11-30: Q-1 yes; Q-2 methodology-freeze exception for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active (done, partly; see §5b F-3). |
 | **Story** | `docs/knowledgeos/backlog/EKS-117-eks-contribution-visible-to-the-human.md` |
 | **Risk tier** | **R2**. Classifier, 2026-11-30: `.claude/CLAUDE.md` (R2, "engineering governance and the AI runtime binding"); `scripts/knowledgeos/governance/engineering_path/adapters/briefing_output.py` and `tests/test_cli_briefing.py` (R1); `developer_guide/eks_briefing/04_agent_integration.md` (R0). |
 | **Baseline** | EKS suite: 400 passed |
@@ -59,12 +59,13 @@ The CLAUDE.md sentence is **active**: present in `.claude/CLAUDE.md` and loaded 
   - **Deviation (recorded):** the clause "a rule applied because of EKS" is **kept** until the channel-2 decision. Retiring it would decide channel 2 silently.
   - Only that section changed (87 sections before and after).
 - [x] Guide 04 (the "Show the human what EKS supplied" step) and index row 04.
-- [ ] Independent read-only review; stop at the Principal.
+- [x] Independent read-only review: round 1 ACCEPT WITH CONDITIONS (`…eks-117-independent-review.md`); after correction round 1, **ACCEPT** (`…eks-117-correction-round-1-re-review.md`). Stopped at the Principal.
 
 ## 5a. Known limitations of the D-2 replacement (review F-4; recorded, D-2 not expanded)
 Compared with the retired interim MEMORY rule, coverage is **weaker** in two cases. The replacement does not provide equivalent coverage in every scenario:
 1. **A briefing obtained outside a plan** (an ad-hoc run, a reviewer, an R0 task without a plan) has only the **handover** as its disclosure destination.
-2. **Hook reminders:** D-2 says "report any EKS hook reminder", but does not require the former level of detail (reminder id, outcome, authority).
+2. **Hook reminders:** D-2 says "report any EKS hook reminder", but does not require the former level of detail (reminder id, outcome, authority) or "what was done with it".
+3. **"What was done with it"** (required by the retired rule) is now required only in the **plan** (EKS-85 item 2: "state how its decisions, gaps and conflicts shape the plan"), not in the handover. *(Added after the re-review, L-2.)*
 
 Neither is fixed here (Principal: document, do not expand D-2). If either proves operationally important, it is assessed separately.
 
