@@ -4,7 +4,9 @@
 
 - **Settled:** proposal `43fc27b24` approved by the Principal (role rule (A); Q-1, Q-2 yes; K8), applied and checked, commit `c106c9a30` (`review/CONSOLIDATION-S0503-S0527/SETTLEMENT.md`). §9.23 origin's independence open under (b) (T9-26); D-5 recorded; §9.18.7 scoped to CE*'s values; register 278 rows (CON-0269–CON-0278 new; CON-0117, 0191, 0261 VALIDATED). Check tools stop on --help.
 - **Carried:** `review/CARRY-TO-S0528-S0552.md` items 1–9; item 1 is the Principal's L-3 (b): newly written sections get a second, independent, blind reviewer on a different model from S0528–S0552.
-- **Next action:** W10 record, then reading from S0528 (C150); then the O-16 recall probe before the pilot windows.
+- **C150 settled** (§8.144, `9ce6e975f`; 27 findings, 7 high; two of the Professor's [Ded]s restricted). Post-settlement correction of S0503–S0527 tags and idea_ids (`cf728c134`).
+- **O-16:** batch 1 accepted (four mappings carried, item 11); batch 2 (blind) reported, one material miss (S0066's two placements of KnowledgeOS), nothing applied (`00-access/O16-RECALL-PROBE-20261130.md`).
+- **Next action:** W10 record and C151 from S0534 (S0531–S0533 not allowed); the efficiency pilot waits for the Principal's instruction.
 
 ### Earlier (2026-11-29): KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503
 
