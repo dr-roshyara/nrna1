@@ -20,6 +20,10 @@ use App\Contexts\Organisation\Application\People\Ports\PersonReferences;
 use App\Contexts\Organisation\Infrastructure\People\IdentityPersonReferences;
 use App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository;
 use App\Contexts\Organisation\Infrastructure\People\UuidPersonEntryGenerator;
+use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
+use App\Contexts\Organisation\Application\Import\Ports\PackageFingerprint;
+use App\Contexts\Organisation\Infrastructure\Import\JcsPackageFingerprint;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportStore;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -38,6 +42,8 @@ use Illuminate\Support\ServiceProvider;
  *   Organisation's own PersonReferences port (Q-S3-5), and the opaque `person:<uuid>` entry generator (S3P-13). The
  *   published `PersonContactQuery` autowires from these. The S-3 handlers have NO actor-facing caller until S-5
  *   (Q-S3-9; guarded by OrganisationPersonRecordCallerTest).
+ * - **S-5 Step 3.2 (PBDIGIT-433; D-459):** the fingerprint port → `JcsPackageFingerprint`; the import store → the ROUTED
+ *   PostgreSQL store. Bindings only: the S-5 handlers still have NO production caller (D-455: in-process, test-proven).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -52,5 +58,8 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(PersonRecordRepository::class, RoutedPersonRecordRepository::class);
         $this->app->bind(PersonReferences::class, IdentityPersonReferences::class);
         $this->app->bind(PersonEntryGenerator::class, UuidPersonEntryGenerator::class);
+
+        $this->app->bind(PackageFingerprint::class, JcsPackageFingerprint::class);
+        $this->app->bind(ImportStore::class, RoutedImportStore::class);
     }
 }
