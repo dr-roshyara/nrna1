@@ -41,6 +41,7 @@
 | G5 | the exclusion list matches the access record (exposed and non-allowed sources) |
 | G6 | R2 is run with the scope (D2); the D3 check is in the instructions |
 | G7 | fixed text unchanged |
+| G8 | *(from S0528–S0552, decision L-3 (b))* the newly written sections have a second, independent reviewer on a different model, blind to the first; the rest one reviewer per part |
 
 ---
 

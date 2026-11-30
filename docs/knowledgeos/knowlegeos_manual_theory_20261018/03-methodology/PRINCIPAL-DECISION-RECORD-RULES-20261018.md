@@ -1473,3 +1473,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim):** "I agree with the writing. If you also agree, follow the suggestions", with the adviser's recommendation of option (b).
 - **Decided:** W12 (`PROPOSAL-REPEATED-MATERIAL-RULE-20261130.md`) is accepted in principle as a candidate for the post-pilot rulebook revision; **not activated** during the S0503–S0527 consolidation or the five-window pilot, so as not to confound the pilot; reassessed with the pilot evidence. Rulebook v1.4 stays authoritative. Nothing is sent to the Professor (W12 was never sent).
 - **The GE agrees;** no disagreement recorded.
+
+## Addendum 2026-11-30T13:20:29Z: L-3, reviewer independence at consolidations, option (b) (recorded by the Governance Engineer)
+
+- **Principal (verbatim):** "sent", for the GE's line: "L-3: (b). From the S0528–S0552 consolidation, the newly written sections get a second, independent reviewer on a different model, blind to the first; all other parts stay one reviewer per part until Rulebook v1.5 decides the design."
+- **Basis:** RULE-ANALYSIS-20261130 §7: practice since at least S0303 has been one reviewer per part, all on one model, never consciously approved; the planted-gap series measures that design.
+- **To apply:** in the S0528–S0552 briefs (the GE checks it under G1–G7); the Professor is told with those briefs. The second reviewer's unique findings, and any plant it alone finds, are reported as evidence for v1.5.
