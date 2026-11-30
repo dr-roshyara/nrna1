@@ -610,4 +610,89 @@ final class MembershipThroughRoutingTest extends MembershipPostgresTestCase
             }
         }
     }
+
+    /**
+     * PBDIGIT-429 (GB-5 / MEM-12 B0, plan Rev 3 §6): one attested register row recorded through S-4's handler with the
+     * PRODUCTION repository binding while routed to $id (the append reads the clock at $recordedAt). Synthetic data.
+     */
+    private function recordAttested(string $id, string $person, int $until, int $recordedAt): void
+    {
+        $this->routedTo($id, function () use ($id, $person, $until, $recordedAt): void {
+            $this->readings = [$recordedAt];
+            $outcome = (new \App\Contexts\Membership\Application\Organisational\RecordAttestedMembershipHandler(app(MemberRepositoryPort::class), new FakeAuthority()))
+                ->handle(new \App\Contexts\Membership\Application\Organisational\RecordAttestedMembership($id, $person, 'M-' . $person, 'A-' . $person, 20_000, 20_010, $until, false,
+                    \App\Contexts\Membership\Domain\Organisational\AttestedCitation::of('resolution-R1', 'part-P1', 'package-1', 'sha256:' . str_repeat('a', 64), 'snapshot-1', 'sha256:' . str_repeat('b', 64), 20_005),
+                    'importer-1', 'synthetic register row', 'k-' . $person));
+            $this->assertTrue($outcome->isAppended(), "attested row for $person recorded in $id");
+        });
+    }
+
+    /** @return list<array{0: string, 1: ?string}> */
+    private static function inForceDates(\App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtItem $item): array
+    {
+        return array_map(static fn ($i): array => [$i->from, $i->to], $item->inForce);
+    }
+
+    /**
+     * PBDIGIT-429 T-4 (tenant isolation, CLAUDE.md RULE 9; D-111, D-164): two routed organisations, each with its own
+     * attested member (different terms, so an answer's origin is visible). Each organisation's C2 states only its own
+     * facts; the other organisation's holder is an empty item; asking for the other organisation is CROSS_ORGANISATION.
+     * B-2: Membership-side evidence only (no audience, no K-4).
+     */
+    public function test_pbdigit429_t4_attested_memberships_of_two_organisations_never_cross(): void
+    {
+        $this->recordAttested(self::A, 'PA', 20_365, 100);   // in force to 2025-10-04
+        $this->recordAttested(self::B, 'PB', 20_100, 100);   // in force to 2025-01-12
+
+        foreach ([[self::A, self::B, 'PA', 'PB', '2025-10-04'], [self::B, self::A, 'PB', 'PA', '2025-01-12']] as [$own, $other, $mine, $theirs, $until]) {
+            $this->routedTo($own, function () use ($own, $other, $mine, $theirs, $until): void {
+                $this->readings = [2_000];
+                $answer = app(CoverageKnownAt::class)->byPersonRefs(TenantId::fromString($own), [PersonRef::fromString($mine), PersonRef::fromString($theirs)], Instant::of(2_000));
+                $this->assertTrue($answer->isComplete(), "complete for $own");
+                [$ownItem, $foreignItem] = $answer->items();
+                $this->assertSame(1, $ownItem->seq, "$own states its own member");
+                $this->assertSame([['2024-10-04', $until]], self::inForceDates($ownItem), "$own's own term, never the other organisation's");
+                $this->assertSame([0, [], [], []], [$foreignItem->seq, $foreignItem->coverage, $foreignItem->inForce, $foreignItem->suspended],
+                    "the other organisation's holder is unknown in $own");
+
+                $this->readings = [2_100];   // so a call that wrongly passes the organisation check completes, and fails below
+                $cross = app(CoverageKnownAt::class)->byPersonRefs(TenantId::fromString($other), [PersonRef::fromString($theirs)], Instant::of(2_000));
+                $this->assertSame(CoverageKnownAtRefusal::CrossOrganisation, $cross->refusal(), "$other asked while routed to $own");
+                $this->readings = [];
+            });
+        }
+    }
+
+    /**
+     * PBDIGIT-429 T-5 (D-160, D-219 (1); K-5): an organisation HOLDING attested facts is answered while it is a
+     * registry-routed ledger organisation, refused SOURCE_NOT_LEDGER once it is not, and a registry that cannot answer
+     * raises — never a refusal and never "not a member". The gate runs before any fact is read (CoverageKnownAt.php:72-73);
+     * this places the attested path in the Membership-side evidence (B-1).
+     */
+    public function test_pbdigit429_t5_an_organisation_holding_attested_facts_is_refused_when_not_a_routed_ledger(): void
+    {
+        $this->recordAttested(self::A, 'PA', 20_365, 100);
+
+        $this->routedTo(self::A, function (): void {
+            $t = TenantId::fromString(self::A);
+            $this->readings = [2_000];
+            $this->assertTrue(app(CoverageKnownAt::class)->byPersonRefs($t, [PersonRef::fromString('PA')], Instant::of(2_000))->isComplete(), 'routed ledger: answered');
+
+            $a = $this->registry->find($t);
+            $a->markMigrationFailed();
+            $this->registry->save($a);
+            $this->readings = [2_100];   // so a wrongly allowed call completes, and fails the assertion
+            $this->assertSame(CoverageKnownAtRefusal::SourceNotLedger,
+                app(CoverageKnownAt::class)->byPersonRefs($t, [PersonRef::fromString('PA')], Instant::of(2_000))->refusal(), 'no longer a registry-routed ledger');
+
+            DB::connection('platform_central')->statement('ALTER TABLE platform_served_organisations RENAME TO b0_registry_away');
+            $this->readings = [2_200];
+            try {
+                app(CoverageKnownAt::class)->byPersonRefs($t, [PersonRef::fromString('PA')], Instant::of(2_000));
+                $this->fail('answered while the registry could not be read');
+            } catch (QueryException) {
+                $this->addToAssertionCount(1);
+            }
+        });
+    }
 }
