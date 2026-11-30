@@ -4,7 +4,7 @@
 - **Source:** EKS operational effectiveness review (`docs/eks/evaluation/20261130-eks-operational-effectiveness-review.md`, RC-C, CONFIRMED).
 - **Principal:** RC-C is the next repair in the accepted sequence; story and plan only.
 - **Class:** EKS implementation, Python, TDD. Risk tier **R1**. Plan: `docs/plans/20261130-2200-eks-115-briefing-markdown-verification-references-plan.md`.
-- **Status:** **APPROVED (Principal, 2026-11-30); Q-2 deferred; Q-3 note kept. IMPLEMENTED** (RED `5b11fc22e`, GREEN `a7fa9ee82`, guide `579977e1e`); **review ACCEPT WITH CONDITIONS (follow-up records only: EKS-116); awaiting Principal acceptance.**
+- **Status:** **APPROVED (Principal, 2026-11-30); Q-2 deferred; Q-3 note kept. IMPLEMENTED** (RED `5b11fc22e`, GREEN `a7fa9ee82`, guide `579977e1e`); **review ACCEPT WITH CONDITIONS (follow-up records only: EKS-116). FINAL STATUS: ACCEPTED BY THE PRINCIPAL AND CLOSED (2026-11-30).** EKS-116 stays unauthorised backlog.
 
 ## Problem (evidence)
 - **Upstream: present.**
