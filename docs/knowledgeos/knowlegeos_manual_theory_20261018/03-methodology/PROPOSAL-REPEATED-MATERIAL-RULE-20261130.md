@@ -15,7 +15,7 @@ Pieces of the rule exist, scattered [V]:
 - W8: supporting items and records of the estate get one line with their home.
 
 **What is not written anywhere as a rule** [V]:
-1. **How much a repetition counts as evidence.** The book uses "one voice" in 47 Ch. 8 sections: replies from the same adviser line, or copies of one text, count once. That unit is defined only as a theory concept (§8.06 C1, CON-0125, PROVISIONAL), not as a method rule.
+1. *(Corrected 2026-11-30, RULE-ANALYSIS L-8: Rulebook v1.4 L91 already says "Sources with a shared origin count as one line" for generalisations; point 3 below extends it to all support.)* **How much a repetition counts as evidence.** The book uses "one voice" in 47 Ch. 8 sections: replies from the same adviser line, or copies of one text, count once. That unit is defined only as a theory concept (§8.06 C1, CON-0125, PROVISIONAL), not as a method rule.
 2. **What must still be checked in a repeated idea.** Experience says the danger is in the small differences: a qualifier, a scope, a status, an open question (the planted-gap series; the rejected O-2 trial; O-8).
 3. **What to do with near-copies** (K9 above about 20%, e.g. S0445 at 24% of S0442; two candidate answers to one prompt, S0501/S0502).
 
