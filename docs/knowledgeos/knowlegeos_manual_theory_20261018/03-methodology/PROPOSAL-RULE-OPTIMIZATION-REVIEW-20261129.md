@@ -101,3 +101,28 @@ Ten sources studied by both this lane (the book) and the Principal's alternative
 **Limits:** ten sources, all from the lane's early period (read in October, under an earlier method); agents of the same model family did the comparison; "theory-relevant" is a judgement; ALT-only ideas the book holds from other sources were not counted precisely in every batch.
 
 **Implication for this lane [I]:** the review system protects precision well; recall per source is the weaker side. The "no new concept since 2026-10-26" signal should be read with that in mind: it measures what the book registers, not everything the sources contain.
+
+## 8. Consolidated candidate list after O-8 (2026-11-30)
+
+*On the Principal's adoption ("I agree with the writing") of an adviser review of Rulebook v1.4 and the v2 proposal. **Nothing is enacted.** v1.4 stays in force; v2 stays a proposal. The full Optimization Review is presented at the next fixed point, **the settlement of the S0503–S0527 consolidation**, as one document.*
+
+| # | Candidate | Status / evidence | Next step |
+|---|---|---|---|
+| O-1 | lost hours | **closed:** machine suspend (§6) | none (keep the machine awake when unattended) |
+| O-2 | agreement ledger | **closed, rejected** (TRIAL-DESIGN-O2 §9) | none |
+| O-8 | independent-reader cross-check | **done** (§7): precision strong, recall per source weaker | decide the recall probe (below) |
+| **O-16** | **recall per source** *(new, from O-8)* | 52 theory-relevant ideas found only by the alternative in 10 sources, part attribution, part genuine misses | a **recall probe**: the Professor re-reads named source lines only (no alternative text) and judges whether the book lacks something; one small batch |
+| O-3 | semantic-constraint preservation | the planted-gap misses (S0402, S0452, S0502) and O-2's rejection; **O-8 adds:** the book's drafts keep qualifiers well (2 against 19), so the weakness is the **review's detection** of a dropped constraint, not drafting | one check in step 2, anchored in the blind inventory: does each mapped claim keep the inventory item's constraints (scope, condition, modality, status, confidence, time, causal strength)? Measured by the next planted-gap test |
+| O-7 | administration in book sections | unmeasured | count findings on header and process text at the S0503–S0527 consolidation |
+| O-10 | control orchestration (one claim checked by many tools) | hypothesis | measure with O-7: findings raised by more than one control, findings between controls |
+| O-12 | falsification quality | needs measurement | only if reviews show weak challenges accepted |
+| O-11 | dependency discovery | needs measurement | only if later findings show missed dependencies |
+| O-9 | review effort by risk, not only change type | hypothesis | at the fixed point |
+| O-13 | depth and window calibration | some evidence (early skims lost theory) | at the fixed point |
+| O-15 | review cadence effectiveness | measurements exist (findings, times, planted-gap series) | at the fixed point |
+| O-14 | theory-turn priority from the TODO backlog | mostly existing practice | at the fixed point |
+| O-4, O-5, O-6 | coverage table; lean reviewer context; housekeeping | as §3 | at the fixed point; O-6 under K8 |
+
+**Protected, not optimised:** index-order coverage, source-first reconstruction, blind inventory, independent reviewers, anchors and provenance, falsification and boundary testing, dependency reassessment, coverage disposition, settlement, planted-gap testing, theory-first priority.
+
+**Staging:** (1) O-8 done; O-16 probe if approved. (2) O-3 check, measured at the next planted-gap test. (3) O-7 and O-10 measured at the S0503–S0527 consolidation. (4) O-11, O-12 only on evidence. (5) The rest at the fixed point, together.
