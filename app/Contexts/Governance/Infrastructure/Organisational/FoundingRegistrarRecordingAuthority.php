@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Contexts\Governance\Infrastructure\Organisational;
 
+use App\Contexts\Governance\Application\Organisational\FoundingRegistrarEligibility;
 use App\Contexts\Governance\Application\Organisational\Ports\FiledDocuments;
 use App\Contexts\Governance\Application\Organisational\Ports\FoundingRegistrarRepository;
 use App\Contexts\Governance\Application\Organisational\Ports\RecordingAnswer;
@@ -41,23 +42,26 @@ final class FoundingRegistrarRecordingAuthority implements RecordingAuthorityPor
 
     public function check(RecordingRequest $request): RecordingAnswer
     {
-        $registrar = $this->registrars->findFoundingRegistrar($request->organisation);
+        // S-6e (D-452 D-S1 (A)): holder, commencement and documents come from the ONE shared rule; the office check stays
+        // here, in its original place between holder and commencement. Answers and read order are pinned by the
+        // characterisation tests in FoundingRegistrarRecordingAuthorityTest.
+        $rule = new FoundingRegistrarEligibility($this->registrars, $this->filed);
+        $registrar = $rule->registrarOf($request->organisation);
         if ($registrar === null) {
             return RecordingAnswer::undetermined('no founding registrar is recorded for this organisation (D-148, D-167)');
         }
-        if (!$registrar->holder->equals($request->recorder)) {
+        if (!$rule->isHolder($registrar, $request->recorder)) {
             return RecordingAnswer::refused('the recorder is not the founding registrar');
         }
         if (!$registrar->office->equals($request->recordingAuthority)) {
             return RecordingAnswer::refused('the recording office is not the founding registrar\'s office');
         }
-        if ($request->recordedOn->isBefore($registrar->from)) {
+        if (!$rule->hasCommenced($registrar, $request->recordedOn)) {
             return RecordingAnswer::refused('the recording day is before the founding registrar\'s commencement day');
         }
-        foreach ([$registrar->statutesRef, $registrar->namingDecisionRef] as $document) {
-            if (!$this->filed->isFiled($request->organisation, $document)) {
-                return RecordingAnswer::undetermined("the founding document {$document} is not filed for this organisation");
-            }
+        $unfiled = $rule->firstUnfiledDocument($request->organisation, $registrar);
+        if ($unfiled !== null) {
+            return RecordingAnswer::undetermined("the founding document {$unfiled} is not filed for this organisation");
         }
 
         return RecordingAnswer::authorised(sprintf(

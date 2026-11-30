@@ -1,0 +1,7 @@
+# 01 — characterisation of FoundingRegistrarRecordingAuthority, BEFORE extraction (D-452 D-S1 A)
+commit base: 8353092e1; class unchanged
+$ php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthorityTest.php
+
+Time: 00:00.031, Memory: 14.00 MB
+
+OK (27 tests, 65 assertions)

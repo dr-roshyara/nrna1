@@ -18,10 +18,20 @@ final class GovernanceRecordingAuthorityBoundaryTest extends TestCase
 {
     private const ADAPTER = 'app/Contexts/Governance/Infrastructure/Organisational/FoundingRegistrarRecordingAuthority.php';
 
-    private static function code(): string
+    /**
+     * S-6e (D-452 D-S1 (A); plan Rev 2.1 §5.5, S6EV-1): the rule moved into a shared Application class and a published
+     * query now answers from it, so the guard is EXTENDED to both — replaced, never weakened. The G-1 file stays scanned.
+     */
+    private const SCANNED = [
+        self::ADAPTER,
+        'app/Contexts/Governance/Application/Organisational/FoundingRegistrarEligibility.php',
+        'app/Contexts/Governance/Application/Organisational/FoundingRegistrarQuery.php',
+    ];
+
+    private static function code(string $relative): string
     {
-        $path = dirname(__DIR__, 2) . '/' . self::ADAPTER;
-        self::assertFileExists($path, 'G-1 adapter missing');
+        $path = dirname(__DIR__, 2) . '/' . $relative;
+        self::assertFileExists($path, "$relative missing");
         $code = '';
         foreach (token_get_all((string) file_get_contents($path)) as $token) {
             if (is_array($token) && in_array($token[0], [T_COMMENT, T_DOC_COMMENT], true)) {
@@ -33,17 +43,27 @@ final class GovernanceRecordingAuthorityBoundaryTest extends TestCase
         return $code;
     }
 
-    public function test_the_adapter_imports_only_governance_and_the_shared_kernel(): void
+    /** @return iterable<string, array{string}> */
+    public static function scanned(): iterable
     {
-        preg_match_all('/^use\s+([^;]+);/m', self::code(), $m);
-        $this->assertNotSame([], $m[1]);
-        foreach ($m[1] as $import) {
-            $this->assertMatchesRegularExpression('/^App\\\\Contexts\\\\(Governance|Shared)\\\\/', $import, "G-1 may not depend on $import");
+        foreach (self::SCANNED as $path) {
+            yield basename($path) => [$path];
         }
     }
 
-    public function test_the_adapter_never_consults_identity_platform_or_a_bootstrap_claim(): void
+    #[\PHPUnit\Framework\Attributes\DataProvider('scanned')]
+    public function test_the_adapter_imports_only_governance_and_the_shared_kernel(string $path): void
     {
-        $this->assertDoesNotMatchRegularExpression('/Identity|Platform|Bootstrap|Claim/i', self::code(), 'D-391 (5): the bootstrap binding is never cited as authority');
+        preg_match_all('/^use\s+([^;]+);/m', self::code($path), $m);
+        $this->assertNotSame([], $m[1]);
+        foreach ($m[1] as $import) {
+            $this->assertMatchesRegularExpression('/^App\\\\Contexts\\\\(Governance|Shared)\\\\/', $import, basename($path) . " may not depend on $import");
+        }
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('scanned')]
+    public function test_the_adapter_never_consults_identity_platform_or_a_bootstrap_claim(string $path): void
+    {
+        $this->assertDoesNotMatchRegularExpression('/Identity|Platform|Bootstrap|Claim/i', self::code($path), 'D-391 (5): the bootstrap binding is never cited as authority');
     }
 }

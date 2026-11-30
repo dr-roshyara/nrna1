@@ -1,0 +1,5 @@
+tested-code hash after D-453 fixes (app/ + tests/ at b98a6c372): 9c4d4140dce6a17f
+Re-run after the D-453 fixes (same code):
+- Architecture suite: Tests 469, Errors 72 (known worktree baseline SQLSTATE[08006]), Failures 0.
+- Unit: Organisation OK (162); Governance 809 with the 13 known legacy GeoUnit errors; Identity OK (41); Platform OK (202).
+- PostgreSQL: Organisation directory 65 OK (09c); full suite 809 with the 15 pre-existing failures identical to base (09f–09h).

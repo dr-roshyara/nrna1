@@ -1,0 +1,39 @@
+# 05 — GovernanceFoundingRegistrarCalendarAuthority: RED first (Class not found: 8 errors, 3 failures of 13), then GREEN 13/13; planted faults 1, 2, 9a, 9b, 10 (each in the new, untracked adapter; the fault text is named in each heading)
+
+## Fault 1 — the adapter always says yes (return true after asking)
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_one_second_earlier_the_utc_minus_12_date_is_the_day_before_and_the_act_is_refused
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_refusal_window_after_local_commencement_in_utc_plus_14_is_26_hours
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_another_person_is_refused
+4) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_both_calendar_acts_are_answered_by_the_same_rule_and_the_same_day with data set "establish time zone" (App\Contexts\Organisation\Application\Calendar\Ports\CalendarAct Enum (EstablishTimeZone, 'establish-time-zone'))
+5) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_both_calendar_acts_are_answered_by_the_same_rule_and_the_same_day with data set "record established existence" (App\Contexts\Organisation\Application\Calendar\Ports\CalendarAct Enum (RecordEstablishedExistence, 'record-established-existence'))
+6) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_same_tenant_is_asked_and_the_registrar_of_a_is_refused_for_b
+Tests: 13, Assertions: 21, Failures: 6.
+
+## Fault 2 — the day uses UTC instead of UTC−12 (Etc/GMT+12)
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_one_second_earlier_the_utc_minus_12_date_is_the_day_before_and_the_act_is_refused
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_refusal_window_after_local_commencement_in_utc_plus_14_is_26_hours
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_both_calendar_acts_are_answered_by_the_same_rule_and_the_same_day with data set "establish time zone" (App\Contexts\Organisation\Application\Calendar\Ports\CalendarAct Enum (EstablishTimeZone, 'establish-time-zone'))
+4) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_both_calendar_acts_are_answered_by_the_same_rule_and_the_same_day with data set "record established existence" (App\Contexts\Organisation\Application\Calendar\Ports\CalendarAct Enum (RecordEstablishedExistence, 'record-established-existence'))
+5) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_day_comes_only_from_zone_rules_called_once_with_etc_gmt_plus_12_and_the_handlers_instant
+Tests: 13, Assertions: 23, Failures: 5.
+
+## Fault 9a — the adapter catches an exception and returns true
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_failures_from_governance_propagate_and_never_become_an_answer with data set "store failure (D-S2 (a))" (RuntimeException Object (...))
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_failures_from_governance_propagate_and_never_become_an_answer with data set "tenant mismatch (D-S2 (b))" (App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation Object (...))
+Tests: 13, Assertions: 23, Failures: 2.
+
+## Fault 9b — the adapter swallows an exception as false (where D-S2 says propagate)
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_day_comes_only_from_zone_rules_called_once_with_etc_gmt_plus_12_and_the_handlers_instant
+2) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_failures_from_governance_propagate_and_never_become_an_answer with data set "store failure (D-S2 (a))" (RuntimeException Object (...))
+3) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_failures_from_governance_propagate_and_never_become_an_answer with data set "tenant mismatch (D-S2 (b))" (App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation Object (...))
+Tests: 13, Assertions: 23, Failures: 3.
+
+## Fault 10 — the adapter passes a different TenantId (always organisation A)
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_same_tenant_is_asked_and_the_registrar_of_a_is_refused_for_b
+Tests: 13, Assertions: 26, Failures: 1.
+
+Note 9b: the ZoneRulesUnusable test still passed under 9b because the fault left the first localDateOf call outside the try; 3 other tests caught it.
+
+## after reverting all (green re-run)
+0
+OK (160 tests, 461 assertions)

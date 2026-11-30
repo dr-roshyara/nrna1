@@ -1,0 +1,13 @@
+# 09h — per-test comparison of the full isolated suite, branch (09f) vs base 8353092e1 (09g), from JUnit logs
+branch: 809 tests, 20117 assertions, 15 failing
+base:   809 tests, 20141 assertions, 15 failing
+tests only on branch: []
+tests only on base: []
+failing sets identical: True
+tests whose assertion count differs (base, branch; all PASS in both):
+  Tests\Feature\Contexts\Membership\Organisational\PostgresClosedThroughRaceTest::test_a_reported_closed_through_is_never_contradicted_by_a_later_commit: 283 vs 304  (failing base/branch: False/False)
+  Tests\Feature\Contexts\Membership\Organisational\PostgresCorrectionRaceTest::test_a_correction_and_an_end_on_the_adjacent_period_never_both_succeed: 86 vs 84  (failing base/branch: False/False)
+  Tests\Feature\Contexts\Membership\Organisational\PostgresHeldExclusionRaceTest::test_r6_released_together_exactly_one_wins_every_round: 43 vs 44  (failing base/branch: False/False)
+  Tests\Feature\Contexts\Membership\Organisational\PostgresScheduledResignationRaceTest::test_mi2_free_races_always_end_with_exactly_one_success_and_never_two_ends: 128 vs 116  (failing base/branch: False/False)
+  Tests\Feature\Contexts\ReferenceGeography\PostgresPublicationLedgerTest::test_publication_and_concurrent_governance_writes_are_serialised: 56 vs 24  (failing base/branch: False/False)
+These five are concurrency/race tests whose number of assertions depends on how many rounds or outcomes occur; the difference is run-to-run variance, not S-6e.

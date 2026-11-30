@@ -1,0 +1,16 @@
+# 09b — S6EI-5 and S6EI-6 (D-453): stronger conversion and binding guards
+Conversion guard: case-insensitive, extended pattern (DateTime/DateTimeImmutable '@', date_create, createFromFormat, date/gmdate/localtime/getdate, Carbon, IntlCalendar, IntlDateFormatter) with a self-test of 15 samples; any 'Etc/GMT' literal outside the adapter is caught. Remaining limits listed in its docblock.
+First run of the new pattern flagged two method DECLARATIONS named date( and missed a namespaced \date( — the pattern was corrected (function declarations excluded, leading backslash allowed) before commit.
+Binding guard: no CalendarAuthority::class anywhere in app/ or config/ outside the Organisation provider.
+
+## Faults 17, 18 — a temporary app/Contexts/Organisation/Infrastructure/Calendar/PlantedConversion.php with a lower-case \datetimezone / settimezone conversion and a split 'Etc/GMT' . '+12' literal (both missed by the previous, case-sensitive guard)
+1) Tests\Architecture\OrganisationCalendarConversionGuardTest::test_only_the_zone_rules_adapter_converts_instants_to_local_dates
+2) Tests\Architecture\OrganisationCalendarConversionGuardTest::test_the_named_exception_zone_appears_only_in_the_calendar_authority
+Tests: 17, Assertions: 17, Failures: 2.
+
+## Fault 19 — a temporary app/Contexts/Organisation/Infrastructure/PlantedRebinding.php rebinding CalendarAuthority::class
+1) Tests\Architecture\OrganisationCalendarAuthorityBindingTest::test_nothing_else_in_app_or_config_binds_the_port
+Tests: 6, Assertions: 16, Failures: 1.
+
+## after removing the planted files
+OK (30 tests, 63 assertions)

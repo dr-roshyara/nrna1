@@ -197,4 +197,84 @@ final class FoundingRegistrarRecordingAuthorityTest extends TestCase
             static fn (): Changes => new Changes(events: [new \stdClass()]));
         $this->assertSame(OutcomeKind::Waiting, $waiting->kind);
     }
+
+    // ---- S-6e characterisation (D-452 D-S1 (A); plan Rev 2.1 §5.2, §7.1): pinned BEFORE the eligibility rule is extracted.
+    //      Exact kinds, exact reasons, the exact Authorised evidence, office precedence and the read sequence must not change.
+
+    /** @var list<string> document refs isFiled() was asked about, in order */
+    private array $filedReads = [];
+
+    private function spyingAdapter(): FoundingRegistrarRecordingAuthority
+    {
+        $reads = &$this->filedReads;
+        $inner = $this->filed;
+        $filed = new class ($inner, $reads) implements \App\Contexts\Governance\Application\Organisational\Ports\FiledDocuments {
+            /** @param list<string> $reads */
+            public function __construct(private InMemoryFiledDocuments $inner, private array &$reads)
+            {
+            }
+
+            public function isFiled(TenantId $organisation, string $documentRef): bool
+            {
+                $this->reads[] = $documentRef;
+
+                return $this->inner->isFiled($organisation, $documentRef);
+            }
+        };
+
+        return new FoundingRegistrarRecordingAuthority($this->registrars(), $filed);
+    }
+
+    /** @return iterable<string, array{string, string, string, int, AnswerKind, string, list<string>}> */
+    public static function pinnedAnswers(): iterable
+    {
+        yield 'no registrar' => [self::ORG_B, 'P-registrar', 'registrar-office', 100, AnswerKind::Undetermined,
+            'no founding registrar is recorded for this organisation (D-148, D-167)', []];
+        yield 'another person' => [self::ORG_A, 'P-other', 'registrar-office', 100, AnswerKind::Refused,
+            'the recorder is not the founding registrar', []];
+        yield 'another office' => [self::ORG_A, 'P-registrar', 'treasurer-office', 100, AnswerKind::Refused,
+            'the recording office is not the founding registrar\'s office', []];
+        yield 'another office AND a day before commencement: the office refusal wins' => [self::ORG_A, 'P-registrar', 'treasurer-office', 99, AnswerKind::Refused,
+            'the recording office is not the founding registrar\'s office', []];
+        yield 'a day before commencement' => [self::ORG_A, 'P-registrar', 'registrar-office', 99, AnswerKind::Refused,
+            'the recording day is before the founding registrar\'s commencement day', []];
+        yield 'authorised' => [self::ORG_A, 'P-registrar', 'registrar-office', 100, AnswerKind::Authorised,
+            'founding-registrar: office registrar-office held by P-registrar from day 100; recorded from statutes statutes-2019 and naming decision naming-decision-2026 (filed); recording, not deciding (D-148)',
+            ['statutes-2019', 'naming-decision-2026']];
+    }
+
+    /** @param list<string> $expectedReads */
+    #[DataProvider('pinnedAnswers')]
+    public function test_s6e_characterisation_exact_answer_and_read_sequence(string $org, string $person, string $office, int $day, AnswerKind $kind, string $detail, array $expectedReads): void
+    {
+        $answer = $this->spyingAdapter()->check(self::request(org: $org, person: $person, office: $office, day: $day));
+
+        $this->assertSame($kind, $answer->kind);
+        $this->assertSame($detail, $answer->detail);
+        $this->assertSame($expectedReads, $this->filedReads, 'the documents are read only after holder, office and day pass, statutes first');
+    }
+
+    public function test_s6e_characterisation_unfiled_statutes_exact_reason_and_the_naming_decision_is_not_read(): void
+    {
+        $this->filed = new InMemoryFiledDocuments();
+        $this->filed->file(TenantId::fromString(self::ORG_A), 'naming-decision-2026');
+
+        $answer = $this->spyingAdapter()->check(self::request());
+
+        $this->assertSame(AnswerKind::Undetermined, $answer->kind);
+        $this->assertSame('the founding document statutes-2019 is not filed for this organisation', $answer->detail);
+        $this->assertSame(['statutes-2019'], $this->filedReads);
+    }
+
+    public function test_s6e_characterisation_unfiled_naming_decision_exact_reason(): void
+    {
+        $this->filed = new InMemoryFiledDocuments();
+        $this->filed->file(TenantId::fromString(self::ORG_A), 'statutes-2019');
+
+        $answer = $this->spyingAdapter()->check(self::request());
+
+        $this->assertSame(AnswerKind::Undetermined, $answer->kind);
+        $this->assertSame('the founding document naming-decision-2026 is not filed for this organisation', $answer->detail);
+        $this->assertSame(['statutes-2019', 'naming-decision-2026'], $this->filedReads);
+    }
 }

@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Contexts\Organisation\Infrastructure;
 
+use App\Contexts\Organisation\Application\Calendar\Ports\CalendarAuthority;
 use App\Contexts\Organisation\Application\Calendar\Ports\EstablishedExistenceRepository;
 use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationClock;
 use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository;
 use App\Contexts\Organisation\Application\Calendar\Ports\ZoneRules;
+use App\Contexts\Organisation\Infrastructure\Calendar\GovernanceFoundingRegistrarCalendarAuthority;
 use App\Contexts\Organisation\Infrastructure\Calendar\OrganisationDatabaseClock;
 use App\Contexts\Organisation\Infrastructure\Calendar\PhpIanaZoneRules;
 use App\Contexts\Organisation\Infrastructure\Calendar\RoutedEstablishedExistenceRepository;
@@ -27,8 +29,10 @@ use Illuminate\Support\ServiceProvider;
  *   PHP's IANA zone rules, and the organisation DATABASE's clock (D-418).
  * - `OrganisationCalendarQuery` (published) is not bound explicitly: the container autowires it from these bindings
  *   (review P2-10 a; the provider test proves it resolves).
- * - **`CalendarAuthority` is NOT bound** (D-376, D-416): the calendar commands cannot be wired outside tests until the
- *   calendar-recording authority (planned with S-6) is decided and built.
+ * - **S-6e (PBDIGIT-419; D-452):** `CalendarAuthority` → `GovernanceFoundingRegistrarCalendarAuthority`, the ONE
+ *   production authority (Governance's published FoundingRegistrarQuery; OrganisationCalendarAuthorityBindingTest).
+ *   The published query autowires from Governance's own bindings. The calendar commands still have NO production caller
+ *   until the page or S-6c-2b is authorised (D-452 Q-E4; OrganisationCalendarCallerTest).
  * - Development and test only (D-288), like the Governance organisational provider; production is locked.
  * - **S-3 (PBDIGIT-427; D-446):** the person-record ports → the ROUTED PostgreSQL store, Identity's IssueReference behind
  *   Organisation's own PersonReferences port (Q-S3-5), and the opaque `person:<uuid>` entry generator (S3P-13). The
@@ -43,6 +47,7 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(EstablishedExistenceRepository::class, RoutedEstablishedExistenceRepository::class);
         $this->app->bind(ZoneRules::class, PhpIanaZoneRules::class);
         $this->app->bind(OrganisationClock::class, OrganisationDatabaseClock::class);
+        $this->app->bind(CalendarAuthority::class, GovernanceFoundingRegistrarCalendarAuthority::class);
 
         $this->app->bind(PersonRecordRepository::class, RoutedPersonRecordRepository::class);
         $this->app->bind(PersonReferences::class, IdentityPersonReferences::class);

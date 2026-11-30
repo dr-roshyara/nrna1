@@ -1,0 +1,1 @@
+membership-pg.sh arguments: --filter test_with_the_naming_decision_not_filed tests/Feature/Contexts/Organisation/Calendar/S6eCalendarAuthorityEndToEndTest.php (planted fault 6 in FoundingRegistrarEligibility::isEligible)

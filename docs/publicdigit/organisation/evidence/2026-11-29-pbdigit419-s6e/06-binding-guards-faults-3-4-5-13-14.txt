@@ -1,0 +1,37 @@
+# 06 — binding and guards: RED first (OrganisationCalendarAuthorityBindingTest::test_the_organisation_provider_binds_the_port_to_the_adapter failed before the binding: 1 failure of 14); then GREEN; absence test REPLACED by the binding test (R-4); provider feature test's 'not bound' REPLACED by 'bound to exactly the adapter'; D-391 (5) guard extended; FoundingRegistrarQuery listed in published-language.json. Planted faults 3, 4, 5, 13, 14.
+
+## Faults 4 and 5 — a temporary app/Contexts/Organisation/Infrastructure/Calendar/PlantedSecondCalendarAuthority.php that implements CalendarAuthority and names EstablishTimeZoneHandler
+1) Tests\Architecture\OrganisationCalendarAuthorityBindingTest::test_exactly_one_class_under_app_implements_the_calendar_authority_and_it_is_the_decided_adapter
+2) Tests\Architecture\OrganisationCalendarCallerTest::test_nothing_in_app_or_routes_calls_the_calendar_commands_before_the_page_or_s6c2b
+Tests: 6, Assertions: 16, Failures: 2.
+
+## Faults 3 and 13 — a hand-written DateTimeZone conversion in the adapter, and an Identity import in the adapter
++use App\Contexts\Identity\Domain\LocalEntryRef;   // PLANTED FAULT 13
++        $planted = (new \DateTimeImmutable('@' . intdiv($at->epochMicros(), 1_000_000)))->setTimezone(new \DateTimeZone('-12:00'));   // PLANTED FAULT 3
+1) Tests\Architecture\OrganisationCalendarConversionGuardTest::test_only_the_zone_rules_adapter_converts_instants_to_local_dates
+2) Tests\Architecture\OrganisationCalendarAuthorityBindingTest::test_the_adapter_imports_only_governance_published_language_and_organisation_and_shared_types
+3) Tests\Architecture\OrganisationCalendarAuthorityBindingTest::test_the_adapter_never_consults_identity_platform_or_a_bootstrap_claim
+Tests: 7, Assertions: 10, Failures: 3.
+
+## Fault 14 — the extracted eligibility rule imports an Identity / bootstrap type (the extended D-391 (5) guard)
++use App\Contexts\Identity\Application\BootstrapBindingLookup;   // PLANTED FAULT 14
+1) Tests\Architecture\GovernanceRecordingAuthorityBoundaryTest::test_the_adapter_imports_only_governance_and_the_shared_kernel with data set "FoundingRegistrarEligibility.php" ('app/Contexts/Governance/Appli...ty.php')
+2) Tests\Architecture\GovernanceRecordingAuthorityBoundaryTest::test_the_adapter_never_consults_identity_platform_or_a_bootstrap_claim with data set "FoundingRegistrarEligibility.php" ('app/Contexts/Governance/Appli...ty.php')
+Tests: 6, Assertions: 25, Failures: 2.
+
+## after reverting all (green re-run)
+app/Contexts/Organisation/Infrastructure/Calendar/GovernanceFoundingRegistrarCalendarAuthority.php:0
+app/Contexts/Governance/Application/Organisational/FoundingRegistrarEligibility.php:0
+0
+OK (14 tests, 46 assertions)
+
+## Architecture suite (worktree)
+$ php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture
+Tests: 453, Assertions: 2845, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+errors are the known worktree baseline: 72 × SQLSTATE[08006] (no PostgreSQL outside the harness); failures: 0
+
+## Correction note (after commit 8f9bfbded)
+Reverting faults 3/13/14 by hand left two formatting slips in the working tree (two `use` statements joined on one
+line in FoundingRegistrarEligibility.php; one blank line dropped in the adapter). The COMMITTED files never contained
+them. Both files were restored from the commit (`git checkout --`), and the affected tests re-run green:
+Organisation unit + Governance founding-registrar unit + the four guards: OK (220 tests, 616 assertions).

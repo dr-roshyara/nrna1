@@ -1,0 +1,24 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:13.539, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Organisation\Calendar\S6eCalendarAuthorityEndToEndTest::test_with_the_naming_decision_not_filed_the_registrar_is_refused_and_nothing_is_recorded
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\Calendar\CalendarCommandOutcome Enum #5829 (NotAuthorised, 'not-authorised')
++App\Contexts\Organisation\Application\Calendar\CalendarCommandOutcome Enum #5819 (Recorded, 'recorded')
+
+<worktree>/tests/Feature/Contexts/Organisation/Calendar/S6eCalendarAuthorityEndToEndTest.php:325
+
+FAILURES!
+Tests: 1, Assertions: 3, Failures: 1, Deprecations: 1.

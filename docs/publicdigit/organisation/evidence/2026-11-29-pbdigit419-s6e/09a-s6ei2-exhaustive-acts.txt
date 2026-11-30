@@ -1,0 +1,19 @@
+# 09a — S6EI-2 (D-453): the adapter answers only the two decided acts
+RED first: test_the_adapter_matches_its_acts_exhaustively failed before the change (1 failure of 4 filtered tests); the enum pin passed (characterisation of today's two cases).
+GREEN: Organisation unit OK (162 tests).
+
+## Fault 15 — a third CalendarAct is added to the enum
++    case PlantedThirdAct = 'planted-third-act';
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_calendar_acts_are_exactly_the_two_decided_acts
+Tests: 15, Assertions: 30, Failures: 1.
+and the adapter asked about the third act fails closed:
+UnhandledMatchError: Unhandled match case of type App\Contexts\Organisation\Application\Calendar\Ports\CalendarAct
+
+## Fault 16 — a default arm that authorises any other act
++            default => true,
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\GovernanceFoundingRegistrarCalendarAuthorityTest::test_the_adapter_matches_its_acts_exhaustively
+Tests: 15, Assertions: 30, Failures: 1.
+
+## after reverting both (green re-run)
+OK (162 tests, 464 assertions)
+Note: the fault-16 revert joined '};' onto the previous line in the working tree; corrected by hand before commit (never committed).
