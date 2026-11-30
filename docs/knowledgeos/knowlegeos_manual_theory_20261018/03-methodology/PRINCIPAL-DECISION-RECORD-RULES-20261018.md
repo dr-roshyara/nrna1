@@ -1438,3 +1438,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim, to the Governance Engineer):** "start O-8 cross-check".
 - **What it is:** a comparison, by the GE, of what this lane's book records for ten sources against what the Principal's alternative extraction workspace (`docs/knowledgeos/knowledgeos_theory_extraction_chatgpt_20261127/`) records for the same sources (S0042, S0066, S0081, S0098, S0186, S0187, S0191, S0203, S0205, S0213), with disagreements checked against the sources. Purpose: a first measure of extraction agreement between independent readers (milestone note §4, "not established").
 - **Safeguards:** read-only; nothing from the alternative workspace enters the book; the Professor and reviewers are not given it; no corpus text leaves the machine. No rule changes. Results to the Principal.
+
+## Addendum 2026-11-30T11:59:44Z: extraction efficiency investigation commissioned (recorded by the Governance Engineer)
+
+- **Principal (verbatim, to the Governance Engineer):** "I agree with the writing. If you also agree, follow the suggestions and prompt instructions . If not then write oyur disagreements first and implement only the part you agree", with the adviser's mandate "KnowledgeOS Extraction Efficiency Investigation".
+- **Done:** `03-methodology/PROPOSAL-EXTRACTION-EFFICIENCY-20261130.md` (`5f5a01960`), the ten-part proposal. Nothing enacted; v1.4 in force.
+- **The GE's disagreements (recorded, not adopted):** the blind step-1 inventory is not merged into "one artifact"; review scope is not reduced to "targeted assurance" (full review still finds 14–26 issues per window); consecutive windows are not drafted in parallel (sequential mapping; W9 already overlaps); the largest elapsed losses are machine sleep and decision waits, absent from the adviser's text; session-log and CONTEXT rules are project-level (CLAUDE.md), outside this lane.
