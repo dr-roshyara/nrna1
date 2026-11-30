@@ -7,8 +7,8 @@
 - **C150 settled** (§8.144, `9ce6e975f`; 27 findings, 7 high; two of the Professor's [Ded]s restricted). Post-settlement correction of S0503–S0527 tags and idea_ids (`cf728c134`).
 - **O-16:** batch 1 accepted (four mappings carried, item 11); batch 2 (blind) reported, one material miss (S0066's two placements of KnowledgeOS), nothing applied (`00-access/O16-RECALL-PROBE-20261130.md`).
 - **C151 settled** (§8.145, `8af8f03fe`; S0534–S0553; 20 findings, 6 high). O-16 batch 2 accepted (carry item 12).
-- **Stopped before C152** on the Principal's instruction. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-PILOT.md`.
-- **Next action:** a new session starts the efficiency pilot from C152 (S0554), on the Principal's instruction.
+- **Efficiency pilot C152–C156 done** (§8.146–§8.150, all settled; last `aa31741ce`; no critical finding). Report: `docs/knowledgeos/knowlegeos_manual_theory_20261018/00-access/PILOT-C152-C156-REPORT-20261130.md`.
+- **Stopped at the consolidation gate (25 of 25).** Next action: the consolidation S0528–S0552 (carry `06-theory/manuscript/review/CARRY-TO-S0528-S0552.md`, items 1–12), on the Principal's instruction; then S0571.
 
 ### Earlier (2026-11-29): KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503
 
