@@ -13,6 +13,8 @@ Limits: explicit citations only. Paraphrase without a citation is not found; "C3
 earlier in the paragraph is found only as section-only. The output is a list to read, not a verdict.
 """
 import pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 # Section files are NN.MM-… or NN.MMM-… (the Principal, 2026-11-03: §8.100 onward); sort numerically, never as strings.
 def file_key(p):
     m = re.match(r'(\d\d)\.(\d{2,3})(?!\d)', pathlib.Path(p).name)

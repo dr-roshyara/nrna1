@@ -1,0 +1,15 @@
+# Items carried to the consolidation S0528–S0552 (the Professor's list)
+
+*Started 2026-11-30, at the settlement of the consolidation S0503–S0527 (`CONSOLIDATION-S0503-S0527/SETTLEMENT.md`; the Principal's approval of the settlement proposal `43fc27b24`, 2026-11-30). These are items the Professor owes at or before that consolidation. The consolidation's scope is built when it opens.*
+
+| # | Item | Source | State |
+|---|---|---|---|
+| 1 | **Review design (the Principal, 2026-11-30, L-3 (b)):** from this consolidation on, the **newly written sections** get a second, independent reviewer on a different model, blind to the first; every other part stays one reviewer per part until Rulebook v1.5 decides the design | the Principal, L-3 (b) | in force from S0528–S0552 |
+| 2 | **08.00 index rows L141–L154**, content: bucketed as already judged in the follow-up concordance by mistake (H); judge them | INTEGRATION §12 gap 5 | open |
+| 3 | **Coverage gaps of S0503–S0527** (INTEGRATION §12): C-15's substance (I2 recording time and reason) judged by no one; the models (ce_model, helly_check, anchor_model, at_models, kernel_type_model) not re-run; quotations in §8.132–§8.143 parsed by no tool (hand samples only); M-late under (b) not re-checked (T9-26); role tags in §8.132–§8.135 and the Ch. 1/2/5 claims cited by §9.13–§9.17 not checked; the 68 claim citations of §9.1 C6 not read; A-12 (d) (Ch. 9 rows and CONS-S0353-S0377) not checked; §9.18–§9.23 section-level R3 judged by group; the working-instructions index against the decision record compared by no one | INTEGRATION §12 | open |
+| 4 | **Six note texts** (T01, T06, T07, T10, "security", "warrant") were missing from COMMISSION-F; F judged on substance, and T07 was "not assessable". Attach the texts and confirm the applied wording | REPORT-F §1.4; INTEGRATION §12 gap 6 | open |
+| 5 | **Register statuses with a single reviewer's verdict:** A's VALIDATED for CON-0170, 0183, 0189, 0190 is recorded in their follow-up cells; the integration named no status change, so the statuses stay. Decide at the next review of Ch. 9's rows. Also: roles for CON-0269 and CON-0270 not proposed | settlement §2 | open |
+| 6 | **Summaries:** Ch. 9 blocks 1–3 carry no role marks (C-12; block 4 added with marks); Ch. 2–6 and Ch. 8 block 1 unchecked (carried item 5 of S0503–S0527) | REPORT-C task 6; carry 5 | unchecked |
+| 7 | **§10.2 L206, L219** cite "§9.15 L280" (now answered conditionally at §9.18.5 (v)) as open premise (v) / G6: decide at Ch. 10's rotation whether G6 should cite §9.18.5 (v) | B-03 | open, with Ch. 10's rotation |
+| 8 | Carried unchanged from `CARRY-TO-S0503-S0527.md`: item 2 (index content with rotation), item 6 (item 3 (ii), the Principal's; now T9-28), item 7 (with the Governance Engineer), item 8 (quotation tool), item 9 (D-05, I2 in progress; its kind decided by D-5), item 10 (roles, at Ch. 8 §8.00–§8.19's rotation) | settlement proposal §4 | as there |
+| 9 | Theory TODO opened at this settlement: T9-26 (origin's independence under (b); re-check M-late), T9-27 (Question G), T9-28 (item 3 (ii) enforcement) | C-01; settlement | open |

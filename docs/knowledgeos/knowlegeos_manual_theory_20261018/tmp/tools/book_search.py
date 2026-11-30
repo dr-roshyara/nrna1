@@ -23,6 +23,8 @@ Usage:
   python3 -I book_search.py --meaning "the session must hold the current rule when it starts" [--max 10] [--min 0.08]
 """
 import csv, difflib, glob, math, pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 from collections import Counter, defaultdict
 # Section files are NN.MM-… or NN.MMM-… (the Principal, 2026-11-03: §8.100 onward); sort numerically, never as strings.
 def file_key(p):

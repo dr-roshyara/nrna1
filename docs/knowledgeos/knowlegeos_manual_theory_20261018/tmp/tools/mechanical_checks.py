@@ -12,6 +12,8 @@ Usage: mechanical_checks.py [--root DIR] [--files F1 F2 …] [--reviews]
 Exit 0 always; the output is a list to read, not a verdict.
 """
 import pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 
 a = sys.argv[1:]
 root = pathlib.Path(a[a.index('--root') + 1]) if '--root' in a else pathlib.Path(__file__).resolve().parents[2]

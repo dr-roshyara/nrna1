@@ -30,6 +30,8 @@ any colon counts as defined: a false negative). Tier C is a reading list, not a 
 allowed list only (CORPUS-ALLOWED.tsv), never sealed or hold-out files.
 """
 import collections, csv, pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 
 a = sys.argv[1:]
 root = pathlib.Path(a[a.index('--root') + 1]) if '--root' in a else pathlib.Path(__file__).resolve().parents[2]

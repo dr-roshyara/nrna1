@@ -15,6 +15,8 @@ Limits: checks presence and tag agreement, not meaning; a restated form under an
 (see PS8-9); IDs cited only in prose without a tag pass H2.
 """
 import csv, pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 
 a = sys.argv[1:]
 root = pathlib.Path(a[a.index('--root') + 1]) if '--root' in a else pathlib.Path(__file__).resolve().parents[2]

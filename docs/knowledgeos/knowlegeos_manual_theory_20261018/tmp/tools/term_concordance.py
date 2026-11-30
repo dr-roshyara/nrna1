@@ -13,6 +13,8 @@ Output: per term, every matching line as `file:line [form|synonym:<s>] snippet`.
 Limits: lexical. A use of the concept in other words, not recorded as a synonym, is not found.
 """
 import pathlib, re, sys
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 
 a = sys.argv[1:]
 terms_path = pathlib.Path(a[0])

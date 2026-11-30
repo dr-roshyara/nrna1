@@ -3,6 +3,8 @@
 Elided quotes ("…") are checked segment by segment, in order.
 Usage: python3 -I corpus_quote_check.py <section.md> [...]"""
 import re, sys, json, pathlib
+if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+    print(__doc__); sys.exit(0)  # K8 (the Principal, 2026-11-30): --help prints usage and runs nothing
 W = pathlib.Path(__file__).resolve().parents[2]
 R = W.parents[2]
 paths = {o['source_id']: o['path'] for o in (json.loads(l) for l in open(W / '02-FILES.jsonl', encoding='utf-8'))}
