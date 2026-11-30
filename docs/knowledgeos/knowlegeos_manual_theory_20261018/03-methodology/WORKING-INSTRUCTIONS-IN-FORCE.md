@@ -52,6 +52,8 @@
 | K10 | **Context disclosure (D-T1):** every lane review report opens with its starting context (instruction files, repository state, commit subjects, other prompts) and whether any was used; the Professor marks project-rule influence in drafts and settlements; measurement only | 2026-11-28 (sent) | 2026-11-28T07:37:38Z |
 | K11 | **Token measurement (GE):** at every consolidation, block token use (calls; fresh input; cached read; cache creation; output) for the Professor's session and its reviewer sub-sessions, from usage fields only; per 1,000 lines and per finding; per-window figures approximate; no money figures without an official price list; measurement only | 2026-11-28 | 2026-11-28T09:26:45Z |
 | X1 | **Standing conditions R1–R5** for the efficiency initiative (ledger non-authoritative; extraction independence; fixed classification; reversibility; isolation of method changes): `PROPOSAL-RESEARCH-AND-EXTRACTION-STRATEGY-20261128.md` §4a | 2026-11-28 (sent) | 2026-11-28T05:35:44Z |
+| O-2 | **Agreement-ledger trial** (`TRIAL-DESIGN-O2-AGREEMENT-LEDGER-20261129.md`): ran C143–C145; **rejected** under its §5 (GE classification §9); windows back to prose from C146. No longer in force | 2026-11-29 (sent) – 2026-11-29 (rejected) | decision record 2026-11-29 (O-2); `7ba674cb7` |
+| D-30 | **Direction (not a rule):** the measure of success is a complete and correct theory; administration kept to what correctness, traceability and independence need; the Professor's own ideas welcome under Ded/Int/Hyp, reviewed like any claim | 2026-11-30 | decision record 2026-11-30 (direction) |
 
 ## Chapter 10 and theory turns
 
@@ -81,3 +83,4 @@
 | 2026-11-28 | K11 added: token measurement (GE) |
 | 2026-11-28 | Compared with the decision record (the Principal's item 6): every index row's record timestamp found; added W11 (verdict-status rule as applied) and T3 (turn 3; Ch. 10 turn scheduled); K6 follow-up noted |
 | 2026-11-29 | W8 row corrected: in force 2026-11-11 (the approval), not 2026-11-03 (the commission to propose a classification); found at the S0478–S0502 settlement |
+| 2026-11-30 | O-2 recorded (started and rejected 2026-11-29); the direction of 2026-11-30 noted. The efficiency pilot is accepted but **not yet in force**; it gets a row when it starts |

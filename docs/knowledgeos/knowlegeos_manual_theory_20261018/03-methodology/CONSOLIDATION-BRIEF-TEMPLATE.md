@@ -37,7 +37,7 @@
 | G1 | every commission has a "Files you may open" list; `00-access/` and the working book are forbidden |
 | G2 | no file in the reviewers' folder mentions a test, key, plant or comparison |
 | G3 | the scope follows §12 and D5: windows' new sections; passages changed by the windows' settlements; rotated chapters per `BOOK-OUTLINE.md`; concepts homed in scope only |
-| G4 | the coverage plan gives every in-scope section a full reader |
+| G4 | the coverage plan gives every in-scope section a full reader; **every file a commission promises (inventories, note texts, carry items) is on its "files you may open" list** *(added 2026-11-30, after S0478–S0502 and S0503–S0527)* |
 | G5 | the exclusion list matches the access record (exposed and non-allowed sources) |
 | G6 | R2 is run with the scope (D2); the D3 check is in the instructions |
 | G7 | fixed text unchanged |
