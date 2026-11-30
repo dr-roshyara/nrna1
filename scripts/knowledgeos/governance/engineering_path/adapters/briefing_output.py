@@ -149,6 +149,12 @@ def render_markdown(document: Mapping[str, Any]) -> str:
             lines += [f"_Fields with non-text keys (see the JSON output): {', '.join(_non_text_keys(raw_item))}_", ""]
     lines += [f"## By reference ({len(result['by_reference'])})", ""]
     lines += [f"- {_view(i).get('id')}: `{_view(i).get('source')}`" for i in result["by_reference"]] or ["- (none)"]
+    # EKS-115 (audit RC-C; DEC-1 §7.4 item 9): the package's verification references, which
+    # the JSON always carried, in package order and unaltered. Listed, never run or checked.
+    refs = _entries(pkg.get("test_refs"))
+    lines += ["", f"## Verification references ({len(refs)})", "",
+              "_Declared by the package; listed, not run. Existence and relevance are not checked._", ""]
+    lines += [f"- `{r}`" for r in refs] or ["- (none in this package)"]
     conflicts = [_view(c) for c in _entries(result.get("conflicts"))]
     gaps = [_view(g) for g in _entries(result.get("gaps"))]
     lines += ["", f"## Conflicts ({len(conflicts)})", ""]
