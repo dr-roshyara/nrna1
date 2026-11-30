@@ -9,7 +9,7 @@
 | Drafting | 2026-11-30T13:54Z | 2026-11-30T13:57Z |
 | Reviewer step 1 | 2026-11-30T13:58Z (dispatch; BRIEF-W-STEP1.md) | 2026-11-30T14:00Z (the inventory's save; harness: 155,508 ms, 13 tool calls) |
 | Reviewer step 2 | 2026-11-30T14:00Z (BRIEF-W-STEP2.md) | 2026-11-30T14:10Z (REVIEW-REPORT.md; harness for steps 1–2 together: 759,508 ms, 51 tool calls) |
-| Settlement | 2026-11-30T14:10Z | 2026-11-30T14:16Z (SETTLEMENT.md and the settlement commit) |
+| Settlement | 2026-11-30T14:10Z | 2026-11-30T14:13Z (SETTLEMENT.md and the settlement commit `8af8f03fe`) |
 
 *W-15 (review): the reading and drafting intervals are the tool's event times and commit times. About a minute for 1,801 lines (most of it one 1,480-line file read in two tool calls) and a few minutes of drafting are what the clock shows; the durations are reported, not otherwise verifiable. The W10 record was written and committed at 13:53Z, before S0534's start event; its header first said 13:56Z in error.*
 

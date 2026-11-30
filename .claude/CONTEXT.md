@@ -6,7 +6,9 @@
 - **Carried:** `review/CARRY-TO-S0528-S0552.md` items 1–9; item 1 is the Principal's L-3 (b): newly written sections get a second, independent, blind reviewer on a different model from S0528–S0552.
 - **C150 settled** (§8.144, `9ce6e975f`; 27 findings, 7 high; two of the Professor's [Ded]s restricted). Post-settlement correction of S0503–S0527 tags and idea_ids (`cf728c134`).
 - **O-16:** batch 1 accepted (four mappings carried, item 11); batch 2 (blind) reported, one material miss (S0066's two placements of KnowledgeOS), nothing applied (`00-access/O16-RECALL-PROBE-20261130.md`).
-- **Next action:** W10 record and C151 from S0534 (S0531–S0533 not allowed); the efficiency pilot waits for the Principal's instruction.
+- **C151 settled** (§8.145, `8af8f03fe`; S0534–S0553; 20 findings, 6 high). O-16 batch 2 accepted (carry item 12).
+- **Stopped before C152** on the Principal's instruction. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-PILOT.md`.
+- **Next action:** a new session starts the efficiency pilot from C152 (S0554), on the Principal's instruction.
 
 ### Earlier (2026-11-29): KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503
 
