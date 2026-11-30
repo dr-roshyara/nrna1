@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0503–S0527, fixed before the run (2026-11-30). Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	contested (the evidential class)	\bcontested\b	§9.18 L67 (some refutation and some support both surely live: a decided class, not U); §8.35 C4 (contradiction in the authority record gives U)
+T02	content-derived identity	\bcontent[- ]derived\b	§9.18 L91 (every entry); §9.16 L93 (an act: the fields CE* reads); §8.121 C3 (an item's identity is not content-derived)
+T03	sufficient state	\bsufficient states?\b	§9.20 Th1 (L83: definitional sufficiency; L118: established within Th1's premises and scope); §9.20 L104 (the frame: minimal in the quotient sense, Question O (c))
+T04	preservation unit	\bpreservation units?\b	§8.139 C2 (kept apart from the consistency boundary and the projection, in form)
+T05	monotone	\bmonoton(e|ic|icity|ically)\b	§9.18 L145 (g1 Kleene-monotone); §8.35 C1 (the record append-only, for identity and D's fields)
+T06	unrecorded and stated inputs	\bunrecorded inputs?\b|\bstated inputs?\b	§9.18 L58, L62 (standing's unrecorded inputs; from the record and stated inputs)
+T07	rule version	\brule'?s? version\b|\bversion g\b	§9.18 L60; §9.10 Q4 (the rule's version g, a version over time)
+T08	regime	\bregimes?\b	§8.143 homonym line (the sources' word: a theory of knowledge run over the record; not the book's CE* and g1)
+T09	generic clause	\bgeneric clauses?\b	§9.18 L232–234 (not containable; owned by the element outside every area)
+T10	consistency boundary	\bconsistency boundar(y|ies)\b	§8.139 C2 (agreed in direction)
+T11	placed in the kernel	\bplaced in the kernel\b|\bin the kernel as Q4.s reference\b	§9.18 L273 (g1 placed in the kernel as Q4's reference, U2)
+T12	subdomain class	\bsubdomain class\b	§9.18 L210 (the class of g1 is T10-21 (5)); chapter_10/TODO.md L26
