@@ -1,6 +1,6 @@
 # PBDIGIT-434: the product context map gets Identity, Organisation, Platform and ReferenceGeography, with a completeness test
 
-**Status:** `PLAN AWAITING PRINCIPAL APPROVAL (R2) — not authorised; nothing implemented` · created 2026-11-30 by the EKS session · **reclassified from EKS-112** (Principal, 2026-11-30: EKS/PKS boundary assessment accepted, "COMPLIANT WITH BOUNDED CORRECTIONS") · **Owner:** PublicDigit (PKS: `docs/knowledge`, a PKS location named by R-101) · **Consumer:** EKS (the briefing reads the map, supplied by the product's `eks:briefing` npm script)
+**Status:** `AUTHORISED — plan approved (Principal), schema edit approved (Knowledge Manager), implementation authorised (Principal), 2026-11-30; Election PENDING as planned; implementation test-first in progress` · created 2026-11-30 by the EKS session · **reclassified from EKS-112** (Principal, 2026-11-30: EKS/PKS boundary assessment accepted, "COMPLIANT WITH BOUNDED CORRECTIONS") · **Owner:** PublicDigit (PKS: `docs/knowledge`, a PKS location named by R-101) · **Consumer:** EKS (the briefing reads the map, supplied by the product's `eks:briefing` npm script)
 
 ## Why
 The product context map `docs/knowledge/schema/bounded-contexts.yaml` is PublicDigit's controlled vocabulary of bounded contexts. It has been unchanged since 2026-06-27. Four ratified contexts are missing from it, so:
