@@ -104,10 +104,28 @@ def _package(context="alpha", items=None):
     }
 
 
+def _matching_lines(packages):
+    """EKS-110: a SourceLines double in which every cited line holds exactly the clauses
+    quoted from it, so these tests exercise resolution, not the verbatim check
+    (tests/test_extract_verification.py covers that)."""
+    lines = {}
+    for pkg in packages:
+        for item in (pkg.get("decisions") or []) if isinstance(pkg, dict) else []:
+            if not isinstance(item, dict) or not isinstance(item.get("extract"), list):
+                continue
+            for clause in item["extract"]:
+                if isinstance(clause, dict) and isinstance(clause.get("text"), str):
+                    p = clause.get("source") or item.get("provenance") or {}
+                    key = (p.get("file"), p.get("commit"), p.get("line"))
+                    lines[key] = (lines.get(key, "") + " " + clause["text"]).strip()
+    return lambda file, commit, line: lines.get((file, commit, line))
+
+
 def _prepare(request, contexts=CONTEXTS, packages=None):
     app = _application()
     pkgs = [_package()] if packages is None else packages
-    return app.prepare_briefing(request, lambda: copy.deepcopy(contexts), lambda: copy.deepcopy(pkgs))
+    return app.prepare_briefing(request, lambda: copy.deepcopy(contexts), lambda: copy.deepcopy(pkgs),
+                                source_lines=_matching_lines(pkgs))
 
 
 def _req(**kw):
@@ -217,7 +235,8 @@ def test_source_error_from_a_loader_is_refused_not_raised():
     def broken():
         raise d.SourceError("cannot read")
 
-    r = app.prepare_briefing(_req(contexts=("alpha",)), broken, lambda: [_package()])
+    r = app.prepare_briefing(_req(contexts=("alpha",)), broken, lambda: [_package()],
+                             source_lines=_matching_lines([_package()]))
     _refusal(r, "SOURCE_UNAVAILABLE")
 
 
@@ -334,7 +353,13 @@ def _pilot_raw():
 def _pilot_briefing(**kw):
     ad, app = _adapter(), _application()
     return app.prepare_briefing(
-        _req(**kw), ad.context_map_loader(SCHEMA), ad.package_loader([PILOT]))
+        _req(**kw), ad.context_map_loader(SCHEMA), ad.package_loader([PILOT]),
+        source_lines=_git_lines())   # EKS-110: the pilot is verified against the real repository
+
+
+def _git_lines():
+    from ..adapters.git_source_lines import git_source_lines
+    return git_source_lines(REPO)
 
 
 def test_pilot_briefing_by_path_resolves_to_its_context():
@@ -433,7 +458,8 @@ def test_pilot_every_key_is_carried():
 def test_output_does_not_alias_package_or_loader_data():
     raw = _rich_package()
     app = _application()
-    b = app.prepare_briefing(_req(contexts=("alpha",)), lambda: CONTEXTS, lambda: [raw])
+    b = app.prepare_briefing(_req(contexts=("alpha",)), lambda: CONTEXTS, lambda: [raw],
+                             source_lines=_matching_lines([raw]))
     d = b.to_dict()
     d["conflicts"].append("INJECTED")
     d["package"]["authoritative_sources"]["x"] = "INJECTED"
@@ -466,7 +492,8 @@ def test_source_error_from_the_package_loader_is_refused():  # RV-7 regression
     def broken():
         raise d.SourceError("cannot read packages")
 
-    _refusal(app.prepare_briefing(_req(contexts=("alpha",)), lambda: CONTEXTS, broken), "SOURCE_UNAVAILABLE")
+    _refusal(app.prepare_briefing(_req(contexts=("alpha",)), lambda: CONTEXTS, broken,
+                                  source_lines=_matching_lines([])), "SOURCE_UNAVAILABLE")
 
 
 # --- RV-4: malformed requests are refused, not crashed or mis-iterated --------------

@@ -83,7 +83,6 @@ def test_t1_clause_without_source_still_parses_as_before():  # regression (never
     assert [(c.label, c.text) for c in item.extract] == [(None, "Clause of D-1."), ("Not implied:", "Not implied: anything else.")]
 
 
-@RED
 def test_t1_clause_without_source_has_no_own_provenance_and_parses_as_before():
     d = _domain()
     item = d.parse_package(_package()).items[0]
@@ -92,7 +91,6 @@ def test_t1_clause_without_source_has_no_own_provenance_and_parses_as_before():
     assert [d.clause_provenance(item, c) for c in item.extract] == [item.provenance, item.provenance]
 
 
-@RED
 def test_t2_clause_with_a_source_carries_its_own_provenance():
     d = _domain()
     item = d.parse_package(_package(items=[_item_with_sourced_clause()])).items[0]
@@ -102,7 +100,6 @@ def test_t2_clause_with_a_source_carries_its_own_provenance():
     assert d.clause_provenance(item, item.extract[0]) == item.provenance
 
 
-@RED
 @pytest.mark.parametrize("source", [
     {"file": "docs/accepted.md", "line": 0, "commit": "def5678"},
     {"file": "docs/accepted.md", "line": True, "commit": "def5678"},
@@ -118,7 +115,6 @@ def test_t3_malformed_clause_source_is_a_malformed_package(source):
         d.parse_package(_package(items=[_item_with_sourced_clause(source=source)]))
 
 
-@RED
 def test_t3_malformed_clause_source_refuses_the_briefing():
     r = _prepare([_item_with_sourced_clause(source={"file": "x.md", "line": 0, "commit": "def5678"})], _lines_for())
     assert r.reason.value == "MALFORMED_PACKAGE"
@@ -126,14 +122,12 @@ def test_t3_malformed_clause_source_refuses_the_briefing():
 
 # --- T-4, T-5, T-6: the verbatim check -----------------------------------------------------
 
-@RED
 @pytest.mark.parametrize("line", ["Operative rule.", "- **Operative rule.** more", "x **Operative** rule. y"])
 def test_t4_text_at_the_cited_line_is_verbatim(line):
     d = _domain()
     assert d.check_clause("Operative rule.", line) is d.ExtractStatus.VERBATIM
 
 
-@RED
 @pytest.mark.parametrize("line", [
     "Operative rules.",            # one word altered
     "operative rule.",             # case is not normalised
@@ -146,20 +140,17 @@ def test_t5_altered_text_is_a_mismatch_never_fuzzy(line):
     assert d.check_clause("Operative rule.", line) is expected
 
 
-@RED
 def test_t5_mismatch_refuses_the_briefing_naming_item_clause_and_source():
     r = _prepare([_item_with_sourced_clause(text="Operative rules.")], _lines_for())
     assert r.reason.value == "EXTRACT_NOT_VERBATIM"
     assert "D-1" in r.message and "docs/accepted.md:77" in r.message and "def5678" in r.message
 
 
-@RED
 def test_t5_mismatch_in_an_item_clause_without_own_source_also_refuses():
     r = _prepare([_item("D-1")], _lines_for(item_line="Clause of D-1. Not implied: something else."))
     assert r.reason.value == "EXTRACT_NOT_VERBATIM"
 
 
-@RED
 def test_t6_source_absent_at_its_commit_refuses_as_source_unavailable():
     d = _domain()
     assert d.check_clause("Operative rule.", None) is d.ExtractStatus.SOURCE_UNAVAILABLE
@@ -169,7 +160,6 @@ def test_t6_source_absent_at_its_commit_refuses_as_source_unavailable():
     assert r.reason.value == "SOURCE_UNAVAILABLE" and "docs/accepted.md:77" in r.message
 
 
-@RED
 def test_verification_failure_of_git_itself_is_not_a_refusal():
     d = _domain()
 
@@ -179,7 +169,6 @@ def test_verification_failure_of_git_itself_is_not_a_refusal():
         _prepare([_item("D-1")], broken)
 
 
-@RED
 def test_only_critical_items_of_the_resolved_package_are_checked():
     lines = _lines_for()
     _prepare([_item("D-1"), _item("D-2", critical=False)], lines)
@@ -187,14 +176,12 @@ def test_only_critical_items_of_the_resolved_package_are_checked():
     assert all(c[2] == 1 for c in lines.calls)
 
 
-@RED
 def test_verification_is_required_never_silently_skipped():
     app = _application()
     with pytest.raises(TypeError):
         app.prepare_briefing(_req(contexts=("alpha",)), lambda: copy.deepcopy(CONTEXTS), lambda: [_package()])
 
 
-@RED
 def test_verify_extracts_reports_every_clause_in_order():
     d, app = _domain(), _application()
     pkg = d.parse_package(_package(items=[_item_with_sourced_clause(text="Operative rules.")]))
@@ -205,7 +192,6 @@ def test_verify_extracts_reports_every_clause_in_order():
 
 # --- T-7: output ----------------------------------------------------------------------------
 
-@RED
 def test_t7_json_carries_the_clauses_own_provenance_only_where_it_has_one():
     b = _prepare([_item_with_sourced_clause()], _lines_for())
     extract = b.to_dict()["critical"][0]["extract"]
@@ -213,7 +199,6 @@ def test_t7_json_carries_the_clauses_own_provenance_only_where_it_has_one():
     assert extract[1]["provenance"] == {"file": "docs/accepted.md", "line": 77, "commit": "def5678"}
 
 
-@RED
 def test_t7_markdown_shows_the_clause_source_where_it_differs_from_the_item():
     from ..adapters.briefing_output import render_markdown, to_strict_json_value
     b = _prepare([_item_with_sourced_clause()], _lines_for())
@@ -249,7 +234,6 @@ def test_t8_d210_delivers_the_direction_rule_from_the_accepted_text():
         assert c.provenance is not None and c.provenance.file != d210.provenance.file
 
 
-@RED
 def test_t9_every_clause_in_the_pilot_package_is_verbatim_in_git():
     from ..adapters.package_files import read_package_file
     d, app = _domain(), _application()
@@ -259,7 +243,6 @@ def test_t9_every_clause_in_the_pilot_package_is_verbatim_in_git():
     assert checks and bad == []
 
 
-@RED
 def test_git_adapter_reads_a_line_and_refuses_what_is_not_there():
     lines = _git_lines()
     head = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True,
@@ -282,7 +265,6 @@ def _dirty(rel):
 
 # --- T-10, T-11 -----------------------------------------------------------------------------
 
-@RED
 def test_t10_git_access_lives_only_in_an_adapter():
     pkg = Path(__file__).resolve().parents[1]
     for layer in ("domain", "application"):
@@ -292,7 +274,6 @@ def test_t10_git_access_lives_only_in_an_adapter():
     assert (pkg / "adapters" / "git_source_lines.py").exists()
 
 
-@RED
 def test_t11_same_package_and_commit_give_an_identical_briefing():
     a = json.dumps(_pilot().to_dict(), sort_keys=True, default=str)
     b = json.dumps(_pilot().to_dict(), sort_keys=True, default=str)
@@ -317,7 +298,6 @@ def _cli(tmp_path, monkeypatch, capsys, source_lines):
     return rc, out.out, out.err, [json.loads(x) for x in lines]
 
 
-@RED
 def test_cli_mismatch_is_a_recorded_refusal_exit_1(tmp_path, monkeypatch, capsys):
     rc, out, err, obs = _cli(tmp_path, monkeypatch, capsys,
                              FakeLines({("docs/record.md", "abc1234", 1): "Clause of D-one."}))
@@ -325,14 +305,12 @@ def test_cli_mismatch_is_a_recorded_refusal_exit_1(tmp_path, monkeypatch, capsys
     assert [o["reason"] for o in obs] == ["EXTRACT_NOT_VERBATIM"]
 
 
-@RED
 def test_cli_verbatim_clause_gives_the_briefing_exit_0(tmp_path, monkeypatch, capsys):
     rc, out, err, obs = _cli(tmp_path, monkeypatch, capsys,
                              FakeLines({("docs/record.md", "abc1234", 1): "- **Clause of D-1.**"}))
     assert rc == 0, err
 
 
-@RED
 def test_cli_git_not_runnable_is_a_boundary_error_exit_2_without_observation(tmp_path, monkeypatch, capsys):
     d = _domain()
 

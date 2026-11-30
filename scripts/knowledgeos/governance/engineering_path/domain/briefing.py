@@ -35,7 +35,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Any, Mapping
+from typing import Any, Mapping, Protocol
 
 MAX_CLAUSES = 3  # S2 contract §2.5, R-b
 
@@ -69,6 +69,12 @@ class RefusalReason(Enum):
     MISSING_PACKAGE = "MISSING_PACKAGE"
     MALFORMED_PACKAGE = "MALFORMED_PACKAGE"
     SOURCE_UNAVAILABLE = "SOURCE_UNAVAILABLE"
+    EXTRACT_NOT_VERBATIM = "EXTRACT_NOT_VERBATIM"   # EKS-110
+
+
+class VerificationUnavailable(Exception):
+    """EKS-110: the verbatim check itself could not run (e.g. git is not runnable).
+    A boundary error, never a refusal and never a skipped check: the caller fails closed."""
 
 
 def _copy(value: Any) -> Any:
@@ -149,17 +155,25 @@ class Refusal:
 
 
 @dataclass(frozen=True)
-class Clause:
-    text: str
-    label: str | None = None
-
-
-@dataclass(frozen=True)
 class Provenance:
     file: str
     line: int
     commit: str
     capacity_date: str | None = None
+
+
+@dataclass(frozen=True)
+class Clause:
+    text: str
+    label: str | None = None
+    provenance: Provenance | None = None   # EKS-110: its own source; None = the item's provenance
+
+
+def _clause_dict(c: Clause) -> dict[str, Any]:
+    out: dict[str, Any] = {"label": c.label, "text": c.text}
+    if c.provenance is not None:   # EKS-110: only where the clause has its own source
+        out["provenance"] = {"file": c.provenance.file, "line": c.provenance.line, "commit": c.provenance.commit}
+    return out
 
 
 @dataclass(frozen=True)
@@ -180,7 +194,7 @@ class Item:
 
     def to_dict(self) -> dict[str, Any]:
         out = _copy(self.fields)
-        out["extract"] = [{"label": c.label, "text": c.text} for c in self.extract]
+        out["extract"] = [_clause_dict(c) for c in self.extract]
         return out
 
 
@@ -283,6 +297,13 @@ def _text(raw: Mapping, key: str, where: str) -> str:
     return value
 
 
+def _parse_provenance(prov: Any, where: str, what: str) -> Provenance:
+    line = prov.get("line") if isinstance(prov, Mapping) else None
+    if not isinstance(line, int) or isinstance(line, bool) or line < 1:  # bool is an int (RV-9); lines start at 1 (NF-7)
+        raise MalformedPackage(f"{where}: {what} needs file, a line number of 1 or more, and commit")
+    return Provenance(_text(prov, "file", where), line, _text(prov, "commit", where), prov.get("capacity_date"))
+
+
 def _parse_item(raw: Any, index: int) -> Item:
     if not isinstance(raw, Mapping):
         raise MalformedPackage(f"decision #{index} is not a mapping")
@@ -291,12 +312,7 @@ def _parse_item(raw: Any, index: int) -> Item:
     critical = raw.get("critical")
     if not isinstance(critical, bool):
         raise MalformedPackage(f"{where}: 'critical' must be true or false")
-    prov = raw.get("provenance")
-    line = prov.get("line") if isinstance(prov, Mapping) else None
-    if not isinstance(line, int) or isinstance(line, bool) or line < 1:  # bool is an int (RV-9); lines start at 1 (NF-7)
-        raise MalformedPackage(f"{where}: provenance needs file, a line number of 1 or more, and commit")
-    provenance = Provenance(_text(prov, "file", where), line, _text(prov, "commit", where),
-                            prov.get("capacity_date"))
+    provenance = _parse_provenance(raw.get("provenance"), where, "provenance")
     extract_raw = raw.get("extract")
     if critical:
         if not isinstance(extract_raw, list) or not 1 <= len(extract_raw) <= MAX_CLAUSES:
@@ -308,7 +324,9 @@ def _parse_item(raw: Any, index: int) -> Item:
             label = c.get("label")
             if label is not None and not isinstance(label, str):
                 raise MalformedPackage(f"{where}: a clause label must be text")
-            clauses.append(Clause(_text(c, "text", where), label))
+            source = c.get("source")   # EKS-110: optional; validated exactly like item provenance
+            own = None if source is None else _parse_provenance(source, where, "a clause source")
+            clauses.append(Clause(_text(c, "text", where), label, own))
         extract, basis = tuple(clauses), _text(raw, "criticality_justification", where)
     else:
         if extract_raw not in (None, []):
@@ -346,6 +364,46 @@ def parse_package(raw: Any) -> Package:
         external_dependencies=_copy(raw.get("external_dependencies")),
         residuals_note=raw.get("residuals_note"), test_refs=_copy(raw.get("test_refs") or []),
         fields={k: _copy(v) for k, v in raw.items() if k != "decisions"})
+
+
+# --- verbatim check (EKS-110) --------------------------------------------------------
+
+VERBATIM_NORMALISATION = "Markdown bold markers (**) are removed from the source line; nothing else"
+
+
+class SourceLines(Protocol):
+    """Port: the text of one line of `file` at `commit` (1-based), or None when the
+    file, the line or the commit does not exist. Raises VerificationUnavailable when
+    it cannot look at all."""
+
+    def __call__(self, file: str, commit: str, line: int) -> str | None: ...
+
+
+class ExtractStatus(Enum):
+    VERBATIM = "VERBATIM"
+    MISMATCH = "MISMATCH"
+    SOURCE_UNAVAILABLE = "SOURCE_UNAVAILABLE"
+
+
+@dataclass(frozen=True)
+class ClauseCheck:
+    item_id: str
+    index: int            # 1-based position in the item's extract
+    provenance: Provenance
+    status: ExtractStatus
+
+
+def clause_provenance(item: Item, clause: Clause) -> Provenance:
+    """Where a clause is quoted from: its own source, else its item's provenance."""
+    return clause.provenance if clause.provenance is not None else item.provenance
+
+
+def check_clause(text: str, source_line: str | None) -> ExtractStatus:
+    """Exact substring match after the documented normalisation only. Never fuzzy:
+    case, whitespace and punctuation are compared as they are."""
+    if source_line is None:
+        return ExtractStatus.SOURCE_UNAVAILABLE
+    return ExtractStatus.VERBATIM if text in source_line.replace("**", "") else ExtractStatus.MISMATCH
 
 
 # --- scope resolution --------------------------------------------------------------

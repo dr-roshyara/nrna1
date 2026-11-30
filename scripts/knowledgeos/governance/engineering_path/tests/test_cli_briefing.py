@@ -92,6 +92,10 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(briefing_cli, "_new_id", lambda: FIXED_ID)
     monkeypatch.setattr(briefing_cli, "_head_commit", lambda root: FIXED_HEAD)
     monkeypatch.setattr(briefing_cli, "_now", lambda: FIXED_NOW)
+    # EKS-110: the synthetic package's one clause is verbatim at its cited line (the check
+    # itself is tested in test_extract_verification.py); every other line is absent
+    monkeypatch.setattr(briefing_cli, "_source_lines", lambda root: lambda f, c, n: (
+        "Clause of D-1." if (f, c, n) == ("docs/record.md", "abc1234", 1) else None))
     (tmp_path / "contexts.yaml").write_text(SCHEMA, encoding="utf-8")
     (tmp_path / "package.yaml").write_text(PACKAGE, encoding="utf-8")
     return tmp_path
@@ -618,6 +622,22 @@ LAUNCHER = Path(__file__).resolve().parents[1] / "eks_path.py"
 needs_dev_full = pytest.mark.skipif(not _os.path.exists("/dev/full"), reason="/dev/full is Linux-specific")
 
 
+def _git_cited(env, package=PACKAGE):
+    """EKS-110: a subprocess cannot use the monkeypatched source, so make `env` a real
+    throwaway git repository holding the cited line, and cite that commit."""
+    def git(*a):
+        return _subprocess.run(["git", "-C", str(env), "-c", "user.name=t", "-c", "user.email=t@example.invalid",
+                                "-c", "core.hooksPath=/dev/null", "-c", "commit.gpgsign=false", *a],
+                               capture_output=True, text=True, check=True).stdout.strip()
+    (env / "docs").mkdir(exist_ok=True)
+    (env / "docs" / "record.md").write_text("Clause of D-1.\n", encoding="utf-8")
+    git("init", "-q")
+    git("add", "docs/record.md")
+    git("commit", "-q", "-m", "record")
+    head = git("rev-parse", "HEAD")
+    (env / "package.yaml").write_text(package.replace("commit: 'abc1234'", f"commit: '{head}'"), encoding="utf-8")
+
+
 def _subprocess_run(env, *extra, stdout=None, preexec_fn=None):
     argv = [sys.executable, str(LAUNCHER), "briefing", "--schema", str(env / "contexts.yaml"),
             "--repo-root", str(env), "--package", str(env / "package.yaml"),
@@ -641,22 +661,26 @@ def test_small_refusal_to_a_full_disk_exits_2_and_records_output_failed(env):
 
 @needs_dev_full
 def test_small_briefing_to_a_full_disk_exits_2(env):
+    _git_cited(env)
     with open("/dev/full", "w") as full:
         proc = _subprocess_run(env, "--context", "alpha", stdout=full)
     assert proc.returncode == 2, proc.stderr
-    assert [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
+    assert [(o["event"], o["outcome"]) for o in observations(env)] == [
+        ("prepared", "briefing"), ("output_failed", "briefing")]
 
 
 @needs_dev_full
 def test_large_briefing_to_a_full_disk_exits_2(env):  # regression: the write itself fails
-    (env / "package.yaml").write_text(PACKAGE + "note: " + "x" * 60000 + "\n", encoding="utf-8")
+    _git_cited(env, PACKAGE + "note: " + "x" * 60000 + "\n")
     with open("/dev/full", "w") as full:
         proc = _subprocess_run(env, "--context", "alpha", stdout=full)
     assert proc.returncode == 2, proc.stderr
-    assert [o["event"] for o in observations(env)] == ["prepared", "output_failed"]
+    assert [(o["event"], o["outcome"]) for o in observations(env)] == [
+        ("prepared", "briefing"), ("output_failed", "briefing")]
 
 
 def test_successful_subprocess_briefing_exits_0_with_one_line(env):  # regression
+    _git_cited(env)
     proc = _subprocess_run(env, "--context", "alpha", stdout=_subprocess.PIPE)
     assert proc.returncode == 0 and _strict_loads(proc.stdout)["outcome"] == "briefing"
     assert [o["event"] for o in observations(env)] == ["prepared"]

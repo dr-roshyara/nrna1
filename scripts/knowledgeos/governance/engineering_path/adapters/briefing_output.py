@@ -104,10 +104,16 @@ def _non_text_keys(value: Any) -> list[str]:
     return []
 
 
-def _clauses(item: Mapping[str, Any]) -> list[str]:
+def _clauses(item: Mapping[str, Any], item_prov: Mapping[str, Any]) -> list[str]:
     lines = []
     for clause in item.get("extract") or []:
-        lines.append(f"> {_view(clause).get('text') if isinstance(_view(clause), Mapping) else clause}")
+        view = _view(clause)
+        lines.append(f"> {view.get('text') if isinstance(view, Mapping) else clause}")
+        own = _view(view.get("provenance")) if isinstance(view, Mapping) else None
+        # EKS-110: a clause quoted from elsewhere names its own source, right under it
+        if isinstance(own, Mapping) and (own.get("file"), own.get("line"), own.get("commit")) != (
+                item_prov.get("file"), item_prov.get("line"), item_prov.get("commit")):
+            lines.append(f"> (quoted from `{own.get('file')}:{own.get('line')}` at `{own.get('commit')}`)")
     return lines
 
 
@@ -138,7 +144,7 @@ def render_markdown(document: Mapping[str, Any]) -> str:
         prov = _view(item.get("provenance") or {})
         lines += [f"### {item.get('id')} ({item.get('kind')})", "",
                   f"Source: `{prov.get('file')}:{prov.get('line')}` at `{prov.get('commit')}`", "",
-                  *_clauses(item), "", f"Authority: {item.get('authority')}", ""]
+                  *_clauses(item, prov), "",f"Authority: {item.get('authority')}", ""]
         if _non_text_keys(raw_item):   # surfaced, never dropped silently (EKS-93, KF-4)
             lines += [f"_Fields with non-text keys (see the JSON output): {', '.join(_non_text_keys(raw_item))}_", ""]
     lines += [f"## By reference ({len(result['by_reference'])})", ""]

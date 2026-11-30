@@ -12,8 +12,9 @@ PRODUCT-INDEPENDENT. EKS ships no schema, package or observation location; a
 product passes its own (its npm script does). No default package exists.
 
 EXIT CODES (the engineering-path convention): 0 briefing · 1 refusal (incl. a
-recorded SOURCE_UNAVAILABLE for invalid source content) · 2 usage or boundary
-error (bad or non-UTF-8 arguments, pathological input, output not encodable for
+recorded SOURCE_UNAVAILABLE for invalid source content, and EKS-110's
+EXTRACT_NOT_VERBATIM; a cited line absent at its commit is SOURCE_UNAVAILABLE) ·
+2 usage or boundary error (git not runnable for the verbatim check; bad or non-UTF-8 arguments, pathological input, output not encodable for
 stdout, observation or output not writable) · 3 unexpected internal error (a bug:
 traceback on stderr, never presented as a refusal; EKS-91, EKS-92).
 
@@ -54,8 +55,9 @@ from pathlib import Path
 from typing import Any
 
 from ..application.briefing import prepare_briefing
-from ..domain.briefing import Briefing, Refusal, ScopeRequest
+from ..domain.briefing import Briefing, Refusal, ScopeRequest, SourceLines, VerificationUnavailable
 from .briefing_output import dumps_strict, render_markdown, to_strict_json_value
+from .git_source_lines import git_source_lines
 from .package_files import context_map_loader, package_loader
 from .repository_paths import PathRefused, to_repository_relative
 
@@ -71,6 +73,11 @@ def _new_id() -> str:
 
 def _now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def _source_lines(repo_root: Path) -> SourceLines:
+    """The verbatim check reads cited lines from git (EKS-110)."""
+    return git_source_lines(repo_root)
 
 
 def _head_commit(repo_root: Path) -> str:
@@ -230,7 +237,12 @@ def run(args: argparse.Namespace) -> int:
         sources = [str(p) for p in args.package]
         try:
             result = prepare_briefing(request, context_map_loader(args.schema),
-                                      package_loader([Path(p) for p in sources]))
+                                      package_loader([Path(p) for p in sources]),
+                                      source_lines=_source_lines(args.repo_root))
+        except VerificationUnavailable as exc:   # EKS-110: never a briefing with an unverified quote
+            print(f"error: extracts could not be verified ({exc}); boundary error, no briefing, no observation",
+                  file=sys.stderr)
+            return 2
         except RecursionError:  # EKS-91, HF-9: only loading and the use case mean "input too deep"
             print("error: input is too deeply nested to process (boundary error; no briefing, no observation)",
                   file=sys.stderr)
