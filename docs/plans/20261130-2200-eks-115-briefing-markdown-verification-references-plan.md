@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's approval** |
+| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 approved; Q-2 DEFERRED (authoritative_sources / external_dependencies are a separate future decision); Q-3 keep the "listed, not run" note.** IN PROGRESS. |
 | **Story** | `docs/knowledgeos/backlog/EKS-115-briefing-markdown-shows-verification-references.md` |
 | **Risk tier** | **R1** (EP-01-Light). Classifier, 2026-11-30, on `scripts/knowledgeos/governance/engineering_path/adapters/briefing_output.py` (R1), `tests/test_cli_briefing.py` (R1) and `developer_guide/eks_briefing/02_cli_and_observation.md` (R0). |
 | **Baseline** | EKS suite: 394 passed (after EKS-113) |

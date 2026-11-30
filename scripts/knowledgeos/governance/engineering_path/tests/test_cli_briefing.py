@@ -869,3 +869,77 @@ def test_non_strict_error_mode_with_exactly_encodable_output_succeeds(capsys, en
     fake.flush()
     assert rc == 0 and [o["event"] for o in observations(env)] == ["prepared"]
     assert _strict_loads(fake.buffer.getvalue().decode("utf-8"))["result"]["package"]["note"] == "Größe ≤ 5"
+
+
+# =====================================================================================
+# EKS-115 (audit RC-C): the instructed Markdown format shows the package's verification
+# references (`test_refs`; DEC-1 §7.4 item 9). They always reached the JSON; Markdown
+# dropped them. Plan: docs/plans/20261130-2200-eks-115-briefing-markdown-verification-references-plan.md
+# Stage 1 (RED) marked the defect tests strict xfail; stage 2 removes the markers.
+# =====================================================================================
+
+EKS115_RED = pytest.mark.xfail(strict=True, reason="EKS-115 RED: Markdown drops test_refs")
+VERIFICATION_HEADING = "## Verification references"
+LISTED_NOT_RUN = "Declared by the package; listed, not run."
+
+
+def _with_test_refs(env, block):
+    (env / "package.yaml").write_text(PACKAGE + block, encoding="utf-8")
+
+
+def _markdown(capsys, env):
+    rc, out, err = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0 and "Traceback" not in err
+    return out
+
+
+def _section(out):
+    start = out.index(VERIFICATION_HEADING)
+    nxt = out.find("\n## ", start + 1)
+    return out[start: nxt if nxt != -1 else len(out)]
+
+
+@EKS115_RED
+def test_t1_one_verification_reference_is_shown(capsys, env):
+    _with_test_refs(env, "test_refs:\n- tests/Architecture/AlphaIsolationTest.php\n")
+    section = _section(_markdown(capsys, env))
+    assert "## Verification references (1)" in section
+    assert "`tests/Architecture/AlphaIsolationTest.php`" in section
+    assert LISTED_NOT_RUN in section
+
+
+@EKS115_RED
+def test_t2_several_references_in_package_order_unaltered(capsys, env):
+    refs = ["tests/Z/LastAlphabeticallyTest.php", "tests/A/FirstTest.php", "tests/M/Ünïcode Test.php"]
+    _with_test_refs(env, "test_refs:\n" + "".join(f"- '{r}'\n" for r in refs))
+    section = _section(_markdown(capsys, env))
+    assert "## Verification references (3)" in section
+    positions = [section.index(f"`{r}`") for r in refs]
+    assert positions == sorted(positions)          # package order, not re-sorted
+
+
+@EKS115_RED
+def test_t3_no_references_is_stated_not_silent(capsys, env):
+    section = _section(_markdown(capsys, env))     # PACKAGE declares no test_refs
+    assert "## Verification references (0)" in section
+    assert "(none in this package)" in section
+
+
+@EKS115_RED
+def test_t4_a_single_string_value_is_one_entry_not_characters(capsys, env):
+    _with_test_refs(env, "test_refs: tests/Architecture/OnlyTest.php\n")
+    section = _section(_markdown(capsys, env))
+    assert "## Verification references (1)" in section
+    assert "tests/Architecture/OnlyTest.php" in section
+
+
+def test_t5_json_still_carries_test_refs_unchanged(capsys, env):  # regression: JSON was always complete
+    _with_test_refs(env, "test_refs:\n- tests/B.php\n- tests/A.php\n")
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 0
+    assert _strict_loads(out)["result"]["package"]["test_refs"] == ["tests/B.php", "tests/A.php"]
+
+
+def test_t6_refusal_markdown_has_no_verification_section(capsys, env):  # regression
+    rc, out, _ = run(capsys, env, "--path", "src/Gamma/X.php", "--format", "markdown")
+    assert rc == 1 and VERIFICATION_HEADING not in out

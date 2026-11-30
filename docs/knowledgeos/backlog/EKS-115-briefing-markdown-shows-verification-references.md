@@ -4,7 +4,7 @@
 - **Source:** EKS operational effectiveness review (`docs/eks/evaluation/20261130-eks-operational-effectiveness-review.md`, RC-C, CONFIRMED).
 - **Principal:** RC-C is the next repair in the accepted sequence; story and plan only.
 - **Class:** EKS implementation, Python, TDD. Risk tier **R1**. Plan: `docs/plans/20261130-2200-eks-115-briefing-markdown-verification-references-plan.md`.
-- **Status:** **PLAN AWAITING PRINCIPAL APPROVAL.** Nothing is implemented.
+- **Status:** **APPROVED (Principal, 2026-11-30); Q-2 deferred; Q-3 note kept. IN PROGRESS.**
 
 ## Problem (evidence)
 - **Upstream: present.**
