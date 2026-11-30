@@ -4,7 +4,7 @@
 - **Source:** EKS operational effectiveness review (`docs/eks/evaluation/20261130-eks-operational-effectiveness-review.md`, RC-A, CONFIRMED). The EKS session reproduced it.
 - **Principal:** the audit was accepted as the basis for a bounded repair phase. RC-A comes first; story and plan only.
 - **Class:** EKS implementation, Python, TDD. Risk tier **R1** (classifier). Plan: `docs/plans/20261130-2100-eks-113-classifier-directory-arguments-plan.md`.
-- **Status:** **APPROVED (Principal, 2026-11-30): option A; retrospective authorised (read-only, historical rules where reconstructable). IN PROGRESS.**
+- **Status:** **APPROVED (Principal, 2026-11-30): option A; retrospective authorised (read-only, historical rules where reconstructable). IMPLEMENTED** (RED `b0575f719`, GREEN `8aef98b0a`, guide `98eef7c24`); **review ACCEPT; retrospective: no missing approval; awaiting Principal acceptance.** Follow-up: EKS-114 (backlog).
 
 ## Problem (evidence)
 - `npm run engineering-path:classify` matches each argument as a literal path. A **directory** argument therefore misses every rule written for the files inside it (`app/Services/Voting/**`, `app/Contexts/*/Domain/**`) and falls to the catch-all `app/**` (R1), **with no warning**. Reproduced 2026-11-30:

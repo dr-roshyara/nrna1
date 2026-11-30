@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30): option A; tests first; retrospective (§6) authorised as a separate read-only workstream.** IN PROGRESS.<br>**Refinement to §6 (Principal):**<br>• compare against the rules **in force at the time** of each original classification, where reconstructable; otherwise label the comparison "current-rule retrospective";<br>• keep possible vs confirmed under-tiering, and possible vs confirmed missing approvals, as distinct findings;<br>• a tier difference alone is not evidence that an approval was bypassed. |
+| **Status** | **APPROVED (Principal, 2026-11-30): option A; tests first; retrospective (§6) authorised as a separate read-only workstream.** **IMPLEMENTED; reviewed ACCEPT; awaiting Principal acceptance.**<br>**Refinement to §6 (Principal):**<br>• compare against the rules **in force at the time** of each original classification, where reconstructable; otherwise label the comparison "current-rule retrospective";<br>• keep possible vs confirmed under-tiering, and possible vs confirmed missing approvals, as distinct findings;<br>• a tier difference alone is not evidence that an approval was bypassed. |
 | **Story** | `docs/knowledgeos/backlog/EKS-113-classifier-refuses-directory-arguments.md` |
 | **Risk tier** | **R1** (EP-01-Light). Classifier, 2026-11-30, on `scripts/knowledgeos/governance/engineering_path/adapters/repository_paths.py`, `adapters/cli.py`, `tests/test_cli_classify.py` (R1) and `developer_guide/engineering_path/` (R0). These are file arguments, which is exactly what this story enforces. |
 | **Baseline** | EKS suite: 382 passed |
@@ -47,7 +47,9 @@ Synthetic fixtures under `tmp_path` (the EKS-71 convention). T-7 alone reads the
   - **T-7** reads the real `pks/` rules, so it became a **recorded verification command**, not an EKS test. EKS tests never read a product's rules (EKS-71; `test_cli_classify.py` header). Result: `app/Services/Voting` and `app/Contexts/Membership/Domain` are refused; files keep R3 and R2.
   - **Design detail:** the check is a **separate function, not part of the shared `to_repository_relative`**, because `eks:briefing --path` legitimately names directories. Verified: the briefing still runs on a directory (exit 0), and its pilot tests use a directory path.
 - [ ] CLAUDE.md L1 text: **no change needed.** It already says "name the files you intend to change". Recorded, not edited.
-- [ ] Independent read-only review; stop at the Principal.
+- [x] Independent read-only review: **ACCEPT**, no conditions (`docs/eks/evaluation/20261130-eks-113-independent-review.md`). Low findings and the separate symlink under-tiering path (F-4) → **EKS-114** (backlog, not authorised).
+- [x] Retrospective (§6): **no under-tiering of changed files, no missing approval**. One directory-based tier existed (EKS-108 Track B), and it did not govern any work (`docs/eks/evaluation/20261130-eks-113-retrospective-directory-classifications.md`).
+- **Stopped at the Principal for acceptance.**
 
 ## 5. Risks
 | # | Risk | Mitigation |
