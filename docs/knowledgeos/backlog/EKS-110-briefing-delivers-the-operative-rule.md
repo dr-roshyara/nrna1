@@ -6,7 +6,9 @@
 - **Status:** **IMPLEMENTED; REVIEWED (ACCEPT WITH CONDITIONS); AWAITING PRINCIPAL ACCEPTANCE** (2026-11-30).
   - Plan approved 2026-11-30.
   - Commits: RED `9fe6438aa` · GREEN `3f6b5d7a2` · content `231e6f579` · guide `990148a67`.
-  - Independent review: `docs/eks/evaluation/20261130-eks-110-independent-review.md`, with findings F-1 … F-8, all **open**. Remediation needs authorisation.
+  - Independent review: `docs/eks/evaluation/20261130-eks-110-independent-review.md`, with findings F-1 … F-8.
+  - Correction round 1 (authorised by the Principal, 2026-11-30): F-1 … F-4, F-7 and F-8 closed. Focused re-review: **ACCEPT** (`docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md`). N-1 and N-2 are open and optional.
+  - **Awaiting the Principal's final acceptance.**
 
 ## Problem (evidence)
 - **The failure.** In EKS-108 the briefing selected the right decision, **D-210**, but delivered only its build-gate clauses (3) and (6). The rule that decided the task — *"Communication and Deliberation never read Membership: they receive standing through Organisation"* — lives in the accepted text D-210 accepts (M-TDD-01 rev 4 :76–77) and in CR-02:37 (ACCEPTED, D-161). It was never delivered, and the implementer had to rediscover it with about 10 tool calls.

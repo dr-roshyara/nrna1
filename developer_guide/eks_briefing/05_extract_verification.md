@@ -102,5 +102,10 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q -p no
 ## Traceability
 - Story: `docs/knowledgeos/backlog/EKS-110-briefing-delivers-the-operative-rule.md`
 - Plan: `docs/plans/20261130-1000-eks-110-briefing-operative-rule-plan.md`
-- Commits: RED `9fe6438aa` · GREEN `3f6b5d7a2` · package content `231e6f579` (pilot revision 3.6)
+- Commits:
+  - RED `9fe6438aa` · GREEN `3f6b5d7a2` · package content `231e6f579` (pilot revision 3.6) · guide `990148a67`.
+  - Correction round 1: RED `eb82852da`.
+  - The GREEN **code is in `7dd1e6fac`**. That is a concurrent session's PublicDigit docs commit, which swept in the staged files, so `git log`/`git blame` on `adapters/git_source_lines.py` show it. Its intended message is in the empty commit `f4dfb169f`.
+  - Package F-2 and guide: `aa105a900`.
+- Reviews: `docs/eks/evaluation/20261130-eks-110-independent-review.md` (ACCEPT WITH CONDITIONS) · `docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md` (ACCEPT)
 - Evidence: EKS-108 (D-210 delivered without its operative rule)
