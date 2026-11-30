@@ -1,6 +1,6 @@
 # PBDIGIT-433: S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot)
 
-**Status:** `AUTHORISED — plan Rev 2.1 approved (D-457); implementation test-first, not started` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** `AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 authorised and in progress` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 ## Why
 A party joins PublicDigit with its existing member register. The competent organ attests one exact register package and its validation snapshot (D-387). S-5 turns that attested package into Organisation person records and attested memberships, add-only. Without it, no organisation has members, and the newsletter (S-7) has no audience.

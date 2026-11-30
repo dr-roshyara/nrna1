@@ -6,7 +6,7 @@
 | **Read first** | **every session (Session A and Session B) starts by reading this file and the register** (MEMORY rule, 2026-11-18). |
 | **Updating** | §0 is regenerated automatically (`.claude/scripts/development-status-sync.php`, Stop hook). **The other sections are written by hand at the end of every session**, following register §4. |
 | **Authority** | **none.** It decides nothing. The decision record (`docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md`), the backlog and the evidence folders win where they differ. |
-| **Last updated** (manual sections) | 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. (Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced) |
+| **Last updated** (manual sections) | 2026-11-30, Session A: §D S-5 row and Phase 2 checklist (S-5 steps, frozen order), remaining-slices table corrected (S-3, S-4 accepted); change log. (Before: 2026-11-27, Session A: §D "Phase 1 minimum working capability tracker (D-411)" added; change log. Earlier: 2026-11-18, PBDIGIT-388 done; register created; sections A–G introduced.) |
 
 **Eight different states, never merged:**
 - architecture accepted;
@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `1b74aa122` (2026-11-27): docs(knowledgeos): §8.111 corrected after C116's settlement (W9 rework), index row, C117 step-8 record; ready for W's step-1 dispatch (no story applies) |
-| Commits | 486 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 28 (count only) |
-| Next free decision number | D-439 |
-| Backlog items | 270: open 167 · done 65 · other 38 |
+| HEAD | `3a2e86cc1` (2026-11-30): docs(eks): EKS-113 story and plan — risk classifier refuses directory arguments (audit RC-A); option A refuse like EKS-75; retrospective read-only assessment defined, not run; R1; awaiting approval (EKS-113) |
+| Commits | 220 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 39 (count only) |
+| Next free decision number | D-460 |
+| Backlog items | 284: open 174 · done 71 · other 39 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -80,6 +80,7 @@
 
 | Item | Where it stands | Next |
 |---|---|---|
+| **S-5 Organisation import coordinator** (PBDIGIT-433; branch `organisation/s5-thin-import-coordinator`, worktree `../nrna1-s5`) | **Implementing, step by step; development and test only; nothing merged.** Plan Rev 2.1 approved (D-457).<br>**Accepted steps:**<br>• Step 1: JCS, fingerprints, identifiers (D-458).<br>• Step 2: package, snapshot, row rules (D-459).<br>• Step 3.0: lock premise. Step 3.1: submission.<br>• Step 3.2: Organisation's import store, append-only, atomic, fingerprints recomputed on read (`f3077531d`; **D-460**).<br>**Step 3.3** (run lock and minimum run lifecycle) **authorised (D-460), in progress, test-first.** | 3.3 → Principal review → 3.4 (holdings from Organisation's own person records) → 3.5 (Step 3 close-out) → plan Steps 4 to 9: attestation reads and pre-checks; execution with write-ahead intents and the cumulative report; guards; PostgreSQL end-to-end incl. crash recovery; evidence; independent review; Principal acceptance. **The roadmap is frozen: no new discovery rounds (Principal, 2026-11-30).** Follow-up PBDIGIT-439 (NUL, not authorised) |
 | **Identity I-4** (PBDIGIT-349) | **ACCEPTED for development and test (D-365, 2026-11-26) and merged** (`b8f9ff667`): a signed-in person bound to an organisation can enter it and acts there under that organisation's own reference (R-1); merged-Person bindings; Platform's real bindings check; `MyOrganisations`. One AI review (same model family, not human): READY WITH NON-BLOCKING NOTES. **Not production** (PI-17b open; D-244 (4), D-327 C-1 … C-3) | PBDIGIT-412 test hardening (not authorised); later Identity steps (I-5 … I-7, PI gates) need a plan and a go; R-1 consumers (Membership M-S1) belong to D-351 step 2 |
 | **Organisation calendar PL-13 P1** | **ACCEPTED for development and test (D-394) and merged** (`bef21b3a6`; implementation `4a1d60008`, review `73ccca30a`). After the merge: full Architecture suite 401, **only the 4 known failures**, the 72 database-backed tests included. Not production | follow-ups R-2, R-3; P2 and P3 **not authorised** |
 | **First working journey: decisions** | **D-383 … D-386** (DM-4, DM-1; I-6 and DM-6 in principle) and **D-387 … D-391** (A-1 … A-5: attestation scope; import only adds; Organisation coordinates; statute determination; registrar self-designation under safeguards) and **D-392** (PDR-1: the member number is an organisation-local attribute of Organisation's person record; held when unreliable; no merging) **recorded**. **Plan approved, S-1 go (D-393).** **S-1 (G-1, the founding-registrar recording-authority adapter) ACCEPTED for development and test (D-395) and merged** (`8eb3aab7b`; commits `a309af40a`, `85da16815`; not bound; guide `governance/21`). After the merge: Architecture 403, **only the 4 known failures**; Governance Organisational and S-1 149 OK. S-2a … S-7 are not authorised | follow-ups F-4, F-5, F-6; the member-number uniqueness and reuse policy and the held-row resolver (before S-3 and S-5); **C-1** (pilot and its risk acceptance) before I-6; the next slice's go |
@@ -130,11 +131,21 @@
 - [ ] S-6c, S-6e implemented → the registrar signs in (A-2) and the organisation has a "today"
 
 **Phase 2: the minimum membership journey**
-- [ ] **Membership dependency audit:** challenge S-3, S-4 and S-5 (and their gates S-2b, GB-4, GB-5 / MEM-12) against the minimum journey; change dependencies only through recorded decisions
-- [ ] S-3 (organisation person record, member number, contacts), only the scope the audit confirms; plan, go
-- [ ] S-4 (`RecordAttestedMembership`); plan, go
-- [ ] S-5 (import), only the path the audit confirms; plan, go
-- [ ] Membership recording and acquisition verified
+- [x] **Membership dependency audit** done (D-438); GB-4 accepted (D-444); S-6e accepted (D-454); B0 accepted (D-456)
+- [x] S-3 (organisation person record, member number, contacts) **ACCEPTED (D-448)**, merged `509256d3b`
+- [x] S-4 (`RecordAttestedMembership`) **ACCEPTED (D-441)**, merged `60ce8d932`
+- [ ] **S-5 (import, PBDIGIT-433): in progress.** The order is the approved plan's (§13), frozen:
+  - [x] design and plan Rev 2.1 (D-457)
+  - [x] Step 1 (D-458) · Step 2 (D-459)
+  - [x] Step 3.0 · Step 3.1 · Step 3.2 (D-460)
+  - [ ] **Step 3.3** run lock and minimum run lifecycle (authorised, D-460; in progress)
+  - [ ] Step 3.4: member-number holdings from Organisation's own person records
+  - [ ] Step 3.5: Step 3 close-out
+  - [ ] Step 4: attestation reads and pre-checks (C-1, GB-4, dates). **The lock is taken BEFORE the pre-checks.**
+  - [ ] Step 5: execution (rows a–d, write-ahead S-4 intents, mapping tables) and the cumulative report
+  - [ ] Steps 6 to 8: tripwires and guards; PostgreSQL end to end incl. races and crash recovery; faults, regression, guide, evidence
+  - [ ] Step 9: independent implementation review → Principal acceptance → merge → main-tree verification
+- [ ] Membership recording and acquisition verified (the end of S-5)
 
 **Phase 3: the Newsletter (S-7, epic PBDIGIT-406; Communication context, new)**
 - [ ] R1 requirements frozen (member-targeted sending; no campaign or marketing suite) → EP-01 plan → approval
@@ -183,9 +194,9 @@
 | Slice | Scope | Status | Waits for |
 |---|---|---|---|
 | S-2b | G-5 standing determination | NOT AUTHORISED | S-1 |
-| S-3 | Organisation person record and contacts; `IssueReference`; persistence | NOT AUTHORISED | PL-13 P1 (done); shares a persistence path with P2 (**no order decided**) |
-| S-4 | Membership `RecordAttestedMembership` | NOT AUTHORISED | S-2a-2 (done); **PL-13 P3 delivered** |
-| S-5 | Organisation import coordinator (package, snapshot, execution, resumption, report, held rows) | NOT AUTHORISED | S-2a-2, GB-4, S-2b (termless rows), S-3, S-4, MEM-12 |
+| S-3 | Organisation person record and contacts; `IssueReference`; persistence | **ACCEPTED, dev/test (D-448)**, merged `509256d3b` | — |
+| S-4 | Membership `RecordAttestedMembership` | **ACCEPTED, dev/test (D-441)**, merged `60ce8d932` | — |
+| S-5 | Organisation import coordinator (thin scope D-455: one package and snapshot, validation, execution, report; held rows reported only) | **AUTHORISED, implementing (D-457).** Steps 1, 2 and 3.0 to 3.2 done (3.2 accepted, D-460); Step 3.3 in progress; not merged | prerequisites met (GB-4, S-3, S-4, S-6e; S-2b and MEM-12 no longer prerequisites, D-442) |
 | S-6 | I-6 + Platform founding step 6 (registrar's first sign-in) + D-416 | **Plan APPROVED (D-429).** **S-6a implemented** in a worktree (`2417ce763`; review pending). **S-6d authorised**, not started. S-6c and S-6e are in Rev 2 | S-6a review; GB-1 (for S-6c); Q-1 (for S-6e) |
 | S-7 | Newsletter R1 | NOT AUTHORISED | S-5, S-6, PL-13 P3, `sendNewsletter` |
 | G-2 / G-3 (conditional) | D-391 self-designation safeguard / claims officer | NOT AUTHORISED | only if needed |
@@ -316,6 +327,15 @@
   - ~~PBDIGIT-340 says "not committed"~~ **corrected 2026-11-22** (PBDIGIT-400): removal `955380667`, guard `754144edb`; acceptance still pending.
 
 ## I. Change log (newest first; history, not rewritten)
+
+- **2026-11-30 (Session A): S-5 status brought up to date; the remaining roadmap frozen (the Principal: no new discovery rounds; finish the steps behind evidence gates).**
+  - **Status:** Steps 1, 2 and 3.0 to 3.2 done; 3.2 accepted (D-460); Step 3.3 (run lock, minimum run lifecycle) authorised and in progress.
+  - **Correcting stale rows:** S-3 (D-448) and S-4 (D-441) shown as accepted; the dependency audit (D-438) ticked.
+  - **The remaining order is the plan's §13:** 3.3 → 3.4 holdings → 3.5 close-out → Step 4 attestation and pre-checks, **lock before pre-checks** → Step 5 execution and report → Steps 6 to 9.
+  - **Two corrections to an external progress note, recorded here:**
+    - "3.5" is Step 3's close-out, not the execution coordinator;
+    - no completion percentage is claimed. The foundation is built; the execution half (Steps 4 to 9, Step 5 the largest) remains.
+  - New follow-up PBDIGIT-439 (NUL refusal; not authorised).
 
 - **2026-11-29 (Session B): PBDIGIT-431, frontend requirements for the minimum capability** (`docs/publicdigit/frontend/2026-11-29-frontend-requirements-minimum-capability.md`): screens for Newsletter R1 (write and send; opt-out), the root Forum R1 (read, post, the moderation minimum, per D-445) and, conditionally, "My membership". **Your questions:** Q-1 (is "My membership" in the minimum target? It is not in D-442's order) and Q-2 (does the registrar import through a screen or a command?). Documentation only; nothing authorised.
 - **2026-11-29 (Session B): Session B's scope narrowed to the minimum capability (Principal: "it is only to complete the minimal capability"; D-423).** Non-target frontend work paused (PBDIGIT-364, design-system adoption; Election already deferred). Frontend tasks inside the target wait for their slices: M-S1 (PROPOSED), S-7 Newsletter R1, the root-level Forum. Nothing authorised for Session B today.

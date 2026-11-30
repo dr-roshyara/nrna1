@@ -4,8 +4,8 @@
 *Sources: `docs/publicdigit/implementation-roadmap.md` (the register: status, owner, dependencies) and `docs/publicdigit/backlog/` (stories).*
 *To change an item, change its source. The register and the decision record win over this view.*
 
-**Register:** 106 rows: 93 open · 13 finished (not listed).
-**Backlog:** 165 open stories.
+**Register:** 107 rows: 94 open · 13 finished (not listed).
+**Backlog:** 175 open stories.
 
 ## 1. Waiting for the Principal (decision, go, review or acceptance)
 
@@ -53,7 +53,6 @@
 | ID | Capability | Owner | Status | Depends on | Backlog |
 |---|---|---|---|---|---|
 | ID-01 | Canonical Person and the platform-context person reference (G-0) | Identity | `IMPLEMENTED_AWAITING_TESTS` | — | PBDIGIT-346 G-0 |
-| MX-03 | Frontend baseline: shell, colours, translations, accessibility | Frontend | `IN_PROGRESS` | — | PBDIGIT-361, 363, 364, 380 (accepted D-329), 381 (done), 392 (accepted D-334), 393 (implemented), 394 (blocked: needs a backend field; decision), 396 (finding, decision needed) |
 | QA-01 | Legacy security findings (committees, invitations, debug routes) | Platform | `IN_PROGRESS` | — | PBDIGIT-368, 383 |
 
 ## 3. Blocked, or needing analysis or design first
@@ -113,17 +112,19 @@
 | QA-12 | Forum-journey boundary guards: a narrow, listed exception for Organisation's C1/C2 consumption (S4 entry); Deliberation and Communication reference neither Membership nor the legacy `members` table, in any layer (S5, S6 entry) | Architecture | `PLANNED_NOT_AUTHORISED` | ORG-01, FOR-01, COM-01 | PBDIGIT-398 |
 | QA-13 | Record synchronisation: commit D-337 … D-340; correct the stale Identity and Governance status rows; correct the PBDIGIT-355 and 340 labels; track or explain the untracked review files; enter the Principal's [PA] answers | Project governance (Session A holds the files) | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-400 |
 | QA-14 | Failed database COMMIT leaves the connection's transaction level open (Governance; Membership to confirm); availability only, integrity safe | Governance + Membership (Infrastructure) | `PLANNED_NOT_AUTHORISED` | — | PBDIGIT-399 |
+| PL-15 | Governance's 4 organisation migrations (`400100` … `400400`) missing from the unsigned approval manifest | Platform / Governance | `PLANNED_NOT_AUTHORISED` | PL-05 | PBDIGIT-414 |
 
 ### Rows without a recognised status (fix the register)
 
 - MEM-13: Legacy membership / fee / application code: disposition
+- MX-03: Frontend baseline: shell, colours, translations, accessibility
 
 ## 4. Open backlog stories
 
 | Story | Title | Status |
 |---|---|---|
 | PBDIGIT-158 | The adjudication issuance marker comes back two hours shifted after persistence | 🔴 OPEN — NOT AUTHORISED FOR IMPLEMENTATION |
-| PBDIGIT-209 | A membership fee payment cannot be recorded: the service writes columns the table does not have | 🔴 OPEN — defect, runtime-confirmed |
+| PBDIGIT-209 | A membership fee payment cannot be recorded: the service writes columns the table does not have | 🟡 IMPLEMENTED ( cad6ec552 ); independent review ACCEPT WITH CONDITIONS; closure records done (2026-11-30); awaiting Principal acceptance |
 | PBDIGIT-210 | Participant import fails on the roles its own template offers | 🔴 OPEN — defect, runtime-confirmed |
 | PBDIGIT-211 | Scheduled jobs see no tenant data: annual fees, overdue marking, renewal reminders and voter-cache flushing silently do nothing | 🔴 OPEN — production-code defect; root cause runtime-confirmed in the test environment (probe against nrna_test ; the live production environment was not tested) |
 | PBDIGIT-212 | The election timeline pages return 403 to every user, chief officers included | 🔴 OPEN — production-code defect, runtime-confirmed in the test environment (Gate probe against nrna_test ; the live production environment was not tested) |
@@ -258,22 +259,30 @@
 | PBDIGIT-379 | Two false signals in engineering automation (post-commit R2; guide reminder on `app//*.md`) | OPEN (first filed by mistake under the taken ID PBDIGIT-375 in 434924346 , renumbered here; found 2026-11-16 by Session A during the S2-6c preflight) |
 | PBDIGIT-382 | Unknown `/api/v1` paths answer 500; `OrganisationEntryHttpTest` depends on test order | OPEN (found 2026-11-17 by Session A in the PBDIGIT-368 S-8 slice) |
 | PBDIGIT-383 | Security findings found during the D-279 retirement (outside D-279's scope) | Status (current, 2026-11-17): OPEN |
-| PBDIGIT-384 | Member geography screen fails with a TypeError (pre-existing) | OPEN (found 2026-11-17 by Session A during the S-13 verification) |
 | PBDIGIT-385 | Membership S2 follow-up proof obligations P-O-1 … P-O-5 | OPEN (created 2026-11-18 under D-287) |
 | PBDIGIT-386 | the legacy migration that waives unpaid fees (F-1) | Status (2026-11-18, D-289): OPEN |
 | PBDIGIT-387 | a legacy migration creates a table named `false` (F-2) | Status (2026-11-18, D-289): OPEN |
 | PBDIGIT-389 | Governance S3-1: organs, offices, appointments, tenure and AuthorityCheck by the actual office holder | IN PROGRESS (created 2026-11-18) |
 | PBDIGIT-39 | The IP vote limit is applied to demo elections, and has no safe default for real ones | ✅ Defect A (demo exemption) FIXED AND VERIFIED 2026-08-06 — authorised by the Product Owner (*"if this ip restriction is used in Demo, then we need to remove it"*) |
-| PBDIGIT-394 | The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`) | BLOCKED (2026-11-19): the needed server-supplied data does not exist; stopped per the Principal's option B condition |
-| PBDIGIT-396 | Live ballot findings: the "up to N" rule is shown but "exactly N" is enforced; the error does not say "select or Skip" | OPEN (found 2026-11-19 by Session B while rewriting the vote specs, PBDIGIT-393) |
+| PBDIGIT-394 | The Election architecture guard flags `StateMachinePanel.vue` (lifecycle constant combined with `&&`) | DEFERRED: OUT OF SCOPE (Principal, 2026-11-29: "election is out of scope") , consistent with D-146 (Election and Voting are outside the minimum package) |
 | PBDIGIT-399 | a failed database COMMIT leaves Governance's transaction level open for the rest of that request or job attempt | DONE: ACCEPTED by the Principal 2026-11-23 for development and test (with the limitations below), committed together with this text |
 | PBDIGIT-40 | The voting completion page has never worked | OPEN — not authorised |
 | PBDIGIT-400 | synchronise the project records with the committed code (decision record, status file, backlog labels) | IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) |
-| PBDIGIT-434 | Product context map: Identity, Organisation, Platform, ReferenceGeography entries plus a completeness architecture test (reclassified from EKS-112; plan `docs/plans/20261130-2000-eks-112-context-map-four-contexts-plan.md`) | ✅ ACCEPTED (Principal, 2026-11-30); reviews `…/2026-11-30-pbdigit434-independent-implementation-review.md`, `…/2026-11-30-pbdigit434-records-correction-review.md` |
-| PBDIGIT-435 | Context-map completeness test: possible hardening (duplicate `code_path`; non-normal paths), deferred from PBDIGIT-434 review F-5 | OPEN — recorded only, not authorised |
 | PBDIGIT-41 | Demo provisioning has two paths and the documented one is broken | OPEN — not authorised |
+| PBDIGIT-415 | Legacy members cannot be loaded as domain Members (no `personal_info`, no membership type) | INVESTIGATED 2026-11-27: awaiting a Principal decision (report: docs/publicdigit/reviews/2026-11-27-pbdigit-415-legacy-member-reconstitution-investigation.md ) |
+| PBDIGIT-417 | The renewal-reminder job references a mailable that does not exist | OPEN — recorded only; not authorised |
 | PBDIGIT-42 | Define the semantics of `overlay_influence_chain` (audit schema) | OPEN — decision required |
+| PBDIGIT-424 | Records correction after the Membership dependency audit (documentation only) | NEW (created 2026-11-27 by Session A; authorised by D-438 (Q-M5) ) |
+| PBDIGIT-428 | Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded | ✅ DONE (2026-11-28): the gate is decided as D-445 (M-1 = b posting in the minimum target; M-2 = a the moderation minimum only; M-3 = b one slice); records corrections routed to PBDIGIT-424 items 13–17; no implementation authorised |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |
+| PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | OPEN — recorded only, not authorised |
+| PBDIGIT-432 | 15 pre-existing failures in the full isolated PostgreSQL suite (order-dependent Platform routing tests and one timing budget) | OPEN — recorded only, not authorised |
+| PBDIGIT-433 | S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot) | AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 authorised and in progress |
+| PBDIGIT-435 | context-map completeness test, possible hardening (deferred from PBDIGIT-434 review F-5) | OPEN — recorded only, not authorised |
+| PBDIGIT-436 | one membership fee payment creates three Income rows (and a hold on the PBDIGIT-209 migration) | OPEN — not authorised |
+| PBDIGIT-437 | event listeners are registered more than once platform-wide (`withEvents(discover: [])` falls back to discovery) | OPEN — not authorised |
+| PBDIGIT-438 | two parallel capabilities record a membership fee payment; the legacy one never feeds the fee-paid projection | OPEN — recorded only, not authorised |
+| PBDIGIT-439 | S-5: refuse NUL characters in register package rows at the Domain boundary | OPEN — recorded only, not authorised |
 | PBDIGIT-47 | A voter is sent to the organisation page during a live election | ✅ FIXED AND BROWSER-VERIFIED 2026-08-06/07 — closed by PBDIGIT-58B as designed (commits 2343b783 , b6e16a04 ) |
 | PBDIGIT-49 | Voter eligibility has two homes, and `PBDIGIT-35` named the wrong one | OPEN — not authorised |
 | PBDIGIT-50 | Election times are not converted to the viewer's timezone | OPEN — not authorised |
