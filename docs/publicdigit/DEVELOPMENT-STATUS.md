@@ -52,11 +52,11 @@
 | Fact | Value |
 |---|---|
 | Branch | `election-flow-updated` |
-| HEAD | `3a2e86cc1` (2026-11-30): docs(eks): EKS-113 story and plan — risk classifier refuses directory arguments (audit RC-A); option A refuse like EKS-75; retrospective read-only assessment defined, not run; R1; awaiting approval (EKS-113) |
-| Commits | 220 ahead of `origin/election-flow-updated` |
-| Uncommitted changes | 39 (count only) |
-| Next free decision number | D-460 |
-| Backlog items | 284: open 174 · done 71 · other 39 |
+| HEAD | `340641886` (2026-11-30): docs(eks): EKS-99 Q1 decision document independent review recorded verbatim (REVISE: 1 BLOCKING, 6 MAJOR, 4 MINOR); story status synced; stopped for the Principal (EKS-99) |
+| Commits | 249 ahead of `origin/election-flow-updated` |
+| Uncommitted changes | 40 (count only) |
+| Next free decision number | D-461 |
+| Backlog items | 285: open 175 · done 71 · other 39 |
 <!-- AUTO-STATUS:END -->
 
 ## C. Status by bounded context
@@ -80,7 +80,7 @@
 
 | Item | Where it stands | Next |
 |---|---|---|
-| **S-5 Organisation import coordinator** (PBDIGIT-433; branch `organisation/s5-thin-import-coordinator`, worktree `../nrna1-s5`) | **Implementing, step by step; development and test only; nothing merged.** Plan Rev 2.1 approved (D-457).<br>**Accepted steps:**<br>• Step 1: JCS, fingerprints, identifiers (D-458).<br>• Step 2: package, snapshot, row rules (D-459).<br>• Step 3.0: lock premise. Step 3.1: submission.<br>• Step 3.2: Organisation's import store, append-only, atomic, fingerprints recomputed on read (`f3077531d`; **D-460**).<br>**Step 3.3** (run lock and minimum run lifecycle) **authorised (D-460), in progress, test-first.** | 3.3 → Principal review → 3.4 (holdings from Organisation's own person records) → 3.5 (Step 3 close-out) → plan Steps 4 to 9: attestation reads and pre-checks; execution with write-ahead intents and the cumulative report; guards; PostgreSQL end-to-end incl. crash recovery; evidence; independent review; Principal acceptance. **The roadmap is frozen: no new discovery rounds (Principal, 2026-11-30).** Follow-up PBDIGIT-439 (NUL, not authorised) |
+| **S-5 Organisation import coordinator** (PBDIGIT-433; branch `organisation/s5-thin-import-coordinator`, worktree `../nrna1-s5`) | **Implementing, step by step; development and test only; nothing merged.** Plan Rev 2.1 approved (D-457).<br>**Accepted steps:**<br>• Step 1: JCS, fingerprints, identifiers (D-458).<br>• Step 2: package, snapshot, row rules (D-459).<br>• Step 3.0: lock premise. Step 3.1: submission.<br>• Step 3.2: Organisation's import store, append-only, atomic, fingerprints recomputed on read (`f3077531d`; **D-460**).<br>**Step 3.3** (run lock and minimum run lifecycle) **implemented test-first (`494fd4fcd`; evidence 11)**; awaiting review. | independent review of 3.3 → Principal decision → 3.4 (holdings from Organisation's own person records) → 3.5 (Step 3 close-out) → plan Steps 4 to 9: attestation reads and pre-checks; execution with write-ahead intents and the cumulative report; guards; PostgreSQL end-to-end incl. crash recovery; evidence; independent review; Principal acceptance. **The roadmap is frozen: no new discovery rounds (Principal, 2026-11-30).** Follow-up PBDIGIT-439 (NUL, not authorised) |
 | **Identity I-4** (PBDIGIT-349) | **ACCEPTED for development and test (D-365, 2026-11-26) and merged** (`b8f9ff667`): a signed-in person bound to an organisation can enter it and acts there under that organisation's own reference (R-1); merged-Person bindings; Platform's real bindings check; `MyOrganisations`. One AI review (same model family, not human): READY WITH NON-BLOCKING NOTES. **Not production** (PI-17b open; D-244 (4), D-327 C-1 … C-3) | PBDIGIT-412 test hardening (not authorised); later Identity steps (I-5 … I-7, PI gates) need a plan and a go; R-1 consumers (Membership M-S1) belong to D-351 step 2 |
 | **Organisation calendar PL-13 P1** | **ACCEPTED for development and test (D-394) and merged** (`bef21b3a6`; implementation `4a1d60008`, review `73ccca30a`). After the merge: full Architecture suite 401, **only the 4 known failures**, the 72 database-backed tests included. Not production | follow-ups R-2, R-3; P2 and P3 **not authorised** |
 | **First working journey: decisions** | **D-383 … D-386** (DM-4, DM-1; I-6 and DM-6 in principle) and **D-387 … D-391** (A-1 … A-5: attestation scope; import only adds; Organisation coordinates; statute determination; registrar self-designation under safeguards) and **D-392** (PDR-1: the member number is an organisation-local attribute of Organisation's person record; held when unreliable; no merging) **recorded**. **Plan approved, S-1 go (D-393).** **S-1 (G-1, the founding-registrar recording-authority adapter) ACCEPTED for development and test (D-395) and merged** (`8eb3aab7b`; commits `a309af40a`, `85da16815`; not bound; guide `governance/21`). After the merge: Architecture 403, **only the 4 known failures**; Governance Organisational and S-1 149 OK. S-2a … S-7 are not authorised | follow-ups F-4, F-5, F-6; the member-number uniqueness and reuse policy and the held-row resolver (before S-3 and S-5); **C-1** (pilot and its risk acceptance) before I-6; the next slice's go |
@@ -138,7 +138,7 @@
   - [x] design and plan Rev 2.1 (D-457)
   - [x] Step 1 (D-458) · Step 2 (D-459)
   - [x] Step 3.0 · Step 3.1 · Step 3.2 (D-460)
-  - [ ] **Step 3.3** run lock and minimum run lifecycle (authorised, D-460; in progress)
+  - [x] **Step 3.3** run lock and minimum run lifecycle (D-460; `494fd4fcd`). **Awaiting the independent read-only review and the Principal's decision.**
   - [ ] Step 3.4: member-number holdings from Organisation's own person records
   - [ ] Step 3.5: Step 3 close-out
   - [ ] Step 4: attestation reads and pre-checks (C-1, GB-4, dates). **The lock is taken BEFORE the pre-checks.**

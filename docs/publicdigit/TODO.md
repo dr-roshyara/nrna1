@@ -277,7 +277,7 @@
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |
 | PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | OPEN — recorded only, not authorised |
 | PBDIGIT-432 | 15 pre-existing failures in the full isolated PostgreSQL suite (order-dependent Platform routing tests and one timing budget) | OPEN — recorded only, not authorised |
-| PBDIGIT-433 | S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot) | AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 authorised and in progress |
+| PBDIGIT-433 | S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot) | AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 implemented (494fd4fcd), awaiting review |
 | PBDIGIT-435 | context-map completeness test, possible hardening (deferred from PBDIGIT-434 review F-5) | OPEN — recorded only, not authorised |
 | PBDIGIT-436 | one membership fee payment creates three Income rows (and a hold on the PBDIGIT-209 migration) | OPEN — not authorised |
 | PBDIGIT-437 | event listeners are registered more than once platform-wide (`withEvents(discover: [])` falls back to discovery) | OPEN — not authorised |
