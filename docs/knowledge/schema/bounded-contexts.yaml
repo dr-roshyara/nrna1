@@ -1,6 +1,9 @@
 # Engineering Knowledge Hub — controlled vocabulary: bounded contexts
 # Source of truth for the `bounded_context` frontmatter field.
-# Mirrors the real bounded contexts in app/Contexts/ (+ root app/Domain/Election) and `global`.
+# Maps the bounded contexts in app/Contexts/ (+ root app/Domain/Election) and `global`.
+# A folder under app/Contexts/ that is deliberately left unmapped is listed, with its open
+# decision, in tests/Architecture/BoundedContextMapCompletenessTest.php (PBDIGIT-434), which
+# fails when this map and app/Contexts/ drift apart.
 # knowledge-lint validates `bounded_context` against the keys below.
 version: 1
 
@@ -75,3 +78,25 @@ contexts:
     description: Cross-context events, value objects, orchestration.
     code_path: app/Contexts/Shared
     maturity: foundation
+
+  # PBDIGIT-434: the four unambiguous contexts of EKS-102 proposal rev 3.1 §2.1; descriptions
+  # from the ratified baseline §3 (D-214), shortened only. No maturity is recorded (none stated).
+  identity:
+    label: Identity
+    description: "Platform identity: Person (registered people only), Account, login address, authentication, sessions, account lifecycle, PersonRef issuance and resolution, claims, bindings."
+    code_path: app/Contexts/Identity
+
+  organisation:
+    label: Organisation
+    description: "The organisation's people and structure: organisation-local person records and profiles; affiliations and capacities (User, Member, Worker, Guest); units; belonging and placement; workspace grants; case grants once recorded locally. Decides no right (K-4); does not own membership truth (D-103)."
+    code_path: app/Contexts/Organisation
+
+  platform:
+    label: Platform
+    description: "Organisations as tenants: organisation registry, database locator, platform status and schemaState, service-operation grant records, D-170 pending case-grant records."
+    code_path: app/Contexts/Platform
+
+  reference-geography:
+    label: Reference Geography
+    description: "The shared official map: official reference units (ReferenceUnitId, minted once, never reused), revisions, approvals; its own stewardship roles. Release [DEF] (D-147)."
+    code_path: app/Contexts/ReferenceGeography
