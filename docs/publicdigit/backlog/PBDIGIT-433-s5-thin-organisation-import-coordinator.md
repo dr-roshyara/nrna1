@@ -1,0 +1,39 @@
+# PBDIGIT-433: S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot)
+
+**Status:** `PLANNED_NOT_AUTHORISED — scoped (D-455); tactical design next` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+
+## Why
+A party joins PublicDigit with its existing member register. The competent organ attests one exact register package and its validation snapshot (D-387). S-5 turns that attested package into Organisation person records and attested memberships, add-only. Without it, no organisation has members, and the newsletter (S-7) has no audience.
+
+## What (scope D-455)
+- **One package, one validation snapshot**, submitted in-process for the synthetic pilot (no production entry point).
+- **Fingerprints:** package and snapshot fingerprints computed with **RFC 8785 (JCS)**, owned by Organisation, recomputed and verified against the one cited attesting part (D-398, D-397). Conflicting attestations of the package are refused (GB-4, D-403).
+- **Validation** of each row into the snapshot's outcomes (D-388; correspondence by member number per D-392, D-413): Importable, Refused, Importable but projected lapsed, Held, Already recorded.
+- **Execution** of the snapshot's Importable rows only (D-387: fewer, never more or different):
+  1. the S-3 person record, with the row's member number and **contact email**;
+  2. Identity's R;
+  3. S-4 `RecordAttestedMembership`, with an idempotency key from (package, row) and a recording date ≤ the organisation's `today()` (D-441 (3)).
+- **A report:** per-row outcomes, including held and "changed since attestation". Re-running is idempotent.
+
+## Not in scope
+- Held-row resolution by the founding registrar (D-414): a later slice.
+- Resumption machinery beyond idempotent re-run.
+- A page, upload (PI-16), command or job.
+- S-2b (termless rows stay "no term recorded").
+- MEM-12, S-7, K-4; production.
+
+## Acceptance (when authorised)
+- Test-first.
+- Unit tests, and PostgreSQL tests on the isolated harness (positive isolation gate), including two-organisation isolation.
+- The Organisation PostgreSQL directory run explicitly.
+- Planted faults with evidence.
+- Architecture guards: published-language listings (D-408); the S-3 and S-4 caller tripwires changed deliberately; no cross-context persistence.
+- A developer guide, an independent review, and the Principal's acceptance.
+
+## Progress
+- [x] Canonical-discovery inventory (`docs/publicdigit/architecture/reviews/2026-11-30-s5-canonical-discovery-inventory.md`, `84ea54751`)
+- [x] Scope decided (D-455)
+- [ ] Tactical design plan (EP-01) → independent review → the Principal's decisions and approval
+- [ ] Implementation test-first → review → acceptance → merge
+
+**Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.
