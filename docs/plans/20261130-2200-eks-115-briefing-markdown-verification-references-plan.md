@@ -46,9 +46,11 @@ The Markdown briefing, the format agents are instructed to use, carries the pack
 | T-8 | Mutation | removing the section makes T-1, T-2 and T-3 fail |
 
 ## 5. Task checklist (after approval)
-- [ ] RED: T-1 … T-4 (strict xfail), T-5 and T-6 green; commit.
-- [ ] GREEN: D-1 … D-3; full suite; T-7 command recorded; T-8; commit.
-- [ ] Developer guide `developer_guide/eks_briefing/02_cli_and_observation.md`: the Markdown sections list; index row; commit.
+- [x] RED `5b11fc22e`: T-1 … T-4 strict xfail; T-5 and T-6 green (396 passed, 4 xfailed).
+- [x] GREEN `a7fa9ee82`: D-1 … D-3; 400 passed.
+  - **T-7:** the real pilot package lists its 10 `test_refs`, including `MembershipLedgerIsolationTest.php` (observation written to /tmp).
+  - **T-8 mutant** (section removed): T-1 … T-4 fail and T-5/T-6 pass. A first attempt patched only `briefing_output`; the CLI imports `render_markdown` by name, so the mutant must be applied to the CLI's reference (done).
+- [x] Developer guide `02_cli_and_observation.md`: a new decisions row; index row 02 updated.
 - [ ] Independent read-only review; stop at the Principal.
 
 ## 6. Risks
