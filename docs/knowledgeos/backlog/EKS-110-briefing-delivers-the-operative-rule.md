@@ -7,7 +7,7 @@
   - Plan approved 2026-11-30.
   - Commits: RED `9fe6438aa` · GREEN `3f6b5d7a2` · content `231e6f579` · guide `990148a67`.
   - Independent review: `docs/eks/evaluation/20261130-eks-110-independent-review.md`, with findings F-1 … F-8.
-  - Correction round 1 (authorised by the Principal, 2026-11-30): F-1 … F-4, F-7 and F-8 closed. Focused re-review: **ACCEPT** (`docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md`). N-1 and N-2 are open and optional.
+  - Correction round 1 (authorised by the Principal, 2026-11-30): F-1 … F-4, F-7 and F-8 closed. Focused re-review: **ACCEPT** (`docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md`). N-1 and N-2 are non-blocking and recorded as backlog item **EKS-111** (not authorised).
   - **Awaiting the Principal's final acceptance.**
 
 ## Problem (evidence)

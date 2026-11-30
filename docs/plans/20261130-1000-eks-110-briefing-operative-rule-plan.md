@@ -86,7 +86,7 @@ Authorised: F-1, F-2, F-3, F-4, F-7, F-8 of the independent review. Tests first;
   - In-memory mutants are caught: the prefix check, the final newline and the work-tree check.
   - The closed-stdout subprocess test now gets a throwaway repo, so it still tests the stdout boundary.
 - [x] Package F-2 and guide F-3/F-4/F-7/F-8: `aa105a900`.
-- [x] Focused independent read-only review: **ACCEPT**. F-1 … F-4, F-7 and F-8 are CLOSED. New findings N-1 (note) and N-2 (low) are open and optional; N-3 (low) is closed by the guide's Traceability line. Recorded verbatim in `docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md`. **Stopped at the Principal for final acceptance.**
+- [x] Focused independent read-only review: **ACCEPT**. F-1 … F-4, F-7 and F-8 are CLOSED. New findings N-1 (note) and N-2 (low) are non-blocking and recorded as backlog **EKS-111**; N-3 (low) is closed by the guide's Traceability line. Recorded verbatim in `docs/eks/evaluation/20261130-eks-110-correction-round-1-focused-review.md`. **Stopped at the Principal for final acceptance.**
 
 **Not done (constraint):** converting the package's short ids to full ids would be an unrelated package correction. Short ids remain safe through F-3's resolution check, and an ambiguous id fails closed.
 
