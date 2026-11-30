@@ -1,0 +1,10 @@
+# C154 (S0563–S0564): window notes (administration; pilot S-1)
+
+*Section: §8.148. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md (dispositions). Generated: CHECK-REPORT.md (`window_checks.py`), STAGE-TIMES.md (`window_times.py`, with STAGE-EVENTS.tsv as the boundary log), the copy list and briefs (template by script).*
+
+- **Window:** two sources, 2,626 lines (W3 cap 4,000); each started when opened and closed after it was read whole. S0565 (1,781) would pass the cap and opens C155. Read and drafted during C153's review (W9); §8.147 cited as a draft.
+- **Similarity (K9):** S0563 0.7% (S0562); S0564 0.4% (S0397).
+- **Earlier-use search before drafting:** g1's U and "not attested" (§9.18 L69–70, L200); CON-0271 ("shown only if forced"); the reasons list (§9.18 L202); closed-world for authority, no falsity for evidence (§8.135 C1); typed absence (§8.40 C1; §8.120 C3; §2.8 via §8.141 C1); §8.142 C1 and C2; the transition map (§9.20 L80) and Th3; stored transitions (§8.131 C1); §8.143 C1; ewdr (§9.18 L112); T9-16 (b); Q1 (§9.10); T9-21 with I-7; §8.89 C4; §8.126 C1; §8.137 C3; §8.142 C3; §8.144 C3; §8.147 (draft).
+- **Open questions and forks (W10), checked against the draft:** all independent. Reached as input, in prose: T9-15 (C1, C3), the closed-world question (C1, settled home §8.135 C1), F13 (C1, defaults; the kernel list), F15 (C2), T9-21 with I-7 (C3), T0-07 (C3, the lifecycle axis). Not reached: item 3 (ii), T9-26, T9-27, D-05, T10-11, F24, F36, F37, T9-03, T9-04, G7, T9-13, T9-14, F6, F9, F12, T10-21, T9-08.
+- **Project-rule influence (D-T1):** none. S0564 is about the estate's adjudication process (C-15, two sessions, a sealed second corpus); recorded as estate records only.
+- **Pilot line:** applied E-2 (8.148.2 reconstruction before claims, no book homes in it), S-1 (administration here), A-1 (CHECK-REPORT.md: R1 0, R2 tier A/B/C 0, Q 20/20, M 46/0, T 0), S-2 (stage boundaries logged in STAGE-EVENTS.tsv; this file and W10 hand-written); deviations: P-3 not applied (same session); W9 overlap with C153's review.
