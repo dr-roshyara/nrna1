@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30): option A; tests first; retrospective (§6) authorised as a separate read-only workstream.** **IMPLEMENTED; reviewed ACCEPT; awaiting Principal acceptance.**<br>**Refinement to §6 (Principal):**<br>• compare against the rules **in force at the time** of each original classification, where reconstructable; otherwise label the comparison "current-rule retrospective";<br>• keep possible vs confirmed under-tiering, and possible vs confirmed missing approvals, as distinct findings;<br>• a tier difference alone is not evidence that an approval was bypassed. |
+| **Status** | **APPROVED (Principal, 2026-11-30): option A; tests first; retrospective (§6) authorised as a separate read-only workstream.** **COMPLETE: ACCEPTED BY THE PRINCIPAL (2026-11-30); retrospective accepted; EKS-114 stays unauthorised backlog.**<br>**Refinement to §6 (Principal):**<br>• compare against the rules **in force at the time** of each original classification, where reconstructable; otherwise label the comparison "current-rule retrospective";<br>• keep possible vs confirmed under-tiering, and possible vs confirmed missing approvals, as distinct findings;<br>• a tier difference alone is not evidence that an approval was bypassed. |
 | **Story** | `docs/knowledgeos/backlog/EKS-113-classifier-refuses-directory-arguments.md` |
 | **Risk tier** | **R1** (EP-01-Light). Classifier, 2026-11-30, on `scripts/knowledgeos/governance/engineering_path/adapters/repository_paths.py`, `adapters/cli.py`, `tests/test_cli_classify.py` (R1) and `developer_guide/engineering_path/` (R0). These are file arguments, which is exactly what this story enforces. |
 | **Baseline** | EKS suite: 382 passed |
