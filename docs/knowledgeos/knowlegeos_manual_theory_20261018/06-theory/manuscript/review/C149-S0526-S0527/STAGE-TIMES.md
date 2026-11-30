@@ -7,7 +7,7 @@
 | W10 dependency record, open forks included, before the window | 2026-11-29T21:16Z | 2026-11-29T21:16Z (`W10-DEPENDENCY.md`, `99ccc495c`) |
 | Reading (S0526's start to S0527's close; `close_source.py` events; during C148's step 1, W9) | see START-TIMES (S0526, S0527) | 2026-11-29T21:16Z (READ-LOG) |
 | Drafting (W9) | 2026-11-29T21:17Z | 2026-11-29T21:19Z |
-| Rework (W9, after C148's settlement) | – | – |
+| Rework (W9, after C148's settlement `b2d3bb010`) | after the C148 settlement commit `b2d3bb010` (minute not recorded) | 2026-11-30T00:46Z |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
@@ -27,3 +27,7 @@
 
 ## Source similarity (K9)
 - S0526 0.9% (S0524); S0527 0.7% (S0523).
+
+## Rework (after C148's settlement)
+- C148 W-01, W-02, W-03, W-04, W-07, W-08 and W-22 (c) applied; S0527 L247–265 and S0526 L409 routed. Quotations 31 by script, 28 match and three by hand. Section length 123 lines.
+- *Correction:* the drafting notes' "29 quotations" and "121 lines" were taken at draft.

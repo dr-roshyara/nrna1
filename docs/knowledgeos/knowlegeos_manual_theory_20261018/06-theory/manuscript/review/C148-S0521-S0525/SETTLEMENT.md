@@ -8,7 +8,7 @@
 
 **W's deviation (A6):** one listing of `chapter_08/`, filtered to `^08.121-`, to find an allowed file. Disclosed; nothing depends on it.
 
-**Timing:** the step-2 harness time, 12,117,911 ms for steps 1 and 2 together, spans an evening's gap; it is recorded as measured, not decomposed.
+**Timing:** the step-2 harness time, 12,117,911 ms for steps 1 and 2 together, is recorded as measured; how much of it was review work is not known from the records.
 
 ## Dispositions
 
