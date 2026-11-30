@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0528–S0570, fixed before the run (2026-11-30). Columns: term_id, term, forms (regex, case-insensitive), definition home.
+T01	entitlement (S0562's sense)	\bentitlements?\b	§8.147 C2 (entitlement by reasons and evidence, a homonym of the book's authorization by grant)
+T02	reliance	\breliance\b	§9.18.4 (withdrawal of reliance, ewdr, purpose-scoped; restoration, erst); §8.148 C3 (reliance kept apart from truth)
+T03	retraction	\bretract(ion|ions|ed|s|ing)?\b	§8.148 C3 (retraction not a stored status: withdrawal and revocation are kinds of entry); §8.150 C2 (the estate's W:C-15, retraction/withdrawal representation)
+T04	reconstructible snapshot	\bsnapshots?\b	§8.148 C2; §8.149 C2 (in form, given recorded versions, except after a recorded loss; T10-11)
+T05	substrate	\bsubstrates?\b	§8.149 C2 ("store the substrate", agreed for what is stored, Th3); §8.148 C2 (substrate and regime, in direction)
+T06	polar assessment	\bpolar\b	§8.149 C2 (only polar assessments as producers' entries; G8, §9.18 L180)
+T07	kinds of unknown	\bkinds? of unknown\b	§8.148 C1 (in form with U and "not attested"; a blocked default with no counterpart)
+T08	typed absence	\btyped absences?\b	§8.40 (typed absence, the missing-reason vocabulary for F); §8.134 C3
+T09	finite representation, implicit belief	\bimplicit beliefs?\b|\bfinite representations?\b	§8.149 C1 (in form with a finite record and Req's core answers, within Th1's scope)
+T10	capacity	\bcapacit(y|ies)\b	§8.145 C3 (capacity as a participant's property, no counterpart; no knowledge defined); §8.147 C1 ("capacity is not knowledge", the line's own withdrawal)
+T11	status ladder	\bstatus ladders?\b|\bthe ladder\b	§8.145 C3 (by recorded acts, agreed with A1); §8.146 C1 (the act rule in part; the order not stated)
+T12	measure	\bmeasures?\b	§8.150 C1 (a measure in the critique's sense is countably additive; g1 is not one [Int]; no single score, §8.126 C1)
