@@ -38,3 +38,44 @@ Knowledge needs logged: 15 (N1–N15) in `knowledge-needs.md`. Briefings: 2 (`br
 ## Net judgement
 
 EKS added **one decisive piece of governance knowledge** (D-331), which I would otherwise have missed and which reshaped two open questions. It added one confirming piece (D-289). It contributed nothing to the technical discovery, which made up most of the work. Its path scoping does not fit legacy-code stories, and that is exactly where D-331 matters most. The value lay in governance recall, not in engineering knowledge.
+
+---
+
+# Implementation stage (resumed 2026-11-30 ~17:00 UTC, after the Principal's answers Q1–Q7)
+
+Needs logged in this stage: N16–N23, plus the Principal's answers P1–P7. **No new `eks:briefing` call was made.** The path set only shrank (`EventServiceProvider` dropped). The one context-resolvable path, the migration, is unchanged. Reclassification is required only when the paths change materially.
+
+## Where EKS helped during implementation
+- **Indirectly, through D-331.** The Principal's answers to Q2 and Q3 settled the shape of the fix: repair the legacy path and keep the legacy event. Those questions existed only because the planning-stage briefing surfaced D-331. That governance decision still constrained what I did and did not change. For example, I did not make the legacy path emit the domain `FeePaid`.
+- Nothing else. None of the eight implementation-stage needs (N16–N23) was answered by a briefing:
+  - the exception type;
+  - migration style;
+  - manifest coverage in tests;
+  - whether the UUID write blocks the payment;
+  - the triple Income rows;
+  - the failing test with its own listener;
+  - the developer-guide format;
+  - whether to re-brief.
+
+  They were answered by reading code, by running tests, or by the Principal.
+
+## Where it was silent
+- On everything the GREEN step revealed:
+  - the `incomes.user_id` bigint-vs-UUID failure inside the payment transaction (the actual Q5 evidence);
+  - the **triple** `Income` creation;
+  - a test that re-implements the old listener and fails in its own closure.
+
+  These are legacy Finance/Membership seams outside any `code_path` (gap G-5), so silence is the expected behaviour, not a malfunction. But it means EKS gave no help with the riskiest part of the work.
+- On repository conventions an implementer needs constantly: migration style, exception conventions, developer-guide layout. EKS is not designed for these, and it did not pretend to be.
+
+## Misleading or late
+- **Not misleading.**
+- **"Late" does not quite apply.** The briefing is a planning-time artefact. During implementation it was neither consulted nor needed again. Its one valuable item had already been converted into Principal decisions.
+- **Its value in this story was front-loaded:** one item at planning time, reused through the decisions.
+
+## Net (whole pilot)
+- EKS was decisive once, on governance recall (D-331).
+- It confirmed once (D-289).
+- It was absent for the technical work in both stages.
+- About 29 of the 31 logged needs (N1–N23 with sub-answers) were answered without EKS. That count is mine and approximate.
+- The practical lesson for a legacy-code story: the briefing is worth running for its governance items, even when it can only be scoped to an adjacent context path. Its plan line should never be read as covering the files actually changed.

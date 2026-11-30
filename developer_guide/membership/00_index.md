@@ -50,6 +50,7 @@ The ratified Membership architecture is implemented slice by slice under
 | 41 | [S2-6b-2: executing held exclusions on their date; D-205's second exception; execution vs cancellation (D-270)](41_s2_6b2_executing_held_exclusions.md) | 2026-11-16; implemented test-first; not wired in production (needs the Organisation calendar) |
 | 42 | [S2-6c: grouped renewals (all or nothing) and atomic annulment (D-177 C-3, D-273 … D-275)](42_s2_6c_grouped_renewals_and_atomic_annulment.md) | 2026-11-17; S2-6c-1 implemented test-first; S2-6c-2 next |
 | 43 | [S2 accepted, not production-ready (D-287)](43_s2_accepted_rules_and_production_readiness.md) | 2026-11-18; acceptance with conditions; no code change |
+| 47 | [Recording a fee payment on the legacy pay route again (PBDIGIT-209)](47_pbdigit209_membership_payment_persistence.md) | 2026-11-30; legacy defect fix (D-331), test-first; additive migration, no manifest entry; not committed, not accepted |
 
 **Acceptance (2026-11-02, PO):** Slice 0 (`PBDIGIT-258`) and Slice 1a (`PBDIGIT-259`) **accepted**. C-1 G3 first **deferred** for V-2 (guide 09), then **accepted with explicit residual risks** the same day, after the V-2 fix and the W0 clean-copy run (`docs/publicdigit/membership/evidence/2026-11-02-w0-clean-copy/`). Slice 2a (`PBDIGIT-271`) **accepted with explicit residual risks** on 2026-11-02, after an independent review of the committed hardening.
 

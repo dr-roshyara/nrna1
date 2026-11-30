@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **PROPOSED — awaiting the Principal's approval. Nothing implemented.** Approval applies to this plan, not to the story request (EP-01 step 4). |
+| **Status** | **APPROVED (Principal, 2026-11-30, answers Q1–Q7, R2) → IMPLEMENTED test-first, not committed, awaiting EP-02 completion review and acceptance.** Not authorised: production migration, any dev/prod database change, manifest approval/signing, deploy, push/merge. |
 | **Story** | `docs/publicdigit/backlog/PBDIGIT-209-membership-fee-payment-cannot-be-recorded.md` (OPEN, not authorised for implementation) |
 | **Epic** | `PBDIGIT-EPIC-02` Membership Management |
 | **Author** | implementation engineer (AI session), 2026-11-30 |
@@ -143,6 +143,25 @@ COMPLETE:
 - **Q6 — AC vs PBDIGIT-322.** Two `MembershipPaymentServiceTest` cases fail on `members_fees_status_check` because the test arranges `fees_status = 'pending'`; the effective constraint appears to be the original enum (`paid/unpaid/partial/exempt`), not the conversion's list (the conversion skips when a same-named constraint exists, `2026_04_19_000001…:103-112`). This is PBDIGIT-322's defect (whose own inference assumed the opposite constraint). Accept "209 done" with those 2 cases explicitly excluded until PBDIGIT-322?
 - **Q7 — currency source (minor).** The controller passes a hard-coded `'EUR'` although the fee carries its currency. Leave as is (out of scope, recommended) or take the fee's currency?
 
+### 8a. Principal's answers (2026-11-30, received via the coordinator)
+
+| Q | Decision |
+|---|---|
+| Q1 | Option A: add `currency`, `payment_reference`, `income_id` via an additive migration. |
+| Q2 | Repair the existing legacy payment path as a critical defect fix under D-331. |
+| Q3 | Use the existing `MembershipFeePaid` event contract. |
+| Q4 | No manifest entry is created by the engineer; production stays blocked until separately authorised. |
+| Q5 | The duplicate listener registration and the UUID→integer write may be fixed **only if a test demonstrates** they prevent the authorised payment from succeeding; otherwise leave and document. |
+| Q6 | The two PBDIGIT-322-related failing tests may be excluded from completion, documented with evidence. |
+| Q7 | Keep `'EUR'`; document the limitation. |
+
+Effect on the plan: G3 became conditional. Test evidence showed the UUID→integer write blocks every payment, so the listener was fixed. It did not show the duplicate registration blocking the payment, so `EventServiceProvider` was **not** changed (it is removed from the changed paths; tier stays R2 through the migration).
+
+### 8b. New questions arising from implementation (for the Principal)
+
+- **Q8 — triple Income rows.** One payment now creates **3** `Income` rows (`MemberPaymentIntegrationTest::test_concurrent_payment_prevents_duplicate_income_records`: "Failed asserting that 3 matches expected 1"). Two registrations are explicit (`EventServiceProvider.php:50-54`, `:84`); the third is not traced. The payment itself succeeds, so Q5 does not authorise a fix. Before this story no payment succeeded, so the overstated income could not occur; **after it, Finance income for membership fees is overstated ×3**. Authorise a fix in 209, or a separate story?
+- **Q9 — a test's own listener.** `MemberPaymentIntegrationTest::test_event_listener_creates_income_record` fails with SQLSTATE 22P02 inside the test's **own** closure (`:152-165`, writes the UUID into `incomes.user_id`). Changing it means editing an existing test's arrange code. Not done. Authorise, or move it to the test-drift stories (PBDIGIT-167/208)?
+
 ## 9. Discovered work outside this story (to become backlog items after approval — not created in this session)
 
 - Duplicate registration of `CreateIncomeForMembershipFee`; `incomes.user_id` bigint vs users UUID (if not taken into 209 under Q5).
@@ -152,12 +171,21 @@ COMPLETE:
 
 ## 10. Progress
 
-- 2026-11-30: EP-03 readiness review done; risk tier R2; briefings 1 (refused) and 2 (membership) obtained; plan written. **Awaiting approval. No code or test changed.**
+- 2026-11-30: EP-03 readiness review done; risk tier R2; briefings 1 (refused) and 2 (membership) obtained; plan written.
+- 2026-11-30: Principal approved with Q1–Q7 (§8a). Implementation:
+  - **RED:** new `MembershipFeePaymentBusinessStateTest` 2/2 failing (missing `currency`). Baseline of `--filter='Payment|Income|Finance|FeeStatus|MembershipFee|FeePaid'` taken (64 failing tests incl. the new 2).
+  - **G1 (migration only):** 22 failing in the five payment classes. New cause, SQLSTATE 22P02 `insert into "incomes" (… "user_id" …)` with a UUID → payment rolled back (the Q5 evidence). The fail-closed test hit `membership_payments_recorded_by_foreign` (organisation id as recorder) — the secondary fault, demonstrated.
+  - **G2 + G3 (service fail-closed recorder; listener `user_id` → null):** five payment classes → 4 failing: 2 × PBDIGIT-322 (excluded, Q6), 2 × Integration (Q8, Q9). `MembershipFeeControllerPayTest` 9/9, `MembershipPaymentMigrationTest` 5/5, `MembershipFeePaymentBusinessStateTest` 2/2, `MembershipPaymentServiceTest` 8/10, `MemberPaymentIntegrationTest` 6/8.
+  - **V2:** neighbouring filter → 34 failing, **0 new**, 30 fixed versus baseline. Architecture: `MembershipElectionBoundaryTest`, `LaravelBootIsGuardedTest`, `GovernanceFiledDocumentsProductionLockTest` 72/72 pass.
+  - **V3:** no existing test file changed.
+  - **V4** (manual UI payment): not done — needs the migration on the development database, which is not authorised.
+  - **C1:** developer guide 47 + index row written.
+  - **Not done:** C2 commit (not authorised); story status, session log and CONTEXT update (the coordinator's commission forbids reading `.claude/sessions/` and `.claude/CONTEXT.md` and asked for no other edits), left for the Principal. C3 backlog items not created (Q8, Q9, §9 list).
 
 ## 11. Next actions
 
-1. Principal answers Q1–Q7 and approves (or revises) this plan.
-2. On approval: R1–R3 (RED), then G1–G4, V1–V3, C1–C3, within the stop conditions.
+1. ~~Principal answers Q1–Q7~~ (done, §8a). Implementation done within the stop conditions.
+2. Principal: answer Q8, Q9; EP-02 completion review; authorise the commit `fix(membership): … (PBDIGIT-209)` and the backlog items of §9.
 
 ## Traceability
 

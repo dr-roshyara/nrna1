@@ -16,9 +16,12 @@ class CreateIncomeForMembershipFee
      */
     public function handle(MembershipFeePaid $event): void
     {
+        // incomes.user_id is a legacy bigint and cannot hold a users UUID; writing the
+        // recorder there failed the whole payment transaction (PBDIGIT-209). It stays
+        // null; the recorder is kept on membership_payments.recorded_by.
         $income = Income::create([
             'organisation_id' => $event->organisation->id,
-            'user_id' => $event->payment->recorded_by,
+            'user_id' => null,
             'membership_fee' => $event->payment->amount,
             'source_type' => 'membership_fee',
             'source_id' => $event->fee->id,

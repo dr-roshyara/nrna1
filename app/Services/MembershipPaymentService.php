@@ -8,6 +8,7 @@ use App\Exceptions\FeeAlreadyPaidException;
 use App\Models\Member;
 use App\Models\MembershipFee;
 use App\Models\MembershipPayment;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -31,6 +32,7 @@ class MembershipPaymentService
      * @param string|null $reference Payment reference number (optional)
      * @return MembershipPayment The created payment record
      * @throws FeeAlreadyPaidException If fee is already paid
+     * @throws AuthenticationException If no authenticated user can be recorded as recorder
      */
     public function recordPayment(
         Member $member,
@@ -39,7 +41,13 @@ class MembershipPaymentService
         string $method = 'bank_transfer',
         ?string $reference = null
     ): MembershipPayment {
-        return DB::transaction(function () use ($member, $fee, $amount, $method, $reference) {
+        // recorded_by references users: never fall back to a non-user id (PBDIGIT-209).
+        $recordedBy = auth()->id();
+        if ($recordedBy === null) {
+            throw new AuthenticationException('A fee payment can only be recorded by an authenticated user.');
+        }
+
+        return DB::transaction(function () use ($member, $fee, $amount, $method, $reference, $recordedBy) {
             // CRITICAL: Lock fee row to prevent concurrent duplicate payments
             $fee = MembershipFee::where('id', $fee->id)->lockForUpdate()->first();
 
@@ -58,7 +66,7 @@ class MembershipPaymentService
                 'payment_method' => $method,
                 'payment_reference' => $reference,
                 'status' => 'completed',
-                'recorded_by' => auth()->id() ?? $member->organisation_id,
+                'recorded_by' => $recordedBy,
                 'paid_at' => now(),
             ]);
 
