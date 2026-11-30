@@ -81,6 +81,43 @@ python3 $EKS classify --rules $RULES --repo-root /path/to/repo <paths…>  # fro
 - **Case-insensitive filesystems** (Windows/macOS) are not handled: `App/Models/vote.php` may not match a case-sensitive rule. Out of scope.
 - **Run from the repository root, or pass `--repo-root`.** Relative paths are always read as repository-relative (as `git diff` prints them), whatever the current directory. Absolute paths are checked against the root, so from another directory, without `--repo-root`, a correct absolute path would be refused.
 
+## Directories are refused (EKS-113, audit RC-A)
+
+**The defect.** The domain matches each argument as a literal path. A **directory** argument therefore matched no rule written for the files under it, and fell to the catch-all, silently. With PublicDigit's rules (2026-11-30):
+- `app/Services/Voting` → **R1**, while `app/Services/Voting/X.php` → **R3** (Principal approval);
+- `app/Contexts/Membership/Domain` → **R1**, while a file inside → **R2**.
+
+An approval requirement could disappear without a word. Known occurrence: the EKS-108 Track B output ("Membership paths come out R1").
+
+**The rule now.** `classify` derives a tier from **files** only. `adapters/repository_paths.py` → `refuse_directory(raw, relative, repo_root)`, called by the `classify` command for every path after `to_repository_relative`, refuses:
+- a path written with a trailing `/` (whether or not it exists);
+- a path that **exists as a directory** under the repository root.
+
+```
+$ npm run engineering-path:classify -- app/Services/Voting
+Refused: no risk tier was derived (every path must name a file inside the repository root).
+  app/Services/Voting: names a directory; classify the files you intend to change
+```
+
+- **Exit 1.** One directory refuses the whole request, as with EKS-75: no partial, understated decision. JSON gives `{"refused": [{"path", "reason"}]}`.
+- **Unchanged:**
+  - existing, deleted and planned files are still classified (existence is not required for files);
+  - absolute and `./` forms behave as before;
+  - the domain matching and the `pks/` rules are untouched.
+- **The briefing is not affected.** `refuse_directory` is a separate function, *not* part of the shared `to_repository_relative`, because `eks:briefing --path` legitimately names directories.
+
+**How to use it:** pass the files you intend to change, as `git diff --name-only` prints them. For a folder you will create, pass the planned file paths (`app/Contexts/NewCtx/Domain/Foo.php`), not the folder.
+
+**Residual (documented):** a *planned* folder written **without** a trailing `/` does not exist yet, so it cannot be told from a file. It is classified literally. Rules ending in `/**` still catch planned files beneath protected prefixes.
+
+**Testing:** `tests/test_cli_classify.py::TestDirectoryArguments`, synthetic rules only (EKS-71):
+- 8 defect tests (existing directory, trailing slash ×3, JSON, mixed request, absolute, `./`);
+- 4 regression tests (files, deleted and planned files).
+
+RED was `b0575f719` (strict xfail); GREEN was `8aef98b0a`. Disabling the check fails all 8 defect tests (mutation). The motivating case against the real `pks/` rules is a **recorded verification command**, not an EKS test, because EKS tests never read a product's rules.
+
 ## Traceability
+
+Story `EKS-113` · plan `docs/plans/20261130-2100-eks-113-classifier-directory-arguments-plan.md` · audit `docs/eks/evaluation/20261130-eks-operational-effectiveness-review.md` (RC-A).
 
 Story `EKS-75` · plan `docs/plans/20261127-1540-eks-75-classifier-absolute-paths-plan.md` · found by EKS-73 run 1 (both case-2 arms) · authorised by the Principal DDD Architect (Stage 1 and Stage 2, 2026-11-27) · related EKS-59 (classifier), EKS-71 (`--repo-root` on `rules check`).

@@ -38,9 +38,14 @@ Engineering briefing: skipped — not a product change (EKS tooling; no bounded-
 Synthetic fixtures under `tmp_path` (the EKS-71 convention). T-7 alone reads the real `pks/` rules, read-only.
 
 ## 4. Task checklist (after approval)
-- [ ] RED: T-1 … T-4, T-7 (strict xfail), T-5 and T-6 green; commit.
-- [ ] GREEN: option A in the adapter; T-1 … T-8; full suite; commit.
-- [ ] Developer guide: `developer_guide/engineering_path/05_repository_path_boundary.md` (the EKS-75 guide) gains a "directories are refused" section, rather than a new file; update the index row; commit.
+- [x] RED `b0575f719`: 8 defect tests strict xfail, 4 regression tests green (386 passed, 8 xfailed).
+- [x] GREEN `8aef98b0a`: `refuse_directory()` in the adapter, called only by `classify`.
+  - 394 passed; calibration 74/74.
+  - Mutant (check disabled): all 8 defect tests fail.
+- [x] Developer guide: `05_repository_path_boundary.md` gains a "Directories are refused" section; index row updated.
+- **Deviations (recorded):**
+  - **T-7** reads the real `pks/` rules, so it became a **recorded verification command**, not an EKS test. EKS tests never read a product's rules (EKS-71; `test_cli_classify.py` header). Result: `app/Services/Voting` and `app/Contexts/Membership/Domain` are refused; files keep R3 and R2.
+  - **Design detail:** the check is a **separate function, not part of the shared `to_repository_relative`**, because `eks:briefing --path` legitimately names directories. Verified: the briefing still runs on a directory (exit 0), and its pilot tests use a directory path.
 - [ ] CLAUDE.md L1 text: **no change needed.** It already says "name the files you intend to change". Recorded, not edited.
 - [ ] Independent read-only review; stop at the Principal.
 
