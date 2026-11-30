@@ -481,6 +481,22 @@ A party brings its existing member register; its competent organ attests one exa
 - The harness cannot positively confirm isolation, or the end-to-end test would only skip.
 - A business rule is needed that §5 and §9 do not trace.
 
+## 11a. Principal caveats carried into implementation and its review (D-457; the Principal DDD Architect's review, given in the session)
+- **A. Lock and session premise — proven, not documented.** The isolated PostgreSQL test must demonstrate:
+  - the session-level advisory lock is held on the same routed connection for the whole run;
+  - the lock-loss check and the compare-and-set transitions work.
+
+  **If the premise cannot be demonstrated, stop** (§11).
+- **B. JCS is high-risk.**
+  - The vectors are executable and reproducible.
+  - The typed tree removes PHP array/object ambiguity.
+  - Fingerprints are identical at submission and execution.
+  - A failing vector is a stop condition.
+  - Never claim unrestricted RFC 8785.
+- **C. Disagreeing attestations block the package by design** (Q-S5-10 (a)). This is not to be worked around; the correction workflow stays outside S-5.
+- **D. The Membership boundary.** The adapter translates Membership outcomes into Organisation-owned meanings. `AttestedCitation`'s crossing is minimal, documented and guarded by a tripwire.
+- **E. Synthetic data only — a hard boundary.** No real register data before the retention and erasure decision; the implementation must not weaken this.
+
 ## 12. Risks
 | Risk | Control |
 |---|---|
