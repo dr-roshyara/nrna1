@@ -1,6 +1,6 @@
 # PBDIGIT-434: the product context map gets Identity, Organisation, Platform and ReferenceGeography, with a completeness test
 
-**Status:** `IMPLEMENTED — independent review ACCEPT WITH CONDITIONS; authorised records corrections made; awaiting Principal acceptance (2026-11-30)` · *superseded:* AUTHORISED (plan, schema and implementation approved 2026-11-30) · created 2026-11-30 by the EKS session · **reclassified from EKS-112** (Principal, 2026-11-30: EKS/PKS boundary assessment accepted, "COMPLIANT WITH BOUNDED CORRECTIONS") · **Owner:** PublicDigit (PKS: `docs/knowledge`, a PKS location named by R-101) · **Consumer:** EKS (the briefing reads the map, supplied by the product's `eks:briefing` npm script)
+**Status:** `✅ ACCEPTED BY THE PRINCIPAL (2026-11-30) — closed; not pushed or merged` · *superseded:* IMPLEMENTED, awaiting acceptance · AUTHORISED (plan, schema and implementation approved 2026-11-30) · created 2026-11-30 by the EKS session · **reclassified from EKS-112** (Principal, 2026-11-30: EKS/PKS boundary assessment accepted, "COMPLIANT WITH BOUNDED CORRECTIONS") · **Owner:** PublicDigit (PKS: `docs/knowledge`, a PKS location named by R-101) · **Consumer:** EKS (the briefing reads the map, supplied by the product's `eks:briefing` npm script)
 
 ## Why
 The product context map `docs/knowledge/schema/bounded-contexts.yaml` is PublicDigit's controlled vocabulary of bounded contexts. It has been unchanged since 2026-06-27. Four ratified contexts are missing from it, so:
@@ -56,7 +56,8 @@ This story corrects the product's own registry and adds a product architecture t
   - `OWNERS` names the Knowledge Manager as `nab.raj.sharma`.
   - The record does not establish, and this session does not infer, that the answering user is that role holder. The approval is therefore attributed to the act, not to a named person.
   - The Principal may confirm the attribution.
-- **Status:** awaiting the Principal's acceptance.
+- **Records correction 2** (authorised with acceptance; no further review): MC-1 row 1 qualified (unmapped paths); V-1/V-2 qualified; plan status. Review of correction 1: `448f724ff`.
+- **Status: ACCEPTED by the Principal, 2026-11-30.** Not covered by the acceptance: PBDIGIT-435, Election/Voting (ARB §3.7), `app/Domain/*`, EKS code, deployment.
 
 ## Traceability
 - **EKS-102** proposal `docs/eks/architecture/brainstorming/20261128-1500-pks-context-map-correction-proposal.md`, rev 3.1 (§2 accepted as a decision basis).

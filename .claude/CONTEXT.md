@@ -24,7 +24,8 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-11-30, EKS): EKS-110 ACCEPTED; PBDIGIT-434 implemented and reviewed, awaiting acceptance (CURRENT for EKS)
+## 📍 UPDATE (2026-11-30, EKS): EKS-110 ACCEPTED; PBDIGIT-434 ACCEPTED (CURRENT for EKS)
+- **PBDIGIT-434 ACCEPTED by the Principal (2026-11-30)**, after records correction 2. The bullets below describe the state before acceptance. **Next: the Organisation knowledge-package pilot.**
 - **EKS-110 ACCEPTED and CLOSED.** The briefing delivers the operative rule:
   - per-clause provenance;
   - a fail-closed verbatim check against git;

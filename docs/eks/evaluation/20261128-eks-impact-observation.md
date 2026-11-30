@@ -95,7 +95,8 @@ Recorded 2026-11-28 from a read-only evidence extraction (a fresh subagent). The
 
   | Briefing input | Before MC-1 | After MC-1 | E-4 |
   |---|---|---|---|
-  | path(s) under exactly one of the four contexts | `UNRESOLVED_PATH` | `MISSING_PACKAGE` | "no" → "yes" |
+  | path(s) under exactly one of the four contexts, **and no path outside every mapped context** (qualified 2026-11-30, records-correction review finding 1) | `UNRESOLVED_PATH` | `MISSING_PACKAGE` | "no" → "yes" |
+  | a path under one of the four **plus** a path under no mapped context (e.g. `app/Http/…`, `app/Contexts/Election/…`, `app/Domain/Foo/…`) | `UNRESOLVED_PATH` | `UNRESOLVED_PATH` (the message names the other path) | "no" → "no" |
   | a path under an already-mapped context (e.g. Membership) **plus** a path under one of the four | `UNRESOLVED_PATH` | `CONFLICTING_SCOPE` | "no" → "no" (the refusal reason changes) |
   | paths under two of the four (e.g. Identity + Platform) | `UNRESOLVED_PATH` | `CONFLICTING_SCOPE` | "no" → "no" (the refusal reason changes) |
   | `--context organisation` (or another of the four keys) | `UNKNOWN_CONTEXT` | `MISSING_PACKAGE` | "no" → "yes" |
