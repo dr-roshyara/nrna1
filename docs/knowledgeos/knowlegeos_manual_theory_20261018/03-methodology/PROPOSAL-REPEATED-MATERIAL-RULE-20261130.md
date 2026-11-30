@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed by the Governance Engineer for the Principal's decision** (the Principal, 2026-11-30: "the important rule we may have not written is how to deal with the repeated material in the corpus files"). Not in force |
+| Status | **Decided 2026-11-30: option (b).** Accepted in principle as a candidate for the post-pilot rulebook revision; **not in force**; reassessed with the pilot evidence. *Originally proposed by the Governance Engineer for the Principal's decision* (the Principal, 2026-11-30: "the important rule we may have not written is how to deal with the repeated material in the corpus files"). Not in force |
 | Labels | **[V]** checked in the records · **[I]** interpretation |
 
 ## 1. What exists today, and the gap

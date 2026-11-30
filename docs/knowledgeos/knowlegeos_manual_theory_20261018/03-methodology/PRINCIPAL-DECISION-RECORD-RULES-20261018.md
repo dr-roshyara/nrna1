@@ -1467,3 +1467,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Principal (verbatim):** "ent" (read as "sent"), for the GE's line approving proposal `43fc27b24`: role tags (A), the W8 criteria in their order (retag §8.137 C1, §8.140–§8.142; 13 INVALID Ch. 9 rows blank); Q-1 yes (seven Ch. 9 concepts, A_T's basis split); Q-2 yes (CON-0269, CON-0270 PROVISIONAL); K8: check tools stop on --help; apply per §6, R3 and mechanical checks; resume at S0528 under W10 only after the checks pass; then the O-16 probe before the pilot windows. With it, if appended, the direction of the same day (complete and correct theory; the Professor's own ideas labelled Ded/Int/Hyp).
 - **Noted for the theory backlog:** T9-26 (origin under reading (b); AoT's model M-late re-check) as a candidate theory turn after the pilot.
+
+## Addendum 2026-11-30T13:15:05Z: W12 (repeated material), option (b) (recorded by the Governance Engineer)
+
+- **Principal (verbatim):** "I agree with the writing. If you also agree, follow the suggestions", with the adviser's recommendation of option (b).
+- **Decided:** W12 (`PROPOSAL-REPEATED-MATERIAL-RULE-20261130.md`) is accepted in principle as a candidate for the post-pilot rulebook revision; **not activated** during the S0503–S0527 consolidation or the five-window pilot, so as not to confound the pilot; reassessed with the pilot evidence. Rulebook v1.4 stays authoritative. Nothing is sent to the Professor (W12 was never sent).
+- **The GE agrees;** no disagreement recorded.
