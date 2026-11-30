@@ -222,3 +222,93 @@ class TestRepositoryPathBoundary:
         rc, out = run(capsys, "classify", "--rules", str(rules), "--repo-root", str(root), "--json",
                       str(root / "src" / "Payments" / "Pay.php"))
         assert rc == 0 and json.loads(out)["tier"] == "R3"
+
+
+# --- EKS-113 (audit RC-A): a directory argument is refused, never under-tiered ----------------
+#
+# A directory matched no rule written for the files under it and fell to the
+# default tier (e.g. `src/Payments` -> R1 while `src/Payments/Pay.php` -> R3):
+# the classifier failed OPEN, silently. Option A (Principal, 2026-11-30): refuse,
+# as EKS-75 does. Plan: docs/plans/20261130-2100-eks-113-classifier-directory-arguments-plan.md
+# Stage 1 (RED) marked the defect tests strict xfail; stage 2 removes the markers.
+
+EKS113_RED = pytest.mark.xfail(strict=True, reason="EKS-113 RED: directory arguments not refused yet")
+
+
+class TestDirectoryArguments:
+    @pytest.fixture
+    def repo(self, tmp_path, monkeypatch):
+        root = tmp_path / "repo"
+        (root / "src" / "Payments").mkdir(parents=True)
+        (root / "src" / "Payments" / "Pay.php").write_text("x")
+        (root / "docs").mkdir()
+        (root / "docs" / "a.md").write_text("x")
+        rules = tmp_path / "rules.yaml"
+        rules.write_text(yaml.safe_dump(RULES))
+        monkeypatch.chdir(root)
+        return root, rules
+
+    def test_defect_reproduced_with_synthetic_rules(self, capsys, repo):  # documents the motivating shape
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments/Pay.php")
+        assert rc == 0 and json.loads(out)["tier"] == "R3"
+
+    @EKS113_RED
+    def test_t1_existing_directory_is_refused_without_a_tier(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "src/Payments")
+        assert rc == 1
+        assert "refused" in out.lower() and "src/Payments" in out and "director" in out.lower()
+        assert "Risk tier" not in out
+
+    @EKS113_RED
+    @pytest.mark.parametrize("path", ["src/Payments/", "src/NewFolder/", "docs/"])
+    def test_t2_trailing_slash_is_refused_whether_or_not_it_exists(self, capsys, repo, path):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), path)
+        assert rc == 1 and "Risk tier" not in out
+
+    @EKS113_RED
+    def test_t3_json_refusal_names_path_and_reason(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments")
+        assert rc == 1
+        data = json.loads(out)
+        assert [r["path"] for r in data["refused"]] == ["src/Payments"]
+        assert "director" in data["refused"][0]["reason"]
+        assert "tier" not in data
+
+    @EKS113_RED
+    def test_t4_a_directory_among_files_refuses_the_whole_request(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "docs/a.md", "src/Payments")
+        assert rc == 1 and '"tier"' not in out
+
+    @EKS113_RED
+    def test_t1_absolute_path_to_a_directory_is_refused(self, capsys, repo):
+        root, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), str(root / "src" / "Payments"))
+        assert rc == 1 and "Risk tier" not in out
+
+    @EKS113_RED
+    def test_t1_a_directory_written_with_dot_slash_is_refused(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "./src")
+        assert rc == 1 and "Risk tier" not in out
+
+    # -- T-5 regressions: files keep their tiers (must stay green) --
+
+    def test_t5_existing_file_keeps_its_tier(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments/Pay.php")
+        assert rc == 0 and json.loads(out)["tier"] == "R3"
+
+    def test_t5_deleted_or_planned_file_is_still_classified(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments/Refund.php")
+        assert rc == 0 and json.loads(out)["tier"] == "R3"
+
+    def test_t5_planned_file_in_a_planned_folder_is_still_classified(self, capsys, repo):
+        _, rules = repo
+        rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments/New/Thing.php")
+        assert rc == 0 and json.loads(out)["tier"] == "R3"
