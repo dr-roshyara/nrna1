@@ -81,3 +81,19 @@ Risks: lost traceability (S-1), tool errors in generated records (S-2), lost con
 2. **Approve the pilot** (§7) to start after the S0503–S0527 settlement.
 3. **E-1** (the O-16 probe) and **E-3** as measurements.
 4. **S-3** as a separate project-level decision.
+
+## 11. Principal's disposition and evaluation safeguards (2026-11-30)
+
+**Disposition** (adopted by reference; decision record of the same date): P-1 accepted now; P-2 reinforced under W10, no rule change; the five-window pilot accepted, to start after the S0503–S0527 settlement (S-1, S-2, A-1, P-3, E-2, with P-1 and P-2); O-16 accepted; E-3 accepted as a measurement, on the alternative's own schedule; S-3 a separate project-level decision; Rulebook v1.4 authoritative; the consolidation continues.
+
+**Pilot conditions added:**
+- **S-1:** the section keeps its sources, date, R3 notes and theory-related qualifications; window administration moves to the window's review folder, which stays the one canonical home.
+- **S-2:** measure what is hand-written first; generated records stay inspectable and reproducible.
+- **A-1:** one reviewer-facing report that keeps each control's identity, result and traceability; no control is replaced.
+- **P-3:** the fresh session is rebuilt from the authoritative essentials (Rulebook v1.4, index and position, the settled book, handover, decisions, the window's instructions), not from a compressed summary; what it actually loads is measured.
+- **E-2:** reconstruct first (contribution, mechanism, reasoning, conditions, limits, open questions), then map.
+
+**Evaluation safeguards:**
+- Each pilot window records which changes were applied and any deviation (one line), so that the **combined outcome** is judged and **attribution** to single changes is stated only as far as the evidence allows.
+- Five windows are a pilot, not proof; findings are judged by severity and significance, not count; a two-source recall probe is a limited measure; tokens measure cost, not quality; the 25% threshold is a pilot target, not a standard.
+- A successful pilot is a **candidate for the Principal's ratification**, never an automatic amendment of v1.4.
