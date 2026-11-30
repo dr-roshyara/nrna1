@@ -1,6 +1,6 @@
 # 05 — S-6e: the calendar-recording authority (who may set the organisation's time zone)
 
-> **Status:** implemented on branch `organisation/s6e-calendar-recording-authority` (plan Rev 2.1, approved by D-452). Development and test only (D-288). **Not yet reviewed or accepted.** No production code calls the calendar commands yet.
+> **Status:** implemented on branch `organisation/s6e-calendar-recording-authority` (plan Rev 2.1, approved by D-452). Development and test only (D-288). **Independent implementation review: ACCEPT WITH CHANGES; all findings fixed test-first (D-453). Awaiting the Principal's acceptance.** No production code calls the calendar commands yet.
 
 ## Purpose
 Before S-6e, `CalendarAuthority` had no implementation (D-376, D-416), so no real organisation could record its time zone, and `OrganisationCalendarQuery::today()` always answered `NotEstablished`. S-6e builds and binds the one authority D-381 names: **the founding registrar, and only the founding registrar**, may record the two calendar acts. It proves in a PostgreSQL end-to-end test that afterwards `today()` answers a date.
@@ -40,13 +40,18 @@ Governance Application (internal)  FoundingRegistrarEligibility  ◄── also 
 - **Q-E3 (a):** both calendar acts use the same rule and the same day (D-381).
 - **Q-E4 (a):** caller tripwire (`tests/Architecture/OrganisationCalendarCallerTest.php`).
 - **Q-E5 (a):** the published query closes the knowledge boundary, then reads (D-357, D-366). If the boundary is not closed, it answers `false`. Inside an open transaction the close throws `\LogicException`, which propagates.
-- **D-S1 (A):** the eligibility rule was extracted once, behaviour-preserving, rather than copied. Characterisation tests pinned GB-1's exact answers, reasons, office precedence and read order first.
+- **D-S1 (A):** the eligibility rule was extracted once, behaviour-preserving, rather than copied. Characterisation tests pinned GB-1's exact answers, reasons, office precedence and read order first. **Disclosed deviation (S6EI-3, accepted by D-453 (2)):** the class exposes four step methods (`registrarOf`, `isHolder`, `hasCommenced`, `firstUnfiledDocument`) plus `isEligible`, not the plan's two steps. The order of the steps therefore lives in two places (`isEligible` and the authority's `check`), so a change to the rule must touch both.
 - **D-S2:** operational failures (store, `ZoneRulesUnusable`), a tenant mismatch (`NotTheRoutedOrganisation`), integrity errors and programming errors **propagate**. Nothing is caught, so nothing becomes `true` or `false` by accident; the handlers ask before any write, so nothing is recorded. Under this choice an outage reaches the caller as an exception, not as `Unavailable`.
 - **The query stays `bool` (D-433).** `false` is never final: it collapses "boundary not closed" (transient), "undetermined" (D-167: no registrar yet, a document not yet filed) and "refused". The query's docblock lists these consumer obligations.
 
 ## How it works (from the committed code)
 ```php
-// GovernanceFoundingRegistrarCalendarAuthority::mayRecord
+// GovernanceFoundingRegistrarCalendarAuthority::mayRecord — only the two decided acts, no default arm (S6EI-2)
+return match ($act) {
+    CalendarAct::EstablishTimeZone, CalendarAct::RecordEstablishedExistence => $this->isFoundingRegistrarOn($organisation, $actor, $at),
+};
+
+// … isFoundingRegistrarOn
 $date = $this->zoneRules->localDateOf(ZoneId::fromString(self::EARLIEST_DATE_ZONE), $at);   // 'Etc/GMT+12'
 $day = GovernanceDays::dayOf($date->year(), $date->month(), $date->day());
 
@@ -84,18 +89,21 @@ return (new FoundingRegistrarEligibility($this->registrars, $this->filed))->isEl
 - PostgreSQL, on the isolated harness only:
   - `tests/Feature/Contexts/Organisation/Calendar/S6eCalendarAuthorityEndToEndTest.php` founds two synthetic organisations through S-6c-1's real path;
   - it routes like Platform's E-2 job middleware and uses the production container;
-  - it checks: refusals with nothing recorded, tenant mismatch, open transaction, the registrar establishing `Europe/Berlin`, `today()` answering, and isolation.
+  - it checks: refusals with nothing recorded, tenant mismatch, open transaction, the registrar establishing `Europe/Berlin`, `today()` answering, isolation, before commencement, and a naming decision not filed (with a control that succeeds once it is filed).
+  - Run the whole Organisation PostgreSQL directory, `tests/Feature/Contexts/Organisation` (65 tests); the harness's default suite does not include it.
 
   ```bash
   MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
   MEMBERSHIP_PG_EVIDENCE_DIR=<dir> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar/S6eCalendarAuthorityEndToEndTest.php
   ```
-- Evidence (incl. 14 planted faults): `docs/publicdigit/organisation/evidence/2026-11-29-pbdigit419-s6e/`.
+- Evidence (19 planted faults, the review fixes in 09a–09i): `docs/publicdigit/organisation/evidence/2026-11-29-pbdigit419-s6e/`.
 
 ## Pitfalls
 - **Never wrap the calendar command in a transaction.** The Governance boundary close throws inside one; that is a programming error and propagates.
 - **"Nothing recorded" excludes `gov_decision_log_heads`:** the boundary close writes the head row by design.
-- **The "document unfiled" case cannot be built in PostgreSQL:** Governance facts are append-only (`gov_recorded_once`). It is covered by unit tests and a planted fault.
+- **The "document not filed" case is not produced by S-6c-1's path** (step 6 refuses before recording a registrar), but it IS reachable by INSERT: `gov_founding_registrars` has no foreign key to `gov_filed_documents`, and the append-only triggers block only UPDATE / DELETE / TRUNCATE. The end-to-end test builds it that way, with a control (S6EI-4). Never delete a filed document in a test; the trigger refuses it by design.
+- **The harness's "full" suite does not include `tests/Feature/Contexts/Organisation`** (`phpunit.membership-pg.xml`). Run that directory explicitly (S6EI-1).
+- **Adding a `CalendarAct` case** fails the adapter's enum pin, and an unhandled act raises `\UnhandledMatchError` (fail closed). A new act needs its own authority decision (S6EI-2).
 - **The inspection connection in tests:** `OrganisationConnectionFactory` names a connection after the organisation, so releasing a routed operation also closes an inspection connection to the same organisation. Open and release per inspection.
 
 ## Administrator instructions

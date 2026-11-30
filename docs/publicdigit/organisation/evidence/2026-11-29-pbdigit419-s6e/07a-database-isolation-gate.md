@@ -29,3 +29,6 @@ connection was purged by the routed operation's release (same connection name pe
 (4) tried to DELETE a filed document, which Governance's `gov_recorded_once` trigger refuses by design. The inspection
 was rewritten to open/release its own connection; case (4) is NOT built in PostgreSQL (it would need disabling an
 invariant trigger) and stays covered by the unit tests and planted fault 6. **Disclosed deviation from plan §7.4.**
+
+## Correction (S6EI-4, D-453)
+The reason given above for not building plan §7.4 case (4) was **wrong**: the state "registrar recorded, a document not filed" does NOT need disabling an invariant. `gov_founding_registrars` has no foreign key to `gov_filed_documents`, and the `gov_recorded_once` triggers block only UPDATE / DELETE / TRUNCATE — so the state is reachable by INSERT. What is true is that S-6c-1's real path never produces it. Case (4) is now built (`test_with_the_naming_decision_not_filed_…`, evidence 09c), with a positive control, and is RED under planted fault 6 on PostgreSQL (09d).
