@@ -128,3 +128,23 @@ Risks: lost traceability (S-1), tool errors in generated records (S-2), lost con
 - **First batch (5 passages, not blind: the GE had named what to look for, see the decision record):** 2 missed, 1 partly missed, 2 held from other sources.
 - **Second batch (7 passages, blind, line ranges only):** 1 missed and material (S0066: two unreconciled placements of KnowledgeOS), 5 held, 1 not relevant.
 - **Reading [I]:** most of what the O-8 comparison counted as book misses is held from other sources (attribution, not loss); **genuine material misses are few** (3 clear in 12 passages) and change no settled result. Recall is the weaker side, but the gap is small. No rule change follows; the missing one-line mappings are added at the next rotation of their sections (carry items).
+
+## 15. Pilot result, C152–C156 (the Governance Engineer, 2026-11-30)
+
+Measured as the baseline (§13): the Professor's session and reviewer sub-sessions, timestamps and usage fields only; 2026-11-30T14:20Z to C156's settlement (15:34Z). The pilot ran **in the old session**, so **P-3 was not applied**; the Professor's report is `00-access/PILOT-C152-C156-REPORT-20261130.md`.
+
+| Measure | Baseline C142–C149 | Pilot C152–C156 | Change |
+|---|---|---|---|
+| Sources / lines | 25 / 24,447 (978 per source) | 17 / 10,959 (645 per source) | pilot sources shorter |
+| Active minutes per source | 7.3 | 4.2 | −42% |
+| **Active minutes per 1,000 lines** | 7.4 | **6.5** | **−12%** |
+| Tokens per source | 22.4 M | 14.4 M | −36% |
+| **Tokens per 1,000 lines** | 22.9 M | **22.3 M** | **−3%** |
+| Context re-read share | 98% | 98% | none (P-3 not applied) |
+| Findings per window (high) | 22.6 (5.2) | 17.0 (3.4) | not worse; causation not shown |
+| Section length | ~5,230 words | ~2,890 words | −45% |
+| Critical findings | 0 | 0 | — |
+
+**Verdict against §7 [V/I]:** quality held (no rise in high findings; no critical); the book's sections are much leaner (S-1); time improved modestly per line (−12%), more per source (−42%, flattered by short sources); **tokens did not fall per line**, because the context re-read (98%) is untouched without P-3. The 25% target is met per source, not per line. **The bundle is a partial success; the main cost lever is untested.**
+
+**Recommendations (for the Principal):** (1) continue E-2, S-1, A-1 and S-2 as provisional practice until v1.5 (reversible; no quality loss seen), fixing the generated-brief defect (previous window's numbers); (2) test P-3 on its own: a fresh session from a handover after the next consolidation settles, measured the same way; (3) ratification of any of them only at v1.5.
