@@ -1,6 +1,6 @@
 # C151 (S0534–S0553): W10 dependency record, made before the window
 
-*2026-11-30T13:56Z, before S0534 was opened. Rule: W10 (`03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`). The open forks a window may reach are listed too (C143 W-03), including those C150's review found missing (G7, F9, F12, T9-13). In prose. The settled book is at `837e1d136` (C150 settled at `9ce6e975f`).*
+*2026-11-30T13:53Z, before S0534 was opened. Rule: W10 (`03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`). The open forks a window may reach are listed too (C143 W-03), including those C150's review found missing (G7, F9, F12, T9-13). In prose. The settled book is at `837e1d136` (C150 settled at `9ce6e975f`).*
 
 **What the assessment rests on.** No source text of this window has been read in this lane's order. It rests on:
 - the titles, paths and line counts:
