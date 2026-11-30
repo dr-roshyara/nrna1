@@ -38,6 +38,7 @@ A party joins PublicDigit with its existing member register. The competent organ
 - [x] Plan Rev 2 (all findings addressed; decisions Q-S5-5 … Q-S5-13)
 - [x] Independent validation of Rev 2: APPROVE WITH CHANGES (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-rev2-independent-validation.md`); corrections applied in **Rev 2.1**
 - [x] The Principal's decisions Q-S5-5 … Q-S5-13 and approval (**D-457**)
-- [ ] Implementation test-first → review → acceptance → merge
+- [x] **Step 1** (JCS restricted subset, fingerprint contract, identifier contract) test-first on branch `organisation/s5-thin-import-coordinator` (`40b9760ce`, `955e87b69`, `d6ffd1d79`, `6e747db2e`); 90 Step-1 tests GREEN; 7 planted faults caught; awaiting the Principal's Step 1 review
+- [ ] Steps 2–9 (each after the Principal's go) → independent implementation review → acceptance → merge
 
 **Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.
