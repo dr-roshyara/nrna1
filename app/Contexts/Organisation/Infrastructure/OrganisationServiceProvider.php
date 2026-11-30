@@ -24,6 +24,12 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
 use App\Contexts\Organisation\Application\Import\Ports\PackageFingerprint;
 use App\Contexts\Organisation\Infrastructure\Import\JcsPackageFingerprint;
 use App\Contexts\Organisation\Infrastructure\Import\RoutedImportStore;
+use App\Contexts\Organisation\Application\Import\Ports\FailureClassifier;
+use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
+use App\Contexts\Organisation\Infrastructure\Import\PostgresSessionImportLock;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRunStore;
+use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -44,6 +50,8 @@ use Illuminate\Support\ServiceProvider;
  *   (Q-S3-9; guarded by OrganisationPersonRecordCallerTest).
  * - **S-5 Step 3.2 (PBDIGIT-433; D-459):** the fingerprint port → `JcsPackageFingerprint`; the import store → the ROUTED
  *   PostgreSQL store. Bindings only: the S-5 handlers still have NO production caller (D-455: in-process, test-proven).
+ * - **S-5 Step 3.3 (D-460):** the run lock → `PostgresSessionImportLock` (session advisory lock on the routed connection),
+ *   the run history → the ROUTED store, the failure classifier → `SqlStateFailureClassifier`. Bindings only.
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -61,5 +69,8 @@ final class OrganisationServiceProvider extends ServiceProvider
 
         $this->app->bind(PackageFingerprint::class, JcsPackageFingerprint::class);
         $this->app->bind(ImportStore::class, RoutedImportStore::class);
+        $this->app->bind(ImportLock::class, PostgresSessionImportLock::class);
+        $this->app->bind(ImportRunStore::class, RoutedImportRunStore::class);
+        $this->app->bind(FailureClassifier::class, SqlStateFailureClassifier::class);
     }
 }
