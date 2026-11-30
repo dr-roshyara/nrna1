@@ -97,7 +97,7 @@ These steps explain the **active** instruction in `.claude/CLAUDE.md` ("Engineer
   - `app/Http/…` (e.g. `app/Http/Controllers/Membership`);
   - `app/Models/…` (e.g. `app/Models/Member.php`);
   - `resources/js`, `routes` and `database`;
-  - `app/Contexts/*` folders that have no entry in the schema (at the time of writing: Election, Identity, Organisation, Platform, ReferenceGeography).
+  - folders that have no entry in the product's context map. The product supplies and maintains that map, and its own context-map completeness check keeps the map consistent with its code structure. EKS only consumes the map (`--schema`) and does not list the product's contexts.
 - **These refusals are intentional:** the scope cannot be resolved safely, so the briefing fails closed.
 - **What to do:** never invent a context (or a tier) to make the briefing succeed. Either:
   - **narrow** the briefing to the paths that do lie under one context's `code_path`, and say in the plan which named files it does not cover;

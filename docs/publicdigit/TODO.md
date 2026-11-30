@@ -269,6 +269,7 @@
 | PBDIGIT-399 | a failed database COMMIT leaves Governance's transaction level open for the rest of that request or job attempt | DONE: ACCEPTED by the Principal 2026-11-23 for development and test (with the limitations below), committed together with this text |
 | PBDIGIT-40 | The voting completion page has never worked | OPEN — not authorised |
 | PBDIGIT-400 | synchronise the project records with the committed code (decision record, status file, backlog labels) | IN PROGRESS (created 2026-11-21 by Session C; status updated 2026-11-22 by Session C from Session A's report) |
+| PBDIGIT-434 | Product context map: Identity, Organisation, Platform, ReferenceGeography entries plus a completeness architecture test (reclassified from EKS-112; plan `docs/plans/20261130-2000-eks-112-context-map-four-contexts-plan.md`) | OPEN — plan awaiting Principal approval (R2) and Knowledge Manager approval; not authorised |
 | PBDIGIT-41 | Demo provisioning has two paths and the documented one is broken | OPEN — not authorised |
 | PBDIGIT-42 | Define the semantics of `overlay_influence_chain` (audit schema) | OPEN — decision required |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |

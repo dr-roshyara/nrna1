@@ -3,7 +3,8 @@
 | Field | Value |
 |---|---|
 | **Status** | **CANDIDATE: awaiting the Principal's approval.** The decisions in §2 are PROPOSED until confirmed. |
-| **Story** | `docs/knowledgeos/backlog/EKS-112-context-map-four-contexts-and-completeness-check.md` |
+| **Story** | **`docs/publicdigit/backlog/PBDIGIT-434-context-map-four-contexts-and-completeness-test.md`** (owner). Originally drafted as EKS-112 (`docs/knowledgeos/backlog/EKS-112-…`), **reclassified 2026-11-30** (EKS/PKS boundary assessment accepted by the Principal). The filename keeps its original name for traceability. |
+| **Ownership** | **PublicDigit / PKS owns the implementation:** the map (`docs/knowledge`, PKS by R-101), `OWNERS`, the product architecture test, the product guide step. **EKS is a consumer only**; no EKS code changes. The EKS-100 change point (D-5) is an EKS evaluation record: evidence about EKS, not product knowledge. |
 | **Risk tier** | **R2** (EP-01 plan required). Classifier, 2026-11-30, on: `docs/knowledge/schema/bounded-contexts.yaml` (R0), `docs/knowledge/_meta/OWNERS` (R0), `developer_guide/eks_briefing/04_agent_integration.md` (R0), `tests/Architecture/BoundedContextMapCompletenessTest.php` (**R2**, "architecture fitness functions and invariant guards"). Also changed: `docs/eks/evaluation/20261128-eks-impact-observation.md` (docs, R0). |
 | **Decision basis** | EKS-102 proposal rev 3.1 §2, §2.3 (accepted as a basis; not applied); readiness note `20261130-1900-…` |
 
