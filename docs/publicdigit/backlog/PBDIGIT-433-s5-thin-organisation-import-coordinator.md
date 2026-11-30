@@ -1,6 +1,6 @@
 # PBDIGIT-433: S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot)
 
-**Status:** `PLANNED_NOT_AUTHORISED — scoped (D-455); tactical design next` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** `AUTHORISED — plan Rev 2.1 approved (D-457); implementation test-first, not started` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 ## Why
 A party joins PublicDigit with its existing member register. The competent organ attests one exact register package and its validation snapshot (D-387). S-5 turns that attested package into Organisation person records and attested memberships, add-only. Without it, no organisation has members, and the newsletter (S-7) has no audience.
@@ -37,7 +37,7 @@ A party joins PublicDigit with its existing member register. The competent organ
 - [x] Independent review of Rev 1: REJECT as written (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-independent-review.md`, `c78cc77fd`; 2 BLOCKER, 8 MAJOR)
 - [x] Plan Rev 2 (all findings addressed; decisions Q-S5-5 … Q-S5-13)
 - [x] Independent validation of Rev 2: APPROVE WITH CHANGES (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-rev2-independent-validation.md`); corrections applied in **Rev 2.1**
-- [ ] The Principal's decisions Q-S5-5 … Q-S5-13 and approval
+- [x] The Principal's decisions Q-S5-5 … Q-S5-13 and approval (**D-457**)
 - [ ] Implementation test-first → review → acceptance → merge
 
 **Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.

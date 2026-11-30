@@ -1,6 +1,6 @@
 # Plan: S-5 — the thin Organisation import coordinator (tactical design)
 
-**CANDIDATE Rev 2.1 — independently validated (APPROVE WITH CHANGES; corrections applied here); awaiting the Principal's decisions. Not approved. No code, no migration, no implementation authorised.**
+**APPROVED Rev 2.1 (D-457, 2026-11-30): Q-S5-5 (a), Q-S5-6 (d), Q-S5-7 (a), Q-S5-8 (a), Q-S5-9 (b), Q-S5-10 (a), Q-S5-11 (a), Q-S5-12 (a), Q-S5-13 (i); D-455 scope reading confirmed. Test-first implementation authorised (development and test only) in `../nrna1-s5`; stop for the Principal's acceptance; no merge or production action without a separate act.** *(Was: CANDIDATE Rev 2.1, independently validated.)*
 **Independent validation of Rev 2:** `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-rev2-independent-validation.md` (S5V-1 … S5V-13; S5P: 13 resolved, 1 confirmed, 5 partial → completed here).
 **Story:** PBDIGIT-433 · **Scope:** D-455 · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-30-s5-canonical-discovery-inventory.md` (`84ea54751`) · **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-independent-review.md` (`c78cc77fd`; **REJECT as written**, S5P-1 … S5P-19) · **Order:** step 4 of D-442.
 
@@ -518,7 +518,7 @@ A party brings its existing member register; its competent organ attests one exa
 - [x] Plan Rev 2 (this)
 - [x] Independent validation of Rev 2: APPROVE WITH CHANGES (0 BLOCKER, 1 MAJOR, 9 MINOR, 3 OBSERVATION)
 - [x] Plan Rev 2.1 (this): every mandatory correction applied; per the validation, a diff check against its list suffices, not a further full review
-- [ ] The Principal decides Q-S5-5 … Q-S5-13 and approves → the next free D-number; implementation authorised
+- [x] The Principal decided Q-S5-5 … Q-S5-13 as recommended and approved Rev 2.1 → **D-457**; implementation authorised
 - [ ] Implementation test-first in `../nrna1-s5` → evidence → guide → independent review → acceptance → merge → main-tree verification
 
 **Traceability:** D-75, D-205, D-345, D-354, D-376, D-387, D-388, D-389, D-390, D-392, D-397, D-398, D-403, D-405, D-406, D-408, D-412, D-413, D-414, D-439, D-440, D-441, D-442, D-443, D-446, D-452, D-454, D-455 · PBDIGIT-433 · MP:59 · technical contract TC-1 … TC-5, TC-9 · inventory and independent review 2026-11-30.
