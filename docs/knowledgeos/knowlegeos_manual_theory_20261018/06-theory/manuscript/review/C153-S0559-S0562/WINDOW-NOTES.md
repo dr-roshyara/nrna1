@@ -1,0 +1,10 @@
+# C153 (S0559–S0562): window notes (administration; pilot S-1)
+
+*Section: §8.147. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md (dispositions). Generated: CHECK-REPORT.md (`window_checks.py`), STAGE-TIMES.md (`window_times.py`), the copy list and briefs (template by script).*
+
+- **Window:** four sources, 2,900 lines (W3: within the 4,000-line cap, at most five); each started when opened and closed after it was read whole. S0563 (1,772) would pass the cap and opens C154. Read and drafted during C152's review (W9); §8.146 cited as a draft.
+- **Similarity (K9):** S0559 57.3% (S0557); S0560 48.2% (S0558); S0561 0.4% (S0529); S0562 0.7% (S0528). The folder notes share the repeated ladder paragraph.
+- **Earlier-use search before drafting:** §8.137 C3 (knowledge undefined; Models A, B); §8.141 C3 (the flagged "Truth + Evidence + Justification" assumption); g1's classes (§9.18 L66–70; U at L70); A1 and evidence entries (§9.18 L111); §8.134 C3 (a record with no model of itself); Q3 (§9.10 L56); C1 = constitute; Th3; §8.144 C2, C3; CE* (§9.13) and CE's placement (THEORY-MAP L141); producers (§9.18.5 (iv)); §8.117 C2; §8.142 C2; F12's rival (§1.14.5-13 (e)); F24 and §8.145 C1.
+- **Open questions and forks (W10), checked against the draft:** all independent. Reached as input, in prose: §8.137 C3 (C1), T9-03 (C1, the primeness test), F15 and G7 (C1), A1 and C1 = constitute (C2), CE's placement (C3), F24 and F13 (C3), F9 and F12 (C3). Not reached: item 3 (ii), T9-26, T9-27, D-05, T0-07, T9-13, T9-14, T9-15, T10-11, T10-21, F6, F36, F37, T9-04, T9-08.
+- **Project-rule influence (D-T1):** none. S0562 uses the estate's governance ("Architecture Board", "Nexus upgrade", L723) and elections (L381–431) as examples; mapped by structure only.
+- **Pilot line:** applied E-2 (8.147.2 reconstruction before claims), S-1 (administration here), A-1 (CHECK-REPORT.md; all 28 anchored quotes found), S-2 (stage times generated; this file and W10 hand-written); deviations: P-3 not applied (same session); W9 overlap with C152's review.
