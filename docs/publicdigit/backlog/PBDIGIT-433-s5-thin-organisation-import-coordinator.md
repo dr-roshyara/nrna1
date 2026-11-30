@@ -33,7 +33,8 @@ A party joins PublicDigit with its existing member register. The competent organ
 ## Progress
 - [x] Canonical-discovery inventory (`docs/publicdigit/architecture/reviews/2026-11-30-s5-canonical-discovery-inventory.md`, `84ea54751`)
 - [x] Scope decided (D-455)
-- [ ] Tactical design plan (EP-01) → independent review → the Principal's decisions and approval
+- [x] Tactical design plan CANDIDATE Rev 1 (`docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md`, R2): integrity, retry, date, row contract, contacts; decisions Q-S5-5 … Q-S5-9
+- [ ] Independent review of the plan → the Principal's decisions and approval
 - [ ] Implementation test-first → review → acceptance → merge
 
 **Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.
