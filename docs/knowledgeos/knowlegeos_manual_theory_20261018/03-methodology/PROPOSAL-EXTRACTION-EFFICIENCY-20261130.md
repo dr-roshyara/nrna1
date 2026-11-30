@@ -106,3 +106,25 @@ Risks: lost traceability (S-1), tool errors in generated records (S-2), lost con
 - **Measures use active time only:** time while the machine is awake and the Professor is working; suspend periods are excluded, and elapsed time per day is not used as a measure of efficiency.
 - **P-1 is optional:** useful only when the Principal wants work to continue during an absence; it is not an efficiency gain of the method.
 - **What remains of the time levers:** the active work itself (context size, P-3; administration, S-1, S-2, A-1; drafting order, E-2) and decision waits during working hours (P-2).
+
+## 13. Baseline for the pilot (the Governance Engineer, 2026-11-30)
+
+**Period:** C142–C149 (S0503–S0527, 25 sources; 2026-11-29T06:00Z to 2026-11-30T07:47Z). It includes the three O-2 trial windows (C143–C145). **Source:** the Professor's session and its reviewer sub-sessions, timestamps and usage fields only (K11); no content read.
+
+| Measure | Total | Per source |
+|---|---|---|
+| **Active minutes** (minutes with any recorded activity, main session and reviewers together; sleep and idle excluded) | 182 | **7.3** |
+| Model calls | 1,768 | 71 |
+| Tokens, all kinds | 561 M | **22.4 M** |
+| of which cached context re-read | 548 M (98%) | 21.9 M |
+| Output tokens | 2.57 M | 103 k |
+
+**Reading [V]:** 98% of all tokens are the context re-read on every call. That is the cost P-3 (a fresh, lean session) targets. Active time is about 7 minutes per source, all stages included.
+
+**Pilot measures, the same way:** active minutes and tokens per source for the five pilot windows; findings by severity and kind from their review reports; one line per window on the changes applied and any deviation.
+
+## 14. O-16 recall probe: result (2026-11-30)
+
+- **First batch (5 passages, not blind: the GE had named what to look for, see the decision record):** 2 missed, 1 partly missed, 2 held from other sources.
+- **Second batch (7 passages, blind, line ranges only):** 1 missed and material (S0066: two unreconciled placements of KnowledgeOS), 5 held, 1 not relevant.
+- **Reading [I]:** most of what the O-8 comparison counted as book misses is held from other sources (attribution, not loss); **genuine material misses are few** (3 clear in 12 passages) and change no settled result. Recall is the weaker side, but the gap is small. No rule change follows; the missing one-line mappings are added at the next rotation of their sections (carry items).
