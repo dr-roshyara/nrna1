@@ -14,7 +14,8 @@ product passes its own (its npm script does). No default package exists.
 EXIT CODES (the engineering-path convention): 0 briefing · 1 refusal (incl. a
 recorded SOURCE_UNAVAILABLE for invalid source content, and EKS-110's
 EXTRACT_NOT_VERBATIM; a cited line absent at its commit is SOURCE_UNAVAILABLE) ·
-2 usage or boundary error (git not runnable for the verbatim check; bad or non-UTF-8 arguments, pathological input, output not encodable for
+2 usage or boundary error (git not runnable for the verbatim check, or --repo-root
+not inside a git work tree; bad or non-UTF-8 arguments, pathological input, output not encodable for
 stdout, observation or output not writable) · 3 unexpected internal error (a bug:
 traceback on stderr, never presented as a refusal; EKS-91, EKS-92).
 

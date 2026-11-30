@@ -8,7 +8,7 @@ A party joins PublicDigit with its existing member register. The competent organ
 ## What (scope D-455)
 - **One package, one validation snapshot**, submitted in-process for the synthetic pilot (no production entry point).
 - **Fingerprints:** package and snapshot fingerprints computed with **RFC 8785 (JCS)**, owned by Organisation, recomputed and verified against the one cited attesting part (D-398, D-397). Conflicting attestations of the package are refused (GB-4, D-403).
-- **Validation** of each row into the snapshot's outcomes (D-388; correspondence by member number per D-392, D-413): Importable, Refused, Importable but projected lapsed, Held, Already recorded.
+- **Validation** of each row into the snapshot's outcomes (D-388; correspondence by member number per D-392, D-413): Importable, Refused, Importable but projected lapsed, Held. "Already recorded" is decided by S-4 at execution for rows of the same package; a number already held by another record is Held (plan Rev 2.1, Q-S5-9), so corrections should come as **supplemental** packages until held-row resolution (D-414 (ii)) exists.
 - **Execution** of the snapshot's Importable rows only (D-387: fewer, never more or different):
   1. the S-3 person record, with the row's member number and **contact email**;
   2. Identity's R;
@@ -36,7 +36,8 @@ A party joins PublicDigit with its existing member register. The competent organ
 - [x] Tactical design plan CANDIDATE Rev 1 (`docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md`, R2): integrity, retry, date, row contract, contacts; decisions Q-S5-5 … Q-S5-9
 - [x] Independent review of Rev 1: REJECT as written (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-independent-review.md`, `c78cc77fd`; 2 BLOCKER, 8 MAJOR)
 - [x] Plan Rev 2 (all findings addressed; decisions Q-S5-5 … Q-S5-13)
-- [ ] Independent validation of Rev 2 → the Principal's decisions and approval
+- [x] Independent validation of Rev 2: APPROVE WITH CHANGES (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-rev2-independent-validation.md`); corrections applied in **Rev 2.1**
+- [ ] The Principal's decisions Q-S5-5 … Q-S5-13 and approval
 - [ ] Implementation test-first → review → acceptance → merge
 
 **Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.

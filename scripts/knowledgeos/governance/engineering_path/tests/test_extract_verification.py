@@ -291,34 +291,29 @@ def test_git_adapter_refuses_what_is_not_there(repo):
     assert lines("-a.md", head, 1) is None
 
 
-@RED
 def test_f4_a_final_newline_is_not_an_extra_empty_line(repo):
     root, head = repo
     assert _lines_in(root)("a.md", head, 4) is None
 
 
-@RED
 def test_f3_a_branch_named_like_a_hex_id_is_not_a_commit(repo):
     root, head = repo
     assert not head.startswith("beef")          # the branch points at a commit with another id
     assert _lines_in(root)("a.md", "beef", 1) is None
 
 
-@RED
 def test_f3_an_annotated_tag_id_is_not_a_commit(repo):
     root, _ = repo
     tag = _git(root, "rev-parse", "v1")
     assert _lines_in(root)("a.md", tag, 1) is None
 
 
-@RED
 def test_f3_a_tree_id_is_not_a_commit(repo):
     root, _ = repo
     tree = _git(root, "rev-parse", "HEAD^{tree}")
     assert _lines_in(root)("a.md", tree, 1) is None
 
 
-@RED
 def test_f1_nul_in_a_cited_file_is_absent_not_a_crash(repo):
     root, head = repo
     assert _lines_in(root)("docs/rec\0ord.md", head, 1) is None
@@ -329,7 +324,6 @@ def test_f1_nul_in_a_cited_commit_is_absent(repo):  # regression: the hex check 
     assert _lines_in(root)("a.md", "\0", 1) is None
 
 
-@RED
 def test_f4_a_root_outside_any_git_work_tree_is_verification_unavailable(tmp_path):
     d = _domain()
     lines = _lines_in(tmp_path)
@@ -431,7 +425,6 @@ def test_cli_absent_cited_line_is_a_recorded_source_unavailable_exit_1(tmp_path,
     assert [o["reason"] for o in obs] == ["SOURCE_UNAVAILABLE"]
 
 
-@RED
 def test_f1_cli_nul_in_a_cited_file_is_a_recorded_refusal_not_exit_3(tmp_path, monkeypatch, capsys, repo):
     root, head = repo
     rc, out, err, obs = _cli_real(tmp_path, monkeypatch, capsys, _cli_package(head, file="a\\0.md"), root)
@@ -439,7 +432,6 @@ def test_f1_cli_nul_in_a_cited_file_is_a_recorded_refusal_not_exit_3(tmp_path, m
     assert [o["reason"] for o in obs] == ["SOURCE_UNAVAILABLE"]
 
 
-@RED
 def test_f4_cli_root_outside_a_git_work_tree_is_exit_2_without_observation(tmp_path, monkeypatch, capsys):
     plain = tmp_path / "plain"
     plain.mkdir()

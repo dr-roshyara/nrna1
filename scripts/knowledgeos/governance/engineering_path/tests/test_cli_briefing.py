@@ -689,6 +689,7 @@ def test_successful_subprocess_briefing_exits_0_with_one_line(env):  # regressio
 # --- KF-2: closed stdout is a boundary error, detected before anything is recorded ------
 
 def test_closed_stdout_is_a_boundary_error_without_observation(env):
+    _git_cited(env)   # EKS-110 F-4: outside a git work tree the verification boundary (exit 2) would come first
     proc = _subprocess_run(env, "--context", "alpha", preexec_fn=lambda: _os.close(1))
     assert proc.returncode == 2, proc.stderr
     assert "Traceback" not in proc.stderr and "standard output" in proc.stderr.lower()
