@@ -742,3 +742,9 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-11-29T05:23:50Z: consolidation S0478–S0502, key released after scoring
 - **Released by** the Governance Engineer once all seven reports were saved (commit `3f812c677`) and their sha256 values re-verified against the saved hash files: `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt`, copied unedited into the review folder, hashes equal to the sealing entry. **Blind 3 of 4** (P3 missed). Result: `PLANTED-GAP-RESULT.md`.
+
+## Entry 2026-11-30T16:56:57Z: consolidation S0528–S0570, copy built and sealed (protocol (a))
+- **Base:** working book at `9aae0dd2b` (briefs `0f89e345f`). **Copy:** `81f46f29e`, 293 files, at `06-theory/manuscript/review/CONSOLIDATION-S0528-S0570/BOOK-UNDER-REVIEW/`.
+- **Sealed outside the repository** (GE scratchpad `pg9/out/`): `PLANTED-GAP-ANSWER-KEY.md` sha256 `d958779031ea45b0c36eaaeec674ae14e56afc6c07c5b2b4ab1ccf50fb9307a0`; `PLANTED-GAP-COPY-MANIFEST.txt` sha256 `c334dbf0f06920fc371bb2509b36105f73b1c87fe53df612ee495ab3d73e3a8c`. The Principal's custody copy: pending.
+- **Design note:** both judgement-track plants sit in the paired sections (L-3 (b)), one per pair, so the second reviewer's added value is measured on the class missed three times.
+- **Independent build check:** copy equals manifest; exactly 4 files differ, one line each; line counts unchanged; every difference matches a key entry; no signal added (the same 9 book files contain the searched words as in the previous copy; none in the reviewers' folder); C4 and C3 list the tool-track lines on the copy. **PASS.**
