@@ -46,7 +46,7 @@ Every briefing or refusal prints one faithful, fixed-form record of what EKS sup
 | T-8 | Mutation | removing the record fails T-1 … T-4 |
 | T-9 | Real package (verification command) | the Membership pilot briefing's record lists 16 critical ids, 10 verification refs and the "NOT authoritative" status |
 
-The CLAUDE.md sentence is verified by reading and by guide 04. There is no product-text test (EKS-71 boundary).
+The CLAUDE.md sentence is **active**: present in `.claude/CLAUDE.md` and loaded by every session. That was checked by reading the diff and by the briefing-reminder tests. **Observed use** (an agent actually copying the record) and **effectiveness** (the human seeing what EKS supplied) are **not yet evidenced**. There is no product-text test (EKS-71 boundary). *(Wording corrected by correction round 1, review F-5.)*
 
 ## 4. Task checklist (after approval)
 - [x] RED `8713b6af9`: T-1 … T-5 strict xfail; T-6 green (401 passed, 5 xfailed).
@@ -55,11 +55,29 @@ The CLAUDE.md sentence is verified by reading and by guide 04. There is no produ
   - **T-9 (real pilot):** the record shows 16 critical ids, 10 verification references and "draft-validation-instance (NOT authoritative)".
   - **Slip fixed against the test:** the boundary sentence was first wrapped in italics, so the output did not end with it.
 - [x] D-2 `9509151d6`: one line in the `.claude/CLAUDE.md` EKS-85 section, item 2 (Q-2 granted). The briefing-reminder tests pass (43).
-- [x] Q-3 `126ef569f`: MEMORY rule retired **after** D-2 was active, for briefings, refusals and hook reminders.
+- [x] Q-3 `126ef569f`: MEMORY rule retired **after** D-2 was **active** (not "observed in use"), for briefings, refusals and hook reminders. (Its wording was restored verbatim in correction round 1, F-3.)
   - **Deviation (recorded):** the clause "a rule applied because of EKS" is **kept** until the channel-2 decision. Retiring it would decide channel 2 silently.
   - Only that section changed (87 sections before and after).
 - [x] Guide 04 (the "Show the human what EKS supplied" step) and index row 04.
 - [ ] Independent read-only review; stop at the Principal.
+
+## 5a. Known limitations of the D-2 replacement (review F-4; recorded, D-2 not expanded)
+Compared with the retired interim MEMORY rule, coverage is **weaker** in two cases. The replacement does not provide equivalent coverage in every scenario:
+1. **A briefing obtained outside a plan** (an ad-hoc run, a reviewer, an R0 task without a plan) has only the **handover** as its disclosure destination.
+2. **Hook reminders:** D-2 says "report any EKS hook reminder", but does not require the former level of detail (reminder id, outcome, authority).
+
+Neither is fixed here (Principal: document, do not expand D-2). If either proves operationally important, it is assessed separately.
+
+## 5b. Correction round 1 (Principal-authorised; review F-1 … F-6)
+- [x] **F-1** (RED `2ebbf82db`, GREEN `7842e0cef`): the refusal record reports only "N candidate context(s) named". The invented "not resolved" is gone. Test with a `MISSING_PACKAGE` refusal.
+- [x] **F-2** (`2ebbf82db`):
+  - an exact Supplied line with two critical items in non-alphabetical package order (D-1, A-2) and one by-reference item (B-3), plus exact Limitations;
+  - JSON byte-identical to a golden generated from the **pre-EKS-117 adapter** (`c87e59030^`, via git archive). Normalisation: only the per-run temporary path → `<ENV>`.
+  - 409 passed. Mutants now caught: by-reference count +1 (it survived before), reversed critical order, "not resolved" reintroduced.
+- [x] **F-3:** the MEMORY rule's original two bullets are restored **verbatim** (diff-checked against `126ef569f^`). The EKS-77 example is removed. The retirement is stated as a separate status line, without rewording the rule.
+- [x] **F-4:** §5a.
+- [x] **F-5:** "active", not "verified"; observed use and effectiveness are stated as not evidenced.
+- [x] **F-6:** guides 02 and 04 (record section; refusal form; active-text and traceability lines).
 
 ## 5. Risks
 | Risk | Mitigation |

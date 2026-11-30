@@ -98,7 +98,15 @@ These steps explain the **active** instruction in `.claude/CLAUDE.md` ("Engineer
      - limitations (conflict and gap counts);
      - a boundary sentence.
 
-     **Copy that record unedited into the plan and into the handover report**, and report any EKS hook reminder you received. The record is built only from fields the result already holds. It never contains the task text. It records what EKS **prepared and printed**, not that anything was read, followed or effective (the measurement boundary; `agent_use` stays "not observed").
+     **A refusal's record** shows the refusal reason, "nothing was supplied", the number of candidate contexts named and the package files. It makes **no** claim about whether the scope was resolved: several refusals, such as `MISSING_PACKAGE`, come after resolution.
+
+     **Copy that record unedited into the plan and into the handover report**, and report any EKS hook reminder you received.
+
+     **Known limitations** (plan §5a):
+     - a briefing obtained outside a plan has only the handover as its destination;
+     - for hook reminders the id, outcome and authority are not required.
+
+     The instruction is **active**. Its **use** by agents and its **effectiveness** are not yet evidenced. The record is built only from fields the result already holds. It never contains the task text. It records what EKS **prepared and printed**, not that anything was read, followed or effective (the measurement boundary; `agent_use` stays "not observed").
 3. **Exit 1 is a refusal:** record its id, report the reason, and **do not invent architectural answers** for that scope; ask, or consult the governing record. **Exit 2 or 3 is an error, not a briefing:** record a skip that names the error.
 4. **Otherwise** (no briefing obtained, or not a product change): `Engineering briefing: skipped — <reason>`.
 
@@ -190,10 +198,10 @@ cd scripts/knowledgeos/governance/engineering_path && python3 -m pytest -q -p no
 - **Packages:** the only package is the **non-authoritative** Membership pilot. Other contexts are refused (`MISSING_PACKAGE`) until real packages exist (Q1; R-85e).
 
 ## ACTIVE TEXT A′ — `.claude/CLAUDE.md` (approved 2026-11-27)
-The exact text is in `.claude/CLAUDE.md` ("Engineering Briefing before planning (EKS-85 …)"). It was reproduced from the independent review (`docs/eks/architecture/brainstorming/20261128-0800-eks-85-independent-review.md`) with the date filled in. **The superseded PROPOSAL A was not activated** (NF85-1: it produced refusals for real Membership work).
+The exact text is in `.claude/CLAUDE.md` ("Engineering Briefing before planning (EKS-85 …)"). It was reproduced from the independent review (`docs/eks/architecture/brainstorming/20261128-0800-eks-85-independent-review.md`) with the date filled in. **Amended 2026-11-30 by EKS-117:** item 2 gained one sentence (copy the EKS contribution record into the plan and handover; report hook reminders), under a Principal methodology-freeze exception. **The superseded PROPOSAL A was not activated** (NF85-1: it produced refusals for real Membership work).
 
 ## Traceability
-- **Story:** EKS-85 (S3.4).
+- **Story:** EKS-85 (S3.4); amended by EKS-117 (contribution record; plan `docs/plans/20261130-2300-eks-117-eks-contribution-record-plan.md`).
 - **Commissions:** "Principal DDD Architect Commission — AUTHORISE EKS-85" (EKS-84 waived for sequencing); "EKS-85 Activation" (Stage 1); "EKS-85 Stage 2 Activation" (choice (b)), 2026-11-27.
 - **Decisions:** DEC-1 §10 (L1); D-S3-3 (pilot non-authoritative); D-S3-5 (CLAUDE.md gate).
 - **Commits:** RED `c816ed2f0`; GREEN `70767cec1`; Stage 1 evidence `4c0cf48ba`; activation, see the EKS-85 story.

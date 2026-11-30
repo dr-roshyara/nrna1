@@ -18,9 +18,10 @@
   - **§0 is automatic** (2026-11-18): `.claude/scripts/development-status-sync.php` runs at every Stop hook and regenerates the AUTO-STATUS block (repository facts only). The manual sections still need a hand update each step; the hook reminds you.
   - **`docs/publicdigit/TODO.md` is generated** (Principal, 2026-11-18: "make a list … update the list automatically … only when we are working in publicdigit"). `.claude/scripts/publicdigit-todo-sync.php` runs at every Stop hook, but **writes only when a PublicDigit path changed today**. It lists open register rows by who must act, plus open backlog stories. **Never edit it by hand: change the register or the story.** Guide `developer_guide/project_status/03`.
 
-## Disclose EKS instructions (Principal, 2026-11-30; partly retired by EKS-117)
-- **Briefings, refusals and EKS hook reminders: now governed by `.claude/CLAUDE.md`** (the EKS-85 section, item 2; EKS-117, active 2026-11-30). Copy the briefing's **EKS contribution record** (or the refusal's) unedited into the plan and handover, and report any hook reminder. The interim rule for these is **retired** (Principal Q-3, 2026-11-30).
-- **Still in force here: a rule applied because of EKS.** Tell the human when you apply a rule *because* it came from EKS work (e.g. the EKS-77 risk-tier step), with its source and what you did with it. This clause stays until the Principal decides **channel 2** (whether EKS-sourced CLAUDE.md text counts as EKS delivery). Retiring it now would decide that question silently.
+## Disclose EKS instructions (Principal, 2026-11-30)
+- **Whenever an EKS output reaches the agent, tell the human in the reply.** That includes a briefing, a refusal, a hook reminder, or a rule applied because of EKS.
+- **Say:** the id, the outcome, the authority of the source, and what was done with it.
+- **Status (EKS-117, Principal Q-3, 2026-11-30):** for a briefing, a refusal and a hook reminder, this rule is retired; `.claude/CLAUDE.md` (EKS-85 section, item 2) now governs them. The rule above remains in force for "a rule applied because of EKS" until the Principal decides channel 2. The replacement's known limitations are recorded in `docs/plans/20261130-2300-eks-117-eks-contribution-record-plan.md` §5a.
 - The Principal's words: "when you get any instructions from eks, then inform me. keep this case as observation."
 - The case: `docs/pks/2026-11-30-eks-instruction-disclosure-observation.md` (a PKS observation, single occurrence, placement PENDING).
 
