@@ -57,7 +57,7 @@ The test detects drift; it decides nothing.
 ## Pitfalls
 - **Routing is not knowledge.** A mapped context lets the EKS briefing resolve its paths, but without a knowledge package the briefing still refuses (`MISSING_PACKAGE`). Mapping Organisation did not give it a package.
 - **Do not map a folder to make the test pass.** Whether a folder *is* a bounded context is an architecture decision (for Election, the ARB's). Use `PENDING` with that decision instead.
-- **Keys are kebab-case** (`reference-geography`), like the sibling value vocabularies. The key is also the folder name under `docs/knowledge/domains/<key>/`.
+- **Keys are kebab-case** (`reference-geography`), like the sibling value vocabularies. The key would be the folder name under `docs/knowledge/domains/<key>/`.
 - **No `maturity` was recorded** for the four new entries; none was stated in the decision basis.
 
 ## Traceability

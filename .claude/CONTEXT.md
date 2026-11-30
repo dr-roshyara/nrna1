@@ -24,7 +24,32 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-11-28, EKS): EKS is in evaluation mode; three items await the Principal (CURRENT)
+## 📍 UPDATE (2026-11-30, EKS): EKS-110 ACCEPTED; PBDIGIT-434 implemented and reviewed, awaiting acceptance (CURRENT for EKS)
+- **EKS-110 ACCEPTED and CLOSED.** The briefing delivers the operative rule:
+  - per-clause provenance;
+  - a fail-closed verbatim check against git;
+  - commit-identity resolution.
+
+  EKS-111 (N-1/N-2 hardening) is backlog, not authorised.
+- **The EKS/PKS boundary is established (Principal):**
+  - EKS consumes product knowledge and owns none;
+  - the product context map is PKS (R-101);
+  - EKS-100 observations stay EKS evaluation evidence.
+
+  EKS-112 was **reclassified → PBDIGIT-434** (product work).
+- **PBDIGIT-434: IMPLEMENTED, review ACCEPT WITH CONDITIONS, records corrected, awaiting the Principal's acceptance.**
+  - The four contexts (identity, organisation, platform, reference-geography) are in `docs/knowledge/schema/bounded-contexts.yaml`.
+  - `tests/Architecture/BoundedContextMapCompletenessTest.php` lists Election as PENDING on ARB §3.7.
+  - EKS-100 change point MC-1 is recorded (corrected for F-1).
+  - F-5 is deferred → PBDIGIT-435. F-7 is an open attribution note.
+- **Next:**
+  1. The Principal accepts PBDIGIT-434.
+  2. Route ARB §3.7 (Election/Voting), separately.
+  3. **The Organisation knowledge-package pilot.** PBDIGIT-434 was its hard prerequisite: a package naming an unmapped context is refused.
+  4. Later: C (delivery template), D (LCOM4).
+- **Readiness note for improvement B:** `docs/eks/architecture/brainstorming/20261130-1900-eks-improvement-b-context-map-readiness.md`.
+
+## 📍 UPDATE (2026-11-28, EKS): EKS is in evaluation mode; three items await the Principal (superseded by the 2026-11-30 EKS entry above)
 
 - **Strategy (the Principal, accepted):** keep EKS and freeze expansion; PublicDigit delivery is the proving ground.
 - **EKS-99:** HELD pending evidence.

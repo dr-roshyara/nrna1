@@ -96,6 +96,17 @@ T-3 … T-5 use a fixture directory, so the real `app/` is never touched. The ch
   - F-2 … F-4 (low) and F-5 … F-8 (notes) are open.
   - None is repaired without authorisation. **Stopped at the Principal.**
 
+## 5a. Deviations from the approved plan (review F-4; recorded 2026-11-30; the text above is left as approved)
+| # | Approved text | What happened | Why | Evidence | Within scope? |
+|---|---|---|---|---|---|
+| V-1 | D-4: guide 04's unmapped list becomes "Election (pending ARB §3.7), with a pointer to the test" | Guide 04 (an EKS guide) was made **generic**: no product contexts, no pointer to the product test | The EKS/PKS boundary assessment, accepted by the Principal: an EKS guide must not list product contexts. The reclassification commission explicitly ordered the generic wording | `e9f2f29a3` | **Authorised** (reclassification commission); not a silent deviation |
+| V-2 | D-5: "rows follow: all task rows T-4 … T-13" | MC-1 says "every cohort row entered from now on" | No cohort rows exist yet (0 of 10). "T-4 … T-13" are the plan's checklist steps, not row ids; the new wording is the accurate one | `fd934b632` | Scope clarification (wording) |
+| V-3 | Risks: change point "committed with the schema change" | MC-1 is in `fd934b632`, 74 s after the schema commit `563a79dd3` | The change point cites the schema commit's full id, which exists only after that commit | `563a79dd3`, `fd934b632` | Scope clarification; no observation was recorded between the two |
+| V-4 | §2 headed "PROPOSED until the Principal confirms"; §7 lists open questions | All of §2 was confirmed and §7 was answered on 2026-11-30 (Status row); the headings were not updated | Left as approved text; this note records the resolution | Status row | Records only |
+| V-5 | D-5: MC-1's E-4 description | Too broad for mixed-path tasks; corrected additively | Review F-1 | the review; the MC-1 correction | Authorised records correction |
+
+No deviation changed code, the schema, the test or the scope beyond what the Principal authorised.
+
 ## 6. Risks
 | Risk | Mitigation |
 |---|---|

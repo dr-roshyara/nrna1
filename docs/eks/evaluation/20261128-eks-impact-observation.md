@@ -89,7 +89,20 @@ Recorded 2026-11-28 from a read-only evidence extraction (a fresh subagent). The
   - **before MC-1:** `UNRESOLVED_PATH`, refused for the path (E-4 "no");
   - **after MC-1:** the context resolves, then `MISSING_PACKAGE` (E-4 "yes").
 
-  E-3/E-5 stay "refused / 0 items" in both cases. Tasks under already-mapped contexts are unaffected.
+  E-3/E-5 stay "refused / 0 items" in both cases. *(The sentence "Tasks under already-mapped contexts are unaffected" stood here. It was too broad and is withdrawn by the correction below, review F-1.)*
+- **Correction (review F-1, 2026-11-30; authorised records correction).** The description above holds only for a task whose paths lie under **exactly one** of the four contexts and no other context. The briefing resolves every path first, and refuses with `CONFLICTING_SCOPE` when they resolve to more than one context (`scripts/knowledgeos/governance/engineering_path/domain/briefing.py`, `resolve_scope`).
+  - **Evidence:** the reviewer ran the real CLI with the old schema (at `3ce4f248b`) and the new one (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit434-independent-implementation-review.md`, finding 1).
+
+  | Briefing input | Before MC-1 | After MC-1 | E-4 |
+  |---|---|---|---|
+  | path(s) under exactly one of the four contexts | `UNRESOLVED_PATH` | `MISSING_PACKAGE` | "no" → "yes" |
+  | a path under an already-mapped context (e.g. Membership) **plus** a path under one of the four | `UNRESOLVED_PATH` | `CONFLICTING_SCOPE` | "no" → "no" (the refusal reason changes) |
+  | paths under two of the four (e.g. Identity + Platform) | `UNRESOLVED_PATH` | `CONFLICTING_SCOPE` | "no" → "no" (the refusal reason changes) |
+  | `--context organisation` (or another of the four keys) | `UNKNOWN_CONTEXT` | `MISSING_PACKAGE` | "no" → "yes" |
+  | paths only under already-mapped contexts | unchanged | unchanged | unchanged |
+
+  - **Also:** every refusal that lists the whole catalogue now names four more candidates and their scopes.
+  - These are **behaviour changes of the routing environment**. They are recorded so that rows on either side of MC-1 are read correctly. No observed difference in EKS-100 is attributed to them.
   - **Verified on 2026-11-30, observation sent to a scratch file, not to `briefing.jsonl`:** `app/Contexts/Organisation/X.php` → `MISSING_PACKAGE` (context `organisation`); Membership → briefing; `app/Contexts/Election/X.php` → `UNRESOLVED_PATH`.
 - **Rows before MC-1:** every row recorded so far, namely the ten baseline rows (§5) and the transition rows S-4 and GB-4 (§4). The cohort (§3) has **0 of 10** entries at MC-1.
 - **Rows after MC-1:** every cohort row (§3) entered from now on. Its E-3 … E-5 values are read against the map at the task's own briefing commit.
