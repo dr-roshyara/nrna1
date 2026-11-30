@@ -149,6 +149,26 @@ final class GovernanceFoundingRegistrarCalendarAuthorityTest extends TestCase
         $this->assertFalse($this->may('2026-01-10T12:00:00Z', 'R-someone-else', $act));
     }
 
+    /**
+     * S6EI-2 (D-453): the adapter answers ONLY the two decided acts (D-381; D-452 Q-E3). The enum is pinned here, so a
+     * third CalendarAct cannot be added without revisiting this authority; and the adapter matches its acts
+     * exhaustively, so an unhandled act fails closed (an \UnhandledMatchError propagates) instead of being authorised.
+     */
+    public function test_the_calendar_acts_are_exactly_the_two_decided_acts(): void
+    {
+        $this->assertSame([CalendarAct::EstablishTimeZone, CalendarAct::RecordEstablishedExistence], CalendarAct::cases(),
+            'a new CalendarAct needs its own authority decision before this adapter may answer it (D-381, D-452 Q-E3)');
+    }
+
+    public function test_the_adapter_matches_its_acts_exhaustively(): void
+    {
+        $code = (string) file_get_contents(dirname(__DIR__, 6) . '/app/Contexts/Organisation/Infrastructure/Calendar/GovernanceFoundingRegistrarCalendarAuthority.php');
+
+        $this->assertMatchesRegularExpression('/match\s*\(\s*\$act\s*\)\s*\{\s*CalendarAct::EstablishTimeZone\s*,\s*CalendarAct::RecordEstablishedExistence\s*=>/', $code,
+            'S6EI-2: the decided acts are named explicitly; there is no default arm');
+        $this->assertDoesNotMatchRegularExpression('/\bdefault\s*=>/', $code);
+    }
+
     public function test_the_same_tenant_is_asked_and_the_registrar_of_a_is_refused_for_b(): void
     {
         $this->assertFalse($this->may('2026-03-01T00:00:00Z', org: F::orgB()));

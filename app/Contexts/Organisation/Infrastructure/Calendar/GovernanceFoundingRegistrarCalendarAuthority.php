@@ -50,7 +50,15 @@ final class GovernanceFoundingRegistrarCalendarAuthority implements CalendarAuth
 
     public function mayRecord(TenantId $organisation, ActorId $actor, CalendarAct $act, Instant $at): bool
     {
-        // both acts (D-381); the enum has no other case, so there is nothing else to refuse here
+        // S6EI-2 (D-453): ONLY the two decided acts (D-381; D-452 Q-E3), named explicitly with no default arm, so an act
+        // added to the enum later is never authorised by accident: the unhandled match fails closed (\UnhandledMatchError)
+        return match ($act) {
+            CalendarAct::EstablishTimeZone, CalendarAct::RecordEstablishedExistence => $this->isFoundingRegistrarOn($organisation, $actor, $at),
+        };
+    }
+
+    private function isFoundingRegistrarOn(TenantId $organisation, ActorId $actor, Instant $at): bool
+    {
         $date = $this->zoneRules->localDateOf(ZoneId::fromString(self::EARLIEST_DATE_ZONE), $at);
         $day = GovernanceDays::dayOf($date->year(), $date->month(), $date->day());
 
