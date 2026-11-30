@@ -1479,3 +1479,10 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (verbatim):** "sent", for the GE's line: "L-3: (b). From the S0528–S0552 consolidation, the newly written sections get a second, independent reviewer on a different model, blind to the first; all other parts stay one reviewer per part until Rulebook v1.5 decides the design."
 - **Basis:** RULE-ANALYSIS-20261130 §7: practice since at least S0303 has been one reviewer per part, all on one model, never consciously approved; the planted-gap series measures that design.
 - **To apply:** in the S0528–S0552 briefs (the GE checks it under G1–G7); the Professor is told with those briefs. The second reviewer's unique findings, and any plant it alone finds, are reported as evidence for v1.5.
+
+## Addendum 2026-11-30T13:41:33Z: O-16 probe, a safeguard breach by the GE (recorded by the Governance Engineer)
+
+- **What happened:** the probe line with source line ranges only did not reach the Professor; it ran the probe on the five examples in PROPOSAL-RULE-OPTIMIZATION-REVIEW §7, which the GE had written there **with the alternative's descriptions**. The safeguard "no alternative text or reasoning" was therefore not kept for those five: the Professor knew what to look for. **The GE's error** (alternative-derived content placed in a file the Professor may read).
+- **Fixed:** the examples are removed from §7 (`3416279a7`); detail stays under `00-access/o8/`.
+- **Result, read with that limit:** of five, two already held from other sources, one partly held, two missed (S0042 L19; S0187's kernel table); no wrong claim, no settled result changed.
+- **Clean probe possible:** the remaining passages were never described in a Professor-readable file and can still be probed blind, by line range only.
