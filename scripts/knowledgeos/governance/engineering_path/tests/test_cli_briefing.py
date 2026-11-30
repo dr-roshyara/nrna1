@@ -1004,3 +1004,77 @@ def test_t5_task_text_never_appears_in_the_record(capsys, env):
 def test_t6_json_has_no_contribution_record_and_is_unchanged(capsys, env):  # regression
     rc, out, _ = run(capsys, env, "--context", "alpha")
     assert rc == 0 and RECORD_HEADING not in out and "contribution_record" not in out
+
+
+# --- EKS-117 correction round 1 (independent review F-1, F-2) ----------------------------
+# Stage 1 (RED) marks the F-1 defect test strict xfail; stage 2 removes the marker.
+
+EKS117C_RED = pytest.mark.xfail(strict=True, reason="EKS-117 F-1 RED: refusal record says 'not resolved'")
+
+_EXTRA_ITEMS = """\
+- id: A-2
+  source: docs/record.md#L1
+  kind: invariant
+  applicability: applies
+  authority: as the source states it
+  status_basis: stated
+  superseded_by: not recorded
+  provenance: {file: docs/record.md, line: 1, commit: 'abc1234', capacity_date: direct}
+  critical: true
+  criticality_justification: omission risks a defect
+  extract:
+  - text: Clause of D-1.
+  selection_basis: the binding clause
+- id: B-3
+  source: docs/other.md#L7
+  kind: invariant
+  applicability: applies
+  authority: as the source states it
+  status_basis: stated
+  superseded_by: not recorded
+  provenance: {file: docs/other.md, line: 7, commit: 'abc1234', capacity_date: direct}
+  critical: false
+  exclusion_basis: conveyed elsewhere
+"""
+
+
+def _record_line(rec, label):
+    hits = [ln for ln in rec.splitlines() if ln.startswith(f"- **{label}:**")]
+    assert len(hits) == 1, (label, rec)
+    return hits[0]
+
+
+@EKS117C_RED
+def test_f1_post_resolution_refusal_record_does_not_claim_scope_unresolved(capsys, env):
+    rc, out, _ = run(capsys, env, "--context", "beta", "--format", "markdown")   # beta has no package
+    assert rc == 1 and "MISSING_PACKAGE" in out
+    rec = _record(out)
+    assert "not resolved" not in rec                       # the scope WAS resolved (to beta)
+    assert _record_line(rec, "Delivery status") == (
+        "- **Delivery status:** refusal, reason `MISSING_PACKAGE`: nothing was supplied")
+    assert _record_line(rec, "Scope") == "- **Scope:** 1 candidate context(s) named"
+
+
+def test_f2_supplied_line_is_exact_with_order_and_by_reference(capsys, env):
+    (env / "package.yaml").write_text(PACKAGE.replace("conflicts: []", _EXTRA_ITEMS + "conflicts: []", 1),
+                                      encoding="utf-8")
+    rc, out, err = run(capsys, env, "--context", "alpha", "--format", "markdown")
+    assert rc == 0, err
+    rec = _record(out)
+    # package order D-1 then A-2 (deliberately not alphabetical); exact counts, not substrings
+    assert _record_line(rec, "Supplied") == ("- **Supplied:** 2 critical item(s): D-1, A-2; "
+                                             "1 by reference: B-3; 0 verification reference(s)")
+    assert out.index("### D-1") < out.index("### A-2")      # the same order as the item sections
+    assert _record_line(rec, "Limitations").startswith("- **Limitations:** 0 conflict(s) and 1 gap(s)")
+
+
+def test_f2_json_is_byte_identical_to_the_pre_eks117_output(capsys, env):
+    # Golden produced by the pre-EKS-117 adapter (c87e59030^) for this exact input.
+    # Normalisation, documented: the per-run temporary path of the package file -> <ENV>.
+    rc, out, _ = run(capsys, env, "--context", "alpha")
+    assert rc == 0
+    assert out.replace(str(env), "<ENV>") == _PRE_EKS117_JSON
+
+
+# Pre-EKS-117 JSON for the synthetic PACKAGE (generated from c87e59030^ by the EKS-117 correction round).
+_PRE_EKS117_JSON = '{\n  "briefing_id": "b-0001",\n  "head_commit": "0123456789abcdef0123456789abcdef01234567",\n  "generated_at": "2026-11-28T12:00:00Z",\n  "outcome": "briefing",\n  "package_sources": [\n    "<ENV>/package.yaml"\n  ],\n  "agent_use": "not observed",\n  "result": {\n    "request": {\n      "task_text": "",\n      "contexts": [\n        "alpha"\n      ],\n      "paths": [],\n      "refs": []\n    },\n    "context": "alpha",\n    "resolution": [\n      "context alpha (supplied)"\n    ],\n    "requested_refs": [],\n    "notices": [\n      "Absent from the extract does not mean inapplicable.",\n      "Being marked critical does not make a decision authoritative; each item\'s authority is as its source states it.",\n      "An extract is a verbatim selection, not the complete decision; read the source for every critical item.",\n      "Conflicts are surfaced, never resolved; their resolution is not this briefing\'s."\n    ],\n    "package": {\n      "package": "alpha-knowledge",\n      "knowledge_id": "PKG-ALPHA",\n      "status": "draft (NOT authoritative)",\n      "scope": {\n        "context": "alpha",\n        "paths": [\n          "src/Alpha/**"\n        ]\n      },\n      "reviewed_at_commit": "abc1234",\n      "consumer_contract": "do not assume completeness",\n      "recorded_on": {\n        "type": "date",\n        "value": "2026-11-27"\n      },\n      "recorded_at": {\n        "type": "datetime",\n        "value": "2026-11-27T10:15:00"\n      },\n      "conflicts": [],\n      "gaps": [\n        {\n          "id": "G-1",\n          "type": "missing",\n          "text": "a gap",\n          "score": {\n            "type": "float",\n            "value": "nan"\n          },\n          "upper": {\n            "type": "float",\n            "value": "inf"\n          }\n        }\n      ]\n    },\n    "critical": [\n      {\n        "id": "D-1",\n        "source": "docs/record.md#L1",\n        "kind": "invariant",\n        "applicability": "applies",\n        "authority": "as the source states it",\n        "status_basis": "stated",\n        "superseded_by": "not recorded",\n        "provenance": {\n          "file": "docs/record.md",\n          "line": 1,\n          "commit": "abc1234",\n          "capacity_date": "direct"\n        },\n        "critical": true,\n        "criticality_justification": "omission risks a defect",\n        "selection_basis": "the binding clause",\n        "extract": [\n          {\n            "label": null,\n            "text": "Clause of D-1."\n          }\n        ]\n      }\n    ],\n    "by_reference": [],\n    "conflicts": [],\n    "gaps": [\n      {\n        "id": "G-1",\n        "type": "missing",\n        "text": "a gap",\n        "score": {\n          "type": "float",\n          "value": "nan"\n        },\n        "upper": {\n          "type": "float",\n          "value": "inf"\n        }\n      }\n    ],\n    "criticality_depends_on": null,\n    "external_dependencies": null,\n    "residuals_note": null\n  }\n}\n'
