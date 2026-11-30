@@ -1,328 +1,442 @@
 # Plan: S-5 — the thin Organisation import coordinator (tactical design)
 
-**CANDIDATE Rev 1 — for independent review and the Principal's decisions. No code, no migration, no implementation authorised.**
-**Story:** PBDIGIT-433 · **Scope:** D-455 (minimal; held rows reported only; in-process, test-proven; RFC 8785; contacts imported) · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-30-s5-canonical-discovery-inventory.md` (`84ea54751`) · **Order:** step 4 of D-442 · **Principal DDD Architect's review of the scope (given in the session, 2026-11-30):** "AGREE — proceed to tactical planning", with requirements on package and snapshot integrity, idempotency and partial execution, transaction boundaries, the recording date, the row contract and contact semantics; adopted in this plan (§3, §6–§9).
+**CANDIDATE Rev 2 — for independent validation and the Principal's decisions. Not approved. No code, no migration, no implementation authorised.**
+**Story:** PBDIGIT-433 · **Scope:** D-455 · **Inventory:** `docs/publicdigit/architecture/reviews/2026-11-30-s5-canonical-discovery-inventory.md` (`84ea54751`) · **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-independent-review.md` (`c78cc77fd`; **REJECT as written**, S5P-1 … S5P-19) · **Order:** step 4 of D-442.
 
 Engineering briefing: d3463541ebfa4735bd50358898faf99d (refused: UNRESOLVED_PATH; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ExecuteAttestedImportHandler.php --task "S-5 thin Organisation import coordinator")
 
 Engineering briefing: 6aec3cbf413342af95eb4628e4e55a9c (delivered, 16 critical items, package NOT authoritative; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php --task "S-5: Organisation calls S-4 RecordAttestedMembership")
 
 **How the briefings shape this plan.**
-- **The Organisation path was refused.** No architectural answer is invented for it: every rule below cites a decision or file:line evidence, and every open point is a numbered decision (§9).
-- **The Membership briefing** surfaces, among others, D-75 ("no linking or takeover by matching email or name") and D-101. Its authority is as its source states (conflict K-1 unresolved).
-- **Neither is relied on alone.** Both are consistent with D-388 (no matching on names or contacts) and D-392 (the chain row → E → R → Membership), which this plan cites directly.
+- **The Organisation path was refused:** no architectural answer is invented; every rule cites a decision or code evidence; every open point is a numbered decision (§9).
+- **The Membership briefing** (not authoritative; conflict K-1 unresolved) is consistent with D-388 / D-392, which are cited directly. Nothing rests on it alone.
 
-**Risk tier: R2 (EP-01 plan required)**, from `npm run engineering-path:classify` (2026-11-30). The paths are listed in §10.
-- **R2:** Organisation Domain and Application under `Import/`; `published-language.json`; the S-3 and S-4 caller tripwires.
-- **R1:** the Organisation migration, the adapters, the JCS implementation and the provider.
-- **No R3 path.**
-- **Why R2:** S-5 is the first slice that writes into Membership on behalf of an organisation. A wrong row executed would create a membership the competent organ did not attest.
+**Risk tier: R2**, from `npm run engineering-path:classify` (2026-11-30). Paths in §10. No R3 path.
+- **Why R2:** S-5 is the first slice that writes into Membership on an organisation's behalf; a wrong row executed would create a membership the competent organ did not attest.
+
+## Revision history
+- **Rev 1** (`b76feb005`): first tactical design.
+- **Rev 2** (this) answers every finding of the independent review. **Design changes:**
+  - **S5P-1 (BLOCKER):** a **write-ahead S-4 intent** per row freezes every fingerprinted field before the first call and is resent verbatim. `IdempotencyKeyConflict` is an integrity failure (run `failed`). Q-S5-6 is re-posed (§6.4, §9).
+  - **S5P-2 (BLOCKER):** a **run state machine** and a **crash-safe guard** (a session-level advisory lock per (O, P)). A stale `running` run is marked `interrupted` by the next run. The report is **cumulative per (O, P)** (§6.2, §6.7).
+  - **S5P-3, S5P-4:** **exhaustive outcome mappings** for S-3, Identity (through S-3), S-4 and C-2. Run-level preconditions cover the dates and the authority. An own-store failure stops the run (§6.2, §7).
+  - **S5P-5:** an invalid, empty or missing member number is **Held** (§5.1).
+  - **S5P-6:** package-level rules and a closed schema; calendar validity; `termEnd ≤ startDate` (Q-S5-11); a reference date after today (Q-S5-12); a blank name; own-record recognition (§5).
+  - **S5P-7:** the unreachable rule is deleted. **Q-S5-9 is re-argued with (b) recommended:** every row whose number is held by a record not created from this (P, row) is Held.
+  - **S5P-8:** new **Q-S5-10** (several attestations of one P). Keys and guard are per (O, P).
+  - **S5P-9:** new **Q-S5-13** (the minimal Membership published list, without `RefusalReason`).
+  - **S5P-10:** JCS on a **typed tree** with a closed ASCII schema, exact flags, explicit refusals and golden vectors (§6.3).
+  - **S5P-11 … S5P-16:** the UUIDv5 contract; fixed-length keys; the day-conversion placement; C-1 / GB-4 edge cases; the personal-data disclosure; extra tripwires.
+  - **S5P-17:** the test matrix gains the review's tests and planted faults (§8).
+  - **S5P-18:** re-run only — no scheduler, no automatic retry (§3).
+  - **S5P-19:** confirmed — Identity is reached only through S-3's existing command.
+- **Unchanged:** scope (D-455), ownership, the context map, the integrity principle (recompute, attestation equality, the Importable set only). The Principal DDD Architect's reviews (given in the session) are reflected.
 
 ## 1. Objective (business)
-A party brings its existing member register. Its competent organ attests one exact package and its validation snapshot (D-387). S-5 turns the **Importable rows of that attested snapshot** into Organisation person records (with member number and contact) and attested memberships, **add-only** (D-388). It reports every row's outcome.
+A party brings its existing member register; its competent organ attests one exact package and its validation snapshot (D-387). S-5 turns **only the Importable rows of that attested snapshot** into Organisation person records (with member number and contact) and attested memberships, **add-only** (D-388). It reports every row's outcome, **cumulatively** across re-runs.
 
-**What S-5 does not deliver (D-455):**
-- No production entry point. It is proven end to end in a PostgreSQL test for the synthetic pilot, so outside tests no organisation is imported yet.
-- No resolution of held rows. They are reported; their resolution under D-414 is a later slice.
+**Not delivered (D-455):**
+- no production entry point (proven end to end in a PostgreSQL test for the synthetic pilot);
+- no resolution of held rows (D-414 is a later slice);
+- **no scheduler or automatic retry** — a re-run is a deliberate call (S5P-18).
 
-## 2. Background (verified, 2026-11-30)
-See inventory §2 for file:line evidence. In short:
-- **Membership S-4 `RecordAttestedMembership`:**
-  - add-only; refuses an open-ended term, a start after the recording date, and a start after the register reference date;
-  - decides already-recorded vs held itself (D-440 (1));
-  - asks Governance's C-2 authority for the cited part, with recomputed fingerprints, and refuses on conflicting attestations (GB-4);
-  - idempotent on its key, whose fingerprint covers every field except the key.
-- **Organisation S-3:**
-  - `RecordPerson` is idempotent on the recording key and on the import origin (package, row);
-  - it refuses a member number held by another record;
-  - R is issued after commit, or the answer is `recorded-reference-pending`;
-  - `SetContactEmail` replaces the contact in place;
-  - `findByMemberNumber` and `findByImportOrigin` exist.
+## 2. Background (verified 2026-11-30; review §2–§6)
+- **S-4 `RecordAttestedMembership`:**
+  - its idempotency fingerprint covers **every field except the key**, including `recordingDate`, `importer`, `note` and all seven citation fields (`RecordAttestedMembership.php:38-45`);
+  - a stored key with a different fingerprint answers `IdempotencyKeyConflict` (`DecideAndAppend.php:139-149`);
+  - a key is stored **only when a fact is appended** (`DecideAndAppend.php:85-90`); refusals leave no key;
+  - domain refusals reachable from S-4 (`Member.php:184-195, 235-239`, handler :53-56): `membership_already_recorded`, `membership_held_different_facts`, `open_ended_term_needs_determination`, `effective_date_after_decision_date`, `effective_date_after_register_reference_date`, `invalid_initial_term`, `duplicate_fact_id`, `admission_basis_missing`;
+  - application refusals (`ApplicationRefusal.php`): `not_authorised`, `authority_undetermined` (with the authority reason, `CommandOutcome::authorityReason()`), `concurrent_modification`, `record_time_unavailable`, `idempotency_key_conflict`, `member_not_found`, `valid_time_not_storable`, `own_act_not_applicable`, `declaration_not_found`.
+- **C-2 reasons** (`AttestedMembershipAuthorityCheck.php:21-32`):
+  - Unknown: `boundary-not-closed` (transient), `basis-not-established` and `competence-undetermined` (permanent);
+  - NotAuthorised: `no-such-attestation`, `attestation-does-not-match`, `conflicting-attestations`, `competence-not-established` (permanent), and `part-not-yet-in-effect`, `before-decision` (date-dependent).
+- **S-3:**
+  - `RecordPerson` replays give `already-recorded` with the stored record, **whose R may be null** (`RecordPersonHandler.php:60-64`, `PersonCommandResult.php:21-24`);
+  - `PersonCommandOutcome` (`PersonCommandOutcome.php:10-28`);
+  - `IssuePersonReference` reaches Identity through S-3's `IdentityPersonReferences` adapter (S5P-19);
+  - `PersonStoreUnavailable` and `PersonRecordIntegrityFailure` are exceptions.
 - **Governance:**
-  - C-1 `RegisterAttestationLookup::find(O, resolutionRef, partRef)` answers the attested package id, package fingerprint, reference date (ISO), snapshot id, snapshot fingerprint, validation version, decision and effective days (`RegisterAttestationAnswer.php:23-40`);
-  - GB-4 `RegisterPackageAttestations::list(O, package)` lists every attestation of a package (`PackageAttestation.php:15-25`);
-  - neither is in published language yet (D-408).
-- **Calendar:** `OrganisationCalendarQuery::today(O)` answers once the founding registrar has established the zone (S-6e, D-454).
-- **Days:** Membership has no published civil-date → day conversion. Membership day 0 is 1970-01-01. Governance publishes `GovernanceDays::dayOf(y, m, d)`, and D-412 fixes Governance day = Membership day + the epoch offset. The S-4 adapter already derives that offset from `GovernanceDays::dayOf(1970, 1, 1)` (`GovernanceAttestedMembershipAuthority.php:60-66`).
-- **No JCS library** is installed (`composer.json`, `vendor/`).
+  - C-1 `RegisterAttestationLookup::find` returns the attested package, fingerprints, ISO reference date, snapshot, validation version, decision and effective days (`RegisterAttestationAnswer.php:23-40`);
+  - GB-4 `RegisterPackageAttestations::list` lists every attestation of the package (`PackageAttestation.php:15-25`) and accepts several snapshots of one package (D-443 Q-G2);
+  - both close the boundary and must be asked outside a transaction.
+- **Calendar:** `OrganisationCalendarQuery::today(O)` (S-6e, D-454).
+- **Days:** Membership day 0 = 1970-01-01. The S-4 adapter derives the offset from `GovernanceDays::dayOf(1970, 1, 1)` (`GovernanceAttestedMembershipAuthority.php:60-66`; D-412).
+- **Libraries:** no JCS library is installed; `ramsey/uuid` is (`composer.json:23`), with a UUIDv5 precedent in `RootUnitIdentity.php:24`.
 
 ## 3. Scope
 **In:**
 - **Organisation Domain:**
-  - `RegisterPackage` (immutable rows with stable row ids);
-  - `ValidationSnapshot` (immutable, bound to one package and one validation version);
-  - the row-outcome rules;
-  - `ImportRun` and the per-row execution state.
+  - `RegisterPackage`, `PackageRow` (immutable);
+  - `ValidationSnapshot` (bound to one package and one version);
+  - `RowOutcome` and the validation rules (§5.1);
+  - `ImportRun` (state machine, §6.2) and `RowIntent` / `RowExecution` (per-row write-ahead and results).
 - **Organisation Application:**
-  - `SubmitRegisterPackage` (validate and store P and V);
-  - `ExecuteAttestedImport` (verify the attestation, then execute the Importable rows);
-  - the `ImportReport` read;
-  - ports for Governance attestation reads, Membership recording and the canonical fingerprint.
+  - `SubmitRegisterPackage`;
+  - `ExecuteAttestedImport`;
+  - `ImportReport` (cumulative);
+  - ports: `AttestationReads`, `AttestedMembershipRecorder`, `PackageFingerprint`, `ImportStore`, `ImportLock`.
 - **Organisation Infrastructure:**
-  - an RFC 8785 implementation restricted to the package and snapshot value types (§6.3);
-  - the PostgreSQL store (one organisation-database migration);
-  - adapters to Governance C-1/GB-4 and to Membership S-4;
+  - `Jcs` (typed tree, §6.3);
+  - `JcsPackageFingerprint`;
+  - the PostgreSQL store (one organisation-database migration) and its routed wrapper;
+  - `PostgresSessionImportLock`;
+  - `GovernanceAttestationReads`;
+  - `MembershipAttestedMembershipRecorder` (with the day conversion, §6.4);
   - bindings.
-- **Guards:**
-  - published-language listings (D-408);
-  - S-3 and S-4 caller tripwires opened to exactly S-5's executor or adapter;
-  - an S-5 caller tripwire (no production caller);
-  - a boundary guard (no cross-context persistence).
-- **Tests:** unit, PostgreSQL end to end (isolated harness), planted faults. Plus the guide and evidence.
+- **Guards (§6.6):** published-language listings; the S-3 and S-4 tripwires; the S-5 no-caller tripwire; the one-consumer and no-Identity tripwires; the boundary guard.
+- **Tests (§8):** unit, PostgreSQL end to end, planted faults. Plus the guide and evidence.
 
-**Out (D-455):**
-- held-row resolution (D-414);
-- a user-facing resumption workflow;
-- an upload, page, command or job;
-- S-2b; MEM-12; S-7; K-4;
-- production.
+**Out (D-455):** held-row resolution (D-414); a scheduler, automatic retry or user-facing resumption; an upload, page, command or job; S-2b; MEM-12; S-7; K-4; production.
 
-## 4. Strategic DDD check
-1. **Owner:** Organisation owns the package, snapshot, run and report (TC-1, TC-5; D-398 "Organisation owns the canonical serialisation"). Membership owns membership facts (D-392 (6)). Identity owns R. Governance owns the attestation.
-2. **Other contexts affected, all through published ports, in-process (TC-9):**
-   - Governance: C-1 and GB-4 reads;
-   - Membership: the S-4 command;
-   - Identity: indirectly, through S-3's existing adapter.
-3. **Published Language additions:**
-   - Governance `RegisterAttestationLookup`, `RegisterPackageAttestations` and their answer types (D-408);
-   - Membership `RecordAttestedMembership`, its handler entry, `AttestedCitation`, `CommandOutcome` and the refusal enums S-5 reads.
+## 4. Strategic DDD check (unchanged, endorsed by the review)
+1. **Organisation owns** the package, snapshot, run and report (TC-1, TC-5; D-398).
+   Membership owns membership facts (D-392 (6)); Identity owns R; Governance owns the attestation.
+2. **Other contexts are reached only through published ports, in-process (TC-9).**
+   Identity is reached only through S-3 (S5P-19).
+3. **Published Language:** §6.6 and Q-S5-13.
+4. **No ownership change.**
+5. **No context-map change** (TC-9 #1, #3).
 
-   The exact list is fixed at RED by the A-3 ratchet.
-4. **Ownership change:** none.
-5. **Context-map change:** none new. "Organisation → Membership: record attested membership" is TC-9 #3, and "Organisation → Governance: read the attesting part" is TC-9 #1.
+## 5. The register contract (decisions Q-S5-5, Q-S5-11)
 
-## 5. The register row contract (decision Q-S5-5)
-**Recommended minimum row** (each field a JSON string, or `null` where marked; **no JSON numbers**, see §6.3):
+### 5.0 Package-level rules (S5P-6, S5P-12) — checked at submission; a violation refuses the package (no V is created)
+- **Closed schema:** a package is exactly `{"package", "referenceDate", "rows"}`, and each row is exactly `{"row", "memberNumber", "name", "startDate", "termEnd", "contactEmail"}`. Every key is always present (`null` where allowed); no other key is permitted.
+- **Formats:**
+  - `package` matches `^[A-Za-z0-9._-]{1,56}$`, keeping every derived key within S-3's 128-character limit (S5P-12);
+  - `referenceDate` is a valid calendar date (`CalendarDate`);
+  - `rows` is non-empty and in row order (array order = row order);
+  - `row` matches `^[A-Za-z0-9._-]{1,64}$` and is **unique within P**.
+- **Types:** every value is a JSON string or `null`; no numbers or booleans (§6.3).
 
-| Field | Meaning | Format | Rule source |
-|---|---|---|---|
-| `row` | stable row id within P | `^[A-Za-z0-9._-]{1,64}$`, unique in P | TC-1 |
-| `memberNumber` | the organisation's member number | S-3 `MemberNumber` (`^[\x21-\x7E]{1,64}$`) or `null` | D-392, D-413 |
-| `name` | person name (display only; **never a matching key**) | S-3 `PersonName` or `null` | D-388, D-75 |
-| `startDate` | membership start (effectiveAt) | ISO `YYYY-MM-DD` | D-345 (no known start → Refused) |
-| `termEnd` | end of the initial term | ISO `YYYY-MM-DD`, or `null` = "no term recorded" | D-390, D-442 Q-N3 |
-| `contactEmail` | organisation-local contact | S-3 `ContactEmail`, or `null` | D-354, D-455 |
-
-- **Package P:** `{ "package": id, "referenceDate": "YYYY-MM-DD", "rows": [ … in row order ] }`.
-- **Validation version:** the literal `organisation-import/v1`, naming exactly the rules in §5.1 at this commit. A rule change means a new version string. It is never reused with different rules.
-
-### 5.1 Row outcomes (stage 1 = validation into V)
-Every rule is traced; none is invented.
-
+### 5.1 Row outcomes (validation into V; the same rules re-checked at execution)
 | # | Condition (in order) | Outcome | Source |
 |---|---|---|---|
-| 1 | shape invalid (row id, dates not ISO, `startDate` missing or a period, invalid member number, name or contact) | **Refused** (reason) | D-388 (invalid shape; no known start; a period instead of a date), D-345 |
-| 2 | `startDate` after the package's `referenceDate` | **Refused** (`start-after-reference-date`) | D-439 T-3 (S-4 refuses it; validated early, not invented) |
-| 3 | the same `memberNumber` on two or more rows of P | **Held** (every such row) | D-388, TC-2 table |
-| 4 | `memberNumber` missing | **Held** (`no-member-number`) | D-392 (4), TC-2 ("Held, not refused") |
-| 5 | the number was ever held by a person record whose import origin is a different (package, row) and the correspondence cannot be established | **Held** (`correspondence-unreliable`) | D-413, D-392 (4) |
-| 6 | exactly one person record holds the number | **Importable (reuse E)**. Whether its R already has a Member with identical or different facts is decided by S-4 at execution | TC-2 table, D-442 Q-N2, D-440 (1) |
-| 7 | no record holds it | **Importable (new E)** | TC-2 |
-| 8 | `termEnd = null` | **Importable but projected lapsed** (recorded as "no term recorded") | D-388, D-390 |
+| 1 | `startDate` missing or null, not ISO, or not a calendar date; `termEnd` present but not a valid calendar date; `name` invalid (S-3 `PersonName`); `contactEmail` present but invalid | **Refused** (`invalid-shape:<field>`) | D-388 (invalid shape; no known start; a period), D-345; contact Q-S5-8 |
+| 2 | `memberNumber` null, empty or invalid (S-3 `MemberNumber`) | **Held** (`member-number-missing` / `member-number-invalid`) | **D-414 (i)**, TC-2 :85, D-446 (S5P-5) |
+| 3 | the same valid `memberNumber` on two or more rows of P | **Held** (every such row; `member-number-duplicated`) | D-388 |
+| 4 | `startDate` after `referenceDate` | **Refused** (`start-after-reference-date`) | D-439 T-3 (S-4's own rule, checked early) |
+| 5 | `termEnd` ≤ `startDate` | **Q-S5-11:** Held (`contradictory-term`, recommended) or Refused | D-388 (contradictory values → Held) / S-4 `invalid_initial_term` |
+| 6 | the number is held by a person record **not** created from this (P, row) | **Held** (`number-already-held`), resolved later under D-414 (ii) | **Q-S5-9 (b)**, D-392 (4)(9), TC-2 :93 (S5P-7) |
+| 7 | the number is held by the person record **created from this (P, row)** (S-3 import origin) — a re-validation after an earlier run | **Importable** (own record) | own-record recognition (S5P-6) |
+| 8 | otherwise, with `termEnd` null | **Importable, projected lapsed** ("no term recorded") | D-388, D-390, D-442 Q-N3 |
+| 9 | otherwise | **Importable** | D-388 |
 
-**Open sub-point, folded into Q-S5-5:** rows 5 and 6 depend on how "reliable" correspondence is defined. D-392 leaves the policy open, and D-413 says a number is never reused. **Recommendation:** a number held by exactly one record is reused (row 6). Any number whose record history shows another holder is Held (row 5). Today S-3 forbids reassignment, so row 5 cannot occur on S-3 data, but it is kept as a guard.
+**Blank `name`** (empty or only whitespace) is **absent**, not invalid; the name is display-only and never a matching key (D-388, D-75; Q-S5-5 sub-decision).
+
+**Validation version:** `organisation-import/v1` names exactly §5.0 and §5.1 at the implementing commit; any rule change means a new version.
 
 ## 6. Tactical design
 
-### 6.1 Package and snapshot integrity (the review's §2A)
-- **P is immutable once submitted:** stored rows are append-only (database triggers as in Governance's `gov_recorded_once`). Its fingerprint `fp(P) = "sha256:" + hex(sha256(JCS(P)))`.
-- **V is immutable:** `V = { "snapshot": id, "package": P id, "packageFingerprint": fp(P), "validationVersion": "organisation-import/v1", "outcomes": [ {row, outcome, reason?} … ] }`, with `fp(V)` defined the same way. **V names its P and fp(P)**, so a snapshot can never be paired with another package.
-- **Submission (`SubmitRegisterPackage`):** stores P, runs validation (§5.1), stores V and returns (P id, fp(P), V id, fp(V)). These four values, with the reference date and the validation version, are what the competent organ attests (S-2a-1, already built). In the test, the attestation is recorded through Governance's existing commands.
-- **Execution re-verifies everything from storage, never from the caller:**
-  1. read P and V from Organisation's store;
-  2. **recompute fp(P) and fp(V)**, and refuse the run on any mismatch with the stored values (`package-integrity`);
-  3. read the cited part through C-1, and refuse unless its package, fingerprints, snapshot, reference date and validation version **all equal** the recomputed values (`attestation-mismatch`);
-  4. read GB-4's list for the package, and refuse if any two attestations carry different fingerprints (`conflicting-attestations`, D-397, D-403);
-  5. **iterate only V's Importable row ids** (D-387: never more or different).
-- **"Changed since attestation" (D-387):** each Importable row is re-validated against current state before its steps. If its outcome is no longer Importable (for example the number is now held by another record), the row is **not executed** and is reported as `changed-since-attestation`. **A row never becomes Importable during execution.**
+### 6.1 Package and snapshot integrity
+- **P** is immutable once submitted (append-only rows, a `gov_recorded_once`-style trigger); `fp(P) = "sha256:" + hex(sha256(JCS(P)))`.
+- **V** = `{"snapshot", "package", "packageFingerprint", "validationVersion", "outcomes": [{"row", "outcome", "reason"}]}`, with `reason` **always present** (`null` when there is none; S5P-10). `fp(V)` is defined the same way. **V names P and fp(P).**
+- **Submission** stores P, validates (§5.0–§5.1), stores V and returns (P, fp(P), V, fp(V), referenceDate, version) for the competent organ's attestation (S-2a-1; in the test, recorded through Governance's existing commands).
+- **Execution is a pre-check, then rows:**
+  1. **Inputs:** the organisation O and the cited (resolutionRef, partRef). The citation is stored on the run (S5P-14).
+  2. Read P and V from Organisation's store; **recompute fp(P) and fp(V)**; on a mismatch the run is `refused (package-integrity)`.
+  3. **C-1** for the cited part: it must be `Found`, and its package, both fingerprints, snapshot, ISO reference date and validation version must **equal** the recomputed values. Otherwise `refused (attestation-mismatch)`. Unknown or `boundary-not-closed` gives `refused (attestation-unavailable, retryable)`.
+  4. **GB-4** list for P: it must contain the cited part. **Q-S5-10 (recommended):** every attestation of P must agree on all six attested fields; otherwise `refused (conflicting-attestations)`. Unknown gives `refused (retryable)`.
+  5. **Dates (S5P-4, Q-S5-12):** read `today(O)`; none gives `refused (no-organisation-today)`. Then:
+     - `referenceDate > today` gives `refused (reference-date-in-future, retryable)`;
+     - `today <` the part's effective day or decision day (converted) gives `refused (attestation-not-yet-in-effect, retryable)`.
+  6. **Rows:** iterate **only V's Importable row ids** (D-387).
 
-### 6.2 Execution, durability and retry (the review's §2B, §2C)
-**No cross-context transaction (D-389).** Each step commits on its own. The run's durable state lives in Organisation:
-- **`ImportRun`:** (run id, P, V, captured recording date, importer, started and finished, status).
-  - **Concurrency:** one unfinished run per (P, V), guarded by a partial unique index. A second concurrent run is refused (`run-in-progress`), never queued silently.
-- **Per-row execution record:** (run, row, step reached, E, R, outcome, reason), written after each step.
+  **Changed since attestation:** each row is re-validated (§5.1). If it is no longer Importable, it is not executed and is reported `changed-since-attestation`. Own-record recognition (rule 7) prevents a re-run from misclassifying its own earlier work. **A row never becomes Importable during execution.**
 
-| Step | What | Idempotency | On failure |
-|---|---|---|---|
-| a | **person record E**: `RecordPerson(recordingKey = "import:<P>/<row>", memberNumber, name, contactEmail, importPackage = P, importRow = row)`, or, for a row-6 reuse, the existing E | S-3 is idempotent on the recording key **and** the import origin | `store-unavailable` → the row **waits** |
-| b | **R**: from step a, or `IssuePersonReference(E)` when `recorded-reference-pending` | Identity is idempotent on (O, E) | `reference-pending` → the row **waits**; no R is invented |
-| c | **membership**: S-4 with `idempotencyKey = "import:<P>/<row>"`, **deterministic** `memberIdIfNew` and `factId` (UUIDv5 of (O, P, row)), the run's recording date, the citation and `importer` | S-4's key; the deterministic ids keep its fingerprint stable across retries (otherwise a retry would be `idempotency_key_conflict`) | appended → `recorded`; `membership_already_recorded` → `already-recorded`; `membership_held_different_facts` → `held`; other domain or authority refusals → `refused (<reason>)`; `authority_undetermined` → **waits**; infrastructure exception → the row **waits**, recorded, and the run continues with the next row |
+### 6.2 Run lifecycle, guard, write-ahead and retry (S5P-1, S5P-2, S5P-3, S5P-4)
+**Guard (crash-safe):**
+- `ImportLock` = a PostgreSQL **session-level** `pg_try_advisory_lock(key(O, P))` on the routed organisation connection, outside any transaction (the Governance reads require that).
+- It is released at session end, so it cannot outlive a crashed process. A second concurrent run is `refused (run-in-progress)`.
+- The persisted run status is **history, not the guard**.
 
-- **Re-running the same (P, V) (the review's sequence: E created, R ok, S-4 failed):**
-  - The new run reads the per-row records and re-executes every row not in a final outcome.
-  - Step a returns the same E (S-3 idempotency), step b the same R, step c either appends now or returns S-4's stored outcome for the same key.
-  - Nothing is duplicated. P and V are never changed. Earlier failure evidence stays in the earlier run's records, which are append-only.
-- **Final outcomes:** `recorded`, `already-recorded`, `held`, `refused`, `changed-since-attestation`. **Waiting:** `store-unavailable`, `reference-pending`, `authority-undetermined`, `infrastructure-failure`. The report never counts a waiting row as recorded.
-- **Exceptions that are programming or integrity errors** (S-4's malformed input, or an S-4 transaction misuse, which D-441 (3) names as S-5 obligations) stop the run; they are recorded as `run-failed` and propagate.
+**Run states:**
 
-### 6.3 RFC 8785 (decision Q-S5-7)
-- **The scope is restricted:**
-  - P and V contain only JSON **objects, arrays, strings and `null`**: no numbers, no booleans (§5);
-  - for that subset, RFC 8785 reduces to UTF-8 output, lexicographic member ordering by UTF-16 code units, the RFC's string escaping and no whitespace.
-  - The hard part of JCS, ES6 number serialisation, is **excluded by construction**, and the implementation refuses numbers and floats.
-- **Recommendation:** an in-house `Jcs` in Organisation Infrastructure, about 60 lines, with the RFC's published test vectors for strings, ordering and escaping, plus property tests. The alternative is a third-party Composer dependency, which is a new supply-chain dependency and needs its own approval.
+| State | Entered when | Next |
+|---|---|---|
+| `refused` | a §6.1 pre-check fails; nothing executed | — (a new run may be started) |
+| `running` | the lock is taken and the pre-checks pass | `completed`, `completed-with-waiting`, `failed` |
+| `completed` | every Importable row has a final outcome | — |
+| `completed-with-waiting` | rows remain waiting | — (a new run executes them) |
+| `failed` | an integrity or programming error, or an own-store failure; caught and written | — (a new run may follow after the cause is fixed) |
+| `interrupted` | a later run that takes the lock finds an older run still `running` (its process is gone) and marks it so | — |
 
-### 6.4 Recording date (decision Q-S5-6)
-**Recommendation:** the run reads `OrganisationCalendarQuery::today(O)` **once, at run start**, and uses it for every row of that run.
-- **NotEstablished, BeforeCalendar or Unavailable:** the run is refused (`no-organisation-today`).
-- **Crossing midnight** does not change dates within a run.
-- **A retry run** takes a new today. Rows recorded in the earlier run keep their date (S-4's stored outcome).
-- **Conversion to a Membership day:** `GovernanceDays::dayOf(y, m, d) − GovernanceDays::dayOf(1970, 1, 1)`, the offset D-412 already uses. **No new conversion is written.**
+**Per row: a cumulative state across runs, keyed by (O, P, row).** A re-run executes every Importable row whose latest state is not final.
 
-### 6.5 Contact semantics (decision Q-S5-8)
-- **Recommendation:**
-  - The contact is written **only when S-5 creates the person record** (step a, new E), through `RecordPerson`'s existing contact field.
-  - For a **reused** E (row 6), S-5 **never changes** the existing contact. If the row's contact differs, the report notes `contact-differs` and the person record is untouched; contact updates stay with `SetContactEmail` (S-3).
-  - An **invalid** contact makes the row **Refused** (invalid shape, D-388, §5.1 row 1). An absent contact is allowed.
-- The email is part of the row, so it is **inside fp(P)**. Contacts are **never matching keys** (D-388, D-75).
+| Step | Action | Recovery after a crash (review §5.2 windows) |
+|---|---|---|
+| a | `RecordPerson(recordingKey = k_person(O,P,row), memberNumber, name, contactEmail, importPackage = P, importRow = row)` | (a) S-3 replays `already-recorded` with E, **R possibly null** |
+| b | **if R is null:** `IssuePersonReference(E)` (S-3 → Identity) | (b) Identity is idempotent on (O, E) |
+| c0 | **write-ahead intent**, if the row has none yet: persist the full S-4 command — tenantId, personRef = R, memberIdIfNew, factId, effectiveAt, **recordingDate = today(O) captured now**, initialTermUntil, initialTermUnlimited = false, the seven citation fields, importer, note, idempotencyKey | the intent is durable before the call |
+| c | send **exactly the stored intent** to S-4 | (c) a crash after the append: the resent identical command → `already applied` → appended |
+| d | write the row's result | (d) if this write fails: the **run fails** (own-store failure); recovery rests on a–c's idempotency |
 
-### 6.6 Cross-context ports and adapters
+- **An intent is released only by a refusal** (S-4 stores no key on refusal, `DecideAndAppend.php:85-90`). The next attempt then freezes a fresh intent with that day's `today()`. After an append, the intent stays frozen for good.
+- **Mapping tables:** exhaustive over the reachable cases, pinned by tests; adding a case fails the test (S5P-3, S5P-4).
+
+**S-3 (step a):**
+
+| S-3 answer | Row |
+|---|---|
+| `recorded` (R set) | → c0 |
+| `recorded-reference-pending`, or `already-recorded` with R null | → b |
+| `already-recorded` with R set | → c0 |
+| `member-number-held-by-another-record` | final `changed-since-attestation` (a concurrent package took the number) |
+| `invalid-input` | run `failed` (integrity: §5 validated it) |
+| `store-unavailable` | waiting (`person-store-unavailable`) |
+| exception `PersonRecordIntegrityFailure` | run `failed` |
+
+**S-3 / Identity (step b, `IssuePersonReference`):**
+
+| Answer | Row |
+|---|---|
+| `issued`, `already-issued` | → c0 |
+| `identity-unavailable` | waiting (`reference-pending`) |
+| `store-unavailable` | waiting |
+| `concurrent-change` | waiting |
+| `no-such-record` | run `failed` (integrity) |
+
+**S-4 (step c), domain refusals:**
+
+| S-4 answer | Row |
+|---|---|
+| appended | final `recorded` |
+| `membership_already_recorded` | final `already-recorded` |
+| `membership_held_different_facts` | final `held` |
+| `open_ended_term_needs_determination`, `effective_date_after_register_reference_date`, `invalid_initial_term`, `duplicate_fact_id`, `admission_basis_missing`, `effective_date_after_decision_date` | run `failed` (integrity: excluded by §5 and §6.1 step 5; recording date ≥ reference date ≥ start) |
+
+**S-4 (step c), application refusals:**
+
+| S-4 answer | Row |
+|---|---|
+| `not_authorised` + `part-not-yet-in-effect` / `before-decision` | waiting (`authority-date`; releases the intent) |
+| `not_authorised` + `conflicting-attestations` | the run **stops** as `failed (conflicting-attestations)` (an attestation appeared mid-run) |
+| `not_authorised` + `no-such-attestation` / `attestation-does-not-match` / `competence-not-established` | run `failed` (contradicts the pre-check) |
+| `authority_undetermined` + `boundary-not-closed` | waiting (transient) |
+| `authority_undetermined` + `basis-not-established` / `competence-undetermined` | final `refused (authority-<reason>)` (only a new resolution changes it, D-405) |
+| `concurrent_modification`, `record_time_unavailable` | waiting (transient) |
+| `idempotency_key_conflict` | run **`failed` (integrity)** — never a row outcome (S5P-1) |
+| `member_not_found`, `valid_time_not_storable`, `own_act_not_applicable`, `declaration_not_found` | run `failed` (unreachable) |
+| a Membership infrastructure exception | waiting (`membership-unavailable`); the run continues |
+| a programming error (`\InvalidArgumentException`, `\LogicException`) | run `failed`; it propagates (D-441 (3) obligations) |
+
+### 6.3 RFC 8785, restricted subset (Q-S5-7; S5P-10)
+- **Typed tree, never PHP associative arrays:** `JcsObject` (an ordered list of (ASCII key, node)), `JcsArray`, `JcsString` and `JcsNull` are built from the Domain objects. Avoided pitfalls (verified by the review): `{"0":…}` becoming a list; `{}` versus `[]`; numeric-string keys becoming integers.
+- **Output:**
+  - objects are emitted with members sorted by key; keys come from the closed ASCII schema, so UTF-16 order equals byte order; **any non-ASCII key is refused**;
+  - arrays keep their order; no whitespace;
+  - strings are encoded with `json_encode($s, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_LINE_TERMINATORS | JSON_THROW_ON_ERROR)`. **`JSON_INVALID_UTF8_SUBSTITUTE` is never used**, and invalid UTF-8 is refused.
+- **Refused:** numbers, booleans, invalid UTF-8, non-ASCII keys, duplicate keys.
+- **No Unicode normalisation** (correct for RFC 8785).
+- **Vectors:**
+  - RFC 8785 §3.2.3 (ordering);
+  - every control character U+0000–U+001F;
+  - U+2028 and U+2029 kept literal;
+  - `/` unescaped; DEL literal; a supplementary-plane character;
+  - `{"0":"x"}` stays an object;
+  - `{}` ≠ `[]`;
+  - a committed **golden fp(P) and fp(V)** for the synthetic package.
+- **Scope of the claim:** "RFC 8785 for this subset", never unqualified JCS. If any vector cannot be met, that is a stop condition, and option (b) of Q-S5-7 returns to the Principal.
+
+### 6.4 Recording date and days (Q-S5-6 re-posed; S5P-13)
+- **Recommended, option (d):** a row's recording date is the organisation's `today()` **at the moment its write-ahead intent is created** (step c0). It is frozen in the intent and reused on every retry until S-4 answers; a refusal releases it.
+  - It is always ≤ the organisation's today (D-441 (3)) and ≥ the start (D-205 (1); §6.1 step 5 guarantees today ≥ reference date ≥ start).
+  - Within one run, `today()` is read **once** at the pre-check and used for every intent created in that run, so no midnight split occurs within a run.
+- **Conversion:** in the **Organisation Infrastructure** adapter `MembershipAttestedMembershipRecorder` only — never in Domain or Application (D-376). Membership day = `GovernanceDays::dayOf(y,m,d) − GovernanceDays::dayOf(1970,1,1)` (the D-412 offset S-4's own adapter uses). It applies to startDate, termEnd, referenceDate and recordingDate. Round-trip test against S-4's adapter for 1969-12-31, 1970-01-01, 2000-02-29 and 2026-11-30.
+
+### 6.5 Contacts (Q-S5-8)
+- **Written only at creation:** the contact goes into a person record **only when S-5 creates it** (step a, `RecordPerson`'s contact field; `SetContactEmail` alone updates contacts, D-446).
+- **No reuse branch:** under Q-S5-9 (b) S-5 never reuses a record it did not create, so it never meets an existing contact.
+- **Invalid contact:** **Q-S5-8:** (a) the row is Refused (invalid shape, D-388), recommended; or (b) the row is imported without a contact and reported (`contact-invalid`).
+- **Part of fp(P);** never a matching key (D-388, D-75).
+- **Personal data (S5P-15):** the append-only package keeps names and e-mails permanently, even after `SetContactEmail` replaces a contact in the record. This is acceptable only for **synthetic `.test` data** (a test guard refuses non-`.test` addresses in the S-5 tests). It is recorded as a premise of the retention and erasure decision required before any real data (D-446 Q-S3-7b).
+
+### 6.6 Cross-context ports, published language and tripwires (Q-S5-13; S5P-9, S5P-16)
 | Organisation port (Application) | Infrastructure adapter | Calls |
 |---|---|---|
-| `AttestationReads` | `GovernanceAttestationReads` | Governance `RegisterAttestationLookup::find`, `RegisterPackageAttestations::list` (published, D-408) |
-| `AttestedMembershipRecorder` | `MembershipAttestedMembershipRecorder` | Membership `RecordAttestedMembershipHandler::handle` (published; the S-4 tripwire's allow-list gains exactly this adapter) |
+| `AttestationReads` | `GovernanceAttestationReads` | Governance C-1 `RegisterAttestationLookup`, GB-4 `RegisterPackageAttestations` |
+| `AttestedMembershipRecorder` | `MembershipAttestedMembershipRecorder` | Membership S-4 handler; translates the answer into Organisation's own outcome type |
 | `PackageFingerprint` | `JcsPackageFingerprint` | in-house JCS + SHA-256 |
+| `ImportLock` | `PostgresSessionImportLock` | the routed organisation connection |
 
-- **S-3 is called in-context:** its five-handler tripwire (`OrganisationPersonRecordCallerTest`) gains exactly the S-5 executor file.
-- **Organisation Domain and Application import nothing from other contexts** (D-376); only the adapters do, and only published language.
-- **No caller of `ExecuteAttestedImport` or `SubmitRegisterPackage` in `app/` or `routes/`:** a new tripwire (Q-E4 style).
+**Published-language listings (recommended Q-S5-13 (i), minimal):**
+- **Governance:** `RegisterAttestationLookup`, `RegisterPackageAttestations`, `PublishedLanguage\RegisterAttestationAnswer`, `RegisterAttestationOutcome`, `PackageAttestationsAnswer`, `PackageAttestation`, `PackageAttestationsOutcome` — the application read services and their answer types (D-408).
+- **Membership:** `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, and `AttestedCitation`. `AttestedCitation` is a Domain value object, **disclosed** as such, with the `MemberId` precedent.
+- **Not listed:** `RefusalReason`. The adapter reads the domain refusal **only as its string value** (`domainRefusal()->value`), and a test pins the strings it maps to `RefusalReason`'s cases.
+- **Expected deltas:** about 12 `published-language.json` entries; the architecture ratchet's ceilings (219 / 286) **unchanged** (allow-listed imports). Both are stated, and verified at RED.
 
-### 6.7 Report
-`ImportReport(run)`:
-- the counts per final outcome and per waiting reason;
-- per-row (row id, outcome, reason, E if any, `contact-differs` if any);
-- the P, V and attestation cited.
+**Tripwires:**
+- the S-4 handler is named only by its own files, `MembershipServiceProvider` and the adapter (`MembershipAttestedRecordingCallerTest`);
+- `AttestedMembershipRecorder` has **exactly one** consumer, the executor;
+- the S-5 executor never names `PersonReferences`, `IssueReference` or any `Identity` type;
+- S-3's tripwire (`OrganisationPersonRecordCallerTest`) admits exactly the executor file;
+- no `app/` or `routes/` caller of `SubmitRegisterPackage` or `ExecuteAttestedImport`;
+- Organisation Domain and Application import no other context;
+- no SQL on other contexts' tables.
 
-It is a read of Organisation's own records, and says nothing Membership has not confirmed.
+### 6.7 Identifiers (S5P-11, S5P-12)
+- **Namespace:** a fixed, versioned UUID constant `S5_IMPORT_NS_V1`, chosen once at RED and recorded in the guide and evidence.
+- **Name encoding:** `"s5/v1/" + label + "/" + O + "/" + len(P) + ":" + P + "/" + row`. It is length-prefixed, so a `/` in P can never collide.
+- **Labels:** `person-key`, `member`, `fact`, `s4-key`.
+- **Derived ids:**
+  - `memberIdIfNew` = UUIDv5(member);
+  - `factId` = UUIDv5(fact);
+  - the S-4 `idempotencyKey` = `"s5:" + UUIDv5(s4-key)`;
+  - the S-3 recording key = `"s5:" + UUIDv5(person-key)`.
 
-## 7. Failure and exception policy
-| Situation | Treatment |
+  All are fixed length, well within 128.
+- **Library:** `ramsey/uuid` (installed).
+- **Golden vectors.**
+- **Scope:** per (O, P, row), with no V in the key, which is consistent with Q-S5-10 (one agreed attestation per P).
+
+### 6.8 Report
+- **`ImportReport(O, P)` is cumulative:** each Importable, Held and Refused row of V with its **latest** outcome across runs, the run that produced it, the reason, and E where one exists.
+- **Counts** per final outcome and per waiting reason.
+- **Runs:** each run's state and pre-check result.
+- **Truthfulness:** a waiting row is never counted as recorded, and a run with waiting rows is never shown as `completed`.
+
+## 7. Failure policy (summary)
+| Class | Treatment |
 |---|---|
-| P or V fingerprint mismatch on recompute | run refused (`package-integrity`); nothing executed |
-| attestation missing, mismatching or conflicting | run refused (`attestation-mismatch`, `conflicting-attestations`); nothing executed |
-| no organisation today | run refused (`no-organisation-today`) |
-| a concurrent run for (P, V) | refused (`run-in-progress`) |
-| row step: store unavailable, R pending, authority undetermined, infrastructure exception | the row **waits**; recorded; the run continues |
-| S-4 refusal (domain or authority) | the row's final `refused (<reason>)`; never retried as success |
-| programming or integrity error (malformed input, transaction misuse, tenant mismatch) | the run is `run-failed`; the error propagates (as D-452 D-S2) |
+| pre-check failure (integrity, attestation, dates, a concurrent run) | run `refused`; nothing executed; retryable where marked |
+| a transient row failure (stores, Identity, authority boundary, Membership concurrency or record time, Membership infrastructure) | the row waits; the run continues; it ends `completed-with-waiting` |
+| a permanent row outcome (already recorded, held, authority basis or competence undetermined, changed since attestation) | final for that row |
+| an integrity or programming error, `idempotency_key_conflict`, an own-store failure | run `failed`; propagated where it is a programming error |
+| a process crash | the lock is released by PostgreSQL; the next run marks the old one `interrupted` and recovers through §6.2 |
 
 ## 8. Test-first verification matrix (RED first)
 **Unit (Organisation):**
-- **JCS:** the RFC vectors (ordering, escaping, UTF-16 ordering), refusal of numbers, idempotence.
-- **Fingerprints:** fp(P) and fp(V) are stable, and any single-field change alters them.
-- **§5.1:** one test per row, including duplicates, a missing number, a start after the reference date and `termEnd = null`.
-- **Integrity:** V bound to P; a V naming a different P refused.
-- **Execution:** only Importable rows; changed-since-attestation; every outcome mapping in §6.2.
-- **Contacts:** new-only; `contact-differs`; never updated on reuse.
-- **Date:** captured once (one `today()` call per run); refused without a today.
-- **Retry:** the review's sequence (E created, R ok, S-4 failed, then a re-run) gives no duplicates, the same E, R and ids, and a recorded outcome.
-- **Concurrency:** the run guard.
+- **§5.0, §5.1:** one test per rule, including:
+  - closed schema and extra keys; invalid calendar dates; a missing start;
+  - `termEnd ≤ start` (per Q-S5-11);
+  - number missing, empty or invalid → Held; duplicates → Held;
+  - number held by another record → Held; own record → Importable;
+  - a blank name treated as absent.
+- **JCS (§6.3):** all vectors and refusals, plus the golden fp(P) / fp(V).
+- **UUIDv5:** golden vectors; member id ≠ fact id; no collision with a `/` in the package id.
+- **Integrity:** the recompute is exercised by mutating stored bytes in a fake store; a V naming another P is refused; only the Importable set is executed.
+- **The exhaustive mapping tables of §6.2:** one test per row; adding a reachable case fails a test.
+- **Run states:** every transition; the lock is refused when held; a stale `running` run becomes `interrupted`.
+- **Crash windows (a)–(d):** fault-injecting fakes that throw **after** the delegate commits. Each recovers to the correct final outcome with no duplicate E, R, Member or fact.
+- **Retry on a later day and with another importer:** a row appended before a crash ends `recorded`, never refused (S5P-1).
+- **Intents:** an intent is released by a refusal and re-frozen with the new day.
+- **Dates:** `today()` read once per run; refused without a today; reference date after today → refused (retryable); before the part's effective or decision day → refused (retryable).
+- **Q-S5-10:** two consistent attestations → per the rule; two inconsistent → refused; the cited part missing from GB-4 → refused.
+- **C-1 / GB-4 edge cases:** `unknown/boundary-not-closed` → retryable; `basis-not-established` → refused; `none` while C-1 is `Found` → refused.
+- **Day conversion:** round trip.
+- **Contacts:** a contact only on creation; an invalid contact per Q-S5-8.
 
-**Architecture:**
-- published-language listings;
-- the S-3 and S-4 tripwires admit exactly the new files;
-- the S-5 no-caller tripwire;
-- Organisation Domain/Application free of other contexts;
-- no SQL on other contexts' tables;
-- the JCS used only for import fingerprints;
-- the ratchet does not grow beyond the listed published types.
+**Architecture:** the listings and deltas; the tripwires of §6.6; Organisation Domain and Application free of other contexts; no cross-context SQL; the ratchet unchanged.
 
-**PostgreSQL end to end** (isolated harness, positive isolation gate, Organisation directory run explicitly):
-1. Found the synthetic pilot through S-6c-1's path and establish its zone (S-6e).
-2. Submit P (Importable, Held, Refused and lapsed rows); record the competent organ's attestation through Governance's commands; execute.
-3. Then check:
-   - person records, contacts and memberships exist for exactly the Importable rows;
-   - C2 reports them (B0 style);
-   - a re-run changes nothing;
-   - a tampered stored row (a test-only insert of a second package) is refused;
-   - a conflicting second attestation causes a refusal;
-   - organisation B is untouched;
-   - with Identity unavailable, the rows wait, and a re-run completes them.
+**PostgreSQL, end to end** (isolated harness; positive isolation gate; the Organisation directory run explicitly):
+1. **Set-up:** the synthetic pilot founded (S-6c-1 path) with its zone established (S-6e).
+2. **Happy path:** submit P (Importable, Held, Refused and lapsed rows), record the attestation through Governance's commands, execute. Then:
+   - E, contacts and memberships exist for exactly the Importable rows;
+   - C2 states them (B0 style);
+   - a re-run changes nothing.
+3. **Integrity and conflicts:**
+   - tampering: an UPDATE of a stored row is refused by the append-only trigger, and a second package with the same id is refused at submission; the recompute itself is proven by the unit test over a mutated fake store;
+   - a conflicting second attestation → refused.
+4. **Concurrency:**
+   - a **two-connection race** for the lock;
+   - two packages carrying the same number executed concurrently → exactly one E; the other row ends `changed-since-attestation` or `held`.
+5. **Recovery:**
+   - Identity unavailable → the rows wait → a re-run completes them;
+   - a **simulated crash** (a run left `running` without its lock) → the next run marks it `interrupted` and completes with no duplicates;
+   - a **retry on a later day** after an append → `recorded`.
+6. **Isolation:** organisation B is untouched.
+7. **Personal data:** no name or e-mail in logs, exceptions, the report output or the evidence files (synthetic only).
 
-**Planted faults (each RED, reverted, evidence):**
-- integrity: skip the fp recompute; accept a V of another P; iterate all rows instead of V's Importable set;
-- attestation: ignore a GB-4 conflict;
-- execution and retry: re-validation skipped (changed-since-attestation); random instead of deterministic S-4 ids (retry conflict); a waiting row counted as recorded; the contact updated on reuse;
-- concurrency: the run guard removed;
-- date: `today()` read per row;
-- boundary: an Organisation Domain import of a Membership type; a second caller of S-4.
+**Planted faults (each RED, reverted, with evidence):**
+- **Integrity:** skip the fp recompute; accept a V of another P; iterate all rows; ignore a GB-4 conflict.
+- **Retry and intents:** a new `today()` per retry (fingerprint drift); `idempotency_key_conflict` mapped to a row refusal; step b keyed on the outcome name instead of R = null; `member-number-held-by-another-record` unmapped; random S-4 ids; a waiting row counted as recorded.
+- **Run lifecycle:** a guard that is never released (a permanent block).
+- **JCS:** Jcs over associative arrays; `JSON_UNESCAPED_LINE_TERMINATORS` missing.
+- **Transactions:** a step wrapped in a transaction.
+- **Data:** a contact written on an existing record.
+- **Boundary:** an Organisation Domain import of a Membership type; a second consumer of the recorder; the executor naming Identity.
 
-**Regression:** Organisation, Governance, Identity, Platform and Membership, unit and PostgreSQL (including the Organisation directory); Architecture (main tree: PBDIGIT-358's 4); the full suite's 15 pre-existing failures (PBDIGIT-432) compared test by test.
+**Regression:** Organisation, Governance, Identity, Platform and Membership, unit and PostgreSQL (including the Organisation directory, run explicitly); Architecture (main tree: PBDIGIT-358's 4); the full suite's 15 pre-existing failures (PBDIGIT-432) compared test by test.
 
 ## 9. Decisions for the Principal (options, evidence, recommendation; none decided here)
-- **Q-S5-5, the row contract and validation version (§5, §5.1).**
-  - (a) the six fields and `organisation-import/v1`, with §5.1's rules, recommended;
-  - (b) add more fields (address, birth date…), not needed by the journey and more personal data;
-  - (c) the organisation defines the columns per package, which leaves no fixed contract to attest.
-- **Q-S5-6, the recording date (§6.4).**
-  - (a) `today()` captured once per run, recommended;
-  - (b) `today()` per row, so a run crossing midnight has two dates;
-  - (c) caller-supplied ≤ today, an extra input the importer could choose.
-- **Q-S5-7, the RFC 8785 implementation (§6.3).**
-  - (a) in-house, restricted to strings, objects, arrays and null, with the RFC test vectors, recommended;
-  - (b) a third-party Composer package, a new dependency needing a supply-chain review.
-- **Q-S5-8, contact semantics (§6.5).**
-  - (a) new records only; never overwrite on reuse, report `contact-differs`; an invalid contact Refuses the row; recommended;
-  - (b) an invalid contact imports the row without a contact and reports it;
-  - (c) overwrite on reuse, which turns S-5 into a contact-update path; not recommended.
-- **Q-S5-9, the reliability rule for a reused member number (§5.1 rows 5–6).** (a) as recommended there; (b) hold every row whose number already exists, so no reuse at all in the first S-5.
+| # | Question | Options | Recommendation |
+|---|---|---|---|
+| **Q-S5-5** | the register contract (§5.0–§5.1), version `organisation-import/v1`; a blank name | (a) as specified; (b) more fields; (c) per-package columns | **(a)**, with a blank name = absent |
+| **Q-S5-6** (re-posed, S5P-1) | the recording date | (a) once per run (**does not survive S5P-1**); (b) per row on every run (does not survive either); (c) caller-supplied ≤ today; **(d) today at the row's first S-4 attempt, frozen in the intent until S-4 answers** | **(d)** |
+| **Q-S5-7** | RFC 8785 implementation | (a) in-house, typed tree, restricted subset, vectors (§6.3); (b) a third-party package (supply-chain review) | **(a)**, conditional on the §6.3 vectors; otherwise back to you |
+| **Q-S5-8** | an invalid contact | (a) the row is Refused (invalid shape); (b) imported without a contact and reported | **(a)** (traceable to D-388; both are traceable — a business choice) |
+| **Q-S5-9** (re-argued, S5P-7) | a number already held by a record not created from this (P, row) | (a) reuse when exactly one record holds it (contradicts D-392 (9)); **(b) Held, resolved under D-414 (ii)** | **(b)** |
+| **Q-S5-10** (new, S5P-8) | several attestations of one package | (a) refuse the run unless every attestation of P agrees on (fp(P), V, fp(V), referenceDate, version); keys and guard per (O, P); (b) allow several snapshots, with keys per (O, P, V) (more keys, larger scope) | **(a)** |
+| **Q-S5-11** (new) | `termEnd ≤ startDate` | (a) **Held** (contradictory values, D-388; resolved by a new package, D-414 (i)); (b) Refused (invalid shape) | **(a)** |
+| **Q-S5-12** (new) | the reference date after the organisation's today at execution | (a) **the run is refused, retryable**: a register declared true "as of" a future day cannot yet be recorded (D-205 (1), D-441 (3)); (b) execute and let S-4 refuse per row | **(a)** |
+| **Q-S5-13** (new, S5P-9) | the Membership published list | **(i) minimal, without `RefusalReason`** (string values pinned by a test; `AttestedCitation` disclosed as a Domain value); (ii) the full list with `RefusalReason` as a disclosed exception to the baseline; (iii) a new narrow S-4 outcome type published by Membership (a Membership change: its own act) | **(i)** |
 
-**Not asked (decided):** the scope (D-455); add-only (D-388); the chain (D-392); fingerprints owned by Organisation (D-398); citing one part and refusing conflicts (D-397, D-403); S-4 decides already-recorded vs held (D-440 (1)); held resolution deferred (D-455).
+**Not asked (decided):** scope (D-455); add-only (D-388); the chain (D-392); fingerprints owned by Organisation (D-398); one cited part and conflicts refused (D-397, D-403); S-4 decides already-recorded vs held (D-440 (1)); held resolution deferred (D-455); invalid or missing number → Held (D-414 (i), D-446).
 
 ## 10. Intended paths (classified R2)
-- `app/Contexts/Organisation/Domain/Import/…`: `RegisterPackage`, `PackageRow`, `ValidationSnapshot`, `RowOutcome`, `ImportRun`, `RowExecution`, value objects. **R2.**
-- `app/Contexts/Organisation/Application/Import/…`: `SubmitRegisterPackage(+Handler)`, `ExecuteAttestedImport(+Handler)`, `ImportReport`, `Ports/{AttestationReads, AttestedMembershipRecorder, PackageFingerprint, ImportStore}`. **R2.**
-- `app/Contexts/Organisation/Infrastructure/Import/…`: `Jcs`, `JcsPackageFingerprint`, `PostgresImportStore`, `RoutedImportStore`, `GovernanceAttestationReads`, `MembershipAttestedMembershipRecorder`. **R1.**
-- `app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_30_500300_create_organisation_import.php`. **R1**, development and test only.
-- `app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php`. **R1.**
-- `tests/Architecture/baselines/published-language.json`, `MembershipAttestedRecordingCallerTest.php`, `OrganisationPersonRecordCallerTest.php`, a new `OrganisationImportCallerTest.php` and an import boundary test. **R2.**
-- Unit and feature tests under `tests/Unit/Contexts/Organisation/Import/` and `tests/Feature/Contexts/Organisation/Import/`. **R0.**
+**Organisation (`app/Contexts/Organisation/…`):**
 
-No R3 path. Reclassify if a path outside this list is needed; that is a stop condition.
+| Layer | Files | Tier |
+|---|---|---|
+| `Domain/Import/` | `RegisterPackage`, `PackageRow`, `ValidationSnapshot`, `RowOutcome`, `ImportRun`, `RunState`, `RowIntent`, `RowExecution`, value objects | R2 |
+| `Application/Import/` | `SubmitRegisterPackage(+Handler)`, `ExecuteAttestedImport(+Handler)`, `ImportReport`, `Ports/{AttestationReads, AttestedMembershipRecorder, PackageFingerprint, ImportStore, ImportLock}` | R2 |
+| `Infrastructure/Import/` | `Jcs` (+ node classes), `JcsPackageFingerprint`, `PostgresImportStore`, `RoutedImportStore`, `PostgresSessionImportLock`, `GovernanceAttestationReads`, `MembershipAttestedMembershipRecorder` | R1 |
+| `Infrastructure/Database/OrganisationMigrations/` | `2026_11_30_500300_create_organisation_import.php` | R1 (development and test only) |
+| `Infrastructure/` | `OrganisationServiceProvider.php` | R1 |
+
+**Tests:**
+
+| Files | Tier |
+|---|---|
+| `tests/Architecture/`: `baselines/published-language.json`, `MembershipAttestedRecordingCallerTest.php`, `OrganisationPersonRecordCallerTest.php`, new `OrganisationImportCallerTest.php`, `OrganisationImportBoundaryTest.php` | R2 |
+| unit and feature tests under `tests/Unit/Contexts/Organisation/Import/` and `tests/Feature/Contexts/Organisation/Import/` | R0 |
+
+**No Membership, Governance or Identity production file.** No R3 path. A path outside this list is a stop condition.
 
 ## 11. Stop conditions
-- Any Membership, Governance or Identity production change beyond the published-language listing.
-- S-4's fingerprint cannot be kept stable across retries with deterministic ids.
-- RFC 8785's restricted subset cannot be implemented to its test vectors.
+- A Membership, Governance or Identity production change becomes necessary beyond the published-language listing.
+- The write-ahead intent cannot keep S-4's fingerprint identical across runs.
+- The restricted RFC 8785 subset cannot meet its §6.3 vectors.
+- The session-level advisory lock cannot be held on the routed connection outside a transaction.
 - The harness cannot positively confirm isolation, or the end-to-end test would only skip.
-- A business rule is needed that §5.1 and §9 do not trace.
+- A business rule is needed that §5 and §9 do not trace.
 
 ## 12. Risks
 | Risk | Control |
 |---|---|
-| A row outside the attested set is executed | V's Importable ids only; recompute; attestation equality; faults |
-| A retry duplicates or conflicts | S-3 and S-4 idempotency; deterministic ids; per-row records; the retry test |
-| Concurrent runs | the partial unique index; the concurrency test and fault |
-| Fingerprints never match the attestation | one JCS, RFC vectors, the same function at submission and execution |
-| S-5 becomes a contact-update path | new-only contacts; a fault |
-| Scope creep into a general import platform | D-455; the stop conditions |
-| Cross-context leakage | adapters only; tripwires; the boundary guard |
-| Personal data in test or evidence | synthetic `.test` data only; no real register |
+| a row outside the attested set is executed | the Importable ids of V only; recompute; attestation equality; faults |
+| a retry gives a false refusal or a duplicate | the write-ahead intent; deterministic ids; crash-window and later-day tests |
+| a permanently blocked package | a session lock; `interrupted`; the stale-run test |
+| several snapshots of one P | Q-S5-10; keys and guard per (O, P) |
+| fingerprints never match the attestation | the typed-tree JCS; vectors; the golden fp; the same function at submission and execution |
+| coupling to Membership internals | Q-S5-13 (i); string values pinned |
+| personal data kept permanently | synthetic only; the premise for the retention and erasure decision |
+| scope creep (scheduler, resumption UI) | D-455; S5P-18 statement; stop conditions |
 
-## 13. Proposed implementation sequence (after approval)
-1. JCS with RFC vectors, then fingerprints.
-2. The P and V Domain, with §5.1 rules.
-3. Submission and the store (migration).
-4. Attestation reads and verification (published listings).
-5. Execution: steps a–c, run guard, per-row records, report.
+## 13. Implementation sequence (after approval)
+1. JCS typed tree + vectors → fingerprints → UUIDv5 contract.
+2. Domain: P, V, §5 rules, run states, intents.
+3. Submission + store + migration + lock.
+4. Attestation reads and pre-checks (listings).
+5. Execution: steps a–d with the mapping tables; the cumulative report.
 6. Tripwires and guards.
-7. PostgreSQL end to end.
+7. PostgreSQL end to end, including the races and recovery.
 8. Planted faults, regression, guide, evidence.
-9. Independent implementation review, then the Principal's acceptance.
+9. Independent implementation review → the Principal's acceptance.
 
 ## 14. Self-review (Session A, not independent)
-- **Checked:** every outcome in §5.1 cites a decision; nothing matches on name or contact; no cross-context persistence; no production entry; the S-4 contract is used as published; idempotency is designed per step and its known pitfall (non-deterministic ids) is covered.
-- **Weak points for the independent reviewer:**
-  - §5.1 row 5 is a guard that S-3 data cannot trigger today;
-  - in-house JCS is a correctness risk, mitigated by vectors;
-  - the published-language list for Membership is larger than any earlier listing;
-  - waiting rows need a later run to complete, and there is no automatic retry by design (D-455).
+- **Rev 2 addresses every finding of the review** (revision history).
+- **Weak points for the next validation:**
+  - the advisory-lock key derivation (a 64-bit hash of (O, P)) has a theoretical collision, which can only refuse a run, never execute a wrong one;
+  - the mapping tables are long, and their completeness rests on the pinned-case tests;
+  - `AttestedCitation` crossing as a Domain value is a disclosed exception;
+  - the tamper test in PostgreSQL relies on the append-only trigger plus the unit recompute test, because the trigger prevents in-place tampering by design.
 
 ## 15. Task checklist and next actions
-- [x] Inventory (`84ea54751`); scope decided (D-455); story PBDIGIT-433
-- [x] This plan (CANDIDATE Rev 1)
-- [ ] Independent review of the plan
-- [ ] The Principal decides Q-S5-5 … Q-S5-9 and approves → the next free D-number; implementation authorised
+- [x] Inventory (`84ea54751`); scope (D-455); story PBDIGIT-433
+- [x] Plan Rev 1 (`b76feb005`); independent review: REJECT as written (`c78cc77fd`)
+- [x] Plan Rev 2 (this)
+- [ ] Independent validation of Rev 2 (a fresh reviewer)
+- [ ] The Principal decides Q-S5-5 … Q-S5-13 and approves → the next free D-number; implementation authorised
 - [ ] Implementation test-first in `../nrna1-s5` → evidence → guide → independent review → acceptance → merge → main-tree verification
 
-**Traceability:** D-345, D-354, D-376, D-387, D-388, D-389, D-390, D-392, D-397, D-398, D-403, D-408, D-412, D-413, D-414, D-439, D-440, D-441, D-442, D-452, D-454, D-455 · PBDIGIT-433 · MP:59 · technical contract TC-1 … TC-5, TC-9 · inventory 2026-11-30.
+**Traceability:** D-75, D-205, D-345, D-354, D-376, D-387, D-388, D-389, D-390, D-392, D-397, D-398, D-403, D-405, D-406, D-408, D-412, D-413, D-414, D-439, D-440, D-441, D-442, D-443, D-446, D-452, D-454, D-455 · PBDIGIT-433 · MP:59 · technical contract TC-1 … TC-5, TC-9 · inventory and independent review 2026-11-30.
