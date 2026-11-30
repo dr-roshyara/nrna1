@@ -79,6 +79,15 @@ Authorised: F-1, F-2, F-3, F-4, F-7, F-8 of the independent review. Tests first;
 | F-7 | Guide: VERBATIM proves textual fidelity only. A fragment can pass while omitting meaning-changing context, and bold removal can join characters. | — (docs) |
 | F-8 | The misleading `*Operative rule.*` case is replaced by a test that single `*` is kept. The git-adapter test uses a throwaway repo, so it no longer skips. A CLI test for an absent cited line (exit 1, recorded). The guide notes that the pilot tests need full git history. | as listed |
 
+**Progress (round 1):**
+- [x] RED `eb82852da`: 8 strict xfail.
+- [x] GREEN: the code is in `7dd1e6fac`. A concurrent session's commit swept in this session's staged files; `f4dfb169f` is an empty commit carrying the intended message. History is not rewritten.
+  - 382 passed.
+  - In-memory mutants are caught: the prefix check, the final newline and the work-tree check.
+  - The closed-stdout subprocess test now gets a throwaway repo, so it still tests the stdout boundary.
+- [x] Package F-2 and guide F-3/F-4/F-7/F-8: `aa105a900`.
+- [ ] Focused independent read-only review; then stop at the Principal.
+
 **Not done (constraint):** converting the package's short ids to full ids would be an unrelated package correction. Short ids remain safe through F-3's resolution check, and an ambiguous id fails closed.
 
 ## 5. Risks
