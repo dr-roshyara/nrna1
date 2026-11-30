@@ -38,7 +38,12 @@ A party joins PublicDigit with its existing member register. The competent organ
 - [x] Plan Rev 2 (all findings addressed; decisions Q-S5-5 … Q-S5-13)
 - [x] Independent validation of Rev 2: APPROVE WITH CHANGES (`docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-plan-rev2-independent-validation.md`); corrections applied in **Rev 2.1**
 - [x] The Principal's decisions Q-S5-5 … Q-S5-13 and approval (**D-457**)
-- [x] **Step 1** (JCS restricted subset, fingerprint contract, identifier contract) test-first on branch `organisation/s5-thin-import-coordinator` (`40b9760ce`, `955e87b69`, `d6ffd1d79`, `6e747db2e`); 90 Step-1 tests GREEN; 7 planted faults caught; awaiting the Principal's Step 1 review
-- [ ] Steps 2–9 (each after the Principal's go) → independent implementation review → acceptance → merge
+- [x] **Step 1** (JCS restricted subset, fingerprint contract, identifier contract) test-first on branch `organisation/s5-thin-import-coordinator` (`40b9760ce`, `955e87b69`, `d6ffd1d79`, `6e747db2e`); 90 Step-1 tests GREEN; 7 planted faults caught; independent review; accepted with minor fixes (D-458, `e55af2608`)
+- [x] **Step 2** (package, snapshot, row-outcome rules, fingerprint port) (`71fccfad6`, `73bfd6936`); independent review; accepted subject to S5S2-1 … S5S2-5, fixed (D-459, `705212ea0`)
+- [x] **Step 3.0** session-lock premise on the isolated harness (`48dd1dbb0`; caveat A: a silent reconnect loses the lock)
+- [x] **Step 3.1** package submission (`25d15283e`; faults S1–S2 caught)
+- [x] **Step 3.2** Organisation-owned import store and migration (`f3077531d`; append-only, atomic at commit, fingerprints recomputed on read, fail closed; faults F1–F8 caught; guide 08, evidence 10); **awaiting the Principal's Step 3.2 review**
+- [ ] Steps 3.3 (run lock), 3.4 (holdings adapter), 3.5 (close-out): not authorised
+- [ ] Steps 4–9 (each after the Principal's go) → independent implementation review → acceptance → merge
 
 **Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.
