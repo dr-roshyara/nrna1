@@ -37,3 +37,8 @@
 | **T9-08** | **independent** | Not suggested by the titles. |
 
 **Result:** S0534 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C151, W-07, W-15; the record above is kept as written)
+- **Reached and not listed:** F24 ("contradicts" among the epistemic relations), T10-11 (through §8.144 C2's exception), T10-21 (5) and G7 (the [Int] on the class's counting rule). Each is in prose and decided by nothing in §8.145.
+- **T0-07 mis-glossed:** it is the eight lifecycle states (Ch. 0 TODO L32), not "what knowledge is"; S0535's definition belongs to §8.137 C3.
+- **Time:** this record's header first said 13:56Z; it was written and committed at 13:53Z (`c6727bd63`), before S0534's start event (13:53Z). The header was corrected to 13:53Z.

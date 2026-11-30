@@ -7,9 +7,11 @@
 | W10 dependency record, open forks included, before the window | 2026-11-30T13:53Z | 2026-11-30T13:53Z (`W10-DEPENDENCY.md`, `c6727bd63`) |
 | Reading (S0534's start to S0553's close; `close_source.py` events) | 2026-11-30T13:53Z | 2026-11-30T13:54Z (READ-LOG) |
 | Drafting | 2026-11-30T13:54Z | 2026-11-30T13:57Z |
-| Reviewer step 1 | – | – |
-| Reviewer step 2 | – | – |
-| Settlement | – | – |
+| Reviewer step 1 | 2026-11-30T13:58Z (dispatch; BRIEF-W-STEP1.md) | 2026-11-30T14:00Z (the inventory's save; harness: 155,508 ms, 13 tool calls) |
+| Reviewer step 2 | 2026-11-30T14:00Z (BRIEF-W-STEP2.md) | 2026-11-30T14:10Z (REVIEW-REPORT.md; harness for steps 1–2 together: 759,508 ms, 51 tool calls) |
+| Settlement | 2026-11-30T14:10Z | 2026-11-30T14:16Z (SETTLEMENT.md and the settlement commit) |
+
+*W-15 (review): the reading and drafting intervals are the tool's event times and commit times. About a minute for 1,801 lines (most of it one 1,480-line file read in two tool calls) and a few minutes of drafting are what the clock shows; the durations are reported, not otherwise verifiable. The W10 record was written and committed at 13:53Z, before S0534's start event; its header first said 13:56Z in error.*
 
 ## Notes
 - *Each source was started when opened and closed after it was read whole. S0536 is an empty file (0 bytes), closed as a skim. The W10 record's time was first written 13:56Z and corrected to 13:53Z before reading began.*
