@@ -25,6 +25,10 @@ final readonly class JcsObject implements JcsNode
         $seen = [];
         $list = [];
         foreach ($members as $member) {
+            // S5S1-3 (D-458): exactly a [name, node] pair, or JcsRefused — never a PHP warning
+            if (!is_array($member) || !array_is_list($member) || count($member) !== 2) {
+                throw new JcsRefused('A JCS member is exactly a [name, node] pair.');
+            }
             [$name, $node] = $member;
             if (!is_string($name) || preg_match('/^[\x20-\x7E]+$/D', $name) !== 1) {
                 throw new JcsRefused('A JCS member name is printable ASCII (the restricted subset).');

@@ -25,7 +25,8 @@ use App\Contexts\Organisation\Infrastructure\Import\Jcs\JcsString;
  */
 final class ImportFingerprints
 {
-    public static function package(string $package, string $referenceDate, PackageRowFields ...$rows): JcsObject
+    /** The scalar parameters are `mixed`, checked by JcsString::of at run time (S5S1-1, D-458) — never coerced. */
+    public static function package(mixed $package, mixed $referenceDate, PackageRowFields ...$rows): JcsObject
     {
         return JcsObject::of([
             ['package', JcsString::of($package)],
@@ -41,7 +42,7 @@ final class ImportFingerprints
         ]);
     }
 
-    public static function snapshot(string $snapshot, string $package, string $packageFingerprint, string $validationVersion,
+    public static function snapshot(mixed $snapshot, mixed $package, mixed $packageFingerprint, mixed $validationVersion,
         SnapshotOutcomeFields ...$outcomes): JcsObject
     {
         return JcsObject::of([

@@ -11,8 +11,12 @@ final readonly class JcsString implements JcsNode
     {
     }
 
-    public static function of(string $value): self
+    /** `mixed`, checked at run time (S5S1-1, D-458): a non-strict caller must not turn 1 or true into "1" */
+    public static function of(mixed $value): self
     {
+        if (!is_string($value)) {
+            throw new JcsRefused('A JCS string is a PHP string; numbers and booleans are outside the restricted subset.');
+        }
         if (!mb_check_encoding($value, 'UTF-8')) {
             throw new JcsRefused('A JCS string must be valid UTF-8.');
         }

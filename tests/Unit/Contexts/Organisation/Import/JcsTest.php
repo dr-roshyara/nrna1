@@ -149,11 +149,12 @@ final class JcsTest extends TestCase
 
     public function test_numbers_and_booleans_cannot_enter_the_tree(): void
     {
-        foreach ([1, 1.5, true, false] as $value) {
+        // D-458 (S5S1-1): refused with JcsRefused at run time (formerly a strict_types TypeError, which depended on the caller)
+        foreach ([1, 1.5, true, false, ['x'], new \stdClass()] as $value) {
             try {
-                JcsString::of($value);   // @phpstan-ignore argument.type
-                $this->fail('a non-string reached the tree: ' . var_export($value, true));
-            } catch (\TypeError) {
+                JcsString::of($value);
+                $this->fail('a non-string reached the tree: ' . get_debug_type($value));
+            } catch (JcsRefused) {
                 $this->addToAssertionCount(1);
             }
         }
@@ -163,6 +164,69 @@ final class JcsTest extends TestCase
     {
         $this->expectException(JcsRefused::class);
         JcsObject::of([['a', 'not-a-node']]);   // @phpstan-ignore argument.type
+    }
+
+    // ---- D-458: the Step 1 review's minor findings S5S1-1 … S5S1-3, and each UTF-8 safeguard on its own
+
+    /** @return iterable<string, array{\Closure(): mixed}> */
+    public static function nonStringsFromANonStrictCaller(): iterable
+    {
+        yield 'int into JcsString' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::jcsString(1)];
+        yield 'true into JcsString' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::jcsString(true)];
+        yield 'float into JcsString' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::jcsString(1.5)];
+        yield 'int member number' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::packageRow(1)];
+        yield 'false reason' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::snapshotOutcome(false)];
+        yield 'int package id' => [static fn () => \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::packageId(7)];
+    }
+
+    /** S5S1-1: a number or boolean is refused at run time, even from a file without strict_types */
+    #[DataProvider('nonStringsFromANonStrictCaller')]
+    public function test_numbers_and_booleans_are_refused_even_without_strict_types(\Closure $call): void
+    {
+        $this->expectException(JcsRefused::class);
+        $call();
+    }
+
+    /** S5S1-2: member names containing `"` and `\` are escaped, and sorted by their raw bytes (0x22 < 0x5C) */
+    public function test_member_names_with_quote_and_backslash_are_escaped_and_sorted_by_raw_bytes(): void
+    {
+        $o = JcsObject::of([['a\\b', self::s('2')], ['a"b', self::s('1')]]);
+
+        $this->assertSame('{"a\"b":"1","a\\\\b":"2"}', self::jcs($o));
+    }
+
+    /** @return iterable<string, array{list<mixed>}> */
+    public static function malformedMembers(): iterable
+    {
+        yield 'a name without a node' => [[['a']]];
+        yield 'a bare node' => [[JcsNull::get()]];
+        yield 'three elements' => [[['a', JcsNull::get(), 'extra']]];
+        yield 'keyed pair' => [[['name' => 'a', 'node' => JcsNull::get()]]];
+        yield 'a non-string name' => [[[7, JcsNull::get()]]];
+    }
+
+    /** S5S1-3: a malformed member entry is refused with JcsRefused (never a PHP warning) */
+    #[DataProvider('malformedMembers')]
+    public function test_a_malformed_member_entry_is_refused(array $members): void
+    {
+        $this->expectException(JcsRefused::class);
+        JcsObject::of($members);
+    }
+
+    /** UTF-8 safeguard 1 alone: construction refuses invalid UTF-8 (the serialiser never sees it) */
+    public function test_construction_alone_refuses_invalid_utf8(): void
+    {
+        $this->expectException(JcsRefused::class);
+        JcsString::of("\xC3\x28");
+    }
+
+    /** UTF-8 safeguard 2 alone: the serialiser refuses invalid UTF-8 even if construction was bypassed */
+    public function test_serialisation_alone_refuses_invalid_utf8_that_bypassed_construction(): void
+    {
+        $bypassed = (\Closure::bind(static fn (): JcsString => new JcsString("\xC3\x28"), null, JcsString::class))();
+
+        $this->expectException(JcsRefused::class);
+        self::jcs($bypassed);
     }
 
     public function test_the_same_tree_built_in_a_different_insertion_order_serialises_identically(): void
