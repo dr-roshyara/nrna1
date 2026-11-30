@@ -3,3 +3,5 @@ reading	last close (READ-LOG, S0567)	2026-11-30T14:57:46Z
 check	CHECK-REPORT generated (window_checks.py)	2026-11-30T14:58:09Z
 check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:08:40Z
 step1	dispatch	2026-11-30T15:09:02Z
+step1	inventory saved	2026-11-30T15:11:44Z
+step2	dispatch	2026-11-30T15:11:44Z
