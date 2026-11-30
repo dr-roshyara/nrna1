@@ -61,3 +61,15 @@ A rulebook organised as **five principles plus their applications by concern** w
 ## 6. What needs attention before the revision
 
 Only **L-3**, because it bears on review independence now. Recommendation: no change during the pilot; the GE reports at the next consolidation whether its reviewers ran on different models, and the Principal decides at the revision.
+
+## 7. L-3 compliance, established (2026-11-30, on the Principal's adoption of the adviser's request)
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Does practice meet "two reviewers on different models, independently" (L149)? | **No, on both counts.** Every v1.4 consolidation checked (S0303–S0327 to S0503–S0527) assigns **one reviewer per part**, plus an integration reviewer; both reviewer agents are defined on the **same model** (`model: opus`); reviewers disclose sharing "the model family of the lane" | SCOPE coverage plans; `.claude/agents/kos-lane-reviewer.md`, `kos-theory-reviewer.md`; REPORT-A S0503–S0527 L37 |
+| Is the per-part design an approved interpretation? | **No decision approves it.** The Principal approved each consolidation's briefs, and the GE's G1–G7 checklist never tested L149, so the deviation was approved implicitly, never consciously | decision record (no entry); brief template §1.3 |
+| Are the reviewers independent in the rule's sense? | **In process, yes** (blind, separate sessions, no shared reports); **in model, no**; **in the "two looks at the same part" sense, no** | as above |
+| Mitigation | The planted-gap series measures detection **under the design actually used** (blind S0402 2/4 · S0452 3/4 · S0502 3/4); single models per run may be overridden at dispatch [U] | PLANTED-GAP-RESULT files |
+| Theory turns (A8: "two kos-lane-reviewer on different models") | Same agent definition; whether the model was overridden at dispatch is [U] | agent files |
+
+**Status:** a deviation since at least S0303, now known. The S0503–S0527 audit is already completed and its settlement approved; the clarification is retrospective.
