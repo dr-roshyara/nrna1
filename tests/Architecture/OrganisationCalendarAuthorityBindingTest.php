@@ -64,6 +64,26 @@ final class OrganisationCalendarAuthorityBindingTest extends TestCase
         $this->assertSame(1, preg_match_all('/CalendarAuthority::class\s*,/', $code), 'one binding of the port, nowhere else in the provider');
     }
 
+    /** S6EI-6 (D-453): no other provider or configuration file in app/ or config/ binds or names the port by class */
+    public function test_nothing_else_in_app_or_config_binds_the_port(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $others = [];
+        foreach (['app', 'config'] as $top) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/$top", \FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+                $path = substr($file->getPathname(), strlen($root) + 1);
+                if ($path !== self::PROVIDER && preg_match('/\bCalendarAuthority::class\b/', self::code($file->getPathname())) === 1) {
+                    $others[] = $path;
+                }
+            }
+        }
+
+        $this->assertSame([], $others, 'D-452: the port is bound once, in the Organisation provider');
+    }
+
     public function test_the_adapter_imports_only_governance_published_language_and_organisation_and_shared_types(): void
     {
         preg_match_all('/^use\s+([^;]+);/m', self::code(dirname(__DIR__, 2) . '/' . self::ADAPTER), $m);
