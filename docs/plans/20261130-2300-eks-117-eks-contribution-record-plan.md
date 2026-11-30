@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 methodology-freeze exception GRANTED for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active.** EKS-99 Q1 to be prepared after EKS-117. IMPLEMENTED; independent review next. |
+| **Status** | **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 methodology-freeze exception GRANTED for the one D-2 sentence; Q-3 retire the interim MEMORY rule once D-2 is active.** EKS-99 Q1 to be prepared after EKS-117. IMPLEMENTED; independent review **ACCEPT WITH CONDITIONS** (`docs/eks/evaluation/20261130-eks-117-independent-review.md`): F-1 refusal record says "Scope: not resolved", which is false for post-resolution refusals (MISSING_PACKAGE, MALFORMED_PACKAGE, SOURCE_UNAVAILABLE, EXTRACT_NOT_VERBATIM); F-2 test gaps; F-3/F-4 MEMORY deviation needs a Principal ruling. **Stopped at the Principal.** |
 | **Story** | `docs/knowledgeos/backlog/EKS-117-eks-contribution-visible-to-the-human.md` |
 | **Risk tier** | **R2**. Classifier, 2026-11-30: `.claude/CLAUDE.md` (R2, "engineering governance and the AI runtime binding"); `scripts/knowledgeos/governance/engineering_path/adapters/briefing_output.py` and `tests/test_cli_briefing.py` (R1); `developer_guide/eks_briefing/04_agent_integration.md` (R0). |
 | **Baseline** | EKS suite: 400 passed |
