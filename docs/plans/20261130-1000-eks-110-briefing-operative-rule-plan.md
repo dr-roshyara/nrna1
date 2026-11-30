@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | **CANDIDATE: awaiting the Principal's approval** |
+| **Status** | **APPROVED** (Principal, 2026-11-30: Q-1 approved; Q-2 keep 3; Q-3 both if the limit permits, revised to (3)+(6)+:77 by the Principal during implementation). **IN PROGRESS** |
 | **Story** | `docs/knowledgeos/backlog/EKS-110-briefing-delivers-the-operative-rule.md` |
 | **Risk tier** | **R1** (EP-01-Light). Classifier run on `engineering_path/domain/briefing.py`, `adapters/briefing_output.py`, `adapters/package_files.py`, `tests/test_briefing.py` and the package draft. |
 | **Baseline** | HEAD at plan time; the EKS suite has **334 tests passing** |
@@ -29,12 +29,14 @@ A critical item's extract can quote **the operative clause where it actually liv
   - **Comparison rule:** the clause text must be a substring of the cited line, after the package's documented normalisation only (Markdown bold removed, as `extract_note` already states). It must never be fuzzy.
   - The briefing command runs it for critical items and **refuses** (exit 1, a new refusal code `EXTRACT_NOT_VERBATIM`) if any clause is a `MISMATCH`.
   - A missing source gives exit 2, as the existing errors do.
+  - **Deviation found in implementation:** that sentence was wrong about the existing convention. An existing `SOURCE_UNAVAILABLE` is a recorded refusal with exit 1. Implemented: a cited line absent at its commit → `SOURCE_UNAVAILABLE` refusal (exit 1, recorded); git not runnable → `VerificationUnavailable`, exit 2, no observation. Reported to the Principal for acceptance.
 - **D-4 Output.** Markdown prints `Source: path:line@commit` under each clause whose source differs from the item's. JSON adds `extract[i].provenance`.
 - **D-5 Package content** (draft, non-authoritative):
   - D-210's extract quotes the direction rule with its own source.
   - **Candidates:** M-TDD-01 rev 4 `…2026-11-12-m-tdd-01-rev2-membership-lifecycle-and-release-1-integration.md:77`, and/or CR-02 `…2026-11-10-membership-change-request-cr-02-standing-in-c1-c2.md:37`, at the current commit.
   - The clause limit is 3 (Q-2), so the item keeps (6) "no implementation authorised" and adds one or two operative clauses, dropping (3) "build gates" to by-reference.
   - The `selection_basis` text is updated to say why.
+  - **Revised during implementation (Principal, 2026-11-30):** dropping (3) would contradict D-210's own `criticality_justification`, which rests on the build gates and calls (6)'s EP-01 part covered by L1. The Principal chose **(3) + (6) + M-TDD-01 rev 4 :77**. Line 77 itself cites "(CR-02 :37)", so the CR-02 pointer is delivered; CR-02's wording is not quoted. Package revision 3.6.
 - **D-6 Records, never decides.** The tool checks *that the text is quoted exactly*, never *what it means*. Authority stays "as the source states it".
 
 ## 3. Test list (RED first)
@@ -55,9 +57,9 @@ A critical item's extract can quote **the operative clause where it actually liv
 Mutation check (the planted-fault discipline from EKS-108): for T-5 and T-8, show that removing the check or the clause makes the test fail.
 
 ## 4. Task checklist (after approval)
-- [ ] RED: T-1 … T-11; commit.
-- [ ] GREEN: D-1 … D-4; commit.
-- [ ] Package content D-5; T-8 and T-9 green; commit.
+- [x] RED: T-1 … T-11; commit `9fe6438aa` (34 strict xfail, 1 regression).
+- [x] GREEN: D-1 … D-4; commit `3f6b5d7a2` (368 passed, T-8 xfail). Mutants (check removed; fuzzy compare) each fail 4 tests.
+- [x] Package content D-5 (revision 3.6); T-8 and T-9 green; 369 passed. Removing the clause fails T-8. T-9 finding: **none**; all 34 existing clauses were already verbatim at their cited lines (some only after the documented bold removal).
 - [ ] Developer guide (`developer_guide/eks_briefing/…`, next number) and the index; commit.
 - [ ] Independent read-only review; record it verbatim; stop at the Principal.
 

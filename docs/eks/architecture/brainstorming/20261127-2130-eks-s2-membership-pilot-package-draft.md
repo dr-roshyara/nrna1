@@ -1,4 +1,4 @@
-# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.5)
+# EKS S2.3: Membership pilot Knowledge Package (DRAFT VALIDATION INSTANCE, revision 3.6)
 
 > **DRAFT VALIDATION INSTANCE. NOT AUTHORITATIVE. NOT PKS.**
 > - Prepared by the EKS investigation (EKS-80) to test Knowledge Package contract v1 (`20261127-2130-eks-s2-pks-assessment-and-knowledge-package-contract-v1.md` §2).
@@ -6,7 +6,7 @@
 > - Nothing reads this file.
 > - **Intended disposition after validation (defined, not executed):** see story EKS-80, "Recorded contract decisions". It is never moved into `pks/` or `docs/knowledge/portal/packages/` as is.
 
-## Current state (revision 3.5, 2026-11-27)
+## Current state (revision 3.6, 2026-11-30)
 
 - **Revision 3.2 (from 3.1):**
   - applied the Principal's rulings of 2026-11-27: **C-1 (b) accepted with qualification**, so **D-25 is critical**; **K-1 stays unresolved** and is surfaced;
@@ -36,7 +36,12 @@
   - **N-1:** D-289 clause (2) is residual R-9;
   - **N-2:** D-383's Guard is added to R-5.
   - **No change to the critical set, the clauses, the fields or the rule.**
-- **Result:** **16 of 16 critical; 34 clauses; 560 words of extract.** By reference only: none.
+- **Revision 3.6 (from 3.5; EKS-110, 2026-11-30; Principal's choice of clauses, 2026-11-30):**
+  - **D-210** gains a third clause: the direction rule *"Communication and Deliberation never read Membership: they receive standing through Organisation (CR-02 :37)."*, quoted from the text D-210 accepts (M-TDD-01 rev 4, line 77 at `99dad696b`), with its own `source`. Clauses (3) and (6) are kept. Its `selection_basis` states each source's status as the source states it.
+  - Motivation: in EKS-108, the briefing delivered D-210 but not the rule that decided the task.
+  - This clause was added **by hand**, not by the generator script (whose assertions cover the decision record only). It is verified by EKS-110's verbatim check against git, which now runs on every briefing and checks **all** clauses.
+  - No change to the critical set, the other clauses, the other fields or the rule.
+- **Result:** **16 of 16 critical; 35 clauses; 573 words of extract** (whitespace-separated; 560 in 3.5). By reference only: none.
 - **This count is a result of the rule applied to this source, not a measurement of the rule alone** (F-1, G-7; see the sensitivity comparison). Every decision on a pre-selected list being critical is a signal about the list and the source's missing status, not evidence that R-c selects nothing out.
 - **Reviews:**
   - revision 3.2 was reviewed fresh (inconsistent, narrowly: 2 high, 3 medium, 5 low, 1 note), corrected in 3.3;
@@ -364,7 +369,13 @@ decisions:
     text: '(3) Build gates: MI-1 … MI-14 and A1 … A3 (not executed).'
   - label: (6)
     text: (6) No implementation is authorised; implementation needs an EP-01-approved plan.
-  selection_basis: the build gates and the no-authorisation clause; the pre-launch conditions (4) (residual R-7) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209's gates are not delivered (residual R-4, evidence for G-7)
+  - label: 'M-TDD-01 rev 4, Direction rules [ACC]:'
+    text: 'Communication and Deliberation never read Membership: they receive standing through Organisation (CR-02 :37).'
+    source:
+      file: docs/publicdigit/architecture/reviews/2026-11-12-m-tdd-01-rev2-membership-lifecycle-and-release-1-integration.md
+      line: 77
+      commit: 99dad696b
+  selection_basis: 'the build gates and the no-authorisation clause; and (EKS-110, revision 3.6) the operative direction rule from the text D-210 (1) accepts, quoted from that text, not from the row. Its status as its sources state it: the text''s header reads ''PROPOSED integrated tactical design''; its status note (line 332, D-210) reads ''M-TDD-01 revision 4 is ACCEPTED WITH CONDITIONS''; the rule stands under ''Direction rules [ACC]'' (line 76). The quoted line cites CR-02 :37 (ACCEPTED, D-161), whose own wording is not quoted (three-clause limit; Principal, 2026-11-30). The commit 99dad696b holds the file at the hash D-210 records as current (56c78409…). The pre-launch conditions (4) (residual R-7) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209''s gates are not delivered (residual R-4, evidence for G-7)'
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-219
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1510

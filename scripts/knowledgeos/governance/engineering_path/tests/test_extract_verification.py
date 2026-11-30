@@ -222,7 +222,6 @@ def _pilot(path="app/Contexts/Membership/Application"):
                                            package_loader([PILOT]), source_lines=_git_lines())
 
 
-@RED
 def test_t8_d210_delivers_the_direction_rule_from_the_accepted_text():
     b = _pilot()
     assert not hasattr(b, "reason"), f"refused: {getattr(b, 'message', '')}"
