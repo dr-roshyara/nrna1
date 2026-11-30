@@ -1,6 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-11-29, KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503 (CURRENT for this lane)
+## 📍 UPDATE (2026-11-30, KnowledgeOS manual theory): consolidation S0503–S0527 settled; reading resumes at S0528 (CURRENT for this lane)
+
+- **Settled:** proposal `43fc27b24` approved by the Principal (role rule (A); Q-1, Q-2 yes; K8), applied and checked, commit `c106c9a30` (`review/CONSOLIDATION-S0503-S0527/SETTLEMENT.md`). §9.23 origin's independence open under (b) (T9-26); D-5 recorded; §9.18.7 scoped to CE*'s values; register 278 rows (CON-0269–CON-0278 new; CON-0117, 0191, 0261 VALIDATED). Check tools stop on --help.
+- **Carried:** `review/CARRY-TO-S0528-S0552.md` items 1–9; item 1 is the Principal's L-3 (b): newly written sections get a second, independent, blind reviewer on a different model from S0528–S0552.
+- **Next action:** W10 record, then reading from S0528 (C150); then the O-16 recall probe before the pilot windows.
+
+### Earlier (2026-11-29): KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503
 
 - **Settled:** proposal `060bdd077` approved by the Principal with D-1–D-6, applied and checked (`review/CONSOLIDATION-S0478-S0502/SETTLEMENT.md`). CON-0267, CON-0268 new (PROVISIONAL, valid cores of CON-0119, CON-0122); CON-0085, CON-0086 → PROVISIONAL (W11); eight → VALIDATED; CON-0242's role unassigned (D-4). Register 268: 65 V, 134 P, 69 I. Ch. 6 and Ch. 8 §8.00–§8.30 rotated (third cycle); carry items 3, 9, 10 applied; Ch. 6 summary and Ch. 8 block 1 written unchecked. Stage-2 guard kept. Checks: R1 0 flags; mechanical 6 unresolved, all pre-existing; R3 clean; undefined terms unchanged.
 - **Carried:** `review/CARRY-TO-S0503-S0527.md` items 1–10 (window-inventory check of §8.132–§8.135; 08.00 L51–139 content; E's 266 sampled lines; old item 2 with the note texts attached; unchecked summaries; item 3 (ii); access note; quote tool; D-05's I2; roles of CON-0242, 0267, 0268).
