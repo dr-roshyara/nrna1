@@ -4,7 +4,7 @@
 - **Source:** EKS operational effectiveness review (`docs/eks/evaluation/20261130-eks-operational-effectiveness-review.md`, RC-H, STRONGLY SUPPORTED, n = 1) and the S-5 observation `docs/pks/2026-11-30-eks-instruction-disclosure-observation.md`: the human "had to ask".
 - **Principal:** story and plan only (2026-11-30).
 - **Class:** EKS implementation, Python, TDD, plus one L1 instruction sentence. Risk tier **R2** (`.claude/CLAUDE.md`). Plan: `docs/plans/20261130-2300-eks-117-eks-contribution-record-plan.md`.
-- **Status:** **PLAN AWAITING PRINCIPAL APPROVAL.** Nothing is implemented.
+- **Status:** **APPROVED (Principal, 2026-11-30): Q-1 yes; Q-2 freeze exception granted for the D-2 sentence; Q-3 retire the MEMORY rule once D-2 is active. IN PROGRESS.**
 
 ## Problem (evidence)
 - **What exists:**
