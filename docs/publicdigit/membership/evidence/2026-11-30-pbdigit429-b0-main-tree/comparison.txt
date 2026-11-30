@@ -1,0 +1,10 @@
+# B0 main-tree verification: full isolated suite after merge 9229c4afd vs the main-tree run just before it (S-6e evidence 10c)
+after B0: 815 tests, 15 failing | before: 809 tests, 15 failing
+failing set identical (the 15 pre-existing, PBDIGIT-432): True
+new tests (B0), all must pass:
+   Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t1_an_attested_member_with_a_term_is_stated_with_its_facts_as_known_at_tau -> pass
+   Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t2_a_row_with_no_term_recorded_is_covered_but_never_in_force_d390 -> pass
+   Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t3_already_recorded_and_held_rows_change_nothing_c2_states_d388_d440 -> pass
+   Tests\Feature\Contexts\Membership\Organisational\AttestedMembershipStandingThroughC2Test::test_t7_c2_over_attested_memberships_writes_no_fact_and_no_c1_event -> pass
+   Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_pbdigit429_t4_attested_memberships_of_two_organisations_never_cross -> pass
+   Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_pbdigit429_t5_an_organisation_holding_attested_facts_is_refused_when_not_a_routed_ledger -> pass

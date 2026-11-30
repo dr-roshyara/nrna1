@@ -1,6 +1,6 @@
 # PBDIGIT-429: GB-5 / MEM-12 B0 — evidence that C2 reports attested memberships correctly (Membership side only)
 
-**Status:** `READY — plan approved (D-450, recording the Principal's act of 2026-11-29); may run before S-5 (D-451); not started` · created 2026-11-29 by Session A (PublicDigit lane) · **Context:** Membership (owner; tests and evidence only) · **Implementing session:** the EKS-108 implementing session (the Principal's act: "same implementing session") · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** ✅ **DONE** — accepted (D-456), merged `9229c4afd`, main-tree verified (2026-11-30); Membership-side contribution to A-9 only, A-9 not satisfied · created 2026-11-29 by Session A (PublicDigit lane) · **Context:** Membership (owner; tests and evidence only) · **Implementing session:** the EKS-108 implementing session (the Principal's act: "same implementing session") · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 **Not PBDIGIT-365.** PBDIGIT-365 belongs to M-S1 ("My membership", scope A of MEM-12), which is not part of B0 (plan §10 F-4).
 
@@ -59,7 +59,10 @@ Each of T-1 … T-5 and T-7 is a characterisation test over existing code; its a
 - [x] The Principal approved Rev 3 with B-1 and B-2 (2026-11-29; evidence EKS-108 commit `2a538ea57`) — recorded as **D-450**.
 - [x] Story created (this file), Session A.
 - [x] Sequencing question (Discrepancies 1) answered by the Principal: **D-451**, B0 may run before S-5.
-- [ ] Implementation (separate commission, EKS-108 implementing session).
+- [x] Implementation by the EKS-108 implementing session (`68ffd42f4`, `a7c75a1eb`, `7e3827e18`); gate deviation accepted (EKS-108 `36971c764`).
+- [x] Independent review APPROVE WITH CHANGES (`docs/publicdigit/architecture/reviews/2026-11-29-pbdigit429-b0-independent-review.md`); evidence corrected (`b86e8bdd8`).
+- [x] **Accepted (D-456)**; merged `9229c4afd`; main-tree verified (`docs/publicdigit/membership/evidence/2026-11-30-pbdigit429-b0-main-tree/`: 815 tests, the 6 B0 tests pass, only PBDIGIT-432's 15 pre-existing failures).
+- [ ] **Follow-up:** the guide-46 row in `developer_guide/membership/00_index.md`, once another session commits its guide-44 row there (D-456 (2)).
 
 ## Discrepancies recorded at creation (not resolved here)
 1. **Sequencing.** The approval says implementation is authorised once the story id is confirmed; plan Rev 3 §8 says B0 runs after S-5 and an earlier run needs its own decision (F-1). The act does not say whether it also decides F-1. **Resolved by D-451 (2026-11-29): B0 may run before S-5.**
