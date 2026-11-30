@@ -7,7 +7,7 @@
 | W10 dependency record, open forks included, before the window | 2026-11-30T13:26Z | 2026-11-30T13:26Z (`W10-DEPENDENCY.md`, `ab0f49e04`) |
 | Reading (S0528's start to S0530's close; `close_source.py` events) | 2026-11-30T13:26Z | 2026-11-30T13:28Z (READ-LOG) |
 | Post-settlement correction (S0528's close refused; tags and idea_ids, `cf728c134`) | 2026-11-30T13:27Z | 2026-11-30T13:28Z |
-| Drafting | 2026-11-30T13:28Z | 2026-11-30T13:36Z |
+| Drafting | 2026-11-30T13:28Z | 2026-11-30T13:32Z (commit `477ba85da`) |
 | Reviewer step 1 | – | – |
 | Reviewer step 2 | – | – |
 | Settlement | – | – |
