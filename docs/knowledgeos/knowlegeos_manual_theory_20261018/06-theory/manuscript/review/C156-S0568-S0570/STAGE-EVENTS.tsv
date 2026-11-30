@@ -1,0 +1,3 @@
+stage	event	utc
+reading	last close (READ-LOG, S0570)	2026-11-30T15:10:05Z
+check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:11:09Z
