@@ -1,0 +1,83 @@
+# Extraction efficiency: where the time goes and a pilot (proposal)
+
+| Field | Value |
+|---|---|
+| Status | **Proposed by the Governance Engineer for the Principal's decision**, on the Principal's adoption (2026-11-30) of the adviser's mandate "KnowledgeOS Extraction Efficiency Investigation". **Nothing is changed.** Rulebook v1.4 stays authoritative; the S0503–S0527 consolidation proceeds as instructed |
+| Aim | equal or deeper reconstructed knowledge, in less elapsed time, with less process overhead |
+| Labels | **[V]** measured in the records · **[I]** interpretation · **[U]** not established |
+
+## 1. Current workflow and observed overhead
+
+Per window: read → draft the section → W's blind step-1 inventory → step-2 review → settlement; windows overlap (W9). Every 25 sources a consolidation (six reviewers plus integration).
+
+| Measure | Value | Source |
+|---|---|---|
+| Reading | ~1% of window time (C138: 5 sources in 93 s) | stage times [V] |
+| Active window time | ~17–18 min per 6 sources (C140, C141); C142–C146: 15 sources in ~3 h, including a 3,217-line source | stage times, commits [V] |
+| Review artefacts per window | 11 files, 880–1,140 lines, against a section of 128–181 lines; largest: the step-2 copy list (~300 lines), the step-1 inventory (~270), the review report (~130) | `review/C142…C149` [V] |
+| Administration inside the book | header paragraph plus review-history annotations ≈ **34%** of the bytes of §8.136–§8.143 (heuristic count) | [V] count, [I] what is removable |
+| Findings per window | 14–26, 1–6 high, almost none rejected | review reports [V] |
+| Professor context per call | ~470–480k tokens re-read per call (K11 baseline) | usage fields [V] |
+| **Elapsed time lost** | **machine suspend**: 27 h over 26–28 Nov; on 29–30 Nov the machine slept about 16 of 24 h; plus **waiting for Principal decisions** (e.g. the O-2 question held C146) | system journal, commits [V] |
+| Project tooling noise | Stop reminders for session logs, CONTEXT and developer guides on every research turn; test-presence and design gates on every commit | session output [V] |
+
+## 2. Inefficiencies and their evidence
+
+1. **Elapsed time is lost mostly outside the method** [V]: sleep and decision waits, not review work (O-1).
+2. **Context size** [V/I]: every Professor call re-reads ~470k tokens; cost and latency grow with session length (D-T3).
+3. **Administration in the theory text** [V/I]: about a third of new sections is header or review history; reviewers must check it, and some findings fall on it (e.g. the S0577 note, a lens-label list).
+4. **Hand-written process records** [U]: stage times, checks, copy lists and hashes may be written by hand; how much is scripted is not yet measured.
+5. **Recall per source** [V, ten early sources]: the book is precise but captures fewer of each source's ideas than an independent broad reading (O-8).
+6. **Not an inefficiency** [V]: full review. It still finds 14–26 issues per window, and planted-gap tests show misses even under full review. Reducing review scope has no evidence behind it.
+
+## 3. Proposed simplifications (administration)
+
+- **S-1** Window administration (window size, similarity, dependency notes, timing, review history beyond R3 notes) moves from the section into the window's review folder; the section keeps its sources, the date and its R3 notes. *Risk:* traceability; mitigated because every item already has, or gets, a home in the folder.
+- **S-2** Process records generated, not written: stage times from tool events and file times; the copy list, hashes and check outputs by script. *First measure what is hand-written.*
+- **S-3** Project-level tooling: research-lane commits and turns exempt from PublicDigit reminders (session log, CONTEXT, developer guide, test-presence). **A project rule, outside this lane's rulebook**: the Principal's decision at project level.
+
+## 4. Proposed extraction improvements
+
+- **E-1** The O-16 recall probe (named source lines only, no alternative text).
+- **E-2** Reconstruction before mapping, in drafting: for each source, first state its contribution on its own terms (mechanism, reasoning, constraints), then map to book homes. It addresses recall and the qualifier class together. *Cost:* drafting time; measured in the pilot.
+- **E-3** Repeat the O-8 comparison on recent sources (C142 onward) when the alternative workspace reaches them, to see whether the current method (blind inventory, W10) already closes the recall gap seen in the early sources.
+
+## 5. Assurance coordination
+
+- **A-1** One check report per window, generated (R1, R2, quote check, mechanical checks, R3 lines) instead of several outputs; reviewers read one file.
+- **A-2** Measure duplicate findings across controls (O-10) at the S0503–S0527 consolidation before any change.
+- Controls themselves unchanged.
+
+## 6. Automation and parallelization
+
+- **P-1 (largest elapsed gain, no method change):** keep the machine awake while the Professor works unattended (`systemd-inhibit --what=sleep` or power settings); the Principal's choice.
+- **P-2** Questions to the Principal do not hold independent windows: the Professor records the dependency (W10) and continues; only dependent windows wait. *Already the rule; the O-2 question showed it is not always applied.*
+- **P-3** Lean context: start a fresh Professor session at each consolidation settlement, from the index, handover and decision record (D-T3/O-5).
+- **Not proposed:** parallel drafting of consecutive windows. Each window maps onto the book as settled by the previous one; W9 overlap already gives the safe part of this.
+
+## 7. Pilot design and metrics
+
+- **Scope:** the five windows after the S0503–S0527 settlement.
+- **Applied together:** S-1, S-2 (where scripted), A-1, P-1, P-2, P-3; E-2 in drafting.
+- **Baseline:** C140, C141, C142–C149 (stage times with suspend removed, tokens per source from usage fields, findings by severity, lines per section and per review folder).
+- **Metrics:** active minutes per source; elapsed hours per source; tokens per source; section length; review-folder lines; findings (all, high, on administration); recall via E-1 on two pilot sources; qualifier findings.
+- **Success:** at least 25% less active time and tokens per source, no rise in high findings or qualifier findings, recall not worse. **Fail:** any critical finding caused by a pilot change, or a rise in high findings.
+- **Reversal:** each change is a working-practice change; stopping returns the next window to the current form.
+
+## 8. Risks and safeguards
+
+Risks: lost traceability (S-1), tool errors in generated records (S-2), lost context continuity (P-3), slower drafting (E-2). Safeguards kept unchanged: blind inventory, full step-2 review, consolidations, planted-gap tests, settlement by the Principal's rules, access rules.
+
+## 9. Expected benefits and uncertainty
+
+- **Elapsed time:** large and certain where sleep and waits dominate (P-1, P-2).
+- **Cost:** likely large from P-3 [I]; the size is [U] until measured.
+- **Active time:** moderate from S-1, S-2, A-1 [I].
+- **Knowledge:** E-1 and E-2 may raise recall; [U].
+
+## 10. Recommendations for the Principal
+
+1. **Now, no method change:** P-1 (keep awake) and P-2 (questions don't hold independent windows).
+2. **Approve the pilot** (§7) to start after the S0503–S0527 settlement.
+3. **E-1** (the O-16 probe) and **E-3** as measurements.
+4. **S-3** as a separate project-level decision.
