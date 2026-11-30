@@ -124,6 +124,77 @@ final class RegisterValidationTest extends TestCase
         $this->assertSame([OutcomeKind::ImportableProjectedLapsed, null], self::outcome(self::row(end: null), ['M-0001' => NumberHolding::OwnRecord]));
     }
 
+    // ---- D-459: the Step 2 review's fixes S5S2-1 … S5S2-5
+
+    /** @return iterable<string, array{PackageRow, array<string, NumberHolding>, OutcomeKind, string}> two rules apply; the earlier must win */
+    public static function ruleOrder(): iterable
+    {
+        $other = ['M-0001' => NumberHolding::OtherRecord];
+        yield '2 before 4: missing number and start after the reference date' => [self::row(number: null, start: '2026-11-02', end: '2027-11-02'), [], OutcomeKind::Held, 'member-number-missing'];
+        yield '2 before 5: invalid number and a contradictory term' => [self::row(number: 'M 1', start: '2020-01-15', end: '2020-01-15'), [], OutcomeKind::Held, 'member-number-invalid'];
+        yield '2 before 6: invalid number (holdings irrelevant)' => [self::row(number: 'M 1'), ['M 1' => NumberHolding::OtherRecord], OutcomeKind::Held, 'member-number-invalid'];
+        yield '4 before 5: start after the reference date and a contradictory term' => [self::row(start: '2026-11-05', end: '2026-11-04'), [], OutcomeKind::Refused, 'start-after-reference-date'];
+        yield '4 before 6: start after the reference date and a number held elsewhere' => [self::row(start: '2026-11-02', end: '2027-11-02'), $other, OutcomeKind::Refused, 'start-after-reference-date'];
+        yield '5 before 6: contradictory term and a number held elsewhere' => [self::row(start: '2020-01-15', end: '2020-01-15'), $other, OutcomeKind::Held, 'contradictory-term'];
+    }
+
+    /** S5S2-1: the order of rules 2–6 decides Held vs Refused, which is fingerprinted and attested */
+    #[DataProvider('ruleOrder')]
+    public function test_the_earlier_rule_wins_when_two_apply(PackageRow $row, array $holdings, OutcomeKind $kind, string $reason): void
+    {
+        $this->assertSame([$kind, $reason], self::outcome($row, $holdings));
+    }
+
+    /** S5S2-1: rule 3 (duplicates) wins over rules 4, 5 and 6 */
+    public function test_a_duplicated_number_is_held_as_duplicated_even_when_a_later_rule_also_applies(): void
+    {
+        $out = RegisterValidation::validate(self::package(
+            self::row(row: 'r-1', start: '2026-11-02', end: '2027-11-02'),   // also rule 4
+            self::row(row: 'r-2', start: '2020-01-15', end: '2020-01-15'),   // also rule 5
+            self::row(row: 'r-3'),                                           // also rule 6 (held elsewhere)
+        ), ['M-0001' => NumberHolding::OtherRecord]);
+
+        foreach ($out as $o) {
+            $this->assertSame([OutcomeKind::Held, 'member-number-duplicated'], [$o->kind, $o->reason], $o->row);
+        }
+    }
+
+    /** S5S2-2: a holdings value that is not a NumberHolding fails closed, never "nobody holds it" */
+    public function test_an_unexpected_holdings_value_fails_closed(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        RegisterValidation::validate(self::package(self::row()), ['M-0001' => 'other']);
+    }
+
+    /** S5S2-3: the outcome strings are fingerprinted into the attested snapshot — pinned, never renamed */
+    public function test_every_outcome_string_is_pinned(): void
+    {
+        $this->assertSame(['importable', 'importable-projected-lapsed', 'held', 'refused'],
+            array_map(static fn (OutcomeKind $k): string => $k->value, OutcomeKind::cases()));
+    }
+
+    /** S5S2-4: the Domain row refuses a non-string even from a caller without strict_types */
+    public function test_the_domain_row_refuses_a_coerced_value(): void
+    {
+        $this->expectException(RegisterPackageRefused::class);
+        \Tests\Unit\Contexts\Organisation\Import\Support\NonStrictJcsCaller::domainRow(1);
+    }
+
+    /** @return iterable<string, array{PackageRow, OutcomeKind, ?string}> S5S2-5 (D-459: an empty start is unavailable) */
+    public static function emptyStrings(): iterable
+    {
+        yield 'empty start → unavailable' => [self::row(start: ''), OutcomeKind::Refused, 'start-date-unavailable'];
+        yield 'empty term end → invalid shape' => [self::row(end: ''), OutcomeKind::Refused, 'invalid-shape:termEnd'];
+        yield 'empty contact → invalid shape' => [self::row(email: ''), OutcomeKind::Refused, 'invalid-shape:contactEmail'];
+        yield 'empty name → absent' => [self::row(name: ''), OutcomeKind::Importable, null];
+    }
+
+    #[DataProvider('emptyStrings')]
+    public function test_empty_strings(PackageRow $row, OutcomeKind $kind, ?string $reason): void
+    {
+        $this->assertSame([$kind, $reason], self::outcome($row));
+    }
+
     public function test_outcomes_are_one_per_row_in_row_order(): void
     {
         $out = RegisterValidation::validate(self::package(self::row(row: 'r-b'), self::row(row: 'r-a', number: 'M-2', start: null)), []);

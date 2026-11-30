@@ -27,6 +27,11 @@ final class NonStrictJcsCaller
         return new SnapshotOutcomeFields('r-001', 'held', $reason);
     }
 
+    public static function domainRow($memberNumber)
+    {
+        return new \App\Contexts\Organisation\Domain\Import\PackageRow('r-001', $memberNumber, null, '2020-01-15', null, null);
+    }
+
     public static function packageId($package)
     {
         return ImportFingerprints::package($package, '2026-11-01');

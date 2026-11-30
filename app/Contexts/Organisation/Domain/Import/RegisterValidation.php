@@ -34,6 +34,12 @@ final class RegisterValidation
      */
     public static function validate(RegisterPackage $package, array $holdings): array
     {
+        // S5S2-2 (D-459): an unexpected holdings value fails closed — it is never read as "nobody holds this number"
+        foreach ($holdings as $number => $holding) {
+            if (!$holding instanceof NumberHolding) {
+                throw new \InvalidArgumentException("The holding of member number '{$number}' is not a NumberHolding.");
+            }
+        }
         $reference = IsoDate::parse($package->referenceDate);
         $counts = [];
         foreach ($package->rows() as $row) {
