@@ -81,11 +81,16 @@ Correct the existing product context map so that the four ratified, unambiguous 
 T-3 … T-5 use a fixture directory, so the real `app/` is never touched. The check's logic takes the root as a parameter.
 
 ## 5. Task checklist (after approval)
-- [ ] Knowledge Manager approval for the schema edit recorded.
-- [ ] RED: T-1, T-3 … T-5; commit.
-- [ ] GREEN: D-1, D-3; T-2, T-6, T-7; commit.
-- [ ] D-4 guide and D-5 change point; commit.
-- [ ] Developer guide step (`developer_guide/eks_briefing/` or the product area the test belongs to: resolved with `php scripts/doc-placement.php` at that point).
+- [x] Knowledge Manager approval for the schema edit recorded (2026-11-30; Status row).
+- [x] RED `3ce4f248b`: the real-tree test fails naming exactly Identity, Organisation, Platform, ReferenceGeography. Six planted-fault fixture tests pass.
+- [x] GREEN `563a79dd3`: D-1, D-3.
+  - 7/7 pass.
+  - T-6: Organisation → `organisation` → `MISSING_PACKAGE`; Membership → briefing; Election → `UNRESOLVED_PATH`. The observation went to a scratch file, not the EKS-100 log.
+  - T-7: EKS suite 382 passed; knowledge-lint unchanged (37 documents, all pass).
+  - No `maturity` was invented for the new entries.
+- [x] D-4: guide 04 was made generic at the reclassification (`e9f2f29a3`).
+- [x] D-5: MC-1 in `fd934b632`.
+- [x] Developer guide step: `developer_guide/architecture/04_bounded_context_map_completeness.md` (`fd934b632`). `doc-placement` covers `docs/` only; the product's cross-cutting architecture-guide area holds it.
 - [ ] Independent read-only review; record it verbatim; stop at the Principal.
 
 ## 6. Risks
