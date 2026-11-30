@@ -95,7 +95,7 @@ Ten sources studied by both this lane (the book) and the Principal's alternative
 
 **What it shows [V, with the limits below]:**
 1. **The book is precise.** It keeps the sources' qualifiers and makes few errors. Its book-only findings are mostly internal contradictions and qualifiers that the sources themselves drop, which ALT misses.
-2. **The book's recall per source is lower.** ALT works through each source section by section. Part of the gap is attribution, not loss: the book often holds the idea from an earlier source (batch 3: most relevant ALT-only ideas). **Genuine misses exist**, for example S0042's "placement is derived, never chosen" (L19), S0098's role laws, S0186's "decision as authorized commitment", S0187's kernel in/out lists, S0191's "agent infrastructure consumes knowledge, does not own the model".
+2. **The book's recall per source is lower.** ALT works through each source section by section. Part of the gap is attribution, not loss: the book often holds the idea from an earlier source (batch 3: most relevant ALT-only ideas). **Genuine misses exist** (examples, with source lines, are kept under `00-access/o8/` so that a recall probe stays independent). *(Examples removed from this file 2026-11-30: they had let the O-16 probe see what to look for.)*
 3. **ALT inflates.** Its Claude records turn recommendations and candidates into "laws", and rest corrections on repository files that are not corpus sources.
 
 **Limits:** ten sources, all from the lane's early period (read in October, under an earlier method); agents of the same model family did the comparison; "theory-relevant" is a judgement; ALT-only ideas the book holds from other sources were not counted precisely in every batch.
