@@ -27,7 +27,7 @@ from ..domain.classification import (
 )
 from ..domain.principles import ControlClass, Coverage
 from . import briefing_cli, briefing_reminder
-from .repository_paths import PathRefused, to_repository_relative
+from .repository_paths import PathRefused, refuse_directory, to_repository_relative
 from .yaml_files import filesystem_home_resolver, load_yaml
 
 # What each tier asks of the developer TODAY, kept short (EKS-72: the repeated
@@ -115,14 +115,16 @@ def _classify(args: argparse.Namespace) -> int:
     relative, refused = [], []
     for raw in args.paths:
         try:
-            relative.append(to_repository_relative(raw, args.repo_root))
+            rel = to_repository_relative(raw, args.repo_root)
+            refuse_directory(raw, rel, args.repo_root)   # EKS-113: files only, never a directory
+            relative.append(rel)
         except PathRefused as exc:
             refused.append((raw, str(exc)))
     if refused:
         if args.json:
             print(json.dumps({"refused": [{"path": p, "reason": r} for p, r in refused]}, indent=2))
         else:
-            print("Refused: no risk tier was derived (every path must lie inside the repository root).")
+            print("Refused: no risk tier was derived (every path must name a file inside the repository root).")
             for p, r in refused:
                 print(f"  {p}: {r}")
         return 1

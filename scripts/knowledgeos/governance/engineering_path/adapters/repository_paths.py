@@ -21,6 +21,23 @@ import posixpath
 from pathlib import Path
 
 
+def refuse_directory(raw: str, relative: str, repo_root: Path) -> None:
+    """EKS-113 (audit RC-A), for `classify` only: a tier is derived from FILES.
+
+    A directory argument matched no rule written for the files under it and fell
+    to the default tier (fail OPEN, silently: `app/Services/Voting` -> R1 while a
+    file in it -> R3). Refuse instead, as EKS-75 does: a path written with a
+    trailing '/', or one that exists as a directory under the repository root.
+    A path that does not exist (a deleted or planned file) is still classified.
+    Residual: a planned folder written without '/' cannot be told from a file.
+
+    Not used by the briefing, whose `--path` legitimately names directories."""
+    if raw.replace("\\", "/").strip().endswith("/"):
+        raise PathRefused("names a directory (trailing '/'); classify the files you intend to change")
+    if (Path(repo_root) / relative).is_dir():
+        raise PathRefused("names a directory; classify the files you intend to change")
+
+
 class PathRefused(ValueError):
     """The path does not name a file inside the repository root."""
 

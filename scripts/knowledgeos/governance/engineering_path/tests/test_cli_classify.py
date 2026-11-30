@@ -230,9 +230,7 @@ class TestRepositoryPathBoundary:
 # default tier (e.g. `src/Payments` -> R1 while `src/Payments/Pay.php` -> R3):
 # the classifier failed OPEN, silently. Option A (Principal, 2026-11-30): refuse,
 # as EKS-75 does. Plan: docs/plans/20261130-2100-eks-113-classifier-directory-arguments-plan.md
-# Stage 1 (RED) marked the defect tests strict xfail; stage 2 removes the markers.
-
-EKS113_RED = pytest.mark.xfail(strict=True, reason="EKS-113 RED: directory arguments not refused yet")
+# Stage 1 (RED, b0575f719) marked the defect tests strict xfail; stage 2 removed the markers.
 
 
 class TestDirectoryArguments:
@@ -253,7 +251,6 @@ class TestDirectoryArguments:
         rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments/Pay.php")
         assert rc == 0 and json.loads(out)["tier"] == "R3"
 
-    @EKS113_RED
     def test_t1_existing_directory_is_refused_without_a_tier(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "src/Payments")
@@ -261,14 +258,12 @@ class TestDirectoryArguments:
         assert "refused" in out.lower() and "src/Payments" in out and "director" in out.lower()
         assert "Risk tier" not in out
 
-    @EKS113_RED
     @pytest.mark.parametrize("path", ["src/Payments/", "src/NewFolder/", "docs/"])
     def test_t2_trailing_slash_is_refused_whether_or_not_it_exists(self, capsys, repo, path):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), path)
         assert rc == 1 and "Risk tier" not in out
 
-    @EKS113_RED
     def test_t3_json_refusal_names_path_and_reason(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "src/Payments")
@@ -278,19 +273,16 @@ class TestDirectoryArguments:
         assert "director" in data["refused"][0]["reason"]
         assert "tier" not in data
 
-    @EKS113_RED
     def test_t4_a_directory_among_files_refuses_the_whole_request(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "--json", "docs/a.md", "src/Payments")
         assert rc == 1 and '"tier"' not in out
 
-    @EKS113_RED
     def test_t1_absolute_path_to_a_directory_is_refused(self, capsys, repo):
         root, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), str(root / "src" / "Payments"))
         assert rc == 1 and "Risk tier" not in out
 
-    @EKS113_RED
     def test_t1_a_directory_written_with_dot_slash_is_refused(self, capsys, repo):
         _, rules = repo
         rc, out = run(capsys, "classify", "--rules", str(rules), "./src")
