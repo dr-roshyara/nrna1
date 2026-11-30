@@ -26,3 +26,4 @@
 - integration dispatched: 2026-11-30T12:40Z
 - A logged run: 999,078 ms, 82 tool calls, 341,563 tokens
 - INTEGRATION-REPORT saved: 2026-11-30T12:54Z
+- integration logged run: 810,608 ms, 81 tool calls, 314,257 tokens
