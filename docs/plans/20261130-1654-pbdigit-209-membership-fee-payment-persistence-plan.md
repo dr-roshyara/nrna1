@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Status** | **APPROVED (Principal, 2026-11-30, answers Q1–Q7, R2) → IMPLEMENTED test-first, not committed, awaiting EP-02 completion review and acceptance.** Not authorised: production migration, any dev/prod database change, manifest approval/signing, deploy, push/merge. |
+| **Status** | **IMPLEMENTED and committed (`cad6ec552`). Independent review ACCEPT WITH CONDITIONS (`528c7bea3`). Closure records done 2026-11-30 (§10a). Awaiting Principal acceptance.** Q9 → PBDIGIT-167 (Principal). Migration on HOLD until PBDIGIT-436 is fixed. *Superseded:* APPROVED (Principal, 2026-11-30, answers Q1–Q7, R2) → IMPLEMENTED test-first, not committed, awaiting EP-02 completion review and acceptance. Not authorised: production migration, any dev/prod database change, manifest approval/signing, deploy, push/merge. |
 | **Story** | `docs/publicdigit/backlog/PBDIGIT-209-membership-fee-payment-cannot-be-recorded.md` (OPEN, not authorised for implementation) |
 | **Epic** | `PBDIGIT-EPIC-02` Membership Management |
 | **Author** | implementation engineer (AI session), 2026-11-30 |
@@ -168,6 +168,15 @@ Effect on the plan: G3 became conditional. Test evidence showed the UUID→integ
 - Two parallel fee-payment capabilities (legacy vs `RecordFeePayment`); the legacy route never feeds the domain `FeePaid` / fee-paid projection.
 - New runtime evidence for PBDIGIT-322: `'pending'` is rejected by `members_fees_status_check` in the test database (its Finding 1 inferred the opposite).
 - Classifier: `database/migration-approvals/manifest.json` falls to "default (no rule matched)" (PKS observation, not a product item).
+
+## 10a. Deviations and closure (recorded 2026-11-30 by the EKS session; the text above is left as written)
+- **Deviation D-R2 (review finding 2):** task R2 named an assertion of "exactly one `Income` row … and `membership_payments.income_id` set (only if Q5 includes the listener)". Q5 did include the listener (the UUID fix), but `MembershipFeePaymentBusinessStateTest` does **not** assert Income or `income_id`.
+  - Had it done so, it would have failed on the ×3 (Q8).
+  - The assertion moves to **PBDIGIT-436**, to be added when the ×3 is fixed.
+- **Test-first evidence (review finding 3):** RED is recorded in prose (§10) only, not as captured output. The test and the code are in one commit.
+- **Q8** → **PBDIGIT-436**, with a HOLD on this migration. The third registration was traced by the review to listener discovery → **PBDIGIT-437** (platform-wide).
+- **Q9 → PBDIGIT-167** (Principal, 2026-11-30): a test-drift case.
+- **§9 items** → PBDIGIT-436, PBDIGIT-437, PBDIGIT-438 (EUR noted there). The new runtime evidence is recorded in PBDIGIT-322. The classifier/manifest observation stays a PKS observation (no product item).
 
 ## 10. Progress
 

@@ -9,6 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 NOTE (2026-11-30, EKS session): **PBDIGIT-209 implemented (`cad6ec552`), reviewed ACCEPT WITH CONDITIONS, closure records done, awaiting Principal acceptance**
+- **The legacy pay route records a fee payment again:** an additive migration plus service and listener fixes.
+- ⛔ **The migration is on HOLD:** it must not be signed or applied where real payments are recorded until **PBDIGIT-436** (one payment → 3 Income rows) is fixed. Root cause: **PBDIGIT-437**, platform-wide listener double registration through `withEvents(discover: [])`; Login and Registered are affected too.
+- **Also:** PBDIGIT-438 (two parallel payment capabilities), Q9 → PBDIGIT-167, and new evidence in PBDIGIT-322.
+- `docs/publicdigit/TODO.md` is generated (`publicdigit-todo-sync.php`): edit sources, never the file.
+
 ## 📍 UPDATE (2026-11-27, latest, Session A): **D-427: DB-4 resolved (A′, a synthetic pilot organisation; I-6 go for dev/test)**
 - **D-428** adds safeguards to D-427; story **PBDIGIT-419** covers S-6. **D-429:** S-6 plan Rev 1 approved; S-6a and S-6d authorised.
 - **S-6a DONE:** accepted (**D-430**), merged `98256ccb8`, main-tree verified (Architecture: only the 4 known failures; Identity + Platform unit 227 and PostgreSQL 219 OK). Worktree `../nrna1-s6a` can be removed on a go.

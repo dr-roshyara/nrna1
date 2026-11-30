@@ -325,7 +325,7 @@ Every remaining PublicDigit delivery TODO from the engineering backlog, the ARB 
 | `PBDIGIT-164` | First mutation-score ratchet on the correction loop (MSI 50 %) | `ENG-004` | 🔴 OPEN — after 160 |
 | `PBDIGIT-165` | Finance tests crash: Membership and Shared each define their own `TenantId` | `AD-006` | 🔴 OPEN — re-verified 5/5 fail |
 | `PBDIGIT-166` | A test class name does not match its file, so its tests never run | `F-7C-1` | 🔴 OPEN — re-verified |
-| `PBDIGIT-167` | Broken unit and feature tests in the Membership, Elections, Geography and Governance contexts, and in legacy middleware | `F-7C-4` · `F-7C-5` | 🔴 OPEN — re-measure first |
+| `PBDIGIT-167` | Broken unit and feature tests in the Membership, Elections, Geography and Governance contexts, and in legacy middleware. **Added 2026-11-30 (PBDIGIT-209 Q9, Principal):** `MemberPaymentIntegrationTest::test_event_listener_creates_income_record` fails inside its own closure (`:152-165`), which writes a user UUID into `incomes.user_id`. | `F-7C-4` · `F-7C-5` | 🔴 OPEN — re-measure first |
 | `PBDIGIT-168` | The engineering platform (gate scripts, pre-push, CI role gate) has no developer guide | `ENG-006` | 🔴 OPEN |
 | `PBDIGIT-169` | Documentation indexes promise 30 documents that were never written | `ENG-010` | 🔴 OPEN |
 | `PBDIGIT-170` | Programme documentation consolidation (Stream B), trigger-based | `ENG-005` | ⏸️ DORMANT — trigger-based |

@@ -1,6 +1,8 @@
 # 47. Recording a fee payment on the legacy pay route again (PBDIGIT-209)
 
-**Story:** PBDIGIT-209 · **Status:** implemented test-first on branch `election-flow-updated`, **not committed, not accepted**. · **Plan:** `docs/plans/20261130-1654-pbdigit-209-membership-fee-payment-persistence-plan.md` (approved by the Principal on 2026-11-30, decisions Q1–Q7).
+**Story:** PBDIGIT-209 · **Status:** implemented test-first and committed (`cad6ec552`), independently reviewed (ACCEPT WITH CONDITIONS), **not yet accepted**.
+- ⛔ **The migration must not be applied where real payments are recorded until PBDIGIT-436 is fixed**: one payment currently creates three Income rows, through listener double registration (PBDIGIT-437).
+- The new test does not yet assert one Income row; that assertion moves to PBDIGIT-436. · **Plan:** `docs/plans/20261130-1654-pbdigit-209-membership-fee-payment-persistence-plan.md` (approved by the Principal on 2026-11-30, decisions Q1–Q7).
 
 ## Purpose
 `POST /organisations/{organisation}/members/{member}/fees/{fee}/pay` failed every time. Its service wrote columns that `membership_payments` does not have (`currency`, `payment_reference`, `income_id`), so the fee stayed unpaid. This step repairs the legacy path. Under D-331 it is a **critical defect fix**, not a feature. It adds no new behaviour.

@@ -50,3 +50,10 @@ The job is scheduled daily at 01:00 (`routes/console.php:49`) and runs only when
 - E0b-S discovery report §C, §F;
 - PBDIGIT-318 (V1b, V2);
 - roadmap `docs/publicdigit/membership/architecture/brainstorming/cross_domain_brainstorming/20261016_2219_membership_architecture_verification_and_completion_plan.md` (OQ-01, W8, W9).
+
+## New runtime evidence (2026-11-30, from PBDIGIT-209)
+- In the **test database**, `members_fees_status_check` **rejects** `fees_status = 'pending'`. Two `MembershipPaymentServiceTest` cases fail on it (SQLSTATE 23514).
+- So the effective constraint appears to be the original enum (`paid/unpaid/partial/exempt`), not the conversion's list. The conversion skips when a same-named constraint exists (`2026_04_19_000001…:103-112`).
+- This contradicts this story's earlier inference (Finding 1).
+- PBDIGIT-209 excluded these two tests from its completion criteria (Principal Q6).
+- Source: PBDIGIT-209 plan §8 Q6, §10a; `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit209-independent-review-and-eks-pilot-evaluation.md` (test re-run).
