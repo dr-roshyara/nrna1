@@ -1,0 +1,1 @@
+membership-pg.sh arguments: --log-junit <scratch>/main-pg-full-junit.xml (main tree, commit 555742730)

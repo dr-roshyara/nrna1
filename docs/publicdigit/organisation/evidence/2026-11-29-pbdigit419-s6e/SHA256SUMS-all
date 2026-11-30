@@ -60,3 +60,14 @@ e19c4dfd0657c5b86e2cb1be69863ae8a3fecf6527f7d12ed149bc1f313b3979  ./09g-pg-full-
 fa43fab812394c47a706e0ba8a5ca263c1383f49a2e2bc9f6da2d66e06e68dd7  ./09h-per-test-comparison.txt
 45729361cdbea83f47008bb9a6f59e7b5d5ea073c2f795bcbe96ecccb314cfba  ./09i-s6ei3-eligibility-shape-disclosure.md
 f1bcb2c634784e44432e82532f60ac43a90f16d597a9ee74fcf0532c3b3b4ef9  ./09j-tested-code-hash.txt
+df768da2460b9bd97cee2bb97a868bab79b77e5df7fffe4e56b094238e553fdb  ./10b-main-tree-pg-organisation-dir/args.txt
+49b61d2e78bfbe066f40a9509acfcc4b947ac5d127fc769e9236f36ef365d2bb  ./10b-main-tree-pg-organisation-dir/run.txt
+459192af0b34269ff25e9a81822240d8085bd9bd42850acb7369f6b2bc6d4790  ./10b-main-tree-pg-organisation-dir/SHA256SUMS
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./10b-main-tree-pg-organisation-dir/suite.exit
+734ea531c8604a1ade71a64579a9000e7149e253e7112173a6c3a2dc15430246  ./10b-main-tree-pg-organisation-dir/suite.txt
+4d73bffae255d060b81b20700e93fd94474c45ecf0cd48e009b0a74f57d033f9  ./10c-main-tree-pg-full/args.txt
+24373035ede500e05a92f732a756eb1eb3b656e1cb6a9513e5c0594d24fb3867  ./10c-main-tree-pg-full/run.txt
+90b1dd267795e68b3519229cf008945dc92a4c30aa2d776a88056dd359e2c083  ./10c-main-tree-pg-full/SHA256SUMS
+4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  ./10c-main-tree-pg-full/suite.exit
+c6c201d1d12c4d9d34911921505c78b8bbc9b761add06a6836623d014e051737  ./10c-main-tree-pg-full/suite.txt
+1098abb2f2fdc690601b4efd66fa39e31e334c2a4d1fd2a2cc8c49438bccc396  ./10-main-tree-verification.md
