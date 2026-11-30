@@ -1,0 +1,21 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <worktree>/phpunit.membership-pg.xml
+
+
+[S2-6c size bound] 200 items applied in one transaction in 2.078 s (budget 2.0 s)
+FDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD                         41 / 41 (100%)
+
+Time: 02:07.641, Memory: 32.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupSizeBoundTest::test_c3_a_group_at_the_bound_applies_within_the_budget_and_one_more_is_refused
+Failed asserting that 2.078477144241333 is less than 2.0.
+
+<worktree>/tests/Feature/Contexts/Membership/Organisational/PostgresGroupSizeBoundTest.php:85
+
+FAILURES!
+Tests: 41, Assertions: 510, Failures: 1, Deprecations: 1.
