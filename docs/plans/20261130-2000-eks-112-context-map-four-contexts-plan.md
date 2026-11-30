@@ -91,7 +91,10 @@ T-3 … T-5 use a fixture directory, so the real `app/` is never touched. The ch
 - [x] D-4: guide 04 was made generic at the reclassification (`e9f2f29a3`).
 - [x] D-5: MC-1 in `fd934b632`.
 - [x] Developer guide step: `developer_guide/architecture/04_bounded_context_map_completeness.md` (`fd934b632`). `doc-placement` covers `docs/` only; the product's cross-cutting architecture-guide area holds it.
-- [ ] Independent read-only review; record it verbatim; stop at the Principal.
+- [x] Independent read-only review: **ACCEPT WITH CONDITIONS**, recorded verbatim in `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit434-independent-implementation-review.md`.
+  - F-1 (medium) is open: MC-1's E-4 description is too narrow; mixed-path tasks become `CONFLICTING_SCOPE`.
+  - F-2 … F-4 (low) and F-5 … F-8 (notes) are open.
+  - None is repaired without authorisation. **Stopped at the Principal.**
 
 ## 6. Risks
 | Risk | Mitigation |
