@@ -9,8 +9,8 @@
 | Drafting (W9) | 2026-11-29T21:00Z | 2026-11-29T21:04Z |
 | Rework (W9, after C147's settlement `d1863902b`) | 2026-11-29T21:13Z (after the C147 settlement commit) | 2026-11-29T21:15Z |
 | Reviewer step 1 | 2026-11-29T21:16Z (dispatch; BRIEF-W-STEP1.md, `6fbfdb814`) | 2026-11-29T21:19Z (the inventory's save; harness: 163,292 ms, 11 tool calls) |
-| Reviewer step 2 | 2026-11-29T21:20Z (BRIEF-W-STEP2.md) | – |
-| Settlement | – | – |
+| Reviewer step 2 | 2026-11-29T21:20Z (BRIEF-W-STEP2.md) | 2026-11-30T00:41Z (REVIEW-REPORT.md; harness: 12,117,911 ms, 35 tool calls, for steps 1–2 together; not decomposed into review work and idle time) |
+| Settlement | 2026-11-30T00:41Z | 2026-11-30T00:44Z (SETTLEMENT.md and the settlement commit) |
 | Gate wait | – | – |
 
 ## Notes
@@ -32,3 +32,5 @@
 
 ## Rework (after C147's settlement)
 - C147 W-01 (hedges; kernel homonym), W-02 (§8.89 C5, §2.8), W-21 ((v) by analogy; D's kinds), W-14 (one tag per object) and W-16 (arrow sites as sites) applied. Quotations 50 by script, all match. Section length 144 lines.
+
+*Correction at settlement (W-22 (b)): the notes' "47 quotations" and "142 lines" were taken at draft; at the brief they were 50 and 144 (rework section).*

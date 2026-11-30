@@ -40,3 +40,7 @@
 | **F24, F19, F6, T0-07, T9-21 with I-7, G7, T9-15, T9-08** | **independent** | Mapped as open, "not decided here", in prose, if reached. |
 
 **Result:** S0521 waits on none of these. Reading begins.
+
+## Annotation at settlement (review C148, W-01, W-02, W-12; the record above is kept as written)
+- **Not listed and relied on:** T10-21 (5) (the class of g1, W's rule) and CE's placement (THEORY-MAP L141), by C1's answer to OQ-2; **F36**, by C1's answer to OQ-1. Both answers now wait on them and are stated as conditional.
+- **F22** is decided (C + O); the row above described it as "plane or context" open for levels of abstraction, which do not reach it.

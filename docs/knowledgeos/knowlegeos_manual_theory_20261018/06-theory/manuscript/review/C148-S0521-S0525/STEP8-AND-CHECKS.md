@@ -30,3 +30,10 @@
   - Role tags: one tag per object (C147 W-14); the keep list application, the diagrams supporting/viewpoint, the review a record.
   - Voices: lineage; outside authors by role; bibliographic citations unchanged.
 - **Mechanical checks:** `mechanical_checks.py --files 08.142`: 104 resolved, 0 unresolved. `undefined_terms.py --no-corpus --scope 8.142`: tier A 0 in §8.142. `register_home_check.py`: 0 flags. Section length 144 lines.
+
+## Corrections at settlement (review C148; the lines above are kept as written)
+- **W-22 (a):** "Must-nevers and the trivial case: … met trivially …" claimed a check the section did not state; §8.142 now states DC-7 for Th1 (C1).
+- **W-22 (c):** the arrow method missed TeX `\rightarrow` (S0523 L1254–1262, now routed with the formulas line of §8.142.3) and "⊆" (S0523 L863, inside the routed non-monotonic range L858–888).
+- **W-22 (d):** "an announcement changes agents' states, not the record (C2)" was not in C2; C2 says that common knowledge has no counterpart and that an act changes standing without changing the world.
+- **W-15:** S0523 has 1,282 lines and S0525 347; S0524 has 41 by line number (no final newline).
+- **Checks after settlement:** quotations by script 59 (±2 lines), 59 match; `mechanical_checks.py --files 08.142`: 125 resolved, 0 unresolved; `undefined_terms.py --no-corpus --scope 8.142`: tier A 0 in §8.142; `inbound_citations.py` on §8.142 C1–C3: citing lines in §8.143 (C149, a draft), corrected in its rework.
