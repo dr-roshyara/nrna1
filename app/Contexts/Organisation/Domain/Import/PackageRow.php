@@ -30,6 +30,9 @@ final readonly class PackageRow
             if ($value !== null && !is_string($value)) {
                 throw new RegisterPackageRefused("The row field '{$field}' is a string or null.");
             }
+            if ($value !== null && !mb_check_encoding($value, 'UTF-8')) {   // S5S2-4 (D-459): refused at the Domain boundary
+                throw new RegisterPackageRefused("The row field '{$field}' is not valid UTF-8.");
+            }
         }
         $this->row = $row;
         $this->memberNumber = $memberNumber;
