@@ -1,6 +1,6 @@
 # C156 (S0568–S0570): window notes (administration; pilot S-1)
 
-*Section: §8.150. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md (dispositions). Generated: CHECK-REPORT.md (`window_checks.py`, which logs its runs in STAGE-EVENTS.tsv), STAGE-TIMES.md (`window_times.py`), the copy list and briefs (template by script).*
+*Section: §8.150. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md (dispositions). Generated: CHECK-REPORT.md (`window_checks.py`, which logs its runs in STAGE-EVENTS.tsv), STAGE-TIMES.md (`window_times.py`, generated at settlement), the copy list and briefs (template by script).*
 
 - **Window:** three sources, 2,230 lines; each started when opened and closed after it was read whole. **The consolidation gate is now 25 of 25** (`close_source.py --position`: "DUE: the next full/skim source is refused"); the consolidation S0528–S0552 is due, and the pilot stops here. Read and drafted during C155's review (W9); §8.149 cited as a draft.
 - **Similarity (K9):** S0568 0.6% (S0565); S0569 1.8% (S0568); S0570 0.8% (S0577).

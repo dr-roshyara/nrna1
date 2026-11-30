@@ -5,3 +5,9 @@ check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:21:20Z
 step1	dispatch	2026-11-30T15:21:20Z
 step1	inventory received and saved	2026-11-30T15:24Z
 step2	brief corrected (claim range, section) and dispatched	2026-11-30T15:25Z
+step2	report received and saved	2026-11-30T15:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:33:09Z
+reading	start S0568 (START-TIMES.tsv)	2026-11-30T15:09:28Z
+reading	start S0569 (START-TIMES.tsv)	2026-11-30T15:09:37Z
+reading	start S0570 (START-TIMES.tsv)	2026-11-30T15:09:45Z
+settle	settlement written; checks regenerated	2026-11-30T15:33Z
