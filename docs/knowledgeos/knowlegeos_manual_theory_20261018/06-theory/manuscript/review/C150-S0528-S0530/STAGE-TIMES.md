@@ -24,4 +24,4 @@
 - **Consolidation:** `close_source.py` reports 3 of 25 read in order since S0527.
 
 ## Source similarity (K9)
-- S0528 0.6% (S0469); S0529 0.7% (S0577); S0530 0.7% (S0534), as `source_similarity.py` reports them. **W-27:** S0577 and S0534 are not earlier-read sources (S0534 opens the next window), so the tool compares against sources not yet read, against K9's "earlier-read" wording. The figures stand as the tool's output; the tool's comparison set is an observation for the Governance Engineer (no rule change).
+- S0528 0.6% (S0469); S0529 0.7% (S0577); S0530 0.7% (S0534), as `source_similarity.py` reports them. **W-27:** S0577 and S0534 are not earlier-read sources (S0534 opens the next window), so the tool compares against sources not yet read, against K9's "earlier-read" wording. The figures stand as the tool's output; the tool's comparison set is an observation for the Governance Engineer (no rule change). *(Corrected, the Principal, 2026-11-30: S0534 and S0577 were read earlier in time, on 2026-10-20 and 2026-10-19; the figures are correct and the observation is withdrawn.)*

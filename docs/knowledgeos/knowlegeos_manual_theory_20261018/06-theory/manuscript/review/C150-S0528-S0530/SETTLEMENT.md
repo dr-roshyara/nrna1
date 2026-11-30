@@ -44,3 +44,6 @@ S0529's working definition and "same fact set" (L141–161, L355), S0530's refin
 
 ## K5
 Window C150: 27 findings (7 high), all at the window review.
+
+## Correction (the Principal, 2026-11-30): W-27
+The similarity tool compares with sources read earlier in time: S0534 was read on 2026-10-20 and S0577 on 2026-10-19, before this window. Its figures are correct, and W-27's premise (sources "not yet read") was wrong; the observation to the Governance Engineer is withdrawn. The disposition above is kept as written.
