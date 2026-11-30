@@ -274,12 +274,7 @@ final class S6eCalendarAuthorityEndToEndTest extends MembershipPostgresTestCase
         $this->assertSame(CalendarRefusal::NotEstablished, $todayB->refusal());
     }
 
-    /**
-     * (3) Before commencement. Plan §7.4 case (4) "a document unfiled" is NOT built here: Governance's recorded facts are
-     * append-only in PostgreSQL (`gov_recorded_once` refuses DELETE on gov_filed_documents), and step 6 never records a
-     * registrar when a document is refused (S-6c-1). Producing that state would mean disabling an invariant trigger, so
-     * the case stays covered by FoundingRegistrarQueryTest / FoundingRegistrarEligibilityTest and planted fault 6.
-     */
+    /** (3) Before commencement. */
     public function test_before_commencement_the_registrar_is_refused_and_nothing_is_recorded(): void
     {
         // A's registrar commences in the future (S6EV-9: a future `from`, not a fixed clock)
@@ -291,5 +286,58 @@ final class S6eCalendarAuthorityEndToEndTest extends MembershipPostgresTestCase
         $this->assertSame($beforeA, $this->recorded($this->a, 'platform_pg_org_a'));
         $todayA = $this->routed($this->a, fn () => app(OrganisationCalendarQuery::class)->today(TenantId::fromString($this->a)));
         $this->assertSame(CalendarRefusal::NotEstablished, $todayA->refusal());
+    }
+
+    /**
+     * (4) A document not filed (plan §7.4; S6EI-4, D-453). S-6c-1's real path never produces this state (step 6 refuses
+     * before recording a registrar when a document is refused), but it is reachable WITHOUT disabling any invariant:
+     * gov_founding_registrars has no foreign key to gov_filed_documents and the append-only triggers block only
+     * UPDATE / DELETE / TRUNCATE. So organisation C is taken through steps 1–3 and made operational WITHOUT step 6, and
+     * its registrar row and only its statutes are INSERTED (test set-up, through C's own connection). The naming
+     * decision is not filed → the registrar is refused, and nothing is recorded.
+     */
+    public function test_with_the_naming_decision_not_filed_the_registrar_is_refused_and_nothing_is_recorded(): void
+    {
+        $c = (string) \Illuminate\Support\Str::uuid();
+        $o = TenantId::fromString($c);
+        $f = $this->founding();
+        $f->register($o, new FoundingApplication('founding-evidence:synthetic', '11111111-1111-4111-8111-111111111111', ['22222222-2222-4222-8222-222222222222']));
+        $f->verifyCounterparty($o, new CounterpartyVerification('agreement:' . $c));
+        $f->recordServiceOperationGrant($o, new ServiceOperationGrant('terms-2026-11', new \DateTimeImmutable('2026-11-27T10:00:00Z'), 'account:1', [str_repeat('a', 64)]));
+        $f->startProvisioning($o);
+        $f->provision($o, new DatabaseLocator('test-cluster', 'platform_pg_org_c', 'env:ORG_TEST'));
+        $f->markOperational($o);
+
+        $registrar = 'R-c-registrar-0123456789abcdef';
+        $context = $this->factory->establish(new ResolvedOrganisation($o, new DatabaseLocator('test-cluster', 'platform_pg_org_c', 'env:ORG_TEST')));
+        try {
+            $context->connection->insert('INSERT INTO gov_founding_registrars (organisation_id, office, holder, from_day, statutes_ref, naming_decision_ref) VALUES (?, ?, ?, ?, ?, ?)',
+                [$c, 'registrar', $registrar, \App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays::dayOf(2020, 1, 1), 'doc:statutes', 'doc:naming']);
+            $context->connection->insert("INSERT INTO gov_filed_documents (organisation_id, document_ref, media_type, content, byte_length, fingerprint) VALUES (?, 'doc:statutes', 'application/pdf', decode(?, 'hex'), ?, ?)",
+                [$c, bin2hex(self::STATUTES), strlen(self::STATUTES), 'sha256:' . hash('sha256', self::STATUTES)]);
+        } finally {
+            $this->factory->release($context);
+        }
+        $before = $this->recorded($c, 'platform_pg_org_c');
+        $this->assertSame(1, $before['gov_founding_registrars']);
+        $this->assertSame(1, $before['gov_filed_documents'], 'the statutes are filed; the naming decision is not');
+
+        $this->assertSame(CalendarCommandOutcome::NotAuthorised, $this->establish($c, $c, $registrar));
+
+        $this->assertSame($before, $this->recorded($c, 'platform_pg_org_c'));
+        $today = $this->routed($c, fn () => app(OrganisationCalendarQuery::class)->today($o));
+        $this->assertSame(CalendarRefusal::NotEstablished, $today->refusal());
+
+        // control: once the naming decision IS filed (an append, which the invariants allow), the same registrar succeeds —
+        // so the refusal above was caused by the missing document, not by the set-up
+        $context = $this->factory->establish(new ResolvedOrganisation($o, new DatabaseLocator('test-cluster', 'platform_pg_org_c', 'env:ORG_TEST')));
+        try {
+            $context->connection->insert("INSERT INTO gov_filed_documents (organisation_id, document_ref, media_type, content, byte_length, fingerprint) VALUES (?, 'doc:naming', 'application/pdf', decode(?, 'hex'), ?, ?)",
+                [$c, bin2hex(self::NAMING), strlen(self::NAMING), 'sha256:' . hash('sha256', self::NAMING)]);
+        } finally {
+            $this->factory->release($context);
+        }
+        $this->assertSame(CalendarCommandOutcome::Recorded, $this->establish($c, $c, $registrar));
+        $this->assertFalse($this->routed($c, fn () => app(OrganisationCalendarQuery::class)->today($o))->isRefused());
     }
 }
