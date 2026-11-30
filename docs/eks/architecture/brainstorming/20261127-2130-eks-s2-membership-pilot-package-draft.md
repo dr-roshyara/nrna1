@@ -41,6 +41,7 @@
   - Motivation: in EKS-108, the briefing delivered D-210 but not the rule that decided the task.
   - This clause was added **by hand**, not by the generator script (whose assertions cover the decision record only). It is verified by EKS-110's verbatim check against git, which now runs on every briefing and checks **all** clauses.
   - No change to the critical set, the other clauses, the other fields or the rule.
+  - Corrected in EKS-110 correction round 1 (review F-2): the heading "Direction rules [ACC]" is at line **75**, not 76.
 - **Result:** **16 of 16 critical; 35 clauses; 573 words of extract** (whitespace-separated; 560 in 3.5). By reference only: none.
 - **This count is a result of the rule applied to this source, not a measurement of the rule alone** (F-1, G-7; see the sensitivity comparison). Every decision on a pre-selected list being critical is a signal about the list and the source's missing status, not evidence that R-c selects nothing out.
 - **Reviews:**
@@ -375,7 +376,7 @@ decisions:
       file: docs/publicdigit/architecture/reviews/2026-11-12-m-tdd-01-rev2-membership-lifecycle-and-release-1-integration.md
       line: 77
       commit: 99dad696b
-  selection_basis: 'the build gates and the no-authorisation clause; and (EKS-110, revision 3.6) the operative direction rule from the text D-210 (1) accepts, quoted from that text, not from the row. Its status as its sources state it: the text''s header reads ''PROPOSED integrated tactical design''; its status note (line 332, D-210) reads ''M-TDD-01 revision 4 is ACCEPTED WITH CONDITIONS''; the rule stands under ''Direction rules [ACC]'' (line 76). The quoted line cites CR-02 :37 (ACCEPTED, D-161), whose own wording is not quoted (three-clause limit; Principal, 2026-11-30). The commit 99dad696b holds the file at the hash D-210 records as current (56c78409…). The pre-launch conditions (4) (residual R-7) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209''s gates are not delivered (residual R-4, evidence for G-7)'
+  selection_basis: 'the build gates and the no-authorisation clause; and (EKS-110, revision 3.6) the operative direction rule from the text D-210 (1) accepts, quoted from that text, not from the row. Its status as its sources state it: the text''s header reads ''PROPOSED integrated tactical design''; its status note (line 332, D-210) reads ''M-TDD-01 revision 4 is ACCEPTED WITH CONDITIONS''; the rule stands under ''Direction rules [ACC]'' (line 75). The quoted line cites CR-02 :37 (ACCEPTED, D-161), whose own wording is not quoted (three-clause limit; Principal, 2026-11-30). The commit 99dad696b holds the file at the hash D-210 records as current (56c78409…). The pre-launch conditions (4) (residual R-7) and open items (5) are by reference. Its clause (2) accepts D-208 and D-209, which are outside this package; D-209''s gates are not delivered (residual R-4, evidence for G-7)'
   extract_note: verbatim selected clauses (markdown bold removed); NOT authoritative and NOT the complete decision; read the source
 - id: D-219
   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L1510
