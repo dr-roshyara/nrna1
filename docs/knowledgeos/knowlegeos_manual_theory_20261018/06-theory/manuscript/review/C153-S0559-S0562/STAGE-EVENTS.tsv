@@ -2,3 +2,5 @@ stage	event	utc
 reading	last close (READ-LOG, S0562)	2026-11-30T14:29:49Z
 drafting	first CHECK-REPORT	2026-11-30T14:30Z
 step1	dispatch	2026-11-30T14:42Z
+step1	inventory saved	2026-11-30T14:44Z
+step2	dispatch	2026-11-30T14:44Z
