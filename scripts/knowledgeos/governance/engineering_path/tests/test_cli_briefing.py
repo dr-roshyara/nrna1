@@ -1007,9 +1007,7 @@ def test_t6_json_has_no_contribution_record_and_is_unchanged(capsys, env):  # re
 
 
 # --- EKS-117 correction round 1 (independent review F-1, F-2) ----------------------------
-# Stage 1 (RED) marks the F-1 defect test strict xfail; stage 2 removes the marker.
-
-EKS117C_RED = pytest.mark.xfail(strict=True, reason="EKS-117 F-1 RED: refusal record says 'not resolved'")
+# Stage 1 (RED, 2ebbf82db) marked the F-1 defect test strict xfail; stage 2 removed the marker.
 
 _EXTRA_ITEMS = """\
 - id: A-2
@@ -1044,7 +1042,6 @@ def _record_line(rec, label):
     return hits[0]
 
 
-@EKS117C_RED
 def test_f1_post_resolution_refusal_record_does_not_claim_scope_unresolved(capsys, env):
     rc, out, _ = run(capsys, env, "--context", "beta", "--format", "markdown")   # beta has no package
     assert rc == 1 and "MISSING_PACKAGE" in out

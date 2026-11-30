@@ -133,7 +133,10 @@ def _contribution_record(document: Mapping[str, Any]) -> list[str]:
              f"at repository commit `{document['head_commit']}`"]
     if document["outcome"] == "refusal":
         lines += [f"- **Delivery status:** refusal, reason `{result['reason']}`: nothing was supplied",
-                  f"- **Scope:** not resolved; {len(result['candidates'])} candidate context(s) named",
+                  # EKS-117 review F-1: only what the refusal holds. Several refusals
+                  # (MISSING_PACKAGE, MALFORMED_PACKAGE, SOURCE_UNAVAILABLE, EXTRACT_NOT_VERBATIM)
+                  # come AFTER the scope was resolved, so no resolution status is claimed.
+                  f"- **Scope:** {len(result['candidates'])} candidate context(s) named",
                   f"- **Sources:** package files {', '.join(f'`{s}`' for s in document['package_sources']) or 'none'}"]
     else:
         pkg = result["package"]
