@@ -79,3 +79,25 @@ Blind step-1 inventory; reading every allowed source whole; source-based claims 
 **Consequence for the review:** the window cycle's real cost is about 17–18 minutes per 6 sources (C140, C141). Elapsed-time figures must exclude suspend periods; the journal gives them.
 
 **Remedy (the Principal's, not a rule):** while the Professor works unattended, keep the machine awake (power settings, or start the session under `systemd-inhibit --what=sleep`). No lane rule changes. O-1 is closed.
+
+## 7. O-8 result: independent-reader cross-check (the Governance Engineer, 2026-11-30)
+
+Ten sources studied by both this lane (the book) and the Principal's alternative extraction workspace ("ALT": ChatGPT analysis plus a Claude record), compared idea by idea, every disagreement checked against the source. Detailed tables are kept under `00-access/o8/` (closed to the Professor and reviewers, so that nothing from ALT reaches the book). Three findings were spot-checked by the GE against the sources and held.
+
+| Measure (10 sources) | Count |
+|---|---|
+| Ideas found by both | 122 |
+| Found only by ALT | 95 (52 theory-relevant, 19 not, 24 unclear) |
+| Found only by the book | 29 (22 ideas + 7 sub-findings), all supported by the sources |
+| Stated more strongly than the source (a qualifier dropped) | **ALT 19 · book 2** (both minor) |
+| Errors (misreading, wrong locator, claim not in source) | **ALT 21 · book 4** (all minor); about 45 book locators checked in one batch, all correct |
+| Agreement, theory-relevant ideas only | 122 of 196 = **62%** |
+
+**What it shows [V, with the limits below]:**
+1. **The book is precise.** It keeps the sources' qualifiers and makes few errors. Its book-only findings are mostly internal contradictions and qualifiers that the sources themselves drop, which ALT misses.
+2. **The book's recall per source is lower.** ALT works through each source section by section. Part of the gap is attribution, not loss: the book often holds the idea from an earlier source (batch 3: most relevant ALT-only ideas). **Genuine misses exist**, for example S0042's "placement is derived, never chosen" (L19), S0098's role laws, S0186's "decision as authorized commitment", S0187's kernel in/out lists, S0191's "agent infrastructure consumes knowledge, does not own the model".
+3. **ALT inflates.** Its Claude records turn recommendations and candidates into "laws", and rest corrections on repository files that are not corpus sources.
+
+**Limits:** ten sources, all from the lane's early period (read in October, under an earlier method); agents of the same model family did the comparison; "theory-relevant" is a judgement; ALT-only ideas the book holds from other sources were not counted precisely in every batch.
+
+**Implication for this lane [I]:** the review system protects precision well; recall per source is the weaker side. The "no new concept since 2026-10-26" signal should be read with that in mind: it measures what the book registers, not everything the sources contain.
