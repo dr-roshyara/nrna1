@@ -76,6 +76,25 @@ Recorded 2026-11-28 from a read-only evidence extraction (a fresh subagent). The
 | GB-4 | no | yes: Governance knowledge | **no:** no package for Governance | yes (`7b0bfc6f…`, refused) | n/a | **yes, as the plan states:** "every rule below cites a [numbered decision]" (l.10) | none visible in the record (P-columns may differ) |
 
 
+## 4a. Method change points
+
+> A change point records a change in the **environment EKS operates in**. It is **a method change, not a causal claim**: no difference before and after is attributed to it without separate evidence.
+
+### MC-1: the product context map gains four contexts (PBDIGIT-434; 2026-11-30)
+- **Change:** `docs/knowledge/schema/bounded-contexts.yaml` gains `identity`, `organisation`, `platform` and `reference-geography`.
+  - **Effective commit:** `563a79dd37c5e79f5ca96e31aab8ef2758883ff2` (2026-11-30). The completeness test is RED `3ce4f248b`.
+  - **Not changed:** `app/Contexts/Election` stays unmapped (PENDING, ARB §3.7). The Membership pilot is still the only package.
+- **Reason:** the map lacked four ratified contexts (EKS-102 proposal rev 3.1 §2). The map is the product's (PKS); EKS only reads it.
+- **What changes for the E-columns:** for a task whose paths lie under one of the four contexts:
+  - **before MC-1:** `UNRESOLVED_PATH`, refused for the path (E-4 "no");
+  - **after MC-1:** the context resolves, then `MISSING_PACKAGE` (E-4 "yes").
+
+  E-3/E-5 stay "refused / 0 items" in both cases. Tasks under already-mapped contexts are unaffected.
+  - **Verified on 2026-11-30, observation sent to a scratch file, not to `briefing.jsonl`:** `app/Contexts/Organisation/X.php` → `MISSING_PACKAGE` (context `organisation`); Membership → briefing; `app/Contexts/Election/X.php` → `UNRESOLVED_PATH`.
+- **Rows before MC-1:** every row recorded so far, namely the ten baseline rows (§5) and the transition rows S-4 and GB-4 (§4). The cohort (§3) has **0 of 10** entries at MC-1.
+- **Rows after MC-1:** every cohort row (§3) entered from now on. Its E-3 … E-5 values are read against the map at the task's own briefing commit.
+- **PBDIGIT-434 itself:** it enters the cohort only under §1, i.e. if a decision-record row authorising it is recorded. At MC-1 its authorisation is recorded in its plan and story, not in a decision-record row, so it is **not** an entry unless such a row is added.
+
 ## 5. Historical descriptive baseline (the last ten qualifying commissions before `a589db3f8`)
 
 > **Historical descriptive baseline. Data availability and task comparability are limited. No causal inference is intended.** E-3 … E-5 did not exist before activation. P-columns are not reconstructed.
