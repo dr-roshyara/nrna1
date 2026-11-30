@@ -4,3 +4,4 @@ check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:11:09Z
 check	CHECK-REPORT generated (window_checks.py)	2026-11-30T15:21:20Z
 step1	dispatch	2026-11-30T15:21:20Z
 step1	inventory received and saved	2026-11-30T15:24Z
+step2	brief corrected (claim range, section) and dispatched	2026-11-30T15:25Z
