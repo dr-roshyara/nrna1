@@ -1,0 +1,154 @@
+# Plan — EKS-119: SessionStart injection repair (implementation plan)
+
+**Status:** **PREPARED, AWAITING PRINCIPAL APPROVAL.** Only preparation is authorised. **Implementation, tests, and the M-1/M-2 measurement are NOT authorised** until this plan is approved.
+**Story:** `docs/knowledgeos/backlog/EKS-119-sessionstart-injection-index-and-pointers.md`.
+**Design basis:** design note **revision 2**, `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md` (commit `6a0cf0e0f`). Accepted as the basis.
+
+**Principal decisions (2026-12-01):**
+- **Q-1 APPROVE:** A1 + A2 design direction.
+- **Q-2 DEFER:** D-1 and D-2 (marker and `Plan:` line conventions).
+- **Q-3:** implementation-**plan preparation only**.
+- **Q-4 NOT NOW:** archiving.
+
+Engineering briefing: skipped — not a product change. The paths are platform tooling (`.claude/scripts/`) under no bounded context in `docs/knowledge/schema/bounded-contexts.yaml`. The briefing accepts production-code paths of one bounded context only (EKS-85 rule 1), so it would refuse these paths.
+
+## 1. Objective
+Repair the existing SessionStart injection (AST-002) so that every session receives, inside the measured in-context limit:
+- an index;
+- the current entries;
+- pointers to the full files;
+- an explicitly declared plan, or "none declared";
+- today's session log.
+
+The source files must stay unchanged.
+
+## 2. Scope and boundaries (A)
+**In implementation scope:**
+- `.claude/scripts/inject-context.sh`;
+- one new test file, `.claude/scripts/tests/test_inject_context.py`, following the existing pytest convention for `.claude/scripts` (`test_db_safety_check.py`, EKS-104);
+- its fixtures, created inside the tests (temporary directories);
+- a developer guide entry `developer_guide/ai_platform/` (the area of the EKS-104 hook guide), as the Definition-of-Done documentation.
+
+**Out of scope, unchanged:**
+- `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, plans and session logs;
+- `.claude/settings.json` hook wiring and settings;
+- `.claude/CLAUDE.md`;
+- other hooks, including `context-router.py`, whose output is passed through as today;
+- content relocation, deletion or archiving;
+- CAP-01 redesign;
+- new capabilities or agents.
+
+D-1 and D-2 stay deferred: no `Plan:` line is added and no marker is standardised.
+
+**Registry:** AST-002's registry record (EKS-109 RD-2) is not updated by this plan. It needs its own act.
+
+## 3. Risk classification (B)
+`npm run --silent engineering-path:classify -- .claude/scripts/inject-context.sh .claude/scripts/tests/test_inject_context.py` (2026-12-01):
+
+```
+Risk tier: R1 (EP-01-Light)
+  R1  .claude/scripts/inject-context.sh  ← local production or tooling change  [.claude/scripts/**]
+  R1  .claude/scripts/tests/test_inject_context.py  ← local production or tooling change  [.claude/scripts/**]
+```
+
+- R1 would allow EP-01-Light. **This full plan exists because the Principal commissioned it.**
+- R1 confers no approval and no readiness.
+- Reclassify if the paths change. The developer guide path (`developer_guide/**`) is documentation.
+
+## 4. Requirements traced to the design (revision 2)
+| # | Requirement | Design § | Test |
+|---|---|---|---|
+| R-1 | Bounded output: index, pointers, current context | §4 | T-1, T-2 |
+| R-2 | Budget from measurement M-1 and M-2; 16 KB is only provisional until then | §4 (C-1), §8 group 1 | M-1, M-2; T-1 |
+| R-3 | CURRENT markers: absent, single, duplicated, malformed, oversized, superseded | §4.1 | T-3a … T-3f |
+| R-4 | Only an explicit `Plan:` declaration counts | §4.2 (1) | T-4a, T-4b |
+| R-5 | Supported plan paths: `docs/plans/`, `.claude/plans/` (repository-relative) | §4.2 (2) | T-4b, T-4c, T-4e |
+| R-6 | Safe reporting for missing, unreadable or unsupported declared plans | §4.2 (4) | T-4d, T-4e |
+| R-7 | No inference from prose, mtime or ordering | §4.2 (6) | T-4f, T-4g |
+| R-8 | Per-part failure isolation | §4.3 | T-6a … T-6e |
+| R-9 | Pointers always kept | §4, §4.3 | T-2, T-6 |
+| R-10 | No content substitution across sources | §4.3 | T-6 |
+| R-11 | Budget enforcement (parts, then total; pointers last to go) | §4 | T-1, T-2 |
+| R-12 | Exit 0 where specified | §4.3 | T-6, T-7 |
+| R-13 | Worktree execution | §8 group 8 | T-8 |
+| R-14 | Source files preserved | §8 group 6 | T-5 |
+| R-15 | O-1 observation, separate from acceptance | §8 group 9 | O-1 |
+
+## 5. Measurement M-1 and M-2 (E; not done; first execution step after approval)
+- **M-1. Procedure:**
+  - **Where:** in a **separate, throwaway worktree or copy**, never in the shared main checkout's committed hook.
+  - **How:** temporarily wire a padded test command at SessionStart that prints about 4, 8, 16 and 32 KB of marked filler (a numbered line per KB).
+  - **One fresh session per size.**
+  - **Record per size:**
+    - whether the full text is in context (the session can quote the last numbered line);
+    - whether "Output too large" or a preview appears;
+    - the client and version shown.
+- **M-2.** Repeat the size nearest the boundary once. Then:
+  - set **budget = the largest size fully delivered in every run, minus a safety margin of at least 25%**;
+  - record the measured sizes, the chosen budget and the margin in this plan (§10 Progress) and in the design note's record;
+  - the 16 KB assumption is then replaced.
+- **Clean-up:** the temporary wiring is removed. Nothing from M-1 is committed except the recorded results.
+- **Limits:** one client and version; the result may differ elsewhere (design note §10 risk).
+
+## 6. Test-first implementation (D)
+- **RED:** write `test_inject_context.py` first.
+  - Each test runs the real script, copied into a temporary repository-like directory with **fixture** `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, plan and session-log files.
+  - **Never the live `.claude/` files**, except T-1b, which reads the repository read-only.
+  - The budget is passed in as a value (an environment variable read by the script, default = the measured budget), so tests do not hard-code it.
+- **Confirm RED:** the new tests fail against the current script. Record the failing list.
+- **GREEN:** change only `inject-context.sh` until all pass. No other production file.
+- **Regression:** `python3 -m pytest .claude/scripts/tests -q` must pass; the EKS-104 tests are unchanged.
+
+| Test | Checks |
+|---|---|
+| T-1a, T-1b | total output ≤ budget on fixtures (a) and on the live repository, read-only (b) |
+| T-2 | each part within its budget; every source path present as a pointer |
+| T-3a … T-3f | marker cases (§4.1): absent → "no CURRENT marker found"; single → printed; duplicated → both headings plus a warning; malformed → not a marker; oversized → truncated plus a line pointer; superseded → not printed as current |
+| T-4a … T-4g | plan: none → "none declared"; `docs/plans/x.md`; `.claude/plans/y.md`; declared but missing → reported, not substituted; unsupported path → reported; a prose mention of an old plan → not selected; the newest-mtime plan → not selected |
+| T-5 | the fixture source files are byte-identical after a run |
+| T-6a … T-6e | each part unavailable in turn (MEMORY, CONTEXT, CONTEXT-publicdigit, plan, session log; plus a router failure): one reason line, other parts intact, pointers kept, no oversize, exit 0 |
+| T-7 | early whole-script failure (e.g. an unreadable working directory): exit 0, no partial oversized output |
+| T-8 | run from a `git worktree` of a fixture repository: paths resolve to that work tree |
+
+## 7. Sequence and gates (F)
+Only step 1 is authorised.
+1. Plan preparation: **this document** (done).
+2. **Principal plan approval.**
+3. M-1 and M-2 measurement (§5).
+4. Record the safe budget and margin.
+5. Write the fixture-based tests (RED).
+6. Confirm RED.
+7. Implement only `inject-context.sh`.
+8. Confirm GREEN and regression.
+9. Verify preservation and scope: the `git diff --stat` file list is checked against §2.
+10. Independent read-only review: one review plus at most one focused re-check.
+11. Principal acceptance.
+12. O-1 observation for one week, recorded separately. Then the developer guide and records are finalised.
+
+## 8. Evidence to return after implementation (G)
+- the output size before (1,007,948 bytes on 2026-12-01) and after, on the live repository;
+- the M-1 and M-2 results, the chosen budget and its margin;
+- the test list with RED and GREEN results, plus the regression run;
+- T-5 source-preservation evidence, and `git diff --exit-code` on the live source files;
+- T-4 plan-resolution results; what the live session now shows for the plan ("none declared" while D-2 is deferred);
+- T-3 marker results, plus the live output's CURRENT sections;
+- T-6 and T-7 failure-path results; T-8 worktree result;
+- the implementation diff (one script plus one test file plus the guide);
+- the independent review, verbatim;
+- **limitations:** the budget comes from one client and version; O-1 is an observation, **not** a measurement of effectiveness.
+
+## 9. Risks
+| Risk | Mitigation |
+|---|---|
+| The measured limit varies | the margin of at least 25%; the budget is an overridable variable |
+| The bash script becomes complex | keep the parsing simple (`awk`/`sed` on `## ` headings); tests pin each case. Rewriting the hook in another language is **not** in scope |
+| The live output loses something a lane relies on | pointers to every file; T-1b plus a manual look at the live output before review |
+| "none declared" confuses sessions | the line says how to declare a plan; D-2 is deferred, not refused |
+| Temporary M-1 wiring leaks into the shared checkout | run M-1 only in a throwaway worktree; verify `git status` clean afterwards |
+
+## 10. Progress
+- 2026-12-01: plan prepared (step 1). Awaiting approval.
+
+## 11. Open questions
+- Approve this plan (step 2)?
+- Is the ≥ 25% safety margin acceptable?

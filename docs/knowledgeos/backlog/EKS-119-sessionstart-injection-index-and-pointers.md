@@ -8,8 +8,10 @@
 - **Owner:** platform: CAP-01 Context Bootstrap & Rehydration, BC-6 Session Continuity (capability map v2), asset AST-002 (`.claude/scripts/inject-context.sh`). **Not an EKS mechanism.** It is filed in this backlog because this is the platform's backlog.
 - **Class:** platform repair (design note only at this stage).
 - **Design note:** `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md`.
-- **Status:** **BACKLOG; DESIGN NOTE REVISION 2 (correction round 1, C-1 … C-5), awaiting the Principal's decision.** **Implementation NOT authorised.**
-  - The output budget (16 KB) is provisional until measured (M-1, M-2).
+- **Status (2026-12-01):** **DESIGN ACCEPTED; IMPLEMENTATION PLAN PREPARED, awaiting Principal approval.**
+  - **Principal decisions:** Q-1 approve (A1 + A2, design revision 2); Q-2 defer (D-1, D-2); Q-3 implementation-plan preparation only; Q-4 not now.
+  - **Plan:** `docs/plans/20261201-0716-sessionstart-injection-repair-implementation-plan.md` (R1).
+  - **Implementation, tests and M-1/M-2 are NOT authorised** until the plan is approved.
   - No content may be deleted or relocated.
   - No CAP-01 or platform redesign.
 
