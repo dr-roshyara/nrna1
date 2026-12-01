@@ -1,6 +1,6 @@
 # PBDIGIT-433: S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot)
 
-**Status:** `AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 accepted with conditions (D-461); Step 3.3 closed (D-464); Step 3.4 implemented (e9757402b), awaiting review` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
+**Status:** `AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 accepted with conditions (D-461); Step 3.3 closed (D-464); Step 3.4 accepted with C1 (D-466), C1 fixed 3a8d6aa11` · created 2026-11-30 by Session A · **Context:** Organisation (owner); calls Identity (through S-3), Membership (S-4) and Governance (C-1, GB-4) through published ports only · **Order:** step 4 of D-442 · **Minimum journey:** Membership → Newsletter → root Forum (D-423).
 
 ## Why
 A party joins PublicDigit with its existing member register. The competent organ attests one exact register package and its validation snapshot (D-387). S-5 turns that attested package into Organisation person records and attested memberships, add-only. Without it, no organisation has members, and the newsletter (S-7) has no audience.
@@ -44,7 +44,7 @@ A party joins PublicDigit with its existing member register. The competent organ
 - [x] **Step 3.1** package submission (`25d15283e`; faults S1–S2 caught)
 - [x] **Step 3.2** Organisation-owned import store and migration (`f3077531d`; append-only, atomic at commit, fingerprints recomputed on read, fail closed; faults F1–F8 caught; guide 08, evidence 10); **awaiting the Principal's Step 3.2 review**
 - [x] **Step 3.3** run lock and minimum run lifecycle (`494fd4fcd`; ownership proven inside each protected write's transaction; same-session re-acquisition refused; faults O1–O11 caught; guide 09, evidence 11); independent review ACCEPT WITH CONDITIONS (`887bfe139`); **accepted with conditions (D-461)**; follow-up closing S5S3-1 … S5S3-8 (D-461, D-462) `5df4cc501` (faults P1–P5 caught; evidence 12); its review ACCEPT WITH CONDITIONS (`c645ce619`); **accepted with conditions (D-463)**; second follow-up `1b8601344` (C2 proven-transaction check before COMMIT, C1 wording; faults Q1–Q2; evidence 13); review ACCEPT (`59dd2198d`); **Step 3.3 accepted and closed (D-464)**; carry-over S5S3G-1…3 `53a666a8c`
-- [x] **Step 3.4** member-number holdings from Organisation's own person records (plan approved D-465; `e9757402b`; T1–T14, faults H1–H5; guide 10, evidence 14); **awaiting review**
+- [x] **Step 3.4** member-number holdings from Organisation's own person records (plan approved D-465; `e9757402b`; T1–T14, faults H1–H5; guide 10, evidence 14); review ACCEPT WITH CONDITIONS (`99973100d`); **accepted with condition C1 (D-466)**; C1 fixed `3a8d6aa11` (integer-key docs, end-to-end test, fault K1; evidence 15)
 - [ ] Step 3.5 (Step 3 close-out): not authorised
 - [ ] Steps 4–9 (each after the Principal's go) → independent implementation review → acceptance → merge
 

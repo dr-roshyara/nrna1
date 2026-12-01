@@ -104,4 +104,6 @@ Engineering briefing: 5ddae63eec8d4e34af8223a0e085ad9b (refused: MISSING_PACKAGE
   - RED first; T1–T14 green; faults H1–H5 caught
   - regression: Organisation unit 424; Organisation PostgreSQL 144; Architecture 0 failures; full suite 815 with the 15 baseline names, 0 errors
   - evidence 14, guide 10
-- [ ] Review → the Principal's decision
+- [x] Independent review ACCEPT WITH CONDITIONS (`99973100d`); accepted with C1 (D-466)
+- [x] C1 fixed `3a8d6aa11` (integer-key docs, end-to-end test, fault K1; evidence 15)
+- [ ] The Principal confirms C1 → Step 3.5 only with authorisation
