@@ -35,6 +35,26 @@ For each role to reactivate, the Principal states:
 
 An EKS session then records `init` / `REGISTER` / `HANDOFF` / `START` / `grant` in the live directory with exactly those values, and the target session confirms `RESOLVED` with its own bootstrap run.
 
+## Registration act 2026-12-01 (Principal, verbatim)
+> register GE: EKS-SELF-ENG-001 · read-only review · label GE-1
+
+Recorded values (the first lane only, to prove the reactivation before the other four roles):
+
+| Field | Value |
+|---|---|
+| work item | `EKS-SELF-ENG-001` (EKS self-engineering) |
+| workflow | `governance-review` |
+| declared roles | `governance, architecture, implementation, verification` (the tested vocabulary) |
+| lane (session) | `S-GE-1`, role `governance` |
+| process label | `GE-1` (`executionContext: claude-code-session:GE-1`) |
+| grant | `G-EKS-SELF-ENG-001-GE`, status AUTHORIZED, authority Principal (PO) |
+| scope (exact string) | `read-only review` — read-only review of EKS mechanisms, with findings and proposals returned to the Principal. No writes to code, configuration, rules or other sessions' files; documents only when the Principal commissions them |
+| recorded by | the EKS session, on the Principal's act above |
+
+**How the GE-1 session starts:** start a session named `GE-1` and have it run
+`php .claude/scripts/session-bootstrap.php --process-label=GE-1 --work-item=EKS-SELF-ENG-001 --scope="read-only review"`.
+Expected: `RESOLVED`, operable, role `governance`, `authorized_to_act: true`.
+
 ## Exclusions
 - changing `workflow-state.php`, `session-bootstrap.php`, their tests or the role skills;
 - tracking `.claude/runtime/` in git (a separate decision, if wanted);
