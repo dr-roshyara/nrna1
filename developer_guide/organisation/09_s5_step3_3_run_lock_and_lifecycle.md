@@ -1,7 +1,7 @@
 # 09: S-5 Step 3.3: the run lock, the ownership proof and the minimum run lifecycle
 
 > **Status:** Step 3.3 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under **D-460**. Development and test only.
-> - **Accepted with conditions (D-461).** The conditions S5S3-1 to S5S3-3 and the accepted observations S5S3-4 to S5S3-8 (D-462) are closed by the follow-up described here (evidence 12). **Awaiting the follow-up's review.**
+> - **Accepted with conditions (D-461).** The conditions S5S3-1 to S5S3-3 and the accepted observations S5S3-4 to S5S3-8 (D-462) are closed by the follow-up described here (evidence 12). That follow-up was accepted with conditions (D-463). Its C2 (transaction identity before commit) and C1 (wording) are fixed in the second follow-up (evidence 13). **Awaiting the Principal's decision on that.**
 > - Steps 3.4 and 3.5 are **not authorised by this step**.
 
 ## Purpose
@@ -56,7 +56,13 @@ $db->commit();
   - **`mode = 'ExclusiveLock'`** (S5S3-5: a shared lock on the key is not ownership);
   - this database;
   - `classid` / `objid` equal to the key's two 32-bit halves, with `objsubid = 1`.
-- **After the operation, `protect` requires `transactionLevel() === 1`** (S5S3-2, D-461). An operation that committed or rolled back the protected transaction, or left a nested level open, may have run statements outside the proof. That is refused with a `LogicException`, everything is rolled back, and nothing is reported as done.
+- **After the operation, `protect` requires two things before it commits:**
+  1. `transactionLevel() === 1` (S5S3-2, D-461);
+  2. **the proven transaction itself:** the same backend (`pg_backend_pid()`) and the same `txid_current()` captured with the ownership proof, still holding the exclusive lock (C2 / S5S3F-2, D-463). Level 1 alone cannot tell an operation that committed and began a NEW transaction, possibly on a silently reconnected backend without the lock.
+
+  Either violation is refused with a `LogicException`, and nothing is reported as done.
+  - **What can be undone:** anything still in an open transaction, including a new transaction the operation began, is rolled back (`rollBack(0)`).
+  - **What cannot (C1 / S5S3F-1):** `protect` cannot undo what an operation committed itself (`$db->commit()`), nor any autocommit statement it ran afterwards, possibly on a reconnected backend without the lock. That stays committed; `protect` only refuses to report success. **Protected operations must therefore never manage transactions themselves.**
 - **On any exception,** every level is rolled back (`rollBack(0)`). If even the rollback fails, the session is closed, which also resets Laravel's transaction count.
 - **`acquire` and `release` run on the WRITE connection** (`useReadPdo: false`; S5S3-4). Under a read/write split, the lock would otherwise sit on the reader while the proof runs on the writer.
 - **Ending a run is scoped to the lease's package** (`… AND package = ? AND run_id = ? AND state = 'running'`; S5S3-1, D-461). A run holding one package's lock can never end another package's run; a mismatch changes nothing and answers `false`, like a lost compare-and-set.
@@ -115,4 +121,4 @@ $result = $lifecycle->underLock($o, $package, function (ImportLease $lease) use 
 - **A database error from a write on a dying session is `57P01` (Fatal) or class `08` (Transient).** Either way, the next protected operation is refused with `ImportLockLost`.
 - **The migration-set guard reads "FROM word" as a table name,** so the trigger's message avoids that wording. The guard was not changed.
 
-**Traceability:** PBDIGIT-433 · D-457, D-459, **D-460** (F4, F5, (a) to (c)), **D-461, D-462** (review conditions and observations) · plan §6.2, §7 · review `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-step3-3-independent-review.md` · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/08…12`.
+**Traceability:** PBDIGIT-433 · D-457, D-459, **D-460** (F4, F5, (a) to (c)), **D-461, D-462, D-463** (review conditions and observations) · plan §6.2, §7 · reviews `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-step3-3-independent-review.md` and `…/2026-12-01-pbdigit433-s5-step3-3-follow-up-independent-review.md` · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/08…13`.

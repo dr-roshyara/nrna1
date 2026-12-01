@@ -16,8 +16,9 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  *
  * - `underLock`: take the (O, P) session lock; without it → `refused (run-in-progress)`, NOTHING written (D-460 (b)), the
  *   body never runs. With it: first mark stale `running` runs `interrupted` (§6.2 "immediately after the lock is taken,
- *   before the checks"), then run the body, then ALWAYS release — after a normal and after a throwing body — and report
- *   the verified release outcome.
+ *   before the checks"), then run the body, then ALWAYS release — after a normal and after a throwing body. The verified
+ *   release outcome is REPORTED on the normal path only; when the body throws, its exception propagates and the release
+ *   outcome is not returned (S5S3-6, S5S3F-3).
  * - `open` / `end`: every run write goes through ImportLock::protect, i.e. is executed only by the backend that owns the
  *   lock. `end` is compare-and-set from `running`; a lost CAS is reported, never assumed.
  *

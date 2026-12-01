@@ -73,7 +73,10 @@ final class PostgresSessionImportLock implements ImportLock
         }
         try {
             try {
-                $held = (bool) $db->selectOne(self::KEY . 'SELECT ' . self::HELD_HERE . ' AS held FROM k', [self::keyName($lease->organisation, $lease->package)])->held;
+                // the proof also captures WHICH transaction on WHICH backend it holds for (C2, D-463)
+                $proof = $db->selectOne(self::KEY . 'SELECT ' . self::HELD_HERE . ' AS held, pg_backend_pid() AS pid, txid_current() AS tx FROM k',
+                    [self::keyName($lease->organisation, $lease->package)], false);
+                $held = (bool) $proof->held;
             } catch (\Throwable $e) {
                 throw new ImportLockLost('The run lock cannot be proven on the executing session.', 0, $e);
             }
@@ -86,6 +89,15 @@ final class PostgresSessionImportLock implements ImportLock
                 // statements may have run OUTSIDE the proof (where Laravel reconnects silently); never report success
                 throw new \LogicException('A protected S-5 operation must leave exactly its own transaction open (level ' . $db->transactionLevel()
                     . ' found); nothing is reported as done.');
+            }
+            // C2 (S5S3F-2, D-463): level 1 is not enough — an operation may have committed and begun a NEW transaction,
+            // possibly on a silently reconnected backend without the lock. Only the proven transaction, on the proven
+            // backend, still holding the exclusive lock, is committed.
+            $same = (bool) $db->selectOne(self::KEY . 'SELECT (pg_backend_pid() = ?::int AND txid_current() = ?::bigint AND ' . self::HELD_HERE . ') AS same FROM k',
+                [self::keyName($lease->organisation, $lease->package), (int) $proof->pid, (string) $proof->tx], false)->same;
+            if (!$same) {
+                throw new \LogicException('A protected S-5 operation must leave exactly its own transaction open (the proven transaction or backend '
+                    . 'changed); nothing is reported as done.');
             }
             $db->commit();
 

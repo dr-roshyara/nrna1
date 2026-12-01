@@ -480,6 +480,52 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         self::assertSame([$this->pidOf($this->db(self::A))], $this->holders($this->expectedKey(self::A, 'pkg-1')), 'the lock is still held');
     }
 
+    /**
+     * C2 / S5S3F-2 (D-463): an operation that commits and then begins a NEW transaction is back at level 1 — the level
+     * alone cannot tell. The transaction identity captured with the proof must still be the one being committed.
+     */
+    public function test_an_operation_that_commits_and_begins_a_new_transaction_is_refused_and_its_new_writes_rolled_back(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        try {
+            $lock->protect($lease, function () {
+                $this->db(self::A)->commit();
+                $this->db(self::A)->beginTransaction();
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+            });
+            self::fail('commit, begin, write was reported as a protected success');
+        } catch (\LogicException $e) {
+            self::assertStringContainsString('exactly its own transaction', $e->getMessage());
+        }
+        self::assertSame(0, $this->db(self::A)->transactionLevel());
+        self::assertSame(0, $this->runRows(), 'the write in the operation\'s own new transaction was rolled back');
+    }
+
+    /**
+     * C2 / S5S3F-2 (D-463), the hazard itself: the operation commits, its session dies, and Laravel silently redoes the
+     * operation's BEGIN on a NEW backend that holds no lock. A write there must never be committed as protected.
+     */
+    public function test_a_new_transaction_on_a_silently_reconnected_backend_is_never_committed_as_protected(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        $pid = $this->pidOf($this->db(self::A));
+        try {
+            $lock->protect($lease, function () use ($pid) {
+                $this->db(self::A)->commit();
+                $this->terminate($pid);
+                $this->db(self::A)->beginTransaction();   // Laravel reconnects silently: a new backend, no lock
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+            });
+            self::fail('a write on a reconnected backend without the lock was reported as a protected success');
+        } catch (\LogicException $e) {
+            self::assertStringContainsString('exactly its own transaction', $e->getMessage());
+        }
+        self::assertSame(0, $this->runRows(), 'nothing committed without the lock');
+        self::assertSame([], $this->holders($this->expectedKey(self::A, 'pkg-1')));
+    }
+
     /** S5S3-3: an ownership proof that ERRORS is never taken as ownership. */
     public function test_an_errored_ownership_proof_is_lock_lost_and_nothing_runs(): void
     {
