@@ -79,3 +79,13 @@ The audit is not started without a separate Principal decision.
 - **Consequence for O-1:** a PublicDigit row says something about the repair **only if** the session started in a checkout that carries the repaired script. Record the checkout or worktree in every row.
 - **Not acted on:** merging or rebasing product branches is the PublicDigit lane's act; push is not authorised. Related to audit root cause RC-E (mechanisms bound to the main checkout). Recorded for the Principal.
 - **Repair timing:** `3793e1bad` was committed at 07:26 +0100 on 2026-12-01. Row 1's PublicDigit plan was committed at 20:43 the same day, from an unknown checkout.
+
+### Row 2 (appended 2026-12-01): first observed delivery of the repaired hook. **Relayed evidence**
+| # | Date | Lane / source | Size (B) | Delivered in full | CURRENT useful | Plan line | Manual rehydration | Failures / surprises | Friction | Observer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | 2026-12-01 | KnowledgeOS manual-theory lane (the Professor's session, S0571–S0596). **Relayed** by the Principal, quoting that session's own report | not stated | **yes (relayed):** the session quotes the block header "index and pointers (budget 6900 B; EKS-119)" and lists its parts (headings and pointers for MEMORY.md, CONTEXT.md, CONTEXT-publicdigit.md, today's session log, the context router). That header exists only in the repaired script, so the session started in a checkout carrying it (only the main checkout does, observation 2) [I] | **low for this lane:** "I did not rely on it; I went straight to HANDOVER-S0571.md and the Rulebook, as your instruction said" | not stated | the lane rehydrates from its own handover by instruction; not attributable to the injection | none reported | none reported. Stated benefit: "Its one practical effect was knowing today's session log existed, which I appended to later" | Principal (relayed from the Professor's session) |
+
+**Reading [I]:**
+- The repaired hook **was delivered in full** to a real session, with no "Output too large" preview reported. That closes, for one session in the main checkout, the "delivery is only inferred" gap noted in the clarification above.
+- Its **usefulness depends on the lane.** A lane with its own handover and an instruction to start from it gains little from the CURRENT sections, beyond the pointer to today's session log. This is one observation, not a pattern.
+- **Recorded for coverage:** the Professor's session committed to report EKS contact at the end of every task ("EKS help: none / what and whether used"), which supplies further rows.
