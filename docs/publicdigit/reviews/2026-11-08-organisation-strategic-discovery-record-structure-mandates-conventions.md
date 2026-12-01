@@ -2895,4 +2895,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-467 | **Condition C1 of Step 3.4 is confirmed closed** (`3a8d6aa11`: `NumberHoldings` documented as `array<array-key, NumberHolding>`, guide 10 corrected, end-to-end numeric-number test, fault K1 caught; evidence 15). **S-5 Step 3.4 is ACCEPTED and CLOSED** (implementation `e9757402b`, carry-over `53a666a8c`). A step acceptance, not S-5's. **No merge** (the branch stays unmerged until S-5 is accepted, plan §13 step 9). **Step 3.5 (Step 3's close-out) is NOT authorised by this act.** | The Principal, 2026-12-01: "confirm C1, close Step 3.4"; recorded by Session A |
 
-**Next free: D-468.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.265 Decision D-468 (S-5 Step 3.5 authorised: Step 3 close-out)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-468 | **S-5 Step 3.5 is authorised:** the consolidated close-out of Steps 3.0–3.4.<br>**In scope:** consolidated regression with failures compared by name to the baseline; consolidated RED/GREEN and planted-fault evidence; an evidence and guide consistency audit; the observations carried forward (S5S3-13, S5S4-3 … S5S4-5, PBDIGIT-439, the 15 baseline failures); status and handover records; a close-out report.<br>**No new production code.** The close-out ends with READY or NOT READY FOR INDEPENDENT REVIEW; Session A does not self-accept.<br>**Not authorised:** Step 4, Step 5, merge (including an interim merge), push, production migration or entry point, new business rules. | The Principal, 2026-12-01: "Principal DDD Architect review — Session A report" (Step 3.5 commission); recorded by Session A |
+
+**Next free: D-469.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
