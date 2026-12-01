@@ -5,3 +5,5 @@ step1	dispatch	2026-12-01T18:07:44Z
 step1	inventory received and saved (BEFORE the Professor read the sources; disclosed in WINDOW-NOTES)	2026-12-01T18:10:52Z
 reading	last close (READ-LOG, S0586)	2026-12-01T18:12:13Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:14:22Z
+step1B	second blind inventory commissioned from a fresh reviewer (the Principal, 2026-12-01)	2026-12-01T18:24:30Z
+step1B	second inventory saved unopened by the Professor (path and sha256 only returned; sha a3e03e63adb0…)	2026-12-01T18:28:06Z
