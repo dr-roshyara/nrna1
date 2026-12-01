@@ -89,3 +89,13 @@ The audit is not started without a separate Principal decision.
 - The repaired hook **was delivered in full** to a real session, with no "Output too large" preview reported. That closes, for one session in the main checkout, the "delivery is only inferred" gap noted in the clarification above.
 - Its **usefulness depends on the lane.** A lane with its own handover and an instruction to start from it gains little from the CURRENT sections, beyond the pointer to today's session log. This is one observation, not a pattern.
 - **Recorded for coverage:** the Professor's session committed to report EKS contact at the end of every task ("EKS help: none / what and whether used"), which supplies further rows.
+
+### Row 3 (appended 2026-12-01). **Relayed evidence**
+| # | Date | Lane / source | Size (B) | Delivered in full | CURRENT useful | Plan line | Manual rehydration | Failures / surprises | Friction | Observer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 2026-12-01 | A long-running session (the Principal's relay; the lane is not named in the quote) | about 1 MB (old hook) | **no:** "My session's start-up context was loaded on 30 November at 18:52, before the EKS-119 repair … So I received the old, broken version: about 1 MB of output that Claude Code cut down to a 2 KB preview" | n/a (old hook) | n/a | not stated | none new | none stated; "I'll benefit only when I start a new session" | Principal (relayed) |
+
+**Reading [I]:**
+- The injection runs **once, at session start**. A session started before the repair keeps the broken context for its whole life. Long-running sessions benefit only after a restart.
+- This is a second reach limit next to the worktrees (observation 2). It is not a defect of the repair.
+- The same session reports, without using it, that the script "now produces about 5.5 KB" and that the Professor's fresh session got the repaired version, which is consistent with row 2.
