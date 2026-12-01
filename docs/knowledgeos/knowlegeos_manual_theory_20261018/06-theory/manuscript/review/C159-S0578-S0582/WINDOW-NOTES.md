@@ -4,6 +4,7 @@
 
 - **Window:** five sources, 3,734 lines; each started before reading and closed after it was read whole. Gate 12 of 25 after this window. Read and drafted during C157's review (W9); §8.151 and §8.152 cited as drafts.
 - **Order of work:** step 1 dispatched before reading; the draft was written **before** the step-1 inventory arrived (it arrived while the rows and checks were being made).
+  - *(Consolidation S0571–S0596, settlement 2026-12-01, INT-04:)* no machine stamp supports this order. The first CHECK-REPORT (18:07:05Z) is 13 s after the inventory was saved (18:06:52Z), and the reading stamps are batched (W-14). "Draft already written" in STAGE-EVENTS is the Professor's statement, entered by hand. The order is stated, not shown.
 - **Duplicate:** S0578 L827–1192 compared with S0577 by `diff` (no difference); counted once.
 - **A source already read:** S0580's document is S0189 (read at window C35, §8.28); five of its quotations checked against S0189 by `grep` (L97, L379, L398, L445, L461), all found.
 - **Similarity (K9):** S0578 63.0% (S0577; the appended copy); S0579 2.3% (S0578); S0580 8.3% (S0189); S0581 0.5% (S0578); S0582 1.1% (S0580).

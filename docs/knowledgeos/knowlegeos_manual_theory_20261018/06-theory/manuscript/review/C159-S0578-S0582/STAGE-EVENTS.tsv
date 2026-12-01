@@ -10,3 +10,4 @@ step2	brief corrected (C157, C158 changes; R3; order) and dispatched	2026-12-01T
 step2	report received and saved	2026-12-01T18:35:58Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:37:33Z
 settle	settlement written; checks regenerated	2026-12-01T18:37:33Z
+settle-cons	annotation (consolidation S0571–S0596, INT-04): the "draft already written" of 18:06:52Z is unstamped; no draft event exists	2026-12-01T21:07:14Z

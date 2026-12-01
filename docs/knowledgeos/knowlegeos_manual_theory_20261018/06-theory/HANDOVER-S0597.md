@@ -1,33 +1,67 @@
 # Handover to the next session (from S0597)
 
-*2026-12-01, the Professor, at the end of the session that read S0571–S0596 (windows C157–C161) and settled all five windows. On the Principal's instruction: "Stop after C161 settles; do not open the consolidation." This file decides nothing; the decision record, Rulebook v1.4, the working instructions in force and the settlement records win where they differ.*
+*2026-12-01, the Professor, at the end of the session that read S0571–S0596 (windows C157–C161), settled the five windows, and settled the consolidation S0571–S0596. Updated at that settlement for a fresh session. This file decides nothing: where it differs from the decision record, Rulebook v1.4, the working instructions in force or the settlement records, those win.*
 
 ## 1. Where the book stands
 
-- **Reading position:** S0596 (`close_source.py --position`: gate **25 of 25**, "DUE: the next full/skim source is refused"). S0584 is not on the allowed list and was skipped.
-- **Settled windows:** C157 §8.151 (`203a47509`), C158 §8.152 (`d2e85c62b`), C159 §8.153 (`57574c9a6`), C160 §8.154 (`dcb8388bb`, step 2 against a second blind inventory), C161 §8.155 (`0865aad60`, two commissions). Last section: **§8.155**. No new concept in the span.
-- **Due:** the consolidation **S0571–S0596**, not opened. Its scope comes from the five window settlements; the rotation row is chosen from `manuscript/BOOK-OUTLINE.md` (the fourth cycle would start with Ch. 0–1). L-3 (b): the sections written in the span (§8.151–§8.155) get a second, independent, blind reviewer on a different model.
+- **Reading position:** S0596.
+  - **The consolidation S0571–S0596 is settled** (2026-12-01, `manuscript/review/CONSOLIDATION-S0571-S0596/SETTLEMENT.md`); the gate counts 0 of 25.
+  - **Next: S0597**, in a fresh session, on the Principal's approval.
+  - S0584 is not on the allowed list and was skipped.
+- **Last section:** §8.155. No new concept in S0571–S0596.
+- **Rotation:**
+  - Done: Ch. 0–1, the fourth cycle (BOOK-OUTLINE L218).
+  - Next: the next rotation row of `manuscript/BOOK-OUTLINE.md`, chosen when the next consolidation opens.
+- **Carried items:** `manuscript/review/CARRY-TO-S0597-S0621.md` (items 1–10).
 
-## 2. Order of work (the Principal, 2026-12-01; K8)
+## 2. Order of work (K8; the Principal, 2026-12-01)
 
-Read the window's sources, draft the section and **commit the draft, then dispatch step 1**; step 2 after the inventory is saved; the next step-2 brief only after the current window settles (W9). C157–C161 dispatched step 1 before the draft commit (recorded in each WINDOW-NOTES); C160's inventory A arrived before the sources were read, so a second blind inventory B, unopened by the Professor, was used for its step 2.
+For each window:
+1. Write the W10 dependency record.
+2. Read the window's sources whole; start each before reading and close it after.
+3. Run the earlier-use search.
+4. Draft the section, check it, and **commit the draft**.
+5. **Then dispatch step 1** (the blind inventory).
+6. Dispatch step 2 after the inventory is saved.
+7. Settle.
 
-## 3. Lessons from the span, for the consolidation's reviewers
+Generate the next step-2 brief only after the current window settles (W9).
 
-- The recurrent defect was **restatement without the settled home**: the earlier-use search missed homes the book already held (§8.144 C1, §8.145 C3, §8.140 C1, §8.23/§1.16.1, Q6/§1.7, §9.13's grant period). Search by the concept's role in D, not only by the source's words.
-- **Lineage overstatement**: "one working context", "not independent" written where the settled form is "not shown independent" (§8.06 C1, C3; §8.152 C2).
-- **[Ded] items** that failed or were narrowed at review: continuity and scale type (§8.154 C2), "incomparable" measures (§8.151 C3), truth labels and the metric witness (§8.151 C2), "derived, not stored" (§8.155 C1).
+**Record a draft event in STAGE-EVENTS before dispatching step 1, so the order can be shown from the stamps and not only stated.** In S0571–S0596 all five windows dispatched step 1 before the draft commit. The deviations stay recorded as deviations; see the WINDOW-NOTES annotations at C157, C159, C160 and C161.
 
-## 4. Open carry items
+## 3. Lessons from S0571–S0596 (for the drafting and for settlements)
 
-`manuscript/review/CARRY-TO-S0571-S0595.md` (items 1–6) stands; the consolidation's range is S0571–S0596.
+- **Search existing homes by the concept's role in D, not only by the source's words.** Missed homes remained the largest residual class: 16 at the consolidation, against §8.139 C2, §8.143 C1, §8.144 C2, §8.148 C1–C3, §8.28 C4/C6/C8, §1.13.2, §2.7 and §8.120 C3. Use `tmp/tools/book_search.py`.
+- **Lineage: write "not shown independent", a presumption of shared lineage (§8.06 C1, C3, C4), unless the record shows a reply.** When the record does show a reply, cite the line (S0581 L1–9 "my previous position").
+- **Qualifiers: carry every header qualifier into the title, the index row, the map line and the summary bullet.** The tool (K12 Part A) finds few of these drops; the hand check finds most.
+- **Settlement edits are where the high defect came from.** D-01, D-02, D-06 and D-16 in §8.155 entered through reviewer correction wording that the window settlement adopted. Before accepting a correction that adds a citation:
+  - read the cited home's line;
+  - carry its qualifier or label (Int, in part, on condition, not verified);
+  - write one outbound R3 line.
 
-## 5. Pending with the Principal or the Governance Engineer
+  This was applied as care at stage 2 of S0571–S0596; it is not a rule until Rulebook v1.5 (carry item 3).
+- **The [Ded] items that held after correction:**
+  - continuity depends on scale type (§8.154 C2);
+  - "incomparable" holds for the ≪ preorder only (§8.151 C3);
+  - the meaningfulness invariant is met by D's admissible comparisons (§8.151 C2);
+  - the truth-label scale depends on the numerical structure chosen (§8.151 C2 (b), INT-01);
+  - D records grant periods and adoption validity and computes answers at a cut, with supersession not admitted (§8.155 C1).
+- **No gate counts and no pilot labels in the book** (HANDOVER-S0571 §2). Review designations in status lines stay as house style until v1.5.
 
-- Approval to open the consolidation S0571–S0596.
-- *Decided after this handover was first written:* the qualifier check (D-4), option (a), the Principal, 2026-12-01 (K12). Part A is built (`tmp/tools/qualifier_check.py`; control QC in `window_checks.py`); run it at the consolidation over §8.151–§8.155 and the rotated chapters, and put Part B's reviewer step into every consolidation commission (it is already in the step-2 brief template). The C160 reviewer's hand-back about this message was sent to it by mistake and is ignored.
-- Rulebook v1.5.
+## 4. Pending with the Principal or the Governance Engineer
 
-## 6. Files and rules
+- **The Principal:**
+  - approval to resume reading at S0597 in a fresh session;
+  - Rulebook v1.5, which receives carry items 2, 3 and 5 and the Governance Engineer's P-3 and L-3 (b) evidence (`03-methodology/PROPOSAL-EXTRACTION-EFFICIENCY-20261130.md` §15–§16; settlement proposal §6).
+- **The Governance Engineer:** the measurement of the qualifier tool. The proposal (settlement proposal §5) is not adopted.
 
-As `HANDOVER-S0571.md` §7 (never-open list; no git history; own paths only; neutral commit subjects ending "(no story applies)").
+## 5. Files and rules
+
+As `HANDOVER-S0571.md` §7:
+- the never-open list;
+- no git history beyond `git rev-parse --short HEAD`;
+- own paths only;
+- neutral commit subjects ending "(no story applies)", with the co-author line;
+- START-TIMES.tsv stays uncommitted.
+
+Professor-only records are in `00-access/consolidations/S0571-S0596/`: the preparation, the time table, the settlement proposal and its traceability.
