@@ -1,6 +1,6 @@
 # Plan — EKS-119: SessionStart injection repair (implementation plan)
 
-**Status:** **APPROVED by the Principal (2026-12-01): "EKS-119 plan approved · margin ≥ 25% accepted".** Execution authorised per §7 steps 3–9. Step 10 (independent review), step 11 (acceptance) and step 12 (O-1) follow as written.
+**Status:** **ACCEPTED (2026-12-01); O-1 observation running.** *Earlier:* **APPROVED by the Principal (2026-12-01): "EKS-119 plan approved · margin ≥ 25% accepted".** Execution authorised per §7 steps 3–9. Step 10 (independent review), step 11 (acceptance) and step 12 (O-1) follow as written.
 **Story:** `docs/knowledgeos/backlog/EKS-119-sessionstart-injection-index-and-pointers.md`.
 **Design basis:** design note **revision 2**, `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md` (commit `6a0cf0e0f`). Accepted as the basis.
 
@@ -210,7 +210,8 @@ Only step 1 is authorised.
   - **N-2 (minor):** `test_t6_parse_error_isolated` does not tell the old and new versions apart. Fix candidate: a fake `awk` that fails only on `index_of`'s program.
   - **N-3 (cosmetic):** `utf8cut` can drop one complete final character; the output is always valid.
   - Also carried: deviations 7(a) and 7(b), and the unused budget (row 9).
-- Next: **step 11, Principal acceptance.** Then step 12 (O-1, one week), the deferred developer guide, and a follow-up candidate for N-1 and N-2.
+- 2026-12-01: **step 11 done: ACCEPTED by the Principal**; the correction cycle is closed; N-1 and N-2 → EKS-120 (prepared only); N-3 and the deviations stay recorded.
+- Step 12 (O-1) **authorised and started**: `docs/eks/evaluation/20261201-eks-119-o1-observation-record.md`. The developer guide stays deferred.
 
 ## 11. Open questions
 - none at approval.
