@@ -86,7 +86,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | P2-1 | **O-2: a named person who has agreed** to own the pilot plan, the review process, and triggers (b) and (e) | Principal | **OPEN** |
 | P2-2 | **Scope note drafted** as a planning annex to this plan: which Organisation decisions are in scope, with authority as stated and K-1 noted. A planning activity, prepared when the Principal asks for it (AI drafting allowed, O-3). It produces no package | the O-2 person or the Principal | not started |
 | P2-3 | **Scope note approved** | the O-2 person or the Principal | not started |
-| P2-4 | **Evaluation protocol (§7) confirmed** | Principal | defined in §7; pending |
+| P2-4 | **Evaluation protocol (§7) confirmed** | Principal | **DONE**: confirmed 2026-12-01 |
 
 **Gate G-1 — plan approval.** The Principal approves this plan only when P2-1 … P2-4 are recorded.
 
@@ -166,12 +166,13 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
    - evaluator judgement;
    - possible influence of the package on what was logged after reading it.
 
-**§7 status:** F-1, F-2, F-3, F-5 and F-6 were accepted as resolved by the Principal (2026-12-01). §7 item 5 was clarified per the Principal's instruction and awaits the Principal's confirmation (P2-4).
+**§7 status:** F-1, F-2, F-3, F-5 and F-6 were accepted as resolved by the Principal (2026-12-01). §7 item 5 was clarified per the Principal's instruction. **§7 was confirmed by the Principal (P2-4, 2026-12-01):** "§7 confirmed (P2-4). … The comparison with the earlier PBDIGIT-209 reporting convention is also acceptable as a derived comparison, not a new metric."
 
 ## 8. Progress
 - 2026-12-01: Phase 1 done (story and plan; baseline refusal recorded).
 - 2026-12-01: correction round 1 applied (F-1 … F-6); F-1, F-2, F-3, F-5 and F-6 accepted; §7 item 5 clarified (recall definitions).
-- Phase 2 not started. **O-2 is open.**
+- 2026-12-01: P2-4 done (§7 confirmed by the Principal).
+- P2-1 … P2-3 not done. **O-2 is open.** The plan is not approved.
 
 ## 9. Risks
 | Risk | Mitigation |
@@ -189,7 +190,6 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - **O-2:** who? (P2-1)
 - Which Organisation task, from which PublicDigit story? (P3-3)
 - Does the Knowledge Manager concur? (P3-2)
-- Does the Principal confirm the evaluation protocol? (P2-4)
 
 ## 11. Next actions
 1. **Principal:** review this corrected plan (it is not approved).

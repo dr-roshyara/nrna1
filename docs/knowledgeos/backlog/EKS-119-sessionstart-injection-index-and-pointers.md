@@ -1,0 +1,42 @@
+# EKS-119 — SessionStart injection: an index and pointers instead of whole files (CAP-01, platform)
+
+- **Raised:** 2026-12-01.
+- **Source:**
+  - the gap consolidation GR-23 / TD-1 (`docs/eks/evaluation/20261201-0632-eks-gap-consolidation-and-developer-value-assessment.md`);
+  - the vision analysis §2 and §5.1 (2026-11-27);
+  - the Principal's Group B authorisation (2026-12-01): *"Prepare the bounded backlog item and design note for the SessionStart injection problem … This authorises preparation of the backlog item and design note only."*
+- **Owner:** platform: CAP-01 Context Bootstrap & Rehydration, BC-6 Session Continuity (capability map v2), asset AST-002 (`.claude/scripts/inject-context.sh`). **Not an EKS mechanism.** It is filed in this backlog because this is the platform's backlog.
+- **Class:** platform repair (design note only at this stage).
+- **Design note:** `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md`.
+- **Status:** **BACKLOG; DESIGN NOTE PREPARED, awaiting Principal review.** **Implementation NOT authorised.**
+  - No content may be deleted or relocated.
+  - No CAP-01 or platform redesign.
+
+## Problem (evidence [V], 2026-12-01)
+- **The hook's output is about 1 MB and is truncated to a 2 KB preview.**
+  - The hook prints 1,007,948 bytes.
+  - The harness saves it to a file and puts only a **2 KB preview** in the session. This session's start: "Output too large (985.5KB) … Preview (first 2KB)".
+  - The preview covers the banner and the first part of `MEMORY.md` only. `CONTEXT.md`, `CONTEXT-publicdigit.md`, the plan and the session log never reach the session.
+- **The "active plan" injected is stale.**
+  - The hook takes the first `.claude/plans/…` path mentioned in `CONTEXT.md` prose, because there is no `Plan:` line.
+  - Today that is `.claude/plans/encapsulated-hopping-hamster.md` (2026-09-16; `CONTEXT.md` l.2256).
+  - Plans have lived in `docs/plans/` since ES-004.2, and the hook's pattern cannot see them.
+- **It affects every session in every lane, and has grown.** It was 912 KB on 2026-11-27.
+
+## Candidate requirement
+- Every session receives, **inside the harness's in-context limit**:
+  - a short index;
+  - the current state entries per lane;
+  - pointers to the full files;
+  - the correct active plan or none;
+  - today's session log.
+- The files themselves are unchanged.
+
+## Acceptance (for a future implementation commission; not authorised)
+See design note §8.
+
+## Exclusions
+- deleting, moving, archiving or rewriting `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md` or any plan;
+- changing the CLAUDE.md workflow;
+- CAP-01 redesign;
+- other hooks.
