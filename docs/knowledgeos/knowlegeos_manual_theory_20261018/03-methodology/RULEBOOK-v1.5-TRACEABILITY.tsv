@@ -1,137 +1,162 @@
-id	origin	rule	disposition	v15_location	status_in_v15	basis	concern	responsibility	overlaps
-v1.4 §1.Q	v1.4 §1	five questions that matter; authorship	retained	§1	in force (v1.4)		theory architecture	states what makes a theory result acceptable	
-v1.4 §1.T	v1.4 §1	theory first, evidence driven (verbatim)	retained	§1	in force (v1.4)		derivation	sets the research attitude: observe, formulate, derive, refute	
-v1.4 §1.W	v1.4 §1	the work is the theory; meaning must match; judged by the theory	retained	§1; [P4] in §0	in force (v1.4)		fidelity	meaning of attributions to sources	
-v1.4 §1.P	v1.4 §1	priority order; optimisation at fixed points	retained	§1; [P5] in §0	in force (v1.4)		research governance	what yields when attention is short; when the method may change	
-v1.4 §2.1	v1.4 §2	read in index order	retained	§2.1	in force (v1.4)		source reconstruction	what is read next	
-v1.4 §2.2	v1.4 §2	validate and challenge by type	retained	§2.2	in force (v1.4)		derivation	each concept challenged before review	
-v1.4 §2.3	v1.4 §2	mathematical result: countermodel	retained	§2.2	in force (v1.4)		derivation	challenge of a mathematical result	
-v1.4 §2.4	v1.4 §2	empirical claim: contradicting observation, sampling, lineage	retained	§2.2	in force (v1.4)		derivation	challenge of an empirical claim	
-v1.4 §2.5	v1.4 §2	definition: boundary cases, no falsifier	retained	§2.2	in force (v1.4)		derivation	challenge of a definition	
-v1.4 §2.6	v1.4 §2	normative question: decision-maker	retained	§2.2	in force (v1.4)		research governance	normative questions routed to their decider	
-v1.4 §2.7	v1.4 §2	registration sources: lineage pass	retained	§2.2	in force (v1.4)		fidelity	who supplied what in a recorded act	
-v1.4 §2.8	v1.4 §2	computation and ML: method record, limits	retained	§2.2	in force (v1.4)		derivation	methods justified and bounded	
-v1.4 §2.9	v1.4 §2	is it already in the book? search, top 5	retained	§2.3	in force (v1.4)		integration	find the existing home before writing	
-v1.4 §2.10	v1.4 §2	prior work, corpus first	retained	§2.4	in force (v1.4)		derivation	novelty claims checked against prior work	
-v1.4 §2.11	v1.4 §2	logged corpus search	retained	§2.4.1	in force (v1.4)		coverage	prior corpus work found without moving the position	
-v1.4 §2.12	v1.4 §2	corpus cited as Src	retained	§2.4.2	in force (v1.4)		fidelity	corpus before textbook	
-v1.4 §2.13	v1.4 §2	outside literature checked	retained	§2.4.3	in force (v1.4)		fidelity	outside works verified before entry	
-v1.4 §2.14	v1.4 §2	established/adapted/extended/contradicted/new	retained	§2.4.4	in force (v1.4)		derivation	status of an idea against prior work	
-v1.4 §2.15	v1.4 §2	no corpus text to outside search	retained	§2.4.5	in force (v1.4)		research governance	corpus confidentiality in searches	
-v1.4 §2.16	v1.4 §2	references at end of file	retained	§2.5	in force (v1.4)		fidelity	traceable sources per section	
-v1.4 §2.17	v1.4 §2	mark it read with close_source.py	modified	§2.6	in force (instruction)	editorial (tool path) and W5 folded in: 2026-11-03T05:40:25Z	coverage	read log and gate	
-v1.4 §2.18	v1.4 §2	open items in TODO; update map	retained	§2.7	in force (v1.4)		theory architecture	unsure concepts flagged	
-v1.4 §2.19	v1.4 §2	before every review and settlement	retained	§2.8	in force (v1.4)		verification	pre-review checks	
-v1.4 §2.20	v1.4 §2	dependencies, claim by claim	retained	§2.8	in force (v1.4)		verification	what a change rests on	
-v1.4 §2.21	v1.4 §2	R1 register home	retained	§2.8	in force (v1.4)		verification	register and sections agree	
-v1.4 §2.22	v1.4 §2	R2 undefined terms (history parenthesis removed)	retained	§2.8	in force (v1.4)		verification	undefined terms surfaced	
-v1.4 §2.23	v1.4 §2	quote check against baseline	retained	§2.8	in force (v1.4)		fidelity	quotations accurate	
-v1.4 §2.24	v1.4 §2	previous settlement changes reviewed in full	retained	§2.9	in force (v1.4)		verification	settlement changes re-reviewed	
-v1.4 §3.1	v1.4 §3	index order is the coverage line	retained	§3	in force (v1.4)		coverage	every allowed source opened in order	
-v1.4 §3.2	v1.4 §3	full depth	retained	§3	in force (v1.4)		source reconstruction	depth for theory-bearing sources	
-v1.4 §3.3	v1.4 §3	skim restricted to operational sources (history parenthesis removed)	retained	§3	in force (v1.4)		coverage	limits skimming	
-v1.4 §3.4	v1.4 §3	window: 5 + 3 added; 10 for a series, two commissions	modified	§3 the window	proposed by v1.5	L-6 (RULE-ANALYSIS); W2 2026-11-03T01:32:13Z; W3 2026-11-11T15:45:26Z; precedence made explicit (adviser F6)	operational coordination	size and boundary of a window	W2, W3 merged here
-v1.4 §3.5	v1.4 §3	window main work is its sources	retained	§3	in force (v1.4)		source reconstruction	kernel changes only when a source changes the theory	
-v1.4 §3.6	v1.4 §3	a run adding nothing is information	retained	§3	in force (v1.4)		coverage	no stop for empty runs	
-v1.4 §4.1	v1.4 §4	section order	retained	§4	in force (v1.4)		theory architecture	layout of a section	
-v1.4 §4.2	v1.4 §4	chapter folders; history only in change log; stable numbers	retained	§4 (W4 folded in)	in force (v1.4)		theory architecture	file structure and stable identifiers	W4; enforced by the S-1 line
-v1.4 §4.3	v1.4 §4	labels Src/Ded/Int/Hyp/Ext	retained	§4	in force (v1.4)		fidelity	epistemic status of each claim	
-v1.4 §4.4	v1.4 §4	scope before recording	retained	§4	in force (v1.4)		fidelity	scope and assumptions stated	
-v1.4 §4.5	v1.4 §4	generalisation kinds; shared origin one line; no rates without random sample	retained	§4	in force (v1.4)		derivation	how far a claim may reach	§2.3a point 3 extends shared-origin counting to all support
-v1.4 §4.6	v1.4 §4	quotes with anchors	retained	§4	in force (v1.4)		fidelity	quotation form	
-v1.4 §4.7	v1.4 §4	outside concepts (Ext)	retained	§4	in force (v1.4)		integration	outside concepts mapped, never replacing the corpus	
-v1.4 §4.8	v1.4 §4	formal models tested on trivial cases	retained	§4	in force (v1.4)		derivation	models checked against degenerate cases	
-v1.4 §4.9	v1.4 §4	rewriting Ch. 0–2 in two steps	retained	§4	in force (v1.4)		theory architecture	controlled rewriting of early chapters	
-v1.4 §4.10	v1.4 §4	canonical home of a concept	retained	§4	in force (v1.4)		integration	register vs defining section	
-v1.4 §4.11	v1.4 §4	BOOK-OUTLINE	retained	§4	in force (v1.4)		theory architecture	deliverables, gaps, rotation	
-v1.4 §4.12	v1.4 §4	read before claiming helper text	retained	§4	in force (v1.4)		fidelity	authorship of helper text	
-v1.4 §5.1	v1.4 §5	classify forks	retained	§5	in force (v1.4)		derivation	two lines named and classified	
-v1.4 §5.2	v1.4 §5	undecided forks stay open	retained	§5	in force (v1.4)		theory architecture	open forks listed	
-v1.4 §5.3	v1.4 §5	closed design-sketch forks	retained	§5	in force (v1.4)		theory architecture	when a closed fork reopens	
-v1.4 §6.1	v1.4 §6	the brief	modified	§6.1	proposed by v1.5	checks list widened to §2 step 8 (mechanical checks K7, qualifier Part A K12)	verification	what the Professor supplies to the reviewer	
-v1.4 §6.2	v1.4 §6	effort by risk	retained	§6.2	in force (v1.4)		verification	review effort scaled to change	
-v1.4 §6.3	v1.4 §6	reports verbatim, sha256; process independence	retained	§6.3 (K10 folded in)	in force (v1.4)		verification	reports kept intact	K10
-v1.4 §6.4	v1.4 §6	the settlement	retained	§6.5	in force (v1.4)		verification	one settlement per review	
-v1.4 §6.5	v1.4 §6	disposition and resolved-when	retained	§6.5	in force (v1.4)		verification	every finding closed observably	
-v1.4 §6.6	v1.4 §6	corrections against the source	modified	§6.5	proposed by v1.5	adviser F7: the source decides what the source says, not what holds ([P4])	fidelity	corrections faithful to the source	
-v1.4 §6.7	v1.4 §6	R3 on every correction	retained	§6.5	in force (v1.4)		verification	inbound effects of a correction	
-v1.4 §6.8	v1.4 §6	severity	retained	§6.5	in force (v1.4)		verification	severity scale	
-v1.4 §6.9	v1.4 §6	dependency graph where it discriminates	retained	§6.5	in force (v1.4)		verification	use of §12d	
-v1.4 §6.10	v1.4 §6	verdict statuses	modified	§6.5 (W11 folded in)	in force (instruction)	W11 folded in: 2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z	fidelity	INVALID vs PROVISIONAL	W11
-v1.4 §6.11	v1.4 §6	commit with the settlement	retained	§6.5	in force (v1.4)		operational coordination	settlement committed	
-v1.4 §7.1	v1.4 §7	allowed list only; sealed never; no outside service	modified	§7 (A4 folded in)	in force (instruction)	A4 folded in (allowed-list path in commissions)	research governance	corpus access boundary	A4
-v1.4 §7.2	v1.4 §7	Principal decides rules; forward only	retained	§7	in force (v1.4)		research governance	authority over rules	
-v1.4 §7.3	v1.4 §7	obstructing rule brought to the Principal	retained	§7	in force (v1.4)		research governance	conflicts between rules and research	
-v1.4 §10.1	v1.4 §10	theory deliverable first	retained	§10	in force (v1.4)		measurement	turn report leads with theory	
-v1.4 §10.2	v1.4 §10	significant theory change record	retained	§10	in force (v1.4)		theory architecture	before/after of theory changes	
-v1.4 §10.3	v1.4 §10	measures per window; per-source timing not used	modified	§10	proposed by v1.5	L-5 (RULE-ANALYSIS): contradicted K5, K9; per-source rates misled in the pilot (§15 of the efficiency proposal)	measurement	what is measured and how compared	
-v1.4 §10.4	v1.4 §10	closing checklist	retained	§10	in force (v1.4)		operational coordination	instruction completeness	
-v1.4 §10.5	v1.4 §10	records: session log, CONTEXT	modified	§10 (K8 commits folded in)	in force (instruction)	K8 commits folded in: 2026-11-28T05:35:44Z	operational coordination	records of a turn	K8
-v1.4 §12.1	v1.4 §12	chronological reading and theory turns	retained	§12	in force (v1.4)		coverage	two modes of work	
-v1.4 §12.2	v1.4 §12	consolidation every 25, tool-enforced; dead clause	modified	§12	proposed by v1.5	"L-7: the clause ""until the tool carries the check"" is dead; close_source.py enforces the gate"	verification	consolidation cadence	
-v1.4 §12.3	v1.4 §12	concept verdicts and SEQ	retained	§12	in force (v1.4)		verification	concepts get independent verdicts	
-v1.4 §12.4	v1.4 §12	chapter rotation	retained	§12	in force (v1.4)		verification	older chapters re-read	
-v1.4 §12.5	v1.4 §12	coverage against inventories	retained	§12	in force (v1.4)		coverage	omissions found	
-v1.4 §12.6	v1.4 §12	two reviewers on different models; integration	modified	§12 review design	proposed by v1.5	"L-3 decided (b) 2026-11-30T13:20:29Z ""until Rulebook v1.5 decides""; evidence S0528–S0570, S0571–S0596 integration reports"	verification	who reads which part of a consolidation	A8 (turns) kept separate
-v1.4 §12.7	v1.4 §12	records harness and settlement time, rotated defects	retained	§12	in force (v1.4)		measurement	consolidation records	
-v1.4 §12.8	v1.4 §12	planted-gap test	modified	§12 planted-gap test	proposed by v1.5	L-4; K1 2026-11-03T02:42:46Z, amended 2026-11-28T06:02:14Z; protocol 2026-11-28T06:09:58Z	verification	detection measured on known errors	K1 folded in
-v1.4 §12b.1	v1.4 §12b	when a question is ready	retained	§12b	in force (v1.4)		derivation	trigger of a theory turn	
-v1.4 §12b.2	v1.4 §12b	research question first	retained	§12b	in force (v1.4)		derivation	turn deliverable from a question	
-v1.4 §12b.4	v1.4 §12b	chain of critical-path turns	retained	§12b	in force (v1.4)		operational coordination	ordering of blocking turns	
-v1.4 §12b.5	v1.4 §12b	reserved questions prepared	retained	§12b	in force (v1.4)		research governance	Principal reserved matters	
-v1.4 §12b.3	v1.4 §12b	how: logged search, branch-consult, two reviewers	modified	§12b	in force (instruction)	A8 2026-11-02T15:46:33Z (three reviewers in practice); text aligned	verification	how a theory turn is run	A8
-v1.4 §12c.1	v1.4 §12c	milestone whole-book review	retained	§12c	in force (v1.4)		verification	milestone reviews	
-v1.4 §12c.2	v1.4 §12c	TARGET-TOC and to-do triage	retained	§12c	in force (v1.4)		theory architecture	research-level triage	
-v1.4 §12d.1	v1.4 §12d	dependency graph tool	retained	§12d	in force (v1.4)		verification	explicit dependants	
-W1	index	standing instruction: read without go-ahead	consolidated	§3 continuous reading	in force (instruction)	2026-11-02T01:21:05Z; amended 2026-11-28T05:35:44Z	operational coordination	reading continues between windows	W10
-W2	index	window size 5, ~4,000 lines, one conversation	consolidated	§3 the window	proposed by v1.5	2026-11-03T01:32:13Z; L-6	operational coordination	window size	v1.4 §3.4, W3
-W3	index	up to ten for coherent series, two commissions	consolidated	§3 the window	proposed by v1.5	2026-11-11T15:45:26Z; L-6	operational coordination	series windows	v1.4 §3.4, W2
-W4	index	section numbers §8.100 onward	consolidated	§4	in force (instruction)	2026-11-03T03:58:14Z	theory architecture	numbering beyond 99	
-W5	index	changed sources; S2444 ruling	consolidated	§2.6	in force (instruction)	2026-11-03T05:40:25Z	research governance	disk-status check	
-W6	index	time records: five categories	retired	—	proposed by v1.5	replaced by §10 measures per 1,000 lines (L-5); decided 2026-11-01T17:32:50Z originally	measurement		
-W7	index	implementation ideas log	consolidated	§4	in force (instruction)	2026-11-03T02:57:42Z	theory architecture	ideas kept outside the book	
-W8	index	role classification	consolidated	§4 roles	in force (instruction)	2026-11-11T15:46:09Z	theory architecture	role tags; known gap stated (open)	
-W9	index	overlapping windows	consolidated	§3	in force (instruction)	2026-11-27T20:13:32Z	operational coordination	reading ahead while reviewing	
-W10	index	continuous reading; waits only on dependencies	consolidated	§3 continuous reading	in force (instruction)	2026-11-28T05:35:44Z	operational coordination	pending questions vs reading	W1
-W11	index	verdict-status rule as applied	consolidated	§6.5 verdict statuses	in force (instruction)	2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z	fidelity	INVALID vs PROVISIONAL	v1.4 §6.10
-A1	index	no git history	consolidated	§7	in force (instruction)	2026-11-02T02:56:29Z	research governance	evidence boundary	
-A2	index	may not open → may not search	consolidated	§7	in force (instruction)	2026-11-01T17:32:50Z	research governance	search follows access	
-A3	index	copy lists; no globs	consolidated	§7	in force (instruction)	2026-11-02T17:38:57Z	research governance	scratch copies bounded	
-A4	index	allowed-list path in commissions	consolidated	§7	in force (instruction)	ruling in review/CONSOLIDATION-S0353-S0377/ACCESS-DEVIATION.md	research governance	commissions locate sources	
-A5	index	02-FILES.jsonl not opened	consolidated	§7	in force (instruction)	2026-11-03T04:11:03Z	research governance	index file closed to reviewers	
-A6	index	minor access deviations	consolidated	§6.6	in force (instruction)	2026-11-03T02:42:46Z; 2026-11-03T02:52:37Z	research governance	proportionate handling of deviations	
-A7	index	outside-authors rule	consolidated	§4	in force (instruction)	2026-10-31T17:24:15Z	research governance	no private names	
-A8	index	theory turns: three reviewers	consolidated	§12b	in force (instruction)	2026-11-02T15:46:33Z	verification	turn reviewers	v1.4 §12b.3
-K1	index	planted-gap preparation, D-T2	consolidated	§12 planted-gap test	in force (instruction)	2026-11-03T02:42:46Z; 2026-11-28T06:02:14Z; 2026-11-28T07:37:38Z	verification	test preparation and blinding	v1.4 §12.8
-K2	index	per-window report of findings and misses	consolidated	§10	in force (instruction)	2026-11-03T01:32:13Z; 2026-11-03T02:51:10Z	measurement	window outcome record	
-K3	index	chapter summaries	consolidated	§4	in force (instruction)	2026-11-03T01:59:49Z	theory architecture	summaries as metadata	
-K4	index	themes list	consolidated	§4	in force (instruction)	2026-11-03T02:51:10Z	theory architecture	themes as metadata	
-K5	index	stage timing for 10 windows	retired	—	proposed by v1.5	study done, reported at S0428–S0452; 2026-11-28T05:35:44Z	measurement		
-K6	index	term-usage concordance	consolidated	§12	in force (instruction)	2026-11-28T05:35:44Z	fidelity	defined terms used in their sense	
-K7	index	mechanical checks	consolidated	§2.8	in force (instruction)	2026-11-28T05:35:44Z	verification	references and duplicates	
-K8	index	housekeeping; draft before step 1	modified	§3 order of work; §10 records	proposed by v1.5	2026-11-28T05:35:44Z; sharpened after C157–C161 (integration S0571–S0596, check 15); second-inventory remedy as instructed for C160 (relayed, not separately recorded)	operational coordination	order of draft and blind inventory	
-K9	index	near-duplicate measurement	consolidated	§10; §2.3a	in force (instruction)	2026-11-28T07:10:36Z	measurement	similarity per source	
-K10	index	context disclosure D-T1	consolidated	§6.3	in force (instruction)	2026-11-28T07:37:38Z	verification	reviewer starting context disclosed	
-K11	index	token measurement (GE)	consolidated	§10	in force (instruction)	2026-11-28T09:26:45Z	measurement	cost per 1,000 lines	
-K12	index	qualifier check Parts A and B	modified	§2.8 Part A; §6.4 Part B; §12	proposed by v1.5	decided 2026-12-01T19:10:25Z; Part A as aid and hand-check order proposed on the S0571–S0596 evidence (integration §1 item 5; settlement proposal §5)	fidelity	qualifiers kept in restatements	
-X1	index	standing conditions R1–R5	consolidated	§0 [P5]; §1	proposed by v1.5	2026-11-28T05:34:35Z	research governance	method changes controlled	
-O-2	index	agreement-ledger trial	rejected	—	history	rejected 2026-11-29 under its §5 (GE classification); index row	integration		
-D-30	index	theory-first direction	consolidated	§1	decided	2026-11-30T13:07:26Z	theory architecture	measure of success	
-E-P	index	pilot practices E-2, S-1, A-1, S-2	modified	§2.1a, §4, §2.8	proposed by v1.5	provisional, recorded 2026-12-01T14:59:40Z; evidence efficiency proposal §15	source reconstruction	reconstruct first; theory-only sections; one check report	
-T1	index	Ch. 10 consequences and plan	retired	—	history	2026-11-03T03:54:51Z; a schedule, not a rule; kept in the decision record	theory architecture		
-T2	index	chain of theory turns after S0402	retired	—	history	2026-11-03T04:02:46Z; completed; a schedule, not a rule	operational coordination		
-T3	index	theory turn 3 alongside reading	retired	—	history	2026-11-28T06:18:04Z; settled; a schedule, not a rule	operational coordination		
-N-1	new	primary mission; separation of concerns	new	§0	decided	decided 2026-12-01T21:52:57Z	theory architecture	what every rule serves	
-N-2	new	five principles	new	§0	proposed by v1.5	RULE-ANALYSIS §4	research governance	reason for each rule	
-N-3	new	reconstruct first (step 1a)	new	§2.1a	proposed by v1.5	E-2, pilot (efficiency proposal §15); mission 2026-12-01T21:52:57Z	source reconstruction	knowledge of a source captured on its own terms	
-N-4	new	search by role in D; missed home a defect	new	§2.3	proposed by v1.5	16 missed homes at S0571–S0596 (integration §2)	integration	existing homes found by meaning	
-N-5	new	repeated material W12	new	§2.3a	proposed by v1.5	accepted in principle 2026-11-30T13:15:05Z	fidelity	repetition neither inflates support nor hides differences	
-N-6	new	sections hold theory only	new	§4	proposed by v1.5	S-1; L-2 (v1.4 L88 enforced)	theory architecture	administration kept out of the theory text	
-N-7	new	qualifiers travel with the claim	new	§4	proposed by v1.5	14 dropped qualifiers at S0571–S0596; K12	fidelity	restatements keep the limit	
-N-8	new	checklist of recurring defects	new	§6.4	proposed by v1.5	S0571–S0596 integration (missed homes, lineage)	verification	known defect classes checked each window	
-N-9	new	settlement-edit check	new	§6.5	proposed by v1.5	4 settlement-introduced defects in §8.155 (settlement proposal §3)	verification	settlement corrections do not introduce defects	
-N-10	new	fresh session per reading span	new	§12	proposed by v1.5	P-3 result, efficiency proposal §16	operational coordination	context size kept small without losing the state	
-N-11	new	frozen copy at non-test consolidations	new	§12	proposed by v1.5	practice at S0571–S0596 (access record)	verification	every reviewer reads one version	
-N-12	new	changes after approval, five kinds	new	§13	proposed by v1.5	L-1; adviser F15	research governance	rules do not scatter again	
-N-13	new	dependencies classified	new	§14	proposed by v1.5	adviser F4	research governance	what the rulebook relies on, by class	
-N-14	new	role criteria known gap: interim tag	new	§4	open	C-14, settlement S0571–S0596 approved 2026-12-01T21:31:41Z item (3)	theory architecture	objects fitting no sub-type handled	
+id	origin	rule	disposition	v15_location	status_in_v15	basis	concern	responsibility	overlaps	anchor	dropped
+v1.4 §1.Q	v1.4 §1	five questions that matter; authorship	retained	§1	in force (v1.4)		theory architecture	states what makes a theory result acceptable		What matters for the theory	
+v1.4 §1.T	v1.4 §1	theory first, evidence driven (verbatim)	retained	§1	in force (v1.4)		derivation	sets the research attitude: observe, formulate, derive, refute		Theory first, evidence driven, continuously challenged	
+v1.4 §1.W	v1.4 §1	the work is the theory; meaning must match; judged by the theory	retained	§1; [P4] in §0	in force (v1.4)		fidelity	meaning of attributions to sources		Build the theory of KnowledgeOS from the corpus	
+v1.4 §1.P	v1.4 §1	priority order; optimisation at fixed points	retained	§1; [P5] in §0	in force (v1.4)		research governance	what yields when attention is short; when the method may change		Priority when time or attention is short	
+v1.4 §2.1	v1.4 §2	read in index order	retained	§2.1	in force (v1.4)		source reconstruction	what is read next	v1.4 §3.1 (index order): §2.1 what is read next, §3.1 that every allowed source is opened	**Read** in index order (§3), with `06-theory	
+v1.4 §2.2	v1.4 §2	validate and challenge by type	retained	§2.2	in force (v1.4)		derivation	each concept challenged before review	REVIEWER-INSTRUCTIONS (challenge-by-type in review): drafting vs review	**Validate** each concept by reasoning, and *	
+v1.4 §2.3	v1.4 §2	mathematical result: countermodel	retained	§2.2	in force (v1.4)		derivation	challenge of a mathematical result		**mathematical result:** a countermodel, or a	
+v1.4 §2.4	v1.4 §2	empirical claim: contradicting observation, sampling, lineage	retained	§2.2	in force (v1.4)		derivation	challenge of an empirical claim		**empirical claim about the corpus:** the str	
+v1.4 §2.5	v1.4 §2	definition: boundary cases, no falsifier	retained	§2.2	in force (v1.4)		derivation	challenge of a definition		**definition:** boundary cases, coherence, co	
+v1.4 §2.6	v1.4 §2	normative question: decision-maker	retained	§2.2	in force (v1.4)		research governance	normative questions routed to their decider		**normative question:** the decision-maker an	
+v1.4 §2.7	v1.4 §2	registration sources: lineage pass	retained	§2.2	in force (v1.4)		fidelity	who supplied what in a recorded act		**For registration sources** (a source that r	
+v1.4 §2.8	v1.4 §2	computation and ML: method record, limits	retained	§2.2	in force (v1.4)		derivation	methods justified and bounded		**Computation and machine learning** where th	
+v1.4 §2.9	v1.4 §2	is it already in the book? search, top 5	retained	§2.3	in force (v1.4)		integration	find the existing home before writing		**Is it already in the book?** Search the boo	
+v1.4 §2.10	v1.4 §2	prior work, corpus first	retained	§2.4	in force (v1.4)		derivation	novelty claims checked against prior work		**Prior work, corpus first, for every new con	
+v1.4 §2.11	v1.4 §2	logged corpus search	retained	§2.4.1	in force (v1.4)		derivation	prior corpus work found without moving the position		a logged corpus search (`branch_search.py --l	
+v1.4 §2.12	v1.4 §2	corpus cited as Src	retained	§2.4.2	in force (v1.4)		fidelity	corpus before textbook		what the corpus says is cited as **Src**, wit	
+v1.4 §2.13	v1.4 §2	outside literature checked	retained	§2.4.3	in force (v1.4)		fidelity	outside works verified before entry		then outside literature, as benchmark or gap-	
+v1.4 §2.14	v1.4 §2	established/adapted/extended/contradicted/new	retained	§2.4.4	in force (v1.4)		derivation	status of an idea against prior work		the idea is stated as **established, adapted,	
+v1.4 §2.15	v1.4 §2	no corpus text to outside search	retained	§2.4.5	in force (v1.4)		research governance	corpus confidentiality in searches		no corpus text goes into any outside search.	
+v1.4 §2.16	v1.4 §2	references at end of file	retained	§2.5	in force (v1.4)		fidelity	traceable sources per section		**References** at the end of the file: source	
+v1.4 §2.17	v1.4 §2	mark it read with close_source.py	modified	§2.6	in force (instruction)	editorial (tool path) and W5 folded in: 2026-11-03T05:40:25Z	coverage	read log and gate		Mark it read	
+v1.4 §2.18	v1.4 §2	open items in TODO; update map	retained	§2.7	in force (v1.4)		theory architecture	unsure concepts flagged		**Open items:** a concept that might not be v	
+v1.4 §2.19	v1.4 §2	before every review and settlement	retained	§2.8	in force (v1.4)		verification	pre-review checks		**Before every review and every settlement:**	
+v1.4 §2.20	v1.4 §2	dependencies, claim by claim	retained	§2.8	in force (v1.4)		verification	what a change rests on		**Dependencies:** for each new or changed sec	
+v1.4 §2.21	v1.4 §2	R1 register home	retained	§2.8	in force (v1.4)		verification	register and sections agree		**R1, register home** (`register_home_check.p	
+v1.4 §2.22	v1.4 §2	R2 undefined terms (history parenthesis removed)	retained	§2.8	in force (v1.4)		verification	undefined terms surfaced		**R2, undefined terms** (`undefined_terms.py`	
+v1.4 §2.23	v1.4 §2	quote check against baseline	retained	§2.8	in force (v1.4)		fidelity	quotations accurate		**Quote check** (`corpus_quote_check.py`) on 	
+v1.4 §2.24	v1.4 §2	previous settlement changes reviewed in full	retained	§2.9	in force (v1.4)		verification	settlement changes re-reviewed		**The previous settlement's changes are revie	
+v1.4 §3.1	v1.4 §3	index order is the coverage line	retained	§3	in force (v1.4)		coverage	every allowed source opened in order	v1.4 §2.1	**Index order is the coverage line.** Every a	
+v1.4 §3.2	v1.4 §3	full depth	retained	§3	in force (v1.4)		source reconstruction	depth for theory-bearing sources		**full:** the source carries theory; the whol	
+v1.4 §3.3	v1.4 §3	skim restricted to operational sources (history parenthesis removed)	retained	§3	in force (v1.4)		coverage	limits skimming		**skim, restricted:** only for a source that 	
+v1.4 §3.4	v1.4 §3	window: 5 + 3 added; 10 for a series, two commissions	consolidated	§3 the window	in force (instruction)	W2 2026-11-03T01:32:13Z; W3 2026-11-11T15:45:26Z; stated as one rule (L-6); the precedence order is proposed separately (N-19)	operational coordination	size and boundary of a window	W2, W3 merged here	The window** (in force	
+v1.4 §3.5	v1.4 §3	window main work is its sources	retained	§3	in force (v1.4)		theory architecture	kernel changes only when a source changes the theory		**A window's main work is its sources.** Kern	
+v1.4 §3.6	v1.4 §3	a run adding nothing is information	retained	§3	in force (v1.4)		coverage	no stop for empty runs		A run of sources that adds nothing is informa	
+v1.4 §4.1	v1.4 §4	section order	modified	§4	in force (v1.4)	v1.4 order kept; the reconstruction step inserted is proposed (N-28)	theory architecture	layout of a section		Section order:	
+v1.4 §4.2	v1.4 §4	chapter folders; history only in change log; stable numbers	retained	§4 (W4 folded in)	in force (v1.4)		theory architecture	file structure and stable identifiers	W4; enforced by the S-1 line	**Every chapter is a folder of section files*	
+v1.4 §4.3	v1.4 §4	labels Src/Ded/Int/Hyp/Ext	retained	§4	in force (v1.4)		fidelity	epistemic status of each claim		**Labels:** **Src** (a source states it), **D	
+v1.4 §4.4	v1.4 §4	scope before recording	retained	§4	in force (v1.4)		fidelity	scope and assumptions stated		**Scope before recording:** every derived res	
+v1.4 §4.5	v1.4 §4	generalisation kinds; shared origin one line; no rates without random sample	retained	§4	in force (v1.4)		derivation	how far a claim may reach	N-5 point 3 (lineage for all support); N-8 (lineage check)	**Generalisation:** a claim beyond its case i	
+v1.4 §4.6	v1.4 §4	quotes with anchors	retained	§4	in force (v1.4)		fidelity	quotation form		**Quotes** in quotation marks immediately bef	
+v1.4 §4.7	v1.4 §4	outside concepts (Ext)	retained	§4	in force (v1.4)		integration	outside concepts mapped, never replacing the corpus		**Outside concepts (Ext):** one role each (to	
+v1.4 §4.8	v1.4 §4	formal models tested on trivial cases	retained	§4	in force (v1.4)		derivation	models checked against degenerate cases		**Formal models are tested on their trivial c	
+v1.4 §4.9	v1.4 §4	rewriting Ch. 0–2 in two steps	retained	§4	in force (v1.4)		theory architecture	controlled rewriting of early chapters		**Rewriting a section of Ch. 0–2** has two st	
+v1.4 §4.10	v1.4 §4	canonical home of a concept	retained	§4	in force (v1.4)		integration	register vs defining section		**The canonical home of a concept:** the regi	
+v1.4 §4.11	v1.4 §4	BOOK-OUTLINE	retained	§4	in force (v1.4)		theory architecture	deliverables, gaps, rotation		**`BOOK-OUTLINE.md`** arranges the sections b	
+v1.4 §4.12	v1.4 §4	read before claiming helper text	retained	§4	in force (v1.4)		fidelity	authorship of helper text		**Read before claiming:** text written by a h	
+v1.4 §5.1	v1.4 §5	classify forks	retained	§5	in force (v1.4)		derivation	two lines named and classified		Name both lines and the premise where they pa	
+v1.4 §5.2	v1.4 §5	undecided forks stay open	retained	§5	in force (v1.4)		theory architecture	open forks listed		If nothing decides, both lines stay open, lis	
+v1.4 §5.3	v1.4 §5	closed design-sketch forks	retained	§5	in force (v1.4)		theory architecture	when a closed fork reopens		**A fork closed as a design sketch** (for exa	
+v1.4 §6.1	v1.4 §6	the brief	retained	§6.1	in force (v1.4)		verification	what the Professor supplies to the reviewer		The brief** (after the reviewer	
+v1.4 §6.2	v1.4 §6	effort by risk	retained	§6.2	in force (v1.4)		verification	review effort scaled to change		**Effort by risk:** an editorial change gets 	
+v1.4 §6.3	v1.4 §6	reports verbatim, sha256; process independence	retained	§6.3 (K10 folded in)	in force (v1.4)		verification	reports kept intact	K10	**Reports** are saved verbatim, with their **	
+v1.4 §6.4	v1.4 §6	the settlement	retained	§6.5	in force (v1.4)		verification	one settlement per review		**The settlement** (one per review):	
+v1.4 §6.5	v1.4 §6	disposition and resolved-when	retained	§6.5	in force (v1.4)		verification	every finding closed observably		"every finding has a disposition and a **""reso"	
+v1.4 §6.6	v1.4 §6	corrections against the source	retained	§6.5	in force (v1.4)		fidelity	corrections faithful to the source		corrections are made against the source	
+v1.4 §6.7	v1.4 §6	R3 on every correction	retained	§6.5	in force (v1.4)		verification	inbound effects of a correction		**R3** (`inbound_citations.py`) is run on eve	
+v1.4 §6.8	v1.4 §6	severity	retained	§6.5	in force (v1.4)		verification	severity scale	REVIEWER-INSTRUCTIONS (severity definitions): this rule requires, that document defines	severity: critical, high, normal, as `REVIEWE	
+v1.4 §6.9	v1.4 §6	dependency graph where it discriminates	retained	§6.5	in force (v1.4)		verification	use of §12d		the dependency graph (§12d) where it discrimi	
+v1.4 §6.10	v1.4 §6	verdict statuses	modified	§6.5 (W11 folded in)	in force (instruction)	W11 folded in: 2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z	fidelity	INVALID vs PROVISIONAL	W11	verdict statuses follow their definitions	
+v1.4 §6.11	v1.4 §6	commit with the settlement	retained	§6.5	in force (v1.4)		operational coordination	settlement committed		a commit with the settlement (only the Profes	
+v1.4 §7.1	v1.4 §7	allowed list only; sealed never; no outside service	modified	§7 (A4 folded in)	in force (instruction)	A4 folded in (allowed-list path in commissions)	research governance	corpus access boundary	A4	Only files on the corpus allowed list are read	
+v1.4 §7.2	v1.4 §7	Principal decides rules; forward only	retained	§7	in force (v1.4)		research governance	authority over rules		The Principal decides the rules and every nor	
+v1.4 §7.3	v1.4 §7	obstructing rule brought to the Principal	retained	§7	in force (v1.4)		research governance	conflicts between rules and research		A rule that obstructs a necessary theoretical	
+v1.4 §10.1	v1.4 §10	theory deliverable first	retained	§10	in force (v1.4)		measurement	turn report leads with theory		**The theory deliverable first:** its status 	
+v1.4 §10.2	v1.4 §10	significant theory change record	retained	§10	in force (v1.4)		theory architecture	before/after of theory changes		**For each significant theory change** (a def	
+v1.4 §10.3	v1.4 §10	measures per window; per-source timing not used	modified	§10	in force (instruction)	W6 folded in (2026-11-01T17:32:50Z): categories and waiting; proposed parts in N-24	measurement	what is measured and how compared		Measures per window:	
+v1.4 §10.4	v1.4 §10	closing checklist	retained	§10	in force (v1.4)		operational coordination	instruction completeness		**A closing checklist:** every part of the in	
+v1.4 §10.5	v1.4 §10	records: session log, CONTEXT	modified	§10 (K8 commits folded in)	in force (instruction)	K8 commits folded in: 2026-11-28T05:35:44Z	operational coordination	records of a turn	K8	Records:** normally two commits	
+v1.4 §12.1	v1.4 §12	chronological reading and theory turns	retained	§12	in force (v1.4)		coverage	two modes of work		**Chronological reading for coverage** (§3) a	
+v1.4 §12.2	v1.4 §12	consolidation every 25, tool-enforced; dead clause	modified	§12	proposed by v1.5	"L-7: the clause ""until the tool carries the check"" is dead; close_source.py enforces the gate"	verification	consolidation cadence		enforced by the reading tool** [proposed	
+v1.4 §12.3	v1.4 §12	concept verdicts and SEQ	retained	§12	in force (v1.4)		verification	concepts get independent verdicts		verdicts on the concepts without an independe	
+v1.4 §12.4	v1.4 §12	chapter rotation	retained	§12	in force (v1.4)		verification	older chapters re-read		**one or two older chapters in full, in the r	
+v1.4 §12.5	v1.4 §12	coverage against inventories	retained	§12	in force (v1.4)		coverage	omissions found		**coverage against the saved window inventori	
+v1.4 §12.6	v1.4 §12	two reviewers on different models; integration	modified	§12 review design	proposed by v1.5	"L-3 decided (b) 2026-11-30T13:20:29Z ""until Rulebook v1.5 decides""; evidence restated per F-08: supports a second blind reader; different model untested"	verification	who reads which part of a consolidation	A8 (turns) kept separate	the review design	
+v1.4 §12.7	v1.4 §12	records harness and settlement time, rotated defects	retained	§12	in force (v1.4)		measurement	consolidation records		records its harness time, its settlement time	
+v1.4 §12.8	v1.4 §12	planted-gap test	modified	§12 planted-gap test	proposed by v1.5	roles as practised: K1 2026-11-03T02:42:46Z, amended 2026-11-28T06:02:14Z; protocol 2026-11-28T06:09:58Z; custody and D-T2 proposed separately (N-20, N-21)	verification	detection measured on known errors	K1 folded in	A planted-gap test at every second consolidation	
+v1.4 §12b.1	v1.4 §12b	when a question is ready	retained	§12b	in force (v1.4)		derivation	trigger of a theory turn		"**When a question is ready:** a ""missing"" ent"	
+v1.4 §12b.2	v1.4 §12b	research question first	retained	§12b	in force (v1.4)		derivation	turn deliverable from a question		**A research question first:** what must be e	
+v1.4 §12b.4	v1.4 §12b	chain of critical-path turns	retained	§12b	in force (v1.4)		operational coordination	ordering of blocking turns		**A chain of critical-path turns** when criti	
+v1.4 §12b.5	v1.4 §12b	reserved questions prepared	retained	§12b	in force (v1.4)		research governance	Principal reserved matters		Questions reserved for the Principal are prep	
+v1.4 §12b.3	v1.4 §12b	how: logged search, branch-consult, two reviewers	modified	§12b	practice per commission	"v1.4 wording ""two reviewers on different models"" kept; A8 2026-11-02T15:46:33Z recorded as practice per commission (F-06)"	verification	how a theory turn is run	A8	practice per commission	
+v1.4 §12c.1	v1.4 §12c	milestone whole-book review	retained	§12c	in force (v1.4)		verification	milestone reviews		**At milestones only:** a RESEARCH-PURPOSE de	
+v1.4 §12c.2	v1.4 §12c	TARGET-TOC and to-do triage	retained	§12c	in force (v1.4)		theory architecture	research-level triage		With it: `TARGET-TOC.md` updated, and the res	
+v1.4 §12d.1	v1.4 §12d	dependency graph tool	retained	§12d	in force (v1.4)		verification	explicit dependants		`dependency_graph.py` lists explicit dependan	
+W1	index	standing instruction: read without go-ahead	consolidated	§3 continuous reading	in force (instruction)	2026-11-02T01:21:05Z; amended 2026-11-28T05:35:44Z; stop list (a)–(e) restored (F-05); (a) now the gate (W10)	operational coordination	reading continues between windows	W10	Stop and report	
+W2	index	window size 5, ~4,000 lines, one conversation	consolidated	§3 the window	proposed by v1.5	2026-11-03T01:32:13Z; L-6	operational coordination	window size	v1.4 §3.4, W3	The window** (in force	
+W3	index	up to ten for coherent series, two commissions	consolidated	§3 the window	proposed by v1.5	2026-11-11T15:45:26Z; L-6	operational coordination	series windows	v1.4 §3.4, W2	The window** (in force	
+W4	index	section numbers §8.100 onward	consolidated	§4	in force (instruction)	2026-11-03T03:58:14Z	theory architecture	numbering beyond 99		Ch. 8 continues §8.100 onward	
+W5	index	changed sources; S2444 ruling	consolidated	§2.6	in force (instruction)	2026-11-03T05:40:25Z	research governance	disk-status check		S2444 needs a ruling	
+W6	index	time records: five categories	consolidated	§10 measures	in force (instruction)	2026-11-01T17:32:50Z (kept: categories and waiting apart)	measurement	time recorded without overlap, waiting apart		non-overlapping categories	
+W7	index	implementation ideas log	consolidated	§4	in force (instruction)	2026-11-03T02:57:42Z	theory architecture	ideas kept outside the book		Implementation ideas	
+W8	index	role classification	consolidated	§4 roles	in force (instruction)	2026-11-11T15:46:09Z	theory architecture	role tags; known gap stated (open)		Roles** (working instruction W8)	
+W9	index	overlapping windows	consolidated	§3	in force (instruction)	2026-11-27T20:13:32Z (rework minutes kept)	operational coordination	reading ahead while reviewing		Overlapping windows	
+W10	index	continuous reading; waits only on dependencies	consolidated	§3 continuous reading	in force (instruction)	2026-11-28T05:35:44Z	operational coordination	pending questions vs reading	W1	After a consolidation settles	
+W11	index	verdict-status rule as applied	consolidated	§6.5 verdict statuses	in force (instruction)	2026-11-28T06:16:51Z; 2026-11-28T06:20:19Z	fidelity	INVALID vs PROVISIONAL	v1.4 §6.10	verdict statuses follow their definitions	
+A1	index	no git history	consolidated	§7	in force (instruction)	2026-11-02T02:56:29Z	research governance	evidence boundary		No git history	
+A2	index	may not open → may not search	consolidated	§7	in force (instruction)	2026-11-01T17:32:50Z	research governance	search follows access		A file a reviewer may not open, it may not search	
+A3	index	copy lists; no globs	consolidated	§7	in force (instruction)	2026-11-02T17:38:57Z	research governance	scratch copies bounded		copied to scratch only from the commission	
+A4	index	allowed-list path in commissions	consolidated	§7	in force (instruction)	ruling in review/CONSOLIDATION-S0353-S0377/ACCESS-DEVIATION.md	research governance	commissions locate sources		every commission names its full path	
+A5	index	02-FILES.jsonl not opened	consolidated	§7	in force (instruction)	2026-11-03T04:11:03Z	research governance	index file closed to reviewers		02-FILES.jsonl	
+A6	index	minor access deviations	consolidated	§6.6	in force (instruction)	2026-11-03T02:42:46Z; 2026-11-03T02:52:37Z	research governance	proportionate handling of deviations		Minor access deviations	
+A7	index	outside-authors rule	consolidated	§4	in force (instruction)	2026-10-31T17:24:15Z	research governance	no private names		Outside authors	
+A8	index	theory turns: three reviewers	consolidated	§12b	practice per commission	2026-11-02T15:46:33Z	verification	turn reviewers	v1.4 §12b.3	practice per commission	
+K1	index	planted-gap preparation, D-T2	consolidated	§12 planted-gap test	in force (instruction)	2026-11-03T02:42:46Z; 2026-11-28T06:02:14Z; 2026-11-28T07:37:38Z	verification	test preparation and blinding	v1.4 §12.8	the Principal hears the result of the independent check before reviewers start	
+K2	index	per-window report of findings and misses	consolidated	§10	in force (instruction)	2026-11-03T01:32:13Z; 2026-11-03T02:51:10Z	measurement	window outcome record		per-window report	
+K3	index	chapter summaries	consolidated	§4	in force (instruction)	2026-11-03T01:59:49Z	theory architecture	summaries as metadata		block summaries for Ch. 8 and Ch. 9	
+K4	index	themes list	consolidated	§4	in force (instruction)	2026-11-03T02:51:10Z	theory architecture	themes as metadata		SUMMARIES/THEMES.md	
+K5	index	stage timing for 10 windows	retired	—	proposed by v1.5	proposed retirement: the ten-window study was set to report at S0428–S0452 (2026-11-28T05:35:44Z); STAGE-EVENTS.tsv continues under S-2 (E-P)	measurement				stage timing study for 10 windows
+K6	index	term-usage concordance	consolidated	§12	in force (instruction)	2026-11-28T05:35:44Z	fidelity	defined terms used in their sense		term-usage concordance	
+K7	index	mechanical checks	consolidated	§2.8	in force (instruction)	2026-11-28T05:35:44Z	verification	references and duplicates		Mechanical checks	
+K8	index	housekeeping; draft before step 1	modified	§3 order of work; §10 records	proposed by v1.5	2026-11-28T05:35:44Z; sharpened after C157–C161 (integration S0571–S0596, check 15); second-inventory remedy as instructed for C160 (relayed, not separately recorded)	operational coordination	order of draft and blind inventory		Order of work in a window	
+K9	index	near-duplicate measurement	consolidated	§10; §2.3a	in force (instruction)	2026-11-28T07:10:36Z	measurement	similarity per source		text similarity	
+K10	index	context disclosure D-T1	consolidated	§6.3	in force (instruction)	2026-11-28T07:37:38Z	verification	reviewer starting context disclosed		the Professor marks project-rule influence	
+K11	index	token measurement (GE)	consolidated	§10	in force (instruction)	2026-11-28T09:26:45Z	measurement	cost per 1,000 lines		token measurement	
+K12	index	qualifier check Parts A and B	consolidated	§2.8 Part A; §6.4 Part B; §12	in force (instruction)	decided 2026-12-01T19:10:25Z (Parts A and B); aid-not-safeguard and hand-check order proposed (N-30, N-31)	fidelity	qualifiers kept in restatements		Qualifier check, Part A	
+X1	index	standing conditions R1–R5	consolidated	§0 [P5]; §13 X-3	in force (instruction)	2026-11-28T05:34:35Z	research governance	method changes controlled		The classes are a fixed taxonomy	R1 ledger authority: moot (ledger rejected, O-2); R2 extraction independence: carried by the blind-first rule (§6, REVIEWER-INSTRUCTIONS); R3 fixed taxonomy: carried in X-3; R4, R5: [P5]
+O-2	index	agreement-ledger trial	rejected	—	history	rejected 2026-11-29 under its §5 (GE classification); index row	integration				
+D-30	index	theory-first direction	consolidated	§1	direction (not a rule)	"2026-11-30T13:07:26Z (""recorded as a direction, not a rule""); the label set is the GE's reading (F-20)"	theory architecture	measure of success		The measure of success is a complete and correct theory	
+E-P	index	pilot practices E-2, S-1, A-1, S-2	consolidated	§2.1a (E-2), §4 (S-1), §2.8 (A-1, S-2)	in force (provisional)	provisional, recorded 2026-12-01T14:59:40Z; permanence proposed via N-3, N-6	source reconstruction	reconstruct first; theory-only sections; one check report	N-3 (E-2), N-6 (S-1): same practices; E-P is the in-force record, N-3/N-6 the proposed permanent rules	pilot practice A-1	
+T1	index	Ch. 10 consequences and plan	retired	—	proposed by v1.5	proposed retirement as a rule (a schedule); its open items stay open: T10-15, T10-17, T10-18, T10-21 in Ch. 10 TODO.md; stage 1 not prepared (index)	theory architecture				
+T2	index	chain of theory turns after S0402	retired	—	proposed by v1.5	"proposed retirement as a rule: the chain completed (index: ""chain complete; reading resumed at S0403"")"	operational coordination				
+T3	index	theory turn 3 alongside reading	retired	—	proposed by v1.5	proposed retirement as a rule: turn 3 settled 2026-11-28T06:53:52Z; open items stay open in the decision record (G/U3 2026-11-28T07:52:10Z; item 3 (ii) 2026-11-28T10:25:16Z) and Ch. 10 TODO.md	operational coordination				
+N-1	new	primary mission; separation of concerns	new	§0	decided	decided 2026-12-01T21:52:57Z	theory architecture	what every rule serves		The primary mission	
+N-2	new	five principles	new	§0	proposed by v1.5	RULE-ANALYSIS §4	research governance	reason for each rule		Principles and concerns [proposed]	
+N-3	new	reconstruct first (step 1a)	new	§2.1a	in force (provisional)	E-2 in force provisionally (2026-12-01T14:59:40Z); permanence proposed; no evidence yet it improves extraction (R1)	source reconstruction	knowledge of a source captured on its own terms	E-P (E-2)	1a. Reconstruct first	
+N-4	new	search by role in D; missed home a defect	new	§2.3	proposed by v1.5	16 missed homes at S0571–S0596 (integration §2); search-by-role kept as guidance, cause not shown (F-18)	integration	existing homes found by meaning		A claim that re-derives a settled result	
+N-5	new	repeated material W12	new	§2.3a	proposed by v1.5	accepted in principle 2026-11-30T13:15:05Z	fidelity	repetition neither inflates support nor hides differences	§4 Generalisation (shared origin one line); §6.4 checklist (lineage)	3a. Repeated material	
+N-6	new	sections hold theory only	new	§4	in force (provisional)	S-1; L-2 (v1.4 L88 enforced)	theory architecture	administration kept out of the theory text	E-P (S-1); v1.4 §4.2 (history only in the change log)	Sections hold theory only	
+N-7	new	qualifiers travel with the claim	new	§4	proposed by v1.5	14 dropped qualifiers at S0571–S0596; K12	fidelity	restatements keep the limit	K12 Part A (tool aid), Part B (review check): writing obligation vs aid vs check	Qualifiers travel with the claim	
+N-8	new	checklist of recurring defects	new	§6.4	proposed by v1.5	S0571–S0596 integration (missed homes, lineage)	verification	known defect classes checked each window	REVIEWER-INSTRUCTIONS (lineage)	the checklist of recurring defects	
+N-11	new	frozen copy at non-test consolidations	new	§12	proposed by v1.5	practice at S0571–S0596 (access record)	verification	every reviewer reads one version		At a consolidation without a test	
+N-12	new	changes after approval, five kinds	new	§13	proposed by v1.5	L-1; adviser F15	research governance	rules do not scatter again		Changes after approval [proposed]	
+N-13	new	dependencies classified	new	§14	proposed by v1.5	adviser F4	research governance	what the rulebook relies on, by class		What this rulebook depends on [proposed]	
+N-14	new	role criteria known gap: interim tag	new	§4	open	C-14, settlement S0571–S0596 approved 2026-12-01T21:31:41Z item (3)	theory architecture	objects fitting no sub-type handled		Known gap** [open]	
+N-15	new	unhomed contributions: TODO entry, owner, reconsideration, closure	new	§2.1b	proposed by v1.5	independent review F-01; directive 2026-12-01	integration	knowledge that fits no home is kept, owned and closed		1b. Unhomed contributions	
+N-16	new	open research questions about the method (R1, per-source form, review designations)	new	§0	open	R1: 2026-12-01T22:00:01Z; items (4), (5): 2026-12-01T21:31:41Z	source reconstruction	unsolved method questions named		Open research questions about the method	
+N-17	new	roles glossary and R2 tiers	new	§14	proposed by v1.5	independent review F-19	research governance	who does what, defined in the rulebook		Roles** [proposed]	
+N-18	new	read before citing at settlement	new	§6.5	proposed by v1.5	"instructed for S0571–S0596 stage 2, recorded 2026-12-01T21:31:41Z (""as care, not as a rule"")"	fidelity	settlement citations read before use		read before citing** [proposed]	
+N-19	new	window precedence order	new	§3	proposed by v1.5	independent review F-13; adviser F6	operational coordination	which window limit wins		Where the limits conflict, this order decides [proposed]	
+N-19b	new	a source above the cap is its own window	new	§3	proposed by v1.5	F-13 (c): no decision; proposed	operational coordination	oversized sources		a single source above the cap is a window of its own	
+N-19c	new	the line cap becomes hard	new	§3	proposed by v1.5	"F-13 (a): was ""about 4,000""; proposed"	operational coordination	end of a window		the cap becomes hard	
+N-19d	new	coherent-series dispute settled as a finding	new	§3	proposed by v1.5	F-13 (d)	operational coordination	who rules on series disputes		a reviewer who disputes it raises a finding	
+N-19e	new	added sources and the line cap	new	§3	open	F-13 (e)	operational coordination	bound on total reading		whether added sources count toward the line cap is [open]	
+N-20	new	custody outside the repository; Principal custody copy	new	§12 planted-gap step 2	proposed by v1.5	practice since S0478–S0502 (access record); F-07	research governance	test key custody		[proposed, as practised since S0478–S0502]	
+N-21	new	D-T2 as a standing step	new	§12 planted-gap step 3	proposed by v1.5	decided for S0452 only, 2026-11-28T07:37:38Z; practice since; F-07	research governance	test blinding check		[proposed, as practised since S0452	
+N-22	new	"""the source decides what the source says"""	new	§6.5	proposed by v1.5	adviser F7; [P4]	fidelity	corrections govern fidelity, not validity		"proposed wording: ""the source decides what the source says"""	
+N-23	new	brief carries all §2.8 check outputs	new	§6.1	proposed by v1.5	K7, K12	verification	reviewer sees every check		[proposed] and of the other checks of §2 step 8	
+N-24	new	findings by class; rates per 1,000 lines	new	§10	proposed by v1.5	L-5; indications only (F-17)	measurement	comparable measures		[proposed] findings also by class	
+N-25	new	draft event; deviation record; second inventory	new	§3 order of work	proposed by v1.5	C157–C161 deviations (integration S0571–S0596 check 15); second inventory as instructed for C160 (relayed, not separately recorded)	operational coordination	blind inventory not primed by the draft		[proposed] The commit carries a draft event	
+N-26	new	span ends with a handover under X-1	new	§3 stop list	proposed by v1.5	X-1	operational coordination	continuation after a settled consolidation		[proposed] except where §13	
+N-27	new	brief-check timing follows the template	new	§12	in force (instruction)	CONSOLIDATION-BRIEF-TEMPLATE §1.2 item 4; the unrecorded G1–G8 precondition removed (F-03)	verification	when the GE checks briefs		the briefs follow `CONSOLIDATION-BRIEF-TEMPLATE.md`	
+N-28	new	reconstruction subsection in the section order	new	§4	proposed by v1.5	F-15	theory architecture	where the reconstruction sits		reconstruction, per source (§2 step 1a)	
+N-29	new	review designations follow §4 (open question)	new	§0	proposed by v1.5	2026-12-01T21:31:41Z item (5)	theory architecture	status lines without review history		Review designations in index rows and status lines	
+N-30	new	Part A is an aid, not a safeguard	new	§2.8	proposed by v1.5	S0571–S0596: 4 of 59 flags; about 4 of about 25 drops (approximate)	fidelity	tool limits stated		It is an **aid, not a safeguard**	
+N-31	new	hand check before reading flags	new	§6.4	proposed by v1.5	settlement proposal S0571–S0596 §5.3	fidelity	hand check independent of the tool		The reviewer checks every index row and theory-map line	
+N-32	new	status marks defined	new	header	proposed by v1.5	F-12	research governance	reader can tell what binds		Status marks	
+N-33	new	experiments proposed with v1.5	new	§13	proposed by v1.5	F-02, F-09, R1	research governance	trials kept apart from rules		Experiments proposed with this revision	
+X-1	new	fresh session per reading span	new	§13	experiment (proposed)	P-3, one span (efficiency proposal §16); F-02	operational coordination	context kept small; quality watched		X-1, a fresh Professor session for each reading span	
+X-2	new	settlement-edit record	new	§13	experiment (proposed)	settlement proposal S0571–S0596 §3; one window; F-09	verification	settlement edits checked		X-2, the settlement-edit record	
+X-3	new	reconstruction-miss classification	new	§13	experiment (proposed)	2026-12-01T22:00:01Z (R1 priority); GE proposal; X1 R3	measurement	first evidence on reconstruction completeness		X-3, reconstruction-miss classification	
+N-34	new	pointer from §12 to experiment X-1	new	§12	proposed by v1.5	F-02	operational coordination	the fresh session is not a standing rule	X-1	A fresh Professor session for each reading span** is an	
