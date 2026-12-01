@@ -42,6 +42,24 @@ For each session start, record what is observable:
 | # | Date | Lane / source | Size (B) | Delivered in full | CURRENT useful | Plan line | Manual rehydration | Failures / surprises | Friction | Observer |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 2026-12-01 | EKS (day 0, after acceptance) | 5,536 | not observable here: this session started before the repair; the measured budget gives 9,245 B delivered, 11,293 B truncated | the EKS and KnowledgeOS-lane CURRENT sections appear, each truncated with a line pointer | "none declared" | n/a (baseline) | none | none | EKS session |
+| 1 | 2026-12-01 | **PublicDigit** (committed artefact `0a06d1027`, plan `docs/plans/20261201-2042-s5-step3-4-organisation-number-holdings-plan.md`, committed 20:43 +0100) | not observable from the artefact | **not observable**: the session's start time, and so whether it started before or after the repair (`3793e1bad`), is not recorded | not observable | not stated | not observable | **Observed in the artefact:** the plan carries an `Engineering briefing:` line (EKS-85) and copies the EKS contribution record unedited (EKS-117). Briefing `5ddae63e…` was **refused `MISSING_PACKAGE`** for an Organisation path. That is an independent second refusal for Organisation, and evidence bearing on EKS-118. Nothing here can be attributed to the injection repair | not stated | EKS session (from the repository artefact) |
+
+### Clarification of the measurement categories (appended 2026-12-01; row 0 left unchanged)
+Per the Principal's "EKS-119 Observation Continuation" mandate §2. The figures in row 0 belong to **different categories** and are not interchangeable:
+
+| Figure | Category | Method and conditions |
+|---|---|---|
+| **5,536 B** | **script output size** of the repaired hook | `bash .claude/scripts/inject-context.sh \| wc -c`, run in the main checkout on 2026-12-01, against the live context files at that time. It changes as those files change |
+| **9,245 B delivered** / **11,293 B truncated** | **harness delivery threshold**, measured once before implementation (plan §5, M-1/M-2) | fresh headless `claude -p` sessions (Claude Code 2.1.333, haiku, tools disallowed), each in a scratch directory with a **synthetic filler** hook (not this script). "Delivered" = the session quoted the last marker line; "truncated" = the session reported a 2 KB preview. 9,245 B was delivered in 2 of 2 runs; 11,293 B was truncated in 1 of 1 |
+| **6,900 B** | the **configured budget** derived from the threshold | 9,245 B minus at least 25% (accepted by the Principal) |
+
+**What is not established:**
+- **No session has yet been observed receiving the repaired hook's output** (actual delivery of the 5,536 B in a real session start). This session started before the repair.
+- Delivery is therefore **inferred** from 5,536 < 9,245 under the measured conditions; it is not observed.
+- Interactive sessions, other client versions and other models were not measured.
+- Rows with a real session start after `3793e1bad` are needed to close this gap.
+
+**Coverage note.** At the end of the window, conclusions must state the number of rows and their sources. Unobserved sessions are not counted as successes. Relayed statements are marked as relayed.
 
 ## 4. Return to the Principal (end of window)
 At the end of the window, summarise:
@@ -52,3 +70,12 @@ At the end of the window, summarise:
 - a recommendation on whether the bounded multilingual-support audit (PHP/Python mechanisms) is justified. One data point is already recorded: on commit `3793e1bad` the test-presence hook reported "production files changed: 0 · test files changed: 0" for a `.claude/scripts` change with a Python test file.
 
 The audit is not started without a separate Principal decision.
+
+### Observation 2 (appended 2026-12-01): the repair has not reached the worktrees
+- **Observed [V]:** on 2026-12-01, `git rev-parse <worktree>:HEAD:.claude/scripts/inject-context.sh` compared with the repaired blob.
+  - **Only the main checkout (`election-flow-updated`) carries the repaired script.**
+  - All 7 worktrees carry the **old** script: `nrna1-gb4`, `nrna1-pbdigit429`, `nrna1-s3`, `nrna1-s5`, `nrna1-s5-g1`, `nrna1-s6e`, `.claude/worktrees/kos-v11-ddd`.
+- **Inferred [I], not yet observed:** the hook is wired as `bash "$CLAUDE_PROJECT_DIR"/.claude/scripts/inject-context.sh` (`.claude/settings.json` l.70). A session started inside a worktree therefore runs **that worktree's** script and settings. Product sessions working in worktrees (e.g. `nrna1-s5`) would still receive the old 1 MB output, truncated to a 2 KB preview, until their branch takes in `election-flow-updated` (merge or rebase).
+- **Consequence for O-1:** a PublicDigit row says something about the repair **only if** the session started in a checkout that carries the repaired script. Record the checkout or worktree in every row.
+- **Not acted on:** merging or rebasing product branches is the PublicDigit lane's act; push is not authorised. Related to audit root cause RC-E (mechanisms bound to the main checkout). Recorded for the Principal.
+- **Repair timing:** `3793e1bad` was committed at 07:26 +0100 on 2026-12-01. Row 1's PublicDigit plan was committed at 20:43 the same day, from an unknown checkout.

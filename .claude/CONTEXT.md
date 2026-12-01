@@ -30,7 +30,14 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-01, EKS): EKS-99 Q1 revision 3.1 awaiting the Principal's decision; gap consolidation delivered (CURRENT for EKS)
+## 📍 UPDATE (2026-12-01, late, EKS): EKS-119 ACCEPTED; O-1 observation running until 2026-12-08 (CURRENT for EKS)
+- **EKS-119** (SessionStart injection repair) is ACCEPTED by the Principal. The hook output went from 1,007,948 B to about 5.5 KB, within a measured 6,900 B budget. Follow-up **EKS-120** (N-1, N-2) is prepared and **not authorised**.
+- **O-1 observation window: 2026-12-01 → 2026-12-08.** Record: `docs/eks/evaluation/20261201-eks-119-o1-observation-record.md` (append-only). **Every session: please append one row about your own session start, and name your checkout or worktree.**
+- **⏰ 2026-12-08: the Principal reviews O-1** (end-of-window report per the "EKS-119 Observation Continuation" mandate §6).
+- **Worktrees still run the old hook** (observation 2): the repair reaches only sessions started in the main checkout until product branches take in `election-flow-updated`. That is a PublicDigit-lane act.
+- Still open: EKS-118 (blocked on O-2), the consolidation items P-3 … P-8, and the multilingual audit (awaiting evidence).
+
+## 📍 UPDATE (2026-12-01, EKS): EKS-99 Q1 revision 3.1 awaiting the Principal's decision; gap consolidation delivered (superseded by the entry above)
 - **EKS-117 ACCEPTED** (2026-11-30).
 - **EKS-99 Q1:** decision document **revision 3.1** (`fe6188003`, `docs/eks/architecture/brainstorming/20261201-0645-eks-99-q1-decision-document-revision-3-1-cap03-knowledge-curation.md`) awaits the Principal's decision on D-Q1-1 … D-Q1-8 and O-2/O-3. The Principal's review (2026-12-01): **stop document refinement and decide.** Nothing is ratified or implemented; no pilot.
 - **Gap consolidation and developer-value assessment** (`6c051cb8b`, `docs/eks/evaluation/20261201-0632-eks-gap-consolidation-and-developer-value-assessment.md`): register GR-01 … GR-26 and decisions P-1 … P-8. The top finding is **GR-23**: the SessionStart injection is about 985 KB, truncated to 2 KB, with no backlog item; it is platform-owned. GR-26 (the architecture-style question) is routed to the PublicDigit lane.
