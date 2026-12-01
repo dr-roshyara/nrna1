@@ -4,7 +4,7 @@
 
 **What the assessment rests on.** Titles and line counts only:
 - S0583 `kernel/00_CENSUS.md` (356 lines);
-- S0585 "critical analysis of the senior mathematical judgment" (945);
+- S0585 "critical analysis of the senior mathematical judgment" (945 by `wc`; 946 lines, no final newline);
 - S0586 `kernel/classification/contradiction-map.md` (242);
 - 1,543 lines, three sources. The next ten allowed sources (S0587–S0596, 758 lines) are short kernel review findings of two sessions, a coherent series kept together as the next window (W3), so this window stops at S0586.
 
@@ -19,3 +19,5 @@
 | Carried items 1–6 | independent | consolidation and rotations |
 
 **Result:** S0583 waits on none of these. Reading begins.
+
+*Added at settlement (W-17): OQ-1 (S0525; through which F36 is reached) and Q1's authorization (§8.146 C1) are also reached by the corrected mappings, as input only: independent.*
