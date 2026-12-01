@@ -11,3 +11,5 @@ draft	draft committed (b9f709621); step 1 not yet dispatched	2026-12-01T23:51:08
 step1	dispatch W1 (one commission, 745 lines; after the draft commit b9f709621)	2026-12-01T23:51:19Z
 step1	correction: the previous dispatch row was appended before the brief existed (a failed write chained with ;); the brief is written now and dispatch follows in the next row	2026-12-01T23:51:31Z
 step1	dispatch W1 (ad32bf640f7c103da), after the draft commit b9f709621	2026-12-01T23:51:40Z
+step1	inventory saved verbatim (STEP1-INVENTORY-W1.md)	2026-12-01T23:54:53Z
+note	self-found defect recorded in WINDOW-NOTES (S0619 anchors +76); draft not edited before step 2	2026-12-01T23:55:06Z

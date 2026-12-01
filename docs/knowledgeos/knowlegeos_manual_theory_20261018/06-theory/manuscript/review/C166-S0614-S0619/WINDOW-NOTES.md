@@ -26,3 +26,7 @@
 - **v1.1:** `20260822-1402` is not on the allowed list and was not opened; S0615's Q2 and S0617's §9 tension are not assessed (C1).
 - **Checks:** CHECK-REPORT.md: R1 0; R2 11 tier D in scope; Q 0; M 64 resolved, 0 unresolved; QC 0 flags after two hand fixes (H C1 "in part" carried into the S0616 verdict; R C2 "only" carried into the map line); T 0. Index row and map line checked by hand before the QC flags.
 - **Project-rule influence (K10):** none.
+
+## Self-found defect after step 1 (2026-12-02; the draft is not edited before review)
+- **S0619 line anchors offset by +76.** S0618 and S0619 were read in one `cat -n` call, so S0619's numbers ran on from S0618's 76 lines. Every S0619 anchor in §8.160 is 76 too high; S0614–S0618 anchors are not affected (read alone, or first in the call). Found after the C164 W1 report (W1-01) named the same mechanism for §8.158. Corrections, to be applied at settlement: L87→L11; L95–98→L19–22; L107→L31; L109→L33; L113–117→L37–41; L121→L45; L125→L49; L129→L53; L133→L57; L137–139→L61–63; L143→L67. Each checked against the inventory's anchors (STEP1-INVENTORY-W1.md, S0619 items 1–10).
+- **Method deficiency (finding, not a rule change):** the quote check (Q) checks only anchor-form quotes, so house-form line references are unchecked mechanically; and reading several files in one numbered listing produces run-on numbers. Recorded for the gate report.
