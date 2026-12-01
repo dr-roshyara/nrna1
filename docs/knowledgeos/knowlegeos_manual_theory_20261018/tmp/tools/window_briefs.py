@@ -162,7 +162,7 @@ STEP2 = """# {win}, the window commission: step 2 (review)
 
 ## The object
 - `06-theory/manuscript/{secrel}` ({status}) and its rows in `chapter_{ch}/{ch}.00-index.md`, `chapter_{ch}/{ch}.99-change-log.md` and `THEORY-MAP.md` (window {win}; gate at generation: {gate}).
-- **An efficiency-pilot window**{pilotform}: reconstruction first ({sec}.2), then mapping; administration in `WINDOW-NOTES.md`; checks in one generated `CHECK-REPORT.md` (R1, R2, quote check, mechanical checks, read-log tag check, each separate); stage boundaries in `STAGE-EVENTS.tsv`. Check each as you would the old form.
+- **An efficiency-pilot window**{pilotform}: reconstruction first ({sec}.2), then mapping; administration in `WINDOW-NOTES.md`; checks in one generated `CHECK-REPORT.md` (R1, R2, quote check, mechanical checks, qualifier check QC, read-log tag check, each separate); stage boundaries in `STAGE-EVENTS.tsv`. Check each as you would the old form.
 - `W10-DEPENDENCY.md` (made before the window), `WINDOW-NOTES.md`, `CHECK-REPORT.md` and `STAGE-EVENTS.tsv` in this folder. Check every claim they make against the text. Check the W10 record: does any item it lists as independent in fact constrain the draft, and is any open question or fork the draft reaches missing from it?
 - Changed theory since the last window review: {changed}
 - Quotations are in the Rulebook's anchor form `"…" [Snnnn Lx]`.
@@ -176,6 +176,7 @@ Each claim carries one role: **core theory** (removal: deleting it would take a 
 3. **Role tags:** is each role right by the criteria (rule (A)), one tag per object?
 {claimqs}
 {nq}. Lineage and administration: the sources' line and tensions; WINDOW-NOTES.md's facts, including the gate; the pilot line; project-rule influence (D-T1). Whether anything depends on, or contradicts, item 3 (ii), T9-26 or D-05.
+{nqb}. **Qualifier check, Part B (K12; the Principal, 2026-12-01, D-4 option (a)).** For every claim of §{sec} whose header carries a restrictive qualifier (CHECK-REPORT.md, section QC, lists them with the tool's candidate flags), quote every body sentence that states an agreement, an existence, a decision or a scope, and mark each *inside the qualifier* or *outside*; "outside" is a finding. Put the table in your report, claim by claim, and dispose of each QC flag (confirmed or not, with the reason).
 {extra}
 ## Access (binding)
 - **Allowed:** this brief, your saved inventory, `W10-DEPENDENCY.md`, `WINDOW-NOTES.md`, `CHECK-REPORT.md`, `STAGE-EVENTS.tsv`, `STAGE-TIMES.md`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`; `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder); `06-theory/manuscript/SUMMARIES/THEMES.md`; `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the window sources {srclist}.
@@ -281,7 +282,7 @@ def main():
         srcs = ', '.join(sids[:-1]) + (' and ' if len(sids) > 1 else '') + sids[-1]
         txt = STEP2.format(win=win, date=a.date, secrel=sf.relative_to(MS).as_posix(), status=status, ch=ch,
                            gate=gate_line(), pilotform=pilotform, sec=a.section.lstrip('0'), changed=changed,
-                           claimqs='\n'.join(claimqs), nq=q, extra=extra, srclist=srcs, allowed=allowed_abs,
+                           claimqs='\n'.join(claimqs), nq=q, nqb=q + 1, extra=extra, srclist=srcs, allowed=allowed_abs,
                            wrel=WREL, folder=folder, never2=NEVER_STEP2, scr=scr, crange=crange)
         (out / 'BRIEF-W-STEP2.md').write_text(txt)
         cl_paths = copy_list([paths[s] for s in sids])

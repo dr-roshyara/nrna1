@@ -11,6 +11,8 @@ Controls, each run as its own tool or function, its command and exit code record
        strings in any other form, which this control does not check
   M    mechanical_checks.py --files <section>          (K7)
   (each run appends a line to STAGE-EVENTS.tsv beside --out: the first run marks the end of drafting)
+  QC   qualifier_check.py --section <sec>            (K12, D-4 Part A: restrictive qualifiers against closing verdicts
+       and restatements; flags are candidates; Part B is the reviewer's step on the claim's body)
   T    the read-log tag check: status tags against the register, and VALIDATED rows of T/BRANCH origin against their
        review, as close_source.py does it at every close (logic reproduced here, so it can run at any time)
 """
@@ -83,6 +85,16 @@ rep += ['## M: mechanical checks (K7)', f'`python3 -I tmp/tools/mechanical_check
        [f'    {l}' for l in o.strip().split('\n')] + ['']
 refs = [l for l in o.split('\n') if l.startswith('== refs')]
 summary.append(('M', refs[0][3:] if refs else 'no output'))
+
+# QC (K12; the Principal, 2026-12-01, D-4 option (a))
+c, o = run([str(T / 'qualifier_check.py'), '--section', sec])
+qc = [l for l in o.split('\n') if l.startswith('QC: ')]
+body = [l for l in o.split('\n') if not l.startswith('QC: ') and not l.startswith('# Qualifier check')]
+rep += ['## QC: qualifier check (K12, Part A)', f'`python3 -I tmp/tools/qualifier_check.py --section {sec}` · exit {c}', '',
+        'Every flag is a candidate for the reviewer to dispose of (Part B: quote each body sentence of a qualified claim '
+        'that states agreement, existence, a decision or a scope, and mark it inside or outside the qualifier).', ''] + \
+       body + ['']
+summary.append(('QC', qc[0][4:] if qc else 'no output'))
 
 # T
 reg = list(csv.DictReader(open(W / '06-theory/CONCEPT-REGISTER.tsv', encoding='utf-8'), delimiter='\t'))

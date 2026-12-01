@@ -3,7 +3,8 @@
 ## 📍 UPDATE (2026-12-01, KnowledgeOS manual theory): S0571–S0596 read and windows C157–C161 settled; gate 25 of 25; consolidation S0571–S0596 due, not opened (CURRENT for this lane)
 
 - **Settled:** §8.151 (`203a47509`), §8.152 (`d2e85c62b`), §8.153 (`57574c9a6`), §8.154 (`dcb8388bb`), §8.155 (`0865aad60`); no new concept. Order of work corrected by the Principal (K8: read, draft and commit, then dispatch step 1); handover corrected (`330eb9611`).
-- **Next:** the Principal's approval to open the consolidation S0571–S0596; the qualifier check (D-4) to be confirmed (a reviewer-reported approval was not acted on); Rulebook v1.5. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0597.md`.
+- **Qualifier check (D-4) decided, option (a) (K12):** Part A built (`tmp/tools/qualifier_check.py`, control QC in `window_checks.py`); Part B in the step-2 brief template and due in every consolidation commission.
+- **Next:** the Principal's approval to open the consolidation S0571–S0596; Rulebook v1.5. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0597.md`.
 
 ## 📍 UPDATE (2026-11-30, KnowledgeOS manual theory): consolidation S0503–S0527 settled; reading resumes at S0528 (superseded by the entry above)
 

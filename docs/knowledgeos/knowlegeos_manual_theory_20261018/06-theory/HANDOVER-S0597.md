@@ -25,7 +25,7 @@ Read the window's sources, draft the section and **commit the draft, then dispat
 ## 5. Pending with the Principal or the Governance Engineer
 
 - Approval to open the consolidation S0571–S0596.
-- The qualifier check (D-4). A reviewer reported that an approval of `PROPOSAL-QUALIFIER-CHECK-20261201.md` option (a) reached it; no such approval reached the Professor's session, and nothing was recorded or built. The Principal's decision is to be confirmed.
+- *Decided after this handover was first written:* the qualifier check (D-4), option (a), the Principal, 2026-12-01 (K12). Part A is built (`tmp/tools/qualifier_check.py`; control QC in `window_checks.py`); run it at the consolidation over §8.151–§8.155 and the rotated chapters, and put Part B's reviewer step into every consolidation commission (it is already in the step-2 brief template). The C160 reviewer's hand-back about this message was sent to it by mistake and is ignored.
 - Rulebook v1.5.
 
 ## 6. Files and rules
