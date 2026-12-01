@@ -160,11 +160,11 @@ Measured as §13 and §15: the fresh Professor session (`b0d250d8…`, started 2
 | **Tokens per 1,000 lines** | 22.9 M | 22.3 M | **16.2 M** (−27% on the pilot) |
 | Context re-read share | 98% | 98% | 97% |
 | Main-session context per call | ~550 k (end) | — | 70 k at start; median 426 k; max 702 k |
-| Findings per 1,000 lines (high) | 0.92 (0.21) | 7.8 (1.55) | 8.2 (1.9) |
+| Findings per 1,000 lines (high) | 7.4 (1.7) | 7.8 (1.55) | 8.2 (1.9) |
 | Findings per window (high) | 22.6 (5.2) | 17.0 (3.4) | 20.0 (4.6) |
 | Critical | 0 | 0 | 0 |
 
-*Baseline findings per 1,000 lines are not comparable (longer sources, different section form); the pilot is the comparison.*
+*Baseline: 8 windows × 22.6 findings (5.2 high) over 24,447 lines. Sources and section form differ between the periods, so these rates are indications, not a controlled comparison.*
 
 **Reading [V/I]:**
 - **Cost fell** by about a quarter per line, the first real reduction. It came from the small start; but the session's context grew back to the old level within the span (median 426 k), so the re-read share stayed at 97%. The saving is limited by how long a session runs, not by the handover's size.
