@@ -148,3 +148,28 @@ Measured as the baseline (§13): the Professor's session and reviewer sub-sessio
 **Verdict against §7 [V/I]:** no observed deterioration in the measured review outcomes (no rise in high findings; no critical), which does not establish equivalent quality (different sources; recall not compared); the book's sections are much leaner (S-1), a structural result: knowledge content per source was not measured; time improved modestly per line (−12%), more per source (−42%, flattered by short sources); **tokens did not fall per line**, because the context re-read (98%) is untouched without P-3. The 25% target is met per source, not per line. **The bundle is a partial success; the main cost lever is untested.**
 
 **Recommendations (for the Principal):** (1) continue E-2, S-1, A-1 and S-2 as provisional practice until v1.5 (reversible; no quality loss seen), fixing the generated-brief defect (previous window's numbers); (2) test P-3 on its own: a fresh session from a handover after the next consolidation settles, measured the same way; (3) ratification of any of them only at v1.5.
+
+## 16. P-3 result, fresh session C157–C161 (the Governance Engineer, 2026-12-01)
+
+Measured as §13 and §15: the fresh Professor session (`b0d250d8…`, started 2026-12-01T17:50Z from HANDOVER-S0571.md) and its reviewer sub-sessions, timestamps and usage fields only, to C161's settlement (`0865aad60`, 19:06Z). Two earlier starts were blocked by a hook path (session started in a subfolder) and are excluded (about two minutes each, reading only).
+
+| Measure | Baseline C142–C149 | Pilot C152–C156 | Fresh session C157–C161 |
+|---|---|---|---|
+| Sources / lines | 25 / 24,447 | 17 / 10,959 | 25 / 12,264 |
+| **Active minutes per 1,000 lines** | 7.4 | 6.5 | **6.0** (−8% on the pilot) |
+| **Tokens per 1,000 lines** | 22.9 M | 22.3 M | **16.2 M** (−27% on the pilot) |
+| Context re-read share | 98% | 98% | 97% |
+| Main-session context per call | ~550 k (end) | — | 70 k at start; median 426 k; max 702 k |
+| Findings per 1,000 lines (high) | 0.92 (0.21) | 7.8 (1.55) | 8.2 (1.9) |
+| Findings per window (high) | 22.6 (5.2) | 17.0 (3.4) | 20.0 (4.6) |
+| Critical | 0 | 0 | 0 |
+
+*Baseline findings per 1,000 lines are not comparable (longer sources, different section form); the pilot is the comparison.*
+
+**Reading [V/I]:**
+- **Cost fell** by about a quarter per line, the first real reduction. It came from the small start; but the session's context grew back to the old level within the span (median 426 k), so the re-read share stayed at 97%. The saving is limited by how long a session runs, not by the handover's size.
+- **Time fell** a little (−8% per line).
+- **Quality signals are slightly worse, not better:** more findings and more high findings per line than the pilot; the Professor's own summary names a recurring weakness, homes the book already had were missed and lineage was overstated; and the step-1 order (K8) was broken in all five windows, because the handover was ambiguous (corrected `330eb9611`). C160 was repaired with a second blind inventory. This is the risk named for P-3 (lost context continuity) [I]; one span is not enough to show it.
+- **What decides quality:** the consolidation S0571–S0596, which reviews §8.151–§8.155 with two independent reviewers each (L-3 (b)).
+
+**Recommendation [P]:** keep the fresh session at each consolidation (cost −27%, the handover now correct); do not restart more often until the consolidation shows whether recall suffered; strengthen the handover with the two lessons (search the book for existing homes before mapping, `book_search.py`; lineage as "not shown independent" unless refuted). Decision at Rulebook v1.5.

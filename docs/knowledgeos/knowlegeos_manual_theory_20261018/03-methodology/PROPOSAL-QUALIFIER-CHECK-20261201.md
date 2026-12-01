@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed by the Governance Engineer** for the Principal's decision before the consolidation S0571–S0596 (the Principal, 2026-12-01, D-4: "the Governance Engineer designs a qualifier check for my decision before the next consolidation; no change now"). Nothing is in force until decided |
+| Status | **Decided 2026-12-01: option (a)** (decision record, D-4; index K12). *Proposed by the Governance Engineer* for the Principal's decision before the consolidation S0571–S0596 (the Principal, 2026-12-01, D-4: "the Governance Engineer designs a qualifier check for my decision before the next consolidation; no change now"). Nothing is in force until decided |
 | Labels | **[V]** checked in the book or the records · **[I]** interpretation · **[P]** proposed |
 
 ## 1. The problem
