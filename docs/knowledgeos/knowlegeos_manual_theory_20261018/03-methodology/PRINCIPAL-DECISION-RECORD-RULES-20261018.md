@@ -1548,3 +1548,8 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Done (TDD: the start gate and the approved-text checks were written before the synchronisation and failed first):** `RULEBOOK-v1.5.md` published, status APPROVED (from candidate `f0604a847`; adopted marks removed; custody and D-T2 still marked proposed; experiments shown as approved); traceability statuses synchronised (still proposed: N-20, N-21; retirements K5, T1–T3 recorded as history); amendments A1–A5 applied verbatim to `REVIEWER-INSTRUCTIONS.md`; `WORKING-INSTRUCTIONS-IN-FORCE.md` marked superseded (history); the brief template notes v1.5.
 - **Checks:** rulebook checks 40 of 40 on the approved text; decision-package checks 4 of 4; start gate: all preconditions met except P7 (the S0597 authorisation, the Principal's line D).
 - **v1.5 is in force from the first window after this confirmation.** The Professor's handover still cites v1.4; the S0597 commission asks the Professor to update it before the first window.
+
+## Addendum 2026-12-01T23:00:23Z: S0597 authorised (Gate 2) (recorded by the Governance Engineer)
+- **Principal (verbatim):** "S0597 authorised as written in line D"
+- **Line D (as written):** "S0597 authorised: the Professor reads S0597 onward window by window under Rulebook v1.5, in a fresh session started from the repository root, from `06-theory/HANDOVER-S0597.md`, to the next consolidation gate, and stops there. Active experiments: X-1, X-2, X-3. No method, rulebook, reviewer-instruction or experiment change is authorised by this commission."
+- The Principal starts the Professor's session; the GE does not.
