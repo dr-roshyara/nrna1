@@ -97,3 +97,11 @@ Engineering briefing: 5ddae63eec8d4e34af8223a0e085ad9b (refused: MISSING_PACKAGE
 **None blocking.** The contract is fully fixed by the parent plan, D-392, D-413 and the existing ports.
 
 **One choice to confirm:** the class lives in **Application** (pure composition of Organisation's own ports), not Infrastructure.
+
+## Progress
+- [x] Phase A, the Step 3.3 carry-over: `53a666a8c`
+- [x] Phase B, the holdings: `e9757402b`
+  - RED first; T1–T14 green; faults H1–H5 caught
+  - regression: Organisation unit 424; Organisation PostgreSQL 144; Architecture 0 failures; full suite 815 with the 15 baseline names, 0 errors
+  - evidence 14, guide 10
+- [ ] Review → the Principal's decision
