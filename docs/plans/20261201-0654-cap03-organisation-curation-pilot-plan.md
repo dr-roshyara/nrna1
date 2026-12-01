@@ -96,7 +96,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 |---|---|---|---|---|
 | P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **DONE 2026-12-02.** (1) owner commit `001a2da68` (the Principal as README owner, Annex C verbatim); (2) AI peer review, ACCEPT (`docs/eks/evaluation/20261202-eks-118-p3-1-readme-amendment-ai-peer-review.md` + record; not human approval); (3) **ARB act, verbatim:** "I accept the portal packages README v1.1, commit `001a2da68`, as the ARB / Chief Architect act completing the P3-1 amendment requirement of the EKS-118 CAP-03 Organisation pilot." Recorded as **R-103** in `engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md`. Scope: the pilot-specific amendment only (not pre-existing README metadata, tooling gaps, the lifecycle or the portal architecture) |
 | P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | **DONE 2026-12-02.** The Principal, as Knowledge Manager, verbatim: "P3-2: I concur as Knowledge Manager" (concurrence with the pilot selection-review condition, D-Q1-4; pilot only, not a lifecycle amendment). *Superseded:* not started |
-| P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | **AUTHORISED 2026-12-02 (D-471):** story **PBDIGIT-430** (`PhpIanaZoneRules::isKnown`, Organisation Calendar; real, reproduced on PHP 8.5.11); implementer **Session O-430** (a fresh session). The empty knowledge-needs log is created by O-430 at the story's start, before any briefing; **not yet created** |
+| P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | **AUTHORISED 2026-12-02 (D-471):** story **PBDIGIT-430** (`PhpIanaZoneRules::isKnown`, Organisation Calendar; real, reproduced on PHP 8.5.11); implementer **Session O-430** (a fresh session). **DONE 2026-12-02** (Principal: "P3-3: A"): accepted per Annex B "Accepted when". The knowledge-needs log is a **G-2 condition**, not a P3-3 prerequisite: O-430 creates it as the first step of the task, once the task is authorised and before any briefing (D-471 (2)–(4)). *Superseded:* the empty knowledge-needs log is created by O-430 at the story's start, before any briefing; not yet created |
 
 **Gate G-2 — execution start.** G-1 passed **and** P3-1 … P3-3 recorded. The Principal records G-2. Only then does E-1 begin.
 
@@ -178,6 +178,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - 2026-12-02: **G-1 passed: the plan is approved.** Phase 3 requests prepared (§14 Annex B).
 - 2026-12-02: **P3-2 done** (Knowledge Manager concurrence). **P3-1 done** (README v1.1 `001a2da68`; AI peer review ACCEPT; ARB act R-103). **P3-3 outstanding** (PublicDigit lane). G-2 not passed; no execution.
 - 2026-12-02: **P3-3 authorised** by the Principal (**D-471**, recorded by Session A, the PublicDigit lane): story **PBDIGIT-430**, implementer **Session O-430**. Remaining P3-3 evidence: the empty knowledge-needs log, created by O-430 at the story's start. **G-2 not passed** (never automatic); no Phase 4 task, package or briefing consumption.
+- 2026-12-02: **P3-3 DONE** (Principal: "P3-3: A"); the needs log moved to a G-2 condition (Annex B corrected). **All Phase 3 prerequisites recorded; G-2 presented to the Principal as a separate decision.**
 
 ## 9. Risks
 | Risk | Mitigation |
@@ -188,6 +189,8 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | The curator selects wrongly | E-3 human selection review; E-8 independent review |
 | The status text is read as approval or authority | the convention's wording; the briefing prints it verbatim |
 | K-1 is decided mid-pilot | re-derive the critical set (trigger b) |
+| **Small sample** (added 2026-12-02): PBDIGIT-430 is a small fix, so N (logged needs) may be 2–3 | report raw counts; claim nothing general; state it in E-6 |
+| **Needs outside the scope** (added 2026-12-02): the task may need D-370 or D-380, which are **not** in the approved 40 (Session A's "D-369 to D-381" was imprecise) | a legitimate **Missing** result; do not widen the scope mid-pilot |
 | Logged needs are shaped by the package | before/after marking (§7.1); stated as a limitation |
 | Review overhead exceeds the value | one review plus one re-check; effort recorded (§7.6) |
 
@@ -337,7 +340,7 @@ Prepared by the EKS session after G-1, on the Principal's instruction. **These a
 |---|---|
 | **Owner** | the PublicDigit lane, under the Principal's separate authorisation (rev 3.1 §15.1) |
 | **What** | a PublicDigit story (`docs/publicdigit/backlog/PBDIGIT-nn-*.md`) naming **one bounded Organisation task** (production code under `app/Contexts/Organisation`) and its **implementer**. The implementer keeps a **knowledge-needs log** per §7.1, starting **before** the briefing is consumed. **No synthetic task** (§9) |
-| **Evidence** | the story id and its authorisation; the implementer named; the empty needs log created at the story's start |
+| **Evidence** | the story id and its authorisation; the implementer named. *(Corrected 2026-12-02, Principal "P3-3: A": the needs log is created by the implementer as the **first step of the task**, when the task is authorised and before any briefing (§7.1: the log "covers the whole task"). It is a G-2 condition, not P3-3 evidence. Superseded: "the empty needs log created at the story's start".)* |
 | **Accepted when** | the story is authorised by the Principal and names task and implementer |
 | **Recorded in** | this plan §5 (P3-3 row) |
 | **Note** | EKS neither chooses the task nor writes the story; that would shape the evaluation. Candidate areas from current PublicDigit work (S-3 person record, S-5 import coordinator, S-6e calendar recording authority) are the lane's to choose |

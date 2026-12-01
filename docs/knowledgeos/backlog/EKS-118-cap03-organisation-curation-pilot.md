@@ -7,7 +7,8 @@
   - **D-Q1-8:** "Authorise D-Q1-8 — preparation of the CAP-03 pilot story and plan" (Principal, 2026-12-01).
 - **Class:** pilot (knowledge curation; documents and one product-owned knowledge package). Risk tier **R0** for the intended paths (classifier output in the plan).
 - **Plan:** `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md`.
-- **Status (2026-12-02, latest):** **PLAN APPROVED (G-1); P3-1 and P3-2 DONE** (README v1.1, ARB R-103; Knowledge Manager concurrence). **P3-3 outstanding:** a PublicDigit story with one real Organisation task and its implementer.
+- **Status (2026-12-02, final):** **PLAN APPROVED (G-1); P3-1, P3-2, P3-3 DONE** (README v1.1 / R-103; Knowledge Manager concurrence; D-471: PBDIGIT-430, implementer Session O-430). **G-2 presented; not passed.** Execution, package and briefing consumption not authorised.
+  *Superseded (2026-12-02, latest):* **PLAN APPROVED (G-1); P3-1 and P3-2 DONE**; P3-3 outstanding.
   *Superseded (2026-12-02, later):* **PLAN APPROVED (G-1 passed)**. Phase 3 prerequisites P3-1 … P3-3 requested (plan §14 Annex B), none done. G-2 not passed; execution and package creation not authorised; K-1 not decided.
   *Superseded (2026-12-02):* **P2-1 … P2-4 ALL RECORDED** (O-2: the Principal; scope note approved as drafted, P2-3; evaluation protocol confirmed). **Gate G-1 (plan approval) awaits the Principal's separate decision.** Execution not authorised; K-1 not decided.
   *Superseded (2026-12-01, late):* **O-2 NAMED (the Principal); scope note DRAFTED** (plan §13 Annex A, 40 decisions selected by code citation), awaiting approval (P2-3). Then gate G-1 (plan approval). Execution not authorised.
