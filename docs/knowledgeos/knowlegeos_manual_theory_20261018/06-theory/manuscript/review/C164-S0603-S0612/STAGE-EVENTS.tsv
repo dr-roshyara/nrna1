@@ -10,3 +10,5 @@ draft	draft committed (ef095539f); step 1 not yet dispatched	2026-12-01T23:33:55
 draft	draft committed (ef095539f); WINDOW-NOTES line count corrected (1,067, not 1,147) in the next commit, before step 1	2026-12-01T23:34:07Z
 step1	dispatch W1 and W2 (after the draft commits ef095539f, 0df40f085)	2026-12-01T23:34:24Z
 step1	W1 and W2 inventories received and saved (sha256 at receipt)	2026-12-01T23:37:08Z
+step2	briefs W1 and W2 hand-written to v1.5 after C163 settled (W9; window_briefs.py template outdated)	2026-12-01T23:45:22Z
+step2	dispatch W1 (a566000f3e197e7f9) and W2 (a7865c9705ef864a5), same reviewers as step 1	2026-12-01T23:45:35Z
