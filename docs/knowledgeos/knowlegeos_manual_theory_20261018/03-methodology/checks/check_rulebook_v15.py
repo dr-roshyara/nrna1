@@ -115,12 +115,12 @@ def line_of(anchor):
 live = [r for r in rows if r.get('v15_location', '—') not in ('—', '')]
 noanchor = [r['id'] for r in live if not r.get('anchor', '').strip()]
 check('T12a every live row names an anchor phrase', not noanchor, ', '.join(noanchor[:6]))
-missing = [r['id'] for r in live if r.get('anchor', '').strip() and line_of(r['anchor']) is None]
+missing = [r['id'] for r in live for a in r.get('anchor', '').split(' || ') if a.strip() and line_of(a) is None]
 check('T12 every live row corresponds to text (anchor found)', not missing, ', '.join(missing[:6]))
 unmarked = [r['id'] for r in live if r.get('status_in_v15') in ('proposed by v1.5', 'experiment (proposed)', 'open', 'in force (provisional)')
-            and r.get('anchor') and line_of(r['anchor']) and not any(m in line_of(r['anchor']) for m in MARKS)]
+            and r.get('anchor') and line_of(r['anchor'].split(' || ')[0]) and not any(m in line_of(r['anchor'].split(' || ')[0]) for m in MARKS)]
 check('T14 proposed / experimental / open / provisional rows are marked on their line', not unmarked, ', '.join(unmarked[:6]))
-anchors = [re.sub(r'\s+', ' ', r['anchor']) for r in rows if r.get('anchor')]
+anchors = [re.sub(r'\s+', ' ', a) for r in rows if r.get('anchor') for a in r['anchor'].split(' || ') if a.strip()]
 untraced = [l.strip()[:60] for l in lines if any(m in l for m in MARKS[:3]) and not any(a in re.sub(r'\s+', ' ', l) for a in anchors)]
 check('T13 every status-marked line is traced by a matrix row', not untraced, ' | '.join(untraced[:4]))
 REQUIRED = {'W6': 'waiting', 'W9': 'rework', 'K10': 'project-rule', 'K11': 'per finding', 'K3': 'block summar',
@@ -135,5 +135,58 @@ s13 = text.split('## 13.')[1].split('## 14.')[0] if '## 13.' in text else ''
 expnot = [r['id'] for r in rows if r.get('status_in_v15') == 'experiment (proposed)' and r['id'] not in s13]
 check('T18 every proposed experiment is listed in §13', not expnot, ', '.join(expnot))
 check('T19 no unrecorded G1–G8 precondition', 'before the Principal authorises the start' not in text)
+
+# ---- Final round (re-review N-1..N-8, semantic review S-01..S-20); written before the corrections ----
+INFORCE = {'in force (v1.4)', 'in force (instruction)', 'decided', 'practice per commission'}
+NONFORCE = {'proposed by v1.5', 'experiment (proposed)', 'open'}
+def segment(anchor):
+    l = line_of(anchor)
+    if l is None: return None
+    a = re.sub(r'\s+', ' ', anchor); L = re.sub(r'\s+', ' ', l)
+    i = L.find(a)
+    starts = [m.end() for m in re.finditer(r'(?<!\d)\. |; ', L[:i])]
+    st = starts[-1] if starts else 0
+    m = re.search(r'(?<!\d)\. |; ', L[i + len(a):])
+    en = i + len(a) + (m.start() if m else len(L) - i - len(a))
+    return L[st:en]
+mis = []
+for r in live:
+    seg = segment(r['anchor'].split(' || ')[0]) if r.get('anchor') else None
+    if seg is None: continue
+    marked = any(m in seg for m in MARKS[:3])
+    if r['status_in_v15'] in INFORCE and marked: mis.append(r['id'] + ':in-force row, marked text')
+    if r['status_in_v15'] in NONFORCE and not marked and not any(m in line_of(r['anchor'].split(' || ')[0]) for m in MARKS[:3]): mis.append(r['id'] + ':proposed row, unmarked text')
+check('T20 matrix status agrees with the text mark, both directions (sentence level)', not mis, ', '.join(mis[:6]))
+FILES = {f.name for d in [M, LANE / '06-theory/manuscript/review', LANE / '06-theory'] for f in d.rglob('*.md')}
+weak = []
+for r in rows:
+    if r.get('disposition') in ('new', 'modified', 'consolidated', 'retired') or r.get('status_in_v15') in NONFORCE:
+        b = r.get('basis', '')
+        ok = re.search(r'\d{4}-\d\d-\d\dT\d\d:\d\d', b) or any(f in b for f in FILES) or re.search(r'\b(F|S|N|L|C|D|W|INT)-\d+\b', b) or re.search(r'\b(W|A|K)\d+\b', b) or 'as practised' in b or 'v1.4' in b
+        if not ok or re.search(r'directive 2026-\d\d-\d\d(?!T)', b): weak.append(r['id'])
+check('T21 every change cites a checkable basis (record entry, file, finding or instruction)', not weak, ', '.join(weak[:8]))
+body_lines = [l for l in lines if l.strip() and not l.lstrip().startswith(('|', '#', '>', '---')) and not re.match(r'^\s*\*\(', l)]
+untr = [l.strip()[:50] for l in body_lines if not any(a in re.sub(r'\s+', ' ', l) for a in anchors)]
+check('T22 every rule-bearing line is traced by a matrix anchor', not untr, ' | '.join(untr[:4]))
+check('T23 no homonyms: the open question is not called R1; no "condition R3"', 'R1, reconstruction' not in text and 'condition R3' not in text)
+check('T24 X-1 has no unexecutable threshold', 'variation seen so far' not in text)
+tool = (LANE / 'tmp/tools/qualifier_check.py').read_text()
+ext = ['on condition', 'not shown', 'not adopted', 'Int step']
+seg4 = text.split('Qualifiers travel with the claim')[1].split('\n')[0] if 'Qualifiers travel with the claim' in text else ''
+check('T25 qualifier set: decided K12 members plus the tool\'s extras marked as a proposed extension',
+      all(q in seg4 for q in ['only', 'in form', 'in direction', 'in part', 'conditionally']) and all(e in tool for e in ext)
+      and all(e in seg4 for e in ext) and 'proposed extension' in seg4 and 'closed' not in seg4.split('proposed extension')[0])
+RIA = M / 'REVIEWER-INSTRUCTIONS-v1.5-AMENDMENTS.md'
+ria = RIA.read_text() if RIA.exists() else ''
+need = ['Part B', 'unhomed', 'checklist', 'X-3', 'home misapplied', 'carry', 'extraction']
+check('T26 reviewer duties have a prepared home in the reviewer-instruction amendments', all(k in ria for k in need), ', '.join(k for k in need if k not in ria))
+defs = ['**Settled**', '**Across**', '**Integrated**']
+check('T27 key terms defined (settled, Across, integrated)', all(d in text for d in defs), ', '.join(d for d in defs if d not in text))
+s6 = text.split('## 6.')[1].split('## 7.')[0] if '## 6.' in text else ''
+s10 = text.split('## 10.')[1].split('## 12.')[0] if '## 10.' in text else ''
+check('T28 "home misapplied" is a defect class in §6 and §10', 'home misapplied' in s6 and 'home misapplied' in s10)
+check('T29 no false claims: §6 item shift stated; the matrix is not said to name principles', '§6 items shift' in text and 'the matrix names which' not in text)
+check('T30 excluded items absent: no hard cap, no oversized-source window', 'the cap becomes hard' not in text and 'a single source above the cap is a window of its own' not in text)
+check('T31 integration completeness is an open question', 'integration completeness' in text.lower())
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass')
 sys.exit(1 if fails else 0)
