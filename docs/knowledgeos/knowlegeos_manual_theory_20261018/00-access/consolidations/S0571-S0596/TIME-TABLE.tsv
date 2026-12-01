@@ -1,0 +1,17 @@
+reviewer	model	event	utc
+A	opus	dispatched	2026-12-01T19:44:16Z
+B	opus	dispatched	2026-12-01T19:44:16Z
+C	opus	dispatched	2026-12-01T19:44:16Z
+C2	sonnet	dispatched	2026-12-01T19:44:17Z
+D	opus	dispatched	2026-12-01T19:44:17Z
+D2	sonnet	dispatched	2026-12-01T19:44:17Z
+G	opus	dispatched	2026-12-01T19:44:17Z
+H	opus	dispatched	2026-12-01T19:44:17Z
+H	opus	report saved	2026-12-01T19:54:19Z
+G	opus	report saved	2026-12-01T19:54:28Z
+C2	sonnet	report saved	2026-12-01T19:57:30Z
+B	opus	report saved	2026-12-01T19:57:58Z
+A	opus	report saved	2026-12-01T19:58:59Z
+D	opus	report saved	2026-12-01T19:59:35Z
+C	opus	report saved	2026-12-01T19:59:54Z
+D2	sonnet	report saved	2026-12-01T20:04:10Z

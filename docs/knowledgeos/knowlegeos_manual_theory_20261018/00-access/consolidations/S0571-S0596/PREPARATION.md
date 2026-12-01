@@ -8,3 +8,5 @@
 - **Planned models (for the Principal's start):** A, B, C, D, G, H and the integration on one model; C2 and D2 on a different model (L-3 (b)).
 - **Qualifier tool:** accepted for this consolidation as built (`0fe5cce69`); the Governance Engineer's check on the S0528–S0570 copy found it flags THEORY-MAP L318's dropped "Int step" but not the index row L159's; to be tuned after the consolidation from the reviewers' flag dispositions (REVIEWER-NOTE item 10 asks every reviewer to check index rows and map lines by hand meanwhile).
 - **No reviewer launched.**
+
+- **Access deviation (the Professor, 2026-12-01):** to confirm the frozen copy commit before dispatch, the Professor ran `git log -1` on `01ca8f464` and read its subject line only (A1 allows `git rev-parse` only). Nothing else was read; recorded.
