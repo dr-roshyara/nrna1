@@ -7,4 +7,5 @@
 | Governance Engineer: G1–G8, copy, seal, D-T2 | (the Governance Engineer's record) | copy `81f46f29e` |
 | Reviewers A–H, C2, D2 (dispatch to last report saved; reports committed `b8ccfee25`) | 2026-12-01T12:48Z | see the reports' save times in the integration commit |
 | Integration (dispatch to report saved) | dispatched after `b8ccfee25` | 2026-12-01T13:20Z |
-| Settlement | — | — |
+| Settlement proposal (stage 1; key released `a57582e7c` to proposal committed) | after `a57582e7c` | 2026-12-01T15:02Z |
+| Stage 2 (working book) | — | — |
