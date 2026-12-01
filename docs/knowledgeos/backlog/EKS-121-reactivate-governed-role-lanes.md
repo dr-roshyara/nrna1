@@ -6,7 +6,8 @@
   - **(a):** reactivate the lane mechanism, with a check first.
 - **Owner:** Governance (lane registration is a governance act; the mechanism is AST-015 `workflow-state.php` and AST-017 `session-bootstrap.php`).
 - **Class:** operational reactivation. **No code change, no redesign.**
-- **Status (2026-12-01):** **GE LANE REGISTERED** (`EKS-SELF-ENG-001`, label `GE-1`, scope `read-only review`; act recorded in `088c88484`). Verified: GE-1 → `RESOLVED`, attribution MATCH, `authorized_to_act: true`; another label → `UNRESOLVED`; scope `implementation` → not authorised. Awaiting: the first GE-1 session start; the other four roles.
+- **Status (2026-12-01):** **GE-1 RAN; REVIEW DELIVERED** (`docs/eks/evaluation/20261201-2306-eks-self-engineering-ge1-governance-review.md`); Q1–Q5 and lane closure await the Principal.
+  *Superseded:* **GE LANE REGISTERED** (`EKS-SELF-ENG-001`, label `GE-1`, scope `read-only review`; act recorded in `088c88484`). Verified: GE-1 → `RESOLVED`, attribution MATCH, `authorized_to_act: true`; another label → `UNRESOLVED`; scope `implementation` → not authorised. Awaiting: the first GE-1 session start; the other four roles.
   *Superseded:* CHECK DONE; REGISTRATION ACT PREPARED, awaiting the Principal.
 
 ## Problem (evidence [V], 2026-12-01)
@@ -59,6 +60,13 @@ Expected: `RESOLVED`, operable, role `governance`, `authorized_to_act: true`.
 ## Correction (2026-12-01): what the identity check proves
 - The negative test showed that a session with a **different** label is refused. It does **not** show that a session cannot claim `GE-1`: the process label is **self-declared** (as the August records also note), so any session declaring `GE-1` resolves.
 - The protection is therefore the **narrow scope** (`read-only review`; a wider scope is refused) and the cited Principal act, not identity verification. The earlier statement "no session can take the role by claiming it" (EKS session, in chat) overstated this.
+
+## GE-1 first run (2026-12-01)
+- **Result:** a fresh session in the main checkout declared `GE-1`; bootstrap `RESOLVED`, attribution MATCH, `authorized_to_act: true`. It delivered the review `docs/eks/evaluation/20261201-2306-eks-self-engineering-ge1-governance-review.md` (sha256 `9b81dcfb…a229`, saved verbatim by the EKS session), written on the Principal's in-run instruction "you can write report at proper place". The lane record was unchanged (3 transitions, 1 grant). **The reactivated lane worked in a real session.**
+- An earlier attempt to run GE-1 as a subagent of the EKS session was blocked by the Claude Code permission check ("Unauthorized Access"); not retried.
+- **Re-checked by the EKS session [V]:** V-2 — without `--scope` the bootstrap gives `authorized_to_act: true` (`session-bootstrap.php:393`).
+- **Correction accepted (GE-1 §1, V-8):** "the role machinery has been dormant for two months" conflated two mechanisms. The August lane records belong to the six-role model; the five mandates (approved 2026-10-29) operated in October through skills and commits, without lanes. Lane silence is not role silence.
+- **Lane S-GE-1:** still ACTIVE; closure awaits the Principal (GE-1 Q5).
 
 ## Exclusions
 - changing `workflow-state.php`, `session-bootstrap.php`, their tests or the role skills;
