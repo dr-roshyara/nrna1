@@ -1,4 +1,6 @@
-# S-5 Step 3.4: Organisation member-number holdings, implementation plan (CANDIDATE, awaiting approval)
+# S-5 Step 3.4: Organisation member-number holdings, implementation plan
+
+**APPROVED as written (D-465, 2026-12-01).** Class in the Application layer. Implementation test-first authorised; Step 3.5 and plan Steps 4–9 not authorised.
 
 **Story:** PBDIGIT-433 · **Authority:** D-464 (Step 3.4 authorised, plan first) · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1 rules 6–7, Q-S5-9 (b) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, at `1b8601344`).
 
