@@ -24,7 +24,13 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-11-30, EKS): EKS-110 ACCEPTED; PBDIGIT-434 ACCEPTED (CURRENT for EKS)
+## 📍 UPDATE (2026-12-01, EKS): EKS-99 Q1 revision 3.1 awaiting the Principal's decision; gap consolidation delivered (CURRENT for EKS)
+- **EKS-117 ACCEPTED** (2026-11-30).
+- **EKS-99 Q1:** decision document **revision 3.1** (`fe6188003`, `docs/eks/architecture/brainstorming/20261201-0645-eks-99-q1-decision-document-revision-3-1-cap03-knowledge-curation.md`) awaits the Principal's decision on D-Q1-1 … D-Q1-8 and O-2/O-3. The Principal's review (2026-12-01): **stop document refinement and decide.** Nothing is ratified or implemented; no pilot.
+- **Gap consolidation and developer-value assessment** (`6c051cb8b`, `docs/eks/evaluation/20261201-0632-eks-gap-consolidation-and-developer-value-assessment.md`): register GR-01 … GR-26 and decisions P-1 … P-8. The top finding is **GR-23**: the SessionStart injection is about 985 KB, truncated to 2 KB, with no backlog item; it is platform-owned. GR-26 (the architecture-style question) is routed to the PublicDigit lane.
+- **Next:** the Principal decides EKS-99 Q1 and P-1 … P-8. No EKS implementation is authorised.
+
+## 📍 UPDATE (2026-11-30, EKS): EKS-110 ACCEPTED; PBDIGIT-434 ACCEPTED (superseded by the entry above)
 - **PBDIGIT-434 ACCEPTED by the Principal (2026-11-30)**, after records correction 2. The bullets below describe the state before acceptance. **Next: the Organisation knowledge-package pilot.**
 - **EKS-110 ACCEPTED and CLOSED.** The briefing delivers the operative rule:
   - per-clause provenance;
