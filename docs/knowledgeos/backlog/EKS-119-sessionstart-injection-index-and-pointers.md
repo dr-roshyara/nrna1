@@ -8,10 +8,11 @@
 - **Owner:** platform: CAP-01 Context Bootstrap & Rehydration, BC-6 Session Continuity (capability map v2), asset AST-002 (`.claude/scripts/inject-context.sh`). **Not an EKS mechanism.** It is filed in this backlog because this is the platform's backlog.
 - **Class:** platform repair (design note only at this stage).
 - **Design note:** `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md`.
-- **Status (2026-12-01):** **DESIGN ACCEPTED; IMPLEMENTATION PLAN PREPARED, awaiting Principal approval.**
+- **Status (2026-12-01):** **IMPLEMENTED (`3793e1bad`, corrections `eccfbb8aa`); review ACCEPT WITH CHANGES, focused re-check ACCEPT WITH CHANGES; awaiting Principal acceptance.** Live output 5,536 B (was 1,007,948 B); budget 6,900 B measured. *Superseded:* DESIGN ACCEPTED; IMPLEMENTATION PLAN PREPARED.
   - **Principal decisions:** Q-1 approve (A1 + A2, design revision 2); Q-2 defer (D-1, D-2); Q-3 implementation-plan preparation only; Q-4 not now.
   - **Plan:** `docs/plans/20261201-0716-sessionstart-injection-repair-implementation-plan.md` (R1).
-  - **Implementation, tests and M-1/M-2 are NOT authorised** until the plan is approved.
+  - **Plan approved** by the Principal ("EKS-119 plan approved · margin ≥ 25% accepted"); execution commission with the developer guide deferred. Implemented within that scope.
+  - **Recorded, not done:** the deferred developer guide; follow-up candidates N-1 (symlinked directory on the plan path) and N-2 (parse-error test discrimination); deviations 7(a)/(b); the unused budget.
   - No content may be deleted or relocated.
   - No CAP-01 or platform redesign.
 

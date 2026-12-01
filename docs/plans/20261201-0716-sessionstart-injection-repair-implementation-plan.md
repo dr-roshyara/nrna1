@@ -204,7 +204,13 @@ Only step 1 is authorised.
   - regression: **143 passed**;
   - live output: **5,536 B**, valid UTF-8;
   - context files, `settings.json` and `CLAUDE.md` unchanged.
-- Next: the focused re-check (the one allowed), then return to the Principal for acceptance (step 11).
+- 2026-12-01: **focused re-check: ACCEPT WITH CHANGES**, "ready for the Principal's acceptance" (`docs/eks/evaluation/20261201-eks-119-correction-focused-recheck.md`, sha256 `8ae0c811eb49…`). It confirmed 143 passed, 5,536 B valid UTF-8, the RED claim (9 failed / 33 passed on `3793e1bad`), and the scope.
+- **Known limitations, recorded and not corrected** (the one correction cycle is used; a follow-up needs a new authorisation):
+  - **N-1 (minor):** a symlinked *directory* on the plan path (`docs/plans/sub → outside`, or `docs/plans` itself) passes the symlink check, which tests only the last part of the path. Risk is low: the path is declared by the repository, and the script only reads. Fix candidate: `realpath` under the repository root.
+  - **N-2 (minor):** `test_t6_parse_error_isolated` does not tell the old and new versions apart. Fix candidate: a fake `awk` that fails only on `index_of`'s program.
+  - **N-3 (cosmetic):** `utf8cut` can drop one complete final character; the output is always valid.
+  - Also carried: deviations 7(a) and 7(b), and the unused budget (row 9).
+- Next: **step 11, Principal acceptance.** Then step 12 (O-1, one week), the deferred developer guide, and a follow-up candidate for N-1 and N-2.
 
 ## 11. Open questions
 - none at approval.
