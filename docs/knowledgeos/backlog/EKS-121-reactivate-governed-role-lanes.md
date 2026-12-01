@@ -56,6 +56,10 @@ Recorded values (the first lane only, to prove the reactivation before the other
 `php .claude/scripts/session-bootstrap.php --process-label=GE-1 --work-item=EKS-SELF-ENG-001 --scope="read-only review"`.
 Expected: `RESOLVED`, operable, role `governance`, `authorized_to_act: true`.
 
+## Correction (2026-12-01): what the identity check proves
+- The negative test showed that a session with a **different** label is refused. It does **not** show that a session cannot claim `GE-1`: the process label is **self-declared** (as the August records also note), so any session declaring `GE-1` resolves.
+- The protection is therefore the **narrow scope** (`read-only review`; a wider scope is refused) and the cited Principal act, not identity verification. The earlier statement "no session can take the role by claiming it" (EKS session, in chat) overstated this.
+
 ## Exclusions
 - changing `workflow-state.php`, `session-bootstrap.php`, their tests or the role skills;
 - tracking `.claude/runtime/` in git (a separate decision, if wanted);
