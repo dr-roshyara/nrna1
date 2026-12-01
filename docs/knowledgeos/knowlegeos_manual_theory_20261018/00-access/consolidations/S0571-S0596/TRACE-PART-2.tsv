@@ -1,0 +1,52 @@
+ID	severity	reviewer_report_ref	integration_ref	source_location	book_location	disposition	proposal_ref	R3_lines
+C-02+C-03=F-06	normal	REPORT-C §2 C-02,C-03; REPORT-C2 §2 F-06	§2; §4; §6	S0572 L84, L95	§8.151 L53, L54; L1; L9	APPLY	SP-PART-2 §1 C-02	index L166; map L325; 08.SUMMARY L304; 08.152:65 (F-10); claim cites 08.152:54,:76 08.153:56,:57,:76 08.154:48 08.155:43 no change
+C-16=F-01	normal (C2 high)	REPORT-C §2 C-16; REPORT-C2 §2 F-01	§2; §3; §4	S0573 L46-62, L1150-1163; S0574 L142, L379	§8.151 L35, L46, L54, L92	DOWNGRADED-APPLY	SP-PART-2 §1 C-16	header L53, index L166, map L325 stay true
+C-01	normal (C high)	REPORT-C §2 C-01	§2; §4; §5	S0572 L1002-1006	§8.151 L53, L59	DOWNGRADED-APPLY	SP-PART-2 §1 C-01	claim cites 08.152:54,:76 08.153:56,:57,:76 08.154:48 08.155:43 not affected; index L166 map L325 not affected
+C-07=F-05a (§8.151)	normal	REPORT-C §2 C-07; REPORT-C2 §2 F-05	§2; §6	—	§8.151 L49	APPLY-MODIFIED	SP-PART-2 §1 C-07 §8.151	none
+C-07=F-05b (§8.153)	normal	REPORT-C §2 C-07; REPORT-C2 §2 F-05	§2	—	§8.153 L43	APPLY-MODIFIED	SP-PART-2 §1 C-07 §8.153	none
+F-05c (administration point)	—	REPORT-C2 §2 F-05	§2	—	§8.153 L43, L61	REJECTED	SP-PART-2 §2	—
+F-02	normal	REPORT-C2 §2 F-02	§2; §9	S0572 L44-47; S0573 L251-257	§8.151 L49	APPLY	SP-PART-2 §1 F-02+C-19	map L325 stays; block 11 preface (INT-02)
+C-19	normal	REPORT-C §2 C-19	§2; §4	—	§8.151 L43	APPLY	SP-PART-2 §1 F-02+C-19	map L325 stays; block 11 preface (INT-02)
+C-18	normal	REPORT-C §2 C-18	§2	S0572 L405, L432	§8.151 L30	APPLY	SP-PART-2 §1 C-18	none
+C-04	normal	REPORT-C §2 C-04	§2; §3; §4	—	§8.151 L63, L65, L11, L111, L1	APPLY	SP-PART-2 §1 C-04	index L166; map L325; 08.SUMMARY L306 same; 08.153:48,:56,:83 08.154:48 stay
+F-13	normal	REPORT-C2 §2 F-13	§2; §12	S0573 L171, L1309-1312	§8.151 L65	APPLY	SP-PART-2 §1 F-13	none
+C-05	normal	REPORT-C §2 C-05	§2; §13 14c(a)	—	§8.151 L72 (a); L110	APPLY	SP-PART-2 §1 C-05	none
+INT-01	normal	integration only	§2; §13 14c(b)	S0573 L967-981 (as the section cites)	§8.151 L72 (b)	APPLY	SP-PART-2 §1 INT-01	none
+C-06	normal	REPORT-C §2 C-06	§2	—	§8.151 L84	APPLY	SP-PART-2 §1 C-06	08.153:81 not affected
+F-12	normal	REPORT-C2 §2 F-12	§2; §12	S0574 L336, L342	§8.151 L80	APPLY-MODIFIED	SP-PART-2 §1 F-12	none
+C-14a=F-17 (§8.151 roles)	normal	REPORT-C §2 C-14; REPORT-C2 §2 F-17	§2	—	§8.151 L63, L75	APPLY-MODIFIED	SP-PART-2 §1 C-14 §8.151	08.SUMMARY block 11 role marks
+C-14b (§8.152 Ded label)	normal	REPORT-C §2 C-14	§2	—	§8.152 L43	APPLY	SP-PART-2 §1 C-14 Ded	none
+C-14c=F-17 (§8.153 roles)	normal	REPORT-C §2 C-14; REPORT-C2 §2 F-17	§2	—	§8.153 L47	APPLY-MODIFIED	SP-PART-2 §1 C-14 §8.153	none
+F-17 retag to application	—	REPORT-C2 §2 F-17	§2	—	§8.151 C2; §8.153 C1	REJECTED	SP-PART-2 §2	—
+C-14d (criteria slot)	—	REPORT-C §2 C-14	§2	—	ROLE-CLASSIFICATION-PROPOSAL §2	OPEN	SP-PART-2 §3 item 1	—
+C-10	normal	REPORT-C §2 C-10	§2	S0575 L369; S0576 L808-816	§8.152 L46	APPLY	SP-PART-2 §1 C-10	.6 L84 stays
+C-09	normal	REPORT-C §2 C-09	§2; §4	—	§8.152 L50, L43, L1	APPLY	SP-PART-2 §1 C-09	index L167; map L326 same; .1 L11 stays; 08.153:47,:52,:58 stay
+C-08=F-07	normal	REPORT-C §2 C-08; REPORT-C2 §2 F-07	§2; §8	—	§8.152 L54	APPLY	SP-PART-2 §1 C-08	inbound to §8.152 C1 no change
+F-10	normal	REPORT-C2 §2 F-10	§2	S0577 L279-284	§8.152 L65	APPLY-MODIFIED	SP-PART-2 §1 F-10	inbound to §8.152 C2 no change
+C-11=F-03a (S0575-S0576)	normal	REPORT-C §2 C-11; REPORT-C2 §2 F-03; REPORT-G drift	§2; §4	S0575 L5; S0576 L1-8; C158 inventory L185	§8.152 L39	APPLY	SP-PART-2 §1 C-11	map L326 same; 08.154:44 stays; block 11 preface (INT-02)
+F-03b (S0578, S0581)	normal	REPORT-C2 §2 F-03	§2	S0581 L1-9	§8.153 L43	APPLY-MODIFIED	SP-PART-2 §1 F-03 S0578/S0581	map L327 stays
+C-12	normal	REPORT-C §2 C-12	§2	—	§8.153 L47	APPLY	SP-PART-2 §1 C-12	08.154:48-57 not affected
+C-13	normal	REPORT-C §2 C-13	§2	S0581 L1170-1180	§8.153 L56	APPLY	SP-PART-2 §1 C-13	08.154:48 not affected
+F-16a (History's test)	normal	REPORT-C2 §2 F-16	§2	S0581 L278-284	§8.153 L51	APPLY-MODIFIED	SP-PART-2 §1 F-16	index L168; map L327; .6 L88; block 11 stay
+F-16b (for every X)	—	REPORT-C2 §2 F-16	§2	—	§8.153 L51	REJECTED	SP-PART-2 §2	—
+C-15=F-15	normal (C high)	REPORT-C §2 C-15; REPORT-C2 §2 F-15	§2; §3; §4	S0581 L197-238	§8.153 L47; new bullet after L55	DOWNGRADED-APPLY	SP-PART-2 §1 C-15	map L327 optional, not proposed; index L168 and 08.154:48,:52,:56,:57 not affected
+C-22	normal	REPORT-C §2 C-22	§2	—	§8.153 L61, L65	APPLY	SP-PART-2 §1 C-22	none
+F-14	normal	REPORT-C2 §2 F-14	§2	S0580 L154-157; S0582 L107	§8.153 L32, L65, L69	APPLY	SP-PART-2 §1 F-14	08.155:42,:45; map L327 no change
+F-08 (+D2-18 block 11)	normal	REPORT-C2 §2 F-08; REPORT-D2 §2 D2-18	§2; §3; §4	—	§8.151 L1; index L166; map L325; 08.SUMMARY L306	APPLY	SP-PART-2 §1 F-08	these four only
+F-09a (map in form)	normal	REPORT-C2 §2 F-09; REPORT-C §5	§2	—	map L326	APPLY-MODIFIED	SP-PART-2 §1 F-09a	none
+F-09b (in part)	—	REPORT-C2 §2 F-09	§2	—	§8.152 L43; index L167; map L326	REJECTED	SP-PART-2 §2	—
+INT-02	normal	integration only	§2; §4	—	08.SUMMARY L299	APPLY	SP-PART-2 §1 Block 11	block 11 only
+D-14a (§8.151 bullet 3)	normal	REPORT-D §2 D-14	§2	—	08.SUMMARY L306	APPLY	SP-PART-2 §1 Block 11	part 3 must not duplicate
+D-14b (§8.153 bullet)	normal	REPORT-D §2 D-14	§2	—	08.SUMMARY L312	APPLY	SP-PART-2 §1 Block 11	part 3 must not duplicate
+D-14c-part2 (role marks §8.151-§8.153)	normal	REPORT-D §2 D-14	§2	—	08.SUMMARY L305, L306, L309, L312	APPLY	SP-PART-2 §1 Block 11	part 3 keeps §8.154-§8.155 bullets
+C-17	normal	REPORT-C §2 C-17	§2	—	08.99 L249	APPLY-MODIFIED	SP-PART-2 §1 C-17 (annotation, ES-004.3)	none
+C-20	—	REPORT-C §2 C-20	§2	—	§8.151 L1; §8.153 L1	REJECTED	SP-PART-2 §2	—
+C-21	—	REPORT-C §2 C-21	§2	—	§8.151-§8.153 L5; index L167-168	REJECTED	SP-PART-2 §2	—
+F-04	—	REPORT-C2 §2 F-04	§2	—	map L325	REJECTED	SP-PART-2 §2	—
+F-11a	—	REPORT-C2 §2 F-11	§2; §3	—	§8.151 L75	REJECTED	SP-PART-2 §2	—
+F-11b	—	REPORT-C2 §2 F-11	§2; §3	—	§8.152 L56	REJECTED	SP-PART-2 §2	—
+F-11c	—	REPORT-C2 §2 F-11	§2	—	§8.153 L63	REJECTED	SP-PART-2 §2	—
+F-11d	—	REPORT-C2 §2 F-11	§2	—	§8.151 L63, L72	REJECTED	SP-PART-2 §2	—
+C2-V-flags	—	REPORT-C2 §6 Part A	§3; §8	—	§8.151 C3; §8.152 C1, C2; §8.153 C1	NO-CHANGE	SP-PART-2 §2	—
+C2-coverage-minor	—	REPORT-C §3; REPORT-C2 §3	§10	S0572, S0573, S0575, S0577, S0580, S0582	—	NO-CHANGE	SP-PART-2 §2	—
+C2-per-source-form risk	—	REPORT-C2 §4	§10	S0574 L66; S0572 L3; S0573 L1337	§8.151.2	OPEN	SP-PART-2 §3 item 2	—
