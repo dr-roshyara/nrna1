@@ -5,3 +5,8 @@ step1	dispatch	2026-12-01T18:03:01Z
 reading	last close (READ-LOG, S0582)	2026-12-01T18:04:19Z
 step1	inventory received and saved (draft already written)	2026-12-01T18:06:52Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:07:05Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:25:20Z
+step2	brief corrected (C157, C158 changes; R3; order) and dispatched	2026-12-01T18:25:21Z
+step2	report received and saved	2026-12-01T18:35:58Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:37:33Z
+settle	settlement written; checks regenerated	2026-12-01T18:37:33Z
