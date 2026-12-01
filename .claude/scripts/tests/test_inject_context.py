@@ -336,6 +336,63 @@ def test_t4e6_symlinked_plan_rejected(tmp_path):
     assert "OUTSIDE-MARKER" not in out
 
 
+# EKS-120 N-1: containment is checked on the fully resolved path, not only the last component.
+def _outside_plan_dir(tmp_path: Path) -> Path:
+    d = tmp_path / "outside"
+    d.mkdir()
+    (d / "x.md").write_text("OUTSIDE-MARKER\n", encoding="utf-8")
+    return d
+
+
+def test_t4e7_symlinked_subdirectory_outside_repo_rejected(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/sub/x.md\n"})
+    (root / "docs" / "plans" / "sub").symlink_to(_outside_plan_dir(tmp_path))
+    rc, out, _ = run(root)
+    assert rc == 0
+    assert "active plan: declared plan path not supported (outside the repository): docs/plans/sub/x.md" in out
+    assert "OUTSIDE-MARKER" not in out
+
+
+def test_t4e8_symlinked_docs_plans_outside_repo_rejected(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/x.md\n"})
+    (root / "docs" / "plans").rmdir()
+    (root / "docs" / "plans").symlink_to(_outside_plan_dir(tmp_path))
+    rc, out, _ = run(root)
+    assert rc == 0
+    assert "active plan: declared plan path not supported (outside the repository): docs/plans/x.md" in out
+    assert "OUTSIDE-MARKER" not in out
+
+
+def test_t4e9_symlinked_claude_plans_outside_repo_rejected(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: .claude/plans/x.md\n"})
+    (root / ".claude" / "plans").rmdir()
+    (root / ".claude" / "plans").symlink_to(_outside_plan_dir(tmp_path))
+    rc, out, _ = run(root)
+    assert rc == 0
+    assert "active plan: declared plan path not supported (outside the repository): .claude/plans/x.md" in out
+    assert "OUTSIDE-MARKER" not in out
+
+
+def test_t4e11_plans_dir_linked_elsewhere_inside_repo_rejected_with_true_reason(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/x.md\n",
+                                "other/x.md": "OTHER-MARKER\n"})
+    (root / "docs" / "plans").rmdir()
+    (root / "docs" / "plans").symlink_to(root / "other")
+    rc, out, _ = run(root)
+    assert ("active plan: declared plan path not supported (resolves outside docs/plans/ and .claude/plans/): "
+            "docs/plans/x.md") in out
+    assert "outside the repository" not in out
+    assert "OTHER-MARKER" not in out
+
+
+def test_t4e10_real_subdirectory_inside_plans_still_accepted(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/sub/x.md\n",
+                                "docs/plans/sub/x.md": "# Sub plan\nINSIDE-MARKER\n"})
+    rc, out, _ = run(root)
+    assert "active plan: docs/plans/sub/x.md (declared in .claude/CONTEXT.md" in out
+    assert "INSIDE-MARKER" in out
+
+
 def test_t4f_prose_mention_is_not_a_declaration(tmp_path):
     root = make_repo(tmp_path, {
         ".claude/CONTEXT.md": "# C\nsee plan `.claude/plans/old.md` for history\n",
@@ -447,7 +504,12 @@ def test_t6_parse_error_isolated(tmp_path):
     d = tmp_path / "fakebin"
     d.mkdir()
     fake = d / "awk"
-    fake.write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in *CONTEXT-publicdigit.md) exit 2;; esac; done\n'
+    # EKS-120 N-2: fail ONLY index_of's program ("Headings (file order") on CONTEXT-publicdigit.md, so
+    # cap() and the other parts run normally. The old pipeline `index_of | cap || …` hides this failure.
+    fake.write_text('#!/bin/sh\nprog=0; pd=0\n'
+                    'for a in "$@"; do case "$a" in *"Headings (file order"*) prog=1;; '
+                    '*CONTEXT-publicdigit.md) pd=1;; esac; done\n'
+                    '[ "$prog$pd" = 11 ] && exit 2\n'
                     f'exec {real_awk} "$@"\n', encoding="utf-8")
     fake.chmod(0o755)
     root = make_repo(tmp_path)

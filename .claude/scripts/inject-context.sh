@@ -128,6 +128,16 @@ plan_part() { # BYTES
     *) echo "active plan: declared plan path not supported: $decl"; return ;;
   esac
   if [ -L "$decl" ]; then echo "active plan: declared plan path not supported (symlink): $decl"; return; fi
+  # EKS-120 N-1: resolve every directory component (builtins only) and require the result to lie in
+  # the repository's own docs/plans/ or .claude/plans/. Catches symlinked subdirectories and plan dirs.
+  if [ -d "${decl%/*}" ]; then
+    rroot=$(pwd -P); rdir=$(cd -P -- "${decl%/*}" 2>/dev/null && pwd -P) || rdir=""
+    case "$rdir/" in
+      "$rroot"/docs/plans/*|"$rroot"/.claude/plans/*) ;;
+      "$rroot"/*) echo "active plan: declared plan path not supported (resolves outside docs/plans/ and .claude/plans/): $decl"; return ;;
+      *) echo "active plan: declared plan path not supported (outside the repository): $decl"; return ;;
+    esac
+  fi
   if [ -f "$decl" ] && [ -r "$decl" ]; then
     echo "active plan: $decl (declared in .claude/CONTEXT.md; first lines below)"
     head -n 40 "$decl" | cap "$1" "$decl"

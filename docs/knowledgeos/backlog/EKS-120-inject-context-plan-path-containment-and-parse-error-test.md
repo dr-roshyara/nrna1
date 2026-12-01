@@ -6,7 +6,17 @@
   - the focused re-check `docs/eks/evaluation/20261201-eks-119-correction-focused-recheck.md` (N-1, N-2).
 - **Owner:** platform (CAP-01, asset AST-002 `.claude/scripts/inject-context.sh`).
 - **Class:** platform repair (R1, the same paths as EKS-119).
-- **Status:** **PREPARED, NOT authorised.** EKS-119 is accepted and closed; this item does not reopen it.
+- **Status (2026-12-01):** **IMPLEMENTED, awaiting Principal review** (authorised by the Principal: "work for eks-120"; risk tier R1, EP-01-Light, this item serving as the plan). EKS-119 is accepted and closed; this item does not reopen it.
+  *Superseded:* PREPARED, NOT authorised.
+
+## Implementation record (2026-12-01)
+- **Change:** `plan_part()` in `inject-context.sh` (+10 lines). After the existing last-component symlink check, it resolves the plan's directory with the shell builtins `cd -P` and `pwd -P` (no new tool dependency, so it still works where `realpath` is absent) and requires it to lie under the physical repository root's `docs/plans/` or `.claude/plans/`.
+- **Messages:** `… not supported (outside the repository): <path>` as specified. **Deviation, stated:** when the path resolves *inside* the repository but outside both plan directories (e.g. `docs/plans` linked to `other/`), the message is `… not supported (resolves outside docs/plans/ and .claude/plans/): <path>`, because "outside the repository" would be false there. The path is rejected either way.
+- **Tests (RED first):** new T-4e7 (symlinked subdirectory), T-4e8 (symlinked `docs/plans`), T-4e9 (symlinked `.claude/plans`), T-4e11 (plans dir linked elsewhere inside the repository), T-4e10 (a real subdirectory is still accepted). Revised `test_t6_parse_error_isolated`: the fake `awk` fails only for `index_of`'s program (text `Headings (file order`, present in both versions) on `CONTEXT-publicdigit.md`.
+  - **RED evidence:** T-4e7/8/9/11 fail on the accepted `eccfbb8aa` (4 failed, 43 passed). The revised parse-error test fails on `3793e1bad` for the right reason: no "parse error" line, because `index_of | cap || …` hides the failure.
+  - **GREEN:** `python3 -m pytest .claude/scripts/tests` gives 148 passed (143 + 5 new). Live output 5,543 B, valid UTF-8.
+- **Extra probes (scratchpad):** a symlinked whole `docs/` directory is rejected; a declared path whose directory does not exist still gives "declared plan not found or unreadable".
+- **Scope:** only `inject-context.sh` and `test_inject_context.py`, plus this record, the index row and the session log. Not propagated to the seven worktrees: that needs a separate act (the EKS-119 propagation covered the accepted version only).
 
 ## Problem (evidence [V], from the re-check)
 - **N-1.**
