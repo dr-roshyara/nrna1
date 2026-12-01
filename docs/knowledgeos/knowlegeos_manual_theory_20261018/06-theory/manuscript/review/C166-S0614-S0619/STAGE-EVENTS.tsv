@@ -1,0 +1,9 @@
+stage	event	utc
+w10	W10 dependency record written	2026-12-01T23:37:30Z
+reading	start S0614–S0616 (START-TIMES.tsv)	2026-12-01T23:37:31Z
+reading	start S0617–S0619 recorded AFTER they were read (deviation: the start was recorded for S0614–S0616 only; see WINDOW-NOTES)	2026-12-01T23:37:52Z
+reading	last close (READ-LOG, S0619)	2026-12-01T23:38:08Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:49:56Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:50:20Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:50:40Z
+draft	draft §8.160 written and checked; committed before step 1 (commit in the next line)	2026-12-01T23:51:07Z
