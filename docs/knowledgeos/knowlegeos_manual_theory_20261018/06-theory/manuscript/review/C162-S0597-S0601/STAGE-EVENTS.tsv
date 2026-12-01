@@ -5,3 +5,10 @@ reading	last close (READ-LOG, S0601)	2026-12-01T23:04:01Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:11:03Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:11:34Z
 draft	draft §8.156 written and checked; committed before step 1 is dispatched (commit in the next line)	2026-12-01T23:12:11Z
+draft	draft committed (a8008c9f0); step 1 not yet dispatched	2026-12-01T23:12:19Z
+step1	dispatch W1 (after the draft commit a8008c9f0)	2026-12-01T23:12:49Z
+step1	W1 inventory received and saved (sha256 at receipt)	2026-12-01T23:14:40Z
+step2	brief W1 corrected to v1.5 by hand (changes in full: consolidation S0571–S0596 settlement) and dispatched	2026-12-01T23:15:33Z
+step2	W1 review report received and saved (sha256 at receipt; 15 findings, 3 high)	2026-12-01T23:23:33Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:26:23Z
+settle	settlement written; §8.156 v2, index, map, TODO, 08.99	2026-12-01T23:27:19Z

@@ -5,3 +5,7 @@ reading	last close (READ-LOG, S0602)	2026-12-01T23:13:33Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:17:40Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:18:02Z
 draft	draft §8.157 written and checked; committed before step 1 (commit in the next line)	2026-12-01T23:18:19Z
+draft	draft committed (b061b31f1); step 1 not yet dispatched	2026-12-01T23:18:20Z
+step1	dispatch W1 (after the draft commit b061b31f1)	2026-12-01T23:18:37Z
+step1	W1 inventory received and saved (sha256 at receipt b5cca9af…; reviewer reports its allowed-list grep refused, check not re-run)	2026-12-01T23:21:02Z
+step1	Professor re-ran the targeted allowed-list check the reviewer could not: EXTRACTION-LEDGER.md present (1 line)	2026-12-01T23:21:17Z
