@@ -36,8 +36,11 @@ use Illuminate\Database\Connection;
 final class PostgresSessionImportLock implements ImportLock
 {
     private const KEY = 'WITH k AS (SELECT hashtextextended(?, 0) AS v) ';
+    // S5S3-5 (D-462): only an EXCLUSIVE lock counts — a shared lock on the same key (pg_advisory_lock_shared, mode
+    // 'ShareLock') never proves ownership. (A transaction-level EXCLUSIVE lock is also 'ExclusiveLock'; held by this
+    // backend it still excludes every other session for as long as the protecting transaction lasts.)
     private const HELD_HERE = "EXISTS (SELECT 1 FROM pg_locks l WHERE l.locktype = 'advisory' AND l.granted AND l.pid = pg_backend_pid()
-        AND l.database = (SELECT d.oid FROM pg_database d WHERE d.datname = current_database())
+        AND l.mode = 'ExclusiveLock' AND l.database = (SELECT d.oid FROM pg_database d WHERE d.datname = current_database())
         AND l.classid = ((k.v >> 32) & 4294967295)::oid AND l.objid = (k.v & 4294967295)::oid AND l.objsubid = 1)";
 
     public function __construct(private readonly RoutedOrganisationConnection $connections)
@@ -50,8 +53,9 @@ final class PostgresSessionImportLock implements ImportLock
         if ($db->transactionLevel() > 0) {
             throw new \LogicException('The S-5 run lock is a session lock and is taken outside any transaction (plan Rev 2.1 §6.2).');
         }
+        // S5S3-4 (D-462): on the WRITE connection (useReadPdo false) — the proof always runs there, inside a transaction
         $ok = (bool) $db->selectOne(self::KEY . 'SELECT CASE WHEN ' . self::HELD_HERE . ' THEN false ELSE pg_try_advisory_lock(k.v) END AS ok FROM k',
-            [self::keyName($organisation, $package)])->ok;
+            [self::keyName($organisation, $package)], false)->ok;
 
         return $ok ? new ImportLease($organisation, $package) : null;
     }
@@ -77,6 +81,12 @@ final class PostgresSessionImportLock implements ImportLock
                 throw new ImportLockLost("The executing session does not hold the run lock of package '{$lease->package}'; nothing was done.");
             }
             $result = $operation();
+            if ($db->transactionLevel() !== 1) {
+                // S5S3-2 (D-461): the operation committed, rolled back or nested the protected transaction — its later
+                // statements may have run OUTSIDE the proof (where Laravel reconnects silently); never report success
+                throw new \LogicException('A protected S-5 operation must leave exactly its own transaction open (level ' . $db->transactionLevel()
+                    . ' found); nothing is reported as done.');
+            }
             $db->commit();
 
             return $result;
@@ -90,7 +100,7 @@ final class PostgresSessionImportLock implements ImportLock
     {
         $db = $this->connections->connectionFor($lease->organisation);
         try {
-            $ok = (bool) $db->selectOne('SELECT pg_advisory_unlock(hashtextextended(?, 0)) AS ok', [self::keyName($lease->organisation, $lease->package)])->ok;
+            $ok = (bool) $db->selectOne('SELECT pg_advisory_unlock(hashtextextended(?, 0)) AS ok', [self::keyName($lease->organisation, $lease->package)], false)->ok;   // write connection (S5S3-4)
         } catch (\Throwable) {
             $db->disconnect();   // unverifiable: end the session, PostgreSQL frees its locks
 
@@ -106,7 +116,7 @@ final class PostgresSessionImportLock implements ImportLock
             return;
         }
         try {
-            $db->rollBack();
+            $db->rollBack(0);   // EVERY level, including one an operation left open (S5S3-2)
         } catch (\Throwable) {
             $db->disconnect();   // unknown transaction state: end the session (this also resets Laravel's transaction count)
         }

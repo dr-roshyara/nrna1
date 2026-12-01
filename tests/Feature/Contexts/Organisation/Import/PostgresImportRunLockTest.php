@@ -428,6 +428,143 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
             array_map(static fn ($r) => [$r->state, $r->reason], $runs));
     }
 
+    // ---- D-461 / D-462 follow-up (independent review S5S3-1 … S5S3-5) ------------------------------------------------
+
+    /** S5S3-1: the lock of one package never ends a run of another package (CAS scoped to the lease's package). */
+    public function test_a_lease_of_one_package_cannot_end_a_running_run_of_another_package(): void
+    {
+        $lockTwo = $this->lockTwo();
+        $leaseTwo = $lockTwo->acquire(self::org(self::A), 'pkg-2');
+        $runOfPkg2 = (new ImportRunLifecycle($lockTwo, new RoutedImportRunStore($this->routedTo($this->processTwo()))))
+            ->open($leaseTwo, RunState::Running, null);
+
+        $leaseOne = app(ImportLock::class)->acquire(self::org(self::A), 'pkg-1');
+        self::assertFalse($this->lifecycle()->end($leaseOne, $runOfPkg2, RunState::Completed, null), "pkg-1's lock ended pkg-2's run");
+
+        $states = array_map(static fn ($r) => $r->state, app(ImportRunStore::class)->runs(self::org(self::A), 'pkg-2'));
+        self::assertSame([RunState::Running], $states, "pkg-2's run is untouched");
+    }
+
+    /** S5S3-2: an operation that ends the protected transaction itself is refused — nothing is reported as success. */
+    public function test_an_operation_that_ends_the_protected_transaction_itself_is_refused(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        foreach (['commit' => fn () => $this->db(self::A)->commit(), 'rollBack' => fn () => $this->db(self::A)->rollBack()] as $how => $end) {
+            try {
+                $lock->protect($lease, $end);
+                self::fail("an operation that called {$how}() was reported as a protected success");
+            } catch (\LogicException $e) {
+                self::assertStringContainsString('exactly its own transaction', $e->getMessage());
+            }
+            self::assertSame(0, $this->db(self::A)->transactionLevel(), "{$how}: no transaction left open");
+        }
+    }
+
+    /** S5S3-2: an operation that leaves a nested transaction open is rolled back COMPLETELY and refused. */
+    public function test_an_operation_that_leaves_a_nested_transaction_open_is_rolled_back_and_refused(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        try {
+            $lock->protect($lease, function () {
+                $this->db(self::A)->beginTransaction();
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+            });
+            self::fail('an operation that left a nested transaction open was reported as a protected success');
+        } catch (\LogicException $e) {
+            self::assertStringContainsString('exactly its own transaction', $e->getMessage());
+        }
+        self::assertSame(0, $this->db(self::A)->transactionLevel());
+        self::assertSame(0, $this->runRows(), 'the write inside the left-open level was rolled back');
+        self::assertSame([$this->pidOf($this->db(self::A))], $this->holders($this->expectedKey(self::A, 'pkg-1')), 'the lock is still held');
+    }
+
+    /** S5S3-3: an ownership proof that ERRORS is never taken as ownership. */
+    public function test_an_errored_ownership_proof_is_lock_lost_and_nothing_runs(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        $this->db(self::A)->beforeExecuting(static function (string $sql): void {
+            if (str_contains($sql, 'pg_locks')) {
+                throw new \RuntimeException('planted: the ownership proof cannot be executed');
+            }
+        });
+        $ran = false;
+        try {
+            $lock->protect($lease, function () use (&$ran) {
+                $ran = true;
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+            });
+            self::fail('an errored proof authorised the operation');
+        } catch (ImportLockLost $e) {
+            self::assertStringContainsString('planted: the ownership proof', $e->getPrevious()?->getMessage() ?? '');
+        }
+        self::assertFalse($ran);
+        self::assertSame(0, $this->db(self::A)->transactionLevel());
+        self::assertSame(0, $this->runRows());
+    }
+
+    /** S5S3-3: a BEGIN that fails is lock lost — the operation never runs outside a proven transaction. */
+    public function test_a_failed_begin_is_lock_lost_and_nothing_runs(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        $this->db(self::A)->setPdo(new class('sqlite::memory:') extends \PDO {
+            public function beginTransaction(): bool
+            {
+                throw new \PDOException('planted: BEGIN refused');
+            }
+        });
+        $ran = false;
+        try {
+            $lock->protect($lease, function () use (&$ran) { $ran = true; });
+            self::fail('the operation ran although BEGIN failed');
+        } catch (ImportLockLost $e) {
+            self::assertStringContainsString('planted: BEGIN refused', $e->getPrevious()?->getMessage() ?? '');
+        }
+        self::assertFalse($ran);
+        self::assertSame(0, $this->db(self::A)->transactionLevel());
+        self::assertSame(0, $this->runRows());
+    }
+
+    /** S5S3-4: with a read/write split configured, the lock is taken, proven and released on the WRITE connection. */
+    public function test_the_lock_uses_the_write_connection_when_a_read_connection_exists(): void
+    {
+        $config = $this->db(self::A)->getConfig();
+        unset($config['name']);
+        $config['read'] = ['host' => [$config['host']]];
+        $config['write'] = ['host' => [$config['host']]];
+        $config['sticky'] = false;
+        config(['database.connections.s5_split' => $config]);
+        DB::purge('s5_split');
+        $split = DB::connection('s5_split');
+        self::assertNotSame($split->getPdo(), $split->getReadPdo(), 'the test really has two backends');
+
+        $lock = new PostgresSessionImportLock($this->routedTo($split));
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        self::assertNotNull($lease);
+        $writer = (int) $split->selectOne('SELECT pg_backend_pid() AS p', [], false)->p;
+        self::assertSame([$writer], $this->holders($this->expectedKey(self::A, 'pkg-1')), 'held by the WRITE backend');
+        self::assertTrue($lock->protect($lease, fn () => true), 'the proof (on the writer) finds the lock');
+        self::assertSame(LockRelease::Released, $lock->release($lease));
+        self::assertSame([], $this->holders($this->expectedKey(self::A, 'pkg-1')));
+        DB::purge('s5_split');
+    }
+
+    /** S5S3-5: only the EXCLUSIVE session lock is ownership — a shared lock on the same key is not. */
+    public function test_a_shared_lock_on_the_key_is_not_ownership(): void
+    {
+        $db = $this->db(self::A);
+        $db->selectOne('SELECT pg_advisory_lock_shared(hashtextextended(?, 0))', [PostgresSessionImportLock::keyName(self::org(self::A), 'pkg-1')]);
+        try {
+            app(ImportLock::class)->protect(new ImportLease(self::org(self::A), 'pkg-1'), fn () => self::fail('a shared lock authorised a protected operation'));
+            self::fail('a shared lock was taken as ownership');
+        } catch (ImportLockLost) {
+        }
+        self::assertSame(0, $this->runRows());
+    }
+
     // ---- the database's own run rules -------------------------------------------------------------------------------
 
     public function test_the_database_keeps_run_history_append_only_and_allows_only_the_planned_transitions(): void

@@ -46,12 +46,12 @@ final class PostgresImportRunStore implements ImportRunStore
         )->run_id);
     }
 
-    public function end(TenantId $organisation, string $run, RunState $to, ?string $reason): bool
+    public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
         return $this->write(fn (): bool => $this->db->update(
             "UPDATE org_import_runs SET state = ?, reason = ?, ended_at = clock_timestamp()
-              WHERE organisation_id = ? AND run_id = ?::uuid AND state = 'running'",
-            [$to->value, $reason, $organisation->value(), $run],
+              WHERE organisation_id = ? AND package = ? AND run_id = ?::uuid AND state = 'running'",
+            [$to->value, $reason, $organisation->value(), $package, $run],
         ) === 1);
     }
 

@@ -1,7 +1,7 @@
 # 09: S-5 Step 3.3: the run lock, the ownership proof and the minimum run lifecycle
 
 > **Status:** Step 3.3 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under **D-460**. Development and test only.
-> - **Awaiting the Principal's Step 3.3 review.**
+> - **Accepted with conditions (D-461).** The conditions S5S3-1 to S5S3-3 and the accepted observations S5S3-4 to S5S3-8 (D-462) are closed by the follow-up described here (evidence 12). **Awaiting the follow-up's review.**
 > - Steps 3.4 and 3.5 are **not authorised by this step**.
 
 ## Purpose
@@ -50,8 +50,16 @@ if (!$held) throw new ImportLockLost(...);                // nothing ran
 $result = $operation();                                   // same transaction, same backend
 $db->commit();
 ```
-- **`HELD_HERE`** checks `pg_locks` for `locktype = 'advisory'`, `granted`, **`pid = pg_backend_pid()`**, this database, and `classid` / `objid` equal to the key's two 32-bit halves with `objsubid = 1`.
-- **On any exception,** the transaction is rolled back. If even the rollback fails, the session is closed, which also resets Laravel's transaction count.
+- **`HELD_HERE`** checks `pg_locks` for:
+  - `locktype = 'advisory'` and `granted`;
+  - **`pid = pg_backend_pid()`**;
+  - **`mode = 'ExclusiveLock'`** (S5S3-5: a shared lock on the key is not ownership);
+  - this database;
+  - `classid` / `objid` equal to the key's two 32-bit halves, with `objsubid = 1`.
+- **After the operation, `protect` requires `transactionLevel() === 1`** (S5S3-2, D-461). An operation that committed or rolled back the protected transaction, or left a nested level open, may have run statements outside the proof. That is refused with a `LogicException`, everything is rolled back, and nothing is reported as done.
+- **On any exception,** every level is rolled back (`rollBack(0)`). If even the rollback fails, the session is closed, which also resets Laravel's transaction count.
+- **`acquire` and `release` run on the WRITE connection** (`useReadPdo: false`; S5S3-4). Under a read/write split, the lock would otherwise sit on the reader while the proof runs on the writer.
+- **Ending a run is scoped to the lease's package** (`… AND package = ? AND run_id = ? AND state = 'running'`; S5S3-1, D-461). A run holding one package's lock can never end another package's run; a mismatch changes nothing and answers `false`, like a lost compare-and-set.
 - **`release`:** `pg_advisory_unlock` gives `Released` or `NotHeld`. After a lost session, the reconnected backend holds nothing, so another session's lock is never released. If the release statement itself fails, the session is disconnected and the result is `SessionEnded`: PostgreSQL frees every lock of an ended session.
 
 ### The run lifecycle
@@ -98,9 +106,13 @@ $result = $lifecycle->underLock($o, $package, function (ImportLease $lease) use 
 ## Pitfalls
 - **Never take or prove the lock inside an outer transaction.** `acquire` and `protect` refuse it (`LogicException`).
 - **Never prove ownership outside the protected write's transaction** (fault O3).
-- **A failed commit or rollback ends the session,** so the run loses its lock and stops. This fails safe and is disclosed.
-- **A lost COMMIT has an unknown outcome.** The lock was held for as long as that backend lived, so the invariant holds. The run treats it as a failure.
+- **Commit failures are not all alike (corrected by S5S3-7, D-462):**
+  - **A COMMIT refused by a live server** (e.g. a deferred constraint): the transaction is already over. `abandon`'s `rollBack(0)` is a no-op that resets Laravel's counter, and **the session and its lock survive**. The exception propagates; nothing was committed. (This is established from the Laravel 12 source, `ManagesTransactions::commit` / `performRollBack`, by the independent review. No test exercises it yet.)
+  - **A broken connection or a terminated backend:** the rollback throws, so `abandon` disconnects. The session is gone, PostgreSQL has released the lock (**lock loss by session termination**), and the next `protect` raises `ImportLockLost`.
+  - **An unknown COMMIT outcome** (the connection broke during COMMIT): the write may or may not be committed. The lock was held for as long as that backend lived, so the invariant holds. The run treats it as a failure; reconciliation belongs to Step 5's frozen intent.
+- **The release outcome is reported only on the normal path (S5S3-6).** When the body throws, `finally` still releases, but the exception propagates and the `LockRelease` value is not returned.
+- **`SessionEnded` frees every lock of that session,** including another package's lock held by the same PHP process. That run's next protected write gets `ImportLockLost`. This fails safe.
 - **A database error from a write on a dying session is `57P01` (Fatal) or class `08` (Transient).** Either way, the next protected operation is refused with `ImportLockLost`.
 - **The migration-set guard reads "FROM word" as a table name,** so the trigger's message avoids that wording. The guard was not changed.
 
-**Traceability:** PBDIGIT-433 · D-457, D-459, **D-460** (F4, F5, (a) to (c)) · plan §6.2, §7 · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/08…11`.
+**Traceability:** PBDIGIT-433 · D-457, D-459, **D-460** (F4, F5, (a) to (c)), **D-461, D-462** (review conditions and observations) · plan §6.2, §7 · review `docs/publicdigit/architecture/reviews/2026-11-30-pbdigit433-s5-step3-3-independent-review.md` · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/08…12`.

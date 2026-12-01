@@ -29,9 +29,9 @@ final class RoutedImportRunStore implements ImportRunStore
         return $this->on($organisation)->open($organisation, $package, $state, $reason);
     }
 
-    public function end(TenantId $organisation, string $run, RunState $to, ?string $reason): bool
+    public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
-        return $this->on($organisation)->end($organisation, $run, $to, $reason);
+        return $this->on($organisation)->end($organisation, $package, $run, $to, $reason);
     }
 
     public function runs(TenantId $organisation, string $package): array

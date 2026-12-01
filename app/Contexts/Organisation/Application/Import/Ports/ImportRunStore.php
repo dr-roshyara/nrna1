@@ -19,8 +19,11 @@ interface ImportRunStore
     /** Opens a run as `running` or `refused`; returns its id. */
     public function open(TenantId $organisation, string $package, RunState $state, ?string $reason): string;
 
-    /** Compare-and-set: true only if the run was still `running` and now is $to. */
-    public function end(TenantId $organisation, string $run, RunState $to, ?string $reason): bool;
+    /**
+     * Compare-and-set: true only if the run belongs to THIS package and was still `running`, and now is $to. A run of
+     * another package is never touched (S5S3-1, D-461): the caller holds the lock of $package only.
+     */
+    public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool;
 
     /** @return list<ImportRunRecord> in the order the runs were opened */
     public function runs(TenantId $organisation, string $package): array;

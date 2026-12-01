@@ -70,7 +70,8 @@ final readonly class ImportRunLifecycle
         }
         self::assertReason($to, $reason);
 
-        return $this->lock->protect($lease, fn (): bool => $this->runs->end($lease->organisation, $run, $to, $reason));
+        // S5S3-1 (D-461): scoped to the lease's package — the lock of one package never ends another package's run
+        return $this->lock->protect($lease, fn (): bool => $this->runs->end($lease->organisation, $lease->package, $run, $to, $reason));
     }
 
     private static function assertReason(RunState $state, ?string $reason): void

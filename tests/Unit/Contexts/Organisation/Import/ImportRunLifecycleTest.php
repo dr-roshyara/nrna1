@@ -230,9 +230,9 @@ final class FakeImportRunStore implements ImportRunStore
         return 'run-1';
     }
 
-    public function end(TenantId $organisation, string $run, RunState $to, ?string $reason): bool
+    public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
-        $this->mark('end:' . $to->value);
+        $this->mark('end:' . $to->value . ($package === 'pkg-1' ? '' : ':WRONG-PACKAGE'));
 
         return $this->endSucceeds;
     }
