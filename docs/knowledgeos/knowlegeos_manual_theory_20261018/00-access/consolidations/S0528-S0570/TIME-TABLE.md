@@ -8,4 +8,4 @@
 | Reviewers A–H, C2, D2 (dispatch to last report saved; reports committed `b8ccfee25`) | 2026-12-01T12:48Z | see the reports' save times in the integration commit |
 | Integration (dispatch to report saved) | dispatched after `b8ccfee25` | 2026-12-01T13:20Z |
 | Settlement proposal (stage 1; key released `a57582e7c` to proposal committed) | after `a57582e7c` | 2026-12-01T15:02Z |
-| Stage 2 (working book) | — | — |
+| Stage 2 (working book; approval to SETTLEMENT.md and handover) | after the Principal's approval of 2026-12-01 | 2026-12-01T16:04Z |

@@ -8,7 +8,7 @@
 - **O-16:** batch 1 accepted (four mappings carried, item 11); batch 2 (blind) reported, one material miss (S0066's two placements of KnowledgeOS), nothing applied (`00-access/O16-RECALL-PROBE-20261130.md`).
 - **C151 settled** (§8.145, `8af8f03fe`; S0534–S0553; 20 findings, 6 high). O-16 batch 2 accepted (carry item 12).
 - **Efficiency pilot C152–C156 done** (§8.146–§8.150, all settled; last `aa31741ce`; no critical finding). Report: `docs/knowledgeos/knowlegeos_manual_theory_20261018/00-access/PILOT-C152-C156-REPORT-20261130.md`.
-- **Consolidation S0528–S0570:** reviewed (reports `b8ccfee25`, integration `2e3a36294`), key released (`a57582e7c`, blind 3 of 4); settlement proposal `00-access/consolidations/S0528-S0570/SETTLEMENT-PROPOSAL.md` (`2040481bf`). **Next:** the Principal's approval, then stage 2 on the working book. Reading stays stopped at S0570.
+- **Consolidation S0528–S0570 settled** (stage 2 `e112c4387`; SETTLEMENT.md and carry list `CARRY-TO-S0571-S0595.md`). Gate 0 of 25. **Next:** a fresh session reads `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0571.md` and resumes reading at S0571 (C157 = S0571–S0574), on the Principal's approval (the P-3 test).
 
 ### Earlier (2026-11-29): KnowledgeOS manual theory): consolidation S0478–S0502 settled; reading resumes at S0503
 
