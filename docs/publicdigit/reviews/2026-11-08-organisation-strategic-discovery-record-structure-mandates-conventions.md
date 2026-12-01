@@ -2883,4 +2883,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-465 | **The S-5 Step 3.4 plan `docs/plans/20261201-2042-s5-step3-4-organisation-number-holdings-plan.md` (`0a06d1027`) is APPROVED as written.** `PersonRecordNumberHoldings` is placed in Organisation's **Application** layer, composing only Organisation's own `PersonRecordRepository` port.<br>**Test-first implementation is authorised:**<br>• Phase A: the Step 3.3 carry-over S5S3G-1 … S5S3G-3, committed separately;<br>• Phase B: the holdings class, the `NumberHoldings` binding, T1–T14, faults H1–H5, evidence 14, guide 10.<br>**Not authorised:** Step 3.5 (Step 3's close-out) and plan Steps 4–9 (attestation reads, pre-checks, intents, execution, report); merge; push; production entry point. | The Principal, 2026-12-01: "Principal DDD Architect review — S-5 Step 3.4" (approve the candidate plan unchanged; implementation commission); recorded by Session A |
 
-**Next free: D-466.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.263 Decision D-466 (S-5 Step 3.4 accepted with condition C1; C1 fixed now)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-466 | **S-5 Step 3.4** (`e9757402b`, member-number holdings; carry-over `53a666a8c`; evidence 14) **is accepted WITH CONDITION C1** (independent review `docs/publicdigit/architecture/reviews/2026-12-01-pbdigit433-s5-step3-4-independent-review.md`, `99973100d`: ACCEPT WITH CONDITIONS, no BLOCKER/MAJOR).<br>**C1 (S5S4-1, S5S4-2) is fixed NOW, test-first:** the `NumberHoldings` docblock says `array<array-key, NumberHolding>` (PHP stores decimal-integer strings such as "42" as integer keys); guide 10's wording is corrected; one test feeds the holdings for a numeric-looking number through `RegisterValidation` (held by another record → Held `number-already-held`; own record → not held). **No behaviour change and no port-contract change** (a value-object port was not chosen).<br>Observations S5S4-3 … S5S4-5 are recorded, not conditions. **Step 3.5 is NOT authorised.** | The Principal, 2026-12-01: "Accept; fix C1 now, test-first"; recorded by Session A |
+
+**Next free: D-467.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
