@@ -6,7 +6,8 @@
   - **(a):** reactivate the lane mechanism, with a check first.
 - **Owner:** Governance (lane registration is a governance act; the mechanism is AST-015 `workflow-state.php` and AST-017 `session-bootstrap.php`).
 - **Class:** operational reactivation. **No code change, no redesign.**
-- **Status:** **CHECK DONE; REGISTRATION ACT PREPARED, awaiting the Principal.**
+- **Status (2026-12-01):** **GE LANE REGISTERED** (`EKS-SELF-ENG-001`, label `GE-1`, scope `read-only review`; act recorded in `088c88484`). Verified: GE-1 → `RESOLVED`, attribution MATCH, `authorized_to_act: true`; another label → `UNRESOLVED`; scope `implementation` → not authorised. Awaiting: the first GE-1 session start; the other four roles.
+  *Superseded:* CHECK DONE; REGISTRATION ACT PREPARED, awaiting the Principal.
 
 ## Problem (evidence [V], 2026-12-01)
 - A session asked to act as Governance Engineer ran `session-bootstrap.php` and got `UNRESOLVED`, `operable: false`: no lane is registered for it. It correctly stayed read-only.
