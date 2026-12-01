@@ -1,6 +1,8 @@
 # 07 — S-5 Step 2: the register package, its validation snapshot and the row-outcome rules
 
 > **Status:** Step 2 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under D-457 / D-458 (plan Rev 2.1). Development and test only. **Not yet reviewed or accepted. Step 3 is not authorised by this step.**
+>
+> **Current status (2026-12-01, Step 3.5 close-out audit, D-468):** Step 2 **accepted** subject to its review fixes, fixes made (D-459; `705212ea0`). The status lines above are kept as written at the time. Step 3 as a whole awaits its close-out review; Steps 4 to 9 are not authorised.
 
 ## Purpose
 This step builds the Domain heart of the import:

@@ -1,6 +1,8 @@
 # 06 — S-5 Step 1: restricted JCS, the fingerprint contract and the identifier contract
 
 > **Status:** Step 1 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under D-457 (plan Rev 2.1). Development and test only. **Not yet reviewed or accepted. Step 2 is not authorised by this step.**
+>
+> **Current status (2026-12-01, Step 3.5 close-out audit, D-468):** Step 1 **accepted** with its minor fixes (D-458; `e55af2608`). The status lines above are kept as written at the time. Step 3 as a whole awaits its close-out review; Steps 4 to 9 are not authorised.
 
 ## Purpose
 S-5 imports an attested member register. The competent organ attests a package and its validation snapshot by their **fingerprints**, and S-5 must recompute them from what Organisation stored before it executes anything (D-398, D-387). Step 1 builds the three foundations every later step relies on:

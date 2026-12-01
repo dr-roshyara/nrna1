@@ -3,6 +3,8 @@
 > **Status:** Step 3.3 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under **D-460**. Development and test only.
 > - **Accepted with conditions (D-461).** The conditions S5S3-1 to S5S3-3 and the accepted observations S5S3-4 to S5S3-8 (D-462) are closed by the follow-up described here (evidence 12). That follow-up was accepted with conditions (D-463). Its C2 (transaction identity before commit) and C1 (wording) are fixed in the second follow-up (evidence 13). **Awaiting the Principal's decision on that.**
 > - Steps 3.4 and 3.5 are **not authorised by this step**.
+>
+> **Current status (2026-12-01, Step 3.5 close-out audit, D-468):** Step 3.3 **accepted and closed** (D-464), after two follow-ups (D-461 to D-463) and the carry-over `53a666a8c`. The status lines above are kept as written at the time. Step 3 as a whole awaits its close-out review; Steps 4 to 9 are not authorised.
 
 ## Purpose
 Only one run of a package (O, P) may execute at a time. More strictly: **a protected S-5 write runs only when the PostgreSQL backend executing it owns the (O, P) lock.** Step 3.0 proved why this needs care: after a lost session, Laravel silently reconnects, and the advisory lock is gone with the old session (caveat A, evidence 08).

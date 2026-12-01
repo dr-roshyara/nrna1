@@ -4,6 +4,8 @@
 > - **Awaiting the Principal's review of Step 3.2.**
 > - Steps 3.3 (the run lock), 3.4 (the holdings adapter) and 3.5 are **not authorised by this step**.
 > - Steps 3.0 and 3.1 shipped with evidence but without a guide. This guide covers them too.
+>
+> **Current status (2026-12-01, Step 3.5 close-out audit, D-468):** Steps 3.0 to 3.2 **accepted** (Step 3.2: D-460). The status lines above are kept as written at the time. Step 3 as a whole awaits its close-out review; Steps 4 to 9 are not authorised.
 
 ## Purpose
 An organisation submits one register package P. Organisation does the following:

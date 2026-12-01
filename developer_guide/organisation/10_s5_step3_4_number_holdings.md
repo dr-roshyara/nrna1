@@ -3,6 +3,8 @@
 > **Status:** Step 3.4 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under **D-465** (plan `docs/plans/20261201-2042-s5-step3-4-organisation-number-holdings-plan.md`). Development and test only.
 > - **Accepted with condition C1 (D-466);** C1 fixed (integer-key documentation and an end-to-end test; evidence 15). **Awaiting the Principal's confirmation.**
 > - Step 3.5 (Step 3's close-out) and plan Steps 4 to 9 are **not authorised**.
+>
+> **Current status (2026-12-01, Step 3.5 close-out audit, D-468):** Step 3.4 **accepted and closed** (D-467), C1 fixed `3a8d6aa11`. The status lines above are kept as written at the time. Step 3 as a whole awaits its close-out review; Steps 4 to 9 are not authorised.
 
 ## Purpose
 Validation rules 6 and 7 (parent plan §5.1) need to know, for each member number in a package, who holds it **today**.
