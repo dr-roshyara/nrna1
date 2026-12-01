@@ -8,7 +8,7 @@
 | Authority | Status |
 |---|---|
 | Prepare story and plan (D-Q1-8) | **authorised and completed** (Principal, 2026-12-01) |
-| Approve this plan | **pending; blocked** by gate G-1 (§5): O-2 is OPEN |
+| Approve this plan | **pending; blocked** by gate G-1 (§5): O-2 done (the Principal), P2-4 done; P2-3 (scope note approval) open. *Superseded:* O-2 is OPEN |
 | Execute the pilot (any task E-1 … E-9) | **not authorised**; needs G-1 and G-2 |
 | Create the Organisation package | **not authorised** |
 
@@ -83,8 +83,8 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 
 | # | Item | Owner | State |
 |---|---|---|---|
-| P2-1 | **O-2: a named person who has agreed** to own the pilot plan, the review process, and triggers (b) and (e) | Principal | **OPEN** |
-| P2-2 | **Scope note drafted** as a planning annex to this plan: which Organisation decisions are in scope, with authority as stated and K-1 noted. A planning activity, prepared when the Principal asks for it (AI drafting allowed, O-3). It produces no package | the O-2 person or the Principal | not started |
+| P2-1 | **O-2: a named person who has agreed** to own the pilot plan, the review process, and triggers (b) and (e) | Principal | **DONE 2026-12-01: the Principal** ("O-2: me"). *Superseded:* OPEN |
+| P2-2 | **Scope note drafted** as a planning annex to this plan: which Organisation decisions are in scope, with authority as stated and K-1 noted. A planning activity, prepared when the Principal asks for it (AI drafting allowed, O-3). It produces no package | the O-2 person or the Principal | **DRAFTED 2026-12-01**: §13 Annex A (40 decisions; not approved) |
 | P2-3 | **Scope note approved** | the O-2 person or the Principal | not started |
 | P2-4 | **Evaluation protocol (§7) confirmed** | Principal | **DONE**: confirmed 2026-12-01 |
 
@@ -207,3 +207,93 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | F-6 | Boundary verification (E-9, by change inspection) separated from documentation deliverables (D-1, D-2) | §6 |
 
 **Task renumbering:** the old T-2 … T-9 are now E-1 … E-8. The old T-1 is now P2-2/P2-3. The old T-10 is now E-9, D-1 and D-2. AC-1 … AC-7 are unchanged in substance.
+
+## 13. Annex A — Scope note (P2-2), DRAFT for approval (P2-3)
+**Status: DRAFTED 2026-12-01, NOT APPROVED.** Drafted by the EKS session (AI drafting allowed, O-3) on the Principal's "O-2: me · draft scope note". Approval (P2-3) is the O-2 person's act: the Principal. This is a planning annex. It produces **no package**, selects **no critical items**, and authorises no execution (gates G-1 and G-2 stand).
+
+### A.1 Source and its authority, as the source states it
+- **Source:** `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md` (the product decision record; rows D-1 … D-468).
+- **Header (l.3):** "PROPOSED discovery evidence. Not accepted, not ratified."
+- **Section status line (§11, l.578), which covers every row selected below:** "PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked **ARB** (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts …)."
+- **Row label:** each row's "Capacity / date" cell (quoted, abbreviated, in A.3). Labels used: *direct*, *via paste, accepted*, *as reported*, and dated Principal answers.
+
+### A.2 Selection rule (deterministic, re-runnable)
+**In scope = every decision row of the source that the Organisation production code cites.**
+- Command: `grep -rhoE '\bD-[0-9]{1,3}\b' app/Contexts/Organisation | sort | uniq -c` at commit `2f552ac1a` (83 PHP files) → **39 distinct ids, all present in the source**, all in §11.
+- **Plus one context-map anchor:** **D-103** ("Member" affiliation reflects Membership's facts; never establishes membership). The Organisation entry of `docs/knowledge/schema/bounded-contexts.yaml` (l.91) cites it, although the code does not. **Total: 40.**
+- **Why this rule:**
+  - it selects what developers actually work against;
+  - it is checkable;
+  - it avoids hand-picking from the 267 rows that mention "Organisation" (most of them mentions from other contexts).
+- **Not a selection of criticality.** Critical marking, `selection_basis` and the Reading-B set are E-1's work.
+
+### A.3 Decisions in scope
+Columns:
+- **Cites:** citations in `app/Contexts/Organisation`.
+- **Line:** the row's line in the source.
+- **Capacity / date:** quoted from the source, abbreviated.
+- **Owner named:** the context the row assigns, as read by the drafter **[I]**, to be confirmed in E-1.
+- **Topic:** the row's opening words, abbreviated.
+
+| Id | Cites | Line | Capacity / date (source) | ARB | Owner named [I] | Topic |
+|---|---|---|---|---|---|---|
+| D-446 | 40 | l.2770 | Principal, 2026-11-28: "Approve all, start S-… | — | Organisation | The S-3 tactical design Rev 2 (docs/plans/20261128-1124-s3-organisation-person-record-tactical-… |
+| D-452 | 17 | l.2806 | The Principal, 2026-11-29: "Approve all as re… | — | Organisation | S-6e tactical design plan Rev 2.1 (docs/plans/20261129-1516-s6e-calendar-recording-authority-ta… |
+| D-413 | 13 | l.2531 | Principal, 2026-11-27: DB-2 option A… | — | Organisation | (DB-2, option A; D-392 (2)) Within one organisation, a member number belongs to at most one Org… |
+| D-371 | 13 | l.2334 | Principal, 2026-11-26: D1 "Yes — allow establ… | — | Organisation | (D1) Established existence: refines D-370. Governance's historical boundary (D-336) is the orga… |
+| D-392 | 12 | l.2424 | Principal, 2026-11-26: PDR-1 Option A accepte… | — | Organisation | (PDR-1, Option A) The organisation's member number is an organisation-local attribute of Organi… |
+| D-374 | 10 | l.2337 | Principal, 2026-11-26: D4 "Timezone only from… | — | Organisation | (D4) The calendar answers only from the moment the organisation's first time zone is establishe… |
+| D-433 | 9 | l.2692 | Principal, 2026-11-27: "Approve all, start S-… | — | Organisation | The S-6 plan Rev 2 (docs/plans/20261127-1730-s6-founding-registrar-bootstrap-and-calendar-autho… |
+| D-418 | 8 | l.2548 | Principal, 2026-11-27: PD-4 option A… | — | Organisation | (PD-4, option A) An organisation's "now", for its calendar and its "today", is the organisation… |
+| D-379 | 8 | l.2355 | Principal, 2026-11-26: PQ-4 Option A… | — | Organisation | (PQ-4) A later time-zone setting, when an authorised change exists, is forward-only and reasone… |
+| D-378 | 8 | l.2354 | Principal, 2026-11-26: U-3 Option A… | — | Organisation | (U-3) In EP-01, established existence may be recorded only once. This is an EP-01 restriction, … |
+| D-354 | 8 | l.2245 | Principal, 2026-11-23: "(a)" (keep the existi… | — | Organisation | (Option a) The e-mail address a newsletter is delivered to is the contact address in the organi… |
+| D-372 | 7 | l.2335 | Principal, 2026-11-26: D2 "Record with declar… | — | Organisation | (D2) Conflicting evidence: the registrar may record a defensible determination, and must declar… |
+| D-288 | 6 | l.1887 | direct, 2026-11-18: "Option B"… | — | PublicDigit control | (G1-4 Option B) Two separate matters: |
+| D-101 | 6 | l.831 | direct, 2026-11-10: "B", the answer to the qu… | — | Organisation | Each organisation owns its affiliation records (a person's association with that organisation, … |
+| D-376 | 5 | l.2352 | Principal, 2026-11-26: U-1 Option A… | — | Organisation | (U-1) In EP-01, the authority to record calendar facts is an Organisation-owned application por… |
+| D-233 | 5 | l.1629 | direct: "I accept the recommendations" (Princ… | — | Platform | (D-1) Platform is an OPEN HOST. |
+| D-389 | 4 | l.2409 | Principal, 2026-11-26: A-3 approved as recomm… | — | Organisation | (A-3) Organisation coordinates the import; each context owns its own facts. |
+| D-381 | 4 | l.2357 | Principal, 2026-11-26: PQ-1 Option A… | — | Organisation | (PQ-1) Registrar first: |
+| D-375 | 4 | l.2351 | Principal, 2026-11-26: PD-1 acknowledged… | — | Organisation | (PD-1) The CalendarDate year range 1 … 9999 is a technical representation bound, not a domain r… |
+| D-369 | 4 | l.2323 | Principal, 2026-11-26: DM-7 Option A; "timezo… | — | Organisation | (DM-7, Option A, refined) The organisation's time zone is an authoritative fact owned by Organi… |
+| D-339 | 4 | l.2184 | Principal, 2026-11-21: "F-01 gate … = Option… | — | Organisation | (F-R4, option 3) The interim InterimRootUnitsAsAt answers only for Platform's published RoutedO… |
+| D-148 | 4 | l.1002 | direct, 2026-11-10: "Founding registrar by ac… | — | Organisation | When an organisation joins PublicDigit, it submits its written rules (statutes) and a decision … |
+| D-75 | 3 | l.670 | direct: "Yes I accept XD-3"… | **ARB** | Identity (ARB) | ARB. XD-3 Identity act: one canonical Person owned by Identity (bare PersonId); a different opa… |
+| D-377 | 3 | l.2353 | Principal, 2026-11-26: U-2 Option A… | — | Organisation | (U-2) EP-01 exposes no application command for changing the time-zone setting (plan v4.1 §4.1, … |
+| D-373 | 3 | l.2336 | Principal, 2026-11-26: D3 "No automatic date… | — | Organisation | (D3) No automatic date from a period. |
+| D-453 | 1 | l.2812 | The Principal, 2026-11-30: "Fix all, test-fir… | — | Organisation | On the independent implementation review of S-6e (docs/publicdigit/architecture/reviews/2026-11… |
+| D-447 | 1 | l.2776 | Principal, 2026-11-28: "Fix all, test-first (… | — | Organisation | On the S-3 independent implementation review (docs/publicdigit/architecture/reviews/2026-11-28-… |
+| D-426 | 1 | l.2649 | Principal, 2026-11-27: "Defer P3b-1 too (Reco… | — | Organisation | Amends D-425 (1): P3b-1 is DEFERRED together with P3b-2. It has no consumer in the minimum targ… |
+| D-416 | 1 | l.2546 | Principal, 2026-11-27: PD-2 option A… | — | Organisation | (PD-2, option A) The authority to record calendar facts outside tests is a separate follow-on c… |
+| D-408 | 1 | l.2495 | Principal, 2026-11-27: PD-6 B… | — | Governance | (PD-6, Option B) No Governance published-language baseline change in S-2a-2. The first context … |
+| D-391 | 1 | l.2411 | Principal, 2026-11-26: A-5 approved with safe… | — | Organisation | (A-5) The founding registrar may record an adopted resolution that designates themselves, under… |
+| D-388 | 1 | l.2408 | Principal, 2026-11-26: A-2 approved as recomm… | — | Organisation | (A-2) Row outcomes; an import never changes recorded memberships. |
+| D-356 | 1 | l.2254 | Principal, 2026-11-23: "Q-S3D-3 — bring forwa… | — | Organisation | (Q-S3D-3) The minimum organisation calendar (PL-13: the mapping between Governance's Day and th… |
+| D-335 | 1 | l.2152 | Principal, 2026-11-19: "Governance S3-1c plan… | — | Governance plan | Governance S3-1c plan revision 3 (docs/plans/20261119-0252-governance-s3-1c-persistence-decisio… |
+| D-280 | 1 | l.1843 | direct, 2026-11-17: "Derived from the org id"… | — | Organisation | The root unit's identity (D-276) is derived from the organisation: rootUnitId = UUID v5(fixed P… |
+| D-278 | 1 | l.1832 | direct, 2026-11-17: "Approve"… | — | Governance plan | The Governance S3-1 plan is APPROVED (EP-01), as amended by D-276 / D-277: organs, offices (inc… |
+| D-239 | 1 | l.1677 | direct: "I accept the recommendations written… | — | Membership port | Q-4 Option A. |
+| D-179 | 1 | l.1181 | direct, 2026-11-11: "Security notice to login… | — | Identity | Narrow exception to INV-ID-3: Identity sends account-security notices to the account's verified… |
+| D-102 | 1 | l.837 | via paste, accepted: the Principal DDD Archit… | — | Identity | Identity establishes and manages the trusted relationship between a human Person, their PublicD… |
+| D-103 | 0 (context map l.91) | l.843 | via paste, accepted: coherence review 2026-11… | — | Organisation / Membership | The affiliation capacity "Member" reflects Membership's facts; it never establishes membership |
+
+### A.4 K-1 (carried, D-Q1-7)
+- **K-1 is a dual reading of these rows' authority:**
+  - **Reading A:** the rows' recorded Principal acts govern;
+  - **Reading B:** the header and the §11 status line govern, so only ARB-marked rows, and rows covered by a ratification act, carry a ratified basis.
+- **Under Reading B, in this scope:**
+  - **D-75 is the only ARB-marked row** [V].
+  - Whether any other selected row is covered by a separate ratification act is **[U]**; E-1 must check it before listing the Reading-B critical set.
+- **Handling (rev 3.1 §13A):** K-1 goes in `conflicts[]` (printed in every briefing) and in `criticality_depends_on`, with the Reading-B set. M-6 is carried only in part, and the package says so.
+- **K-1 is not decided here.** Deciding it is the Principal's product act.
+
+### A.5 Limits of this scope (stated, not fixed)
+1. **Code-citation bias.** Decisions the code does not cite are out of scope, even where they bind Organisation (e.g. the D-164 database principle, the D-343 placement contract). D-103 was added only because the context map cites it.
+2. **Citation count is not importance.** D-446 (40 citations) is a plan approval. Several rows are plan approvals: D-278, D-335, D-433, D-446, D-452. Their substance lives in the cited plans, which E-1 must quote or record as gaps.
+3. **Rows owned by other contexts** (Identity D-75, D-102, D-179; Platform D-233; others marked in A.3) are in scope as **boundary knowledge the Organisation code depends on**. They are not claims that Organisation owns them.
+4. **The rule depends on the commit.** Re-running it after new Organisation code may change the list. E-1 re-runs it and records the commit used.
+5. **Drafted by AI** (O-3). The O-2 person approves or edits the list (P2-3).
+
+### A.6 For the O-2 person's approval (P2-3)
+Approve as drafted, or change: (a) the selection rule; (b) add or remove rows; (c) exclude the plan-approval rows or the other-context rows. Approval is recorded here and in §5 (P2-3).

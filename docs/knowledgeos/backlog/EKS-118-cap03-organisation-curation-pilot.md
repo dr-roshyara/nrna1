@@ -7,7 +7,8 @@
   - **D-Q1-8:** "Authorise D-Q1-8 — preparation of the CAP-03 pilot story and plan" (Principal, 2026-12-01).
 - **Class:** pilot (knowledge curation; documents and one product-owned knowledge package). Risk tier **R0** for the intended paths (classifier output in the plan).
 - **Plan:** `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md`.
-- **Status (2026-12-01):** **PLAN CORRECTED (correction round 1, F-1 … F-6); returned to the Principal for review; NOT APPROVED. On hold: O-2 is OPEN** (Principal: "O-2 open · start Group B").
+- **Status (2026-12-01, late):** **O-2 NAMED (the Principal); scope note DRAFTED** (plan §13 Annex A, 40 decisions selected by code citation), awaiting approval (P2-3). Then gate G-1 (plan approval). Execution not authorised.
+  *Superseded:* **PLAN CORRECTED (correction round 1, F-1 … F-6); returned to the Principal for review; NOT APPROVED. On hold: O-2 is OPEN** (Principal: "O-2 open · start Group B").
 
   | Authority | Status |
   |---|---|
@@ -43,6 +44,6 @@ AC-1 … AC-7, as written in revision 3.1 §23. They are restated in the plan's 
 | Role | Who |
 |---|---|
 | Package content | the product (PKS) |
-| Responsible person | **O-2, not yet named** |
+| Responsible person | **O-2: the Principal** (2026-12-01, "O-2: me"). *Superseded:* not yet named |
 | Act | ARB / Chief Architect, recorded in the ARB rulings log (D-Q1-6) |
 | Method, checks, delivery | EKS |
