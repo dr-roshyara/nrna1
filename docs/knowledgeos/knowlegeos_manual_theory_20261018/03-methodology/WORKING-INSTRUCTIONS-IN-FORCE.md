@@ -5,7 +5,7 @@
 | Status | **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
 | Authority | **None of its own.** Each instruction's authority is its entry in `PRINCIPAL-DECISION-RECORD-RULES-20261018.md` (cited by addendum time). If this index and the record differ, the record wins and this index is corrected |
 | Rulebook | v1.4 in force; **no v1.5** |
-| Updated | 2026-11-29 |
+| Updated | 2026-12-01 |
 
 ## Reading and windows
 
