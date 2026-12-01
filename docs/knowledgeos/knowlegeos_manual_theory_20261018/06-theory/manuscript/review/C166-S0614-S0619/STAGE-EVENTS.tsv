@@ -7,3 +7,7 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:49:56Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:50:20Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:50:40Z
 draft	draft §8.160 written and checked; committed before step 1 (commit in the next line)	2026-12-01T23:51:07Z
+draft	draft committed (b9f709621); step 1 not yet dispatched	2026-12-01T23:51:08Z
+step1	dispatch W1 (one commission, 745 lines; after the draft commit b9f709621)	2026-12-01T23:51:19Z
+step1	correction: the previous dispatch row was appended before the brief existed (a failed write chained with ;); the brief is written now and dispatch follows in the next row	2026-12-01T23:51:31Z
+step1	dispatch W1 (ad32bf640f7c103da), after the draft commit b9f709621	2026-12-01T23:51:40Z
