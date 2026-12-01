@@ -753,3 +753,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **Principal's custody copy** of the key and manifest made outside the repository (`~/kos-backups/pg-S0570/`). Both sha256 values as printed by the Principal equal the sealing entry (`d9587790…`, `c334dbf0…`).
 - **Pre-dispatch re-check:** the copy `81f46f29e` equals the manifest (293 of 293 files); nothing tracked-modified or untracked under `00-access/` anywhere in the repository; nothing uncommitted under `06-theory/`; recent commit subjects neutral; no signal in the reviewers' folder.
 - **D-T2: PASS.** Reviewers A, B, C, C2, D, D2, G and H, then the integration, may be dispatched.
+
+## Entry 2026-12-01T14:58:00Z: consolidation S0528–S0570, key released after scoring
+- **Released by** the Governance Engineer once all nine reports were saved (`b8ccfee25`, `2e3a36294`) and their sha256 values re-verified against the saved hash files. `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt` copied unedited from the Principal's custody copy into the review folder; hashes equal to the sealing entry. **Blind 3 of 4** (P3 missed by C, C2 and the integration). Result: `PLANTED-GAP-RESULT.md`.
