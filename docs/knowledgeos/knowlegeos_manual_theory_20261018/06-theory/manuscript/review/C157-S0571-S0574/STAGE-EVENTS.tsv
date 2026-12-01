@@ -1,0 +1,7 @@
+stage	event	utc
+w10	W10 dependency record written	2026-12-01T17:51:52Z
+step1	dispatch	2026-12-01T17:52:09Z
+reading	start S0571–S0574 (START-TIMES.tsv)	2026-12-01T17:51:57Z
+reading	last close (READ-LOG, S0574)	2026-12-01T17:53:20Z
+step1	inventory received and saved	2026-12-01T17:55:11Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T17:57:34Z
