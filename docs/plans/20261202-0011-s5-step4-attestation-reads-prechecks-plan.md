@@ -1,6 +1,32 @@
-# S-5 Step 4: attestation reads and pre-checks, tactical plan (CANDIDATE, awaiting approval)
+# S-5 Step 4: attestation reads and pre-checks, tactical plan (CANDIDATE Rev 2, awaiting approval)
 
-**Story:** PBDIGIT-433 · **Authority:** D-470 (plan only; **no implementation authorised**) · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §6.1 steps 1–5 and the pre-check table, §6.2 "Guard", §6.6 conversion, §10 ports, §13 step 4 · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`).
+**Story:** PBDIGIT-433 · **Authority:** D-470 (plan only; **no implementation authorised**) · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §6.1 steps 1–5 and the pre-check table, §6.2, §6.6, §8, §10, §13 step 4 · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD `404eb2dcd`, clean).
+
+## Revision history
+- **Rev 1** (`3ee68853a`): the first candidate.
+- **Independent review:** `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-plan-independent-review.md` (`dc9495722`): **ACCEPT WITH CONDITIONS**, 1 MAJOR, no BLOCKER.
+- **Rev 2** (this): every finding S4P-1 … S4P-18 is addressed; G2 is split into G2a/G2b. The Principal authorised the revision (plan only, under D-470).
+
+| Finding | Where Rev 2 answers it |
+|---|---|
+| **S4P-1 (MAJOR)** the `NOT VALID` CHECK would block stale-run recovery | §D migration redesigned (all-or-nothing CHECK, INSERT rule in the trigger); §G legacy-row test |
+| S4P-2 inputs mutable on UPDATE | §D: the trigger's identity rule covers the three columns |
+| S4P-3 wrong fixture claim | §G: fixture approach stated; gate G6 |
+| S4P-4 G1 already decided | §J G1 = confirmation of D-457 Q-S5-13 (i); +7 entries, ceilings 219/286 unchanged |
+| S4P-5 Step 4/5 handover | §C "Handover to Step 5" |
+| S4P-6 eager reads mask refusals | §C: sequential reads with early stop |
+| S4P-7 unlisted reasons; GB-4 `Conflicting` | §C: fail closed; explicit mapping |
+| S4P-8 citation validated after the lock | §C: validated in the command, before the lock |
+| S4P-9 incomplete path list | the risk-tier line below lists the full set |
+| S4P-10 deviation from parent §10's list | §H: disclosed |
+| S4P-11 `AttestedPart` placement | Domain |
+| S4P-12 missing tests | §G: the review's tests 1–10 and two faults added |
+| S4P-13 run-record read side | §D: unchanged; tests read the table directly |
+| S4P-14 S5S3F-6 | §D, G2b: carried; disclosed one-line fix proposed |
+| S4P-15 vague retry wording | §F reworded |
+| S4P-16 PHP `trim` versus SQL `btrim` | §D: exact predicate; whitespace tests |
+| S4P-17 fixture day ordinals | §G: ordinals derived with `GovernanceDays::dayOf` |
+| S4P-18 one gate, two questions | §J: G2a and G2b |
 
 Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ExecuteAttestedImportHandler.php --task "S-5 Step 4: attestation reads and pre-checks")
 
@@ -12,221 +38,260 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 >
 > This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
 
-**No EKS input received** (refusal; nothing supplied). Every rule below cites the parent plan, a decision or the code. **Open points are Principal gates (§J); nothing is invented.**
+**No EKS input received.** One L1 hook reminder (report the refusal; invent nothing) was honoured. Every rule cites the parent plan, a decision or the code; open points are gates (§J).
 
-**Risk tier: R2** (`npm run engineering-path:classify`, 2026-12-02).
-- **R2:** `Application/Import/{ExecuteAttestedImportHandler, ImportPreChecks, Ports/AttestationReads}.php`, `Domain/Import/AttestedPart.php` (domain or application layer).
-- **R1:** `Infrastructure/Import/GovernanceAttestationReads.php` and the migration `2026_12_02_500500_…`.
+**Risk tier: R2** (`npm run engineering-path:classify`, 2026-12-02, on the full path set, S4P-9).
+- **R2:**
+  - new: `Domain/Import/{AttestedPart, PreCheckRefusal}.php`; `Application/Import/{ImportPreChecks, ExecuteAttestedImport, ExecuteAttestedImportHandler, PreCheckResult}.php`; `Application/Import/Ports/{AttestationReads, CitedPartAnswer, PackageAttestationsList, AttestationAnswerUnexpected, RunInputs}.php`;
+  - edited: `Application/Import/{Ports/ImportRunStore, ImportRunLifecycle}.php`;
+  - `tests/Architecture/baselines/published-language.json` (an architecture fitness function file).
+- **R1:**
+  - new: `Infrastructure/Import/GovernanceAttestationReads.php`; migration `Infrastructure/Database/OrganisationMigrations/2026_12_02_500500_add_run_inputs_to_organisation_import_runs.php`;
+  - edited: `Infrastructure/Import/{PostgresImportRunStore, RoutedImportRunStore}.php`, `Infrastructure/OrganisationServiceProvider.php`.
 
 ## A. Scope and authority
-**Objective:** a run of an attested package passes or is refused by the plan's pre-checks, **under the session lock, before anything is executed**. **No execution** (Step 5).
+**Objective:** a run of an attested package passes or is refused by the plan's pre-checks, under the session lock, before anything is executed. **No execution** (Step 5).
 
-**In scope** (each item traced to the parent plan):
-
-| # | Item | Source |
+| # | In scope | Source |
 |---|---|---|
-| 1 | Take the (O, P) run lock **before** the pre-checks | §6.1 table "lock"; §6.2 Guard |
-| 2 | Mark stale `running` runs `interrupted` right after the lock (already in `ImportRunLifecycle::underLock`) | §6.2; S5V-7 |
-| 3 | Re-read P and V from Organisation's store; **recompute fp(P), fp(V)** (`ImportStore::find` does); mismatch → `refused (package-integrity)` | §6.1 step 2 |
-| 4 | **C-1** for the cited part: `Found` and equal on package, fp(P), snapshot, fp(V), ISO reference date and validation version | §6.1 step 3 |
-| 5 | **GB-4** for P: contains the cited part; all attestations agree on the six fields (Q-S5-10 (a)) | §6.1 step 4 |
-| 6 | **Dates:** `today(O)` read once; reference date > today; today < effective day or decision day | §6.1 step 5; Q-S5-12 (a); S5V-4 |
-| 7 | The **complete pre-check outcome table** with reasons and retryability | §6.1 "Pre-check outcomes, one table" |
-| 8 | Record a **refused** run with its reason | §6.2 run states |
+| 1 | Take the (O, P) run lock **before** the pre-checks | §6.1 table; §6.2 Guard |
+| 2 | Mark stale `running` runs `interrupted` right after the lock (already in `underLock`) | §6.2; S5V-7 |
+| 3 | Re-read P and V; recompute fp(P) and fp(V) (`ImportStore::find`); mismatch → `refused (package-integrity)` | §6.1 step 2 |
+| 4 | **C-1** for the cited part: `Found` and equal on the six fields | §6.1 step 3 |
+| 5 | **GB-4** for P: contains the cited part; every attestation agrees on the six fields (Q-S5-10 (a)) | §6.1 step 4 |
+| 6 | **Dates:** `today(O)` read once; reference date > today; today < effective or decision date | §6.1 step 5; Q-S5-12 (a); S5V-4 |
+| 7 | The complete pre-check outcome table with reasons and retryability | §6.1 |
+| 8 | Record a **refused** run with its reason | §6.2 |
 | 9 | **Importer and cited part on the run** | D-460 (c); §6.1 step 1 (S5P-14, S5V-3) |
 
 **Excluded:**
-- execution, S-3/S-4 calls, write-ahead intents, re-validation of rows ("changed since attestation"), the report — all Step 5;
+- execution, S-3/S-4 calls, intents, row re-validation, the report (Step 5);
 - held-row resolution; retries or schedulers;
-- any public or production entry point; production migration;
-- Governance writes, or Governance persistence access;
+- entry points; production migration;
+- Governance writes, or Governance persistence in production code;
 - Membership or Identity access;
-- the Step 3 observations (unless a gate below says otherwise);
+- the Step 3 observations (except the disclosed S5S3F-6 line, G2b);
 - merge and push.
 
 ## B. Current-state verification (2026-12-02)
-- **Worktree and branch:** `../nrna1-s5` on `organisation/s5-thin-import-coordinator`, **HEAD `404eb2dcd`**, clean (0 changes). The foreign commit `e97f3612d` (EKS-119 hook propagation) is recorded, not S-5.
-- **Step 3 surface, accepted (D-469):**
-  - `ImportStore::find` (recompute and fail closed);
-  - `ImportRunLifecycle::underLock / open / end`, with the `protect` proof;
-  - `ImportRunStore::open(O, P, RunState, ?reason)`;
-  - `org_import_runs` (`500400`): **no importer or citation columns** (D-460 (c));
-  - `FailureClassifier`;
-  - `NumberHoldings` (not used in Step 4).
-- **Governance published reads** (code read in the worktree):
-  - **C-1** `RegisterAttestationLookup::find(O, resolutionRef, partRef): RegisterAttestationAnswer`:
-    - `Found` | `NotFound` (`no-such-attestation`) | `Unknown` (`boundary-not-closed`, `basis-not-established`);
-    - when Found, it carries package, fp(P), referenceDate, snapshot, fp(V), validationVersion, `decisionDay`, `effectiveDay` (Governance `Day` ordinals);
-    - a malformed citation throws `\InvalidArgumentException`.
-  - **GB-4** `RegisterPackageAttestations::list(O, package): PackageAttestationsAnswer`:
-    - `None` | `Consistent` | `Conflicting` | `Unknown(reason)`, plus a list of `PackageAttestation` (citation, the six fields, the decision and effective days);
-    - **`Conflicting` is set ONLY for different package fingerprints;** differences in snapshot, fp(V), reference date or version are reported but not classified (Q-G2).
-  - **Both refuse to run inside an open transaction** (each closes a knowledge boundary), and both require the routed organisation.
-- **Calendar:** `OrganisationCalendarQuery::today(O): LocalDateAnswer` (date, or refused `NotEstablished` / `BeforeCalendar` / `Unavailable`).
-- **Days:** `GovernanceDays::dateOf(int)` → [y, m, d] (published language since D-439).
-- **The architecture ratchet** (`tests/Architecture/baselines/published-language.json`) allows only listed cross-context types. **It lists `GovernanceDays`, but NOT the C-1 or GB-4 types → gate G1.**
-- **Test fixtures:** Governance's own PostgreSQL tests (`PostgresRegisterAttestationReadSideTest`, `PostgresPackageAttestationsTest`) record attestations through Governance's commands; Step 4 reuses that pattern.
+- **Worktree and branch:** `../nrna1-s5` on `organisation/s5-thin-import-coordinator`, HEAD `404eb2dcd`, clean. The foreign commit `e97f3612d` (EKS-119 hook propagation) is recorded, not S-5.
+- **Step 3 (accepted, D-469):** `ImportStore::find` (recompute and fail closed); `ImportRunLifecycle::underLock/open/end` with the `protect` proof; `ImportRunStore::open(O, P, RunState, ?reason)`; `org_import_runs` (`500400`, no input columns); the trigger `org_import_run_rules()` (an INSERT branch, and an UPDATE identity rule on organisation_id, run_id, package, started_at); `FailureClassifier`.
+- **Governance published reads** (read in the worktree):
+  - **C-1** `RegisterAttestationLookup::find(O, resolutionRef, partRef)` → `Found` | `NotFound` | `Unknown(reason)`. The reason is a `KnowledgeState` value or `basis-not-established`. Found carries the six fields plus `decisionDay` and `effectiveDay` (Governance ordinals). A malformed citation throws `\InvalidArgumentException`.
+  - **GB-4** `RegisterPackageAttestations::list(O, package)` → `None` | `Consistent` | `Conflicting` (**package-fingerprint differences only**) | `Unknown(reason)`, plus a list of `PackageAttestation`.
+  - **Both** refuse to run inside an open transaction and require the routed organisation.
+- **Calendar:** `OrganisationCalendarQuery::today(O): LocalDateAnswer` (a date, or refused `NotEstablished` / `BeforeCalendar` / `Unavailable`).
+- **Days:** `GovernanceDays::dateOf / dayOf` (published language since D-439).
+- **Ratchet:** `tests/Architecture/baselines/published-language.json` does not yet list the C-1 or GB-4 types (gate G1).
+- **Governance fixtures (corrected, S4P-3):**
+  - `GovernancePostgresTestCase::seedAttestation` (lines 150–160) builds a Governance **Domain** `Resolution::record(...)` and commits it through Governance's **Infrastructure** store; only the organ goes through a command (`EstablishOrganHandler`).
+  - Its hierarchy (`GovernancePostgresTestCase extends MembershipPostgresTestCase`) differs from `ImportPostgresTestCase extends OrganisationCalendarPostgresTestCase extends MembershipPostgresTestCase`.
 
 ## C. Domain and application design
-- **Domain `Import/PreCheckRefusal`** (enum, pure), reasons pinned by test, with `retryable(): bool`:
-  - `package-integrity` (no)
-  - `attestation-mismatch` (no)
-  - `attestation-unavailable` (yes)
-  - `attestation-unreadable` (no, until the evidence changes)
-  - `conflicting-attestations` (no)
-  - `calendar-unavailable` (yes)
-  - `no-organisation-today` (no, until the zone is established)
-  - `reference-date-in-future` (yes)
-  - `attestation-not-yet-in-effect` (yes)
+- **Domain `Import/AttestedPart`** (S4P-11): a final value with the citation (resolutionRef, partRef), the six fields, and `decisionDate` / `effectiveDate` as Organisation `CalendarDate`s. The dates come from C-1 (or GB-4 items), converted in Infrastructure.
+- **Domain `Import/PreCheckRefusal`** (enum, strings pinned), with `retryable()`:
 
-  `run-in-progress` (yes) is returned only, never recorded (D-460 (b)).
-- **Port `Application/Import/Ports/AttestationReads`** (Organisation-owned language):
-  - `part(O, resolutionRef, partRef): CitedPartAnswer` — `found(AttestedPart)` | `notFound` | `unknown(reason)`;
-  - `ofPackage(O, package): PackageAttestationsList` — `read(list<AttestedPart>)` | `unknown(reason)`.
-  - **`AttestedPart`:** citation, the six fields, and `decisionDate` / `effectiveDate` as Organisation `CalendarDate`s. The conversion happens in Infrastructure only (§6.6, D-376, S5V-4).
-- **`Application/Import/ImportPreChecks`** (pure, no I/O): a function of (stored P, V, fp(P), fp(V), C-1 answer, GB-4 answer, today), applied **in the plan's order**. The first failing check decides:
-  1. **C-1:** `unknown` → unavailable or unreadable by reason; `notFound`, or `found` with any of the six fields unequal → `attestation-mismatch`.
+  | Reason | Retryable |
+  |---|---|
+  | `package-integrity` | no |
+  | `attestation-mismatch` | no |
+  | `attestation-unavailable` | yes |
+  | `attestation-unreadable` | no |
+  | `conflicting-attestations` | no |
+  | `calendar-unavailable` | yes |
+  | `no-organisation-today` | no |
+  | `reference-date-in-future` | yes |
+  | `attestation-not-yet-in-effect` | yes |
+
+  `run-in-progress` and `package-unknown` are results only, never recorded. "Retryable" means a new run may succeed later; there is no automatic retry.
+- **Port `AttestationReads`** (Organisation language):
+  - `part(O, resolutionRef, partRef): CitedPartAnswer`: `found(AttestedPart)` | `notFound` | `unknown(reason)`;
+  - `ofPackage(O, package): PackageAttestationsList`: `read(outcome None|Consistent|Conflicting, list<AttestedPart>)` | `unknown(reason)`.
+
+  The adapter passes **only the listed reasons** (`boundary-not-closed`, `basis-not-established`). **Any other reason → `AttestationAnswerUnexpected` (fail closed: thrown, nothing recorded; S4P-7).**
+- **The command `ExecuteAttestedImport(O, package, resolutionRef, partRef, importer ActorId)` validates before any lock (S4P-8):**
+  - `ActorId` (its own rule);
+  - `resolutionRef` / `partRef` / `package` non-blank after `trim` → `\InvalidArgumentException`. (Governance still validates its own id rules when it reads; Organisation does not import Governance's id types.)
+- **`ImportPreChecks`** (pure, no I/O): three stage functions in the plan's order. Each returns pass or the first refusal:
+  1. **C-1:**
+     - `unknown(boundary-not-closed)` → `attestation-unavailable`;
+     - `unknown(basis-not-established)` → `attestation-unreadable`;
+     - `notFound`, or `found` with any of the six fields unequal to the stored P/V → `attestation-mismatch`.
   2. **GB-4:**
-     - `unknown` → unavailable or unreadable by reason;
-     - the list does not contain the cited (resolutionRef, partRef), **including `None`** → `conflicting-attestations`;
-     - any listed attestation differs from the cited part on any of the six fields → `conflicting-attestations` (Q-S5-10 (a); S-5 compares, since GB-4 classifies fingerprints only).
+     - `unknown` → as above;
+     - **outcome `Conflicting` → `conflicting-attestations` directly** (S4P-7);
+     - the cited (resolutionRef, partRef) absent from the list (including `None`) → `conflicting-attestations`;
+     - any listed attestation differing from the cited part on any of the six fields → `conflicting-attestations` (Q-S5-10 (a));
+     - identical duplicates pass (Q-G2).
   3. **Dates:**
      - today refused `Unavailable` → `calendar-unavailable`; `NotEstablished` or `BeforeCalendar` → `no-organisation-today`;
      - referenceDate > today → `reference-date-in-future`;
-     - today < effectiveDate or today < decisionDate → `attestation-not-yet-in-effect`.
-
-  Integrity (step 3 of §A) is decided before C-1, by the store (`ImportStoreIntegrityFailure` → `package-integrity`).
-- **`Application/Import/ExecuteAttestedImportHandler`, the Step 4 part** (command `ExecuteAttestedImport(O, package, resolutionRef, partRef, importer ActorId)`):
-  1. `underLock`, which already marks stale runs;
-  2. `ImportStore::find` (null → result `package-unknown`, nothing recorded; gate G5);
-  3. C-1, then GB-4, then `today()`;
-  4. `ImportPreChecks`;
-  5. **refused** → `open(Refused, reason)` with importer and citation (gate G2);
-  6. **passed** → result `pre-checks-passed` carrying the frozen attested values and `today`; **no run is opened in Step 4** (gate G3).
-- **No Governance read runs inside a protected transaction.** The reads run inside `underLock`'s body, on the routed session that holds the lock, outside any transaction. Only the run write goes through `protect`.
+     - today < effectiveDate, or today < decisionDate → `attestation-not-yet-in-effect`;
+     - equality passes.
+- **`ExecuteAttestedImportHandler` (Step 4 part), sequential with early stop (S4P-6):**
+  1. `underLock(O, P, body)`. Not acquired → `run-in-progress`. `underLock` marks stale runs.
+  2. `find(O, P)`:
+     - null → `package-unknown` (nothing recorded);
+     - `ImportStoreIntegrityFailure` **from `find` only** → refuse `package-integrity` (S4P-12 test 7: a run-store integrity failure is NOT turned into this).
+  3. Read C-1 → C-1 stage; a refusal stops here.
+  4. Read GB-4 → GB-4 stage; a refusal stops here.
+  5. Read `today(O)` **once** → dates stage.
+  6. Refused at any stage → `lifecycle->open(lease, Refused, reason, RunInputs)` (inside `protect`).
+  7. Passed → result `pre-checks-passed(frozen attested values, today)`; no run is opened.
+  8. **Exceptions propagate:** nothing recorded beyond the stale marking; the lock is released by `underLock`'s `finally`.
+- **No Governance read runs inside a protected transaction.** The reads run in `underLock`'s body on the routed, lock-holding session, outside any transaction. Only the run write is in `protect`.
+- **Handover to Step 5 (S4P-5; review §10 G3):**
+  1. `pre-checks-passed` is an **interim, non-published** Step 4 result. Step 5 continues **inside the same `underLock` body**: no second acquire, no second pre-check.
+  2. Step 5's first write is `open(Running, inputs)` through `protect`, which **re-proves lock ownership**. A lock lost between the reads and that write gives `ImportLockLost`, and nothing executes.
+  3. Until Step 5 lands, **a passed pre-check leaves no run history.** §6.8's "each run's state and pre-check result" holds from Step 5 on; acceptable, since there is no entry point.
 
 ## D. Data and persistence
-- **New migration `2026_12_02_500500_add_run_inputs_to_organisation_import_runs`** (gate G2):
-  - adds `importer`, `resolution_ref` and `part_ref` (text) to `org_import_runs`;
-  - a named CHECK requires all three for every new row, created `NOT VALID` so that rows of a development database that already applied 500400 are not rejected;
-  - the shapes follow `ActorId` and Governance's id rules;
-  - forward-only.
-- **Port change, a Step 3 contract change (gate G2):** `ImportRunStore::open(O, P, RunState, ?reason, RunInputs $inputs)` and `ImportRunLifecycle::open(…, RunInputs)`.
-- **Routing:** everything runs on the routed organisation connection. Governance's tables live in the organisation's own database and are read only through Governance's published classes.
-- **Transactions and lock order:**
-  1. session lock (outside a transaction);
-  2. reads (no transaction, each a Governance boundary close);
-  3. one `protect` transaction for the run write.
-
-  Nothing new in the lock model.
-- **Concurrency:** a second run of (O, P) is refused (`run-in-progress`, not recorded); a crashed run is marked `interrupted` (Step 3.3).
+**Migration `2026_12_02_500500_add_run_inputs_to_organisation_import_runs`** (G2a; S4P-1, S4P-2, S4P-16). Forward-only; down() refuses.
+- **Columns:** `ADD COLUMN importer text NULL, resolution_ref text NULL, part_ref text NULL`.
+- **A fully VALID CHECK `org_import_runs_inputs`** (no `NOT VALID`): `(importer IS NULL AND resolution_ref IS NULL AND part_ref IS NULL) OR (importer ~ '[^[:space:]]' AND resolution_ref ~ '[^[:space:]]' AND part_ref ~ '[^[:space:]]')`.
+  - It holds for every existing row (all NULL) and for complete inputs.
+  - **The exact SQL predicate** is "contains a non-whitespace character" (POSIX class).
+  - **PHP trim versus SQL (S4P-16):** PHP `trim` also strips `\0`, which PostgreSQL text cannot hold, and the value objects validate before any write. Tested: whitespace-only values (`' '`, `"\t"`) are refused by both.
+- **`org_import_run_rules()` replaced by `CREATE OR REPLACE`:**
+  - **INSERT branch:** additionally requires all three inputs non-NULL ("required on new rows", S4P-1);
+  - **UPDATE branch:** the identity rule also covers `importer`, `resolution_ref` and `part_ref` (unchangeable after insert, S4P-2; compared with `coalesce(…, '')`, the S-3 precedent);
+  - every other rule is unchanged.
+- **Consequence:** a pre-500500 `running` row (inputs NULL) can still be UPDATEd to `interrupted` by `interruptStale`, because the CHECK allows all-NULL and the UPDATE rule only forbids changing the inputs. A new row without inputs is refused at INSERT.
+- **Port change (G2b; S4P-13):**
+  - `ImportRunStore::open(O, P, RunState, ?reason, RunInputs)` and `ImportRunLifecycle::open(lease, RunState, ?reason, RunInputs)`;
+  - `RunInputs` = (`ActorId` importer, resolutionRef, partRef);
+  - **`ImportRunRecord` / `runs()` stay unchanged** (no second contract change). Tests read the table directly.
+- **S5S3F-6 (S4P-14):** `PostgresImportRunStore::open` reads its `INSERT … RETURNING` through `selectOne` with the default read connection. Since 4.3 rewrites that exact statement, Rev 2 proposes passing `useReadPdo: false` there (disclosed, one argument). Otherwise it stays carried (gate G2b). `open` remains callable only inside `protect`.
+- **Routing, transactions and lock order are unchanged:** session lock → reads (no transaction) → one `protect` write.
 
 ## E. Flows
-1. **Pass:** lock → stale marking → find P, V (fp OK) → C-1 Found and equal → GB-4 contains the part and all agree → today OK → dates OK → result `pre-checks-passed` (no run row) → release.
-2. **Refused** (any check): … → first failing check → `protect(open(Refused, reason, inputs))` → release → result `refused(reason, retryable)`.
-3. **Integrity:** `find` throws `ImportStoreIntegrityFailure` → refused `package-integrity`, recorded (the FK holds; the package row exists).
-4. **C-1 missing or invalid:** `notFound` or unequal → `attestation-mismatch`; `unknown(boundary-not-closed)` → `attestation-unavailable`; `unknown(basis-not-established)` → `attestation-unreadable`; a malformed citation → `\InvalidArgumentException` propagates (fail closed; gate G4).
-5. **GB-4 disagreement:** the cited part absent, or any field differing → `conflicting-attestations`.
-6. **Dates:** the corresponding reasons above.
+1. **Pass:** validate the command → lock → stale marking → find (fp OK) → C-1 pass → GB-4 pass → today → dates pass → `pre-checks-passed` (no row) → release.
+2. **Refused at stage k:** … → stage k refuses → later stages are **not read** → `protect(open(Refused, reason, inputs))` → release → `refused(reason, retryable)`.
+3. **Integrity:** `find` → `ImportStoreIntegrityFailure` → refused `package-integrity`, recorded.
+4. **C-1:** `notFound` or unequal → `attestation-mismatch`; `unknown` → by reason; an unlisted reason → `AttestationAnswerUnexpected` propagates; a malformed citation → refused at the command, before the lock.
+5. **GB-4:** `Conflicting`, absent part, or any differing field → `conflicting-attestations`.
+6. **Dates:** as §C.
 7. **Concurrent:** the second caller → `run-in-progress`, nothing recorded.
-8. **Stale recovery:** a crashed `running` run → `interrupted` by the next `underLock` (Step 3.3, unchanged).
+8. **Stale:** a crashed `running` run → `interrupted` (Step 3.3), **including a pre-500500 row with NULL inputs**.
 
-## F. Failure matrix
-| Failure | Detected at | Persisted | Run | Retry | Class |
-|---|---|---|---|---|---|
-| lock held | `acquire` | nothing | — | yes | — |
-| package unknown | `find` → null | nothing | — | no | gate G5 |
-| fp(P) or fp(V) mismatch, unreadable P/V | `find` → `ImportStoreIntegrityFailure` | refused run | `refused (package-integrity)` | no | fatal |
-| store unavailable | `find` → `ImportStoreUnavailable` | nothing (propagates) | — | per classifier | gate G4 |
-| C-1 / GB-4 / today as §C | answers | refused run | `refused (reason)` | per `retryable()` | — |
-| Governance or calendar throws | read | nothing (propagates) | — | per classifier | gate G4 |
-| lock lost before the run write | `protect` | nothing | — | — | `LockLost` |
+## F. Failure matrix (S4P-15: "propagates" means the caller receives the exception; the classifier only labels it)
+| Failure | Detected at | Persisted | Outcome |
+|---|---|---|---|
+| malformed command | command | nothing | `\InvalidArgumentException` / ActorId's `\DomainException` (before the lock) |
+| lock held | `acquire` | nothing | `run-in-progress` (retryable) |
+| package unknown | `find` → null | nothing | `package-unknown` |
+| P/V integrity | `find` → `ImportStoreIntegrityFailure` | refused run | `package-integrity` |
+| store unavailable | `find` → `ImportStoreUnavailable` | nothing | propagates (classifier: by SQLSTATE) |
+| C-1 / GB-4 / dates as §C | stage | refused run | `refused(reason)`, per `retryable()` |
+| unlisted Governance reason | adapter | nothing | `AttestationAnswerUnexpected` propagates (Fatal) |
+| `NotTheRoutedOrganisation` (C-1, GB-4, today) | read | nothing | propagates (Fatal) |
+| day out of range (`dateOf` / `CalendarDate`) | adapter | nothing | propagates (Fatal) |
+| lock lost before the refused-run write | `protect` | nothing | `ImportLockLost` propagates (LockLost) |
 
-**The retryability values are the plan's table (§6.1), not invented. "Retry" means a new run;** no automatic retry exists.
+## G. Test-first plan (RED first; GREEN-at-once cases declared, never faked)
+- **Unit, Domain:** `PreCheckRefusal` strings and `retryable()` pinned; `AttestedPart`.
+- **Unit, `ImportPreChecks`:**
+  - each row of the pre-check table; each of the six fields, in C-1 and in GB-4 items;
+  - GB-4 `Conflicting` → `conflicting-attestations` even if the comparison would pass (S4P-12 test 4);
+  - identical duplicates pass (test 5);
+  - date boundaries (equality passes).
+- **Unit, the handler with fakes:**
+  - **order across groups** (test 8): integrity versus C-1 unknown → `package-integrity`; C-1 and GB-4 both failing → the C-1 reason; calendar refused while dates would also fail → the calendar reason; reference date in the future and effective date in the future → `reference-date-in-future`;
+  - **early stop:** a refusal at C-1 means GB-4 and today are never read;
+  - **`today()` called exactly once** (test 9);
+  - **each exception by name** (test 6): `ImportStoreUnavailable`; `NotTheRoutedOrganisation` from C-1, GB-4 and today; `\InvalidArgumentException` for an empty citation; an out-of-range day. Each propagates, with no run row and the lock released;
+  - **unlisted `Unknown` reason** from C-1 and from GB-4 → fail closed (test 3);
+  - **integrity catch scope:** a run-store `ImportStoreIntegrityFailure` is not turned into `package-integrity` (test 7);
+  - **lock lost before the refused-run write** → `ImportLockLost`, nothing recorded (test 2);
+  - refused → one refused run with its inputs; passed → no run; reads outside `protect`.
+- **PostgreSQL, adapter:** `GovernanceAttestationReads` on the harness against real Governance C-1 and GB-4:
+  - Found, NotFound, the six fields mapped;
+  - **day round trip** (test 10) with 1969-12-31, 1970-01-01, 2000-02-29, 2026-11-30 and the ordinal-range ends;
+  - **future-effective fixtures derive their ordinals with `GovernanceDays::dayOf`** (S4P-17; never literal ordinals such as 40);
+  - two consistent and two inconsistent attestations; routing isolation; "not inside a transaction".
+- **PostgreSQL, migration** (test 1; S4P-1, S4P-2):
+  - **a `running` row inserted under the 500400 rules, before 500500's rules apply** (simulated with the existing superuser tamper helper) is then `interruptStale`d successfully and ends `interrupted` with NULL inputs;
+  - a new INSERT without inputs is refused; partial inputs are refused; whitespace-only inputs are refused;
+  - an UPDATE that changes or blanks an input is refused.
+- **PostgreSQL, end to end:** submit → attest (fixture, G6) → execute, for a pass and each refusal reasonable to stage; tamper → `package-integrity`; concurrent → `run-in-progress`; stale → `interrupted`; the refused row's inputs read from the table.
+- **Fixture approach (S4P-3, gate G6):**
+  - a test-only helper in the Import test namespace that seeds attestations **exactly as `GovernancePostgresTestCase::seedAttestation` does** (a Governance Domain `Resolution::record` committed through Governance's Infrastructure store; the organ through `EstablishOrganHandler`);
+  - it is used by a Step 4 test base extending `ImportPostgresTestCase`;
+  - disclosed as test-side use of Governance persistence, **confined to tests** and a deviation from parent §8's "record through Governance's commands". Production code uses only the published reads.
+- **Architecture:**
+  - ratchet green with exactly +7 published-language entries, ceilings 219/286 unchanged;
+  - no Governance Domain or Infrastructure import in `app/Contexts/Organisation`;
+  - no S-5 caller outside Organisation.
+- **Planted faults:**
+  - parent §8: skip the fp recompute; accept a V of another P; ignore a GB-4 conflict;
+  - a C-1 field unchecked; a GB-4 non-fingerprint difference ignored; the cited part's absence ignored;
+  - a date comparison off by one; the conversion swapping effective and decision;
+  - a Governance read inside `protect`; a refused run without inputs;
+  - **eager reads** (GB-4 read before the C-1 decision);
+  - **the INSERT input requirement omitted;** **the inputs mutable on UPDATE.**
+- **Regression:**
+  - Organisation unit; Import and Organisation PostgreSQL; Architecture (0 failures; 08006 classified);
+  - one full default suite, with the failure names **quoted in the evidence** (S5S35-4);
+  - the Step 3 test assertions unchanged except the added `RunInputs` argument (the diff shown).
 
-## G. Test-first plan (RED first; GREEN-at-once cases declared, not faked)
-- **Unit, Domain:** `PreCheckRefusal` strings and retryability pinned.
-- **Unit, Application:** `ImportPreChecks`:
-  - **one test per row of the pre-check table** and per C-1 / GB-4 edge case (§8 "C-1 / GB-4 edge cases": `boundary-not-closed` → retryable; `basis-not-established` → refused; `none` while C-1 is `Found` → refused);
-  - **order tests:** the first failing check decides;
-  - each of the six fields differing, in C-1 and in GB-4 items;
-  - the dates on and around the boundaries (equal is allowed).
-- **Unit, handler with fakes:**
-  - refused → one refused run with its inputs;
-  - passed → no run, `pre-checks-passed`;
-  - lock held → `run-in-progress`, nothing recorded;
-  - exceptions propagate;
-  - the Governance reads are called outside `protect`.
-- **PostgreSQL, adapter:** `GovernanceAttestationReads` against **real** Governance C-1 and GB-4 on the harness, with attestations recorded through Governance's own commands (the Governance test-fixture pattern):
-  - Found, NotFound and the six fields mapped;
-  - days → `CalendarDate` (a round trip with `GovernanceDays`);
-  - two consistent attestations and two inconsistent ones;
-  - routing isolation (A versus B; a non-routed organisation refused);
-  - "not inside a transaction" respected.
-- **PostgreSQL, end to end:**
-  - submit (Step 3.1) → attest (Governance) → execute (Step 4) for a pass and for each refusal reasonable to stage;
-  - tamper below the triggers → `package-integrity`;
-  - a concurrent second run → `run-in-progress`;
-  - a stale run → `interrupted`;
-  - the refused run row carries importer and citation.
-- **Migration:** the CHECK refuses a new row without the inputs; `NOT VALID` keeps old rows.
-- **Architecture:** the ratchet with the G1 entries; no Governance persistence import; no S-5 caller outside Organisation.
-- **Planted faults** (parent plan §9 "Integrity: skip the fp recompute; accept a V of another P; ignore a GB-4 conflict", plus): C-1 field unchecked; GB-4 non-fingerprint difference ignored; the cited part's absence ignored; the date comparison off by one; the conversion swapping effective and decision; a Governance read inside `protect`; a refused run without inputs.
-- **Regression:** Organisation unit; Import and Organisation PostgreSQL; Architecture (0 failures; 08006 classified); one full default suite, with failures compared by name to evidence 12 §8.
+## H. Slices
+Each slice: tests first → GREEN → faults → evidence → commit.
 
-## H. Slices (each: tests first → GREEN → faults → evidence → commit; stop for review per slice or per the Principal's choice)
-| Slice | Objective | Anticipated files | Depends | Acceptance |
+| Slice | Objective | Files | Depends | Acceptance |
 |---|---|---|---|---|
-| 4.1 | G1 baseline entries; the `AttestationReads` port, `AttestedPart`; the `GovernanceAttestationReads` adapter with day conversion | `Ports/AttestationReads.php`, `Ports/{CitedPartAnswer, PackageAttestationsList}.php`, `Application/Import/AttestedPart.php` (or Domain), `Infrastructure/Import/GovernanceAttestationReads.php`, provider binding, `tests/Architecture/baselines/published-language.json` (G1), tests | G1 | adapter PostgreSQL tests vs real Governance; ratchet green |
-| 4.2 | `PreCheckRefusal` and `ImportPreChecks` (pure) | `Domain/Import/PreCheckRefusal.php`, `Application/Import/ImportPreChecks.php`, unit tests | 4.1 types | every table row and edge pinned; faults caught |
-| 4.3 | run inputs: migration 500500; `RunInputs`; `open` with inputs | migration, `Ports/ImportRunStore.php`, `PostgresImportRunStore.php`, `RoutedImportRunStore.php`, `ImportRunLifecycle.php`, `Ports/RunInputs.php`, tests | G2 | CHECK enforced; existing tests updated (contract change disclosed) |
-| 4.4 | `ExecuteAttestedImport(+Handler)`, the Step 4 part | `ExecuteAttestedImport.php`, `ExecuteAttestedImportHandler.php`, `PreCheckResult.php`, tests | 4.1–4.3, G3–G5 | flows §E; unit and PostgreSQL end to end |
-| 4.5 | Step 4 close-out | evidence, guide 11, records | 4.1–4.4 | regression by name; review |
+| 4.1 | G1 baseline (+7); `AttestedPart`; the `AttestationReads` port; `GovernanceAttestationReads` with the day conversion; binding | Domain/Import/AttestedPart; Ports/{AttestationReads, CitedPartAnswer, PackageAttestationsList, AttestationAnswerUnexpected}; Infrastructure/Import/GovernanceAttestationReads; OrganisationServiceProvider; published-language.json; tests and the G6 fixture helper | G1, G6 | adapter PostgreSQL tests against real Governance; ratchet green |
+| 4.2 | `PreCheckRefusal` and `ImportPreChecks` (pure) | Domain/Import/PreCheckRefusal; Application/Import/ImportPreChecks; unit tests | 4.1 | every table row, edge and order pinned; faults caught |
+| 4.3 | run inputs: migration 500500; `RunInputs`; `open(…, RunInputs)`; (S5S3F-6 argument) | migration; Ports/{RunInputs, ImportRunStore}; ImportRunLifecycle; PostgresImportRunStore; RoutedImportRunStore; tests | G2a, G2b | the legacy-row test; CHECK and trigger tests; Step 3 assertions unchanged |
+| 4.4 | `ExecuteAttestedImport(+Handler)` and `PreCheckResult` (the Step 4 part) | Application/Import/{ExecuteAttestedImport, ExecuteAttestedImportHandler, PreCheckResult}; tests | 4.1–4.3, G3–G5 | flows §E; unit and PostgreSQL end to end |
+| 4.5 | Step 4 close-out | evidence, guide 11, records | 4.1–4.4 | regression by name; independent review |
+
+**Deviation from parent §10's file list (S4P-10):** these files are not named in §10:
+- `AttestedPart`, `PreCheckRefusal`, `ImportPreChecks`, `PreCheckResult`, `ExecuteAttestedImport`;
+- `CitedPartAnswer`, `PackageAttestationsList`, `AttestationAnswerUnexpected`, `RunInputs`;
+- the migration 500500; the test helper.
+
+They lie in §10's directories and tiers, inside Organisation, and are what §6.1 needs. The precedents are D-461 (S5S3-10: additions within the plan's intent) and D-460 (a) (a new migration file). **Recorded here as a disclosed deviation.**
 
 **Stop conditions:**
-- the published contract proves insufficient;
-- GB-4 semantics are unclear;
-- a lock or transaction change appears necessary;
+- a published contract proves insufficient;
+- unclear GB-4 semantics;
+- a lock or transaction change appears needed;
 - the work would need Step 5;
-- a cross-context persistence dependency;
+- a cross-context persistence dependency in production code;
+- the legacy-row test cannot be made to pass without weakening the Step 3 trigger;
 - a new regression.
 
 ## I. Verification and evidence
-- **Evidence:** 18 onward, in the S-5 evidence folder, one per slice, with `SHA256SUMS` and production-file hashes.
-- **Guide:** 11 (Step 4). Records: the story, status, roadmap and TODO view.
-- **Full-suite failure names are quoted in the evidence** (S5S35-4).
-- **An independent review** after 4.5, or per slice if the Principal prefers.
+- **Evidence:** 18 onward, one per slice, with `SHA256SUMS`, production-file hashes and **quoted failure names**.
+- **Guide:** 11.
+- **Records:** the story, status, roadmap, TODO view, `CONTEXT-publicdigit` and the session log.
+- **Independent review** after 4.5, or per slice if the Principal prefers.
 
-## J. Risks and Principal gates
+## J. Principal gates (recommendations follow the independent review)
 | Gate | Question | Recommendation |
 |---|---|---|
-| **G1** | Add Governance's C-1 and GB-4 published reads to the architecture published-language baseline? The entries: `RegisterAttestationLookup`, `PublishedLanguage\RegisterAttestationAnswer`, `PublishedLanguage\RegisterAttestationOutcome`, `RegisterPackageAttestations`, `PublishedLanguage\PackageAttestationsAnswer`, `PublishedLanguage\PackageAttestationsOutcome`, `PublishedLanguage\PackageAttestation`. They were designed as published reads (D-396, D-403, D-443), but are not yet listed; precedent: D-439 (`GovernanceDays`). | **Yes:** the plan's §10 adapter needs them; there is no alternative without Governance persistence access |
-| **G2** | Persist the importer and cited part (D-460 (c)) through a NEW migration 500500 (nullable columns + a `NOT VALID` CHECK for new rows) and change the accepted Step 3 contract `ImportRunStore::open` / `ImportRunLifecycle::open` to take `RunInputs`? | **Yes**, new migration (consistent with D-460 (a)); the contract change is disclosed and tested |
-| **G3** | Step 4 opens **no `running` run** on pass (it only returns `pre-checks-passed`); Step 5 opens `running` and executes within the same lock hold. This keeps §6.2 true: `running` means lock + pre-checks passed + execution | **Yes**; otherwise a `running` run would exist with nothing to execute |
-| **G4** | Exceptions before a run row (store unavailable, a Governance or calendar exception, a malformed citation): propagate, nothing recorded beyond the stale marking; the classifier labels them | **Yes**, fail closed (§6.2 exception policy); no new "refused" reason invented |
-| **G5** | Executing a package id that was never submitted: return `package-unknown`, record nothing (the FK forbids a run of an unknown package) | **Yes** |
+| **G1** | Confirm the +7 published-language entries for C-1 and GB-4: `RegisterAttestationLookup`, `PublishedLanguage\{RegisterAttestationAnswer, RegisterAttestationOutcome, PackageAttestationsAnswer, PackageAttestationsOutcome, PackageAttestation}`, `RegisterPackageAttestations`. **Already decided by D-457 Q-S5-13 (i)** (parent §6.6 lists exactly these). Ratchet ceilings 219/286 unchanged | **Confirm** |
+| **G2a** | Persist importer and cited part through migration 500500 as designed in §D: nullable columns + a VALID all-or-nothing CHECK + the INSERT requirement and UPDATE immutability in the trigger; **no `NOT VALID`**; the legacy-row test | **Yes** |
+| **G2b** | The disclosed Step 3 contract extension: `ImportRunStore::open` / `ImportRunLifecycle::open` take `RunInputs`; `ImportRunRecord` unchanged; Step 3 assertions unchanged; no change to `protect`, `underLock`, `end`, `interruptStale` or the lock; plus the one-argument S5S3F-6 fix in the rewritten `open` statement (or leave S5S3F-6 carried) | **Yes** (S5S3F-6 fix included) |
+| **G3** | On pass, Step 4 opens no `running` run; the handover (i)–(iii) of §C | **Yes** |
+| **G4** | Sequential reads with early stop; exceptions propagate, nothing recorded; an unlisted reason fails closed; lock loss → `ImportLockLost` | **Yes** |
+| **G5** | A never-submitted package → `package-unknown`, unrecorded | **Yes** |
+| **G6** (new, S4P-3) | Fixture: a test-only helper seeding attestations as Governance's own `seedAttestation` does (Domain `Resolution::record` + Governance store), confined to tests — a disclosed deviation from parent §8's "through Governance's commands". The alternative is `RecordResolutionHandler` (heavier set-up) | **(a), the test-only helper** |
 
-**Accepted constraints:**
-- Q-S5-10 (a) blocks a package with disagreeing attestations for good (plan caveat C);
-- 64-bit lock-key collisions only refuse;
-- Governance's "Found is not authority" (C-2 authority is S-4's concern in Step 5).
+**Accepted constraints:** Q-S5-10 (a) blocks a disagreeing package for good (caveat C); lock-key collisions only refuse; "Found is not authority" (C-2 is S-4's concern in Step 5).
 
-**Implementation risks:**
-- staging real Governance attestations for the synthetic pilot in PostgreSQL tests (mitigation: reuse Governance's fixtures);
-- day-conversion correctness (round-trip tests);
-- the ratchet count.
+**Implementation risks:** the fixture's realism versus Governance's command path (G6); day-conversion correctness; the ratchet count; the legacy-row simulation.
 
-**Observations carried, not implemented:** S5S3-13, S5S3-11, S5S3F-4, S5S3F-6, S5S4-3 … 5, PBDIGIT-439, the assertion-count variance.
+**Observations carried, not implemented:** S5S3-13, S5S3-11, S5S3F-4, S5S4-3 … 5, PBDIGIT-439, the assertion-count variance; S5S3F-6 unless G2b includes its fix.
 
 ## K. Git and worktree
-- Continue in `../nrna1-s5`.
-- Check concurrent activity before each slice; never reset, rebase, delete or revert foreign commits (`e97f3612d` is handled at the merge gate).
-- One commit per slice (production and tests), plus documentation commits.
-- **No merge or push.**
+- Continue in `../nrna1-s5`. Check concurrent activity per slice.
+- Never reset, rebase, delete or revert foreign commits (`e97f3612d` is handled at the merge gate).
+- One commit per slice, plus documentation commits. **No merge or push.**
 
-## L. Documentation (on implementation, not now)
+## L. Documentation (on implementation)
 - `developer_guide/organisation/11_s5_step4_attestation_prechecks.md` and the index;
 - evidence 18 onward;
 - the story, DEVELOPMENT-STATUS, roadmap, TODO view, `.claude/CONTEXT-publicdigit.md` and the session log.
 
-**Approval gate:** the Principal approves this plan and decides G1–G5. Only then is slice 4.1 implemented, test-first.
+**Approval gate:** the Principal decides G1, G2a, G2b and G3–G6 on this Rev 2, optionally after a re-review. Only then is slice 4.1 implemented, test-first.
