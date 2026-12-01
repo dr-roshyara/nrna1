@@ -1,6 +1,6 @@
 # Plan — EKS-119: SessionStart injection repair (implementation plan)
 
-**Status:** **PREPARED, AWAITING PRINCIPAL APPROVAL.** Only preparation is authorised. **Implementation, tests, and the M-1/M-2 measurement are NOT authorised** until this plan is approved.
+**Status:** **APPROVED by the Principal (2026-12-01): "EKS-119 plan approved · margin ≥ 25% accepted".** Execution authorised per §7 steps 3–9. Step 10 (independent review), step 11 (acceptance) and step 12 (O-1) follow as written.
 **Story:** `docs/knowledgeos/backlog/EKS-119-sessionstart-injection-index-and-pointers.md`.
 **Design basis:** design note **revision 2**, `docs/knowledgeos/brainstorming/20261201-0715-sessionstart-injection-index-and-pointers-design-note.md` (commit `6a0cf0e0f`). Accepted as the basis.
 
@@ -27,7 +27,7 @@ The source files must stay unchanged.
 - `.claude/scripts/inject-context.sh`;
 - one new test file, `.claude/scripts/tests/test_inject_context.py`, following the existing pytest convention for `.claude/scripts` (`test_db_safety_check.py`, EKS-104);
 - its fixtures, created inside the tests (temporary directories);
-- a developer guide entry `developer_guide/ai_platform/` (the area of the EKS-104 hook guide), as the Definition-of-Done documentation.
+- ~~a developer guide entry~~ **DEFERRED by the Principal (2026-12-01, Q-4 of the execution commission).** This is a deliberate, Principal-authorised deviation from the `.claude/CLAUDE.md` Definition-of-Done rule (a guide per implementation step). It is recorded as a follow-up for after acceptance, not silently skipped.
 
 **Out of scope, unchanged:**
 - `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, plans and session logs;
@@ -90,6 +90,30 @@ Risk tier: R1 (EP-01-Light)
 - **Clean-up:** the temporary wiring is removed. Nothing from M-1 is committed except the recorded results.
 - **Limits:** one client and version; the result may differ elsewhere (design note §10 risk).
 
+### M-1 / M-2 results (2026-12-01; step 3 done, step 4 recorded)
+**Method.** One fresh headless session per run (`claude -p`, Claude Code **2.1.333**, model haiku, all tools disallowed). Each ran in an isolated scratch directory outside the repository, whose only `.claude/settings.json` wired a SessionStart filler hook ending in a unique marker line. A run counts as **delivered** if the session quoted the marker exactly; as **truncated** if it reported "too large … saved to a file … 2KB preview".
+
+| Run | Output bytes | Result |
+|---|---|---|
+| 4 KB | 3,100 | delivered |
+| 8 KB | 7,196 | delivered |
+| 16 KB | 15,390 | **truncated** (2 KB preview) |
+| 32 KB | 31,774 | **truncated** (2 KB preview) |
+| 8 KB, repeat (M-2) | 7,196 | delivered |
+| 10 KB (refinement, M-2) | 9,245 | delivered |
+| 12 KB (refinement, M-2) | 11,293 | **truncated** (2 KB preview) |
+| 10 KB, repeat (M-2) | 9,245 | delivered |
+
+- **Boundary:** between **9,245 bytes (delivered 2 of 2)** and **11,293 bytes (truncated)**. The provisional 16 KB budget would have failed.
+- **Budget:** the largest size delivered every time is 9,245 bytes; minus at least 25% = at most 6,933 bytes. **Budget set to 6,900 bytes** (margin 25.4%).
+- **Clean-up:** the temporary `settings.json` files were removed. The shared checkout's `.claude/settings.json` and `inject-context.sh` were unchanged (`git diff --quiet`).
+- **Limits:**
+  - headless mode, one client version and one model;
+  - interactive clients or later versions may differ.
+
+  The budget stays an overridable variable (`INJECT_CONTEXT_BUDGET`).
+- **Design consequence:** the revision 2 part budgets (about 16 KB in total) **shrink in proportion** (design §4, C-1), with pointers kept first.
+
 ## 6. Test-first implementation (D)
 - **RED:** write `test_inject_context.py` first.
   - Each test runs the real script, copied into a temporary repository-like directory with **fixture** `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, plan and session-log files.
@@ -147,8 +171,18 @@ Only step 1 is authorised.
 | Temporary M-1 wiring leaks into the shared checkout | run M-1 only in a throwaway worktree; verify `git status` clean afterwards |
 
 ## 10. Progress
-- 2026-12-01: plan prepared (step 1). Awaiting approval.
+- 2026-12-01: plan prepared (step 1).
+- 2026-12-01: **approved** (step 2); margin ≥ 25% accepted. Execution commission: scope correction (the guide deferred); D-1 and D-2 still deferred.
+- 2026-12-01: steps 3–4 done: M-1/M-2 measured, budget 6,900 B (see §5 results).
+- 2026-12-01: steps 5–6 done: `test_inject_context.py`, 29 tests. **RED against the old script: 24 failed, 5 passed.** The 5 that passed are T-4b and T-4c (the old script already read a `Plan:` line), T-5 (it never wrote files), T-7 (no output with no tools), and T-8 (it already resolved relative to itself).
+- 2026-12-01: steps 7–8 done: `inject-context.sh` rewritten in place (bash + awk; old blob `d8cae249c`). **GREEN: 29 passed. Regression: `python3 -m pytest .claude/scripts/tests` 130 passed** (the EKS-104 tests unchanged).
+- 2026-12-01: step 9 done:
+  - live output **5,537 B** (before: 1,007,948 B), within the 6,900 B budget;
+  - "active plan: none declared" (D-2 deferred);
+  - `git diff --quiet` on `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, `settings.json` and `CLAUDE.md`: unchanged;
+  - working changes limited to the script, the new test file and this plan.
+- **Known limitation:** fixed part shares leave about 1.3 KB of the budget unused. A long CURRENT section (e.g. CONTEXT.md line 27) is truncated with a line pointer. That is tunable later; not tuned further here.
+- Next: step 10, the independent read-only review.
 
 ## 11. Open questions
-- Approve this plan (step 2)?
-- Is the ≥ 25% safety margin acceptable?
+- none at approval.
