@@ -94,7 +94,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 
 | # | Prerequisite | Source | Owner | State |
 |---|---|---|---|---|
-| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **(1) owner commit DONE 2026-12-02:** `001a2da68`, README v1.1, Annex C text verbatim (the Principal as owner: "apply README amendment"; knowledge-lint passes). **(2) peer review DONE 2026-12-02: AI review, VERDICT ACCEPT** (`docs/eks/evaluation/20261202-eks-118-p3-1-readme-amendment-ai-peer-review.md` + record; an AI review, not human approval; 7 minor observations, none blocking). **(3) ARB act: pending.** *Superseded:* amendment DRAFTED; not committed |
+| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **DONE 2026-12-02.** (1) owner commit `001a2da68` (the Principal as README owner, Annex C verbatim); (2) AI peer review, ACCEPT (`docs/eks/evaluation/20261202-eks-118-p3-1-readme-amendment-ai-peer-review.md` + record; not human approval); (3) **ARB act, verbatim:** "I accept the portal packages README v1.1, commit `001a2da68`, as the ARB / Chief Architect act completing the P3-1 amendment requirement of the EKS-118 CAP-03 Organisation pilot." Recorded as **R-103** in `engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md`. Scope: the pilot-specific amendment only (not pre-existing README metadata, tooling gaps, the lifecycle or the portal architecture) |
 | P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | **DONE 2026-12-02.** The Principal, as Knowledge Manager, verbatim: "P3-2: I concur as Knowledge Manager" (concurrence with the pilot selection-review condition, D-Q1-4; pilot only, not a lifecycle amendment). *Superseded:* not started |
 | P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | not started |
 
@@ -175,7 +175,8 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - ~~P2-1 … P2-3 not done. O-2 is open.~~ (superseded)
 - 2026-12-01: P2-1 done (O-2: the Principal); P2-2 done (scope note drafted, §13 Annex A).
 - 2026-12-02: P2-3 done (scope note approved as drafted). **All Phase 2 items recorded.**
-- 2026-12-02: **G-1 passed: the plan is approved.** Phase 3 requests prepared (§14 Annex B); none of P3-1 … P3-3 is done. G-2 not passed; no execution.
+- 2026-12-02: **G-1 passed: the plan is approved.** Phase 3 requests prepared (§14 Annex B).
+- 2026-12-02: **P3-2 done** (Knowledge Manager concurrence). **P3-1 done** (README v1.1 `001a2da68`; AI peer review ACCEPT; ARB act R-103). **P3-3 outstanding** (PublicDigit lane). G-2 not passed; no execution.
 
 ## 9. Risks
 | Risk | Mitigation |
@@ -196,7 +197,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 
 ## 11. Next actions
 1. ~~Principal: decide gate G-1~~ done 2026-12-02 (approved).
-2. **Owners of P3-1 … P3-3:** act on the requests in §14 Annex B. EKS does not act for them.
+2. ~~Owners of P3-1 … P3-3~~: P3-1 and P3-2 done. **P3-3: the PublicDigit lane** (under the Principal's separate authorisation) provides one real Organisation task and its implementer. EKS neither chooses the task nor writes the story.
 3. **Principal:** decide G-2 only after P3-1 … P3-3 are recorded; EKS then presents the evidence.
 3. **No execution task, and no Phase 3 request, is made by EKS until the Principal instructs it.**
 
