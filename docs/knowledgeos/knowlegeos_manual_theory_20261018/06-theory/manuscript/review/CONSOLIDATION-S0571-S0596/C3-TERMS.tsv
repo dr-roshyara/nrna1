@@ -1,0 +1,13 @@
+# C3 / K6 term list for the consolidation S0571–S0596, fixed before the run (2026-12-01). Columns: term_id, term, forms (regex, case-insensitive), definition home. Chosen from the homonyms and senses the windows C157–C161 corrected; broad words (standing, mechanism, independence, projection) are given here only in the specific forms the span put at risk.
+T01	measure (two senses)	\bmeasures?\b	§8.150 C1 (a countably additive set function, in which sense g1 is not a measure, against a regime's measures, any quantity computed outside D, §8.126 C1)
+T02	regime	\bregimes?\b	§8.143 C1 ("kernel preserves; regimes reason"); §8.152 C1 (the sources' "regime" a homonym of D's versioned rules)
+T03	determinism	\bdeterminis(m|tic)\b	§8.84 L101 (on condition: the clock part of the input); §2.7 L19 (scoped to the formal analyser, false for an AI stage); §8.155 C3
+T04	factive / factivity	\bfactiv(e|ity)\b	§8.105 C2 (not a property D can record or check); §8.153 C1 (an invariant no operation of D can own)
+T05	read visibility / read rule	\bread (rule|visibility)\b|\bvisibility\b	§1.7 (derivation may narrow, never widen); §9.10 Q6 (read visibility, a candidate capability; OQ-25 open)
+T06	architectural standing	\barchitectural standing\b|\bkernel-authoritative\b	§8.155 C2 (kernel membership, a homonym of an item's standing from recorded acts, A1)
+T07	mechanism against policy	\bmechanism,? not policy\b|\bmechanism (against|and) policy\b|\bmechanism\/policy\b	§8.31 C5 (the third sense of "mechanism"); §8.28 C1 (mechanism against domain meaning, a different sense)
+T08	not shown independent	\bnot shown independent\b|\bpresumption of shared lineage\b|\bone working context\b	§8.06 C1, C3 (independence of support needs a stated difference in lineage; on the record it can be refuted, not established); §8.152 C2
+T09	conditional expectation	\bconditional expectations?\b	§8.151 C3 (a homonym of CON-0260's projection, ill-defined as stated); §8.152 C1 (one regime)
+T10	scale type	\bscale types?\b|\bratio scale\b|\binterval scale\b|\bordinal scale\b	§8.151 C2 (relative to a regime; meaningfulness); §8.154 C2 (means on an interval scale; continuity meaningful on interval and ratio scales)
+T11	validity window (of a grant)	\bvalidity (window|interval)s?\b|\bgrant'?s? (window|period)\b	§9.13 L29–30, L122 (a grant's period [start, end); an adoption's validity); §8.155 C1
+T12	Int step	\bInt step\b	§8.144 C3 ("[Ded, with an Int step]", the qualifier dropped at C-04 of S0528–S0570)
