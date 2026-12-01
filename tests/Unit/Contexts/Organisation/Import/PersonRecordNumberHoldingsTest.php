@@ -143,6 +143,29 @@ final class PersonRecordNumberHoldingsTest extends TestCase
         self::assertCount(2, $holdings, '"0042" and "42" are two different member numbers');
     }
 
+    /**
+     * C1 (S5S4-1, S5S4-2; D-466): PHP stores decimal-integer strings such as "42" as INTEGER array keys. The holdings
+     * and RegisterValidation both look keys up by the raw string, so PHP converts both sides alike — pinned end to end.
+     */
+    public function test_c1_numeric_looking_numbers_reach_validation_with_integer_keys_and_still_decide_rules_6_and_7(): void
+    {
+        $this->holder('42', 'other-package', 'r-9', 1);
+        $this->holder('7', 'p', 'r-2', 2);
+        $package = self::package('p', self::row('r-1', '42'), self::row('r-2', '7'), self::row('r-3', '0042'));
+
+        $holdings = $this->holdings($package);
+        self::assertSame([42 => NumberHolding::OtherRecord, 7 => NumberHolding::OwnRecord], $holdings, 'integer keys for "42" and "7"; "0042" held by nobody');
+        self::assertIsInt(array_key_first($holdings));
+
+        $outcomes = [];
+        foreach (\App\Contexts\Organisation\Domain\Import\RegisterValidation::validate($package, $holdings) as $o) {
+            $outcomes[$o->row] = [$o->kind->value, $o->reason];
+        }
+        self::assertSame(['held', 'number-already-held'], $outcomes['r-1'], '"42" held by another record → rule 6');
+        self::assertNotSame('held', $outcomes['r-2'][0], '"7" held by its own record → rule 7, not held');
+        self::assertNotSame('held', $outcomes['r-3'][0], '"0042" is another number, held by nobody');
+    }
+
     public function test_t14_the_class_depends_only_on_organisation_types_and_the_shared_tenant_id(): void
     {
         $source = (string) file_get_contents(dirname(__DIR__, 5) . '/app/Contexts/Organisation/Application/Import/PersonRecordNumberHoldings.php');

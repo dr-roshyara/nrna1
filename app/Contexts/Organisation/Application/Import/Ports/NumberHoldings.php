@@ -15,6 +15,11 @@ use App\Contexts\Shared\Domain\ValueObjects\TenantId;
  */
 interface NumberHoldings
 {
-    /** @return array<string, NumberHolding> member number → OwnRecord (created from this package and row) | OtherRecord */
+    /**
+     * @return array<array-key, NumberHolding> member number → OwnRecord (created from this package and row) | OtherRecord.
+     *         Keyed by the RAW submitted string; PHP stores a decimal-integer string such as "42" as the INTEGER key 42
+     *         ("0042" stays a string). Look holdings up by the raw string (`$holdings[$raw]`, as RegisterValidation
+     *         does): PHP converts both sides alike. Never compare keys strictly as strings (C1/S5S4-1, D-466).
+     */
     public function of(TenantId $organisation, RegisterPackage $package): array;
 }

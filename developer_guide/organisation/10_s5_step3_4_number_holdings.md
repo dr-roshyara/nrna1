@@ -1,7 +1,7 @@
 # 10: S-5 Step 3.4: member-number holdings from Organisation's own person records
 
 > **Status:** Step 3.4 of S-5 (PBDIGIT-433), implemented test-first on branch `organisation/s5-thin-import-coordinator` under **D-465** (plan `docs/plans/20261201-2042-s5-step3-4-organisation-number-holdings-plan.md`). Development and test only.
-> - **Awaiting review.**
+> - **Accepted with condition C1 (D-466);** C1 fixed (integer-key documentation and an end-to-end test; evidence 15). **Awaiting the Principal's confirmation.**
 > - Step 3.5 (Step 3's close-out) and plan Steps 4 to 9 are **not authorised**.
 
 ## Purpose
@@ -26,7 +26,12 @@ Member numbers belong to Organisation (D-392), and each number belongs to one re
 | anyone else: another package, **another row of the same package**, no import origin | `NumberHolding::OtherRecord` |
 
 - **Distinct, valid numbers only, each looked up once.** Invalid or empty numbers are held by validation's rule 2 and are never looked up.
-- **The keys are the raw submitted strings,** exactly as `RegisterValidation` uses them. `MemberNumber` does not normalise, so `"0042"` and `"42"` are two numbers. Internally the rows are grouped under a `"\0"`-prefixed key, so that PHP never turns a numeric-looking number into an integer key.
+- **The keys are the raw submitted strings,** exactly as `RegisterValidation` uses them. `MemberNumber` does not normalise, so `"0042"` and `"42"` are two numbers.
+- **PHP turns decimal-integer strings into integer keys** (corrected by C1 / S5S4-1, D-466). In the **returned** array, `"42"` is stored as the integer key `42`, while `"0042"` stays a string. The port therefore says `array<array-key, NumberHolding>`.
+  - **Always look a holding up by the raw string** (`$holdings[$raw]`, as `RegisterValidation` does); PHP converts both sides alike.
+  - **Never compare keys strictly as strings,** and never assume a key is a string under `strict_types`.
+  - The `"\0"`-prefixed key is used only **internally**, to group the rows carrying a number; it is never returned.
+  - **Pinned end to end** by `test_c1_numeric_looking_numbers_reach_validation_with_integer_keys_and_still_decide_rules_6_and_7`: `"42"` held by another record → Held `number-already-held`; `"7"` held by its own record → not held; `"0042"` → held by nobody.
 - **Fail closed:**
   - `PersonStoreUnavailable` (store unreachable, or a stored record S-3 cannot read) propagates;
   - `NotTheRoutedOrganisation` (another organisation, or no routing) propagates;
@@ -75,4 +80,4 @@ $holding = $origin !== null && $origin->package === $package->id && in_array($or
 - **Never normalise member numbers;** the keys must match validation's.
 - **Rule 6 is decided per row by validation.** The holdings only report who holds the number.
 
-**Traceability:** PBDIGIT-433 · D-392, D-413, D-455, D-457 (Q-S5-9 (b)), **D-465** · parent plan §5.1 rules 6–7, §6.2 · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/14-step3-4-number-holdings.md`.
+**Traceability:** PBDIGIT-433 · D-392, D-413, D-455, D-457 (Q-S5-9 (b)), **D-465** · parent plan §5.1 rules 6–7, §6.2 · evidence `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/14-step3-4-number-holdings.md`, `…/15-step3-4-c1-integer-keys.md` · D-466.
