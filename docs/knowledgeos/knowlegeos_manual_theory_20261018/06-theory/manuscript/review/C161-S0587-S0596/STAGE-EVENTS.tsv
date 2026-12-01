@@ -5,3 +5,5 @@ reading	last close (READ-LOG, S0596)	2026-12-01T18:16:33Z
 step1	dispatch W1 and W2 (sources read and closed before dispatch)	2026-12-01T18:16:50Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:18:35Z
 draft	draft §8.155 written and checked (before any step-1 inventory arrived)	2026-12-01T18:18:51Z
+step1	W1 inventory received and saved (after the draft)	2026-12-01T18:19:00Z
+step1	W2 inventory received and saved (after the draft)	2026-12-01T18:19:11Z
