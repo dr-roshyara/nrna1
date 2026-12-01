@@ -6,7 +6,8 @@
   - the focused re-check `docs/eks/evaluation/20261201-eks-119-correction-focused-recheck.md` (N-1, N-2).
 - **Owner:** platform (CAP-01, asset AST-002 `.claude/scripts/inject-context.sh`).
 - **Class:** platform repair (R1, the same paths as EKS-119).
-- **Status (2026-12-01):** **IMPLEMENTED, awaiting Principal review** (authorised by the Principal: "work for eks-120"; risk tier R1, EP-01-Light, this item serving as the plan). EKS-119 is accepted and closed; this item does not reopen it.
+- **Status (2026-12-01):** **ACCEPTED BY THE PRINCIPAL** ("EKS-120 accepted"; implementation `20c18113c`). No independent review and no worktree propagation were requested; the seven worktrees keep the accepted EKS-119 version.
+  *Superseded:* **IMPLEMENTED, awaiting Principal review** (authorised by the Principal: "work for eks-120"; risk tier R1, EP-01-Light, this item serving as the plan). EKS-119 is accepted and closed; this item does not reopen it.
   *Superseded:* PREPARED, NOT authorised.
 
 ## Implementation record (2026-12-01)
