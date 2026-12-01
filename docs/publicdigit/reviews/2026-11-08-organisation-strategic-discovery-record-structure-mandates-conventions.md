@@ -2907,4 +2907,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-469 | **S-5 Step 3 is ACCEPTED as a whole** (close-out `b925d53c8`, evidence 16; independent review `docs/publicdigit/architecture/reviews/2026-12-01-pbdigit433-s5-step3-close-out-independent-review.md`, `573cab39c`: ACCEPT WITH CONDITIONS, no BLOCKER/MAJOR, every result reproduced).<br>**Explicitly named (C2):**<br>• **Step 3.0** (the session-lock premise, `48dd1dbb0`; evidence 08/08b);<br>• **Step 3.1** (package submission, `25d15283e`; evidence 09);<br>• Step 3.2 (D-460), Step 3.3 (D-464) and Step 3.4 (D-467).<br>Steps 3.0–3.2 had no independent code review before the close-out review, which read them in full and found no defect.<br>**C1 (S5S35-1) fixed now, documentation only:** the four stale status records are corrected; the overstated "verified consistent" of evidence 16 §H is corrected in a new evidence 17; `.claude/CONTEXT-publicdigit.md` gets the S-5 state (S5S35-5); S5S3-11, S5S3F-4 and S5S3F-6 join the observation register (S5S35-3).<br>A step acceptance, not S-5's. **Step 4 is NOT authorised; no merge.** | The Principal, 2026-12-02: "Accept Step 3; fix C1 now"; recorded by Session A |
 
-**Next free: D-470.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.267 Decision D-470 (S-5 Step 4 plan authorised, plan only)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-470 | **Preparation of the S-5 Step 4 tactical plan (attestation reads and pre-checks) is authorised, PLAN ONLY**: a candidate for the Principal's review and approval. **No Step 4 implementation, no Step 5, no merge** (the branch stays unmerged until S-5 is accepted as a whole and a merge is separately authorised; the foreign commit `e97f3612d` is to be handled at that gate). | The Principal, 2026-12-02: "PublicDigit — S-5 Step 3 review and next step" (Step 4 tactical plan commission); recorded by Session A |
+
+**Next free: D-471.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
