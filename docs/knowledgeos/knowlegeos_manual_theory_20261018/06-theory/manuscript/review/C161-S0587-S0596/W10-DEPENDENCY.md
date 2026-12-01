@@ -16,3 +16,5 @@
 | Carried items 1–6 | independent | consolidation and rotations |
 
 **Result:** S0587 waits on none of these. Reading begins.
+
+*Added at settlement: T0-03b (S0593's candidates; W2-08), D-05 (C1's adoption validity; W1-13) and T10-11 for C3 (W2-01) are reached as input only: independent.*

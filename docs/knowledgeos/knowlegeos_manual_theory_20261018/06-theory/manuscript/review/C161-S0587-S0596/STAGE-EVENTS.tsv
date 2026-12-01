@@ -7,3 +7,9 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:18:35Z
 draft	draft §8.155 written and checked (before any step-1 inventory arrived)	2026-12-01T18:18:51Z
 step1	W1 inventory received and saved (after the draft)	2026-12-01T18:19:00Z
 step1	W2 inventory received and saved (after the draft)	2026-12-01T18:19:11Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T18:53:17Z
+step2	briefs W1 and W2 corrected (changes; R3; order) and dispatched	2026-12-01T18:53:18Z
+step2	W1 report received and saved	2026-12-01T18:59:47Z
+step2	W2 report received and saved	2026-12-01T19:04:06Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-01T19:06:02Z
+settle	settlement written; checks regenerated	2026-12-01T19:06:30Z
