@@ -94,8 +94,8 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 
 | # | Prerequisite | Source | Owner | State |
 |---|---|---|---|---|
-| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | not started |
-| P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | not started |
+| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **amendment DRAFTED 2026-12-02** (§15 Annex C), on the Principal's request; not committed to the README; peer reviewer not named; ARB act not recorded |
+| P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | **DONE 2026-12-02.** The Principal, as Knowledge Manager, verbatim: "P3-2: I concur as Knowledge Manager" (concurrence with the pilot selection-review condition, D-Q1-4; pilot only, not a lifecycle amendment). *Superseded:* not started |
 | P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | not started |
 
 **Gate G-2 — execution start.** G-1 passed **and** P3-1 … P3-3 recorded. The Principal records G-2. Only then does E-1 begin.
@@ -342,3 +342,65 @@ Prepared by the EKS session after G-1, on the Principal's instruction. **These a
 
 ### After P3-1 … P3-3
 EKS presents the recorded evidence and a proposed **G-2** decision to the Principal. **G-2 is never passed automatically.** Before G-2: no E-1 … E-9, no package, no selection or criticality review, and no trigger exercised.
+
+## 15. Annex C — DRAFT amendment to `docs/knowledge/portal/packages/README.md` (P3-1)
+**Status: DRAFT by the EKS session (O-3), 2026-12-02, on the Principal's "draft README amendment". Not applied.** The README is `status: approved`, `authority: authoritative`. The amendment becomes effective only when:
+1. the README owner commits it;
+2. a peer reviewer reviews it, and that review is recorded;
+3. the ARB / Chief Architect records an act citing that commit (rev 3.1 §16 (i)).
+
+The peer reviewer is **not yet named**.
+
+**What it must do (Annex B, P3-1):**
+- (a) admit a briefing index as a Knowledge Package at this location (L-PORTAL, D-Q1-2);
+- (b) state how its `status` relates to the governed state machine (rev 3.1 §16 (vi));
+- introduce no new status value and change neither the Constitution nor `schema/statuses.yaml`.
+
+### C.1 Proposed changes
+1. **Front matter:** `version: 1.0` → `version: 1.1`. Nothing else in the front matter changes.
+2. **Insert a new section after "## Format"** (text below).
+3. **"## Available packages":** unchanged until a briefing-index package exists. It is added only after the pilot's act (E-4).
+
+### C.2 Proposed new section (verbatim text for the owner)
+
+```markdown
+## Briefing-index packages (second format; EKS-118 pilot only)
+
+This folder also holds a second, distinct kind of package: a **briefing index**. A briefing index is the
+strict **S2 v1** knowledge package that the engineering briefing reads
+(`npm run eks:briefing -- --package <file> …`). It lists, for **one bounded context**, the decisions an
+engineer should know, each quoted from its source with the source's own authority, plus gaps and
+conflicts.
+
+- **Not a context bundle.** It has no `includes` list and is not loaded by the bundle format above.
+  `knowledge-lint` registers its `knowledge_id` only; it does not validate the S2 v1 shape.
+- **Scope of this admission.** Admitted here for the EKS-118 Organisation pilot only
+  (`organisation.yaml`; EKS-99 D-Q1-2, D-Q1-4). Further briefing-index packages need a separate decision.
+- **No authority of its own.** It carries no package-level `authority` and no `approval` field (strict
+  S2 v1). Each item states the authority its source states. Being in this folder does not make an item
+  authoritative.
+
+### How a briefing-index `status` relates to the lifecycle
+
+The Knowledge Constitution requires every doc to have a `status` that moves through the governed state
+machine (`schema/statuses.yaml`, `_meta/lifecycle.md`). For a briefing index:
+
+- **The leading word of `status` is the lifecycle status**, and it must be a value from
+  `schema/statuses.yaml` (in the pilot: `draft`, `discovery` or `reviewed`).
+- **Anything after the first `;` is an annotation**, not a status value. In the pilot, a reviewed package
+  carries the annotation:
+  `'reviewed; index, not authority; display-only ARB act <ruling id> in engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md; not approved; act not verified by EKS'`
+- **`approved` is not used** for a briefing index in the pilot. The display-only ARB act permits the
+  reviewed index to be supplied to the briefing; it does not approve its content.
+- The annotation introduces no new status value. Tooling that reads `status` must read only the
+  leading word.
+```
+
+### C.3 Notes for the owner and the reviewer
+- **Checkable facts used:**
+  - the S2 v1 shape has no `authority` or `approval` field (D-Q1-6 A);
+  - knowledge-lint registers the id only (rev 3.1 §16 (iii));
+  - the status convention is quoted from plan §4;
+  - the vocabulary comes from `schema/statuses.yaml`.
+- **Not settled by this text:** K-1, Path B, PD-2, and any later briefing-index package.
+- **Known gap stated, not fixed:** knowledge-lint does not check a YAML package's `status` (rev 3.1 §16 (vi)). The rule "read only the leading word" is a written convention, not enforced.
