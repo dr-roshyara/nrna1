@@ -99,3 +99,21 @@ The audit is not started without a separate Principal decision.
 - The injection runs **once, at session start**. A session started before the repair keeps the broken context for its whole life. Long-running sessions benefit only after a restart.
 - This is a second reach limit next to the worktrees (observation 2). It is not a defect of the repair.
 - The same session reports, without using it, that the script "now produces about 5.5 KB" and that the Professor's fresh session got the repaired version, which is consistent with row 2.
+
+### Observation 3 (appended 2026-12-01): worktree propagation done (Principal Option B, "EKS-119 Worktree Propagation")
+- **Method:** in each worktree, `git checkout eccfbb8aa -- .claude/scripts/inject-context.sh .claude/scripts/tests/test_inject_context.py`; blobs checked equal to the accepted ones (`ad9f20ca…`, `504a790c…`); tests and live output run **before** committing; a commit limited to those two paths. No merge, rebase, reset or cherry-pick. No other file, hook or setting touched.
+- **Pre-state [V]:** no in-progress git operation or index lock anywhere; nothing staged; no Claude process had its working directory in a worktree. Six worktrees had exactly the pre-repair script (`d8cae249`, the parent version of `3793e1bad`); `kos-v11-ddd` had an older one (`7ff93e9e`). Pre-existing local changes (`bootstrap/cache/services.php` in gb4 and s3; a deleted `yes.md` in kos-v11-ddd) were left as they were.
+
+| Worktree | Branch | Commit | Tests | Live output (≤ 6,900 B) | Status |
+|---|---|---|---|---|---|
+| nrna1-gb4 | governance/gb4-by-package-conflict-read | `791669867` | 42 passed | 4,690 B, valid UTF-8 | synchronised |
+| nrna1-pbdigit429 | membership/pbdigit429-b0-c2-attested-evidence | `dfad60c36` | 42 passed | 4,746 B | synchronised |
+| nrna1-s3 | organisation/s3-person-record | `3143cd460` | 42 passed | 4,710 B | synchronised |
+| nrna1-s5 | organisation/s5-thin-import-coordinator | `e97f3612d` | 42 passed | 4,731 B | synchronised |
+| nrna1-s5-g1 | s-series/s5-r7-v29-repair | `14c48a97f` | 42 passed | 4,350 B | synchronised |
+| nrna1-s6e | organisation/s6e-calendar-recording-authority | `2e419ccf8` | 42 passed | 4,746 B | synchronised |
+| .claude/worktrees/kos-v11-ddd | kos-v11-ddd-refinement (dormant since 2026-08-29; KnowledgeOS, not PublicDigit) | `fd329239b` | 42 passed | 1,894 B | synchronised; see below |
+
+- **kos-v11-ddd output [V]:** `CONTEXT-publicdigit.md: unavailable (missing …)` and `active plan: declared plan path not supported (contains whitespace): .claude/plans/WP-6-temporal-machinery.md (WP-5 CLOSED)`. Both are the accepted behaviour (failure isolation; no plan inferred from prose). Its `context-router.py` is absent, so the router part prints nothing. Recorded, not changed.
+- **Not established:** no session has yet started in a worktree after propagation; delivery there is inferred from the sizes (< 9,245 B), not observed. Live sizes change as each branch's context files change.
+- **Remaining risks:** the commits are local only (push not authorised); a later merge of `election-flow-updated` into these branches meets identical content; new worktrees created from older commits would again carry the old hook (RC-E, unchanged).
