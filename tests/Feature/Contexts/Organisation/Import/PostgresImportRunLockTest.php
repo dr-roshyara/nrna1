@@ -522,8 +522,30 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         } catch (\LogicException $e) {
             self::assertStringContainsString('exactly its own transaction', $e->getMessage());
         }
+        self::assertSame(0, $this->db(self::A)->transactionLevel(), 'no transaction left open after the refusal (S5S3G-3)');
         self::assertSame(0, $this->runRows(), 'nothing committed without the lock');
         self::assertSame([], $this->holders($this->expectedKey(self::A, 'pkg-1')));
+    }
+
+    /**
+     * S5S3G-3 (D-464), the DOCUMENTED LIMIT: an operation that writes and then commits by itself is refused — never
+     * reported as protected success — but protect cannot undo that commit: the row stays committed.
+     */
+    public function test_an_operation_that_commits_by_itself_is_refused_but_its_own_commit_stays_committed(): void
+    {
+        $lock = app(ImportLock::class);
+        $lease = $lock->acquire(self::org(self::A), 'pkg-1');
+        try {
+            $lock->protect($lease, function () {
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                $this->db(self::A)->commit();
+            });
+            self::fail('an operation that committed by itself was reported as a protected success');
+        } catch (\LogicException $e) {
+            self::assertStringContainsString('exactly its own transaction', $e->getMessage());
+        }
+        self::assertSame(0, $this->db(self::A)->transactionLevel());
+        self::assertSame(1, $this->runRows(), 'the operation\'s own commit cannot be undone by protect (documented limit)');
     }
 
     /** S5S3-3: an ownership proof that ERRORS is never taken as ownership. */

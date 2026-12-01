@@ -20,6 +20,11 @@ interface ImportLock
      * held. Not proven → ImportLockLost and $operation never runs. An exception from $operation rolls the transaction
      * back and propagates unchanged.
      *
+     * **The operation must leave exactly its own proven transaction open and must never manage transactions itself**
+     * (no commit, rollback or begin). Only the PROVEN transaction — the same backend and transaction id captured with
+     * the proof, still holding the exclusive lock — is committed. Anything else is refused (LogicException) and nothing
+     * is reported as done. What an operation committed by itself cannot be undone (S5S3G-1, D-461, D-463, D-464).
+     *
      * @template T
      * @param \Closure(): T $operation
      * @return T

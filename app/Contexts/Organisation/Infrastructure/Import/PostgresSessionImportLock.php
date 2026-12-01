@@ -28,6 +28,10 @@ use Illuminate\Database\Connection;
  *   reconnects (Connection::handleQueryException), so the proof and the write run on the SAME backend: if that backend
  *   dies after the proof, the write throws instead of running elsewhere. Not proven → ImportLockLost; the operation never
  *   runs. A failed rollback closes the session (nothing may continue on an unknown transaction state).
+ *   **Only the proven transaction is committed (S5S3G-1):** the proof captures `pg_backend_pid()` and `txid_current()`;
+ *   before COMMIT the level must be 1 AND the same pid and txid must still hold the exclusive lock. A protected operation
+ *   must leave exactly its own proven transaction open and never manage transactions itself; otherwise it is refused
+ *   (LogicException), what is still open is rolled back, and what it committed by itself stays committed.
  * - **release:** `pg_advisory_unlock` → Released or NotHeld (never another session's lock: a reconnected session holds
  *   nothing). If the release itself cannot be verified, the session is CLOSED, so PostgreSQL frees every lock it held →
  *   SessionEnded. Never throws for a database failure.

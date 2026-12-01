@@ -45,9 +45,14 @@ If the session dies after the proof, the write throws instead of running elsewhe
 ```php
 // PostgresSessionImportLock::protect (abridged)
 $db->beginTransaction();                                  // may reconnect: the proof below then fails
-$held = $db->selectOne(KEY . 'SELECT ' . HELD_HERE . ' AS held FROM k', [keyName($o, $p)])->held;
-if (!$held) throw new ImportLockLost(...);                // nothing ran
+$proof = $db->selectOne(KEY . 'SELECT ' . HELD_HERE . ' AS held, pg_backend_pid() AS pid, txid_current() AS tx FROM k',
+    [keyName($o, $p)], false);                            // write connection; captures WHICH backend and transaction
+if (!$proof->held) throw new ImportLockLost(...);         // nothing ran
 $result = $operation();                                   // same transaction, same backend
+if ($db->transactionLevel() !== 1) throw new LogicException(...);              // S5S3-2
+$same = $db->selectOne(KEY . 'SELECT (pg_backend_pid() = ? AND txid_current() = ? AND ' . HELD_HERE . ') AS same FROM k',
+    [keyName($o, $p), $proof->pid, $proof->tx], false)->same;                  // C2: still the PROVEN transaction
+if (!$same) throw new LogicException(...);                // rolled back what is open; nothing reported as done
 $db->commit();
 ```
 - **`HELD_HERE`** checks `pg_locks` for:
