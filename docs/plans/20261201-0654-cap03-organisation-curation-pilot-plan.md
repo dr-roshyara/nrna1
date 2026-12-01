@@ -140,12 +140,24 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
    - **Partial:** a relevant item is delivered, but its operative content is missing or it is by reference only.
    - **Missing:** the need is answerable from knowledge inside the approved scope note, but was not delivered.
    - **Out of scope:** not product knowledge (for example code mechanics or tooling). Excluded from the recall denominator and counted separately.
-4. **Noise:** a delivered critical item that matches no logged need **and** that the evaluator judges irrelevant to the task. It is reported as *n* of *critical items*.
-5. **Ambiguity:** an uncertain match is recorded with its reason. Recall is reported twice:
-   - **generous:** ambiguous items counted as recalled;
-   - **strict:** ambiguous items not counted.
+4. **Noise:** a delivered critical item that matches no logged need **and** that the evaluator judges irrelevant to the task. It is reported as *n* of *critical items* (both counts).
+5. **Ambiguity and recall (clarified 2026-12-01, Principal instruction).**
+   - **Reporting buckets.** Every in-scope need is reported in **exactly one** of four buckets: **Recalled** (`R`), **Ambiguous** (`A`), **Partial** (`P`), **Missing** (`M`).
+     - *Ambiguous* is used **only** when the evaluator is uncertain whether the need was *Recalled* or belongs to a lower class. Its reason and the candidate lower class are recorded.
+     - Each need is counted once, so `R + A + P + M = in-scope needs`. That sum is the check that nothing is double-counted.
+   - **Scope uncertainty.** A need whose *scope* is uncertain (in or out) is treated as **in scope** and its reason recorded. The denominator is never reduced on an uncertain judgement.
+   - **Denominator:** `in-scope needs` = all logged needs minus those classed *Out of scope*.
+   - **Strict recall** = `R` ÷ `in-scope needs`. Ambiguous needs are **not** counted.
+   - **Generous recall** = (`R` + `A`) ÷ `in-scope needs`.
+   - **Partial** (`P`) and **Missing** (`M`) are **in neither numerator** and are reported separately.
+   - **Report the raw counts beside every percentage:**
+     - in-scope needs;
+     - `R`, `A`, `P`, `M`;
+     - Out of scope;
+     - noise *n* of critical items.
 
-   This follows the PBDIGIT-209 review practice.
+     With one task, the counts carry more information than the percentages.
+   - **Comparability note.** The PBDIGIT-209 review's generous figure also counted partial matches. This protocol does not. Because `P` is reported, a reader can work out the comparable figure, (`R` + `A` + `P`) ÷ `in-scope needs`, without double counting and without a new metric.
 6. **Effort and friction:** the time spent on curation, review and the act, and the implementer's own remark on friction. Plain notes, no metric.
 7. **Limitations recorded:**
    - one task, one context;
@@ -154,9 +166,11 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
    - evaluator judgement;
    - possible influence of the package on what was logged after reading it.
 
+**§7 status:** F-1, F-2, F-3, F-5 and F-6 were accepted as resolved by the Principal (2026-12-01). §7 item 5 was clarified per the Principal's instruction and awaits the Principal's confirmation (P2-4).
+
 ## 8. Progress
 - 2026-12-01: Phase 1 done (story and plan; baseline refusal recorded).
-- 2026-12-01: correction round 1 applied (F-1 … F-6).
+- 2026-12-01: correction round 1 applied (F-1 … F-6); F-1, F-2, F-3, F-5 and F-6 accepted; §7 item 5 clarified (recall definitions).
 - Phase 2 not started. **O-2 is open.**
 
 ## 9. Risks
