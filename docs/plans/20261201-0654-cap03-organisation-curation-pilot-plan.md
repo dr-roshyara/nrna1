@@ -94,7 +94,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 
 | # | Prerequisite | Source | Owner | State |
 |---|---|---|---|---|
-| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **amendment DRAFTED 2026-12-02** (§15 Annex C), on the Principal's request; not committed to the README; peer reviewer not named; ARB act not recorded |
+| P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **(1) owner commit DONE 2026-12-02:** `001a2da68`, README v1.1, Annex C text verbatim (the Principal as owner: "apply README amendment"; knowledge-lint passes). **(2) peer review: pending** (reviewer decided: an AI reviewer for the pilot, recorded as an AI review, not human approval; commission to come from the Principal, §7.4 of the self-engineering commission). **(3) ARB act: pending.** *Superseded:* amendment DRAFTED; not committed |
 | P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | **DONE 2026-12-02.** The Principal, as Knowledge Manager, verbatim: "P3-2: I concur as Knowledge Manager" (concurrence with the pilot selection-review condition, D-Q1-4; pilot only, not a lifecycle amendment). *Superseded:* not started |
 | P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | not started |
 
