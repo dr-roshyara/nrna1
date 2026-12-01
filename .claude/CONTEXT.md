@@ -36,7 +36,13 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-01, late, EKS): EKS-119 ACCEPTED; O-1 observation running until 2026-12-08 (CURRENT for EKS)
+## 📍 UPDATE (2026-12-02, EKS): EKS-118 plan APPROVED (G-1), Phase 3 requested; self-engineering commission ACCEPTED; O-1 runs until 2026-12-08 (CURRENT for EKS)
+- **EKS-118 (Organisation curation pilot):** O-2 = the Principal; scope note approved (40 decisions, plan §13 Annex A); **plan approved (G-1)**. Phase 3 requests in plan §14 Annex B: **P3-1** portal README amendment (owner + peer reviewer + ARB), **P3-2** Knowledge Manager concurrence, **P3-3** a PublicDigit story naming one real Organisation task. G-2 not passed; no package; K-1 undecided.
+- **EKS self-engineering commission ACCEPTED** (D-SE-1…4): `docs/eks/architecture/brainstorming/20261201-2340-eks-self-engineering-commission-draft.md`. One commission per task naming the stage; approval words ("implement X", "X accepted"; ambiguous words are asked back); §7 review triggers. GE-1 lane closed.
+- **EKS-119/120 ACCEPTED;** repaired hook propagated to all 7 worktrees (EKS-120 not propagated). **O-1 record:** `docs/eks/evaluation/20261201-eks-119-o1-observation-record.md` (append a row per session start, naming your checkout). **⏰ 2026-12-08: the Principal reviews O-1.**
+- Open: GE-1 Q2–Q4; EKS-121 other roles (lanes optional); P-3 … P-8; the multilingual audit (awaiting evidence).
+
+## 📍 UPDATE (2026-12-01, late, EKS): EKS-119 ACCEPTED; O-1 observation running until 2026-12-08 (superseded by the entry above)
 - **EKS-119** (SessionStart injection repair) is ACCEPTED by the Principal. The hook output went from 1,007,948 B to about 5.5 KB, within a measured 6,900 B budget. Follow-up **EKS-120** (N-1, N-2) is prepared and **not authorised**.
 - **O-1 observation window: 2026-12-01 → 2026-12-08.** Record: `docs/eks/evaluation/20261201-eks-119-o1-observation-record.md` (append-only). **Every session: please append one row about your own session start, and name your checkout or worktree.**
 - **⏰ 2026-12-08: the Principal reviews O-1** (end-of-window report per the "EKS-119 Observation Continuation" mandate §6).

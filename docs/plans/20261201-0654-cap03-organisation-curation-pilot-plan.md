@@ -8,7 +8,7 @@
 | Authority | Status |
 |---|---|
 | Prepare story and plan (D-Q1-8) | **authorised and completed** (Principal, 2026-12-01) |
-| Approve this plan | **pending; blocked** by gate G-1 (§5): O-2 done (the Principal), P2-4 done; P2-3 done (2026-12-02). **All of P2-1 … P2-4 are recorded; G-1 awaits the Principal's separate decision.** *Superseded:* P2-3 (scope note approval) open. *Superseded:* O-2 is OPEN |
+| Approve this plan | **APPROVED (G-1), 2026-12-02**, by the Principal: the plan as it stands, as the governing pilot plan, subject to its execution gates. It does not decide K-1, ratify any of the 40 rows, mark anything critical or create the package. *Superseded:* pending; blocked by gate G-1 |
 | Execute the pilot (any task E-1 … E-9) | **not authorised**; needs G-1 and G-2 |
 | Create the Organisation package | **not authorised** |
 
@@ -88,7 +88,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | P2-3 | **Scope note approved** | the O-2 person or the Principal | **DONE 2026-12-02: approved as drafted by the Principal (O-2)**, all 40 rows, rule and A.5 limits; K-1 not decided. *Superseded:* not started |
 | P2-4 | **Evaluation protocol (§7) confirmed** | Principal | **DONE**: confirmed 2026-12-01 |
 
-**Gate G-1 — plan approval.** The Principal approves this plan only when P2-1 … P2-4 are recorded.
+**Gate G-1 — plan approval.** The Principal approves this plan only when P2-1 … P2-4 are recorded. **PASSED 2026-12-02** (Principal: "I approve G-1").
 
 **Phase 3 — Execution prerequisites (each a separate act; recorded here when done):**
 
@@ -174,7 +174,8 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - 2026-12-01: P2-4 done (§7 confirmed by the Principal).
 - ~~P2-1 … P2-3 not done. O-2 is open.~~ (superseded)
 - 2026-12-01: P2-1 done (O-2: the Principal); P2-2 done (scope note drafted, §13 Annex A).
-- 2026-12-02: P2-3 done (scope note approved as drafted). **All Phase 2 items recorded; the plan is not yet approved (G-1).**
+- 2026-12-02: P2-3 done (scope note approved as drafted). **All Phase 2 items recorded.**
+- 2026-12-02: **G-1 passed: the plan is approved.** Phase 3 requests prepared (§14 Annex B); none of P3-1 … P3-3 is done. G-2 not passed; no execution.
 
 ## 9. Risks
 | Risk | Mitigation |
@@ -194,7 +195,9 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - Does the Knowledge Manager concur? (P3-2)
 
 ## 11. Next actions
-1. **Principal:** decide gate G-1 (approve this plan, or return it). *(2026-12-02; earlier items 1–2 done: O-2 named, scope note drafted and approved.)*
+1. ~~Principal: decide gate G-1~~ done 2026-12-02 (approved).
+2. **Owners of P3-1 … P3-3:** act on the requests in §14 Annex B. EKS does not act for them.
+3. **Principal:** decide G-2 only after P3-1 … P3-3 are recorded; EKS then presents the evidence.
 3. **No execution task, and no Phase 3 request, is made by EKS until the Principal instructs it.**
 
 ## 12. Correction round 1 map
@@ -298,3 +301,44 @@ Columns:
 
 ### A.6 For the O-2 person's approval (P2-3)
 Approve as drafted, or change: (a) the selection rule; (b) add or remove rows; (c) exclude the plan-approval rows or the other-context rows. Approval is recorded here and in §5 (P2-3).
+
+## 14. Annex B — Phase 3 prerequisite requests (PREPARED 2026-12-02; none done)
+Prepared by the EKS session after G-1, on the Principal's instruction. **These are requests, not completions.** EKS does not act for any owner and records no concurrence on anyone's behalf. Each item is done only when its owner's act is recorded in the named location.
+
+**Owners as recorded in the repository [V]:**
+- The portal README (`docs/knowledge/portal/packages/README.md`) carries `status: approved`, `authority: authoritative` and a named `owner:` handle.
+- `docs/knowledge/_meta/OWNERS` names the same handle as **Knowledge Manager**.
+- EKS does not infer who that handle is. If it is the Principal, the Principal acts in that capacity and says so.
+
+### P3-1 — Portal README amendment
+| | |
+|---|---|
+| **Owner** | the README owner (the `owner:` in its front matter), with a **peer reviewer** and the **ARB / Chief Architect** (rev 3.1 §16 (i)) |
+| **What** | amend `docs/knowledge/portal/packages/README.md` so that it: (a) admits a briefing index as a Knowledge Package at this location (L-PORTAL, D-Q1-2); (b) states how a package's `status` relates to the governed state machine (rev 3.1 §16 (vi)). For example: the leading word is the lifecycle status from `schema/statuses.yaml`, and the rest of the §12 convention is an annotation. **No new status value, and no change to the Constitution or `statuses.yaml`** |
+| **Evidence** | the amendment commit; the peer reviewer's named review; the ARB / Chief Architect's act citing that commit |
+| **Accepted when** | all three are recorded and the README states (a) and (b) |
+| **Recorded in** | this plan §5 (P3-1 row), with the commits |
+| **EKS may** | draft the amendment text for the owner, **only if asked** (O-3). It may not commit it as the owner's act |
+| **Open dependency** | **who is the peer reviewer?** It must be someone other than the owner. Whether an AI review can serve here is the Principal's question: commission §7.6 says an AI review never satisfies a *human approval* requirement |
+
+### P3-2 — Knowledge Manager's concurrence with the selection-review condition
+| | |
+|---|---|
+| **Owner** | the Knowledge Manager named in `docs/knowledge/_meta/OWNERS` |
+| **What** | concur (or not) with the pilot selection-review condition (D-Q1-4; rev 3.1 §12): an added condition on the pilot package's discovery → reviewed step, requiring a recorded human selection review (plan E-3). It applies to the pilot only and is **not** a lifecycle amendment |
+| **Evidence** | a dated, written statement by the Knowledge Manager, quoted verbatim |
+| **Accepted when** | the statement is recorded; a refusal is also recorded, and blocks G-2 |
+| **Recorded in** | this plan §5 (P3-2 row), quoting the statement |
+
+### P3-3 — A PublicDigit product story naming one real Organisation task
+| | |
+|---|---|
+| **Owner** | the PublicDigit lane, under the Principal's separate authorisation (rev 3.1 §15.1) |
+| **What** | a PublicDigit story (`docs/publicdigit/backlog/PBDIGIT-nn-*.md`) naming **one bounded Organisation task** (production code under `app/Contexts/Organisation`) and its **implementer**. The implementer keeps a **knowledge-needs log** per §7.1, starting **before** the briefing is consumed. **No synthetic task** (§9) |
+| **Evidence** | the story id and its authorisation; the implementer named; the empty needs log created at the story's start |
+| **Accepted when** | the story is authorised by the Principal and names task and implementer |
+| **Recorded in** | this plan §5 (P3-3 row) |
+| **Note** | EKS neither chooses the task nor writes the story; that would shape the evaluation. Candidate areas from current PublicDigit work (S-3 person record, S-5 import coordinator, S-6e calendar recording authority) are the lane's to choose |
+
+### After P3-1 … P3-3
+EKS presents the recorded evidence and a proposed **G-2** decision to the Principal. **G-2 is never passed automatically.** Before G-2: no E-1 … E-9, no package, no selection or criticality review, and no trigger exercised.
