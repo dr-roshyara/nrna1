@@ -109,11 +109,11 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 **Phase 4 — Execution:** E-1 … E-9 (§6).
 
 ## 6. Execution tasks (only after G-2)
-- [ ] **E-1** Candidate package from the approved scope note (AI curator allowed):
+- [x] **E-1** *(done 2026-12-02: 40 items, 29 critical, 68 clauses; evidence `docs/eks/evaluation/20261202-eks-118-e1-e2-evidence-and-e3-selection-review-draft.md`)* Candidate package from the approved scope note (AI curator allowed):
   - S2 v1 shape at the L-PORTAL path;
   - `status: draft` → `discovery`;
   - `selection_basis`, gaps, conflicts (K-1) and `criticality_depends_on` (Reading-B set).
-- [ ] **E-2** Deterministic checks: the package parses; every critical extract passes the verbatim check (EKS-110); the context resolves.
+- [x] **E-2** *(done 2026-12-02: parses; 68/68 VERBATIM; briefing delivers, exit 0; knowledge-lint passes)* Deterministic checks: the package parses; every critical extract passes the verbatim check (EKS-110); the context resolves.
 - [ ] **E-3** Selection review by a named human:
   - per critical item: operative clause present — yes / partial / no, and why;
   - per package: known relevant decisions not included;
@@ -185,6 +185,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - 2026-12-02: **P3-2 done** (Knowledge Manager concurrence). **P3-1 done** (README v1.1 `001a2da68`; AI peer review ACCEPT; ARB act R-103). **P3-3 outstanding** (PublicDigit lane). G-2 not passed; no execution.
 - 2026-12-02: **P3-3 authorised** by the Principal (**D-471**, recorded by Session A, the PublicDigit lane): story **PBDIGIT-430**, implementer **Session O-430**. Remaining P3-3 evidence: the empty knowledge-needs log, created by O-430 at the story's start. **G-2 not passed** (never automatic); no Phase 4 task, package or briefing consumption.
 - 2026-12-02: **P3-3 DONE** (Principal: "P3-3: A"); the needs log moved to a G-2 condition (Annex B corrected). **All Phase 3 prerequisites recorded; G-2 presented to the Principal as a separate decision.**
+- 2026-12-02: **G-2 passed (E-1, E-2 only).** **E-1 done:** `docs/knowledge/portal/packages/organisation.yaml`, status `discovery`, 40 items, 29 critical, 68 verbatim clauses; K-1 carried; Reading-B set {D-75}. **E-2 done:** parses; 68/68 VERBATIM; the Organisation briefing **delivers** (exit 0) where the baseline was refused `MISSING_PACKAGE`; knowledge-lint passes. **Stopped before E-3** (mandatory stop); draft selection-review material prepared for the Principal.
 
 ## 9. Risks
 | Risk | Mitigation |
