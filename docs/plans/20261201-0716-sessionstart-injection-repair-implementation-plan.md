@@ -182,7 +182,29 @@ Only step 1 is authorised.
   - `git diff --quiet` on `MEMORY.md`, `CONTEXT.md`, `CONTEXT-publicdigit.md`, `settings.json` and `CLAUDE.md`: unchanged;
   - working changes limited to the script, the new test file and this plan.
 - **Known limitation:** fixed part shares leave about 1.3 KB of the budget unused. A long CURRENT section (e.g. CONTEXT.md line 27) is truncated with a line pointer. That is tunable later; not tuned further here.
-- Next: step 10, the independent read-only review.
+- 2026-12-01: step 10 done: independent review **ACCEPT WITH CHANGES** (no blocking; 4 major, 5 minor), recorded verbatim in `docs/eks/evaluation/20261201-eks-119-implementation-independent-review.md` (`f753f585a`).
+- 2026-12-01: **correction cycle (the one allowed)**:
+
+  | Finding | Correction |
+  |---|---|
+  | 1 (major) | T-3e now asserts the exact line-pointer string, and the note uses the design §4.1 format "`truncated: <n> of <m> bytes; read <path> from line <l>`" |
+  | 2 (major) | Without `awk`, the script prints the pointer block with builtins ("index unavailable: awk not found"). `dirname` is replaced by parameter expansion; stderr is suppressed. T-7 now asserts the pointers, exit 0 and no writes outside the repository |
+  | 3 (major) | The parse-error branch is now real (`out=$(index_of …) \|\| reason`). The router reports "python3 not found", and "no timeout tool; not run" instead of risking a hang. New tests: router timeout (exit 124), router without python3, router without timeout, parse error, the reason-line format |
+  | 4 (major) | Plan path: `\r` stripped; the whole rest of the line is kept, and whitespace reported as unsupported; symlinks rejected. New tests: `..`, first line wins, CRLF, whitespace, symlink |
+  | 5 (minor) | Heading cut is UTF-8 safe (`utf8cut`). New test: an emoji / CJK / accented fixture, decoded strictly |
+  | 6 (minor) | The pointer block is always printed in full, even above a tiny budget. The rest is capped to what remains. New test: budget 300 |
+  | 8 (minor) | T-3c asserts the duplicate line directly after the second heading; T-3g puts a real CURRENT next to a superseded one; T-2d checks each part ≤ 40% of the budget; T-5 also covers the plan and the session log |
+  | 7 (minor) | **Recorded deviations from design revision 2** (not aligned in this cycle): (a) headings are listed in file order and capped, not "latest 10", and without last-modified dates; (b) duplicates are detected by identical marker text, so two lanes that both write "(CURRENT for this lane)" would be flagged as duplicates. That is a limitation until D-1 (a marker convention) is decided |
+  | 9 (minor, optional) | Not done. About 1.3 KB of the budget stays unused (the plan share is idle while the plan is "none declared"). A later tuning candidate |
+
+  **Verification:**
+  - the corrected tests: **42 passed**;
+  - **against the previous script (`3793e1bad`): 9 failed** (T-2c, T-3e, T-3h, T-4e4, T-4e5, T-4e6, both router-tool tests, T-7), so the new tests detect the reviewed defects;
+  - the others are coverage for behaviour that was already correct. The parse-error test does not tell the versions apart, because its fake `awk` also fails the old pipeline's last stage;
+  - regression: **143 passed**;
+  - live output: **5,536 B**, valid UTF-8;
+  - context files, `settings.json` and `CLAUDE.md` unchanged.
+- Next: the focused re-check (the one allowed), then return to the Principal for acceptance (step 11).
 
 ## 11. Open questions
 - none at approval.

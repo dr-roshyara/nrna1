@@ -26,6 +26,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -72,6 +73,37 @@ def run(root: Path, budget: int | None = BUDGET, env_extra: dict | None = None, 
     p = subprocess.run(["/bin/bash", str(target)], cwd="/", env=env,
                        capture_output=True, timeout=60)
     return p.returncode, p.stdout.decode("utf-8", errors="replace"), len(p.stdout)
+
+
+def run_raw(root: Path, budget: int = BUDGET) -> bytes:
+    env = {k: v for k, v in os.environ.items() if k != "INJECT_CONTEXT_BUDGET"}
+    env["INJECT_CONTEXT_BUDGET"] = str(budget)
+    return subprocess.run(["/bin/bash", str(root / ".claude" / "scripts" / "inject-context.sh")],
+                          cwd="/", env=env, capture_output=True, timeout=60).stdout
+
+
+def tool_dir(tmp: Path, exclude: set[str]) -> Path:
+    """A PATH directory with the hook's tools, minus the excluded ones."""
+    d = tmp / "bin"
+    d.mkdir(exist_ok=True)
+    for t in ("awk", "wc", "tr", "date", "head", "mkdir", "timeout", "python3"):
+        if t in exclude:
+            continue
+        real = shutil.which(t)
+        assert real, t
+        (d / t).symlink_to(real)
+    return d
+
+
+def parts_of(out: str) -> dict[str, str]:
+    """Split the output at '--- ' part headers (the pointer block is '')."""
+    parts, name = {"": ""}, ""
+    for line in out.splitlines(keepends=True):
+        if line.startswith("--- "):
+            name = line.strip()
+            parts[name] = ""
+        parts[name] += line
+    return parts
 
 
 def today_log(root: Path) -> Path:
@@ -138,6 +170,28 @@ def test_t2b_tiny_budget_keeps_pointers(tmp_path):
     assert n <= 1200, n
 
 
+def test_t2c_budget_below_pointer_block_still_prints_every_pointer(tmp_path):
+    root = make_repo(tmp_path, {".claude/MEMORY.md": big(200, 500)})
+    rc, out, n = run(root, budget=300)
+    assert rc == 0
+    for rel in SOURCES:
+        assert rel in out
+    assert "--- " not in out                        # no part fits; the pointer block alone is printed
+
+
+def test_t2d_each_part_stays_within_its_share(tmp_path):
+    root = make_repo(tmp_path, {
+        ".claude/MEMORY.md": big(300, 800),
+        ".claude/CONTEXT.md": "# C\n\n## Now (CURRENT for EKS)\n" + "z" * 9000 + "\n" + big(400, 1500),
+        ".claude/CONTEXT-publicdigit.md": big(200, 600),
+    })
+    today_log(root).write_text("log line\n" * 3000, encoding="utf-8")
+    rc, out, n = run(root)
+    for name, text in parts_of(out).items():
+        if name:
+            assert len(text.encode()) <= 0.40 * BUDGET, (name, len(text.encode()))
+
+
 # ---------------------------------------------------------------- T-3 CURRENT markers (§4.1)
 def test_t3a_absent_marker_is_reported_not_guessed(tmp_path):
     root = make_repo(tmp_path, {".claude/CONTEXT-publicdigit.md": "# PD\n\n## NOTE newest pd entry\nnewest-body-text\n"})
@@ -159,8 +213,7 @@ def test_t3c_duplicate_markers_surfaced_not_chosen(tmp_path):
     root = make_repo(tmp_path, {".claude/CONTEXT.md":
         "# C\n\n## First (CURRENT for EKS)\nfirst-body\n\n## Second (CURRENT for EKS)\nsecond-body\n"})
     rc, out, _ = run(root)
-    assert "First (CURRENT for EKS)" in out and "Second (CURRENT for EKS)" in out
-    assert "duplicate CURRENT markers" in out
+    assert "## Second (CURRENT for EKS) [line 6]\n  ! duplicate CURRENT markers for (CURRENT for EKS): verify in .claude/CONTEXT.md\n" in out
     assert "first-body" in out
     assert "second-body" not in out
 
@@ -177,9 +230,7 @@ def test_t3e_oversized_section_truncated_with_pointer(tmp_path):
     root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\n\n## Huge (CURRENT for EKS)\n" + ("w" * 99 + "\n") * 600})
     rc, out, n = run(root)
     assert n <= BUDGET
-    assert "truncated" in out
-    assert ".claude/CONTEXT.md" in out
-    assert "line 3" in out                          # the section's start line is carried
+    assert re.search(r"\.\.\. truncated: \d+ of 60000 bytes; read \.claude/CONTEXT\.md from line 3\n", out), out
 
 
 def test_t3f_superseded_entry_never_current(tmp_path):
@@ -187,6 +238,23 @@ def test_t3f_superseded_entry_never_current(tmp_path):
         "# C\n\n## Old (CURRENT for EKS) (superseded by the entry above)\nold-current-body\n"})
     rc, out, _ = run(root)
     assert "old-current-body" not in out
+
+
+def test_t3g_superseded_next_to_a_real_current(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md":
+        "# C\n\n## New (CURRENT for EKS)\nnew-body\n\n## Old (CURRENT for EKS) (superseded by the entry above)\nold-body\n"})
+    rc, out, _ = run(root)
+    assert "new-body" in out and "old-body" not in out
+    assert "duplicate CURRENT markers" not in out
+
+
+def test_t3h_multibyte_headings_stay_valid_utf8(tmp_path):
+    heads = "".join(f"\n## 📍✅ 日本語 entry {i} " + "é" * 80 + "\nbody\n" for i in range(40))
+    root = make_repo(tmp_path, {".claude/MEMORY.md": "# M\n" + heads,
+                                ".claude/CONTEXT.md": "# C\n\n## 📍 Now (CURRENT for EKS) " + "ü" * 70 + "\n" + "ä" * 5000 + "\n"})
+    raw = run_raw(root)
+    raw.decode("utf-8")                             # strict: raises on a split character
+    assert len(raw) <= BUDGET
 
 
 # ---------------------------------------------------------------- T-4 plan resolution (§4.2)
@@ -231,6 +299,43 @@ def test_t4e_unsupported_path_reported(tmp_path):
     assert "root:" not in out
 
 
+def test_t4e2_dotdot_path_rejected(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/../../etc/x.md\n"})
+    rc, out, _ = run(root)
+    assert "declared plan path not supported: docs/plans/../../etc/x.md" in out
+
+
+def test_t4e3_first_plan_line_wins(tmp_path):
+    root = make_repo(tmp_path, {
+        ".claude/CONTEXT.md": "# C\nPlan: docs/plans/one.md\nPlan: docs/plans/two.md\n",
+        "docs/plans/one.md": "ONE-MARKER\n", "docs/plans/two.md": "TWO-MARKER\n",
+    })
+    rc, out, _ = run(root)
+    assert "ONE-MARKER" in out and "TWO-MARKER" not in out
+
+
+def test_t4e4_crlf_line_is_accepted(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\r\nPlan: docs/plans/a.md\r\n", "docs/plans/a.md": "A-MARKER\n"})
+    rc, out, _ = run(root)
+    assert "A-MARKER" in out
+
+
+def test_t4e5_whitespace_in_path_reported_whole(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/my plan.md\n"})
+    rc, out, _ = run(root)
+    assert "declared plan path not supported (contains whitespace): docs/plans/my plan.md" in out
+
+
+def test_t4e6_symlinked_plan_rejected(tmp_path):
+    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\nPlan: docs/plans/link.md\n"})
+    outside = tmp_path / "outside.md"
+    outside.write_text("OUTSIDE-MARKER\n", encoding="utf-8")
+    (root / "docs" / "plans" / "link.md").symlink_to(outside)
+    rc, out, _ = run(root)
+    assert "declared plan path not supported (symlink): docs/plans/link.md" in out
+    assert "OUTSIDE-MARKER" not in out
+
+
 def test_t4f_prose_mention_is_not_a_declaration(tmp_path):
     root = make_repo(tmp_path, {
         ".claude/CONTEXT.md": "# C\nsee plan `.claude/plans/old.md` for history\n",
@@ -249,10 +354,16 @@ def test_t4g_newest_mtime_plan_is_not_selected(tmp_path):
 
 # ---------------------------------------------------------------- T-5 preservation
 def test_t5_sources_are_byte_identical_after_a_run(tmp_path):
-    root = make_repo(tmp_path, {".claude/CONTEXT.md": "# C\n\n## A (CURRENT for EKS)\nbody\n"})
-    before = digest(root)
+    root = make_repo(tmp_path, {
+        ".claude/CONTEXT.md": "# C\nPlan: docs/plans/p.md\n\n## A (CURRENT for EKS)\nbody\n",
+        "docs/plans/p.md": "# plan\n" + "step\n" * 200,
+    })
+    today_log(root).write_text("log\n" * 500, encoding="utf-8")
+    extra = [root / "docs/plans/p.md", today_log(root)]
+    before = (digest(root), [hashlib.sha256(p.read_bytes()).hexdigest() for p in extra])
     run(root)
-    assert digest(root) == before
+    after = (digest(root), [hashlib.sha256(p.read_bytes()).hexdigest() for p in extra])
+    assert after == before
 
 
 # ---------------------------------------------------------------- T-6 / T-7 failures (§4.3)
@@ -262,7 +373,7 @@ def test_t6_unreadable_source_isolated(tmp_path, rel):
     (root / rel).mkdir(parents=True)               # a directory where the file should be
     rc, out, n = run(root)
     assert rc == 0 and n <= BUDGET
-    assert f"{rel}: unavailable" in out
+    assert re.search(rf"^{re.escape(rel)}: unavailable \(unreadable\); source: {re.escape(rel)}$", out, re.M), out
     others = [r for r in SOURCES if r != rel]
     for r in others:
         assert r in out
@@ -309,11 +420,52 @@ def test_t6_noisy_router_capped(tmp_path):
     assert rc == 0 and n <= BUDGET
 
 
-def test_t7_early_failure_exits_zero_without_oversize(tmp_path):
+def test_t6_router_timeout_reported(tmp_path):
+    root = make_repo(tmp_path, router="import time\ntime.sleep(30)\n")
+    rc, out, n = run(root)
+    assert rc == 0
+    assert "context router: unavailable (exit 124); source: .claude/scripts/context-router.py" in out
+
+
+def test_t6_router_without_python3_reported(tmp_path):
+    root = make_repo(tmp_path, router="print('hello')\n")
+    rc, out, _ = run(root, env_extra={"PATH": str(tool_dir(tmp_path, {"python3"}))})
+    assert rc == 0
+    assert "context router: unavailable (python3 not found)" in out
+
+
+def test_t6_router_without_timeout_not_run(tmp_path):
+    root = make_repo(tmp_path, router="print('ROUTER-RAN')\n")
+    rc, out, _ = run(root, env_extra={"PATH": str(tool_dir(tmp_path, {"timeout"}))})
+    assert rc == 0
+    assert "context router: unavailable (no timeout tool" in out
+    assert "ROUTER-RAN" not in out
+
+
+def test_t6_parse_error_isolated(tmp_path):
+    real_awk = shutil.which("awk")
+    d = tmp_path / "fakebin"
+    d.mkdir()
+    fake = d / "awk"
+    fake.write_text('#!/bin/sh\nfor a in "$@"; do case "$a" in *CONTEXT-publicdigit.md) exit 2;; esac; done\n'
+                    f'exec {real_awk} "$@"\n', encoding="utf-8")
+    fake.chmod(0o755)
+    root = make_repo(tmp_path)
+    rc, out, n = run(root, env_extra={"PATH": f"{d}:{os.environ['PATH']}"})
+    assert rc == 0 and n <= BUDGET
+    assert ".claude/CONTEXT-publicdigit.md: unavailable (parse error); source: .claude/CONTEXT-publicdigit.md" in out
+    assert "eks-current-body" in out
+
+
+def test_t7_without_tools_prints_pointers_only(tmp_path):
     root = make_repo(tmp_path, {".claude/MEMORY.md": big(300, 800)})
     rc, out, n = run(root, env_extra={"PATH": "/nonexistent"})
     assert rc == 0
     assert n <= BUDGET
+    for rel in SOURCES:
+        assert rel in out
+    assert "index unavailable: awk not found" in out
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["repo"]   # nothing written outside the fixture repository
 
 
 # ---------------------------------------------------------------- T-8 worktree
