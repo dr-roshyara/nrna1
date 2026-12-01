@@ -7,7 +7,7 @@
   - **D-Q1-8:** "Authorise D-Q1-8 — preparation of the CAP-03 pilot story and plan" (Principal, 2026-12-01).
 - **Class:** pilot (knowledge curation; documents and one product-owned knowledge package). Risk tier **R0** for the intended paths (classifier output in the plan).
 - **Plan:** `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md`.
-- **Status:** **STORY AND PLAN PREPARED; plan awaiting Principal approval.** **Not authorised to run.**
+- **Status:** **STORY AND PLAN PREPARED; ON HOLD: O-2 is OPEN** (Principal, 2026-12-01: "O-2 open · start Group B"). The plan awaits approval. **Not authorised to run.**
   - The plan cannot be approved until **O-2** names a person who has agreed to take on the role.
   - D-Q1-8 authorised preparation only. The earlier gate ("D-Q1-8 blocked until O-2") still applies to approval and execution.
 
