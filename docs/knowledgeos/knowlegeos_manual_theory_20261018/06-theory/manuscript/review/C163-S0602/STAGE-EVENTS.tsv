@@ -9,3 +9,4 @@ draft	draft committed (b061b31f1); step 1 not yet dispatched	2026-12-01T23:18:20
 step1	dispatch W1 (after the draft commit b061b31f1)	2026-12-01T23:18:37Z
 step1	W1 inventory received and saved (sha256 at receipt b5cca9af…; reviewer reports its allowed-list grep refused, check not re-run)	2026-12-01T23:21:02Z
 step1	Professor re-ran the targeted allowed-list check the reviewer could not: EXTRACTION-LEDGER.md present (1 line)	2026-12-01T23:21:17Z
+step2	brief W1 generated after C162 settled (060ee15dd), corrected to v1.5 by hand (changes in full: C162 settlement; first X-2 row check) and dispatched	2026-12-01T23:28:28Z
