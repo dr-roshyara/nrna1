@@ -6,10 +6,11 @@ import csv, re, sys, pathlib
 
 LANE = pathlib.Path(__file__).resolve().parents[2]
 M = LANE / '03-methodology'
-V14, V15 = M / 'RULEBOOK-v1.4.md', M / 'RULEBOOK-v1.5-DRAFT.md'
+V14 = M / 'RULEBOOK-v1.4.md'
+V15 = M / ('RULEBOOK-v1.5-DRAFT.md' if '--draft' in sys.argv else 'RULEBOOK-v1.5.md')  # approved text by default (approval 2026-12-01T22:57:21Z)
 MATRIX, INDEX, RECORD = M / 'RULEBOOK-v1.5-TRACEABILITY.tsv', M / 'WORKING-INSTRUCTIONS-IN-FORCE.md', M / 'PRINCIPAL-DECISION-RECORD-RULES-20261018.md'
 DISPOSITIONS = {'retained', 'consolidated', 'modified', 'retired', 'rejected', 'unresolved', 'new'}
-STATUS = {'in force (v1.4)', 'in force (instruction)', 'in force (provisional)', 'decided', 'proposed by v1.5', 'experiment (proposed)', 'direction (not a rule)', 'practice per commission', 'history', 'open'}
+STATUS = {'in force (v1.5)', 'experiment (approved)', 'in force (v1.4)', 'in force (instruction)', 'in force (provisional)', 'decided', 'proposed by v1.5', 'experiment (proposed)', 'direction (not a rule)', 'practice per commission', 'history', 'open'}
 CONCERNS = {'source reconstruction', 'coverage', 'integration', 'fidelity', 'derivation', 'verification',
             'research governance', 'operational coordination', 'measurement', 'theory architecture'}
 DEP_CLASSES = {'normative', 'procedural', 'tooling', 'template', 'record', 'informational'}
@@ -30,7 +31,7 @@ def v14_items():
 def index_ids():
     return re.findall(r'^\| ([A-Z]+-?[A-Z]?\d*|D-30|E-P|O-2) \|', INDEX.read_text(), re.M)
 
-text = V15.read_text()
+text = V15.read_text() if V15.exists() else ''
 rule_part = text.split('# Part 2')[0]
 # T1 self-contained
 bad = [p for p in ['as v1.4', 'As v1.4', 'Unchanged from v1.4', 'unchanged from v1.4'] if p in rule_part]
@@ -79,7 +80,7 @@ badcls = sorted(a for a, c in dep.items() if c not in DEP_CLASSES)
 check('T9b dependency classes from the allowed set', not badcls, ', '.join(badcls))
 # T10 proposed changes are marked in the rule text
 props = [r for r in rows if r.get('status_in_v15') == 'proposed by v1.5']
-unmarked = [r['id'] for r in props if r.get('v15_location') and '[proposed]' not in rule_part]
+unmarked = [r['id'] for r in props if r.get('v15_location') and '[proposed' not in rule_part]
 check('T10 proposed rules are visibly marked [proposed] in the text', not unmarked or '[proposed]' in rule_part, ', '.join(unmarked[:5]))
 
 # T11 retained v1.4 items keep their wording (normalised; history parentheses noted in the matrix may differ)
@@ -117,7 +118,7 @@ noanchor = [r['id'] for r in live if not r.get('anchor', '').strip()]
 check('T12a every live row names an anchor phrase', not noanchor, ', '.join(noanchor[:6]))
 missing = [r['id'] for r in live for a in r.get('anchor', '').split(' || ') if a.strip() and line_of(a) is None]
 check('T12 every live row corresponds to text (anchor found)', not missing, ', '.join(missing[:6]))
-unmarked = [r['id'] for r in live if r.get('status_in_v15') in ('proposed by v1.5', 'experiment (proposed)', 'open', 'in force (provisional)')
+unmarked = [r['id'] for r in live if r.get('status_in_v15') in ('proposed by v1.5', 'experiment (proposed)', 'experiment (approved)', 'open', 'in force (provisional)')
             and r.get('anchor') and line_of(r['anchor'].split(' || ')[0]) and not any(m in line_of(r['anchor'].split(' || ')[0]) for m in MARKS)]
 check('T14 proposed / experimental / open / provisional rows are marked on their line', not unmarked, ', '.join(unmarked[:6]))
 anchors = [re.sub(r'\s+', ' ', a) for r in rows if r.get('anchor') for a in r['anchor'].split(' || ') if a.strip()]
@@ -132,12 +133,12 @@ badret = [r['id'] for r in rows if r.get('disposition') == 'retired' and not re.
 check('T16 every retirement is a proposed retirement or cites a retiring decision', not badret, ', '.join(badret))
 check('T17 D-30 is a direction, not a rule', byid.get('D-30', {}).get('status_in_v15') == 'direction (not a rule)')
 s13 = text.split('## 13.')[1].split('## 14.')[0] if '## 13.' in text else ''
-expnot = [r['id'] for r in rows if r.get('status_in_v15') == 'experiment (proposed)' and r['id'] not in s13]
+expnot = [r['id'] for r in rows if r.get('status_in_v15') in ('experiment (proposed)', 'experiment (approved)') and r['id'] not in s13]
 check('T18 every proposed experiment is listed in §13', not expnot, ', '.join(expnot))
 check('T19 no unrecorded G1–G8 precondition', 'before the Principal authorises the start' not in text)
 
 # ---- Final round (re-review N-1..N-8, semantic review S-01..S-20); written before the corrections ----
-INFORCE = {'in force (v1.4)', 'in force (instruction)', 'decided', 'practice per commission'}
+INFORCE = {'in force (v1.5)', 'in force (v1.4)', 'in force (instruction)', 'decided', 'practice per commission'}
 NONFORCE = {'proposed by v1.5', 'experiment (proposed)', 'open'}
 def segment(anchor):
     l = line_of(anchor)
@@ -154,7 +155,7 @@ for r in live:
     seg = segment(r['anchor'].split(' || ')[0]) if r.get('anchor') else None
     if seg is None: continue
     marked = any(m in seg for m in MARKS[:3])
-    if r['status_in_v15'] in INFORCE and marked: mis.append(r['id'] + ':in-force row, marked text')
+    if r['status_in_v15'] in INFORCE and any(m in seg for m in ('[proposed', '[open')): mis.append(r['id'] + ':in-force row, marked text')
     if r['status_in_v15'] in NONFORCE and not marked and not any(m in line_of(r['anchor'].split(' || ')[0]) for m in MARKS[:3]): mis.append(r['id'] + ':proposed row, unmarked text')
 check('T20 matrix status agrees with the text mark, both directions (sentence level)', not mis, ', '.join(mis[:6]))
 FILES = {f.name for d in [M, LANE / '06-theory/manuscript/review', LANE / '06-theory'] for f in d.rglob('*.md')}
@@ -175,7 +176,7 @@ ext = ['on condition', 'not shown', 'not adopted', 'Int step']
 seg4 = text.split('Qualifiers travel with the claim')[1].split('\n')[0] if 'Qualifiers travel with the claim' in text else ''
 check('T25 qualifier set: decided K12 members plus the tool\'s extras marked as a proposed extension',
       all(q in seg4 for q in ['only', 'in form', 'in direction', 'in part', 'conditionally']) and all(e in tool for e in ext)
-      and all(e in seg4 for e in ext) and 'proposed extension' in seg4 and 'closed' not in seg4.split('proposed extension')[0])
+      and all(e in seg4 for e in ext) and 'extension' in seg4 and 'closed' not in seg4.split('extension')[0])
 RIA = M / 'REVIEWER-INSTRUCTIONS-v1.5-AMENDMENTS.md'
 ria = RIA.read_text() if RIA.exists() else ''
 need = ['Part B', 'unhomed', 'checklist', 'X-3', 'home misapplied', 'carry', 'extraction']
@@ -188,5 +189,15 @@ check('T28 "home misapplied" is a defect class in §6 and §10', 'home misapplie
 check('T29 no false claims: §6 item shift stated; the matrix is not said to name principles', '§6 items shift' in text and 'the matrix names which' not in text)
 check('T30 excluded items absent: no hard cap, no oversized-source window', 'the cap becomes hard' not in text and 'a single source above the cap is a window of its own' not in text)
 check('T31 integration completeness is an open question', 'integration completeness' in text.lower())
+
+# ---- Approved text (Gate 1, 2026-12-01T22:57:21Z); written before the approved text was produced ----
+if '--draft' not in sys.argv:
+    check('T33 approved text exists and is marked APPROVED', bool(re.search(r'\| Status \| \*\*APPROVED\*\*', text)))
+    still = [r for r in rows if r.get('status_in_v15') == 'proposed by v1.5']
+    check('T34 only the elements the approval left proposed are still proposed', {r['id'] for r in still} <= {'N-20', 'N-21'}, ', '.join(r['id'] for r in still))
+    marked = [l for l in lines if '[proposed' in l]
+    ok = all(any(a in re.sub(r'\s+', ' ', l) for r in still for a in r['anchor'].split(' || ')) for l in marked)
+    check('T35 a [proposed] mark remains only on still-proposed elements', ok, ' | '.join(l.strip()[:50] for l in marked[:3]))
+    check('T36 no draft legend left', 'CANDIDATE' not in text and 'becomes binding only when the Principal approves' not in text)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass')
 sys.exit(1 if fails else 0)

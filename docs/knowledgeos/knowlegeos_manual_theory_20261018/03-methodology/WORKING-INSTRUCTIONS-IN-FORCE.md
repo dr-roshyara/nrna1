@@ -2,10 +2,10 @@
 
 | Field | Value |
 |---|---|
-| Status | **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
+| Status | **History: superseded by Rulebook v1.5** (approved 2026-12-01T22:57:21Z). Every row below is carried into v1.5 with a disposition in `RULEBOOK-v1.5-TRACEABILITY.tsv`. *Previously:* **Index, maintained by the Governance Engineer** (the Principal, 2026-11-03: "approve" — "The Governance Engineer keeps a one-page index of the working instructions in force under Rulebook v1.4 (each with its date and decision-record entry); the Professor and every brief cite it. Folding them into a Rulebook v1.5 is decided after the theory-turn chain.") |
 | Authority | **None of its own.** Each instruction's authority is its entry in `PRINCIPAL-DECISION-RECORD-RULES-20261018.md` (cited by addendum time). If this index and the record differ, the record wins and this index is corrected |
-| Rulebook | v1.4 in force; **no v1.5** |
-| Updated | 2026-12-01 |
+| Rulebook | v1.5 in force (`RULEBOOK-v1.5.md`); v1.4 is history |
+| Updated | 2026-12-01 (superseded) |
 
 ## Reading and windows
 
@@ -88,3 +88,4 @@
 | 2026-11-30 | O-2 recorded (started and rejected 2026-11-29); the direction of 2026-11-30 noted. The efficiency pilot is accepted but **not yet in force**; it gets a row when it starts |
 | 2026-12-01 | E-P added: the pilot practices, provisional since C152, continued after the pilot; row missing until reviewers C and D noted it at S0528–S0570 (the GE's omission) |
 | 2026-12-01 | K12 added (qualifier check, D-4, option (a)) |
+| 2026-12-01 | Superseded by Rulebook v1.5 (approved 2026-12-01T22:57:21Z); kept as history |

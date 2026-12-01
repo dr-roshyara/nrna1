@@ -1,5 +1,7 @@
 # Consolidation brief template (fixed; maintained by the Governance Engineer)
 
+*Applies under Rulebook v1.5 (approved 2026-12-01T22:57:21Z); rulebook section numbers unchanged; reviewer duties per the amended `REVIEWER-INSTRUCTIONS.md`.*
+
 | Field | Value |
 |---|---|
 | Status | **In force** from the next consolidation (S0200 decision D6, decision record addendum 2026-10-29T02:08:48Z) |
