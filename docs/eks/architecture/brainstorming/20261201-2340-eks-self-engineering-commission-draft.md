@@ -75,27 +75,75 @@ No new role, agent, register, subsystem or mandatory review gate. Lanes stay ava
 **Rule for ambiguous words:** words that do not name a stage (e.g. "work for X", "go on X") are **asked back** ("implement X, or prepare it?"), never interpreted. EKS-120 would have been asked.
 
 ## 7. Independent verification principles
-**Triggers.** The risk tier comes from `npm run engineering-path:classify`.
-- **R2/R3:** a review is required before acceptance.
-- **R1:** a review is required if **any** of these hold:
-  - (a) the change alters what EKS treats as authority, identity or scope (bootstrap, workflow-state, approval rules);
-  - (b) the author also authored, authorised or registered the thing that would judge it;
-  - (c) the change runs in **every** session's start or commit path (SessionStart, git hooks);
-  - (d) the Principal asks.
-- **R0:** none.
+*Revision 2 (2026-12-01), after the independent review `docs/eks/evaluation/20261201-eks-self-engineering-commission-s7-independent-review.md` (ACCEPT WITH CHANGES; D1–D4) and the Principal's decisions Q1–Q4 (§7.7).*
 
-Under (c), EKS-120 would have required a review. Without (c), it would not. **The Principal chooses whether (c) belongs** (D-SE-3).
+**7.1 Triggers.** The risk tier comes from `npm run engineering-path:classify`. The tier sets the **minimum**; triggers add review on top.
+- **R2/R3:** a review is required before acceptance. **Exception (Q4):** the Principal may waive the review for one **specific, trivial R2** change, by an explicit act recorded with the change or its governance record. There is no blanket, automatic or implicit waiver, and no waiver at the developer's discretion.
+- **R1:** a review is required if **any** of (a)–(d) holds.
+- **R0:** none for ordinary documents. **Exception (Q2):** a review is required if (a), (b) or (d) holds. These cover documents that change authority, identity, scope, review rules or how a change is judged.
 
-**Mechanism.**
-- A fresh, read-only reviewer, with a written commission that lists the files it may open. Its report is saved verbatim with a sha256 (the EKS-119 practice).
+**7.2 The triggers**
+- **(a) Authority, identity or scope:** the change alters what EKS treats as authority, identity or scope. Examples: the bootstrap, workflow-state, approval words, lane or grant rules.
+- **(b) Author conflict (Q2, D3):** the author of the change also authored or recorded one of the following:
+  - the review rule that applies to it;
+  - the reviewer's definition (e.g. an agent file) or the reviewer's commission;
+  - the risk classifier or its rules;
+  - the lane act that judges the change.
+
+  The change's own tests are **evidence, not the judge**, and do not trigger (b). Authorisation is not a trigger, because only the Principal authorises.
+- **(c) Automatically run hooks (Q1, D1):** the change alters what an automatically run hook **blocks, writes or injects into context**. "Hook" means any hook wired in `.claude/settings.json` (SessionStart, PreToolUse, PostToolUse, Stop, SessionEnd) or `.husky/`, and the scripts it calls.
+  - Not covered: changes that only alter advisory or message text, without changing what is blocked, written or injected.
+  - (c) does not extend to other automatically run processes.
+- **(d) The Principal asks.**
+
+**7.3 Mechanism**
+- A fresh, read-only reviewer, with a written commission that lists the files it may open.
 - **No governed lane is needed** for a single review.
+- **Rounds:** one review plus at most one focused re-check. More rounds only if the Principal explicitly authorises them.
 - The `kos-verification-auditor` agent is **not reusable as it stands** (§2). Using it for EKS would first need a change to its reading limits, which is a separate decision.
 
-**Honest independence statement**, in every review record:
+**7.4 Commission when the author is conflicted (Q3).**
+- When (b) holds, or the author is otherwise conflicted, the commission comes from the Principal, or from text the Principal explicitly adopts verbatim.
+- The executing session may add logistics (paths, exclusions, run instructions), but it must:
+  - list every addition;
+  - keep the additions distinct from the Principal's text;
+  - never describe a commission with additions as "unchanged";
+  - tell the reviewer how it was launched and its material limitations.
+
+**7.5 Review record (D4).** A companion record beside the verbatim report states, where applicable:
+- the commission text, separated from logistical additions (§7.4);
+- the exact checksum command, the checksum, and the bytes or file it covers;
+- tool access: **enforced**, or **by instruction only** (never claim enforcement that did not exist);
+- the number of reviews and of focused re-checks run;
+- the reviewer and how it was launched;
+- the material independence limits (§7.6).
+
+**7.6 Honest independence statement**, in every review record:
 - the reviewer did not author the change;
-- it runs on the same model family;
-- it was launched by [the author's session / the Principal];
-- what it was **not** allowed to read.
+- it runs on the same model family (where it is an AI);
+- who launched it, and who wrote its commission;
+- what it was **not** allowed to read;
+- what a checksum proves: that the text is unchanged since saving, not that it is the reviewer's original output or the only review run.
+
+An **AI review never satisfies a requirement for human approval** (e.g. R3). Acceptance remains the Principal's alone.
+
+**7.7 Traceability**
+
+| Finding / decision | Source | Where in §7 |
+|---|---|---|
+| D1: (c) covers the wrong hooks | review §4, §7 | 7.2 (c) |
+| D2: R0 exempts authority documents | review §2, §7 | 7.1 R0 exception |
+| D3: (b) undefined; "authorised" inapplicable | review §3, §7 | 7.2 (b) |
+| D4: record lacks commission text, checksum command, enforcement, counts, round limit | review §6, §7 | 7.3 rounds; 7.5; 7.6 |
+| Review rec. 5: AI review is not human approval | review §8 | 7.6, last paragraph |
+| Q1: adopt corrected (c) | Principal, 2026-12-01 | 7.2 (c) |
+| Q2: (a), (b), (d) apply at R0 | Principal, 2026-12-01 | 7.1 R0; 7.2 (b) |
+| Q3: Principal-originated commission when conflicted; additions disclosed | Principal, 2026-12-01 | 7.4; 7.5 first item |
+| Q4: case-specific waiver for trivial R2 only | Principal, 2026-12-01 | 7.1 R2/R3 |
+
+*Source of Q1–Q4:* the Principal relayed the Principal DDD Architect's decision package ("Treat the following as explicit Principal decisions for this revision") with "I follow the writing" (2026-12-01).
+
+*Superseded (revision 1):* R2/R3 review; R1 if (a) authority, identity or scope, (b) "the author also authored, authorised or registered the thing that would judge it", (c) "runs in every session's start or commit path", or (d) the Principal asks; R0 none.
 
 ## 8. Treatment of the demonstrated governance weaknesses
 
@@ -118,7 +166,7 @@ Under (c), EKS-120 would have required a review. Without (c), it would not. **Th
 ## 10. Principal decisions required
 - **D-SE-1:** accept, revise or reject this commission as the definition of EKS self-engineering.
 - **D-SE-2:** adopt the §6 approval words, including "ambiguous words are asked back".
-- **D-SE-3:** adopt the §7 review triggers. Include trigger (c), "runs in every session's start or commit path"?
+- **D-SE-3:** adopt §7 as a whole. *(Its trigger wording is settled by Q1–Q4; see §7.7. The open question is the adoption of the commission.)*
 - **D-SE-4:** lanes optional for EKS work (§4)? Or required for any role-labelled work?
-- **D-SE-5:** independent check of this draft's §7 before acceptance, by a non-author (recommended, since the author is conflicted).
+- **D-SE-5:** ~~independent check of §7 before acceptance~~ **done:** ACCEPT WITH CHANGES, incorporated in revision 2. Open: a focused re-check of revised §7, which its own §7.1 (R0 with (a)/(b)) and §7.3 (one re-check) allow, only if the Principal commissions it.
 - Pending from GE-1, unchanged here: Q2 (missing scope, code), Q3 (Verification Auditor; note §2: it would need a reading-limit change for EKS work), Q4 (lane records in git), Q5 (close GE-1).
