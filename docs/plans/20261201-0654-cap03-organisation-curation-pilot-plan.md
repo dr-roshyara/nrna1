@@ -96,7 +96,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 |---|---|---|---|---|
 | P3-1 | **Portal README amended**, including how a package `status` relates to the governed state machine (rev 3.1 §16 (i), (vi)) | D-Q1-2 | README owner per OWNERS; peer reviewer + ARB / Chief Architect | **DONE 2026-12-02.** (1) owner commit `001a2da68` (the Principal as README owner, Annex C verbatim); (2) AI peer review, ACCEPT (`docs/eks/evaluation/20261202-eks-118-p3-1-readme-amendment-ai-peer-review.md` + record; not human approval); (3) **ARB act, verbatim:** "I accept the portal packages README v1.1, commit `001a2da68`, as the ARB / Chief Architect act completing the P3-1 amendment requirement of the EKS-118 CAP-03 Organisation pilot." Recorded as **R-103** in `engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md`. Scope: the pilot-specific amendment only (not pre-existing README metadata, tooling gaps, the lifecycle or the portal architecture) |
 | P3-2 | Knowledge Manager's concurrence with the selection-review condition | D-Q1-4 | Knowledge Manager | **DONE 2026-12-02.** The Principal, as Knowledge Manager, verbatim: "P3-2: I concur as Knowledge Manager" (concurrence with the pilot selection-review condition, D-Q1-4; pilot only, not a lifecycle amendment). *Superseded:* not started |
-| P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | not started |
+| P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | **AUTHORISED 2026-12-02 (D-471):** story **PBDIGIT-430** (`PhpIanaZoneRules::isKnown`, Organisation Calendar; real, reproduced on PHP 8.5.11); implementer **Session O-430** (a fresh session). The empty knowledge-needs log is created by O-430 at the story's start, before any briefing; **not yet created** |
 
 **Gate G-2 — execution start.** G-1 passed **and** P3-1 … P3-3 recorded. The Principal records G-2. Only then does E-1 begin.
 
@@ -177,6 +177,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - 2026-12-02: P2-3 done (scope note approved as drafted). **All Phase 2 items recorded.**
 - 2026-12-02: **G-1 passed: the plan is approved.** Phase 3 requests prepared (§14 Annex B).
 - 2026-12-02: **P3-2 done** (Knowledge Manager concurrence). **P3-1 done** (README v1.1 `001a2da68`; AI peer review ACCEPT; ARB act R-103). **P3-3 outstanding** (PublicDigit lane). G-2 not passed; no execution.
+- 2026-12-02: **P3-3 authorised** by the Principal (**D-471**, recorded by Session A, the PublicDigit lane): story **PBDIGIT-430**, implementer **Session O-430**. Remaining P3-3 evidence: the empty knowledge-needs log, created by O-430 at the story's start. **G-2 not passed** (never automatic); no Phase 4 task, package or briefing consumption.
 
 ## 9. Risks
 | Risk | Mitigation |

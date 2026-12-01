@@ -275,7 +275,7 @@
 | PBDIGIT-424 | Records correction after the Membership dependency audit (documentation only) | NEW (created 2026-11-27 by Session A; authorised by D-438 (Q-M5) ) |
 | PBDIGIT-428 | Forum DDD Discovery — Slice 1 (what root Forum Release 1 needs), Slice 2 recorded | ✅ DONE (2026-11-28): the gate is decided as D-445 (M-1 = b posting in the minimum target; M-2 = a the moderation minimum only; M-3 = b one slice); records corrections routed to PBDIGIT-424 items 13–17; no implementation authorised |
 | PBDIGIT-43 | `demo_votes.voting_code` is never populated | OPEN — not authorised |
-| PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | OPEN — recorded only, not authorised |
+| PBDIGIT-430 | `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones | DESIGNATED — EKS-118 P3-3 pilot task (D-471); implementation NOT authorised (needs G-2 and a separate go) |
 | PBDIGIT-432 | 15 pre-existing failures in the full isolated PostgreSQL suite (order-dependent Platform routing tests and one timing budget) | OPEN — recorded only, not authorised |
 | PBDIGIT-433 | S-5 — the thin Organisation import coordinator (one attested register package, for the synthetic pilot) | AUTHORISED — plan Rev 2.1 approved (D-457); IN PROGRESS: Steps 1, 2, 3.0–3.2 done (3.2 accepted, D-460); Step 3.3 accepted with conditions (D-461); Step 3.3 closed (D-464); Step 3 accepted as a whole (D-469); Step 4 not yet authorised |
 | PBDIGIT-435 | context-map completeness test, possible hardening (deferred from PBDIGIT-434 review F-5) | OPEN — recorded only, not authorised |

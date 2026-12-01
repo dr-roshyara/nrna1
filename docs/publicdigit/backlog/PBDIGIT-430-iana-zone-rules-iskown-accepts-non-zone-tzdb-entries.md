@@ -1,6 +1,6 @@
 # PBDIGIT-430: `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones
 
-**Status:** `OPEN — recorded only, not authorised` · created 2026-11-29 by Session A · **Context:** Organisation (Calendar, PL-13 P2) · **Found by:** the independent validation of S-6e plan Rev 2 (S6EV-15), **outside S-6e's scope**.
+**Status:** `DESIGNATED — EKS-118 P3-3 pilot task (D-471); implementation NOT authorised (needs G-2 and a separate go)` · created 2026-11-29 by Session A · **Context:** Organisation (Calendar, PL-13 P2) · **Found by:** the independent validation of S-6e plan Rev 2 (S6EV-15), **outside S-6e's scope**.
 
 ## Observation (not yet verified on the project's runtime PHP)
 - On the local PHP 8.5.11 with the system tzdb, `\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC)` lists `leapseconds` and `tzdata.zi`, which `new \DateTimeZone(...)` refuses.
@@ -11,3 +11,17 @@
 Verify on the project's runtime PHP and tzdb; if confirmed, a test-first fix in the P2 adapter (e.g. accept only ids `\DateTimeZone` constructs). Not part of S-6e (D-449).
 
 **Traceability:** `docs/publicdigit/architecture/reviews/2026-11-29-pbdigit419-s6e-plan-rev2-independent-validation.md` S6EV-15 · PL-13 P2 (D-424).
+
+## EKS-118 P3-3 designation (D-471, 2026-12-02)
+- **Designated** as the real Organisation task of the EKS-118 CAP-03 Organisation Curation Pilot (`docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md`, prerequisite P3-3).
+- **Implementer:** **Session O-430**, a fresh Claude Code implementation session commissioned for this story (not Session A, which wrote this story).
+- **Reproduced** (2026-12-02, PHP 8.5.11, read-only probe): `\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC)` lists 600 ids; `leapseconds` and `tzdata.zi` throw on `new \DateTimeZone(...)`. `isKnown` builds its known set from that list (`app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php`), so it would treat both as known zones.
+- **Conditions (D-471):**
+  1. bounded to this task and its necessary tests, verification and evidence;
+  2. Session O-430 starts the **knowledge-needs log** (EKS-118 plan §7.1) **at the story's start, before consuming any Organisation briefing**;
+  3. each logged need records the question, a timestamp, how it was answered, and whether that was before or after briefing consumption;
+  4. **no Organisation briefing before G-2** is separately passed;
+  5. **no implementation, package creation, briefing consumption, deployment or merge** is authorised by D-471;
+  6. any material scope expansion needs separate review and authorisation.
+- **Not yet done (by design):** the knowledge-needs log is created by Session O-430 when the story starts; nothing exists yet.
+
