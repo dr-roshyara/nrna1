@@ -23,7 +23,12 @@ gate('P2 approved text RULEBOOK-v1.5.md present and marked APPROVED',
      v15.exists() and re.search(r'\| Status \| \*\*APPROVED\*\*', v15.read_text() if v15.exists() else ''), 'no approved text')
 # P3 traceability synchronised: no element left "proposed by v1.5"
 rows = list(csv.DictReader((M / 'RULEBOOK-v1.5-TRACEABILITY.tsv').open(), delimiter='\t'))
-left = [r['id'] for r in rows if r['status_in_v15'] == 'proposed by v1.5']
+keep = set()
+if appr:
+    entry = REC[appr.start():].split('\n## Addendum')[0]
+    m = re.search(r'Still proposed: ([^\n.]+)', entry)
+    if m: keep = {x.strip() for x in m.group(1).split(',')}
+left = [r['id'] for r in rows if r['status_in_v15'] == 'proposed by v1.5' and r['id'] not in keep]
 gate('P3 matrix synchronised (no element still "proposed by v1.5")', not left, f'{len(left)} rows still proposed')
 # P4 reviewer instructions amended
 ri = (M / 'REVIEWER-INSTRUCTIONS.md').read_text()

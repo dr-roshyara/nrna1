@@ -73,7 +73,8 @@ Approving v1.5 as a text adopts its in-force consolidation. Each item below is *
 | 12 | Order of work: draft event; second inventory if primed | §3 | approve |
 | 13 | Review design: second blind reader on new sections | §12 | approve |
 | 14 | Carry list | §12 | approve |
-| 15 | Custody outside the repository; D-T2; score before stage 2 as standing steps | §12 | approve (recorded practice; I wrote those access-record entries) |
+| 15 | Custody outside the repository; D-T2 as standing steps | §12 | keep proposed (basis to be attested; corrected 2026-12-01: the earlier recommendation to approve contradicted §2) |
+| 15b | Score before stage 2 as a standing step | §12 step 5 | decided separately (GE: approve as standing practice; decided for S0452, practised since) |
 | 16 | Measures per 1,000 lines with classes | §10 | approve |
 | 17 | Retirements K5, T1–T3 | matrix | approve (open items stay where named) |
 | 18 | §13 amendment kinds; §14 dependencies, roles, tool precedence | §13, §14 | approve |
