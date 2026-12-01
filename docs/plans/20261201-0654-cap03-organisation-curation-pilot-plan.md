@@ -172,12 +172,14 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 - 2026-12-01: Phase 1 done (story and plan; baseline refusal recorded).
 - 2026-12-01: correction round 1 applied (F-1 … F-6); F-1, F-2, F-3, F-5 and F-6 accepted; §7 item 5 clarified (recall definitions).
 - 2026-12-01: P2-4 done (§7 confirmed by the Principal).
-- P2-1 … P2-3 not done. **O-2 is open.** The plan is not approved.
+- ~~P2-1 … P2-3 not done. O-2 is open.~~ (superseded)
+- 2026-12-01: P2-1 done (O-2: the Principal); P2-2 done (scope note drafted, §13 Annex A).
+- 2026-12-02: P2-3 done (scope note approved as drafted). **All Phase 2 items recorded; the plan is not yet approved (G-1).**
 
 ## 9. Risks
 | Risk | Mitigation |
 |---|---|
-| O-2 stays open | gate G-1 cannot pass |
+| ~~O-2 stays open~~ (resolved 2026-12-01: the Principal) | — |
 | The README amendment (P3-1) stalls | G-2 cannot pass; there is no workaround location |
 | No suitable Organisation task (P3-3) | G-2 cannot pass. The pilot is not run on a synthetic task |
 | The curator selects wrongly | E-3 human selection review; E-8 independent review |
@@ -187,13 +189,12 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | Review overhead exceeds the value | one review plus one re-check; effort recorded (§7.6) |
 
 ## 10. Open questions
-- **O-2:** who? (P2-1)
+- ~~**O-2:** who? (P2-1)~~ Answered 2026-12-01: the Principal.
 - Which Organisation task, from which PublicDigit story? (P3-3)
 - Does the Knowledge Manager concur? (P3-2)
 
 ## 11. Next actions
-1. **Principal:** review this corrected plan (it is not approved).
-2. **Principal:** name O-2 when a person has agreed; then ask for the scope note draft (P2-2).
+1. **Principal:** decide gate G-1 (approve this plan, or return it). *(2026-12-02; earlier items 1–2 done: O-2 named, scope note drafted and approved.)*
 3. **No execution task, and no Phase 3 request, is made by EKS until the Principal instructs it.**
 
 ## 12. Correction round 1 map
