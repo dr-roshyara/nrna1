@@ -537,7 +537,7 @@ A party brings its existing member register; its competent organ attests one exa
 - [x] The Principal decided Q-S5-5 … Q-S5-13 as recommended and approved Rev 2.1 → **D-457**; implementation authorised
 - [ ] Implementation test-first in `../nrna1-s5` → evidence → guide → independent review → acceptance → merge → main-tree verification
   - [x] Step 1 (D-458) · Step 2 (D-459) · Steps 3.0 to 3.2 (3.2 accepted, D-460)
-  - [ ] **Step 3.3, authorised (D-460):** the session run lock and the minimum run lifecycle.
+  - [x] **Step 3.3, authorised (D-460):** the session run lock and the minimum run lifecycle. **Closed (D-464)** after follow-ups D-461 to D-463.
     - The ownership proof is the first statement inside each protected write's own transaction: Laravel does not reconnect inside a transaction, while `BEGIN` may.
     - **Domain:** `RunState` and its transitions.
     - **Infrastructure:**
@@ -546,6 +546,8 @@ A party brings its existing member register; its competent organ attests one exa
       - the SQLSTATE classifier (F4).
     - **Not recorded:** an attempt without the lock (D-460 (b)).
     - **Deferred to Step 4:** importer and citation (D-460 (c)).
-  - [ ] Steps 3.4, 3.5 and 4 to 9: gated
+  - [x] Step 3.4 (holdings; plan `20261201-2042-…`, D-465): **closed (D-467)**
+  - [x] **Step 3.5 (Step 3 close-out), authorised (D-468):** done `b925d53c8` (evidence 16), READY FOR INDEPENDENT REVIEW
+  - [ ] Steps 4 to 9: gated
 
 **Traceability:** D-75, D-205, D-345, D-354, D-376, D-387, D-388, D-389, D-390, D-392, D-397, D-398, D-403, D-405, D-406, D-408, D-412, D-413, D-414, D-439, D-440, D-441, D-442, D-443, D-446, D-452, D-454, D-455 · PBDIGIT-433 · MP:59 · technical contract TC-1 … TC-5, TC-9 · inventory and independent review 2026-11-30.
