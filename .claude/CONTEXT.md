@@ -1,6 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-01, KnowledgeOS manual theory): S0571–S0596 read and windows C157–C161 settled; gate 25 of 25; consolidation S0571–S0596 due, not opened (CURRENT for this lane)
+## 📍 UPDATE (2026-12-01, late, KnowledgeOS manual theory): consolidation S0571–S0596 SETTLED; gate 0 of 25; reading resumes at S0597 in a fresh session (CURRENT for this lane)
+
+- **Settled** (`a512bc6cc`): the Principal approved the settlement proposal `5be873faf`, with answers to its §7. Stage 2 applied: Ch. 0–1 (A 25, B 18; CON-0020 PROVISIONAL; CON-0186 VALIDATED by one reviewer), §8.151–§8.155 (68 findings plus INT-01 and INT-02; D-01 high re-homed), G, H, and the K8 record annotations. Checks: register 0 flags; mechanical 1 known false alarm; quotes all found. Integration report `06deaa0b9`.
+- **Carried:** `review/CARRY-TO-S0597-S0621.md`. The qualifier-tool proposal and the settlement-edit check go to Rulebook v1.5.
+- **Next:** the Principal's approval to resume at S0597 in a fresh session. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0597.md` (updated).
+
+## 📍 UPDATE (2026-12-01, KnowledgeOS manual theory): S0571–S0596 read and windows C157–C161 settled; gate 25 of 25; consolidation S0571–S0596 due, not opened (superseded by the entry above)
 
 - **Settled:** §8.151 (`203a47509`), §8.152 (`d2e85c62b`), §8.153 (`57574c9a6`), §8.154 (`dcb8388bb`), §8.155 (`0865aad60`); no new concept. Order of work corrected by the Principal (K8: read, draft and commit, then dispatch step 1); handover corrected (`330eb9611`).
 - **Qualifier check (D-4) decided, option (a) (K12):** Part A built (`tmp/tools/qualifier_check.py`, control QC in `window_checks.py`); Part B in the step-2 brief template and due in every consolidation commission.
