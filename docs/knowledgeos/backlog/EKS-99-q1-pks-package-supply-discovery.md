@@ -32,12 +32,12 @@
 | D-Q1-7 | decision (handling) | **carry** | K-1 is carried for the pilot under the partial dual-reading rule of revision 3.1 §13A (in `conflicts[]`, plus the Reading-B set in `criticality_depends_on`) | deciding K-1; settling any row's authority | Principal (K-1 itself: a product act) | — | — |
 | O-3 | prerequisite (permission) | **allow bounded** | AI may extract evidence, propose the selection, check completeness and draft review material | AI performing the selection review or the display-only act; those stay with a named human | Principal | — | — |
 | **O-2** | prerequisite (a named person) | **NOT DECIDED.** The reply carried the template placeholder `<person's name>` | — | inferring a person from OWNERS | Principal | the Principal names a person who has agreed, or states "O-2 open" | — |
-| **D-Q1-8** | authorisation | **NOT DECIDED.** The reply carried both options, `authorise / defer` | — | — | Principal | the Principal chooses. **Blocked in any case until O-2 is decided** | — |
+| **D-Q1-8** | authorisation | **AUTHORISE** — the Principal, in a follow-up message: "Authorise D-Q1-8 — preparation of the CAP-03 pilot story and plan". *(The first reply had carried both options.)* | preparation of the pilot story and plan only: EKS-118 and `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md` | running the pilot; creating the package; the PublicDigit product story. **The earlier gate is reconciled:** O-2 still blocks plan **approval** and execution, not preparation | Principal | the Principal names O-2, then approves or returns the plan | the pilot runs only on plan approval |
 
 **Dependency check:**
 - D-Q1-2, D-Q1-3, D-Q1-4, D-Q1-6, D-Q1-7 and O-3 are satisfied.
 - D-Q1-5 is blocked by O-2.
-- **D-Q1-8 is blocked** by O-2, and has no ruling.
+- D-Q1-8 is authorised for preparation (done: EKS-118 and its plan). Plan approval is blocked by O-2.
 
 ## Purpose
 EKS can consume **authoritative, traceable, maintained and sufficiently fresh** knowledge for bounded-context work. Today it can only consume one non-authoritative pilot, named by hand. This story produces the evidence and an ADR-level proposal for the Principal to ratify or reject.
