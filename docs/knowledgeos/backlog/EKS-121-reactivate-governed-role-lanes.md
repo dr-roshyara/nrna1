@@ -6,7 +6,8 @@
   - **(a):** reactivate the lane mechanism, with a check first.
 - **Owner:** Governance (lane registration is a governance act; the mechanism is AST-015 `workflow-state.php` and AST-017 `session-bootstrap.php`).
 - **Class:** operational reactivation. **No code change, no redesign.**
-- **Status (2026-12-01):** **GE-1 RAN; REVIEW DELIVERED** (`docs/eks/evaluation/20261201-2306-eks-self-engineering-ge1-governance-review.md`); Q1–Q5 and lane closure await the Principal.
+- **Status (2026-12-01):** **GE-1 LANE CLOSED** (Principal: "close GE-1"; COMPLETE recorded at seq 4 by the EKS session as Governance; bootstrap now gives `operable: false`, state COMPLETED). The resulting EKS self-engineering commission is ACCEPTED (D-SE-1…4): `docs/eks/architecture/brainstorming/20261201-2340-eks-self-engineering-commission-draft.md`; decisions in `docs/eks/evaluation/20261201-eks-self-engineering-commission-principal-decisions.md`. Open: GE-1 Q2–Q4; the other four roles are **not** to be registered by default (lanes optional, D-SE-4).
+  *Superseded:* **GE-1 RAN; REVIEW DELIVERED** (`docs/eks/evaluation/20261201-2306-eks-self-engineering-ge1-governance-review.md`); Q1–Q5 and lane closure await the Principal.
   *Superseded:* **GE LANE REGISTERED** (`EKS-SELF-ENG-001`, label `GE-1`, scope `read-only review`; act recorded in `088c88484`). Verified: GE-1 → `RESOLVED`, attribution MATCH, `authorized_to_act: true`; another label → `UNRESOLVED`; scope `implementation` → not authorised. Awaiting: the first GE-1 session start; the other four roles.
   *Superseded:* CHECK DONE; REGISTRATION ACT PREPARED, awaiting the Principal.
 
