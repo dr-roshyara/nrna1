@@ -82,3 +82,8 @@ The C162 W10 record listed T10-11 as "independent". It is reached as a bound on 
 - Rate: 44.4 per 1,000 lines.
 - Hand QC found 4 drops the tool missed (W-07 in three places, W-15).
 - Timing: the stamps in STAGE-EVENTS only. No harness timing is kept in this session; recorded as a gap.
+
+## Errata (review C163, W-17; appended 2026-12-02, rows above not rewritten)
+- Rows W-02 (third row) and W-04 cite "§8.155 C2 L47"; the phrase is at **L45** (L47 is blank in the file as read by the C163 reviewer).
+- Row W-03 gives S0202 L501–505 for "No universal winner exists."; the phrase is at **S0202 L506** (read 2026-12-02). §8.156 L11 (".1 item 3 … L499–505") and L39 ("L501–505") stand as ranges for the basis; the line-range correction of the settled text is carried to the consolidation gate.
+- Rows W-01 (§8.06 C4 L68) and W-02 (§8.06 C3 L55–57) put paraphrases in quotation marks under "phrase read there"; they are paraphrases. Substance consistent.

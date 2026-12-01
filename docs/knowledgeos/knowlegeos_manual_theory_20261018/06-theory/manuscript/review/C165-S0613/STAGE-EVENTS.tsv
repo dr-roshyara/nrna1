@@ -7,3 +7,4 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-01T23:36:57Z
 draft	draft §8.159 written and checked; committed before step 1 (commit in the next line)	2026-12-01T23:36:57Z
 draft	draft committed (afb867604); step 1 not yet dispatched	2026-12-01T23:36:59Z
 step1	dispatch W1 (after the draft commit afb867604)	2026-12-01T23:37:09Z
+step1	inventory saved verbatim (STEP1-INVENTORY-W1.md)	2026-12-01T23:39:40Z
