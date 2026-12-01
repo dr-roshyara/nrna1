@@ -748,3 +748,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - **Sealed outside the repository** (GE scratchpad `pg9/out/`): `PLANTED-GAP-ANSWER-KEY.md` sha256 `d958779031ea45b0c36eaaeec674ae14e56afc6c07c5b2b4ab1ccf50fb9307a0`; `PLANTED-GAP-COPY-MANIFEST.txt` sha256 `c334dbf0f06920fc371bb2509b36105f73b1c87fe53df612ee495ab3d73e3a8c`. The Principal's custody copy: pending.
 - **Design note:** both judgement-track plants sit in the paired sections (L-3 (b)), one per pair, so the second reviewer's added value is measured on the class missed three times.
 - **Independent build check:** copy equals manifest; exactly 4 files differ, one line each; line counts unchanged; every difference matches a key entry; no signal added (the same 9 book files contain the searched words as in the previous copy; none in the reviewers' folder); C4 and C3 list the tool-track lines on the copy. **PASS.**
+
+## Entry 2026-12-01T12:47:20Z: custody copy verified; D-T2 PASS (S0528–S0570)
+- **Principal's custody copy** of the key and manifest made outside the repository (`~/kos-backups/pg-S0570/`). Both sha256 values as printed by the Principal equal the sealing entry (`d9587790…`, `c334dbf0…`).
+- **Pre-dispatch re-check:** the copy `81f46f29e` equals the manifest (293 of 293 files); nothing tracked-modified or untracked under `00-access/` anywhere in the repository; nothing uncommitted under `06-theory/`; recent commit subjects neutral; no signal in the reviewers' folder.
+- **D-T2: PASS.** Reviewers A, B, C, C2, D, D2, G and H, then the integration, may be dispatched.
