@@ -106,4 +106,4 @@ Engineering briefing: 5ddae63eec8d4e34af8223a0e085ad9b (refused: MISSING_PACKAGE
   - evidence 14, guide 10
 - [x] Independent review ACCEPT WITH CONDITIONS (`99973100d`); accepted with C1 (D-466)
 - [x] C1 fixed `3a8d6aa11` (integer-key docs, end-to-end test, fault K1; evidence 15)
-- [ ] The Principal confirms C1 → Step 3.5 only with authorisation
+- [x] The Principal confirmed C1; Step 3.4 closed (D-467); Step 3 accepted as a whole (D-469)

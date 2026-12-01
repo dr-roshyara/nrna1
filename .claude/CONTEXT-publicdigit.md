@@ -9,6 +9,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 (PBDIGIT-433) Step 3 ACCEPTED as a whole (D-469); Step 4 not authorised**
+- **Branch** `organisation/s5-thin-import-coordinator` (worktree `../nrna1-s5`): development and test only; **not merged**. The branch holds 18 S-5 commits plus another session's EKS-119 hook propagation `e97f3612d` (recorded, not S-5).
+- **Accepted:**
+  - Step 1 (D-458) and Step 2 (D-459);
+  - Step 3: 3.0 lock premise, 3.1 submission (both named in D-469), 3.2 store (D-460), 3.3 run lock and lifecycle (closed D-464), 3.4 holdings from Organisation's own person records (closed D-467), 3.5 close-out `b925d53c8` (evidence 16);
+  - independent reviews for every Step 3 sub-step and the close-out (`573cab39c`).
+- **Last full PostgreSQL suite:** 815 tests; only the 15 PBDIGIT-432 baseline names (evidence 12 §8); 0 errors. The Organisation directory runs separately: 144 OK.
+- **Open observations** (not conditions): S5S3-13 (cause unknown), S5S3-11, S5S3F-4, S5S3F-6, S5S4-3 … S5S4-5, the assertion-count variance, and PBDIGIT-439 (NUL; not authorised). Register: evidence 16 §G and evidence 17.
+- **Next:** Step 4 (attestation reads and pre-checks; plan first) only with the Principal's authorisation → Step 5 (execution, write-ahead intents, report) → Steps 6–9 → S-5 acceptance → a separately authorised merge. The roadmap is frozen.
+- **Next free: D-470.** (Story numbers: check `docs/publicdigit/backlog/` before use; other sessions take them.)
+
 ## 📍 NOTE (2026-11-30, EKS session): **PBDIGIT-209 implemented (`cad6ec552`), reviewed ACCEPT WITH CONDITIONS, closure records done, awaiting Principal acceptance**
 - **The legacy pay route records a fee payment again:** an additive migration plus service and listener fixes.
 - ⛔ **The migration is on HOLD:** it must not be signed or applied where real payments are recorded until **PBDIGIT-436** (one payment → 3 Income rows) is fixed. Root cause: **PBDIGIT-437**, platform-wide listener double registration through `withEvents(discover: [])`; Login and Registered are affected too.

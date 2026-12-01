@@ -547,7 +547,7 @@ A party brings its existing member register; its competent organ attests one exa
     - **Not recorded:** an attempt without the lock (D-460 (b)).
     - **Deferred to Step 4:** importer and citation (D-460 (c)).
   - [x] Step 3.4 (holdings; plan `20261201-2042-…`, D-465): **closed (D-467)**
-  - [x] **Step 3.5 (Step 3 close-out), authorised (D-468):** done `b925d53c8` (evidence 16), READY FOR INDEPENDENT REVIEW
+  - [x] **Step 3.5 (Step 3 close-out), authorised (D-468):** done `b925d53c8` (evidence 16); **Step 3 accepted as a whole (D-469)**
   - [ ] Steps 4 to 9: gated
 
 **Traceability:** D-75, D-205, D-345, D-354, D-376, D-387, D-388, D-389, D-390, D-392, D-397, D-398, D-403, D-405, D-406, D-408, D-412, D-413, D-414, D-439, D-440, D-441, D-442, D-443, D-446, D-452, D-454, D-455 · PBDIGIT-433 · MP:59 · technical contract TC-1 … TC-5, TC-9 · inventory and independent review 2026-11-30.
