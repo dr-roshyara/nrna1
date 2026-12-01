@@ -30,6 +30,8 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
 use App\Contexts\Organisation\Infrastructure\Import\PostgresSessionImportLock;
 use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRunStore;
 use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
+use App\Contexts\Organisation\Application\Import\PersonRecordNumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -52,6 +54,8 @@ use Illuminate\Support\ServiceProvider;
  *   PostgreSQL store. Bindings only: the S-5 handlers still have NO production caller (D-455: in-process, test-proven).
  * - **S-5 Step 3.3 (D-460):** the run lock → `PostgresSessionImportLock` (session advisory lock on the routed connection),
  *   the run history → the ROUTED store, the failure classifier → `SqlStateFailureClassifier`. Bindings only.
+ * - **S-5 Step 3.4 (D-465):** the number holdings → `PersonRecordNumberHoldings` (Organisation's own person records
+ *   through the routed S-3 port). A binding only; no production caller (D-455).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -72,5 +76,6 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(ImportLock::class, PostgresSessionImportLock::class);
         $this->app->bind(ImportRunStore::class, RoutedImportRunStore::class);
         $this->app->bind(FailureClassifier::class, SqlStateFailureClassifier::class);
+        $this->app->bind(NumberHoldings::class, PersonRecordNumberHoldings::class);
     }
 }
