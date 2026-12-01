@@ -8,7 +8,7 @@
 | Authority | Status |
 |---|---|
 | Prepare story and plan (D-Q1-8) | **authorised and completed** (Principal, 2026-12-01) |
-| Approve this plan | **pending; blocked** by gate G-1 (§5): O-2 done (the Principal), P2-4 done; P2-3 (scope note approval) open. *Superseded:* O-2 is OPEN |
+| Approve this plan | **pending; blocked** by gate G-1 (§5): O-2 done (the Principal), P2-4 done; P2-3 done (2026-12-02). **All of P2-1 … P2-4 are recorded; G-1 awaits the Principal's separate decision.** *Superseded:* P2-3 (scope note approval) open. *Superseded:* O-2 is OPEN |
 | Execute the pilot (any task E-1 … E-9) | **not authorised**; needs G-1 and G-2 |
 | Create the Organisation package | **not authorised** |
 
@@ -85,7 +85,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 |---|---|---|---|
 | P2-1 | **O-2: a named person who has agreed** to own the pilot plan, the review process, and triggers (b) and (e) | Principal | **DONE 2026-12-01: the Principal** ("O-2: me"). *Superseded:* OPEN |
 | P2-2 | **Scope note drafted** as a planning annex to this plan: which Organisation decisions are in scope, with authority as stated and K-1 noted. A planning activity, prepared when the Principal asks for it (AI drafting allowed, O-3). It produces no package | the O-2 person or the Principal | **DRAFTED 2026-12-01**: §13 Annex A (40 decisions; not approved) |
-| P2-3 | **Scope note approved** | the O-2 person or the Principal | not started |
+| P2-3 | **Scope note approved** | the O-2 person or the Principal | **DONE 2026-12-02: approved as drafted by the Principal (O-2)**, all 40 rows, rule and A.5 limits; K-1 not decided. *Superseded:* not started |
 | P2-4 | **Evaluation protocol (§7) confirmed** | Principal | **DONE**: confirmed 2026-12-01 |
 
 **Gate G-1 — plan approval.** The Principal approves this plan only when P2-1 … P2-4 are recorded.
@@ -209,7 +209,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 **Task renumbering:** the old T-2 … T-9 are now E-1 … E-8. The old T-1 is now P2-2/P2-3. The old T-10 is now E-9, D-1 and D-2. AC-1 … AC-7 are unchanged in substance.
 
 ## 13. Annex A — Scope note (P2-2), DRAFT for approval (P2-3)
-**Status: DRAFTED 2026-12-01, NOT APPROVED.** Drafted by the EKS session (AI drafting allowed, O-3) on the Principal's "O-2: me · draft scope note". Approval (P2-3) is the O-2 person's act: the Principal. This is a planning annex. It produces **no package**, selects **no critical items**, and authorises no execution (gates G-1 and G-2 stand).
+**Status: APPROVED AS DRAFTED by the Principal as the O-2 person (P2-3), 2026-12-02.** The act approves the selection rule, all 40 rows (including the plan-approval rows D-278, D-335, D-433, D-446, D-452 and the other-context rows as boundary knowledge) and the A.5 limits for this bounded pilot. **It does not decide K-1**, approve the plan (G-1), authorise execution (G-2), create a package, mark anything critical, or approve or ratify the 40 rows. *Superseded:* DRAFTED 2026-12-01, NOT APPROVED. Drafted by the EKS session (AI drafting allowed, O-3) on the Principal's "O-2: me · draft scope note". Approval (P2-3) is the O-2 person's act: the Principal. This is a planning annex. It produces **no package**, selects **no critical items**, and authorises no execution (gates G-1 and G-2 stand).
 
 ### A.1 Source and its authority, as the source states it
 - **Source:** `docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md` (the product decision record; rows D-1 … D-468).
