@@ -9,7 +9,7 @@
 |---|---|
 | Prepare story and plan (D-Q1-8) | **authorised and completed** (Principal, 2026-12-01) |
 | Approve this plan | **APPROVED (G-1), 2026-12-02**, by the Principal: the plan as it stands, as the governing pilot plan, subject to its execution gates. It does not decide K-1, ratify any of the 40 rows, mark anything critical or create the package. *Superseded:* pending; blocked by gate G-1 |
-| Execute the pilot (any task E-1 … E-9) | **not authorised**; needs G-1 and G-2 |
+| Execute the pilot (any task E-1 … E-9) | **G-2 passed 2026-12-02: E-1 and E-2 authorised only**; stop before E-3. E-3 … E-9 need the Principal's next instruction. *Superseded:* not authorised; needs G-1 and G-2 |
 | Create the Organisation package | **not authorised** |
 
 **Risk tier (F-5):** `npm run engineering-path:classify` printed **R0** for:
@@ -99,6 +99,12 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
 | P3-3 | A **separately authorised PublicDigit product story** naming one bounded Organisation task. Its implementer keeps a knowledge-needs log per §7.1 | rev 3.1 §15.1 | PublicDigit lane / Principal | **AUTHORISED 2026-12-02 (D-471):** story **PBDIGIT-430** (`PhpIanaZoneRules::isKnown`, Organisation Calendar; real, reproduced on PHP 8.5.11); implementer **Session O-430** (a fresh session). **DONE 2026-12-02** (Principal: "P3-3: A"): accepted per Annex B "Accepted when". The knowledge-needs log is a **G-2 condition**, not a P3-3 prerequisite: O-430 creates it as the first step of the task, once the task is authorised and before any briefing (D-471 (2)–(4)). *Superseded:* the empty knowledge-needs log is created by O-430 at the story's start, before any briefing; not yet created |
 
 **Gate G-2 — execution start.** G-1 passed **and** P3-1 … P3-3 recorded. The Principal records G-2. Only then does E-1 begin.
+**PASSED 2026-12-02 — Principal Act "G-2: Start of EKS-118 CAP-03 Organisation Curation Pilot" (adopted with "I follow the writing"), key text verbatim:**
+> I pass G-2 for the EKS-118 CAP-03 Organisation Curation Pilot. […] **Initial execution authorisation: E-1 and E-2 only.** […] **Mandatory stop:** After E-2, EKS must stop and present the candidate package, verification evidence and proposed selection-review material to the Principal for E-3. No E-3 selection review, transition to `reviewed`, E-4 display-only ARB act, or subsequent E-5 through E-9 execution is authorised by this staged instruction until the Principal separately reviews the E-2 deliverables and instructs the next step.
+>
+> Conditions: (1) Session O-430 creates its knowledge-needs log as the first step of its task, before consuming any Organisation briefing. (2) E-8 is limited to one independent review and at most one focused re-check. (3) The E-6 evaluator must not be the curator. (4) K-1 remains unresolved. This pilot does not decide K-1. (5) The approved 40-row scope remains unchanged. No scope expansion is permitted during execution. (6) D-370 and D-380 remain outside the approved scope. Any resulting knowledge need must be handled under the approved evaluation protocol; the scope is not widened. (7) No implementation of PBDIGIT-430 is authorised by G-2. That implementation requires a separate act after the applicable pilot gate and evidence. (8) No other context, contract, lifecycle, authority, tooling or product implementation is authorised.
+>
+> This act passes G-2 but does not constitute a selection review, package ratification, approval, or implementation authorisation.
 
 **Phase 4 — Execution:** E-1 … E-9 (§6).
 
