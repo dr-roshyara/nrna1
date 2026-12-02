@@ -784,3 +784,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 - The adviser's reply pasted by the Principal on 2026-12-02 analyses reviewer D2's report of the consolidation S0597–S0621 (saved 07:02:54Z), which quotes book and corpus text; the report therefore reached an outside service (Rulebook v1.5 §7: no corpus or book text to any outside service).
 - **Effect on the consolidation:** none on blindness [I]: the adviser is not a reviewer, and nothing from it reaches the reviewers. The integration review was running and is unaffected.
 - **Asked of the Principal:** (a) keep §7 as it is, sharing with the adviser only summaries, counts and the GE's reports; or (b) a recorded exception with its scope. Pending.
+
+## Entry 2026-12-02T07:30:04Z: check 20 follow-up handed over (S0597–S0621)
+- After the integration report was saved (sha256 `41ed413d…`), the GE copied, unedited, `CLASSIFICATION-CHECK-FOLLOWUP.md` and `CLASSIFICATION-SAMPLE-PROFESSOR.tsv` from `00-access/consolidations/S0597-S0621/` into the review folder as `CHECK20-FOLLOWUP-COMMISSION.md` and `CHECK20-PROFESSOR-CODES.tsv` (byte-identical), so that the integration reviewer opens nothing in `00-access/`. Its item 5 ("nothing else in 00-access/") is read as: the two copies in the review folder are the allowed files. The Professor resumes the same integration reviewer with them.
