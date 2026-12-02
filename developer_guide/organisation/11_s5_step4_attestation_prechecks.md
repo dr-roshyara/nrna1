@@ -159,7 +159,7 @@ Every run now records **who imported** (the importer, an opaque `ActorId`) and *
 - **The trigger:**
   - INSERT checks the state first, then requires the three inputs (P0001 "a new run names its importer and cited part").
   - UPDATE adds the inputs to the identity rule with the exact comparison `(NEW.x IS NULL) <> (OLD.x IS NULL) OR NEW.x <> OLD.x`, so NULL never becomes `''` and a value never becomes NULL, while NULL → NULL passes.
-- **Exceptions (readiness F4):** `RunInputs` refuses with `\InvalidArgumentException`. The importer is also an `ActorId`, which refuses `''`, the whitespace-only values and `"\0"` first (`\DomainException`). Only `"\f"`, `"\xFF"` and `"a\0b"` reach `RunInputs` as an importer.
+- **Exceptions (readiness F4):** `RunInputs` refuses with `\InvalidArgumentException` ("A run's {field} must not be empty or consist only of ASCII whitespace, must be valid UTF-8, and must not contain NUL.", R43-2). The importer is also an `ActorId`, whose own rule `empty(trim($value))` refuses first (`\DomainException`): `''`, the whitespace-only values, `"\0"` — **and `"0"`**, because PHP's `empty("0")` is true (review O-1; `ActorId`'s rule, not the run-input rule). Of the matrix values, only `"\f"`, `"\xFF"` and `"a\0b"` reach `RunInputs` as an importer.
 - **Not readable back** through the port (S4R-12): `runs()` is unchanged.
 - **S5S3F-6:** `open` reads its `RETURNING` on the write connection (`useReadPdo: false`). This was GREEN at once: inside `protect` Laravel already used it.
 

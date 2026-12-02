@@ -92,6 +92,21 @@ final class RunInputsTest extends TestCase
         }
     }
 
+    /** Review R43-2 (D-480): the refusal states the rule the value FAILED, naming the field — never as if it were met. */
+    public function test_a_refusal_names_the_field_and_states_the_rule(): void
+    {
+        foreach (['importer' => [ActorId::fromString("\f"), 'res-a', 'p-att'], 'resolutionRef' => [ActorId::fromString('importer-1'), ' ', 'p-att'],
+            'partRef' => [ActorId::fromString('importer-1'), 'res-a', "a\0b"]] as $field => [$importer, $resolution, $part]) {
+            try {
+                new RunInputs($importer, $resolution, $part);
+                $this->fail("{$field} was accepted");
+            } catch (\InvalidArgumentException $e) {
+                $this->assertSame("A run's {$field} must not be empty or consist only of ASCII whitespace, must be valid UTF-8, and must not contain NUL.",
+                    $e->getMessage());
+            }
+        }
+    }
+
     public function test_the_inputs_are_carried_unchanged(): void
     {
         $inputs = new RunInputs(ActorId::fromString('person:0b9e7a52'), 'res-a', 'p-att');

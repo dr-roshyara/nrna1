@@ -30,7 +30,7 @@ final readonly class RunInputs
     {
         foreach (['importer' => $importer->value(), 'resolutionRef' => $resolutionRef, 'partRef' => $partRef] as $name => $value) {
             if (!self::isRunInputValue($value)) {
-                throw new \InvalidArgumentException("A run's {$name} has a character other than ASCII whitespace, is valid UTF-8 and has no NUL.");
+                throw new \InvalidArgumentException("A run's {$name} must not be empty or consist only of ASCII whitespace, must be valid UTF-8, and must not contain NUL.");
             }
         }
     }

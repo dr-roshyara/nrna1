@@ -77,9 +77,10 @@ $db->commit();
 
 ### The run lifecycle
 ```php
-$result = $lifecycle->underLock($o, $package, function (ImportLease $lease) use ($lifecycle) {
-    // since S-5 slice 4.3 (D-479, guide 11): every run names its importer and cited part
-    $run = $lifecycle->open($lease, RunState::Running, null, new RunInputs($importer, $resolutionRef, $partRef));
+// since S-5 slice 4.3 (D-479, guide 11): every run names its importer and cited part
+$inputs = new RunInputs(ActorId::fromString($importer), $resolutionRef, $partRef);   // built (and validated) before the lock
+$result = $lifecycle->underLock($o, $package, function (ImportLease $lease) use ($lifecycle, $inputs) {
+    $run = $lifecycle->open($lease, RunState::Running, null, $inputs);
     // … Step 5 executes rows here …
     $lifecycle->end($lease, $run, RunState::Completed, null);       // compare-and-set from `running`
 });

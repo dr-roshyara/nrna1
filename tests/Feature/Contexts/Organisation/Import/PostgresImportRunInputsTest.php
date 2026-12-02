@@ -127,6 +127,26 @@ final class PostgresImportRunInputsTest extends ImportPostgresTestCase
         $accepted ? $this->assertCheckAccepts([$value, $value, $value]) : $this->assertCheckRefuses([$value, $value, $value]);
     }
 
+    /** @return array<string, array{int}> the column (0 importer, 1 resolution_ref, 2 part_ref) given a whitespace-only value */
+    public static function singleColumn(): array
+    {
+        return ['importer only' => [0], 'resolution_ref only' => [1], 'part_ref only' => [2]];
+    }
+
+    /**
+     * Review O-3 (D-480): each column's own regex term, on its own — one column whitespace-only, the other two valid.
+     * The matrix above puts the same value in all three columns, so it cannot tell whether every column has its term.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('singleColumn')]
+    public function test_check_refuses_whitespace_only_in_any_single_column(int $column): void
+    {
+        foreach ([' ', "\x0B", " \t\r\n"] as $whitespace) {
+            $inputs = self::VALID;
+            $inputs[$column] = $whitespace;
+            $this->assertCheckRefuses($inputs);
+        }
+    }
+
     // ---- the trigger on INSERT (normal path, autocommit) -------------------------------------------------------------
 
     public function test_trigger_refuses_a_new_run_without_its_inputs_before_any_constraint(): void
