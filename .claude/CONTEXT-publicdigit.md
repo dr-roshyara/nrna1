@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.1 CLOSED (D-475); slice 4.2 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.2 DONE (D-476, `8ca004a28`); awaiting review; slice 4.3 NOT authorised**
+- `PreCheckRefusal` and the pure `ImportPreChecks` (C-1, GB-4, dates stages), test-first: RED → GREEN (3/13, 29/43), faults G1–G8 caught, Organisation unit 472, Architecture 0 failures (72 × 08006 not executed); no DB-facing code, PostgreSQL not run. D-473 G4 now fully met (`CalendarRefusal` `cases()` pinned 3). Evidence 20 (incl. §G process incident), guide 11.
+- **Next:** the Principal reviews 4.2; slice 4.3 (migration 500500, real-PostgreSQL proof mandatory) only with separate authorisation. **Next free: D-477.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.1 CLOSED (D-475)** *(superseded above)*
 - Independent verification of C1–C3: VERIFIED WITH CONDITIONS (saved in `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-conditions-verification.md`); V1 (stale DEVELOPMENT-STATUS sentence) and V2 (attribution of the three status edits to `6cfe7b448`, in the story) corrected; D-475 closes 4.1.
 - Observations only: OBS-S41-IDX (shared git index; no rule; stage and commit in one step), O-1, O-2.
 - **Next:** the Principal decides on slice 4.2. **Next free: D-476.**
