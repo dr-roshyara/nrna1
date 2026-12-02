@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), awaiting the Principal's review. Slices 4.3–4.5 are **not authorised**; their sections are added when they land. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. Slice 4.3 has a readiness review (READY WITH CONDITIONS) but is **not authorised**; 4.4–4.5 are not authorised. Their sections are added when they land. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
