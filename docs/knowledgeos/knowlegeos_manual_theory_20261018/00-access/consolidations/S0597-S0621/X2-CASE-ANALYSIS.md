@@ -5,6 +5,7 @@
 | Date | 2026-12-02 (assembled 2026-12-02T12:05:09Z) |
 | Decision | "**GO. Start the X-2 case analysis (handover §3, item 2).**" (decision record, addendum 2026-12-02T11:55:11Z) |
 | Summary home | `03-methodology/V15-METHODOLOGY-EVALUATION.md` §C2 (counts and implications; no rows) |
+| Status | **Accepted by the Principal as an interim evaluation finding** (addendum 2026-12-02T12:43:35Z), verification limits retained: the GE's verification is process-independent, not model-independent (Opus 5.5) |
 | Check | `check_x2_case_analysis.py` (written first, RED at `40bf05b00`); it tests structure and completeness, **not** whether the verdicts are true |
 | Labels | [V] checked against the files · [I] the GE's interpretation · [U] not established |
 
@@ -202,3 +203,5 @@ The spot-check (`SPOT-CHECK/GE-VERIFICATION.md`, C1) **does not decide** any X-2
 5. The origins of the 72 cause-4 corrections were not traced; that is X-3's ground (misses by class), not repeated here.
 6. X-2 ran "until the next consolidation" (v1.5 L268); its stop or continuation is the Principal's decision at this consolidation. Q9 kept the rows at the settlement. Whether the running span writes them is not this analysis's question.
 7. Nothing here goes to the Professor without a separate Principal decision.
+8. **Deferred by the Principal (addendum 2026-12-02T12:43:35Z):** X-2's stop or continuation is deferred, so X-2 **continues unchanged** in the running span S0622–S0646, whose consolidation gives a second population. The second-model check is deferred until the evidence collection is complete. Nothing goes to the Professor yet.
+9. **RQ-01's unit:** 19 is kept as the settlement-item lower bound. The **citation-only count is not computed**: it needs a judgement for each of the 19 items (does the defect lie in the citation itself?), to be made in E if needed.

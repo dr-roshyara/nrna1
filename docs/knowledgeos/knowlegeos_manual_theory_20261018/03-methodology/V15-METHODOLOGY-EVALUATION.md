@@ -126,7 +126,7 @@
 
 ### C2. X-2 settlement-edit case analysis (entered 2026-12-02)
 
-**Row-level home:** `00-access/consolidations/S0597-S0621/X2-CASE-ANALYSIS.md` (C2.1–C2.7). This summary gives counts and implications only; the rows are not copied here. Verified by the Governance Engineer, on Opus 5.5, the editor's model. The verdicts against the editor are listed there for a second check if wanted. Decision: addendum 2026-12-02T11:55:11Z.
+**Status:** accepted by the Principal as an **interim evaluation finding** (addendum 2026-12-02T12:43:35Z), verification limits retained. **Row-level home:** `00-access/consolidations/S0597-S0621/X2-CASE-ANALYSIS.md` (C2.1–C2.7). This summary gives counts and implications only; the rows are not copied here. Verified by the Governance Engineer, on Opus 5.5, the editor's model. The verdicts against the editor are listed there for a second check if wanted. Decision: addendum 2026-12-02T11:55:11Z.
 
 - **Two populations [V].** The 90 rows of the consolidation's stage 2, kept as care under Q9 and checked by no one but their writer. The 133 rows of the window settlements C162–C168, which are X-2's trial as designed. X-2's only category is consistent / not consistent; the outcome axis is the Principal's list.
 - **The 90 [V, on the GE's reading]:**

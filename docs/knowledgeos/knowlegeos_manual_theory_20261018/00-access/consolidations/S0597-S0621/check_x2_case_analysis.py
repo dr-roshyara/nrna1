@@ -77,5 +77,12 @@ REG = (LANE / '03-methodology' / 'RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md').r
 rq01 = next((l for l in REG.split('\n') if l.startswith('| RQ-01 |')), '')
 check('X22 RQ-01 points to the X-2 analysis and its lower bound of 19 (evidence only; no new row)',
       'X2-CASE-ANALYSIS.md' in rq01 and '19' in rq01 and not __import__('re').search(r'\| RQ-1[5-9] \|', REG))
+# The Principal's acceptance (addendum 2026-12-02T12:43:35Z)
+H2 = 'C2 accepted as an interim evaluation finding'
+check('X23 acceptance recorded, instruction verbatim', H2 in DEC and INSTR in DEC.split(H2, 1)[-1])
+check('X24 evaluation C2 and the row-level home carry the status, limits retained',
+      'interim evaluation finding' in C2 and 'interim evaluation finding' in X and 'not model-independent' in X)
+check('X25 X-2 continues by default in the running span; decision deferred, recorded', 'continues unchanged' in X and 'deferred' in X)
+check('X26 citation-only count: not computed, stated (no invented figure)', 'citation-only count is not computed' in X)
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
