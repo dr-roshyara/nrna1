@@ -20,8 +20,8 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 3. **Gaps.** Which capabilities have no rule or practice behind them (for example, integration into several chapters, OQ-2; implicit knowledge; relations among a source's parts)?
 4. **Responsibilities.** Do extraction, reasoning and integration need separate methodological responsibilities (separate steps, outputs or reviewers), or one?
 5. **Evaluation.** How can reconstruction quality be evaluated without claiming completeness (OQ-1): planted omissions, X-3 miss classes, independent re-reconstruction of a sample, recall probes like O-16?
-7. **Iterative reconstruction.** Can the AI find what its own reconstruction missed (against the extraction list, the inventory, or a second pass), return to the source, revise and re-test, so that reconstruction corrects itself before review rather than only after it? What would show that a second pass adds knowledge rather than restatement?
-6. **Safe introduction.** How would such an architecture be introduced without losing a safeguard (each v1.5 safeguard keeps its responsibility unless evidence shows another rule now carries it)?
+6. **Iterative reconstruction.** Can the AI find what its own reconstruction missed (against the extraction list, the inventory, or a second pass), return to the source, revise and re-test, so that reconstruction corrects itself before review rather than only after it? What would show that a second pass adds knowledge rather than restatement?
+7. **Safe introduction.** How would such an architecture be introduced without losing a safeguard (each v1.5 safeguard keeps its responsibility unless evidence shows another rule now carries it)?
 
 ## 2a. Where its results go
 
