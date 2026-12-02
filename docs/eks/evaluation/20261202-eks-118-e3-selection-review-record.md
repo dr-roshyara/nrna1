@@ -1,0 +1,79 @@
+# EKS-118 E-3 — Principal-led selection review: record
+
+| Field | Value |
+|---|---|
+| **Authority** | the Principal's E-3 instruction (2026-12-02): E-3 only; mandatory stop after E-3 |
+| **Package reviewed** | `docs/knowledge/portal/packages/organisation.yaml`, sha256 `082b0ec9302abde0b19460d79cd6793019386beb5a7c164fc1ecb7211b22b459` (commit `cae3e780a`), revision "1 (E-1 candidate)", status `discovery` |
+| **Source commit** | `94467bcbf`; the decision record is unchanged between `94467bcbf` and the review baseline |
+| **Roles** | the Principal performs the review and decides. The EKS session (the AI curator, not independent; it knew PBDIGIT-430) presents evidence, challenges its own curation, recommends, and records **only decisions actually given** |
+| **Baseline verified (2026-12-02)** | hash matches; one commit on the file; 40 items, 29 critical; status `discovery`; E-2 68/68 VERBATIM recorded |
+| **K-1** | unresolved and carried; Reading-B set {D-75}. E-3 does not decide it |
+
+## 1. Decision table
+Principal columns stay `PENDING` until the Principal decides. "Curator's original" is the E-1/E-2 draft; the curator's later recommendation is in §2.
+
+| ID | Original marking | Operative clause (curator's original) | Principal's criticality decision | Principal's completeness decision | Reason / evidence | Required change |
+|---|---|---|---|---|---|---|
+| D-75 | critical | partial | PENDING | PENDING | | |
+| D-101 | critical | yes | PENDING | PENDING | | |
+| D-102 | by reference | n/a | PENDING | PENDING | | |
+| D-103 | critical | yes | PENDING | PENDING | | |
+| D-148 | critical | yes | PENDING | PENDING | | |
+| D-179 | by reference | n/a | PENDING | PENDING | | |
+| D-233 | critical | yes | PENDING | PENDING | | |
+| D-239 | critical | yes | PENDING | PENDING | | |
+| D-278 | by reference | n/a | PENDING | PENDING | | |
+| D-280 | critical | yes | PENDING | PENDING | | |
+| D-288 | critical | yes | PENDING | PENDING | | |
+| D-335 | by reference | n/a | PENDING | PENDING | | |
+| D-339 | by reference | n/a | PENDING | PENDING | | |
+| D-354 | critical | yes | PENDING | PENDING | | |
+| D-356 | by reference | n/a | PENDING | PENDING | | |
+| D-369 | critical | yes | PENDING | PENDING | | |
+| D-371 | critical | yes | PENDING | PENDING | | |
+| D-372 | critical | yes | PENDING | PENDING | | |
+| D-373 | critical | yes | PENDING | PENDING | | |
+| D-374 | critical | yes | PENDING | PENDING | | |
+| D-375 | by reference | n/a | PENDING | PENDING | | |
+| D-376 | critical | partial | PENDING | PENDING | | |
+| D-377 | critical | yes | PENDING | PENDING | | |
+| D-378 | critical | yes | PENDING | PENDING | | |
+| D-379 | critical | yes | PENDING | PENDING | | |
+| D-381 | critical | yes | PENDING | PENDING | | |
+| D-388 | critical | yes | PENDING | PENDING | | |
+| D-389 | critical | yes | PENDING | PENDING | | |
+| D-391 | by reference | n/a | PENDING | PENDING | | |
+| D-392 | critical | partial | PENDING | PENDING | | |
+| D-408 | by reference | n/a | PENDING | PENDING | | |
+| D-413 | critical | yes | PENDING | PENDING | | |
+| D-416 | by reference | n/a | PENDING | PENDING | | |
+| D-418 | critical | yes | PENDING | PENDING | | |
+| D-426 | critical | yes | PENDING | PENDING | | |
+| D-433 | critical | partial | PENDING | PENDING | | |
+| D-446 | critical | partial | PENDING | PENDING | | |
+| D-447 | critical | yes | PENDING | PENDING | | |
+| D-452 | critical | partial | PENDING | PENDING | | |
+| D-453 | by reference | n/a | PENDING | PENDING | | |
+
+### Known relevant decisions outside the approved scope (completeness challenge; the scope is not widened)
+| ID | Route | Principal's disposition (Missing for E-6 / adequately handled) |
+|---|---|---|
+| D-414 | cited in D-413 and D-446 clauses | PENDING |
+| D-276 | cited in D-280 clause | PENDING |
+| D-251 | cited in D-288 clause | PENDING |
+| D-254 | cited in D-288 clause | PENDING |
+| D-164 | scope note A.5 | PENDING |
+| D-343 | scope note A.5 | PENDING |
+| D-370 | G-2 condition (6) | PENDING |
+| D-380 | G-2 condition (6) | PENDING |
+
+## 2. Batches (curator's evidence and recommendations; Principal decisions recorded separately in §1)
+
+### Batch 1 (2026-12-02): D-75, D-378, D-447, D-239, D-376 — curator's evidence and recommendations (no Principal decision yet)
+| ID | Source (at `94467bcbf`) | Omitted operative content found | Curator's self-challenge | Curator's recommendation |
+|---|---|---|---|---|
+| D-75 | record l.670 (ARB; "Yes I accept XD-3"); act `2026-11-09-identity-xd3-arb-act.md` §2 | row: one canonical Person owned by Identity; names/contacts organisation-local (carried by D-101); separate acts for membership end, access removal, suspension, deletion; C-1 … C-5 bind every mechanism. Act §2 (3): "No ordinary business context may query that relationship" | critical is justified (ownership + prohibitions; Organisation stores R). Original "partial" stands | **retain critical**; completeness **partial, accept**; optionally **add a third clause**: "membership end, access removal, suspension and deletion are separate acts" (verbatim checked) |
+| D-378 | record l.2354 | **the qualifier "This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):"**; "no correction workflow exists" | **original "yes" was wrong**: without the qualifier the delivered clauses read as a permanent invariant. Criticality is weak but defensible (a second recording path would be an incorrect action) | **retain critical**; completeness **partial → fix by adding the qualifier clause** (verbatim checked; 3 clauses) |
+| D-447 | record l.2776 | none material | its constraint is conveyed by D-446's delivered Q-S3-10 clause ("at most one member number per record; it may be assigned once to a record that has none …"), which applies to every record including the registrar's; D-447 only prevents a misreading of Q-S3-6, which is not delivered | **change to by-reference**; exclusion basis: "conveyed by D-446 (Q-S3-10, delivered); it clarifies Q-S3-6 for the registrar's record" |
+| D-239 | record l.1677 | Membership's port and prohibitions (Membership-directed); the fail-closed note | the production-implementation ownership is stated only here; D-369 and D-426 cite D-239 but do not state it | **retain critical**; completeness **yes** for the stated applicability |
+| D-376 | record l.2352 | the ownership sentence ("the authority to record calendar facts is an Organisation-owned application port, `CalendarAuthority`"); the opaque actor | **defect in the original curation:** clause 1 "no Organisation → Governance dependency is introduced" was delivered as a standing prohibition, but D-433 Q-1 later added a Governance published query used by an Organisation **Infrastructure** adapter; what stands is "Organisation's Domain and Application import nothing new", already delivered by D-433. Clause 2 can be misread next to D-381 (the registrar is the authority basis; a registrar *record* is not authority) | **retain critical**; completeness: current extract **misleading in clause 1 → amend**: replace clause 1 with the ownership clause (verbatim checked), keep clause 2, and correct the justification |
