@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1 implemented** (this guide's first part); independent review ACCEPT WITH CONDITIONS; **accepted with conditions C1–C3 (D-474)**, corrections in evidence 19; formal closure awaits the Principal. Slices 4.2–4.5 are **not authorised**; their sections are added when they land. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), awaiting the Principal's review. Slices 4.3–4.5 are **not authorised**; their sections are added when they land. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -67,4 +67,62 @@ if ($answer->isFound()) {
 - Do not compute days by hand: `GovernanceDayConversionGuardTest` forbids the offset in `app/`.
 - Do not call the reads inside `protect` or any transaction.
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §G, §H 4.1 · D-473 (G1, G4, G6, G7), D-474 (slice 4.1 review conditions), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-412 · evidence 18, 19.
+## Slice 4.2: the pure pre-checks (`PreCheckRefusal`, `ImportPreChecks`)
+
+### Purpose
+Decide whether the evidence agrees with the stored package and whether the dates allow the import **now**, without reading anything. The handler (slice 4.4) reads one input at a time and calls the stages in order; each stage returns `null` (pass) or the first refusal of its own stage.
+
+| Layer | Type | Role |
+|---|---|---|
+| Domain | `Domain/Import/PreCheckRefusal` | the nine reasons; `retryable()` derived, never stored |
+| Application | `Application/Import/ImportPreChecks` | three pure stages: `citedPart`, `packageAttestations`, `dates` |
+
+### Design decisions
+- **The six attested fields** (D-397, Q-S5-10 (a)) are compared by exact string equality with the stored submission: package ↔ P's id, packageFingerprint ↔ fp(P), snapshot ↔ V's id, snapshotFingerprint ↔ fp(V), referenceDate ↔ P's stored reference date, validationVersion ↔ V's version.
+- **Governance's own `conflicting` verdict always refuses**, even when every item compares equal (S4P-7); identical duplicates pass (Q-G2); the cited (resolution, part) must be listed.
+- **Dates, in this order:** calendar refusal → reference date after today → today before the effective day or before the decision day. Equality passes. `CalendarRefusal` is matched exhaustively; its `default` arm is unreachable by construction and fails closed.
+- **Not here:** reading `today` (the handler reads it once, for the date checks only), parsing the reference date (the handler; unparseable → `package-integrity`), the order across stages, recording the run.
+
+### How it works
+```php
+// Application/Import/ImportPreChecks.php
+public function packageAttestations(PackageAttestationsList $list, AttestedPart $cited): ?PreCheckRefusal
+{
+    if ($list->isUnknown()) {
+        return self::unknown($list->reason);
+    }
+    if ($list->isConflicting()) {
+        return PreCheckRefusal::ConflictingAttestations;
+    }
+    $listed = false;
+    foreach ($list->attestations as $attestation) {
+        if (self::sixFields($attestation) !== self::sixFields($cited)) {
+            return PreCheckRefusal::ConflictingAttestations;
+        }
+        $listed = $listed || ($attestation->resolutionRef === $cited->resolutionRef && $attestation->partRef === $cited->partRef);
+    }
+
+    return $listed ? null : PreCheckRefusal::ConflictingAttestations;
+}
+```
+
+### How to use it (slice 4.4 will)
+```php
+$checks = new ImportPreChecks();
+$refusal = $checks->citedPart($reads->part($o, $resolutionRef, $partRef), $stored)
+    ?? /* only then read GB-4 */ $checks->packageAttestations($reads->ofPackage($o, $package), $cited)
+    ?? /* only then read today, once */ $checks->dates($calendar->today($o), $referenceDate, $cited);
+```
+The `??` chain shows the early stop; the real handler also records a refused run inside `protect` (slice 4.3/4.4).
+
+### Testing
+- `PreCheckRefusalTest`: the nine strings and their retryability pinned (count 9).
+- `ImportPreChecksTest`: every table row; **each of the six fields** in C-1 and in GB-4 items (data providers); exact equality; boundaries; the order inside the date stage; the **`CalendarRefusal` `cases()` test** (count 3), which completes D-473 G4's condition.
+- Planted faults G1–G8 (evidence 20).
+
+### Pitfalls
+- Never compare a subset of the six fields, or trim or normalise them.
+- Never let a `consistent` list override Governance's `conflicting` verdict, or the reverse.
+- Keep the order inside `dates` (calendar → reference date → effect): the test pins it.
+
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §G, §H 4.1–4.2 · D-473 (G1, G4, G6, G7), D-474, D-475 (slice 4.1), D-476 (slice 4.2), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18, 19, 20.
