@@ -56,5 +56,15 @@ check('K17 both stage-1 texts saved, each sha256 in the record',
 check('K18 access audited from the run record, deviations listed', 'claude-sonnet-5-5' in REC and 'L86' in REC and 'Deviations' in REC)
 check('K19 stage 2 not released before the record is committed', 'stage2' not in (S / 'DISPATCH-LOG.tsv').read_text().split('stage1\treturned')[0] if (S / 'DISPATCH-LOG.tsv').exists() else False)
 
+# Stage 2 record (execution step 5)
+REC2 = (S / 'STAGE2-RECORD.md').read_text(encoding='utf-8') if (S / 'STAGE2-RECORD.md').exists() else ''
+LOG = (S / 'DISPATCH-LOG.tsv').read_text() if (S / 'DISPATCH-LOG.tsv').exists() else ''
+check('K20 stage-2 report saved, sha256 in the record', sha('STAGE2-REPORT.md') != 'missing' and sha('STAGE2-REPORT.md') in REC2)
+check('K21 stage-2 access audited: the Bash heading listing is a deviation', 'Deviations' in REC2 and 'grep' in REC2 and 'L100' in REC2)
+check('K22 severity "low" recorded as outside the instructions\' scale', '"low"' in REC2 and 'critical / high / normal' in REC2)
+check('K23 the cases are one reviewer\'s, not verified by the GE', 'not verified by the Governance Engineer' in REC2)
+check('K24 dispatch log: stage2 returned, with the report sha256', 'stage2\treturned' in LOG and sha('STAGE2-REPORT.md') in LOG)
+check('K25 the report file name differs from §C (REPORT.md); recorded', 'REPORT.md' in REC2 and '§C' in REC2)
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
