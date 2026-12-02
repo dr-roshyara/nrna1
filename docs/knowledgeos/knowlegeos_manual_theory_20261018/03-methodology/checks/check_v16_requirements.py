@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Structure of the v1.6 requirements and evidence register (the Governance Engineer, 2026-12-02).
+Written before the register (TDD). Run from anywhere. The register is not a draft: it carries no rule text,
+keeps v1.5 the only operational rulebook, and ties every candidate to evidence, an existing home and the
+pending results that could change it."""
+import re, sys, pathlib
+M = pathlib.Path(__file__).resolve().parents[1]
+LANE = M.parent
+REG = M / 'RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md'
+fails = []
+def check(n, ok, why=''):
+    print(('PASS ' if ok else 'FAIL ') + n + ('' if ok else f' — {why}'))
+    if not ok: fails.append(n)
+
+check('R1 register exists', REG.exists())
+if not REG.exists():
+    print(f'\n{len(fails)} failing'); sys.exit(1)
+t = REG.read_text()
+v15 = (M / 'RULEBOOK-v1.5.md').read_text()
+
+check('R2 states v1.5 is the only operational rulebook', 'only operational rulebook' in t)
+check('R3 states it is not a draft and carries no rule text', 'not a draft' in t and 'no rule text' in t)
+check('R4 no rule-text section', not re.search(r'^#+ .*(Rule text|Proposed wording|Draft text)', t, re.M | re.I))
+
+COLS = ['ID', 'Problem', 'Evidence', 'v1.5 home', 'Candidate direction', 'Pending results that could change it', 'Compatibility with v1.5', 'Standing']
+hdr = [l for l in t.split('\n') if l.startswith('| ID |')]
+check('R5 requirements table has the eight columns', bool(hdr) and [c.strip() for c in hdr[0].strip('|').split('|')] == COLS,
+      hdr[0] if hdr else 'no table')
+rows = [l for l in t.split('\n') if re.match(r'\| RQ-\d\d \|', l)]
+check('R6 at least eight requirements', len(rows) >= 8, f'{len(rows)} rows')
+cells = [[c.strip() for c in r.strip('|').split('|')] for r in rows]
+check('R7 every row has eight non-empty cells', all(len(c) == 8 and all(c) for c in cells),
+      [c[0] for c in cells if len(c) != 8 or not all(c)])
+ids = [c[0] for c in cells]
+check('R8 IDs unique', len(ids) == len(set(ids)))
+STAND = {'confirmed problem', 'direction (Principal)', 'open question', 'test only'}
+check('R9 standing from the fixed set', all(c[7] in STAND for c in cells if len(c) == 8),
+      [c[7] for c in cells if len(c) == 8 and c[7] not in STAND])
+check('R10 evidence labelled [V], [I] or [U]', all(re.search(r'\[(V|I|U)\]', c[2]) for c in cells if len(c) == 8),
+      [c[0] for c in cells if len(c) == 8 and not re.search(r'\[(V|I|U)\]', c[2])])
+heads = set(re.findall(r'^##+ (\d+[a-d]?)\.', v15, re.M))
+bad = []
+for c in cells:
+    if len(c) != 8: continue
+    for s in re.findall(r'§(\d+[a-d]?)', c[3]):
+        if s not in heads: bad.append(f'{c[0]} §{s}')
+check('R11 every v1.5 § cited as home exists in RULEBOOK-v1.5.md', not bad and all('§' in c[3] for c in cells if len(c) == 8), bad)
+paths = set(re.findall(r'`([0-9A-Za-z_./-]+\.(?:md|tsv|py))`', t))
+missing = [p for p in paths if not any((b / p).exists() for b in (M, LANE, M / 'checks'))]
+check('R12 every file named in backticks exists', not missing, missing)
+for sec in ['Preserve', 'Activation criteria', 'Not in this register']:
+    check(f'R13 section "{sec}" present', re.search(rf'^## .*{sec}', t, re.M) is not None)
+check('R14 adviser-shareable under §7 option (a): no block quotes', not re.search(r'^>', t, re.M))
+check('R15 confirmed-problem rows cite this consolidation or a v1.5 record', all(
+    re.search(r'S0597|S0621|PLANTED-GAP|RECONCILIATION|SETTLEMENT-PROPOSAL|CORRECTIVE|OQ-|GE-', c[2])
+    for c in cells if len(c) == 8 and c[7] == 'confirmed problem'))
+print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
