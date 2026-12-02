@@ -97,4 +97,10 @@ check('R33 v1.6 is the target, not active; §3 carries the drafting decision (ea
       and 'accepted, rejected or deferred' in act and 'challenges the draft' in act
       and 'first span under v1.6' in act and items == [str(i) for i in range(1, len(items) + 1)]
       and '2026-12-02T15:00:00Z' in t.split('## Revisions', 1)[-1])
+act34 = t.split('## 3. Activation criteria', 1)[-1].split('\n## 4.', 1)[0]
+check('R34 fast route recorded: §3 item 1 met by proceeding without the named pending results; target boundary '
+      '(decision addendum 2026-12-02T20:27:58Z)',
+      '2026-12-02T20:27:58Z' in act34 and 'proceeds without' in act34
+      and all(k in act34 for k in ['phase B', 'X-3 evaluation', 'X-4', 'R-INT-01', 'E–H'])
+      and 'S0651' in act34 and '2026-12-02T20:27:58Z' in t.split('## Revisions', 1)[-1])
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
