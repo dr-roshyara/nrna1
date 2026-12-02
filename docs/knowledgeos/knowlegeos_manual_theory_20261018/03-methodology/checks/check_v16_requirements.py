@@ -60,4 +60,16 @@ check('R17 one capability model: R-INT-01 four layers, adviser three-layer view 
 check('R18 relationship-discovery test recorded as test only',
       any(len(c) == 8 and 'relationship' in c[1].lower() and c[7] == 'test only' for c in cells))
 check('R19 baseline is v1.5, not v1.4', 'v1.4' not in t or 'not v1.4' in t)
+check('R20 three-layer view identified as R-INT-01 View 1, not called unadopted', 'View 1' in t and 'not adopted as a second model' not in t)
+rq = {c[0]: c for c in cells if len(c) == 8}
+r08 = rq.get('RQ-08', [''] * 8)[4].lower()
+check('R21 RQ-08 names the five integration-quality criteria',
+      all(k in r08 for k in ['belongs', 'differences', 'contradiction', 'generalisation', 'justif']), r08[:120])
+check('R22 RQ-01 pending names the failure-mechanism classification', 'failure mechanism' in rq.get('RQ-01', [''] * 8)[5])
+ri = (M / 'PROPOSAL-R-INT-01-INTELLIGENCE-FIRST-RECONSTRUCTION.md').read_text()
+check('R23 R-INT-01 evaluates direction A on four dimensions',
+      all(k in ri for k in ['**Discovery', '**Understanding', '**Connection', '**Integration']))
+check('R24 R-INT-01 has an evidence assessment of the existing tests and the demonstrated-capability principle',
+      'evidence assessment' in ri and 'demonstrated' in ri)
+check('R25 R-INT-01 consumes, not repeats, the X-2 failure-mechanism analysis', 'X-2 case analysis' in ri)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)

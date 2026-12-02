@@ -31,6 +31,14 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 - **Self-correcting reconstruction, a research mechanism, not a workflow:** initial reconstruction → internal completeness challenge → uncertainty and possible omissions named → return to the source → revised reconstruction → independent verification → integration and reassessment. To be studied for effectiveness and risks (repetition, unsupported inference, theoretical overfitting).
 - **Deliverables when started:** the refined proposal; the capability architecture; the rule-to-capability mapping; gaps and research questions; the iterative-reconstruction concept; proposed theory-book topics (routed as §2a); a feasibility assessment; recommendations for the method's evolution. For each capability: purpose, design, dependencies, feasibility, evaluation, and the evidence needed before adoption.
 
+## 1b. Evaluating direction A (the Principal, 2026-12-02; v1.6 direction A, `RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md` §0)
+
+- **Principle:** v1.6 is designed around capabilities **demonstrated** in research and experiments, not capabilities hoped for. Intelligence-first organisation and rigorous verification are complementary.
+- **Four dimensions on which direction A must show an improvement over the v1.5 method:** **Discovery** (important knowledge the existing method misses is found); **Understanding** (the author's reasoning and conceptual structure reconstructed more accurately); **Connection** (relationships across a source's parts found; RQ-14); **Integration** (knowledge placed in the theory without distorting its meaning; RQ-08). A change of terminology is not an improvement.
+- **An evidence assessment of the existing tests** (planted gaps, blind inventories and the spot-check, X-3, X-4): what each demonstrates, its limits, and whether its results justify a change of method. That a test exists does not show it is sufficient.
+- **Failure mechanisms are not re-derived here:** the study consumes the GE's X-2 case analysis (the cause of each missed settlement defect) and the X-3 evaluation; corrective measures follow the demonstrated cause.
+- **Deliverables, in the adviser's grouping** (the same content as §1a and §4): capability assessment · evidence assessment · gap analysis · experimental results · a v1.6 design proposal justified by the evidence.
+
 ## 2a. Where its results go
 
 - **Ideas about how the lane researches** (capabilities, responsibilities, evaluation) go to the method: a proposal for the rulebook, decided by the Principal.
