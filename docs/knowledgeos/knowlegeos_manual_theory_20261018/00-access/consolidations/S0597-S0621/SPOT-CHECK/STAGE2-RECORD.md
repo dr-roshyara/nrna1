@@ -25,7 +25,7 @@
 
 1. **The `grep -n '^#'` printed every heading of the three frozen copies**, including titles of subsections outside .2 and .3. The commission allows reading .2 and .3 "and nothing else"; a heading list is reading, though not of content. [I] It served to find the line ranges, which the prompt did not give; the effect on the comparison is judged small. A future commission should give the line ranges.
 2. **Severity "low"** is used for 10 cases. The instructions' scale is critical / high / normal; "low" is outside it. Recorded as the reviewer wrote it; for counting, the GE treats it as below "normal", not as a fourth official grade.
-3. **[I] items inside the case tables** (B16, C2, C3) although B2 asks for the reviewer's own inferences "apart from the cases". They are labelled [I], so they remain separable.
+3. **[I] items inside the case tables** (B16 [I], C2 [I], C3 [I], D1 [I]) although B2 asks for the reviewer's own inferences "apart from the cases". They are labelled [I], so they remain separable.
 
 ## What the report contains (GE counts, [V] against the saved file)
 
@@ -39,5 +39,7 @@
 | relationship partly kept or lost | 1 (E1) |
 
 Severity of the 24 cases that are not "correct": normal 13, low 10, ungraded 1; none critical, none high. By source: S0601 4 (plus D2), S0613 10, S0620 9. The report also lists items of the reviewer's own stage-1 list that the book carried and the list had missed: the reviewer is not infallible.
+
+**Correction (2026-12-02T11:17:41Z, GE).** The table above counts by the report's section headings. The reviewer's own category cells differ in three places: **C2** sits under "distorted or narrowed" but its cell reads "unsupported / interpretation"; **B4, B7** sit under "omitted" but their cells read "relationship lost"; section E names B4, B7 and B12 as relationships lost and adds E1 as "relationship partly kept". By the cells, then: unsupported 1 (C2, [I]); relationships lost 3 (B4, B7, B12, of which B12's cell reads "omitted / cross-source contradiction") plus E1 partly kept. The total of 24 non-correct cases does not change. D1 is labelled [I] as well; it was missing from deviation 3.
 
 **Status of these cases: one reviewer's findings, not verified by the Governance Engineer.** They are a diagnostic sample of three sources; they say nothing about the other 22 sources of the consolidation.

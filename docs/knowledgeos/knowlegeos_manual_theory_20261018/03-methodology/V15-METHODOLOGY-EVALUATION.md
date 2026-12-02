@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Phase 1, documentary, provisional** (the Governance Engineer, 2026-12-02). Sections A, B (documentary column) and H (inventory) state what the **text** of v1.5 requires, enables or leaves to judgement. They say nothing about how the research performed. C–G are pending their evidence |
+| Status | **Phase 1, documentary, provisional** (the Governance Engineer, 2026-12-02). Sections A, B (documentary column) and H (inventory) state what the **text** of v1.5 requires, enables or leaves to judgement. They say nothing about how the research performed. C holds its first evidence, the spot-check (a diagnostic sample of one reviewer's unverified cases); D–G are pending their evidence |
 | Plan | `V15-METHODOLOGY-EVALUATION-PLAN.md` (accepted, addendum 2026-12-02T10:54:46Z); phase 1 authorised (addendum 2026-12-02T11:01:36Z) |
 | Basis | `RULEBOOK-v1.5.md` read whole (326 lines); `REVIEWER-INSTRUCTIONS.md` read whole; STAGE-EVENTS of C162–C174 for counts only |
 | Check | `checks/check_v15_evaluation_mandate.py` M36–M45 test this report's **structure, not correctness**. Correctness needs substantive review |
@@ -80,7 +80,53 @@
 
 ## C. Evidence and defect analysis
 
-**Pending** (P2). Inputs: the spot-check (stage 1 dispatched 2026-12-02, report pending), the X-2 case analysis, the X-3 evaluation, the planted-gap result, the GE audits. Each failure case will get a cause under plan §5b.
+### C1. The independent spot-check (a diagnostic sample; entered 2026-12-02)
+
+| Field | Value |
+|---|---|
+| What | Three sources (S0601, S0613, S0620) against their settled sections (§8.156, §8.159, §8.161), frozen at `cf8d2853a`; drawn under the extraction plan §2a (`SPOT-CHECK-DRAW.md`) |
+| Reviewer | one `kos-lane-reviewer` on claude-sonnet-5-5, two stages, the source list saved before the sections were released |
+| Report | `00-access/consolidations/S0597-S0621/SPOT-CHECK/STAGE2-REPORT.md` (sha256 `8fedc4d2…a6a7d`); record and audit `STAGE2-RECORD.md` |
+| Status | **one reviewer's cases, not verified by the Governance Engineer** against the sources, nor against the window reviews and settlements, which the reviewer did not see |
+
+[V] Counts (the reviewer's category cells, `STAGE2-RECORD.md` correction): 14 correctly reconstructed; 24 not, of which 19 source-supported (Src) and 5 not (B16, C2, C3, D1 are the reviewer's own [I]; D2 could not be judged). Severity of the 24: normal 13, low 10, ungraded 1; none critical or high. ("low" is outside the instructions' scale.) By source: S0601 4 plus D2; S0613 10; S0620 9. No home was judged wrong.
+
+| Case | Source | Category (the reviewer's cell) | Kind (step 1a) | Severity | Label | Cause (plan §5b) |
+|---|---|---|---|---|---|---|
+| B1 | S0601 | omitted | limitations | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B2 | S0601 | omitted | refinements and alternatives; status | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B3 | S0601 | omitted | mechanisms and explanations | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B4 | S0601 | relationship lost | relationships and dependencies | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind; also the extraction plan §3 example of a verification gap |
+| B5 | S0613 | omitted | assumptions and conditions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B6 | S0613 | omitted | assumptions and conditions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B7 | S0613 | relationship lost | relationships and dependencies | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind; also the extraction plan §3 example of a verification gap |
+| B8 | S0613 | omitted | claims; contradictions and tensions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B9 | S0613 | omitted | claims (central characterisation) | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B10 | S0613 | omitted | assumptions; qualifiers | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B11 | S0620 | omitted | models and frameworks | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B12 | S0620 against S0613 | omitted / cross-source contradiction | contradictions and tensions | normal | Src | cause 4 (primary); cause 1 or 2 candidate [U]: [I] the two sources sit in different sections and so, by one section per window, different windows, where Across does not reach; whether a consolidation rule asks for it is not settled here |
+| B13 | S0620 | omitted | contradictions and tensions (source against itself) | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B14 | S0620 | omitted | contradictions and tensions; status labels | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B15 | S0620 | omitted | contradictions and tensions | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| B16 | S0620 | omitted | knowledge carried by a table | normal | [I] | cause 4; the reviewer's own conclusion, not a source-supported case under B2 |
+| C1 | S0613 | distorted | qualifiers | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| C2 | S0613 | unsupported (interpretation) | contradictions and tensions | normal | [I] | cause 4; the reviewer's own judgement |
+| C3 | S0613 | narrowed | qualifiers | low | [I] | cause 4; the reviewer's own judgement |
+| C4 | S0620 | distorted | qualifiers | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| C5 | S0620 | narrowed (hedge restored later in the section) | qualifiers | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| D1 | S0613 | home doubtful | definitions (a step's sense) | low | [I] | cause 4; the reviewer's own judgement |
+| D2 | S0601 | home doubtful, not judgeable | claims | – | – | cause 4 by design: the comparison text lies outside the commission's reading list (a verification limit, not a failure) |
+| E1 | S0620 | relationship partly kept | relationships and dependencies | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+
+[V] All Src cases are of kinds that §2 step 1a names, which is why cause 2 is the candidate and cause 1 is not, except B12. [I] Cause 4 stays primary for every case: the cases are unverified, and whether a window review raised a case that its settlement then declined has not been checked. **Two GE checks would move cases off cause 4:** (1) each Src case against its source lines; (2) each against the window review and settlement of its window. Neither is done yet.
+
+[I] Patterns (graded **hypothetical**, plan §5): 14 of the 19 Src cases concern the scope and structure of what a source says (qualifiers, conditions, limitations, relationships, tensions) rather than the claims themselves; none says a claim lacks support at its lines; the contradictions within sources were carried well (A6, A13, A14), including some the reviewer's own list missed. These bear on Understanding and Connection (B) and on RQ-08 / OQ-4, and are inputs to E, not findings. **One case does not establish** a general deficiency (plan §5b), and three sources say nothing about the other 22 sources of the consolidation: no generalisation beyond the three sources.
+
+[V] The reviewer is fallible: its own list missed items the book carried (report §3). Agreement or disagreement with the book is not truth (plan §7).
+
+### C2. Other inputs
+
+**Pending** (P2): the X-2 case analysis, the X-3 evaluation, the planted-gap result, the GE audits. Each failure case will get a cause under plan §5b.
 
 ## D. Throughput and quality
 

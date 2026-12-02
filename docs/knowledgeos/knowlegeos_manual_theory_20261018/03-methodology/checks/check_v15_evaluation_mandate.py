@@ -125,7 +125,25 @@ if REP.exists():
           len(h_rows) >= 15 and all(any(v in l for v in VAL) and re.search(r'AI|machine|human', l) for l in h_rows),
           f'{len(h_rows)} rows')
     check('M44 H includes the governance records', any('decision record' in l for l in h_rows) and any('CONTEXT' in l for l in h_rows))
-    check('M45 C to G marked pending, no conclusions', all(re.search(rf'## {x}\.[^\n]*\n+\*?\*?Pending', r) for x in 'CDEFG'))
+    check('M45 D to G marked pending, no conclusions', all(re.search(rf'## {x}\.[^\n]*\n+\*?\*?Pending', r) for x in 'DEFG'))
+
+    # Deliverable C, first evidence: the spot-check (execution step 6, addendum 2026-12-02T11:01:36Z)
+    C = r.split('## C.')[1].split('## D.')[0] if '## C.' in r and '## D.' in r else ''
+    check('M46 C: spot-check entered as a diagnostic sample, other inputs still pending',
+          'diagnostic sample' in C and 'SPOT-CHECK/STAGE2-REPORT.md' in C and 'Pending' in C)
+    check('M47 C: the cases are one reviewer\'s, not verified by the Governance Engineer',
+          'not verified by the Governance Engineer' in C)
+    c_rows = [l for l in C.split('\n') if re.match(r'\| [BCDE]\d+ \|', l)]
+    check('M48 C: every non-correct case (24) has a row with a §5b cause', len(c_rows) == 24 and all(
+          re.search(r'cause [1-4]', l) for l in c_rows), f'{len(c_rows)} rows')
+    check('M49 C: the reviewer\'s own [I] judgements kept apart (B16, C2, C3, D1)',
+          all(any(l.startswith(f'| {k} |') and '[I]' in l for l in c_rows) for k in ['B16', 'C2', 'C3', 'D1']))
+    check('M50 C: one case does not establish a general deficiency; no generalisation beyond three sources',
+          'one case does not establish' in C.lower() and 'three sources' in C)
+    check('M51 C: no source or book wording quoted beyond case ids and line numbers',
+          not re.search(r'"[^"]{60,}"', C))
+    check('M52 C: the step that would move cases off cause 4 is named', 'window review' in C and 'settlement' in C)
+    check('M53 B evidence column still pending (one sample does not fill it)', 'Evidence column:* pending' in r)
 
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

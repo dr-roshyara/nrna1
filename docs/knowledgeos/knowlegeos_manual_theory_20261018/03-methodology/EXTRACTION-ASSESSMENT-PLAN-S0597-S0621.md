@@ -36,6 +36,7 @@ For the span C162–C168 (§8.156–§8.162, 26 sources):
 - **What the reviewer reads:** each sampled source whole; its section's reconstruction subsection and claims **in the working book** (after the consolidation's settlement, before any later window); Rulebook v1.5 §2 step 1a and §2 step 3; `REVIEWER-INSTRUCTIONS.md`. **Not:** the window reviews, settlements, consolidation reports, the Professor's analyses, the GE's audits.
 - **Task:** compare source and reconstruction directly (not "does it look plausible"), and report concrete cases of knowledge correctly reconstructed; omitted; distorted or narrowed; derivations or interpretations unsupported; placed in the wrong home; relationships among the source's parts lost.
 - **Reviewer:** a fresh session, on a model other than the one that drafted the sections.
+- **Done (2026-12-02):** drawn, commissioned (A1–A4, addendum 2026-12-02T11:01:36Z) and run in two stages; report and record in `00-access/consolidations/S0597-S0621/SPOT-CHECK/`. The cases are entered, with their §3 / plan §5b causes, in **one home**: `V15-METHODOLOGY-EVALUATION.md` §C1; the deliverables of §5 consume them from there. One reviewer's cases, not verified by the GE.
 
 ## 2b. Four levels for each of the 17 kinds
 
@@ -78,4 +79,5 @@ The result is reported with the exposure recorded in the access record (2026-12-
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-02 | Spot-check sampling fixed (§2a); four levels per kind (§2b); X-4 failure modes (§4); validity of the protocol result (§4a) | The Principal's direction (adviser review); made before any evidence was seen |
+| 2026-12-02 | §2a: spot-check done; result pointer to the evaluation's §C1 | Execution step 6 of the Principal's decision (addendum 2026-12-02T11:01:36Z); one home for the cases |
 | 2026-12-02 | §2a allocation interpreted (the Principal, 2026-12-02T09:27:47Z, before the draw): the seed first picks which kind gets two (`rng.choice(["analysis", "estate"])`); when the length rule requires it (no estate record over 500 lines and the analysis kind gets one), only analyses over 500 lines are eligible. No other criterion changed. Draw: `00-access/consolidations/S0597-S0621/SPOT-CHECK-DRAW.md` | §2a fixed the strata, seed and length rule but not which kind gets two; decided before any draw was run |

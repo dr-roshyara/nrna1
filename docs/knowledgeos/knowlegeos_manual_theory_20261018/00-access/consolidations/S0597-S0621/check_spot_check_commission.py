@@ -66,5 +66,9 @@ check('K23 the cases are one reviewer\'s, not verified by the GE', 'not verified
 check('K24 dispatch log: stage2 returned, with the report sha256', 'stage2\treturned' in LOG and sha('STAGE2-REPORT.md') in LOG)
 check('K25 the report file name differs from §C (REPORT.md); recorded', 'REPORT.md' in REC2 and '§C' in REC2)
 
+check('K26 record counts the reviewer\'s category cells, not only its table headings',
+      'C2' in REC2 and 'unsupported' in REC2.split('Correction')[-1] and 'B4, B7' in REC2)
+check('K27 every [I] item of the report is listed in the record', all(k in REC2 for k in ['B16', 'C2', 'C3', 'D1']) and 'D1 [I]' in REC2)
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

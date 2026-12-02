@@ -116,8 +116,8 @@ Causes may combine; the record names the primary one and any contributing ones. 
 
 | Phase | State | Note |
 |---|---|---|
-| P1 documentary (A, B documentary, H inventory) | not started | may start; after the spot-check commission's correction, which comes first |
-| P2 evidence (C, D) | waiting | handover §3 items 1–4 |
+| P1 documentary (A, B documentary, H inventory) | done, documentary, provisional | `V15-METHODOLOGY-EVALUATION.md` A, B, H |
+| P2 evidence (C, D) | in progress | C1 spot-check entered (unverified by the GE); X-2, workload and X-1, X-3 to come (handover §3 items 2–4) |
 | P3 synthesis (E, F, G) | waiting | P2 |
 
 ## 7. What this cannot establish
@@ -131,3 +131,4 @@ Completeness of any reconstruction (OQ-1) · that a weakness lies in the method 
 | 2026-12-02 | Opened | The Principal's mandate (addendum 2026-12-02T10:46:18Z) |
 | 2026-12-02 | Administrative efficiency added: §1 items 9–13, Deliverable H, §5a | The Principal's addition (addendum 2026-12-02T10:48:50Z) |
 | 2026-12-02 | Plan accepted; §5a one home, system level, net benefit and units; §5b cause of a failure and the phase 1 boundary | The Principal's acceptance with clarifications (addendum 2026-12-02T10:54:46Z) |
+| 2026-12-02 | §6 progress: P1 done; P2 in progress | Status only; no change to the plan's content |
