@@ -150,6 +150,25 @@ final class ImportPreChecksTest extends TestCase
         $this->assertSame(PreCheckRefusal::ConflictingAttestations, self::checks()->packageAttestations($list, self::part()), "Q-S5-10 (a): {$field}");
     }
 
+    /**
+     * Review R42-2 (D-477): GB-4's comparison is exact too — a listed item that differs from the cited part only by a
+     * trailing space or by case, in any of the six fields, refuses. Without this, a trim or case fold inserted only in
+     * the GB-4 loop would go unnoticed (C-1's exact-equality test covers only C-1).
+     */
+    #[DataProvider('sixFields')]
+    public function test_gb4_equality_is_exact_never_trimmed_or_case_folded(string $field): void
+    {
+        $value = self::part()->{$field};
+        // a case variant only where it changes the value (a date such as 2026-11-01 has no letters)
+        $variants = array_values(array_unique(array_filter(["{$value} ", strtoupper($value)], static fn (string $v): bool => $v !== $value)));
+        $this->assertNotEmpty($variants);
+        foreach ($variants as $near) {
+            $list = PackageAttestationsList::consistent([self::part(), self::part(['resolutionRef' => 'res-b', $field => $near])]);
+
+            $this->assertSame(PreCheckRefusal::ConflictingAttestations, self::checks()->packageAttestations($list, self::part()), "{$field}: '{$near}'");
+        }
+    }
+
     public function test_gb4_unknown_maps_by_reason(): void
     {
         $this->assertSame(PreCheckRefusal::AttestationUnavailable,

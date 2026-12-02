@@ -107,13 +107,26 @@ public function packageAttestations(PackageAttestationsList $list, AttestedPart 
 ```
 
 ### How to use it (slice 4.4 will)
+An illustration of the call sequence only — slice 4.4 designs and tests the real handler (corrected by review R42-1, D-477):
 ```php
+// $organisation: TenantId; $importStore: ImportStore; $reads: AttestationReads; $calendar: OrganisationCalendarQuery
+$stored = $importStore->find($organisation, $package);              // null → package-unknown (handler, 4.4)
+$referenceDate = IsoDate::parse($stored->package->referenceDate);  // null → package-integrity, BEFORE any read (4.4)
+
 $checks = new ImportPreChecks();
-$refusal = $checks->citedPart($reads->part($o, $resolutionRef, $partRef), $stored)
-    ?? /* only then read GB-4 */ $checks->packageAttestations($reads->ofPackage($o, $package), $cited)
-    ?? /* only then read today, once */ $checks->dates($calendar->today($o), $referenceDate, $cited);
+$answer = $reads->part($organisation, $resolutionRef, $partRef);    // C-1
+$refusal = $checks->citedPart($answer, $stored);
+if ($refusal === null) {
+    $cited = $answer->part;                                         // R42-5: GB-4 checks THIS part — the one C-1 verified
+    $refusal = $checks->packageAttestations($reads->ofPackage($organisation, $stored->package->id), $cited);   // GB-4, only now
+}
+if ($refusal === null) {
+    $refusal = $checks->dates($calendar->today($organisation), $referenceDate, $cited);                        // today, read once
+}
 ```
-The `??` chain shows the early stop; the real handler also records a refused run inside `protect` (slice 4.3/4.4).
+- **Early stop:** a later input is read only when the earlier stage passed.
+- **R42-5 invariant:** the part given to `packageAttestations` and `dates` must be `$answer->part` from the C-1 read; the handler never reconstructs or substitutes it (slice 4.4 pins this with a test).
+- The real handler also runs this inside `underLock` and records a refused run inside `protect` (slices 4.3/4.4).
 
 ### Testing
 - `PreCheckRefusalTest`: the nine strings and their retryability pinned (count 9).
@@ -121,7 +134,7 @@ The `??` chain shows the early stop; the real handler also records a refused run
 - Planted faults G1–G8 (evidence 20).
 
 ### Pitfalls
-- Never compare a subset of the six fields, or trim or normalise them.
+- Never compare a subset of the six fields, or trim or normalise them — in C-1 or in GB-4 (both have exact-equality tests; GB-4's added by R42-2).
 - Never let a `consistent` list override Governance's `conflicting` verdict, or the reverse.
 - Keep the order inside `dates` (calendar → reference date → effect): the test pins it.
 
