@@ -499,6 +499,7 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 - [x] Independent review of slice 4.1: ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-independent-review.md`); **accepted with conditions C1–C3 (D-474)**.
 - [x] C1–C3 corrections made and evidenced (`cee20ba3e`, evidence 19); independently verified (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-conditions-verification.md`: VERIFIED WITH CONDITIONS); V1/V2 corrected; **slice 4.1 CLOSED (D-475).**
 - [x] Slice 4.2 (**authorised, D-476**): `PreCheckRefusal`, `ImportPreChecks`, unit tests — done, `8ca004a28`; evidence 20, guide 11; faults G1–G8 caught; the `CalendarRefusal` `cases()` test completes D-473 G4; awaiting the Principal's review. Evidence 20 §G discloses a process incident (a denied setup command; one fault reverted by hand).
+- [x] Independent review of 4.2: ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-2-independent-review.md`); **accepted with conditions (D-477)**; R42-1 (guide snippet), R42-2 (GB-4 near-equality test, planted trim/case faults RED, hashes before = after) and R42-3 (docblock) corrected in `f4930dce3` (evidence 21); **closure of the conditions awaits the Principal.**
 - [ ] Slices 4.3–4.5 (not authorised).
 
 ## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
@@ -508,3 +509,7 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 3. **G6:** besides the helper, two test-only techniques are accepted and disclosed: a raw INSERT of a damaged copy of a stored resolution (to reach `basis-not-established`) and a lock on Governance's decision-log head row (to reach `boundary-not-closed`). Neither is confirmable through C-1 as Found; both are Governance's own test techniques and stay in `tests/`.
 4. **§G "Architecture":** the boundary checks live in `OrganisationImportBoundaryTest.php` and "no S-5 caller outside Organisation" in `OrganisationImportCallerTest.php`, the two names parent §10 lists; no other architecture test file.
 5. **Records:** the story, DEVELOPMENT-STATUS, the roadmap and the TODO view are brought up to date per slice from now on (F41-7); the Step 4 close-out (4.5) still consolidates them.
+
+**2026-12-02, D-477 (the Principal, on the slice 4.2 review):**
+6. **R42-5, a slice 4.4 test invariant:** the cited part passed to `ImportPreChecks::packageAttestations` and `dates` must be the `AttestedPart` returned by the C-1 read (`CitedPartAnswer::part`) — never reconstructed, re-read or substituted between the stages. Slice 4.4 pins it with a handler test (e.g. a fake `AttestationReads` whose GB-4 list holds an agreeing part that is not the C-1 part must not satisfy the cited-part check).
+7. **Planted-fault practice (R42-4):** a hash of every file to be touched before any planted fault, compared after restoration; used from evidence 21 on.
