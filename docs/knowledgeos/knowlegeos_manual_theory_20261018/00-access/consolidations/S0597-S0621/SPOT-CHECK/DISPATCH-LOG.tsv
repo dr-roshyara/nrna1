@@ -1,0 +1,4 @@
+stage	event	utc
+freeze	book copies written from cf8d2853a; sha256 match SPOT-CHECK-DRAW.md section 3 (check K14)	2026-12-02T11:01:36Z
+stage1	dispatched: kos-lane-reviewer, model sonnet, background, fresh context; prompt = commission B1 verbatim (sha256 17e823aacaa551eb189ef2b7384db3ee3dcd80001f648633fced4da2e1828176), commission file sha256 04f66e2bbdac979ca4a3ebd117098c62214458a7c476fa8b8f581a123d36100a at fa512c68b	2026-12-02T11:06:05Z
+stage1	returned; saved verbatim (STAGE1-PRECEDING-TEXT.md 785f0aaa9d2da37b4dc1010c4e193334faddfaf04e22f1f858facaeb40749419; STAGE1-LIST.md 4ca4e199dc990178f16da1599cd5a8b1aa296bea69a1292bd67b78ef3e5d55e7); access audited from the run record	2026-12-02T11:09:35Z

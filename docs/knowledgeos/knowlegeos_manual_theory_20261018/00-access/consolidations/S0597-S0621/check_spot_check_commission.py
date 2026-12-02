@@ -47,5 +47,14 @@ check('K15 the Principal\'s answer on the stop condition recorded verbatim',
 check('K16 commission overrides the agent definition on 00-access copies and saving, only',
       'this commission governs on these two points only' in B.lower())
 
+# Stage 1 record (before stage 2 is released)
+S = HERE / 'SPOT-CHECK'
+REC = (S / 'STAGE1-RECORD.md').read_text(encoding='utf-8') if (S / 'STAGE1-RECORD.md').exists() else ''
+def sha(f): return hashlib.sha256((S / f).read_bytes()).hexdigest() if (S / f).exists() else 'missing'
+check('K17 both stage-1 texts saved, each sha256 in the record',
+      sha('STAGE1-LIST.md') in REC and sha('STAGE1-PRECEDING-TEXT.md') in REC)
+check('K18 access audited from the run record, deviations listed', 'claude-sonnet-5-5' in REC and 'L86' in REC and 'Deviations' in REC)
+check('K19 stage 2 not released before the record is committed', 'stage2' not in (S / 'DISPATCH-LOG.tsv').read_text().split('stage1\treturned')[0] if (S / 'DISPATCH-LOG.tsv').exists() else False)
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

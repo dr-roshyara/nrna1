@@ -89,5 +89,43 @@ check('M34 net benefit conceptual, with quality reported apart and no single sca
       'net benefit' in t and 'not a measured metric' in t and 'no single figure' in t)
 check('M35 administrative efficiency has one home (H); A points to it', 'A points to H' in t)
 
+# Phase 1 report (structure only; correctness needs substantive review)
+REP = M / 'V15-METHODOLOGY-EVALUATION.md'
+check('M36 phase 1 report exists', REP.exists())
+if REP.exists():
+    r = REP.read_text()
+    check('M37 every deliverable has its section', all(f'## {x}.' in r for x in 'ABCDEFGH'))
+    check('M38 report says it is documentary and provisional, and structure-checked only',
+          'documentary, provisional' in r and 'structure, not correctness' in r)
+    A13 = ['Source reading', 'Knowledge extraction', 'Categories of knowledge', 'Provenance and evidence',
+           'Qualifications and uncertainty', 'Reconstruction of reasoning', 'Relationships and dependencies',
+           'Contradictions', 'Source-to-theory mapping', 'Theory development and integration',
+           'Review and verification', 'Correction and self-correction', 'Settlement and consolidation']
+    check('M39 A covers the thirteen areas of mandate §3A', all(f'| {a} |' in r for a in A13),
+          [a for a in A13 if f'| {a} |' not in r])
+    a_rows = [l for l in r.split('## B.')[0].split('\n') if any(l.startswith(f'| {a} |') for a in A13)]
+    check('M40 every A row cites a v1.5 section', all(re.search(r'§\d', l) for l in a_rows))
+    B11 = ['central problem', 'argument, not isolated statements', 'assumptions and implicit knowledge',
+           'concept dependencies', 'unformulated distinctions', 'claim, evidence, interpretation, speculation',
+           'relations among parts', 'contradictions and tensions', 'consequences', 'placement',
+           'reconsidering existing theory']
+    check('M41 A covers the eleven implicit capabilities of mandate §3B', all(b in r.lower() for b in B11),
+          [b for b in B11 if b not in r.lower()])
+    LEVELS = {'explicit rule', 'enabled, not structured', 'absent'}
+    VER = {'verified', 'partly verified', 'unverified'}
+    b_rows = [l for l in r.split('## B.')[1].split('## C.')[0].split('\n') if l.startswith('| ') and any(
+        l.startswith(f'| {k}') for k in ['Discovery', 'Understanding', 'Connection', 'Analysis and derivation',
+                                          'Integration', 'Self-correction'])]
+    check('M42 B has the six dimensions, each with support and verification from the fixed sets',
+          len(b_rows) == 6 and all(any(f'| {s} |' in l for s in LEVELS) and any(f'| {v} |' in l for v in VER) for l in b_rows))
+    VAL = ['essential control', 'useful administration', 'redundant administration', 'automatable administration',
+           'unnecessary overhead', 'pending evidence']
+    h_rows = [l for l in r.split('## H.')[1].split('\n') if re.match(r'\| H-\d\d \|', l)] if '## H.' in r else []
+    check('M43 H inventory: at least 15 requirements, each with a value class and a performer',
+          len(h_rows) >= 15 and all(any(v in l for v in VAL) and re.search(r'AI|machine|human', l) for l in h_rows),
+          f'{len(h_rows)} rows')
+    check('M44 H includes the governance records', any('decision record' in l for l in h_rows) and any('CONTEXT' in l for l in h_rows))
+    check('M45 C to G marked pending, no conclusions', all(re.search(rf'## {x}\.[^\n]*\n+\*?\*?Pending', r) for x in 'CDEFG'))
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
