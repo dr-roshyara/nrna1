@@ -78,3 +78,4 @@ The result is reported with the exposure recorded in the access record (2026-12-
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-02 | Spot-check sampling fixed (§2a); four levels per kind (§2b); X-4 failure modes (§4); validity of the protocol result (§4a) | The Principal's direction (adviser review); made before any evidence was seen |
+| 2026-12-02 | §2a allocation interpreted (the Principal, 2026-12-02T09:27:47Z, before the draw): the seed first picks which kind gets two (`rng.choice(["analysis", "estate"])`); when the length rule requires it (no estate record over 500 lines and the analysis kind gets one), only analyses over 500 lines are eligible. No other criterion changed. Draw: `00-access/consolidations/S0597-S0621/SPOT-CHECK-DRAW.md` | §2a fixed the strata, seed and length rule but not which kind gets two; decided before any draw was run |
