@@ -1,0 +1,14 @@
+# C3 / K6 term list for the consolidation S0651–S0684, fixed before the run (2026-12-03). Columns: term_id, term, forms (regex, case-insensitive unless marked), definition home. Chosen from the senses and qualifiers the windows C186–C193 corrected or carried (homonyms of determination; divergences in method; settled qualifiers; open forks reached as input).
+T01	determination (homonym)	\bdetermination \(S0\d{3}'s sense|\bgovernance determination\b|\bcontent determination\b	§8.93 C3, C4 (preserving a governance determination against performing it); §8.184 C3; §8.185 C1, C2; §8.186 C1, C2; §8.187 C1 (a source's determination, a conclusion about content, a homonym)
+T02	divergence in method	\bdivergence in method\b	§8.180 C4; §8.181 C2; §8.183 C1 (a kernel derived from a definition of knowledge, from a book that defines none)
+T03	sufficiency relative to Req	\bfor sufficiency relative to Req\b|\bsufficient state for Req'?s core\b	§8.142 C1 (agreed in direction only for sufficiency relative to Req and stated inputs); §9.20 Th1
+T04	Kernel preserves; regimes reason	Kernel preserves; regimes reason	§8.143 C1 (for truth and choosing a theory of knowledge; a divergence for the class (U2) and, conditionally on CE's placement, for standing)
+T05	for storage only	\bfor storage only\b|\badds? no required distinction\b	§9.20 Th3 (a store of derived values adds no required distinction); §8.183 C4
+T06	warrant fork	\bwarrant fork\b|\bwarrant field\b	§8.106 C2; TODO T9-20 (the display fork open; reached as input, the Principal's)
+T07	not attested / insufficient evidence	\bnot attested\b|\binsufficient evidence\b	§9.18 L69, L70 (U: the classes over the possible values of its U inputs disagree); §8.142 C2 (reading 7 only for zero evidence)
+T08	in form for Req's answers	\bfor Req'?s answers\b	§8.143 C1 (reconstruction in form for Req's answers only, given inputs accepted by a recorded step); TODO T10-11
+T09	closed elements	\bclosed elements?\b|\bone-to-one correspondence\b	§8.180 C1 (granular knowledge spaces and surmise functions; which holds not shown [Ded, from its own lines]); §8.185 C4
+T10	CON-0156's case	\bCON-0156'?s case\b|\bsuperseded, not disproven\b	§8.10 C2; CON-0156 (a finding true of its time, a world that changed after it)
+T11	intersection of regime requirements	\bintersection of (regime )?requirements\b|\bintersection method\b	§8.178 C2 (not sufficient for placement in the book's sense of candidate [Ded]; whether necessary not shown either way); the topic of §8.178
+T12	checkable, not enforced	\bcheckable, not enforc	§8.184 C3 (the ancestry as a directed graph makes the invariant against circular justification checkable, not enforced [Ded])
+T13	question family / task equivalence	\bquestion family\b|\btask equivalence\b|\btask-equivalent\b	§8.186 C4 (the family in the prose, absent from the formulas [Int]; for an empty family, the state-level preservation conditions [Ded])
