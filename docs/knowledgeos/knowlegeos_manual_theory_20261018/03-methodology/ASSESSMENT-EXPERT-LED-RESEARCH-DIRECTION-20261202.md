@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Assessment by the Governance Engineer, 2026-12-02**, of the adviser's proposed direction "Expert-Led Corpus Research, Knowledge Development and Theoretical Integration" and its account of the Professor's role, which the Principal follows. **Nothing is sent to the Professor and nothing in Rulebook v1.5 changes until the Principal decides.** The current consolidation is unaffected |
+| Status | **Assessment by the Governance Engineer, 2026-12-02**, of the adviser's proposed direction "Expert-Led Corpus Research, Knowledge Development and Theoretical Integration" and its account of the Professor's role, which the Principal follows. **Nothing is sent to the Professor and nothing in Rulebook v1.5 changes until the Principal decides.** The current consolidation is unaffected **Decided 2026-12-02 (decision record): not (a)–(c) as such, but one controlled v1.6 proposal after the consolidation S0597–S0621, on the adviser's five changes with the GE's refinements (§5).** |
 | Labels | **[V]** checked · **[I]** interpretation · **[P]** proposed |
 
 ## 1. What the direction asks, and what already exists
@@ -39,3 +39,13 @@ This keeps coverage moving, puts depth where it pays, and makes theory turns the
 - **(a)** Adopt the direction as adapted in §2: reading flags development candidates; consolidations propose a development agenda; theory turns carry the deep, expert-led work. A direction from the next span, plus one amendment for §4 (W7) on implementation feasibility (§3). **GE recommendation.**
 - **(b)** Adopt the direction as written (deep development on every source); expect a large drop in coverage pace; amend W7.
 - **(c)** Defer to R-INT-01.
+
+## 5. Scope of the v1.6 proposal (the Principal, 2026-12-02)
+
+Prepared after the S0597–S0621 consolidation settles; v1.5 stays authoritative until a replacement is approved and synchronised. Its scope:
+1. **An expert-led investigation step in §2**, proportionate in reading (a short labelled investigation: challenge, alternatives, derivation), with a precise trigger for flagging a **development candidate**; candidates ranked into a development agenda at each consolidation.
+2. **§2 step 2 strengthened**: alternatives, stronger formulations, generalisation and boundaries, combinations, research opportunities; brainstorming exploratory, results labelled Src, Ded, Int or Hyp.
+3. **§4 (W7) revised**: three outcomes for implementation, a brainstormed idea (research note), an investigated model (reviewed contribution in its home), an implemented and tested solution (linked evidence from outside the lane; no code is written in the lane).
+4. **§12b extended**: theory turns as multidisciplinary investigations (question, disciplines, sources and foundations, specialist analysis, candidate models, feasibility where relevant, independent criticism, integration); the main research instrument.
+5. **§14 role definition**: the Professor as the principal research and theory-development agent.
+Decided together with X-4 (possibly as a v1.6 experiment) and the R-INT-01 findings, so that changes to the core loop are made once and can be evaluated. Disciplines are named in the rules; persons are not.
