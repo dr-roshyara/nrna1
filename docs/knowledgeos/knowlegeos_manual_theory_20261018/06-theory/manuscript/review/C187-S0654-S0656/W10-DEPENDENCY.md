@@ -17,3 +17,5 @@
 **Gate:** 3 of 25 before this window; after it, 6 of 25.
 
 **Result:** reading may begin.
+
+**Addendum at settlement (C187 W-16 (a)).** The window also bears on T8-09 (a) (S0655's 𝓕_t^A, not homed), §3.10.4 (two typings of K_t and 𝒦, input), T9-04 (uniqueness of the minimum, cited), F13a (knowledge attribution, the third reading of "what was known") and §8.102 C2 (ownership of lifecycle transitions). None is decided here.

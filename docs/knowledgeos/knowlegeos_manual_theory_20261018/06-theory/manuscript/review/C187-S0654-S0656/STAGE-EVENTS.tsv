@@ -9,3 +9,8 @@ step1	step-1 blind inventory dispatched (kos-lane-reviewer)	2026-12-02T20:36:27Z
 step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T20:38:50Z
 carry	§8.181 re-read against settled §8.180 (C186); header, citations, lineage, index row, map line	2026-12-02T20:52:44Z
 step2	step-2 brief written (by hand) and copy list rebuilt from the current book	2026-12-02T20:52:44Z
+step2	step-2 review dispatched to the step-1 reviewer	2026-12-02T20:52:56Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:06:50Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:07:20Z
+step2	step-2 report received and saved (REVIEW-REPORT-W1.md, SHA256-REVIEW-W1.txt)	2026-12-02T21:08:24Z
+settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T21:08:24Z
