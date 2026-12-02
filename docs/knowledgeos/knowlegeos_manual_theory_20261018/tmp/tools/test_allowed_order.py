@@ -121,5 +121,56 @@ class Excluded(unittest.TestCase):
         self.assertIn('EXCLUDED', r.stderr + r.stdout)
 
 
+INCL_TSV = W / 'INCLUDED-CORPUS.tsv'
+FLOG = W.parent / 'knowledgeos_theory_extraction_chatgpt_20261127/20261202_1700_F-series_starting-file.log'
+
+
+class Included(unittest.TestCase):
+    """The Principal, 2026-12-02 (addendum 16:11:00Z): INCLUDED-CORPUS.tsv lists the F-series files under their
+    F-numbers; a record only, it changes no tool."""
+
+    def rows(self):
+        import csv
+        return list(csv.DictReader(open(INCL_TSV, encoding='utf-8'), delimiter='\t'))
+
+    def test_every_f_entry_once_with_its_path(self):
+        import re
+        want = {}
+        for line in open(FLOG, encoding='utf-8'):
+            m = re.match(r'(F\d{4})\t.*?(docs/\S.*)$', line.rstrip('\n'))
+            if m:
+                want[m.group(1)] = m.group(2).strip()
+        rows = self.rows()
+        self.assertEqual(len(want), 516)   # the list as saved 2026-12-02T16:08:12Z
+        self.assertEqual([r['F_id'] for r in rows], sorted(want))
+        self.assertEqual({r['F_id']: r['path'] for r in rows}, want)
+
+    def test_s_number_is_the_index_entry_or_an_identical_copy(self):
+        import hashlib
+        sid = {r['path']: r['source_id'] for r in INDEX}
+        path_of = {r['source_id']: r['path'] for r in INDEX}
+        repo = W.parents[2]
+        for r in self.rows():
+            if r['path'] in sid:
+                self.assertEqual(r['S_id'], sid[r['path']], r['F_id'])
+                self.assertEqual(r['relation'], 'S-series source', r['F_id'])
+            else:
+                self.assertEqual(r['relation'], f"identical copy of {r['S_id']}", r['F_id'])
+                self.assertEqual(hashlib.sha256((repo / r['path']).read_bytes()).digest(),
+                                 hashlib.sha256((repo / path_of[r['S_id']]).read_bytes()).digest(), r['F_id'])
+
+    def test_f0109_is_there_and_the_counts_hold(self):
+        rows = {r['F_id']: r for r in self.rows()}
+        self.assertEqual(rows['F0109']['S_id'], 'S0247')
+        rel = [r['relation'] for r in rows.values()]
+        self.assertEqual(sum(x == 'S-series source' for x in rel), 480)
+        self.assertEqual(sum(x.startswith('identical copy') for x in rel), 36)
+        self.assertEqual(sum(r['allowed'] == 'no (never-open)' for r in rows.values()), 8)
+
+    def test_no_tool_reads_the_record(self):
+        for t in ('close_source.py', 'window_briefs.py', 'allowed_order.py'):
+            self.assertNotIn('INCLUDED-CORPUS', (HERE / t).read_text(), t)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
