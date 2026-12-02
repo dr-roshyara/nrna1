@@ -7,3 +7,4 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:45:08Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:45:17Z
 draft	WINDOW-NOTES written; checks: QC 0 after three fixes (C2 header, C3 verdict, map line and index row); §8.15 C4 added before commit	2026-12-02T09:45:17Z
 draft	draft committed (d4b3ac8e3)	2026-12-02T09:45:24Z
+step1	dispatch W1 (blind inventory, S0624), after the draft commit d4b3ac8e3 and the brief commit 66a3b9080	2026-12-02T09:45:46Z
