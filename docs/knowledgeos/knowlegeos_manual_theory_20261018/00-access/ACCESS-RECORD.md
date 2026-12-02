@@ -787,3 +787,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-12-02T07:30:04Z: check 20 follow-up handed over (S0597–S0621)
 - After the integration report was saved (sha256 `41ed413d…`), the GE copied, unedited, `CLASSIFICATION-CHECK-FOLLOWUP.md` and `CLASSIFICATION-SAMPLE-PROFESSOR.tsv` from `00-access/consolidations/S0597-S0621/` into the review folder as `CHECK20-FOLLOWUP-COMMISSION.md` and `CHECK20-PROFESSOR-CODES.tsv` (byte-identical), so that the integration reviewer opens nothing in `00-access/`. Its item 5 ("nothing else in 00-access/") is read as: the two copies in the review folder are the allowed files. The Professor resumes the same integration reviewer with them.
+
+## Entry 2026-12-02T07:35:33Z: the integration report's text also reached the adviser (observation)
+- The adviser's analysis pasted by the Principal on 2026-12-02 cites the S0597–S0621 integration report, which quotes book and corpus text. Second case after D2's report (entry above); the Principal's decision on (a) or (b) is still pending. No effect on the reviews (all reports were saved before).
