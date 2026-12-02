@@ -9,18 +9,31 @@ Every window-specific value is derived, never carried over from an earlier brief
   * section file, its number        from --section (chapter_NN/NN.MMM-*.md, exactly one match);
   * claim range and subsections     from the section's "**Cn." claim headings and "## NN.MMM.k" headings;
   * the homes each claim cites      from the claim's own text (§ references, CON-, T-, F-, D- ids);
-  * the previous window             the highest-numbered review folder C<m>-… with m < n, and whether it has a
-                                    SETTLEMENT.md (settled) or not (in review);
+  * the previous window             the highest-numbered review folder C<m>-… with m < n; step 2 is refused while it
+                                    has no SETTLEMENT.md (W9, Rulebook v1.5 §3: the next brief only after the
+                                    current window settles);
+  * the changed theory (§2 step 9)  every earlier window's SETTLEMENT.md whose settle event (STAGE-EVENTS.tsv) is
+                                    later than this window's first draft event, i.e. every settlement made since the
+                                    draft (W9 overlap); if the records give no such time, the previous window's;
   * the gate position               from `close_source.py --position` (read-only);
   * the copy list                   every top-level file of each chapter_* folder (never review/), the map files,
-                                    THEMES.md, the allowed list, and tmp/tools/ files except run outputs.
+                                    THEMES.md, the allowed list, and tmp/tools/ files except run outputs, built from
+                                    the current book at each run (never copied from an earlier window).
+
+The briefs follow Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`) and the amended REVIEWER-INSTRUCTIONS.md
+(A1–A5): the extraction list of §2 step 1a, unhomed entries (§2 step 1b), changed theory in full (§2 step 9) with the
+X-2 settlement-edit rows, Part B and the checklist of recurring defects (§6.4), the §10 finding classes
+(fixed 2026-12-02 on the Principal's direction; `test_window_briefs.py` reads these requirements from the rulebook).
 
 Usage:
-  window_briefs.py --window C157 --sources S0571,S0572 --section 08.151 [--step 1|2|all]
-                   [--extra-questions FILE] [--out-dir DIR]
---step 1 writes BRIEF-W-STEP1.md only (step 1 does not need the section); --step 2 or all needs the section.
+  window_briefs.py --window C157 --sources S0571,S0572 --section 08.151 [--step 1|2|all] [--reviewer W1]
+                   [--extra-questions FILE] [--out-dir DIR] [--review-dir DIR]
+--step 1 writes BRIEF-<reviewer>-STEP1.md only (step 1 does not need the section); --step 2 or all needs the section.
+--reviewer: W (default; files BRIEF-W-STEP1.md, STEP1-INVENTORY.md, SHA256-STEP1.txt) or W1, W2, … (files
+  BRIEF-W1-STEP1.md, STEP1-INVENTORY-W1.md, SHA256-STEP1-W1.txt), as the window's reviewers are named.
 --extra-questions: a hand-written file whose lines are appended to step 2's questions, marked as hand-written.
 --out-dir defaults to 06-theory/manuscript/review/<folder>/ (created if missing).
+--review-dir: where the window folders are read (default 06-theory/manuscript/review/; for tests).
 Prints, for each written file, its path and the derived values, so a reader can check them."""
 import argparse, datetime, pathlib, re, subprocess, sys
 
@@ -30,7 +43,6 @@ WREL = W.relative_to(REPO).as_posix()
 ALLOWED = REPO / 'docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv'
 MS = W / '06-theory/manuscript'
 REVIEW = MS / 'review'
-PILOT_FIRST = 152                                          # first efficiency-pilot window
 NEVER_STEP1 = 'S0155, S0156, S0157, S0161, S0170 or S0174'
 NEVER_STEP2 = 'S0155, S0156, S0157, S0161, S0170, S0174, S0233, S0249, S2444'
 NUMWORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'}
@@ -88,13 +100,44 @@ def claims(text):
     return out
 
 
-def previous_window(n):
-    best = None
-    for d in REVIEW.iterdir():
+def windows_before(n, review):
+    """[(m, folder)] of every window folder C<m>-… with m < n, in window order."""
+    out = []
+    for d in review.iterdir():
         m = re.fullmatch(r'C(\d+)-S\d{4}(?:-S\d{4})?', d.name)
-        if m and d.is_dir() and int(m.group(1)) < n and (best is None or int(m.group(1)) > best[0]):
-            best = (int(m.group(1)), d)
-    return best
+        if m and d.is_dir() and int(m.group(1)) < n:
+            out.append((int(m.group(1)), d))
+    return sorted(out)
+
+
+def previous_window(n, review):
+    ws = windows_before(n, review)
+    return ws[-1] if ws else None
+
+
+def stage_times(folder, stage):
+    """UTC stamps of a window's STAGE-EVENTS.tsv rows of one stage ('draft', 'settle'), in file order."""
+    f = folder / 'STAGE-EVENTS.tsv'
+    if not f.is_file():
+        return []
+    out = []
+    for line in f.read_text().splitlines()[1:]:
+        p = line.split('\t')
+        if len(p) >= 3 and p[0] == stage and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', p[-1].strip()):
+            out.append(p[-1].strip())
+    return out
+
+
+def changed_settlements(n, review, folder):
+    """The settlements of §2 step 9: every earlier settlement made after this window's first draft event (W9
+    overlap); if the records give no such time, the previous window's settlement. [(m, dir)], in window order."""
+    drafts = stage_times(review / folder, 'draft')
+    settled = [(m, d) for m, d in windows_before(n, review) if (d / 'SETTLEMENT.md').is_file()]
+    if drafts:
+        since = [(m, d) for m, d in settled if any(t > drafts[0] for t in stage_times(d, 'settle'))]
+        if since:
+            return since
+    return settled[-1:]
 
 
 def gate_line():
@@ -120,11 +163,11 @@ def copy_list(sources_paths):
     return out                                             # sources are read in place, not copied
 
 
-STEP1 = """# {win}, the window commission: step 1 (blind inventory)
+STEP1 = """# {win}, the window commission{rvt}: step 1 (blind inventory)
 
-*{date}. Window reviewer W (Opus). Rulebook v1.4. Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review). Working instructions in force: `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md` (where it differs from the Principal's decision record, the record wins). W = `{wrel}/`.*
+*{date} (UTC). Window reviewer W (Opus). Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`, in force since 2026-12-01; the earlier rulebook and the working-instructions index are history). Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; amended with v1.5, A1–A5). Where either differs from the Principal's decision record, the record wins. W = `{wrel}/`.*
 
-Write the blind inventory (REVIEWER-INSTRUCTIONS "Step 1") of the sources below, in index order, each read whole to its last line (read long files in consecutive parts; some files have no final newline). For each source, also give **your depth judgement**: full, or skim. Under v1.4 §3, skim only a purely operational source: a diagram, a log, a listing. Hand back and stop.
+Write the blind inventory (REVIEWER-INSTRUCTIONS "Step 1") of the sources below, in index order, each read whole to its last line, each from its own file (read long files in consecutive parts; some files have no final newline). For each source, also give **your depth judgement**: full, or skim. Under Rulebook v1.5 §3, skim only a purely operational source: a diagram, a log, a listing, a form. The extraction list of Rulebook v1.5 §2 step 1a is the reference for what a source's knowledge includes; the length limit stays. Hand back and stop.
 
 | S-ID | Path (repository-relative) | Lines |
 |---|---|---|
@@ -137,14 +180,14 @@ All are on `docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-AL
 - A finding is not resolved because code or tests pass.
 
 ## Access (binding)
-- **Allowed:** `03-methodology/REVIEWER-INSTRUCTIONS.md`, `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`, this brief, and the sources above. **Nothing else**: not the book, the register, the map, the review folders, or any other corpus file, including files the sources cite, and not the web addresses a source lists. The inventory is blind.
+- **Allowed:** `03-methodology/REVIEWER-INSTRUCTIONS.md`, `03-methodology/RULEBOOK-v1.5.md`, this brief, and the sources above. **Nothing else**: not the book, the register, the map, the review folders, or any other corpus file, including files the sources cite, and not the web addresses a source lists. The inventory is blind.
 - **A file you may not open, you may not search either** (no grep, listing or pattern over it). This applies to every path not listed as allowed.
 - **No git history:** do not run `git log`, `git show`, `git diff`, `git blame` or any other command that reads earlier versions of a file or lists a commit's files. Read each allowed file as it is on disk.
 - **No globs (the Principal, 2026-11-03):** every search, listing, read or copy names its files one by one, by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders.
 - **The allowed list (the Principal, 2026-11-03)** is `{allowed}`. Locate sources only through it.
 - **Copy list (the Principal, 2026-11-02):** you may copy to your scratch directory only the sources listed above, each by its own path. No directory copy (no `cp -r`, `rsync` or glob). Copy nothing else.
-- **Working instructions in force (the Principal, 2026-11-03):** `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md` is the index of the working instructions in force under Rulebook v1.4; it may be read. Where it differs from the Principal's decision record, the record wins.
-- **Never open** {never1}, and do not rely on anything a source says about them; mark such items "(access)". Never `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, or `docs/knowledgeos/chronological-read/*`. No searches or listings of `docs/knowledgeos/`, except a targeted check of the {nword} source path{plural} above against the allowed list.
+- **Rulebook (the Principal, 2026-12-01):** `03-methodology/RULEBOOK-v1.5.md` is in force and may be read.
+- **Never open** {never1}, and do not rely on anything a source says about them; mark such items "(access)". Never `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, or `docs/knowledgeos/chronological-read/*`. No searches or listings of `docs/knowledgeos/`, except a targeted check of the {nword} source path{plural} above against the allowed list (one fixed-string grep per path).
 - If a file is refused or not allowed, do not inspect it another way. Record it and continue.
 - If you write a scratch file, name it `{scr}-<name>.txt`.
 - No corpus text to any outside service. Edit nothing. Do not reproduce any private person's name. **The outside-authors rule:** persons named as people in prose are referred to by role; eponymous technical terms and bibliographic citations stay unchanged; paths and filenames are quoted unchanged.
@@ -153,46 +196,48 @@ All are on `docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-AL
 Open your report with a disclosure of your starting context: the instruction files you were given (for example CLAUDE.md files), the repository state shown to you (git status), any recent commit subjects shown, and any other system prompt or injected text. For each, state whether you used it, and if so where. It changes nothing else in this brief.
 
 ## Hand-back
-Begin "{win} STEP 1: BLIND INVENTORY". A file may hold more than one reply; say where each begins. Per source: numbered items with line numbers; distinctions, rules, claims, contradictions, changes over time, open questions; [I] for your own judgements. Then a cross-source table and a lineage note. End with every file you opened, and the commands you ran.
+Begin "{win}{rvs} STEP 1: BLIND INVENTORY". A file may hold more than one reply; say where each begins. Per source: numbered items with line numbers; distinctions, rules, claims, contradictions, changes over time, open questions; [I] for your own judgements. Then a cross-source table and a lineage note. End with every file you opened, and the commands you ran.
 """
 
-STEP2 = """# {win}, the window commission: step 2 (review)
+STEP2 = """# {win}, the window commission{rvt}: step 2 (review)
 
-*{date}. Window reviewer W (Opus), after your step-1 inventory was saved with its sha256 (`SHA256-STEP1.txt`). Rulebook v1.4; `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review). Working instructions in force: `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md` (where it differs from the Principal's decision record, the record wins). Re-read your saved inventory first (`STEP1-INVENTORY.md` in this folder).*
+*{date} (UTC). Window reviewer W (Opus), the same reviewer as step 1, after your step-1 inventory was saved with its sha256 (`{shafile}`). Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`, in force); `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; amended with v1.5, A1–A5). Where either differs from the Principal's decision record, the record wins. Re-read your saved inventory first (`{invfile}` in this folder). Generated by `tmp/tools/window_briefs.py` after the previous window settled (W9); the copy list in this folder was built from the current book.*
 
 ## The object
-- `06-theory/manuscript/{secrel}` ({status}) and its rows in `chapter_{ch}/{ch}.00-index.md`, `chapter_{ch}/{ch}.99-change-log.md` and `THEORY-MAP.md` (window {win}; gate at generation: {gate}).
-- **An efficiency-pilot window**{pilotform}: reconstruction first ({sec}.2), then mapping; administration in `WINDOW-NOTES.md`; checks in one generated `CHECK-REPORT.md` (R1, R2, quote check, mechanical checks, qualifier check QC, read-log tag check, each separate); stage boundaries in `STAGE-EVENTS.tsv`. Check each as you would the old form.
+- `06-theory/manuscript/{secrel}` ({status}) and its rows in `chapter_{ch}/{ch}.00-index.md`, `chapter_{ch}/{ch}.99-change-log.md` (where it has one yet) and `THEORY-MAP.md` (window {win}; gate at generation: {gate}).
+- **The window form under Rulebook v1.5:** reconstruction first ({sec}.2, per source, closing with Across; §2 step 1a, whose extraction list is the reference), then mapping; unhomed contributions recorded in the reconstruction and in Ch. {chn}'s `TODO.md` (§2 step 1b); administration in `WINDOW-NOTES.md` (§4); checks in one generated `CHECK-REPORT.md` (§2 step 8: R1, R2, quote check, mechanical checks, qualifier check Part A, each separate); stage boundaries in `STAGE-EVENTS.tsv`, including the draft event before step 1 (§3).
 - `W10-DEPENDENCY.md` (made before the window), `WINDOW-NOTES.md`, `CHECK-REPORT.md` and `STAGE-EVENTS.tsv` in this folder. Check every claim they make against the text. Check the W10 record: does any item it lists as independent in fact constrain the draft, and is any open question or fork the draft reaches missing from it?
-- Changed theory since the last window review: {changed}
-- Quotations are in the Rulebook's anchor form `"…" [Snnnn Lx]`.
+- **Changed theory since the draft (Rulebook v1.5 §2 step 9), in full:** {changed}
+- **X-2 (Rulebook v1.5 §13):** check each settlement-edit row of {x2own}, and any settlement-edit row of the other settlements named above whose cited home §{sec} also cites, against its cited home: the phrase read there, the home's qualifier or label carried, consistent or not.
+- Quotations are in the house form (quotation with a line reference in parentheses) or the Rulebook's anchor form `"…" [Snnnn Lx]`; check each against the single source file it cites.
 
 ## The role classification (W8; applied since C112)
 Each claim carries one role: **core theory** (removal: deleting it would take a premise from, or change, a settled result), **application** (object: true only of one named product, estate component or design candidate), **supporting device** (replacement: it could be dropped or swapped with no core claim changing; a lens, viewpoint, notation or example), **record of the estate** (fidelity: true just when it reports the estate correctly). Criteria in that order; a claim with parts of different roles is split. Supporting devices and records of the estate that map to an existing settled result are one line each, with their home (§8.140.4). Research plans are records (§8.128.3; C138 W-17). **A wrong role tag counts as a finding.**
 
 ## Questions
 1. The REVIEWER-INSTRUCTIONS checks for a transition review: each claim and each one-line item against the cited source and book lines; labels; homes (does each home say what is claimed for it, in its own words?); R2; the quote check; R3 for any correction.
-2. Completeness against your inventory: what did §{sec} leave out, and is any omission a loss of theory? Is {sec}.2's reconstruction faithful to each source on its own terms, and free of book homes?
+2. Completeness against your inventory: what did §{sec} leave out, and is any omission a loss of theory? Is {sec}.2's reconstruction faithful to each source on its own terms, free of book homes, and does it record the sources' own tensions and close with Across? Is every unhomed contribution recorded (§2 step 1b)?
 3. **Role tags:** is each role right by the criteria (rule (A)), one tag per object?
 {claimqs}
-{nq}. Lineage and administration: the sources' line and tensions; WINDOW-NOTES.md's facts, including the gate; the pilot line; project-rule influence (D-T1). Whether anything depends on, or contradicts, item 3 (ii), T9-26 or D-05.
-{nqb}. **Qualifier check, Part B (K12; the Principal, 2026-12-01, D-4 option (a)).** For every claim of §{sec} whose header carries a restrictive qualifier (CHECK-REPORT.md, section QC, lists them with the tool's candidate flags), quote every body sentence that states an agreement, an existence, a decision or a scope, and mark each *inside the qualifier* or *outside*; "outside" is a finding. Put the table in your report, claim by claim, and dispose of each QC flag (confirmed or not, with the reason).
+{nq}. Lineage, standing and administration: is each statement of lineage within its evidence (the book's form "not shown independent; a presumption of shared lineage" unless more is shown)? Is an adviser's reply given the standing of an argument, never of an act (THEORY-MAP L7; §1.6)? WINDOW-NOTES.md's facts, including the gate and the read; project-rule influence (D-T1; K10). Whether anything depends on, or contradicts, an open question the draft names.
+{nqb}. **Qualifier check, Part B (Rulebook v1.5 §6.4).** For every claim of §{sec} whose header carries a restrictive qualifier, quote every body sentence that states an agreement, an existence, a decision or a scope, and mark each *inside the qualifier* or *outside*; "outside" is a finding. Check the index row and theory-map line of the section by hand **before** reading the Part A flags (CHECK-REPORT.md, section QC); then dispose of each flag (confirmed or false alarm, with the reason) and record which hand-found drops the tool also found. Put the table in your report, claim by claim.
+{nqc}. **The checklist of recurring defects (Rulebook v1.5 §6.4):** an existing settled home missed or its qualification dropped; **home misapplied or source narrowed** (§2 step 3); lineage stated beyond its evidence; an extraction item of §2 step 1a missing from the reconstruction; an unhomed contribution (§2 step 1b) not recorded in Ch. {chn}'s `TODO.md`. Classify each finding also by the §10 classes (missed home, home misapplied or source narrowed, dropped qualifier, overstated lineage, other).
 {extra}
 ## Access (binding)
-- **Allowed:** this brief, your saved inventory, `W10-DEPENDENCY.md`, `WINDOW-NOTES.md`, `CHECK-REPORT.md`, `STAGE-EVENTS.tsv`, `STAGE-TIMES.md`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/WORKING-INSTRUCTIONS-IN-FORCE.md`; `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder); `06-theory/manuscript/SUMMARIES/THEMES.md`; `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the window sources {srclist}.
+- **Allowed:** this brief, your saved inventory, `W10-DEPENDENCY.md`, `WINDOW-NOTES.md`, `CHECK-REPORT.md`, `STAGE-EVENTS.tsv`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/RULEBOOK-v1.5.md`; the settlement files named under "Changed theory" ({setlist}); `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder); `06-theory/manuscript/SUMMARIES/THEMES.md`; `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the window sources {srclist}, each read whole from its own file; and, at the lines §{sec} or a named settlement row cites, the earlier sources they name, each located through the allowed list.
 - **No git history:** do not run `git log`, `git show`, `git diff`, `git blame` or any other command that reads earlier versions of a file or lists a commit's files. Read each allowed file as it is on disk.
 - **No globs (the Principal, 2026-11-03):** every search, listing, read or copy names its files one by one, by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders.
 - **The allowed list (the Principal, 2026-11-03)** is `{allowed}`. Locate sources only through it.
 - **A file you may not open, you may not search either.** Restrict every search to the files above; do not search `06-theory/manuscript/` recursively (it holds review folders).
 - **Copy list (the Principal, 2026-11-02):** to run a tool on a scratch copy, copy only the files in `COPY-LIST-STEP2.txt` in this folder, each by its own path (for example `while read f; do mkdir -p "$SCR/$(dirname "$f")"; cp "$f" "$SCR/$f"; done < {wrel}/06-theory/manuscript/review/{folder}/COPY-LIST-STEP2.txt`, run from the repository root). No directory copy: no `cp -r`, `rsync`, or glob of `06-theory/` or `manuscript/`. Copy nothing else; if a tool needs a file not on the list, do not run it, and record that. **Run `undefined_terms.py` only with `--no-corpus`; it has no `--help` flag, so do not probe it.**
-- **Never:** any other review folder or file in one (except the role proposal named above); `00-access/`; `02-FILES.jsonl`; any other file under `03-methodology/`; {never2}; `docs/knowledge_tranfer/*`; `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, `docs/knowledgeos/chronological-read/*`; the web addresses a source lists; application code. If a file is refused or not allowed, record it and continue.
+- **Never:** any other review folder or file in one (except the role proposal and the settlements named above); `00-access/`; `02-FILES.jsonl`; any other file under `03-methodology/`; {never2}; `docs/knowledge_tranfer/*`; `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, `docs/knowledgeos/chronological-read/*`; the web addresses a source lists; application code. If a file is refused or not allowed, record it and continue.
 - Scratch files: `{scr}-*.txt`, in your scratch directory. Edit nothing. No corpus text to any outside service. Do not reproduce any private person's name; the outside-authors rule (persons by role; eponymous terms and bibliographic citations unchanged; paths unchanged).
 
 ## Starting-context disclosure (D-T1, the Principal)
 Open your report with a disclosure of your starting context: the instruction files you were given (for example CLAUDE.md files), the repository state shown to you (git status), any recent commit subjects shown, and any other system prompt or injected text. For each, state whether you used it, and if so where. It changes nothing else in this brief.
 
 ## Report
-Begin "{win} REVIEW REPORT". Findings table (W-nn · severity · R/N · claim · evidence · correction · R3 lines), where R/N marks whether the finding concerns a restatement item (R) or new theory (N); give the R and N counts after the table, and the count of role-tag findings. A verdict per claim ({crange}; §{sec}.3 by source); coverage; at most 10 lines of summary. End with every file opened and every command and search run.
+Begin "{win}{rvs} REVIEW REPORT". Findings table ({rvid}-nn · severity · R/N · §10 class · claim · evidence · correction · R3 lines), where R/N marks whether the finding concerns a restatement item (R) or new theory (N); give the R and N counts after the table, and the count of role-tag findings. A verdict per claim ({crange}; §{sec}.3 by source); coverage; at most 10 lines of summary. End with every file opened and every command and search run.
 """
 
 
@@ -204,8 +249,17 @@ def main():
     ap.add_argument('--step', default='all', choices=['1', '2', 'all'])
     ap.add_argument('--extra-questions')
     ap.add_argument('--out-dir')
+    ap.add_argument('--review-dir')
+    ap.add_argument('--reviewer', default='W')
     ap.add_argument('--date', default=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'))
     a = ap.parse_args()
+    if not re.fullmatch(r'W\d*', a.reviewer):
+        die('--reviewer must be W, W1, W2, …')
+    review = pathlib.Path(a.review_dir) if a.review_dir else REVIEW
+    rvid = a.reviewer                                      # file and finding-ID stem: W or W1, W2, …
+    sfx = '' if rvid == 'W' else f'-{rvid}'                # STEP1-INVENTORY{sfx}.md, SHA256-STEP1{sfx}.txt
+    rvt = '' if rvid == 'W' else f' {rvid}'                # title: "the window commission W1"
+    rvs = rvt                                              # headers: "C168 W1 STEP 1", "C168 W1 REVIEW REPORT"
 
     m = re.fullmatch(r'C(\d+)', a.window)
     if not m:
@@ -220,7 +274,7 @@ def main():
     folder = f'{win}-{sids[0]}' + (f'-{sids[-1]}' if len(sids) > 1 else '')
     out = pathlib.Path(a.out_dir) if a.out_dir else REVIEW / folder
     out.mkdir(parents=True, exist_ok=True)
-    scr = f'c{n}-w'
+    scr = f'c{n}-{rvid.lower()}'
     allowed_abs = str(ALLOWED)
     derived = {'window': win, 'folder': folder, 'scratch prefix': scr}
 
@@ -233,9 +287,10 @@ def main():
             rows.append(f'| {s} | `{paths[s]}` | {count_lines(p):,} |')
         k = len(sids)
         txt = STEP1.format(win=win, date=a.date, wrel=WREL, rows='\n'.join(rows), allowed=allowed_abs,
-                           never1=NEVER_STEP1, nword=NUMWORD.get(k, str(k)), plural='' if k == 1 else 's', scr=scr)
-        (out / 'BRIEF-W-STEP1.md').write_text(txt)
-        print(f'wrote {out / "BRIEF-W-STEP1.md"}')
+                           never1=NEVER_STEP1, nword=NUMWORD.get(k, str(k)), plural='' if k == 1 else 's', scr=scr,
+                           rvt=rvt, rvs=rvs)
+        (out / f'BRIEF-{rvid}-STEP1.md').write_text(txt)
+        print(f'wrote {out / f"BRIEF-{rvid}-STEP1.md"}')
         for r in rows:
             print('  ', r)
 
@@ -251,25 +306,27 @@ def main():
         crange = cl[0][0] if len(cl) == 1 else f'{cl[0][0]}–{cl[-1][0]}'
         status = re.search(r'Status:\s*\*\*(\w+)\*\*', text)
         status = status.group(1) if status else 'status not stated'
-        prev = previous_window(n)
-        if prev:
-            pn, pdir = prev
-            psec = None
-            for s in (pdir / 'SETTLEMENT.md', pdir / 'WINDOW-NOTES.md', pdir / 'BRIEF-W-STEP2.md'):
-                if s.is_file():
-                    mm = re.search(r'§(\d+\.\d+)', s.read_text())
-                    if mm:
-                        psec = mm.group(1)
-                        break
-            if (pdir / 'SETTLEMENT.md').is_file():
-                changed = f'the settlement of C{pn} ({"§" + psec + " " if psec else ""}settled, in the working book).'
-            else:
-                changed = f'none settled since C{pn}, which is in review ({"§" + psec + ", " if psec else ""}cited only as a draft).'
+        sec = a.section.lstrip('0')
+        prev = previous_window(n, review)
+        if prev and not (prev[1] / 'SETTLEMENT.md').is_file():
+            die(f'W9 (Rulebook v1.5 §3): C{prev[0]} is in review; the next step-2 brief is written only after it settles')
+        sets = changed_settlements(n, review, folder)
+        setpaths = [f'`06-theory/manuscript/review/{d.name}/SETTLEMENT.md`' for _, d in sets]
+        if sets:
+            secs = []
+            for m_, d in sets:
+                mm = re.search(r'§(\d+\.\d+)', (d / 'SETTLEMENT.md').read_text())
+                secs.append(f'§{mm.group(1)} (C{m_})' if mm else f'C{m_}')
+            label = 'settlement' if len(sets) == 1 else 'settlements'
+            changed = (f'the {label} of {", ".join("C" + str(m_) for m_, _ in sets)}: {", ".join(setpaths)} (those files '
+                       f'only; {", ".join(secs)} as settled are in the working book). Read each in full.')
+            if len(sets) > 1 or (prev and sets[-1][0] != prev[0]):
+                changed += (f' §{sec} was drafted before these settled (W9): check whether each citation of the sections '
+                            f'they settled still holds against the settled text, and whether any settled change bears on '
+                            f'§{sec}\'s verdicts.')
+            x2own = f'the previous window\'s settlement (C{prev[0]})' if prev else 'the settlement named above'
         else:
-            changed = 'no earlier window folder found.'
-        if 'W9' in text.split('\n## ')[0]:
-            changed += f' §{a.section.lstrip("0")} was drafted during the previous window\'s review (W9).'
-        pilotform = f', in the same form as C{PILOT_FIRST}–C{n - 1}' if n - 1 >= PILOT_FIRST else ''
+            changed, x2own = 'no earlier settlement found.', 'any settlement named above (none)'
         claimqs, q = [], 4
         for lab, head, homes in cl:
             hs = '; '.join(homes) if homes else 'no home cited'
@@ -278,18 +335,22 @@ def main():
         extra = ''
         if a.extra_questions:
             lines = [l for l in pathlib.Path(a.extra_questions).read_text().splitlines() if l.strip()]
-            extra = ''.join(f'{q + 1 + i}. *(hand-written)* {l}\n' for i, l in enumerate(lines))
+            extra = ''.join(f'{q + 3 + i}. *(hand-written)* {l}\n' for i, l in enumerate(lines))
         srcs = ', '.join(sids[:-1]) + (' and ' if len(sids) > 1 else '') + sids[-1]
         txt = STEP2.format(win=win, date=a.date, secrel=sf.relative_to(MS).as_posix(), status=status, ch=ch,
-                           gate=gate_line(), pilotform=pilotform, sec=a.section.lstrip('0'), changed=changed,
-                           claimqs='\n'.join(claimqs), nq=q, nqb=q + 1, extra=extra, srclist=srcs, allowed=allowed_abs,
-                           wrel=WREL, folder=folder, never2=NEVER_STEP2, scr=scr, crange=crange)
-        (out / 'BRIEF-W-STEP2.md').write_text(txt)
+                           chn=str(int(ch)), gate=gate_line(), sec=sec, changed=changed, x2own=x2own,
+                           setlist=', '.join(setpaths) if setpaths else 'none',
+                           claimqs='\n'.join(claimqs), nq=q, nqb=q + 1, nqc=q + 2, extra=extra, srclist=srcs,
+                           allowed=allowed_abs, wrel=WREL, folder=folder, never2=NEVER_STEP2, scr=scr, crange=crange,
+                           rvt=rvt, rvs=rvs, rvid=rvid, shafile=f'SHA256-STEP1{sfx}.txt',
+                           invfile=f'STEP1-INVENTORY{sfx}.md')
+        (out / f'BRIEF-{rvid}-STEP2.md').write_text(txt)
         cl_paths = copy_list([paths[s] for s in sids])
         (out / 'COPY-LIST-STEP2.txt').write_text('\n'.join(cl_paths) + '\n')
         derived.update({'section': sf.name, 'claims': crange, 'previous window': f'C{prev[0]}' if prev else None,
-                        'changed': changed, 'copy list': f'{len(cl_paths)} files'})
-        print(f'wrote {out / "BRIEF-W-STEP2.md"} and {out / "COPY-LIST-STEP2.txt"}')
+                        'changed theory': ', '.join(f'C{m_}' for m_, _ in sets) or None,
+                        'copy list': f'{len(cl_paths)} files'})
+        print(f'wrote {out / f"BRIEF-{rvid}-STEP2.md"} and {out / "COPY-LIST-STEP2.txt"}')
     for k, v in derived.items():
         print(f'  {k}: {v}')
 

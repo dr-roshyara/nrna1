@@ -1,0 +1,270 @@
+span	window	id	severity	type	location	consequence	duplicate_of_pair	settled_class
+A	C157	W-01	high	MH	claims	home added/corrected		
+A	C157	W-02	high	MH	claims	home added/corrected		
+A	C157	W-03	high	MH	claims	verdict changed		
+A	C157	W-04	high	HM	claims	verdict changed		
+A	C157	W-05	high	OT	claims	verdict changed		
+A	C157	W-06	high	DQ	claims	scope or qualifier		
+A	C157	W-07	high	MH	claims	home added/corrected		
+A	C157	W-08	high	OT	claims	verdict changed		
+A	C157	W-09	normal	OT	claims	verdict changed		
+A	C157	W-10	high	OT	reconstruction/coverage	content added		
+A	C157	W-11	normal	MH	claims	home added/corrected		
+A	C157	W-12	normal	OT	claims	scope or qualifier		
+A	C157	W-13	normal	MH	claims	home added/corrected		
+A	C157	W-14	normal (role)	ROLE	role tags	none (record/tag)		
+A	C157	W-15	normal	OT	claims	content added		
+A	C157	W-16	normal	OT	claims	fidelity only		
+A	C157	W-17	normal	MH	tail (.4–.6)	home added/corrected		
+A	C157	W-18	normal	OT	reconstruction/coverage	content added		
+A	C157	W-19	normal (admin)	ADM	records	none (record/tag)		
+A	C157	W-20	normal (admin)	ADM	records	none (record/tag)		
+A	C157	W-21	normal	MH	claims	home added/corrected		
+A	C158	W-01	high	MH	claims	scope or qualifier		
+A	C158	W-02	high	MH	claims	scope or qualifier		
+A	C158	W-03	high	OL	claims	lineage or standing		
+A	C158	W-04	high	MH	claims	verdict changed		
+A	C158	W-05	high	OT	reconstruction/coverage	content added		
+A	C158	W-06	normal	DQ	restatements only	scope or qualifier		
+A	C158	W-07	normal	HM	claims	home added/corrected		
+A	C158	W-08	normal	HM	claims	home added/corrected		
+A	C158	W-09	normal	OT	claims	scope or qualifier		
+A	C158	W-10	normal	DQ	claims	scope or qualifier		
+A	C158	W-11	normal	OT	reconstruction/coverage	content added		
+A	C158	W-12	normal	OT	reconstruction/coverage	content added		
+A	C158	W-13	normal	HM	claims	home added/corrected		
+A	C158	W-14	normal	DQ	claims	scope or qualifier		
+A	C158	W-15	normal (role)	ROLE	role tags	none (record/tag)		
+A	C158	W-16	normal (role)	ROLE	role tags	none (record/tag)		
+A	C158	W-17	normal	MH	tail (.4–.6)	home added/corrected		
+A	C158	W-18	normal	OT	reconstruction/coverage	fidelity only		
+A	C158	W-19	normal (admin)	ADM	records	none (record/tag)		
+A	C159	W-01	normal	OT	claims	verdict changed		
+A	C159	W-02	normal	OT	claims	scope or qualifier		
+A	C159	W-03	normal	HM	claims	home added/corrected		
+A	C159	W-04	normal	HM	claims	home added/corrected		
+A	C159	W-05	normal (role)	ROLE	role tags	none (record/tag)		
+A	C159	W-06	normal (role)	ROLE	role tags	none (record/tag)		
+A	C159	W-07	normal	OT	restatements only	fidelity only		
+A	C159	W-08	normal	OT	claims	fidelity only		
+A	C159	W-09	normal	MH	reconstruction/coverage	content added		
+A	C159	W-10	normal	MH	reconstruction/coverage	home added/corrected		
+A	C159	W-11	normal	OT	reconstruction/coverage	content added		
+A	C159	W-12	normal	OT	reconstruction/coverage	fidelity only		
+A	C159	W-13	normal	ADM	records	none (record/tag)		
+A	C159	W-14	normal (admin)	ADM	records	none (record/tag)		
+A	C159	W-15	normal (admin)	ADM	records	none (record/tag)		
+A	C160	W-01	high	HM	claims	verdict changed		
+A	C160	W-02	high	MH	claims	home added/corrected		
+A	C160	W-03	high	OT	claims	verdict changed		
+A	C160	W-04	normal	OT	restatements only	fidelity only		
+A	C160	W-05	normal	MH	claims	home added/corrected		
+A	C160	W-06	normal	MH	claims	home added/corrected		
+A	C160	W-07	normal	MH	claims	scope or qualifier		
+A	C160	W-08	normal	MH	claims	home added/corrected		
+A	C160	W-09	normal	OL	claims	lineage or standing		
+A	C160	W-10	normal	OT	tail (.4–.6)	scope or qualifier		
+A	C160	W-11	normal	MH	reconstruction/coverage	content added		
+A	C160	W-12	normal (role)	ROLE	role tags	none (record/tag)		
+A	C160	W-13	normal (role)	ROLE	role tags	none (record/tag)		
+A	C160	W-14	normal (role)	ROLE	role tags	none (record/tag)		
+A	C160	W-15	normal	OT	reconstruction/coverage	fidelity only		
+A	C160	W-16	normal (admin)	ADM	records	none (record/tag)		
+A	C160	W-17	normal (admin)	ADM	records	none (record/tag)		
+A	C161	W1-01	high	MH	claims	verdict changed		
+A	C161	W1-02	normal	OT	reconstruction/coverage	content added		
+A	C161	W1-03	normal	MH	claims	home added/corrected		
+A	C161	W1-04	normal	HM	claims	home added/corrected		
+A	C161	W1-05	normal	OT	restatements only	fidelity only		
+A	C161	W1-06	normal	OL	claims	lineage or standing		
+A	C161	W1-07	normal	HM	claims	home added/corrected		
+A	C161	W1-08	normal	OT	reconstruction/coverage	content added		
+A	C161	W1-09	normal	DQ	claims	scope or qualifier		
+A	C161	W1-10	normal	OT	reconstruction/coverage	fidelity only		
+A	C161	W1-11	normal	MH	tail (.4–.6)	home added/corrected		
+A	C161	W1-12	normal (admin)	ADM	records	none (record/tag)		
+A	C161	W1-13	normal (admin)	ADM	records	none (record/tag)		
+A	C161	W2-01	high	MH	claims	scope or qualifier		
+A	C161	W2-02	high	HM	claims	verdict changed		
+A	C161	W2-03	high	HM	tail (.4–.6)	home added/corrected		
+A	C161	W2-04	high	OL	claims	lineage or standing		
+A	C161	W2-05	high	DQ	reconstruction/coverage	scope or qualifier		
+A	C161	W2-06	normal	OT	claims	content added		
+A	C161	W2-07	normal	HM	claims	home added/corrected		
+A	C161	W2-08	normal (admin)	ADM	records	none (record/tag)		
+A	C161	W2-09	normal	HM	claims	home added/corrected		
+A	C161	W2-10	normal	HM	claims	home added/corrected		
+A	C161	W2-11	normal (admin)	ADM	records	none (record/tag)	yes	
+A	C161	W2-12	normal	HM	claims	home added/corrected		
+A	C161	W2-13	normal (admin)	ADM	records	none (record/tag)		
+A	C161	W2-14	normal	OL	tail (.4–.6)	lineage or standing		
+A	C161	W2-15	normal	OT	reconstruction/coverage	content added		
+B	C162	W-01	high	HM	claims	verdict changed		home misapplied or source narrowed
+B	C162	W-02	high	HM	claims	verdict changed		home misapplied or source narrowed
+B	C162	W-03	high	OT	claims	content added		other (extraction item missing from a consulted source)
+B	C162	W-04	normal	MH	claims	home added/corrected		missed home
+B	C162	W-05	normal	HM	claims	verdict changed		home misapplied
+B	C162	W-06	normal	OT	reconstruction/coverage	fidelity only		other (fidelity of reconstruction)
+B	C162	W-07	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C162	W-08	normal	MH	tail (.4–.6)	home added/corrected		missed home
+B	C162	W-09	normal	OT	claims	verdict changed		other (source boundary)
+B	C162	W-10	normal	OT	claims	content added		other (extraction item missing)
+B	C162	W-11	normal	OT	claims	fidelity only		other (homonym)
+B	C162	W-12	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C162	W-13	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C162	W-14	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C162	W-15	normal	DQ	restatements only	fidelity only		dropped qualifier
+B	C163	W-01	high	MH	claims	content added		missed home
+B	C163	W-02	high	HM	claims	verdict changed		home misapplied or source narrowed
+B	C163	W-03	high	DQ	claims	scope or qualifier		dropped qualifier
+B	C163	W-04	normal	HM	claims	verdict changed		home misapplied or source narrowed
+B	C163	W-05	normal	MH	tail (.4–.6)	home added/corrected		missed home
+B	C163	W-06	normal	MH	claims	home added/corrected		missed home
+B	C163	W-07	normal	HM	claims	home added/corrected		home misapplied or source narrowed
+B	C163	W-08	normal	MH	claims	home added/corrected		missed home
+B	C163	W-09	normal	OT	claims	home added/corrected		other (contribution unassessed)
+B	C163	W-10	normal	MH	reconstruction/coverage	home added/corrected		missed home
+B	C163	W-11	normal	OT	restatements only	scope or qualifier		other (fidelity)
+B	C163	W-12	normal	OL	restatements only	lineage or standing		overstated lineage
+B	C163	W-13	normal	OL	claims	lineage or standing		overstated lineage
+B	C163	W-14	normal	MH	claims	verdict changed		missed home (verdict dropped)
+B	C163	W-15	normal	MH	claims	home added/corrected		missed home
+B	C163	W-16	normal	ADM	records	none (record/tag)		other (W10 record)
+B	C163	W-17	normal	ADM	records	none (record/tag)		other (X-2 rows)
+B	C164	W1-01	high	OT	anchors/quotations	fidelity only		other (anchors)
+B	C164	W1-02	high	HM	claims	lineage or standing		home misapplied
+B	C164	W1-03	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C164	W1-04	normal	OT	claims	scope or qualifier		other (logic)
+B	C164	W1-05	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C164	W1-06	normal	MH	claims	home added/corrected		missed home
+B	C164	W1-07	normal	HM	claims	verdict changed		source narrowed
+B	C164	W1-08	normal	HM	claims	verdict changed		source narrowed
+B	C164	W1-09	normal	OT	claims	home added/corrected		other (unhomed)
+B	C164	W1-10	normal	MH	claims	home added/corrected		missed home
+B	C164	W1-11	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C164	W1-12	normal	OT	tail (.4–.6)	verdict changed		other (fidelity)
+B	C164	W1-13	normal	DQ	restatements only	scope or qualifier		dropped qualifier
+B	C164	W1-14	normal	OT	restatements only	scope or qualifier		other (homonym)
+B	C164	W1-15	normal	ADM	records	none (record/tag)		other (administration)
+B	C164	W1-16	normal	OT	tail (.4–.6)	content added		other (TODO)
+B	C164	W1-17	normal	OT	claims	fidelity only		other (status)
+B	C164	W1-18	normal	OT	claims	scope or qualifier		other (Ded scope)
+B	C164	W1-19	normal	ADM	records	none (record/tag)		other (X-2)
+B	C164	W1-20	normal	ADM	records	none (record/tag)		other (X-2)
+B	C164	W2-01	high	OT	anchors/quotations	fidelity only		other (anchors)
+B	C164	W2-02	high	HM	claims	verdict changed		home misapplied or source narrowed
+B	C164	W2-03	high	HM	claims	verdict changed		home misapplied (unhomed not recorded)
+B	C164	W2-04	normal	HM	claims	scope or qualifier		home misapplied
+B	C164	W2-05	high	OL	claims	lineage or standing		overstated lineage
+B	C164	W2-06	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C164	W2-07	high	HM	claims	verdict changed		home misapplied (missed contradiction)
+B	C164	W2-08	normal	MH	claims	home added/corrected		missed home
+B	C164	W2-09	normal	MH	claims	home added/corrected		missed home
+B	C164	W2-10	normal	MH	claims	home added/corrected		missed home
+B	C164	W2-11	normal	MH	claims	home added/corrected		missed home
+B	C164	W2-12	normal	DQ	claims	scope or qualifier		dropped qualifier (home's)
+B	C164	W2-13	normal	ADM	records	none (record/tag)		other (re-read)
+B	C164	W2-14	normal	OT	tail (.4–.6)	fidelity only		other (fidelity)
+B	C164	W2-15	normal	OT	claims	scope or qualifier		other (Ded premise)
+B	C164	W2-16	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C164	W2-17	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C164	W2-18	normal	OT	claims	fidelity only	yes	other
+B	C164	W2-19	normal	ADM	records	none (record/tag)		other (X-2)
+B	C164	W2-20	normal	ADM	records	none (record/tag)	yes	other (administration)
+B	C165	W1-01	high	HM	claims	lineage or standing		home misapplied
+B	C165	W1-02	high	DQ	restatements only	lineage or standing		dropped qualifier
+B	C165	W1-03	high	OL	claims	lineage or standing		overstated lineage
+B	C165	W1-04	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C165	W1-05	normal	HM	claims	content added		home misapplied
+B	C165	W1-06	normal	MH	claims	home added/corrected		missed home
+B	C165	W1-07	normal	MH	claims	home added/corrected		missed home
+B	C165	W1-08	normal	OT	claims	fidelity only		other (status)
+B	C165	W1-09	normal	HM	tail (.4–.6)	scope or qualifier		home misapplied
+B	C165	W1-10	normal	HM	tail (.4–.6)	scope or qualifier		home misapplied
+B	C165	W1-11	normal	OT	tail (.4–.6)	content added		other (open question)
+B	C165	W1-12	normal	OT	reconstruction/coverage	content added		other (extraction; X-3)
+B	C165	W1-13	normal	OT	reconstruction/coverage	fidelity only		other (quote fidelity)
+B	C165	W1-14	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C165	W1-15	normal	ADM	records	none (record/tag)		other (administration)
+B	C165	W1-16	normal	ADM	records	none (record/tag)		other (X-2)
+B	C165	W1-17	normal	DQ	claims	lineage or standing		dropped qualifier (home's)
+B	C166	W1-01	high	HM	claims	verdict changed		home misapplied or source narrowed
+B	C166	W1-02	high	MH	claims	scope or qualifier		missed home
+B	C166	W1-03	high	MH	claims	content added		missed home
+B	C166	W1-04	high	OT	claims	verdict changed		other (Ded premise)
+B	C166	W1-05	normal	MH	claims	lineage or standing		missed home
+B	C166	W1-06	normal	HM	claims	scope or qualifier		home misapplied or source narrowed
+B	C166	W1-07	normal	OL	claims	lineage or standing		overstated lineage
+B	C166	W1-08	normal	OT	tail (.4–.6)	fidelity only		other (fidelity)
+B	C166	W1-09	normal	OT	claims	lineage or standing		other (fidelity)
+B	C166	W1-10	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C166	W1-11	normal	MH	claims	home added/corrected		missed home
+B	C166	W1-12	normal	MH	claims	home added/corrected		missed home
+B	C166	W1-13	normal	MH	claims	home added/corrected		missed home
+B	C166	W1-14	normal	OT	tail (.4–.6)	content added		other (unhomed not recorded)
+B	C166	W1-15	normal	ADM	records	none (record/tag)		other (TODO/W10)
+B	C166	W1-16	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C166	W1-17	normal	ADM	records	none (record/tag)		other (administration)
+B	C166	W1-18	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C166	W1-19	normal	HM	claims	scope or qualifier		home misapplied
+B	C166	W1-20	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C166	W1-21	normal	DQ	restatements only	scope or qualifier		dropped qualifier (restricting phrase)
+B	C167	W1-01	high	HM	claims	verdict changed		home misapplied
+B	C167	W1-02	normal	DQ	restatements only	scope or qualifier		dropped qualifier
+B	C167	W1-03	normal	DQ	restatements only	scope or qualifier		dropped qualifier
+B	C167	W1-04	normal	HM	claims	verdict changed		home misapplied
+B	C167	W1-05	normal	OT	claims	scope or qualifier		other (Ded premise/scope)
+B	C167	W1-06	normal	OT	claims	scope or qualifier		other (Ded)
+B	C167	W1-07	normal	HM	claims	scope or qualifier		home misapplied
+B	C167	W1-08	normal	MH	claims	home added/corrected	yes	missed home
+B	C167	W1-09	normal	HM	claims	content added		home misapplied
+B	C167	W1-10	normal	MH	claims	home added/corrected		missed home
+B	C167	W1-11	normal	MH	claims	home added/corrected		missed home
+B	C167	W1-12	normal	HM	reconstruction/coverage	content added		home misapplied / source narrowed
+B	C167	W1-13	normal	HM	tail (.4–.6)	home added/corrected	yes	home misapplied
+B	C167	W1-14	normal	OL	restatements only	lineage or standing	yes	overstated lineage
+B	C167	W1-15	normal	ADM	records	none (record/tag)		other (administration)
+B	C167	W1-16	normal	OT	tail (.4–.6)	content added		other (open question)
+B	C167	W1-17	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C167	W1-18	normal	DQ	claims	scope or qualifier		dropped qualifier (home's)
+B	C167	W1-19	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C167	W1-20	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C167	W1-21	normal	OT	anchors/quotations	fidelity only		other (quote fidelity)
+B	C167	W1-22	normal	OT	claims	fidelity only		other (ubiquitous language)
+B	C167	W2-01	high	MH	claims	home added/corrected		missed home
+B	C167	W2-02	high	MH	claims	content added		missed home
+B	C167	W2-03	high	HM	claims	home added/corrected		home misapplied
+B	C167	W2-04	high	HM	claims	scope or qualifier		home misapplied or source narrowed
+B	C167	W2-05	high	OL	restatements only	lineage or standing		overstated lineage
+B	C167	W2-06	high	HM	claims	lineage or standing		home misapplied
+B	C167	W2-07	normal	DQ	claims	scope or qualifier		dropped qualifier (home's)
+B	C167	W2-08	normal	DQ	restatements only	scope or qualifier		dropped qualifier
+B	C167	W2-09	normal	OT	anchors/quotations	fidelity only	yes	other (quote fidelity)
+B	C167	W2-10	normal	HM	claims	home added/corrected		home misapplied
+B	C167	W2-11	normal	ADM	records	none (record/tag)		other (open questions/W10)
+B	C167	W2-12	normal	OT	tail (.4–.6)	content added		other (unhomed not recorded)
+B	C167	W2-13	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C167	W2-14	normal	OT	reconstruction/coverage	content added		other (extraction; source defects)
+B	C167	W2-15	normal	HM	claims	home added/corrected		home misapplied or source narrowed
+B	C167	W2-16	normal	ROLE	role tags	none (record/tag)	yes	other (role tag)
+B	C167	W2-17	normal	OT	claims	scope or qualifier	yes	other (Ded premise)
+B	C167	W2-18	normal	HM	claims	verdict changed	yes	home misapplied
+B	C167	W2-19	normal	OT	claims	fidelity only	yes	other (R2/homonym)
+B	C167	W2-20	normal	ADM	records	none (record/tag)		other (administration)
+B	C168	W1-01	high	MH	claims	lineage or standing		missed home
+B	C168	W1-02	high	MH	claims	verdict changed		other (Ded premise) + missed home
+B	C168	W1-03	normal	MH	claims	home added/corrected		missed home; dropped qualifier
+B	C168	W1-04	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C168	W1-05	normal	OL	claims	lineage or standing		overstated lineage
+B	C168	W1-06	normal	OT	claims	fidelity only		other (mapping)
+B	C168	W1-07	normal	DQ	claims	scope or qualifier		dropped qualifier
+B	C168	W1-08	normal	HM	claims	home added/corrected		home misapplied
+B	C168	W1-09	normal	DQ	claims	lineage or standing		dropped qualifier
+B	C168	W1-10	normal	HM	claims	lineage or standing		source narrowed (lineage)
+B	C168	W1-11	normal	HM	claims	lineage or standing		home misapplied
+B	C168	W1-12	normal	OT	reconstruction/coverage	content added		other (extraction)
+B	C168	W1-13	normal	OT	reconstruction/coverage	lineage or standing		other (lineage)
+B	C168	W1-14	normal	DQ	claims	scope or qualifier		dropped qualifier (restatement)
+B	C168	W1-15	normal	ROLE	role tags	none (record/tag)		other (role tag)
+B	C168	W1-16	normal	ADM	records	none (record/tag)		other (administration)
+B	C168	W1-17	normal	DQ	records	scope or qualifier		dropped qualifier (source's label), outside §8.162
