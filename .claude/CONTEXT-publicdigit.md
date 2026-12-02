@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.2 CLOSED (D-478); slice 4.3 readiness READY WITH CONDITIONS; 4.3 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.3 DONE (D-479, `3b30d0fdf`); awaiting independent review; 4.4 NOT authorised**
+- Migration 500500, `RunInputs`, `open(…, RunInputs)`, the S5S3F-6 fix, the Step 3 test edits; under F1 (identity tests with a valid transition) and F2 (per-case transaction discipline). Real PostgreSQL: trigger-before-CHECK and the `\v` reading proven. Faults P1–P3, M1–M5 caught. Organisation unit 531, Organisation PostgreSQL 182, F3 suites 6/17/105 passed, Architecture 0 failures (72 × 08006). Evidence 22.
+- **Next:** independent review of 4.3 (Principal to commission); 4.4 only with separate authorisation. **Next free: D-480.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.2 CLOSED (D-478)** *(superseded above)*
 - D-478: the 4.2 conditions closed on evidence 21 (checked point by point; implementer's evidence, no further review needed per the Principal). The 4.3 readiness review is saved (no open design question; Rev 2.3 suffices). Its controls F1 (identity tests with a valid transition and a pinned message), F2 (per-case transaction discipline), F3 (three extra harness suites) apply to any 4.3 authorisation. F11 is recorded only.
 - **Next:** the Principal's separate decision on slice 4.3. **Next free: D-479.**
 
