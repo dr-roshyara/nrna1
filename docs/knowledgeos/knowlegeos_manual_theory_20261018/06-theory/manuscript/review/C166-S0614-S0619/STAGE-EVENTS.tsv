@@ -14,3 +14,4 @@ step1	dispatch W1 (ad32bf640f7c103da), after the draft commit b9f709621	2026-12-
 step1	inventory saved verbatim (STEP1-INVENTORY-W1.md)	2026-12-01T23:54:53Z
 note	self-found defect recorded in WINDOW-NOTES (S0619 anchors +76); draft not edited before step 2	2026-12-01T23:55:06Z
 step2	brief written by hand after the C164 settlement (c57aabf8d)	2026-12-02T00:11:40Z
+step2	dispatch W1 (ad32bf640f7c103da, same reviewer as step 1), after the brief commit a160ead4c	2026-12-02T00:11:56Z

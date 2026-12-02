@@ -113,3 +113,21 @@ One row per cited home changed or added (the C163 settlement counted one row per
 - **Rate:** 40 over 1,067 source lines, 37.5 per 1,000 lines.
 - **Overlap of the two reviewers** (each had its own share): both found the file offsets (each in its share, each inferring the other's), the "draft" citation of §8.157 (W1-06, W2-18), the W10 and timing inconsistency (W1-15, W2-20) and C163 X-2 defects (W1-19, W2-19: different rows).
 - **Accepted:** 40 (one, W1-09, homed rather than recorded unhomed).
+
+## Errata (review C165, W1-16)
+
+*Appended 2026-12-02 at the C165 settlement; the rows above are not rewritten.* The settlement's rule, one row per cited home changed or added, was not met for these citations its dispositions added. Each was read at the C164 settlement (dispositions' "homes read"); the C165 reviewer sampled six against v2, all consistent.
+
+| Item | Cited home | Phrase read there | Qualifier carried | Consistent |
+|---|---|---|---|---|
+| W1-02 | §8.155 C1; §8.32 | the census zero; S0205 one chat line | as settled | consistent |
+| W1-07/W1-08 | §8.32 lineage; §8.155 C2 | one chat line; A and B one line | as settled | consistent |
+| W2-03 | CON-0016 | provenance (register) | register | consistent |
+| W2-04 | §8.86 C2 | evaluation kept apart from recording | Int | consistent |
+| W2-07 | §1.6 L46; §9.18.6 (c2) | "A single lifecycle would force one engine onto all four"; a grade changes no standing (§9.18 L221) | as settled | consistent |
+| W2-08 | §8.68 C2 L57 | "three uncertainties" | in direction | consistent |
+| W2-09 | §8.87.3; §8.155 C2; §8.31 C6 | MUST EXIST against "SUPPORTING"; authority as a recorded reference | as settled | consistent |
+| W2-10 | §8.86 C5; T9-12 (c); §8.88 C5 | F-4's non-admitted candidates; shown and not counted; no counterpart | as settled | consistent |
+| W2-12 | §8.102 C2 L38 | "A list of responsibilities alone does not show that one owner is too large" | as settled | consistent |
+
+Label note: row W2-10's "§8.88 (index L11)" is §8.88's own table, not the chapter index.

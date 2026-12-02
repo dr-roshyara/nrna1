@@ -9,3 +9,7 @@ draft	draft committed (afb867604); step 1 not yet dispatched	2026-12-01T23:36:59
 step1	dispatch W1 (after the draft commit afb867604)	2026-12-01T23:37:09Z
 step1	inventory saved verbatim (STEP1-INVENTORY-W1.md)	2026-12-01T23:39:40Z
 step2	brief written by hand after the C164 settlement (c57aabf8d)	2026-12-02T00:11:40Z
+step2	dispatch W1 (a56428c1a3593dd47, same reviewer as step 1), after the brief commit a160ead4c	2026-12-02T00:11:56Z
+step2	W1 review report saved verbatim (sha 770acd97…)	2026-12-02T05:12:49Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T05:14:13Z
+settle	SETTLEMENT.md written; §8.159 v2 settled; C164 errata appended	2026-12-02T05:14:52Z
