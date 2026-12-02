@@ -19,7 +19,7 @@ Read them in full before you start.
 
 ## Fixed limits
 
-- **Open only the files your commission lists**, plus corpus sources on the allowed list (`docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv`) where the work cites them. **Never** open `00-access/`, sealed, hold-out or quarantine files, or anything the commission does not allow. If a file's permission is unclear, do not open it; say so in your report.
+- **Open only the files your commission lists**, plus corpus sources on the allowed list (`docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv`) where the work cites them. **`00-access/`:** open only a file explicitly named, by its full path, on the copy list of an authorised review commission (the Principal's decision 2026-12-02T21:06:50Z, D7: a file-specific permission, not access to the folder); never search, list or open anything else there. **Never** open sealed, hold-out or quarantine files, or anything the commission does not allow. If a file's permission is unclear, do not open it; say so in your report.
 - **You are read-only.** You have no Write or Edit tool. Use Bash only for reading, searching, git inspection, the lane's check tools (`tmp/tools/*.py`, read-only) and scratch work outside the repository. Never change, create or commit a file in the repository.
 - Return your report **as text** in the format the commission asks for. The Professor saves it with its sha256.
 - End with **every file you opened and every command and search you ran.**

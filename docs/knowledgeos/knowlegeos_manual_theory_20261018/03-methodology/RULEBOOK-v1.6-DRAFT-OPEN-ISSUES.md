@@ -2,60 +2,38 @@
 
 | Field | Value |
 |---|---|
-| Status | **For independent review, not for approval.** Written by the Governance Engineer with `RULEBOOK-v1.6-DRAFT.md` on the Principal's decision of 2026-12-02T20:35:44Z (drafting only). Nothing here is decided |
-| Belongs to | `RULEBOOK-v1.6-DRAFT.md` · `RULEBOOK-v1.6-TRACEABILITY.tsv` (201 rows: all 174 v1.5 rows carried, 13 of them modified; 6 header rows; 18 new rule rows; 3 deferred rows) · `checks/check_rulebook_v16_draft.py` (V1–V26, written before the draft) |
+| Status | **Updated in the correction round** (decision addendum 2026-12-02T21:06:50Z: D1–D7, correction round and a focused follow-up review). **For the follow-up review, not for approval.** The first version (with the draft, `1875542cf`) was assessed by the two independent reviews; their answers are in `RULEBOOK-v1.6-REVIEW-LANE.md` §4 and `RULEBOOK-v1.6-REVIEW-THEORY.md` §4, and their closure is in `RULEBOOK-v1.6-CORRECTION-REPORT.md` |
+| Belongs to | `RULEBOOK-v1.6-DRAFT.md` · `RULEBOOK-v1.6-TRACEABILITY.tsv` (207 rows: all 174 v1.5 rows carried, of which 6 modified and 11 extended; 8 header rows; 20 binding rows; 2 experiments; 3 deferred) · checks `check_rulebook_v16_draft.py` (V1–V26) and `check_rulebook_v16_correction.py` (K1–K33), each written before the text they test |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[U]** not established |
 
-## 1. Unresolved questions (for the reviewers, then the Principal)
+## 1. Unresolved questions (for the follow-up review, then the Principal)
 
-1. **Who checks a consolidation's settlement edits, and when (RQ-01, control 2).** For a window, the next window's step-2 reviewer checks them, as under X-2. For a consolidation, the draft says "a reviewer commissioned for it before the next consolidation's reviewers start" and marks it [open]. Until then the next span reads on text whose edits nobody else has verified, and a consolidation makes many edits (S0622–S0647: 54 findings). The alternative is the first window of the next span. [I]
-2. **What counts as a settlement edit (RQ-01).** X-2 covered only edits that add or re-home a citation. The draft widens this to every change in what the book attributes to a source or home, and in a claim's wording, scope, qualifier, label or verdict. The workload is not known: RQ-11, which would measure it, is deferred. The reviewers should test this against refinement RQ-13 (no unnecessary administration). [U]
-3. **X-1 and X-3 at activation.** v1.5 approved X-1 for two spans and X-3 for two consolidations; both runs may have ended by v1.6's first span. The draft keeps their text verbatim and neither continues nor stops them; that is the Principal's decision at activation. The X-3 classes are used by §10's coded measurements (RQ-09) and by X-4's and X-5's measures. [I]
-4. **X-4 and X-5 leave their parameters to their approval lines:** sample size, selection rule, and the number of spans or consolidations they run. Reviewers may judge this too loose for "defined scope". [I] X-4 reports "missed relationships" because refinement RQ-03 requires it. This is a reporting category, not the relationship plant of deferred RQ-14; the reviewers should confirm that RQ-14 has not come in indirectly.
-5. **"Acceptable performance" for the qualifier tool (RQ-10) has no threshold.** The draft leaves acceptance to the Principal, after a test with known drops. [U]
-6. **Where the development agenda lives (RQ-04).** The draft keeps it in `BOOK-OUTLINE.md` (updated at every consolidation, already the home of "missing" entries) and records candidates in `TODO.md`, to avoid a new record. The carry list is the alternative home. [I]
-7. **Reviewer duties belong in `REVIEWER-INSTRUCTIONS.md`.** The draft adds duties for reviewers: RQ-01 control 2, RQ-02's disposition by the integration review, RQ-10's targeted hand review, and X-4/X-5 when they run. Under v1.5's "one rulebook" line, the reviewer instructions say *how*. They are not changed now (execution instructions 8 and 10); the wording goes into synchronisation (register §3 item 7).
+1. **The workload of a verifier per window settlement (D1).** Every window settlement now needs a separately commissioned verifier before it commits. The workload is not measured: RQ-11 is deferred. §10 counts what the verifiers find and what they miss, so their yield will be observed; their cost will be seen only in the existing time records. [U]
+2. **The boundary rules of §10 are the Governance Engineer's drafting from the evidence**, mainly the S0597–S0621 coding audit (three location and two consequence disagreements, each in one direction) and the codes as used. Whether they raise agreement is untested; the first two-coder figure under them will show it. They change the definitions, so every coded field's count restarts at v1.6. [I]
+3. **The label of linked implementation evidence (RQ-06 (c)).** The draft restricts what such evidence may support (feasibility only, dependence stated, no independent line), but does not give it a label of its own; the review offered that choice to the Principal. [I]
+4. **X-3's status at approval (D5).** Its approved run (two consolidations) has ended, and no continuation decision is recorded [V: the decision record searched]. The Principal confirms this at approval; the classes stand in §10 either way.
+5. **The severity boundary rule** is proposed text (`RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`). It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation, so a v1.6 approval would approve it as text to be synchronised, not as text in force. [V]
+6. **D-T2 at a test consolidation.** The matrix names `00-access/` files (as evidence paths, not content). The D-T2 check at the next test consolidation should cover the matrix; the GE did not move the citations (review L-26, disputed in part). [I]
+7. **X-4's and X-5's approval lines** must state the sample sizes, seeds or reasons, spans and reviewers before either can run, and neither may start before the second v1.6 span (§13). [V]
 
 ## 2. Assumptions
 
-1. **The drafting brief's item 9** (`ASSESSMENT-EXPERT-LED-RESEARCH-DIRECTION-20261202.md` §6: the draft waits for the workload measurement, X-4 and R-INT-01) is superseded by the fast route (decision addenda 2026-12-02T20:26:58Z and 20:27:58Z). The draft is written without those results.
-2. **The ten responsibilities** of "the Principal's text" (brief §6 item 6) were not found in the lane records. RQ-07 is therefore drafted from §1's list of perspectives and from brief §6 item 6. If that text exists, the role definition in §14 must be checked against it.
-3. **X-4** is the name the register already uses for the source-led second reconstruction. **X-5** is a new name for the integration check.
-4. **Editorial edits** (spelling, numbering, layout) are not settlement edits under RQ-01; the mechanical checks cover them.
-5. The Professor can read `03-methodology/`. The draft's title and status line mark it as a DRAFT that is not in force, so it cannot be mistaken for the rulebook.
+1. **The drafting brief's item 9** (`ASSESSMENT-EXPERT-LED-RESEARCH-DIRECTION-20261202.md` §6: the draft waits for the workload measurement, X-4 and R-INT-01) remains superseded by the fast route (decision addenda 2026-12-02T20:26:58Z and 20:27:58Z).
+2. **The ten responsibilities** of "the Principal's text" were not recovered. The Principal decided that §14 stands without them (D6); the role is operationalised from the documented text, and none is inferred.
+3. **X-4** keeps the register's name; **X-5** is the name given to the integration check.
+4. **"Human review" in refinement RQ-10** means reviewer judgement independent of the tool (D3), not a person.
+5. The Professor can read `03-methodology/`; the draft is marked DRAFT, corrected, not in force.
 
 ## 3. Drafting limitations
 
-1. **[P5] tension.** v1.5 §0 [P5] says the method changes "one change at a time where it can be isolated". v1.6 brings nine binding changes and two experiments in at one boundary, so the measurements after activation cannot tell their effects apart. This follows from the fast route and is recorded, not resolved. [I]
-2. **The evidence is thin for several requirements.** RQ-04, RQ-05, RQ-06, RQ-07 and RQ-13 are the Principal's directions, with no recorded failure case. RQ-02 rests on one plant. RQ-10 rests on two consolidations. Each matrix row carries its labels.
-3. **RQ-09 is only partly drafted.** The duty is written (coder agreement beside every coded figure; boundary rules kept with the codes), but the boundary rules themselves are not, and the draft marks them [open]. Writing them needs the coding disagreements of `00-access/consolidations/S0597-S0621/GE-AUDIT-FINDINGS-ANALYSIS.md`; that is drafting work for the correction round, not a reason to drop the requirement.
-4. **What the checks show.** `check_rulebook_v16_draft.py` tests presence and structure. It verifies that every v1.5 line is kept verbatim unless the matrix declares it changed (V5, V6). It does not test that the new text is consistent with the text kept, or that it is good method; that is the independent review's task.
-5. **Stale lines are kept verbatim by design.** For example: §14's "`HANDOVER-S0597.md` … the current handover"; the header's Structure line, which describes v1.5 against v1.4; and §13's approval line for the v1.5 experiments. Correcting them is for the correction round or synchronisation, as the Principal decides.
-6. **The matrix's 161 carried rows inherit the v1.5 matrix's basis,** which was not re-verified for v1.6.
-7. **The draft text names no `00-access/` file.** The evidence is cited in the matrix only.
+1. **[P5]:** the exception is now recorded (D2; §13): series broken at activation, baselines kept, each finding tagged with the duty or check that detected it. Even so, effects inside v1.6 cannot be separated where several changes act on one figure; the detecting-duty tag reduces that limit and does not remove it. [I]
+2. **Thin evidence remains for several requirements:** RQ-04, RQ-05, RQ-06, RQ-07 and RQ-13 are the Principal's directions without failure cases; RQ-02 rests on one plant; RQ-10 on two consolidations; the RQ-09 premise is the reviewer's interpretation. Each matrix row carries its labels, with the sources' own qualifiers (review T-26).
+3. **The checks are lexical.** K25–K27 add an anchor check, an order check and content probes for the deferred requirements. They still test presence, not method; the follow-up review judges method.
+4. **Verifier placement is untested:** whether a pre-commit verifier catches what X-2's row and its next-window check did not is a hypothesis, measured by §10's settlement-edit fidelity count. [I]
+5. **The carried rows' basis** (157 rows) is the v1.5 matrix's, not re-verified for v1.6.
+6. **Independence:** the reviewers, the follow-up reviewers, the Governance Engineer and the Professor run on one model family. No other model family is available in this environment. The follow-up review uses two different models of that family (Opus and Sonnet), which is model diversity within one family, not independent model judgement ([P3]).
+7. **The draft text names no `00-access/` file;** the evidence is cited in the matrix.
 
-## 4. Proposed review commission (for the Principal's decision; nothing dispatched)
+## 4. The follow-up review
 
-Per decision §6 and execution item 9: **stop and submit.** The Governance Engineer proposes the following and dispatches nothing without the Principal's approval.
-- **Two independent reviewers**, blind to each other and to the Governance Engineer's reasoning, each told to **challenge** the draft rather than confirm it: one lane reviewer (method and governance) and one theory reviewer (research-method soundness).
-- **Files they may open:**
-  - the draft, the matrix and this report;
-  - the register and the decision sheet;
-  - `RULEBOOK-v1.5.md` and its matrix;
-  - the decision record's addendum of 2026-12-02T20:35:44Z;
-  - the drafting brief;
-  - the `00-access/` evidence files named in the matrix, which the Governance Engineer names to them (v1.5 §7).
-  - No book or corpus text.
-- **What they test:**
-  - does any v1.5 safeguard weaken;
-  - is each of the five refinements met exactly;
-  - are X-4 and X-5 bounded;
-  - is any duty or record duplicated;
-  - have RQ-11, RQ-12 or RQ-14 come in indirectly;
-  - does new text contradict text kept;
-  - questions 1–7 above.
-- **What follows:**
-  - findings with severity;
-  - disagreements kept, not merged;
-  - the Governance Engineer's correction report;
-  - then the final decision package with copy-ready approval text (decision §6, items 2–5).
+Decision §4 orders a focused adversarial re-review of the corrected provisions and of the closure of every major finding. Its commission is `RULEBOOK-v1.6-FOLLOW-UP-REVIEW-COMMISSION.md`. The original reports stay immutable, and the follow-up reports are separate records.

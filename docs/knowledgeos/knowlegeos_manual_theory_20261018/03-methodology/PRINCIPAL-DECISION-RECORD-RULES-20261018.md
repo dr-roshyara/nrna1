@@ -2071,3 +2071,124 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **The lane reviewer's agent definition** says it is used when the Professor commissions a review. This commission comes from the Principal, through the GE, as for the v1.5 rulebook reviews; the GE uses the definition's read-only role and its report form, and states the commissioning authority in the commission.
   3. **Models:** the lane reviewer runs on its defined model; the theory reviewer on its own definition. Whether the two differ in model is recorded from their definitions, not claimed as independence ([P3]).
   4. **Package:** the decision text is given as the decision record's lines for addendum 2026-12-02T20:35:44Z, not the whole record; the `00-access/` evidence files are named to the reviewers by the GE (v1.5 §7). No book or corpus text.
+
+## Addendum 2026-12-02T21:06:50Z: Rulebook v1.6 review findings decided (D1–D7); correction round and follow-up review authorised (recorded by the Governance Engineer)
+- **Principal (verbatim):** the standing instruction ("Work as Senior DDD architect and eks engineer. analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree.I follow the writing. implementation is always tdd first approach.  if you dont agree,  then write your disagreements") with the adviser's analysis and its decision text, adopted by that instruction, verbatim:
+
+  Principal Decision — Rulebook v1.6 Review Findings and Correction Authorisation
+  Date: 2026-12-02
+  Authority: Principal
+  References: RULEBOOK-v1.6-REVIEW-LANE.md, RULEBOOK-v1.6-REVIEW-THEORY.md and RULEBOOK-v1.6-REVIEW-RESPONSE-MATRIX.md
+  1. Review outcome acknowledged
+  I have reviewed the two independent review reports and the Governance Engineer's response matrix.
+  I acknowledge that:
+  - Neither reviewer identified a critical finding.
+  - Both reviewers identified material weaknesses and concluded that the draft is not ready for approval.
+  - The reviewers' findings and disagreements must remain preserved.
+  - The Governance Engineer has accepted 51 findings, accepted four in part and disputed one in part.
+  - No proposed correction has yet been applied.
+  The two reviewer reports must remain unchanged as the original review record.
+  2. Principal decisions D1–D7
+  D1 — Independent verification of settlement edits
+  I decide that settlement edits must be independently verified before the settlement is committed.
+  The verifier must be:
+  - Different from the editor.
+  - Different from the author of any adopted wording being verified.
+  This requirement applies to consolidation settlements, window settlements, theory-turn settlements, milestone reviews and planted-gap stage-2 edits.
+  The verification assignment must be explicitly defined for each settlement type.
+  The existing next-window step-2 checking position must not simply be reused as the sole verification control: the X-2 evidence shows that this position did not detect the identified defects.
+  The Governance Engineer must define the verification workflow and reconcile it with §2 step 9. The next brief's listing of previous changes must not be confused with independent verification of those changes.
+  D2 — Recorded exception to the one-change-at-a-time principle
+  I approve a recorded exception to [P5] for the v1.6 transition.
+  The exception is justified by the Principal's decision to accelerate the methodology improvement using the evidence currently available. The resulting limitation on causal attribution must be explicit.
+  The correction must:
+  - Record the exception and its rationale in §13.
+  - Declare a break in findings-based time series at v1.6 activation.
+  - Preserve the baselines from S0597–S0621 and S0622–S0647.
+  - Identify the duty or check responsible for detecting each finding.
+  - Preserve the limitations on comparing results before and after v1.6.
+  X-4 and X-5 must not start before the second v1.6 span. They must run at different consolidations.
+  Their activation still requires the separate Principal authorisation specified for each experiment.
+  D3 — Meaning of reviewer judgement independent of the qualifier tool
+  For RQ-10, the authoritative control means reviewer judgement independent of the automated qualifier tool. It does not necessarily mean that the reviewer must be a human person.
+  The draft must use wording that does not confuse independence from the tool with human-versus-AI identity.
+  The automated tool remains advisory. Its own output cannot verify its own correctness.
+  D4 — RQ-09 coding definitions
+  I require complete coding boundary rules before v1.6 can be submitted for final approval.
+  The rules must cover every coded field used in reported figures, including:
+  - Aspects.
+  - Location.
+  - Consequence.
+  - Finding class.
+  - Severity, with its definition maintained in REVIEWER-INSTRUCTIONS.md.
+  The correction must also specify:
+  - Raw agreement with counts.
+  - A chance-corrected agreement statistic where categories permit it.
+  - Whether the coding covers all items or a random sample.
+  - Blinding of the second coder to the first coder's decisions.
+  - Whether each finding receives one code or may receive multiple codes.
+  - The treatment of a single-coder result, which must be labelled unreliable.
+  - The required restart of the X-3 count when its coding definitions change.
+  The coding definitions must have one authoritative home. Do not duplicate severity definitions.
+  D5 — X-3 measurement taxonomy
+  I approve moving the X-3 classes into §10 as standing measurement codes.
+  Their existence as measurement definitions must be distinguished from the operational status of the X-3 experiment.
+  The final approval package must explicitly state whether X-3 has ended or remains operational at the time of approval. Retaining its taxonomy does not by itself authorise continuation of the experiment.
+  D6 — Professor's ten responsibilities
+  The Professor's role in §14 stands without the separate ten-responsibility list for v1.6.
+  This does not waive the requirement to operationalise the documented role.
+  The corrected §14 must state observable responsibilities and distinguish:
+  - The Professor's specialist research perspective and own checks.
+  - Independent review.
+  - Governance verification performed by the Governance Engineer.
+  The Professor's checks, records, challenges and settlements are inputs to independent review and governance verification. They do not constitute either of those controls.
+  Do not invent or reconstruct the missing ten-responsibility list.
+  D7 — Reviewer access to named 00-access/ evidence
+  I authorise a lane reviewer to open files under 00-access/ when those specific files are explicitly named in an authorised review commission.
+  This is a narrow, file-specific permission, not unrestricted access to the folder.
+  The reviewer definition must be amended accordingly. Reviewers must continue to respect the exact copy list and all other access restrictions.
+  This decision governs future authorised reviews. It does not alter the original reports or retrospectively change what reviewer L actually inspected.
+  3. Correction-round authorisation
+  I authorise the Governance Engineer to begin the correction round using the response matrix.
+  The Governance Engineer must:
+  1. Write the correction checks before applying changes.
+  2. Record D1–D7 in the appropriate Principal decision records and requirements register.
+  3. Apply the accepted and partially accepted proposals, preserving the original reviewer findings.
+  4. Implement the Principal decisions above.
+  5. Correct the draft and traceability matrix consistently.
+  6. Resolve the incomplete RQ-09 definitions before presenting the draft for approval.
+  7. Correct the X-4 and X-5 designs so that their experiments can answer their stated questions.
+  8. Correct the urgent research route and its relationship with §12b.
+  9. Preserve the evidence qualifications, provenance and unresolved uncertainty.
+  10. Ensure that no deferred requirement becomes a binding rule indirectly.
+  11. Run the new checks and all applicable existing checks.
+  12. Produce a complete correction and traceability report, identifying any reviewer proposal not implemented and the reason.
+  4. Follow-up review
+  After the correction round, commission a focused adversarial re-review of the corrected provisions and the closure of all major findings.
+  Where an independent model family is available, use it for additional challenge. If it is not available, disclose that limitation. Do not describe process independence as independent model judgement.
+  The original reports must remain immutable. Any follow-up report must be a separate record.
+  5. Required final deliverables
+  Submit:
+  - Corrected RULEBOOK-v1.6-DRAFT.md.
+  - Corrected RULEBOOK-v1.6-TRACEABILITY.tsv.
+  - Updated open-issues report.
+  - Correction checks and their results.
+  - Reviewer finding closure matrix.
+  - Updated decision and evidence records.
+  - Follow-up review report.
+  - Final approval package, including any remaining Principal decisions.
+  6. Stop boundary
+  After producing these deliverables, stop and submit them to me.
+  This decision authorises correction and the specified follow-up review only.
+  It does not approve Rulebook v1.6, authorise X-4 or X-5 to begin, authorise synchronisation, or activate v1.6.
+  Rulebook v1.5 remains authoritative. The Professor continues under v1.5 until a separate Principal activation decision.
+  Principal decision: D1–D7 decided; correction round authorised.
+
+- **Decided:** D1–D7 as above; correction round and a focused follow-up review authorised; not approval, not X-4/X-5, not synchronisation, not activation. Checks first: `checks/check_rulebook_v16_correction.py`.
+- **GE clarifications and disagreements, as applied:**
+  1. **D1 at window level adds one verifier commission per window settlement.** The workload is not measured (RQ-11 deferred). Implemented as decided; recorded as an open issue with a measure, not argued away.
+  2. **D4 severity:** its definition stays in `REVIEWER-INSTRUCTIONS.md`. Editing that file now would be synchronisation, which this decision does not authorise. The GE writes the severity boundary rule as proposed amendment text in a separate record, applied at synchronisation if approved.
+  3. **D5, X-3's status:** v1.5 approved X-3 "for the next two consolidations" (addendum 2026-12-01T22:57:21Z): S0597–S0621 and S0622–S0647, both settled. No continuation decision was found in this record. The draft states that its approved run has ended, for the Principal to confirm at approval.
+  4. **D7:** the GE amends `.claude/agents/kos-lane-reviewer.md` minimally, on this explicit decision. No other agent definition is changed.
+  5. **Follow-up review, model family:** no model outside the Claude family is available in this environment. The re-review uses the lane reviewer on Opus and the theory reviewer on Sonnet (a different model of the same family). This is disclosed; it is not independent model judgement ([P3]).
+  6. **X-5 and B-01:** the GE drops B-01 from X-5's evidence and records propagation as §2 step 8's and R3's, rather than adding a sixth criterion beyond RQ-08's approved five.

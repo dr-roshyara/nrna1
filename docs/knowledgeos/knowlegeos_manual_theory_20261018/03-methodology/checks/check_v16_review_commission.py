@@ -51,6 +51,7 @@ if '--reports' in sys.argv:
           and all(i in x for i in ids), sorted(i for i in ids if i not in x)[:10])
     check('C15 matrix keeps each reviewer\'s position; agreement marked; GE proposal separate; nothing applied',
           all(k in x for k in ['Reviewer position', 'Agreement', 'GE proposal', 'not applied']))
-    r = subprocess.run(['git', 'diff', '--quiet', '1875542cf', '--', 'RULEBOOK-v1.6-DRAFT.md', 'RULEBOOK-v1.6-TRACEABILITY.tsv'], cwd=M)
-    check('C16 draft and matrix unchanged since the commission (1875542cf)', r.returncode == 0)
+    r = subprocess.run(['git', 'diff', '--quiet', '1875542cf', '954c80874', '--', 'RULEBOOK-v1.6-DRAFT.md', 'RULEBOOK-v1.6-TRACEABILITY.tsv'], cwd=M)
+    check('C16 draft and matrix unchanged from the commission (1875542cf) to the response matrix (954c80874); the correction round '
+          '(addendum 2026-12-02T21:06:50Z) changes them afterwards', r.returncode == 0)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)

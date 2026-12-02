@@ -113,29 +113,29 @@ check('V16 RQ-11, RQ-12, RQ-14 appear only on the one line that lists them as de
 
 # --- the matrix ----------------------------------------------------------------------------------------------------
 COLS = ['id', 'kind', 'rq', 'v16_location', 'v15_ids', 'v15_lines', 'change', 'evidence', 'provenance', 'purpose',
-        'safeguard_preserved']
+        'safeguard_preserved', 'overlaps']   # overlaps restored in the correction round (review L-15)
 hdr = open(TR, encoding='utf-8').readline().rstrip('\n').split('\t') if TR.exists() else []
 check('V17 matrix columns', hdr == COLS, hdr)
 v15ids = [r['id'] for r in csv.DictReader(open(M / 'RULEBOOK-v1.5-TRACEABILITY.tsv', encoding='utf-8'), delimiter='\t')]
-carried = {r['id'] for r in rows if r.get('kind') in ('carried', 'modified')}
+carried = {r['id'] for r in rows if r.get('kind') in ('carried', 'modified', 'extended')}
 check('V18 complete: every v1.5 matrix row carried (as carried or modified)', set(v15ids) <= carried,
       sorted(set(v15ids) - carried)[:10])
-KINDS = {'carried', 'modified', 'binding', 'experiment', 'deferred', 'header'}
+KINDS = {'carried', 'modified', 'extended', 'binding', 'experiment', 'deferred', 'header'}   # extended: v1.5 text verbatim, adjacent text added (L-13, T-26)
 check('V19 every row has a kind from the fixed set and non-empty purpose and safeguard',
       rows != [] and all(r['kind'] in KINDS and r['purpose'] and r['safeguard_preserved'] for r in rows),
       [r['id'] for r in rows if not (r['kind'] in KINDS and r['purpose'] and r['safeguard_preserved'])][:10])
 marks = set(re.findall(r'\(v1\.6: (RQ-\d\d)', t))
 by_rq = {}
 for r in rows:
-    if r['kind'] in ('binding', 'experiment', 'modified'):
+    if r['kind'] in ('binding', 'experiment', 'modified', 'extended'):
         for q in re.findall(r'RQ-\d\d', r['rq']): by_rq.setdefault(q, []).append(r)
 ACC = ['RQ-01', 'RQ-02', 'RQ-04', 'RQ-05', 'RQ-06', 'RQ-07', 'RQ-09', 'RQ-10', 'RQ-13']
 check('V20 every accepted RQ (binding and experiment) has matrix rows, and every RQ marked in the draft is in the matrix',
       all(q in by_rq for q in ACC + ['RQ-03', 'RQ-08']) and marks <= set(by_rq), sorted(set(ACC + ['RQ-03', 'RQ-08']) - set(by_rq)))
-noev = [r['id'] for q in ACC + ['RQ-03', 'RQ-08'] for r in by_rq.get(q, []) if r['kind'] != 'modified'
+noev = [r['id'] for q in ACC + ['RQ-03', 'RQ-08'] for r in by_rq.get(q, []) if r['kind'] not in ('modified', 'extended')
         and not (re.search(r'\[(V|I|U)\]', r['evidence']) and r['provenance'])]
 check('V21 every new rule row carries labelled evidence and its provenance', rows != [] and not noev, noev)
-exp_kind = {q: {r['kind'] for r in by_rq.get(q, [])} - {'modified'} for q in ('RQ-03', 'RQ-08')}
+exp_kind = {q: {r['kind'] for r in by_rq.get(q, [])} - {'modified', 'extended'} for q in ('RQ-03', 'RQ-08')}
 check('V22 RQ-03 and RQ-08 rows are of kind experiment only', all(v == {'experiment'} for v in exp_kind.values()), exp_kind)
 dfr = {r['rq'] for r in rows if r['kind'] == 'deferred'}
 check('V23 RQ-11, RQ-12, RQ-14 each have one deferred row and no other', dfr == {'RQ-11', 'RQ-12', 'RQ-14'}
