@@ -51,5 +51,27 @@ check('M14 no rule-text section', not re.search(r'^#+ .*(Rule text|Proposed word
 check('M15 register revision line points to the plan', 'V15-METHODOLOGY-EVALUATION-PLAN.md' in REG.read_text())
 check('M16 R-INT-01 records that it consumes the mandate\'s assessments', 'V15-METHODOLOGY-EVALUATION-PLAN.md' in RINT.read_text())
 
+# Administrative efficiency (the Principal's addition, addendum 2026-12-02T10:48:50Z)
+check('M17 decision addendum for the efficiency addition, instruction verbatim',
+      'administrative efficiency added to the v1.5 evaluation' in d
+      and INSTR in d.split('administrative efficiency added to the v1.5 evaluation', 1)[-1])
+check('M18 deliverable H, administrative efficiency, with phase', bool(re.search(r'^\| H \|[^\n]*\| P[123] \|', t, re.M)))
+check('M19 the five value classes', all(k in t for k in
+      ['essential control', 'useful administration', 'redundant administration', 'automatable administration', 'unnecessary overhead']))
+check('M20 the eight fields per simplification', all(k in t for k in
+      ['existing requirement', 'current cost', 'purpose and protection', 'proposed simplification',
+       'expected benefit', 'risk introduced', 'safeguards retained', 'route']))
+check('M21 performer axis kept apart from the capability model', 'performer axis' in t and 'AI intellectual work' in t
+      and 'machine work' in t and 'human governance' in t)
+check('M22 reuses the measurement plan classes and the traceability origins',
+      'MEASUREMENT-PLAN-S0597-S0621.md' in t and 'RULEBOOK-v1.5-TRACEABILITY.tsv' in t)
+check('M23 tool reliability stated for every automation proposal', 'measured error rate' in t)
+check('M24 the GE\'s own records are in scope', 'governance records' in t and 'GE' in t)
+check('M25 measured and estimated kept apart', 'measured' in t and 'estimated' in t)
+check('M26 no simplification of the running method', 'no simplification of the running method' in t)
+reg = REG.read_text()
+check('M27 register: efficiency attached to RQ-11, not a new row', 'RQ-11' in reg and 'performer axis' in reg
+      and not re.search(r'\| RQ-1[5-9] \|', reg))
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

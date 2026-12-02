@@ -19,7 +19,15 @@
 7. **"Maximum defensible knowledge"** (the mandate's final question) cannot be shown: completeness is OQ-1, open, and the mandate's own constraint 9 says so. **Applied:** the answer is "adequate / partly adequate / not adequate for …", supported by lower bounds and named cases, never a claim of maximum.
 8. **Sequencing.** Deliverables C and D rest on the handover's tasks 1–4 (spot-check, X-2 case analysis, workload and X-1, X-3 evaluation), none of them done yet. **Applied:** only phase 1 (documentary) now, as the adviser advises. The spot-check stays first: its report is evidence for C.
 
-Everything else in the mandate is agreed and planned below.
+**On the administrative-efficiency addition (mandate §14; addendum 2026-12-02T10:48:50Z):**
+
+9. **The question is already asked.** `MEASUREMENT-PLAN-S0597-S0621.md` §2 classes every stage as intellectual, verification or procedural, and its §3 item 3 asks for avoidable overhead. Register **RQ-11** ("procedural work may be displacing intellectual research", test only) is the same requirement. **Applied:** H consumes the stage classes and the workload figures. The register carries H's results under RQ-11, with no new row. The five value classes (§5a) are a second axis, per requirement, not a second taxonomy of stages.
+10. **The AI / machine / human split is a performer axis, not a new direction.** [I] It says who should do a piece of work: AI intellectual work, machine work or human governance. It is orthogonal to the capability model (§2), which says what the work achieves, so it is kept apart from it. The Principal decided direction A; this split is the adviser's refinement of it. It is recorded as the hypothesis H tests under RQ-11, not as a decided v1.6 direction.
+11. **"Automate deterministic checks" has a measured cost in this lane.** [V] The qualifier tool's Part A produced 59 false alarms in 63 dispositions (RQ-10). The quote check misses house-form quotes (C166 window notes). `close_source.py` miscounts branch-only sources. The Edit tool trims trailing tabs in TSVs. Disposing of false alarms spends AI tokens. **Applied:** every automation proposal states the tool's **measured error rate** (or "not measured") and the cost of disposing of its output.
+12. **The governance records are in scope too, not only the Professor's method.** [V] The decision record is 267 KB, `.claude/CONTEXT.md` 645 KB and `MEMORY.md` 237 KB. The session-start hook injects only a truncated preview of them. **Applied:** H also assesses the GE's and the lane's governance records (handovers, CONTEXT entries, session logs, the decision record's form), under the same five classes.
+13. **Costs may be estimated only.** Tokens per stage need the sessions' usage fields. [U] The GE's access to the Professor's transcripts is not yet shown (measurement plan, sources). **Applied:** every cost is labelled measured or estimated, with its method. Where neither exists, the field says "not measured".
+
+Everything else in the mandate and its §14 is agreed and planned below. In particular, there is **no simplification of the running method**: every simplification is a recommendation to the Principal.
 
 ## 2. One capability model (R-INT-01 §1b, extended)
 
@@ -61,6 +69,7 @@ The running span's records are read only after their windows settle, and nothing
 | E | Gap ranking over the v1.6 register: each gap with its rule or absence, case, capability, consequence, grade (demonstrated / probable / hypothetical), class (§5) and remedy route | A–D | P3 |
 | F | Recommendations for the register: each marked mandatory requirement, optional technique, verification or evaluation requirement, reviewer instructions, tooling, experimental hypothesis, or rejected | E | P3 |
 | G | Principal decision package: the decisions, options, evidence and consequences; proposed experiments (§1 item 6) for approval only | E, F | P3 |
+| H | Administrative efficiency assessment (mandate §14): inventory of administrative requirements in v1.5, the reviewer instructions, the tools and the governance records, each with its origin (`RULEBOOK-v1.5-TRACEABILITY.tsv`), value class and performer (§5a) in P1; costs from the measurement plan's stage figures in P2; simplifications with the eight fields in P3, feeding E, F and G | rulebook, traceability, reviewer instructions, tool records, governance records; measurement plan, STAGE-EVENTS | P1 |
 
 **Completion conditions.** P1: A and B's documentary column written, each claim traced to a section. P2: C and D written once the spot-check report, the X-2 case analysis, the workload figures and the X-3 evaluation exist (or the Principal decides to proceed without one, recorded). P3: E–G, then the register revisions proposed, applied only under its update rule. All deliverables go in one report, `V15-METHODOLOGY-EVALUATION.md`, one section per deliverable.
 
@@ -71,11 +80,19 @@ The running span's records are read only after their windows settle, and nothing
 - **Gap kind** as in the extraction plan §3: execution, verification, normative.
 - [P] **Self-correction** is assessed against the mandate's seven-step cycle. Each step is marked present in v1.5 (section), present in practice (case), or absent. No new step is recommended without the problem it solves.
 
+## 5a. Administrative efficiency (Deliverable H; fixed before the evidence)
+
+- **Value class of each administrative requirement:** **essential control** (protects quality, provenance, verification or governance) · **useful administration** (of value, could be simplified) · **redundant administration** (duplicates an existing control or record) · **automatable administration** (deterministic work a tool can do) · **unnecessary overhead** (no demonstrated value). The protection a requirement gives is established first, from its origin in the traceability file and the failure it was introduced against. Token cost alone never justifies removal.
+- **Performer axis** (§1 item 10, a hypothesis under RQ-11): **AI intellectual work** (understanding, discovery, reasoning, analysis, integration) · **machine work** (formats, references, counts, missing fields, generated reports) · **human governance** (method changes, important disputes, Principal decisions). Each requirement is marked with the performer that does it now and the one that should.
+- **Eight fields per proposed simplification:** existing requirement · current cost (measured or estimated, with the method) · purpose and protection · proposed simplification · expected benefit · risk introduced · safeguards retained · route (v1.6 rule change, reviewer instructions, tooling, or documentation).
+- **Safeguards never traded:** source fidelity · provenance · qualifiers and uncertainty · important evidence · independent verification where justified · correction history · decision traceability · the Principal's authority.
+- **Ordering:** proposals that lower overhead and keep or improve quality come first; a shorter procedure that weakens a safeguard is reported as a trade-off, never as a saving.
+
 ## 6. Progress
 
 | Phase | State | Note |
 |---|---|---|
-| P1 documentary (A, B documentary) | not started | may start; after the spot-check commission's correction, which comes first |
+| P1 documentary (A, B documentary, H inventory) | not started | may start; after the spot-check commission's correction, which comes first |
 | P2 evidence (C, D) | waiting | handover §3 items 1–4 |
 | P3 synthesis (E, F, G) | waiting | P2 |
 
@@ -88,3 +105,4 @@ Completeness of any reconstruction (OQ-1) · that a weakness lies in the method 
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-02 | Opened | The Principal's mandate (addendum 2026-12-02T10:46:18Z) |
+| 2026-12-02 | Administrative efficiency added: §1 items 9–13, Deliverable H, §5a | The Principal's addition (addendum 2026-12-02T10:48:50Z) |
