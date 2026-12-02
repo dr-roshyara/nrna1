@@ -14,3 +14,8 @@ step1	dispatch W1 (blind inventory, S0629–S0630), after the draft commits 7331
 step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha 88ce9343…)	2026-12-02T10:12:48Z
 step2	brief W1 generated after C171 settled (304615835), corrected by hand; renamed BRIEF-W1-STEP2.md	2026-12-02T10:15:36Z
 step2	dispatch W1 (same reviewer as step 1), after the brief commit 86ec861a3	2026-12-02T10:15:55Z
+step2	W1 review report saved verbatim (REVIEW-REPORT-W1.md, sha 8236a769…; 20 findings, 8 high)	2026-12-02T10:21:29Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:23:01Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:23:28Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:24:08Z
+settle	SETTLEMENT.md written; §8.166 v2 settled	2026-12-02T10:24:24Z
