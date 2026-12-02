@@ -1,0 +1,41 @@
+n	window	finding	settled_class	severity	responsibility	location	consequence	aspects
+1	C162	W-01	home misapplied or source narrowed	high	D	claims	verdict changed	PI DR
+2	C162	W-03	other (extraction item missing from a consulted source)	high	D	claims	content added	SU
+3	C162	W-05	home misapplied	normal	D	claims	verdict changed	PI SU
+4	C162	W-10	other (extraction item missing)	normal	D	claims	content added	SU
+5	C163	W-04	home misapplied or source narrowed	normal	D	claims	verdict changed	PI SU
+6	C163	W-05	missed home	normal	D	tail (.4–.6)	home added/corrected	PI
+7	C163	W-08	missed home	normal	D	claims	home added/corrected	PI
+8	C163	W-09	other (contribution unassessed)	normal	D	claims	home added/corrected	SU PI
+9	C164	W1-01	other (anchors)	high	P	anchors/quotations	fidelity only	EV AE
+10	C164	W1-03	dropped qualifier	normal	D	claims	scope or qualifier	EV
+11	C164	W1-10	missed home	normal	D	claims	home added/corrected	PI
+12	C164	W1-18	other (Ded scope)	normal	D	claims	scope or qualifier	DR SU
+13	C164	W1-20	other (X-2)	normal	S	records	none (record/tag)	AE
+14	C164	W2-02	home misapplied or source narrowed	high	D	claims	verdict changed	PI SU
+15	C164	W2-11	missed home	normal	D	claims	home added/corrected	PI
+16	C164	W2-13	other (re-read)	normal	R	records	none (record/tag)	AE SU
+17	C164	W2-15	other (Ded premise)	normal	D	claims	scope or qualifier	DR
+18	C164	W2-16	other (role tag)	normal	D	role tags	none (record/tag)	PI
+19	C165	W1-10	home misapplied	normal	D	tail (.4–.6)	scope or qualifier	PI SU
+20	C165	W1-11	other (open question)	normal	D	tail (.4–.6)	content added	PI
+21	C165	W1-15	other (administration)	normal	O	records	none (record/tag)	AE
+22	C165	W1-17	dropped qualifier (home's)	normal	D	claims	lineage or standing	EV PI
+23	C166	W1-08	other (fidelity)	normal	D	tail (.4–.6)	fidelity only	SU EV
+24	C166	W1-12	missed home	normal	D	claims	home added/corrected	PI
+25	C166	W1-14	other (unhomed not recorded)	normal	D	tail (.4–.6)	content added	PI SU
+26	C166	W1-15	other (TODO/W10)	normal	R	records	none (record/tag)	AE PI
+27	C166	W1-16	other (role tag)	normal	D	role tags	none (record/tag)	PI
+28	C167	W1-09	home misapplied	normal	D	claims	content added	PI SU
+29	C167	W1-16	other (open question)	normal	D	tail (.4–.6)	content added	PI
+30	C167	W1-21	other (quote fidelity)	normal	D	anchors/quotations	fidelity only	EV
+31	C167	W1-22	other (ubiquitous language)	normal	D	claims	fidelity only	PI SU
+32	C167	W2-02	missed home	high	D	claims	content added	PI
+33	C167	W2-03	home misapplied	high	O	claims	home added/corrected	PI SU
+34	C167	W2-10	home misapplied	normal	D	claims	home added/corrected	PI SU
+35	C167	W2-20	other (administration)	normal	O	records	none (record/tag)	AE
+36	C168	W1-03	missed home; dropped qualifier	normal	D	claims	home added/corrected	PI EV
+37	C168	W1-05	overstated lineage	normal	D	claims	lineage or standing	EV
+38	C168	W1-06	other (mapping)	normal	D	claims	fidelity only	SU EV
+39	C168	W1-08	home misapplied	normal	D	claims	home added/corrected	PI SU
+40	C168	W1-13	other (lineage)	normal	D	reconstruction/coverage	lineage or standing	EV

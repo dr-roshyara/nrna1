@@ -45,6 +45,29 @@ assert '**before**' in RB and '**before**' in RI, 'Part B order no longer stated
 assert 'hand-found drops' in RB, 'Part B record no longer stated'
 assert re.search(r'every review brief lists them as changed theory, \*\*in full\*\*', RB), '§2 step 9 changed'
 assert 'the next brief only after the current window settles' in RB, 'W9 changed'
+# Step 1 (REVIEWER-INSTRUCTIONS "Step 1"): a ranked list, its length, its categories.
+STEP1 = RI.split('## Step 1:')[1].split('\n## ')[0]
+S1_CATS = re.findall(r'^- ([^\n]+);?$', STEP1, re.M)
+S1_CATS = [c.rstrip(';.') for c in S1_CATS]
+assert len(S1_CATS) >= 10 and 'concepts and definitions' in S1_CATS, 'step-1 categories changed; the test needs updating'
+assert '**ranked list**' in STEP1 and 'about 10–15 lines per source' in STEP1 and 'at most one short cross-source table' in STEP1
+# Step 2 (REVIEWER-INSTRUCTIONS "Step 2"): the marks and the finding types.
+STEP2 = RI.split('## Step 2:')[1].split('\n## ')[0]
+MARKS = re.findall(r'^- \*\*([A-Z ]+):?\*\*', STEP2, re.M)
+assert set(MARKS) >= {'COVERED', 'MISSING', 'DISTORTED', 'CONTRADICTED', 'OPEN', 'JUSTIFIABLY EXCLUDED'}, MARKS
+FTYPES = re.findall(r'^- \*\*(theory defect|theory omission|source defect):\*\*', STEP2, re.M)
+assert len(FTYPES) == 3, FTYPES
+# Report parts (REVIEWER-INSTRUCTIONS "Report").
+REPORT = RI.split('## Report')[1].split('\n## ')[0]
+PARTS = re.findall(r'^\d\. \*\*([^*]+?)\*\*', REPORT, re.M)
+PARTS = [p.rstrip(',.:') for p in PARTS]
+assert len(PARTS) == 6, PARTS
+VERDICTS = re.findall(r'^- \*\*(VALIDATED|INVALID|PROVISIONAL):\*\*', RI, re.M)
+assert len(VERDICTS) == 3
+assert 'the step-2 reviewer checks each restatement call against the blind inventory' in RB, '§2 step 3a item 5 changed'
+assert 'the falsification and challenge records (§2 step 2)' in RB, '§6.1 changed'
+assert '**Refutation adequacy:**' in RI and 'judge **every** candidate R2 lists' in RI and 'A reference to a claim that does not exist' in RI
+assert 'Deliver each report once, directly through the hand-back' in RI
 
 # 1. C168, reviewer W1: a v1.5 window after an overlap (W9).
 out = SCR / 'test-window-briefs-C168'
@@ -66,6 +89,12 @@ check('| S0621 |' in s1 and '| 80 |' in s1, 'step 1: source row or its line coun
 check(f'Rulebook v1.5 §3, skim only a purely operational source: {SKIM}' in s1, 'step 1: skim rule not as §3 states it')
 check('§2 step 1a' in s1, 'step 1: the extraction list (§2 step 1a) is not named as the reference')
 check('c168-w1-' in s1, 'step 1: scratch prefix not derived')
+check('ranked' in s1 and 'most important first' in s1, 'step 1: the inventory is not asked for as a ranked list')
+check('about 10–15 lines per source' in s1, 'step 1: the length (about 10–15 lines per source) missing')
+check('at most one short cross-source table' in s1, 'step 1: the cross-source table limit missing')
+for c in S1_CATS:
+    check(c in s1, f'step 1: inventory category missing: {c!r}')
+check('[I]' in s1, 'step 1: [I] for own judgements missing')
 # step 2: object and changed theory
 check('C168 W1 REVIEW REPORT' in s2, 'step 2: report header not derived')
 check('STEP1-INVENTORY-W1.md' in s2 and 'SHA256-STEP1-W1.txt' in s2, 'step 2: reviewer-named inventory files missing')
@@ -90,6 +119,25 @@ check(re.search(r'by hand \*\*before\*\* reading', s2) is not None, 'step 2: Par
 check('hand-found drops the tool also found' in s2, 'step 2: Part B record of hand-found drops missing')
 check('§6.4' in s2, 'step 2: Part B and the checklist not tied to §6.4')
 check('(C1–C2; §8.162.3 by source)' in s2, 'step 2: claim range not derived')
+# step 2: the REVIEWER-INSTRUCTIONS duties, each named in the brief
+for m in MARKS:
+    check(f'**{m}**' in s2, f'step 2: completeness mark missing: {m}')
+for t in FTYPES:
+    check(t in s2, f'step 2: finding type missing: {t!r}')
+check('restatement call' in s2 and 'inventory' in s2 and '§2 step 3a' in s2,
+      'step 2: restatement calls not checked against the inventory (§2 step 3a item 5)')
+check('challenge record' in s2 and '§2 step 2' in s2, 'step 2: falsification and challenge records (§6.1) not asked for')
+check('refutation adequacy' in s2.lower() and 'proof-step table' in s2, 'step 2: refutation adequacy not asked for')
+check('every candidate' in s2 and 'R2' in s2, 'step 2: R2 not judged candidate by candidate')
+check('claim that does not exist' in s2, 'step 2: references to missing claims not asked for')
+check('new topic or fork' in s2, 'step 2: new topics and forks not asked for')
+for v in VERDICTS:
+    check(v in s2, f'step 2: concept verdict missing: {v}')
+check('critical' in s2, 'step 2: severity scale lacks critical')
+for p in PARTS:
+    check(p.lower() in s2.lower(), f'step 2: report part missing: {p!r}')
+check('1,200 words' in s2, 'step 2: report length missing')
+check('once' in s2 and 'hand-back' in s2, 'step 2: delivery once through the hand-back missing')
 # copy list: fresh from the current book
 cl = (out / 'COPY-LIST-STEP2.txt').read_text().splitlines()
 sec = next((W / '06-theory/manuscript/chapter_08').glob('08.162-*.md')).relative_to(W.parents[2]).as_posix()

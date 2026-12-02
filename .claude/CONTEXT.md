@@ -6,7 +6,13 @@
 - **Findings for the gate:** `06-theory/HANDOVER-S0622.md` §4 (15 items: concatenated-read anchor offsets; Q and QC tool limits; `window_briefs.py` still v1.4; stale copy lists; drafts repeating defects of a window still in review; R3 corrections to settled text; role-criteria gap; T8-07 unhomed).
 - **Opened (2026-12-02):** briefs in `06-theory/manuscript/review/CONSOLIDATION-S0597-S0621/` (SCOPE, REVIEWER-NOTE, commissions A, B, C, C2, D, D2, G, H, integration; C3-TERMS, 13 terms); rotation Ch. 2 and Ch. 3 (fourth cycle); `08.SUMMARY.md` row and block 12, the counts line at S0621 and the rotation row written before the freeze.
 - **The Principal's direction (2026-12-02), done:** integration commission corrected (task 14a, unhomed entries per A4; check 16 widened: per confirmed defect in settlement-edited text caught / missed / no row, and the rows' workload; checks 15–19 approved); `tmp/tools/window_briefs.py` made v1.5-compliant, test first (`test_window_briefs.py`, read from RULEBOOK-v1.5 and REVIEWER-INSTRUCTIONS; W9 refusal; `--reviewer`); window-findings analysis (169 against 100) in `00-access/consolidations/S0597-S0621/WINDOW-FINDINGS-ANALYSIS.md`, for the settlement proposal.
-- **Next:** the Governance Engineer checks the corrected briefs (G1–G8) and builds `BOOK-UNDER-REVIEW/`; the Principal authorises the start and decides X-1's continuation. No reviewer is dispatched before that; no source is read before the consolidation settles. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0622.md`.
+- **The Principal's second instruction (2026-12-02), done:**
+  - the generator's second round, test first with RED (36) then GREEN, recorded in `00-access/consolidations/S0597-S0621/BRIEF-GENERATOR-VERIFICATION.md`;
+  - the analysis extended with responsibility, aspects, length and reviewer arrangements;
+  - integration check 20, a blind classification sample, with the codes held in `00-access/` until the report is saved;
+  - 14a widened to unhomed contributions;
+  - check 16 checked against the X-2 record itself.
+- **Next:** the Governance Engineer checks the material (G1–G8, including `CLASSIFICATION-SAMPLE.md`) and builds `BOOK-UNDER-REVIEW/`; the Principal authorises the start and decides X-1's continuation. No reviewer is dispatched before that; no source is read before the consolidation settles. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0622.md`.
 
 ## 📍 UPDATE (2026-12-01, late, KnowledgeOS manual theory): consolidation S0571–S0596 SETTLED; gate 0 of 25; reading resumes at S0597 in a fresh session (superseded by the entry above)
 

@@ -1,6 +1,6 @@
 # Consolidation S0597–S0621: analysis of the window-review findings (the Professor; before the settlement proposal)
 
-*2026-12-02. Asked by the Principal's direction of 2026-12-02 (decision record): "prepare the analysis of the span's 169 window-review findings by type, severity, confirmation, source location and theoretical consequence, compared with C157–C161's 100 and accounting for source composition and review scope". Placed in `00-access/`, which no reviewer of this consolidation may open; it is input to the settlement proposal, not to the reviews. Counts only: no causal claim, no rule or experiment change proposed. The coded rows are in `FINDINGS-CODED.tsv` beside this file.*
+*2026-12-02. Asked by the Principal's direction of 2026-12-02 (decision record): "prepare the analysis of the span's 169 window-review findings by type, severity, confirmation, source location and theoretical consequence, compared with C157–C161's 100 and accounting for source composition and review scope". Placed in `00-access/`, which no reviewer of this consolidation may open; it is input to the settlement proposal, not to the reviews. Extended under the Principal's later instruction of the same day, which added responsibility, six aspects, source length and reviewer arrangements, and an integration-review check of a sample of the coding: "Raw counts are not quality scores." Counts only: no causal claim, no rule or experiment change proposed. The coded rows are in `FINDINGS-CODED.tsv` beside this file.*
 
 ## 1. Data and method
 
@@ -28,6 +28,23 @@
   - none (record or tag).
 
   The first five are called **theory-changing** below.
+- **Responsibility.** Where the defect arose, coded by hand:
+  - **D:** the window's draft text;
+  - **R:** the Professor's window records (WINDOW-NOTES, W10-DEPENDENCY, STAGE-EVENTS, TODO rows, header pointers);
+  - **S:** an earlier settlement's edit or its X-2 row;
+  - **O:** draft text that was right when written but outdated by a settlement made during drafting (W9 overlap);
+  - **P:** a reading or tool process (the concatenated reads that offset anchors).
+
+  This is the origin of the defect, not the person to blame. Every row's author is the Professor, except P, where the cause is a process.
+- **Aspects.** Several are coded where several apply:
+  - **SU:** source understanding and extraction;
+  - **RA:** reconstruction of arguments and relationships;
+  - **DR:** derivation and reasoning;
+  - **PI:** placement and integration (homes, mapping, roles, open-question routing);
+  - **EV:** epistemic verification (qualifiers, status, standing, lineage evidence, quotation and anchor fidelity);
+  - **AE:** administrative execution.
+
+  The coding starts from a default per type (MH → PI; HM → PI and SU; DQ, OL → EV; ROLE → PI; ADM → AE). Every "other" row (74) and 21 rows of the other types were coded from the finding text.
 - **The coding and its limit.**
   - I fixed the scheme before coding. A rule coder was tried first and checked against a blind hand sample of 40 rows. It agreed on 26 of 40 locations and 32 of 40 consequences, so it was rejected, and all 269 rows were coded by hand.
   - There is a single coder and no second-coder agreement figure. Location and consequence are therefore judgements [I]; type is a record for B and a judgement for A.
@@ -121,6 +138,38 @@
 - **MH:** mostly home added in both spans (A 15, B 22).
 - **DQ:** scope or qualifier in both spans (A 6, B 21).
 
+**Responsibility** (unique):
+
+| | A | B |
+|---|---|---|
+| D, draft text | 87 | 136 |
+| R, window records | 11 | 6 |
+| S, earlier settlement edit or X-2 row | 1 | 6 |
+| O, outdated by a settlement during drafting (W9) | 0 | 9 |
+| P, reading or tool process | 0 | 2 |
+
+- **O rows:** 9, in C164, C165, C167 and C168, three of them high (C167 W2-03, W2-05, W2-06).
+  - The settlement record says six of C167's seven highs repeated defects that C165 had just corrected. My coding marks three as O, because only those name the settled correction in their text.
+  - The other three are coded D, so the O count is a lower bound.
+- **S rows:** 6, of which 5 are window reviewers checking X-2 rows (C163 W-17, C164 W1-19, W1-20, W2-19, C165 W1-16) and one is a dropped label in an X-2 row (C168 W1-17).
+- **P rows:** 2, both the anchor offsets at C164.
+
+**Aspects** (unique; a finding counts under every aspect it has):
+
+| Aspect | A (n=99) | B (n=159) | High, A | High, B |
+|---|---|---|---|---|
+| SU source understanding and extraction | 32 (32%) | 53 (33%) | 6 | 10 |
+| RA reconstruction of arguments and relationships | 7 (7%) | 9 (6%) | 1 | 0 |
+| DR derivation and reasoning | 10 (10%) | 10 (6%) | 3 | 4 |
+| PI placement and integration | 55 (56%) | 88 (55%) | 15 | 20 |
+| EV epistemic verification | 18 (18%) | 51 (32%) | 5 | 10 |
+| AE administrative execution | 12 (12%) | 18 (11%) | 0 | 2 |
+| more than one aspect | 35 | 69 | | |
+
+- **Change between the spans:** the only large shift is EV, from 18% to 32%. It is carried by dropped qualifiers (25), and by the quotation, status and lineage findings among the "other" rows (13).
+- **Stable shares:** PI and SU hold their share; RA and DR are small in both spans.
+- **Reconstruction findings:** RA counts only findings of a connection missed or broken. Extraction omissions found against the inventory count as SU and RA together (B: 7 rows).
+
 ## 4. Composition and review scope
 
 **Source composition.** The two spans differ in what was read, so the raw rate per source line is not comparable.
@@ -137,6 +186,36 @@
 - **Per review:** findings stay within 14–21 in every window, whatever the source length (80 to 3,734 lines).
 
 Taken together, the counts are consistent with a per-review yield that depends little on how much source was read. That is a description of the counts [I]. It does not show whether the long windows held fewer defects or had defects left unfound. This consolidation's findings on A's and B's text are the only evidence that could separate the two, and only in part.
+
+**Source length** (both spans together, unique findings; bands by window source lines):
+
+| Band | Windows | Source lines | Reviews | Findings | Per 1,000 source lines | Per review | EV share | PI share |
+|---|---|---|---|---|---|---|---|---|
+| under 500 | C162, C163, C165, C168 | 1,108 | 4 | 66 | 59.6 | 16.5 | 38% | 56% |
+| 500–1,500 | C161, C164, C166 | 2,570 | 5 | 86 | 33.5 | 17.2 | 28% | 49% |
+| over 1,500 | C157–C160, C167 | 13,282 | 6 | 106 | 8.0 | 17.7 | 19% | 60% |
+
+The rate per source line falls by a factor of about seven from the short band to the long one, while findings per review hardly move (16.5 to 17.7). The long band holds all of A's analyses windows and one of B's, so length and span are not separable here.
+
+**Reviewer arrangements:**
+
+| | Windows | Reviews | Findings (unique) | Per review | Per 1,000 source lines |
+|---|---|---|---|---|---|
+| A, one reviewer | C157–C160 | 4 | 72 | 18.0 | 6.3 |
+| A, two reviewers | C161 | 2 | 27 | 13.5 | 35.6 |
+| B, one reviewer | C162, C163, C165, C166, C168 | 5 | 87 | 17.4 | 47.0 |
+| B, two reviewers | C164, C167 | 4 | 72 | 18.0 | 25.3 |
+
+- **Paired windows, per reviewer:**
+
+  | Window | W1 findings | W2 findings | W1 high | W2 high | Settled as one defect |
+  |---|---|---|---|---|---|
+  | C161 | 13 | 15 | 1 | 5 | 1 |
+  | C164 | 20 | 20 | 2 | 5 | 2 |
+  | C167 | 22 | 20 | 1 | 6 | 8 |
+
+- **Overlap:** a second reader added almost a full second set of findings; the two sets overlapped in 1, 2 and 8 findings.
+- **High severity:** in all three windows the second reader rated more findings high. The record here does not say whether this comes from the reader, the model, the half of the sources each read, or severity calibration [I].
 
 **Review scope (what changed between A and B, all at once).**
 1. **Rules.** B was read under Rulebook v1.5 (from C162 on).
@@ -172,7 +251,12 @@ These are inputs to the settlement proposal, not proposals in themselves.
    The integration's check 7 (K12) and check 8 (the checklist) already ask for these classes. A recurrence there, in settled text, would be the evidence that window settlement is not catching them.
 2. **The source-rate difference is not evidence of better or worse drafting.** Compare by kind, and by review; never by span.
 3. **For X-3 and X-2:** this analysis tags no reconstruction misses and checks no settlement-edit rows; integration tasks 10 and 16 do. 30 findings (A 17, B 13) are reconstruction or coverage findings at window level. They are the rows to compare with the X-3 tags when those arrive.
-4. **Limits:**
+4. **The integration reviewer's check of the coding:**
+   - Integration check 20 has the integration reviewer code a random stratified sample of 40 of B's unique findings, blind (seed 20261202; C162 4, C163 4, C164 10, C165 4, C166 5, C167 8, C168 5).
+   - My codes for those 40 are in `CLASSIFICATION-SAMPLE-PROFESSOR.tsv`. They are given to the integration reviewer, with `CLASSIFICATION-CHECK-FOLLOWUP.md`, only after its report is saved.
+   - The agreement counts per field will qualify every table above. Until then, every code here is a single coder's judgement.
+5. **Raw counts are not quality scores.** A window with more findings was not drafted worse. Its sources, its reviewers and its review duties differ.
+6. **Limits:**
    - one coder;
    - A's types after the fact;
    - confirmation only at window settlement;
