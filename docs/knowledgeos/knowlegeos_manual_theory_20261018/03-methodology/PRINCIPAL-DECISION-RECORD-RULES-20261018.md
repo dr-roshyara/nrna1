@@ -2583,3 +2583,101 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   5. **NEW-1, NEW-2, NEW-14** are not corrected now; the open-issues file records them as due at the X-4 and X-5 approval lines.
   6. **The coding test** is not prepared in this round: its set does not exist until the S0651 consolidation settles. Its commission is written, checks first, before stop 2.
   7. **The verifier** is one kos-lane-reviewer in a fresh subagent context, loading the current definition and only the files its commission names. Anything it rejects, or leaves open, goes to the Principal.
+
+## Addendum 2026-12-02T22:42:39Z: C193 resumption and consolidation preparation (decision to the Professor; recorded by the Governance Engineer)
+- **Principal (verbatim):** "professor has got this prompt:" — the decision as the Professor received it:
+
+  # Principal Decision – C193 Resumption and S0651–S0684 Consolidation Preparation
+
+  **Decision:** A fresh reviewer must repeat C193 steps 1 and 2. The previous interrupted review is not accepted as evidence. The Professor remains at the consolidation gate and must not proceed to S0685.
+
+  ## 1. C193 review
+
+  I authorise a fresh reviewer to repeat both step 1 and step 2 for C193 (§8.187).
+
+  Requirements:
+
+  - Use the existing C193 source set, original brief and copy list.
+  - Begin from the settled C192 state.
+  - Follow Rulebook v1.5 and the current `REVIEWER-INSTRUCTIONS.md`.
+  - Do not use the interrupted reviewer's partial work as accepted findings or evidence.
+  - Preserve the new review report verbatim.
+  - Record its SHA256.
+  - The reviewer must be independent of the author of the reconstruction being reviewed.
+  - Verify every finding against the source and its home before applying it.
+
+  The original interrupted review may remain in the audit record as an interrupted execution, but must not be represented as a completed review.
+
+  ## 2. C193 settlement
+
+  After the new step-1 and step-2 reports are available, follow Rulebook v1.5 §3 and the existing C193 settlement brief.
+
+  Complete all required steps:
+
+  1. Receive and save the review report verbatim.
+  2. Verify every finding against its source and home.
+  3. Apply accepted corrections.
+  4. Perform R3.
+  5. Check that no later section cites unsettled §8.187.
+  6. Complete X-2 rows and `CHECK-REPORT-SETTLEMENT`.
+  7. Complete `SETTLEMENT.md`.
+  8. Mark the WINDOW-NOTES as settled.
+  9. Update the change log, index, map and STAGE rows.
+  10. Commit the completed settlement.
+
+  Do not skip a step or mark C193 settled while a required verification remains incomplete.
+
+  ## 3. Consolidation S0651–S0684
+
+  After C193 has been fully settled, submit the proposed consolidation commission to the Principal.
+
+  Do not start consolidation before the Principal authorises it.
+
+  The consolidation must cover the complete authorised span S0651–S0684, including all settled windows C186–C193.
+
+  Do not read S0685 or beyond without a separate Principal authorisation.
+
+  ## 4. Principal decisions and unresolved matters
+
+  Do not decide the following matters independently:
+
+  - The topic of §8.178.
+  - The warrant fork (§8.106 C2; T9-20).
+  - The S0393 removal fork (§8.175 C2).
+  - THEORY-MAP L268.
+  - T8-09(a), T9-04 and T10-11.
+  - The status of S0681, which is absent from both the allowed and excluded lists.
+
+  Preserve these as open Principal decisions and identify any that directly block the consolidation.
+
+  Do not silently expand the research scope to resolve them.
+
+  ## 5. Methodology and authority
+
+  Rulebook v1.5 remains authoritative.
+
+  The Professor must not change the reading methodology, alter v1.5, implement v1.6, or introduce new research scope.
+
+  The GE must not contact the Professor directly. Any cross-role instruction or decision is relayed by the Principal.
+
+  ## 6. Handover and stopping condition
+
+  After C193 settlement, provide a complete evidence-based settlement report and stop.
+
+  The report must distinguish:
+
+  - Completed and verified work.
+  - Findings accepted and applied.
+  - Findings rejected or unresolved.
+  - Outstanding Principal decisions.
+  - Any procedural interruption or limitation.
+
+  Do not begin consolidation until separately commissioned by the Principal.
+
+  **This decision authorises C193 resumption and settlement only. It does not authorise S0651–S0684 consolidation, reading beyond S0684, v1.6 activation or any expansion of research scope.**
+
+- **Decided:** a fresh reviewer repeats C193 steps 1 and 2; the interrupted review is not evidence; C193 is settled under v1.5 §3; the consolidation of S0651–S0684 is proposed to the Principal after C193's settlement and starts only on the Principal's separate commission; nothing beyond S0684; the open questions stay with the Principal. Recorded by the GE, who does not contact the Professor.
+- **GE notes, for the Principal** (recorded after issue; the decision is unchanged by them):
+  1. **§1, "use the existing … original brief and copy list"** and a fresh step 1: the existing step-2 brief (`a051edb5c`) was built after the interrupted reviewer's own blind inventory. A fresh reviewer makes its own inventory first, so its step-2 brief must be built on that inventory, as the Professor's handover proposed ("repeats steps 1 and 2 under new briefs"); and the interrupted reviewer's partial output must be on no copy list. The GE proposed this addition before issue; it was not included. If the Professor reads §1 literally, the new step 2 may rest on a brief written for another reviewer's inventory [I]. The Principal may relay a clarification.
+  2. **Timing [U]:** if the usage limit is account-wide, no fresh reviewer runs before 2026-12-06 11:00 Europe/Berlin.
+  3. **Dependency with Rulebook v1.6:** the §10 coding test needs the S0651 consolidation's findings to arise only after the fourth-round corrections are verified (decision 2026-12-02T22:19:11Z §2: rules settled before the new set is coded; the fourth-round text proposes the same in its §5). This decision leaves the consolidation's commission to the Principal (§3), so that order can still be kept; the fourth-round decision is not yet issued.
