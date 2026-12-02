@@ -12,3 +12,8 @@ step2	brief W1 generated after C172 settled (0ed5094de), corrected by hand; rena
 step2	dispatch W1 (same reviewer as step 1), after the brief commit 2fb32580c	2026-12-02T10:24:40Z
 step2	W1 stopped by the Professor at a usage limit before hand-back; to be resumed (same reviewer, same brief)	2026-12-02T10:25:36Z
 step2	W1 resumed (same reviewer, same brief)	2026-12-02T10:35:47Z
+step2	W1 review report saved verbatim (REVIEW-REPORT-W1.md, sha 1ac4f6a3…; 13 findings, 3 high)	2026-12-02T10:39:17Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:40:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:40:56Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:41:44Z
+settle	SETTLEMENT.md written; §8.167 v2 settled	2026-12-02T10:41:44Z
