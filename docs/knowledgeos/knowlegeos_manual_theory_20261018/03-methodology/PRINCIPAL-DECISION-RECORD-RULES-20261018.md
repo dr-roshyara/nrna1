@@ -2690,3 +2690,147 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **The rule version under test is frozen [V]:** the draft and the proposed amendments are unchanged since `2e5189244` (the third-round corrections, verified in `RULEBOOK-v1.6-VERIFICATION-3.md`). sha256 of `RULEBOOK-v1.6-DRAFT.md`: 0fefdbe9fa7c360dd8b6fc3277383a5f13ac66c6c24dad00401b4b5294a57819; of `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`: ff1e3d6f4864c3664159e66ce05f6c8f367c60776ed7a5207df87ccf63e5c469. The coding test's commission cites these, so the coders code against a fixed text even if a fourth round later changes the draft.
   3. **Known defects of the tested version:** V3-1, V3-2, V3-3 and V3-8 (`RULEBOOK-v1.6-VERIFICATION-3.md`) lie in the §10 text under test. The test will measure the rules with those defects; its report names them, so that low agreement on those fields is not read as a fault of the coders.
   4. **The consolidation's design:** the message commissions "the consolidation" and does not name the rotation, review design or budget that the Professor's proposed commission (`ccef212f6`) left to the Principal. Whether the Professor reads this as approving its proposal as written is the Professor's reading [U].
+
+## Addendum 2026-12-02T23:07:18Z: Rulebook v1.6 fourth correction round and synchronisation preparation authorised; not approval (recorded by the Governance Engineer)
+- **Principal (verbatim):** answered the GE's question "Do you issue it now?" with "Issue as written (Recommended)". The text issued, as the adviser proposed it:
+
+  Principal Decision — Fourth Correction Round and Synchronisation Preparation
+  I authorise:
+  1. The fourth correction round under the previously prepared Decision 1, incorporating GE's three-point addition and excluding the obsolete consolidation timing gate.
+  2. Preparation of synchronisation for Rulebook v1.6, checks first. No changes are to be applied before my approval.
+  The fourth correction round and synchronisation preparation may proceed in parallel with the Professor's already commissioned consolidation of S0651–S0684 under v1.5.
+
+  The coding test will use the frozen third-round rulebook text and amendments, as already recorded. The fourth-round corrections must not alter that test baseline.
+
+  The Professor's consolidation commission remains unchanged. It must be completed under v1.5.
+
+  The target is for v1.6 to govern S0685 onward, subject to my review of the coding-test results, approval of v1.6, completion of synchronisation, and a separate activation decision.
+
+  This decision does not approve, synchronise or activate v1.6.
+
+  GE must record this decision verbatim with the UTC timestamp, state any disagreement before acting, write checks before corrections, and stop at the authorised submission points. Anything outside this scope requires a separate decision.
+
+- **"The previously prepared Decision 1"**, which this decision incorporates (the adviser's text, as given to the Principal in this session):
+
+  # Principal Decision — Fourth v1.6 Correction Round
+
+  **Date:** 2026-12-02\
+  **To:** Governance Engineer (GE)\
+  **Status:** Authorised, subject to the scope and conditions below
+
+  ## 1. Authorisation
+
+  I authorise one fourth, narrowly scoped correction round for the v1.6 draft.
+
+  The purpose is to resolve the outstanding findings from the third correction round and complete the operational definitions and verification requirements necessary for the planned §10 coding test.
+
+  This authorisation does not approve Rulebook v1.6, synchronise it, or activate it. Rulebook v1.5 remains authoritative. The Professor continues the S-Series work under v1.5.
+
+  ## 2. Scope of corrections
+
+  The correction round is limited to:
+
+  - NEW-4, NEW-6, NEW-7 and NEW-13;
+  - V3-1 through V3-9;
+  - the associated defects and inadequate checks identified in the third-round report;
+  - strengthening checks N3, N6, N8 and N12 so that they verify correctness and substantive requirements, not merely the presence of text.
+
+  The corrections must address the findings as reported, including:
+
+  1. Correcting the four inaccurate ownership assignments and recording the correct accountable roles.
+  2. Providing a complete and verifiable failure path where a revised rejection reason remains unsupported. If GE cannot resolve the finding within the authorised scope, it must be returned to me.
+  3. Completing the detection-order and duty-recording requirements, including cases where A7 does not apply.
+  4. Completing §10's operational definitions, including first-detector ordering, agreement statistics, classification rules, reviewer classification obligations, coder responsibilities, reconciliation, and treatment of unresolved differences.
+  5. Correcting the missing-reconstruction locus classification and its relationship to the standing measurement codes.
+  6. Updating the stale open-issues record to reflect:
+     - X-2 has ended as an experiment;
+     - the operational column continues as v1.5 working practice until any separately authorised v1.6 transition;
+     - the corrected counts are 156 and 12;
+     - the revised §10 definitions have not yet been tested.
+  7. Completing the reconciliation procedure, including who conducts it, what evidence each coder receives, whether and how the first coder may recode, who commissions the second coder, and which headline agreement figure is reported.
+
+  All corrections to §10 that could influence the coding test must be completed before the S0651–S0684 consolidation findings exist.
+
+  ## 3. S0651 coding-test constraints
+
+  The S0651–S0684 consolidation findings are to be used as the clean dataset for the §10 coding test.
+
+  The coders must be separately commissioned and blind to each other's coding. They must report initial agreement, reconciliation, and unresolved differences separately.
+
+  The test must use the revised severity coding, including the proposed A6 boundaries, without silently lowering the critical grade or narrowing the critical conditions.
+
+  The following measures must be explicitly reported as untestable on this dataset where applicable:
+
+  - detected by;
+  - Part B;
+  - first-detector attribution.
+
+  These findings were produced under v1.5, before the v1.6 detection duties and change-traceability requirements existed. The test must not present them as evidence that those v1.6 duties were successfully performed.
+
+  S/O testing may use only specifically identified change-log records if I separately grant the coders access to those records. No broad access to the change-log corpus or other restricted material is authorised by this decision.
+
+  The coding test must report its limitations. It must not be presented as proof of completeness or as causal evidence that v1.6 improves the method.
+
+  ## 4. Verification
+
+  GE must:
+
+  1. Write the verification checks before making corrections.
+  2. Ensure each check tests the substantive claim and the relevant evidence, not merely the presence of a field, heading, or sentence.
+  3. Complete the corrections within the scope authorised above.
+  4. Commission exactly one fresh independent verifier for this correction round.
+  5. Ensure the verifier is not the editor, is not the author of adopted wording, and has not reviewed the same scope whose findings drive the corrections.
+  6. Preserve the verifier's report verbatim and record its SHA-256 hash.
+  7. Submit the complete correction-round report, verification report, check results, and any unresolved findings to me.
+
+  Any finding that remains unresolved, disputed, or only partly resolved must be returned to me. GE must not resolve it by silently changing its classification or scope.
+
+  There is no authorisation for a second verifier in this correction round.
+
+  ## 5. Consolidation gate and sequencing
+
+  The consolidation of S0651–S0684 is commissioned only after the fourth-round verification report has been submitted to me.
+
+  C193 must also be fully settled before the S0651–S0684 consolidation is commissioned.
+
+  The consolidation requires a separate commission from me. This decision does not itself commission the Professor to begin consolidation.
+
+  All §10 corrections and their verification must be completed before the consolidation findings exist. No post-consolidation alteration of the coding definitions may be treated as part of this test without a separate decision and an explicit account of its effect on test validity.
+
+  ## 6. Boundaries
+
+  This decision does not authorise:
+
+  - expansion beyond the findings and corrections listed in this decision;
+  - changes to Rulebook v1.5;
+  - synchronisation or activation of Rulebook v1.6;
+  - commencement of X-4 or X-5;
+  - claims that workload has been measured;
+  - claims that the revised §10 coding rules have already been validated;
+  - changes to the Professor's current commission or authority;
+  - consolidation before the gates in Section 5 are met.
+
+  Anything outside this scope requires a separate decision from me.
+
+  ## 7. Reporting and stop condition
+
+  GE must record this decision verbatim with its UTC timestamp and state any disagreement before acting.
+
+  If GE identifies a contradiction, an infeasible requirement, or a matter that cannot be resolved within this scope, it must stop and return the matter to me.
+
+  The correction round ends with submission of the complete report and independent verification evidence. GE must then stop and await my further decision.
+
+  **This decision authorises the fourth correction round only. It does not approve v1.6 or authorise consolidation.**
+
+- **"GE's three-point addition"**, which this decision incorporates (the GE's proposed text, as given to the Principal):
+
+  Addition: (a) a check that can test only consistency with cited rule text is reported as such; a claim is closed only when the verifier also confirms it, otherwise it is reported as unverified. (b) If a change-log or settlement record I grant for S and O carries recorded codes, the GE reports this before the test and does not edit the evidence. (c) The S0651–S0684 review reports are on no copy list of this round.
+
+- **Decided:** the fourth correction round (Decision 1 with the addition), without Decision 1's consolidation timing gate (its §5), which is obsolete since the consolidation of S0651–S0684 was commissioned at 2026-12-02T23:01:39Z; and synchronisation preparation for v1.6, checks first, nothing applied before approval. Both may run in parallel with the Professor's consolidation under v1.5. The S0651 coding test uses the frozen third-round text and amendments; this round must not alter that baseline. Target: v1.6 governs S0685 onward, subject to the coding-test results, approval, synchronisation and a separate activation decision. Not approval, not synchronisation, not activation. Checks first: `checks/check_rulebook_v16_correction4.py`.
+- **GE clarifications, before implementing** (no disagreement with the decision):
+  1. **The frozen baseline is kept as files:** the draft will change in this round, so the GE makes byte-identical copies of the third-round draft and amendments (`RULEBOOK-v1.6-S0651-TEST-BASELINE-DRAFT.md`, `-AMENDMENTS.md`; sha256 as recorded at 2026-12-02T23:01:39Z) before any change. The coding test's coders read the copies, not the working draft; reviewers may not use git history.
+  2. **"Excluding the obsolete consolidation timing gate"** removes Decision 1 §5. Decision 1 §2's last sentence ("All corrections to §10 that could influence the coding test must be completed before the S0651–S0684 consolidation findings exist") is equally obsolete for the same reason, since the test now uses the frozen baseline. Addition (c) is kept, though it now protects nothing the test depends on.
+  3. **Decision 1 §3, "The test must use the revised severity coding, including the proposed A6 boundaries":** read as A6 as it stands in the frozen baseline.
+  4. **Check strength (addition (a)):** the round's checks are labelled [exact] or [consistent]. A [consistent] check shows that the text agrees with a rule line it cites, by an authority table the GE wrote; such a claim is closed only when the verifier confirms it. Otherwise it is reported as unverified.
+  5. **Synchronisation preparation** produces proposals in separate files only: no edit to `REVIEWER-INSTRUCTIONS.md`, the brief template, the tools or the start-gate check. It follows the fourth round, so that it rests on the corrected text, and is submitted with the fourth-round package, marked as unverified drafts. The round's one verifier verifies the round; the drafts are reviewed at approval.
+  6. **The submission point** is Decision 1 §7: after the corrections and their verification. The GE then stops.
