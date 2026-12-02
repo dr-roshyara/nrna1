@@ -1,0 +1,5 @@
+w10	W10 record written	2026-12-02T20:29:48Z
+read	S0654, S0655, S0656 closed full	2026-12-02T20:30:10Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:34:36Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:35:14Z
+draft	WINDOW-NOTES written; anchor check 63, 0 misses	2026-12-02T20:35:14Z
