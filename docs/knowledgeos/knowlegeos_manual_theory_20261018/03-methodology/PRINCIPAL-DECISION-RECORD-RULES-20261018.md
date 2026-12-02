@@ -1824,3 +1824,7 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 ## Addendum 2026-12-02T15:09:41Z: how the GE reports to the Principal (recorded by the Governance Engineer)
 - **Principal (verbatim):** "when you communicate you should communicate with me in business language and write me exact thing."
 - **Decided:** the GE's replies to the Principal are in plain business language, lead with what the Principal must do, and give the exact text to send or the exact choice to make. Internal codes are explained or left out; the standing labels [V] [I] [U] [P] and the closing EKS line stay.
+
+## Addendum 2026-12-02T15:10:52Z: the open point on the decision record closed; no note to the Professor (recorded by the Governance Engineer)
+- **Principal (verbatim):** "i havent opened it but i have already informed you what I provided to professor. professor is still working"
+- **Recorded:** the Principal gave the Professor only the prompt. The Professor's line "authorised in the decision record" matches the prompt's own item 1 ("I have reviewed and authorise the findings"; "decision record, addendum …"); there is no evidence the Professor opened the decision record. The open point [U] of addendum 15:06:20Z is closed on that basis. The GE's draft note (do not open the decision record; stop before reviewers until the copy is checked) is **not sent**: the Professor is working, and the prompt's item 2 already says the Governance Engineer builds and verifies the copy.
