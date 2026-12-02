@@ -1,0 +1,41 @@
+# Assessment: expert-led corpus research and theory development (for the Principal's decision)
+
+| Field | Value |
+|---|---|
+| Status | **Assessment by the Governance Engineer, 2026-12-02**, of the adviser's proposed direction "Expert-Led Corpus Research, Knowledge Development and Theoretical Integration" and its account of the Professor's role, which the Principal follows. **Nothing is sent to the Professor and nothing in Rulebook v1.5 changes until the Principal decides.** The current consolidation is unaffected |
+| Labels | **[V]** checked · **[I]** interpretation · **[P]** proposed |
+
+## 1. What the direction asks, and what already exists
+
+| Element of the direction | Already in force | Gap |
+|---|---|---|
+| The Professor as researcher, not proofreader | Rulebook v1.5 §1, the Principal's statement of 2026-10-19 ("formulate concepts, expose assumptions, derive relationships and laws, test boundaries, consider rival explanations, attempt to refute"); the clarification of 2026-12-02 [V] | none in the text; a gap in practice [I] |
+| Corpus first; whole source; reconstruction | §2 step 1a; clarification | none |
+| Challenge, alternatives, derivations, labelled | §2 step 2 (challenge by type), §4 labels, §5 forks | none |
+| Required disciplines named | §2 step 2, method record "only where a method materially shapes a conclusion" [V] | none, if kept light |
+| Deep multidisciplinary development | §12b theory turns (a question, up to 8 sources read whole, three reviewers) [V] | **used rarely**; not linked to reading |
+| Implementation investigation in the book | **conflicts with §4 (W7):** implementation ideas go to `07-implementation-ideas/IDEAS-LOG.md`, never cited, not reviewed [V] | **normative**: needs a rule decision |
+| Independent expert review | lane reviewers; §7 forbids corpus or book text to outside services [V] | none, if read as lane reviewers |
+| New theoretical homes | §2 step 1b unhomed; `BOOK-OUTLINE.md`; new chapters by the Principal | none |
+
+## 2. The main design question: depth everywhere, or depth where it matters
+
+About 2,170 allowed sources remain [V, the read log]. Full expert-led development on every source would multiply the time per source many times over, and much of the corpus repeats earlier material (§2 step 3a). The method already has two modes: **reading** for coverage and faithful reconstruction, and **theory turns** for deep development of a question (§12b). The direction is best realised by **connecting them** [P]:
+
+1. **Reading** reconstructs every source (§2 step 1a) and **flags development candidates**: a contribution that could yield a stronger principle, derivation, model or method, with one line on why and which discipline it needs (in the chapter's `TODO.md`, as for unhomed entries).
+2. At each consolidation, the Professor proposes a **development agenda** from the flagged candidates, ranked by significance; the Principal chooses.
+3. **Theory turns** carry the deep work: expert-led investigation, alternatives, derivations, feasibility where relevant, labelled results, three reviewers. Their deliverable scales with significance; the 10-part record of the direction fits a turn, not every source.
+
+This keeps coverage moving, puts depth where it pays, and makes theory turns the Professor's main research instrument rather than a rarity.
+
+## 3. Other points
+
+- **Implementation:** decide whether feasibility analysis (algorithms, architectures, verification requirements) may enter the book as labelled theory (Hyp, Int), or stays in the ideas log. GE recommendation: feasibility analysis that bears on the theory's claims enters, labelled and reviewed; implementation designs stay in the ideas log. Writing code is outside this lane.
+- **Workload, the likely cause of the drift [I]:** under v1.5 the window reviews raised 169 findings in seven windows; settling them takes much of the Professor's effort. The S0597–S0621 workload measurement (`MEASUREMENT-PLAN-S0597-S0621.md`) will show how much time went into research. A direction alone does not change time allocation.
+- **Measures of success:** knowledge developed and integrated, not findings settled. Candidate measures for R-INT-01: development candidates flagged and resolved; theory-turn results validated at consolidation; X-3 misses per span.
+
+## 4. Decisions for the Principal
+
+- **(a)** Adopt the direction as adapted in §2: reading flags development candidates; consolidations propose a development agenda; theory turns carry the deep, expert-led work. A direction from the next span, plus one amendment for §4 (W7) on implementation feasibility (§3). **GE recommendation.**
+- **(b)** Adopt the direction as written (deep development on every source); expect a large drop in coverage pace; amend W7.
+- **(c)** Defer to R-INT-01.
