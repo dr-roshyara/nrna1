@@ -1847,3 +1847,21 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. **A record, not a reading instruction.** The file changes no tool: the reading order, the allowed list and the never-open list stay as they are. Whether "included" should make any file readable is the Principal's to say.
   2. **The 14 copies add nothing to read.** Each is identical, byte for byte, to a source already read in full; reading it again would count one text twice.
   3. **The 6 never-open sources** are listed because they are F-series files; listing them does not lift the 2026-10-25 decision.
+
+## Addendum 2026-12-02T20:16:45Z: settlement proposal S0622–S0647 approved; answers Q1–Q9 (recorded by the Governance Engineer)
+- **Principal (verbatim):** "sent", the text sent to the Professor being the GE's draft, verbatim:
+
+  I approve the settlement proposal for S0622–S0647 (0567d6547) as written. Proceed with stage 2, Parts 1–3 in sequence, as in your §11. My answers to your questions:
+  Q1: No rule change now. Record it for the Governance Engineer and carry it.
+  Q2: Keep the filenames of §8.172 and §8.175 and record the point.
+  Q3: Reword BOOK-OUTLINE L220 as you propose ("the second dispatched on a different model (dispatch record; not verified)").
+  Q4: Use your counting rule: 146 and 133, recounted at stage 2.
+  Q5: Carry your finding 10 to the consolidation whose scope holds §8.104–§8.105. Do not settle it unreviewed.
+  Q6: Record the Ch. 4–5 concept verdicts as "one reviewer; not re-adjudicated by the integration", and carry them.
+  Q7: Add one Ch. 4 TODO row for map L488, L501 and L503 as open pointers.
+  Q8: Keep the X-2 rows at this settlement, unchanged in form.
+  Q9: X-1 continues: the next span starts in a fresh session. Reading resumes at S0651 only after this settlement is complete and committed and you have written the handover. Stop after the handover.
+  Commit only your own files; leave the shared session log uncommitted, as you did.
+
+- **Recorded [V] before sending:** proposal sha256 `1cf3c610…5c284e` matches `SHA256-SETTLEMENT-PROPOSAL.txt`; TRACEABILITY.tsv 110 rows (89 APPLY, 13 APPLY-MODIFIED, 3 QUESTION, 5 REJECTED); the working book unchanged since the freeze `4293ca241`.
+- **For the evaluation (C1):** B4, sent as probable, is confirmed a defect by the Professor against source and home; its cause stays probable.
