@@ -8,6 +8,7 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportLease;
 use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
 use App\Contexts\Organisation\Application\Import\Ports\LockRelease;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Domain\Import\RunState;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 
@@ -54,14 +55,15 @@ final readonly class ImportRunLifecycle
         return LockedRun::ran($value, $interrupted, $release);
     }
 
-    public function open(ImportLease $lease, RunState $state, ?string $reason): string
+    /** Slice 4.3 (D-479): every opened run names its importer and cited part; `RunInputs` has already validated them. */
+    public function open(ImportLease $lease, RunState $state, ?string $reason, RunInputs $inputs): string
     {
         if (!$state->opensRun()) {
             throw new \InvalidArgumentException("A run opens only as running or refused, not {$state->value}.");
         }
         self::assertReason($state, $reason);
 
-        return $this->lock->protect($lease, fn (): string => $this->runs->open($lease->organisation, $lease->package, $state, $reason));
+        return $this->lock->protect($lease, fn (): string => $this->runs->open($lease->organisation, $lease->package, $state, $reason, $inputs));
     }
 
     public function end(ImportLease $lease, string $run, RunState $to, ?string $reason): bool

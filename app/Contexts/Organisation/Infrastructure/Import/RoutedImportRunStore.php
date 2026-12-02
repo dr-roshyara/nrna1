@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Contexts\Organisation\Infrastructure\Import;
 
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Domain\Import\RunState;
 use App\Contexts\Platform\Infrastructure\Published\RoutedOrganisationConnection;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
@@ -24,9 +25,9 @@ final class RoutedImportRunStore implements ImportRunStore
         return $this->on($organisation)->interruptStale($organisation, $package);
     }
 
-    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason): string
+    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason, RunInputs $inputs): string
     {
-        return $this->on($organisation)->open($organisation, $package, $state, $reason);
+        return $this->on($organisation)->open($organisation, $package, $state, $reason, $inputs);
     }
 
     public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool

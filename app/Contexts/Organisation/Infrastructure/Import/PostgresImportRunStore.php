@@ -8,6 +8,7 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportRunRecord;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
 use App\Contexts\Organisation\Application\Import\Ports\ImportStoreIntegrityFailure;
 use App\Contexts\Organisation\Application\Import\Ports\ImportStoreUnavailable;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Domain\Import\RunState;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use Illuminate\Database\Connection;
@@ -37,12 +38,19 @@ final class PostgresImportRunStore implements ImportRunStore
         ));
     }
 
-    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason): string
+    /**
+     * Slice 4.3 (D-479; migration 500500): the run names its importer and cited part; the database's trigger requires
+     * all three and its CHECK applies the run-input rule. S5S3F-6: the `INSERT … RETURNING` is read on the WRITE
+     * connection (`useReadPdo: false`); inside `protect` Laravel already used it, so this changes no behaviour.
+     */
+    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason, RunInputs $inputs): string
     {
         return $this->write(fn (): string => (string) $this->db->selectOne(
-            "INSERT INTO org_import_runs (organisation_id, package, state, reason, ended_at)
-             VALUES (?, ?, ?, ?, CASE WHEN ? = 'running' THEN NULL ELSE clock_timestamp() END) RETURNING run_id",
-            [$organisation->value(), $package, $state->value, $reason, $state->value],
+            "INSERT INTO org_import_runs (organisation_id, package, state, reason, ended_at, importer, resolution_ref, part_ref)
+             VALUES (?, ?, ?, ?, CASE WHEN ? = 'running' THEN NULL ELSE clock_timestamp() END, ?, ?, ?) RETURNING run_id",
+            [$organisation->value(), $package, $state->value, $reason, $state->value,
+                $inputs->importer->value(), $inputs->resolutionRef, $inputs->partRef],
+            useReadPdo: false,
         )->run_id);
     }
 

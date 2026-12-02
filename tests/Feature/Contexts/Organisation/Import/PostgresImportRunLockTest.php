@@ -11,6 +11,7 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportLease;
 use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
 use App\Contexts\Organisation\Application\Import\Ports\ImportLockLost;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
 use App\Contexts\Organisation\Application\Import\Ports\LockRelease;
 use App\Contexts\Organisation\Domain\Import\RunState;
@@ -21,6 +22,7 @@ use App\Contexts\Platform\Domain\DatabaseLocator;
 use App\Contexts\Platform\Infrastructure\OrganisationContext;
 use App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation;
 use App\Contexts\Platform\Infrastructure\Published\RoutedOrganisationConnection;
+use App\Contexts\Shared\Domain\ValueObjects\ActorId;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Events\QueryExecuted;
@@ -112,6 +114,12 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
     private function lifecycle(): ImportRunLifecycle
     {
         return app(ImportRunLifecycle::class);
+    }
+
+    /** Slice 4.3 (D-479): every opened run names its importer and cited part; these tests do not depend on the values. */
+    private static function inputs(): RunInputs
+    {
+        return new RunInputs(ActorId::fromString('importer-1'), 'res-a', 'p-att');
     }
 
     /** The plan's key (§6.2), computed here from the namespace text — independently of the adapter. $organisation is used AS GIVEN. */
@@ -209,7 +217,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lock = app(ImportLock::class);
         $lease = $lock->acquire(self::org(self::A), 'pkg-1');
         $seen = $lock->protect($lease, fn () => [$this->pidOf($this->db(self::A)), $this->db(self::A)->transactionLevel(),
-            app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null)]);
+            app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs())]);
 
         self::assertSame($this->holders($this->expectedKey(self::A, 'pkg-1')), [$seen[0]], 'the writing backend is the lock holder');
         self::assertSame(1, $seen[1], 'inside exactly one transaction');
@@ -235,7 +243,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lease = $lock->acquire(self::org(self::A), 'pkg-1');
         $lock->release($lease);
         try {
-            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null));
+            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs()));
             self::fail('a released lease authorised a write');
         } catch (ImportLockLost) {
         }
@@ -249,7 +257,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $this->terminate($this->pidOf($this->db(self::A)));
 
         try {
-            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null));
+            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs()));
             self::fail('a protected write ran after the session that held the lock was lost');
         } catch (ImportLockLost) {
         }
@@ -275,7 +283,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
 
         $classified = null;
         try {
-            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null));
+            $lock->protect($lease, fn () => app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs()));
             self::fail('the write ran after the session died');
         } catch (\Throwable $e) {
             $classified = app(FailureClassifier::class)->classify($e);
@@ -326,7 +334,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lease = $lock->acquire(self::org(self::A), 'pkg-1');
         try {
             $lock->protect($lease, function () {
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
                 $this->db(self::A)->select('SELECT * FROM s5_no_such_table');
             });
             self::fail('the error was swallowed');
@@ -357,7 +365,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
     public function test_a_concurrent_run_of_the_same_package_is_refused_and_records_nothing(): void
     {
         $result = $this->lifecycle()->underLock(self::org(self::A), 'pkg-1', function (ImportLease $lease) {
-            $run = $this->lifecycle()->open($lease, RunState::Running, null);
+            $run = $this->lifecycle()->open($lease, RunState::Running, null, self::inputs());
             $second = $this->lifecycleTwo()->underLock(self::org(self::A), 'pkg-1', fn () => self::fail('two runs executed concurrently'));
             self::assertFalse($second->acquired);
             self::assertSame('run-in-progress', $second->refusal);
@@ -377,7 +385,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
     {
         try {
             $this->lifecycle()->underLock(self::org(self::A), 'pkg-1', function (ImportLease $lease) {
-                $this->lifecycle()->open($lease, RunState::Running, null);
+                $this->lifecycle()->open($lease, RunState::Running, null, self::inputs());
                 throw new \DomainException('the run failed');
             });
             self::fail('the exception was swallowed');
@@ -393,11 +401,11 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lockTwo = $this->lockTwo();
         $leaseTwo = $lockTwo->acquire(self::org(self::A), 'pkg-1');
         $lifecycleTwo = new ImportRunLifecycle($lockTwo, new RoutedImportRunStore($this->routedTo($this->processTwo())));
-        $crashed = $lifecycleTwo->open($leaseTwo, RunState::Running, null);
+        $crashed = $lifecycleTwo->open($leaseTwo, RunState::Running, null, self::inputs());
         $this->terminate($this->pidOf($this->processTwo()));
 
         $result = $this->lifecycle()->underLock(self::org(self::A), 'pkg-1', function (ImportLease $lease) {
-            return $this->lifecycle()->open($lease, RunState::Running, null);
+            return $this->lifecycle()->open($lease, RunState::Running, null, self::inputs());
         });
         self::assertSame(1, $result->interrupted);
 
@@ -417,10 +425,10 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
     public function test_ending_a_run_is_compare_and_set_from_running(): void
     {
         $this->lifecycle()->underLock(self::org(self::A), 'pkg-1', function (ImportLease $lease) {
-            $run = $this->lifecycle()->open($lease, RunState::Running, null);
+            $run = $this->lifecycle()->open($lease, RunState::Running, null, self::inputs());
             self::assertTrue($this->lifecycle()->end($lease, $run, RunState::Failed, 'own-store-failure'));
             self::assertFalse($this->lifecycle()->end($lease, $run, RunState::Completed, null), 'a second end finds no running run');
-            $refused = $this->lifecycle()->open($lease, RunState::Refused, 'package-integrity');
+            $refused = $this->lifecycle()->open($lease, RunState::Refused, 'package-integrity', self::inputs());
             self::assertFalse($this->lifecycle()->end($lease, $refused, RunState::Completed, null));
         });
         $runs = app(ImportRunStore::class)->runs(self::org(self::A), 'pkg-1');
@@ -436,7 +444,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lockTwo = $this->lockTwo();
         $leaseTwo = $lockTwo->acquire(self::org(self::A), 'pkg-2');
         $runOfPkg2 = (new ImportRunLifecycle($lockTwo, new RoutedImportRunStore($this->routedTo($this->processTwo()))))
-            ->open($leaseTwo, RunState::Running, null);
+            ->open($leaseTwo, RunState::Running, null, self::inputs());
 
         $leaseOne = app(ImportLock::class)->acquire(self::org(self::A), 'pkg-1');
         self::assertFalse($this->lifecycle()->end($leaseOne, $runOfPkg2, RunState::Completed, null), "pkg-1's lock ended pkg-2's run");
@@ -469,7 +477,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         try {
             $lock->protect($lease, function () {
                 $this->db(self::A)->beginTransaction();
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
             });
             self::fail('an operation that left a nested transaction open was reported as a protected success');
         } catch (\LogicException $e) {
@@ -492,7 +500,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
             $lock->protect($lease, function () {
                 $this->db(self::A)->commit();
                 $this->db(self::A)->beginTransaction();
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
             });
             self::fail('commit, begin, write was reported as a protected success');
         } catch (\LogicException $e) {
@@ -516,7 +524,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
                 $this->db(self::A)->commit();
                 $this->terminate($pid);
                 $this->db(self::A)->beginTransaction();   // Laravel reconnects silently: a new backend, no lock
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
             });
             self::fail('a write on a reconnected backend without the lock was reported as a protected success');
         } catch (\LogicException $e) {
@@ -537,7 +545,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $lease = $lock->acquire(self::org(self::A), 'pkg-1');
         try {
             $lock->protect($lease, function () {
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
                 $this->db(self::A)->commit();
             });
             self::fail('an operation that committed by itself was reported as a protected success');
@@ -562,7 +570,7 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         try {
             $lock->protect($lease, function () use (&$ran) {
                 $ran = true;
-                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null);
+                app(ImportRunStore::class)->open(self::org(self::A), 'pkg-1', RunState::Running, null, self::inputs());
             });
             self::fail('an errored proof authorised the operation');
         } catch (ImportLockLost $e) {
@@ -638,12 +646,13 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
     public function test_the_database_keeps_run_history_append_only_and_allows_only_the_planned_transitions(): void
     {
         $db = $this->db(self::A);
-        $insert = 'INSERT INTO org_import_runs (organisation_id, package, state, reason, ended_at) VALUES (?, ?, ?, ?, ?)';
-        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'completed', null, '2026-11-30 10:00:00+00'], 'P0001', 'opens only as running or refused');
-        $this->assertRefusedByDatabase($db, $insert, [self::A, 'no-such-package', 'running', null, null], '23503', 'org_import_runs_package_fk');
-        $db->insert($insert, [self::A, 'pkg-1', 'running', null, null]);
-        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'running', null, null], '23505', 'org_import_runs_one_running');
-        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'refused', null, '2026-11-30 10:00:00+00'], '23514', 'org_import_runs_reason');
+        // slice 4.3 (D-479; plan §G "Step 3 regression"): every row now names its three inputs (500500); codes and messages unchanged
+        $insert = 'INSERT INTO org_import_runs (organisation_id, package, state, reason, ended_at, importer, resolution_ref, part_ref) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
+        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'completed', null, '2026-11-30 10:00:00+00', 'importer-1', 'res-a', 'p-att'], 'P0001', 'opens only as running or refused');
+        $this->assertRefusedByDatabase($db, $insert, [self::A, 'no-such-package', 'running', null, null, 'importer-1', 'res-a', 'p-att'], '23503', 'org_import_runs_package_fk');
+        $db->insert($insert, [self::A, 'pkg-1', 'running', null, null, 'importer-1', 'res-a', 'p-att']);
+        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'running', null, null, 'importer-1', 'res-a', 'p-att'], '23505', 'org_import_runs_one_running');
+        $this->assertRefusedByDatabase($db, $insert, [self::A, 'pkg-1', 'refused', null, '2026-11-30 10:00:00+00', 'importer-1', 'res-a', 'p-att'], '23514', 'org_import_runs_reason');
 
         $db->update("UPDATE org_import_runs SET state = 'completed', ended_at = clock_timestamp() WHERE package = 'pkg-1'");
         $this->assertRefusedByDatabase($db, "UPDATE org_import_runs SET state = 'running', ended_at = NULL", [], 'P0001', 'leaves only the running state');

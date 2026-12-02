@@ -16,8 +16,11 @@ interface ImportRunStore
     /** Marks every `running` run of the package `interrupted` (its process is gone: the caller holds the lock). */
     public function interruptStale(TenantId $organisation, string $package): int;
 
-    /** Opens a run as `running` or `refused`; returns its id. */
-    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason): string;
+    /**
+     * Opens a run as `running` or `refused`, naming its importer and cited part (slice 4.3, D-479; migration 500500);
+     * returns its id. The inputs are written, not read back: `runs()` does not return them (S4R-12).
+     */
+    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason, RunInputs $inputs): string;
 
     /**
      * Compare-and-set: true only if the run belongs to THIS package and was still `running`, and now is $to. A run of

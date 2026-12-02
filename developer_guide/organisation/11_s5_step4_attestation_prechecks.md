@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. Slice 4.3 has a readiness review (READY WITH CONDITIONS) but is **not authorised**; 4.4–4.5 are not authorised. Their sections are added when they land. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), awaiting independent review; 4.4–4.5 are not authorised. Their sections are added when they land. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -138,4 +138,63 @@ if ($refusal === null) {
 - Never let a `consistent` list override Governance's `conflicting` verdict, or the reverse.
 - Keep the order inside `dates` (calendar → reference date → effect): the test pins it.
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §G, §H 4.1–4.2 · D-473 (G1, G4, G6, G7), D-474, D-475 (slice 4.1), D-476 (slice 4.2), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18, 19, 20.
+## Slice 4.3: the run's inputs (`RunInputs`, migration 500500)
+
+### Purpose
+Every run now records **who imported** (the importer, an opaque `ActorId`) and **which attested part it cites** (resolutionRef, partRef), as D-460 (c) required. A refused pre-check (slice 4.4) can thereby be recorded with its evidence. Runs opened before 500500 keep NULL inputs and are still recovered.
+
+| Layer | Type / file | Role |
+|---|---|---|
+| Application (Ports) | `Application/Import/Ports/RunInputs` | the three inputs; the ONE PHP home of the run-input rule |
+| Application | `ImportRunLifecycle::open(…, RunInputs)` | passes them into `protect` |
+| Ports / Infrastructure | `ImportRunStore::open(…, RunInputs)`; `RoutedImportRunStore`; `PostgresImportRunStore` | writes them with the run |
+| Database | `2026_12_02_500500_add_run_inputs_to_organisation_import_runs` | three columns, the never-NULL CHECK, the trigger's INSERT and UPDATE rules |
+
+### Design decisions (plan §C, §D; D-473 G2a/G2b)
+- **One rule, two dialects.**
+  - PHP: `preg_match('/[^ \t\n\x0B\f\r]/u', $v) === 1 && !str_contains($v, "\0")`.
+  - SQL: `~ '[^ \t\n\v\f\r]'` in a **standard string** inside a nowdoc.
+  - It has to be `\x0B` in PHP (PCRE's `\v` is vertical whitespace) and **never an E-string** in SQL (there `\v` is the letter v).
+- **The never-NULL CHECK** admits exactly two shapes: all three NULL (legacy rows), or all three present and non-blank. It can never evaluate to NULL.
+- **The trigger:**
+  - INSERT checks the state first, then requires the three inputs (P0001 "a new run names its importer and cited part").
+  - UPDATE adds the inputs to the identity rule with the exact comparison `(NEW.x IS NULL) <> (OLD.x IS NULL) OR NEW.x <> OLD.x`, so NULL never becomes `''` and a value never becomes NULL, while NULL → NULL passes.
+- **Exceptions (readiness F4):** `RunInputs` refuses with `\InvalidArgumentException`. The importer is also an `ActorId`, which refuses `''`, the whitespace-only values and `"\0"` first (`\DomainException`). Only `"\f"`, `"\xFF"` and `"a\0b"` reach `RunInputs` as an importer.
+- **Not readable back** through the port (S4R-12): `runs()` is unchanged.
+- **S5S3F-6:** `open` reads its `RETURNING` on the write connection (`useReadPdo: false`). This was GREEN at once: inside `protect` Laravel already used it.
+
+### How it works
+```php
+// Infrastructure/Import/PostgresImportRunStore.php
+return $this->write(fn (): string => (string) $this->db->selectOne(
+    "INSERT INTO org_import_runs (organisation_id, package, state, reason, ended_at, importer, resolution_ref, part_ref)
+     VALUES (?, ?, ?, ?, CASE WHEN ? = 'running' THEN NULL ELSE clock_timestamp() END, ?, ?, ?) RETURNING run_id",
+    [$organisation->value(), $package, $state->value, $reason, $state->value,
+        $inputs->importer->value(), $inputs->resolutionRef, $inputs->partRef],
+    useReadPdo: false,
+)->run_id);
+```
+
+### How to use it
+```php
+$inputs = new RunInputs(ActorId::fromString($importer), $resolutionRef, $partRef);   // \InvalidArgumentException / \DomainException
+$lifecycle->underLock($organisation, $package, fn (ImportLease $lease) =>
+    $lifecycle->open($lease, RunState::Refused, PreCheckRefusal::AttestationMismatch->value, $inputs));
+```
+
+### Testing (D-478 controls F1–F3)
+- **[PHP]:** `RunInputsTest`, the matrix for the rule, both citation fields, and the layer that refuses each importer value.
+- **PostgreSQL:** `PostgresImportRunInputsTest`.
+  - **[CHECK] cases (F2):** each case runs in its own explicit transaction with `SET LOCAL session_replication_role = replica` and exactly one bound INSERT. An accepted row is read back before the rollback, nothing runs after a refused statement, and `rollBack()` sits in `finally`. Never `$db->transaction(closure)`.
+  - **Trigger INSERT cases:** P0001 plus the message, and they **prove the trigger fires before the CHECK**.
+  - **UPDATE identity cases (F1):** each change rides on a valid running → interrupted transition and pins "identity never changes".
+  - Also: legacy recovery, and the lifecycle writing the inputs.
+- **Step 3 tests:** the 21 `open` call sites gain `RunInputs`, and the raw INSERT gains the columns; codes and messages are unchanged.
+
+### Pitfalls
+- Never write the CHECK's class in an E-string, a PHP heredoc or a double-quoted string.
+- An identity test that changes only an input on a running row is refused by the **transition** rule too. Pair it with a valid transition and pin the message.
+- Inside a transaction, a caught database error leaves it aborted. Roll back explicitly; never commit through `transaction()`.
+- No input-length limit exists (F11, recorded only).
+
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §G, §H 4.1–4.3 · D-473 (G1, G2a, G2b, G4, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479 (slice 4.3), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–22.

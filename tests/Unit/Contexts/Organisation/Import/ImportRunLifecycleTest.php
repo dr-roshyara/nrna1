@@ -11,7 +11,9 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportLockLost;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunRecord;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
 use App\Contexts\Organisation\Application\Import\Ports\LockRelease;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Domain\Import\RunState;
+use App\Contexts\Shared\Domain\ValueObjects\ActorId;
 use App\Contexts\Shared\Domain\ValueObjects\TenantId;
 use PHPUnit\Framework\TestCase;
 
@@ -42,6 +44,12 @@ final class ImportRunLifecycleTest extends TestCase
     private static function o(): TenantId
     {
         return TenantId::fromString(self::O);
+    }
+
+    /** Slice 4.3 (D-479): every opened run names its importer and cited part; these tests do not depend on the values. */
+    private static function inputs(): RunInputs
+    {
+        return new RunInputs(ActorId::fromString('importer-1'), 'res-a', 'p-att');
     }
 
     public function test_without_the_lock_the_attempt_is_refused_nothing_is_written_and_the_body_never_runs(): void
@@ -109,7 +117,7 @@ final class ImportRunLifecycleTest extends TestCase
     public function test_open_and_end_write_only_under_protection(): void
     {
         $this->lifecycle->underLock(self::o(), 'pkg-1', function (ImportLease $lease) {
-            $run = $this->lifecycle->open($lease, RunState::Running, null);
+            $run = $this->lifecycle->open($lease, RunState::Running, null, self::inputs());
             self::assertTrue($this->lifecycle->end($lease, $run, RunState::Completed, null));
         });
         self::assertSame(['interrupt:protected', 'open:running:protected', 'end:completed:protected'], $this->runs->writes);
@@ -120,7 +128,7 @@ final class ImportRunLifecycleTest extends TestCase
         $this->lifecycle->underLock(self::o(), 'pkg-1', function (ImportLease $lease) {
             $this->lock->loseOwnership = true;
             try {
-                $this->lifecycle->open($lease, RunState::Running, null);
+                $this->lifecycle->open($lease, RunState::Running, null, self::inputs());
                 self::fail('a run was opened without proven ownership');
             } catch (ImportLockLost) {
             }
@@ -133,7 +141,7 @@ final class ImportRunLifecycleTest extends TestCase
         $this->lifecycle->underLock(self::o(), 'pkg-1', function (ImportLease $lease) {
             foreach ([RunState::Completed, RunState::CompletedWithWaiting, RunState::Failed, RunState::Interrupted] as $state) {
                 try {
-                    $this->lifecycle->open($lease, $state, $state->requiresReason() ? 'x' : null);
+                    $this->lifecycle->open($lease, $state, $state->requiresReason() ? 'x' : null, self::inputs());
                     self::fail("opened as {$state->value}");
                 } catch (\InvalidArgumentException) {
                 }
@@ -147,7 +155,7 @@ final class ImportRunLifecycleTest extends TestCase
             }
             foreach ([[RunState::Refused, null], [RunState::Running, 'x']] as [$state, $reason]) {
                 try {
-                    $this->lifecycle->open($lease, $state, $reason);
+                    $this->lifecycle->open($lease, $state, $reason, self::inputs());
                     self::fail("{$state->value} opened with a wrong reason");
                 } catch (\InvalidArgumentException) {
                 }
@@ -223,7 +231,7 @@ final class FakeImportRunStore implements ImportRunStore
         return $this->stale;
     }
 
-    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason): string
+    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason, RunInputs $inputs): string
     {
         $this->mark('open:' . $state->value);
 
