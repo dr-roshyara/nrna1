@@ -15,3 +15,8 @@ step1	inventory saved verbatim (STEP1-INVENTORY-W1.md)	2026-12-01T23:54:53Z
 note	self-found defect recorded in WINDOW-NOTES (S0619 anchors +76); draft not edited before step 2	2026-12-01T23:55:06Z
 step2	brief written by hand after the C164 settlement (c57aabf8d)	2026-12-02T00:11:40Z
 step2	dispatch W1 (ad32bf640f7c103da, same reviewer as step 1), after the brief commit a160ead4c	2026-12-02T00:11:56Z
+step2	W1 review report saved verbatim (sha 52bb8925…)	2026-12-02T05:14:59Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T05:20:38Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py)	2026-12-02T05:22:33Z
+settle	SETTLEMENT.md written; §8.160 v2 settled	2026-12-02T05:22:33Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T05:23:08Z

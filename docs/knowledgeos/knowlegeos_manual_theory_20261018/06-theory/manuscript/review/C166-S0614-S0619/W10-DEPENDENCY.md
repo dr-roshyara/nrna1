@@ -25,3 +25,5 @@ That is 745 lines, a coherent series from one review programme (Rulebook v1.5 §
 | Carry items 1–10 | independent | consolidation and rotations |
 
 **Result:** S0614 waits on none of these. Reading begins.
+
+**Annotation at settlement (2026-12-02; W1-15, W1-17).** Reached in v2: T0-03b (input only), T0-07 and F6 (input), T8-06 (instances), T8-07 (evidence), T9-14 (named). §8.158 is settled since c57aabf8d; the forecast bearing on its C3 is answered in §8.160 C2.
