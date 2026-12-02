@@ -3,3 +3,7 @@ read	S0654, S0655, S0656 closed full	2026-12-02T20:30:10Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:34:36Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:35:14Z
 draft	WINDOW-NOTES written; anchor check 63, 0 misses	2026-12-02T20:35:14Z
+draft	draft committed (695dcc866)	2026-12-02T20:35:15Z
+step1	step-1 brief written (by hand)	2026-12-02T20:35:15Z
+step1	step-1 blind inventory dispatched (kos-lane-reviewer)	2026-12-02T20:36:27Z
+step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T20:38:50Z

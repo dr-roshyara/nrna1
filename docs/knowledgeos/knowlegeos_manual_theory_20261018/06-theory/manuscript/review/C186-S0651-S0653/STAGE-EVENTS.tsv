@@ -11,3 +11,4 @@ step2	step-2 brief written (by hand, from the previous window brief)	2026-12-02T
 step2	review report received and saved (REVIEW-REPORT-W1.md)	2026-12-02T20:45:42Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:50:39Z
 settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T20:51:28Z
+settle	settlement committed (6db4afb5c)	2026-12-02T20:51:29Z
