@@ -10,3 +10,5 @@ draft	WINDOW-NOTES written; QC 0 after five fixes; anchors 64/0	2026-12-02T10:08
 draft	draft committed (7331dfacd)	2026-12-02T10:08:57Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:09:19Z
 check	one closing verdict reworded (QC H flag), CHECK-REPORT regenerated, before step-1 dispatch	2026-12-02T10:09:19Z
+step1	dispatch W1 (blind inventory, S0629–S0630), after the draft commits 7331dfacd and ed9cb9079 and the brief commit 9ee20dabd	2026-12-02T10:09:32Z
+step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha 88ce9343…)	2026-12-02T10:12:48Z

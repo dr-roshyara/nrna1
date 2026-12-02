@@ -13,4 +13,4 @@
 - **Open questions and forks (W10):** T9-14, T8-06, T8-07, T8-08 reached as input; §8.102 C2 reached. No new TODO row; no unhomed contribution (§2 step 1b).
 - **Outside authors:** none named. URDNA2015 is a named algorithm; provider names appear only as the estate's filenames and as quoted.
 - **Checks:** see CHECK-REPORT.md (R2 tier A 1 on first run, "Level-3", the source's label, reworded; QC four flags fixed: C1 "only", C2 "in part" carried into the closing verdicts, and the silence phrase in the index row and map line).
-- **Project-rule influence (K10):** none known. S0626 L129 and S0627 L110 cite ES-005.4, a project rule; not used for any verdict.
+- **Project-rule influence (K10):** none known. S0626 L129, S0627 L110 and S0628 L157 cite ES-005.4 (S0628 added at settlement, W-20), a project rule; not used for any verdict.
