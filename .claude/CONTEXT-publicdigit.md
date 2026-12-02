@@ -9,7 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 (PBDIGIT-433) Step 3 ACCEPTED as a whole (D-469); Step 4 not authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 Step 4 plan Rev 2.3 APPROVED (D-473, `5e2a21d89`); slice 4.1 DONE (`4ebb12341`); slice 4.2 NOT authorised**
+- **D-473:** gates G1–G7 decided (G2a as design, real-PostgreSQL proof mandatory in 4.3; G4 conditional on the `cases()` tests; G6 option (a); G7 the enumerated files only); D-460 (c) read as the published C-1 types. **Only slice 4.1 was authorised.**
+- **Slice 4.1** (worktree `../nrna1-s5`, `4ebb12341`): `AttestedPart`, the `AttestationReads` port and answers, `GovernanceAttestationReads` over Governance's published C-1/GB-4, binding, +7 published-language entries (ceilings 219/286 unchanged), the G6 test-only fixture (every seed confirmed through real C-1). RED/GREEN on the harness; faults F1–F7 caught; Organisation unit 439, Organisation PostgreSQL 158, Architecture 0 failures (72 × 08006). Evidence 18, guide 11. The `CalendarRefusal` `cases()` test is slice 4.2's (G4 met for C-1/GB-4 only).
+- **Next:** the Principal's review of slice 4.1; slice 4.2 only on a separate authorisation. No merge, no push. **Next free: D-474.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 (PBDIGIT-433) Step 3 ACCEPTED as a whole (D-469); Step 4 not authorised** *(superseded by the entry above)*
 - **Branch** `organisation/s5-thin-import-coordinator` (worktree `../nrna1-s5`): development and test only; **not merged**. The branch holds 18 S-5 commits plus another session's EKS-119 hook propagation `e97f3612d` (recorded, not S-5).
 - **Accepted:**
   - Step 1 (D-458) and Step 2 (D-459);

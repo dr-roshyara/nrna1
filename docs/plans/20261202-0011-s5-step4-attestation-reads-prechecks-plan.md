@@ -495,5 +495,5 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 
 ## Progress
 - [x] Rev 2.3 approved; gates decided (D-473).
-- [ ] Slice 4.1 (authorised).
+- [x] Slice 4.1 (authorised) — done, `4ebb12341` on `organisation/s5-thin-import-coordinator`; evidence 18, guide 11. Disclosed in evidence 18 §H: `PackageAttestationsList` is `none()` / `consistent(list)` / `conflicting(list)` rather than `read(outcome, list)` (same outcomes; no Governance enum in the port); the adapter's two mapping methods are `public static` for the `cases()` tests. G4's `cases()` condition is met for C-1 and GB-4; `CalendarRefusal` follows in 4.2.
 - [ ] Slices 4.2–4.5 (not authorised).
