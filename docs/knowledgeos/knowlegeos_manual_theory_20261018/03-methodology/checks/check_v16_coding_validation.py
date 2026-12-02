@@ -36,7 +36,8 @@ if "--set" in args:
     ck("Q2", head and not any(k in head for k in ["Class", "X-3", "S/Dr", "Sub", "Role tag", "Sev"]),
        "blind set: no recorded code column (class, X-3, responsibility, place, role tag, severity)")
     ck("Q3", "**high**" not in SET and "**critical**" not in SET, "blind set: severity removed from the verdict cells")
-    ck("Q4", COM and all(k in COM for k in ["blind", "RULEBOOK-v1.6-DRAFT.md", "REVIEWER-INSTRUCTIONS.md", "fb55ce3dc",
+    # Q4 compared case-sensitively ("do not open" against "Do not open"): a check defect, fixed after commit c9c22154f
+    ck("Q4", COM and all(k.lower() in COM.lower() for k in ["blind", "RULEBOOK-v1.6-DRAFT.md", "REVIEWER-INSTRUCTIONS.md", "fb55ce3dc",
                                             "do not open", "INTEGRATION-REPORT", "one model family"])
        and all(f in COM for f in FIELDS),
        "commission: the rules at fb55ce3dc, every field, blind to the other coder and to the recorded codes, limits stated")
