@@ -2015,3 +2015,59 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. **Review commissioning:** §6 of the decision lists commissioning reviewers after drafting; execution item 9 says "stop and submit". The GE stops after the drafting deliverables and puts the review commission to the Principal before dispatching anyone.
   4. **RQ-01 and X-2:** the change record keeps X-2's traceability row (item, home or source line, phrase read, qualifier); its "consistent / not" column is kept only as the editor's own note and is never proof (refinement RQ-01). X-2 as an experiment ends where v1.6 begins; this is stated in the draft.
   5. **The Professor reads `03-methodology/`;** the draft is marked DRAFT, not in force, in its status line, so it cannot be mistaken for the rulebook.
+
+## Addendum 2026-12-02T20:47:37Z: Rulebook v1.6 draft, independent review commissioned (recorded by the Governance Engineer)
+- **Principal (verbatim):** the standing instruction ("Work as Senior DDD architect and eks engineer. analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree.I follow the writing. implementation is always tdd first approach.  if you dont agree,  then write your disagreements") with the adviser's recommendation (authorise the review, strengthened commission; RQ-01, RQ-07, RQ-09 for particular attention; the GE must not invent the ten responsibilities). Then, while the GE worked: "order an independent reveiw to a subagent". The commission text, adopted, verbatim:
+
+  I approve the independent review commission proposed in RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md §4, subject to the following instructions.
+  Commission two independent reviewers:
+  - One lane reviewer.
+  - One theory reviewer.
+  They must work independently and remain blind to each other's review findings until both reports have been submitted.
+  Both reviewers must receive the same authorised review package, including:
+  - RULEBOOK-v1.6-DRAFT.md;
+  - RULEBOOK-v1.6-TRACEABILITY.tsv;
+  - RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md;
+  - the active Rulebook v1.5;
+  - the Principal's approved RQ-01–RQ-14 decision and five architectural refinements;
+  - the evidence and source references necessary to verify the draft's material claims.
+  Review mandate
+  This is an independent, adversarial review, not a compliance-only check. Reviewers must challenge:
+  1. Whether every approved requirement is represented accurately and completely.
+  2. Whether the draft preserves valid v1.5 safeguards and does not introduce contradictions.
+  3. Whether each normative rule is justified by its evidence and has an appropriate scope.
+  4. Whether RQ-01 genuinely separates change traceability from independent semantic fidelity verification.
+  5. Whether RQ-03 and RQ-08 are bounded experiments with explicit evaluation criteria, limitations and separate Principal authorisation before execution.
+  6. Whether deferred RQ-11, RQ-12 and RQ-14 remain deferred and do not become binding through indirect wording.
+  7. Whether RQ-09 is sufficiently specified, particularly where classification categories overlap.
+  8. Whether RQ-07 accurately distinguishes the Professor's research responsibilities from independent review and governance verification.
+  9. Whether the simultaneous introduction of multiple requirements creates a material evaluation and change-attribution limitation.
+  10. Whether the draft creates unnecessary workload, duplicate records or procedural complexity.
+  Reviewers must explicitly examine all five issues in RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md §4. They must distinguish critical defects, major concerns, minor concerns and recommendations.
+  Restrictions
+  - Reviewers must not edit the draft or its traceability matrix.
+  - Reviewers must not communicate with each other during their independent reviews.
+  - Reviewers must not communicate directly with the Professor.
+  - Reviewers must not make Principal decisions or authorise experiments.
+  - GE must not silently resolve reviewer disagreements or alter the normative draft during the review.
+  RQ-07 limitation
+  The exact text of the ten Professor responsibilities has not been recovered from the available authorised materials. Do not invent or infer those ten responsibilities. Review the existing documented role definition and record the missing source text as an explicit limitation requiring Principal clarification before final approval, if material.
+  Deliverables
+  Each reviewer must submit an independently reasoned report with:
+  - Findings and their severity.
+  - Exact draft locations.
+  - Evidence and reasoning.
+  - Contradictions or omissions identified.
+  - Recommended corrections.
+  - Unresolved disagreements and limitations.
+  After both reports are submitted, GE must prepare a consolidated response matrix that preserves each reviewer's original position, identifies agreement and disagreement, and proposes corrections without applying them.
+  Then stop and submit the review package to me.
+  This commission authorises independent review only. It does not authorise draft correction, final approval, synchronisation or activation.
+  Dispatch the two reviews.
+
+- **Decided:** the review is authorised and dispatched as two read-only subagents (lane reviewer; theory reviewer), separately and in parallel. Review only; no correction, approval, synchronisation or activation. Check first: `checks/check_v16_review_commission.py`.
+- **GE clarifications, as applied:**
+  1. **"All five issues in §4":** §4 of the open-issues report is the commission itself; the issues are its §1 (seven unresolved questions) and §3 (seven limitations), which contain the five the GE named to the Principal. The reviewers examine all fourteen.
+  2. **The lane reviewer's agent definition** says it is used when the Professor commissions a review. This commission comes from the Principal, through the GE, as for the v1.5 rulebook reviews; the GE uses the definition's read-only role and its report form, and states the commissioning authority in the commission.
+  3. **Models:** the lane reviewer runs on its defined model; the theory reviewer on its own definition. Whether the two differ in model is recorded from their definitions, not claimed as independence ([P3]).
+  4. **Package:** the decision text is given as the decision record's lines for addendum 2026-12-02T20:35:44Z, not the whole record; the `00-access/` evidence files are named to the reviewers by the GE (v1.5 §7). No book or corpus text.
