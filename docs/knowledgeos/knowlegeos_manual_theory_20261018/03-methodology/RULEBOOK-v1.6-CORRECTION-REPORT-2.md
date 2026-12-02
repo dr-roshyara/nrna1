@@ -4,7 +4,7 @@
 |---|---|
 | Authority | The Principal's decision addendum 2026-12-02T21:33:47Z: v1.6 not approved; a second, narrow correction round with checks first; one independent follow-up verifier; then stop. **Not approval, not X-4 or X-5, not synchronisation, not activation.** v1.5 remains authoritative |
 | Corrected | `RULEBOOK-v1.6-DRAFT.md` (rebuilt from `RULEBOOK-v1.5.md`; the same 18 v1.5 lines replaced and declared, plus one inserted note under X-1; the rest verbatim, in order) · `RULEBOOK-v1.6-TRACEABILITY.tsv` (207 rows; overlaps with owners for every changed row; this round's changes appended to 13 rows and traced to the decision) · `RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md` · `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md` (A6 redrafted; A7 extended) · `RULEBOOK-v1.6-CORRECTION-REPORT.md` (five errata, marked in place) · `RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md` (§3 item 5; revision row) |
-| New records | this report · `RULEBOOK-v1.6-FOLLOW-UP-CLOSURE-MATRIX.md` (all 43 follow-up findings) · `RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md` (X-1, X-2, X-3 run records) · `RULEBOOK-v1.6-CODING-VALIDATION.md` (the §10 rules tested blind; §3 below) |
+| New records | this report · the coding validation set, commission, two coder reports, two reconciliation reports and result (`RULEBOOK-v1.6-CODING-VALIDATION*.md`) · `RULEBOOK-v1.6-VERIFICATION-2-COMMISSION.md` · `RULEBOOK-v1.6-FOLLOW-UP-CLOSURE-MATRIX.md` (all 43 follow-up findings) · `RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md` (X-1, X-2, X-3 run records) · `RULEBOOK-v1.6-CODING-VALIDATION.md` (the §10 rules tested blind; §3 below) |
 | Unchanged | `RULEBOOK-v1.5.md`; `REVIEWER-INSTRUCTIONS.md`; the two original reviews and the two follow-up reviews (sha256 verified, M33); the first response matrix; the Professor's running span |
 | Checks | `checks/check_rulebook_v16_correction2.py` M1–M33, written before the corrections: 31 of 33 failed first (M1 tests the decision record, written just before; M33 tests what must be preserved). Results in §4 |
 
@@ -46,6 +46,24 @@
 ## 3. Coding validation
 
 See `RULEBOOK-v1.6-CODING-VALIDATION.md` (added after the text corrections were committed, so the validation runs against a fixed version of the rules).
+
+**Result [V]:** two blind coders (Opus and Sonnet) coded all 50 S0622–S0647 findings. Agreement before reconciliation, out of 50:
+- class 43 (kappa 0.72);
+- location 45 (0.86);
+- consequence 41 (0.75);
+- reconstruction-miss class 46 (0.58);
+- severity 48 (0.48);
+- aspects 37 identical sets.
+
+After reconciliation, class rose to 45 and consequence to 43; the other disagreements were kept, mostly because "the rule does not decide". Responsibility, detected by and first detector agreed 50 of 50 **by construction**: the set cannot test them [I]. Both coders independently found the same rule gaps. The main ones:
+- the ".1" item has no location;
+- a misstated source has no reconstruction-miss class or consequence;
+- Part B cannot be coded from a finding;
+- the first detector's commit order is save order, not detection order.
+
+The GE set no threshold and fitted nothing to the set. Whether to accept §10 as written, or to correct it and test again on a new set, is the Principal's decision. The GE recommends correcting it and testing again.
+
+**Process deviation, disclosed:** commit `c9c22154f` (the set and the commission) went in while check Q4 was failing. The command piped the check's output through `tail`, which hid the exit code. The failure was letter case only ("Do not open" against "do not open"); the check was fixed in `66314efc9` before the coders were dispatched. Later runs show the exit code.
 
 ## 4. Check results
 

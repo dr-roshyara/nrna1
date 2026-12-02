@@ -81,9 +81,20 @@ def kappa(pairs):
     return None if pe == 1 else (po - pe) / (1 - pe)
 
 
+# The changes each coder made in the reconciliation round (RULEBOOK-v1.6-CODING-VALIDATION-RECONCILIATION-CODER-n.md,
+# rows marked CHANGE TO); applied only with --reconciled.
+CHANGES = {1: [("I14", "aspects", "SU, DR, EV"), ("I33", "consequence", "scope or qualifier")],
+           2: [("I1", "class", "overstated lineage"), ("I8", "class", "other"), ("I27", "aspects", "PI, SU"),
+               ("I40", "consequence", "home added or corrected")]}
+
+
 def main():
     a = parse(M / "RULEBOOK-v1.6-CODING-VALIDATION-CODER-1.md", 1)
     b = parse(M / "RULEBOOK-v1.6-CODING-VALIDATION-CODER-2.md", 2)
+    if "--reconciled" in sys.argv:
+        for rows, n in ((a, 1), (b, 2)):
+            for i, f, v in CHANGES[n]:
+                rows[i][f] = v
     ids = [f"I{i}" for i in range(1, 51)]
     missing = [i for i in ids if i not in a or i not in b]
     out = [f"Items: 50 (census); parsed coder 1 {len(a)}, coder 2 {len(b)}; missing in either: {missing or 'none'}", ""]

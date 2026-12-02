@@ -45,3 +45,4 @@ Decision §4 orders a focused adversarial re-review of the corrected provisions 
 - **The checks stay lexical:** `check_rulebook_v16_correction2.py` M1–M33 tests that the decided provisions are present. It does not test that they work; the follow-up verifier and the coding validation judge that.
 - **Coding validation:** the GE prepared the stripped set but coded nothing; no pass threshold is set by the GE; a rule defect it exposes is reported, not re-fitted to the same set.
 - **The verifier positions are untested** in use; §10's settlement-verification measure will show their yield.
+- **Coding validation result** (`RULEBOOK-v1.6-CODING-VALIDATION.md`): the rules can be applied, but location, consequence and the reconstruction-miss fields are not yet validated, and three fields could not be tested by this set. Accept as written, or correct and test again on a new set: the Principal's decision. [I]
