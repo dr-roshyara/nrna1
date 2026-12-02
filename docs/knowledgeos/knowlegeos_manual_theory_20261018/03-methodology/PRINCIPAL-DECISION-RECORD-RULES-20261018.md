@@ -1800,3 +1800,8 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. **The approval of the five is the Principal's alone.** Decision 3 and the closing line of 13:01:12Z reserve it; the GE asks the Principal directly rather than reading the adoption instruction as that approval.
   2. **The evidence list also has E–G**, and X-2's first analysis is an **interim** finding (addendum 12:43:35Z), not a completed one.
   3. **No second home for the principles or the objective.** The adviser's objective sentence for v1.6 is recorded here as its text; it is not a requirement row and binds nothing (addendum 14:51:19Z).
+
+## Addendum 2026-12-02T15:01:59Z: the findings package authorised, all five (recorded by the Governance Engineer)
+- **Question put by the GE:** "Spot-check findings for consolidation S0622–S0647: which do you authorise to be sent to the Professor (with the draft prompt, which then also opens the consolidation under v1.5)?"
+- **Principal (verbatim, the option chosen):** "All five (Recommended)", as offered: "B5, B7, C1, C4 as established findings (cause 2, established for this case); B4 separately as probable, not an established finding. The adviser and the GE both recommend this; the draft prompt already has this form."
+- **Decided:** the findings package (`00-access/consolidations/S0597-S0621/SPOT-CHECK/FINDINGS-PACKAGE-FOR-S0622-S0647.md`) is authorised as it stands, all five, classifications preserved (decision 3 and the closing line of addendum 13:01:12Z fulfilled). The draft prompt `00-access/consolidations/S0622-S0647/PROFESSOR-PROMPT-OPEN-CONSOLIDATION.md` is ready for the Principal to send unchanged; the GE does not send it. Check first: `check_professor_prompt.py` P16.

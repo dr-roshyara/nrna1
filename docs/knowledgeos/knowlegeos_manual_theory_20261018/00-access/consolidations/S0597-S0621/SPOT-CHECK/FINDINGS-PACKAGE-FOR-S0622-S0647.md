@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Prepared for the Principal's review; not sent to the Professor.** Nothing here reaches the Professor until the Principal has reviewed and authorised it (decision 3 and the closing line, addendum 2026-12-02T13:01:12Z) |
+| Status | **Authorised by the Principal**, all five as classified below (decision record, addendum 2026-12-02T15:01:59Z); it reaches the Professor through the Principal, with `../../S0622-S0647/PROFESSOR-PROMPT-OPEN-CONSOLIDATION.md`. Before that: **Prepared for the Principal's review; not sent to the Professor.** Nothing here reaches the Professor until the Principal has reviewed and authorised it (decision 3 and the closing line, addendum 2026-12-02T13:01:12Z) |
 | Prepared | the Governance Engineer, 2026-12-02 |
 | Basis | the independent reviewer's report (`STAGE2-REPORT.md`, claude-sonnet-5-5) and the GE's verification (`GE-VERIFICATION.md`, Opus 5.5). Each case below was **found by the reviewer and confirmed by the GE against the source, the window records and the consolidation records**: two different models agree on its existence |
 | Book state | §8.156, §8.159 and §8.161 are unchanged since the settlement commit `cf8d2853a` (`git diff` empty at preparation); the line numbers hold for the working book |

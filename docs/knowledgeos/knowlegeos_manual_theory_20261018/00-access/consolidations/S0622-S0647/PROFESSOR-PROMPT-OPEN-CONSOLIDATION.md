@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Status | **Not sent.** Drafted by the Governance Engineer on the Principal's request ("write prompt instructions for prof now", 2026-12-02); the GE never messages the Professor |
-| Effect of sending | The Principal sending the block below authorises the findings package (`../S0597-S0621/SPOT-CHECK/FINDINGS-PACKAGE-FOR-S0622-S0647.md`; decision 3 and the closing line of the addendum 2026-12-02T13:01:12Z) |
-| Open choice | B4 is included separately as a probable case, as decision 3 says. To send four findings only, delete the paragraph starting "Separate, B4" |
+| Findings package | **Authorised by the Principal**, all five, B4 separately as probable (decision record, addendum 2026-12-02T15:01:59Z). Ready for the Principal to send unchanged |
+| History | Before that authorisation this note said the Principal sending the block authorises the findings package (`../S0597-S0621/SPOT-CHECK/FINDINGS-PACKAGE-FOR-S0622-S0647.md`; decision 3 and the closing line of the addendum 2026-12-02T13:01:12Z), and left open sending four without B4 |
 | Check | `check_professor_prompt.py` (P1–P14) |
 
 ```text

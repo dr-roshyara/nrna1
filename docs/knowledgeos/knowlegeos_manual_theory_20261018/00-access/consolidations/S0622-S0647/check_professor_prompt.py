@@ -43,5 +43,9 @@ check('P14 stop at the settlement; reading does not resume without the Principal
       'Stop' in P and 'resume' in P)
 check('P15 the synthesis exclusion named (addendum 14:55:11Z), S1296\'s consultation standing',
       'reviews/synthesis/' in P and '14:55:11Z' in P and 'S1296' in P)
+PKG = (HERE.parent / 'S0597-S0621' / 'SPOT-CHECK' / 'FINDINGS-PACKAGE-FOR-S0622-S0647.md').read_text(encoding='utf-8')
+check('P16 package authorised, all five (addendum 2026-12-02T15:01:59Z): prompt cover and package status say so; still not sent',
+      'Authorised by the Principal' in T and '2026-12-02T15:01:59Z' in T and 'Not sent' in T
+      and 'Authorised by the Principal' in PKG and '2026-12-02T15:01:59Z' in PKG)
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
