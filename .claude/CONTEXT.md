@@ -1,6 +1,14 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, later): span S0622–S0647 read under Rulebook v1.5 (X-1 second span) and ALL windows C169–C185 SETTLED; **consolidation gate 25 of 25** (stop (a)); handover `06-theory/HANDOVER-S0648.md` (CURRENT for this lane)
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, latest): consolidation S0622–S0647 SETTLED (`c212f0fca`); gate 0 of 25; X-1 continues: S0651 in a fresh Professor session; handover `06-theory/HANDOVER-S0651.md` (CURRENT for this lane)
+
+- **State:** proposal `0567d6547` approved as written with Q1–Q9; stage 2 in three Parts (`c2885029c`, `3f86bb2e8`, `6f6f604ba`); highs I48, B-01, B-02 corrected; the Principal's spot-check findings B5, B7, C1, C4, B4 applied after verification; SCOPE §2.4's wording corrected in the settlement record (exclusion = the files in EXCLUDED-CORPUS.tsv only). Carry list `manuscript/review/CARRY-TO-S0651-ONWARD.md`.
+- **Open with the Principal:** the fork (§8.175 C2), the topic (§8.178), the L268 fork candidate.
+- **Next:** read from S0651 (window C186, §8.180) in a fresh session, to the next gate; then handover and stop.
+
+(Supersedes the entry below as CURRENT for the manual-theory lane.)
+
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, later): span S0622–S0647 read under Rulebook v1.5 (X-1 second span) and ALL windows C169–C185 SETTLED; **consolidation gate 25 of 25** (stop (a)); handover `06-theory/HANDOVER-S0648.md` *(superseded above)*
 
 - **State:** §8.163–§8.179 settled (last: C185 `f4d3b9f70`). No new concept. Recorded, not opened: a candidate fork (S0393's removal: record-keeping or standing's, §8.175 C2) and a topic (intersection of regime requirements against §8.142 C1's union-type bound, §8.178). L268's fork candidate reached as input (§8.177).
 - **To the Principal:** opening the consolidation S0622–S0647; commit `f73a14278` (another session, PBDIGIT-433 subject) took C183's untracked lane files; the session's access deviation (a grep over the decision record).
