@@ -779,3 +779,8 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 ## Entry 2026-12-02T06:54:27Z: exposure of a test class in Professor-readable files (the GE's error), corrected before dispatch
 - Two GE files in `03-methodology/` (readable by the Professor, not by the reviewers) named the omission class of the S0597–S0621 test: `PROPOSAL-R-INT-01-INTELLIGENCE-FIRST-RECONSTRUCTION.md` §3 (from `3849f9480`, 2026-12-02 ~06:17Z) and `EXTRACTION-ASSESSMENT-PLAN-S0597-S0621.md` (`1d4b22a1d`). Neither names a site, file or line. Corrected to neutral wording before any reviewer was dispatched.
 - **Effect on blindness:** the reviewers' file lists exclude these files, so the blind review is unaffected [I]; whether the Professor opened either file is [U] (no access log). The Professor writes no plant and scores nothing; the class names a kind of defect, not its place. Reported to the Principal; scoring proceeds, with this entry cited in the result.
+
+## Entry 2026-12-02T07:11:14Z: a review report's text reached the adviser (observation; the Principal's decision requested)
+- The adviser's reply pasted by the Principal on 2026-12-02 analyses reviewer D2's report of the consolidation S0597–S0621 (saved 07:02:54Z), which quotes book and corpus text; the report therefore reached an outside service (Rulebook v1.5 §7: no corpus or book text to any outside service).
+- **Effect on the consolidation:** none on blindness [I]: the adviser is not a reviewer, and nothing from it reaches the reviewers. The integration review was running and is unaffected.
+- **Asked of the Principal:** (a) keep §7 as it is, sharing with the adviser only summaries, counts and the GE's reports; or (b) a recorded exception with its scope. Pending.
