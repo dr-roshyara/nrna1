@@ -17,3 +17,5 @@
 **Gate:** 23 of 25 before this window; after it, 25 of 25: the consolidation gate. Reading stops after this window.
 
 **Result:** reading may begin.
+
+**Addendum at settlement (2026-12-02, W2-15).** Reached and not checked at drafting: **T5-08** (a criticality set fixed by an act), as input (S0684 L134–150; §5.4 C2); T9-15 and F13a touched. None decided.

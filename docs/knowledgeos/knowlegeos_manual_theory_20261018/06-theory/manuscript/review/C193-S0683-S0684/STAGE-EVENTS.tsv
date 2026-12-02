@@ -14,3 +14,9 @@ step2	step-2 review interrupted: the reviewer stopped on a usage limit (HTTP 429
 decision	the Principal: fresh reviewer W2 repeats steps 1 and 2; W1 an interrupted execution; BRIEF-W2-ADDENDUM.md written	2026-12-02T22:42:33Z
 step1	W2 step-1 blind inventory dispatched (kos-lane-reviewer, fresh)	2026-12-02T22:42:44Z
 step1	W2 step-1 inventory received and saved (STEP1-INVENTORY-W2.md)	2026-12-02T22:44:44Z
+step2	W2 step-2 brief (BRIEF-W1-STEP2.md with BRIEF-W2-ADDENDUM.md) sent to W2 (SendMessage)	2026-12-02T22:44:56Z
+step2	W2 step-2 report received and saved (REVIEW-REPORT-W2.md)	2026-12-02T22:52:33Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T22:54:29Z
+settle	findings verified and applied; §8.187 v2; index, map, change log	2026-12-02T22:55:17Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py)	2026-12-02T22:55:17Z
+settle	SETTLEMENT.md, W10 addendum, WINDOW-NOTES settled	2026-12-02T22:55:17Z
