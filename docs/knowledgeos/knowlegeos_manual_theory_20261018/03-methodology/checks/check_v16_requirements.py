@@ -82,4 +82,10 @@ check('R30 R-INT-01 start needs the Principal\'s explicit authorisation', 'expli
 check('R31 register keeps three kinds of change apart and names the current operating basis',
       all(k in t for k in ['**rulebook change**', '**operational clarification**', '**experimental hypothesis**',
                            'v1.5 + reviewer instructions (A1–A5) + the Principal\'s clarification']))
+status = next((l for l in t.splitlines() if l.startswith('| Status |')), '')
+check('R32 register binds no one: a row is mandatory only in a rulebook the Principal approves; '
+      'status not limited to one consolidation (decision addendum 2026-12-02T14:51:19Z)',
+      'binds no one' in status and 'explicitly approves' in status
+      and 'changes the consolidation S0597–S0621' not in status
+      and '2026-12-02T14:51:19Z' in t.split('## Revisions', 1)[-1])
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
