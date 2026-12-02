@@ -8,3 +8,4 @@ draft	WINDOW-NOTES written; anchors 28/0	2026-12-02T10:37:23Z
 draft	draft committed (fd026a1e7)	2026-12-02T10:37:24Z
 step1	dispatch W1 (blind inventory, S0634), after the draft commit fd026a1e7 and the brief commit 99ea51503	2026-12-02T10:37:38Z
 step1	inventory W1 saved verbatim (sha 506fc60e…)	2026-12-02T10:39:17Z
+step2	brief W1 generated after C174 settled (9e65e371b), corrected by hand	2026-12-02T10:52:35Z
