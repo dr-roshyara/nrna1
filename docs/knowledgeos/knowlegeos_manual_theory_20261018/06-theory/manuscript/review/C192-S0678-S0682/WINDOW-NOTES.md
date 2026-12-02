@@ -1,0 +1,13 @@
+# C192 (S0678–S0682): window notes (administration)
+
+*Section: §8.186. Stamps record when the Professor's commands wrote them (C174 W-13).*
+
+- **Window:** S0678 (530 lines), S0679 (567), S0680 (405 by content; `wc -l` 404, no final newline), S0682 (1,669); 3,171 lines; one conversation by folder and stamp. S0681 is not on `CORPUS-ALLOWED.tsv` (and not on `EXCLUDED-CORPUS.tsv`): passed over, unopened. **Gate after this window: 23 of 25.**
+- **Order:** W10, four starts, reading (each file in its own read or consecutive parts; S0682 in three parts, L1–560, L561–1120, L1121–1669), four closes (full), similarity (S0678: 2.1% in S0677; S0679: 1.9% in S0662; S0680: 3.5% in S0677; S0682: 0.6% in S0674), earlier-use search (fixed-string search of Ch. 8 for intersection and union in §8.178; claim headers of §8.142 C1, §8.173 C1, §8.176, §8.178 C2 and its [Ded] L44; §9.18 L111 the evidence entry), homes carried from C191's search (§8.143, §8.151, §8.152, §8.153, §8.180, §8.184, §8.185).
+- **Drafted while** C190 is in step 2 (carry `7f38a2678`) and C191 is in review (step 1 saved) (W9). §8.180–§8.183 cited as settled; §8.184 and §8.185 as drafts, to be re-read against their settled text before C192's step 2.
+- **Quote and line check:** every quoted string and line reference checked against its source by fixed-string search; three corrected before the check report (S0679 L124 for "not a recommendation …", not L120; S0680's intersection formula at L108, not L107, in four places; S0682 L819 is not in bold).
+- **Outside-authors rule:** S0682 names a belief-revision author, two answer-set-programming authors, the measurement textbook's author and a philosopher of inference (L337, L473, L1134); the draft refers to them by role.
+- **W10 check:** the draft reaches **the topic of §8.178 directly** (S0680: the intersection and a sufficiency statement in one file), and as input (S0678 Question B; S0682's candidate invariance); recorded, not decided. T9-04 and T10-11 touched. The fork (§8.175 C2) and L268 not reached. The W10 record forecast "may be reached"; it was.
+- **Carried lessons applied at drafting (C189 settlement):** no kernel derived from a definition of knowledge in S0678–S0682 (S0679 quotes "Do not design the Kernel", L536; S0680 derives the kernel from regime requirements, not from a definition of knowledge); "knowledge derived" agreed for storage only (C3); lineage in C1, not in the reconstruction (C189 W-13); "Kernel preserves; regimes reason" with its divergences (C3); reliability's home Q4's grading rule (C3).
+- **Project-rule influence (D-T1, K10):** none.
+- **Safeguard (§3):** no source skimmed.
