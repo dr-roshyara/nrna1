@@ -32,6 +32,8 @@ use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRunStore;
 use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
 use App\Contexts\Organisation\Application\Import\PersonRecordNumberHoldings;
 use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\AttestationReads;
+use App\Contexts\Organisation\Infrastructure\Import\GovernanceAttestationReads;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -56,6 +58,8 @@ use Illuminate\Support\ServiceProvider;
  *   the run history → the ROUTED store, the failure classifier → `SqlStateFailureClassifier`. Bindings only.
  * - **S-5 Step 3.4 (D-465):** the number holdings → `PersonRecordNumberHoldings` (Organisation's own person records
  *   through the routed S-3 port). A binding only; no production caller (D-455).
+ * - **S-5 Step 4, slice 4.1 (D-473):** the attestation reads → `GovernanceAttestationReads`, over Governance's
+ *   PUBLISHED C-1 and GB-4 (which autowire from Governance's own bindings). A binding only; no production caller (D-455).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -77,5 +81,6 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(ImportRunStore::class, RoutedImportRunStore::class);
         $this->app->bind(FailureClassifier::class, SqlStateFailureClassifier::class);
         $this->app->bind(NumberHoldings::class, PersonRecordNumberHoldings::class);
+        $this->app->bind(AttestationReads::class, GovernanceAttestationReads::class);
     }
 }
