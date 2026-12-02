@@ -11,3 +11,5 @@
 - **Anchor check:** 49 house-form quotes, 0 misses after six paraphrases (formulas quoted as text).
 - **W10 check:** the topic of §8.178 "to be checked at drafting": not reached; the fork (§8.175 C2) and L268 not reached.
 - **Safeguard (§3):** no source skimmed.
+- **Project-rule influence (D-T1, K10):** none (added at the carry, against the recurrence C186 F-4, C187 W-16 (c), C188 W-14).
+- **Carry note (C188 W-04):** §8.183 L41, L58, L62 cite §8.182 C1 for "not automatically", the reality/regime reading and P(K_t | I_{≤t}), none for "not CON-0156's case"; L64 lists supersession (CON-0156; §8.10 C2) as a sub-question only. The restriction "not necessarily CON-0156's case; where the world changed, it is" leaves these lines valid: no edit.
