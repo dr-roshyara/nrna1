@@ -11,3 +11,7 @@ check	index row and map line reworded, CHECK-REPORT regenerated, before step-1 d
 step1	dispatch W1 (blind inventory, S0637), after the draft commits a76b7606f and a19cec1c4 and the brief commit e2d67ea91	2026-12-02T10:49:11Z
 step1	inventory W1 saved verbatim (sha b9593cc5…)	2026-12-02T10:50:23Z
 step2	step-2 brief written (hand-corrected)	2026-12-02T11:28:48Z
+step2	review report saved	2026-12-02T11:38:15Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T11:39:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T11:39:52Z
+settle	settlement written	2026-12-02T11:40:12Z
