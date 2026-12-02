@@ -496,4 +496,14 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 ## Progress
 - [x] Rev 2.3 approved; gates decided (D-473).
 - [x] Slice 4.1 (authorised) — done, `4ebb12341` on `organisation/s5-thin-import-coordinator`; evidence 18, guide 11. Disclosed in evidence 18 §H: `PackageAttestationsList` is `none()` / `consistent(list)` / `conflicting(list)` rather than `read(outcome, list)` (same outcomes; no Governance enum in the port); the adapter's two mapping methods are `public static` for the `cases()` tests. G4's `cases()` condition is met for C-1 and GB-4; `CalendarRefusal` follows in 4.2.
+- [x] Independent review of slice 4.1: ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-independent-review.md`); **accepted with conditions C1–C3 (D-474)**.
+- [x] C1–C3 corrections made and evidenced (evidence 19); **formal closure of 4.1 awaits the Principal's confirmation.**
 - [ ] Slices 4.2–4.5 (not authorised).
+
+## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
+**2026-12-02, D-474 (the Principal, on the slice 4.1 review):**
+1. **`PackageAttestationsList`** is `none()` / `consistent(list)` / `conflicting(list)` (with `unknown(reason)`), the approved Organisation-owned form of §C's `read(outcome None|Consistent|Conflicting, list)`: the same outcomes, no Governance enum in the port.
+2. **Range ends (§G "PostgreSQL, adapter", test 10):** ordinals 0 and 3 652 058 and the refusal of −1 / 3 652 059 are tested **in unit tests only**: an accepted, explicit deviation (pure conversion arithmetic through `GovernanceDays`; the fixture's organ starts at day 10, so the lower end cannot be seeded). **PostgreSQL range-end verification is not claimed.** The four dates (1969-12-31, 1970-01-01, 2000-02-29, 2026-11-30) are round-tripped on PostgreSQL.
+3. **G6:** besides the helper, two test-only techniques are accepted and disclosed: a raw INSERT of a damaged copy of a stored resolution (to reach `basis-not-established`) and a lock on Governance's decision-log head row (to reach `boundary-not-closed`). Neither is confirmable through C-1 as Found; both are Governance's own test techniques and stay in `tests/`.
+4. **§G "Architecture":** the boundary checks live in `OrganisationImportBoundaryTest.php` and "no S-5 caller outside Organisation" in `OrganisationImportCallerTest.php`, the two names parent §10 lists; no other architecture test file.
+5. **Records:** the story, DEVELOPMENT-STATUS, the roadmap and the TODO view are brought up to date per slice from now on (F41-7); the Step 4 close-out (4.5) still consolidates them.

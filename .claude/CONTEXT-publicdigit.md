@@ -9,7 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 Step 4 plan Rev 2.3 APPROVED (D-473, `5e2a21d89`); slice 4.1 DONE (`4ebb12341`); slice 4.2 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.1 ACCEPTED WITH CONDITIONS (D-474); C1–C3 corrections evidenced (evidence 19); closure awaits the Principal; slice 4.2 NOT authorised**
+- Independent review of 4.1: ACCEPT WITH CONDITIONS (F41-1 … F41-7 MINOR), saved in `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-independent-review.md`.
+- Corrections (worktree, on `4ebb12341`, not amended): GB-4 ten-value test (planted swap RED); boundary test moved to `OrganisationImportBoundaryTest.php`; `OrganisationImportCallerTest.php` added (planted caller RED); evidence 19 corrects evidence 18 (12 of 14; range ends unit-only, accepted; G6 techniques; `cmp` only after F7). Story, DEVELOPMENT-STATUS, roadmap and TODO updated. No production change.
+- **Next:** the Principal confirms closure of 4.1 and decides on 4.2. **Next free: D-475.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 Step 4 plan Rev 2.3 APPROVED (D-473, `5e2a21d89`); slice 4.1 DONE (`4ebb12341`); slice 4.2 NOT authorised** *(superseded above)*
 - **D-473:** gates G1–G7 decided (G2a as design, real-PostgreSQL proof mandatory in 4.3; G4 conditional on the `cases()` tests; G6 option (a); G7 the enumerated files only); D-460 (c) read as the published C-1 types. **Only slice 4.1 was authorised.**
 - **Slice 4.1** (worktree `../nrna1-s5`, `4ebb12341`): `AttestedPart`, the `AttestationReads` port and answers, `GovernanceAttestationReads` over Governance's published C-1/GB-4, binding, +7 published-language entries (ceilings 219/286 unchanged), the G6 test-only fixture (every seed confirmed through real C-1). RED/GREEN on the harness; faults F1–F7 caught; Organisation unit 439, Organisation PostgreSQL 158, Architecture 0 failures (72 × 08006). Evidence 18, guide 11. The `CalendarRefusal` `cases()` test is slice 4.2's (G4 met for C-1/GB-4 only).
 - **Next:** the Principal's review of slice 4.1; slice 4.2 only on a separate authorisation. No merge, no push. **Next free: D-474.**
