@@ -28,3 +28,29 @@ A settlement is split by a rule fixed now: the minutes from a report's save to t
 2. **The answer to the adopted question:** of the extra active minutes in C162–C168 over C157–C161, how many fall in each class, with the measured and classified parts apart.
 3. **Avoidable overhead** (direction item 7): procedural work the approved method does not require (for example, hand-rewriting briefs because the generator lagged; re-reading after compaction).
 4. What the figures cannot show: the quality of the reconstruction. That comes from the consolidation (findings, X-3, the verification protocol), not from time.
+
+## 4. Phase B: tool names and file paths (fixed 2026-12-02T13:02:12Z, before any phase B figure)
+
+**Authority:** the Principal's decision 1 at the S0622–S0647 gate (decision record, addendum 2026-12-02T13:01:12Z). The §2 classes stay as fixed (classification unchanged); only the sources widen.
+
+**What is read, and nothing else:** for each tool call in the Professor's main session, the **tool name**, and for Read, Write and Edit calls the **`file_path`** argument; no other argument (no command text, no edit strings, no prompts, no messages) and **no tool output**. The usage and timestamp fields of phase A stay as they were.
+
+**Sessions and periods:** span A `b0d250d8…`, span B `71a8c7a9…` (their window intervals, as in phase A), and span C (S0622–S0647) `52b12e1f…` with its window interval, once its windows' STAGE-EVENTS are read. No other session.
+
+**Mapping, fixed now** (a minute's class is shared equally among the classes of the tool calls in it):
+
+| Tool call | Stage | Class (§2) |
+|---|---|---|
+| Read of a corpus source (outside the lane's folders) | reading | Intellectual |
+| Read of a book file (`06-theory/manuscript/chapter_*`) | reconstruction and drafting (reading homes) | Intellectual |
+| Write/Edit of a book file before the window's step-2 report is saved | reconstruction and drafting | Intellectual |
+| Write/Edit of a book file after that report is saved | settlement editing (§2's approximation: report save → first book edit = reasoning, then editing = procedural) | Procedural for the edit minutes; the minutes from the report's save to the first book edit count as Intellectual |
+| Write/Edit of a brief (`BRIEF-*`) | briefs | Procedural |
+| Write/Edit of records (STAGE-EVENTS, WINDOW-NOTES, SETTLEMENT, TODO, CONTEXT, session logs, handovers, the register, the theory map) | records | Procedural |
+| Read of a path already read before a compaction boundary, after that boundary | re-reading after compaction | Procedural |
+| Agent, SendMessage | step-1/step-2 dispatch | Verification |
+| **Bash**, and every other tool | **name only**: not allocated | reported as unallocated minutes |
+
+**Expected yield, stated before measuring:** in span B, 778 of 1,007 tool calls are Bash (tool names and argument-key names counted, no values read; addendum 13:01:12Z, GE item 2). Phase B will therefore leave a large share of minutes unallocated; the report states that share. Reading Bash command text by script would close it, but it reads arguments and is **not** authorised.
+
+**Reported apart:** phase A figures stand; phase B adds the allocated shares and the unallocated share for each span; the settlement split is an approximation.
