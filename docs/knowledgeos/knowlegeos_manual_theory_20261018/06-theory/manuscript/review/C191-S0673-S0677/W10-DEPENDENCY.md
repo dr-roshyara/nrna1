@@ -18,3 +18,5 @@
 **Gate:** 14 of 25 before this window; after it, 19 of 25.
 
 **Result:** reading may begin.
+
+**Addendum at settlement (2026-12-02, W-12, W-19).** Reached and not checked at drafting: **the warrant fork**, as input (S0675 L463, L398; §8.106 C2; T9-20); F36 (input through OQ-1), F13a, T9-04 and T10-11, touched. None decided.
