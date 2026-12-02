@@ -2,7 +2,7 @@
 
 *Section: §8.164. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md. Generated: CHECK-REPORT.md; briefs from `tmp/tools/window_briefs.py` where it serves (carry item 13), checked by hand against Rulebook v1.5. Dates in the book are local (2026-12-02); stamps are UTC.*
 
-- **Window:** one source, S0624 (1,572 lines, `wc -l`), a Phase 2 measure-theory file, the next in order after S0623. Read whole in a numbered listing of that file alone, started before reading and closed after. W9 engaged: C169 (§8.163) in review while C170 was read and drafted; C170's step-2 brief waits for C169's settlement. Gate 3 of 25 after this window.
+- **Window:** one source, S0624 (1,572 lines; `wc -l` 1,571, no final newline; corrected after the step-1 inventory, which reported it), a Phase 2 measure-theory file, the next in order after S0623. Read whole in a numbered listing of that file alone, started before reading and closed after. W9 engaged: C169 (§8.163) in review while C170 was read and drafted; C170's step-2 brief waits for C169's settlement. Gate 3 of 25 after this window.
 - **Structure:** three texts. (A) L1–278; (B) L280–1272 after a line "#" (L279); (C) L1274–1572 after a line "#" (L1273). The critique (B) answers is not in the file.
 - **Exact copy (Rulebook v1.5 §2 step 3a, item 4):** S0624 L1–277 compared with S0613 L1–277 with `cmp` on the extracted ranges: identical. L278 is S0613's last line (S0613 has no final newline; in S0624 the line ends with one). Counted once; its home §8.159 (settled) cited, not re-derived.
 - **Similarity (K9):** S0624 25.3% in S0613 (the copied third); next 0.6% in S0620. (B) and (C) are not copies.
