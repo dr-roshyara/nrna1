@@ -1,0 +1,13 @@
+# C193 (S0683–S0684): window notes (administration)
+
+*Section: §8.187. Stamps record when the Professor's commands wrote them (C174 W-13).*
+
+- **Window:** S0683 (2,075 lines), S0684 (444); one conversation by folder and stamp. **Gate after this window: 25 of 25 (`close_source.py --position`: DUE). Reading stops.**
+- **S0683 a copy (§2 step 3a):** difflib of S0682 against S0683: L1–1669 identical (1,669 of 1,669); of S0680 against S0683 L1670–2075: 405 of 405 identical, one inserted line, a bare "#" at L1670. Read in order: L1–1669 by the comparison, L1670–2075 read on screen and then found identical to S0680. Counted once; no contribution of its own. Similarity tool: 67.5% in S0682, 32.4% in S0680 (together the file).
+- **Order:** W10, start S0683, comparison and reading, close (full, a copy), start S0684, reading (one read), close (full), similarity (S0684: 0.3% in S0509), earlier-use search (`book_search.py --meaning`: decision-readiness CON-0012; CON-0156 and §8.10 C2; §8.8 C1, C5; §8.142 C2 reading 7 and 8; §9.18 L69–70; §8.180 C4, §8.181 C2, §8.183 C1 for the kernel-method divergence; §8.93 C3, C4; §8.106 C2 and T9-20; §8.136 C3; §8.143 C1; §8.147 C1; §8.38 C1; §1.14.1 via §8.180 C2 L45).
+- **Drafted while** C190's report has been received (settlement pending), C191 and C192 are in review (step 1 saved) (W9). §8.180–§8.183 cited as settled; §8.184–§8.186 as drafts, to be re-read against their settled text before C193's step 2.
+- **Lessons applied at drafting from C190's report (received, not yet settled):** both readings of a CON-0156 case kept (C190 W-05); §8.143 C1's divergences carried wherever it is cited (W-03); "determination" in the source's sense marked as a homonym of the book's (§8.93 C3, C4; W-13); reasons not homed at §9.13's bases, the warrant fork cited (W-02); a rule's force from a recorded act (§1.14.1; W-08); the kernel derived from a definition searched for and found (L423–443; C189 W-01, C190 W-04).
+- **Quote and line check:** every quoted string checked against S0684 by script (fixed strings, emphasis and escapes normalised); eight corrected before the check report (line spans narrowed; "knowledge" in double quotes in the source; "time, history and provenance" lower case; "expanded" is S0683's filename word, marked so).
+- **W10 check:** the topic of §8.178 reached as input (L371), as forecast; **the warrant fork reached as input** (L236), not forecast; T9-04 and T10-11 touched. The fork (§8.175 C2) and L268 not reached.
+- **Project-rule influence (D-T1, K10):** none.
+- **Safeguard (§3):** no source skimmed; S0683's identity with S0682 and S0680 established by comparison of whole files.

@@ -12,3 +12,4 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:37:16Z
 carry	re-read against settled C186–C189 (W9); §8.184 header, lineage, citations	2026-12-02T21:37:58Z
 check	CHECK-REPORT regenerated after carry (window_checks.py)	2026-12-02T21:37:58Z
 step2	step-2 brief written (BRIEF-W1-STEP2.md, COPY-LIST-STEP2.txt)	2026-12-02T21:37:58Z
+step2	step-2 review report received and saved (REVIEW-REPORT-W1.md)	2026-12-02T21:47:13Z
