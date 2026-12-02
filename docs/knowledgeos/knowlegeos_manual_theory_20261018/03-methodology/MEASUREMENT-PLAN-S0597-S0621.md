@@ -18,6 +18,8 @@ Active minutes and tokens per window and per stage, for both spans (C157–C161 
 | **Verification** | step-1 inventory; step-2 review; checks; Part B and the hand check; the concordance; the integration | supports correctness |
 | **Procedural: documenting and administering** | briefs; records (stage events, window notes, X-2 rows, carry entries); commits; handovers; re-reading after compaction; hand-rewriting briefs to v1.5 | enables the other two |
 
+**Two axes, not one** (revised 2026-12-02, before any figure was computed): the table classes **stages**; it does not say what kind of work happened inside a stage. An integration reviewer may discover a new theoretical relationship, which is intellectual discovery during verification. So the report gives (a) minutes by **stage** [measured], and (b) the **nature** of what each stage produced [classified from its outputs]: for the review stages, the share of confirmed findings that are discoveries (a relationship, derivation, contribution or contradiction the draft lacked) against corrections of fidelity, placement or procedure, taken from the findings analysis. Reviewer work is not forced into "verification" because a reviewer did it.
+
 A settlement is split by a rule fixed now: the minutes from a report's save to the first book edit count as reasoning; the minutes from the first book edit to the commit count as procedural (editing and recording). This is an approximation and is reported as such.
 
 ## 3. What will be reported

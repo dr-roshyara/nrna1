@@ -23,6 +23,14 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 6. **Iterative reconstruction.** Can the AI find what its own reconstruction missed (against the extraction list, the inventory, or a second pass), return to the source, revise and re-test, so that reconstruction corrects itself before review rather than only after it? What would show that a second pass adds knowledge rather than restatement?
 7. **Safe introduction.** How would such an architecture be introduced without losing a safeguard (each v1.5 safeguard keeps its responsibility unless evidence shows another rule now carries it)?
 
+## 1a. Direction for the study (the Principal, 2026-12-02; to be developed when the study starts)
+
+- **Central question:** how can an AI system progressively reconstruct the maximum defensible knowledge contained in a corpus, recognise what it has not yet understood, correct its own reconstruction, and integrate the resulting knowledge into a coherent and continuously developing theory?
+- **Two architectural views, kept distinct.** *View 1, the operating hierarchy* (how parts relate to the mission): primary purpose (discovery, reconstruction, reasoning, theory development); supporting assurance (verification, fidelity, provenance, quality); enabling infrastructure (tools, rules, reviewers, records, governance). *View 2, the capability architecture* (what the system must be able to do): intellectual; knowledge engineering; epistemic; infrastructure. The four capabilities say what; the three layers say how each relates to the mission. Neither is to become an administrative classification.
+- **The end-to-end process to study** (not assumed to exist): source understanding; knowledge discovery and extraction; argument and conceptual reconstruction; relationship discovery and comparison; reasoning and derivation; contradiction and uncertainty; theoretical placement; integration; reassessment and refinement.
+- **Self-correcting reconstruction, a research mechanism, not a workflow:** initial reconstruction → internal completeness challenge → uncertainty and possible omissions named → return to the source → revised reconstruction → independent verification → integration and reassessment. To be studied for effectiveness and risks (repetition, unsupported inference, theoretical overfitting).
+- **Deliverables when started:** the refined proposal; the capability architecture; the rule-to-capability mapping; gaps and research questions; the iterative-reconstruction concept; proposed theory-book topics (routed as §2a); a feasibility assessment; recommendations for the method's evolution. For each capability: purpose, design, dependencies, feasibility, evaluation, and the evidence needed before adoption.
+
 ## 2a. Where its results go
 
 - **Ideas about how the lane researches** (capabilities, responsibilities, evaluation) go to the method: a proposal for the rulebook, decided by the Principal.
