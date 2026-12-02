@@ -11,3 +11,4 @@
 - **W10 check:** the draft reaches the topic of §8.178 as input (S0672 L950; S0669 L540–550), not decided; F13a touched (S0669's epistemic lens), not homed. The fork (§8.175 C2) and L268 not reached.
 - **Project-rule influence (D-T1, K10):** none.
 - **Safeguard (§3):** no source skimmed.
+- **Carry (W9):** re-read against settled C186–C189 before step 2: §8.183 cited as settled; lineage moved from Across to C1 (as C189 W-13); "knowledge derived" agreed for storage only (C189's R3); no kernel derived from a definition of knowledge found in S0666–S0672 (C189 W-01 checked: S0669 does not call the common structure "the Kernel", L554; S0670 writes Not "design the Kernel." at L553); the CON-0156 case at C3 already restricted (C188 W-04); CHECK-REPORT regenerated (R1 0; R2 D 40; M 176/0; QC 21; T 0).

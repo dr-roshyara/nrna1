@@ -8,3 +8,7 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:15:34Z
 draft	draft committed before step 1 (5db561cad)	2026-12-02T21:15:50Z
 step1	step-1 brief written (from C187's) and dispatched	2026-12-02T21:15:50Z
 step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T21:18:50Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:37:16Z
+carry	re-read against settled C186–C189 (W9); §8.184 header, lineage, citations	2026-12-02T21:37:58Z
+check	CHECK-REPORT regenerated after carry (window_checks.py)	2026-12-02T21:37:58Z
+step2	step-2 brief written (BRIEF-W1-STEP2.md, COPY-LIST-STEP2.txt)	2026-12-02T21:37:58Z
