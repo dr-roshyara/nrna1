@@ -790,3 +790,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-12-02T07:35:33Z: the integration report's text also reached the adviser (observation)
 - The adviser's analysis pasted by the Principal on 2026-12-02 cites the S0597–S0621 integration report, which quotes book and corpus text. Second case after D2's report (entry above); the Principal's decision on (a) or (b) is still pending. No effect on the reviews (all reports were saved before).
+
+## Entry 2026-12-02T07:37:14Z: the Principal's decision on the two adviser cases
+- Option (a): §7 unchanged; the adviser receives summaries, counts and GE reports only (decision record of this time). The two earlier entries are closed by this decision.
