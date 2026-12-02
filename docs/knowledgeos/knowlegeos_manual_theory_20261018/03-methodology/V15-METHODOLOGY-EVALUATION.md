@@ -124,9 +124,24 @@
 
 [V] The reviewer is fallible: its own list missed items the book carried (report §3). Agreement or disagreement with the book is not truth (plan §7).
 
-### C2. Other inputs
+### C2. X-2 settlement-edit case analysis (entered 2026-12-02)
 
-**Pending** (P2): the X-2 case analysis, the X-3 evaluation, the planted-gap result, the GE audits. Each failure case will get a cause under plan §5b.
+**Row-level home:** `00-access/consolidations/S0597-S0621/X2-CASE-ANALYSIS.md` (C2.1–C2.7). This summary gives counts and implications only; the rows are not copied here. Verified by the Governance Engineer, on Opus 5.5, the editor's model. The verdicts against the editor are listed there for a second check if wanted. Decision: addendum 2026-12-02T11:55:11Z.
+
+- **Two populations [V].** The 90 rows of the consolidation's stage 2, kept as care under Q9 and checked by no one but their writer. The 133 rows of the window settlements C162–C168, which are X-2's trial as designed. X-2's only category is consistent / not consistent; the outcome axis is the Principal's list.
+- **The 90 [V, on the GE's reading]:**
+  - outcomes: 86 corrected an identified failure; 1 attempted correction with a defect left; 2 introduced a new defect (minor: source status labels dropped); 1 legitimate ruling; 0 cannot be judged;
+  - records: 80 accurate, 10 partly accurate, 0 inaccurate;
+  - every row says consistent, including the three with a defect.
+- **The window population [V/I].** Of the eight confirmed defects, 7 are X-2 misses (a row marked consistent, the defect present) and 1 is a coverage gap (D-13, established by git). All 11 of RQ-01's further candidates count under X-2's own item unit. That gives a lower bound of **19 defects, 0 caught by the rows**; the consolidation's reviewers found all 19.
+- **Mechanism [I], demonstrated at this consolidation only.** The row is written and judged by the edit's writer. In 8 cases (7 window, 1 consolidation) the row's own recorded phrase showed the defect and still said consistent: cause 2, established for those cases. In 10 window cases the defect lay outside what the row records (a home misapplied, a source narrowed, a scope dropped): the defect is cause 2 probable, the non-detection a cause 1 candidate. X-2 also has no rule for a partial fit, and nothing carries a correction to every site R3 surfaces.
+- **Carried to all sites? [V]** No. One accepted window correction reached only one of the two sites the review named. At the consolidation, R3 listed the second site as *not read*, and an edit to that very line kept the phrase.
+- **Spot-check [V].** Cross-referenced by relationship type in the row-level home: B4 not carried through, with additional evidence; C5 documents the correction; C1 and C4 have no X-2 row; others thematic. The spot-check decides no X-2 verdict.
+- **Limits.** The 133 window rows were not each re-checked. RQ-01's 19 counts by item, a wider unit than the citation itself. The origins of 72 corrections stay cause 4 unresolved (X-3's ground). **One case does not establish** a general deficiency: the repeated cases establish the mechanism for X-2 at this consolidation, not beyond it. No single success figure is given.
+
+### C3. Other inputs
+
+**Pending** (P2): the X-3 evaluation, the planted-gap result, the GE audits; workload and X-1 (D). Each failure case will get a cause under plan §5b.
 
 ## D. Throughput and quality
 

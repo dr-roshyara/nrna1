@@ -40,7 +40,10 @@ check('X5 each row: exactly one outcome from the Principal\'s list', all(sum(o i
 REC = ['record accurate', 'record partly accurate', 'record inaccurate', 'record cannot be judged']
 check('X6 each row: record accuracy stated', all(sum(r in got.get(k, '') for r in REC) == 1 for k in expected),
       [k for k in expected if sum(r in got.get(k, '') for r in REC) != 1][:6])
-check('X7 each row keeps X-2\'s own verdict (consistent / not)', all(re.search(r'consistent|ruling|not consistent', got.get(k, '')) for k in expected))
+# X7 widened after the first run (2026-12-02T12:05Z): the record's own verdict for D-16 (P3-24) is "accepted on reviewer
+# evidence" (CONSOLIDATION SETTLEMENT §6); the row copies it faithfully, so the check, not the row, was too narrow.
+check('X7 each row keeps X-2\'s own verdict (consistent / not / ruling / accepted on reviewer evidence)',
+      all(re.search(r'consistent|ruling|not consistent|accepted on reviewer evidence', got.get(k, '')) for k in expected))
 NEED = OUT[1:4]
 bad = [k for k, r in got.items() if any(o in r for o in NEED) and not re.search(r'cause [1-4][^|]*(established|probable|candidate|unresolved)', r)]
 check('X8 every failure-related row has a §5b cause with its grade', not bad, bad[:6])
@@ -70,5 +73,9 @@ check('X19 evaluation C2: summary and pointer, no row-level copy', 'X2-CASE-ANAL
 check('X20 evaluation C1 unchanged in substance (spot-check table still 24 rows)',
       len(re.findall(r'^\| [BCDE]\d+ \|', EVAL.split('### C1.')[1].split('### C2.')[0], re.M)) == 24)
 check('X21 no single headline success rate', not re.search(r'success rate|\d+ ?% (success|effective)', X + C2, re.I))
+REG = (LANE / '03-methodology' / 'RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md').read_text(encoding='utf-8')
+rq01 = next((l for l in REG.split('\n') if l.startswith('| RQ-01 |')), '')
+check('X22 RQ-01 points to the X-2 analysis and its lower bound of 19 (evidence only; no new row)',
+      'X2-CASE-ANALYSIS.md' in rq01 and '19' in rq01 and not __import__('re').search(r'\| RQ-1[5-9] \|', REG))
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
