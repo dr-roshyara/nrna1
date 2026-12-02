@@ -88,7 +88,8 @@ AUTH = {  # corrected item fragment -> (expected owner words, rule passage that 
                      ("- **Measures per window:**", ["the Professor's harness time and the reviewer's"])),
     "§7 access": (["the Principal, granting"], ("- **Only files on the corpus allowed list are read**", ["the Principal's grant"])),
     "§12 development agenda": (["the Professor", "the integration review"],
-                               ("  - **the development agenda**", ["the integration review lists", "the Professor identifies"])),
+                               # prefix without indent: line() strips it (check defect found at first GREEN run, fixed)
+                               ("- **the development agenda**", ["the integration review lists", "the Professor identifies"])),
     "RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md": (["the GE, keeping the record", "the statuses: the Principal"], None)}
 auth_bad = []
 for frag, (words, rule) in AUTH.items():

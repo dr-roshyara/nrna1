@@ -39,8 +39,15 @@ def ck(cid, ok, label):
     R.append((cid, bool(ok), label))
 
 
-def line(prefix):
-    return next((x for x in DL if x.lstrip().startswith(prefix)), "")
+def line(prefix, lines=None):
+    return next((x for x in (lines or DL) if x.lstrip().startswith(prefix)), "")
+
+
+# N5, N6 and N14 superseded in part by the fourth round (decision 2026-12-02T23:07:18Z: V3-7 revised the route of a
+# "not supported" reason, V3-1 replaced the parallel wording with the process order, V3-2 removed the unpaired locus).
+# They test the third-round text, which is frozen byte-identical in the S0651 test baseline (sha256 in check P2 of
+# check_rulebook_v16_correction4.py); P4, P5 and P7 test the fourth-round text.
+BL = rd("RULEBOOK-v1.6-S0651-TEST-BASELINE-DRAFT.md").split("\n")
 
 
 def split_items(s):
@@ -86,10 +93,12 @@ byid = {r["id"]: r for r in ROWS}
 ck("N4", byid.get("X-1", {}).get("kind") != "carried" and DC2 in byid.get("X-1", {}).get("provenance", "")
    and all(DC2 in byid[h]["provenance"] and DC3 in byid[h]["provenance"] for h in ("H-02", "H-04")),
    "NEW-5: the X-1 note and this round's header changes are traced to their decisions")
-ck("N5", "*not supported*" in ctrl2 and "verified as an edit" in ctrl2 and "put to the Principal" in ctrl2
-   and "does not decide the finding" in ctrl2,
+b_ctrl2 = line("2. **Independent fidelity verification**", BL)
+ck("N5", "*not supported*" in b_ctrl2 and "verified as an edit" in b_ctrl2 and "put to the Principal" in b_ctrl2
+   and "does not decide the finding" in b_ctrl2,
    "NEW-6: a 'not supported' non-edit disposition has a route (revised and verified as an edit, or the Principal)")
-ck("N6", "by its commit" not in detect and "by duty" in detect and "parallel" in detect
+b_detect = line("- **detected by**", BL)
+ck("N6", "by its commit" not in b_detect and "by duty" in b_detect and "parallel" in b_detect
    and "records in each finding the duty" in AM,
    "NEW-7: first detector by duty, parallel reports joint; raising reviewers record the duty (A7)")
 need14 = ["RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md", "RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md",
@@ -114,8 +123,9 @@ ck("N12", "integration review" in verif and "change records" in verif and "provi
 basis = next((x for x in AM.split("\n") if x.startswith("*Basis")), "")
 ck("N13", "not been tested" in basis and "without A6" in basis and "S0651" in basis,
    "A6 basis line: untested stated; its first test named")
-ck("N14", ".1" in locat and "content misstated" in rmc and "stated wrongly" in rmc
-   and "in the claims, missing from the reconstruction" in rmc and "false statement" in conseq
+b_rmc = line("- **reconstruction-miss class**", BL)
+ck("N14", ".1" in locat and "content misstated" in b_rmc and "stated wrongly" in b_rmc
+   and "in the claims, missing from the reconstruction" in b_rmc and "false statement" in conseq
    and "hedge" in klass and "wrong label" in klass and "the tail" in klass and "restatements" in resp,
    "decision §2: the gaps both coders found are corrected by definition")
 ck("N15", "ended as an experiment" in x2 and "not X-2 evidence" in x2 and "X-2 continues in form" not in D

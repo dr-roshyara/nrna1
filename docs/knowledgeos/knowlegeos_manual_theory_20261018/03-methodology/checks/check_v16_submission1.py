@@ -30,7 +30,8 @@ ck("U5", "to the Principal" in t and "no second verifier" in t and "closes nothi
 ck("U6", "before the S0651 consolidation's findings exist" in t, "the timing constraint on any further §10 correction is stated")
 ck("U7", re.search(r"^> ", t, re.M) is not None, "copy-ready decision text as a blockquote")
 ck("U8", not re.search(r"v1\.6 is (now )?(approved|in force|active)", t, re.I), "no claim that v1.6 is approved or active")
-d = subprocess.run(["git", "diff", "--quiet", "e1de37007", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
+# U9 pinned to the submission period (e1de37007 to 6e5dc6289): the fourth round (decision 2026-12-02T23:07:18Z) is authorised to change them.
+d = subprocess.run(["git", "diff", "--quiet", "e1de37007", "6e5dc6289", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
                     "RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md", "RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md",
                     "RULEBOOK-v1.6-CORRECTION-3-CLOSURE-MATRIX.md"], cwd=M)
 ck("U9", d.returncode == 0, "nothing the verifier verified was changed afterwards by the GE")
