@@ -10,5 +10,5 @@
 - **Quote anchors checked mechanically** (scratch script): 24 quotes, 0 misses after one fix.
 - **Open questions and forks (W10):** §8.102 C2's open owner, T9-21, CON-0175, CON-0211, F24 reached as input; no new TODO row; no unhomed contribution.
 - **Outside authors:** none named.
-- **Checks:** R1 0; R2 tier D 19; Q 0; M 73 resolved, 0 unresolved; QC one V flag, fixed by wording in the header; T 0.
+- **Checks:** R1 0; R2 tier D 19; Q 0; M 73 resolved, 0 unresolved; QC one V flag fixed in the header; two restatement flags (index, map) after the draft commit `a76b7606f`, fixed before step-1 dispatch; QC 0; T 0.
 - **Project-rule influence (K10):** none known.

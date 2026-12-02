@@ -10,7 +10,7 @@
 | R2 | tier A/B/C 0, tier D 21 in scope |
 | Q | 0 found, 0 not found |
 | M | refs: 1 files; resolved 73; unresolved 0; other address forms counted, not checked: 0 |
-| QC | 1 qualified claim(s), 2 flag(s) |
+| QC | 1 qualified claim(s), 0 flag(s) |
 | T | 0 problem(s) |
 
 ## R1: register home
@@ -36,14 +36,14 @@ In scope: tier A/B/C 0, tier D 21. Every tier A/B/C line needs a disposition; ti
     D | enforcer | book 36 | heads/defs 6 | corpus files 0 marked 0 | at 08.172 L1
     D | opening | book 37 | heads/defs 10 | corpus files 0 marked 0 | at 08.172 L43
     D | hour | book 38 | heads/defs 7 | corpus files 0 marked 0 | at 08.172 L11
-    D | stamp | book 40 | heads/defs 5 | corpus files 0 marked 0 | at 08.172 L1
+    D | stamp | book 41 | heads/defs 5 | corpus files 0 marked 0 | at 08.172 L1
     D | contradictory | book 42 | heads/defs 5 | corpus files 0 marked 0 | at 08.172 L1
     D | device | book 78 | heads/defs 69 | corpus files 0 marked 0 | at 08.172 L45
     D | repeat | book 91 | heads/defs 17 | corpus files 0 marked 0 | at 08.172 L43
     D | holding | book 95 | heads/defs 17 | corpus files 0 marked 0 | at 08.172 L1
     D | strongest | book 107 | heads/defs 14 | corpus files 0 marked 0 | at 08.172 L9
     D | closing | book 112 | heads/defs 27 | corpus files 0 marked 0 | at 08.172 L43
-    D | filename | book 277 | heads/defs 13 | corpus files 0 marked 0 | at 08.172 L1
+    D | filename | book 278 | heads/defs 13 | corpus files 0 marked 0 | at 08.172 L1
     D | plain | book 288 | heads/defs 224 | corpus files 0 marked 0 | at 08.172 L7
     D | rest | book 410 | heads/defs 60 | corpus files 0 marked 0 | at 08.172 L43
 
@@ -68,17 +68,13 @@ Quotes with a full anchor ("…" [Snnnn Lx]): 0. Other quoted strings (terms, ti
 Every flag is a candidate for the reviewer to dispose of (Part B: quote each body sentence of a qualified claim that states agreement, existence, a decision or a scope, and mark it inside or outside the qualifier).
 
 
-*1 section file(s) in scope; 1 qualified claim(s); 2 flag(s). Kinds: H header qualifier in no closing verdict; V verdict qualifier not in the header (information); R restatement overlapping a qualified segment without its key; C claim-level citation to check by hand. Flags are candidates, not findings.*
+*1 section file(s) in scope; 1 qualified claim(s); 0 flag(s). Kinds: H header qualifier in no closing verdict; V verdict qualifier not in the header (information); R restatement overlapping a qualified segment without its key; C claim-level citation to check by hand. Flags are candidates, not findings.*
 
 ## §8.172
 `06-theory/manuscript/chapter_08/08.172-fourteen-lenses-of-one-reply-counted-as-a-vote-a-lifecycle-objection-not-shown-independent-and-a-reassertion-that-precedes-the-falsification-it-is-said-to-ignore.md`
 
-Qualified claims: C1. Flags: 2.
+Qualified claims: C1. Flags: 0.
 
-| Kind | Claim | Qualifier | Where | Note |
-|---|---|---|---|---|
-| R | C1 | only | 08.00-index.md:187 | segment ""re-asserts … falsified ten hours earlier" holding by filena…" |
-| R | C1 | only | THEORY-MAP.md:346 | segment ""re-asserts … falsified ten hours earlier" holding by filena…" |
 
 
 
