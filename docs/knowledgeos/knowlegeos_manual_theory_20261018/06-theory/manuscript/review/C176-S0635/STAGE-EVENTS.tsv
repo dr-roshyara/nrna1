@@ -6,3 +6,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:42:51Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:43:07Z
 draft	WINDOW-NOTES written; QC 0; anchors 30/0	2026-12-02T10:43:07Z
 draft	draft committed (6cfe7b448)	2026-12-02T10:43:09Z
+step1	dispatch W1 (blind inventory, S0635), after the draft commit 6cfe7b448 and the brief commit 0b8457454	2026-12-02T10:43:24Z
+step1	inventory W1 saved verbatim (sha 41c8a01e…)	2026-12-02T10:44:56Z

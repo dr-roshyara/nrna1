@@ -117,3 +117,4 @@ logged_utc	s_id	window	best_source	containment_pct	jaccard_pct	second_source	sec
 2026-12-02T10:16:24Z	S0633	C174	S0397	0.5	0.0	S0535	0.3	626	1572	word-5-shingle containment v1
 2026-12-02T10:24:54Z	S0634	C175	S0372	19.4	4.6	S0625	1.7	627	1294	word-5-shingle containment v1
 2026-12-02T10:38:04Z	S0635	C176	S0576	0.4	0.2	S0528	0.4	628	2458	word-5-shingle containment v1
+2026-12-02T10:43:39Z	S0636	C177	S0620	2.0	0.8	S0624	0.8	629	2946	word-5-shingle containment v1
