@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.3 DONE (D-479, `3b30d0fdf`); awaiting independent review; 4.4 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.3 ACCEPTED WITH CONDITIONS (D-480); remediation `14d905870` (evidence 23) awaiting independent verification; 4.4 NOT authorised**
+- R43-2 message (text only, test-first), O-3 per-column CHECK tests (Q1–Q3 each caught by its own column, migration hash restored), R43-3 guide 09, evidence 23 (R43-1, O-1, O-4, O-5). Regression: unit 532; PostgreSQL inputs 27/108, lock 29/108, Organisation 185/667; F3 rerun 6/17/105; Architecture 0 failures (72 × 08006 not executed).
+- **Next:** fresh independent verification of the remediation (Principal to commission) → D-481 (closure) → separately D-482 (4.4). **Next free: D-481.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.3 DONE (D-479)** *(superseded above)*
 - Migration 500500, `RunInputs`, `open(…, RunInputs)`, the S5S3F-6 fix, the Step 3 test edits; under F1 (identity tests with a valid transition) and F2 (per-case transaction discipline). Real PostgreSQL: trigger-before-CHECK and the `\v` reading proven. Faults P1–P3, M1–M5 caught. Organisation unit 531, Organisation PostgreSQL 182, F3 suites 6/17/105 passed, Architecture 0 failures (72 × 08006). Evidence 22.
 - **Next:** independent review of 4.3 (Principal to commission); 4.4 only with separate authorisation. **Next free: D-480.**
 
