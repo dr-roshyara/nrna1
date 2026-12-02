@@ -145,7 +145,17 @@
 
 ## D. Throughput and quality
 
-**Pending** (P2). Inputs: `MEASUREMENT-PLAN-S0597-S0621.md`, STAGE-EVENTS, the usage fields (access [U]).
+**Workload measurement, phase A** (timestamps and usage fields only, as the fixed plan allows), entered 2026-12-02. **Home:** `00-access/consolidations/S0597-S0621/WORKLOAD-MEASUREMENT.md`; script `measure_workload.py`; check W1–W13. The classification is unchanged.
+
+- [V] **The windows overlap in time.** The Professor reads and drafts the next window while reviewers work, so the main session's minutes cannot be assigned to a window or a stage from timestamps.
+- [measured] **Main session, active minutes:** span A (v1.4 with the pilot practices) 52, span B (v1.5) 94. Compactions in the window interval: 0 and 4.
+- [measured] **Reviewer runs, active minutes:** 83 and 115. Check runs: 14 and 31. Briefs written by hand: 0 and 6.
+- **Tokens** are given by kind (input, cache creation, cache read, output) in the home file and are not added up.
+- **Sources:** 25 each, but 491 against 188 lines per source. Figures per source and per 1,000 lines are indications only.
+- **The adopted question:** the extra main-session minutes cannot yet be divided between intellectual and procedural work (**unavailable** in phase A). The extra reviewer minutes are verification. The settlement split is unavailable.
+- **Not attributed to v1.5:** the spans differ in source length, kind, execution (a pause, compactions) and tools.
+- **X-1:** each span ran in a fresh session, and span B still compacted four times. The cost of re-reading after compaction is unavailable.
+- **Phase B** (tool names and file paths, no text) is **proposed to the Principal, not made**. It would answer the split without changing the classification.
 
 ## E. Gap ranking over the v1.6 register
 

@@ -125,7 +125,7 @@ if REP.exists():
           len(h_rows) >= 15 and all(any(v in l for v in VAL) and re.search(r'AI|machine|human', l) for l in h_rows),
           f'{len(h_rows)} rows')
     check('M44 H includes the governance records', any('decision record' in l for l in h_rows) and any('CONTEXT' in l for l in h_rows))
-    check('M45 D to G marked pending, no conclusions', all(re.search(rf'## {x}\.[^\n]*\n+\*?\*?Pending', r) for x in 'DEFG'))
+    check('M45 E to G marked pending, no conclusions (D has phase A, check W12)', all(re.search(rf'## {x}\.[^\n]*\n+\*?\*?Pending', r) for x in 'EFG'))
 
     # Deliverable C, first evidence: the spot-check (execution step 6, addendum 2026-12-02T11:01:36Z)
     C = r.split('## C.')[1].split('## D.')[0] if '## C.' in r and '## D.' in r else ''
