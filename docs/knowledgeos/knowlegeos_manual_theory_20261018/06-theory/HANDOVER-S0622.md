@@ -4,10 +4,10 @@
 
 ## 1. Where the book stands
 
-- **Reading position:** S0621. **The gate is reached: 25 of 25 since the consolidation S0571–S0596.** `close_source.py` refuses the next source until the consolidation S0597–S0621 is settled. No source is to be read before then.
+- **Reading position:** S0621; next S0622. **The consolidation S0597–S0621 is settled (2026-12-02; §8 below).** Reading resumes at S0622 in a fresh session (X-1), on the Principal's approval. *(Before the settlement: the gate stood at 25 of 25 and `close_source.py` refused the next source; with `SETTLEMENT.md` in place, `close_source.py --position` reports "consolidation gate: 0 of 25 read in order since the last settled consolidation (S0621)".)*
 - **Sections:** §8.156–§8.162 (C162–C168) all **settled**; window states in §2 below. No new concept in S0597–S0621. Every window of the span is settled; the consolidation S0597–S0621 can open on a settled book.
 - **Rotation:** the next rotation row of `manuscript/BOOK-OUTLINE.md`, chosen when the consolidation opens.
-- **Carried items:** `manuscript/review/CARRY-TO-S0597-S0621.md` (items 1–10), plus the items in §4 below, for the consolidation's carry list.
+- **Carried items:** `manuscript/review/CARRY-TO-S0622-S0646.md` (items 1–13), written at the settlement; it replaces `CARRY-TO-S0597-S0621.md` (closed items listed at its foot).
 
 ## 2. Window state at handover
 
@@ -52,9 +52,30 @@ As HANDOVER-S0597 §2: W10 → read (start, then close) → earlier-use search �
 
 ## 6. Pending with the Principal or the Governance Engineer
 
-- **The Principal:** opening the consolidation S0597–S0621 (frozen copy, briefs, rotation), and its approval. Under Rulebook v1.5 §12 this is a test consolidation only if the planted-gap cycle calls for it (every second consolidation).
-- **The Governance Engineer:** building the frozen copy; checking the consolidation briefs (G1–G8); the measurement of the qualifier tool (still not adopted).
+- *(Done: the consolidation S0597–S0621 was opened, reviewed and settled, §8.)*
+- **The Principal:** approval to resume reading at S0622 (X-1, a fresh session); X-1's continuation; X-2's continuation after the Governance Engineer's evaluation.
+- **The Governance Engineer:** the X-2, workload, X-1 and X-3 evaluations (in parallel; they inform the method, not the book); the tool defects in `CARRY-TO-S0622-S0646.md` item 9; the measurement of the qualifier check (item 2).
 
 ## 7. Files and rules
 
 As HANDOVER-S0597 §5: the never-open list; no git history beyond `git rev-parse --short HEAD`; own paths only; neutral commit subjects ending "(no story applies)", with the co-author line; START-TIMES.tsv stays uncommitted. Agent transcripts for saving hand-backs are under the session's `subagents/` folder; `tmp/tools/save_handback.py` saves them verbatim with a sha256.
+
+## 8. The consolidation S0597–S0621 (settled 2026-12-02) and the direction for the next span
+
+- **Settlement:** `manuscript/review/CONSOLIDATION-S0597-S0621/SETTLEMENT.md`. Proposal `d8ffe6716` approved with the Professor's recommendations on Q1–Q9 (Q4 carried); stage 2 applied on the working book by three sequential Parts, R3 run on every accepted correction, X-2 rows kept (90). Highs corrected: A-01, A-02, B-01 (Ch. 2–3); F1, C2-02, D-01, D2-01, D-03 with D2-08 (§8.156–§8.162). T8-07 restated "unhomed in part"; T8-08 opened (S0617's two treatments of mutability).
+- **What the consolidation found about drafting** (facts; method changes are the Governance Engineer's and the Principal's): settlement edits introduced defects the X-2 record did not catch (8 in edited text, 0 caught); dropped qualifiers fall mostly in index rows, map lines, block 12 and summaries; a coverage "missing" row is the place an omission shows.
+- **The Principal's clarification of 2026-12-02: knowledge reconstruction and theoretical development** (a direction, not a rule; its homes are Rulebook v1.5 §0 mission, §2 step 1a extraction list, §2 step 1b unhomed contributions, §2 step 3 settled and home misapplied, and OQ-1 and OQ-2). **It applies from S0622.** Recorded verbatim by the Principal in the decision record; the Professor's record is `00-access/consolidations/S0597-S0621/PREPARATION.md`. Its text, as given:
+
+  > The primary objective of corpus reading is not sentence-level improvement. It is to reconstruct, understand, extract, derive and systematically integrate the knowledge of each permitted source into its correct theoretical home. Work from each source's complete intellectual contribution:
+  > 1. understand its purpose, argument, concepts, assumptions, mechanisms, models, qualifications and conclusions;
+  > 2. extract its explicit and implicitly justified knowledge;
+  > 3. reconstruct its derivations, keeping source assertions apart from your own conclusions;
+  > 4. use existing theory as a prior, not a constraint: what does the source confirm, extend, refine, challenge or show to be incomplete?
+  > 5. develop theory where the evidence justifies it, labelled Ded, Int or Hyp and reviewed;
+  > 6. place each contribution by its conceptual responsibility, not by keyword similarity;
+  > 7. integrate it, preserving provenance, derivation paths, qualifications, boundaries and open questions;
+  > 8. verify that nothing was omitted or distorted.
+  >
+  > Sentence editing is subordinate. Do not claim complete reconstruction because every passage was read or cited.
+
+  *Under the working form (§3):* the reconstruction subsection (.2) carries points 1–3 per source, with no book home in it; the claims carry points 4–7, with each placement by conceptual responsibility and its derivation path; point 8 is the coverage check against the window inventory before the draft event, and every contribution without a home is entered unhomed in TODO (§2 step 1b). The settlement of each consolidation reports on two dimensions, fidelity and correctness, and reconstruction and theoretical development (as at S0597–S0621, settlement proposal §5–§6). Completeness is never claimed from reading or citing (OQ-1, OQ-2 open).

@@ -10,7 +10,7 @@
 - **Open questions and forks (W10):** D-05, T9-13, T9-21 reached as input (C2); the others independent.
 - **Unhomed contributions (§2 step 1b):** none.
 - **Project-rule influence (K10):** none.
-- **Outside-authors rule:** the two persons the source names (a measurement theorist, L25, L57; a rules author, L159) are referred to by role; "Rudin" (L21, L264) is a bibliographic reference and stays.
+- **Outside-authors rule:** the two persons the source names (a measurement theorist, L25, L57; a rules author, L159) are referred to by role; "Rudin" (L21, L264) is a bibliographic reference and stays. *(Annotation at consolidation S0597–S0621, 2026-12-02, F15, the Principal's ruling Q5: the bare surname in §8.159 L18's quotation is replaced by role, "[a standard analysis textbook]"; this note's "stays" no longer holds for the section.)*
 - **Checks:** R1 0; R2 tier A/B/C 0, tier D 18; Q 0 anchored quotes (house form); M 35/0; QC 0 after one hand fix (1 before: H C1 "for a discrete record", carried into the verdict); T 0.
 
 **Annotations at settlement (2026-12-02; W1-03, W1-11).** (1) "One line with S0565–S0586" overstated the lineage: the adviser line is S0565–S0581; the range holds the estate's census, map and reconstruction and S0585's critique. (2) F13a is reached as input; T0-03b is not reached. W10 did not list F13a.
