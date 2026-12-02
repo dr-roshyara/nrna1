@@ -9,3 +9,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T22:30:46Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T22:31:11Z
 carry	carry against settled C186–C192; CHECK-REPORT regenerated	2026-12-02T22:32:22Z
 step2	step-2 brief and copy list written	2026-12-02T22:32:22Z
+step2	step-2 brief sent to the step-1 reviewer (SendMessage)	2026-12-02T22:32:38Z
+step2	step-2 review interrupted: the reviewer stopped on a usage limit (HTTP 429, weekly; resets 2026-12-06 11:00 Europe/Berlin); no report handed back	2026-12-02T22:38:14Z
