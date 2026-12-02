@@ -12,3 +12,5 @@ step2	step-2 brief and copy list written	2026-12-02T22:32:22Z
 step2	step-2 brief sent to the step-1 reviewer (SendMessage)	2026-12-02T22:32:38Z
 step2	step-2 review interrupted: the reviewer stopped on a usage limit (HTTP 429, weekly; resets 2026-12-06 11:00 Europe/Berlin); no report handed back	2026-12-02T22:38:14Z
 decision	the Principal: fresh reviewer W2 repeats steps 1 and 2; W1 an interrupted execution; BRIEF-W2-ADDENDUM.md written	2026-12-02T22:42:33Z
+step1	W2 step-1 blind inventory dispatched (kos-lane-reviewer, fresh)	2026-12-02T22:42:44Z
+step1	W2 step-1 inventory received and saved (STEP1-INVENTORY-W2.md)	2026-12-02T22:44:44Z
