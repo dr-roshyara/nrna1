@@ -9,7 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.1 ACCEPTED WITH CONDITIONS (D-474); C1–C3 corrections evidenced (evidence 19); closure awaits the Principal; slice 4.2 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.1 CLOSED (D-475); slice 4.2 NOT authorised**
+- Independent verification of C1–C3: VERIFIED WITH CONDITIONS (saved in `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-conditions-verification.md`); V1 (stale DEVELOPMENT-STATUS sentence) and V2 (attribution of the three status edits to `6cfe7b448`, in the story) corrected; D-475 closes 4.1.
+- Observations only: OBS-S41-IDX (shared git index; no rule; stage and commit in one step), O-1, O-2.
+- **Next:** the Principal decides on slice 4.2. **Next free: D-476.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.1 ACCEPTED WITH CONDITIONS (D-474); C1–C3 corrections evidenced (evidence 19)** *(superseded above)*
 - Independent review of 4.1: ACCEPT WITH CONDITIONS (F41-1 … F41-7 MINOR), saved in `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-independent-review.md`.
 - Corrections (worktree, on `4ebb12341`, not amended): GB-4 ten-value test (planted swap RED); boundary test moved to `OrganisationImportBoundaryTest.php`; `OrganisationImportCallerTest.php` added (planted caller RED); evidence 19 corrects evidence 18 (12 of 14; range ends unit-only, accepted; G6 techniques; `cmp` only after F7). Story, DEVELOPMENT-STATUS, roadmap and TODO updated. No production change.
 - **Next:** the Principal confirms closure of 4.1 and decides on 4.2. **Next free: D-475.**
