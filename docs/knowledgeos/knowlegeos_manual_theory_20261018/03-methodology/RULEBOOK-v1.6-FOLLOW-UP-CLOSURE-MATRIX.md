@@ -45,7 +45,7 @@
 | L2 N17 | "kept there" states proposed text as present (minor) | agree | corrected | §10 severity |
 | L2 N18 | before/after for closed logs has no home (minor) | agree | corrected | §6.5 control 1 |
 | L2 N19 | the measure has no denominator (minor) | agree | corrected | as T2 N3 |
-| L2 N20 | overlaps without owners; 14 rows empty (minor) | agree | corrected | matrix overlaps (check M27) |
+| L2 N20 | overlaps without owners; 14 rows empty (minor) | agree | corrected *(erratum, `RULEBOOK-v1.6-VERIFICATION-2.md` NEW-4, confirmed [V]: not corrected. The empty cells were filled, but 32 of the 50 changed rows still name no owner; status: open)* | matrix overlaps (check M27) |
 | L2 N21 | the per-duty time split imports RQ-11; wrong reason cited (minor) | agree | corrected | split removed; correction report erratum 2 |
 | L2 N22 | verifier independence differs by type, beyond D1 (minor) | agree on one principle; disagree in part that excluding the window's step-2 reviewer was unfounded, because its findings drive the edits | corrected | §6.5: one principle ("not a reviewer of the same scope"), decided by the Principal |
 | L2 N23 | rejected findings close by the editor alone (minor) | agree (theme G) | corrected | §6.5 non-edit dispositions |
