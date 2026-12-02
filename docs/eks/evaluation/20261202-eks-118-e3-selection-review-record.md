@@ -145,3 +145,63 @@ Generated from the E-1 generator with the five decisions applied; the result par
 +  selection_basis: the restriction, its EP-01 scope qualifier and how it is guaranteed (E-3 decision 2). EP-01's current status is unknown; the
 +    rule is not presented as permanent. Selected by the AI curator (O-3); E-3 human selection review pending
 ```
+
+### Batch 1 — final audit and CORRECTED proposed diff (supersedes the proposed diff above; NOT applied)
+On the Principal's "E-3 Batch 1 final audit and proposed-diff correction" instruction. Decisions unchanged (recorded in `ec1ec2348`; the instruction's "f1d4afa28" is the refined-evidence commit that preceded them).
+
+**Corrections:** (1) the selection metadata of all five batch-1 items now states separately: original selection by the AI curator (O-3); E-3 Principal selection decision recorded (batch 1); overall E-3 in progress; status `discovery` until E-3 completion. Items not yet reviewed keep "E-3 human selection review pending". The facts are carried in the existing `selection_basis` field (the contract defines no review field; none invented). (2) D-376's justification now separates Domain/Application imports, the Infrastructure adapter, Governance's published query, the authority to record, and a stored record not being authority.
+
+**Verification:** same 40 ids; 29 critical; revision 2; status discovery; parses; **EKS-110 69/69 VERBATIM** at `94467bcbf`; D-75 and D-447 extracts unchanged (metadata only); D-239 both clauses; D-376 ownership clause only; D-378 qualifier and atomic refusal; only the five batch-1 items differ. Committed package sha256 unchanged: `082b0ec9302abde0b19460d79cd6793019386beb5a7c164fc1ecb7211b22b459`. **Record audit:** 5 decided rows, 35 PENDING, 8 omissions PENDING; K-1 unresolved; no E-3 completion or E-4 authority claimed.
+
+```diff
+@@ -3,7 +3,7 @@
+-revision: 1 (E-1 candidate)
++revision: 2 (E-3 batch 1 decisions applied; proposed)
+@@ -61,8 +61,9 @@
+-  selection_basis: the two clauses carrying the ownership rule and the two prohibitions; the label 'ARB.' and 'XD-3 Identity act:' precede them
+-    in the row. Selected by the AI curator (O-3); E-3 human selection review pending
++  selection_basis: 'the two clauses carrying the ownership rule and the two prohibitions; the label ''ARB.'' and ''XD-3 Identity act:'' precede
++    them in the row. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+@@ -235,9 +236,12 @@
++  - text: Membership defines and owns a consumer-side port `OrganisationCalendar`
+-  selection_basis: the ownership sentence; Membership's own prohibitions are left to the source. Selected by the AI curator (O-3); E-3 human selection
+-    review pending
++  selection_basis: 'the port and its production-implementation ownership (E-3 decision 4; port clause verified verbatim from this row only); Membership''s
++    own prohibitions are left to the source. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
++    (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress; package
++    status stays discovery until E-3 completion'
+@@ -550,13 +554,18 @@
+-  criticality_justification: Critical for its standing prohibitions. Its 'no class under app/ implements it' was the gate that D-416 kept and
+-    that D-433 (Q-1) and D-452 then addressed (source-declared); the prohibitions below are not lifted by them.
+-  extract:
+-  - text: no Organisation → Governance dependency is introduced;
+-  - text: no Platform account, platform contact or registrar record is treated as authority.
+-  selection_basis: the two standing prohibitions; the EP-01 wiring text is left to the source because later rows changed it. Selected by the AI
+-    curator (O-3); E-3 human selection review pending
++  criticality_justification: 'Critical: the authority to record calendar facts is an Organisation-owned application port. Keep five things apart:
++    (1) Organisation''s Domain and Application import nothing new (delivered by D-433); (2) an Organisation Infrastructure adapter implements
++    the port (D-433 Q-1, D-452); (3) that adapter uses Governance''s published FoundingRegistrarQuery (D-433 Q-1); (4) the authority to record
++    comes from the organisation''s founding decision through the founding registrar (D-148, D-381); (5) a stored record (account, contact or registrar
++    entry) is not itself authority (this row; not delivered, see selection_basis).'
++  extract:
++  - text: the authority to record calendar facts is an Organisation-owned application port, `CalendarAuthority`
++  selection_basis: 'the ownership clause only (E-3 decision 5, option (b)). LIMITATION: the row''s protection ''no Platform account, platform
++    contact or registrar record is treated as authority'' is NOT delivered (read the source); D-369''s row also names D-193 R-B (platform contacts
++    carry no authority), but D-369''s delivered clauses do not state it. The EP-01 wiring text is left out because D-433 and D-452 changed it.
++    Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+@@ -602,9 +611,12 @@
++  - text: 'This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):'
+-  selection_basis: the restriction and how it is guaranteed; the label '(U-3)' precedes the first clause. Selected by the AI curator (O-3); E-3
+-    human selection review pending
++  selection_basis: 'the restriction, its EP-01 scope qualifier and how it is guaranteed (E-3 decision 2). EP-01''s current status is unknown;
++    the rule is not presented as permanent. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
++    (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress; package
++    status stays discovery until E-3 completion'
+@@ -930,7 +942,9 @@
+-  selection_basis: the clarification itself. Selected by the AI curator (O-3); E-3 human selection review pending
++  selection_basis: 'the clarification itself. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
++    (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress; package
++    status stays discovery until E-3 completion'
+```
