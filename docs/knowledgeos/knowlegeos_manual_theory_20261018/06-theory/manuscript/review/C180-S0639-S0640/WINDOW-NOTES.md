@@ -7,3 +7,5 @@
 - **Comparison:** S0639 equals S0640 L15–158, byte for byte (`cmp`).
 - **Safeguard (§3):** the step-1 reviewer reads both blind.
 - **Checks:** see CHECK-REPORT.md. No earlier-use search beyond the S-ID mapping of four filenames through the allowed list.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.174's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "Window administration is in `review/C180-S0639-S0640/`.*"; "Status: **settled** (review C180, W-01–W-07; draft `c046c05e6`). Title restated at review (filename kept)."; "By its name S0639 lists what is "remaining" (W, appendix A1).". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

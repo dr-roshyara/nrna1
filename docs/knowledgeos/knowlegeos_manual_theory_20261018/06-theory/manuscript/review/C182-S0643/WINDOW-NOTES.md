@@ -8,3 +8,5 @@
 - **W10 check:** the draft reaches CON-0098 (open S2 bound), §8.143 C1 and §8.144; no fork; the fork candidate at THEORY-MAP L268 not reached. §8.173 (draft) not cited.
 - **Checks:** CHECK-REPORT.md (QC 0 after the lineage qualifier was carried into C1's header); anchor check 43, 0 misses after six paraphrases were unquoted.
 - **Safeguard (§3):** the step-1 reviewer reads S0643 blind.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.176's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "§8.170–§8.175, drafts at drafting, were not cited then; §8.168, §8.169, §8.170, §8.171, §8.173 and §8.175 (settled since) are cited at review."; "Status: **settled** (review C182, W-01–W-16; draft `1cb854f00`)."; "*(A tension between "probably the single most important" book (L43) and "We should not assume" (L64), recorded in the draft, is withdrawn at review: the warning is the reason to compare; W-16.)*". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

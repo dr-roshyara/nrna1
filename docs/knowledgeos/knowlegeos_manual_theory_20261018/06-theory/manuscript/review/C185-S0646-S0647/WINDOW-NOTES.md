@@ -9,3 +9,5 @@
 - **W10 check:** the draft reaches C-15, C-17 and F-CM-1b as the estate's items; no fork; L268's fork candidate not reached. §8.177 (draft) cited once.
 - **Checks:** CHECK-REPORT.md (QC 0); anchor check 43, 0 misses after S0647's bare line references were given their S-ID and two quotations over block-quote lines were paraphrased.
 - **Safeguard (§3):** the step-1 reviewer reads both blind.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.179's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "Status: **settled** (review C185, W-01–W-14; draft `eb7f6a846`).". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

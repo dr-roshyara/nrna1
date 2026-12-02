@@ -13,3 +13,5 @@
 - **Outside authors:** none named.
 - **Checks:** R1 0; R2 tier A/B/C 0, tier D 17 in scope; Q 0; M 51 resolved, 0 unresolved; QC first run 3 flags, fixed by wording; T 0.
 - **Project-rule influence (K10):** none known. "Nexus version" (L41) names a tool of the estate as an example; not used for any verdict.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.170's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "No earlier source was consulted; §8.168, a draft at drafting, was not cited then; settled since, it is cited at review (W-02)."; "Status: **settled** (review C176, W-01–W-08; draft `6cfe7b448`)."; "*(A tension between L330 and L348, recorded in the draft, is withdrawn at review: the boundary moves with t; W-01.)*". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

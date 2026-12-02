@@ -9,3 +9,5 @@
 - **W10 check:** the draft reaches T9-14 and C-15 as input; no fork; L268's fork candidate not reached.
 - **Checks:** CHECK-REPORT.md (QC 0 after "only" was carried into the context verdict); anchor check 35, 0 misses after three paraphrases were adjusted.
 - **Safeguard (§3):** the step-1 reviewer reads S0644 blind.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.177's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "§8.169 is cited as settled; §8.165 and §8.175 (settled) are cited at review; §8.171–§8.176, drafts at drafting, were not cited then."; "Status: **settled** (review C183, W-01–W-13; draft `25150a557`).". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

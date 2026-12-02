@@ -13,3 +13,5 @@
 - **Outside authors:** none named.
 - **Checks:** R1 0; R2 tier A/B/C 0, tier D 27 in scope; Q 0; M 66 resolved, 0 unresolved; QC 1 V flag (information: "only" is the source's word quoted in the verdict, not a scope of the claim); T 0.
 - **Project-rule influence (K10):** none known.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.169's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "Status: **settled** (review C175, W-01–W-14; draft `fd026a1e7`)."; "*(The book's reading that S0372 holds two texts is in C1; moved at review, W appendix.)*". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

@@ -10,3 +10,5 @@
 - **R2:** "Layer-1" (tier A) is S0642's own term, quoted in reconstruction and in C2's mapping; no gloss needed beyond S0393's layer names.
 - **Checks:** CHECK-REPORT.md (QC 0 after the C1 verdict carried "only"); anchor check 35, 0 misses after S0642's bare line references were given their S-ID.
 - **Safeguard (§3):** the step-1 reviewer reads both blind.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.175's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "§8.170–§8.174, drafts at drafting, were not cited then; §8.172 (settled since) and §8.165, §8.167, §8.169 are cited at review."; "Status: **settled** (review C181, W-01–W-14; draft `e4b072f20`).". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

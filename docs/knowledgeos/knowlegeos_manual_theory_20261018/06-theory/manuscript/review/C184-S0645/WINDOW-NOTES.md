@@ -9,3 +9,5 @@
 - **W10 check:** the draft reaches F13a and Q4's reliability input; no fork; L268's fork candidate not reached. §8.174 (draft) cited once.
 - **Checks:** CHECK-REPORT.md (QC 0 after qualifiers were carried into C1's verdicts and header, C2's justification verdict, and the index row and map line); anchor check 31, 0 misses after two paraphrases.
 - **Safeguard (§3):** the step-1 reviewer reads S0645 blind.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.178's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "§8.170 is cited as settled; §8.168, §8.171, §8.173, §8.174, §8.175 and §8.176, settled since drafting, are cited at review; §8.169 is not cited."; "Status: **settled** (review C184, W-01–W-18; draft `0ff9f747f`)."; "*(A tension between "Knowledge may be derived" (L440) and a state "formed" by four paths, recorded in the draft, is withdrawn at review; W-07.)*". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

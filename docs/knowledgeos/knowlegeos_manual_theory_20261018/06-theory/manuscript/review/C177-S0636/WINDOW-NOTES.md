@@ -11,3 +11,5 @@
 - **Outside authors:** none named.
 - **Checks:** R1 0; R2 tier A/B/C 0, tier D 25; Q 0; M 79 resolved, 0 unresolved; QC one V flag, fixed by wording; T 0.
 - **Project-rule influence (K10):** none known.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.171's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "§8.168 was a draft at drafting and is cited at review; §8.170, a draft at drafting and cited then (a deviation from the W10 record, W-13), is now settled and cited as settled."; "Status: **settled** (review C177, W-01–W-13; draft `dfcc58635`)."; "*(A tension between L315–318 and L634, and one between L1 and L653, recorded in the draft, are withdrawn at review: the stack fits the first, and L1 measures against the research conclusions; W-12.)*". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.

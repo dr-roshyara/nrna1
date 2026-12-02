@@ -12,3 +12,5 @@
 - **Outside authors:** none named.
 - **Checks:** R1 0; R2 tier D 19; Q 0; M 73 resolved, 0 unresolved; QC one V flag fixed in the header; two restatement flags (index, map) after the draft commit `a76b7606f`, fixed before step-1 dispatch; QC 0; T 0.
 - **Project-rule influence (K10):** none known.
+
+**Annotations at consolidation S0622–S0647 (2026-12-02; I23).** Drafting history and draft hashes removed from §8.172's header, status line and reconstruction subsection; they stand here, verbatim as they stood: "; §8.169, a draft at drafting and settled since, is cited at review."; "Status: **settled** (review C178, W-01–W-15; draft `a76b7606f`, reworded `a19cec1c4`).". The draft and settlement commits stand in STAGE-EVENTS.tsv and SETTLEMENT.md.
