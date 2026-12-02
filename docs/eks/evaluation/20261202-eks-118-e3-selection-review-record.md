@@ -15,7 +15,7 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | ID | Original marking | Operative clause (curator's original) | Principal's criticality decision | Principal's completeness decision | Reason / evidence | Required change |
 |---|---|---|---|---|---|---|
 | D-75 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTABLE** | two clauses from D-75's own row (l.670); XD-3 act, §2 (3) and C-1 … C-5 stay by reference | none |
-| D-101 | critical | yes | PENDING | PENDING | | |
+| D-101 | critical | yes | **CRITICAL** | **YES** | ownership and non-disclosure sentences convey the rule, including "address as supplied"; D-101 decides the owner that D-75 defers to (INV-AFF-1) | none (metadata only) |
 | D-102 | by reference | n/a | PENDING | PENDING | | |
 | D-103 | critical | yes | PENDING | PENDING | | |
 | D-148 | critical | yes | PENDING | PENDING | | |
@@ -43,16 +43,16 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-388 | critical | yes | PENDING | PENDING | | |
 | D-389 | critical | yes | PENDING | PENDING | | |
 | D-391 | by reference | n/a | PENDING | PENDING | | |
-| D-392 | critical | partial | PENDING | PENDING | | |
+| D-392 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTED** | ownership sentence and safeguards (3), (4) kept; the correspondence chain sentence and the rest stay by reference | none to the extract (metadata; residual list names the chain sentence) |
 | D-408 | by reference | n/a | PENDING | PENDING | | |
 | D-413 | critical | yes | PENDING | PENDING | | |
 | D-416 | by reference | n/a | PENDING | PENDING | | |
 | D-418 | critical | yes | PENDING | PENDING | | |
 | D-426 | critical | yes | PENDING | PENDING | | |
-| D-433 | critical | partial | PENDING | PENDING | | |
-| D-446 | critical | partial | PENDING | PENDING | | |
+| D-433 | critical | partial | **CRITICAL** | **AMEND CLAUSE 1** | clause 1's "this entry" had no referent (curation defect) | clause 1 replaced by the whole Q-5 passage "The founding registrar's local entry E … create a second one." (verbatim, own row); clauses 2, 3 kept |
+| D-446 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTED** | Q-S3-1, Q-S3-7b, Q-S3-10 kept; Q-S3-7a recorded as a residual | none to the extract (metadata; residual list names Q-S3-7a) |
 | D-447 | critical | yes | **CRITICAL** | **YES** | D-446 alone leaves the registrar-number question open (S3I-8); D-447 decides it | none |
-| D-452 | critical | partial | PENDING | PENDING | | |
+| D-452 | critical | partial | **CRITICAL** | **AMEND CLAUSE 2** | the narrow override of D-356 and D-426 (1) was implicit (curation defect) | clause 2 replaced by the full scope sentence "It applies only to … never a fallback for `today()`." (verbatim, own row) |
 | D-453 | by reference | n/a | PENDING | PENDING | | |
 
 ### Known relevant decisions outside the approved scope (completeness challenge; the scope is not widened)
@@ -219,3 +219,127 @@ All source text at `94467bcbf`. Every proposed clause verified verbatim and foun
 | D-433 | l.2692 | "S-3 must adopt this entry rather than create a second one."; "Organisation's Domain and Application import nothing new (D-376)."; "The bootstrap binding is never cited as authority (D-391 (5))." | Q-5's first sentences (what "this entry" is; idempotency; no name; `.test` address never stored); Q-6 (registrar's Governance PersonRef is Identity's R); Q-4; Q-8 gates; the rest of Q-1 (published query, Infrastructure adapter, ActorId at the HTTP edge); authorisations | **defect in the original curation (like D-239):** clause 1's "this entry" has no referent in the extract | retain critical | **partial → amend clause 1** to the whole Q-5 text from "The founding registrar's local entry E …" to "… create a second one." (verified, one contiguous passage); keep clauses 2 and 3 (clause 3 carries D-391's coverage) |
 | D-446 | l.2770 | Q-S3-1 (number shape), Q-S3-7b (synthetic data only), Q-S3-10 (assign once) | approval; Q-S3-2; Q-S3-3 (TC-8 fields, no postal address); Q-S3-4 (stores R; covered by D-75); Q-S3-5 (port + adapter as D-389's published ports); Q-S3-6; **Q-S3-7a (contact e-mail replaced in place; old address not kept)**; Q-S3-9 (caller tripwire "until S-5": slice-bound, status unknown); Q-S3-11; "Not authorised" list | enduring vs slice-specific: Q-S3-9 and the "Not authorised" list are slice-bound (residuals). Q-S3-7a is an enduring data rule whose omission could lead a developer to keep a contact history, against the pending retention decision; it is the strongest omitted candidate | retain critical | **partial, acceptable**; option: replace Q-S3-1 by Q-S3-7a (verified). Curator keeps Q-S3-1 (the shape governs import matching) and records Q-S3-7a as a residual |
 | D-452 | l.2806 | Q-E2 exception; "not a precedent … never a fallback for `today()`."; D-S2 (a) failures propagate | Q-E1; Q-E3 (covered by D-381); Q-E4 tripwire; Q-E5 (query closes the knowledge boundary first; inside a transaction → `LogicException` propagates); D-S1 (Governance-side); D-S2 (b) tenant mismatch propagates; the query stays bool; authorisation; "Not authorised" list | **the override relationship is implicit:** the row says the exception "narrowly overrides D-356 and D-426 (1) … for that check alone", but the extract omits it, while D-426's delivered clause says "no other conversion". **Bias note:** D-S2 (a) names `ZoneRulesUnusable`, close to the evaluation task (PBDIGIT-430); it is kept on context-wide grounds (failure handling in every calendar adapter) | retain critical | **partial → amend clause 2** to the full scope sentence "It applies only to the founding-registrar calendar-authority check, for both calendar acts; it narrowly overrides D-356 and D-426 (1) … never a fallback for `today()`." (verified) |
+
+### Batch 2 — PRINCIPAL DECISIONS (2026-12-02)
+**The Principal, verbatim:**
+> D-101 critical, yes · D-392 critical, partial accepted · D-433 critical, amend clause 1 · D-446 critical, partial accepted · D-452 critical, amend clause 2
+
+Each decision takes the curator's recommendation for that item as set out in the Batch 2 table above; no option (swap) was chosen for D-392 or D-446.
+
+| ID | Criticality | Completeness | Change implied |
+|---|---|---|---|
+| D-101 | critical | yes | metadata only |
+| D-392 | critical | partial, accepted | metadata only; extract unchanged |
+| D-433 | critical | amend clause 1 | clause 1 → the whole Q-5 passage |
+| D-446 | critical | partial, accepted | metadata only; extract unchanged |
+| D-452 | critical | amend clause 2 | clause 2 → the full scope sentence with the explicit override |
+
+**Curator additions, disclosed for confirmation (not decided by the Principal):** the package's `residuals` list did not name two omitted items that the Batch 2 evidence identified as the strongest omissions. The proposed diff adds them, so the accepted partials are honest about what is delivered by reference only: D-392 "the correspondence chain sentence"; D-446 "Q-S3-7a (a contact e-mail is replaced in place; the old address is not kept)". For D-446 this is what the recommendation said ("records Q-S3-7a as a residual"); for D-392 it is a curator addition. Both are in the diff below and stand or fall with the Principal's confirmation.
+
+**Package:** NOT changed. The Batch 2 proposed diff is applied only at E-3 completion, together with the confirmed Batch 1 diff.
+
+### Batch 2 — proposed package diff, on top of the confirmed Batch 1 proposal (NOT applied)
+Generated by the E-3 generator extended with the five Batch 2 decisions (`gen_org_package_e3_b2.py`, scratchpad); the diff is between the Batch 1 proposal (regenerated by the unchanged Batch 1 generator) and the Batch 1 + 2 proposal.
+
+```diff
+@@ -3,7 +3,7 @@
+ package: organisation-governing-knowledge
+ knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
+ product: publicdigit
+-revision: 2 (E-3 batch 1 decisions applied; proposed)
++revision: 3 (E-3 batches 1 and 2 decisions applied; proposed)
+ status: discovery
+ scope:
+   context: organisation
+@@ -90,8 +90,9 @@
+       Guest, voter) and its own record of each person (the organisation-local person profile: name, contact details, address as supplied, with
+       its components and resolution).'
+   - text: They are kept within that organisation and never disclosed to another organisation (XD-3 §2 items 3 to 5).
+-  selection_basis: the ownership sentence and the non-disclosure sentence; the sign-in mechanism text is left to the source. Selected by the AI
+-    curator (O-3); E-3 human selection review pending
++  selection_basis: 'the ownership sentence and the non-disclosure sentence; the sign-in mechanism text is left to the source. Original selection:
++    the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-102
+   kind: ownership or authority rule (Identity)
+   applicability: Identity's responsibilities; read when Organisation code touches login, accounts or permissions
+@@ -757,8 +758,9 @@
+       context.
+   - text: (3) a member number alone never triggers automatic merging of people;
+   - text: (4) missing, ambiguous, conflicting or unreliable correspondence is Held for human resolution (D-388);
+-  selection_basis: the ownership sentence and two safeguards; the 'is not' list is a residual. Selected by the AI curator (O-3); E-3 human selection
+-    review pending
++  selection_basis: 'the ownership sentence and two safeguards; the ''is not'' list is a residual. Original selection: the AI curator (O-3). E-3
++    Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-408
+   kind: prohibition (Governance published language)
+   applicability: importing Governance answer types
+@@ -887,11 +889,15 @@
+   criticality_justification: 'Critical: S-3 adopts the registrar''s entry rather than creating a second; Organisation''s Domain and Application
+     import nothing new; the bootstrap binding is never cited as authority.'
+   extract:
+-  - text: S-3 must adopt this entry rather than create a second one.
++  - text: The founding registrar's local entry E is the fixed, opaque `founding:registrar`, and `IssueReference(O, E)` is idempotent. No name
++      is stored in this slice. The `.test` address is used only to deliver the code and is never stored (D-166, B2). S-3 must adopt this entry
++      rather than create a second one.
+   - text: Organisation's Domain and Application import nothing new (D-376).
+   - text: The bootstrap binding is never cited as authority (D-391 (5)).
+-  selection_basis: three standing constraints from Q-5 and Q-1; the approval and slice authorisations are residuals. Selected by the AI curator
+-    (O-3); E-3 human selection review pending
++  selection_basis: 'Q-5''s entry rule in full (clause 1 amended by E-3 batch 2 so that ''this entry'' has its referent; verified verbatim from
++    this row only), and two standing constraints from Q-1; the approval and slice authorisations are residuals. Original selection: the AI curator
++    (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-446
+   kind: ownership or authority rule; invariant; scope rule
+   applicability: Organisation's person record (S-3)
+@@ -917,8 +923,9 @@
+       data, accounting for the append-only tables.
+   - text: (Q-S3-10 a) at most one member number per record; it may be assigned once to a record that has none (if never held by another record)
+       and then never changes or is removed.
+-  selection_basis: three answers that constrain code; the approval, Q-S3-9 tripwire and 'Not authorised' list are residuals. Selected by the AI
+-    curator (O-3); E-3 human selection review pending
++  selection_basis: 'three answers that constrain code; the approval, Q-S3-9 tripwire and ''Not authorised'' list are residuals. Original selection:
++    the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-447
+   kind: clarification of an invariant
+   applicability: the founding registrar's person record
+@@ -968,11 +975,15 @@
+   extract:
+   - text: 'Q-E2 = (a), a named single-purpose exception: the authority day is the calendar date of `$at` in `Etc/GMT+12` (UTC−12), computed only
+       through `ZoneRules::localDateOf` and converted with `GovernanceDays::dayOf`.'
+-  - text: not a precedent for any other Organisation feature and never a fallback for `today()`.
++  - text: It applies only to the founding-registrar calendar-authority check, for both calendar acts; it narrowly overrides D-356 and D-426 (1)
++      (and D-239 only as the basis D-426 (1) cites) for that check alone; no hand-written conversion; not a precedent for any other Organisation
++      feature and never a fallback for `today()`.
+   - text: 'D-S2 (a) = (i): operational failures — store failures and the adapter''s `ZoneRulesUnusable` — propagate; they are never converted
+       to `false` or `true`.'
+-  selection_basis: the exception, its limit and the failure rule; the approval and other answers are residuals. Selected by the AI curator (O-3);
+-    E-3 human selection review pending
++  selection_basis: 'the exception, its full scope sentence including the explicit narrow override of D-356 and D-426 (1) (clause 2 amended by
++    E-3 batch 2; verified verbatim from this row only), and the failure rule; the approval and other answers are residuals. Original selection:
++    the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-453
+   kind: review disposition
+   applicability: S-6e review findings
+@@ -1045,9 +1056,10 @@
+ - 'D-233: routing details (D-2 … D-4) and its Stage-B condition'
+ - 'D-381: ''In P1 this gives CalendarAuthority''s question its meaning only'' (later rows, D-433 and D-452, built the check)'
+ - 'D-388: the outcome list and ''How correspondence is recognised is not decided here'''
+-- 'D-392: the ''is not'' list and safeguards (1), (2), (5) … (10)'
++- 'D-392: the correspondence chain sentence, the ''is not'' list and safeguards (1), (2), (5) … (10)'
+ - 'D-433: Q-4, Q-6 … Q-8 and the slice authorisations'
+-- 'D-446: Q-S3-2 … Q-S3-6, Q-S3-9 (caller tripwire), Q-S3-11 and the ''Not authorised'' list'
++- 'D-446: Q-S3-2 … Q-S3-6, Q-S3-7a (a contact e-mail is replaced in place; the old address is not kept), Q-S3-9 (caller tripwire), Q-S3-11 and
++  the ''Not authorised'' list'
+ - 'D-452: Q-E1, Q-E3 … Q-E5, D-S1, D-S2 (b) and the implementation authorisation'
+ residuals_note: residuals are binding content delivered by reference only; the list is non-exhaustive
+ curation_note: Curated by the EKS session (AI curator, O-3) on 2026-12-02 under G-2 (E-1). The curator knew the evaluation task (PBDIGIT-430,
+```
+
+**Verification (executed 2026-12-02):** `parse_package` accepts both proposals; **EKS-110 `verify_extracts`: 69/69 VERBATIM** at `94467bcbf` for the Batch 1 + 2 proposal (and 69/69 for the regenerated Batch 1 proposal). Same 40 ids; 29 critical; no criticality flag changed. Extracts changed relative to the Batch 1 proposal: **D-433 and D-452 only**; D-75, D-239, D-376, D-378, D-447 (Batch 1) unchanged; D-101, D-392, D-446 metadata only. The new clauses were each found in their own row only (D-433 l.2692, D-452 l.2806). The proposal also delivers through the briefing CLI (outcome `briefing`, exit 0; probe observations in the scratchpad). Committed package sha256 unchanged: `082b0ec9302abde0b19460d79cd6793019386beb5a7c164fc1ecb7211b22b459`. **Record audit:** 10 decided rows, 30 PENDING, 8 omissions PENDING; K-1 unresolved; status `discovery`; no E-3 completion or E-4 authority claimed.
+
+**Next:** the Principal confirms (or corrects) the Batch 2 diff, including the two disclosed residual additions; then Batch 3.
