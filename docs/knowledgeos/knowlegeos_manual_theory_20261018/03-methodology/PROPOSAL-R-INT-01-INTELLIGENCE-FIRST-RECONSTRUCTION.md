@@ -39,6 +39,13 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 - **Failure mechanisms are not re-derived here:** the study consumes the GE's X-2 case analysis (the cause of each missed settlement defect) and the X-3 evaluation; corrective measures follow the demonstrated cause.
 - **Deliverables, in the adviser's grouping** (the same content as §1a and §4): capability assessment · evidence assessment · gap analysis · experimental results · a v1.6 design proposal justified by the evidence.
 
+## 1c. Controls on the study (the Principal, 2026-12-02)
+
+- **Start:** only on the Principal's **explicit authorisation**, considered after the S0597–S0621 settlement is committed and verified. A GE recommendation is not an authorisation.
+- **Separation from the running lane:** the study does not change the running method. The S0622 span runs under v1.5 and the Principal's clarification, and its Professor session is not given study tasks. Any study experiment that needs reconstruction work runs in a **separate session**, on already-settled sources and a frozen copy, **never the working book**; its outputs are study evidence, not book text, until they enter the method or the book by the routes of §2a.
+- **Evidence grade of each capability** (reported for every capability the study names): **demonstrated experimentally** in the study's own trials; **supported by existing evidence** (the lane's records, such as the planted-gap results, X-3, the spot-check); a **hypothesis** (proposed, not yet tested); **failed or unreliable** (tested, with no improvement or with unsupported or distorted results). A proposed technique is a hypothesis until it is tested. **Only demonstrated or supported capabilities may become mandatory v1.6 rules**; hypotheses may enter v1.6 only as bounded experiments (§13).
+- **Stopping criteria:** the study reports when (a) every deliverable of §1b exists with each capability graded, or (b) two consolidations have passed since its start, whichever comes first; it then recommends either a limited v1.6 on the capabilities already demonstrated or supported, or the further work needed, with its cost. v1.6 does not wait for every research question; a question left open is named and carried.
+
 ## 2a. Where its results go
 
 - **Ideas about how the lane researches** (capabilities, responsibilities, evaluation) go to the method: a proposal for the rulebook, decided by the Principal.

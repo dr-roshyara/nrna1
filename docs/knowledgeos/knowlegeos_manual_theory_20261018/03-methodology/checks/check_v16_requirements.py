@@ -72,4 +72,11 @@ check('R23 R-INT-01 evaluates direction A on four dimensions',
 check('R24 R-INT-01 has an evidence assessment of the existing tests and the demonstrated-capability principle',
       'evidence assessment' in ri and 'demonstrated' in ri)
 check('R25 R-INT-01 consumes, not repeats, the X-2 failure-mechanism analysis', 'X-2 case analysis' in ri)
+check('R26 R-INT-01 separated from the running lane',
+      all(k in ri for k in ['never the working book', 'separate session', 'does not change the running method']))
+check('R27 R-INT-01 grades each capability by its evidence (four grades)',
+      all(k in ri for k in ['demonstrated experimentally', 'supported by existing evidence', 'hypothesis', 'failed or unreliable']))
+check('R28 only demonstrated or supported capabilities may become mandatory v1.6 rules', 'mandatory' in ri and 'only' in ri)
+check('R29 R-INT-01 has stopping criteria', '**Stopping criteria' in ri)
+check('R30 R-INT-01 start needs the Principal\'s explicit authorisation', 'explicit authorisation' in ri)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
