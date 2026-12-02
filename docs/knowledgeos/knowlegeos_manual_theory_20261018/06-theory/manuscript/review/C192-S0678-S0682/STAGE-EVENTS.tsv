@@ -7,3 +7,9 @@ step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T21:
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T22:14:52Z
 carry	carry against settled C186–C191; CHECK-REPORT regenerated	2026-12-02T22:16:13Z
 step2	step-2 brief and copy list written	2026-12-02T22:16:13Z
+step2	step-2 brief sent to the step-1 reviewer (SendMessage)	2026-12-02T22:16:23Z
+report	step-2 report received and saved	2026-12-02T22:24:35Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T22:28:48Z
+settle	findings verified and applied; §8.186 v2; index, map, change log	2026-12-02T22:29:36Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py)	2026-12-02T22:29:36Z
+settle	SETTLEMENT.md, W10 addendum, WINDOW-NOTES settled	2026-12-02T22:29:36Z
