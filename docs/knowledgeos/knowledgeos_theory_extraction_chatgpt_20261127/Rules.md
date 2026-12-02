@@ -1,8 +1,15 @@
 # KnowledgeOS Corpus Study Rulebook
 
-Working protocol — Rules 1–31 | Version 3.8 (source discovery and knowledge extraction, Rules 20.0, 23.7, 26.6; two files per source, Rules 11 and 26; the Principal saves ChatGPT's output, Rule 26.1; dependency gate, Rule 20.0; the original file, one source at a time, D-07 to D-09; Rules 1–16 of version 2 unchanged; operational Rules 17–31; Rules 20–28 and 31.2 revised in v3.1; Rules 19 and 31.8 in v3.2)
+Working protocol — Rules 1–31 | Version 3.9 (one artefact model, stated once: Rules 9, 10, 11, 26.3, 26.7, 28.1, 28.4; three files per source, Rules 11 and 26.7; source discovery and knowledge extraction, Rules 20.0, 23.7, 26.6; the Principal saves ChatGPT's output, Rule 26.1; dependency gate, Rule 20.0; the original file, one source at a time, D-07 to D-09; Rules 1–16 of version 2 unchanged; operational Rules 17–31; Rules 20–28 and 31.2 revised in v3.1; Rules 19 and 31.8 in v3.2)
 
 > **Document control (RPA note, not part of the rulebook text).**
+> - **Version 3.9, 2026-12-02.** From ChatGPT's evaluation of v3.8 (its P0, with the RPA's additions). The Principal: "analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree".
+>   - **One artefact model:** Rule 11 maps each logical artefact to its file; Rules 9, 10, 26.3, 26.7, 28.1, 28.4 and Appendix A now agree with it. No new obligation except Rule 9's check that a saved file is the expected one (evidence: R0210).
+>   - Sub-rules 23.6/23.7 and 26.4–26.6 put in numeric order; no text changed.
+>   - **Primary objective and duties** (the Principal's second instruction, same day; D-21): knowledge extraction is stated as the primary objective of corpus study, as ChatGPT's primary duty and as the RPA's corresponding duty (Rule 9). No duty is removed.
+>   - **The RPA's three responsibilities** (the Principal's third instruction, same day; D-22): researcher, independent verifier and overall reviewer (Rule 9). New field: the RPA recommendation (Rule 28.2a), a column in `index/research-index.md`.
+>   - **ChatGPT's v3.8 recommendations** (fourth instruction, same day; D-23): Rule 3 role name; Rule 20.0 unstudied dependencies; Rule 25.1 items 8–9; Rule 27.5 kind of finding; Rule 27.6 blind reconstruction test; Rule 31.7 failure cases. README and the deep-study instruction use the new role name.
+>   - Checked by `tools/check_rules.py`. Version 3.8 is in `index/history/`. The disposition of every point is in `index/rulebook-v3.8-review-disposition.md`. See D-20.
 > - **Version 3.8, 2026-11-28.** From ChatGPT's correction prompt: a README, index or manifest is the **entry point** to its referenced artifacts, not the whole research object.
 >   - The RPA locates and reads those artifacts in the repository (Rule 20.0).
 >   - Knowledge extraction, not file inventory (Rule 26.6).
@@ -50,6 +57,8 @@ This rulebook defines how KnowledgeOS corpus sources are packaged, studied, rese
 
 **Fundamental principle: Source preservation → Deep research → Independent verification → Adversarial review → Refined knowledge development.**
 
+**Primary objective** *(v3.9)*. The primary objective of every corpus study is to discover, understand, reconstruct and preserve the knowledge contained in the original source. Summarisation, documentation, verification and critique serve that objective and never replace it; verification and adversarial review remain required (Rules 10, 12).
+
 # Part I — Corpus and Research Units
 
 ## Rule 1 — Source Batch Creation and Packaging
@@ -81,7 +90,7 @@ The S-series represents the original corpus, not derived research or refined kno
 
 ## Rule 3 — Source-by-Source Deep Study
 
-ChatGPT acts as the Principal DDD Architect and research partner.
+ChatGPT acts as the **researcher and research reviewer**, with DDD architecture expertise. *(v3.9: the word "Principal" is reserved for the Principal's authority, D-23.)*
 
 - Study one source at a time.
 - Read the source in its original order.
@@ -293,7 +302,9 @@ The user designates Claude Code CLI as the Research Persistence Agent (RPA).
 
 ### ChatGPT responsibilities
 
-ChatGPT acts as research and analytical partner:
+ChatGPT acts as research and analytical partner.
+
+**Primary duty** *(v3.9)*: to study the source deeply and reconstruct its knowledge (concepts, theory, models, relationships, assumptions, boundaries, implications), keeping the author's contribution apart from its own interpretation. It produces the first comprehensive account. The duties below serve this one:
 
 - Deep source study.
 - Reconstruction of knowledge.
@@ -308,9 +319,16 @@ ChatGPT acts as research and analytical partner:
 
 ### RPA responsibilities
 
-Claude Code CLI acts as persistence and verification agent:
+Claude Code CLI acts as persistence and verification agent.
 
-- Persist ChatGPT's research outputs.
+**Three responsibilities** *(v3.9)*. The RPA is not limited to checking ChatGPT's work:
+1. **Researcher:** studies the source and its essential dependencies itself, extracts their knowledge independently and writes the improved, traceable record (Rule 26.6).
+2. **Independent verifier:** compares its findings with ChatGPT's account, checks evidence and locators against the source, and names omissions, errors, unsupported claims and disagreements (Rules 10, 27).
+3. **Overall reviewer:** after the review update (Rule 26.7), evaluates the whole research outcome (both accounts, the record and the review) for completeness of extraction, methodological compliance, coherence and readiness, and issues a reasoned recommendation (Rule 28.2a).
+
+**Limits.** The overall reviewer is not the Principal: its recommendation decides nothing. The RPA cannot review its own record independently; that record is reviewed by ChatGPT (Rule 26.7), and the recommendation states this limit. The duties below serve these three:
+
+- Provide the files in which the Principal saves ChatGPT's outputs (Rule 26.1), and confirm that each saved file is the one expected: that it concerns the right source or record.
 - Preserve research fidelity.
 - Maintain provenance.
 - Structure research artefacts.
@@ -360,7 +378,7 @@ Verification should examine:
 - Relevant external context.
 - Uncertainty and limitations.
 
-RPA must produce a separate verification report containing, where applicable:
+RPA records its verification in the R record (`Rnnnn.md`, Rule 26.2), containing, where applicable:
 
 - Confirmed findings.
 - Errors.
@@ -379,6 +397,19 @@ AI agreement does not constitute acceptance.
 ## Rule 11 — Preservation of Research, Verification and Provenance
 
 RPA must maintain distinct artefacts and their relationships.
+
+**Logical artefacts and their files** *(v3.9)*:
+
+| Logical artefact | File | Written by | Lifecycle |
+|---|---|---|---|
+| A. ChatGPT research analysis | `research/Rnnnn/Snnnn-chatgpt.md` | ChatGPT; saved by the Principal | immutable (Rule 26.1) |
+| B. RPA verification and C. consolidated record | `research/Rnnnn/Rnnnn.md` | the RPA | versioned (Rule 28.4) |
+| D. Source and provenance | the source's row from `batches/CORPUS-ALLOWED.tsv` at the top of `Rnnnn.md`; `index/source-ledger.jsonl` | the RPA | fixed when the source is issued (Rule 20.1) |
+| Challenge report (Rule 12) | `research/Rnnnn/Rnnnn-chatgpt-review.md` | ChatGPT; saved by the Principal | immutable (Rule 26.7) |
+| Revision report (Rule 13) | the update of `Rnnnn.md`, and the record's row in `index/research-index.md` | the RPA | with the record |
+| Stage, verification fields, RPA recommendation, disposition, next action (Rules 28, 30) | the record's row in `index/research-index.md` | the RPA; the disposition in the Principal's words | per row |
+
+Artefacts are kept distinct by origin, not only by file: inside `Rnnnn.md`, the RPA's findings, contributions credited to ChatGPT and points adopted from a review stay identifiable.
 
 ### A. ChatGPT Research Analysis
 
@@ -771,6 +802,8 @@ The original corpus is preserved as source material. Each source is studied deep
    - **supplementary:** useful context, not needed;
    - **reference-only:** mentioned, not needed.
 
+   A dependency that matters but is not studied is recorded as an **open question**, with its reason. Discovery stops at what reconstructing the source requires; it never extends the study to every referenced work. *(v3.9)*
+
    Being stored separately does not make an artifact supplementary.
 3. **Locate** each essential artifact:
    - **on `batches/CORPUS-ALLOWED.tsv`:** it is a corpus source with its own S identifier;
@@ -894,12 +927,12 @@ They are distinguished where it matters, not tabulated for every claim.
 
 **23.5 Proportion.** Locators are proportional to a claim's significance. Artificial citation density is not required.
 
-**23.7 Multi-artifact sources** *(v3.8)*. When several artifacts form one source set, every locator names the exact artifact and its lines, for example `[S0083 L0016]`. An artifact outside the corpus list is named by its path and lines. A README's description of an artifact is never cited as evidence of that artifact's content.
-
 **23.6 References to other corpus documents.**
 - Only relationships the selected source itself evidences are recorded.
 - A citation of, or reference to, another document establishes a **citation relationship**, not a substantive one such as "supports" or "depends on".
 - Where the referenced document has not been studied, the relationship is recorded as **provisional**, based only on the selected source's description.
+
+**23.7 Multi-artifact sources** *(v3.8)*. When several artifacts form one source set, every locator names the exact artifact and its lines, for example `[S0083 L0016]`. An artifact outside the corpus list is named by its path and lines. A README's description of an artifact is never cited as evidence of that artifact's content.
 
 ## Rule 24 — External Research Method *(revised v3.1)*
 
@@ -937,6 +970,8 @@ They are distinguished where it matters, not tabulated for every claim.
 5. Are the material limits identified?
 6. Are the important unresolved questions recorded?
 7. Are source-access or reading limits still material?
+8. *(v3.9)* Have the relationships across its parts been reconstructed: a definition that changes, a limitation that qualifies an earlier claim, a later position that departs from an earlier one?
+9. *(v3.9)* Have contributions that do not fit the obvious structure (never stated as a conclusion, or spread across sections) been considered?
 
 **25.2 Completion is not certainty.**
 - Completion does not require resolving all uncertainty, validating every claim, agreeing with the source, establishing universal applicability, or doing external research.
@@ -963,10 +998,19 @@ They are distinguished where it matters, not tabulated for every claim.
 
 All three precede the adversarial review.
 
-**26.3 The R record (`Rnnnn.md`) is the RPA's own file** *(v3.7)*. It holds the RPA's verification, the source identity, the stage and disposition, and the Corpus References. **It does not restate ChatGPT's analysis**; the two files are compared for differences. It also:
+**26.3 The R record (`Rnnnn.md`) is the RPA's own file** *(v3.7)*. It holds the RPA's verification, the source identity and the Corpus References; the stage and the Principal's disposition are kept in `index/research-index.md` (Rule 11). **It does not restate ChatGPT's analysis**; the two files are compared for differences. It also:
 - never changes ChatGPT's file;
 - keeps its findings short: only those that matter;
 - identifies every change between its own versions.
+
+**26.4 Voice.** The RPA's own findings appear only in `Rnnnn.md`, in its own words (Rule 11).
+
+**26.5 Keep it simple (KISS)** *(the Principal, 2026-11-28)*. `Rnnnn.md` is **plain and free of administration**. Its length follows the knowledge, not the procedure:
+- **on top, only the source's row from `batches/CORPUS-ALLOWED.tsv`, as a two-column table** (Field | Value: date, source_id, path, sha256, disk);
+- **the extracted knowledge and what the RPA found**, in plain words, the most important first;
+- related corpus sources.
+
+No method descriptions, fingerprints, rule citations or verification procedure.
 
 **26.6 The RPA is a knowledge extractor** *(the Principal, 2026-11-28)*. The RPA reads the source **and its essential dependencies** itself, and writes in `Rnnnn.md` **the knowledge they establish**:
 - theory, derivations, architecture;
@@ -1022,15 +1066,6 @@ It does not merely describe where things are. Dependencies outside the corpus li
 3. **Optimise them:** write corrected or improved versions (for example, revised PlantUML), each marked **RPA proposal**. The source is never changed.
 4. **Put all of it as content in `Rnnnn.md`:** the extracted theory and architecture, the verification findings, and the optimised models.
 
-**26.5 Keep it simple (KISS)** *(the Principal, 2026-11-28)*. `Rnnnn.md` is **plain and free of administration**. Its length follows the knowledge, not the procedure:
-- **on top, only the source's row from `batches/CORPUS-ALLOWED.tsv`, as a two-column table** (Field | Value: date, source_id, path, sha256, disk);
-- **the extracted knowledge and what the RPA found**, in plain words, the most important first;
-- related corpus sources.
-
-No method descriptions, fingerprints, rule citations or verification procedure.
-
-**26.4 Voice.** The RPA's own findings appear only in `Rnnnn.md`, in its own words (Rule 11).
-
 **26.7 ChatGPT's review of the record** *(the Principal, 2026-11-28; D-18)*. Each source now has three files: `Snnnn-chatgpt.md` (ChatGPT's analysis), `Rnnnn.md` (the RPA's record) and `Rnnnn-chatgpt-review.md` (ChatGPT's review of the record).
 1. **After writing `Rnnnn.md`,** the RPA creates the empty `research/Rnnnn/Rnnnn-chatgpt-review.md` and shows its path.
 2. The Principal has ChatGPT review `Rnnnn.md`, saves the review in that file, and writes **"review"**.
@@ -1039,6 +1074,7 @@ No method descriptions, fingerprints, rule citations or verification procedure.
    - a rejected point is not adopted; the RPA tells the Principal why;
    - the record is not rewritten beyond what the review requires.
 4. The review file is ChatGPT's and is never edited by the RPA. The order on "next" (Rule 19.4) is unchanged: the commit follows the review update.
+5. *(v3.9)* This review is the record's adversarial review under Rule 12, and the update on "review" is the evaluation and revision under Rule 13. Each point receives a disposition (Rule 29.1); the record's row in `index/research-index.md` states the outcome and names any point rejected.
 
 ## Rule 27 — Verification Independence, Target and Severity *(revised v3.1)*
 
@@ -1071,9 +1107,29 @@ Severities are justified, not assigned mechanically.
 - the **artefact verified**: `Snnnn-chatgpt.md`, ChatGPT's analysis as saved by the Principal (no fingerprint is required, D-11);
 - the date, the scope and the limits.
 
+**27.5 Kind of finding** *(v3.9)*. Each finding names its kind, beside its severity (27.3), for example *(omission, major)*:
+
+| Kind | Meaning |
+|---|---|
+| **Source-fidelity defect** | the analysis misrepresents the source |
+| **Omission** | relevant source knowledge was not reconstructed |
+| **Reasoning defect** | an inference or conclusion is not adequately justified |
+| **Research extension** | an additional interpretation or insight not present in the source |
+| **Improvement proposal** | a way to make the record clearer or more useful, including an RPA proposal (Rule 26.6) |
+
+**Correction and extension are different operations.** An extension is never reported as a correction of the source's meaning, and a different interpretation is not by itself a defect.
+
+**27.6 Blind reconstruction test** *(v3.9)*. For a source the Principal selects, not for every source:
+1. the RPA writes its extraction (Rule 26.6) **before** opening `Snnnn-chatgpt.md`, or a second researcher in a session without the first analysis or other workspace material reconstructs the source;
+2. the RPA then compares the two reconstructions: contributions only one found, differing interpretations, possible errors;
+3. the record states that the test was blind and how blindness was kept;
+4. the Principal decides whether further research or a change of method is warranted.
+
+It tests whether important knowledge can be found independently, which checking an existing analysis cannot show (Rule 27.2).
+
 ## Rule 28 — R Record Lifecycle, Verification Status, Principal Disposition and Versions *(revised v3.1)*
 
-**28.1 Stage:** where the record is in the process. It is shown in the record's header and in `index/research-index.md`.
+**28.1 Stage:** where the record is in the process. It is shown in `index/research-index.md`; the record's header carries only the source's row (Rule 26.5).
 
 | Stage | Meaning |
 |---|---|
@@ -1108,17 +1164,23 @@ A record may return to an earlier stage when new evidence or review warrants it.
 - **"Approved for knowledge-development consideration" makes a record eligible to be considered.** It admits, approves or incorporates no finding into any K document. Each contribution is still assessed under Rule 31.2, within Principal-approved K development.
 - Stage, verification fields and disposition are independent. None sets another.
 
+**28.2a RPA recommendation** *(v3.9)*: a separate field, written by the RPA as overall reviewer (Rule 9) once the review update is done (Rule 26.7).
+- It uses the disposition values of 28.2, with one line of reasons and any condition, for example: *Accepted for research purposes; condition: P-x resolved*.
+- **It never sets the disposition** and is never presented as one. The Principal may decide differently without giving reasons.
+- It is shown in `index/research-index.md`, beside the disposition.
+
 **28.3 Status words carry no more certainty than the evidence.** "Verification complete" means the RPA completed verification under Rule 27, not that the research is true or free of findings.
 
 **28.4 Versions and change control:**
 - **Convention:**
   - `Rnnnn.md` **v1** is the RPA's first file, with its verification;
-  - **v2** follows the first challenge and its justified revisions;
+  - **v1.1, v1.2 …** follow a review update (Rule 26.7) that qualifies, narrows or adds to the record's findings;
+  - **v2** follows the first material revision: a review point or challenge that reverses or withdraws a finding or conclusion;
   - **vN** follows later revisions.
 - Every R record (`Rnnnn.md`), challenge report and revision report has a version number and, where it has changed, a revision log: date, reason, what changed, the related challenge or verification, and the outcome.
 - Before a material revision, the current version is copied to `research/Rxxxx/history/Rxxxx-vN.md`.
 - ChatGPT's file (`Snnnn-chatgpt.md`, Rule 26.1) is never changed. A later verification is a new version of `Rnnnn.md`, with the old one kept in `history/`.
-- Reports name the version they examined. No material revision destroys an earlier state. Git history is welcome when the Principal commits; this rule does not depend on it.
+- Reports name the version they examined. No material revision destroys an earlier state. The RPA's commit of each record (Rule 19.4, D-19) also preserves every committed state; the copy in `history/` is still made before a material revision.
 
 ## Rule 29 — Challenge Disposition and Stop Conditions
 
@@ -1230,6 +1292,8 @@ A status never implies more certainty than the evidence.
 - Domains and topics may be reorganised, merged or split, without losing identity or provenance.
 
 **31.7 Deferred.** The detailed method for constructing a K document and judging synthesis quality is written when the first K proposal exists, and refined from that experience. The Principal approves it.
+- *(v3.9)* **Before the first K document is created, its failure cases are written down**, and the method must handle each. They are drawn from R records, for example: one text under two source identifiers, counted once (R0217); testimony mapped to authority (R0220); "system" and "kernel" used interchangeably (R0218); an AI accommodation recorded as a ruling (R0216); agreement within one lineage presented as independent convergence (R0203).
+- The minimum per contribution is already set by 31.1–31.4 (provenance, kind, scope, conflicts, the recorded reason for admission or rejection); it is not restated.
 
 **31.8 K identity follows its founding lineage.** *(new in v3.2)*
 - **The numbers are lineage keys, not sequences.** S, R and K share the number of the lineage: `S0042` → `R0042` → `K0042`.
@@ -1252,14 +1316,15 @@ A status never implies more certainty than the evidence.
 | **Source identification line** | `Sxxxx · path · sha256 …`, typed with each upload; it identifies the source instance (Rules 18, 19.4) |
 | **Research analysis** | ChatGPT's analysis of one source, persisted verbatim (Rules 3–6, 26) |
 | **Verification** | the RPA's independent, source-based examination of ChatGPT's analysis, inside `Rnnnn.md` (Rules 10, 27) |
-| **R record** | `Rnnnn.md`: the RPA's versioned file for one source (verification, record details, Corpus References); ChatGPT's analysis is the separate `Snnnn-chatgpt.md` (Rules 7, 11, 26, 28) |
+| **R record** | `Rnnnn.md`: the RPA's versioned file for one source (verification, record details, Corpus References); ChatGPT's analysis is the separate `Snnnn-chatgpt.md`, and ChatGPT's review the separate `Rnnnn-chatgpt-review.md` (Rules 7, 11, 26, 28) |
 | **RX record** | a cross-source research record, for analysis spanning several sources; it never replaces R records (`index/decisions.md` D-02) |
-| **Challenge report** | ChatGPT's adversarial review of a persisted record (Rule 12) |
-| **Revision report** | the RPA's disposition of each challenge and the resulting changes (Rules 13, 29) |
+| **Challenge report** | ChatGPT's adversarial review of a persisted record: `Rnnnn-chatgpt-review.md` (Rules 12, 26.7) |
+| **Revision report** | the RPA's disposition of each challenge and the resulting changes: the update of `Rnnnn.md` and its index row (Rules 13, 26.7, 29) |
 | **Stage** | where an R record is in the process (Rule 28.1) |
 | **Verification status / result** | whether verification was complete, incomplete or blocked / the highest severity found (Rule 28.1a) |
 | **Source isolation** | studying a source from its own material, with any outside influence declared (Rule 21.4) |
 | **Principal disposition** | the Principal's governed decision on an R record (Rule 28.2) |
+| **RPA recommendation** | the RPA's reasoned recommendation on an R record, as overall reviewer; never a disposition (Rules 9, 28.2a) |
 | **Knowledge contribution** | a finding from an admitted R record, proposed for a K document (Rule 31.2) |
 | **K domain / K document** | a managed knowledge collection / a topic-specific refined knowledge artefact (Rules 14, 31) |
 | **Lineage key** | the shared number of S, R and K (`S0042` → `R0042` → `K0042`); an identifier, not an order (Rules 19, 31.8) |

@@ -9,7 +9,7 @@
 | Role | Who | Does |
 |---|---|---|
 | Principal | the user | direction, corpus selection, approval, acceptance, rejection, KnowledgeOS decisions |
-| Principal DDD Architect and research partner | ChatGPT | deep study of one source at a time; challenge reports |
+| Researcher and research reviewer | ChatGPT | deep study of one source at a time; challenge reports |
 | Research Persistence Agent (RPA) | Claude Code CLI | batches, persistence, independent verification, revision, traceability |
 
 ## Series
@@ -27,7 +27,8 @@
 Rules.md                           the rulebook (in force)
 README.md                          this map
 prompts/
-  CHATGPT-DEEP-STUDY-INSTRUCTION.md   the instruction for ChatGPT, version 3.3 (fresh conversation; original file)
+  CHATGPT-DEEP-STUDY-INSTRUCTION.md   ChatGPT's study of one source, version 4.0 (Rules.md v3.9)
+  CHATGPT-RECORD-REVIEW-INSTRUCTION.md ChatGPT's review of the RPA's record, version 1.0 (Rule 26.7)
 batches/
   CORPUS-ALLOWED.tsv               THE SOURCE OF IDs AND FILE NAMES (2,734 sources, chronological; sha256 1f8e7638…c5c1). Committed
 research/
@@ -71,7 +72,7 @@ S source → ChatGPT deep research → R record → RPA independent verification
 ## References
 
 ### Workspace records
-- `Rules.md` · `index/decisions.md` · `index/research-index.md` · `index/source-ledger.jsonl` · `prompts/CHATGPT-DEEP-STUDY-INSTRUCTION.md` · `tools/next_source.py`
+- `Rules.md` · `index/decisions.md` · `index/research-index.md` · `index/source-ledger.jsonl` · `prompts/CHATGPT-DEEP-STUDY-INSTRUCTION.md` · `prompts/CHATGPT-RECORD-REVIEW-INSTRUCTION.md` · `tools/check_rules.py` · `tools/next_source.py`
 
 ### Related documents
 - `docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv` (the S-Series lane's file, which the Principal copied to `batches/CORPUS-ALLOWED.tsv`; identical)

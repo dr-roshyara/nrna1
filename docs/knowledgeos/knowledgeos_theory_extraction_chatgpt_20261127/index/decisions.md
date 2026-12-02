@@ -182,8 +182,59 @@
 - **Effect:** `.claude/scripts/session-write-guard.py` allows `git add` / `git commit` only as `git add|commit … -- <paths>` with every path inside this workspace; `-a`, `-A`, `-u`, `--amend`, `-C` and paths outside stay denied, as do all other git writes. Tested on 11 cases.
 - The RPA commits the last research folder itself on "next" (Rule 19.4).
 
+## D-20 · 2026-12-02 · Rulebook v3.9: one artefact model
+
+- **The Principal:** "analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree … implementation is always tdd first approach", with ChatGPT's evaluation of v3.8.
+- **Effect:** only P0, as ChatGPT recommends. Rule 11 maps logical artefacts to files. Rules 9, 10, 26.3, 26.7, 28.1, 28.4 and Appendix A agree with it; sub-rules are put in numeric order.
+- **Test first:** `tools/check_rules.py` failed 9 of 9 checks on v3.8 and passes 9 of 9 on v3.9. Only the ten intended lines were removed.
+- **Open for the Principal:** P1-3, P1-4, P1-6, P2-5 and P2-8, and the dispositions of the 17 records that have none. See `index/rulebook-v3.8-review-disposition.md`. Version 3.8 is in `index/history/Rules-v3.8-20261128.md`.
+
+## D-21 · 2026-12-02 · Knowledge extraction is the primary objective (Rulebook v3.9)
+
+- **The Principal:** the same instruction as D-20, with two further replies from ChatGPT: "is the rulebook research-oriented" and "is knowledge extraction the duty of the Professor and the RPA".
+- **Effect:** v3.9 states the primary objective of corpus study after the fundamental principle, adds ChatGPT's primary duty and the RPA's corresponding duty to Rule 9, and removes no existing duty.
+- **Changed from ChatGPT's wording:** the role is still called "ChatGPT", not "Professor", because the manual-theory lane already uses "Professor" for another role. Verification and critique "serve" the objective, and the rule adds that they "remain required (Rules 10, 12)", so the principle cannot be read as making them optional.
+- **Not adopted:** methods for empirical experimentation and formal hypothesis testing. A corpus study reconstructs documents and runs no experiments. The theory candidates are tested by later sources and the repository, as the records already do.
+- **Test first:** `tools/check_rules.py` C10–C12 failed first and now pass, with 12 of 12 checks passing.
+
+## D-22 · 2026-12-02 · The RPA has three responsibilities; the RPA recommendation (Rulebook v3.9)
+
+- **The Principal:** the same instruction as D-20, with ChatGPT's reply "The RPA must have three distinct responsibilities: Researcher, Independent Verifier and Principal Reviewer".
+- **Effect:** Rule 9 gives the RPA three responsibilities: researcher, independent verifier and overall reviewer. New Rule 28.2a adds the RPA recommendation, a separate field that never sets the disposition. `index/research-index.md` gets an "RPA recommendation" column, with "—" for all 18 existing rows.
+- **Changed from ChatGPT's proposal:**
+  1. **"Overall reviewer", not "Principal Reviewer".** A role whose name contains "Principal" invites the inference that it carries the Principal's authority. That is the collapse the corpus warns against (authority is recorded, never inferred; UM-25). `tools/check_rules.py` C14 guards the name.
+  2. **No self-certification.** The RPA's overall review covers the whole outcome, but it cannot independently review its own record. ChatGPT's review covers that record (Rule 26.7), and the recommendation states the limit. This follows ChatGPT's own P1-4 (the verifier also designs) and EP-02 ("never accepts its own work").
+  3. **No new vocabulary.** The recommendation uses the disposition values of Rule 28.2 plus a stated condition. "Conditional acceptance" is not added as a value.
+- **Test first:** C13, C15 and C16 failed and now pass; C14 passed before the edit and guards the name. 16 of 16 checks pass.
+
+## D-23 · 2026-12-02 · ChatGPT's v3.8 recommendations (Rulebook v3.9)
+
+- **The Principal:** the same instruction as D-20, with ChatGPT's "recommendations in priority order" on v3.8. ChatGPT had reviewed v3.8, not v3.9.
+- **Adopted:**
+  - **Rule 3:** ChatGPT is the "researcher and research reviewer"; the word "Principal" is reserved for the Principal. The old role name is in the deep-study instruction, and ChatGPT repeats it in 22 of its own files (11 analyses, 11 reviews). README and the instruction (v3.5.1) are changed with the rule.
+  - **Rule 20.0:** a dependency that matters but is not studied becomes an open question.
+  - **Rule 25.1:** two new questions, on relationships across a source's parts and on contributions outside its obvious structure.
+  - **Rule 27.5:** the kind of each finding, which keeps correction apart from extension.
+  - **Rule 27.6:** the blind reconstruction test, on the Principal's selection.
+  - **Rule 31.7:** failure cases are written down before the first K document.
+- **Not adopted:**
+  1. **A separate verification report and "RPA persists ChatGPT's output"** (its §1). This reverses the Principal's D-11 and D-12. Rule 11's v3.9 map already keeps origins distinct.
+  2. **The RPA as persistence and verification only** (its §2). This contradicts ChatGPT's own later reply, adopted as D-22, that the RPA is also a researcher.
+  3. **A "reconstruction coverage" measure** (its §3). A source's knowledge has no denominator, so the questions are added to Rule 25 instead of a measure.
+  4. **A new minimum K method** (its §5). Rules 31.1–31.4 already require its items; the missing safeguard was a set of failure cases.
+- **Test first:** C17–C22 failed and now pass. 22 of 22 checks pass.
+
+## D-24 · 2026-12-02 · ChatGPT's instructions follow Rulebook v3.9
+
+- **The Principal:** "write prompt instructions now for chatgpt to follow v3.9".
+- **Effect:**
+  - `prompts/CHATGPT-DEEP-STUDY-INSTRUCTION.md` **v4.0** adds: knowledge extraction as the primary duty; the new role name; unstudied dependencies as open questions; completion questions 8–9; correction kept apart from extension; one analysis, one version; no working-context file.
+  - **New:** `prompts/CHATGPT-RECORD-REVIEW-INSTRUCTION.md` **v1.0**, for the review of `Rnnnn.md` (Rule 26.7). The review first confirms the file and version it reviews (Rule 9; evidence: R0191, R0210). Each finding names its kind and severity (Rules 27.3, 27.5). It asks what the record does not account for (P1-3), examines each "RPA proposal" by name (P1-4), states that it is an adversarial review and not independent replication (P2-5), and ends with a recommendation that decides nothing.
+- **Note:** the review-prompt items for P1-3, P1-4 and P2-5 sit in the instruction, not in a rule. The Principal may strike them.
+- **Test first:** `tools/check_rules.py` C23–C31 failed 9 of 9 and now pass; 31 of 31 checks pass. v3.5.1 is in `index/history/`.
+
 ## References
 
 ### Workspace records
-- `Rules.md` (version 3.8, in force) · `batches/CORPUS-ALLOWED.tsv` · `index/rulebook-v3.1-review-disposition.md` · `index/rulebook-v3-gap-disposition.md` · `index/history/Rules-v2-20261128.md` · `README.md` · `index/research-index.md` · `index/source-ledger.jsonl`
+- `Rules.md` (version 3.9, in force) · `index/rulebook-v3.8-review-disposition.md` · `batches/CORPUS-ALLOWED.tsv` · `index/rulebook-v3.1-review-disposition.md` · `index/rulebook-v3-gap-disposition.md` · `index/history/Rules-v2-20261128.md` · `README.md` · `index/research-index.md` · `index/source-ledger.jsonl`
 - `_archive/2026-11-28-pre-rulebook-v2/` (the pre-rulebook workspace)
