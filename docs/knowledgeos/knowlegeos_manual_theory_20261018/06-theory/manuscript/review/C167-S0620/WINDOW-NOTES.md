@@ -14,3 +14,5 @@
 - **Outside authors:** S0620 names outside authors as references and eponymous labels (a measurement-theory text, an inferentialist, logic-programming authors, epistemologists, an invariant-rules author); the section refers to them by role.
 - **Checks:** R1 0; R2 27 tier D in scope; Q 0; M 65 resolved; QC 0 flags after one hand fix (V C2 "only" carried into the header); T 0. Index row and map line checked by hand.
 - **Project-rule influence (K10):** none.
+
+**Annotations at settlement (2026-12-02; W1-14, W2-05, W2-12, W2-20).** (1) "(A)'s self-description (L5) matches S0613's (L278)" overstated: similar, not identical; lineage now a presumption (§8.161 C3). (2) "The reviewed draft develops S0581's core" corrected: it is S0613's planned signature (§8.159 C2). (3) "Unhomed contributions: none" stands for new entries; S0620 L1347 re-reaches T8-07. (4) The stamps record start before reading and close after it; they do not evidence reading time.

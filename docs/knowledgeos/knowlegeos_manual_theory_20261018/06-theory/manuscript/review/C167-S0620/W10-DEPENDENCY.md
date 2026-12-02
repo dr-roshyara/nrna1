@@ -16,3 +16,5 @@
 | Carry items 1–10 | independent | consolidation and rotations |
 
 **Result:** S0620 waits on none of these. Reading begins.
+
+**Annotation at settlement (2026-12-02; W1-16, W2-11).** §8.159 was listed as independent; §8.161 cites it (C2, C3) and it is settled since 2fc1bc280. Reached in v2 and missing above: F13a, F24, F36 (input) and T8-07 (evidence).
