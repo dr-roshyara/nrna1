@@ -64,3 +64,5 @@
 - **Self-check before commit (the Professor):**
   - Two passages corrected before the checks: S0603 L21's quote restored to "probably will **not**", and the "position change" sentence split so that two prompts are not merged.
   - S0363 L1013 verified.
+
+**Annotations at settlement (2026-12-02; W1-15, W2-03, W2-20).** (1) The W10 record lists §8.157 as "independent; input only", yet C1 relied on §8.157's draft C1; harmless, since C163 left those citations unchanged. (2) The ten sources were read in three concatenated numbered listings ([S0603–S0607], [S0608–S0610], [S0611–S0612]) within 48 s of logged reading; "read whole" holds for content, not for single-file line numbers, which ran on across files (W1-01, W2-01). (3) "Unhomed: none" was wrong: History ≠ Provenance ≠ Audit Log is unhomed (T8-07).

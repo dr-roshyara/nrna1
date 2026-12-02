@@ -14,3 +14,5 @@ step2	briefs W1 and W2 hand-written to v1.5 after C163 settled (W9; window_brief
 step2	dispatch W1 (a566000f3e197e7f9) and W2 (a7865c9705ef864a5), same reviewers as step 1	2026-12-01T23:45:35Z
 step2	W1 review report saved verbatim (W2 pending)	2026-12-01T23:54:53Z
 step2	W2 review report saved verbatim	2026-12-01T23:56:07Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T00:08:47Z
+settle	SETTLEMENT.md written; §8.158 v2 settled; C163 errata appended	2026-12-02T00:10:21Z

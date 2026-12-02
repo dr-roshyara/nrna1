@@ -6,3 +6,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T00:01:18Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T00:01:39Z
 draft	WINDOW-NOTES written; checks QC 0	2026-12-02T00:02:00Z
 draft	draft committed (5ad5d8cd6)	2026-12-02T00:02:14Z
+step1	dispatch W1 (ab9f4ac23d5ea0591, L1–80), after the draft commit 5ad5d8cd6 and the brief commit 2c8f2ed42	2026-12-02T00:02:38Z
+step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha f518a135…)	2026-12-02T00:03:40Z

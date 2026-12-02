@@ -78,3 +78,26 @@ The C163 W10 record did not list T8-05 (reached by the matrix row "R-CONFLICT as
 - By class: missed home 7; home misapplied or source narrowed 3; dropped qualifier 1; overstated lineage 2; other 4.
 - Rate: 41.3 per 1,000 lines.
 - X-2: 24 rows, 0 inconsistent. X-2 checking of C162 (the first) found 3 row defects (W-17), all in the "phrase read there" column; substance consistent.
+
+## Errata (review C164, W1-19, W1-20, W2-19)
+
+*Appended 2026-12-02 at the C164 settlement; the rows above are not rewritten.*
+
+- **Row W-01, "§8.21 L151":** the phrase is at §8.21 **L150** (L151 is "DDD defects in the source") (W1-20).
+- **Row W-01, "THEORY-MAP L443":** R_K was at L443 when cited; later lines moved it (L444 at C164 step 2; L446 at this erratum). Substance consistent (W1-20).
+- **Row W-05, "§8.155 C2 L45–46":** the corrected .5 line's two-list intersection is at **L43** (W1-20).
+- **Row W-09:** "[Int]" is not carried at §8.157 L38, which reads "agrees in direction … (§8.153 C1)" only; the row's "[Int]" is wrong. §8.153 C1's "[Int]" is missing from §8.157's settled text; carried to the consolidation (R3) (W2-19).
+- **Missing rows (one row per citation; W1-19, W2-19):**
+
+| Item | Cited home | Phrase read there | Qualifier carried | Consistent |
+|---|---|---|---|---|
+| W-06 | §8.06 C3 L56; §8.24 L108–110 | "it should report \"CONFLICT DETECTED\"…"; S0164/G-4 (via W1) | as settled | consistent |
+| W-01 | §8.23; §8.149 C3; §8.137 C3 | (via W1) | as settled | consistent |
+| W-03 | §2.8 L51; §8.137 | (via W1) | as settled | consistent |
+| W-04 | §8.31 C6 | "supersession … a gap since §9.13" (via W1) | as settled | consistent |
+| W-11 | §8.24 L9; §8.28 L6 | DOC-8 = S0165; list B = S0191 (via W2) | record | consistent |
+| W-12 | §8.153 C3 | KCON-001–005 (via W2) | record | consistent |
+| W-13 | §8.06 C3 (§8.156 C1 L30) | (via W2) | as settled | consistent |
+| W-16 | T8-05 item (1), S0160; R_K | (via W2) | open | consistent |
+
+- **Editorial:** §8.157 L39 begins a sentence in lowercase ("the book defines…"); carried to the consolidation (W2-19).
