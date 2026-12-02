@@ -9,3 +9,7 @@ draft	draft committed (ab844530e)	2026-12-02T20:41:06Z
 step1	step-1 brief written (by hand)	2026-12-02T20:41:12Z
 step1	step-1 blind inventory dispatched (kos-lane-reviewer)	2026-12-02T20:41:20Z
 step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T20:42:28Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:09:51Z
+carry	§8.182 re-read against settled §8.180 (C186) and §8.181 (C187); header, citations, lineage, L40, monotonic qualifier, R, index row, map line	2026-12-02T21:10:02Z
+check	CHECK-REPORT regenerated after the carry (window_checks.py)	2026-12-02T21:10:02Z
+step2	step-2 brief written (by hand) and copy list rebuilt from the current book	2026-12-02T21:10:02Z

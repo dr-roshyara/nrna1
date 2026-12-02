@@ -14,3 +14,4 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:06:50Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:07:20Z
 step2	step-2 report received and saved (REVIEW-REPORT-W1.md, SHA256-REVIEW-W1.txt)	2026-12-02T21:08:24Z
 settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T21:08:24Z
+settle	settlement committed (d1d6c6186)	2026-12-02T21:10:02Z
