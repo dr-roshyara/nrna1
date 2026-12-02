@@ -16,3 +16,4 @@ step2	step-2 brief written (by hand) and copy list rebuilt from the current book
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:19:23Z
 step2	step-2 report received and saved (REVIEW-REPORT-W1.md, SHA256-REVIEW-W1.txt)	2026-12-02T21:20:19Z
 settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T21:20:19Z
+settle	settlement committed (b86e6e46c)	2026-12-02T21:20:28Z
