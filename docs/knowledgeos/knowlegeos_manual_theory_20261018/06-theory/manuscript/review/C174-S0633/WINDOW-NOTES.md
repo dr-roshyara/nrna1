@@ -10,5 +10,5 @@
 - **Quote anchors checked mechanically** (scratch script): 22 quotes, 0 misses after one fix.
 - **Open questions and forks (W10):** D-05, T9-04, T9-14, T9-26, T10-11, T0-03b, F13a reached as input; no new TODO row; no unhomed contribution (§2 step 1b).
 - **Outside authors:** none named.
-- **Checks:** R1 0; R2 tier A/B/C 0, tier D 18 in scope; Q 1/1; M 68 resolved, 0 unresolved; QC first run 3 flags, fixed in the headers; T 0.
+- **Checks:** R1 0; R2 tier A/B/C 0, tier D 18 in scope; Q 1/1; M 68 resolved, 0 unresolved; QC first run 3 flags, fixed in the headers; two restatement flags (index, map) after the draft commit `3edf59288`, fixed before step-1 dispatch; QC 0; T 0.
 - **Project-rule influence (K10):** none known.
