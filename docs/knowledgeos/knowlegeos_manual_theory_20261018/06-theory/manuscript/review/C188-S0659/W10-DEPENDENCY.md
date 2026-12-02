@@ -18,3 +18,5 @@
 **Gate:** 6 of 25 before this window; after it, 7 of 25.
 
 **Result:** reading may begin.
+
+**Addendum at settlement (C188 W-02, W-08).** The window also reaches T10-11 (inputs accepted by a recorded step, as input, not decided) and T8-07 (history and provenance kept by the kernel, cited). None is decided here.

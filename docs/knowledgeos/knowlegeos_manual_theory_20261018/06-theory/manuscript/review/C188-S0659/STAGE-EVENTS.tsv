@@ -13,3 +13,6 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:09:51Z
 carry	§8.182 re-read against settled §8.180 (C186) and §8.181 (C187); header, citations, lineage, L40, monotonic qualifier, R, index row, map line	2026-12-02T21:10:02Z
 check	CHECK-REPORT regenerated after the carry (window_checks.py)	2026-12-02T21:10:02Z
 step2	step-2 brief written (by hand) and copy list rebuilt from the current book	2026-12-02T21:10:02Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:19:23Z
+step2	step-2 report received and saved (REVIEW-REPORT-W1.md, SHA256-REVIEW-W1.txt)	2026-12-02T21:20:19Z
+settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T21:20:19Z
