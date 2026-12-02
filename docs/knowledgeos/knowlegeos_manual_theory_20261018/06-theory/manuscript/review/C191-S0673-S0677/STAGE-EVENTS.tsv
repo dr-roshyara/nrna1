@@ -5,3 +5,6 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:30:29Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:30:36Z
 step1	step-1 blind inventory dispatched (kos-lane-reviewer)	2026-12-02T21:31:06Z
 step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md)	2026-12-02T21:33:42Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:58:39Z
+carry	carry against settled C186–C190; CHECK-REPORT regenerated	2026-12-02T21:59:44Z
+step2	step-2 brief and copy list written	2026-12-02T21:59:44Z
