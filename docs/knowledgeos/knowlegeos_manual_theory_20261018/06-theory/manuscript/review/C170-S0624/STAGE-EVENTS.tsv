@@ -14,3 +14,7 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:57:02Z
 check	CHECK-REPORT regenerated after the R3 pointer edit	2026-12-02T09:57:02Z
 step2	brief W1 generated after C169 settled (0909a06cd), corrected by hand (file names, gate, homes); renamed BRIEF-W1-STEP2.md	2026-12-02T09:57:02Z
 step2	dispatch W1 (same reviewer as step 1), after the brief commit 678b96fef	2026-12-02T09:57:13Z
+step2	W1 review report saved verbatim (REVIEW-REPORT-W1.md, sha abf90dcb…; 16 findings, 7 high)	2026-12-02T10:02:23Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:04:03Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:04:45Z
+settle	SETTLEMENT.md written; §8.164 v2 settled	2026-12-02T10:04:45Z
