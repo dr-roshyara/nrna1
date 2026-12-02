@@ -1,0 +1,1 @@
+1b6fc006a9498e2a02bf51e9678d96900564290e4b7f72357f074958b3ab5a6d  RULEBOOK-v1.6-VERIFICATION-3.md  (recorded at receipt 2026-12-02T22:34:14Z; third-round verifier, kos-lane-reviewer on Opus, fresh context; commission RULEBOOK-v1.6-VERIFICATION-3-COMMISSION.md)
