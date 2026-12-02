@@ -1,0 +1,111 @@
+id	reviewers	site	group	severity	disposition	part	note
+I1	C-11	map L337	span	normal	APPLY	2	as integration 1a
+I2	C-03b=C2-F3	8.164 C4 L57	span	normal	APPLY	2	as integration 1a
+I3	C-03a	Idx 179, map L338	span	normal	APPLY	2	as integration 1a
+I4	C-04=C2-F2#1	8.164.6 #1	span	normal	APPLY	2	as integration 1a
+I5	C2-F2#2	8.164.6 #2	span	normal	APPLY-MODIFIED	2	as integration 1a
+I6	C2-F1	8.164 .2, C4 L59	span	normal	APPLY-MODIFIED	2	as integration 1a
+I7	C2-F9	8.164 C4 role	span	normal	APPLY	2	as integration 1a
+I8	C-02	8.165 C1 header, Idx 180, map L339	span	normal	APPLY	2	as integration 1a
+I9	C2-F10	8.165.6 #5	span	normal	APPLY	2	as integration 1a
+I10	G 08.165:44	8.165 C2 L44	span	normal	APPLY	2	as integration 1a
+I11	C2-F9	8.166 C3 role	span	normal	APPLY	2	as integration 1a
+I12	C2-F7b	8.167 C1 L25	span	normal	APPLY	2	as integration 1a
+I13	C2-F11	8.167 C1	span	normal	APPLY	2	as integration 1a
+I14	C-05	8.168 C1 L39	span	normal	APPLY-MODIFIED	2	as integration 1a
+I15	C2-F2#3,#4	8.168.6 #1,#2	span	normal	APPLY-MODIFIED	2	as integration 1a
+I16	C2-F4	8.168.1 item 2	span	normal	APPLY	2	as integration 1a
+I17	C2-F9	8.168 C1 role	span	normal	APPLY	2	as integration 1a
+I18	C-09=C2-F7c	8.169 L3	span	normal	APPLY	2	as integration 1a
+I19	C2-F7d	8.169 L36	span	normal	APPLY	2	as integration 1a
+I20	C2-F5	8.169.1 item 1	span	normal	APPLY-MODIFIED	2	as integration 1a
+I21	C-12	8.169 .2 L23 -> C1	span	normal	APPLY-MODIFIED	2	as integration 1a
+I22	G 08.169:11	8.169.1 item 3	span	normal	APPLY	2	as integration 1a
+I23	C-09=C2-F8+integration	8.169-8.179 headers and .2	span	normal	APPLY-MODIFIED	2	to WINDOW-NOTES; status-line form
+I24	C-10	8.170 .2	span	normal	APPLY	2	as integration 1a
+I25	C2-F4	8.170.1 item 5	span	normal	APPLY	2	as integration 1a
+I26	H I-1,I-2	17 lines (integration §3) + 3 reassess	span	normal	APPLY	2	as integration 1a
+I27	C-01=C2-F6=H A-1	8.171 L30; 8.176 L32	span	normal	APPLY-MODIFIED	2	H's wording
+I28	C-07=C2-F7a	8.171 L35	span	normal	APPLY	2	as integration 1a
+I29	C-08=C2-F2#5	8.171.6 #1	span	normal	APPLY	2	as integration 1a
+I30	C2-F4	8.171.1 items 3,4	span	normal	APPLY	2	as integration 1a
+I31	H I-3	8.171 L1, L27; Idx 186; map L345	span	normal	APPLY	2	as integration 1a
+I32	D F-01	8.173 C1 L30; 8.176 L35	span	normal	APPLY-MODIFIED	3	as integration 1a
+I33	D2-04	8.173 .1 item 4, .2, C1	span	normal	APPLY-MODIFIED	3	as integration 1a
+I34	D2-08+G	map L347, Idx 188	span	normal	APPLY-MODIFIED	3	as integration 1a
+I35	D F-08a=G	Sum L371	span	normal	APPLY	3	as integration 1a
+I36	H A-5	8.173 L1, L26; Idx 188; map L347	span	normal	APPLY	3	as integration 1a
+I37	D2-01	8.174 L1, L19-21; Idx 189; map L348; Sum L19; 8.178 L28	span	normal	APPLY-MODIFIED	3	Q4: 146/133
+I38	D F-05=D2-06,D2-07	8.174 L20,L27,L39; 8.176 L39,L65; Idx L196	span	normal	APPLY	3	as integration 1a
+I39	D F-03=D2-02=H I-4	8.175 C1 L25, .6 L59, L48; Sum L373	span	normal	APPLY	3	as integration 1a
+I40	D F-02	8.175 L33, L37	span	normal	APPLY	3	as integration 1a
+I41	D F-10	8.175 .2	span	normal	APPLY	3	as integration 1a
+I42	integration	8.175 C1 role	span	normal	APPLY	3	application
+I43	D F-04=D2-05	8.176 L33	span	normal	APPLY	3	"Knowledge time" [S0916 L85]; S0916 read at stage 2
+I44	D F-07	Idx 191, map L350	span	normal	APPLY	3	as integration 1a
+I45	D F-08b (G)	Sum L21, L23	span	normal	APPLY	3	as integration 1a
+I46	D F-08c	Sum L22	span	normal	APPLY	3	as integration 1a
+I47	D F-11	8.177 L65	span	normal	APPLY	3	as integration 1a
+I48	D F-06=D2-03	8.178 C2 L44; title; Idx 193; map L352; .6 L66; Sum L23	span	high	APPLY	3	verified by the Professor at L44
+I49	D F-09	8.179 C1 L28, .6 L57; Idx 194; map L353	span	normal	APPLY	3	as integration 1a
+I50	H A-3	8.179 L38	span	normal	APPLY	3	as integration 1a
+C-13	C-13	Sum L362	span	normal	APPLY	2	restore 'for contradiction only'
+F8-168	C2-F8	8.168.2 Across	span	normal	APPLY	2	home moved to claims
+OUT-1	D	BOOK-OUTLINE L220	span	normal	APPLY	1	Q3 wording
+D2-09	D2-09	8.172, 8.175 filenames	span	normal	QUESTION	-	Q2: keep, record
+A-01	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-02	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-03	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-04	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-05	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-06	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-07	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-08	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-09	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-10	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-11	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-12	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-13	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-14	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-15	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-16	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-17	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-18	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-19	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	checked by integration
+A-20	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-21	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-22	A	Ch. 4 (REPORT-A §2)	ch4	normal	APPLY	1	on A's evidence; verify at stage 2
+A-23	A	Ch. 4 (REPORT-A §2)	ch4	normal	QUESTION	-	Q1
+B-01	B	Ch. 5 (REPORT-B Findings)	ch5	high	APPLY	1	verified by the Professor
+B-02	B	Ch. 5 (REPORT-B Findings)	ch5	high	APPLY	1	checked by integration
+B-03	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	checked by integration
+B-04	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	checked by integration
+B-05	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-06	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-07	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-08	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-09	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-10	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-11	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-12	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-13	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-14	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-15	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+B-16	B	Ch. 5 (REPORT-B Findings)	ch5	normal	APPLY	1	on B's evidence; verify at stage 2
+G-106-96	G	8.106 L96	outside	normal	APPLY	3	§8.88 C5 homonym
+G-105-32	G	8.105 L32	outside	normal	APPLY	3	a claim's withdrawal has no kind in D
+G-Idx108	G	Idx 108; map L267	outside	normal	APPLY	3	§8.92 C5 L71 only (a) and (c)
+H-A2	H	8.126 L62	outside	normal	APPLY	3	in part
+H-A4	H	8.162; Idx 177 (6 lines)	outside	normal	APPLY	3	parse problem
+G-88-102	G	8.88 L102	outside	normal	APPLY	3	pointer -> §9.18 L120
+B5	spot-check	8.159 .2 L20; .3 L27	principal-input	normal	APPLY	2	S0613 L165-170 conditions
+B7	spot-check	8.159 .2 L22	principal-input	normal	APPLY	2	S0613 L70, L266-267, L272 reconciliation
+C1	spot-check	8.159 .2 L22; .2 L19	principal-input	normal	APPLY-MODIFIED	2	three of seven Partially; L19 added under R3
+C4	spot-check	8.161 .3 L39	principal-input	normal	APPLY	2	S8 'must not silently ... universal'
+B4	spot-check (probable)	8.156 .3 L41	principal-input	normal	APPLY	2	C162 W-05 second site
+PF-10	Professor HANDOVER-S0648 §4	8.105 C1; 8.104.3 L76	professor	normal	QUESTION	-	Q5: carry, unreviewed
+C-06	C	8.166	rejected	-	REJECTED	-	S0629 L504 joins them
+C2-F7e	C2	8.171 title	rejected	-	REJECTED	-	omission of a conjunct, not a drop
+C2-F12	C2	S0630 quote	rejected	-	REJECTED	-	eponymous label, A7
+D2-10	D2	map L346	rejected	-	REJECTED	-	omitted record content
+C2-F13	C2	8.165 C1	rejected	-	REJECTED	-	known inconsistency, carried
