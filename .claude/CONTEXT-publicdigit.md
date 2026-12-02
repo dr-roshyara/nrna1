@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.4 DONE (D-482, `930cfc2d2`); awaiting independent review; 4.5 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.4 ACCEPTED WITH CONDITIONS (D-483); F-1/F-2/O-6/O-7 addressed (`3a86e4116`, evidence 25); closure awaits the Principal; 4.5 NOT authorised**
+- F-1: three PostgreSQL end-to-end refusals (GREEN at once; tests only). F-2: evidence 25 with the exact K1–K10 changes (K3's 4 failures reconciled). Organisation PostgreSQL 198/757 passed. No production change.
+- **Next:** the Principal decides on closing 4.4 (optionally after an independent check of the remediation); then 4.5 separately. **Next free: D-484.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.4 DONE (D-482)** *(superseded above)*
 - `ExecuteAttestedImport` (validated before any lock), `ExecuteAttestedImportHandler` (plan §C order, early stop, today once, refused run recorded with RunInputs, no run on pass, failures propagate), `PreCheckResult`, `RegisterPackage::isPackageId`. R42-5 pinned at both hand-offs. RED→GREEN; faults K1–K10 caught (hash-verified). Organisation unit 569, Organisation PostgreSQL 195 (end to end 10/66), Architecture 0 failures (72 × 08006). Evidence 24, guide 11.
 - **Next:** independent review of 4.4 (Principal to commission); 4.5 (close-out, full default suite, Step 4 review) only with separate authorisation. **Next free: D-483.**
 
