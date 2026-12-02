@@ -10,6 +10,13 @@
 
 Standing of a row: **confirmed problem** (a concrete case in the records) · **direction (Principal)** (decided scope, no failure case needed) · **open question** (named in v1.5 §0, not resolved) · **test only** (a hypothesis the pending results will confirm or drop).
 
+## 0. Direction and capability model
+
+- **Direction A, intelligence-first research methodology** (the Principal, 2026-12-02, on the adviser's choice between A and B, enhanced extraction): the Professor's reconstruction, reasoning and theory development are the centre of the method; verification and governance are independent safeguards that support it. **A is not freedom from the safeguards:** this consolidation's evidence (RQ-01, RQ-02) argues for stronger semantic verification alongside it, not less. R-INT-01 investigates the direction on real cases before v1.6 is drafted.
+- **One capability model:** R-INT-01's **four capability layers** (intellectual · knowledge engineering · epistemic · infrastructure; `PROPOSAL-R-INT-01-INTELLIGENCE-FIRST-RECONSTRUCTION.md`). The adviser's three-layer view maps onto it and is not adopted as a second model: primary intelligence = intellectual + knowledge engineering; epistemic verification = epistemic; governance and administration = infrastructure. The adviser's five research capabilities (reconstruction, relationship discovery, reasoning and derivation, theory development and integration, self-correction) are inputs to R-INT-01's questions and to v1.5 §2 step 1a's list, not a new structure.
+- **Reconstruction and integration are already separate outputs in v1.5** (§2 step 1a: no book homes in the reconstruction; mapping afterwards). The gap is that integration has no check of its own (RQ-08), not that the two are merged.
+- The baseline is v1.5, not v1.4.
+
 ## 1. Requirements
 
 | ID | Problem | Evidence | v1.5 home | Candidate direction | Pending results that could change it | Compatibility with v1.5 | Standing |
@@ -26,6 +33,7 @@ Standing of a row: **confirmed problem** (a concrete case in the records) · **d
 | RQ-10 | The qualifier tool produces mostly false alarms and cannot read every chapter form | [V] Part A 59 false alarms of 63 disposed; every substantive dropped qualifier found by hand; 0 flags on Ch. 2 (`00-access/consolidations/S0597-S0621/SETTLEMENT-PROPOSAL.md` §8) | §4 (qualifiers, K12); §6 | Tool calibration, or hand review targeted where restatements sit (index, map, block 12, summaries) | a clean qualifier plant (P3 was inconclusive by the GE's design error) | Tooling and review focus; the qualifier set unchanged | confirmed problem |
 | RQ-11 | Procedural work may be displacing intellectual research | [V] this span 120 active minutes; [U] what the minutes were spent on; [U] the earlier span's figure for comparison not re-verified | §6; §12 | Review and settlement effort proportionate to the significance of the findings | workload breakdown (`MEASUREMENT-PLAN-S0597-S0621.md`); X-1 | Unknown until measured | test only |
 | RQ-12 | Whether a second reader, or a different model, is what found the omission | [V] P4 found by D2 only, reader and model changed together (settlement proposal §7) | §12 (review design) | Keep paired blind readers; separate the reader effect from the model effect in a later design | the next consolidations' paired results | v1.5 design continues unchanged | test only |
+| RQ-14 | Whether relationships distributed across a source's parts are reconstructed is not tested | [V] X-3 "relationship missed" 6 at S0597–S0621 (`00-access/consolidations/S0597-S0621/SETTLEMENT-PROPOSAL.md` §6.1); [I] blind inventories of 10–15 lines rarely list relations among parts (`EXTRACTION-ASSESSMENT-PLAN-S0597-S0621.md` §3, a verification gap) | §2 (step 1a); §12 (planted gaps) | A relationship-discovery test: a planted break of a cross-part relation, or an inventory of relations, scored with false positives and workload | X-3 evaluation; the spot-check; X-4 | A test design; no reading rule changes | test only |
 | RQ-13 | Success is measured by findings settled, not knowledge developed | [I] drafting brief §6 item 7; [U] no measure in use | §13; §14 | Operational indicators stated with what they cannot show; theory turns assessed by intellectual contribution, not a scoring system | R-INT-01 | Adds reporting; no gate changes | direction (Principal) |
 
 ## 2. Preserve (v1.6 must not weaken these)
@@ -50,3 +58,4 @@ Rule wording; the decided scope itself (the assessment §5–§6, pointed to, no
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-02 | Opened with RQ-01 to RQ-13 | The Principal's direction to prepare v1.6 in parallel; evidence of consolidation S0597–S0621 to its settlement proposal |
+| 2026-12-02 | §0 added (direction A; one capability model); RQ-14 added | The Principal's choice of direction A on the adviser's design note; the relationship-discovery test is the one new test in it |

@@ -54,4 +54,10 @@ check('R14 adviser-shareable under §7 option (a): no block quotes', not re.sear
 check('R15 confirmed-problem rows cite this consolidation or a v1.5 record', all(
     re.search(r'S0597|S0621|PLANTED-GAP|RECONCILIATION|SETTLEMENT-PROPOSAL|CORRECTIVE|OQ-|GE-', c[2])
     for c in cells if len(c) == 8 and c[7] == 'confirmed problem'))
+check('R16 direction A recorded, with safeguards kept', 'Direction A' in t and 'intelligence-first' in t and 'not freedom from' in t)
+check('R17 one capability model: R-INT-01 four layers, adviser three-layer view mapped not adopted',
+      'four capability layers' in t and 'three-layer' in t and 'PROPOSAL-R-INT-01-INTELLIGENCE-FIRST-RECONSTRUCTION.md' in t)
+check('R18 relationship-discovery test recorded as test only',
+      any(len(c) == 8 and 'relationship' in c[1].lower() and c[7] == 'test only' for c in cells))
+check('R19 baseline is v1.5, not v1.4', 'v1.4' not in t or 'not v1.4' in t)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
