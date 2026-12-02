@@ -1865,3 +1865,7 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Recorded [V] before sending:** proposal sha256 `1cf3c610…5c284e` matches `SHA256-SETTLEMENT-PROPOSAL.txt`; TRACEABILITY.tsv 110 rows (89 APPLY, 13 APPLY-MODIFIED, 3 QUESTION, 5 REJECTED); the working book unchanged since the freeze `4293ca241`.
 - **For the evaluation (C1):** B4, sent as probable, is confirmed a defect by the Professor against source and home; its cause stays probable.
+
+## Addendum 2026-12-02T20:18:17Z: stage 2 of S0622–S0647 checked against the approval (recorded by the Governance Engineer)
+- **Timing [V]:** the approval addendum above carries the time the GE recorded the Principal's "sent" (20:16Z); the Professor's stage-2 commits run 16:34Z–17:22Z (`c2885029c`, `3f86bb2e8`, `6f6f604ba`, `c212f0fca`, `e50ba910a`), so the approval reached the Professor before 16:34Z.
+- **Check [V]:** `00-access/consolidations/S0622-S0647/check_stage2.py` S1–S19, all pass: only approved areas changed (no rule, tool, copy or proposal file); the five spot-check corrections, the S0916 anchor, the SCOPE §2.4 correction, the three highs, Q1, Q3, Q5–Q9 present; the gate reset to 0 of 25, next S0651. The check was written after the edits existed; its content checks were shown to fail on the book at `0567d6547` (before stage 2). It tests presence and scope, not the quality of each correction.
