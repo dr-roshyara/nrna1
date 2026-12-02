@@ -1,0 +1,54 @@
+# Consolidation S0597–S0621: integration review (commission)
+
+*2026-12-02. Rulebook v1.5 §12. Rules in force: `03-methodology/RULEBOOK-v1.5.md` (K12, the qualifier check, and §13, experiments X-2 and X-3, among them). You are the integration reviewer. Reviewers A, B, C, C2, D, D2, G and H reviewed the frozen copy independently; their reports are in this folder. C and C2 had the same commission on different models, as had D and D2 (Rulebook v1.5 §12, the review design); neither saw the other's report.*
+
+## Files you may open: only these
+- In this folder: `REVIEWER-NOTE.md` (binding; read first), `SCOPE.md`, `C3-TERMS.tsv`, `REPORT-A.md`, `REPORT-B.md`, `REPORT-C.md`, `REPORT-C2.md`, `REPORT-D.md`, `REPORT-D2.md`, `REPORT-G.md`, `REPORT-H.md`, and this file.
+- `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria); `06-theory/manuscript/review/CARRY-TO-S0597-S0621.md`.
+- The window inventories: `../C162-S0597-S0601/STEP1-INVENTORY-W1.md`, `../C163-S0602/STEP1-INVENTORY-W1.md`, `../C164-S0603-S0612/STEP1-INVENTORY-W1.md`, `../C164-S0603-S0612/STEP1-INVENTORY-W2.md`, `../C165-S0613/STEP1-INVENTORY-W1.md`, `../C166-S0614-S0619/STEP1-INVENTORY-W1.md`, `../C167-S0620/STEP1-INVENTORY-W1.md`, `../C167-S0620/STEP1-INVENTORY-W2.md`, `../C168-S0621/STEP1-INVENTORY-W1.md`.
+- For the additional checks below, in each of `../C162-S0597-S0601/`, `../C163-S0602/`, `../C164-S0603-S0612/`, `../C165-S0613/`, `../C166-S0614-S0619/`, `../C167-S0620/`, `../C168-S0621/`: `SETTLEMENT.md`, `WINDOW-NOTES.md` and `STAGE-EVENTS.tsv`; and the window reviews `../C162-S0597-S0601/REVIEW-REPORT-W1.md`, `../C163-S0602/REVIEW-REPORT-W1.md`, `../C164-S0603-S0612/REVIEW-REPORT-W1.md`, `../C164-S0603-S0612/REVIEW-REPORT-W2.md`, `../C165-S0613/REVIEW-REPORT-W1.md`, `../C166-S0614-S0619/REVIEW-REPORT-W1.md`, `../C167-S0620/REVIEW-REPORT-W1.md`, `../C167-S0620/REVIEW-REPORT-W2.md`, `../C168-S0621/REVIEW-REPORT-W1.md`.
+- For carry item 8: `../C161-S0587-S0596/REVIEW-REPORT-W1.md` and `../C161-S0587-S0596/SETTLEMENT.md`.
+- Nothing else in those folders; nothing in `00-access/`.
+
+## Tasks (verify and integrate; do not start another full review)
+1. **Each finding:** check it against the copy and the cited sources; **confirmed / rejected / modified**, with severity. Merge duplicates, including findings of G and H that duplicate findings of A–D2.
+2. **The paired reviews of §8.156–§8.162 (the review design):** for each section, list the confirmed findings made by both reviewers of the pair, by the first only, and by the second only; where the two reviewers' verdicts on the same text differ, resolve the difference with a reason. Report the counts per section and per severity. Do not weigh one model above the other; judge each finding on the copy and the sources.
+3. **R3, every line:** for each confirmed correction, give **each inbound line** a disposition: stays true / needs the same change / needs a different change (say which) / not affected. Where the tool cannot resolve a target, search the copy and say so.
+4. **References to missing claims** (REVIEWER-NOTE item 7): content missing or pointer stale, before confirming a remedy.
+5. **Conflicts between reviewers:** resolve each with a reason, including pairs of corrections that touch the same text.
+6. **Defects in the rotated chapters (Ch. 2, Ch. 3):** list the confirmed ones; add any new defect you find while checking; the concept verdicts of A and B confirmed or not.
+7. **The qualifier check (K12):** tally every reviewer's dispositions of the tool's flags (confirmed / false alarm) per reviewer and in total, and state the false-alarm rate as a count over flags disposed; list every Part B "outside" finding confirmed; note any dropped qualifier found by hand in an index row, map line or summary statement that the tool did not flag.
+8. **The checklist (REVIEWER-NOTE item 11):** count the confirmed findings of the classes *missed existing home* and *overstated lineage*, by section; for each, confirm the settled home or the lineage evidence.
+9. **The reconstruction subsections (§8.156.2–§8.162.2; SCOPE §2.1):** the reviewers' verdicts on them and on any loss of theory by the form, confirmed or not.
+10. **Reconstruction misses (Rulebook v1.5 §13, X-3; measurement only):** tag each confirmed finding that is a reconstruction miss with exactly one class: mechanism misread · relationship missed · derivation overlooked · argument fragmented · limitation omitted · home misapplied or source narrowed · contribution not integrated. Missed home, dropped qualifier and overstated lineage are not tagged here. Report the counts by class and by section, and state the limit: a lower bound, from reviewers of one model family at most per pair.
+11. **Per-finding fields for §8.156–§8.162** (SCOPE §2.8): for each confirmed finding of C, C2, D and D2, confirm or correct the window, the source, the settlement-or-draft classification, the subsection, the class and the role.
+12. **The carry list** (`CARRY-TO-S0597-S0621.md`): report each item's state at the end of this consolidation (Rulebook v1.5 §12); for item 8, each of H's findings confirmed or not, checked on the copy and the sources.
+13. **Coverage:** any section in scope that no reviewer read in full, any summary statement left unchecked, any concordance line left unjudged, any inventory item left unjudged, any qualified claim without a Part B table. Do not fill the gap.
+14. **Access deviations** disclosed by the reviewers: weigh them, do not re-run them. Check a sample of the findings of any reviewer who read outside the copy on the copy, and say whether any rests on such a read.
+
+## Additional checks (this integration only; proposed by the Professor, for the Principal's decision before the start)
+15. **Settled text corrected after its own settlement:** check, against the copy, the cited sources and the window review or settlement that raised each, that the text is right: §8.159 L43 (restated at C167's settlement, W1-15, W2-20); §8.160 L3, L32, L40 and L88 (restated at C168's settlement; the C166 settlement's erratum on its row for S0366 L11). For each: correct as settled / still wrong (give the text) / overcorrected. Also check, as found in the copy: the line ranges of §8.156's references (raised at C163, W-17) and §8.157 L38–39 (the label carried from §8.153 C1; the sentence start), recorded at those settlements as left for this consolidation.
+16. **Settlement edits (Rulebook v1.5 §13, X-2; counts only):** from the "Settlement-edit rows (X-2)" of each `SETTLEMENT.md` of C162–C168, count the citation edits (rows) and those marked *not consistent*; then count the confirmed findings of this consolidation that fall in text a settlement's citation edit added or re-homed. Report per window: rows · not consistent · confirmed defects in edited text, with the finding IDs.
+17. **The two windows with two reviewers (C164, C167):** where the two window reviewers' verdicts differed, is the settlement's resolution right on the copy and the sources (at C167, among others, Z2 resolved to the narrower verdict, and W2-13's "polarity inversion" not accepted)? For each: right / wrong (give the text) / not decidable from the record.
+18. **Order of work (Rulebook v1.5 §3, W9; K8):** from each window's `WINDOW-NOTES.md`, `STAGE-EVENTS.tsv` and `SETTLEMENT.md`: was each draft committed with its draft event before step 1, and was each step-2 brief written only after the previous window settled? Where a draft was written while an earlier window was in review, does the record show which corrections of that earlier settlement it carried, and does any defect of the earlier window recur in the later section as settled? State what the record establishes and what it cannot establish.
+19. **Carry item 8, the window review not opened at the last integration:** `../C161-S0587-S0596/REVIEW-REPORT-W1.md` against `../C161-S0587-S0596/SETTLEMENT.md` and §8.155 in the copy: is every finding dispositioned, and does each settled correction stand in the copy?
+
+## Additional rules (the Principal, 2026-11-02 and 2026-11-03; beyond the fixed template)
+- **Rules in force:** `03-methodology/RULEBOOK-v1.5.md`; the decision record wins where they differ (REVIEWER-NOTE item 2).
+- **Files you may copy to scratch:** none. Run every tool directly on the frozen copy with `--root <copy>`; write tool outputs only to your own scratch directory, named in your dispatch.
+- **No globs:** every search, listing or read names its files one by one by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders. A file you may not open, you may not search either.
+- **The allowed list** is `/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv`. Locate sources only through it.
+
+## Starting-context disclosure (D-T1, the Principal)
+Open your report with a disclosure of your starting context: the instruction files you were given (for example CLAUDE.md files), the repository state shown to you (git status), any recent commit subjects shown, and any other system prompt or injected text. For each, state whether you used it, and if so where. It changes nothing else in this brief.
+
+## Rules (the Principal)
+- A finding is not resolved because code or its checks pass. State what the evidence establishes and what remains unproven.
+- Keep verified facts, reported results, interpretations and recommendations apart.
+- Edit nothing in the repository. No corpus or book text to any outside service. Do not reproduce any private person's name or any outside author's name; persons named as people in the sources are referred to by role.
+
+## Report
+- Tables: findings (ID(s) · verdict · severity · chapter · evidence · correction · window · source · settlement or draft text · subsection · class · X-3 class, the last seven for §8.156–§8.162 only); paired reviews (section · both · first only · second only · differences resolved); R3 (correction · inbound line · disposition); conflicts (pair · resolution · reason); rotated-chapter defects and concept verdicts; qualifier check (reviewer · flags · confirmed · false alarms · rate; Part B outside findings; hand-found misses); checklist classes (section · missed home · overstated lineage); X-3 (class · count · findings); carry list (item · state); concordance (term · lines listed · judged · confirmed corrections); the additional checks 15–19 (item · verdict · evidence); coverage gaps.
+- A summary of at most 10 lines, and one line on process independence.
+- End with every file you opened and every command and search you ran.
+- Deliver it once, beginning "CONSOLIDATION S0597–S0621: INTEGRATION REPORT".
