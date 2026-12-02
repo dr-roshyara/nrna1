@@ -1,0 +1,69 @@
+part	ID	severity	reviewer_report_ref	integration_ref	source_location	book_location	disposition	proposal_ref	R3_lines
+1	A-01	high	REPORT-A Findings A-01	§8 (NV)	—	02.00a L50-52; 02.10 L18	APPLY-MODIFIED	SP-PART-1 §1 A-01	§9.14 L87, BOOK-OUTLINE L17, §2.9 L22-28 unaffected; 02.10 L9 consistent
+1	A-02	high	REPORT-A Findings A-02	§8 (NV)	—	02.08 L120; map L50	APPLY	SP-PART-1 §1 A-02	§2.5 L11, §1.11 L46, §3.1 L44 consistent; §9.14 L41 carried (out of scope)
+1	B-01	high	REPORT-B §2 B-01	§8 (NV)	—	03.09 L83, L162; map L132; register CON-0095; 03.SUMMARY L20	APPLY	SP-PART-1 §1 B-01	§1.1 L32, L37 consistent (run sense); index L36 consistent; §6.6 L25 unaffected
+1	A-03	normal	REPORT-A Findings A-03	§8 (NV)	—	02.03 L70	APPLY	SP-PART-1 §1 A-03	CON-0192, §9.00 L24, §9.14 unaffected; map L48 unaffected
+1	A-04	normal	REPORT-A Findings A-04	§6 item 3; §8 (C)	—	02.04 L53	NO-CHANGE	SP-PART-1 §2 (stage-2 guard, P1)	none
+1	A-05	normal	REPORT-A Findings A-05	§8 (C)	S0025 L72, L143	02.04 L48	APPLY	SP-PART-1 §1 A-05	CON-0062 rows, T2-12, SEQ-0004/5, §8.01 L34, §1.10 unaffected; 02.99 L30 closed log stays
+1	A-06	normal	REPORT-A Findings A-06	§8 (NV)	S0021 L114 (checked)	02.05 L19	APPLY	SP-PART-1 §1 A-06	Round47-00 only here; CON-0040 row unaffected
+1	A-07	normal	REPORT-A Findings A-07	§8 (NV)	S0008 L38 (checked); allowed-list dates	02.09 L84	APPLY-MODIFIED	SP-PART-1 §1 A-07	01.99 L60 historical row stays; amends S0478-S0502 F line
+1	A-08	normal	REPORT-A Findings A-08	§8 (NV)	—	02.05 L28	APPLY	SP-PART-1 §1 A-08	map L59 already qualified
+1	A-09	normal	REPORT-A Findings A-09	§8 (NV)	—	map L53-55	APPLY-MODIFIED	SP-PART-1 §1 A-09	map only
+1	A-10	normal	REPORT-A Findings A-10	§8 (NV)	—	02.SUMMARY L15, L21, L22, L27	APPLY	SP-PART-1 §1 A-10	summary not cited (K3)
+1	A-11	normal	REPORT-A Findings A-11	§8 (NV)	—	02.00-index L24	APPLY	SP-PART-1 §1 A-11	index only
+1	A-12	normal	REPORT-A Findings A-12	§8 (NV)	—	02.04 L20, L32; 02.08 L29, L189; 02.09 L12	APPLY	SP-PART-1 §1 A-12	none
+1	A-13a	normal	REPORT-A Findings A-13	§8 (NV)	—	02 TODO SEQ-0001	APPLY	SP-PART-1 §1 A-13	TODO only
+1	A-13b	normal	REPORT-A Findings A-13	§8 (NV)	—	02 TODO T2-04	APPLY-MODIFIED	SP-PART-1 §1 A-13	TODO only
+1	A-14	normal	REPORT-A Findings A-14	§8 (NV)	—	02.00-index L4-11	APPLY	SP-PART-1 §1 A-14	none
+1	A-15	normal	REPORT-A Findings A-15	§8 (C, minor)	—	02.08 L234	APPLY	SP-PART-1 §1 A-15	none
+1	A-16	normal	REPORT-A Findings A-16	§8 (NV)	—	02.99 L23-31	NO-CHANGE	SP-PART-1 §2	none (closed log)
+1	B-02	normal	REPORT-B §2 B-02	§8 (NV)	—	03.09 L104, L111	APPLY	SP-PART-1 §1 B-02	register L93, BOOK-OUTLINE L34, §6.4 L59, §6.6 L25, §8.3 L30, map L132, L487 unaffected
+1	B-03	normal	REPORT-B §2 B-03	§8 (NV)	—	map L26; register CON-0064 basis	APPLY	SP-PART-1 §1 B-03	index L20, 03.SUMMARY L19, BOOK-OUTLINE L15 consistent
+1	B-04	normal	REPORT-B §2 B-04	§8 (NV)	—	03.04 L5; map L22	APPLY	SP-PART-1 §1 B-04	§3.4 L7, 03.01 L91 unaffected
+1	B-05	normal	REPORT-B §2 B-05	§8 (C)	—	03.10 L106; map L130; 03.SUMMARY L21	APPLY	SP-PART-1 §1 B-05	section-only lines (19) not meaning C4
+1	B-06	normal	REPORT-B §2 B-06	§8 (C)	—	03.06 L24; 03.07 L48	APPLY	SP-PART-1 §1 B-06	index L20-21, TODO, §8.21 L145, L201, §8.160 unaffected
+1	B-07	normal	REPORT-B §2 B-07	§8 (NV)	—	03.07 L15	APPLY	SP-PART-1 §1 B-07	§8.160 (2 lines) unaffected
+1	B-08	normal	REPORT-B §2 B-08	§8 (NV)	S0026 L74 (checked)	03.08 L113	APPLY	SP-PART-1 §1 B-08	only occurrence
+1	B-09	normal	REPORT-B §2 B-09	§8 (NV)	S1052 L836, L844 (checked)	03.09 L118, L148; map L489	APPLY	SP-PART-1 §1 B-09	§8.96 L79, L83, §8.105 L63 cite other sources' L844: unaffected; §3.9 L179 add L836
+1	B-10	normal	REPORT-B §2 B-10	§8 (undecided)	CORPUS-ALLOWED: GKC/RQ-002 absent (checked)	03.01 L113; 03.09 L94	APPLY-MODIFIED	SP-PART-1 §1 B-10	§3.10 L28 consistent
+1	B-11	normal	REPORT-B §2 B-11	§8 (NV)	S2221 L159, L196; S0651 L51-65 (accepted)	03.10 L42	APPLY	SP-PART-1 §1 B-11	§10.1 L30 unaffected (checked)
+1	B-12	normal	REPORT-B §2 B-12	§8 (NV)	—	03.10 L143	APPLY	SP-PART-1 §1 B-12	map L130 consistent
+1	B-13	normal	REPORT-B §2 B-13	§8; §9 Part B (NV)	—	03.09 L104	APPLY	SP-PART-1 §1 B-13	as B-02
+1	B-14	normal	REPORT-B §2 B-14	§8 (NV)	—	03.09 L80, L100	APPLY	SP-PART-1 §1 B-14	SEQ-0012, map L500 unaffected
+1	B-15	normal	REPORT-B §2 B-15	§8 (NV)	—	03.00-index L35, L36; 03.SUMMARY L19	APPLY	SP-PART-1 §1 B-15	index only; summary L19 same change
+1	B-16	normal	REPORT-B §2 B-16	§8 (NV)	—	03.06 L110	APPLY	SP-PART-1 §1 B-16	none
+1	B-17	normal	REPORT-B §2 B-17	§8 (NV)	—	03.01 L91	APPLY	SP-PART-1 §1 B-17	§9.12, §9.20 cite §3.1 correctly
+1	B-18	normal	REPORT-B §2 B-18	§8 (NV)	—	03 TODO T3-21	APPLY-MODIFIED	SP-PART-1 §1 B-18	TODO only
+1	B-19	normal	REPORT-B §2 B-19	§8 (NV)	—	03 TODO T3-04, 06, 07, 08, 11, 12, 16, 24	APPLY	SP-PART-1 §1 B-19	none
+1	B-20	normal	REPORT-B §2 B-20	§8 (NV)	—	03.00-index L19	OPEN	SP-PART-1 §3 Q1	CON-0011: index L19, §3.3 L49, §3.6 L63, §3.10 L29, TODO L14
+1	B-21	normal	REPORT-B §2 B-21	§8 (NV)	—	03.00-index L8	APPLY	SP-PART-1 §1 B-21	none
+1	B-22	normal	REPORT-B §2 B-22	§8 (C)	—	03.06 L91	APPLY	SP-PART-1 §1 B-22	none
+1	B-23	normal	REPORT-B §2 B-23	§8 (NV)	—	03.SUMMARY L14	APPLY	SP-PART-1 §1 B-23	summary only
+1	CV-A	—	REPORT-A Concept verdicts	§8 (not re-adjudicated)	as REPORT-A	register CON-0034, 0040, 0055, 0056, 0061, 0062, 0063, 0082, 0083	APPLY	SP-PART-1 §4; §3 Q2	register history; statuses unchanged
+1	CV-B	—	REPORT-B §3	§8 (not re-adjudicated)	as REPORT-B	register: 48 Ch. 3 rows	APPLY	SP-PART-1 §4; §3 Q2	register history; statuses unchanged
+1	CV-INV	—	REPORT-B §3 (INVALID 14)	§8	—	register (14 rows)	NO-CHANGE	SP-PART-1 §2	none
+1	G-01	normal	REPORT-G §2 08.158:45	§3 F7; §16 T08	—	08.158 L45	NO-CHANGE	SP-PART-1 §2 (stage-2 guard, P2)	definition part of F7 = C2-17 likewise
+1	G-02	normal	REPORT-G §2 01.03:29	§16 (NV)	RESEARCH-PURPOSE L50 (checked)	01.03 L29	APPLY	SP-PART-1 §1 G-02	§1.3: no claim citations
+1	G-03	normal	REPORT-G §2 08.160:9-10	§3 (C); §9	—	08.160 L9, L10	APPLY	SP-PART-1 §1 G-03 (coordinate Part 3)	§8.160 C2: ch00 TODO L28, 08.99 L266, 08.162 L33, TODO8 L16 unaffected
+1	G-04	normal	REPORT-G §2 08.162:10	§3 (C, minor)	—	08.162 L10	APPLY	SP-PART-1 §1 G-04 (coordinate Part 3)	none claim-level
+1	G-05	normal	REPORT-G §2 08.158:1	—	—	08.158 L1 (title)	APPLY-MODIFIED	SP-PART-1 §1 G-05; main coordination	§8.158 C3 claim lines (10) per G
+1	G-06	normal	REPORT-G §2 08.158:42	§16 (NV)	—	08.158 L42	APPLY	SP-PART-1 §1 G-06 (coordinate Part 2)	as §8.158 C2
+1	G-07	normal	REPORT-G §2 08.158:61	§16 (NV)	RESEARCH-PURPOSE L50	08.158 L61	APPLY	SP-PART-1 §1 G-07 (coordinate Part 2)	section-only
+1	G-08	normal	REPORT-G §2 08.159:36; 08.161:43; 08.154:48	§10 (F9 = C2-10 related)	—	08.159 L36; 08.161 L43; 08.154 L48	APPLY-MODIFIED	SP-PART-1 §1 G-08 (coordinate Parts 2, 3)	§8.159 C2 and §8.161 C2 claim lines per G
+1	G-09	normal	REPORT-G §2 08.160:29	—	—	08.160 L29; idx L175; map L334	APPLY	SP-PART-1 §1 G-09 (coordinate Part 3)	§8.160 C1 claim lines per G
+1	G-10	normal	REPORT-G §2 map 265	§16 (NV)	—	map L265	APPLY	SP-PART-1 §1 G-10	§8.90 section-only
+1	G-11	normal	REPORT-G §2 map 330	—	—	map L330	APPLY-MODIFIED	SP-PART-1 §1 G-11; main coordination (with F1)	§8.156 C1 claim lines per G
+1	G-12	normal	REPORT-G §2 08.157:68	§16 (NV)	—	08.157 L68	APPLY	SP-PART-1 §1 G-12 (coordinate Part 2)	§8.157 C1: 08.158 L33, 08.159 L27, map L446 unaffected
+1	G-13	normal	REPORT-G §2 idx 173	§16 (NV)	—	idx L173 (filename)	NO-CHANGE	SP-PART-1 §2	identifier
+1	G-14	normal	REPORT-G §4 08.160:12	—	—	08.160 L12	APPLY	SP-PART-1 §1 G-14 (coordinate Part 3)	none
+1	G-15	normal	REPORT-G §4 08.162:9	—	—	08.162 L9	REJECTED	SP-PART-1 §2	none
+1	G-16	normal	REPORT-G §4 08.19:108	—	—	08.19 L108 (out of scope)	NO-CHANGE	SP-PART-1 §2; §4 carry	carried
+1	G-17	normal	REPORT-G §4 composite	—	—	§9.19.4 L173; §8.158 C3	NO-CHANGE	SP-PART-1 §2; §4 carry	carried
+1	G-18	normal	REPORT-G §4 T07 home	—	—	C3-TERMS (record)	NO-CHANGE	SP-PART-1 §2; §4 carry	next term list
+1	H-F1	normal	REPORT-H F1	§3 H F1 (C)	—	08.154 L45	APPLY	SP-PART-1 §1 H-F1	§8.154 C1 claim lines (12) do not restate the grade
+1	H-F2	normal	REPORT-H F2	§3 H F2 (C)	—	08.151 L69	APPLY	SP-PART-1 §1 H-F2	§8.151 C2 claim lines (8): §8.152 L48 carries it; others do not restate
+1	H-F3	normal	REPORT-H F3	§3 H F3 (C in part, minor)	S0572 L518-562 (accepted)	08.151 L60	APPLY-MODIFIED	SP-PART-1 §1 H-F3	§8.151 C1 claim lines (14) do not restate the truth item
+1	H-F4	normal	REPORT-H F4	§3 H F4 (C); §17 item 19	—	08.154 L41; 08.155 L49	APPLY	SP-PART-1 §1 H-F4	§8.150 L52 same phrase (out of scope): carried
+1	H-F5	normal	REPORT-H F5	§3 H F5 (C)	—	08.151 L99	APPLY	SP-PART-1 §1 H-F5	§8.152 L53 unaffected
+1	H-F6	normal	REPORT-H F6	§3 H F6 (C, minor)	—	08.SUMMARY L232	APPLY	SP-PART-1 §1 H-F6	map L329, idx L170 other claim: unaffected
+1	H-F7	normal	REPORT-H F7	§3 H F7 (C, minor)	—	08.SUMMARY L227	APPLY	SP-PART-1 §1 H-F7	map L315 same change (found here)
