@@ -10,3 +10,4 @@
 - **Outside-authors rule:** the filename of S0652 names the textbook's authors and S0651/S0652 name an epistemology textbook's author; the draft refers to "the knowledge-space textbook" and "the epistemology textbook"; filenames quoted unchanged.
 - **W10 check:** the draft reaches the warrant fork (§8.106 C2) and F13a as input; the fork (§8.175 C2), the topic (§8.178) and L268 are not reached; §8.176 and §8.178 are settled.
 - **Safeguard (§3):** no source skimmed; the step-1 reviewer reads all three blind.
+- **Correction at settlement (C186 W-02, W-17):** the W10 check above is wrong for the topic of §8.178, which S0652 L948 reaches as input; and the read stamps were written in batches (W10 20:22:04; three closes 20:22:50), so they show order of writing only.

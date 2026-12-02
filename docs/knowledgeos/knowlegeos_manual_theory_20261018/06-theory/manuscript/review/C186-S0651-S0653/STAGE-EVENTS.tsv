@@ -3,3 +3,11 @@ read	S0651, S0652, S0653 closed full	2026-12-02T20:22:50Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:28:07Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:29:14Z
 draft	WINDOW-NOTES written; anchor check 86, 0 misses	2026-12-02T20:29:14Z
+draft	draft committed (8e915baed)	2026-12-02T20:29:21Z
+step1	step-1 brief written (from C185 template, by hand)	2026-12-02T20:29:31Z
+step1	inventory saved	2026-12-02T20:32:45Z
+step2	step-2 brief written (by hand, from C185)	2026-12-02T20:33:28Z
+step2	step-2 brief written (by hand, from the previous window brief)	2026-12-02T20:33:59Z
+step2	review report received and saved (REVIEW-REPORT-W1.md)	2026-12-02T20:45:42Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T20:50:39Z
+settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T20:51:28Z
