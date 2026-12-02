@@ -15,3 +15,5 @@
 | Carry items 1–10 | independent | consolidation and rotations |
 
 **Result:** S0621 waits on none of these. Reading begins.
+
+**Annotation at settlement (2026-12-02; W1-16).** The draft relied on §8.31, §8.88–§8.92 and reached T9-14, not listed above; §8.158 C3 (settled since c57aabf8d) and §8.30 C1 are cited in v2. §8.154 C1, listed, is not cited.

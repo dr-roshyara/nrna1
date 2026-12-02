@@ -83,3 +83,7 @@ Cited homes read before acceptance: S0366 L11, L17, L141, L225; S0365 L432, L667
 - **By class:** missed home 6; home misapplied or source narrowed 3; dropped qualifier 3; overstated lineage 1; other 8.
 - **Rate:** 21 over 745 source lines, 28.2 per 1,000 lines.
 - **Accepted:** 21.
+
+## Erratum (C168 settlement, 2026-12-02; C168 W1-17)
+
+- X-2 row W1-01, S0366 L11: S0366 L11 opens "**Speculative Hypothesis:**". The row was marked "consistent" without the label; §8.160 C2 now carries it ("under its label "Speculative Hypothesis""). The verdict stands: both (A) answers put the status change in the domain, S0366 (A) as a labelled hypothesis.

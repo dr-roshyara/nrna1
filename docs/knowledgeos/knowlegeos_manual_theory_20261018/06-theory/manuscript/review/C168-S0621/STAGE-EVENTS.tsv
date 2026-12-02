@@ -9,3 +9,9 @@ draft	draft committed (5ad5d8cd6)	2026-12-02T00:02:14Z
 step1	dispatch W1 (ab9f4ac23d5ea0591, L1–80), after the draft commit 5ad5d8cd6 and the brief commit 2c8f2ed42	2026-12-02T00:02:38Z
 step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha f518a135…)	2026-12-02T00:03:40Z
 step2	brief W1 written by hand after the C167 settlement (05c362b30); copy list regenerated from the current book	2026-12-02T05:40:07Z
+step2	dispatch W1 (ab9f4ac23d5ea0591, same reviewer as step 1), after the brief commit c5a25f6d5	2026-12-02T05:40:22Z
+step2	W1 review report saved verbatim (sha 6261c2db…)	2026-12-02T05:48:35Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T05:50:03Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T05:50:35Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py)	2026-12-02T05:51:19Z
+settle	SETTLEMENT.md written; §8.162 v2 settled; C166 erratum appended	2026-12-02T05:51:19Z

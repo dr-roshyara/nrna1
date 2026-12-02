@@ -15,3 +15,5 @@
 - **Outside authors:** none named; generators are named as in the estate's record.
 - **Checks:** R1 0; R2 18 tier D in scope; Q 0; M 43 resolved; QC 0 after two hand fixes (V C1 "not shown" and "in part" carried into the header; R THEORY-MAP line restated with "not shown independent"); T 0. Index row and map line checked by hand.
 - **Project-rule influence (K10):** none.
+
+**Annotations at settlement (2026-12-02; W1-11, W1-16).** (1) Project-rule influence: one wording match, recorded in SETTLEMENT.md (K10); no verdict rested on it. (2) The C2 pointer to §8.160 is closed; §8.160 is settled and cites §8.162 C2 as the home of the reading. (3) The stamps record order only (17 s between start and close for 80 lines).
