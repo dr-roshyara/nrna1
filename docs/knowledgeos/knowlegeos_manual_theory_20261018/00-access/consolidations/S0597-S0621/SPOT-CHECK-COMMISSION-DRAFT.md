@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **DRAFT by the Governance Engineer, 2026-12-02, corrected the same day (§D). Not approved, not dispatched; no reviewer commissioned.** Decision points A1–A4 (§A) are the Principal's |
+| Status | **Approved by the Principal, A1–A4 (decision record, addendum 2026-12-02T11:01:36Z); option (b) subject to A1's stop condition, put to the Principal before dispatch. Not dispatched.** Drafted and corrected by the Governance Engineer, 2026-12-02 (§D). History: "Not approved, not dispatched" until that addendum |
 | Rule | `03-methodology/EXTRACTION-ASSESSMENT-PLAN-S0597-S0621.md` §2a (with its revision of 2026-12-02T09:27:47Z) |
 | Draw | `SPOT-CHECK-DRAW.md` (commit `4cfe64918`): S0601, S0613, S0620 |
 | Check | `check_spot_check_commission.py` (written before the correction) |
@@ -54,7 +54,7 @@
 >
 > **Task.** Compare source and reconstruction directly, not by whether the reconstruction looks plausible. Your stage-1 list is an aid, not the only yardstick: return to the source for every case. Report concrete cases of each:
 > - **correctly reconstructed** (the important cases, not every line);
-> - **omitted** (a contribution the source carries that the reconstruction and claims lack);
+> - **omitted** (a contribution the source carries that the reconstruction and claims lack). Only **source-supported** knowledge counts: stated, implied by the author's own reasoning, or distributed across the source's parts, each with its source lines. An inference you draw yourself beyond the source is **not an omission**. Report it, if at all, as your own [I], apart from the cases;
 > - **distorted or narrowed** (stated wrongly, or with a qualifier, condition or scope lost or added);
 > - **unsupported** (a derivation or interpretation the source does not support at the cited lines);
 > - **wrong home** (a claim's stated home that the section itself shows does not fit; otherwise *home doubtful*, with the reason; you read no home outside these sections);

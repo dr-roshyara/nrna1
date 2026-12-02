@@ -26,5 +26,20 @@ check('K8 still a draft, not dispatched; A1-A4 for decision', 'Not approved, not
 check('K9 frozen copies checked against the recorded hashes', 'SPOT-CHECK-DRAW.md' in T and 'sha256' in T)
 check('K10 corrections recorded', '## D. Corrections to the first draft' in T)
 
+# The Principal's approval of A1-A4 (addendum 2026-12-02T11:01:36Z)
+import hashlib, json
+LANE = HERE.parents[2]
+DEC = (LANE / '03-methodology' / 'PRINCIPAL-DECISION-RECORD-RULES-20261018.md').read_text(encoding='utf-8')
+check('K11 A1-A4 decisions recorded verbatim', 'spot-check commission A1–A4 approved' in DEC
+      and '"Approved: Sonnet, option (b)."' in DEC)
+check('K12 commission marks the approval', 'Approved by the Principal' in T)
+check('K13 omission kept apart from the reviewer\'s own derivation',
+      'not an omission' in B and 'source-supported' in B)
+BOOK = HERE / 'SPOT-CHECK' / 'book'
+draw = (HERE / 'SPOT-CHECK-DRAW.md').read_text(encoding='utf-8')
+want = dict(re.findall(r'\| `chapter_08/(08\.1\d\d)-…` \| \d+ \| `([0-9a-f]{64})` \|', draw))
+have = {p.name[:6]: hashlib.sha256(p.read_bytes()).hexdigest() for p in BOOK.glob('08.1*.md')} if BOOK.exists() else {}
+check('K14 frozen copies of §8.156, §8.159, §8.161 match the draw record', len(want) == 3 and have == want)
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)
