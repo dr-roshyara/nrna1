@@ -41,5 +41,7 @@ check('P12 the findings enter under v1.5 §2 step 3 with R3, verified against so
 check('P13 the findings go to the settlement, not into reviewer briefs', 'not into the reviewers' in P)
 check('P14 stop at the settlement; reading does not resume without the Principal',
       'Stop' in P and 'resume' in P)
+check('P15 the synthesis exclusion named (addendum 14:55:11Z), S1296\'s consultation standing',
+      'reviews/synthesis/' in P and '14:55:11Z' in P and 'S1296' in P)
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

@@ -44,12 +44,19 @@ class AllowedOrder(unittest.TestCase):
 EXCL_TSV = W / 'EXCLUDED-CORPUS.tsv'
 ALLOWED_TSV = W.parent / 'knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv'
 KERNEL = ('docs/knowledgeos/reviews/kernel/session1/', 'docs/knowledgeos/reviews/kernel/session2/')
+SYNTH = 'docs/knowledgeos/reviews/synthesis/'      # the Principal, addendum 2026-12-02T14:55:11Z
 
 
 def read_ids():
     import csv
     rows = list(csv.reader(open(W / 'tmp/corpus-reading/READ-LOG-CHRONO-20261018.tsv', encoding='utf-8'), delimiter='\t'))
     return {r[1] for r in rows[1:] if len(r) > 1}
+
+
+def read_in_order_ids():
+    import csv
+    rows = list(csv.reader(open(W / 'tmp/corpus-reading/READ-LOG-CHRONO-20261018.tsv', encoding='utf-8'), delimiter='\t'))
+    return {r[1] for r in rows[1:] if len(r) > 5 and r[5] in ('full', 'skim')}
 
 
 class Excluded(unittest.TestCase):
@@ -62,7 +69,9 @@ class Excluded(unittest.TestCase):
         unread = {p for p, s in kernel.items() if s not in read_ids()}
         self.assertEqual(len(kernel), 111)
         self.assertEqual(len(unread), 63)
-        self.assertEqual(excl, unread)
+        synth = {r['path'] for r in INDEX if r['path'].startswith(SYNTH)}
+        self.assertEqual(len(synth), 305)
+        self.assertEqual(excl, unread | synth)
 
     def test_rows_match_index_and_cite_the_decision(self):
         import csv
@@ -71,11 +80,13 @@ class Excluded(unittest.TestCase):
         for r in rows:
             self.assertEqual(path_of[r['source_id']], r['path'], r['source_id'])
             self.assertIn(r['path'], ALLOWED, r['source_id'])
-            self.assertIn('14:21:39Z', r['decision'])
+            self.assertIn('14:55:11Z' if r['path'].startswith(SYNTH) else '14:21:39Z', r['decision'])
 
     def test_no_read_source_is_excluded(self):
         sid = {r['path']: r['source_id'] for r in INDEX}
-        self.assertFalse({sid[p] for p in ao.load_excluded(EXCL_TSV)} & read_ids())
+        ex = {sid[p] for p in ao.load_excluded(EXCL_TSV)}
+        self.assertFalse(ex & read_in_order_ids())
+        self.assertEqual(ex & read_ids(), {'S1296'})   # consulted in BRANCH-01 only; excluded by decision 14:55:11Z
 
     def test_missing_file_excludes_nothing(self):
         self.assertEqual(ao.load_excluded(W / 'no-such-file.tsv'), set())

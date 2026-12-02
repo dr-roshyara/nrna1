@@ -1781,3 +1781,12 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. **Deliverables A–H, not A–G.** The evaluation mandate has eight deliverables; H (administrative efficiency) is part of what the Principal reviews before deciding v1.6.
   2. **X-1:** the GE evaluates X-1's measures; whether X-1 continues is the Principal's decision at the settlement of S0622–S0647 (the draft prompt, item 12).
   3. **"Including the authorised findings package":** the package is authorised when the Principal sends the draft prompt (`00-access/consolidations/S0622-S0647/PROFESSOR-PROMPT-OPEN-CONSOLIDATION.md`); it has not been sent.
+
+## Addendum 2026-12-02T14:55:11Z: `docs/knowledgeos/reviews/synthesis/` excluded from further reading (recorded by the Governance Engineer)
+- **Principal (verbatim):** "also exlude the folder docs/knowledgeos/reviews/synthesis for further study"
+- **Decided:** every entry under `docs/knowledgeos/reviews/synthesis/` (all subfolders) is added to `EXCLUDED-CORPUS.tsv`, by the mechanism of addendum 14:31:02Z; `CORPUS-ALLOWED.tsv` not edited; no file touched. Checks first: `tmp/tools/test_allowed_order.py`, class `Excluded`.
+- **Counts [V]:** 305 files on disk, 305 index entries (S1070–S2607), all on the allowed list; none read in order (full/skim); **one consulted:** S1296 (`branch-consult`, BRANCH-01, passages L29-46, L110-234, L293-312, 2026-10-19), cited in §5.04. All 305 are excluded.
+- **GE's clarifications, as applied:**
+  1. **"also" read as the same treatment as the kernel folders** (the Principal's "Skip unread only"): what is already in the book stays. Here no source was read in order, so nothing in the folder stays open for reading.
+  2. **S1296 is excluded too.** Its BRANCH-01 consultation and §5.04's use of it stand; it will not be read in order when the position reaches it. If the Principal wants it kept for reading, it is removed from the file.
+  3. **Scale [V]:** 305 of the 2,113 allowed entries after the reading position (S0647) leave the reading order, besides the 63 kernel entries; the search tools (`branch_search.py` and the others) still see them, as for the kernel exclusion.
