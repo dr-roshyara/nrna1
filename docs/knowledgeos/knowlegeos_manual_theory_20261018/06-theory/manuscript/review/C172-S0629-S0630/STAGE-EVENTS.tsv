@@ -3,3 +3,7 @@ reading	start S0629	2026-12-02T10:01:18Z
 reading	close S0629 (READ-LOG)	2026-12-02T10:01:29Z
 reading	start S0630	2026-12-02T10:01:29Z
 reading	close S0630 (READ-LOG)	2026-12-02T10:01:43Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:08:21Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:08:56Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:08:56Z
+draft	WINDOW-NOTES written; QC 0 after five fixes; anchors 64/0	2026-12-02T10:08:56Z
