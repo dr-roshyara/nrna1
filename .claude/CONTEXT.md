@@ -1,5 +1,13 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, later): span S0622–S0647 read under Rulebook v1.5 (X-1 second span) and ALL windows C169–C185 SETTLED; **consolidation gate 25 of 25** (stop (a)); handover `06-theory/HANDOVER-S0648.md` (CURRENT for this lane)
+
+- **State:** §8.163–§8.179 settled (last: C185 `f4d3b9f70`). No new concept. Recorded, not opened: a candidate fork (S0393's removal: record-keeping or standing's, §8.175 C2) and a topic (intersection of regime requirements against §8.142 C1's union-type bound, §8.178). L268's fork candidate reached as input (§8.177).
+- **To the Principal:** opening the consolidation S0622–S0647; commit `f73a14278` (another session, PBDIGIT-433 subject) took C183's untracked lane files; the session's access deviation (a grep over the decision record).
+- **Next:** the consolidation S0622–S0647, on the Principal's approval.
+
+(Supersedes the entry below as CURRENT for the manual-theory lane.)
+
 ## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory): span S0597–S0621 read under Rulebook v1.5 and ALL windows C162–C168 SETTLED; gate 25 of 25; consolidation S0597–S0621 SETTLED (2026-12-02); gate 0 of 25; S0622 authorised in a fresh Professor session (X-1 second span); GE continues from `03-methodology/GE-HANDOVER-20261202.md` (CURRENT for this lane)
 
 - **Settled (2026-12-02):** proposal `d8ffe6716` approved (Q1–Q9 as recommended; Q4 carried); stage 2 applied by three sequential Parts (records `00-access/consolidations/S0597-S0621/STAGE2-PART-1..3.md`), R3 on every accepted correction, X-2 rows kept (90); settlement `manuscript/review/CONSOLIDATION-S0597-S0621/SETTLEMENT.md`; carry `review/CARRY-TO-S0622-S0646.md`; handover `06-theory/HANDOVER-S0622.md` §8 records the Principal's clarification of 2026-12-02 (applies from S0622). **Next:** the Principal's approval to read S0622 in a fresh session; the GE's X-2/workload/X-1/X-3 evaluations run in parallel.
