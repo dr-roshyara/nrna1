@@ -51,6 +51,7 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 - **Ideas about how the lane researches** (capabilities, responsibilities, evaluation) go to the method: a proposal for the rulebook, decided by the Principal.
 - **Ideas about what KnowledgeOS is** (for example, KnowledgeOS as an AI-driven reconstruction and theory-building system) belong in the book, as theory. They enter it the way all theory does: the Principal's ideas are recorded as testimony (`06-theory/PRINCIPAL-TESTIMONY.md`); the Professor develops them in a theory turn (Rulebook v1.5 §12b), labelled Ded, Int or Hyp against the corpus, reviewed, and placed in the book's chapters. Neither the Principal's, the adviser's nor the Governance Engineer's text enters the book directly: the book's integrity rests on every claim having a source or a labelled, reviewed argument.
 - Some results are both; the study says which part goes where.
+- *(Note, 2026-12-02, the Principal's v1.5 evaluation mandate, addendum 2026-12-02T10:46:18Z.)* §1b's capability assessment, evidence assessment of the existing tests and gap analysis are produced from documents and existing records by `V15-METHODOLOGY-EVALUATION-PLAN.md` (Deliverables A–E). If this study starts, it consumes them and keeps its experimental part; it does not repeat them. The capability model there is §1b's four dimensions, extended by analysis and derivation, with self-correction applying across all of them.
 
 ## 3. Evidence it starts from
 

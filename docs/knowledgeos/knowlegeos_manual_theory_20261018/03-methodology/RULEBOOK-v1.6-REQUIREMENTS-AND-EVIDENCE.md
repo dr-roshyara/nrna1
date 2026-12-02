@@ -62,3 +62,4 @@ Rule wording; the decided scope itself (the assessment §5–§6, pointed to, no
 | 2026-12-02 | Opened with RQ-01 to RQ-13 | The Principal's direction to prepare v1.6 in parallel; evidence of consolidation S0597–S0621 to its settlement proposal |
 | 2026-12-02 | §0 added (direction A; one capability model); RQ-14 added | The Principal's choice of direction A on the adviser's design note; the relationship-discovery test is the one new test in it |
 | 2026-12-02 | §0 three-layer line corrected (R-INT-01 View 1); RQ-08 integration criteria; RQ-01 failure mechanisms | The adviser's review of the GE's response; the GE's own error in §0 |
+| 2026-12-02 | No row changed. The v1.5 evaluation mandate ranks these rows and proposes new ones and revisions here (its Deliverables E and F; `V15-METHODOLOGY-EVALUATION-PLAN.md`); this stays the one gap register | The Principal's mandate, addendum 2026-12-02T10:46:18Z |
