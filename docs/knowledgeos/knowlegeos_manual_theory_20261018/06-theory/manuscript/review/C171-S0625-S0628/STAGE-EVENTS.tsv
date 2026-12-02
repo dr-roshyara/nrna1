@@ -14,3 +14,4 @@ draft	WINDOW-NOTES written; QC 0 after four fixes; anchors 70/0	2026-12-02T10:00
 draft	draft committed (b89357ef8)	2026-12-02T10:00:55Z
 step1	dispatch W1 (blind inventory, S0625–S0628), after the draft commit b89357ef8 and the brief commit a051895df	2026-12-02T10:01:06Z
 step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha 8ee904cb…)	2026-12-02T10:03:49Z
+step2	brief W1 generated after C170 settled (d07051dbf), corrected by hand; renamed BRIEF-W1-STEP2.md	2026-12-02T10:05:10Z

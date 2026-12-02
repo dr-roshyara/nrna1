@@ -20,7 +20,7 @@ Sources and homes read before acceptance: S0624 L220–224, L446–460, L494–5
 | W-04 | high | home misapplied | **Accepted.** T8-06: a partial candidate, for contradiction only; counting not covered; temporal axis and level/type not kept apart. |
 | W-05 | high | home misapplied | **Accepted.** E7's divergence conditional on the classes grading support; E7 overlaps the invariant's authority field; in direction with CON-0217 as provenance. |
 | W-06 | high | source narrowed | **Accepted.** Dimensions used by the source as admission criteria; not the book's three tests. |
-| W-07 | high | missed home | **Accepted.** "Knowledge evolves" and "Multiple epistemic regimes are legitimate" mapped; S4's status carried (§8.161 C1). |
+| W-07 | high | other | **Accepted.** "Knowledge evolves" and "Multiple epistemic regimes are legitimate" mapped; S4's status carried (§8.161 C1). |
 | W-08 | normal | home misapplied | **Accepted.** D-05, T9-13, T9-21, T9-14, F24, F36 listed. |
 | W-09 | normal | missed home | **Accepted.** §1.5 and §8.04 (CON-0120) cited; §8.151 C2. |
 | W-10 | normal | dropped qualifier | **Accepted.** Qualifiers restored. |
@@ -60,6 +60,6 @@ Sources and homes read before acceptance: S0624 L220–224, L446–460, L494–5
 ## Measures (Rulebook §10)
 
 - **Findings:** 16; high 7 (W-01–W-07). R 0, N 16.
-- **By class:** home misapplied 3; source narrowed 3; missed home 2; dropped qualifier 1; overstated lineage 1; other 6. (The reviewer's own count: missed home 1, other 7; W-07 "other" in the report's table, a missed home here.)
+- **By class:** home misapplied 3; source narrowed 3; missed home 1; dropped qualifier 1; overstated lineage 1; other 7.
 - **Rate:** 16 over 1,572 source lines, 10.2 per 1,000 lines.
 - **Accepted:** 16.
