@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), awaiting independent review; 4.5 is not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), accepted with conditions (D-483), conditions F-1/F-2 addressed (evidence 25), closure awaits the Principal; 4.5 is not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -245,6 +245,7 @@ $refusal = $this->checks->packageAttestations($this->reads->ofPackage($command->
 
 ### How to use it
 ```php
+$organisation = TenantId::fromString('0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60');   // the routed organisation (synthetic id)
 $result = app(ExecuteAttestedImportHandler::class)->handle(
     new ExecuteAttestedImport($organisation, 'synthetic-pilot-2026-11', 'res-a', 'p-att', ActorId::fromString('importer-1')));
 if ($result->isRefused()) {
@@ -259,7 +260,7 @@ Ask for the routed organisation, outside any transaction. There is no production
 - **Unit:**
   - `ExecuteAttestedImportTest`: malformed ids, including `"pkg\n"`; agreement with `submit`; the run-input values.
   - `ExecuteAttestedImportHandlerTest`, using fakes plus the real lifecycle, pre-checks and calendar query: every outcome, order and early stop, `today` once, every propagating exception with the lock released, reads outside `protect`, and **R42-5 for both hand-offs**.
-- **PostgreSQL:** `ExecuteAttestedImportPostgresTest`, over the G6 fixture: a pass with no run row; mismatch; non-existent citation; conflict; not yet in effect; no time zone; tampered package; unknown package; concurrent attempt; stale run.
+- **PostgreSQL:** `ExecuteAttestedImportPostgresTest`, over the G6 fixture: a pass with no run row; mismatch; non-existent citation; conflict; not yet in effect; no time zone; tampered package; unknown package; concurrent attempt; stale run; and (review F-1, D-483) a busy knowledge boundary → `attestation-unavailable`, an unreadable cited attestation → `attestation-unreadable`, a future reference date → `reference-date-in-future`.
 - **Planted faults K1–K10** (evidence 24).
 
 ### Pitfalls
