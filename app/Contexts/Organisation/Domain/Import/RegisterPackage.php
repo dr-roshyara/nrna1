@@ -20,6 +20,16 @@ final readonly class RegisterPackage
     {
     }
 
+    /**
+     * S-5 Step 4, slice 4.4 (D-482; the Principal's package-id decision of 2026-12-02): the package-id rule this class
+     * already applies at submission, exposed so a command can refuse a malformed id BEFORE any lock. Same constant, no
+     * change to the pattern or to `submit`.
+     */
+    public static function isPackageId(string $value): bool
+    {
+        return preg_match(self::ID, $value) === 1;
+    }
+
     public static function submit(string $id, string $referenceDate, PackageRow ...$rows): self
     {
         if (preg_match(self::ID, $id) !== 1) {

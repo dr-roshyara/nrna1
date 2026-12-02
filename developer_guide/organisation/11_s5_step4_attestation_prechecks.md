@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), awaiting independent review; 4.4–4.5 are not authorised. Their sections are added when they land. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), awaiting independent review; 4.5 is not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -197,4 +197,74 @@ $lifecycle->underLock($organisation, $package, fn (ImportLease $lease) =>
 - Inside a transaction, a caught database error leaves it aborted. Roll back explicitly; never commit through `transaction()`.
 - No input-length limit exists (F11, recorded only).
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §G, §H 4.1–4.3 · D-473 (G1, G2a, G2b, G4, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479 (slice 4.3), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–22.
+## Slice 4.4: the command and handler (`ExecuteAttestedImport`, `ExecuteAttestedImportHandler`, `PreCheckResult`)
+
+### Purpose
+One Step 4 attempt, end to end: a validated command, the session lock, the stored package, the three pre-check stages and the outcome. The handler is **thin**: the rules stay in `ImportPreChecks` (4.2), the reads in `AttestationReads` (4.1), the lock and run history in `ImportRunLifecycle` (Step 3, 4.3).
+
+| Layer | Type | Role |
+|---|---|---|
+| Domain | `RegisterPackage::isPackageId` | the existing package-id rule, exposed (same constant) |
+| Application | `ExecuteAttestedImport` | the command; validates itself, so a malformed one never exists |
+| Application | `ExecuteAttestedImportHandler` | the coordinator |
+| Application | `PreCheckResult` | `run-in-progress` · `package-unknown` · `refused(reason, run)` · `pre-checks-passed(attested, today)` |
+
+### Design decisions (plan §C, §E, §F; D-482)
+- **Before any lock:** the package id passes `RegisterPackage::isPackageId`, and the citation and importer value pass `RunInputs`. Otherwise you get `\InvalidArgumentException` and the command is never built. A **well-formed** but never-submitted id is valid; the lock path answers `package-unknown`, unrecorded (G5).
+- **Order, with an early stop:**
+  1. `underLock` (stale runs marked);
+  2. `find`;
+  3. the parsed reference date;
+  4. C-1;
+  5. GB-4;
+  6. `today` (read **once**);
+  7. dates.
+
+  Each input is read only after the earlier stage passed.
+- **What is recorded:**
+  - a refusal → `ImportRunLifecycle::open(Refused, reason, command->inputs)` inside `protect`;
+  - an integrity failure **from `find` only**, or an unparseable stored reference date → `package-integrity`, recorded before any Governance read;
+  - `package-unknown` and `run-in-progress` → nothing;
+  - a pass → **no run** (G3).
+- **R42-5:** `packageAttestations` and `dates` receive exactly `$answer->part` from the C-1 read. `pre-checks-passed` carries that very instance, and Step 5 continues from it.
+- **Failures propagate**, including a rejected run write, which is never turned into `package-integrity`. `underLock` always releases the lock. There is no automatic retry.
+
+### How it works
+```php
+// Application/Import/ExecuteAttestedImportHandler.php (abridged)
+$answer = $this->reads->part($command->organisation, $command->inputs->resolutionRef, $command->inputs->partRef);
+$refusal = $this->checks->citedPart($answer, $stored);
+if ($refusal !== null) {
+    return $this->refuse($lease, $command, $refusal);
+}
+// R42-5: from here on, the part C-1 returned — never rebuilt, re-read or taken from the GB-4 list
+$cited = $answer->part ?? throw new AttestationAnswerUnexpected('C-1 passed without a part (unreachable).');
+
+$refusal = $this->checks->packageAttestations($this->reads->ofPackage($command->organisation, $command->package), $cited);
+```
+
+### How to use it
+```php
+$result = app(ExecuteAttestedImportHandler::class)->handle(
+    new ExecuteAttestedImport($organisation, 'synthetic-pilot-2026-11', 'res-a', 'p-att', ActorId::fromString('importer-1')));
+if ($result->isRefused()) {
+    $result->refusal;       // PreCheckRefusal; $result->retryable() is derived from it
+} elseif ($result->isPassed()) {
+    $result->attested;      // the C-1 AttestedPart; Step 5 (not built) continues from here
+}
+```
+Ask for the routed organisation, outside any transaction. There is no production caller (D-455).
+
+### Testing
+- **Unit:**
+  - `ExecuteAttestedImportTest`: malformed ids, including `"pkg\n"`; agreement with `submit`; the run-input values.
+  - `ExecuteAttestedImportHandlerTest`, using fakes plus the real lifecycle, pre-checks and calendar query: every outcome, order and early stop, `today` once, every propagating exception with the lock released, reads outside `protect`, and **R42-5 for both hand-offs**.
+- **PostgreSQL:** `ExecuteAttestedImportPostgresTest`, over the G6 fixture: a pass with no run row; mismatch; non-existent citation; conflict; not yet in effect; no time zone; tampered package; unknown package; concurrent attempt; stale run.
+- **Planted faults K1–K10** (evidence 24).
+
+### Pitfalls
+- Never validate the command after `underLock`; a malformed command must never acquire.
+- Never catch `ImportStoreIntegrityFailure` beyond `find`; a run-store failure must propagate as it is.
+- Never pass anything but `$answer->part` to stages 2 and 3, and never read `today` twice.
+
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §E, §F, §G, §H 4.1–4.4 · D-473 (G1, G2a, G2b, G3, G4, G5, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479, D-480, D-481 (slice 4.3), D-482 (slice 4.4), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–24.
