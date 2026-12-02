@@ -10,3 +10,6 @@ draft	draft committed (d4b3ac8e3)	2026-12-02T09:45:24Z
 step1	dispatch W1 (blind inventory, S0624), after the draft commit d4b3ac8e3 and the brief commit 66a3b9080	2026-12-02T09:45:46Z
 step1	W1 stopped by the Professor at a usage limit before hand-back; resumed (same reviewer, same brief)	2026-12-02T09:50:04Z
 step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha 5a19de1e…)	2026-12-02T09:51:58Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:57:02Z
+check	CHECK-REPORT regenerated after the R3 pointer edit	2026-12-02T09:57:02Z
+step2	brief W1 generated after C169 settled (0909a06cd), corrected by hand (file names, gate, homes); renamed BRIEF-W1-STEP2.md	2026-12-02T09:57:02Z
