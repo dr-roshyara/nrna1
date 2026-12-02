@@ -1,13 +1,43 @@
-# S-5 Step 4: attestation reads and pre-checks, tactical plan (CANDIDATE Rev 2.1, awaiting approval)
+# S-5 Step 4: attestation reads and pre-checks, tactical plan (APPROVED Rev 2.3, D-473)
 
-**Story:** PBDIGIT-433 · **Authority:** D-470 (plan only; **no implementation authorised**) · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §6.1 steps 1–5 and the pre-check table, §6.2, §6.6, §8, §10, §13 step 4 · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD `404eb2dcd`, clean).
+**Story:** PBDIGIT-433 · **Authority:** D-470 (Rev 1, plan only) and D-472 (Rev 2 and Rev 2.1, plan only); Rev 2.2 and Rev 2.3 prepared on the Principal's instructions of 2026-12-02 (plan only); **Rev 2.3 approved and gates G1–G7 decided by D-473 (2026-12-02). Slice 4.1 only is authorised** · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §6.1 steps 1–5 and the pre-check table, §6.2, §6.6, §8, §10, §13 step 4 · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD `404eb2dcd`, clean).
 
 ## Revision history
 - **Rev 1** (`3ee68853a`): the first candidate.
 - **Independent review:** `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-plan-independent-review.md` (`dc9495722`): **ACCEPT WITH CONDITIONS**, 1 MAJOR, no BLOCKER.
 - **Rev 2** (`dd23a7223`): every finding S4P-1 … S4P-18 is addressed; G2 is split into G2a/G2b. The Principal authorised the revision (plan only, under D-470; recorded in D-472).
 - **Second independent review:** `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-plan-rev2-independent-review.md` (`824f6a3e8`): **ACCEPT WITH CONDITIONS**; **S4R-1 MAJOR**: the Rev 2 "all-or-nothing" CHECK evaluates to NULL for all six partial-NULL combinations, and PostgreSQL accepts a NULL CHECK.
-- **Rev 2.1** (this; D-472, plan only): answers S4R-1 … S4R-13. Changes are confined to §C (notes), §D, §F, §G, §H (deviation → gate G7) and §J. A re-review may be limited to those sections.
+- **Rev 2.1** (`0b7a8871f`; D-472, plan only): answers S4R-1 … S4R-13. Changes are confined to §C (notes), §D, §F, §G, §H (deviation → gate G7) and §J.
+- **Third (targeted) independent review** of Rev 2.1 (2026-12-02; delivered as text to the Principal, **not saved**): **ACCEPT WITH CONDITIONS**, no BLOCKER or MAJOR; findings **R21-1 … R21-6** (MINOR) and five observations. Its PostgreSQL regex claims rest on the documentation; the reviewer could not run PostgreSQL.
+- **Rev 2.2** (this; plan only, on the Principal's instruction of 2026-12-02): answers R21-1 … R21-6, the five observations and the Principal's package-id decision. Changes are confined to the header, §C, §D, §F, §G, §H, §J and the approval line. **The never-NULL CHECK, the exact UPDATE comparison, legacy recovery, the `RunInputs` extension, the S5S3F-6 fix, the read order and early stop, fail-closed mapping, exception propagation, "no running run in Step 4", the same-lock Step 4/5 handover and the G6 fixture are unchanged.**
+- **Fourth (verification) review** of Rev 2.2 (2026-12-02; delivered as text to the Principal, **not saved**): **ACCEPT WITH CONDITIONS**, no BLOCKER or MAJOR; findings **M1 … M4** (MINOR) and observations. It ran no PostgreSQL; its trigger-ordering and ARE-escape statements rest on the documentation.
+- **Rev 2.3** (this; plan only, on the Principal's instruction of 2026-12-02): answers M1 … M4, three accepted observations and records the Principal's reading of D-460 (c). Changes are confined to the header, the revision history, §A, §B, §C, §F, §G, §H, §J and the approval line. **The accepted design is unchanged:** the never-NULL CHECK, the exact UPDATE comparison, legacy recovery, `RunInputs` as the single PHP home of the rule, package-id ownership by `RegisterPackage`, the C-1 → GB-4 → calendar order with early stop, fail-closed handling and exception propagation, no running run on pass, the same-lock Step 4/5 handover, the Step 4/5 boundary, the G6 fixture (revisited at Step 5) and the risk tier (no new path; not reclassified).
+
+| Fourth-review item | Where Rev 2.3 answers it |
+|---|---|
+| **M1** the revision table said "19 `open(…)` call sites" | R21-3 row below corrected: **21 test call sites (17 + 4)**, plus `FakeImportRunStore::open`, plus the production signature and caller edits; §G "Step 3 regression" item 3 lists them |
+| **M2** a fabricated enum case cannot be written (PHP enums are closed) | §G: the two fake-case tests replaced by **exhaustiveness tests over `cases()`** for `CalendarRefusal` (3), `RegisterAttestationOutcome` (3) and `PackageAttestationsOutcome` (4), each pinning its count; §C: the `default` arm kept as a fail-closed safeguard, **unreachable by construction** for the current enums; §F rows reworded |
+| **M3** how the [CHECK] tests write their values | §G "How the database tests write their values": bound parameters (or `chr(11)`), **never `E'…'`**; one transaction per case with `SET LOCAL session_replication_role = replica`; SQLSTATE **23514** + constraint **`org_import_runs_inputs`**; accepted rows `refused` with a reason or on distinct packages (the unique-running index still applies); FK not exercised under `replica`; `tamper()` not used for these |
+| **M4** slice 4.5's G7 dependency only implicit | §H: 4.5 depends on **4.1–4.4, G7** |
+| Obs. trigger/constraint ordering | §H: a new stop condition; §J risks: documented reasoning kept apart from verified behaviour |
+| Obs. `/D` anchor | §G: `"pkg\n"` added to the malformed package ids |
+| Obs. ActorId wording | §C: the command receives an already-constructed `ActorId`; an invalid one is refused where its caller constructs it |
+| **Principal: D-460 (c)** "with C-1's types" | §C: the types of the **published C-1 contract** (`TenantId` + plain strings); no Governance id type in Organisation; checked against D-460 and the C-1 class |
+| Principal: business positioning | §A: S-5's place in the minimum capability path stated; §B: Step 3 includes the lock, the run lifecycle and the holdings; §C: retryability derived, never stored |
+
+| Third-review item | Where Rev 2.2 answers it |
+|---|---|
+| **R21-1** PCRE `\v` is vertical *whitespace*; invalid UTF-8 not refused; "the same class" wrong | §C: PHP rule `'/[^ \t\n\x0B\f\r]/u'` + NUL; one home `RunInputs::isRunInputValue()`; "equivalent set, two regex dialects"; §D: SQL unchanged, nowdoc, **never an E-string** |
+| **R21-2** trigger-path tests do not pin SQLSTATE | §G: every trigger-path INSERT/UPDATE asserts **P0001 + message**; NULL → three valid values added |
+| **R21-3** the Step 3 raw INSERT will break | §D: INSERT branch checks state **before** inputs; §G "Step 3 regression": raw INSERT gains three columns, codes/messages unchanged; `FakeImportRunStore` signature; **21 test call sites (17 + 4)**, plus `FakeImportRunStore::open`, plus the production signature and caller edits in `Ports/ImportRunStore` (:20), `ImportRunLifecycle` (signature :57, inner call :64), `RoutedImportRunStore` (signature :27, delegation :29) and `PostgresImportRunStore` (:40) (*Rev 2.2 said "19"; corrected in Rev 2.3, M1*) |
+| **R21-4** §H list inaccurate; no slice depends on G7 | §H: list corrected against parent §10 line by line; edited accepted files listed separately; G7 in every slice's dependencies |
+| **R21-5** character coverage | §G: the character matrix (six whitespace characters, five escape letters, U+2003, `"\xFF"`, `\0`), each labelled PHP / SQL CHECK / trigger |
+| **R21-6** the migration guard reads more than "FROM <word>" | §D: the full keyword list, including SQL comments and RAISE text |
+| Obs. `IsoDate::parse` → null | §C: fails closed as `package-integrity` |
+| Obs. `CalendarRefusal` | §C: matched exhaustively; default → `AttestationAnswerUnexpected` |
+| Obs. D-472 | header |
+| Obs. bound NUL in the database not verified | §C: PHP refusal mandatory; unchanged |
+| Obs. / **Principal decision:** package-id rule | §C: the command checks `^[A-Za-z0-9._-]{1,64}$` through the existing Domain rule (`RegisterPackage`) before the lock; malformed ≠ `package-unknown` (G5) |
 
 | Second-review finding | Where Rev 2.1 answers it |
 |---|---|
@@ -58,10 +88,10 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 
 **No EKS input received.** One L1 hook reminder (report the refusal; invent nothing) was honoured. Every rule cites the parent plan, a decision or the code; open points are gates (§J).
 
-**Risk tier: R2** (`npm run engineering-path:classify`, 2026-12-02, on the full path set, S4P-9).
+**Risk tier: R2** (`npm run engineering-path:classify`, 2026-12-02, on the full path set, S4P-9; **reclassified for Rev 2.2** with `Domain/Import/RegisterPackage.php` added: still R2, every path at the tier listed below).
 - **R2:**
   - new: `Domain/Import/{AttestedPart, PreCheckRefusal}.php`; `Application/Import/{ImportPreChecks, ExecuteAttestedImport, ExecuteAttestedImportHandler, PreCheckResult}.php`; `Application/Import/Ports/{AttestationReads, CitedPartAnswer, PackageAttestationsList, AttestationAnswerUnexpected, RunInputs}.php`;
-  - edited: `Application/Import/{Ports/ImportRunStore, ImportRunLifecycle}.php`;
+  - edited: `Application/Import/{Ports/ImportRunStore, ImportRunLifecycle}.php`; **`Domain/Import/RegisterPackage.php`** (Rev 2.2: exposes its existing package-id predicate, §C);
   - `tests/Architecture/baselines/published-language.json` (an architecture fitness function file).
 - **R1:**
   - new: `Infrastructure/Import/GovernanceAttestationReads.php`; migration `Infrastructure/Database/OrganisationMigrations/2026_12_02_500500_add_run_inputs_to_organisation_import_runs.php`;
@@ -69,6 +99,12 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 
 ## A. Scope and authority
 **Objective:** a run of an attested package passes or is refused by the plan's pre-checks, under the session lock, before anything is executed. **No execution** (Step 5).
+
+**Business positioning (Rev 2.3, the Principal's direction; not to be overstated):**
+- S-5 serves **Import the Register**, step 4 of the minimum capability path towards Newsletter R1. S-5's internal Step 1–5 numbering is not that path's numbering.
+- Step 4 checks package integrity, the cited evidence, package-wide attestation agreement and date eligibility **before** execution. **A passed pre-check is not a Governance authority decision:** "Found is not authority"; C-2 belongs to Step 5.
+- S-5's completion target is the **synthetic pilot**: an attested package passes or is refused with a recorded reason, and a passing package executes through S-3/S-4, proven end to end against real PostgreSQL. **S-5 has no production entry point** (parent plan) and **production migration stays locked** (D-288).
+- Establishing In-Force Membership and designating the Newsletter editor are **separate, separately gated steps** of the path; the Forum is not part of the Newsletter R1 target. Step 5 needs its own EP-01 plan, independent review and Principal approval after Step 4 is accepted.
 
 | # | In scope | Source |
 |---|---|---|
@@ -93,7 +129,7 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 
 ## B. Current-state verification (2026-12-02)
 - **Worktree and branch:** `../nrna1-s5` on `organisation/s5-thin-import-coordinator`, HEAD `404eb2dcd`, clean. The foreign commit `e97f3612d` (EKS-119 hook propagation) is recorded, not S-5.
-- **Step 3 (accepted, D-469):** `ImportStore::find` (recompute and fail closed); `ImportRunLifecycle::underLock/open/end` with the `protect` proof; `ImportRunStore::open(O, P, RunState, ?reason)`; `org_import_runs` (`500400`, no input columns); the trigger `org_import_run_rules()` (an INSERT branch, and an UPDATE identity rule on organisation_id, run_id, package, started_at); `FailureClassifier`.
+- **Steps 1–2** established the package model and its fingerprints. **Step 3 (accepted, D-469)** is more than package storage: the session lock, the run lifecycle and the organisation-number holdings (3.4, `NumberHoldings`) as well as the store. What Step 4 uses: `ImportStore::find` (recompute and fail closed); `ImportRunLifecycle::underLock/open/end` with the `protect` proof; `ImportRunStore::open(O, P, RunState, ?reason)`; `org_import_runs` (`500400`, no input columns); the trigger `org_import_run_rules()` (an INSERT branch, and an UPDATE identity rule on organisation_id, run_id, package, started_at); `FailureClassifier`.
 - **Governance published reads** (read in the worktree):
   - **C-1** `RegisterAttestationLookup::find(O, resolutionRef, partRef)` → `Found` | `NotFound` | `Unknown(reason)`. The reason is a `KnowledgeState` value or `basis-not-established`. Found carries the six fields plus `decisionDay` and `effectiveDay` (Governance ordinals). A malformed citation throws `\InvalidArgumentException`.
   - **GB-4** `RegisterPackageAttestations::list(O, package)` → `None` | `Consistent` | `Conflicting` (**package-fingerprint differences only**) | `Unknown(reason)`, plus a list of `PackageAttestation`.
@@ -121,7 +157,7 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
   | `reference-date-in-future` | yes |
   | `attestation-not-yet-in-effect` | yes |
 
-  `run-in-progress` and `package-unknown` are results only, never recorded. "Retryable" means a new run may succeed later; there is no automatic retry.
+  `run-in-progress` and `package-unknown` are results only, never recorded. "Retryable" means a new run may succeed later; there is no automatic retry. **Only the reason is persisted; retryability is derived from it (`retryable()`) when the result is returned, never stored.**
 - **Port `AttestationReads`** (Organisation language):
   - `part(O, resolutionRef, partRef): CitedPartAnswer`: `found(AttestedPart)` | `notFound` | `unknown(reason)`;
   - `ofPackage(O, package): PackageAttestationsList`: `read(outcome None|Consistent|Conflicting, list<AttestedPart>)` | `unknown(reason)`.
@@ -129,18 +165,36 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
   The adapter passes **only the listed reasons** (`boundary-not-closed`, `basis-not-established`). **Any other reason → `AttestationAnswerUnexpected` (fail closed: thrown, nothing recorded; S4P-7).**
 
   **Outcomes are mapped exhaustively (S4R-8):** C-1 `Found` / `NotFound` / `Unknown` and GB-4 `None` / `Consistent` / `Conflicting` / `Unknown` are matched explicitly, and the `default` arm throws `AttestationAnswerUnexpected`. A new Governance case therefore never surfaces as PHP's `\UnhandledMatchError`.
-- **One input rule, shared by PHP and SQL (S4R-2):**
-  - a run input (importer, resolutionRef, partRef) and the package id must contain at least one character outside the ASCII whitespace class `[ \t\n\v\f\r]`, and must contain **no `\0`**;
-  - PHP checks `preg_match('/[^ \t\n\v\f\r]/', $v) === 1 && !str_contains($v, "\0")`; SQL uses the same class (§D);
-  - the rule is locale-independent. A Unicode space such as U+2003 counts as a non-whitespace character on **both** sides (consistent, not "trimmed").
+
+  **The `default` arm is unreachable by construction (M2):** both outcomes (and `CalendarRefusal`, below) are closed PHP enums whose every current case is matched, and no fourth case can be fabricated in a test. The arm stays as a **fail-closed safeguard** for a case added later; that future addition is caught by the `cases()` exhaustiveness tests of §G, which turn RED until the new case's mapping is reviewed. No test claims to exercise the arm itself.
+- **One run-input rule, one intended character set, two regex dialects (S4R-2; corrected by R21-1):**
+  - **The rule:** a run input (importer, resolutionRef, partRef) must contain at least one character outside the six ASCII whitespace characters {space 0x20, tab 0x09, line feed 0x0A, vertical tab 0x0B, form feed 0x0C, carriage return 0x0D}, must be valid UTF-8, and must contain **no `\0`**.
+  - **PHP:** `preg_match('/[^ \t\n\x0B\f\r]/u', $v) === 1 && !str_contains($v, "\0")`.
+    - **`\x0B`, not `\v`:** in PCRE, `\v` is the generic *vertical whitespace* type (0x0A–0x0D, 0x85, and U+2028/U+2029 under `/u`), not the vertical-tab character. Rev 2.1's PHP pattern therefore differed from SQL (it refused a lone byte 0x85).
+    - **`/u`:** `preg_match` returns `false` on invalid UTF-8, so `=== 1` refuses it. PostgreSQL could not store such a value (22021); without `/u`, an importer such as `"\xFF"` would pass PHP and then make the refused-run write fail as `ImportStoreUnavailable` (the S4R-5 failure class).
+    - **NUL** is refused explicitly: the database's behaviour for a bound interior NUL is not verified, so the PHP check is mandatory.
+  - **SQL:** `~ '[^ \t\n\v\f\r]'` (§D), where PostgreSQL's ARE escapes `\t \n \v \f \r` denote tab, line feed, **vertical tab**, form feed, carriage return. The two patterns therefore denote **equivalent intended sets in two different regex dialects**; Rev 2.1's "the same class" was wrong and is withdrawn. Parity is **not yet empirically verified for PostgreSQL** (the reviewer could not connect); it is proved by the §G character matrix in the first authorised RED/GREEN cycle.
+  - **Accepted, not trimmed:** U+2003 (and any non-ASCII space, including U+0085/U+2028/U+2029 under `/u`) counts as a non-whitespace character on both sides. **No trim, no Unicode normalisation** is added anywhere; ActorId's own `empty(trim())` rule adds strictness for the importer only (e.g. `"0"`).
+  - **One home (R21-4, Principal direction):** `RunInputs::isRunInputValue(string $value): bool`, a `public static` method on `Application/Import/Ports/RunInputs`. `RunInputs`'s constructor and the command both call it; the rule is written nowhere else in PHP. Dependency check: the command (`Application/Import`) already depends on `Application/Import/Ports` (as `ImportRunLifecycle` does), and `RunInputs` depends only on `Shared\Domain\ValueObjects\ActorId`, which Organisation already uses (Calendar). No new dependency direction.
+- **Package id (Principal decision, 2026-12-02; G5 preserved):**
+  - the command checks the package id against Organisation's **existing** package-id rule `^[A-Za-z0-9._-]{1,64}$`, **before the lock**. That rule already excludes whitespace, NUL and non-ASCII, so the run-input rule is not applied to the package;
+  - **its home is the Domain:** `RegisterPackage` already owns it (`private const ID`, `RegisterPackage.php:16`, applied at submission). Rev 2.2 exposes it as `RegisterPackage::isPackageId(string $value): bool` (`public static`, using the same constant; no change to the pattern or to `RegisterPackage`'s behaviour). The command calls it; no new pattern is written;
+  - **existing copies are not consolidated:** the same pattern also appears in `ImportIdentifiers` (Application; package and row ids), `ValidationSnapshot` (snapshot id) and migration 500300's CHECKs. All are identical; consolidating them is outside Step 4 (observation, not implemented);
+  - **the distinction:** a **malformed** id is a malformed command → `\InvalidArgumentException`, **no lock, nothing marked**; a **well-formed** id that was never submitted takes the normal lock path → `package-unknown`, **unrecorded** (G5 unchanged).
 - **The command `ExecuteAttestedImport(O, package, resolutionRef, partRef, importer ActorId)` validates before any lock (S4P-8):**
-  - `ActorId` (its own rule) **and** the shared input rule for the importer's value;
-  - `resolutionRef` / `partRef` / `package`: the shared input rule → `\InvalidArgumentException`;
+  - `package`: `RegisterPackage::isPackageId` → otherwise `\InvalidArgumentException`;
+  - `resolutionRef`, `partRef` and the importer's value: `RunInputs::isRunInputValue` → otherwise `\InvalidArgumentException`;
+  - **the importer arrives as an already-constructed `ActorId`** (the command does not construct it). An invalid `ActorId` (its own `empty(trim())` rule) is refused with `\DomainException` **where its caller constructs it**, before the command exists; the command then applies the run-input rule to the importer's value as to the other inputs (corrected wording, Rev 2.3);
   - **nothing is acquired and nothing is marked** when validation fails (tested, S4R-6);
   - Governance still validates its own id rules when it reads; Organisation does not import Governance's id types.
-- **`RunInputs` (Ports) validates itself with the same rule** (S4R-5), because `ImportRunLifecycle::open` is an entry point separate from the command.
+- **D-460 (c), "with C-1's types" — the Principal's reading (2026-12-02), checked against the record:**
+  - **The wording** (D-460, design answer (c), decision register §11.257): "the importer and the cited part are added to the run in Step 4, with C-1's types."
+  - **The reading:** the types exposed by the **published C-1 contract**, which is `RegisterAttestationLookup::find(TenantId $organisation, string $resolutionRef, string $partRef)` (`Governance/Application/Organisational/RegisterAttestationLookup.php`). The citation is therefore held and stored as two plain strings. Governance's `ResolutionId` / `PartId` are built **inside** `find` and are not part of the contract; Organisation does not import them, and Governance's published interface is not changed.
+  - **The importer is not a C-1 argument.** It keeps Organisation's own representation: the opaque `ActorId` of parent §6.1 step 1 (D-387), carried by `RunInputs` and stored as text.
+  - **Consistent with the record:** no other decision in the register uses "C-1's types", and D-460 states no Governance id type. **No new decision is created**; this clarification is recorded here and with the gate decisions.
+- **`RunInputs` (Ports) validates itself with `isRunInputValue`** (S4R-5), because `ImportRunLifecycle::open` is an entry point separate from the command.
 - **Dates and their sources (S4R-7):**
-  - the **reference date** is parsed from the **stored P** (`IsoDate::parse`, Domain, Step 2) in Application, with no Governance conversion;
+  - the **reference date** is parsed from the **stored P** (`IsoDate::parse`, Domain, Step 2) in Application, with no Governance conversion. **`IsoDate::parse` returns `?CalendarDate`; a null fails closed as refused `package-integrity`** (recorded), never as an implicit comparison or a pass. It is unreachable after the fingerprint recompute and submission validation, and is tested with a fake store;
   - the **decision and effective dates** come from C-1, converted from Governance day ordinals in Infrastructure only;
   - **`today` is read once, for the date checks only.** It is **not** Step 5's recording date: Q-S5-6 (d) requires `today()` captured at each intent's creation.
 - **Governance "reads" write their knowledge boundary (S4R-13):** C-1 and GB-4 close Governance's boundary (their only write) on the routed, lock-holding connection, outside any transaction. Organisation itself writes nothing to Governance. Guide 11 will say so.
@@ -156,7 +210,7 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
      - any listed attestation differing from the cited part on any of the six fields → `conflicting-attestations` (Q-S5-10 (a));
      - identical duplicates pass (Q-G2).
   3. **Dates:**
-     - today refused `Unavailable` → `calendar-unavailable`; `NotEstablished` or `BeforeCalendar` → `no-organisation-today`;
+     - today refused `Unavailable` → `calendar-unavailable`; `NotEstablished` or `BeforeCalendar` → `no-organisation-today`. **`CalendarRefusal` is matched exhaustively** (its three cases, `CalendarRefusal.php:19–21`); the `default` arm throws `AttestationAnswerUnexpected` (fail closed, nothing recorded), never `\UnhandledMatchError`; it is unreachable by construction today (see above);
      - referenceDate > today → `reference-date-in-future`;
      - today < effectiveDate, or today < decisionDate → `attestation-not-yet-in-effect`;
      - equality passes.
@@ -190,16 +244,19 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
   ```
   - **Why it is never NULL:** a regex term is NULL only when its column is NULL. In that case the same column's `IS NOT NULL` term is FALSE, so the second disjunct is FALSE, and the first disjunct is never NULL. The CHECK is therefore always TRUE or FALSE, and **every partial-NULL combination evaluates to FALSE and is rejected**.
   - **Rev 2's error, recorded:** Rev 2's predicate (`… OR (importer ~ '[^[:space:]]' AND …)`) evaluated to NULL for all six partial-NULL combinations. PostgreSQL accepts a NULL CHECK, so Rev 2's claim "the CHECK holds the all-or-nothing rule" was false.
-  - **The ASCII class** `[^ \t\n\v\f\r]` replaces the locale-dependent `[:space:]`, and is the same class PHP uses (§C, S4R-2). An interior `\0` cannot reach the database (PostgreSQL text cannot hold it); PHP refuses it first.
-  - **Wording:** the predicate contains no "FROM <word>", so `OrganisationMigrationSetTest` is unaffected.
+  - **The ASCII class** `[^ \t\n\v\f\r]` replaces the locale-dependent `[:space:]`. It denotes the same six characters as PHP's `[^ \t\n\x0B\f\r]` in a different regex dialect (§C; R21-1): in PostgreSQL's ARE, `\v` is vertical tab. An interior `\0` cannot be held by PostgreSQL text; PHP refuses it first.
+  - **The literal, exactly (R21-1):** the SQL stays a **standard-conforming string** (`standard_conforming_strings = on`, the default; nothing in the repository changes it), so the backslashes reach the regex engine intact. It is embedded in a **PHP nowdoc `<<<'SQL'`** (as 500400 does), so PHP converts nothing and the source holds no invisible control characters.
+    - **Never an E-string:** PostgreSQL `E'…'` has no `\v` escape; in `E'[^ \t\n\v\f\r]'` the `\v` becomes the letter `v`, which would silently refuse `"v"` and accept vertical tab. The §G escape-letter tests catch this.
+    - **Never a PHP heredoc or double-quoted string** for this SQL.
+  - **Wording rule (R21-6):** `OrganisationMigrationSetTest::referencedTables` (lines 64–65) reads any word after `UPDATE`, `JOIN`, `REFERENCES`, `TRUNCATE`, `INSERT INTO`, `DELETE FROM`, `FROM`, `CREATE TABLE`, `ALTER TABLE` or `DROP TABLE` (case-insensitive) as a table reference, and a word before `FOR EACH` / `USING` / `(` after `ON`. It strips **PHP** comments only (lines 47–54), so **SQL `--` comments and RAISE message text are read too**. Every new comment and message in 500500 avoids those keywords followed by a word (e.g. "a run's inputs never change", not "update the inputs"); the guard and its ignore list are **not** changed to make a message pass. `ALTER TABLE org_import_runs` is a genuine reference to a table of the set.
 - **`org_import_run_rules()` replaced by `CREATE OR REPLACE`** (the CHECK and the trigger are complements, not alternatives):
-  - **INSERT branch:** additionally requires all three inputs non-NULL. The CHECK alone allows all-NULL, and all-NULL is legal only for legacy rows (S4P-1);
-  - **UPDATE branch:** the identity rule also covers `importer`, `resolution_ref` and `part_ref`. It uses the **exact** comparison `(NEW.x IS NULL) <> (OLD.x IS NULL) OR NEW.x <> OLD.x` for each of the three, **not `coalesce`**, so a legacy NULL can never be changed to `''`, `' '` or a value, and a value never to NULL (S4P-2, S4R-4). This wording avoids "FROM <word>";
+  - **INSERT branch:** additionally requires all three inputs non-NULL, raising P0001 with its own message (proposed: `org_import_runs: a new run names its importer and cited part`). **Order (R21-3):** the existing state check (`opens only as running or refused`) runs **first**, then the input requirement, so the existing state-check message and its test are preserved. The CHECK alone allows all-NULL, and all-NULL is legal only for legacy rows (S4P-1);
+  - **UPDATE branch:** the identity rule also covers `importer`, `resolution_ref` and `part_ref`, inside the existing `identity never changes` condition (same P0001 message). It uses the **exact** comparison `(NEW.x IS NULL) <> (OLD.x IS NULL) OR NEW.x <> OLD.x` for each of the three, **not `coalesce`**, so a legacy NULL can never be changed to `''`, `' '` or a value, and a value never to NULL (S4P-2, S4R-4). The wording follows the R21-6 rule;
   - every other rule (identity of organisation/run/package/started_at, transitions, delete/truncate refusal, message wording) is unchanged.
 - **Consequence:** a pre-500500 `running` row (inputs all NULL) satisfies the CHECK (all-NULL) and the UPDATE rule (the inputs unchanged), so `interruptStale` still moves it to `interrupted`. A new row needs all three inputs (trigger, INSERT); partial or blank inputs are refused by the CHECK even if the trigger is bypassed.
 - **Port change (G2b; S4P-13):**
   - `ImportRunStore::open(O, P, RunState, ?reason, RunInputs)` and `ImportRunLifecycle::open(lease, RunState, ?reason, RunInputs)`;
-  - `RunInputs` = (`ActorId` importer, resolutionRef, partRef), **validating itself with the shared input rule** (§C; S4R-5);
+  - `RunInputs` = (`ActorId` importer, resolutionRef, partRef), **validating itself with `RunInputs::isRunInputValue`** (§C; S4R-5), and the single PHP home of that rule;
   - no change to `protect`, `underLock`, `end`, `interruptStale` or the lock class.
   - **`ImportRunRecord` / `runs()` stay unchanged** (no second contract change); tests read the table directly.
   - **Documented limitation (S4R-12):** a run's importer and citation are **not readable through the port**. Step 5 and the report (§6.8) must not assume them; any later read need is a further, disclosed contract change.
@@ -219,9 +276,11 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 ## F. Failure matrix (S4P-15: "propagates" means the caller receives the exception; the classifier only labels it)
 | Failure | Detected at | Persisted | Outcome |
 |---|---|---|---|
-| malformed command | command | nothing | `\InvalidArgumentException` / ActorId's `\DomainException` (before the lock) |
+| malformed command (incl. a package id not matching `^[A-Za-z0-9._-]{1,64}$`, invalid UTF-8, `\0`) | command | nothing | `\InvalidArgumentException` / ActorId's `\DomainException` (before the lock; nothing acquired or marked) |
 | lock held | `acquire` | nothing | `run-in-progress` (retryable) |
-| package unknown | `find` → null | nothing | `package-unknown` |
+| package unknown (well-formed id, never submitted) | `find` → null (after the lock) | nothing | `package-unknown` (G5) |
+| stored reference date unparseable (`IsoDate::parse` → null) | handler | refused run | `package-integrity` (fail closed) |
+| a `CalendarRefusal` case added later (unreachable today: the enum is closed and fully matched) | stage (`default` arm) | nothing | `AttestationAnswerUnexpected` propagates (Fatal); the addition itself turns the §G `cases()` test RED first |
 | P/V integrity | `find` → `ImportStoreIntegrityFailure` | refused run | `package-integrity` |
 | store unavailable | `find` → `ImportStoreUnavailable` | nothing | propagates (classifier: by SQLSTATE) |
 | C-1 / GB-4 / dates as §C | stage | refused run | `refused(reason)`, per `retryable()` |
@@ -230,7 +289,7 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 | day out of range (`dateOf` / `CalendarDate`) | adapter | nothing | propagates (Fatal) |
 | lock lost before the refused-run write | `protect` | nothing | `ImportLockLost` propagates (LockLost) |
 | **the refused-run write is rejected by the database** (S4R-5): 23514/P0001 → `ImportStoreUnavailable`; 23505 → `ImportStoreIntegrityFailure` | `protect` → run store | nothing (rolled back) | the exception propagates; **the decided refusal is not recorded**. It cannot arise from valid inputs: the command and `RunInputs` enforce the database's rule first |
-| an unknown Governance outcome case | adapter | nothing | `AttestationAnswerUnexpected` propagates (Fatal; S4R-8) |
+| a Governance outcome case added later (unreachable today, as above) | adapter (`default` arm) | nothing | `AttestationAnswerUnexpected` propagates (Fatal; S4R-8); the §G `cases()` tests turn RED first |
 
 ## G. Test-first plan (RED first; GREEN-at-once cases declared, never faked)
 - **Unit, Domain:** `PreCheckRefusal` strings and `retryable()` pinned; `AttestedPart`.
@@ -244,15 +303,47 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
   - **early stop:** a refusal at C-1 means GB-4 and today are never read;
   - **`today()` called exactly once** (test 9);
   - **each exception by name** (test 6): `ImportStoreUnavailable`; `NotTheRoutedOrganisation` from C-1, GB-4 and today; **Governance's own `\InvalidArgumentException` thrown by a fake adapter** (S4R-6: the command already refuses a blank citation, so this case is Governance refusing an id that passed Organisation's rule); an out-of-range day. Each propagates, with no run row and the lock released;
-  - **unlisted `Unknown` reason** from C-1 and from GB-4 → fail closed (test 3); **an unknown outcome case** → `AttestationAnswerUnexpected`, not `\UnhandledMatchError` (S4R-8);
+  - **unlisted `Unknown` reason** from C-1 and from GB-4 → fail closed (test 3);
   - **a refused-run write rejected by the run store** (a fake throwing `ImportStoreUnavailable` / `ImportStoreIntegrityFailure` from `open`) → propagates, nothing recorded (S4R-5).
-- **Unit, the command and `RunInputs`** (S4R-6, S4R-2, S4R-5):
-  - a blank, whitespace-only (`' '`, `"\t"`, `"\f"`) or `\0`-containing package, citation or importer → `\InvalidArgumentException`, and **the lock port's `acquire` is never called and nothing is marked** (S4P-8 tested);
-  - `"\u{2003}"` (U+2003) is accepted by PHP, and the database test shows SQL accepts it too (one rule);
-  - `RunInputs` refuses the same values on its own.
+  - **`IsoDate::parse` null:** a fake store returning a stored P whose reference date is unparseable → refused `package-integrity`, one refused run, C-1 never read;
+- **Enum exhaustiveness (M2; replaces Rev 2.2's two "fake case" tests, which PHP's closed enums make impossible to write).** One test per enum, at the layer that maps it:
+
+  | Enum (layer) | Every case → expected mapping | Pinned count |
+  |---|---|---|
+  | `CalendarRefusal` (`ImportPreChecks` date stage, unit) | `Unavailable` → `calendar-unavailable`; `NotEstablished`, `BeforeCalendar` → `no-organisation-today` | **3** |
+  | `RegisterAttestationOutcome` (`GovernanceAttestationReads`, C-1 mapping) | `Found` → `found(AttestedPart)`; `NotFound` → `notFound`; `Unknown` → `unknown(reason)` | **3** |
+  | `PackageAttestationsOutcome` (`GovernanceAttestationReads`, GB-4 mapping) | `None`, `Consistent`, `Conflicting` → `read(outcome, …)` with the same outcome; `Unknown` → `unknown(reason)` | **4** |
+
+  - Each test **iterates `Enum::cases()`**, looks every case up in the test's expected-mapping table, exercises the production mapping for it and asserts the result. It **asserts `count(Enum::cases())`** equal to the pinned count and that the table has an entry for every case.
+  - A case added to any of these enums therefore turns the test **RED** until its mapping is reviewed and the table and count are updated deliberately.
+  - The outcome-mapping cases are exercised through the adapter's mapping on answers built with the published answer factories where they exist, otherwise on the harness against real Governance (slice 4.1 decides which, and the evidence states it).
+  - **The `default` arm is not claimed as tested** (§C: unreachable by construction).
   - **integrity catch scope:** a run-store `ImportStoreIntegrityFailure` is not turned into `package-integrity` (test 7);
   - **lock lost before the refused-run write** → `ImportLockLost`, nothing recorded (test 2);
   - refused → one refused run with its inputs; passed → no run; reads outside `protect`.
+- **The character matrix (R21-5, R21-1).** Each value is tested **alone**, at each layer marked. **[PHP]** = `RunInputs::isRunInputValue`, `RunInputs`'s constructor and the command (unit); **[CHECK]** = the CHECK with the trigger bypassed (written as described under "How the database tests write their values" below, not through `tamper()`; expected **23514 `org_import_runs_inputs`** or accepted); all three inputs carry the value in [CHECK] rows unless stated:
+
+  | Value | [PHP] | [CHECK] |
+  |---|---|---|
+  | `' '` (0x20), `"\t"`, `"\n"`, `"\x0B"` (VT), `"\f"`, `"\r"`, each alone | refused | 23514 |
+  | `''` | refused | 23514 |
+  | mixed whitespace only (e.g. `" \t\r\n"`) | refused | 23514 |
+  | the letters `"v"`, `"t"`, `"n"`, `"f"`, `"r"`, each alone | **accepted** | **accepted** (catches an E-string or an escape misread) |
+  | valid text with whitespace (e.g. `" a b "`) | accepted | accepted |
+  | `"\u{2003}"` (U+2003) alone | accepted | accepted |
+  | `"\u{0085}"` (U+0085, UTF-8 `C2 85`) alone | accepted | accepted (under `/u`, pins `\x0B` rather than PCRE `\v`) |
+  | `"\xFF"` (invalid UTF-8) | **refused** (`/u`) | not stored (PostgreSQL rejects invalid UTF-8; not a [CHECK] case) |
+  | interior `"a\0b"` | refused | not sent (PHP refuses first; the database's bound-NUL behaviour is not asserted) |
+
+  - **Command level** (S4R-6): each refused [PHP] value, as resolutionRef, partRef and importer, → `\InvalidArgumentException` (or ActorId's `\DomainException`), and **the lock port's `acquire` is never called and nothing is marked**.
+  - **Package id (Principal decision):** malformed ids (`''`, `'a b'`, `'pkg/1'`, 65 characters, `"pkg\0"`, `"pkgé"`, **`"pkg\n"`** (pins the pattern's `/D` end anchor: without `/D`, `$` would accept a trailing newline)) → `\InvalidArgumentException`, **`acquire` never called**; a well-formed, never-submitted id (`'pkg-never'`) → the lock **is** acquired and released, result `package-unknown`, **no run row** (PostgreSQL), and `RegisterPackage::isPackageId` agrees with `RegisterPackage`'s submission refusal on the same values.
+  - The [CHECK] column is **not yet empirically verified**; it is first proved in the authorised RED/GREEN cycle of slice 4.3.
+- **How the database tests write their values (M3).** `ImportPostgresTestCase::tamper()` (lines 60–68) runs statements **without bindings** and asserts no SQLSTATE, so it is **not** used for the [CHECK] matrix or the partial-NULL cases. Instead:
+  - **A test-only helper in the Step 4 test base** (under `tests/`, not in the accepted `ImportPostgresTestCase`) runs **one transaction per case**: `SET LOCAL session_replication_role = replica`, then **one INSERT with bound parameters**, then rolls back. For a refused case it applies the house assertion `assertRefusedByDatabase($db, $sql, $bindings, '23514', 'org_import_runs_inputs')` (`OrganisationCalendarPostgresTestCase.php:138–152`), which pins the exact SQLSTATE and the constraint name in the message. For an accepted case it asserts the INSERT succeeded and the row reads back byte-identical.
+  - **Values travel as bound parameters**, never inside the SQL text. PHP builds them with escapes (`"\x0B"`, `"\u{0085}"`), so no SQL string syntax is involved. Where a value must appear in SQL, it is built with **`chr(11)`** (or `U&'\000B'`); **never `E'\v'`** (in an E-string `\v` is the letter `v`) and no statement is ever written as an E-string.
+  - **Every other rule of the row is satisfied**, so only `org_import_runs_inputs` can refuse. A row that should be accepted is `state = 'refused'` with a valid `reason` and `ended_at` set (satisfying `org_import_runs_reason` and `org_import_runs_ended`), or uses a **distinct package** per case: `replica` switches off triggers, but **the `org_import_runs_one_running` unique index still applies**.
+  - **`replica` also switches off foreign-key checks** (they are triggers). A successful insert under `replica` is **no evidence about `org_import_runs_package_fk`**; the rows still name a real, submitted package so they stay realistic, and FK behaviour is asserted only by the Step 3 test on the normal path.
+  - **The trigger-path tests do not use `replica`.** They go through the normal path with bound parameters and assert **`P0001` and the trigger's message** with the same house assertion. CHECK-level and trigger-path cases stay in separate tests.
 - **PostgreSQL, adapter:** `GovernanceAttestationReads` on the harness against real Governance C-1 and GB-4:
   - Found, NotFound, the six fields mapped;
   - **day round trip** (test 10) with 1969-12-31, 1970-01-01, 2000-02-29, 2026-11-30 and the ordinal-range ends;
@@ -261,10 +352,24 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
 - **PostgreSQL, migration** (test 1; S4P-1, S4P-2, S4R-1, S4R-3, S4R-4):
   - **Legacy recovery:** a `running` row **that bypasses the 500500 INSERT rule** (the superuser tamper helper, `session_replication_role = replica`, which switches the whole trigger off) is created. **Its legacy shape is asserted** (`state = 'running'`, `reason IS NULL`, `ended_at IS NULL`, all three inputs NULL). It is then `interruptStale`d successfully and ends `interrupted` with NULL inputs.
     - **Honest scope (S4R-3):** this exercises the post-migration UPDATE path (the CHECK, the new UPDATE rule, `interruptStale`), which is what matters. It does not replay "an INSERT under the 500400 rules", or 500500's scan of a populated table; for all-NULL rows those are deterministic.
-  - **CHECK level, trigger bypassed** (tamper helper; S4R-1): all six partial-NULL combinations (N,V,V / V,N,V / V,V,N / N,N,V / N,V,N / V,N,N) are **refused with SQLSTATE 23514 `org_import_runs_inputs`**; so are `''`, whitespace-only (`' '`, `"\t"`, `"\f"`) and NULL mixed with blank. All-NULL and all-valid pass; `"\u{2003}"` passes (one rule with PHP).
+  - **CHECK level, trigger bypassed** (the per-case helper of M3 above, bound parameters; S4R-1): all six partial-NULL combinations (N,V,V / V,N,V / V,V,N / N,N,V / N,V,N / V,N,N) are **refused with SQLSTATE 23514 `org_import_runs_inputs`**; so is NULL mixed with blank (e.g. N,`''`,V and N,N,`''`). All-NULL and all-valid pass. The per-character cases are the matrix above.
     - **These cases are RED against a Rev 2-style predicate** (a planted fault, below) and GREEN against the never-NULL predicate.
-  - **Through the trigger** (the normal path): a new INSERT without inputs, or with partial inputs, is refused.
-  - **UPDATE immutability** (S4R-4): NULL → `''`, NULL → `' '`, NULL → a value, a value → NULL, and a value → another value are each refused.
+  - **Through the trigger** (the normal path; R21-2): **every case asserts SQLSTATE `P0001` and the trigger's message**, never only "refused", because the CHECK would refuse many of the same rows with 23514 and mask a broken trigger:
+    - **INSERT:** all-NULL inputs (the CHECK accepts this row, so only the trigger refuses it) and each of the six partial-NULL combinations → **P0001 "names its importer and cited part"** (the trigger fires before the CHECK); a state other than running/refused **without** inputs → **P0001 "opens only as running or refused"** (state checked first).
+    - **UPDATE** (on a run created with valid inputs, and on a legacy all-NULL run created through the tamper helper):
+
+      | OLD → NEW | Expected |
+      |---|---|
+      | NULL → NULL (all three; e.g. `interruptStale`) | accepted (unchanged) |
+      | NULL → `''` (one column) | **P0001** "identity never changes" |
+      | NULL → `' '` (one column) | **P0001** |
+      | NULL → one valid value | **P0001** |
+      | **NULL → three valid values** (the CHECK accepts the result) | **P0001**: the only case that catches "inputs mutable on UPDATE" without SQLSTATE pinning |
+      | value → NULL | **P0001** |
+      | value → another value | **P0001** |
+      | value → the same value (e.g. `end`) | accepted (unchanged) |
+
+  - **CHECK-level cases stay separate** from trigger cases, so each layer is proved on its own.
 - **PostgreSQL, end to end:** submit → attest (fixture, G6) → execute, for a pass and each refusal reasonable to stage; tamper → `package-integrity`; concurrent → `run-in-progress`; stale → `interrupted`; the refused row's inputs read from the table.
 - **Fixture approach (S4P-3, gate G6):**
   - a test-only helper in the Import test namespace that seeds attestations **exactly as `GovernancePostgresTestCase::seedAttestation` does** (a Governance Domain `Resolution::record` committed through Governance's Infrastructure store; the organ through `EstablishOrganHandler`);
@@ -287,29 +392,43 @@ Engineering briefing: 572e6a304e05483ea45cf75c0d709bcc (refused: MISSING_PACKAGE
   - **the CHECK yields NULL for partial inputs** (the Rev 2 predicate restored; S4R-1);
   - **`coalesce` in the UPDATE rule** (NULL → `''` allowed; S4R-4);
   - **the command validated after the lock** (S4R-6);
-  - **PHP and SQL whitespace rules diverging** (e.g. PHP `trim`; S4R-2).
+  - **PHP and SQL whitespace rules diverging** (e.g. PHP `trim`, caught by `"\f"`; S4R-2);
+  - **PHP `\v` instead of `\x0B`** (caught by U+0085 accepted) and **`/u` omitted** (caught by `"\xFF"` refused) (R21-1);
+  - **the SQL as an E-string** (caught by the letter `"v"` accepted and VT refused) (R21-1, R21-5);
+  - **the trigger's INSERT input rule omitted** (caught by all-NULL INSERT → P0001) and **the input columns left out of the UPDATE identity rule** (caught by NULL → three valid values → P0001) (R21-2);
+  - **the package-id check skipped in the command** (caught by `acquire` never called for `'pkg/1'`).
+- **Step 3 regression (R21-3; the Step 3 tests are edited only as follows, each hunk shown in the evidence):**
+  1. `PostgresImportRunLockTest::test_the_database_keeps_run_history_append_only_and_allows_only_the_planned_transitions` (lines 638–653): the raw `$insert` gains `importer, resolution_ref, part_ref` and each parameter list gains three valid values. **Every expected SQLSTATE and message is unchanged** (P0001 "opens only as running or refused", 23503 `org_import_runs_package_fk`, 23505 `org_import_runs_one_running`, 23514 `org_import_runs_reason`, and the UPDATE/DELETE/TRUNCATE assertions). Without the inputs, lines 643–646 would raise the new P0001 (a BEFORE trigger fires before the FK, unique and CHECK constraints) and line 644 would throw. Line 642 would be unaffected because state is checked first.
+  2. `ImportRunLifecycleTest.php:203` `FakeImportRunStore::open` adopts `RunInputs`.
+  3. The **21 test call sites** of `open(…)` gain a `RunInputs` argument; their assertions are unchanged: `PostgresImportRunLockTest` **17** (10 direct `ImportRunStore::open` at lines 212, 238, 252, 278, 329, 472, 495, 519, 540, 565; 7 `ImportRunLifecycle::open` at 360, 380, 396, 400, 420, 423, 438–439) and `ImportRunLifecycleTest` **4** (112, 123, 136, 150). These two files are the only tests using the run port (verified by search, 2026-12-02; line numbers re-confirmed by the fourth review). The matching **production** edits (G2b, slice 4.3): `Ports/ImportRunStore.php:20`, `ImportRunLifecycle.php:57` and its inner call `:64`, `RoutedImportRunStore.php:27` and its delegation `:29`, `PostgresImportRunStore.php:40`.
+  4. **No other Step 3 behaviour or assertion changes.** This expected breakage is planned; it is not a "new regression" stop.
 - **Regression:**
   - Organisation unit; Import and Organisation PostgreSQL; Architecture (0 failures; 08006 classified);
-  - one full default suite, with the failure names **quoted in the evidence** (S5S35-4);
-  - the Step 3 test assertions unchanged except the added `RunInputs` argument (the diff shown).
+  - one full default suite, with the failure names **quoted in the evidence** (S5S35-4).
 
 ## H. Slices
 Each slice: tests first → GREEN → faults → evidence → commit.
 
 | Slice | Objective | Files | Depends | Acceptance |
 |---|---|---|---|---|
-| 4.1 | G1 baseline (+7); `AttestedPart`; the `AttestationReads` port; `GovernanceAttestationReads` with the day conversion; binding | Domain/Import/AttestedPart; Ports/{AttestationReads, CitedPartAnswer, PackageAttestationsList, AttestationAnswerUnexpected}; Infrastructure/Import/GovernanceAttestationReads; OrganisationServiceProvider; published-language.json; tests and the G6 fixture helper | G1, G6 | adapter PostgreSQL tests against real Governance; ratchet green |
-| 4.2 | `PreCheckRefusal` and `ImportPreChecks` (pure) | Domain/Import/PreCheckRefusal; Application/Import/ImportPreChecks; unit tests | 4.1 | every table row, edge and order pinned; faults caught |
-| 4.3 | run inputs: migration 500500; `RunInputs`; `open(…, RunInputs)`; (S5S3F-6 argument) | migration; Ports/{RunInputs, ImportRunStore}; ImportRunLifecycle; PostgresImportRunStore; RoutedImportRunStore; tests | G2a, G2b | the legacy-row test; CHECK and trigger tests; Step 3 assertions unchanged |
-| 4.4 | `ExecuteAttestedImport(+Handler)` and `PreCheckResult` (the Step 4 part) | Application/Import/{ExecuteAttestedImport, ExecuteAttestedImportHandler, PreCheckResult}; tests | 4.1–4.3, G3–G5 | flows §E; unit and PostgreSQL end to end |
-| 4.5 | Step 4 close-out | evidence, guide 11, records | 4.1–4.4 | regression by name; independent review |
+| 4.1 | G1 baseline (+7); `AttestedPart`; the `AttestationReads` port; `GovernanceAttestationReads` with the day conversion; binding | Domain/Import/AttestedPart; Ports/{AttestationReads, CitedPartAnswer, PackageAttestationsList, AttestationAnswerUnexpected}; Infrastructure/Import/GovernanceAttestationReads; OrganisationServiceProvider; published-language.json; tests and the G6 fixture helper | **G1, G6, G7** | adapter PostgreSQL tests against real Governance; ratchet green |
+| 4.2 | `PreCheckRefusal` and `ImportPreChecks` (pure), incl. the exhaustive `CalendarRefusal` mapping | Domain/Import/PreCheckRefusal; Application/Import/ImportPreChecks; unit tests | 4.1, **G7** | every table row, edge and order pinned; faults caught |
+| 4.3 | run inputs: migration 500500; `RunInputs` (with `isRunInputValue`); `open(…, RunInputs)`; (S5S3F-6 argument); the Step 3 test edits of §G | migration; Ports/{RunInputs, ImportRunStore}; ImportRunLifecycle; PostgresImportRunStore; RoutedImportRunStore; tests | **G2a, G2b, G7** | the legacy-row test; the character matrix ([PHP] and [CHECK]); trigger tests pinned to P0001; Step 3 assertions unchanged except the §G "Step 3 regression" edits |
+| 4.4 | `ExecuteAttestedImport(+Handler)` and `PreCheckResult` (the Step 4 part); `RegisterPackage::isPackageId` exposed | Application/Import/{ExecuteAttestedImport, ExecuteAttestedImportHandler, PreCheckResult}; Domain/Import/RegisterPackage; tests | 4.1–4.3, **G3–G5, G7** | flows §E; command-level no-lock tests; package-id malformed vs unknown; unit and PostgreSQL end to end |
+| 4.5 | Step 4 close-out | evidence, guide 11, records | 4.1–4.4, **G7** | regression by name; independent review |
 
-**Deviation from parent §10's file list (S4P-10):** these files are not named in §10:
-- `AttestedPart`, `PreCheckRefusal`, `ImportPreChecks`, `PreCheckResult`, `ExecuteAttestedImport`;
-- `CitedPartAnswer`, `PackageAttestationsList`, `AttestationAnswerUnexpected`, `RunInputs`;
-- the migration 500500; the test helper.
+**No slice begins before every gate in its "Depends" column is decided by the Principal** (R21-4); every slice names G7 explicitly (M4), and the gates of its predecessors apply to it as well.
 
-They lie in §10's directories and tiers, inside Organisation, and are what §6.1 needs. The precedents are D-461 (S5S3-10: additions within the plan's intent) and D-460 (a) (a new migration file). **Disclosed deviation; since parent §10 makes a path outside its list a stop condition, its acceptance is put to the Principal as gate G7** (S4R-10).
+**Deviation from parent §10's file list (S4P-10; corrected line by line against §10, R21-4).**
+- **New files not named in §10** (the genuine deviations):
+  - Domain: `AttestedPart`, `PreCheckRefusal` (arguably within §10's "value objects"; disclosed anyway);
+  - Application: `ImportPreChecks`, `PreCheckResult`;
+  - Ports: `CitedPartAnswer`, `PackageAttestationsList`, `AttestationAnswerUnexpected`, `RunInputs` (the single PHP home of the run-input rule);
+  - migration `2026_12_02_500500_add_run_inputs_to_organisation_import_runs.php` (§10 lists only 500300).
+- **Not deviations, removed from Rev 2.1's list:** `ExecuteAttestedImport(+Handler)` (named in §10's Application row) and the test helper (under `tests/Feature/Contexts/Organisation/Import/`, listed in §10 as R0).
+- **Edits to accepted files, not new deviations:** the Step 3 files `Ports/ImportRunStore`, `ImportRunLifecycle`, `PostgresImportRunStore`, `RoutedImportRunStore` (outside §10's list; additions within the plan's intent under the accepted D-461 S5S3-10 precedent; G2b); and `Domain/Import/RegisterPackage` (named in §10; the Step 2 class gains one public predicate over its unchanged constant).
+
+They lie in §10's directories and tiers, inside Organisation, and are what §6.1 needs. The precedents are D-461 (S5S3-10: additions within the plan's intent) and D-460 (a) (a new migration file). **Since parent §10 makes a path outside its list a stop condition, acceptance of the new files is put to the Principal as gate G7, and every slice depends on it** (S4R-10, R21-4).
 
 **Stop conditions:**
 - a published contract proves insufficient;
@@ -318,7 +437,10 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 - the work would need Step 5;
 - a cross-context persistence dependency in production code;
 - the legacy-row test cannot be made to pass without weakening the Step 3 trigger;
-- a new regression.
+- **the PostgreSQL character matrix contradicts §D's reading of the ARE escapes** (the SQL would need changing: back to the Principal, never an ad-hoc E-string or a weakened test);
+- **a 500500 message or comment can only pass `OrganisationMigrationSetTest` by changing the guard** (R21-6);
+- **real PostgreSQL contradicts the planned trigger/constraint ordering** (Rev 2.3): the plan assumes a BEFORE ROW trigger fires before the CHECK, unique and FK constraints (so all-NULL and partial-NULL INSERTs give P0001, and the Step 3 lines 642–646 keep their codes once the inputs are added). This is **documented reasoning, not yet verified behaviour**; the evidence comes from the Step 3 regression test and slice 4.3's RED/GREEN. If they disagree: **back to the Principal**; never change an expected SQLSTATE, weaken a test or redesign the trigger to make it pass;
+- a new regression (the planned Step 3 test edits of §G are **not** one).
 
 ## I. Verification and evidence
 - **Evidence:** 18 onward, one per slice, with `SHA256SUMS`, production-file hashes and **quoted failure names**.
@@ -329,20 +451,20 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 ## J. Principal gates (recommendations follow the independent review)
 | Gate | Question | Recommendation |
 |---|---|---|
-| **G1** | Confirm the +7 published-language entries for C-1 and GB-4: `RegisterAttestationLookup`, `PublishedLanguage\{RegisterAttestationAnswer, RegisterAttestationOutcome, PackageAttestationsAnswer, PackageAttestationsOutcome, PackageAttestation}`, `RegisterPackageAttestations`. **Already decided by D-457 Q-S5-13 (i)** (parent §6.6 lists exactly these). Ratchet ceilings 219/286 unchanged | **Confirm** |
-| **G2a** | Persist importer and cited part through migration 500500 as designed in §D (Rev 2.1): nullable columns + the **never-NULL** all-or-nothing CHECK with the ASCII class + the INSERT requirement and the exact UPDATE immutability in the trigger; **no `NOT VALID`, no `coalesce`**; the legacy-row test with shape assertions; all six partial-NULL cases tested at CHECK level and through the trigger | **Yes** (was "keep open" for Rev 2, S4R-1) |
-| **G2b** | The disclosed Step 3 contract extension: `ImportRunStore::open` / `ImportRunLifecycle::open` take `RunInputs`, which **validates itself with the shared input rule** (S4R-5); `ImportRunRecord` unchanged, **limitation documented** (S4R-12); Step 3 assertions unchanged; no change to `protect`, `underLock`, `end`, `interruptStale` or the lock; plus the one-argument S5S3F-6 fix, **declared GREEN at once and verified by the diff** (S4R-9) | **Yes** |
-| **G3** | On pass, Step 4 opens no `running` run; the handover (i)–(iii) of §C | **Yes** |
-| **G4** | Sequential reads with early stop; exceptions propagate, nothing recorded; an unlisted reason fails closed; lock loss → `ImportLockLost` | **Yes** |
-| **G5** | A never-submitted package → `package-unknown`, unrecorded | **Yes** |
+| **G1** | Confirm the +7 published-language entries for C-1 and GB-4: `RegisterAttestationLookup`, `PublishedLanguage\{RegisterAttestationAnswer, RegisterAttestationOutcome, PackageAttestationsAnswer, PackageAttestationsOutcome, PackageAttestation}`, `RegisterPackageAttestations`. **Already decided by D-457 Q-S5-13 (i)** (parent §6.6 lists exactly these). Ratchet ceilings 219/286 unchanged (`ArchitectureRatchetTest.php:49, 59`) | **Confirm**, subject to the ratchet's RED/GREEN in slice 4.1 |
+| **G2a** | Persist importer and cited part through migration 500500 as designed in §D (Rev 2.2): nullable columns + the **never-NULL** all-or-nothing CHECK with the ASCII class as a **standard string in a nowdoc (never an E-string)** + the INSERT requirement (state checked first) and the exact UPDATE immutability in the trigger; **no `NOT VALID`, no `coalesce`**; the R21-6 wording rule; the legacy-row test with shape assertions; the character matrix at [CHECK]; all six partial-NULL cases at CHECK level (23514 + `org_import_runs_inputs`, **bound parameters, one transaction per case, never `E'…'`**, M3) and every trigger-path case pinned to **P0001 + message** | **Yes, as a design decision** (Rev 2.2 independently verified: no defect; M3 answered in Rev 2.3). Its PostgreSQL behaviour stays **unverified until slice 4.3's real RED/GREEN**, which is mandatory; a contradiction is a stop condition (§H) |
+| **G2b** | The disclosed Step 3 contract extension: `ImportRunStore::open` / `ImportRunLifecycle::open` take `RunInputs`, which **validates itself with `RunInputs::isRunInputValue`, the single PHP home of the rule** (S4R-5, R21-1); `ImportRunRecord` unchanged, **limitation documented** (S4R-12); **the Step 3 test edits listed in §G "Step 3 regression" and no others** (R21-3; 21 test call sites plus `FakeImportRunStore::open`, M1); no change to `protect`, `underLock`, `end`, `interruptStale` or the lock; plus the one-argument S5S3F-6 fix, **declared GREEN at once and verified by the diff** (S4R-9) | **Yes** |
+| **G3** | On pass, Step 4 opens no `running` run; the handover (i)–(iv) of §C | **Yes** |
+| **G4** | Sequential reads with early stop; exceptions propagate, nothing recorded; an unlisted reason fails closed; the outcome and `CalendarRefusal` mappings are exhaustive, **pinned by the `cases()` tests of §G** (M2), with a `default` arm kept as a fail-closed safeguard that is unreachable by construction; lock loss → `ImportLockLost` | **Yes**, conditional on the `cases()` tests (M2) |
+| **G5** | A **well-formed** never-submitted package id → the lock path, `package-unknown`, unrecorded. A **malformed** id (not `^[A-Za-z0-9._-]{1,64}$`, checked through `RegisterPackage::isPackageId`) → command validation failure before the lock (Principal decision, 2026-12-02) | **Yes** |
 | **G6** (new, S4P-3) | Fixture: a test-only helper seeding attestations as Governance's own `seedAttestation` does (Domain `Resolution::record` + Governance store), confined to `tests/`, **with the named Governance doubles (`StubRecordingAuthority`, `InMemoryUnitsAsAt`), each attestation confirmed through the real C-1, and the fixture decided again at Step 5** (S4R-11) — a disclosed deviation from parent §8's "through Governance's commands". The alternative is `RecordResolutionHandler` (heavier set-up) | **(a), the test-only helper** |
-| **G7** (new, S4R-10) | Accept the disclosed deviation from parent §10's file list (§H: the listed new Application/Domain types, migration 500500 and the test helper), within the plan's intent (precedents D-461 S5S3-10, D-460 (a)) | **Accept** |
+| **G7** (S4R-10, corrected R21-4) | Accept the disclosed deviation from parent §10's file list (§H, corrected: the eight new Domain/Application/Ports types and migration 500500; `ExecuteAttestedImport` and the test helper are within §10), with the edits to accepted files listed separately (Step 3 files under D-461 S5S3-10; `RegisterPackage`). Every slice depends on G7 | **Accept** |
 
 **Accepted constraints:** Q-S5-10 (a) blocks a disagreeing package for good (caveat C); lock-key collisions only refuse; "Found is not authority" (C-2 is S-4's concern in Step 5).
 
-**Implementation risks:** the fixture's realism versus Governance's command path (G6); day-conversion correctness; the ratchet count; the legacy-row simulation.
+**Implementation risks:** the fixture's realism versus Governance's command path (G6); day-conversion correctness; the ratchet count; the legacy-row simulation; **PostgreSQL's ARE escape reading, documented but not yet executed** (R21-1; first proved by the [CHECK] matrix, a stop condition if contradicted); **the BEFORE-trigger/constraint ordering, likewise documented but not executed** (Rev 2.3 stop condition).
 
-**Observations carried, not implemented:** S5S3-13, S5S3-11, S5S3F-4, S5S4-3 … 5, PBDIGIT-439, the assertion-count variance; S5S3F-6 unless G2b includes its fix.
+**Observations carried, not implemented:** S5S3-13, S5S3-11, S5S3F-4, S5S4-3 … 5, PBDIGIT-439, the assertion-count variance; S5S3F-6 unless G2b includes its fix; **the package/row/snapshot id pattern repeated in `RegisterPackage`, `ValidationSnapshot`, `ImportIdentifiers` and migration 500300** (identical today; consolidation outside Step 4); the database's behaviour for a bound interior NUL (not verified; PHP refuses first).
 
 ## K. Git and worktree
 - Continue in `../nrna1-s5`. Check concurrent activity per slice.
@@ -354,4 +476,24 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 - evidence 18 onward;
 - the story, DEVELOPMENT-STATUS, roadmap, TODO view, `.claude/CONTEXT-publicdigit.md` and the session log.
 
-**Approval gate:** the Principal decides G1, G2a, G2b and G3–G7 on this Rev 2.1, optionally after a re-review limited to the sections Rev 2.1 changed (§C notes, §D, §F, §G, §H deviation, §J). Only then is slice 4.1 implemented, test-first.
+**Approval gate (history):** Rev 2.3 was prepared as a candidate. Rev 2.2 had been independently verified (fourth review, ACCEPT WITH CONDITIONS); Rev 2.3 answers its conditions.
+
+**Approval (D-473, the Principal, 2026-12-02): Rev 2.3 APPROVED.** Gate decisions:
+
+| Gate | Decision | Condition or boundary |
+|---|---|---|
+| G1 | ACCEPT | the ratchet must prove the +7 entries in slice 4.1 |
+| G2a | ACCEPT AS DESIGN | real-PostgreSQL RED/GREEN is mandatory in slice 4.3 |
+| G2b | ACCEPT | only the listed Step 3 contract, call-site and test changes and the S5S3F-6 fix |
+| G3 | ACCEPT | no running run on a passing pre-check; the same-lock handover preserved |
+| G4 | ACCEPT CONDITIONALLY | the `cases()` exhaustiveness tests with pinned counts are mandatory |
+| G5 | ACCEPT | malformed ids refused before the lock; well-formed unknown ids take the lock path |
+| G6 | ACCEPT option (a) | the test-only helper with every stated restriction |
+| G7 | ACCEPT | only the eight enumerated new types and migration 500500, plus the disclosed accepted-file edits |
+
+**Authorised: slice 4.1 only**, test-first. Slices 4.2–4.5, Step 5, merge, push, production migration and deployment are **not** authorised; completing 4.1 does not authorise 4.2. The conditions are decisions, not verified implementation evidence.
+
+## Progress
+- [x] Rev 2.3 approved; gates decided (D-473).
+- [ ] Slice 4.1 (authorised).
+- [ ] Slices 4.2–4.5 (not authorised).
