@@ -63,3 +63,7 @@ As HANDOVER-S0651 §3. For C193: receive the report → save it with `save_handb
 ## 7. Files and rules
 
 As HANDOVER-S0651 §7: the never-open list; no git history beyond `git rev-parse --short HEAD`; own paths only, staged by name; neutral commit subjects ending "(no story applies)", with the co-author line; START-TIMES.tsv and the shared session log stay uncommitted. Hand-backs are saved verbatim with `tmp/tools/save_handback.py`. The reading tool's warning "started but not closed: S0155" (2026-10-24, another session) persists; S0155 was never opened. `00-access/` and the decision record were not opened in this span.
+
+## 8. Addendum after the Principal's decision (2026-12-02)
+
+The Principal decided ("C193 Resumption and S0651–S0684 Consolidation Preparation"): a fresh reviewer repeats C193's steps 1 and 2; the interrupted execution is not a review. Done: addendum `review/C193-S0683-S0684/BRIEF-W2-ADDENDUM.md` (`5aa0bf3cf`); W2 inventory (`2084cdc2b`); W2 report, 15 findings (1 high), all accepted after verification; **C193 settled** (`1d47e11ff`). All windows C186–C193 are now settled. The proposed consolidation commission is `manuscript/review/CONSOLIDATION-S0651-S0684-PROPOSED-COMMISSION.md`, for the Principal's decision; the consolidation is **not** started, and S0685 is not to be read. §1's C193 row and §2's "C193 is not" are superseded by this addendum (left as written, historical).
