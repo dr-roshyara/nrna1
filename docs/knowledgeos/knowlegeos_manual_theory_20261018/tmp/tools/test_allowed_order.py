@@ -41,5 +41,74 @@ class AllowedOrder(unittest.TestCase):
         self.assertEqual(before, after)
 
 
+EXCL_TSV = W / 'EXCLUDED-CORPUS.tsv'
+ALLOWED_TSV = W.parent / 'knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv'
+KERNEL = ('docs/knowledgeos/reviews/kernel/session1/', 'docs/knowledgeos/reviews/kernel/session2/')
+
+
+def read_ids():
+    import csv
+    rows = list(csv.reader(open(W / 'tmp/corpus-reading/READ-LOG-CHRONO-20261018.tsv', encoding='utf-8'), delimiter='\t'))
+    return {r[1] for r in rows[1:] if len(r) > 1}
+
+
+class Excluded(unittest.TestCase):
+    """The Principal, 2026-12-02 (addenda 14:21:39Z and 14:31:02Z): unread kernel session1/session2 entries are
+    excluded from reading through EXCLUDED-CORPUS.tsv in the lane; CORPUS-ALLOWED.tsv is not edited."""
+
+    def test_file_lists_exactly_the_unread_kernel_entries(self):
+        excl = ao.load_excluded(EXCL_TSV)
+        kernel = {r['path']: r['source_id'] for r in INDEX if r['path'].startswith(KERNEL)}
+        unread = {p for p, s in kernel.items() if s not in read_ids()}
+        self.assertEqual(len(kernel), 111)
+        self.assertEqual(len(unread), 63)
+        self.assertEqual(excl, unread)
+
+    def test_rows_match_index_and_cite_the_decision(self):
+        import csv
+        rows = list(csv.DictReader(open(EXCL_TSV, encoding='utf-8'), delimiter='\t'))
+        path_of = {r['source_id']: r['path'] for r in INDEX}
+        for r in rows:
+            self.assertEqual(path_of[r['source_id']], r['path'], r['source_id'])
+            self.assertIn(r['path'], ALLOWED, r['source_id'])
+            self.assertIn('14:21:39Z', r['decision'])
+
+    def test_no_read_source_is_excluded(self):
+        sid = {r['path']: r['source_id'] for r in INDEX}
+        self.assertFalse({sid[p] for p in ao.load_excluded(EXCL_TSV)} & read_ids())
+
+    def test_missing_file_excludes_nothing(self):
+        self.assertEqual(ao.load_excluded(W / 'no-such-file.tsv'), set())
+
+    def test_allowed_list_not_edited(self):
+        r = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', str(ALLOWED_TSV)], cwd=W)
+        self.assertEqual(r.returncode, 0)
+
+    def test_position_skips_excluded(self):
+        r = subprocess.run([sys.executable, '-I', str(HERE / 'close_source.py'), '--position'],
+                           capture_output=True, text=True)
+        self.assertIn('next in order: S0651', r.stdout)
+        self.assertIn('excluded: S0648, S0649, S0650', r.stdout)
+
+    def test_start_refuses_excluded_and_writes_nothing(self):
+        before = STARTS.read_bytes() if STARTS.exists() else b''
+        r = subprocess.run([sys.executable, '-I', str(HERE / 'close_source.py'), '--start', 'S0648'],
+                           capture_output=True, text=True)
+        if r.returncode == 0:                  # not refused: undo the start row the real tool just wrote, then fail
+            STARTS.write_bytes(before)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('EXCLUDED', r.stderr + r.stdout)
+        self.assertEqual(before, STARTS.read_bytes() if STARTS.exists() else b'')
+
+    def test_window_briefs_refuses_excluded(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:              # outside the repository; removed afterwards
+            r = subprocess.run([sys.executable, '-I', str(HERE / 'window_briefs.py'), '--window', 'C999',
+                                '--sources', 'S0648', '--section', '08.179', '--step', '1',
+                                '--out-dir', tmp + '/out', '--review-dir', tmp], capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('EXCLUDED', r.stderr + r.stdout)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

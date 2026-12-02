@@ -36,6 +36,8 @@ Usage:
 --review-dir: where the window folders are read (default 06-theory/manuscript/review/; for tests).
 Prints, for each written file, its path and the derived values, so a reader can check them."""
 import argparse, datetime, pathlib, re, subprocess, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))   # python3 -I does not add the script's folder
+import allowed_order
 
 W = pathlib.Path(__file__).resolve().parents[2]          # the lane root
 REPO = W.parents[2]                                       # the repository root
@@ -268,6 +270,10 @@ def main():
     win = f'C{n}'
     sids = [s.strip() for s in a.sources.split(',') if s.strip()]
     paths = allowed_paths()
+    excluded = allowed_order.load_excluded(W / 'EXCLUDED-CORPUS.tsv')   # the Principal, 2026-12-02
+    excl = [s for s in sids if s in paths and paths[s] in excluded]
+    if excl:
+        die(f'EXCLUDED by the Principal (EXCLUDED-CORPUS.tsv): {", ".join(excl)}')
     missing = [s for s in sids if s not in paths]
     if missing:
         die(f'not on the allowed list: {", ".join(missing)}')

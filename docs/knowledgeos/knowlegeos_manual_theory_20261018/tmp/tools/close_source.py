@@ -4,6 +4,7 @@
   * full / skim       accepted ONLY for the next ALLOWED source in index order after the reading position;
   * allowed list      --start refuses a source not on CORPUS-ALLOWED.tsv; non-allowed index entries are skipped,
                       never 'next' (the Principal, 2026-10-25, after the S0155 incident; allowed_order.py);
+  * excluded          a source on the lane's EXCLUDED-CORPUS.tsv counts as not allowed (the Principal, 2026-12-02);
   * branch-consult    requires --passages; never moves the reading position;
   * reading position  = the furthest full/skim row after the last RESTART marker in the read log;
   * quotes            every "…" [Snnnn Lnn] quote in the manuscript must match the source (meaning-level);
@@ -40,6 +41,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))   # python3 -I 
 import consolidation_gate
 import allowed_order
 ALLOWED = allowed_order.load_allowed(W.parent / 'knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv')
+# Excluded by the Principal (2026-12-02, decision record addenda 14:21:39Z and 14:31:02Z): on the allowed list but
+# never started, never 'next'; the allowed list itself is not edited.
+EXCLUDED = allowed_order.load_excluded(W / 'EXCLUDED-CORPUS.tsv')
+ALLOWED = ALLOWED - EXCLUDED
 # The allowed list's sha256 and disk status per path (the Principal, 2026-11-03, after C107's S0386: a source whose
 # listed status is not "match", or whose disk bytes differ from the listed sha256, is flagged at --start and refused
 # at closing unless --disk-deviation "<ruling>" names the Principal's ruling on it).
@@ -105,8 +110,11 @@ def utcnow():
 if sys.argv[1:] == ['--position']:
     pos, read, consulted, scans = counts()
     nxt, skipped = allowed_order.next_allowed(INDEX, pos, ALLOWED)
+    excl = [s for s in skipped if PATH[s] in EXCLUDED]
+    other = [s for s in skipped if PATH[s] not in EXCLUDED]
     print(f'reading position: {INDEX[pos]["source_id"] if pos >= 0 else "none"}; next in order: {nxt}'
-          + (f' (skipped, not on the allowed list: {", ".join(skipped)})' if skipped else ''))
+          + (f' (skipped, not on the allowed list: {", ".join(other)})' if other else '')
+          + (f' (skipped, excluded: {", ".join(excl)}; EXCLUDED-CORPUS.tsv)' if excl else ''))
     print(f'read in order (full/skim): {len(read)}; consulted in branches only: {len([c for c in consulted if c not in read])} {consulted}; scans: {scans}')
     _, rows, lr = reading_position()
     due, gate_msg = consolidation_gate.check(rows, lr, REVIEW, ORDER)
@@ -151,6 +159,9 @@ def open_reads():
 if sys.argv[1:2] == ['--start']:
     sid = sys.argv[2]
     assert sid in ORDER, f'unknown source {sid}'
+    if PATH[sid] in EXCLUDED:
+        sys.exit(f'REFUSED: {sid} ({PATH[sid]}) is EXCLUDED by the Principal (EXCLUDED-CORPUS.tsv); '
+                 f'do not open it (no start recorded)')
     if PATH[sid] not in ALLOWED:
         sys.exit(f'REFUSED: {sid} ({PATH[sid]}) is NOT on the allowed list; do not open it (no start recorded)')
     _lsha, _ldisk = LISTED.get(PATH[sid], ('', ''))
@@ -222,7 +233,8 @@ if depth == 'branch-consult':
 row = next(r for r in INDEX if r['source_id'] == sid)
 path = row['path']
 if path not in ALLOWED:                                              # exact path match (was a substring test)
-    errors.append(f'{path} NOT on the allowed list')
+    errors.append(f'{path} EXCLUDED by the Principal (EXCLUDED-CORPUS.tsv)' if path in EXCLUDED
+                  else f'{path} NOT on the allowed list')
     data = b''
 else:
     data = (REPO / path).read_bytes()
