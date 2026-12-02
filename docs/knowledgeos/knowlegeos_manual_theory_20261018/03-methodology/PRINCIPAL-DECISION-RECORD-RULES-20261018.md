@@ -1828,3 +1828,7 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 ## Addendum 2026-12-02T15:10:52Z: the open point on the decision record closed; no note to the Professor (recorded by the Governance Engineer)
 - **Principal (verbatim):** "i havent opened it but i have already informed you what I provided to professor. professor is still working"
 - **Recorded:** the Principal gave the Professor only the prompt. The Professor's line "authorised in the decision record" matches the prompt's own item 1 ("I have reviewed and authorise the findings"; "decision record, addendum …"); there is no evidence the Professor opened the decision record. The open point [U] of addendum 15:06:20Z is closed on that basis. The GE's draft note (do not open the decision record; stop before reviewers until the copy is checked) is **not sent**: the Professor is working, and the prompt's item 2 already says the Governance Engineer builds and verifies the copy.
+
+## Addendum 2026-12-02T15:18:00Z: the copy confirmation sent to the Professor (recorded by the Governance Engineer)
+- **Principal (verbatim):** "sent . what is the professor doing , explain me in business language"
+- **Recorded:** the Principal sent the GE's confirmation of the frozen copy (`b601e575f`); the Professor may start the eight reviewers and the integration.
