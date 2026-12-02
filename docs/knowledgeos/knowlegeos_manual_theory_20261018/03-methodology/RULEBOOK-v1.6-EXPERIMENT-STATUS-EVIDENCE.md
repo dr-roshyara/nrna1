@@ -58,3 +58,12 @@ The next spans and consolidations after that approval were S0597–S0621 and S06
 Copy-ready, if the proposals are accepted:
 
 > X-1: running under v1.5 by my Q9; I decide its continuation into v1.6 at approval. X-2: running in form under v1.5; it ends when v1.6 is activated. X-3: its approved run of two consolidations (S0597–S0621, S0622–S0647) has ended; it does not run at the S0651 span's consolidation; its classes remain as §10 codes only.
+
+## 6. Decided 2026-12-02T22:19:11Z
+
+The Principal decided the statuses (decision record, addendum 2026-12-02T22:19:11Z, §1), on the records above:
+- **X-1:** running under v1.5, as established by Q9; its continuation under v1.6 is decided at the approval stage.
+- **X-2:** ended as an experiment. Its column continues to be filled as v1.5 working practice until v1.6 takes over; entries from the S0651 span onward are not X-2 experiment evidence. This resolves the GE's disagreement in §3: the experiment has ended, the practice has not.
+- **X-3:** ended after its two approved consolidations; its classes remain only as §10 measurement codes.
+
+The sections above stay as the evidence the decision was taken on.

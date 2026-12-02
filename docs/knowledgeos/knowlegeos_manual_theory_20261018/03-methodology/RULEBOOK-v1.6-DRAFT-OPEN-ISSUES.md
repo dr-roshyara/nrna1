@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Updated again in the second correction round** (decision addendum 2026-12-02T21:33:47Z; §1 and §3 revised, §5 added). Earlier: **updated in the correction round** (decision addendum 2026-12-02T21:06:50Z: D1–D7, correction round and a focused follow-up review). **For the follow-up review, not for approval.** The first version (with the draft, `1875542cf`) was assessed by the two independent reviews; their answers are in `RULEBOOK-v1.6-REVIEW-LANE.md` §4 and `RULEBOOK-v1.6-REVIEW-THEORY.md` §4, and their closure is in `RULEBOOK-v1.6-CORRECTION-REPORT.md` |
+| Status | **Updated in the third correction round** (decision 2026-12-02T22:19:11Z with its addendum; §6 added; the matrix now has 12 extended rows, X-1 included). Earlier: **updated again in the second correction round** (decision addendum 2026-12-02T21:33:47Z; §1 and §3 revised, §5 added). Earlier: **updated in the correction round** (decision addendum 2026-12-02T21:06:50Z: D1–D7, correction round and a focused follow-up review). **For the follow-up review, not for approval.** The first version (with the draft, `1875542cf`) was assessed by the two independent reviews; their answers are in `RULEBOOK-v1.6-REVIEW-LANE.md` §4 and `RULEBOOK-v1.6-REVIEW-THEORY.md` §4, and their closure is in `RULEBOOK-v1.6-CORRECTION-REPORT.md` |
 | Belongs to | `RULEBOOK-v1.6-DRAFT.md` · `RULEBOOK-v1.6-TRACEABILITY.tsv` (207 rows: all 174 v1.5 rows carried, of which 6 modified and 11 extended; 8 header rows; 20 binding rows; 2 experiments; 3 deferred) · checks `check_rulebook_v16_draft.py` (V1–V26) and `check_rulebook_v16_correction.py` (K1–K33), each written before the text they test |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[U]** not established |
 
@@ -46,3 +46,13 @@ Decision §4 orders a focused adversarial re-review of the corrected provisions 
 - **Coding validation:** the GE prepared the stripped set but coded nothing; no pass threshold is set by the GE; a rule defect it exposes is reported, not re-fitted to the same set.
 - **The verifier positions are untested** in use; §10's settlement-verification measure will show their yield.
 - **Coding validation result** (`RULEBOOK-v1.6-CODING-VALIDATION.md`): the rules can be applied, but location, consequence and the reconstruction-miss fields are not yet validated, and three fields could not be tested by this set. Accept as written, or correct and test again on a new set: the Principal's decision. [I]
+
+## 6. The third correction round (decision 2026-12-02T22:19:11Z)
+
+- **Decided limitations stay limits** (decision §6): workload unmeasured; B-01 unmeasured; Part A's acceptance design open; one model family for every reviewer, coder and verifier. None is validation.
+- **The §10 coding test is pending.** The codes are corrected by definition (decision §2: NEW-3, NEW-7 and the gaps both coders found). They are tested blind on the findings of the S0651 span's consolidation, which do not exist yet; severity is coded under A6 there. v1.6 is not approved before that test is reported (decision §2; addendum §1, second submission).
+- **A6 stays proposed** until that test is reported; it has not been tested (decision §3).
+- **Due at the X-4 and X-5 approval lines, not corrected now** (decision §4): **NEW-1** (X-5's groups are not exhaustive, and a claim with different verdicts against several homes has no rule); **NEW-2** (X-4's "material" may exclude newly discovered knowledge); **NEW-14** (X-4's normaliser role and the decider of "incremental yield" unassigned).
+- **The owners added under NEW-4 are the GE's reading of the rules' own role statements** [I]: each names who the rule text makes responsible; none creates a role. The verifier is asked to check them.
+- **Unresolved coding differences have no decider by design** (NEW-3): the decision requires them to be reported explicitly; a field whose unresolved share the Principal judges too large is revised.
+- **Verification:** one fresh independent verifier for this round. Whatever it rejects or leaves open goes to the Principal; the GE commissions no second verifier and closes nothing (addendum §2).

@@ -39,9 +39,10 @@ cr2 = (M / "RULEBOOK-v1.6-CORRECTION-REPORT-2.md").read_text(encoding="utf-8")
 cm = (M / "RULEBOOK-v1.6-FOLLOW-UP-CLOSURE-MATRIX.md").read_text(encoding="utf-8")
 ck("Z9", "NEW-4" in cr2 and re.search(r"^\| L2 N20 \|.*NEW-4", cm, re.M),
    "the false closure claim is marked as an erratum in place (CR-2; closure matrix L2 N20)")
-d = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
+# Z10 pinned to the package period (94daf9c60 to e8d81af65): the third round (decision 2026-12-02T22:19:11Z) is authorised to change them.
+d = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "e8d81af65", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
                     "RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md", "RULEBOOK-v1.5.md",
-                    "REVIEWER-INSTRUCTIONS.md", "RULEBOOK-v1.6-VERIFICATION-2.md"], cwd=M)
+                    "REVIEWER-INSTRUCTIONS.md"], cwd=M)  # verification 2 is held by its sha256 (W7); it was untracked at 94daf9c60
 ck("Z10", d.returncode == 0, "draft, matrix, amendments, v1.5 and reviewer instructions unchanged since the verified version")
 for cid, ok, label in R:
     print(("PASS" if ok else "FAIL"), cid, label)

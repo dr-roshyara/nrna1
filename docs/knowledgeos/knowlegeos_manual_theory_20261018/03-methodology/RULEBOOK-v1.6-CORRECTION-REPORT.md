@@ -32,7 +32,7 @@ The original findings stay in their reports.
 
 | ID | Finding (short) | Status | Where, or why not |
 |---|---|---|---|
-| L-1 | window verifier is X-2's failed position | closed | §6.5 control 2: a separate, pre-commit verifier; §13 X-2 note states that the step-2 checks failed; §10 measure |
+| L-1 | window verifier is X-2's failed position | closed | §6.5 control 2: a separate, pre-commit verifier; §13 X-2 note states that the step-2 checks failed *(erratum, `RULEBOOK-v1.6-VERIFICATION-2.md` NEW-10, confirmed [V]: "failed" overstates the evidence. The note now says the step-2 checks did not stop the defects, from one inferential item; the finding's own wording is the reviewer's and stays)*; §10 measure |
 | L-2 | no verifier for most settlement types | closed | §6.5: a verifier named for each of five types; §2 step 9 reconciled ("not the verification") |
 | L-3 | change-record fields and pre-commit gate lost | closed | §6.5 control 1: phrase read, qualifier carried or why not, mandatory note, corrected or withdrawn before commit |
 | L-4 | independence only "other than the editor" | closed | §6.5: also other than the author of adopted wording; origin-of-wording field; the "reviewer's wording is a proposal" rule carried |
@@ -60,7 +60,7 @@ The original findings stay in their reports.
 | L-26 | matrix names `00-access/` files | closed in part | The citations are not moved (disputed in part: a path discloses no content; v1.5 §7). The D-T2 point is recorded for the next test consolidation (open issues §1.6) |
 | L-27 | checks lexical | closed | K25 anchors, K26 order, K27 content probes, K10 boundary-rule count |
 | L-28 | binding text depends on X-3 | closed | §10 codes (D5) |
-| T-1 | window verifier failed under X-2; reason omitted | closed | as L-1 |
+| T-1 | window verifier failed under X-2; reason omitted | closed | as L-1 *(erratum NEW-10: as at L-1; the finding's wording is the reviewer's)* |
 | T-2 | consolidation verifier unspecified | closed | as L-2 |
 | T-3 | self-check optional; pre-commit duty lost | closed | as L-3 |
 | T-4 | no measure once X-2 ends | closed | §10 settlement-edit fidelity |

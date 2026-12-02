@@ -20,7 +20,7 @@ The rule is added under **Severity** in `REVIEWER-INSTRUCTIONS.md`, after the th
 > - **Where both seem to fit,** the reviewer gives the reason for each and states the one it chooses. There is no default to either grade. The integration review confirms or corrects the grade, with its reason.
 > - **Coding:** the reviewer who raises the finding codes its severity. Where severity enters a reported figure, a second coder codes it blind, as Rulebook §10 sets out for every coded field.
 
-*Basis [I]:* the rule uses only the terms of the existing definitions of high and normal. Whether it reproduces past grading is not measured [U]. The coding validation of the second correction round codes severity with two coders and reports their agreement.
+*Basis [I]:* the rule uses only the terms of the existing definitions of high and normal. Whether it reproduces past grading is not measured [U]. *(corrected 2026-12-02T22:19:11Z)* **A6 has not been tested.** In the second correction round's coding validation both coders coded severity without A6, which was only proposed, so that validation is no evidence for or against A6. Its first test is the coding test on the S0651 consolidation's findings, where both coders code severity under A6 (decision 2026-12-02T22:19:11Z, §2); until that test is reported, A6 stays proposed (§3).
 
 ## A7. Duties added by Rulebook v1.6 (to be drafted at synchronisation)
 
@@ -31,4 +31,6 @@ These duties are named here so that synchronisation does not miss them; their wo
 - the coding rules for any reviewer who codes findings (§10);
 - the commissions of X-4 and X-5, with their confirming reviewers, if their approval lines are ever issued;
 - the second coder's procedure (§10: stripped finding texts, agreement before reconciliation) *(added 2026-12-02T21:33:47Z)*;
-- the settlement verifier's judgement on non-edit dispositions (§6.5) *(added 2026-12-02T21:33:47Z)*.
+- the settlement verifier's judgement on non-edit dispositions (§6.5) *(added 2026-12-02T21:33:47Z)*;
+- the raising reviewer records in each finding the duty or check under which it found it, the Part B qualifier step included (§10, detected by) *(added 2026-12-02T22:19:11Z)*;
+- the reviewer checks for perspective claims: a result described as "verified" or "proved" by the Professor's own perspective or checks is a finding (§6.4 checklist) *(added 2026-12-02T22:19:11Z)*.

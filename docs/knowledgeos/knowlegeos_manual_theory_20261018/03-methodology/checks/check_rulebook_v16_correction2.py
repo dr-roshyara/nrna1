@@ -85,7 +85,9 @@ ck("M3", all(k in S65 for k in ["agreed in part", "index row", "map line", "summ
 ck("M4", "not a reviewer of the same scope" in S65 and "Governance Engineer commissions" in S65
    and "confirms its access" in S65 and "step-2 reviewer is neither" not in S65,
    "§6.5: one independence principle for every type; GE commissions and confirms access")
-ck("M5", all(k in S65 for k in ["complete inventory", "source section", "home claim whole", "rejected", "R3", "surfaced", "never proof"]),
+# M5, M21, M23 superseded in part by the decision 2026-12-02T22:19:11Z (third round): "source section" was NEW-12's defect
+# (now "read whole"); the experiment statuses are decided (§1); X-2 has ended as an experiment. The parts kept are unchanged.
+ck("M5", all(k in S65 for k in ["complete inventory", "read whole", "home claim whole", "rejected", "R3", "surfaced", "never proof"]),
    "§6.5: verifier inputs: inventory, source and home in context, rejected findings, R3 and surfaced sites; citations never proof")
 ck("M6", all(k in S65 for k in ["second verifier", "withdrawn", "put to the Principal", "no third verifier"]),
    "§6.5: a corrected edit is re-verified once; then withdrawn or to the Principal")
@@ -126,12 +128,12 @@ ck("M20", X5 and all(k in X5 for k in ["cannot show", "refinement", "restatement
    "§13 X-5: disjoint groups by final verdict, claims without a home sampled, missed-home group not a yield group")
 
 # Theme F
-ck("M21", "approval decision" in S13 and "first v1.6 consolidation" in S13 and "X-1" in S13,
+ck("M21", "decided 2026-12-02T22:19:11Z" in S13 and "first v1.6 consolidation" in S13 and "X-1" in S13,
    "§13: one status rule for X-1–X-3 in the approval decision; new baseline named; X-1 comparison rule")
 x1 = block(r"- \*\*X-1, a fresh Professor session", r"\n- \*\*X-2")
 ck("M22", DC2 in x1 and "Q9" in x1, "§13 X-1: v1.6 note on its run and status")
 x2 = block(r"  - \*\(v1.6: RQ-01\)\*(?: \*\([^)]*\)\*)? \*\*X-2", r"\n- \*\*X-3")
-ck("M23", x2 and "continues" in x2 and "both failed" not in D, "§13 X-2: runs in form under v1.5 until activation; no overstated 'failed'")
+ck("M23", x2 and "ended as an experiment" in x2 and "both failed" not in D, "§13 X-2: runs in form under v1.5 until activation; no overstated 'failed'")
 
 # implementation evidence, role, Part A
 ck("M24", re.search(r"labelled \*\*Int\*\*.{0,40}feasibility", line_with("- **Implementation knowledge**")),
