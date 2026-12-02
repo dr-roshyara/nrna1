@@ -14,14 +14,14 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 
 | ID | Original marking | Operative clause (curator's original) | Principal's criticality decision | Principal's completeness decision | Reason / evidence | Required change |
 |---|---|---|---|---|---|---|
-| D-75 | critical | partial | PENDING | PENDING | | |
+| D-75 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTABLE** | two clauses from D-75's own row (l.670); XD-3 act, §2 (3) and C-1 … C-5 stay by reference | none |
 | D-101 | critical | yes | PENDING | PENDING | | |
 | D-102 | by reference | n/a | PENDING | PENDING | | |
 | D-103 | critical | yes | PENDING | PENDING | | |
 | D-148 | critical | yes | PENDING | PENDING | | |
 | D-179 | by reference | n/a | PENDING | PENDING | | |
 | D-233 | critical | yes | PENDING | PENDING | | |
-| D-239 | critical | yes | PENDING | PENDING | | |
+| D-239 | critical | yes | **CRITICAL** | **PARTIAL → ADD PORT CLAUSE** | production ownership needs the port to be intelligible; port clause verbatim, D-239 row l.1677 only | add 'Membership defines and owns a consumer-side port `OrganisationCalendar`' |
 | D-278 | by reference | n/a | PENDING | PENDING | | |
 | D-280 | critical | yes | PENDING | PENDING | | |
 | D-288 | critical | yes | PENDING | PENDING | | |
@@ -35,9 +35,9 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-373 | critical | yes | PENDING | PENDING | | |
 | D-374 | critical | yes | PENDING | PENDING | | |
 | D-375 | by reference | n/a | PENDING | PENDING | | |
-| D-376 | critical | partial | PENDING | PENDING | | |
+| D-376 | critical | partial | **CRITICAL** | **OPTION (b)** | clause 1 contradicted D-433 Q-1; clause 2 ambiguous next to D-433/D-381 | extract = ownership clause only; record the lost platform-contact/registrar-record protection as a limitation (D-369's row names D-193 R-B; its delivered clauses do not) |
 | D-377 | critical | yes | PENDING | PENDING | | |
-| D-378 | critical | yes | PENDING | PENDING | | |
+| D-378 | critical | yes | **CRITICAL** | **ADD QUALIFIER** | the qualifier makes the restriction's temporary scope explicit; EP-01's current status is unknown and is recorded as such | add 'This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):'; keep the atomic-refusal clause |
 | D-379 | critical | yes | PENDING | PENDING | | |
 | D-381 | critical | yes | PENDING | PENDING | | |
 | D-388 | critical | yes | PENDING | PENDING | | |
@@ -51,7 +51,7 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-426 | critical | yes | PENDING | PENDING | | |
 | D-433 | critical | partial | PENDING | PENDING | | |
 | D-446 | critical | partial | PENDING | PENDING | | |
-| D-447 | critical | yes | PENDING | PENDING | | |
+| D-447 | critical | yes | **CRITICAL** | **YES** | D-446 alone leaves the registrar-number question open (S3I-8); D-447 decides it | none |
 | D-452 | critical | partial | PENDING | PENDING | | |
 | D-453 | by reference | n/a | PENDING | PENDING | | |
 
@@ -94,3 +94,54 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 - **D-239: first assessment "yes" was wrong.** The delivered clause "Organisation (S4) owns the production implementation, because it owns the organisation's own settings." has no referent: the port it implements is named only in the preceding line. Now: **retain critical; completeness partial → add "Membership defines and owns a consumer-side port `OrganisationCalendar`"** (2 clauses).
 - **D-75: provenance clarified.** The optional third clause is from D-75's own row, not from the XD-3 act. The act's further content (§2 (3) "No ordinary business context may query that relationship"; C-1 … C-5) stays by reference and is not mixed into D-75's extract.
 - **D-376: the retained clause 2 is ambiguous** next to D-433 Q-1 (Governance's query asks whether a PersonRef is the *recorded* founding registrar). Options are presented to the Principal; no recommendation is final.
+
+
+### Batch 1 — PRINCIPAL DECISIONS (2026-12-02)
+**Source:** the Principal relayed the Principal DDD Architect's "EKS-118 — Principal decisions for E-3 Batch 1" with "I follow the writing" (the Principal's standing form of adoption). Quoted, items 1–5:
+> 1. D-75 — CRITICAL; completeness PARTIAL ACCEPTABLE. Retain the two clauses from D-75's own row. Keep the separate XD-3 act, §2(3), and C-1 to C-5 by reference. Do not mix their wording into D-75's extract.
+> 2. D-378 — CRITICAL; ADD QUALIFIER. Retain the EP-01 restriction, including the qualifier that it is pending a correction or challenge procedure and is not a permanent domain invariant. Preserve the atomic-refusal requirement. Record that the current EP-01 status is unknown; do not infer that it remains active.
+> 3. D-447 — CRITICAL; COMPLETENESS YES. Retain D-447 as a distinct critical decision. D-446 alone does not resolve the founding registrar number question, as evidenced by S3I-8.
+> 4. D-239 — CRITICAL; ADD PORT CLAUSE. Retain the production implementation ownership clause and add the Membership-owned consumer-side `OrganisationCalendar` port clause. Before applying the change, verify and record that the proposed clause is verbatim from D-239's own source row.
+> 5. D-376 — CRITICAL; OPTION (b). Remove the misleading no Organisation → Governance dependency clause from the extract. Retain only the ownership clause: the authority to record calendar facts is an Organisation-owned application port, `CalendarAuthority`. Record the limitation that the explicit platform-contact/registrar-record protection is not included in this extract, and cross-reference the relevant D-369 material without overstating what its delivered clauses say.
+
+**Verification required by decision 4 — done:** "Membership defines and owns a consumer-side port `OrganisationCalendar`" is a substring of D-239's row (l.1677 at `94467bcbf`, `**` removed) and occurs in no other row.
+**Curator's factual note (not a decision):** the optional D-75 third clause was verified to be from D-75's own row (l.670); the decision not to add it stands.
+**Package:** NOT changed. The proposed diff is shown to the Principal; it is applied only at the authorised point in E-3. Batch 2 waits for the Principal's explicit authorisation.
+
+### Batch 1 — proposed package diff (NOT applied)
+Generated from the E-1 generator with the five decisions applied; the result parses (29 critical) and EKS-110 gives **69/69 VERBATIM** against `94467bcbf`. The committed package is unchanged (`082b0ec9…`). Applied only at the authorised point in E-3.
+
+```diff
+@@ -3,7 +3,7 @@
+-revision: 1 (E-1 candidate)
++revision: 2 (E-3 batch 1 decisions applied; proposed)
+@@ -235,9 +235,10 @@
++  - text: Membership defines and owns a consumer-side port `OrganisationCalendar`
+-  selection_basis: the ownership sentence; Membership's own prohibitions are left to the source. Selected by the AI curator (O-3); E-3 human selection
+-    review pending
++  selection_basis: the port and its production-implementation ownership (E-3 decision 4; port clause verified verbatim from this row only); Membership's
++    own prohibitions are left to the source. Selected by the AI curator (O-3); E-3 human selection review pending
+@@ -550,13 +551,15 @@
+-  criticality_justification: Critical for its standing prohibitions. Its 'no class under app/ implements it' was the gate that D-416 kept and
+-    that D-433 (Q-1) and D-452 then addressed (source-declared); the prohibitions below are not lifted by them.
+-  extract:
+-  - text: no Organisation → Governance dependency is introduced;
+-  - text: no Platform account, platform contact or registrar record is treated as authority.
+-  selection_basis: the two standing prohibitions; the EP-01 wiring text is left to the source because later rows changed it. Selected by the AI
+-    curator (O-3); E-3 human selection review pending
++  criticality_justification: 'Critical: the authority to record calendar facts is an Organisation-owned application port. D-433 (Q-1) later added
++    a Governance published query used by an Organisation Infrastructure adapter implementing it; Organisation''s Domain and Application import
++    nothing new (delivered by D-433).'
++  extract:
++  - text: the authority to record calendar facts is an Organisation-owned application port, `CalendarAuthority`
++  selection_basis: 'the ownership clause only (E-3 decision 5, option (b)). LIMITATION: the row''s protection ''no Platform account, platform
++    contact or registrar record is treated as authority'' is NOT delivered (read the source); D-369''s row also names D-193 R-B (platform contacts
++    carry no authority), but D-369''s delivered clauses do not state it. The EP-01 wiring text is left out because D-433 and D-452 changed it.
++    Selected by the AI curator (O-3); E-3 human selection review pending'
+@@ -602,9 +605,10 @@
++  - text: 'This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):'
+-  selection_basis: the restriction and how it is guaranteed; the label '(U-3)' precedes the first clause. Selected by the AI curator (O-3); E-3
+-    human selection review pending
++  selection_basis: the restriction, its EP-01 scope qualifier and how it is guaranteed (E-3 decision 2). EP-01's current status is unknown; the
++    rule is not presented as permanent. Selected by the AI curator (O-3); E-3 human selection review pending
+```
