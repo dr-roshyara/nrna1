@@ -79,4 +79,7 @@ check('R27 R-INT-01 grades each capability by its evidence (four grades)',
 check('R28 only demonstrated or supported capabilities may become mandatory v1.6 rules', 'mandatory' in ri and 'only' in ri)
 check('R29 R-INT-01 has stopping criteria', '**Stopping criteria' in ri)
 check('R30 R-INT-01 start needs the Principal\'s explicit authorisation', 'explicit authorisation' in ri)
+check('R31 register keeps three kinds of change apart and names the current operating basis',
+      all(k in t for k in ['**rulebook change**', '**operational clarification**', '**experimental hypothesis**',
+                           'v1.5 + reviewer instructions (A1–A5) + the Principal\'s clarification']))
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)
