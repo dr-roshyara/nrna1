@@ -9,7 +9,7 @@
 
 KnowledgeOS's method should be organised around one end-to-end activity: **an AI reconstructing the knowledge of each permitted source and integrating it into the theory**. Verification exists to show that reconstruction is faithful and correct; administration exists to make both traceable and governed. Today the rulebook is organised by v1.4's history (reading, writing, review, consolidation), and its rules are weighted toward verification and governance: in the v1.5 matrix, 5 live rules have source reconstruction and 5 integration as their primary concern, against about 30 for verification [V, matrix at the last count].
 
-**Three layers:** (1) **primary**, reconstruction and reasoning: understand, extract, relate, derive, find contradictions and contributions, place, integrate; (2) **supporting**, epistemic verification: fidelity, provenance, qualifiers, validity, placement; (3) **enabling**, administration and governance: windows, reviewers, commits, handovers, records, decisions.
+**Four capability layers** (refined 2026-12-02): (1) **intellectual**: understand sources, discover knowledge, reconstruct arguments, derive insights, identify relationships, develop theory; (2) **knowledge engineering**: organise, connect, compare, contextualise and integrate reconstructed knowledge into a coherent corpus; (3) **epistemic**: separate evidence from inference, test reasoning, identify uncertainty and contradictions, judge strength; (4) **infrastructure**: rules, reviewers, tools, records and procedures that make the other three reliable, traceable and continuous.
 
 **Boundary:** "autonomous" applies to reconstruction and reasoning only. Rules, normative questions, experiments and approvals stay with the Principal; independence and access rules are unchanged.
 
@@ -20,7 +20,14 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 3. **Gaps.** Which capabilities have no rule or practice behind them (for example, integration into several chapters, OQ-2; implicit knowledge; relations among a source's parts)?
 4. **Responsibilities.** Do extraction, reasoning and integration need separate methodological responsibilities (separate steps, outputs or reviewers), or one?
 5. **Evaluation.** How can reconstruction quality be evaluated without claiming completeness (OQ-1): planted omissions, X-3 miss classes, independent re-reconstruction of a sample, recall probes like O-16?
+7. **Iterative reconstruction.** Can the AI find what its own reconstruction missed (against the extraction list, the inventory, or a second pass), return to the source, revise and re-test, so that reconstruction corrects itself before review rather than only after it? What would show that a second pass adds knowledge rather than restatement?
 6. **Safe introduction.** How would such an architecture be introduced without losing a safeguard (each v1.5 safeguard keeps its responsibility unless evidence shows another rule now carries it)?
+
+## 2a. Where its results go
+
+- **Ideas about how the lane researches** (capabilities, responsibilities, evaluation) go to the method: a proposal for the rulebook, decided by the Principal.
+- **Ideas about what KnowledgeOS is** (for example, KnowledgeOS as an AI-driven reconstruction and theory-building system) belong in the book, as theory. They enter it the way all theory does: the Principal's ideas are recorded as testimony (`06-theory/PRINCIPAL-TESTIMONY.md`); the Professor develops them in a theory turn (Rulebook v1.5 §12b), labelled Ded, Int or Hyp against the corpus, reviewed, and placed in the book's chapters. Neither the Principal's, the adviser's nor the Governance Engineer's text enters the book directly: the book's integrity rests on every claim having a source or a labelled, reviewed argument.
+- Some results are both; the study says which part goes where.
 
 ## 3. Evidence it starts from
 
