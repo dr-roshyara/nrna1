@@ -73,5 +73,21 @@ reg = REG.read_text()
 check('M27 register: efficiency attached to RQ-11, not a new row', 'RQ-11' in reg and 'performer axis' in reg
       and not re.search(r'\| RQ-1[5-9] \|', reg))
 
+# Plan accepted with clarifications (addendum 2026-12-02T10:54:46Z)
+check('M28 decision addendum for the plan acceptance, instruction verbatim',
+      'evaluation plan accepted; cause attribution and system cost' in d
+      and INSTR in d.split('evaluation plan accepted; cause attribution and system cost', 1)[-1])
+check('M29 four causes of a failure', '## 5b.' in t and all(k in t for k in
+      ['method does not support', 'model did not execute', 'tool or infrastructure prevented', 'evidence is insufficient']))
+check('M30 causes mapped to the extraction plan §3 gap kinds, not a second taxonomy',
+      'normative gap' in t and 'execution gap' in t and 'verification gap' in t)
+check('M31 one case is not a general deficiency', 'one case does not establish' in t.lower())
+check('M32 phase 1 findings marked documentary and provisional', 'documentary, provisional' in t)
+check('M33 system level: every role and record in scope', all(k in t for k in
+      ['Professor', 'Principal\'s coordination', 'session context', 'cost displacement']))
+check('M34 net benefit conceptual, with quality reported apart and no single scalar',
+      'net benefit' in t and 'not a measured metric' in t and 'no single figure' in t)
+check('M35 administrative efficiency has one home (H); A points to it', 'A points to H' in t)
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Plan of the Governance Engineer, 2026-12-02**, on the Principal's mandate (decision record, addendum 2026-12-02T10:46:18Z; the adviser's text "Principal Mandate: Research and Evaluation of Rulebook v1.5 …", summarised there). Phase 1 may start; phases 2 and 3 wait for the evidence named in §4 |
+| Status | **Plan of the Governance Engineer, 2026-12-02; accepted by the Principal (addendum 2026-12-02T10:54:46Z)**, on the Principal's mandate (decision record, addendum 2026-12-02T10:46:18Z; the adviser's text "Principal Mandate: Research and Evaluation of Rulebook v1.5 …", summarised there). Phase 1 may start; phases 2 and 3 wait for the evidence named in §4 |
 | Question | Does v1.5 give the Professor an adequate method to discover, understand, connect, analyse and derive, and integrate the defensible knowledge of a source, and to correct itself? Where not: what is missing, on what evidence, and what change would help |
 | Constraints | **v1.5 unchanged** and in force · **no v1.6 rule text** · **R-INT-01 not started** · **running span untouched** (S0622–S0646, X-1 second span: no question, request or brief goes to the Professor) · no new mandatory procedure · X-2 and X-3 not duplicated · speed and finding counts are not quality · completeness is not shown by compliance · facts, interpretations, hypotheses, recommendations and unknowns kept apart |
 | Labels | [V] checked · [I] interpretation · [U] not established · [P] proposed |
@@ -87,6 +87,30 @@ The running span's records are read only after their windows settle, and nothing
 - **Eight fields per proposed simplification:** existing requirement · current cost (measured or estimated, with the method) · purpose and protection · proposed simplification · expected benefit · risk introduced · safeguards retained · route (v1.6 rule change, reviewer instructions, tooling, or documentation).
 - **Safeguards never traded:** source fidelity · provenance · qualifiers and uncertainty · important evidence · independent verification where justified · correction history · decision traceability · the Principal's authority.
 - **Ordering:** proposals that lower overhead and keep or improve quality come first; a shorter procedure that weakens a safeguard is reported as a trade-off, never as a saving.
+- **One home.** Administrative efficiency is assessed in H only: A points to H for each requirement's value class and does not repeat it, and E ranks H's results under RQ-11.
+- **System level** (addendum 2026-12-02T10:54:46Z). The unit of assessment is the whole research system:
+  - the Professor's procedures;
+  - the GE's governance procedures;
+  - the Principal's coordination (relays, decisions asked for);
+  - the repository records;
+  - the tools and verification infrastructure;
+  - session context and handovers (what reaches a session, what is repeated, what must be rebuilt).
+
+  Each simplification states its **cost displacement**: the change for each role. A saving for one role that moves the cost to another is reported as a move, not a gain.
+- **Net benefit of an automation** = manual effort avoided − execution cost − error-correction cost. This is a conceptual model, **not a measured metric**, until its terms are measured. The change in **detection quality** (defects missed or newly caught) is reported beside it, never netted into it.
+- **Units.** Tokens, minutes, verification effort and human attention are reported per role, each in its own unit. There is **no single figure** unless the Principal sets a conversion. The Principal's coordination is not recorded, so its figures are proxies, labelled estimated.
+
+## 5b. Cause of a failure (addendum 2026-12-02T10:54:46Z; fixed before the evidence)
+
+Every failure case gets a cause, one or more of:
+1. **the method does not support** the capability → a **normative gap** (extraction plan §3);
+2. **the model did not execute** what the method supports → an **execution gap**;
+3. **the tool or infrastructure prevented** it → a tool or infrastructure limitation (§5);
+4. **the evidence is insufficient** to tell → a **verification gap**, or the cause left open.
+
+Causes may combine; the record names the primary one and any contributing ones. **One case does not establish** a general deficiency of the method: that needs repeated cases or a demonstrated mechanism, and is graded accordingly (§5). [I] On this evidence, most cases are expected to stay at cause 4 between causes 1 and 2 (§1 item 5).
+
+**Phase 1 boundary.** Every finding of phase 1 (A, B's documentary column, H's inventory) is labelled **documentary, provisional**. It states what the text of v1.5 requires or enables, never how the research performed, until phases 2 and 3 bring the evidence.
 
 ## 6. Progress
 
@@ -106,3 +130,4 @@ Completeness of any reconstruction (OQ-1) · that a weakness lies in the method 
 |---|---|---|
 | 2026-12-02 | Opened | The Principal's mandate (addendum 2026-12-02T10:46:18Z) |
 | 2026-12-02 | Administrative efficiency added: §1 items 9–13, Deliverable H, §5a | The Principal's addition (addendum 2026-12-02T10:48:50Z) |
+| 2026-12-02 | Plan accepted; §5a one home, system level, net benefit and units; §5b cause of a failure and the phase 1 boundary | The Principal's acceptance with clarifications (addendum 2026-12-02T10:54:46Z) |
