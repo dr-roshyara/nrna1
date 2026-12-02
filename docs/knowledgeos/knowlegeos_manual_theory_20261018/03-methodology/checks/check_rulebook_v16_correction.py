@@ -70,9 +70,11 @@ check('K12 X-4: material defined and judged; incremental yield; decision questio
       'separately commissioned; categories as views of the §10 codes',
       has(x4, '*Material:*', 'no other review of the span raised', '*Decision question:*', 'approval line states',
           'blind to which', 'separately commissioned', 'views of the §10 codes'))
-check('K13 X-5: sample of *same* marks, reconstruction items without a claim, missed-home findings; separately commissioned; '
+# K13 superseded in part by the decision 2026-12-02T21:33:47Z §6 (X-5: disjoint groups by final verdict, a sample of
+# claims without a home, the missed-home group not a yield group). The kept parts are unchanged.
+check('K13 X-5: groups as decided 2026-12-02T21:33:47Z (refinement, restatement, no counterpart); separately commissioned; '
       'no B-01; propagation left to §2 step 8 and R3; coded with the §10 codes',
-      has(x5, 'marked *same*', 'without a claim', 'missed-home', 'separately commissioned', '§2 step 8', 'R3', '§10 codes')
+      has(x5, 'refinement', 'restatement', 'no counterpart', 'separately commissioned', '§2 step 8', 'R3', '§10 codes')
       and 'B-01' not in x5)
 # --- urgent route, RQ-02, agenda, development, RQ-06, RQ-07 ---------------------------------------------------
 urg = (re.search(r'^- \*\*Urgent questions\*\*[^\n]*', s3, re.M) or [''])[0]

@@ -42,7 +42,7 @@ The original findings stay in their reports.
 | L-8 | X-4 and X-5 categories overlap the codes | closed | §10: views, not codes; the X-4 mapping stated; X-5 codes failures with §10 |
 | L-9 | X-4: criteria, materiality, baseline, approval line | closed | §13 X-4: *Material:*, incremental yield, *Decision question:*, approval-line content |
 | L-10 | X-5 selects by the Professor's marks; B-01 mismatch | closed | §13 X-5: samples of *same* and of items without a claim, missed-home findings; B-01 out of X-5, propagation left to §2 step 8 and R3 |
-| L-11 | integration reviewer overloaded | closed in part | X-4 and X-5 go to separately commissioned reviewers; the agenda is bounded to the span. Integration time per duty is reported only where the harness separates it: reviewers do not record their own time, and a new form would breach refinement RQ-13 |
+| L-11 | integration reviewer overloaded | closed in part | X-4 and X-5 go to separately commissioned reviewers; the agenda is bounded to the span. Integration time per duty is not reported: workload measurement is RQ-11, which is deferred *(erratum 2026-12-02T21:33:47Z: the reason first cited RQ-13, which concerns reporting knowledge developed; the per-duty split was removed in the second round)* |
 | L-12 | RQ-02 filter repeats P4's path | closed | §12: every MISSING or DISTORTED row; "no theory content" is a recorded exclusion |
 | L-13 | urgent route against the §12b chain | closed | §3 urgent questions; §12b chain sub-bullet; matrix rows marked *extended* |
 | L-14 | [P5] broken without a decision | closed | §13 exception (D2) |
@@ -51,7 +51,7 @@ The original findings stay in their reports.
 | L-17 | "until accepted" clause | closed | Part A: acceptance only by amendment, after recall and precision on planted drops; Part B stays authoritative |
 | L-18 | "never reviews its own work"; governance verification | closed | §14 role (D6) |
 | L-19 | the ten responsibilities | closed | D6: §14 stands without them; none inferred |
-| L-20 | linked evidence unlabelled | closed in part | §4 (c): feasibility only, dependence stated, no independent line. No label of its own: the review offered that choice to the Principal (open issues §1.3) |
+| L-20 | linked evidence unlabelled | closed in part | §4 (c): feasibility only, dependence stated, no independent line. No label of its own was decided in this round: the review offered that choice to the Principal (open issues §1.3). *(Erratum 2026-12-02T21:33:47Z: the Principal decided it then: a claim resting on linked evidence is labelled Int, "feasibility".)* |
 | L-21 | candidates recorded in three places | closed | §2 step 2: TODO only; §12: the agenda cites IDs; priorities in the decision record, cited from BOOK-OUTLINE |
 | L-22 | "in that order" restricts §12b | closed | §12: §12b's readiness triggers stand |
 | L-23 | "review design continues unchanged" untrue | closed | §13: "paired blind readers continue unchanged" |
@@ -68,7 +68,7 @@ The original findings stay in their reports.
 | T-6 | verdict is validity | closed | as L-5 |
 | T-7 | verifier access to cited lines | closed | §6.5: cited lines on the verifier's copy list |
 | T-8 | urgent route lowers the halt threshold | closed | as L-13 |
-| T-9 | linked evidence: label, independence | closed in part | as L-20: restricted, no label of its own (the Principal's choice) |
+| T-9 | linked evidence: label, independence | closed in part | as L-20: restricted; the label was left to the Principal, not chosen by the Principal *(erratum 2026-12-02T21:33:47Z)* |
 | T-10 | RQ-07 not operationalised; governance verification | closed | as L-18 |
 | T-11 | "never reviews its own work" overstated | closed | as L-18 |
 | T-12 | RQ-09 incomplete, wrong codes | closed | as L-7; aspects, location and consequence now have rules |
@@ -96,8 +96,19 @@ The original findings stay in their reports.
 - **L-1:** the reviewer offered either a strengthened window reviewer or a dedicated verifier. D1 chose a dedicated pre-commit verifier.
 - **T-2:** the reviewer offered the integration reviewer as one option for verifying consolidations. It is not used: the verifier must not be the author of adopted wording, and the integration reviewer often is.
 - **L-10:** the reviewer offered either adding a propagation criterion to X-5 or dropping B-01 from its evidence. B-01 was dropped; adding a sixth criterion would go beyond RQ-08's five approved criteria.
-- **L-20/T-9:** no label of its own was assigned (the Principal's choice). **L-26:** the matrix citations were not moved. **T-13:** the amendment text is not applied before synchronisation. **L-11:** integration time per duty is reported only where the harness separates it.
+- **L-20/T-9:** no label of its own was assigned in this round; the choice was left to the Principal *(erratum 2026-12-02T21:33:47Z: this line first called it "the Principal's choice", which overstated it; the Principal decided Int, "feasibility", at 21:33:47Z)*. **L-26:** the matrix citations were not moved. **T-13:** the amendment text is not applied before synchronisation. **L-11:** integration time per duty is not reported (RQ-11 deferred) *(erratum 2026-12-02T21:33:47Z)*.
 
 ## 4. Check results (this commit)
 
 `check_rulebook_v16_correction.py` 33/33 · `check_rulebook_v16_draft.py` 26/26 · `check_v16_requirements.py` all · `check_v16_decision_sheet.py` all · `check_v16_review_commission.py --reports` all · `check_rulebook_v15.py` all. Each was run before the commit; the commit's own record repeats the run.
+
+## 5. Errata (second correction round, decision 2026-12-02T21:33:47Z)
+
+The follow-up reviews found errors in this report and in the round's records. They are corrected in place above, each marked, and listed here:
+1. **"The Principal's choice"** (L-20, T-9, §3): the label of linked evidence had been offered to the Principal, not chosen (review T2 N14). The Principal decided it at 21:33:47Z: Int, "feasibility".
+2. **L-11's reason:** it cited RQ-13; the right reason is RQ-11's deferral (review L2 N21). The per-duty split of integration time is removed from the draft.
+3. **Matrix row N6-03:** "both failed" overstated the X-2 evidence; it now reads "did not stop them", from one inferential item (review T2 N15).
+4. **Draft §10:** the reconstruction-miss limit lost "of one model family" when the X-3 classes moved; restored (review L2 N16).
+5. **Check V14's label** still read "targeted human review"; corrected (review L2 N25).
+
+The second round's own report is `RULEBOOK-v1.6-CORRECTION-REPORT-2.md`.

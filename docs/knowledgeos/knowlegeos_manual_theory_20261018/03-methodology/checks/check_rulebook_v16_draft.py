@@ -97,7 +97,7 @@ check('V13 RQ-05: cross-disciplinary where justified; no authority to expand the
       all(k in s12b for k in ['intellectually justified', 'no authority to expand the research scope', 'chain',
                               'stop', 'research governance', 'Principal']))
 s2, s6b = section(r'^## 2\. '), section(r'^## 6\. ')
-check('V14 RQ-10: tool advisory until performance demonstrated; targeted human review authoritative; a clean '
+check('V14 RQ-10: tool advisory until performance demonstrated; reviewer judgement independent of the tool authoritative; a clean '
       'automated result removes no obligation', 'advisory' in s2 and 'authoritative' in (s2 + s6b)
       and re.search(r'clean (automated )?result', s2 + s6b) is not None and 'demonstrated' in s2)
 s10 = section(r'^## 10\. ')

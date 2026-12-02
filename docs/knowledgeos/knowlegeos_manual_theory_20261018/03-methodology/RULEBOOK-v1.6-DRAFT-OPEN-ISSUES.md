@@ -2,17 +2,17 @@
 
 | Field | Value |
 |---|---|
-| Status | **Updated in the correction round** (decision addendum 2026-12-02T21:06:50Z: D1–D7, correction round and a focused follow-up review). **For the follow-up review, not for approval.** The first version (with the draft, `1875542cf`) was assessed by the two independent reviews; their answers are in `RULEBOOK-v1.6-REVIEW-LANE.md` §4 and `RULEBOOK-v1.6-REVIEW-THEORY.md` §4, and their closure is in `RULEBOOK-v1.6-CORRECTION-REPORT.md` |
+| Status | **Updated again in the second correction round** (decision addendum 2026-12-02T21:33:47Z; §1 and §3 revised, §5 added). Earlier: **updated in the correction round** (decision addendum 2026-12-02T21:06:50Z: D1–D7, correction round and a focused follow-up review). **For the follow-up review, not for approval.** The first version (with the draft, `1875542cf`) was assessed by the two independent reviews; their answers are in `RULEBOOK-v1.6-REVIEW-LANE.md` §4 and `RULEBOOK-v1.6-REVIEW-THEORY.md` §4, and their closure is in `RULEBOOK-v1.6-CORRECTION-REPORT.md` |
 | Belongs to | `RULEBOOK-v1.6-DRAFT.md` · `RULEBOOK-v1.6-TRACEABILITY.tsv` (207 rows: all 174 v1.5 rows carried, of which 6 modified and 11 extended; 8 header rows; 20 binding rows; 2 experiments; 3 deferred) · checks `check_rulebook_v16_draft.py` (V1–V26) and `check_rulebook_v16_correction.py` (K1–K33), each written before the text they test |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[U]** not established |
 
 ## 1. Unresolved questions (for the follow-up review, then the Principal)
 
-1. **The workload of a verifier per window settlement (D1).** Every window settlement now needs a separately commissioned verifier before it commits. The workload is not measured: RQ-11 is deferred. §10 counts what the verifiers find and what they miss, so their yield will be observed; their cost will be seen only in the existing time records. [U]
-2. **The boundary rules of §10 are the Governance Engineer's drafting from the evidence**, mainly the S0597–S0621 coding audit (three location and two consequence disagreements, each in one direction) and the codes as used. Whether they raise agreement is untested; the first two-coder figure under them will show it. They change the definitions, so every coded field's count restarts at v1.6. [I]
-3. **The label of linked implementation evidence (RQ-06 (c)).** The draft restricts what such evidence may support (feasibility only, dependence stated, no independent line), but does not give it a label of its own; the review offered that choice to the Principal. [I]
-4. **X-3's status at approval (D5).** Its approved run (two consolidations) has ended, and no continuation decision is recorded [V: the decision record searched]. The Principal confirms this at approval; the classes stand in §10 either way.
-5. **The severity boundary rule** is proposed text (`RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`). It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation, so a v1.6 approval would approve it as text to be synchronised, not as text in force. [V]
+1. **The workload of the new controls is unmeasured** (accepted as a limitation, decision 2026-12-02T21:33:47Z §10). It covers a verifier per window settlement, which the GE commissions, a second verifier on every correction, a second coder for every coded figure, confirming reviewers for X-4 and X-5, and a disposition for every coverage row. RQ-11 is deferred. The verifier's time is recorded as its own category, so its cost becomes visible. **No claim is made that this workload is efficient or sustainable.** [U]
+2. **The boundary rules of §10 are the Governance Engineer's drafting from the evidence** (revised in the second round; tested blind on the S0622–S0647 findings, results in `RULEBOOK-v1.6-CODING-VALIDATION.md`), mainly the S0597–S0621 coding audit (three location and two consequence disagreements, each in one direction) and the codes as used. Whether they raise agreement is untested; the first two-coder figure under them will show it. They change the definitions, so every coded field's count restarts at v1.6. [I]
+3. **The label of linked implementation evidence (RQ-06 (c)): decided** 2026-12-02T21:33:47Z: Int, "feasibility". Closed.
+4. **The status of X-1, X-2 and X-3 at approval.** The run records are in `RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md`. Proposed: X-1 running (Q9); X-2 running in form under v1.5 until activation (not "ended": the GE's disagreement); X-3's approved run has ended. The Principal confirms each.
+5. **The severity boundary rule (A6, redrafted: high/normal only)** is proposed text (`RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`). It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation, so a v1.6 approval would approve it as text to be synchronised, not as text in force. [V]
 6. **D-T2 at a test consolidation.** The matrix names `00-access/` files (as evidence paths, not content). The D-T2 check at the next test consolidation should cover the matrix; the GE did not move the citations (review L-26, disputed in part). [I]
 7. **X-4's and X-5's approval lines** must state the sample sizes, seeds or reasons, spans and reviewers before either can run, and neither may start before the second v1.6 span (§13). [V]
 
@@ -37,3 +37,11 @@
 ## 4. The follow-up review
 
 Decision §4 orders a focused adversarial re-review of the corrected provisions and of the closure of every major finding. Its commission is `RULEBOOK-v1.6-FOLLOW-UP-REVIEW-COMMISSION.md`. The original reports stay immutable, and the follow-up reports are separate records.
+
+## 5. The second correction round (decision 2026-12-02T21:33:47Z)
+
+- **Limitations accepted by the Principal, not validated:** workload unmeasured (RQ-11 deferred); B-01 propagation unmeasured (X-5 tests placement at one point in time); the Part A acceptance design open; every reviewer, verifier and coder runs on one model family (Claude), and Opus and Sonnet give model diversity within it, not independent model judgement ([P3]). These are not reported as successful validation.
+- **No causal claim for X-4 or X-5:** neither has a comparator; RQ-12 stays deferred.
+- **The checks stay lexical:** `check_rulebook_v16_correction2.py` M1–M33 tests that the decided provisions are present. It does not test that they work; the follow-up verifier and the coding validation judge that.
+- **Coding validation:** the GE prepared the stripped set but coded nothing; no pass threshold is set by the GE; a rule defect it exposes is reported, not re-fitted to the same set.
+- **The verifier positions are untested** in use; §10's settlement-verification measure will show their yield.

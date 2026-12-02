@@ -34,6 +34,8 @@ if '--reports' in sys.argv:
               and hashlib.sha256(R.read_bytes()).hexdigest() in H.read_text())
     ok = all(hashlib.sha256((M / f'RULEBOOK-v1.6-REVIEW-{n}.md').read_bytes()).hexdigest() in (M / f'SHA256-RULEBOOK-v1.6-REVIEW-{n}.txt').read_text() for n in ('LANE', 'THEORY'))
     check('F10 the original reports unchanged', ok)
-    r = subprocess.run(['git', 'diff', '--quiet', '6cdeec3f3', '--', 'RULEBOOK-v1.6-DRAFT.md', 'RULEBOOK-v1.6-TRACEABILITY.tsv'], cwd=M)
-    check('F11 the corrected draft and matrix unchanged during the follow-up review (since 6cdeec3f3)', r.returncode == 0)
+    # pinned to the review period (6cdeec3f3 .. 433ea7047, where the reports were saved); the second correction
+    # round (decision 2026-12-02T21:33:47Z) changes the draft afterwards, as authorised
+    r = subprocess.run(['git', 'diff', '--quiet', '6cdeec3f3', '433ea7047', '--', 'RULEBOOK-v1.6-DRAFT.md', 'RULEBOOK-v1.6-TRACEABILITY.tsv'], cwd=M)
+    check('F11 the corrected draft and matrix unchanged during the follow-up review (6cdeec3f3 to 433ea7047)', r.returncode == 0)
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)

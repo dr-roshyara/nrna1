@@ -2192,3 +2192,270 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. **D7:** the GE amends `.claude/agents/kos-lane-reviewer.md` minimally, on this explicit decision. No other agent definition is changed.
   5. **Follow-up review, model family:** no model outside the Claude family is available in this environment. The re-review uses the lane reviewer on Opus and the theory reviewer on Sonnet (a different model of the same family). This is disclosed; it is not independent model judgement ([P3]).
   6. **X-5 and B-01:** the GE drops B-01 from X-5's evidence and records propagation as §2 step 8's and R3's, rather than adding a sixth criterion beyond RQ-08's approved five.
+
+## Addendum 2026-12-02T21:33:47Z: Rulebook v1.6 second correction round authorised; not approval (recorded by the Governance Engineer)
+- **Principal (verbatim):** "Work as Senior DDD architect and eks/knowelgeos engineer and reviewer. The main part is to work  as Governence engineer.  analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree.I follow the writing. implementation is always tdd first approach.  if you dont agree,  then write your disagreements", with the adviser's assessment ("Principal DDD Architect assessment — Rulebook v1.6 approval package": do not approve yet; strengthen the GE's correction mandate in A–D; add themes G, H, I, J, K; distinguish the earlier 26 majors from the new majors; the X-3 run record to be shown) and this decision text:
+
+  # Principal Decision — Rulebook v1.6: Second Correction Round
+
+  **Date:** 2026-12-02\
+  **Authority:** Principal\
+  **Reference:** RULEBOOK-v1.6-APPROVAL-PACKAGE.md
+
+  ## 1. Decision
+
+  I have reviewed the two follow-up reviews (L2 and T2), the Governance Engineer's approval package and the proposed correction plan.
+
+  I do not approve Rulebook v1.6 at this stage.
+
+  Rulebook v1.5 remains authoritative. The Professor continues under v1.5.
+
+  I authorise one further narrow correction round, with checks written before corrections are applied.
+
+  The purpose is to make the approved v1.6 requirements operational, internally consistent, measurable and suitable for final approval. This is not permission for unrestricted redesign.
+
+  ## 2. Settlement verification — Theme A
+
+  I approve the following verification principle for every settlement type:
+
+  The verifier must be:
+
+  - Different from the editor.
+  - Different from the author of adopted wording being verified.
+  - Different from a reviewer of the same scope whose findings or wording are being settled.
+
+  The Governance Engineer commissions the verifier and confirms that the verifier has the necessary access and evidence.
+
+  The verifier must receive:
+
+  1. A complete inventory of settlement edits.
+  2. The relevant source and home context, not merely passages selected by the editor.
+  3. The window's rejected findings.
+  4. Every R3 location and other surfaced location that requires reading or explicit disposition.
+  5. The change record, including the origin of adopted wording.
+
+  The verifier must independently check the fidelity of the edited text and preserve its qualifications, scope, labels and relationships.
+
+  The verifier must not accept an editor's citation list as proof that all relevant source locations have been considered.
+
+  A correction resulting from verification must be checked once more by another independent verifier before the settlement is treated as verified.
+
+  The verifier's report must be preserved verbatim with its SHA-256 fingerprint.
+
+  The measurement must report, by settlement type:
+
+  - Total edits requiring verification.
+  - Edits actually verified.
+  - Defects identified during verification.
+  - Corrections made.
+  - Further defects discovered after settlement.
+
+  The Governance Engineer must reconcile this workflow with §2 step 9 and all existing settlement procedures. Listing previous changes in the next brief is not a substitute for independent verification.
+
+  ## 3. Settlement edits and the meaning of verdict — Theme B
+
+  The corrected draft must distinguish:
+
+  - A research finding's adjudicative or settlement verdict.
+  - A fidelity judgement concerning whether edited content accurately represents its source.
+
+  A verdict change must not exempt associated content changes from fidelity verification.
+
+  Changes to prose, qualifiers, labels, summaries, indexes, maps and other representations are included when they change or restate the underlying knowledge.
+
+  The rule must explicitly cover partial agreements and changes from agreed to agreed-in-part, or equivalent status transitions.
+
+  ## 4. Classification and measurement — Theme C
+
+  I approve the correction of §10 using the fresh S0622–S0647 findings set.
+
+  The coding rules must specify:
+
+  - One accountable owner for each coding activity.
+  - Defined fields, permitted values and boundaries.
+  - The treatment of overlapping categories.
+  - The distinction between different location concepts.
+  - The rule for missed-home findings, consistent with §2 step 3.
+  - The meaning and allowed values of "detected by".
+  - The treatment of missing qualifiers and the "other" category.
+
+  Two coders must independently code the same validation set, blind to each other's results and to the existing coding labels.
+
+  Agreement must be calculated before disagreements are reconciled. The report must provide agreement counts for each coded field and the applicable agreement statistics.
+
+  Severity must be included in the coding validation where it is used in reported quantitative results. Its authoritative definitions remain in `REVIEWER-INSTRUCTIONS.md`.
+
+  The coding rules must be tested before they become binding. Any required X-3 count restart must be stated explicitly.
+
+  ## 5. Severity amendment A6 — Theme E
+
+  I reject A6 as drafted.
+
+  The existing critical-finding conditions F1–F4 and the critical severity grade must remain unchanged.
+
+  Only the high/normal boundary may be redrafted, using the existing reviewer-instruction terminology.
+
+  The correction must:
+
+  - Preserve the existing critical-finding safeguards.
+  - Avoid requiring named dependants where the existing F3 rule does not require them.
+  - Avoid automatically assigning the lower severity when evidence is uncertain.
+  - Define whether severity receives a second coder in the validation exercise.
+
+  Do not weaken the critical stop or duplicate its definition in the rulebook.
+
+  ## 6. X-4 and X-5 — Theme D
+
+  Both experiments must explicitly state that they measure what an additional pass discovers. They cannot establish that the method caused the improvement without an appropriate comparator.
+
+  RQ-12 remains deferred. Do not imply causal attribution.
+
+  ### X-4
+
+  - Normalise both reconstructions to the same comparison format.
+  - Identify exactly which versions are compared.
+  - Define materiality and the decision criteria in advance.
+  - Define the sample and selection process before reading.
+  - Define the blinding arrangements and stop conditions.
+  - Report incremental discoveries and limitations.
+
+  ### X-5
+
+  - Define mutually exclusive groups using each claim's final verdict.
+  - Include a sample of claims without a home.
+  - Do not count the missed-home group as an ordinary discovery-yield group where it would produce a zero by construction.
+  - Define the sample and comparison frame before evaluation.
+  - Preserve the limitations of the experiment.
+
+  The `[experiment]` marker means experimental status only. It does not authorise commencement.
+
+  X-4 and X-5 require separate Principal authorisation before either experiment starts.
+
+  ## 7. Professor's role — Theme G
+
+  Complete the remaining operationalisation of RQ-07.
+
+  The draft must distinguish:
+
+  - The Professor's specialist research perspective and own checks.
+  - Independent review.
+  - Governance verification by the Governance Engineer.
+
+  The Professor's checks, records, challenges, settlements and rejection decisions are inputs to the independent controls; they are not themselves independent review or governance verification.
+
+  Non-edit dispositions, including rejected findings, must not escape the applicable review controls.
+
+  The draft must specify observable responsibilities without inventing the previously unavailable ten-responsibility list. My earlier decision that §14 stands without that list remains in force.
+
+  ## 8. Implementation evidence
+
+  I approve the label `Int` for implementation evidence, with the explicit qualification **feasibility**.
+
+  Such evidence:
+
+  - May demonstrate that an implementation approach is feasible.
+  - Must state whether the implementation depends on the theory or was independently developed.
+  - Does not constitute independent evidence for a corpus claim or proof of the theory's truth.
+  - Does not count as an independent evidence line.
+
+  ## 9. Experiment status and baseline — Theme F
+
+  The approval package must state the operational status of X-1, X-2 and X-3 separately.
+
+  The proposed status is:
+
+  - X-2: ended.
+  - X-3: proposed as ended, subject to documentary confirmation and my confirmation.
+  - X-1: status must be established from its named spans.
+
+  The first v1.6 consolidation becomes the new findings-measurement baseline.
+
+  The Governance Engineer must provide the supporting run records and request my confirmation of X-3's status. Do not silently assume it has ended.
+
+  ## 10. Evidence, traceability and remaining issues — Themes H, I, J and K
+
+  Apply the five errata in approval-package §4.
+
+  Also:
+
+  - Restore the missing "of one model family" qualification in the reconstruction-miss limit.
+  - Correct the wording that overstates what the X-2 evidence established.
+  - Correct the outdated V14 label.
+  - Correct the RQ-11 reference.
+  - Restore missing traceability and overlaps information.
+  - Ensure evidence labels and statements preserve the source's actual degree of certainty.
+
+  For the Part A tool, retain advisory status until an appropriate acceptance design demonstrates adequate performance. No automatic result may be treated as authoritative.
+
+  For reviewer access to `00-access/`, ensure that amended reviewer instructions are loaded in a fresh session. Until this is verified, each commission must explicitly name the permitted files and carry the applicable Principal authorisation.
+
+  Accept the following limitations explicitly:
+
+  - Workload remains unmeasured while RQ-11 is deferred.
+  - B-01 propagation remains unmeasured.
+  - The Part A acceptance design remains open.
+  - Reviewer model diversity remains within one model family; do not describe it as independent model-family validation.
+
+  These limitations must not be represented as successful validation.
+
+  ## 11. Scope and preservation
+
+  The correction round must address Themes A–F and the additional matters in G and I–J identified above, together with the five errata.
+
+  Do not reopen unrelated closed findings or redesign settled methodology.
+
+  If a newly identified issue directly prevents one of these corrections from working, record it separately with evidence and request my decision before expanding scope.
+
+  The original reviewer reports and their fingerprints must remain unchanged.
+
+  The response matrix must preserve the original reviewer positions, GE responses and reasons for any disagreement.
+
+  ## 12. Follow-up verification
+
+  After corrections are complete, commission one independent reviewer who did not author the corrections.
+
+  The reviewer must verify:
+
+  - The correction decisions have been implemented.
+  - The affected major findings have been resolved or explicitly accepted as limitations.
+  - The five errata have been applied.
+  - The revised controls work as written.
+  - The draft and traceability matrix are consistent.
+  - The earlier safeguards remain intact.
+
+  The reviewer must work from a fresh session with the correct access definition loaded.
+
+  Produce a separate follow-up report. Do not overwrite the original reviews.
+
+  ## 13. Required deliverables and stop boundary
+
+  Submit:
+
+  1. Corrected Rulebook v1.6 draft.
+  2. Updated traceability matrix.
+  3. Updated open-issues report.
+  4. Correction checks, written first, and their results.
+  5. Updated finding-closure matrix.
+  6. Evidence for the X-1, X-2 and X-3 status decisions.
+  7. Independent follow-up verification report.
+  8. Final Principal approval package, including any unresolved decisions.
+
+  After these deliverables are complete, stop and submit them to me.
+
+  This decision authorises the second correction round and focused follow-up verification only.
+
+  It does not approve v1.6, authorise X-4 or X-5, authorise synchronisation or activate v1.6.
+
+  Rulebook v1.5 remains authoritative until I issue a separate approval and activation decision.
+
+  **Principal decision: second correction round authorised, subject to the above instructions.**
+
+- **Decided:** v1.6 not approved; a second, narrow correction round authorised (themes A–F, G, I, J and the five errata; H and K as stated limits); checks first; one independent follow-up verifier; then stop. v1.5 remains authoritative; the Professor continues under v1.5. Not X-4 or X-5, not synchronisation, not activation.
+- **GE clarifications and disagreements, before implementing:**
+  1. **§9, X-2 is not ended [V], so the GE disagrees with "X-2: ended" as a present fact.** X-2 was approved "until the next consolidation" (addendum 2026-12-01T22:57:21Z), but the Principal kept it running: "Do not decide yet" in effect continuation (addendum 2026-12-02T12:43:35Z, clarification 1), "X-2: KEEP UNCHANGED" through S0622–S0647 (13:01:12Z, item 2), "Q8: Keep the X-2 rows at this settlement, unchanged in form", and the span from S0651 runs under v1.5. The GE states: X-2 continues in form under v1.5 and ends when v1.6 is activated, as the draft already says; the Principal confirms. **X-1** continues by Q9 and is decided at each consolidation. **X-3**: approved "for the next two consolidations"; both integration reports (S0597–S0621, S0622–S0647) record it; no later authorisation found; proposed as ended, for the Principal's confirmation, with the run record in the package.
+  2. **§10 / Theme J, verified [V]:** a probe of `kos-lane-reviewer` dispatched after 2026-12-02T21:33:47Z (no files opened, no commands) quoted the amended D7 bullet word for word. The amended definition is now loaded. The cause of the earlier stale text stays [I]. Each commission still names its permitted files and cites the Principal's authority.
+  3. **§12, "a fresh session":** the GE cannot open a new Claude Code session. A subagent starts with a fresh context and no history, and the probe shows it loads the amended definition. The GE reads "fresh session" as that, and discloses it; if the Principal means a separate CLI session, the Principal starts it.
+  4. **§4, the coding validation:** the two coders are two separately commissioned reviewers, blind to each other and to the recorded codes; the GE prepares the stripped set but codes nothing, since the GE wrote the rules. Severity is coded by both. **The GE sets no pass threshold**: what agreement suffices is the Principal's decision; the figures are reported as they come. **If the test exposes a rule defect, the GE does not re-fit the rules to this set**, because that would turn the validation set into a development set; the defect is reported for the Principal.
+  5. **§2, the re-verification chain is bounded:** if the second verifier finds the corrected edit not faithful, the edit is withdrawn from the settlement, or put to the Principal; there is no third verifier.
+  6. **§2, "GE commissions the verifier"** adds a GE step to every window settlement; that workload is unmeasured (RQ-11 deferred). The GE never acts as the verifier.
+  7. **§11, the response matrix:** the original response matrix stays unchanged; the follow-up findings get their own closure matrix, which keeps each reviewer's position, the GE's response and the reason for any disagreement.

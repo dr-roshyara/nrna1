@@ -73,10 +73,11 @@ check("P10", "one model family" in text and "model diversity" in text,
 root = HERE
 while not (root / ".git").exists():
     root = root.parent
-r = subprocess.run(["git", "diff", "--quiet", "6cdeec3f3", "--",
+# pinned to the package's commit 433ea7047; the second correction round changes the draft afterwards, as authorised
+r = subprocess.run(["git", "diff", "--quiet", "6cdeec3f3", "433ea7047", "--",
                     str(HERE / "RULEBOOK-v1.6-DRAFT.md"), str(HERE / "RULEBOOK-v1.6-TRACEABILITY.tsv"),
                     str(HERE / "RULEBOOK-v1.5.md"), str(HERE / "REVIEWER-INSTRUCTIONS.md")], cwd=root)
-check("P11", r.returncode == 0, "draft, matrix, v1.5 and reviewer instructions unchanged since 6cdeec3f3")
+check("P11", r.returncode == 0, "draft, matrix, v1.5 and reviewer instructions unchanged from 6cdeec3f3 to the package (433ea7047)")
 
 for cid, ok, label in results:
     print(("PASS" if ok else "FAIL"), cid, label)
