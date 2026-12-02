@@ -1,3 +1,7 @@
 w10	W10-DEPENDENCY.md written before S0635 was opened	2026-12-02T10:37:38Z
 reading	start S0635	2026-12-02T10:37:38Z
 reading	close S0635 (READ-LOG)	2026-12-02T10:38:02Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:42:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:42:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:43:07Z
+draft	WINDOW-NOTES written; QC 0; anchors 30/0	2026-12-02T10:43:07Z
