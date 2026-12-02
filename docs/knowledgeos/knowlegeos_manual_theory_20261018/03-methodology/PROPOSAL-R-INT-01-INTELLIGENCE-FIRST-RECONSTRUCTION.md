@@ -39,7 +39,7 @@ KnowledgeOS's method should be organised around one end-to-end activity: **an AI
 
 ## 3. Evidence it starts from
 
-- The S0597–S0621 consolidation: the planted-omission result, the X-3 miss tags, the analysis of 169 window-review findings, and the workload split by class (`MEASUREMENT-PLAN-S0597-S0621.md`).
+- The S0597–S0621 consolidation: the verification protocol's results, the X-3 miss tags, the analysis of 169 window-review findings, and the workload split by class (`MEASUREMENT-PLAN-S0597-S0621.md`).
 - The v1.5 traceability matrix (rule weight by concern); the semantic review's ten-case test (S-01, S-02, S-03; cases a–j).
 - O-16 (3 clear misses in 12 passages, its limits stated).
 

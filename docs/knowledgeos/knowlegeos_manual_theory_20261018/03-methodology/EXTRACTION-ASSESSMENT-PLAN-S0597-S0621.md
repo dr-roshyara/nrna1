@@ -22,9 +22,9 @@ For the span C162–C168 (§8.156–§8.162, 26 sources):
 | Coverage against the window inventories (covered, missing, distorted, justifiably excluded) | consolidation reviewers C, C2, D, D2; integration | 2, 4 |
 | Reconstruction-subsection verdicts | C, C2, D, D2 | 3 |
 | X-3 miss tags by class | integration | 4 |
-| The planted omission: found or not, by whom | GE scoring | 4 (detection) |
+| The verification protocol's results, released after the reviews | GE scoring | 4 (detection) |
 | Home misapplied or source narrowed; unhomed entries | reviewers; integration task 14a | 4 (integration) |
-| **Independent spot-check:** 3 sources read whole against their reconstruction, by a fresh reviewer blind to the reviews, sources chosen by seed among those not carrying the omission plant | GE commissions it after the integration report | 2, 3, 4 |
+| **Independent spot-check:** 3 sources read whole against their reconstruction, by a fresh reviewer blind to the reviews, sources chosen by seed | GE commissions it after the integration report | 2, 3, 4 |
 | The Professor's findings analysis (aspects) and the GE coding audit | Professor; GE | context only |
 
 ## 3. How a gap is classed
