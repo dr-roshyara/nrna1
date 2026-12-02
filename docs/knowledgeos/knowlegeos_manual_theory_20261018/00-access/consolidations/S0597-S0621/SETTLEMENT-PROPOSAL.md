@@ -188,6 +188,7 @@ Completeness is **not claimed**. The inventories are one reader's ranked selecti
 - **What it does not show:** that omissions are found reliably (one plant, one detection); whether the different model, rather than a second reader, made the difference (reader and model changed together; v1.5 §12 keeps that a hypothesis); and it exposes a gap in the integration: a coverage "missing" row in a report was not turned into a finding.
 - **Exposure limit:** two GE method documents readable by the Professor named the omission class before dispatch, without site (PLANTED-GAP-RESULT, note 3). The Professor's briefs were fixed and committed before dispatch and name no site; whether the Professor knew of the class is **not established**, and this proposal claims neither way. Reviewer blindness rests on their file lists.
 - **Disposition:** NO-CHANGE in the working book (§1).
+- **P4's own site is no change under the stage-2 guard (the working book already has the sentence). The real omissions D2 found in the same coverage table (D2-07: other parts of S0616 and S0617) are genuine findings and need their own dispositions.** They have them (TRACEABILITY D2-07a, D2-07b; Part 3 §1.2): the reconstruction lines for S0616 L60–65 and S0617 L82–84, L128–129, and the WITHDRAWN homing in C1, are **APPLY**; the home of the mutability tension is **OPEN** (§9 Q6). *Stage-2 note:* D2-07a's S0616 addition lands on the plant line §8.160 L21. It is inserted after "a prior question to every Kernel formulation (L56–59)", a phrase both versions share, and **is applied to the working book's L21, which keeps "No architecture freeze" (L38)**; the copy's L21 is never the base.
 - **Series (blind, as the GE scores it):** S0402 2/4 · S0452 3/4 · S0502 3/4 · S0570 3/4 · S0621 3/4.
 
 ## 8. The qualifier test's limit (plant P3) and the K12 evidence
@@ -234,7 +235,7 @@ Completeness is **not claimed**. The inventories are one reader's ranked selecti
 - **G** judged 261 of 601 lines on the tool's snippet; the Parts re-read only the lines they dispose.
 - **No git history:** D-13's prior state of the draft is not shown.
 - **Counts are counts:** nothing here is a rate of quality; the paired and series figures are small numbers.
-- **Nothing applied:** the book, the copy, the reports, the rules and the experiments are unchanged.
+- **Nothing applied:** the book, the copy, the reports, the rules and the experiments are unchanged. The proposal parts, the traceability records and SETTLEMENT-PROPOSAL.md are committed under a neutral subject, so the proposal has a fixed hash for the Principal's review (`SHA256-SETTLEMENT-PROPOSAL.txt`). Nothing is applied to the working book until the Principal approves.
 
 ## 12. Traceability
 
