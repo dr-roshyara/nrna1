@@ -1832,3 +1832,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 ## Addendum 2026-12-02T15:18:00Z: the copy confirmation sent to the Professor (recorded by the Governance Engineer)
 - **Principal (verbatim):** "sent . what is the professor doing , explain me in business language"
 - **Recorded:** the Principal sent the GE's confirmation of the frozen copy (`b601e575f`); the Professor may start the eight reviewers and the integration.
+
+## Addendum 2026-12-02T15:52:58Z: the exclusion read as a number range; S0916 is not excluded; a GE wording fault (recorded by the Governance Engineer)
+- **Shown to the GE by the Principal (the Professor, verbatim extract):** "One question waits on you before the settlement: whether S0916 may be opened to settle the "knowledge time" quotation, since it falls in the range you excluded."
+- **Facts [V]:** S0916 (`docs/knowledgeos/brainstorming/phase_measure_theory/…step-025w-temporal-consistency…`) is **not** in `EXCLUDED-CORPUS.tsv`; it is on the allowed list, was read `topic-full` twice (2026-10-19, 2026-10-20) and is cited in §9.08 and §9.10. Likewise S0651 and S0889 are not excluded. The exclusion covers only the files listed in `EXCLUDED-CORPUS.tsv`: 63 kernel files whose IDs lie between S0648 and S1332, and 305 synthesis files whose IDs lie between S1070 and S2607; the 685 numbers between S0648 and S1332 are not all excluded.
+- **How it spread [V]:** the prompt's item 6 gave the IDs as "(63 entries, S0648–S1332)" and "(305 entries, S1070–S2607)"; SCOPE.md L53 repeats them; reviewers A, D and D2 read them as whole ranges (REPORT-A L70; REPORT-D L17; REPORT-D2 L23, L40, L172). D2 did not open S0916; D opened S0916 L80–95 and disclosed it as a possible deviation.
+- **GE's fault, stated:** the prompt gave first and last IDs where it should have said "the files listed, not a range". Correction to the Professor through the Principal (GE reply of this time).
