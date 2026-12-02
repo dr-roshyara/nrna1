@@ -498,7 +498,8 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 - [x] Slice 4.1 (authorised) — done, `4ebb12341` on `organisation/s5-thin-import-coordinator`; evidence 18, guide 11. Disclosed in evidence 18 §H: `PackageAttestationsList` is `none()` / `consistent(list)` / `conflicting(list)` rather than `read(outcome, list)` (same outcomes; no Governance enum in the port); the adapter's two mapping methods are `public static` for the `cases()` tests. G4's `cases()` condition is met for C-1 and GB-4; `CalendarRefusal` follows in 4.2.
 - [x] Independent review of slice 4.1: ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-independent-review.md`); **accepted with conditions C1–C3 (D-474)**.
 - [x] C1–C3 corrections made and evidenced (`cee20ba3e`, evidence 19); independently verified (`docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-1-conditions-verification.md`: VERIFIED WITH CONDITIONS); V1/V2 corrected; **slice 4.1 CLOSED (D-475).**
-- [ ] Slices 4.2–4.5 (not authorised).
+- [ ] Slice 4.2 (**authorised, D-476**): `PreCheckRefusal`, `ImportPreChecks`, unit tests.
+- [ ] Slices 4.3–4.5 (not authorised).
 
 ## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
 **2026-12-02, D-474 (the Principal, on the slice 4.1 review):**
