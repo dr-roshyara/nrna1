@@ -10,5 +10,5 @@
 - **Quote anchors checked mechanically** (scratch script): 64 quotes, 0 misses after eight fixes (LaTeX and ellipsis quotes paraphrased).
 - **Open questions and forks (W10):** F13a, T9-14, F37, D-05, T10-11, T9-04, T0-03b reached as input; §8.102 C2; carry item 7 named, no side. No new TODO row; no unhomed contribution (§2 step 1b).
 - **Outside authors:** Knowledge Space Theory's authors are referred to by "its authors" (none named); Gettier, Kripke and Shannon are not used in the section; seL4, PROV, KST are named as works or standards and relayed, not opened.
-- **Checks:** R1 0; R2 tier A/B/C 0, tier D 19 in scope; Q 1/1; M 118 resolved, 0 unresolved; QC first run 5 flags (H "for Req's core", H "only", H "for each part alone"; V on "an invariant only by absence" and "Req's answers"), fixed by wording; QC 0; T 0.
+- **Checks:** R1 0; R2 tier A/B/C 0, tier D 19 in scope; Q 1/1; M 118 resolved, 0 unresolved; QC first run 5 flags (H "for Req's core", H "only", H "for each part alone"; V on "an invariant only by absence" and "Req's answers"), fixed by wording; then one H flag ("not shown") in the committed draft `7331dfacd`, fixed before step-1 dispatch; QC 0; T 0.
 - **Project-rule influence (K10):** none known.

@@ -8,3 +8,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:08:56Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:08:56Z
 draft	WINDOW-NOTES written; QC 0 after five fixes; anchors 64/0	2026-12-02T10:08:56Z
 draft	draft committed (7331dfacd)	2026-12-02T10:08:57Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T10:09:19Z
+check	one closing verdict reworded (QC H flag), CHECK-REPORT regenerated, before step-1 dispatch	2026-12-02T10:09:19Z
