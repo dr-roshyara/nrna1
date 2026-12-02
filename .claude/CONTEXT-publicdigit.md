@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.3 ACCEPTED WITH CONDITIONS (D-480); remediation `14d905870` (evidence 23) awaiting independent verification; 4.4 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.3 ACCEPTED AND CLOSED (D-481); slice 4.4 NOT authorised**
+- The fresh independent verification of the remediation was ACCEPT (no BLOCKER, MAJOR or MINOR; OBS-1 to OBS-3 need no action), with all suites rerun and passing; it is committed with D-481. Step 4 so far: 4.1 closed (D-475), 4.2 closed (D-478), 4.3 closed (D-481).
+- **Next:** the Principal's separate decision on slice 4.4 (command and handler; R42-5 a test invariant), D-482. **Next free: D-482.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.3 ACCEPTED WITH CONDITIONS (D-480)** *(superseded above)*
 - R43-2 message (text only, test-first), O-3 per-column CHECK tests (Q1–Q3 each caught by its own column, migration hash restored), R43-3 guide 09, evidence 23 (R43-1, O-1, O-4, O-5). Regression: unit 532; PostgreSQL inputs 27/108, lock 29/108, Organisation 185/667; F3 rerun 6/17/105; Architecture 0 failures (72 × 08006 not executed).
 - **Next:** fresh independent verification of the remediation (Principal to commission) → D-481 (closure) → separately D-482 (4.4). **Next free: D-481.**
 
