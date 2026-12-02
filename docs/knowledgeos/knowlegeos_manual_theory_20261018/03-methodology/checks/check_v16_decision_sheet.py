@@ -14,8 +14,8 @@ def check(n, ok, why=''):
 stand = {m.group(1): m.group(2).strip() for m in re.finditer(r'^\| (RQ-\d\d) \|.*\| ([^|]+) \|\s*$', REG, re.M)}
 rows = {m.group(1): [c.strip() for c in m.group(0).strip('|').split('|')] for m in re.finditer(r'^\| (RQ-\d\d) \|[^\n]*', T, re.M)}
 IDS = [f'RQ-{i:02d}' for i in range(1, 15)]
-check('D1 status: for the Principal\'s decision; nothing decided; drafting only after it',
-      'Nothing here is decided' in T and 'drafting' in T.lower())
+check('D1 status: decided by the Principal (addendum 2026-12-02T20:35:44Z); the sheet itself is not the decision',
+      'Decided' in T.split('\n## 1.')[0] and '2026-12-02T20:35:44Z' in T.split('\n## 1.')[0])
 check('D2 one row for each of RQ-01–RQ-14', sorted(rows) == IDS, sorted(set(IDS) - set(rows)))
 REC = {'ACCEPT', 'ACCEPT (experiment)', 'DEFER', 'REJECT'}
 check('D3 every row has a recommendation from the fixed set, and a reason',
@@ -30,4 +30,6 @@ check('D6 new evidence from consolidation S0622–S0647 cited with its record',
       'CONSOLIDATION-S0622-S0647/SETTLEMENT-PROPOSAL.md' in T)
 check('D7 copy-ready decision text for the Principal', re.search(r'^> .*RQ-01', T, re.M) is not None)
 check('D8 the results proceeded without are named', all(k in T for k in ['phase B', 'X-3', 'X-4', 'R-INT-01']))
+check('D9 the L152 evidence does not call the 17 findings errors caused by X-2 edits; correction dated',
+      'were found only at the consolidation' not in T.split('## 1.')[1].split('## 2.')[0] and 'cause is not classified' in T and 'Correction' in T)
 print(f'\n{len(fails)} failing' if fails else '\nall passed'); sys.exit(1 if fails else 0)

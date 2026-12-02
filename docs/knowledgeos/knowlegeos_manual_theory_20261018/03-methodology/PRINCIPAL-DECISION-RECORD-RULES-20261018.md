@@ -1879,3 +1879,139 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Question put by the GE:** "To get Rulebook v1.6 in use as fast as possible, how should we handle the reading period the Professor has just started (S0651, 3 of 25 sources read under v1.5)?"
 - **Principal (verbatim, the option chosen):** "Parallel, start at next boundary (Recommended)", as offered: "The Professor keeps reading under v1.5. In parallel: I prepare a decision sheet on the 14 proposed changes from the evidence we have now; you decide them; I draft v1.6; independent review; you approve. v1.6 starts at the first period after the S0651 period's review. No rule changes mid-period; comparisons stay valid. Fastest safe route."
 - **Decided:** (1) the span from S0651 runs under v1.5 to its consolidation's settlement; (2) register §3 item 1 is met by proceeding **without** the results still pending, which the register records: phase B and span C of the workload measurement, the X-3 evaluation, X-4, R-INT-01's first findings, deliverables E–H of the evaluation; the evidence in hand is used (X-2 interim and its two data sets, the spot-check, two consolidations' findings, phase A); (3) the GE prepares the decision sheet on RQ-01–RQ-14 now; drafting starts only after the Principal decides each requirement (register §3 item 2); (4) target: v1.6 in force from the first span after the S0651 span's consolidation is settled. Check first: `checks/check_v16_requirements.py` R34.
+
+## Addendum 2026-12-02T20:35:44Z: Rulebook v1.6 requirements decided; drafting authorised (recorded by the Governance Engineer)
+- **Principal (verbatim):** "Work as Senior DDD architect and eks engineer. analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree.I follow the writing. implementation is always tdd first approach.  if you dont agree,  then write your disagreements", with the adviser's assessment of the decision sheet and its decision text, adopted by that instruction. The adviser's qualification, verbatim: "the 17 findings in X-2-recorded text should not automatically be counted as 17 errors caused by X-2 edits. They are evidence of defects in material that passed through the recorded correction process. The exact causal classification must remain evidence-based." The decision and the execution instruction, verbatim:
+
+  Principal Decision — Rulebook v1.6 Requirements
+
+  Date: 2026-12-02
+  Authority: Principal
+  Subject: Decision on RQ-01–RQ-14 and authorisation of Rulebook v1.6 drafting
+
+  1. Decision
+  I approve the Governance Engineer's recommendations for all 14 requirements, subject to the five architectural refinements specified in Section 3.
+  The requirement dispositions are:
+  ACCEPT — binding requirements in the v1.6 draft
+  - RQ-01 — Independent semantic fidelity verification of settlement edits.
+  - RQ-02 — Explicit disposition of missing review-coverage items.
+  - RQ-04 — Identification and prioritisation of development opportunities.
+  - RQ-05 — Theory development through question-driven, appropriately deep research.
+  - RQ-06 — A controlled route for theoretically relevant knowledge from implementation work.
+  - RQ-07 — Operational definition and separation of the Professor's research role and independent review.
+  - RQ-09 — Reliable classification and reporting of measurement categories.
+  - RQ-10 — Controlled use of the qualifier-checking tool, with human verification.
+  - RQ-13 — Measurement and reporting of knowledge developed, rather than relying solely on findings settled.
+  ACCEPT AS EXPERIMENTS — bounded trials in v1.6
+  - RQ-03 — Source-led second reconstruction to investigate knowledge omissions.
+  - RQ-08 — Explicit integration verification to investigate correct placement and preservation of new knowledge in existing theory.
+  These experiments must have defined scope, evaluation criteria, stop conditions and reporting of limitations. Their inclusion does not mean that their effectiveness has already been established.
+  DEFER
+  - RQ-11 — Administrative and procedural workload measurement.
+  - RQ-12 — Separating the effects of reviewer independence and model differences.
+  - RQ-14 — Cross-part relationship reconstruction experiment.
+  These requirements remain in the register for subsequent evaluation. Deferral is not rejection.
+  No requirement is rejected.
+
+  2. Authorisation
+  I authorise the Governance Engineer to draft RULEBOOK-v1.6-DRAFT.md and its traceability matrix based on these dispositions and the five refinements below.
+  Drafting must not begin with requirements outside this approved scope.
+  Every proposed normative rule must trace to:
+  - Its accepted requirement or applicable existing v1.5 rule.
+  - The supporting evidence and its provenance.
+  - Its intended methodological purpose.
+  - The safeguard or responsibility it preserves.
+
+  3. Mandatory architectural refinements
+  RQ-01 — Separate change traceability from semantic fidelity verification
+  Do not eliminate change traceability.
+  The methodology must distinguish two controls:
+  1. Change record: what changed, where, why and by whom.
+  2. Independent fidelity verification: whether the resulting text accurately represents the source and preserves its qualifications, conditions, relationships and meaning.
+  The fidelity verification must be performed by someone other than the editor.
+  A traceability record or a self-assessed consistency status must never be treated as proof of semantic correctness.
+  RQ-03 — Define reconstruction completeness as an experimental objective
+  The experiment must not claim to prove that all possible knowledge in a source has been reconstructed.
+  It must investigate whether a second source-led reconstruction identifies material omissions from the first reconstruction.
+  Report separately:
+  - Newly discovered knowledge.
+  - Missed relationships.
+  - Missed conditions and qualifiers.
+  - False positives.
+  - Unresolved differences.
+  The results must retain uncertainty and must not be generalised beyond the evidence.
+  RQ-05 — Preserve controlled research scope
+  Theory development must be driven by the research question and the depth necessary to answer it.
+  Cross-disciplinary investigation is permitted where intellectually justified, but it does not grant unrestricted authority to expand the research scope.
+  Existing theory-turn chains, stop rules, research governance and Principal authority remain applicable.
+  RQ-10 — Keep unreliable automated verification advisory
+  Automated qualifier checking must not be treated as authoritative evidence of qualifier preservation.
+  Until acceptable performance has been demonstrated, the tool remains advisory. Targeted human review remains authoritative.
+  A clean automated result must not remove the obligation to verify important qualifiers and their preservation.
+  RQ-13 — Measure knowledge development without unnecessary bureaucracy
+  Research reporting must describe:
+  - Knowledge reconstructed.
+  - Relationships discovered.
+  - Reasoning and derivations developed.
+  - Existing theoretical understanding changed or refined.
+  - Contradictions and unresolved questions.
+  - Limitations of the reported assessment.
+  Do not create a duplicate reporting framework, unnecessary mandatory records or administrative overhead merely to produce these measurements.
+
+  4. General drafting constraints
+  1. Preserve all valid safeguards from v1.5 unless an explicitly approved requirement changes them.
+  2. Do not weaken provenance, source fidelity, uncertainty preservation, independent verification or Principal authority.
+  3. Distinguish binding rules from bounded experiments.
+  4. Do not promote hypotheses, candidate concepts or unverified assumptions into normative requirements.
+  5. Avoid duplicate duties, duplicate records and unnecessary administrative procedures.
+  6. Keep the Professor's research responsibility separate from independent review and governance verification.
+  7. Preserve the existing research scope and the separate decisions governing future experiments.
+  8. Do not introduce unapproved changes to the corpus, research sequence or research-governance structure.
+
+  5. Required drafting deliverables
+  The Governance Engineer must produce:
+  - RULEBOOK-v1.6-DRAFT.md.
+  - A complete v1.6 traceability matrix.
+  - Evidence references for every accepted requirement.
+  - A clear distinction between binding rules and experimental provisions.
+  - A list of unresolved questions, assumptions and drafting limitations.
+  - Automated and structural checks, written before the draft is completed.
+  Every accepted requirement must be accounted for. No accepted requirement may silently disappear or be weakened.
+
+  6. Review and approval
+  After drafting:
+  1. Commission independent reviewers to challenge the draft.
+  2. Preserve reviewer disagreement and unresolved findings.
+  3. Prepare correction reports.
+  4. Produce a final decision package with traceability and copy-ready approval text.
+  5. Present the final package to me for approval.
+  This decision authorises drafting only. It does not approve the final v1.6 text or activate v1.6.
+
+  7. Activation boundary
+  Rulebook v1.5 remains authoritative while drafting, review and approval take place.
+  Following approval, the Governance Engineer must synchronise the reviewer instructions, brief template, tools and start-gate checks.
+  I will issue a separate activation decision authorising the first research span under v1.6.
+  The first span under v1.6 must begin at a clean span boundary. No retrospective or mid-span application is permitted.
+  Principal decision: APPROVED — draft Rulebook v1.6 on the basis above.
+
+  GE — Implementation instructions following my v1.6 requirements decision:
+  1. Record my complete decision verbatim in the Principal Decision Record and update the requirements register. Preserve the existing evidence and historical entries.
+  2. Before drafting, inspect the v1.5 traceability matrix and identify the existing home of every accepted requirement. Prevent duplicated responsibilities and conflicting rules.
+  3. Write the structural and semantic drafting checks first. Demonstrate RED against the absent or incomplete draft, then implement the draft and achieve GREEN.
+  4. Draft RQ-01 with two explicitly separate controls: change traceability and independent semantic fidelity verification.
+  5. Draft RQ-03 and RQ-08 as bounded experiments, not as proven permanent methodological solutions.
+  6. Incorporate the RQ-05, RQ-10 and RQ-13 refinements exactly as approved.
+  7. Preserve RQ-11, RQ-12 and RQ-14 as deferred requirements. Do not introduce them indirectly as mandatory rules.
+  8. Do not modify the active v1.5 rulebook, current Professor instructions or running research span while drafting v1.6.
+  9. Produce the draft, traceability matrix, evidence references, checks and unresolved-issues report. Then stop and submit them for independent review.
+  10. Do not approve, synchronise or activate v1.6. Those require subsequent separate Principal decisions.
+  The Professor continues under v1.5 until the separately authorised activation boundary.
+  My decision authorises drafting, not activation.
+
+- **Decided:** as above. Drafting authorised; not approval, synchronisation or activation. Checks first: `checks/check_rulebook_v16_draft.py`.
+- **GE's disagreements and clarifications, as applied:**
+  1. **The adviser's qualification is right, and corrects the GE's sheet.** The sheet's §1 said the 17 errors "were found only at the consolidation" as if X-2 edits caused them; the sheet is corrected (17 findings lie in text that passed through the recorded correction process; their cause is not classified).
+  2. **The drafting brief's item 9** (`ASSESSMENT-EXPERT-LED-RESEARCH-DIRECTION-20261202.md` §6: the draft waits for the workload measurement, X-4 and R-INT-01) is superseded by the fast route (addendum 20:27:58Z); the draft says so in its limitations.
+  3. **Review commissioning:** §6 of the decision lists commissioning reviewers after drafting; execution item 9 says "stop and submit". The GE stops after the drafting deliverables and puts the review commission to the Principal before dispatching anyone.
+  4. **RQ-01 and X-2:** the change record keeps X-2's traceability row (item, home or source line, phrase read, qualifier); its "consistent / not" column is kept only as the editor's own note and is never proof (refinement RQ-01). X-2 as an experiment ends where v1.6 begins; this is stated in the draft.
+  5. **The Professor reads `03-methodology/`;** the draft is marked DRAFT, not in force, in its status line, so it cannot be mistaken for the rulebook.

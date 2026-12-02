@@ -103,4 +103,11 @@ check('R34 fast route recorded: §3 item 1 met by proceeding without the named p
       '2026-12-02T20:27:58Z' in act34 and 'proceeds without' in act34
       and all(k in act34 for k in ['phase B', 'X-3 evaluation', 'X-4', 'R-INT-01', 'E–H'])
       and 'S0651' in act34 and '2026-12-02T20:27:58Z' in t.split('## Revisions', 1)[-1])
+act35 = t.split('## 3. Activation criteria', 1)[-1].split('\n## 4.', 1)[0]
+check('R35 drafting decision recorded under §3 item 2: accepted, experiments, deferred, none rejected; refinements '
+      'named; drafting authorised, not approval or activation (decision addendum 2026-12-02T20:35:44Z)',
+      '2026-12-02T20:35:44Z' in act35
+      and 'RQ-01, RQ-02, RQ-04, RQ-05, RQ-06, RQ-07, RQ-09, RQ-10 and RQ-13' in act35
+      and 'RQ-03 and RQ-08' in act35 and 'RQ-11, RQ-12 and RQ-14' in act35 and 'none rejected' in act35
+      and 'drafting only' in act35 and '2026-12-02T20:35:44Z' in t.split('## Revisions', 1)[-1])
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)

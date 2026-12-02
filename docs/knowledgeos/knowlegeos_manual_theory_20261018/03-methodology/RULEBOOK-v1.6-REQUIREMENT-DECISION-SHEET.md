@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Prepared by the Governance Engineer, 2026-12-02, for the Principal's decision. Nothing here is decided** until the Principal sends the decision text in §3. Drafting of v1.6 starts only after it (register §3 item 2) |
+| Status | **Decided by the Principal, decision addendum 2026-12-02T20:35:44Z:** all fourteen recommendations adopted, with five mandatory refinements recorded there. The decision is the record; this sheet is its preparation (prepared by the Governance Engineer, 2026-12-02). Drafting authorised; not approval or activation |
 | Authority | the fast route (decision addendum 2026-12-02T20:27:58Z): the span from S0651 runs under v1.5; v1.6 is targeted for the first span after that span's consolidation is settled |
 | Basis | `RULEBOOK-v1.6-REQUIREMENTS-AND-EVIDENCE.md` (RQ-01–RQ-14, their evidence and standing), plus the new evidence of consolidation S0622–S0647 (§1) |
 | Proceeded without (register §3 item 1) | phase B and span C of the workload measurement; the X-3 evaluation; X-4; R-INT-01's first findings; the evaluation's deliverables E–H |
@@ -12,7 +12,7 @@
 ## 1. New evidence since the register (consolidation S0622–S0647) [V]
 
 From `06-theory/manuscript/review/CONSOLIDATION-S0622-S0647/SETTLEMENT-PROPOSAL.md`:
-- **L152:** 17 of the 54 findings in the span lie in text that a window settlement had edited and recorded under X-2. This is the second data set for RQ-01: X-2 recorded those edits, and the errors in them were found only at the consolidation.
+- **L152:** 17 of the 54 findings in the span lie in text that a window settlement had edited and recorded under X-2. This is the second data set for RQ-01: defects were found in material that had passed through the recorded correction process; their cause is not classified (the 17 are not 17 errors caused by X-2 edits).
 - **L153:** the qualifier tool's false alarms were 112 of 115 unique flags (97%), against 59 of 63 at S0597–S0621 (RQ-10).
 - **L152:** the paired readers found 14 findings together, 17 first reader only, 19 second only (RQ-12: a second reader keeps finding what the first misses; reader and model still change together).
 - **L85:** X-3 reconstruction misses 12 (a lower bound), including home misapplied or source narrowed 2 and relationship missed 1 (RQ-03, RQ-08, RQ-14).
@@ -45,3 +45,9 @@ From `06-theory/manuscript/review/CONSOLIDATION-S0622-S0647/SETTLEMENT-PROPOSAL.
 > I decide the v1.6 requirements as the decision sheet recommends: ACCEPT RQ-01, RQ-02, RQ-04, RQ-05, RQ-06, RQ-07, RQ-09, RQ-10 and RQ-13; ACCEPT as experiments RQ-03 and RQ-08; DEFER RQ-11, RQ-12 and RQ-14. Draft v1.6 on that basis.
 
 To decide a row differently, change its ID in the text before sending it.
+
+## Correction
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-02 | §1 L152 line: "X-2 recorded those edits, and the errors in them were found only at the consolidation" replaced; the 17 findings are evidence of defects in text that passed through the recorded correction process, cause not classified | The adviser's qualification, adopted with the decision (addendum 2026-12-02T20:35:44Z) |
