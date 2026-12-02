@@ -19,3 +19,5 @@
 **Gate:** 9 of 25 before this window; after it, 14 of 25.
 
 **Result:** reading may begin.
+
+**Addendum at settlement (2026-12-02, W-02, W-14 (a)).** The item "warrant fork … to be checked at drafting" was not disposed at drafting. Disposed now: **the warrant fork is reached as input** by S0672's reason "alongside the fact" (L401) (§8.106 C2; T9-20, the display fork open); not decided, the Principal's.

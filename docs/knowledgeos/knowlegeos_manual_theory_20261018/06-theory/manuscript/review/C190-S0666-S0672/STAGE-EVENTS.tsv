@@ -13,3 +13,8 @@ carry	re-read against settled C186–C189 (W9); §8.184 header, lineage, citatio
 check	CHECK-REPORT regenerated after carry (window_checks.py)	2026-12-02T21:37:58Z
 step2	step-2 brief written (BRIEF-W1-STEP2.md, COPY-LIST-STEP2.txt)	2026-12-02T21:37:58Z
 step2	step-2 review report received and saved (REVIEW-REPORT-W1.md)	2026-12-02T21:47:13Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:55:45Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:56:05Z
+settle	findings verified and applied; §8.184 v2; index, map, change log; R3 to §8.186	2026-12-02T21:56:46Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py)	2026-12-02T21:56:46Z
+settle	SETTLEMENT.md, W10 addendum, WINDOW-NOTES settled	2026-12-02T21:56:46Z

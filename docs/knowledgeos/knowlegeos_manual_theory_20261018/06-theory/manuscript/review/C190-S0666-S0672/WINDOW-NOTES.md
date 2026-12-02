@@ -12,3 +12,4 @@
 - **Project-rule influence (D-T1, K10):** none.
 - **Safeguard (§3):** no source skimmed.
 - **Carry (W9):** re-read against settled C186–C189 before step 2: §8.183 cited as settled; lineage moved from Across to C1 (as C189 W-13); "knowledge derived" agreed for storage only (C189's R3); no kernel derived from a definition of knowledge found in S0666–S0672 (C189 W-01 checked: S0669 does not call the common structure "the Kernel", L554; S0670 writes Not "design the Kernel." at L553); the CON-0156 case at C3 already restricted (C188 W-04); CHECK-REPORT regenerated (R1 0; R2 D 40; M 176/0; QC 21; T 0).
+- **Settled (2026-12-02):** REVIEW-REPORT-W1.md, 14 findings (4 high), all accepted (W-04 for C3 only); SETTLEMENT.md. The carry line above ("none found" for the kernel derived from a definition) was wrong: S0672 L407–437 and L481 hold it (W-04); the line stays as written (historical).
