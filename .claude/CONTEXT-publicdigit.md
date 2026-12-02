@@ -9,7 +9,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.2 ACCEPTED WITH CONDITIONS (D-477); R42-1–3 corrected (`f4930dce3`, evidence 21); closure awaits the Principal; slice 4.3 NOT authorised**
+## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.2 CLOSED (D-478); slice 4.3 readiness READY WITH CONDITIONS; 4.3 NOT authorised**
+- D-478: the 4.2 conditions closed on evidence 21 (checked point by point; implementer's evidence, no further review needed per the Principal). The 4.3 readiness review is saved (no open design question; Rev 2.3 suffices). Its controls F1 (identity tests with a valid transition and a pinned message), F2 (per-case transaction discipline), F3 (three extra harness suites) apply to any 4.3 authorisation. F11 is recorded only.
+- **Next:** the Principal's separate decision on slice 4.3. **Next free: D-479.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.2 ACCEPTED WITH CONDITIONS (D-477)** *(superseded above)*
 - Review saved (`b869cd2bd`). R42-2: GB-4 near-equality test proven by planted trim (6 RED) and case-fold (5 RED) faults, hash before = after. R42-5 is a 4.4 test invariant (plan clarification 6). Organisation unit 478.
 - **Next:** the Principal confirms closure of 4.2's conditions; then the independent Slice 4.3 readiness review (commission prepared by the Principal); 4.3 only with separate authorisation. **Next free: D-478.**
 
