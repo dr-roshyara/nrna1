@@ -793,3 +793,6 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-12-02T07:37:14Z: the Principal's decision on the two adviser cases
 - Option (a): §7 unchanged; the adviser receives summaries, counts and GE reports only (decision record of this time). The two earlier entries are closed by this decision.
+
+## Entry 2026-12-02T07:41:49Z: consolidation S0597–S0621, key released after scoring
+- Released by the GE once all nine reports were saved and committed (`ef39c5e7d`) and their sha256 values re-verified against the values recorded at receipt (all nine match). `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt` copied unedited from the Principal's custody copy into the review folder; hashes equal to the sealing entry. **Blind 3 of 4** (P3 missed and inconclusive through the GE's design error; P4, the planted omission, found by D2 only). Result: `PLANTED-GAP-RESULT.md`, citing the exposure entry. Reconciliation of the integration report's accounting: `00-access/consolidations/S0597-S0621/GE-RECONCILIATION.md`.
