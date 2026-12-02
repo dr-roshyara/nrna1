@@ -13,3 +13,4 @@ step1	inventory W1 saved verbatim (STEP1-INVENTORY-W1.md, sha 5a19de1e…)	2026-
 check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:57:02Z
 check	CHECK-REPORT regenerated after the R3 pointer edit	2026-12-02T09:57:02Z
 step2	brief W1 generated after C169 settled (0909a06cd), corrected by hand (file names, gate, homes); renamed BRIEF-W1-STEP2.md	2026-12-02T09:57:02Z
+step2	dispatch W1 (same reviewer as step 1), after the brief commit 678b96fef	2026-12-02T09:57:13Z

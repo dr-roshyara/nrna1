@@ -1,0 +1,16 @@
+# C171 (S0625–S0628): window notes (administration)
+
+*Section: §8.165. Hand-written: this file, W10-DEPENDENCY.md, SETTLEMENT.md. Generated: CHECK-REPORT.md; briefs from `tmp/tools/window_briefs.py`, checked by hand against Rulebook v1.5. Dates in the book are local (2026-12-02); stamps are UTC.*
+
+- **Window:** four sources, S0625 (151 lines), S0626 (143), S0627 (140), S0628 (173), 607 lines (`wc -l`), one series (the estate's kernel reviews, Sessions 1 and 2). Each read whole in a numbered listing of that file alone, started before reading and closed after. W9 engaged: C169 in step 2 and C170 in step 1 when reading began; C169 settled (`0909a06cd`) before this draft was written, so §8.163 is cited as settled; C170 (§8.164) in step 2, not cited. Gate 7 of 25 after this window.
+- **Order of work:** W10; read and closed; earlier-use search; C169 settled; drafted; checks; draft committed with a draft event; then step 1.
+- **Lineage:** S0625 is Session 1's; S0626–S0628 are Session 2's reviews of S1-F008, S1-F007 and S1-F006 (S0610, S0609, S0608), one reviewer's voice.
+- **Similarity (K9):** S0625 17.9% in S0369 (quotations of its source; Jaccard 2.0%), S0626 5.3% in S0610, S0627 6.4% in S0609, S0628 5.3% in S0608. Not copies.
+- **Earlier-use search:** lexical (`book_search.py`: S1-F006 to S1-F015, "twelve questions", "Amendment", "content change", "god object", "Adjudication", "audit log", "H_sem", "two-place", "nine capabilities", "md5", "knowledge base", "silence", "conformance", "relocat", "immutable", "retention", "relative to its inputs") and by meaning (five phrases). Homes read: §8.93 whole, §8.158 whole, §8.160 C1–C2 and .4, §8.162 C1, §8.156 C1–C3, §8.70 C2, §8.68's H_sem lines, §8.86 C1 and C5 lines, §8.87 C5, §8.88 C4, §8.90 C5 lines, §8.08 C5, §8.15 C1 and C4, §8.17 C1, §9.13 (admitted kinds), §9.16 R2, §9.18.4, §9.20 Th3, §1.16.3, RESEARCH-PURPOSE L45–53; Ch. 8 TODO T8-06 to T8-08, Ch. 9 TODO T9-14; CON-0175, CON-0229. `§8.28 C1`/S0361 (carry item 7) named, no side taken.
+- **Consulted passages** (sources read in order earlier): S0321, S0361, S0369, S0608, S0609, S0610, S0616, S0617 at the lines in the References; S0366 L633 as quoted at §8.90 C5. Read by line range in single files.
+- **Findings of the Professor's checking of the reviewers:** S0627 L69 against S0610 L101–103; S0625 L108–109 against S0617 L31–34; S0628 L116 and S0608 L94 against S0321 L122; S0628 L82 against S0321 L571–575 and L645–648; S0626 L47 against S0361 L344 and L1164.
+- **Quote anchors checked mechanically** (scratch script): 70 quotes, 0 misses after three fixes.
+- **Open questions and forks (W10):** T9-14, T8-06, T8-07, T8-08 reached as input; §8.102 C2 reached. No new TODO row; no unhomed contribution (§2 step 1b).
+- **Outside authors:** none named. URDNA2015 is a named algorithm; provider names appear only as the estate's filenames and as quoted.
+- **Checks:** see CHECK-REPORT.md (R2 tier A 1 on first run, "Level-3", the source's label, reworded; QC four flags fixed: C1 "only", C2 "in part" carried into the closing verdicts, and the silence phrase in the index row and map line).
+- **Project-rule influence (K10):** none known. S0626 L129 and S0627 L110 cite ES-005.4, a project rule; not used for any verdict.
