@@ -11,3 +11,6 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:21:26Z
 carry	re-read against settled C186–C188 (W9); §8.183, index row, map line, K10 line, W-04 check	2026-12-02T21:23:27Z
 check	CHECK-REPORT regenerated after carry (window_checks.py)	2026-12-02T21:23:27Z
 step2	step-2 brief written (BRIEF-W1-STEP2.md, COPY-LIST-STEP2.txt)	2026-12-02T21:23:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T21:35:34Z
+step2	step-2 report received and saved (REVIEW-REPORT-W1.md, SHA256-REVIEW-W1.txt)	2026-12-02T21:36:20Z
+settle	findings verified, applied; R3; X-2 rows; CHECK-REPORT-SETTLEMENT; SETTLEMENT.md	2026-12-02T21:36:20Z
