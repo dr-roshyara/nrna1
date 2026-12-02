@@ -88,4 +88,13 @@ check('R32 register binds no one: a row is mandatory only in a rulebook the Prin
       'binds no one' in status and 'explicitly approves' in status
       and 'changes the consolidation S0597–S0621' not in status
       and '2026-12-02T14:51:19Z' in t.split('## Revisions', 1)[-1])
+act = t.split('## 3. Activation criteria', 1)[-1].split('\n## 4.', 1)[0]
+items = re.findall(r'^(\d+)\. ', act, re.M)
+check('R33 v1.6 is the target, not active; §3 carries the drafting decision (each RQ accepted, rejected or deferred, '
+      'with its reason), a review that challenges the draft, and the separate authorisation of the first span '
+      '(decision addendum 2026-12-02T15:00:00Z)',
+      '| Target |' in t and 'not active' in next((l for l in t.splitlines() if l.startswith('| Target |')), '')
+      and 'accepted, rejected or deferred' in act and 'challenges the draft' in act
+      and 'first span under v1.6' in act and items == [str(i) for i in range(1, len(items) + 1)]
+      and '2026-12-02T15:00:00Z' in t.split('## Revisions', 1)[-1])
 print(f'\n{len(fails)} failing' if fails else '\nall checks pass'); sys.exit(1 if fails else 0)

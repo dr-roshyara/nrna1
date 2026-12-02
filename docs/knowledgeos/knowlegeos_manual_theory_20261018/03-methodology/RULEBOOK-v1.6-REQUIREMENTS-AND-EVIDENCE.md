@@ -5,6 +5,7 @@
 | Status | **Working register of the Governance Engineer, opened 2026-12-02** on the Principal's direction (the adviser's revised recommendation: begin v1.6 preparation in parallel, first deliverable a requirements and evidence document). **This is not a draft and carries no rule text.** **Rulebook v1.5 (`RULEBOOK-v1.5.md`) is the only operational rulebook** until a successor is reviewed, approved and synchronised. **This register binds no one:** a row becomes mandatory only in a rulebook the Principal explicitly approves, introduced at a span boundary (decision addendum 2026-12-02T14:51:19Z). Nothing here goes to the Professor or changes any span or consolidation |
 | Scope already decided | `ASSESSMENT-EXPERT-LED-RESEARCH-DIRECTION-20261202.md` §5 (the five changes) and §6 (drafting brief); this register adds the evidence and the requirements the consolidation exposed, and does not restate those sections |
 | Update rule | Rows change as evidence arrives (X-1, X-2, X-3, X-4, the spot-check, R-INT-01). Every change gets a dated line in **Revisions**; a row's standing never rises without its evidence |
+| Target | **v1.6 is the target, not active** (decision addendum 2026-12-02T15:00:00Z). It becomes active only through §3, items 1–8; v1.5 stays in force until then |
 | Adviser | Shareable under §7 option (a): counts, IDs and record names only; no book or corpus text |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[U]** not established |
 
@@ -44,12 +45,16 @@ Whole-source, corpus-first reading · reconstruction before comparison with exis
 
 ## 3. Activation criteria (all required before v1.6 is in force)
 
-1. The pending results are in, or the Principal decides to proceed without one and the register records which: the X-2 case analysis; the workload breakdown and X-1 (second span); the X-3 evaluation; the X-4 decision; the 3-source spot-check; R-INT-01's first findings.
-2. Every requirement mapped to its v1.5 home through `RULEBOOK-v1.5-TRACEABILITY.tsv`, so that no duty is duplicated and every safeguard keeps its owner (drafting brief §6 item 8).
-3. A drafted text with a traceability matrix and its own checks, written before the text (as `checks/check_rulebook_v15.py` was for v1.5).
-4. Independent review of the draft, and correction.
-5. The Principal's approval, then synchronisation of the reviewer instructions and the start-gate checks.
-6. **Migration:** v1.6 applies from a span boundary after a consolidation has settled, never inside a span or a consolidation.
+*Route adopted 2026-12-02 (decision addendum 2026-12-02T15:00:00Z); the Principal decides at items 2, 6 and 8.*
+
+1. The pending results are in, or the Principal decides to proceed without one and the register records which: the X-2 case analysis; the workload breakdown and X-1 (second span); the X-3 evaluation; the X-4 decision; the 3-source spot-check; R-INT-01's first findings; the evaluation's deliverables A–H.
+2. **The Principal's drafting decision:** each requirement RQ-01–RQ-14 accepted, rejected or deferred, with its reason, recorded in the decision record. No drafting before it.
+3. Every accepted requirement mapped to its v1.5 home through `RULEBOOK-v1.5-TRACEABILITY.tsv`, so that no duty is duplicated and every safeguard keeps its owner (drafting brief §6 item 8).
+4. A drafted text with a traceability matrix and its own checks, written before the text (as `checks/check_rulebook_v15.py` was for v1.5).
+5. Independent review that challenges the draft, not merely confirms it, and correction; unresolved disagreements recorded for the Principal.
+6. The Principal's approval of the normative text.
+7. Synchronisation of the reviewer instructions, templates, tools that read the rulebook, and a start-gate check written before the approval.
+8. **Migration:** the Principal's separate authorisation of the first span under v1.6; v1.6 applies from a span boundary after a consolidation has settled, never inside a span or a consolidation.
 
 ## 4. Not in this register
 
@@ -66,3 +71,4 @@ Rule wording; the decided scope itself (the assessment §5–§6, pointed to, no
 | 2026-12-02 | RQ-11 candidate direction widened to administrative efficiency (Deliverable H) and the performer axis; standing unchanged (test only); no new row | The Principal's addition to the mandate, addendum 2026-12-02T10:48:50Z |
 | 2026-12-02 | RQ-01 evidence: the X-2 case analysis's lower bound (19) and pointer | Evidence only; no change to the requirement or its direction (decision addendum 2026-12-02T11:55:11Z) |
 | 2026-12-02 | Status made general: the register binds no one; a row becomes mandatory only in a rulebook the Principal explicitly approves, introduced at a span boundary; no longer worded for one consolidation. No row changed | The Principal's decision, addendum 2026-12-02T14:51:19Z (the Professor works under v1.5; the register is not a de facto rulebook) |
+| 2026-12-02 | Target row added (v1.6 the target, not active); §3 extended to eight items: the Principal's drafting decision per requirement (item 2), a review that challenges the draft (item 5), approval (item 6), synchronisation with a start-gate check (item 7), the separate authorisation of the first span (item 8); A–H added to item 1. No requirement row changed | The Principal's decision, addendum 2026-12-02T15:00:00Z |
