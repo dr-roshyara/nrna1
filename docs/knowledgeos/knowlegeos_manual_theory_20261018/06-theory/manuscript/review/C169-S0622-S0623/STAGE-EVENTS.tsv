@@ -1,0 +1,9 @@
+w10	W10-DEPENDENCY.md written before S0622 was opened	2026-12-02T09:25:32Z
+reading	start S0622	2026-12-02T09:25:33Z
+reading	close S0622 (READ-LOG)	2026-12-02T09:25:40Z
+reading	start S0623	2026-12-02T09:25:41Z
+reading	close S0623 (READ-LOG)	2026-12-02T09:25:50Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:32:53Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:34:04Z
+draft	WINDOW-NOTES written; checks: QC 0 after the header fix and two restatement fixes (index row, map line)	2026-12-02T09:34:04Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-02T09:34:28Z
