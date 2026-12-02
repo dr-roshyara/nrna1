@@ -41,5 +41,11 @@ want = dict(re.findall(r'\| `chapter_08/(08\.1\d\d)-…` \| \d+ \| `([0-9a-f]{64
 have = {p.name[:6]: hashlib.sha256(p.read_bytes()).hexdigest() for p in BOOK.glob('08.1*.md')} if BOOK.exists() else {}
 check('K14 frozen copies of §8.156, §8.159, §8.161 match the draw record', len(want) == 3 and have == want)
 
+# Dispatch arrangement (addendum on A1's stop condition)
+check('K15 the Principal\'s answer on the stop condition recorded verbatim',
+      'A1 stop condition: dispatch under (b) with stated limits' in DEC and '"(b) with these limits (Recommended)"' in DEC)
+check('K16 commission overrides the agent definition on 00-access copies and saving, only',
+      'this commission governs on these two points only' in B.lower())
+
 print(f'\n{len(fails)} failing' if fails else '\nall passed')
 sys.exit(1 if fails else 0)

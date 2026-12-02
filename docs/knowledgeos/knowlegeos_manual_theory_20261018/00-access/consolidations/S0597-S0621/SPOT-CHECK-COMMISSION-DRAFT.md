@@ -27,6 +27,8 @@
 >
 > **Role.** You are an independent reviewer in a fresh session. In two stages you compare three corpus sources directly with the book's reconstruction of them. In this stage you read only the sources. You do not edit, create or move any file. Independence here is process independence (you are not the author and see none of the author's working records), not personal independence.
 >
+> **Your agent definition.** It forbids `00-access/` and says the Professor saves your report. For this review the Principal has decided otherwise. You may open the frozen copies under `00-access/consolidations/S0597-S0621/SPOT-CHECK/book/` that stage 2 names, and nothing else under `00-access/`. Your replies are saved by the Governance Engineer. This commission governs on these two points only; every other limit of your definition stands.
+>
 > **What this is.** A **diagnostic sample**. Three sources can show failures; they cannot show that the other sources are reconstructed correctly. Do not generalise beyond the three.
 >
 > **What you may open in stage 1 (only these; no listing, search or wildcard outside them):**
