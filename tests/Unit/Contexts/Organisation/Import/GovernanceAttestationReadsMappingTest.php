@@ -140,6 +140,34 @@ final class GovernanceAttestationReadsMappingTest extends TestCase
         $this->assertSame([[2026, 11, 30], [2026, 12, 1]], self::ymd($list->attestations[1]));
     }
 
+    /**
+     * Review F41-1 / condition C1 (D-474): every one of the ten values of a GB-4 item, each DISTINCT from every other, is
+     * asserted on its own, so any swap between two of them (e.g. referenceDate ↔ validationVersion) turns this RED.
+     * Slice 4.2 compares these fields with the stored package (Q-S5-10 (a)).
+     */
+    public function test_gb4_every_one_of_the_ten_item_values_is_carried_to_its_own_field(): void
+    {
+        $item = new PackageAttestation('res-F41', 'part-F41', 'pkg-F41', 'sha256:' . str_repeat('a', 64), 'snap-F41', 'sha256:' . str_repeat('b', 64),
+            '2025-01-02', 'validation-v7', GovernanceDays::dayOf(2026, 3, 4), GovernanceDays::dayOf(2027, 5, 6));
+        $strings = [$item->resolutionRef, $item->partRef, $item->package, $item->packageFingerprint, $item->snapshot, $item->snapshotFingerprint,
+            $item->referenceDate, $item->validationVersion];
+        $this->assertCount(8, array_unique($strings), 'the eight string inputs are mutually distinct');
+        $this->assertNotSame($item->decisionDay, $item->effectiveDay);
+
+        $p = GovernanceAttestationReads::packageAttestationsList(PackageAttestationsAnswer::read(1000, 'pkg-F41', [$item]))->attestations[0];
+
+        $this->assertSame('res-F41', $p->resolutionRef);
+        $this->assertSame('part-F41', $p->partRef);
+        $this->assertSame('pkg-F41', $p->package);
+        $this->assertSame('sha256:' . str_repeat('a', 64), $p->packageFingerprint);
+        $this->assertSame('snap-F41', $p->snapshot);
+        $this->assertSame('sha256:' . str_repeat('b', 64), $p->snapshotFingerprint);
+        $this->assertSame('2025-01-02', $p->referenceDate);
+        $this->assertSame('validation-v7', $p->validationVersion);
+        $this->assertSame([2026, 3, 4], [$p->decisionDate->year(), $p->decisionDate->month(), $p->decisionDate->day()]);
+        $this->assertSame([2027, 5, 6], [$p->effectiveDate->year(), $p->effectiveDate->month(), $p->effectiveDate->day()]);
+    }
+
     public function test_gb4_only_the_two_listed_reasons_pass_any_other_fails_closed(): void
     {
         $this->assertSame('boundary-not-closed', GovernanceAttestationReads::packageAttestationsList(PackageAttestationsAnswer::unknown(null, 'pkg-001', 'boundary-not-closed'))->reason);

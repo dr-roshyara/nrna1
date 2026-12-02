@@ -1,0 +1,79 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Architecture;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * S-5 (PBDIGIT-433; parent plan §10, which names this file; plan Rev 2.3 §G "Architecture": "no S-5 caller outside
+ * Organisation"; review finding F41-6, D-474; D-455: in-process, test-proven, no production entry point):
+ * no file in `app/`, `routes/` or `config/` OUTSIDE `app/Contexts/Organisation` names an S-5 import type — anything in
+ * Organisation's `Domain\Import`, `Application\Import` or `Infrastructure\Import` namespaces.
+ *
+ * Scope, deliberately narrow: this is the CONTEXT boundary only. Callers inside Organisation (the provider's bindings,
+ * S-5's own classes) are not this test's concern. A deliberate, authorised entry point (S-5 has none: no route, command,
+ * job or controller) is added here by name when it is decided.
+ *
+ * Verifies: fully-qualified and `use` names, including group `use` (`use App\Contexts\Organisation\{Application\Import\X}`,
+ * `use App\Contexts\Organisation\Application\{Import\X}`), comments stripped. Does NOT verify: names built in strings,
+ * reflection, or container resolution by string id; test code (tests/ may use S-5 freely).
+ */
+final class OrganisationImportCallerTest extends TestCase
+{
+    /** an S-5 import namespace, written in full or reached through a group `use` */
+    private const IMPORT_NAME = '/Contexts\\\\Organisation\\\\(?:(?:Domain|Application|Infrastructure)\\\\Import\b'
+        . '|\{[^}]*\b(?:Domain|Application|Infrastructure)\\\\Import\b)'
+        . '|Contexts\\\\Organisation\\\\(?:Domain|Application|Infrastructure)\\\\\{[^}]*\bImport\\\\/';
+
+    /** @return list<array{string, bool}> sample code → must the pattern flag it? (the pattern's own self-test) */
+    public static function samples(): array
+    {
+        return [
+            ['use App\Contexts\Organisation\Application\Import\SubmitRegisterPackageHandler;', true],
+            ['use App\Contexts\Organisation\Application\Import\Ports\AttestationReads;', true],
+            ['use App\Contexts\Organisation\Domain\Import\RegisterPackage;', true],
+            ['use App\Contexts\Organisation\Infrastructure\Import\RoutedImportStore;', true],
+            ['$h = app(\App\Contexts\Organisation\Application\Import\ImportRunLifecycle::class);', true],
+            ['use App\Contexts\Organisation\{Application\Import\SubmitRegisterPackage, Domain\Calendar\CalendarDate};', true],
+            ['use App\Contexts\Organisation\Application\{Import\SubmitRegisterPackage, Calendar\EstablishTimeZone};', true],
+            ['use App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery;', false],
+            ['use App\Contexts\Organisation\Application\People\RecordPersonHandler;', false],
+            ['use App\Contexts\Organisation\Infrastructure\OrganisationServiceProvider;', false],
+            ['use App\Contexts\Membership\Application\Import\Something;', false],
+            ['use App\Contexts\Organisation\Application\Importer\X;', false],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('samples')]
+    public function test_the_pattern_flags_what_it_must_and_nothing_else(string $code, bool $flagged): void
+    {
+        $this->assertSame($flagged, preg_match(self::IMPORT_NAME, $code) === 1, $code);
+    }
+
+    public function test_nothing_outside_organisation_names_an_s5_import_type(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $callers = [];
+        foreach (['app', 'routes', 'config'] as $top) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/$top", \FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+                $path = substr($file->getPathname(), strlen($root) + 1);
+                if (str_starts_with($path, 'app/Contexts/Organisation/')) {
+                    continue;
+                }
+                $code = '';
+                foreach (token_get_all((string) file_get_contents($file->getPathname())) as $t) {
+                    $code .= is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t;
+                }
+                if (preg_match(self::IMPORT_NAME, $code) === 1) {
+                    $callers[] = $path;
+                }
+            }
+        }
+        $this->assertSame([], $callers, 'an S-5 import type is named outside Organisation (D-455: no entry point; plan §G)');
+    }
+}

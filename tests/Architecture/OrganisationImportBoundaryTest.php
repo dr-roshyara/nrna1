@@ -16,10 +16,14 @@ use PHPUnit\Framework\TestCase;
  * - Only `GovernanceAttestationReads` imports the C-1 / GB-4 types, and the provider binds the port to it.
  *
  * Verifies: `use` statements and fully-qualified names in app/Contexts/Organisation (comments stripped), and the
- * provider's binding line. Does NOT verify: names built in strings, or behaviour (unit and PostgreSQL tests do). The
- * ratchet (A-3) separately pins the seven published-language entries.
+ * provider's binding line. Does NOT verify: names built in strings, **group `use` statements** (`use App\Contexts\{…}`;
+ * review observation O1), raw SQL on Governance tables, or behaviour (unit and PostgreSQL tests do). The ratchet (A-3)
+ * separately pins the seven published-language entries.
+ *
+ * File name: the one parent plan §10 lists (`OrganisationImportBoundaryTest.php`). Slice 4.1 first added these checks
+ * under a name outside §10; moved here by review finding F41-5 (D-474), checks unchanged.
  */
-final class OrganisationImportAttestationReadsBoundaryTest extends TestCase
+final class OrganisationImportBoundaryTest extends TestCase
 {
     private const ADAPTER = 'app/Contexts/Organisation/Infrastructure/Import/GovernanceAttestationReads.php';
     private const PROVIDER = 'app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php';

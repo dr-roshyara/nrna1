@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1 implemented** (this guide's first part). Slices 4.2–4.5 are **not authorised**; their sections are added when they land. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1 implemented** (this guide's first part); independent review ACCEPT WITH CONDITIONS; **accepted with conditions C1–C3 (D-474)**, corrections in evidence 19; formal closure awaits the Principal. Slices 4.2–4.5 are **not authorised**; their sections are added when they land. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -57,7 +57,9 @@ if ($answer->isFound()) {
 - **Unit:** `AttestedPartTest`, `AttestationReadsAnswersTest`, `GovernanceAttestationReadsMappingTest` — the `cases()` exhaustiveness tests pin `RegisterAttestationOutcome` at 3 and `PackageAttestationsOutcome` at 4 cases, using Governance's own published factories. A new Governance case turns them RED until its mapping is reviewed.
 - **PostgreSQL (harness):** `GovernanceAttestationReadsPostgresTest` reaches every outcome on real Governance (busy boundary → `boundary-not-closed`; a damaged row → `basis-not-established`), routing isolation and the open-transaction refusal.
 - **G6 fixture:** `AttestationReadsPostgresTestCase` seeds attestations exactly as `GovernancePostgresTestCase::seedAttestation` does, with only `InMemoryUnitsAsAt` and `StubRecordingAuthority`, and confirms every seed through the real C-1. Test-only; revisited at Step 5.
-- **Architecture:** the ratchet (+7, ceilings 219/286 unchanged) and `OrganisationImportAttestationReadsBoundaryTest`.
+- **GB-4 field pinning (review F41-1, D-474):** `test_gb4_every_one_of_the_ten_item_values_is_carried_to_its_own_field` gives all ten values distinct inputs and asserts each one; a swap of any two (proved with `referenceDate` ↔ `validationVersion`) turns it RED. Give new mapping tests distinct values too: identical inputs hide swaps.
+- **Architecture:** the ratchet (+7, ceilings 219/286 unchanged); `OrganisationImportBoundaryTest` (Governance only through the adapter; Domain/Application Governance-free; the binding); `OrganisationImportCallerTest` (no file in `app/`, `routes/` or `config/` outside Organisation names an S-5 import type, group `use` included). Both file names are the ones parent plan §10 lists.
+- **Range ends** (ordinal 0 and 3 652 058, and −1 / 3 652 059 refused) are covered by unit tests only, an accepted deviation from plan §G (D-474).
 
 ## Pitfalls
 - Do not add a reason to the listed set to make an answer pass; an unlisted reason is a stop, not a mapping gap.
@@ -65,4 +67,4 @@ if ($answer->isFound()) {
 - Do not compute days by hand: `GovernanceDayConversionGuardTest` forbids the offset in `app/`.
 - Do not call the reads inside `protect` or any transaction.
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §G, §H 4.1 · D-473 (G1, G4, G6, G7), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-412 · evidence 18.
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §G, §H 4.1 · D-473 (G1, G4, G6, G7), D-474 (slice 4.1 review conditions), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-412 · evidence 18, 19.
