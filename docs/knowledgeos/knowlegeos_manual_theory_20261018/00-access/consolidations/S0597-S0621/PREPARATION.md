@@ -15,3 +15,21 @@
 - **Planned models (for the Principal's start):** A, B, C, D, G, H and the integration on one model; C2 and D2 on a different model (Rulebook v1.5 §12).
 - **X-1:** whether it continues is the Principal's decision at this consolidation (Rulebook v1.5 §13), from the span's measures; HANDOVER-S0622 §4's fifteen findings go to this consolidation.
 - **No reviewer launched.** Reading position S0621; the gate counts 25 of 25; reading stays stopped.
+
+## The Principal's clarification, 2026-12-02: knowledge reconstruction and theoretical development
+
+*A direction, not a rule. Its homes are Rulebook v1.5 §0 (the mission; OQ-1, OQ-2), §2 step 1a, §2 step 1b and §2 step 3. Recorded verbatim in the decision record by the Principal; restated here only as obligations for this consolidation and the next span.*
+
+- **Verbatim core:** "The primary objective of corpus reading is not sentence-level improvement. It is to reconstruct, understand, extract, derive and systematically integrate the knowledge of each permitted source into its correct theoretical home." "Sentence editing is subordinate. Do not claim complete reconstruction because every passage was read or cited."
+- **For this consolidation: the settlement proposal reports its results on two dimensions, kept apart.**
+  1. **Fidelity and correctness.** What is stated, and whether it is right against the copy and the sources: the confirmed findings by class (missed home, dropped qualifier, overstated lineage, other) and by severity; the qualifier check (K12); the X-2 settlement-edit results (check 16); the settled-text checks (15, 17, 19); the concordance.
+  2. **Reconstruction and theoretical development.** Whether each source's contribution was understood, reconstructed and placed, and what theory it moved. Inputs:
+     - the X-3 tags (integration task 10), by class and section;
+     - the integration's coverage results: inventory items COVERED / MISSING / DISTORTED / JUSTIFIABLY EXCLUDED (commissions C, C2, D, D2; tasks 9 and 13);
+     - the verdicts on the reconstruction subsections (task 9);
+     - unhomed contributions and their state (task 14a);
+     - home misapplied or source narrowed as placement by conceptual responsibility;
+     - and, as context, the window-level aspects of `WINDOW-FINDINGS-ANALYSIS.md` (SU, RA, DR, PI).
+- **The limit stated with the second dimension:** X-3 is a lower bound found by reviewers, and coverage against ranked inventories samples a source's knowledge. Neither shows complete reconstruction (OQ-1), and citation is not shown to be integration (OQ-2). The proposal does not claim completeness from full reads or citations.
+- **No brief changed.** The commissions already deliver both sets of inputs. The reviewers' material is unchanged, and so are blindness and the Governance Engineer's pending check.
+- **Applies from the next reading span:** the handover written at this consolidation's settlement (`06-theory/HANDOVER-S0622` successor) records the direction, and its eight working points, under the working form.

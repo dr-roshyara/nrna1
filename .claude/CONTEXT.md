@@ -12,6 +12,10 @@
   - integration check 20, a blind classification sample, with the codes held in `00-access/` until the report is saved;
   - 14a widened to unhomed contributions;
   - check 16 checked against the X-2 record itself.
+- **The Principal's clarification (2026-12-02), recorded** in `00-access/consolidations/S0597-S0621/PREPARATION.md`:
+  - reading aims at reconstruction and theoretical development, not sentence editing;
+  - it applies from the next span and is recorded in the next handover;
+  - this consolidation's settlement proposal reports on two dimensions: fidelity and correctness; and reconstruction and theoretical development (X-3 tags and coverage results). No brief changed.
 - **Next:** the Governance Engineer checks the material (G1–G8, including `CLASSIFICATION-SAMPLE.md`) and builds `BOOK-UNDER-REVIEW/`; the Principal authorises the start and decides X-1's continuation. No reviewer is dispatched before that; no source is read before the consolidation settles. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0622.md`.
 
 ## 📍 UPDATE (2026-12-01, late, KnowledgeOS manual theory): consolidation S0571–S0596 SETTLED; gate 0 of 25; reading resumes at S0597 in a fresh session (superseded by the entry above)
