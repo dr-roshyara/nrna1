@@ -87,40 +87,40 @@
 | What | Three sources (S0601, S0613, S0620) against their settled sections (§8.156, §8.159, §8.161), frozen at `cf8d2853a`; drawn under the extraction plan §2a (`SPOT-CHECK-DRAW.md`) |
 | Reviewer | one `kos-lane-reviewer` on claude-sonnet-5-5, two stages, the source list saved before the sections were released |
 | Report | `00-access/consolidations/S0597-S0621/SPOT-CHECK/STAGE2-REPORT.md` (sha256 `8fedc4d2…a6a7d`); record and audit `STAGE2-RECORD.md` |
-| Status | **one reviewer's cases, not verified by the Governance Engineer** against the sources, nor against the window reviews and settlements, which the reviewer did not see |
+| Status | one reviewer's cases, **verified by the Governance Engineer** (`00-access/consolidations/S0597-S0621/SPOT-CHECK/GE-VERIFICATION.md`, 2026-12-02) against the sources, the window inventories, reviews and settlements and the consolidation's records. **Limit:** the GE runs on Opus 5.5, the Professor's model; verdicts against the reviewer are listed there for a second check if wanted |
 
 [V] Counts (the reviewer's category cells, `STAGE2-RECORD.md` correction): 14 correctly reconstructed; 24 not, of which 19 source-supported (Src) and 5 not (B16, C2, C3, D1 are the reviewer's own [I]; D2 could not be judged). Severity of the 24: normal 13, low 10, ungraded 1; none critical or high. ("low" is outside the instructions' scale.) By source: S0601 4 plus D2; S0613 10; S0620 9. No home was judged wrong.
 
-| Case | Source | Category (the reviewer's cell) | Kind (step 1a) | Severity | Label | Cause (plan §5b) |
-|---|---|---|---|---|---|---|
-| B1 | S0601 | omitted | limitations | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B2 | S0601 | omitted | refinements and alternatives; status | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B3 | S0601 | omitted | mechanisms and explanations | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B4 | S0601 | relationship lost | relationships and dependencies | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind; also the extraction plan §3 example of a verification gap |
-| B5 | S0613 | omitted | assumptions and conditions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B6 | S0613 | omitted | assumptions and conditions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B7 | S0613 | relationship lost | relationships and dependencies | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind; also the extraction plan §3 example of a verification gap |
-| B8 | S0613 | omitted | claims; contradictions and tensions | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B9 | S0613 | omitted | claims (central characterisation) | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B10 | S0613 | omitted | assumptions; qualifiers | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B11 | S0620 | omitted | models and frameworks | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B12 | S0620 against S0613 | omitted / cross-source contradiction | contradictions and tensions | normal | Src | cause 4 (primary); cause 1 or 2 candidate [U]: [I] the two sources sit in different sections and so, by one section per window, different windows, where Across does not reach; whether a consolidation rule asks for it is not settled here |
-| B13 | S0620 | omitted | contradictions and tensions (source against itself) | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B14 | S0620 | omitted | contradictions and tensions; status labels | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B15 | S0620 | omitted | contradictions and tensions | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| B16 | S0620 | omitted | knowledge carried by a table | normal | [I] | cause 4; the reviewer's own conclusion, not a source-supported case under B2 |
-| C1 | S0613 | distorted | qualifiers | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| C2 | S0613 | unsupported (interpretation) | contradictions and tensions | normal | [I] | cause 4; the reviewer's own judgement |
-| C3 | S0613 | narrowed | qualifiers | low | [I] | cause 4; the reviewer's own judgement |
-| C4 | S0620 | distorted | qualifiers | normal | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| C5 | S0620 | narrowed (hedge restored later in the section) | qualifiers | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
-| D1 | S0613 | home doubtful | definitions (a step's sense) | low | [I] | cause 4; the reviewer's own judgement |
-| D2 | S0601 | home doubtful, not judgeable | claims | – | – | cause 4 by design: the comparison text lies outside the commission's reading list (a verification limit, not a failure) |
-| E1 | S0620 | relationship partly kept | relationships and dependencies | low | Src | cause 4 (primary); cause 2 candidate, step 1a names the kind |
+| Case | Source | Category (the reviewer's cell) | Kind (step 1a) | Severity | Label | Verification (GE, `GE-VERIFICATION.md`) | Cause after verification (plan §5b) |
+|---|---|---|---|---|---|---|---|
+| B1 | S0601 | omitted | limitations | normal | Src | handled: excluded on record as of no theoretical loss (window settlement; consolidation rule §6.2) | no failure established (was cause 4); [I] the no-loss judgement is arguable for one line |
+| B2 | S0601 | omitted | refinements and alternatives; status | normal | Src | handled for (a)(b), excluded on record as minor; (c) identified by no record | (a)(b) no failure established; (c) cause 4, cause 2 candidate |
+| B3 | S0601 | omitted | mechanisms and explanations | low | Src | mischaracterised by the reviewer: the content is in .1 and elsewhere in .3, outside or beside the reading list | no failure established (was cause 4); commission reading limit |
+| B4 | S0601 | relationship lost | relationships and dependencies | normal | Src | identified, not adequately resolved: window review W-05 named two sites; the settlement corrected one | cause 2 probable (a correction not carried to its second site) |
+| B5 | S0613 | omitted | assumptions and conditions | normal | Src | identified, not adequately resolved: in the step-1 inventory, dropped in drafting, passed as covered | cause 2 for this case |
+| B6 | S0613 | omitted | assumptions and conditions | normal | Src | missed by inventory, review and consolidation (the reviewer also mislabels one condition set) | cause 2 candidate |
+| B7 | S0613 | relationship lost | relationships and dependencies | normal | Src | identified, not adequately resolved: the inventory had the reconciliation; lost between review and settlement | cause 2 for this case |
+| B8 | S0613 | omitted | claims; contradictions and tensions | normal | Src | identified, not adequately resolved (items); the tension is not established | cause 2 candidate (items only) |
+| B9 | S0613 | omitted | claims (central characterisation) | low | Src | ambiguous: the thesis is carried in parts, not as stated | cause 4 retained |
+| B10 | S0613 | omitted | assumptions; qualifiers | low | Src | partly mischaracterised by the reviewer: substance carried in .2 | cause 4 retained (cell wording only) |
+| B11 | S0620 | omitted | models and frameworks | normal | Src | identified, not adequately resolved: contents in the inventory; review judged them covered as a record | cause 2 candidate, supported by the record |
+| B12 | S0620 against S0613 | omitted / cross-source contradiction | contradictions and tensions | normal | Src | missed by both windows and the consolidation; facts on both sides verified | cause 1 or 2, open: Across reaches one window (L89); OQ-4 names the risk |
+| B13 | S0620 | omitted | contradictions and tensions (source against itself) | low | Src | missed; slight (heading against body) | cause 2 candidate |
+| B14 | S0620 | omitted | contradictions and tensions; status labels | low | Src | missed | cause 2 candidate |
+| B15 | S0620 | omitted | contradictions and tensions | low | Src | missed for the residue only; the rest is carried in .5, outside the reading list | cause 2 candidate (residue) |
+| B16 | S0620 | omitted | knowledge carried by a table | normal | [I] | reasonable as the reviewer's inference; not an omission | cause 4; the reviewer's own conclusion |
+| C1 | S0613 | distorted | qualifiers | normal | Src | identified, not adequately resolved: the inventory had the partial formality of three concepts; the review's wording dropped it; settled so | cause 2 for this case |
+| C2 | S0613 | unsupported (interpretation) | contradictions and tensions | normal | [I] | unresolved: both readings defensible | cause 4; the reviewer's own judgement |
+| C3 | S0613 | narrowed | qualifiers | low | [I] | unsupported at section level: .6 states the presupposition | cause 4; no failure at section level |
+| C4 | S0620 | distorted | qualifiers | normal | Src | identified, not adequately resolved: review W2-10 raised it; the settled wording drops S8's qualifier | cause 2 for this case |
+| C5 | S0620 | narrowed (hedge restored later in the section) | qualifiers | low | Src | identified, not adequately resolved: hedge restored at L27, not at L22 | cause 2 candidate, minor |
+| D1 | S0613 | home doubtful | definitions (a step's sense) | low | [I] | unsupported at section level: the gloss is carried at .2 L20 and .3 L36 | cause 4; no failure at section level |
+| D2 | S0601 | home doubtful, not judgeable | claims | – | – | unresolved; would need a non-Professor reading of the comparison text; window and consolidation reviews checked it and support the book | cause 4 by design (verification limit) |
+| E1 | S0620 | relationship partly kept | relationships and dependencies | low | Src | handled: carried at .2 L23 and as a link at .3 L44 | no failure established (was cause 4) |
 
-[V] All Src cases are of kinds that §2 step 1a names, which is why cause 2 is the candidate and cause 1 is not, except B12. [I] Cause 4 stays primary for every case: the cases are unverified, and whether a window review raised a case that its settlement then declined has not been checked. **Two GE checks would move cases off cause 4:** (1) each Src case against its source lines; (2) each against the window review and settlement of its window. Neither is done yet.
+[V] After verification, of the 19 Src cases: handled 3 (B1, B2 (a)(b), E1), identified but not adequately resolved 8, missed 5, mischaracterised by the reviewer 2 (B3, B10 partly), ambiguous 1 (B9). Cause 2 holds **for the case itself** in B5, B7, C1, C4 and is probable in B4; it is a candidate in eight more; B12 stays cause 1 or 2. Cause 4 was kept only where the evidence is still insufficient. Of the four [I] cases: B16 reasonable, C2 unresolved, C3 and D1 unsupported at section level. D2 unresolved.
 
-[I] Patterns (graded **hypothetical**, plan §5): 14 of the 19 Src cases concern the scope and structure of what a source says (qualifiers, conditions, limitations, relationships, tensions) rather than the claims themselves; none says a claim lacks support at its lines; the contradictions within sources were carried well (A6, A13, A14), including some the reviewer's own list missed. These bear on Understanding and Connection (B) and on RQ-08 / OQ-4, and are inputs to E, not findings. **One case does not establish** a general deficiency (plan §5b), and three sources say nothing about the other 22 sources of the consolidation: no generalisation beyond the three sources.
+[I] Pattern, graded **probable for this sample, hypothetical beyond it** (plan §5): in six cases (B4, B5, B7, B11, C1, C4) the knowledge or the correction was on record upstream (step-1 inventory or window review) and was lost downstream (drafting, a review's proposed wording, a settlement's wording, a per-item coverage judgement, or an accepted correction not carried to a second site). The losses are qualifiers, conditions, reconciliations and contents, not claims; no claim was found unsupported. Two design lessons for verification, not for the method: the commission's .2/.3 reading limit produced artefacts (B3, C3, D1, part of B15), and recorded exclusions look like omissions to a reviewer who cannot see them (B1, B2). These bear on Understanding and Connection (B) and on RQ-08 / OQ-4, and are inputs to E. **One case does not establish** a general deficiency (plan §5b), and three sources say nothing about the other 22 sources of the consolidation: no generalisation beyond the three sources. Nothing is sent to the Professor; that is the Principal's separate decision.
 
 [V] The reviewer is fallible: its own list missed items the book carried (report §3). Agreement or disagreement with the book is not truth (plan §7).
 

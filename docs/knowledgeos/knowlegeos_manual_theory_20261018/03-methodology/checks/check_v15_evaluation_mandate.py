@@ -131,11 +131,14 @@ if REP.exists():
     C = r.split('## C.')[1].split('## D.')[0] if '## C.' in r and '## D.' in r else ''
     check('M46 C: spot-check entered as a diagnostic sample, other inputs still pending',
           'diagnostic sample' in C and 'SPOT-CHECK/STAGE2-REPORT.md' in C and 'Pending' in C)
-    check('M47 C: the cases are one reviewer\'s, not verified by the Governance Engineer',
-          'not verified by the Governance Engineer' in C)
+    check('M47 C: one reviewer\'s cases, verified by the GE on the author\'s model (limit stated)',
+          'verified by the Governance Engineer' in C and 'Opus 5.5' in C and 'GE-VERIFICATION.md' in C)
     c_rows = [l for l in C.split('\n') if re.match(r'\| [BCDE]\d+ \|', l)]
     check('M48 C: every non-correct case (24) has a row with a §5b cause', len(c_rows) == 24 and all(
           re.search(r'cause [1-4]', l) for l in c_rows), f'{len(c_rows)} rows')
+    check('M54 C: every Src case carries its verification outcome', all(any(o in l for o in [
+          'handled', 'not adequately resolved', 'missed', 'mischaracterised', 'ambiguous'])
+          for l in c_rows if '| Src |' in l) and sum('| Src |' in l for l in c_rows) == 19)
     check('M49 C: the reviewer\'s own [I] judgements kept apart (B16, C2, C3, D1)',
           all(any(l.startswith(f'| {k} |') and '[I]' in l for l in c_rows) for k in ['B16', 'C2', 'C3', 'D1']))
     check('M50 C: one case does not establish a general deficiency; no generalisation beyond three sources',
