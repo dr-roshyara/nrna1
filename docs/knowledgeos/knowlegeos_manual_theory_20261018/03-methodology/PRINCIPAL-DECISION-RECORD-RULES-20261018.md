@@ -1820,3 +1820,7 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 ## Addendum 2026-12-02T15:07:55Z: how the GE addresses the Professor (recorded by the Governance Engineer)
 - **Principal (verbatim):** "If you want to say something to professor you need to the prompt or short info here"
 - **Decided:** what the GE wants the Professor to know is written as a prompt or a short note in the GE's reply to the Principal, who relays it; never as a file in `00-access/` for the Professor to open. The GE still never messages the Professor.
+
+## Addendum 2026-12-02T15:09:41Z: how the GE reports to the Principal (recorded by the Governance Engineer)
+- **Principal (verbatim):** "when you communicate you should communicate with me in business language and write me exact thing."
+- **Decided:** the GE's replies to the Principal are in plain business language, lead with what the Principal must do, and give the exact text to send or the exact choice to make. Internal codes are explained or left out; the standing labels [V] [I] [U] [P] and the closing EKS line stay.
