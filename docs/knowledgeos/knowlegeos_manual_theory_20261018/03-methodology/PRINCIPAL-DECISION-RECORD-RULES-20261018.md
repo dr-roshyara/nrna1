@@ -2459,3 +2459,127 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   5. **§2, the re-verification chain is bounded:** if the second verifier finds the corrected edit not faithful, the edit is withdrawn from the settlement, or put to the Principal; there is no third verifier.
   6. **§2, "GE commissions the verifier"** adds a GE step to every window settlement; that workload is unmeasured (RQ-11 deferred). The GE never acts as the verifier.
   7. **§11, the response matrix:** the original response matrix stays unchanged; the follow-up findings get their own closure matrix, which keeps each reviewer's position, the GE's response and the reason for any disagreement.
+
+## Addendum 2026-12-02T22:19:11Z: Rulebook v1.6 third correction round authorised, with two stopping points; not approval (recorded by the Governance Engineer)
+- **Principal (verbatim), the decision** (issued as the text the adviser proposed; the Principal's addendum below names it "my original decision"):
+
+  # Principal Decision – Rulebook v1.6 Final Approval Package
+
+  **Decision:** Third narrow correction round authorised. Rulebook v1.6 is not approved. Rulebook v1.5 remains authoritative.
+
+  ### 1. Experiment status
+
+  - **X-1:** Running under v1.5, as established by Q9. Its continuation under v1.6 will be decided at the approval stage.
+  - **X-2:** Ended as an experiment. Its column continues to be filled as v1.5 working practice until v1.6 takes over. Entries from the S0651 span onward are not X-2 experiment evidence.
+  - **X-3:** Ended after its two approved consolidations. Its classes remain only as §10 measurement codes.
+
+  ### 2. §10 coding – Option (b)
+
+  The coding rules must be corrected, including NEW-3 and NEW-7, and tested again blind on a new set: the findings from the S0651 span's consolidation.
+
+  Two separately commissioned coders must code independently and blind to each other's coding. Initial agreement must be reported separately from subsequent reconciliation. Unresolved differences must be reported explicitly.
+
+  Severity must also be coded using A6 in this same test.
+
+  The test set must not be used to shape the rules before the test. Rule corrections and coding definitions must therefore be settled before the new set is coded.
+
+  **Rulebook v1.6 must not be approved before this test has been completed and its results reported to the Principal.**
+
+  ### 3. A6
+
+  A6 remains proposed until the new coding test is reported.
+
+  Critical, F1–F4 and the critical stop remain unchanged. The test must not be represented as validating A6 before its results have been reviewed.
+
+  ### 4. Third narrow correction round
+
+  The third correction round is authorised for NEW-3 to NEW-13 and the A6 basis line. Checks must be written before the corresponding corrections.
+
+  Requirements:
+
+  - Every closure claim must identify the check that tests that exact claim. A weaker check does not establish closure.
+  - The 32 missing owners among the 50 changed traceability rows must actually be added and checked.
+  - A "not supported" verdict on a non-edit disposition must be resolved either by revising the disposition and verifying it as an edit, or by referring the dispute to the Principal.
+  - NEW-1, NEW-2 and NEW-14 must be corrected at the respective X-4 and X-5 approval stages, not treated as approval of those experiments now.
+  - One fresh independent verifier is authorised for this correction round. Original review and verification reports must remain unchanged.
+  - A fresh subagent context must load the current reviewer definition and only the files specifically authorised for that commission.
+  - Any finding still open after verification must be referred to the Principal. The GE may not add another verifier or mark that finding closed.
+
+  ### 5. GE interpretations
+
+  Confirmed, with the following meanings:
+
+  - At most two verifiers per correction process; no third verifier.
+  - A fresh session means a fresh subagent context that loads the current reviewer definition and only authorised files. This does not establish independence from the model family.
+  - The GE must not invent or impose a coding-agreement threshold. It must report the observed agreement and limitations for the Principal's assessment.
+
+  ### 6. Accepted limitations
+
+  The following are accepted only as limitations of the available evidence, not as validation:
+
+  - Workload unmeasured.
+  - B-01 unmeasured.
+  - Part A's acceptance design remains open.
+  - All reviewers, coders and verifiers belong to one model family.
+
+  ### 7. Authority and boundaries
+
+  This decision authorises only the third narrow correction round and the specified preparation and testing.
+
+  It does **not** approve Rulebook v1.6, authorise X-4 or X-5, authorise synchronisation, or activate v1.6.
+
+  Rulebook v1.5 remains authoritative. The Professor continues the S0651 span under v1.5.
+
+  After completing the authorised work and independent verification, the GE must submit the evidence and a new approval package to the Principal and stop. Any unresolved finding or proposed change outside this scope requires a further Principal decision.
+
+- **Principal (verbatim), the addendum** (same session, received 2026-12-02T22:19:11Z):
+
+  # Principal Addendum – Rulebook v1.6 Third Correction Round
+
+  This addendum forms part of my Principal decision on the Rulebook v1.6 final approval package.
+
+  ### 1. Two mandatory stopping points
+
+  The GE must stop and submit its work at two separate points:
+
+  **First submission – correction and verification**
+
+  After completing the authorised third-round corrections and their independent verification, the GE must submit an updated approval package.
+
+  The package must clearly state that the §10 coding test on the S0651 consolidation findings is still pending. It must report all correction results, verification evidence, remaining findings and limitations.
+
+  The GE must then stop and await the Principal's next instruction.
+
+  **Second submission – coding validation**
+
+  After the S0651 span's consolidation has been settled and the coding test has been completed, the GE must submit the coding results, including the independent coders' initial agreement, reconciliation, unresolved differences and A6 severity results.
+
+  The GE must then stop and await the Principal's decision.
+
+  ### 2. One verifier for the third correction round
+
+  The authorisation of one fresh independent verifier in §4 governs this third correction round.
+
+  If that verifier rejects a correction or identifies an unresolved finding, the GE must refer it to the Principal. The GE is not authorised to commission a second verifier for this round or to close the disputed finding independently.
+
+  The phrase "at most two verifiers" in §5 refers to the general settlement-verification rule in the proposed draft. It does not expand the verifier authorisation for this correction round.
+
+  ### 3. Unchanged authority and boundaries
+
+  All other provisions of my original decision remain unchanged.
+
+  Rulebook v1.5 remains authoritative. Rulebook v1.6 is not approved. X-4 and X-5 are not authorised. Synchronisation and activation are not authorised.
+
+  The Professor continues S0651 under v1.5.
+
+  This addendum does not constitute approval of Rulebook v1.6.
+
+- **Decided:** v1.6 not approved; v1.5 remains authoritative; the Professor continues S0651 under v1.5. X-1 running under v1.5 (Q9); X-2 ended as an experiment, its column kept as v1.5 working practice until v1.6 takes over, entries from the S0651 span onward not X-2 evidence; X-3 ended after its two approved consolidations. §10 coding: option (b), corrected now and tested blind on the S0651 consolidation's findings, with severity coded under A6. A6 stays proposed. A third narrow correction round for NEW-3 to NEW-13 and the A6 basis line, checks first, one fresh independent verifier, nothing closed by the GE. Two stops: (1) after the corrections and their verification, with the coding test stated as pending; (2) after the coding test is reported. Not X-4 or X-5, not synchronisation, not activation. Checks first: `checks/check_rulebook_v16_correction3.py`.
+- **GE clarifications, before implementing** (no disagreement with the decision):
+  1. **Issuance [I]:** the Principal sent the addendum, which refers to "my original decision" and says its other provisions "remain unchanged". The GE reads the original decision as the adviser's proposed text, recorded above in full. If the Principal meant otherwise, the round stops on the Principal's word.
+  2. **§2, "corrected, including NEW-3 and NEW-7":** the GE reads this to include the rule gaps both coders found in the round-2 validation (`RULEBOOK-v1.6-CODING-VALIDATION.md` §4), since option (b) as offered named them. They are corrected by definition, before the S0651 set exists, so the new set cannot shape them.
+  3. **§1, X-2:** the draft's X-2 note ("continues in form") is brought into line with the decided status. This is a consequence of §1, not a new finding, and is traced to this addendum.
+  4. **§4, closure claims:** a new closure matrix for NEW-3 to NEW-13 and the A6 basis line names, for each claim, the check that tests that exact claim. The earlier closure matrix and all reports stay unchanged, except the NEW-4 erratum already marked in place.
+  5. **NEW-1, NEW-2, NEW-14** are not corrected now; the open-issues file records them as due at the X-4 and X-5 approval lines.
+  6. **The coding test** is not prepared in this round: its set does not exist until the S0651 consolidation settles. Its commission is written, checks first, before stop 2.
+  7. **The verifier** is one kos-lane-reviewer in a fresh subagent context, loading the current definition and only the files its commission names. Anything it rejects, or leaves open, goes to the Principal.
