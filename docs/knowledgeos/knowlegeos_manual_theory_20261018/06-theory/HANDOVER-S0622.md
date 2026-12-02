@@ -5,7 +5,7 @@
 ## 1. Where the book stands
 
 - **Reading position:** S0621. **The gate is reached: 25 of 25 since the consolidation S0571–S0596.** `close_source.py` refuses the next source until the consolidation S0597–S0621 is settled. No source is to be read before then.
-- **Sections:** §8.156 (C162), §8.157 (C163), §8.158 (C164) settled; §8.159 (C165), §8.160 (C166), §8.161 (C167), §8.162 (C168) drafted; their window state is in §2 below. No new concept in S0597–S0621.
+- **Sections:** §8.156–§8.162 (C162–C168) all **settled**; window states in §2 below. No new concept in S0597–S0621. Every window of the span is settled; the consolidation S0597–S0621 can open on a settled book.
 - **Rotation:** the next rotation row of `manuscript/BOOK-OUTLINE.md`, chosen when the consolidation opens.
 - **Carried items:** `manuscript/review/CARRY-TO-S0597-S0621.md` (items 1–10), plus the items in §4 below, for the consolidation's carry list.
 
@@ -13,12 +13,12 @@
 
 | Window | Section | State | Next |
 |---|---|---|---|
-| C165 (S0613) | §8.159 | step 2 dispatched after the C164 settlement | save the report verbatim; settle |
-| C166 (S0614–S0619) | §8.160 | step 2 dispatched after the C164 settlement | save the report; settle, applying the self-found S0619 offset (+76; correction table in WINDOW-NOTES) and reconciling F009/F010 with §8.158 C3 |
-| C167 (S0620) | §8.161 | step-1 inventories W1 and W2 saved | step-2 briefs after C166 settles (W9); settle |
-| C168 (S0621) | §8.162 | step-1 inventory saved | step-2 brief after C167 settles (W9); settle; §8.162 C2 points to §8.160 C1 (for C166) |
+| C165 (S0613) | §8.159 | **settled** (2fc1bc280; 17 findings, 3 high) | — |
+| C166 (S0614–S0619) | §8.160 | **settled** (294808ce1; 21 findings, 4 high; S0619 anchors restated; F009/F010 reconciled with §8.158 C3) | — |
+| C167 (S0620) | §8.161 | **settled** (05c362b30; 42 findings from two reviewers, 7 high; §8.159 L43 restated) | — |
+| C168 (S0621) | §8.162 | **settled** (a23fc7bd1; 17 findings, 2 high; §8.160 pointers restated, C166 erratum) | — |
 
-*(Updated below as windows settle in this session.)*
+*(Final state, 2026-12-02. Settled windows of the span: C162, C163, C164 c57aabf8d, C165 2fc1bc280, C166 294808ce1, C167 05c362b30, C168 a23fc7bd1.)*
 
 ## 3. Order of work (Rulebook v1.5 §3)
 
@@ -33,9 +33,14 @@ As HANDOVER-S0597 §2: W10 → read (start, then close) → earlier-use search �
 5. **Commands chained with `;` ran after a failure (administration).** At C166 a dispatch row was appended before the brief existed; recorded with a correction row, not deleted.
 6. **Late start stamps (deviation, C166).** S0617–S0619 were opened before their starts were recorded; recorded in WINDOW-NOTES and the read-log notes.
 7. **Settled text to correct at the consolidation (R3):** §8.156's line ranges (C163 W-17); §8.157 L38 missing "[Int]" from §8.153 C1 and L39's lowercase sentence start (C164 W2-19).
-8. **Role criteria:** a general [Ded] about a hash test fits no supporting sub-type ("supporting, no sub-type fits", C164 W2-16); for the criteria's next revision (Rulebook §4).
-9. **Unhomed entries open:** T8-07, History ≠ Provenance ≠ Audit Log (§8.158 C1).
-10. **Review scale:** C164 read ten sources (1,067 lines) in one window with two reviewers and drew 40 findings, 7 high; smaller windows (C165, C167, C168) were read with single-file listings.
+8. **Role criteria:** a general [Ded] about a hash test fits no supporting sub-type ("supporting, no sub-type fits", C164 W2-16); for the criteria's next revision (Rulebook §4). Further instances: C166 W1-16, C167 W1-19/W2-16, C168 W1-02.
+9. **Unhomed entries open:** T8-07, History ≠ Provenance ≠ Audit Log (§8.158 C1). Further evidence added at §8.160 C1 (S0615 L117–124) and §8.161 C2 (S0620 L1347).
+10. **Stale copy lists (brief defect, C165 and C166).** COPY-LIST-STEP2.txt was copied from C164's, so it did not list the sections drafted since; the C165 reviewer could run no tool. Regenerated from the current book from C167 on; a brief generator that emits v1.5 should build the list itself.
+11. **A draft written while an earlier window is in review repeats that window's defects (C167).** Six of C167's seven highs were defects the C165 settlement had just corrected (lineage, act standing, homes). The settlement of the later window applied the earlier settlement first; for the gate: whether a draft should wait for the previous settlement, or carry a check list of it.
+12. **Read stamps evidence order, not reading time (C167 W2-20).** A 1,776-line source closed 42 seconds after its start stamp; the stamps record start before reading and close after it, nothing more.
+13. **Project-rule wording in a source (C168, K10).** S0621 L38's "standing rule" matches the project's instruction file and the Rulebook's evidence rule in wording; recorded as an influence on no verdict, and the agreement stated as with a method rule of probably shared origin.
+14. **Settled text corrected in later settlements (R3, recorded in change log and errata):** §8.159 L43 (C167); §8.160 L3, L32, L40, L88 (C168; C166 erratum for its X-2 row on S0366 L11).
+15. **Review scale:** C164 read ten sources (1,067 lines) in one window with two reviewers and drew 40 findings, 7 high; smaller windows (C165, C167, C168) were read with single-file listings. Later windows: C165 17 findings over 278 lines; C166 21 over 745; C167 42 over 1,776 (two reviewers); C168 17 over 80 (212.5 per 1,000): the rate falls with source length, so per-line rates do not compare windows of different size.
 
 ## 5. Lessons for drafting (from this span)
 

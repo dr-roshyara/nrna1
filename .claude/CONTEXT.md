@@ -1,6 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-01, late, KnowledgeOS manual theory): consolidation S0571–S0596 SETTLED; gate 0 of 25; reading resumes at S0597 in a fresh session (CURRENT for this lane)
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory): span S0597–S0621 read under Rulebook v1.5 and ALL windows C162–C168 SETTLED; gate 25 of 25; consolidation S0597–S0621 due, not opened (CURRENT for this lane)
+
+- **Settled:** §8.156 (C162), §8.157 (C163), §8.158 (C164, `c57aabf8d`), §8.159 (C165, `2fc1bc280`), §8.160 (C166, `294808ce1`), §8.161 (C167, `05c362b30`), §8.162 (C168, `a23fc7bd1`); no new concept. Experiments X-1, X-2, X-3 active; no rule or experiment changed.
+- **Findings for the gate:** `06-theory/HANDOVER-S0622.md` §4 (15 items: concatenated-read anchor offsets; Q and QC tool limits; `window_briefs.py` still v1.4; stale copy lists; drafts repeating defects of a window still in review; R3 corrections to settled text; role-criteria gap; T8-07 unhomed).
+- **Next:** the Principal opens the consolidation S0597–S0621 (frozen copy, briefs, rotation). No source is read before it settles. Handover: `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/HANDOVER-S0622.md`.
+
+## 📍 UPDATE (2026-12-01, late, KnowledgeOS manual theory): consolidation S0571–S0596 SETTLED; gate 0 of 25; reading resumes at S0597 in a fresh session (superseded by the entry above)
 
 - **Settled** (`a512bc6cc`): the Principal approved the settlement proposal `5be873faf`, with answers to its §7. Stage 2 applied: Ch. 0–1 (A 25, B 18; CON-0020 PROVISIONAL; CON-0186 VALIDATED by one reviewer), §8.151–§8.155 (68 findings plus INT-01 and INT-02; D-01 high re-homed), G, H, and the K8 record annotations. Checks: register 0 flags; mechanical 1 known false alarm; quotes all found. Integration report `06deaa0b9`.
 - **Carried:** `review/CARRY-TO-S0597-S0621.md`. The qualifier-tool proposal and the settlement-edit check go to Rulebook v1.5.
