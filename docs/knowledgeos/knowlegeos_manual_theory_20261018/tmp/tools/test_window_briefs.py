@@ -3,6 +3,7 @@ decision record 2026-12-03T11:33:15Z, changes W-1 to W-4, tests first; first wri
 2026-12-02 instruction "fix window_briefs.py ... test first"). Each requirement is read from the rulebook or the instructions where they
 state it, so a brief that drifts from them fails. Window-specific values are checked against settled windows
 (C168: one reviewer named W1, W9 overlap; C156: the older single-reviewer form), none carried over from another.
+Cases 4-5 (decision 2026-12-03T17:56:42Z): settlements counted by commit, consolidations included.
 Run: python3 -I tmp/tools/test_window_briefs.py <scratch dir>"""
 import pathlib, re, shutil, subprocess, sys
 
@@ -177,6 +178,44 @@ for want in ['C156 REVIEW REPORT', '(C1–C2; §8.150.3 by source)', 'C156-S0568
     check(want in s2, f'C156 step 2 lacks {want!r}')
 for stale in ['C155 REVIEW', 'c155-w', '§8.149.3', 'C1–C3', '§08.']:
     check(stale not in s2, f'C156 step 2 carries {stale!r}')
+
+# 4. The changed-theory list counts settlements by their commit (decision record 2026-12-03T17:56:42Z: every settlement,
+#    window or consolidation, committed since the previous brief, the W9 case included). Settled cases, real records:
+#    C196's draft (14:47:42Z) preceded C195's settlement commit (399f9de77, 17:46:35Z), so the brief must ask for the W9
+#    recheck (C196 STAGE-EVENTS brief2: done by hand); C194's brief needed the consolidation S0651-S0684 (27ac035ba, by
+#    hand) and C193 (1d47e11ff), both committed after C193's brief (22:32:22Z); C192 (22:29:48Z) before it.
+for win, srcs, secn, want, notwant in (
+        ('C196', 'S0706', '08.190', ['C195-S0692-S0703'], ['C194-S0685-S0691']),
+        ('C194', 'S0685,S0686,S0687,S0688,S0691', '08.188', ['CONSOLIDATION-S0651-S0684', 'C193-S0683-S0684'],
+         ['C192-S0678-S0682'])):
+    out = SCR / f'test-window-briefs-{win}-settled'
+    shutil.rmtree(out, ignore_errors=True)
+    r = run(['--window', win, '--sources', srcs, '--section', secn, '--reviewer', 'W1', '--step', '2',
+             '--out-dir', str(out), '--date', '2026-12-03'])
+    if r.returncode != 0:
+        check(False, f'{win}: step-2 brief refused: {(r.stderr or r.stdout).strip()[-200:]}')
+        continue
+    s2 = (out / 'BRIEF-W1-STEP2.md').read_text()
+    changed = s2.split('Changed theory since the draft')[1].split('\n')[0]
+    access = s2.split('## Access (binding)')[1]
+    for w in want:
+        check(f'review/{w}/SETTLEMENT.md' in changed, f'{win}: changed theory omits the settlement of {w}')
+        check(f'{w}/SETTLEMENT.md' in access, f'{win}: {w} settlement not on the allowed list')
+    for w in notwant:
+        check(f'review/{w}/SETTLEMENT.md' not in changed, f'{win}: lists {w}, committed before the previous brief')
+    if win == 'C196':   # §8.190 drafted 14:47:42Z, C195 committed 17:46:35Z: the draft predates the settlement (W9)
+        check('drafted before these settled (W9)' in changed or 'drafted before this settled (W9)' in changed,
+              'C196: the W9 recheck of the draft against C195\'s settled text is not asked for')
+
+# 5. W9 counts the commit: a SETTLEMENT.md on disk but not committed is a window still in review.
+fake = SCR / 'test-window-briefs-uncommitted'
+shutil.rmtree(fake, ignore_errors=True)
+(fake / 'C167-S0620').mkdir(parents=True)
+(fake / 'C167-S0620' / 'STAGE-EVENTS.tsv').write_text('stage\tevent\tutc\nsettle\tedits applied\t2026-12-02T10:00:00Z\n')
+(fake / 'C167-S0620' / 'SETTLEMENT.md').write_text('# C167 settlement, not committed\n')
+r = run(['--window', 'C168', '--sources', 'S0621', '--section', '08.162', '--reviewer', 'W1', '--step', '2',
+         '--review-dir', str(fake), '--out-dir', str(fake / 'out'), '--date', '2026-12-02'])
+check(r.returncode != 0 and 'W9' in (r.stderr + r.stdout), 'W9: a step-2 brief was written while C167\'s settlement is uncommitted')
 
 if fails:
     print('test_window_briefs: FAILED')
