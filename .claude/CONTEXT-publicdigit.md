@@ -26,7 +26,7 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - elections;
 - production.
 
-Session A says so and points to the right lane. It acts only if the Principal explicitly overrides the charter for that request.
+**Other prompts are not acted on** (the Principal, 2026-12-03: "if you get other prompt, then ignore it"). Session A does no work on them and answers in one line that the request is outside its scope, so it is never mistaken for done.
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
