@@ -45,6 +45,10 @@ ck("Y8", run is not None and run.returncode != 0 and "BLOCK" in run.stdout
    "start gate written before approval; it blocks now; it gates approval, the published text, reviewer instructions, template, tools, the coding test and activation")
 ck("Y9", re.search(r"^> ", IX, re.M) is not None and "V5-" in IX and "stop" in IX,
    "copy-ready decision text; the fifth-round defects' bearing stated; the GE stops")
+# Y10 added 2026-12-03 (the GE's own finding, after the package): the inventory missed the version register and the
+# reviewer agent definition; the index must name both, and the version register's missing v1.5 entry.
+ck("Y10", all(k in IX for k in ("METHOD-VERSIONS.md", "kos-lane-reviewer.md", "no v1.5 entry", "overstated")),
+   "the inventory gaps found after the package are recorded: the version register (no v1.5 entry) and the reviewer agent definition")
 for c, ok, l in R: print(("PASS" if ok else "FAIL"), c, l)
 f = [c for c, ok, _ in R if not ok]
 print("\nall checks pass" if not f else f"\n{len(f)} failing: {', '.join(f)}")

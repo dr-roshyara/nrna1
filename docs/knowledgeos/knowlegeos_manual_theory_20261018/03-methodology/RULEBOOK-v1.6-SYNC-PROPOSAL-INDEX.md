@@ -27,6 +27,15 @@ The drafts copy the verified text as it stands. Where an open defect bears on a 
 2. The S0651 coding test commission (the GE puts it after the consolidation settles), its results, and the Principal's review of them (start gate G7).
 3. Approval of v1.6 with these proposals (G1), then a separate synchronisation authorisation (G2–G6), then the activation decision at a span boundary after a settled consolidation (G8).
 
+## 3a. Inventory gaps found after the package (2026-12-03, the GE)
+
+A wider search (every lane file and `.claude/agents`, `.claude/skills` naming `RULEBOOK-v1.5`, `Rulebook v1.5` or `REVIEWER-INSTRUCTIONS.md`) found what the inventory of `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md` missed. Its "[V] every file … that names a rulebook version" was **overstated**: the search covered fewer patterns than it claimed.
+- `METHOD-VERSIONS.md`, the register of rule versions: its last entry is 61 (Rulebook v1.4); it has **no v1.5 entry** [V]. That is a gap left by the v1.5 synchronisation. **Proposed:** at v1.6 synchronisation, add entries for v1.5 (approval 2026-12-01T22:57:21Z, synchronisation 2026-12-01T22:59:27Z) and v1.6; the v1.5 entry is a record repair, which the Principal may also authorise on its own, now.
+- `.claude/agents/kos-lane-reviewer.md`, the reviewer agent's definition: it binds the reviewer to `REVIEWER-INSTRUCTIONS.md` by path, with no version [V]. **No change**; a synchronised `REVIEWER-INSTRUCTIONS.md` reaches every reviewer through it.
+- The other hits are history (assessments, proposals, earlier handovers, the book's own change log and theory text) or the Professor's per-span records (each new handover names the rulebook in force when it is written): **no synchronisation change**. The role skills in `.claude/skills/` name the lane, not a rulebook version.
+
+These drafts remain unverified; this section corrects the inventory's claim, not any rule.
+
 ## 4. Copy-ready decision text (for use at approval, not now)
 
 > Synchronisation of Rulebook v1.6 is authorised as proposed in `RULEBOOK-v1.6-SYNC-PROPOSAL-INDEX.md` and its two proposal files [with these changes: …], in the order of `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md` §3, tests first. A6 is [adopted with v1.6 / kept proposed]. This decision does not activate v1.6.
