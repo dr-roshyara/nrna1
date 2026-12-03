@@ -687,7 +687,8 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.2 prepared (`5a71cb1fb`); **D-494** (`844c22cb0`): §C.4 read as `fingerprintOf(TenantId, RowIntent)`, R51-9 at 5.3 only, **slice 5.2 ONLY authorised**
 - [x] **D-495** (`ed50f58ec`): stop condition (the R5 `MembershipLedgerIsolationTest`) → the adapter file admitted, a §H extension
 - [x] Slice 5.2 implemented test-first: worktree `f7890b8ac`, evidence 30, guide 12 part 2
-- [ ] Slice 5.2: independent review, then the Principal's decision
+- [x] Slice 5.2 independent review: ACCEPT (`4b330f7ab`); **slice 5.2 ACCEPTED and CLOSED (D-497, `9a8793448`)**; R52-2 fixed (worktree `271bbcc2c`)
+- [ ] Slice 5.3: **NOT authorised** (the Principal, 2026-12-03: "Not yet"); carries R51-5, R51-6, R51-9, R52-1, R52-4, R52-6 (D-497 (4))
 - [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -716,7 +717,7 @@ No architectural answer is taken from EKS; the governing sources are this plan, 
 - **Scope confirmed against §H:** new `Application/Import/Ports/{AttestedMembershipRecorder, RecorderAnswer}`, `Infrastructure/Import/MembershipAttestedMembershipRecorder`; edited `OrganisationServiceProvider`; tests new `MembershipAttestedMembershipRecorderTest` (unit) and `MembershipAttestedMembershipRecorderPostgresTest`; edited `tests/Architecture/baselines/published-language.json` (+5 per S5G-1: `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, `AttestedCitation`; `RefusalReason` read only as `->value`, not listed) and `tests/Architecture/MembershipAttestedRecordingCallerTest` (admits the adapter). No Membership production file.
 
 ## Next actions
-1. **Session A / the Principal:** the independent read-only review of slice 5.2 (worktree `f7890b8ac`, evidence 30), then the Principal's decision. Slice 5.3 is not authorised.
+1. **The Principal:** gives slice 5.3 (the executor) its go when ready ("Not yet" on 2026-12-03); Session A can prepare it first (scope, EKS briefing, open design points incl. R52-6 and property-based state-machine tests).
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
