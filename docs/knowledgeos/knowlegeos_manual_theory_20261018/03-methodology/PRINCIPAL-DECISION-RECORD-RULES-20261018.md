@@ -3011,7 +3011,7 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **What this decides:** the test runs on 135 items under the commission `S0651-CODING-TEST-COMMISSION-DRAFT.md` with Q-A1 to Q-A5 as decided (2026-12-03T10:47:44Z). The GE commissions coders C1 and C2 (`coding-test-s0651/CODER-COMMISSION.md`), one on each review model, fresh and blind; the grants are to those coders, for this test only (2026-12-03T09:39:13Z item 2).
 - **What this does not decide:** it does not approve v1.6. No agreement threshold is set: the Principal judges the results. The Professor's two facts from the settlement (the E/E2 recount in STAGE2-PART-3 §5; plant sites outside the set) are already in the materials: the E/E2 integration codes are reference-only and unavailable, and the plant sites are excluded from the item list.
 
-## Addendum 2026-12-03T11:33:15Z: Rulebook v1.6 APPROVED; synchronisation authorised; activation on the GE's record of passing checks (recorded by the Governance Engineer)
+## Addendum 2026-12-03T11:33:15Z: Rulebook v1.6 approved; the S0651 coding test reviewed; synchronisation authorised; activation on the GE's record of passing checks (recorded by the Governance Engineer)
 - **Context:** the S0651 coding test reported (`6cb419b6d`); the approval dossier brought to the results (`15132f21f`); the adviser's recommendation relayed, with the GE's disagreements (checks cannot pass before their change; activation needs one owner). The Principal sent the decision twice, both with the activation bracket unfilled. The time is the GE's first clock reading after receipt.
 - **Principal (verbatim):**
   > Rulebook v1.6 approval.
