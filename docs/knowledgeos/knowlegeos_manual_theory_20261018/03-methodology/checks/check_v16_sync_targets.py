@@ -65,7 +65,8 @@ g("T-6", all(k in C5 for k in ("MISSING or DISTORTED", "first coder", "confirmed
   "T-6 the integration commission's tasks: dispositions, first coding, developments; no X-2 task")
 g("T-7", "coding table" in C5 and "coverage-disposition table" in C5, "T-7 the integration report adds the coverage-disposition and coding tables")
 g("T-8", re.search(r"^## 7\. .*Settlement-verifier commission", TP, re.M) is not None, "T-8 a §7 settlement-verifier commission form")
-g("T-9", re.search(r"^\| 20\d\d-\d\d-\d\d \|[^\n]*Rulebook v1\.6", tmpl(TP, "6. Changes")) is not None, "T-9 a change-log row for v1.6")
+# Check defect found at synchronisation (2026-12-03): without re.M, "^" matched only the section start, so no row could pass.
+g("T-9", re.search(r"^\| 20\d\d-\d\d-\d\d \|[^\n]*Rulebook v1\.6", tmpl(TP, "6. Changes"), re.M) is not None, "T-9 a change-log row for v1.6")
 # Generator and its test
 g("W-1", "RULEBOOK-v1.6.md" in WB and "RULEBOOK-v1.5.md" not in WB, "W-1 the generator names RULEBOOK-v1.6.md only")
 g("W-2", "X-2 (Rulebook" not in WB and "Changed theory since the draft" in WB, "W-2 no X-2 task; the changed-theory listing kept")
