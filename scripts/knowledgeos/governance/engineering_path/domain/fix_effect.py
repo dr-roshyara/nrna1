@@ -38,6 +38,7 @@ class Requirement(Enum):
     REQUIRED = "REQUIRED"
     NO_REQUIREMENT = "NO_REQUIREMENT"
     EXCLUDED = "EXCLUDED"
+    UNKNOWN = "UNKNOWN"  # the identity is not resolved, so the policy cannot be applied
 
 
 class Verdict(Enum):
@@ -166,12 +167,19 @@ def classify_witness(obs: WitnessObservation, components: Iterable[Component]) -
         return WitnessOutcome.INVALID_RUN
     if obs.exit_code is None:
         return WitnessOutcome.NOT_RUN
-    return {0: WitnessOutcome.PASS, 1: WitnessOutcome.FAIL,
-            2: WitnessOutcome.UNDECLARED_DEPENDENCY}.get(obs.exit_code, WitnessOutcome.INVALID_RUN)
+    # Exit 2 means "interrupted or collection error": inconclusive, not a diagnosis (review F8).
+    # An undeclared dependency is established only by the load stage above.
+    return {0: WitnessOutcome.PASS, 1: WitnessOutcome.FAIL}.get(obs.exit_code, WitnessOutcome.INVALID_RUN)
 
 
 def effect_of(outcomes: Iterable[WitnessOutcome]) -> Effect:
-    """An isolation failure voids the run; one proven failure suffices; all must pass."""
+    """An isolation failure voids the run; one proven failure suffices; all must pass.
+
+    "One proven failure suffices" (review F9, kept by the Principal): a FAIL, ABSENT_REQUIRED
+    or BROKEN_REQUIRED is a valid counterexample even when a sibling witness is inconclusive,
+    because `classify_witness` yields those outcomes only for a valid witness whose own
+    isolation and environment checks passed. An inconclusive observation is never a failure.
+    """
     seen = list(outcomes)
     if not seen or WitnessOutcome.ISOLATION_FAILURE in seen:
         return Effect.UNDETERMINED
@@ -234,6 +242,13 @@ def requirement_for(policy: CarrierPolicy, checkout_id: str, fix_id: str) -> Req
     return Requirement.NO_REQUIREMENT
 
 
+def requirement_of(policy: CarrierPolicy, identity: IdentityResolution, fix_id: str) -> Requirement:
+    """The policy applies only to a resolved identity; otherwise the requirement is UNKNOWN (review F4)."""
+    if identity.state is not IdentityState.OK or identity.checkout_id is None:
+        return Requirement.UNKNOWN
+    return requirement_for(policy, identity.checkout_id, fix_id)
+
+
 def should_run_witnesses(identity: IdentityState, requirement: Requirement) -> bool:
     """Only a confidently identified, excluded checkout is skipped."""
     return not (identity is IdentityState.OK and requirement is Requirement.EXCLUDED)
@@ -248,6 +263,8 @@ def verdict(identity: IdentityState, requirement: Requirement, effect: Effect,
         return Verdict.EXCLUDED
     if requirement is Requirement.NO_REQUIREMENT:
         return Verdict.NO_REQUIREMENT
+    if requirement is not Requirement.REQUIRED:
+        return Verdict.UNKNOWN
     if effect is Effect.NOT_IN_EFFECT:
         return Verdict.VIOLATION
     if effect is Effect.IN_EFFECT and provenance is Provenance.ACCEPTED_IMPLEMENTATION:

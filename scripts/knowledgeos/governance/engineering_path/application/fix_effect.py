@@ -22,7 +22,7 @@ from ..domain.fix_effect import (
     Requirement,
     Verdict,
     provenance_of,
-    requirement_for,
+    requirement_of,
     resolve_identities,
     should_run_witnesses,
     verdict,
@@ -83,8 +83,7 @@ def assess(decls: Declarations, policy: CarrierPolicy, observed: Sequence[Observ
     for o, ident in zip(observed, resolve_identities(observed, policy.checkouts)):
         facts = content.get(o.worktree_path, {})
         for fix in decls.fixes:
-            requirement = (requirement_for(policy, ident.checkout_id, fix.id)
-                           if ident.checkout_id is not None else Requirement.NO_REQUIREMENT)
+            requirement = requirement_of(policy, ident, fix.id)  # UNKNOWN unless identity OK (F4)
             effect = (effects.get((o.worktree_path, fix.id), Effect.UNDETERMINED)
                       if should_run_witnesses(ident.state, requirement) else Effect.NOT_EVALUATED)
             required = [c for c in fix.components if c.role in _REQUIRED_ROLES]

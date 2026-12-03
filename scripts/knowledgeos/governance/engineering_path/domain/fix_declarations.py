@@ -79,11 +79,24 @@ class Declarations:
         return next(f for f in self.fixes if f.id == fix_id)
 
 
-_HEX40 = re.compile(r"^[0-9a-f]{40}$")
-_HEX64 = re.compile(r"^[0-9a-f]{64}$")
-_FIX_ID = re.compile(r"^[A-Z][A-Z0-9]*-[0-9]+$")
-_WITNESS_ID = re.compile(r"^W-[A-Za-z0-9-]+$")
-UUID_PATTERN = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")  # lowercase
+# \A … \Z: the WHOLE string must match; `$` would also accept a trailing newline (review F6).
+_HEX40 = re.compile(r"\A[0-9a-f]{40}\Z")
+_HEX64 = re.compile(r"\A[0-9a-f]{64}\Z")
+_FIX_ID = re.compile(r"\A[A-Z][A-Z0-9]*-[0-9]+\Z")
+_WITNESS_ID = re.compile(r"\AW-[A-Za-z0-9-]+\Z")
+UUID_PATTERN = re.compile(r"\A[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\Z")  # lowercase
+
+# The only keys each level may carry; anything else is rejected, never ignored (review F2).
+_KEYS_TOP = {"version", "fixes"}
+_KEYS_FIX = {"id", "record", "acceptance_commit", "parent_commit", "components", "accepted_content", "witnesses"}
+_KEYS_COMPONENT = {"path", "role"}
+_KEYS_WITNESS = {"id", "version", "kind", "commit", "file", "sha256", "tests", "text", "qualification", "supersedes"}
+_KEYS_QUALIFICATION = {"before", "after"}
+_KEYS_STEP = {"commit", "outcome", "evidence_sha256"}
+_KEYS_SUPERSEDES = {"version", "reason", "decision_ref"}
+_KEYS_POLICY = {"version", "approved_by", "approved_on", "checkouts", "fixes"}
+_KEYS_POLICY_CHECKOUT = {"instance_uuid", "class"}
+_KEYS_POLICY_FIX = {"required", "excluded"}
 _BEFORE_OK = (WitnessOutcome.FAIL, WitnessOutcome.ABSENT_REQUIRED, WitnessOutcome.BROKEN_REQUIRED)
 _REQUIRED = (DependencyRole.REQUIRED_OWNED, DependencyRole.REQUIRED_DEPENDENCY)
 _KINDS = ("behavioural", "static")
@@ -102,10 +115,16 @@ def _int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def _unknown_keys(mapping: Mapping, allowed: set, where: str, problems: list) -> None:
+    for key in sorted(set(mapping) - allowed, key=str):
+        problems.append(f"{where}: unknown key {key!r}")
+
+
 def parse_fix_declarations(raw: Any) -> Declarations:
     if not isinstance(raw, Mapping):
         raise DeclarationError(["the declaration must be a mapping"])
     problems: list = []
+    _unknown_keys(raw, _KEYS_TOP, "top level", problems)
     if raw.get("version") != 1:
         problems.append("version must be 1")
     fixes_raw = raw.get("fixes")
@@ -131,6 +150,7 @@ def _fix(f: Any, where: str, problems: list) -> Optional[FixDefinition]:
     if not isinstance(f, Mapping):
         problems.append(f"{where} must be a mapping")
         return None
+    _unknown_keys(f, _KEYS_FIX, where, problems)
     fid = f.get("id")
     if not (isinstance(fid, str) and _FIX_ID.match(fid)):
         problems.append(f"{where}.id {fid!r} must look like EKS-113")
@@ -153,6 +173,7 @@ def _fix(f: Any, where: str, problems: list) -> Optional[FixDefinition]:
         if not isinstance(c, Mapping):
             problems.append(f"{cw} must be a mapping")
             continue
+        _unknown_keys(c, _KEYS_COMPONENT, cw, problems)
         try:
             role = DependencyRole(c.get("role"))
         except ValueError:
@@ -208,6 +229,7 @@ def _step(raw: Any, where: str, problems: list) -> Optional[QualificationStep]:
     if not isinstance(raw, Mapping):
         problems.append(f"{where} is missing")
         return None
+    _unknown_keys(raw, _KEYS_STEP, where, problems)
     ok = True
     if not (isinstance(raw.get("commit"), str) and _HEX40.match(raw["commit"])):
         problems.append(f"{where}.commit must be a full 40-hex commit id")
@@ -229,6 +251,7 @@ def _witness(w: Any, where: str, fix_id: Any, acc: Any, parent: Any,
     if not isinstance(w, Mapping):
         problems.append(f"{where} must be a mapping")
         return None
+    _unknown_keys(w, _KEYS_WITNESS, where, problems)
     wid, version, kind = w.get("id"), w.get("version"), w.get("kind")
     if not (isinstance(wid, str) and _WITNESS_ID.match(wid)):
         problems.append(f"{where}.id {wid!r} must look like W-1")
@@ -274,6 +297,7 @@ def _witness(w: Any, where: str, fix_id: Any, acc: Any, parent: Any,
     if not isinstance(q, Mapping):
         problems.append(f"{where}.qualification is missing")
     else:
+        _unknown_keys(q, _KEYS_QUALIFICATION, f"{where}.qualification", problems)
         before = _step(q.get("before"), f"{where}.qualification.before", problems)
         after = _step(q.get("after"), f"{where}.qualification.after", problems)
         if before is not None and before.outcome not in _BEFORE_OK:
@@ -294,6 +318,7 @@ def _witness(w: Any, where: str, fix_id: Any, acc: Any, parent: Any,
         if not (isinstance(s, Mapping) and _int(s.get("version"))):
             problems.append(f"{where}.supersedes must name a version, a reason and a decision_ref")
         else:
+            _unknown_keys(s, _KEYS_SUPERSEDES, f"{where}.supersedes", problems)
             supersedes = Supersession(s["version"], s.get("reason") or "", s.get("decision_ref") or "")
 
     if len(problems) > start:
@@ -333,6 +358,7 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
     if not isinstance(raw, Mapping):
         raise DeclarationError(["the carrier policy must be a mapping"])
     problems: list = []
+    _unknown_keys(raw, _KEYS_POLICY, "top level", problems)
     if raw.get("version") != 1:
         problems.append("version must be 1")
     if not _text(raw.get("approved_by")):
@@ -350,6 +376,7 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
         if not _text(cid) or not isinstance(entry, Mapping):
             problems.append(f"checkouts.{cid!r} must map an id to its instance_uuid and class")
             continue
+        _unknown_keys(entry, _KEYS_POLICY_CHECKOUT, f"checkouts.{cid}", problems)
         uuid = entry.get("instance_uuid")
         if not (isinstance(uuid, str) and UUID_PATTERN.match(uuid)):
             problems.append(f"checkouts.{cid}.instance_uuid must be a lowercase UUID")
@@ -372,6 +399,7 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
         if not (isinstance(fid, str) and _FIX_ID.match(fid)) or not isinstance(entry, Mapping):
             problems.append(f"fixes.{fid!r} must look like EKS-113 and map to required/excluded lists")
             continue
+        _unknown_keys(entry, _KEYS_POLICY_FIX, f"fixes.{fid}", problems)
         sets = {}
         for key in ("required", "excluded"):
             ids = entry.get(key, [])

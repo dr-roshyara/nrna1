@@ -22,9 +22,17 @@ from ..domain.fix_effect import ObservedCheckout
 IDENTITY_FILE = "eks-checkout-id"
 
 
+def _git_env() -> dict:
+    """A copy of the caller's environment WITHOUT any inherited GIT_* variable (review F5):
+    GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE, GIT_COMMON_DIR … (set, e.g., inside git hooks) would
+    redirect every command to another repository or index. The caller's os.environ is untouched."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update({"GIT_OPTIONAL_LOCKS": "0", "LC_ALL": "C"})
+    return env
+
+
 def _git(cwd: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess:
-    env = {**os.environ, "GIT_OPTIONAL_LOCKS": "0", "LC_ALL": "C"}
-    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, env=env, check=check)
+    return subprocess.run(["git", "-C", str(cwd), *args], capture_output=True, env=_git_env(), check=check)
 
 
 def _out(cwd: Path, *args: str) -> Optional[str]:
@@ -81,8 +89,13 @@ def observe_checkouts(repo: Path) -> list:
         if w["prunable"] or not path.is_dir():
             observed.append(ObservedCheckout(w["path"], None, w["branch"], w["head"], True, None, "missing"))
             continue
-        git_dir = str(Path(_abs_git_path(path, "--git-dir")).resolve())
-        record, problem = _read_identity(path)
+        try:
+            git_dir = str(Path(_abs_git_path(path, "--git-dir")).resolve())
+            record, problem = _read_identity(path)
+        except (subprocess.CalledProcessError, OSError):
+            # Review F1: one damaged checkout (e.g. a broken .git pointer) must not abort the scan.
+            # It is reported as UNINSPECTABLE, distinct from an inspected checkout with no identity.
+            git_dir, record, problem = None, None, "uninspectable"
         observed.append(ObservedCheckout(w["path"], git_dir, w["branch"], w["head"], False, record, problem))
     return observed
 
