@@ -114,7 +114,7 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
   - `status: draft` → `discovery`;
   - `selection_basis`, gaps, conflicts (K-1) and `criticality_depends_on` (Reading-B set).
 - [x] **E-2** *(done 2026-12-02: parses; 68/68 VERBATIM; briefing delivers, exit 0; knowledge-lint passes)* Deterministic checks: the package parses; every critical extract passes the verbatim check (EKS-110); the context resolves.
-- [ ] **E-3** Selection review by a named human:
+- [ ] **E-3** *(2026-12-03: all Principal decisions taken (29 critical in 6 batches, 11 by reference, 9 outside scope) and APPLIED to the package, re-pinned to `590d20a75`, 81/81 VERBATIM, 30 critical; `status: reviewed` NOT set: the Principal chose apply only; record `docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md`)* Selection review by a named human:
   - per critical item: operative clause present — yes / partial / no, and why;
   - per package: known relevant decisions not included;
   - the evidence opened.
