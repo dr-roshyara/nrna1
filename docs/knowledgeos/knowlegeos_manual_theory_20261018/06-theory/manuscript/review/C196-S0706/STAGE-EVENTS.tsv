@@ -1,0 +1,7 @@
+w10	W10 record written (C196, S0706 alone; overlapping C195 under W9)	2026-12-03T14:34:49Z
+read	S0706 read and closed (full; L1-407 = S0696, L5157-5677 = S0703, two internal repeats; by diff, counted once)	2026-12-03T14:39:55Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:46:54Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:47:36Z
+draft	§8.190 drafted with index row 205 and map line 364; checks R1 0, R2 tier D 37, M 184/0, QC 7 flags (6 H, 1 V) for the reviewer, T 0; not committed (waits on C195 commit; W9)	2026-12-03T14:47:42Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T17:48:02Z
+recheck	§8.189 citations in §8.190 rechecked against 399f9de77; pending markers removed; checks rerun	2026-12-03T17:48:02Z
