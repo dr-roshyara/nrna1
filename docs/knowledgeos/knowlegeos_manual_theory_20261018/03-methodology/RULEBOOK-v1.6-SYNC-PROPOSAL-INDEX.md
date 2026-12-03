@@ -46,7 +46,7 @@ The index keeps four things separate: missing synchronisation work, proposed cha
 
 | Category | Today |
 |---|---|
-| **Missing synchronisation work** | the 29 blocking rows: S1–S4, S6–S11, C-1–C-3, T-1–T-9, W-1–W-4, P-1, MV-1. Nothing is applied |
+| **Missing synchronisation work** | the 29 blocking rows: 28 for v1.6 (S1–S4, S6–S11, C-1–C-3, T-1–T-9, W-1–W-4, P-1, MV-1) and MV-0, the separate v1.5 register repair. Nothing is applied |
 | **Proposed changes** | all those rows, drafted in `RULEBOOK-v1.6-SYNC-REVIEWER-INSTRUCTIONS.md` and `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md`; MV-0, the v1.5 register entry, is proposed as a separate repair |
 | **Verified changes** | **none**. The drafts are unverified; the "verification" column records what verification 5 found about the *rule text* a row depends on, not about the draft |
 | **Awaiting the Principal** | approval of v1.6 (not possible before the S0651 coding test is reported: decision 2026-12-02T22:19:11Z §2); the synchronisation authorisation; MV-0, on its own if wished; X-4/X-5 approval lines, without which S5 stays no-change |
