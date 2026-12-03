@@ -17,14 +17,14 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-75 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTABLE** | two clauses from D-75's own row (l.670); XD-3 act, §2 (3) and C-1 … C-5 stay by reference | none |
 | D-101 | critical | yes | **CRITICAL** | **YES** | ownership and non-disclosure sentences convey the rule, including "address as supplied"; D-101 decides the owner that D-75 defers to (INV-AFF-1) | none (metadata only) |
 | D-102 | by reference | n/a | PENDING | PENDING | | |
-| D-103 | critical | yes | PENDING | PENDING | | |
-| D-148 | critical | yes | PENDING | PENDING | | |
+| D-103 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | the only route by which Organisation learns membership (CR-01 C1/C2) was omitted; CR-01 appeared nowhere in the package | add 'Whether, and since when, a person is a member is stated only by Membership (RAT), which Organisation consumes through the ratified CR-01 contract …' (verbatim, own row l.843) |
+| D-148 | critical | yes | **CRITICAL** | **PARTIAL → AMEND CLAUSE 1** | clause 1's "such entry" had no referent (curation defect) | clause 1 → 'The registrar records the organisation's current committees and office holders from evidence (e.g. the last congress or election minutes). Every such entry …' (verbatim, own row l.1002); clauses 2, 3 kept |
 | D-179 | by reference | n/a | PENDING | PENDING | | |
-| D-233 | critical | yes | PENDING | PENDING | | |
+| D-233 | critical | yes | **CRITICAL** | **PARTIAL → ADD PUBLICATION SENTENCE AS CLAUSE 1** | "it" had no referent; `RoutedOrganisation` appeared nowhere in the package | new clause 1 'Platform publishes the organisation-routing contract: …' (verbatim, own row l.1629); existing clause becomes clause 2 |
 | D-239 | critical | yes | **CRITICAL** | **PARTIAL → ADD PORT CLAUSE** | production ownership needs the port to be intelligible; port clause verbatim, D-239 row l.1677 only | add 'Membership defines and owns a consumer-side port `OrganisationCalendar`' |
 | D-278 | by reference | n/a | PENDING | PENDING | | |
-| D-280 | critical | yes | PENDING | PENDING | | |
-| D-288 | critical | yes | PENDING | PENDING | | |
+| D-280 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | the contract-test obligation binding S4's adapter (relied on by D-420) was omitted | add 'One contract test, run against the interim adapter and later against S4's, proves they agree; roots of two organisations never coincide.' (verbatim, own row l.1843) |
+| D-288 | critical | yes | **CRITICAL** | **YES** | the production lock, its scope and who may lift it are conveyed; lock reaffirmed by D-454 | none to the extract (metadata); gap note G-1 corrected (batch 3 proposal (b)) |
 | D-335 | by reference | n/a | PENDING | PENDING | | |
 | D-339 | by reference | n/a | PENDING | PENDING | | |
 | D-354 | critical | yes | PENDING | PENDING | | |
@@ -66,6 +66,7 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-343 | scope note A.5 | PENDING |
 | D-370 | G-2 condition (6) | PENDING |
 | D-380 | G-2 condition (6) | PENDING |
+| D-420 | binds S4's future `UnitsAsAt` adapter through D-280's contract test; not cited by Organisation code at `2f552ac1a` (added by E-3 batch 3 decision (a), 2026-12-03; scope not widened) | PENDING |
 
 ## 2. Batches (curator's evidence and recommendations; Principal decisions recorded separately in §1)
 
@@ -361,3 +362,138 @@ All source text at `94467bcbf`. Every proposed clause verified verbatim (`**` re
 **Curator's tally for Batch 3:** of five items originally marked "yes", the curator now recommends four extract changes (D-103 add, D-148 amend, D-233 add, D-280 add) and two further proposals outside the extracts (D-420 completeness row; G-1 note correction). Two are referent defects of the same kind as D-433 and D-239. **The pattern is now 9 extract defects in 15 items reviewed** (Batch 1: D-239, D-376, D-378; Batch 2: D-433, D-452; Batch 3: D-103, D-148, D-233, D-280), plus the G-1 note; the curator's E-1 "yes" judgements should not be relied on for the remaining 14 critical items without the same scrutiny.
 
 **Package:** NOT changed. Batch 3 decisions PENDING.
+
+### Batch 3 — PRINCIPAL DECISIONS (2026-12-03)
+**The Principal, verbatim** (answer to the E-3 Batch 3 question, which set out the five recommendations and proposals (a) and (b)): **"Approve all (Recommended)"**.
+
+Each decision takes the curator's recommendation for that item as set out in the Batch 3 table above.
+
+| ID | Criticality | Completeness | Change implied |
+|---|---|---|---|
+| D-103 | critical | partial → add clause 3 | the CR-01 sentence added |
+| D-148 | critical | partial → amend clause 1 | clause 1 → the contiguous registrar-recording passage |
+| D-233 | critical | partial → add clause 1 | the publication sentence added before the existing clause |
+| D-280 | critical | partial → add clause 3 | the contract-test sentence added |
+| D-288 | critical | yes | metadata only; extract unchanged |
+
+**Proposals decided:** (a) D-420 recorded as a 9th row in "Known relevant decisions outside the approved scope" (disposition PENDING; the scope is not widened); (b) gap G-1's text corrected: D-288's lock is recorded as still in force (D-454), D-288 removed from the "status not recorded" examples.
+
+**Curator addition, disclosed for confirmation (not decided by the Principal):** the package's `criticality_depends_on` entry "Status unknown (G-1)" repeats the same inaccurate example ("e.g. D-288's lock"). The proposed diff corrects it in the same way as G-1, so the package does not contradict itself. It stands or falls with the Principal's confirmation.
+
+**Source baseline note (checked 2026-12-03):** the decision record has moved from `94467bcbf` to HEAD by 21 new rows (D-473 … D-493) and the "Next free" line; no existing row changed. None of the 21 rows cites any of the 40 in-scope decisions (or D-420); several restate that production remains unauthorised, and none lifts D-288's lock. The Batch 3 evidence therefore stands. **Recommendation:** re-pin `reviewed_at_commit` and re-verify all extracts at E-3 completion. **Observation for E-6 (scope not widened):** D-457 … D-493, which govern Session A's current Organisation work (S-5 import), are outside the 40-row scope.
+
+**Package:** NOT changed (`082b0ec9…`). The Batch 3 proposed diff is applied only at E-3 completion, together with the confirmed Batch 1 and Batch 2 diffs.
+
+### Batch 3 — proposed package diff, on top of the confirmed Batch 1 + 2 proposal (NOT applied)
+Generated by the Batch 2 generator extended with the Batch 3 decisions (`gen_b3.py`, scratchpad); the Batch 1 + 2 proposal was regenerated by the unchanged Batch 2 generator and is byte-identical to the saved one. The diff is between the Batch 1 + 2 proposal and the Batch 1 + 2 + 3 proposal.
+
+```diff
+@@ -3,7 +3,7 @@
+ package: organisation-governing-knowledge
+ knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
+ product: publicdigit
+-revision: 3 (E-3 batches 1 and 2 decisions applied; proposed)
++revision: 4 (E-3 batches 1 to 3 decisions applied; proposed)
+ status: discovery
+ scope:
+   context: organisation
+@@ -28,8 +28,8 @@
+   line govern; only ARB-marked rows and rows covered by a ratification act carry a ratified basis) the critical set is {D-75}: no other in-scope
+   row is ARB-marked, and no ratification act covering one was found (checked 2026-12-02: ratification documents and the ARB rulings log). If K-1
+   is decided as Reading B, the critical set must be re-derived (trigger (b))'
+-- 'Status unknown (G-1): rows whose gates or restrictions may have been executed or lifted since (e.g. D-288''s lock, D-371''s production gate,
+-  D-378''s EP-01 restriction) stay critical because their status is not recorded'
++- 'Status unknown (G-1): rows whose gates or restrictions may have been executed or lifted since (e.g. D-371''s production gate, D-378''s EP-01
++  restriction) stay critical because their status is not recorded; D-288''s lock is recorded as still in force (D-454)'
+ consumer_contract: 'contract v1 §2.4: rely on references resolving at reviewed_at_commit and verbatim extracts; do not assume completeness, currency
+   after reviewed_at_commit, that an extract replaces its source, that an extract is interpreted correctly by being present, or that excluded decisions
+   do not apply'
+@@ -145,7 +145,12 @@
+   extract:
+   - text: The affiliation capacity "Member" reflects Membership's facts; it never establishes membership.
+   - text: An organisation cannot make a person a formal member by recording an affiliation.
+-  selection_basis: the rule and its prohibition. Selected by the AI curator (O-3); E-3 human selection review pending
++  - text: Whether, and since when, a person is a member is stated only by Membership (RAT), which Organisation consumes through the ratified CR-01
++      contract (C1 `MembershipCoverageResolved`, C2 `CoverageKnownAt`; D-73, D-77).
++  selection_basis: 'the rule, its prohibition and the only route by which Organisation learns membership (CR-01 C1/C2; clause 3 added by E-3 batch
++    3; verified verbatim from this row only). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
++    (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress; package
++    status stays discovery until E-3 completion'
+ - id: D-148
+   kind: ownership or authority rule
+   applicability: anything the founding registrar records (committees, office holders, calendar facts)
+@@ -166,11 +171,14 @@
+   criticality_justification: 'Critical: the authority basis of registrar recording and the ''creates no authority'' rule; D-371, D-372, D-381
+     build on it.'
+   extract:
+-  - text: Every such entry is marked "recorded from evidence" and can be challenged.
++  - text: The registrar records the organisation's current committees and office holders from evidence (e.g. the last congress or election minutes).
++      Every such entry is marked "recorded from evidence" and can be challenged.
+   - text: The platform only checks that the documents exist; it creates no authority (D-1a).
+   - text: The registrar's recording authority comes from the organisation's decision (V-59), and recording is not deciding (G-6).
+-  selection_basis: the challengeability, the platform's limit, and the source of the registrar's authority. Selected by the AI curator (O-3);
+-    E-3 human selection review pending
++  selection_basis: 'what the registrar records and its challengeability (clause 1 amended by E-3 batch 3 so that ''such entry'' has its referent;
++    verified verbatim from this row only), the platform''s limit, and the source of the registrar''s authority. Original selection: the AI curator
++    (O-3). E-3 Principal selection decision RECORDED for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-179
+   kind: prohibition (Identity)
+   applicability: messages sent to an account's login address
+@@ -213,9 +221,13 @@
+   criticality_justification: 'Critical: Organisation consumes Platform''s routing contract only through its own Infrastructure adapters; omission
+     risks a layering defect (Domain/Application seeing Laravel or Platform internals).'
+   extract:
++  - text: 'Platform publishes the organisation-routing contract: `RoutedOrganisation` (application level, Laravel-free) and `RoutedOrganisationConnection`
++      (infrastructure level, a narrowly scoped published integration contract, explicitly allowlisted).'
+   - text: Organisation-owned contexts consume it through their own Infrastructure adapters only. Platform depends on no business context.
+-  selection_basis: the consumer rule for Organisation-owned contexts; the routing details (D-2 … D-4) are residuals. Selected by the AI curator
+-    (O-3); E-3 human selection review pending
++  selection_basis: 'the published routing contract (clause 1 added by E-3 batch 3 so that ''it'' has its referent; verified verbatim from this
++    row only) and the consumer rule for Organisation-owned contexts; the routing details (D-2 … D-4) are residuals. Original selection: the AI
++    curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-239
+   kind: ownership or authority rule
+   applicability: the production implementation of the organisation calendar
+@@ -285,7 +297,11 @@
+   - text: 'The root unit''s identity (D-276) is derived from the organisation: `rootUnitId = UUID v5(fixed PublicDigit namespace, organisation
+       id)`.'
+   - text: Organisation S4 creates its root unit with exactly that id (no temporary id, no remapping).
+-  selection_basis: the derivation and Organisation's obligation. Selected by the AI curator (O-3); E-3 human selection review pending
++  - text: One contract test, run against the interim adapter and later against S4's, proves they agree; roots of two organisations never coincide.
++  selection_basis: 'the derivation, Organisation''s obligation and the contract test that binds S4''s adapter (clause 3 added by E-3 batch 3;
++    D-420 relies on it; verified verbatim from this row only). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED
++    for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress;
++    package status stays discovery until E-3 completion'
+ - id: D-288
+   kind: freeze
+   applicability: any Organisation change that adds or alters database migrations
+@@ -309,7 +325,9 @@
+   - text: Production migrations remain locked.
+   - text: no production migration and no production deployment;
+   - text: the Human Arb Chief alone decides the later signing (D-251, D-254).
+-  selection_basis: the lock, its scope and who may lift it. Selected by the AI curator (O-3); E-3 human selection review pending
++  selection_basis: 'the lock, its scope and who may lift it. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED
++    for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress;
++    package status stays discovery until E-3 completion'
+ - id: D-335
+   kind: approval act (Governance plan)
+   applicability: Governance S3-1c work
+@@ -1036,8 +1054,9 @@
+ - id: G-1
+   dec1_type: 3 missing architectural knowledge
+   type: missing architectural knowledge
+-  text: The decision record has no structured status or supersession; status_basis and superseded_by cannot be stated as data, and whether gates
+-    (e.g. D-288, D-371) still stand is not recorded.
++  text: 'The decision record has no structured status or supersession; status_basis and superseded_by cannot be stated as data, and whether gates
++    (e.g. D-371) still stand is not recorded. D-288''s production migration lock is recorded as still in force at the source commit (D-454: ''Production
++    remains locked (D-288)''; nothing later lifts it).'
+ - id: G-2
+   dec1_type: 3 missing architectural knowledge
+   type: missing knowledge
+```
+
+**Verification (executed 2026-12-03):** `parse_package` accepts the proposal; **EKS-110 `verify_extracts`: 72/72 VERBATIM** at `94467bcbf` (69 before + 3 added clauses; D-148's amended clause 1 verified). Same 40 ids; 29 critical; no criticality flag changed. Extracts changed relative to the Batch 1 + 2 proposal: D-103 (+1), D-148 (clause 1 amended), D-233 (+1), D-280 (+1); D-288 metadata only; G-1 text and the `criticality_depends_on` entry corrected. Committed package sha256 unchanged.
+
+**Next:** the Principal confirms (or corrects) the Batch 3 diff, including the disclosed `criticality_depends_on` addition; then Batch 4 (the next five of the 14 remaining critical items).
