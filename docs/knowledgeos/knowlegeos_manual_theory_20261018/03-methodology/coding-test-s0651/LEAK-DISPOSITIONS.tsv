@@ -1,0 +1,7 @@
+item	code	reason
+27	X-2	book text quoted as the defect: the section cites a window record "(C188 X-2)" as a home; a citation in the book, not a code of this finding
+82	X-2	book text quoted as the defect: the citation "(C188 X-2)" in §8.183 L60; not a code of this finding
+82	low	book text quoted as the defect: "Low textual overlap (WINDOW-NOTES)", a similarity note in a Lineage bullet; not a severity
+90	high	book header text quoted as the defect: window-review tallies ("14 findings, 4 high"), the severities of other findings, which are the administration the finding says should not stand there; not this finding's severity
+12	label: role:	the edit made names a register column ("register CON-0220 role: split"); a column of the concept register, not a code label of this test
+90	attribution: REPORT-W	book header text quoted as the defect: the file name REVIEW-REPORT-W1.md (and -W2) of a window review; not the report this finding came from
