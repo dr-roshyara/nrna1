@@ -5,3 +5,15 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:47:36Z
 draft	§8.190 drafted with index row 205 and map line 364; checks R1 0, R2 tier D 37, M 184/0, QC 7 flags (6 H, 1 V) for the reviewer, T 0; not committed (waits on C195 commit; W9)	2026-12-03T14:47:42Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-03T17:48:02Z
 recheck	§8.189 citations in §8.190 rechecked against 399f9de77; pending markers removed; checks rerun	2026-12-03T17:48:02Z
+brief1	step-1 brief written (BRIEF-W1-STEP1.md); W1 dispatched (fresh kos-lane-reviewer); draft 6b4e459c7	2026-12-03T17:48:22Z
+step1	W1 step-1 inventory saved (STEP1-INVENTORY-W1.md, sha c850d3de756d); W1 read the rulebook L1-215 only (disclosed); W1 saw the draft commit subject (neutral)	2026-12-03T17:50:36Z
+brief2	step-2 brief written (BRIEF-W1-STEP2.md; COPY-LIST-STEP2.txt 365; hand-written questions 11-16; C195 settlement added by hand as changed theory); sent to W1	2026-12-03T17:51:06Z
+step2	W1 review report saved (REVIEW-REPORT-W1.md, sha 5c29d87ff5a3): 17 findings (high 1, normal 16, critical 0)	2026-12-03T18:00:53Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T18:08:14Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T18:08:58Z
+settle	settlement drafted (SETTLEMENT.md; W1-01-W1-17 accepted, W1-08 and W1-16 in part; C194 stale markers K-1-K-3; SETTLEMENT-DIFF 168 lines; R3 353 lines; checks R1 0, M 209/0, QC 26 disposed, T 0); stopped for the verifier	2026-12-03T18:11:12Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T18:48:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T18:49:06Z
+correct	corrections after V1 applied (X-01-X-13; V1 fixes, K-4, K-5, Principal note (b)); CORRECTION-DIFF; checks R1 0, M 211/0, QC 28, T 0; not committed; stopped for V2	2026-12-03T18:50:02Z
+v2fix	V2 fixes applied (P-1-P-6, K-6; Principal decision 2026-12-03T18:59:12Z b85feddbb, option A); settled status lines written in five places; CORRECTION-DIFF-V2 133 lines; checks unchanged (R1 0, M 211/0, QC 28, T 0); not committed; GE string check T1-T6 next	2026-12-03T19:02:46Z
+p7	P-7 applied (Principal decision 2026-12-03T19:04:39Z, 235ffb79c): §1 W1-01 "not enumerable by the observer"; CORRECTION-DIFF-P7.txt; GE T1-T7 next	2026-12-03T19:06:13Z

@@ -16,7 +16,9 @@
 | §3.10.4 (the bound of S2, CON-0098); E10's open limit (§5.4 C4; §5.4.4) | **may be reached** | open; input only |
 | §8.183.4; F15; F13a; T5-08; T9-04; T9-15 | **may be reached** | open; input only |
 | Topic of §8.178; the warrant fork (§8.106 C2; T9-20) | **may be reached** | input only, not decided |
-| Fork candidate THEORY-MAP L268; T8-09 (a), T10-11 | independent | carried; a contact is recorded as input |
+| Fork candidate THEORY-MAP L268; T8-09 (a) | independent | carried; a contact is recorded as input |
+| T10-11 *(row added at the settlement, W1-16)* | **bears on** | used as a home at C3 (the kernel principle, in form with re-deriving Req's answers at a past cut); the draft record listed it as independent |
+| CON-0080 (provisional) and §5.4 C9 *(row added at the settlement, W1-11)* | **may be reached** | reached by L4852; input only, not decided |
 | A6 (the high/normal severity boundary) | independent of drafting | not adopted; recorded for the Principal where a finding's severity turns on it |
 | S0681, S0689, S0690, S0701, S0702, S0705 (on no list) | independent | access questions, the Principal's; not opened |
 | The window-size question above (one source over the cap) | independent of drafting | §3's order rule applied; reported |
