@@ -17,6 +17,8 @@ No consumer exists yet, so nothing is broken. The point is that **the first test
 
 ## Scope (proposal; each part inside its own slice's EP-01 plan)
 
+> **Pointer (D-490, 2026-12-03):** the Principal chose **least privilege** for the S4-entry exception below: only the **specific authorised Organisation adapter path** (the one implementing `MembershipCoveragePort`, named when K-4 is planned) may reference C2's published types and `CoverageKnownAt`, **not** all of `app/Contexts/Organisation/**`. See `docs/plans/20261203-1320-mem12-membership-standing-read-tactical-plan.md` §8. The scope text below is updated when this item is planned; nothing is implemented.
+
 - **S4 entry:** a narrow, named exception: only `app/Contexts/Organisation/**` may reference the C1/C2 published types and the `CoverageKnownAt` query, and nothing else under `Membership\…\Organisational`; the exact types listed in `published-language.json`. Planted cases: Organisation importing `CoverageKnownAt` passes; Organisation importing `Member` fails; Deliberation importing `CoverageKnownAt` fails.
 - **S5 and S6 entry:** a guard that `app/Contexts/Deliberation/**` and `app/Contexts/Communication/**` reference no `App\Contexts\Membership\…`, no `App\Models\Member`, no `members` or `org_membership_*` table names, in **any** layer. Planted cases for each pattern.
 - RED first (planted cases fail), then the guard green on the real tree.
