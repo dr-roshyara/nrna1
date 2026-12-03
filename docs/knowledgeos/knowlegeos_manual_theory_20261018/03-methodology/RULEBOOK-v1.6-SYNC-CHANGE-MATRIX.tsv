@@ -1,0 +1,36 @@
+change_id	target	target_site	source_section	source_phrase	decision	verification	status	check_id
+S1	03-methodology/REVIEWER-INSTRUCTIONS.md	Review modes; new section Settlement verification	§6.5 control 2	Independent fidelity verification	approval + synchronisation (pending)	verification 5: V4-2 resolved; RES-3 in part	mandatory	S1
+S2	03-methodology/REVIEWER-INSTRUCTIONS.md	Consolidation integration review, additionally	§12	missing coverage disposed of	approval + synchronisation (pending)	not verified (draft)	mandatory	S2
+S3	03-methodology/REVIEWER-INSTRUCTIONS.md	Step 2, after Part B	§6.4	targeted hand review where restatements sit	approval + synchronisation (pending)	not verified (draft)	mandatory	S3
+S4	03-methodology/REVIEWER-INSTRUCTIONS.md	new section Coding findings	§10	coded measurements	approval + synchronisation (pending); V5-3, V5-5 open	verification 5: V4-1, V4-3 in part	mandatory	S4
+S5	03-methodology/REVIEWER-INSTRUCTIONS.md	none until X-4/X-5 approval lines	§13	the commissions of X-4 and X-5	X-4/X-5 approval lines (not issued)	n/a	no-change	S5
+S6	03-methodology/REVIEWER-INSTRUCTIONS.md	Coding findings, second paragraph	§10	the second coder's procedure	approval + synchronisation (pending); V5-7 decided 2026-12-03T09:39:13Z	verification 5: RES-2 with V5-7	mandatory	S6
+S7	03-methodology/REVIEWER-INSTRUCTIONS.md	Settlement verification, second paragraph	§6.5 control 2	the settlement verifier's judgement on non-edit dispositions	approval + synchronisation (pending)	verification 5: V4-2 resolved	mandatory	S7
+S8	03-methodology/REVIEWER-INSTRUCTIONS.md	Report item 2, column found under	§10 detected by	Each finding records the duty or check that detected it	approval + synchronisation (pending); V5-3 open	verification 5: V4-1 in part	mandatory	S8
+S9	03-methodology/REVIEWER-INSTRUCTIONS.md	Step 2 checklist	§6.4	perspective claims	approval + synchronisation (pending)	not verified (draft)	mandatory	S9
+S10	03-methodology/REVIEWER-INSTRUCTIONS.md	Report item 2, column class; Step 2 pointer	§6.4; §10	the class of each finding	decision 2026-12-03T08:04:21Z item 2; V5-6 open	verification 5: decision item 2 resolved	mandatory	S10
+S11	03-methodology/REVIEWER-INSTRUCTIONS.md	Coding findings	§10 reconciliation	Each coder records a reason for each code it gives	approval + synchronisation (pending); V5-2 open	verification 5: V4-4 with residue	mandatory	S11
+C-1	03-methodology/REVIEWER-INSTRUCTIONS.md	integration list, X-2 bullet removed	§6.5	replacing the recorded form of read-before-citing, X-2	approval + synchronisation (pending)	not verified (draft)	mandatory	C-1
+C-2	03-methodology/REVIEWER-INSTRUCTIONS.md	integration list, X-3 bullet replaced	§10	from X-3, standing here from v1.6	approval + synchronisation (pending)	not verified (draft)	mandatory	C-2
+C-3	03-methodology/REVIEWER-INSTRUCTIONS.md	integration list, two bullets added	§10; §12	What knowledge was developed	approval + synchronisation (pending)	not verified (draft)	mandatory	C-3
+T-1	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	L3 status line	header	coded measurements	approval (pending)	not verified (draft)	mandatory	T-1
+T-2	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§1.2 item 1	header	coded measurements	approval (pending)	not verified (draft)	mandatory	T-2
+T-3	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§1.2 new item	§6.5 positions	Positions by type	approval + synchronisation (pending)	not verified (draft)	mandatory	T-3
+T-4	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§4 Tasks	§6.4; §10	perspective claims	approval + synchronisation (pending)	not verified (draft)	mandatory	T-4
+T-5	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§4 Report table	§10	the class of each finding	approval + synchronisation (pending)	not verified (draft)	mandatory	T-5
+T-6	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§5 Tasks	§10; §12	missing coverage disposed of	approval + synchronisation (pending)	not verified (draft)	mandatory	T-6
+T-7	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§5 Report table	§10; §12	coded measurements	approval + synchronisation (pending)	not verified (draft)	mandatory	T-7
+T-8	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	new §7	§6.5 control 2	Independent fidelity verification	approval + synchronisation (pending)	not verified (draft)	mandatory	T-8
+T-9	03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md	§6 change log	—	coded measurements	approval + synchronisation (pending)	not verified (draft)	mandatory	T-9
+W-1	tmp/tools/window_briefs.py	rulebook path and citations	header	coded measurements	approval + synchronisation (pending); tests first	not verified (draft)	mandatory	W-1
+W-2	tmp/tools/window_briefs.py	step-2 X-2 task removed; listing kept	§6.5	§2 step 9 (the next brief lists the previous settlement's changes in full) stays as information	approval + synchronisation (pending); tests first	not verified (draft)	mandatory	W-2
+W-3	tmp/tools/window_briefs.py	step-2 tasks	§6.4; §10	targeted hand review where restatements sit	approval + synchronisation (pending); tests first	not verified (draft)	mandatory	W-3
+W-4	tmp/tools/test_window_briefs.py	tests for W-1 to W-3, written first	§6.4; §10	perspective claims	approval + synchronisation (pending)	not verified (draft)	mandatory	W-4
+P-1	03-methodology/RULEBOOK-v1.6.md	published from the approved draft	header	coded measurements	approval (pending)	n/a	mandatory	P-1
+MV-1	03-methodology/METHOD-VERSIONS.md	new entry: Rulebook v1.6	§14	coded measurements	approval + synchronisation (pending)	n/a	mandatory	MV-1
+MV-0	03-methodology/METHOD-VERSIONS.md	new entry: Rulebook v1.5 (record repair)	v1.5		not authorised (optional repair offered 2026-12-03)	n/a	optional-separate	MV-0
+NC-1	tmp/tools/consolidation_gate.py	no change (and close_source.py)	§12	A consolidation every 25 sources read in index order	none needed	premise checked	no-change	NC-1
+NC-2	tmp/tools/qualifier_check.py	no change	§2 Part A	stays **advisory**	none needed	premise checked	no-change	NC-2
+NC-3	tmp/tools/window_checks.py	no change	§2; §6	register_home_check	none needed	premise checked	no-change	NC-3
+NC-4	tmp/tools/integration_check.py	no change	§4	coded measurements	none needed	premise checked	no-change	NC-4
+NC-5	../../../.claude/agents/kos-lane-reviewer.md	no change	§14	perspective claims	none needed	premise checked	no-change	NC-5

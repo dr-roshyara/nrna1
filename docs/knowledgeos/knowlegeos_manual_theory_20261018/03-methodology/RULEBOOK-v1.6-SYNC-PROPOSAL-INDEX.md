@@ -36,6 +36,21 @@ A wider search (every lane file and `.claude/agents`, `.claude/skills` naming `R
 
 These drafts remain unverified; this section corrects the inventory's claim, not any rule.
 
+## 3b. Change matrix and target checks (package C, decision 2026-12-03T09:51:24Z)
+
+- **Matrix:** `RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv`, one row per change: target file and site, the v1.6 section and a phrase that stands in the draft or the amendments, the decision it needs, its verification state, its status (mandatory, conditional, optional-separate, no-change) and its check.
+- **Target checks:** `checks/check_v16_sync_targets.py`, one check per matrix row. They are the acceptance checks of a later, authorised synchronisation: every change check **blocks today** (29), and the six no-change rows (S5 and NC-1 to NC-5) **pass today**, because their premise holds in the v1.6 draft. A pass shows the text is there, not that it is right.
+- **Readiness checks:** `checks/check_v16_sync_readiness.py` C1–C7, committed RED in `1edb5a05b`.
+
+The index keeps four things separate: missing synchronisation work, proposed changes, verified changes, and what is awaiting the Principal [V: matrix and checks]:
+
+| Category | Today |
+|---|---|
+| **Missing synchronisation work** | the 29 blocking rows: S1–S4, S6–S11, C-1–C-3, T-1–T-9, W-1–W-4, P-1, MV-1. Nothing is applied |
+| **Proposed changes** | all those rows, drafted in `RULEBOOK-v1.6-SYNC-REVIEWER-INSTRUCTIONS.md` and `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md`; MV-0, the v1.5 register entry, is proposed as a separate repair |
+| **Verified changes** | **none**. The drafts are unverified; the "verification" column records what verification 5 found about the *rule text* a row depends on, not about the draft |
+| **Awaiting the Principal** | approval of v1.6 (not possible before the S0651 coding test is reported: decision 2026-12-02T22:19:11Z §2); the synchronisation authorisation; MV-0, on its own if wished; X-4/X-5 approval lines, without which S5 stays no-change |
+
 ## 4. Copy-ready decision text (for use at approval, not now)
 
 > Synchronisation of Rulebook v1.6 is authorised as proposed in `RULEBOOK-v1.6-SYNC-PROPOSAL-INDEX.md` and its two proposal files [with these changes: …], in the order of `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md` §3, tests first. A6 is [adopted with v1.6 / kept proposed]. This decision does not activate v1.6.
