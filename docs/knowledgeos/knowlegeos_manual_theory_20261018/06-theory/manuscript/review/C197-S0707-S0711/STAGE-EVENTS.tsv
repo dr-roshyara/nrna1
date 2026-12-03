@@ -1,0 +1,8 @@
+w10	W10 record written (C197, S0707–S0711; overlapping C196 under W9)	2026-12-03T17:49:06Z
+read	S0707-S0711 read whole and closed (full)	2026-12-03T17:52:00Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T17:57:50Z
+draft	§8.191 drafted with index row 206 and map line 365; checks R1 0, R2 tier D 91, M 206/0, QC 9 flags for the reviewer, T 0; not committed (waits on C196; W9)	2026-12-03T17:57:54Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T17:58:19Z
+recheck	§8.190 citations rechecked against C196 settlement text (drafted; V1 running): none relies on changed wording; final recheck after C196 commit	2026-12-03T18:17:01Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T19:08:56Z
+recheck	final recheck of §8.190 citations against committed C196 (31ab4bac2): none relies on changed wording; markers removed; checks rerun	2026-12-03T19:08:39Z
