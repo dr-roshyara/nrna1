@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-02):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), accepted with conditions (D-483), conditions F-1/F-2 addressed (evidence 25), closure awaits the Principal; 4.5 is not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), accepted with conditions (D-483), conditions F-1/F-2 met (evidence 25) and independently verified, **closed (D-484)**; 4.5, Step 5 and production use are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -268,4 +268,36 @@ Ask for the routed organisation, outside any transaction. There is no production
 - Never catch `ImportStoreIntegrityFailure` beyond `find`; a run-store failure must propagate as it is.
 - Never pass anything but `$answer->part` to stages 2 and 3, and never read `today` twice.
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §E, §F, §G, §H 4.1–4.4 · D-473 (G1, G2a, G2b, G3, G4, G5, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479, D-480, D-481 (slice 4.3), D-482 (slice 4.4), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–24.
+### Closure handover (D-484, 2026-12-03)
+**Slice 4.4 is closed.** D-483's conditions F-1 and F-2 are closed, and O-6 and O-7 are done.
+
+**Key files**
+- **Production:** `app/Contexts/Organisation/Application/Import/ExecuteAttestedImport.php`, `ExecuteAttestedImportHandler.php` and `PreCheckResult.php`, plus `Domain/Import/RegisterPackage.php` (`isPackageId`). All are unchanged since `930cfc2d2`.
+- **Tests:** `tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportTest.php`, `ExecuteAttestedImportHandlerTest.php` and `tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest.php`.
+- **Evidence:** 24 (implementation and faults K1–K10) and 25 (F-1, F-2) in `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/`.
+- **Review and verification reports:** `docs/publicdigit/architecture/reviews/2026-12-02-pbdigit433-s5-step4-slice4-4-independent-review.md` and `docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step4-slice4-4-remediation-verification.md`.
+
+**Wiring** (no new binding in 4.4): the handler's constructor takes `ImportRunLifecycle`, `ImportStore`, `AttestationReads`, `OrganisationCalendarQuery` and `ImportPreChecks`. `OrganisationServiceProvider` binds the ports:
+- `ImportStore` → `RoutedImportStore`;
+- `ImportLock` → `PostgresSessionImportLock`;
+- `ImportRunStore` → `RoutedImportRunStore`;
+- `AttestationReads` → `GovernanceAttestationReads`, over Governance's published C-1 and GB-4.
+
+`OrganisationCalendarQuery` is autowired.
+
+**Tests the independent verifier executed** (commit `3a86e4116`):
+
+| Command | Result |
+|---|---|
+| `MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest.php` | 13 tests, 90 assertions, passed (PostgreSQL 15.19) |
+| the same harness with `tests/Feature/Contexts/Organisation` | 198 tests, 757 assertions, passed |
+| `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest.php` | 19 tests, 103 assertions, passed |
+
+**Executed results versus fault evidence**
+- **Executed by the verifier:** the three runs above.
+- **Historical:** the planted faults K1–K10 were run once by Session A (evidence 24 §E; exact changes in evidence 25 §B). The verifier checked them by reasoning and replanted none.
+- **Inference only (OBS-1):** for K2 only the handler test was run. The command test's 7 expected failures were never executed.
+
+**Not authorised:** slice 4.5 (the Step 4 close-out: full default suite, records consolidation, the Step 4 review), Step 5, production migration and production import.
+
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §E, §F, §G, §H 4.1–4.4 · D-473 (G1, G2a, G2b, G3, G4, G5, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479, D-480, D-481 (slice 4.3), D-482, D-483, D-484 (slice 4.4), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–25.
