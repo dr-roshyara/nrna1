@@ -6,6 +6,7 @@ T2 every line naming index row 203 or map line 362 as "not touched" (SETTLEMENT,
 T3 the X-10 and X-11 rows cite C194's commit 171017865
 T4 K-6: C194's SETTLEMENT head no longer reads "NOT committed" and names "settled" and 171017865; a §10 row K-6
 T5 §9 cites VERIFIER-REPORT-V2.md with its sha256 (d3357ad5c34c…)
+T7 (decision 2026-12-03T19:04:39Z) every "not enumerable" in §1 W1-01 reads "not enumerable by the observer"
 T6 the settled status lines (§8.190, index 205, map 364, SETTLEMENT head, change-log row 319's status) name review/C196-S0706/VERIFIER-REPORT-V2.md and the
    decision 2026-12-03T18:59:12Z, and none reads "awaiting"
 Usage: python3 -I 03-methodology/checks/check_c196_v2_strings.py"""
@@ -42,6 +43,7 @@ R = [("T1", "enumerable by the observer" in w101 and "neither enumerable" not in
      ("T4", "NOT committed" not in c194head and "171017865" in c194head and "settled" in c194head
             and any(l.startswith("| K-6") for l in s10.splitlines()), "K-6: C194's head"),
      ("T5", "VERIFIER-REPORT-V2.md" in s9 and "d3357ad5c34c" in s9, "§9 cites V2"),
-     ("T6", not miss6, "settled status lines", miss6)]
+     ("T6", not miss6, "settled status lines", miss6),
+     ("T7", bool(w101) and all(w101[m.end():m.end() + 16] == " by the observer" for m in re.finditer("not enumerable", w101)), "§1 W1-01 scope")]
 for c, ok, l, *dd in R: print(("PASS " if ok else "FAIL ") + c + " " + l + ("" if ok or not dd or not dd[0] else f" ({dd[0]})"))
 f = [c for c, ok, *_ in R if not ok]; print("\nall checks pass" if not f else f"\n{len(f)} failing: {', '.join(f)}"); sys.exit(1 if f else 0)
