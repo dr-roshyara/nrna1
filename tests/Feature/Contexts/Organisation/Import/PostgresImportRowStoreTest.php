@@ -9,6 +9,7 @@ use App\Contexts\Organisation\Application\Import\Ports\ImportLease;
 use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
 use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
+use App\Contexts\Organisation\Application\Import\Ports\ImportStoreUnavailable;
 use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
 use App\Contexts\Organisation\Domain\Import\RowIntent;
@@ -279,6 +280,36 @@ final class PostgresImportRowStoreTest extends ImportPostgresTestCase
             [$id], 'P0001', 'an intent is never changed, only released once');
     }
 
+    /**
+     * R51-1 (D-492): a RELEASE made together with any other change is refused — only the composite comparison of the
+     * trigger (`kept <> OLD`) decides these cases, since each one does set `released_at` once. The NULL ↔ value cases
+     * prove the comparison treats NULL against a value as a change (composite-value semantics, never an unknown result).
+     */
+    public function test_a_release_together_with_any_other_change_is_refused(): void
+    {
+        $db = $this->db(self::A);
+        $kept = (string) $db->selectOne(self::INSERT_INTENT . ' RETURNING intent_id', $this->intentRow())->intent_id;
+        $withTerm = (string) $db->selectOne(self::INSERT_INTENT . ' RETURNING intent_id', $this->intentRow([2 => 'r-002', 8 => '2027-01-14']))->intent_id;
+        $release = 'UPDATE org_import_row_intents SET released_at = clock_timestamp(), ';
+        $message = 'an intent is never changed, only released once';
+
+        $this->assertRefused($release . 'person_ref = ? WHERE intent_id = ?::uuid', ['fedcba9876543210fedcba9876543210', $kept], 'P0001', $message);
+        $this->assertRefused($release . 'initial_term_until = ?::date WHERE intent_id = ?::uuid', ['2027-01-14', $kept], 'P0001', $message);
+        $this->assertRefused($release . 'initial_term_until = NULL WHERE intent_id = ?::uuid', [$withTerm], 'P0001', $message);
+        $this->assertRefused($release . 'run_id = ?::uuid WHERE intent_id = ?::uuid', ['00000000-0000-4000-8000-000000000000', $kept], 'P0001', $message);
+        $this->assertRefused($release . "frozen_at = frozen_at - interval '1 day' WHERE intent_id = ?::uuid", [$kept], 'P0001', $message);
+
+        // the release alone is accepted, with a NULL term and with a recorded one
+        $this->assertAccepted('UPDATE org_import_row_intents SET released_at = clock_timestamp() WHERE intent_id = ?::uuid', [$kept]);
+        $this->assertAccepted('UPDATE org_import_row_intents SET released_at = clock_timestamp() WHERE intent_id = ?::uuid', [$withTerm]);
+    }
+
+    /** R51-3 (D-492): a CASCADE truncate of the runs is refused by the RUNS' own trigger, not by a cascaded table's. */
+    public function test_a_cascade_truncate_of_the_runs_is_refused_by_the_runs_own_trigger(): void
+    {
+        $this->assertRefused('TRUNCATE org_import_runs CASCADE', [], 'P0001', 'org_import_runs: an import run is never removed');
+    }
+
     public function test_an_intent_is_never_deleted_or_truncated(): void
     {
         $id = (string) $this->db(self::A)->selectOne(self::INSERT_INTENT . ' RETURNING intent_id', $this->intentRow())->intent_id;
@@ -399,14 +430,17 @@ final class PostgresImportRowStoreTest extends ImportPostgresTestCase
         $migration->down();
     }
 
+    /** R51-4 (D-492): exactly ImportStoreUnavailable, with the database error (23503) kept for the classifier. */
     public function test_the_store_reports_a_database_failure_as_store_unavailable_never_as_an_answer(): void
     {
-        $this->expectException(\RuntimeException::class);
         try {
             $this->protected(fn () => $this->store()->appendResult(self::org(self::A), self::PKG, 'r-999', $this->runOf(),
                 RowResult::Recorded, null, null, null));
-        } catch (QueryException $e) {
-            self::fail('a raw QueryException leaked: ' . $e->getMessage());
+            self::fail('the foreign key must refuse a result for a row that is not stored');
+        } catch (ImportStoreUnavailable $e) {
+            $previous = $e->getPrevious();
+            self::assertInstanceOf(QueryException::class, $previous);
+            self::assertSame('23503', (string) ($previous->errorInfo[0] ?? $previous->getCode()));
         }
     }
 }
