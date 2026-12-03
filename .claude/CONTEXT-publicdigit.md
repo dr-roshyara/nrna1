@@ -9,7 +9,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-02, latest, Session A): **S-5 slice 4.4 ACCEPTED WITH CONDITIONS (D-483); F-1/F-2/O-6/O-7 addressed (`3a86e4116`, evidence 25); closure awaits the Principal; 4.5 NOT authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 slice 4.4 ACCEPTED AND CLOSED (D-484); 4.5, Step 5 and production use NOT authorised**
+- Scope A confirmed (PublicDigit S-5). The independent remediation verification returned ACCEPT (`docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step4-slice4-4-remediation-verification.md`; reruns 13/90, 198/757, unit 19/103). F-1 and F-2 are closed; O-6 and O-7 are done.
+- OBS-1 (K2's count covers the handler test only; the 7 command-test failures are an inference) and OBS-2 (cosmetic wording) are recorded in D-484.
+- **Next:** a separate Principal decision on slice 4.5 (Step 4 close-out: full default suite, records consolidation, Step 4 independent review). A context-map reconciliation is backlog-only, if requested. **Next free: D-485.**
+
+## 📍 UPDATE (2026-12-02, Session A): **S-5 slice 4.4 ACCEPTED WITH CONDITIONS (D-483); F-1/F-2/O-6/O-7 addressed** *(superseded above)*
 - F-1: three PostgreSQL end-to-end refusals (GREEN at once; tests only). F-2: evidence 25 with the exact K1–K10 changes (K3's 4 failures reconciled). Organisation PostgreSQL 198/757 passed. No production change.
 - **Next:** the Principal decides on closing 4.4 (optionally after an independent check of the remediation); then 4.5 separately. **Next free: D-484.**
 
