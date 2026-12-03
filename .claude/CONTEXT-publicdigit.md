@@ -30,9 +30,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** waiting for the Principal's D-489 (the S-5 Step 5 gates; draft `docs/publicdigit/reviews/2026-12-03-pbdigit433-d489-draft-principal-decisions.md`, uncommitted).
+**Current position:** D-489 recorded; the Step 5 plan Rev 1.1 and the MEM-12 plan Rev 1 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 Step 4 ACCEPTED AND CLOSED (D-487); Step 5 plan CANDIDATE Rev 1 drafted (D-488, plan only); Step 5 implementation NOT authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **D-489 recorded; Step 5 plan Rev 1.1 and MEM-12 plan Rev 1 committed (candidates); no implementation authorised**
+- D-489 (`212daa2bf`): S5G-1 … S5G-9 as recommended (S5G-2 = (c)); G3 superseded for Step 5; D-486 O-2 closed as historical; the end-to-end proof starts with the attested import; authorised slices commit their own files; MEM-12 planning only.
+- The Step 5 plan review was committed verbatim (`f26c26271`). **Rev 1.1** (`b4754f0cb`) traces S5R-1 … S5R-16 (§M), plus the Step 4 plan's dated clarification.
+- **MEM-12** plan Rev 1 (`30d287712`) builds on B0: C2 is the read, consumed only via Organisation K-4 (CR-02, D-210). It raises Principal questions PQ-1 … PQ-8.
+- **Next:** the Principal commissions a focused check of Rev 1.1 and a review of the MEM-12 plan; then approves Rev 1.1 and, separately, gives slice 5.1 its go. **Next free: D-490.**
+
+## 📍 UPDATE (2026-12-03, Session A): **S-5 Step 4 ACCEPTED AND CLOSED (D-487); Step 5 plan CANDIDATE Rev 1 drafted (D-488, plan only)** *(superseded above)*
 - D-487: M-1 closed on evidence 27; Step 4 accepted and closed. D-488: drafting the Step 5 EP-01 plan only.
 - Plan: `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1, CANDIDATE). R2 (classifier); EKS briefing refused `MISSING_PACKAGE` (expected). It carries the Q8 items, O-1 and O-4. Slices 5.1–5.6; gates S5G-1 … S5G-9.
 - **Disagreement on record (S5G-2):** the Q8 wording "today per intent" conflicts with parent §6.4 (D-457: "read once at the pre-check and used for every intent created in that run"). Recommended (c): pass the pre-check `today` explicitly, so the value the date checks proved is the value recorded.
