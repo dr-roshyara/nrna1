@@ -38,7 +38,7 @@ None is critical or high. The fifth-round decision (2026-12-03T09:39:13Z) ordere
 ## 3. V5-7: the change-log grant [V: decision 2026-12-03T09:39:13Z item 2]
 
 - **Decided:** the change-log grant applies to the **S0651 test only**. The fifth-round text made "by the Principal's grant (§7)" a standing rule and cited §7 wrongly (the GE's error, recorded).
-- **Still needed:** a **rule-text change** at approval, so that the approved text does not carry the standing form. The draft is unchanged until then. **The Principal decides** the approved wording; the GE drafts it on request.
+- **Wording decided** (2026-12-03T11:03:49Z, option B of `RULEBOOK-v1.6-V5-7-AND-OWNER-OPTIONS.md`): "only where its commission supplies them, each named in the commission by the Governance Engineer", replacing "by the Principal's grant (§7)". It is a **rule-text change** applied at approval, checks first; the draft is unchanged until then.
 
 ## 4. Items resolved in part [V: verification 5 §4 item 1]
 
