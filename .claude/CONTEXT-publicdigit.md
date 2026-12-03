@@ -30,9 +30,23 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-490 recorded; the Step 5 plan Rev 1.3 and the MEM-12 plan Rev 2.1 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
+**Current position:** D-490 recorded, D-491 drafted; the Step 5 plan Rev 1.4 and the MEM-12 plan Rev 2.2 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **D-490 recorded; Step 5 plan Rev 1.3 and MEM-12 plan Rev 2.1 committed (candidates); fresh focused reviews running; no implementation authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.4 and MEM-12 plan Rev 2.2 committed (candidates); D-491 drafted; short checks running; no implementation authorised**
+- Review reports committed: `48b3e7deb` (Rev 1.3) and `ea0672ba3` (Rev 2.1).
+- **Rev 1.4** (`8d3621564`, §P):
+  - one lock-loss rule for every `end(failed)` attempt: a new `ImportLockLost`, with the original as `previous` and the secondary's message carried; checked against the existing types;
+  - the remaining F13 text fixed.
+- **Rev 2.2** (`cb71061bd`, §22):
+  - M1-T8: only `closed_through` advances; four bindings; named tables on each routed connection; valid while `NoDueScheduledResignations`;
+  - the T-4 fault in `findByHolder`, RED at :653/:654;
+  - M1-T6 made precise with a substituted source;
+  - the tests go into `MembershipThroughRoutingTest`;
+  - repeatable INV-K inventories.
+- D-491 draft: `docs/publicdigit/reviews/2026-12-03-pbdigit433-d491-draft-principal-decisions.md` (uncommitted; awaits confirmation).
+- **Next:** the short checks (reports saved, not committed) → the Principal confirms D-491 and approves both plans (and MP:35) → a separate go for slice 5.1. **Next free: D-491.**
+
+## 📍 UPDATE (2026-12-03, Session A): **D-490 recorded; Step 5 plan Rev 1.3 and MEM-12 plan Rev 2.1 committed (candidates)** *(superseded above)*
 - D-490 (`e55048a8b`):
   - S-5: S5G-7 attribution; the broader outcome-unknown trigger; one `end(failed)` attempt; a lock loss is never a store failure.
   - MEM-12: INV-K owned by Organisation (establishment and preservation); a routed read-only check in M-1; M1-T1 dropped; least-privilege guard scope; PQ-1 … PQ-8 preserved.
