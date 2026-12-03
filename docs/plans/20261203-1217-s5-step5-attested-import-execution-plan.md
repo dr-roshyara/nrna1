@@ -695,6 +695,23 @@ No R3 path. Reclassify if the paths change materially.
 - **D-493 (2026-12-03):** the recorder-fingerprint reading above is **ratified** as the reading of §D; §D's text is not rewritten.
 - **Carried forward (D-492 (3), D-493 (3) V51-4) — to be named in each slice's own plan or go:** R51-9 (the form of E) at 5.2/5.3; R51-5 (every write inside `protect`) and R51-6 (a run's package matches its row's package) at 5.3; R51-8 (report state not inferred from `released` alone) at 5.5; R51-7 (clock step → fail closed) a guide pitfall; V51-3 (tighten the recorder CHECK to `record-attested:`) optional, in a later authorised slice.
 
+**Slice 5.2 preparation (2026-12-03; analysis only, no implementation; the Principal's preparation instruction):**
+
+Engineering briefing: 50f4be43178d4d0797ef74b1ef976a4e (refused, MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php --path app/Contexts/Organisation/Application/Import/Ports/AttestedMembershipRecorder.php --task "S-5 Step 5 slice 5.2: the Organisation recorder adapter over Membership's S-4 RecordAttestedMembership")
+
+> - **Contribution:** refusal `50f4be43178d4d0797ef74b1ef976a4e` at repository commit `0e1f1ca01956ebcaeed4a611c3488b9b35e073f1`
+> - **Delivery status:** refusal, reason `MISSING_PACKAGE`: nothing was supplied
+> - **Scope:** 1 candidate context(s) named
+> - **Sources:** package files `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
+>
+> This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
+
+No architectural answer is taken from EKS; the governing sources are this plan, D-457 … D-493 and the code.
+- **R51-9 (the form of E), finding:** E is Organisation's own S-3 `PersonEntry` (`Domain/People/PersonEntry.php`: 1–128 non-space characters; generated as `person:<uuid>` by `UuidPersonEntryGenerator`, or the fixed `founding:registrar`). It is the `entry` of a row result (§C.6, §D) and the input of step b (§C.2). **The recorder never receives E:** the intent carries the Identity reference R (`personRef`), and S-4's command has no entry field. So R51-9 has no 5.2 boundary. Its natural enforcement is at 5.3, where the executor writes E from a `PersonEntry` value (the type already guarantees the form); a database CHECK would need a new migration (500600 is forward-only and closed). **Recommendation:** route R51-9 to 5.3 only; no 5.2 work. *(Awaits the Principal.)*
+- **Port-signature gap, finding:** §C.4 specifies `fingerprintOf(RowIntent): string`. S-4's `RecordAttestedMembership::fingerprint()` hashes every command field **including `tenantId`** (`RecordAttestedMembership.php:40-44`), so the adapter cannot compute S-4's fingerprint without the organisation. **Recommendation:** read §C.4 as `fingerprintOf(TenantId, RowIntent): string` (the same parameters as `record(TenantId, RowIntent)`), as a clarification; never an implicit read of the routed context inside the adapter. *(Awaits the Principal.)*
+- **V51-3** (narrow the recorder CHECK to `record-attested:`): **not** recommended for 5.2 (it needs a new migration; the resend fingerprint check already fails closed).
+- **Scope confirmed against §H:** new `Application/Import/Ports/{AttestedMembershipRecorder, RecorderAnswer}`, `Infrastructure/Import/MembershipAttestedMembershipRecorder`; edited `OrganisationServiceProvider`; tests new `MembershipAttestedMembershipRecorderTest` (unit) and `MembershipAttestedMembershipRecorderPostgresTest`; edited `tests/Architecture/baselines/published-language.json` (+5 per S5G-1: `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, `AttestedCitation`; `RefusalReason` read only as `->value`, not listed) and `tests/Architecture/MembershipAttestedRecordingCallerTest` (admits the adapter). No Membership production file.
+
 ## Next actions
 1. **The Principal:** gives slice 5.2 (the recorder adapter) its go when ready ("Not yet" on 2026-12-03). Nothing else is pending for slice 5.1.
 
