@@ -2855,3 +2855,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **Item 2 is a new reviewer duty.** It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation (A7). The fifth round moves the class duty in §6.5 and §10 to the raising reviewer, keeps the Professor's settlement coding as supplementary, and states that the per-window class figure is unavailable until the duty applies. Single-coded at the window, like severity.
   3. **The three verification-3 residues** are those the fourth verifier listed (VERIFICATION-4 §4 item 3): the wording "the consolidation that finds the defect"; S and O single-coder unless change logs are supplied; the counter-evidence search limited to the same sources.
   4. **Submission point:** after the corrections and their one verification; then synchronisation preparation, checks first, as separate proposal files, submitted with or after the fifth-round package as the Principal's item 3 sets; the GE then stops.
+
+## Addendum 2026-12-03T09:34:38Z: consolidation S0651–S0684 settlement approved; Q7 not decided (recorded by the Governance Engineer)
+- **Context:** the Professor's settlement proposal (stage 1, `45aa7e4f9`); the GE's check (`00-access/consolidations/S0651-S0684/GE-CHECK-SETTLEMENT-PROPOSAL.md`, `fcdeb3afe`), whose copy-ready text the Principal issued.
+- **Principal (verbatim):**
+
+  Consolidation S0651–S0684 settlement: approved as proposed (45aa7e4f9), with the Professor's recommendations on Q1 and Q3–Q6.
+  Q2: SCOPE's "no source after S0684" means reading order only. At this stage 2 the Professor opens none of the later sources by hand; their anchors stay unverified and carried. The quote tool may run on §8.06 and §8.20; its reads of S0913 and S0915 (at the reviews and at stage 2) are recorded in SETTLEMENT.md as tool reads under conflicting instructions.
+  The Professor's read of the integration's tool-output file is recorded in SETTLEMENT.md as a disclosed read with its reason.
+  For the S0651 coding test, the integration's codes for the E/E2 rows listed in proposal §6.3 are treated as unavailable.
+  Q7: [X-1 continues and reading resumes at S0685 after the settlement / reading holds after the settlement].
+  Stage 2 runs as proposal §11 states and stops after the handover.
+
+- **Q7 is not decided:** the bracket was issued unfilled, and an unfilled choice is never read as authorisation. Stage 2, the handover and the stop are authorised; resuming reading at S0685, and X-1's continuation, wait for the Principal's choice. The handover names S0685 as the next position, pending Q7.
+- **GE notes, no disagreement:** the Professor's recommendations adopted are Q1 (approve, with the stage-2 guard and the three highs), Q3 (reconcile the integration's E/E2 rows at stage 2 from the reports), Q4 (stage 2 judges the five findings on source and home, each judgement stated), Q5 (A-01's partial case kept as a possibility, Ded, no instance shown; the GE's check asks that the header say so plainly) and Q6 (X-2 rows kept, unchanged in form). The coding-test line is carried into the S0651 coding-test commission with the disclosures of decision 2026-12-03T08:04:21Z, item 4.
