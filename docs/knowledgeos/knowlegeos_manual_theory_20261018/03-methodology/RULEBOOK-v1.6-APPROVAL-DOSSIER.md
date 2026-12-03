@@ -1,0 +1,106 @@
+# Rulebook v1.6: approval dossier (package D)
+
+| Field | Value |
+|---|---|
+| Authority | The Principal's parallel readiness commission 2026-12-03T09:51:24Z §5 ("Do not close findings or make decisions reserved for the Principal"); the decision 2026-12-03T10:47:44Z ("prepare to finish v1.6 first"; reading holds until v1.6 is active) |
+| State | **Preparation for a decision. This dossier does not approve v1.6**, authorise synchronisation or activate it. **v1.5 is the rulebook in force.** The Governance Engineer closes no finding here; every open item stays open until the Principal decides it |
+| Text under decision | `RULEBOOK-v1.6-DRAFT.md` (sha256 `92d0c786…575169dd`, the fifth-round text with the record corrections of `0b7a82775`), with `RULEBOOK-v1.6-TRACEABILITY.tsv`, `RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md` and A6 (`RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`) |
+| Checks | `checks/check_v16_approval_dossier.py` D1–D13, committed RED first (`9892e1cfa`); the gate states in §1 are read from `checks/check_v16_start_preconditions.py` |
+| Labels | [V] checked in the records · [I] the GE's interpretation · **Principal decides** |
+
+## 1. The eight start gates [V: `check_v16_start_preconditions.py`, run for this dossier]
+
+| Gate | What it requires | Who clears it | State |
+|---|---|---|---|
+| G1 | the approval act recorded ("Rulebook v1.6 approved") | the Principal | blocks |
+| G2 | `RULEBOOK-v1.6.md` published, marked APPROVED (target check P-1) | the GE, after G1 | blocks |
+| G3 | synchronisation confirmed by an addendum | the Principal, after the GE applies it | blocks |
+| G4 | `REVIEWER-INSTRUCTIONS.md` carries the v1.6 duties S1–S11 and loses the X-2 task | the GE, at synchronisation | blocks |
+| G5 | `CONSOLIDATION-BRIEF-TEMPLATE.md` cites v1.6 and holds the settlement-verifier commission | the GE, at synchronisation | blocks |
+| G6 | `window_briefs.py` and its test cite v1.6 only | the GE, at synchronisation, tests first | blocks |
+| G7 | the Principal has reviewed the S0651 coding-test results | the Principal, after the test (§8) | blocks |
+| G8 | the activation decision recorded (the first span under v1.6) | the Principal | blocks |
+
+All eight are blocking checks; none can pass before approval. By the decision 2026-12-03T10:47:44Z, **S0685 is a valid activation point**: the consolidation before it is settled (`27ac035ba`) and checked (`983150686`).
+
+## 2. V5-2 to V5-6: design questions left open [V: verification 5 §3; fifth-round submission §3]
+
+None is critical or high. The fifth-round decision (2026-12-03T09:39:13Z) ordered no further correction round. The GE's view [I]: each is a drafting question that the S0651 coding test or later use may answer better than a sixth round, but approving the text with them open is the Principal's call.
+
+| Item | The defect | The question | Who decides |
+|---|---|---|---|
+| V5-2 | §10 L224: "the two coders' reasons for each disagreement are recorded" is unconditional | must reasons be recorded for every code (as the S0651 test does, Q-A3) or only for disagreements? | the Principal |
+| V5-3 | "the stage current" (first detector) is undefined under overlapping windows, between stages, and during theory turns and milestone reviews | how is the first detector fixed in those four cases? | the Principal |
+| V5-4 | the reconstruction-miss definition does not admit "present but split or narrowed" | is a split or narrowed carrying a reconstruction miss? | the Principal |
+| V5-5 | the locus is in neither the one-code list nor the agreement rule | is the locus coded and measured, and how? | the Principal |
+| V5-6 | several raising reviewers may give one finding different classes; "confirmed" or "all" findings unclear | whose class counts, and over which findings? | the Principal |
+
+## 3. V5-7: the change-log grant [V: decision 2026-12-03T09:39:13Z item 2]
+
+- **Decided:** the change-log grant applies to the **S0651 test only**. The fifth-round text made "by the Principal's grant (§7)" a standing rule and cited §7 wrongly (the GE's error, recorded).
+- **Still needed:** a **rule-text change** at approval, so that the approved text does not carry the standing form. The draft is unchanged until then. **The Principal decides** the approved wording; the GE drafts it on request.
+
+## 4. Items resolved in part [V: verification 5 §4 item 1]
+
+| Item | State | What remains |
+|---|---|---|
+| V4-1 | resolved in part | V5-3 (the stage current) |
+| V4-3 | resolved in part | V5-4, V5-5 (the miss definition; the locus); disclosed to the coding test as a known defect |
+| V4-6 | resolved in part | the check-label defect repeated in R3 (V5-1, since corrected in the record) and V5-8 |
+| RES-3 | resolved in part | the search limit is disclosed, not removed: uncited homes and sources are not searched |
+
+**Record corrections, without verification:** V5-1, V5-8, V5-9 and V5-10 were corrected in a corrections-only edit (`0b7a82775`, checks Z1–Z6), authorised by the decision 2026-12-03T09:39:13Z item 1 **without verification**. V5-10's false sentence in correction report 5 stays as written (the report is immutable); OPEN-ISSUES §9 records it.
+
+**Waiting for X-4 and X-5:** NEW-1, NEW-2 and NEW-14 wait for the X-4 and X-5 approval lines, which must state sample sizes, seeds or reasons, spans and reviewers (OPEN-ISSUES §1 item 7). Approving v1.6 does not authorise X-4 or X-5.
+
+## 5. The two unverified owner claims [V: verification 5 §4 item 3]
+
+| Claim | State | GE view [I] |
+|---|---|---|
+| the theory-turn and milestone placement of the coded measurements | unverified | needs the Principal's reading of §12b/§12c; no record settles it |
+| N6-02: "§12 integration, stage 2 (owner: the integration review)" | unverified | stage 2 is the Professor's settlement, as the verifier read it; stays unverified until the Principal decides |
+
+## 6. A6, the severity boundary rule
+
+A6 (high/normal only; `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md`) is **proposed and untested**. It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation, so approval would approve it as text to be synchronised, not as text in force (OPEN-ISSUES §1 item 5). The S0651 coding test is its first test; whether it is adopted, kept proposed or redrafted after that test is the Principal's choice.
+
+## 7. Accepted limitations and what they imply
+
+The decision 2026-12-02T22:19:11Z §6 accepted these "only as limitations of the available evidence, not as validation", and they "must not be represented as successful validation". They are limits of the evidence, not validation:
+
+| Limitation | Implication for approval [I] |
+|---|---|
+| Workload unmeasured (RQ-11 deferred) | the cost of the new controls (settlement verifiers, second coders, coverage dispositions) is unknown; v1.6 makes no efficiency claim |
+| B-01 unmeasured | propagation of the B-01 defect class is not shown either way |
+| Part A's acceptance design remains open | the qualifier tool stays advisory under v1.6 (NC-2); no automatic result is authoritative |
+| All reviewers, coders and verifiers belong to one model family | agreement and verification are process independence only, not independent model-family validation |
+
+Also carried [V: OPEN-ISSUES §3]: effects inside v1.6 cannot be separated where several changes act on one figure ([P5]); several requirements rest on thin evidence (RQ-04, RQ-05, RQ-06, RQ-07, RQ-13 the Principal's directions; RQ-02 one plant; RQ-10 two consolidations).
+
+## 8. The S0651 coding-test evidence
+
+The test is **pending**. No coder has started; the test is not authorised (**Q-A6** open).
+
+- **Commission:** `S0651-CODING-TEST-COMMISSION-DRAFT.md`, with Q-A1 to Q-A5 decided as recommended (2026-12-03T10:47:44Z).
+- **Prepared:** item list, 138 items, seed 20261203 (`82721bb84`); stripped items (`433efc381`); agreement and leak tools with 15 tests (`tmp/tools/coding_agreement.py`, `coding_leak_check.py`).
+- **Before G7:** Q-A6 → two coders (one on each model, blind) → one reconciliation round → the GE's report (initial agreement per field, disagreements, reasons, reconciled codes, unresolved items, known-defect effects, unavailable fields, limitations) → the Principal's review. **The GE proposes no threshold**: whether each field's agreement is sufficient is the Principal's judgement.
+- **This section is completed when the results exist.**
+
+## 9. Synchronisation readiness [V: package C, `e1ca726f2`]
+
+- **Change matrix:** `RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv`, 35 rows.
+- **Target checks:** `checks/check_v16_sync_targets.py`. **29** block today (28 for v1.6 and MV-0); 6 pass (S5, which stays no-change until X-4/X-5 approval lines, and NC-1 to NC-5).
+- **Drafts:** `RULEBOOK-v1.6-SYNC-REVIEWER-INSTRUCTIONS.md` and `RULEBOOK-v1.6-SYNC-TEMPLATES-AND-TOOLS.md`. They are **unverified**; they are reviewed at approval.
+- **MV-0** (the missing v1.5 entry of `METHOD-VERSIONS.md`): **not authorised**; the Principal may authorise it on its own.
+- **Dependencies:** approval (G1), with any changes from §2–§5 carried into the drafts first; then a separate synchronisation authorisation; the generator's changes tests first.
+
+## 10. Recommendation [I]
+
+**v1.6 is not ready for approval.** The decision **2026-12-02T22:19:11Z §2** bars approval before the S0651 coding test is completed and reported to the Principal, and the test has not started (§8).
+
+What the Principal can do now, without waiting:
+1. **Q-A6:** authorise the coding test (copy-ready text in the GE's report of `433efc381`).
+2. Decide, or ask the GE to draft options for, **V5-2 to V5-6**, the **V5-7 wording** and the **two owner claims**, so that the approval decision has nothing open but the test results.
+3. Optionally, **MV-0**.
+
+When the results are reported, the GE completes §8 and puts the approval question with copy-ready text. Approval then leads to synchronisation and activation at S0685.
