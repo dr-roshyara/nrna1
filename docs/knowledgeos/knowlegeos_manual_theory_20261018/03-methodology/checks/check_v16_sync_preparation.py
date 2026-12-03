@@ -43,9 +43,12 @@ ck("Y7", all(f"RQ-{n:02d}" in TT for n in (1, 2, 4, 9, 10, 13)), "the template a
 g = M / "checks" / "check_v16_start_preconditions.py"
 gt = g.read_text(encoding="utf-8") if g.exists() else ""
 run = subprocess.run([sys.executable, "-I", str(g)], capture_output=True, text=True) if g.exists() else None
-ck("Y8", run is not None and run.returncode != 0 and "BLOCK" in run.stdout
+# Pinned at activation (2026-12-03T11:46:11Z): the gate was written before approval (present at 202d2323e) and blocked
+# until synchronisation and activation were recorded; after activation it must pass, so the live run is checked for that.
+pre = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/checks/check_v16_start_preconditions.py"], cwd=M, capture_output=True).returncode == 0
+ck("Y8", run is not None and pre and run.returncode == 0 and "all preconditions met" in run.stdout
    and all(k in gt for k in ("approved", "RULEBOOK-v1.6.md", "REVIEWER-INSTRUCTIONS", "CONSOLIDATION-BRIEF-TEMPLATE", "window_briefs", "coding test", "activation")),
-   "start gate written before approval; it blocks now; it gates approval, the published text, reviewer instructions, template, tools, the coding test and activation")
+   "start gate written before approval; it passes after activation (pinned); it gates approval, the published text, reviewer instructions, template, tools, the coding test and activation")
 ck("Y9", re.search(r"^> ", IX, re.M) is not None and "V5-" in IX and "stop" in IX,
    "copy-ready decision text; the fifth-round defects' bearing stated; the GE stops")
 # Y10 added 2026-12-03 (the GE's own finding, after the package): the inventory missed the version register and the
