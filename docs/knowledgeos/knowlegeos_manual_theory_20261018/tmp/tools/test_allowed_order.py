@@ -95,11 +95,19 @@ class Excluded(unittest.TestCase):
         r = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', str(ALLOWED_TSV)], cwd=W)
         self.assertEqual(r.returncode, 0)
 
+    # Fixed 2026-12-03 (decision record 2026-12-03T12:20:59Z): the first version hard-coded the live position of its day
+    # (next S0651); the reading position has moved on, so the skip is tested at its own position through the function, and
+    # the tool's live answer is checked against the function at whatever position it reports.
     def test_position_skips_excluded(self):
+        ok = ALLOWED - ao.load_excluded(EXCL_TSV)
+        self.assertEqual(ao.next_allowed(INDEX, POS['S0647'], ok), ('S0651', ['S0648', 'S0649', 'S0650']))
+
+    def test_position_agrees_with_next_allowed(self):
         r = subprocess.run([sys.executable, '-I', str(HERE / 'close_source.py'), '--position'],
                            capture_output=True, text=True)
-        self.assertIn('next in order: S0651', r.stdout)
-        self.assertIn('excluded: S0648, S0649, S0650', r.stdout)
+        pos = r.stdout.split('reading position: ', 1)[1].split(';', 1)[0].strip()
+        nxt, _ = ao.next_allowed(INDEX, POS[pos], ALLOWED - ao.load_excluded(EXCL_TSV))
+        self.assertIn(f'next in order: {nxt}', r.stdout)
 
     def test_start_refuses_excluded_and_writes_nothing(self):
         before = STARTS.read_bytes() if STARTS.exists() else b''
