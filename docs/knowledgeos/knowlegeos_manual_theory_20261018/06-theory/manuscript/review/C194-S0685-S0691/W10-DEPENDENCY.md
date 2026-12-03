@@ -16,6 +16,8 @@
 | T8-09 (a), T9-04, T10-11 | independent | touched earlier, not decided; a contact is recorded as input |
 | A6 (the high/normal severity boundary) | independent of drafting | a method question; severity follows REVIEWER-INSTRUCTIONS.md as it stands; recorded for the Principal where a finding's severity turns on it |
 | S0681's status (not on the allowed list, not excluded) | independent | access question, the Principal's |
+| F15, what Sat refers to: satisfied in the world or by what the system believes (THEORY-MAP L159) *(addendum at settlement, W1-05)* | **bears on** | S0685's "the observation satisfies the criterion" (L218) and C1's [Ded] on non-entailment use a satisfaction relation; F15 is reached as input, not decided (§8.188.4) |
+| S0689, S0690 (on neither list) *(addendum at settlement, W1-11)* | independent | access question, the Principal's; not opened |
 
 **Gate:** 0 of 25 before this window (`close_source.py --position`, the last settled consolidation S0684); after it, 5 of 25.
 

@@ -2,3 +2,20 @@ w10	W10 record written	2026-12-03T12:24:18Z
 read	S0685–S0688, S0691 read and closed (full)	2026-12-03T12:25:37Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-03T12:34:01Z
 draft	§8.188 drafted; index row 203, map line 362, TODO T8-12	2026-12-03T12:34:32Z
+step1	step-1 brief written (BRIEF-W1-STEP1.md, window_briefs.py v1.6, no hand correction)	2026-12-03T12:34:50Z
+step1	step-1 blind inventory dispatched (kos-lane-reviewer, fresh, W1)	2026-12-03T12:34:50Z
+step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md, sha256 3c383b53…)	2026-12-03T12:37:03Z
+step2	step-2 brief and copy list written (window_briefs.py; one hand correction: changed theory adds the consolidation S0651–S0684 settlement)	2026-12-03T12:37:23Z
+step2	step-2 brief sent to the step-1 reviewer W1 (SendMessage)	2026-12-03T12:37:34Z
+step2	step-2 report received and saved (REVIEW-REPORT-W1.md), 11 findings (3 high)	2026-12-03T12:46:02Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T12:54:11Z
+settle	settlement edits W1-01..W1-11 applied to §8.188, index 203, map 362, TODO T8-12, WINDOW-NOTES, W10 (not committed)	2026-12-03T12:57:15Z
+r3	R3 run on §8.188 C1-C4 (R3-SETTLEMENT.txt, 144 lines); every line disposed in SETTLEMENT.md §4	2026-12-03T12:57:15Z
+settle	the check row above (12:54:11Z) is the settlement check: CHECK-REPORT-SETTLEMENT.md (window_checks.py on the settled text)	2026-12-03T12:57:15Z
+handoff	settlement drafted, change record SETTLEMENT.md (E-01..E-24); not committed; "Window C194 settlement ready for its verifier" reported to the Principal	2026-12-03T12:57:15Z
+correct	V1 report cited (VERIFIER-REPORT-V1.md, a0dd3b6b…, 14607df46); E-02, E-07, E-09, E-10 corrected as E-25..E-28; change-log row added to SETTLEMENT-DIFF.txt (E-29); coverage item and §7 corrected; not committed	2026-12-03T13:10:28Z
+check	CHECK-REPORT-CORRECTIONS.md (window_checks.py on the corrected text)	2026-12-03T13:10:28Z
+handoff	"C194 corrections ready for the second verifier" reported to the Principal	2026-12-03T13:10:28Z
+v2	V2 report cited in SETTLEMENT §9 (VERIFIER-REPORT-V2.md, 4afd7a89…, 44179f926); E-26, E-29 to the Principal; decision text not received, nothing applied	2026-12-03T13:19:36Z
+decision	Principal 2026-12-03T13:40:00Z (6e1f93249) applied: E-30 (SETTLEMENT §1 W1-02; §8.188 L35), E-31 (08.99 row); added to SETTLEMENT-DIFF.txt; not committed; "C194 decision applied"	2026-12-03T13:43:22Z
+commit	GE string check S1-S4 passed (ce40e9843); settlement committed by the Professor (own files by name)	2026-12-03T13:52:24Z
