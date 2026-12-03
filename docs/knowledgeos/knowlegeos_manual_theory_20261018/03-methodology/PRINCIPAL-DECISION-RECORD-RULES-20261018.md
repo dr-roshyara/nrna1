@@ -2987,3 +2987,14 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **Coding sheets:** prepared as empty templates until the item list is fixed; no finding text is stripped or entered before then.
   3. **Change logs:** the grant is for the S0651 test only (decision 2026-12-03T09:39:13Z); the commission names each change log it needs and asks the Principal to grant it by name; until then S and O are untestable.
 - **GE notes:** "the separately authorised v1.5 register repair" (package C) has not been authorised; its status is recorded as **not authorised**, with the copy-ready line offered. The parallel work does not touch the Professor's files.
+
+## Addendum 2026-12-03T10:47:44Z: Q7 decided (reading holds until v1.6); Q-A1 to Q-A5 accepted; v1.6 to be finished first (recorded by the Governance Engineer)
+- **Context:** the settlement of S0651–S0684 is committed (`27ac035ba`) and checked by the GE (`983150686`, K1–K11). The GE had reported that v1.6 is not ready and that the decision 2026-12-02T22:19:11Z §2 bars its approval before the S0651 coding test is completed and reported.
+- **Principal (verbatim):** "the next window must start with v1.6"
+- **The GE's statement before acting:** the instruction conflicts with the decision 2026-12-02T22:19:11Z §2 and was not read as approval of v1.6 or as a waiver; the GE asked.
+- **Principal's answers (verbatim, to the GE's two questions):**
+  - On reconciling the instruction with 2026-12-02T22:19:11Z §2: "Hold reading until v1.6 (Recommended)" — Q7 becomes "reading holds"; S0685 waits until v1.6 is tested, approved, synchronised and activated; the 2026-12-02 condition stands; S0685 is a valid activation point.
+  - On Q-A1 to Q-A5 of `S0651-CODING-TEST-COMMISSION-DRAFT.md`: "Accept all five (Recommended)" — Q-A1 all items less the excluded; Q-A2 two separately commissioned coders, the integration's codes reference only; Q-A3 a reason for every code; Q-A4 change logs granted by name once the item list exists, otherwise S and O untestable; Q-A5 one coder on each of the two review models.
+- **Principal (verbatim, same exchange):** "so prepare to finish v1.6 firs"
+- **What this decides:** Q7: reading holds; **S0685 is not read** until v1.6 is activated; the next span is the first under v1.6. Q-A1 to Q-A5 as recommended. The GE prepares v1.6's completion: the coding-test items, then package D (the approval file).
+- **What this does not decide:** it **does not approve v1.6**, authorise synchronisation or activate it. **Q-A6 is not decided:** the coding test runs only on the Principal's authorisation after the items are prepared. The Q-A4 grants are not yet made: they are named once the item list exists. **The decision 2026-12-02T22:19:11Z §2 stands.** The open v1.6 items (V5-2 to V5-6; V5-7 to the rule text; V4-1, V4-3, V4-6, RES-3 in part; two unverified owners; A6 untested) stay open.
