@@ -114,13 +114,13 @@ Four phases, strictly in order. **No execution task starts before gate G-2 is re
   - `status: draft` → `discovery`;
   - `selection_basis`, gaps, conflicts (K-1) and `criticality_depends_on` (Reading-B set).
 - [x] **E-2** *(done 2026-12-02: parses; 68/68 VERBATIM; briefing delivers, exit 0; knowledge-lint passes)* Deterministic checks: the package parses; every critical extract passes the verbatim check (EKS-110); the context resolves.
-- [ ] **E-3** *(2026-12-03: all Principal decisions taken (29 critical in 6 batches, 11 by reference, 9 outside scope) and APPLIED to the package, re-pinned to `590d20a75`, 81/81 VERBATIM, 30 critical; `status: reviewed` NOT set: the Principal chose apply only; record `docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md`)* Selection review by a named human:
+- [x] **E-3** *(2026-12-03: `status: reviewed` set on the Principal's instruction "set reviewed and authorise E-4"; K-1 closed by D-496, package revision 9. Earlier: all Principal decisions taken (29 critical in 6 batches, 11 by reference, 9 outside scope) and APPLIED to the package, re-pinned to `590d20a75`, 81/81 VERBATIM, 30 critical; `status: reviewed` NOT set: the Principal chose apply only; record `docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md`)* Selection review by a named human:
   - per critical item: operative clause present — yes / partial / no, and why;
   - per package: known relevant decisions not included;
   - the evidence opened.
 
   AI may draft it (O-3). Then `status: reviewed`. *(AC-2)*
-- [ ] **E-4** Display-only act by the ARB / Chief Architect: a row in the ARB rulings log citing the package revision (`knowledge_id`, path, commit), the peer reviewer and the review record. Set the status convention. *(AC-3)*
+- [x] **E-4** *(2026-12-03: ruling **R-104** in `engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md`, on the Principal's instruction "set reviewed and authorise E-4"; status convention set; README "Available packages" entry added. No independent peer review yet: E-8)* Display-only act by the ARB / Chief Architect: a row in the ARB rulings log citing the package revision (`knowledge_id`, path, commit), the peer reviewer and the review record. Set the status convention. *(AC-3)*
 - [ ] **E-5** Consumption: the P3-3 task's Organisation briefing **delivers** (exit 0). Its Markdown shows the status text and the K-1 conflict. Copy the contribution record into the task plan. *(AC-4)*
 - [ ] **E-6** Evaluation per §7. *(AC-5)*
 - [ ] **E-7** Exercise trigger (b) or (e) once, owned by the O-2 person; record the outcome. *(AC-6)*

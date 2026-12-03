@@ -2083,3 +2083,6 @@ The Principal, verbatim (answer to the application question): **"Apply (Recommen
 
 ### K-1 package correction — PRINCIPAL DECISION AND APPLICATION (2026-12-03)
 The Principal, verbatim: **"Apply (Recommended)"** (not chosen: "Apply and set reviewed"). Applied to `docs/knowledge/portal/packages/organisation.yaml`, revision 9, sha256 `948a70e0879493d58197384d7dab9f414df0087ac3fe18bcb97657e562a8f43f` (was `e5db3dd6…`), byte-identical to the proposal. Checks on the applied file: `parse_package` accepts it; EKS-110 81/81 VERBATIM at `ad643b0d2`; knowledge-lint passes; `engineering_path` 779/779. `status: discovery` unchanged; `reviewed`, E-4 … E-9 remain separate decisions.
+
+### E-3 close and E-4 (2026-12-03)
+The Principal, verbatim: **"set reviewed and authorise E-4"**. Executed: the package `status` set to the plan §4 convention (`'reviewed; index, not authority; display-only ARB act R-104 …; not approved; act not verified by EKS'`); ARB ruling **R-104** appended to `engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md` (act text drafted by the EKS session from that instruction); the portal README lists the package. Content unchanged (revision 9, 81/81 VERBATIM; file sha256 now `5e539b2b…`, status and header line only); knowledge-lint passes; 779/779. **E-3 and E-4 are complete.** E-5 … E-9 are not authorised.

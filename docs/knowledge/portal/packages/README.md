@@ -73,3 +73,4 @@ machine (`schema/statuses.yaml`, `_meta/lifecycle.md`). For a briefing index:
 
 - [`implement-aggregate.yaml`](implement-aggregate.yaml) — everything to add a DDD aggregate.
 - [`architecture-review.yaml`](architecture-review.yaml) — everything to run an architecture review.
+- [`organisation.yaml`](organisation.yaml) — briefing index for the Organisation context (EKS-118 pilot; reviewed, display-only ARB act R-104; index, not authority; not approved).

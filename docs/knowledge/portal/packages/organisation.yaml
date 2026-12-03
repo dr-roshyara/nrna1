@@ -1,10 +1,10 @@
-# EKS-118 Organisation pilot: briefing-index package; E-3 selection review decisions applied (2026-12-03). Status discovery: NOT set to reviewed, NOT approved.
+# EKS-118 Organisation pilot: briefing-index package; E-3 selection review complete (2026-12-03); reviewed and displayed by ARB act R-104 (display-only). NOT approved.
 # Format: strict S2 v1 (see docs/knowledge/portal/packages/README.md, 'Briefing-index packages').
 package: organisation-governing-knowledge
 knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
 product: publicdigit
 revision: 9 (K-1 closed by D-496; proposed)
-status: discovery
+status: 'reviewed; index, not authority; display-only ARB act R-104 in engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md; not approved; act not verified by EKS'
 scope:
   context: organisation
   paths:
