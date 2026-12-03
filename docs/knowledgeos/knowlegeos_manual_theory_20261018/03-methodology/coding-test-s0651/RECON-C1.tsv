@@ -1,0 +1,9 @@
+item	field	code	reason
+6	class	missed home	On reflection the correction that alone settles the finding is re-pointing to the settled home: "The current concept is CON-0238"; the class boundary's missed home (a settled home exists and is not cited) fits, and my consequence (home re-pointed) already implies it.
+29	class	overstated lineage	The header and Ded "rest on S0067's 'I-5 enforced on 2 of 5'", which "L64 of the same claim withdraws": the claim states more support than its sources show, and grading it "a possibility with no instance shown" alone settles it.
+29	reconstruction-miss class	not a miss	With the class overstated lineage, the rule says overstated lineage is not a reconstruction miss; the defect is the claim's support, not source content left out.
+29	locus	not a miss	Follows from reconstruction-miss class "not a miss".
+70	consequence	fidelity only	The edit re-aims an open-question pointer ("pointer to §1.11 ..., with T1-50 named as the related question"), not a home of a claim; no theory change, so fidelity only (anchor).
+73	reconstruction-miss class	content misstated	The body extends the agreement to "truth" although "S0684 L194 speaks only of reasoning systems, not truth": the source's content is stated wrongly in the claim.
+73	locus	stated wrongly	Follows from content misstated: the source's scope is stated wrongly in claim body L41.
+75	consequence	fidelity only	The Lineage bullets already carry the settled form; the settlement only reduces Across to "(lineage: C1)", so no claim's lineage or standing changes (as I coded the parallel item 97).

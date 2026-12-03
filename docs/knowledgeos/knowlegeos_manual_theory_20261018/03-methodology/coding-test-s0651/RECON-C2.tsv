@@ -1,0 +1,33 @@
+item	field	code	reason
+3	consequence	scope or qualifier	The edit restricts the claim ("conservative in the count of lines; not in weight"); scope or qualifier precedes false statement in the order.
+8	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+13	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+15	severity	normal	The change is in a plain-language restatement only and the claim already carries the qualifier; A6 normal example.
+43	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+47	severity	normal	Qualifiers missing at an index restatement whose claim carries them; A6 normal example.
+48	class	home misapplied or source narrowed	The item says a homonym was taken as a home, so the cited home (§8.28 C1) does not fit; that is the literal test for this class.
+48	locus	stated wrongly	The content is placed under the wrong home, as for item 28, so it is stated wrongly rather than narrowed.
+48	reconstruction-miss class	home misapplied or source narrowed	Follows the class: S0361 content is homed under a home that does not fit.
+48	severity	high	Settling re-homes a claim, which fails the A6 normal test (changes no home).
+50	severity	normal	Restatement-only loss of a scope the claim carries; A6 normal example.
+54	location	restatements only	The cited sites (L7-L12) are header lineage lines, not claim bodies.
+56	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+57	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+63	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+68	severity	normal	Restatement-only generalisation; the claim carries the M4 limit; A6 normal example.
+82	location	claims	The evidence includes the 8.182 L45 Lineage bullet and 8.183 L60 in claim C4, where defective text stood in claims.
+90	location	claims	The evidence includes 8.185 C3 L49, a claim body with a tool note.
+91	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+93	consequence	home added or corrected	The correction adds the section 8.143 C1 homonym home for "D own rules", a home correction, which comes first in the order.
+101	consequence	home added or corrected	The row is re-pointed to ARCH-INV-1; a re-pointed home comes before lineage or standing in the order.
+105	consequence	scope or qualifier	The edit restores the dropped hedge "may produce"; scope or qualifier comes before false statement in the order.
+107	location	restatements only	The only site is the lineage line at L9, a header line with no claim text cited.
+109	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+113	consequence	home added or corrected	The row is re-pointed to CON-0164 with CON-0106 marked invalid; home correction comes first in the order.
+114	severity	high	The correction re-points the claim's home, which fails the A6 normal test (changes no home); same reasoning as 48.
+123	locus	not a miss	Follows: not a reconstruction miss.
+123	reconstruction-miss class	not a miss	The missing "not a partition" limit is the book own Ded about CON-0103, not source content missing from the book.
+130	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+133	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.
+136	class	dropped qualifier	The entry lost the claim hedge "under-specified as stated, not ill-posed" / "not shown", a status qualifier, not a free-standing source condition.
+138	class	missed home	Where the claim cites the home but drops the home's qualification, and the dropped item is a carried divergence rather than a closed-set qualifier or label, the class is missed home.

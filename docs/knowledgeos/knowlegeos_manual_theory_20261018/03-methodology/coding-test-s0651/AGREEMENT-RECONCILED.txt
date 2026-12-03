@@ -1,0 +1,34 @@
+| Field | Coded by both | Agreed | Raw agreement | Kappa | Unavailable |
+|---|---|---|---|---|---|
+| class | 135 | 113 | 113/135 | 0.748 | 0 |
+| reconstruction-miss class | 134 | 127 | 127/134 | 0.723 | 1 |
+| locus | 134 | 125 | 125/134 | 0.642 | 1 |
+| location | 135 | 129 | 129/135 | 0.933 | 0 |
+| consequence | 135 | 109 | 109/135 | 0.760 | 0 |
+| responsibility | 135 | 91 | 91/135 | 0.076 | 0 |
+| severity | 135 | 122 | 122/135 | 0.808 | 0 |
+
+Initial agreement, computed before reconciliation. Counts, not judgements.
+
+aspects / AE: 128/135, kappa 0.692
+aspects / DR: 131/135, kappa 0.858
+aspects / EV: 111/135, kappa 0.644
+aspects / PI: 115/135, kappa 0.600
+aspects / RA: 134/135, kappa 0.853
+aspects / SU: 128/135, kappa 0.730
+
+reasons missing: coder A 0, coder B 0
+
+class: reconciled 128, unresolved 7 ['17', '38', '62', '72', '81', '113', '132']; under A {'missed home': 21, 'other': 61, 'dropped qualifier': 44, 'home misapplied or source narrowed': 3, 'overstated lineage': 6}; under B {'missed home': 20, 'other': 60, 'dropped qualifier': 43, 'home misapplied or source narrowed': 6, 'overstated lineage': 6}
+
+reconstruction-miss class: reconciled 132, unresolved 3 ['72', '81', '132']; under A {'not a miss': 122, 'limitation omitted': 1, 'content misstated': 4, 'home misapplied or source narrowed': 3, 'relationship missed': 4, 'unavailable': 1}; under B {'not a miss': 119, 'limitation omitted': 1, 'content misstated': 4, 'home misapplied or source narrowed': 6, 'relationship missed': 4, 'unavailable': 1}
+
+locus: reconciled 128, unresolved 7 ['28', '48', '72', '81', '93', '103', '132']; under A {'not a miss': 122, 'missing from both': 6, 'stated wrongly': 4, 'present but split or narrowed': 3}; under B {'not a miss': 119, 'missing from both': 5, 'stated wrongly': 9, 'unavailable': 1, 'present but split or narrowed': 1}
+
+location: reconciled 133, unresolved 2 ['79', '111']; under A {'claims': 65, 'restatements only': 44, 'role tags': 5, 'reconstruction or coverage': 8, 'anchors or quotations': 6, 'tail': 4, 'records': 3}; under B {'claims': 64, 'restatements only': 43, 'role tags': 5, 'reconstruction or coverage': 9, 'anchors or quotations': 6, 'tail': 4, 'records': 4}
+
+consequence: reconciled 116, unresolved 19 ['21', '25', '29', '45', '58', '59', '66', '85', '88', '100', '102', '108', '111', '112', '118', '121', '123', '134', '135']; under A {'home added or corrected': 14, 'scope or qualifier': 33, 'fidelity only': 50, 'none': 10, 'content added': 7, 'false statement corrected or withdrawn': 12, 'lineage or standing': 5, 'verdict changed': 4}; under B {'home added or corrected': 12, 'scope or qualifier': 31, 'fidelity only': 43, 'none': 10, 'content added': 14, 'false statement corrected or withdrawn': 12, 'lineage or standing': 8, 'verdict changed': 5}
+
+responsibility: reconciled 91, unresolved 44 ['5', '6', '7', '9', '15', '17', '19', '20', '22', '24', '25', '27', '28', '40', '43', '45', '55', '58', '64', '67', '72', '76', '81', '82', '86', '88', '89', '91', '93', '94', '97', '98', '101', '102', '109', '110', '111', '112', '113', '120', '129', '130', '136', '138']; under A {'D': 90, 'R': 2, 'S': 41, 'O': 1, 'P': 1}; under B {'D': 131, 'R': 4}
+
+severity: reconciled 128, unresolved 7 ['22', '45', '46', '69', '79', '105', '136']; under A {'normal': 74, 'high': 61}; under B {'normal': 67, 'high': 68}

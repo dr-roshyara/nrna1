@@ -1,0 +1,85 @@
+item	field	your_code	other_code	other_reason
+3	consequence	false statement corrected or withdrawn	scope or qualifier	"Settlement restricts the claim: ""conservative in the count of lines; not in weight""."
+6	class	missed home	other	restates the universal withdrawn at A-03/I-03 and names the INVALID concept: a withdrawn statement restated, more than a label.
+8	class	dropped qualifier	missed home	"Title ""drops the class/standing divergence that C2's header ... carry"": the home's qualification, not a closed-set qualifier."
+13	class	dropped qualifier	missed home	Cites §8.143 C1 ... without its divergences: cites the home but drops its qualification (divergence, not a closed-set qualifier).
+15	severity	high	normal	Restatement only; no claim's verdict or scope changes.
+17	class	other	dropped qualifier	"Quote drops ""Part of"" from the home's sentence: a partial-scope qualifier lost."
+21	consequence	scope or qualifier	fidelity only	"Settlement adds a ""homonym note""; no theory change."
+22	severity	high	normal	Tail entry only; settling changes no claim's verdict, scope, status or home.
+25	consequence	lineage or standing	scope or qualifier	"Settlement corrects the status label to ""VALIDATED""; no verdict or home change."
+28	locus	stated wrongly	present but split or narrowed	The content is present but placed under a home that does not fit.
+29	class	overstated lineage	other	"Header and Ded ""rest on S0067's 'I-5 enforced on 2 of 5'"", which ""L64 of the same claim withdraws""."
+29	reconstruction-miss class	not a miss	content misstated	Map L386 says 'I-5 breached in practice', but the body shows breaches of the roles law RL; L56 states S0067's overtaken reading.
+29	locus	not a miss	stated wrongly	Source content stated wrongly in claim and map.
+29	consequence	lineage or standing	scope or qualifier	"Settlement: header ""may be only partly enforced, a possibility with no instance shown""."
+38	class	dropped qualifier	other	The [Ded]'s premises are thinned: the product-form assumption, a premise outside the closed qualifier set.
+43	class	dropped qualifier	missed home	"Map clause lacks ""a divergence for the class (U2) and ... for standing (§8.143 C1)"" that §8.180 C4's header carries: the home's qualification."
+45	consequence	content added	fidelity only	Premise (iv) restates C2 (iii)'s definition already in the claim set; no theory change.
+45	severity	high	normal	The definition stands in C2 (iii); making it explicit changes no verdict, scope or status.
+46	severity	high	normal	"A reconstruction tension; it ""weakens"" evidence but changes no claim's verdict here."
+47	severity	high	normal	Qualifiers missing at a restatement.
+48	class	missed home	home misapplied or source narrowed	a homonym taken as a home: §8.28 C1's sense does not fit S0361's implementation sense.
+48	reconstruction-miss class	not a miss	home misapplied or source narrowed	Same-named class: S0361's content homed under a misfitting home.
+48	locus	not a miss	present but split or narrowed	Content present but under the wrong home.
+48	severity	normal	high	Settling would re-home a claim (A6 normal test fails).
+50	severity	high	normal	Restatement only.
+54	location	claims	restatements only	"Sites are header lineage lines (""§8.20 L8; §8.23 L12; ...""), no claim body cited."
+56	class	dropped qualifier	missed home	carries no divergences of §8.143 C1: home's qualification dropped.
+57	class	dropped qualifier	missed home	The home holds ... a divergence for the class (U2): dropped.
+58	consequence	fidelity only	false statement corrected or withdrawn	"ten was false; corrected to ""nine cases""."
+59	consequence	false statement corrected or withdrawn	fidelity only	Summary restated to the claims; roles marked; header updated.
+62	class	other	dropped qualifier	"The row lacks ""(dispatch record; not verified)"" that the row above carries."
+63	class	dropped qualifier	missed home	"Header ""carries no divergences. The body (L56) carries them""."
+66	consequence	content added	fidelity only	Map lines added restating settled sections; no theory change.
+68	severity	high	normal	Restatement only.
+69	severity	high	normal	A recorded tension; no claim verdict changes.
+70	consequence	fidelity only	home added or corrected	pointer to §1.11 (S0034 L174): re-pointed.
+72	class	home misapplied or source narrowed	dropped qualifier	"§8.143 C1 settled ""in form for Req's answers""; §8.182 ""states only 'in direction'""."
+72	reconstruction-miss class	home misapplied or source narrowed	not a miss	Home qualification.
+72	locus	stated wrongly	not a miss	Not a reconstruction miss.
+73	reconstruction-miss class	content misstated	not a miss	Agreement scope against a home, not source content carried wrongly into the reconstruction.
+73	locus	stated wrongly	not a miss	Not a reconstruction miss.
+75	consequence	fidelity only	lineage or standing	Across reads '(lineage: C1)' only.
+79	location	reconstruction or coverage	claims	"Site ""§8.181 C3 / .4""; the bullet is added to C3."
+79	severity	high	normal	A restatement within the line; no verdict changes.
+81	class	home misapplied or source narrowed	other	"a divergence in method in part ""names no part that is not one"": an unsupported partial verdict."
+81	reconstruction-miss class	home misapplied or source narrowed	not a miss	Verdict against a home.
+81	locus	stated wrongly	not a miss	Not a reconstruction miss.
+82	location	restatements only	claims	"Includes ""§8.182 L45"" Lineage bullet and ""§8.183 L60"" in claim C4."
+85	consequence	scope or qualifier	fidelity only	Note copied; no theory change.
+88	consequence	content added	scope or qualifier	premise (4) ... monotone reconstructibility.
+90	location	restatements only	claims	"Includes ""§8.185 C3 L49"", a claim body (tool note)."
+91	class	dropped qualifier	missed home	Header, row and map say only 'a divergence in method' without the class/standing divergence of §8.180 C4.
+93	locus	stated wrongly	present but split or narrowed	Present but misplaced under the wrong home.
+93	consequence	false statement corrected or withdrawn	home added or corrected	which are not a regime (homonym, §8.143 C1).
+100	consequence	scope or qualifier	fidelity only	"sense note; ""a homonym, not a conflict""; no theory change."
+101	consequence	lineage or standing	home added or corrected	record ≠ act = ARCH-INV-1: re-pointed to ARCH-INV-1.
+102	consequence	verdict changed	home added or corrected	C2 now names the iff form: the home's form corrected.
+103	locus	unavailable	missing from both	Coverage omissions: missing from the reconstruction and claims.
+105	consequence	false statement corrected or withdrawn	scope or qualifier	"The hedge ""may"" restored applies first in the order."
+105	severity	high	normal	Reconstruction and plain-language wordings; no claim verdict changes.
+107	location	claims	restatements only	"Site ""§8.17 lineage L9"", a header lineage line."
+108	consequence	scope or qualifier	fidelity only	Sense note added; no theory change.
+109	class	dropped qualifier	missed home	"Drops §8.178 C2's ""a rival within the line"": the home's qualification."
+111	location	records	restatements only	The notes belong in the index files 06.00 and 08.00.
+111	consequence	content added	fidelity only	Forward-use notes; no theory change.
+112	consequence	content added	scope or qualifier	"Premise (3) ""relevant states fixed by D""; ""the rival reading is trivial""."
+113	class	dropped qualifier	other	"three kinds of duplication where ""C3 says 'two variables, not three kinds', and CON-0106 is INVALID""."
+113	consequence	lineage or standing	home added or corrected	"Re-pointed to ""(CON-0164; three kinds INVALID, CON-0106)""."
+114	severity	normal	high	A claim's home changes.
+118	consequence	content added	scope or qualifier	"Premise (4) ""consistent = not excluded""."
+121	consequence	false statement corrected or withdrawn	home added or corrected	pointer replaced by §9.13 L142: re-pointed.
+123	reconstruction-miss class	derivation overlooked	not a miss	The book's own criterion.
+123	locus	missing from both	not a miss	Not a reconstruction miss.
+123	consequence	content added	scope or qualifier	Not a partition (Ded) added to the Limit.
+130	class	dropped qualifier	missed home	omits §8.178 C2's 'a divergence for the class ...'.
+132	class	home misapplied or source narrowed	missed home	"S0684's audit-memory kernel ""is a kernel defined by reconstructing ..."" yet the divergence in method is not carried (§8.180 C4; §8.181 C2)."
+132	reconstruction-miss class	home misapplied or source narrowed	not a miss	Missed home.
+132	locus	present but split or narrowed	not a miss	Not a reconstruction miss.
+133	class	dropped qualifier	missed home	the conditional divergence for standing is not carried.
+134	consequence	scope or qualifier	false statement corrected or withdrawn	"unordered corrected to ""ordered by the source as a norm""."
+135	consequence	lineage or standing	scope or qualifier	*Int (one source):* added.
+136	class	other	dropped qualifier	".6 entry ... worded more strongly than its claim: ""not shown"" lost."
+136	severity	high	normal	"Tail entry only; the claim already says ""under-specified as stated""."
+138	class	dropped qualifier	missed home	"Header ""drops 'a divergence for the class'"" of §8.178 C2."

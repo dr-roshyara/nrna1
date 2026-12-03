@@ -1,0 +1,85 @@
+item	field	your_code	other_code	other_reason
+3	consequence	scope or qualifier	false statement corrected or withdrawn	"Settlement segment: ""conservative in the count of lines; not in weight"" - a statement was corrected or withdrawn as false."
+6	class	other	missed home	a settled home exists and the claim does not cite it: names the INVALID concept CON-0202; current concept is CON-0238.
+8	class	missed home	dropped qualifier	a qualifier, scope or label of the claim is missing: title drops the class/standing divergence that C2's header and row 196 carry.
+13	class	missed home	dropped qualifier	a qualifier, scope or label of the claim is missing: cites §8.143 C1 without its divergences for the class (U2) and standing.
+15	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): ""the book has derived"" where §8.180 C1 says ""which holds is not shown""."
+17	class	dropped qualifier	other	"no other class fits: quotes §3.10 as ""a notation slip"" but the home reads ""Part of""."
+21	consequence	fidelity only	scope or qualifier	"Settlement segment: ""homonym note added"" - a scope, qualifier or attribution was added."
+22	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): ""by error"" - the source says only that it ""may occur""."
+25	consequence	scope or qualifier	lineage or standing	"Settlement segment: ""(CON-0261, VALIDATED at the consolidation)"" - a lineage or standing statement changed."
+28	locus	present but split or narrowed	stated wrongly	The content is present but stated wrongly. (standing by act is the homonym the same line disclaims).
+29	class	other	overstated lineage	"the claim states more descent or support than the sources show: rest on S0067's ""I-5 enforced on 2 of 5""; L64 withdraws it."
+29	reconstruction-miss class	content misstated	not a miss	"Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book (rest on S0067's ""I-5 enforced on 2 of 5""; L64 withdraws it)."
+29	locus	stated wrongly	not a miss	"Not a miss, as the reconstruction-miss field is ""not a miss""."
+29	consequence	scope or qualifier	lineage or standing	"Settlement segment: ""a possibility with no instance shown"" - a lineage or standing statement changed."
+38	class	other	dropped qualifier	"a qualifier, scope or label of the claim is missing: premises thinned: header says only ""noisy model with β, η ∈ (0, 1)""."
+43	class	missed home	dropped qualifier	a qualifier, scope or label of the claim is missing: map clause lacks the class/standing divergence; Tool missed it.
+45	consequence	fidelity only	content added	"Settlement segment: ""premise (iv) added"" - content (premise, entry, note) was added."
+45	severity	normal	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): without stating the definition of error as a premise.
+46	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Missing from the reconstruction: (A) tagged ""[User's analysis]"" while (B) treats it as drift."
+47	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): drops ""for one assignment, going forward"", the withdrawn v1 reading."
+48	class	home misapplied or source narrowed	missed home	a settled home exists and the claim does not cite it: a homonym taken as a home; closer home §8.31 C5.
+48	reconstruction-miss class	home misapplied or source narrowed	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (a homonym taken as a home; closer home §8.31 C5).
+48	locus	present but split or narrowed	not a miss	"Not a miss, as the reconstruction-miss field is ""not a miss""."
+48	severity	high	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): a homonym taken as a home; closer home §8.31 C5.
+50	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): unscoped ""not detected"" that §8.18.4 L237 withdrew."
+54	location	restatements only	claims	defective text stood in a claim header or body; Site: §8.20 L8; §8.23 L12; §8.24 L10; §8.25 L7; §8.30 L9.
+56	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: ""carries no divergences""."
+57	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: The home holds ""a divergence for the class (U2)""; the claim does not."
+58	consequence	false statement corrected or withdrawn	fidelity only	"Settlement segment: ""nine cases, one estate"" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change."
+59	consequence	fidelity only	false statement corrected or withdrawn	"Settlement segment: ""roles marked; statements restated; header ""Checked"""" - a statement was corrected or withdrawn as false."
+62	class	dropped qualifier	other	"no other class fits: Add the same caveat: ""(dispatch record; not verified)""."
+63	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: header ""carries no divergences""; the body carries them."
+66	consequence	fidelity only	content added	"Settlement segment: ""new group block with one line per section"" - content (premise, entry, note) was added."
+68	severity	normal	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): generalises the ban on both directions; only M4 bars both.
+69	severity	normal	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Omission: S0683 holds two definitions of equivalence; the book records only the homonym.
+70	consequence	home added or corrected	fidelity only	"Settlement segment: ""pointer to §1.11 with T1-50 named as related"" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change."
+72	class	dropped qualifier	home misapplied or source narrowed	"the cited home does not fit the contribution: states only ""in direction""; the form diverges in method (S0659 L600)."
+72	reconstruction-miss class	not a miss	home misapplied or source narrowed	"Source content or link is missing or wrong in the book: states only ""in direction""; the form diverges in method (S0659 L600)."
+72	locus	not a miss	stated wrongly	"The content is present but stated wrongly. (states only ""in direction""; the form diverges in method (S0659 L600))."
+73	reconstruction-miss class	not a miss	content misstated	Source content or link is missing or wrong in the book: S0684 L194 speaks only of reasoning systems, not truth.
+73	locus	not a miss	stated wrongly	The content is present but stated wrongly. (S0684 L194 speaks only of reasoning systems, not truth).
+75	consequence	lineage or standing	fidelity only	"Settlement segment: ""Across reads ""(lineage: C1)"" only"" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change."
+79	location	claims	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.181 C3 / .4.
+79	severity	normal	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): S0656 (B) L917-921 ... Not recorded.
+81	class	other	home misapplied or source narrowed	"the cited home does not fit the contribution: ""in part"" names no part that is not a divergence."
+81	reconstruction-miss class	not a miss	home misapplied or source narrowed	"Source content or link is missing or wrong in the book: ""in part"" names no part that is not a divergence."
+81	locus	not a miss	stated wrongly	"The content is present but stated wrongly. (""in part"" names no part that is not a divergence)."
+82	location	claims	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Headers of §8.180-§8.183.
+85	consequence	fidelity only	scope or qualifier	"Settlement segment: ""the note copied to the first use"" - a scope, qualifier or attribution was added."
+88	consequence	scope or qualifier	content added	"Settlement segment: ""premise (4) added"" - content (premise, entry, note) was added."
+90	location	claims	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 8.184-8.187 header italics L3.
+91	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: Header, row and map say only ""a divergence in method""."
+93	locus	present but split or narrowed	stated wrongly	"The content is present but stated wrongly. (§8.143 C1 holds the sources' ""regime"" a homonym of D's fixed rules)."
+93	consequence	home added or corrected	false statement corrected or withdrawn	"Settlement segment: ""D's own rules, which are not a regime (homonym)"" - a statement was corrected or withdrawn as false."
+100	consequence	fidelity only	scope or qualifier	"Settlement segment: ""sense note"" - a scope, qualifier or attribution was added."
+101	consequence	home added or corrected	lineage or standing	"Settlement segment: ""CON-0133 invalid as new; ""(provisional)"" removed"" - a lineage or standing statement changed."
+102	consequence	home added or corrected	verdict changed	"Settlement segment: ""C2 now names the iff form"" - a verdict word or status changed."
+103	locus	missing from both	unavailable	Same: the item does not say where the omissions stand relative to reconstruction and claims.
+105	consequence	scope or qualifier	false statement corrected or withdrawn	"Settlement segment: ""verified, then applied"" - a statement was corrected or withdrawn as false."
+105	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): ""may produce K₂ ≠ K₁"" is the source; the hedge is dropped."
+107	location	restatements only	claims	defective text stood in a claim header or body; Site: §8.17 lineage L9.
+108	consequence	fidelity only	scope or qualifier	"Settlement segment: ""(U's 'refusal reason'; not a refusal)"" - a scope, qualifier or attribution was added."
+109	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: drops ""a rival within the line""."
+111	location	restatements only	records	defect stands in a record (TODO, outline, SEQ); Site: SEQ, Ch. 6 and §8.1-§8.9.
+111	consequence	fidelity only	content added	"Settlement segment: ""forward-use notes added"" - content (premise, entry, note) was added."
+112	consequence	scope or qualifier	content added	"Settlement segment: ""premise (3) ""relevant states fixed by D"""" - content (premise, entry, note) was added."
+113	class	other	dropped qualifier	"a qualifier, scope or label of the claim is missing: ""three kinds"" but C3 says ""two variables""; CON-0106 is INVALID."
+113	consequence	home added or corrected	lineage or standing	"Settlement segment: ""three kinds INVALID, CON-0106"" - a lineage or standing statement changed."
+114	severity	high	normal	"Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): ""a loose home""; closer homes are CON-0132 and §8.40 C3."
+118	consequence	scope or qualifier	content added	"Settlement segment: ""premise (4) ""consistent = not excluded"""" - content (premise, entry, note) was added."
+121	consequence	home added or corrected	false statement corrected or withdrawn	"Settlement segment: ""pointer replaced by §9.13 L142"" - a statement was corrected or withdrawn as false."
+123	reconstruction-miss class	not a miss	derivation overlooked	Source content or link is missing or wrong in the book: Responsibilities ... fall under neither, so the criterion is not a partition. Not stated.
+123	locus	not a miss	missing from both	Absent from the reconstruction and not carried by the claims. (Responsibilities ... fall under neither, so the criterion is not a partition. Not stated).
+123	consequence	scope or qualifier	content added	"Settlement segment: ""new bullet ""Not a partition (Ded)"""" - content (premise, entry, note) was added."
+130	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: omits §8.178 C2's ""a divergence for the class (U2)""."
+132	class	missed home	home misapplied or source narrowed	"the cited home does not fit the contribution: records only ""in direction ... only for sufficiency""; the kernel definition diverges in method."
+132	reconstruction-miss class	not a miss	home misapplied or source narrowed	"Source content or link is missing or wrong in the book: records only ""in direction ... only for sufficiency""; the kernel definition diverges in method."
+132	locus	not a miss	present but split or narrowed	"The content is present but narrowed to what the home says. (records only ""in direction ... only for sufficiency""; the kernel definition diverges in method)."
+133	class	missed home	dropped qualifier	a qualifier, scope or label of the claim is missing: the conditional divergence for standing is not carried.
+134	consequence	false statement corrected or withdrawn	scope or qualifier	"Settlement segment: ""four work states ... the direction law a candidate (Int)"" - a scope, qualifier or attribution was added."
+135	consequence	scope or qualifier	lineage or standing	"Settlement segment: ""Int (one source)"" - a lineage or standing statement changed."
+136	class	dropped qualifier	other	"no other class fits: entry stronger than the claim: ""under-specified as stated, not ill-posed""."
+136	severity	normal	high	"Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): entry stronger than the claim: ""under-specified as stated, not ill-posed""."
+138	class	missed home	dropped qualifier	"a qualifier, scope or label of the claim is missing: header drops ""a divergence for the class""."
