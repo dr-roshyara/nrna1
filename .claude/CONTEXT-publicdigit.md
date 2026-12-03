@@ -9,7 +9,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 Step 4 ACCEPTED WITH CONDITION M-1 (D-486); M-1 corrected (evidence 27, `1e022413d`); closure awaits the Principal; Step 5 NOT authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 Step 4 ACCEPTED AND CLOSED (D-487); Step 5 plan CANDIDATE Rev 1 drafted (D-488, plan only); Step 5 implementation NOT authorised**
+- D-487: M-1 closed on evidence 27; Step 4 accepted and closed. D-488: drafting the Step 5 EP-01 plan only.
+- Plan: `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1, CANDIDATE). R2 (classifier); EKS briefing refused `MISSING_PACKAGE` (expected). It carries the Q8 items, O-1 and O-4. Slices 5.1–5.6; gates S5G-1 … S5G-9.
+- **Disagreement on record (S5G-2):** the Q8 wording "today per intent" conflicts with parent §6.4 (D-457: "read once at the pre-check and used for every intent created in that run"). Recommended (c): pass the pre-check `today` explicitly, so the value the date checks proved is the value recorded.
+- **Next:** the Principal commissions an independent review of Rev 1, then decides S5G-1 … S5G-9 and approval. **Next free: D-489.**
+
+## 📍 UPDATE (2026-12-03, Session A): **S-5 Step 4 ACCEPTED WITH CONDITION M-1 (D-486); M-1 corrected (evidence 27, `1e022413d`)** *(superseded above)*
 - The independent review of Step 4 as a whole returned ACCEPT WITH CONDITIONS, with no BLOCKER or MAJOR. It is committed with D-486 (`2be5bf306`).
 - M-1: the story's Step 4 checklist was stale, and evidence 26 §H overstated the consistency check. Both are corrected, and evidence 26 is preserved. Lesson: reread each record whole, not just search for the fragments being replaced.
 - **Next:** the Principal closes M-1; then decides separately on drafting the Step 5 plan (carrying the review's Q8 items). **Next free: D-487.**

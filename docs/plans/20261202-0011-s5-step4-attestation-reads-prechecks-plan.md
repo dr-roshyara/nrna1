@@ -522,8 +522,9 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
   - evidence 27 (`1e022413d`) corrects evidence 26 §H, and states §E's hashes as prefix matches (17 at 16 hex, 2 full), with full hashes at `c333484d0` recorded;
   - every S-5 record was reread whole.
 
-  **M-1's closure awaits the Principal.**
-- [ ] Step 5: **NOT authorised** (drafting its plan is a separate decision). It must carry the review's Q8 items. Step 5, production migration and production import execution: **NOT authorised**.
+  **M-1 closed; Step 4 accepted and closed (D-487).**
+- [x] Step 4 accepted and closed (D-487).
+- [ ] Step 5: drafting its plan authorised (D-488); `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` CANDIDATE Rev 1 carries the review's Q8 items. Step 5 implementation, production migration and production import execution: **NOT authorised**.
 
 ## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
 **2026-12-02, D-474 (the Principal, on the slice 4.1 review):**
