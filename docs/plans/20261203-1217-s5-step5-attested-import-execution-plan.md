@@ -679,12 +679,19 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Rev 1.4.1 (this): F14-1, F14-2
 - [x] Short check of Rev 1.4.1: ACCEPT (`5f00c036b`)
 - [x] **The Principal approved Rev 1.4.1 and authorised slice 5.1 only (D-491)**
-- [ ] Slice 5.1: **authorised (D-491)**, test-first
+- [x] Slice 5.1 implemented test-first (D-491): worktree commit `249dc48c1`, evidence 28, guide 12
+- [ ] Slice 5.1: independent review, then the Principal's decision
 - [ ] Slices 5.2–5.6: **NOT authorised** (each needs its own go)
 
+**Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
+- **S5G-7 list extension (the Principal, 2026-12-03, "Add 2 record types"):** `Application/Import/Ports/StoredRowIntent` and `Ports/RowResultRecord`, the port's answers (precedent `ImportRunRecord`).
+- **§H file-list extension (the Principal, 2026-12-03, "Edit both to CASCADE"):** the §D foreign keys make PostgreSQL refuse a plain `TRUNCATE org_import_runs` / `TRUNCATE org_import_package_rows` with 0A000 before their triggers; the accepted `PostgresImportRunLockTest` and `PostgresImportStoreTest` (one statement each) now use `TRUNCATE … CASCADE`; the 0A000 is pinned in `PostgresImportRowStoreTest`. Found as a stop condition in regression; work stopped until the decision (evidence 28 §E).
+- **Disclosed reading of §D:** the `^sha256:` CHECK applies to the two citation fingerprints; the recorder fingerprint (S-4's `<label>:<64 hex>`) has its own CHECK `^[a-z][a-z-]*:[0-9a-f]{64}$` (evidence 28 §B).
+- Migration date part fixed at RED: `2026_12_04_500600`.
+
 ## Next actions
-1. **Session A:** commissions a short read-only check of Rev 1.4.1 (F14-1, F14-2) (the Principal's instruction of 2026-12-03); the report is saved, not committed.
-2. **The Principal:** reviews it, approves the plan or asks for corrections, and separately gives slice 5.1 its go.
+1. **Session A:** commissions the independent read-only review of slice 5.1 (worktree `249dc48c1`, evidence 28); the report is saved.
+2. **The Principal:** decides on slice 5.1, and separately on any go for slice 5.2.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 

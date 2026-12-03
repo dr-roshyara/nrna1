@@ -30,9 +30,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-490 recorded, D-491 drafted; the Step 5 plan Rev 1.4.1 and the MEM-12 plan Rev 2.3 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); it awaits its independent review (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.3 committed (candidates); D-491 draft updated; short checks running; no implementation authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 slice 5.1 (row store, migration 500600) implemented test-first; awaiting its independent review; slices 5.2–5.6 NOT authorised**
+- **Built** (worktree `../nrna1-s5`, `249dc48c1`): `RowIntent`, `RowResult`, `RowWaitingReason`, `RunFailureReason`; port `ImportRowStore` + `StoredRowIntent`, `RowResultRecord`; `PostgresImportRowStore`, `RoutedImportRowStore`; migration `2026_12_04_500600`; provider binding; evidence 28; guide 12.
+- **TDD:** unit RED 36 → GREEN 36/49; PostgreSQL RED 22 (right reasons) → GREEN 23; faults F1–F4 caught and reverted (full hashes). Regression: Organisation PG 221/882; Organisation unit 605/1274; Architecture 0 failures (72 × 08006 not run); `OrganisationMigrationSetTest` 4/30.
+- **The Principal's decisions 2026-12-03:** (1) two port record types (S5G-7 extension); (2) a stop condition met in regression (the new FKs make a plain TRUNCATE of a parent return 0A000 before its trigger) → the two accepted Step 3 tests use `TRUNCATE … CASCADE` (§H extension).
+- **Disclosed:** the recorder-fingerprint CHECK reading (`<label>:<64 hex>`, not `sha256:`).
+- **Next:** the independent read-only review of slice 5.1 → the Principal's decision → a separate go for slice 5.2. MEM-12 M-1 not started (waits for S-5). **Next free: D-492.**
+
+## 📍 UPDATE (2026-12-03, Session A): **Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.3 committed (candidates); D-491 draft updated; short checks running; no implementation authorised** *(superseded above: D-491 recorded)*
 - **Rev 1.4.1** (`779e0559f`): F14-1 (the §G F11-6 test outcomes) and F14-2 (the §H file list). No other change.
 - **Rev 2.3** (`e21120fcf`):
   - M22R-1: the T-4 fault opens A's database explicitly; RED at :653 in the B iteration;
