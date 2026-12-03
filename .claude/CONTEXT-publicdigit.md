@@ -30,9 +30,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the test-only follow-up is done (`8f6307b8d`, evidence 29). Closing slice 5.1 is the Principal's decision.
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. Slice 5.2 NOT authorised ("Not yet").
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **slice 5.1 review ACCEPT WITH CONDITIONS; D-492 recorded; test-only follow-up done**
+## 📍 UPDATE (2026-12-03, latest, Session A): **slice 5.1 CLOSED (D-493); slice 5.2 not yet authorised**
+- Verification of the D-492 follow-up (`b00b2efe3`, verbatim): VERIFIED WITH OBSERVATIONS. It reran Organisation PG 223/897, unit 605/1274, `OrganisationMigrationSetTest` 4/30, Architecture 0 failures (72 × 08006 not run).
+- **D-493** (`c93724bfb`):
+  - the recorder-fingerprint reading of §D ratified (citation fingerprints `sha256:`; recorder `<label>:<64 hex>`);
+  - slice 5.1 CLOSED;
+  - V51-1: the F6 hash reproduced by Session A from the exact two-line change;
+  - V51-3 and V51-4 noted. The carry-forwards are named in the plan's implementation notes.
+- Guide 12 status: worktree `ec1c95e56`.
+- **Next:** the Principal's go for slice 5.2 (the recorder adapter over S-4) when ready. EKS: no input (the Organisation context has no package). **Next free: D-494.**
+
+## 📍 UPDATE (2026-12-03, Session A): **slice 5.1 review ACCEPT WITH CONDITIONS; D-492 recorded; test-only follow-up done**
 - Review `fcdc261c8` (verbatim): R51-1 (the trigger's composite rule untested), R51-2 (evidence 28 §B.3 overstated); observations R51-3 … R51-10.
 - **D-492** (`b064d5671`): accepted with conditions; a test-only follow-up in slice 5.1's own files authorised.
 - **Follow-up** `8f6307b8d`, evidence 29:

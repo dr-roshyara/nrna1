@@ -682,17 +682,21 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.1 implemented test-first (D-491): worktree commit `249dc48c1`, evidence 28, guide 12
 - [x] Slice 5.1 independent review: ACCEPT WITH CONDITIONS (`fcdc261c8`); **accepted with conditions R51-1/R51-2 (D-492, `b064d5671`)**
 - [x] D-492 test-only follow-up: worktree `8f6307b8d`, evidence 29 (R51-1 faults F5/F6; R51-2; R51-3; R51-4; R51-10)
-- [ ] Closing slice 5.1: the Principal's decision
-- [ ] Slices 5.2–5.6: **NOT authorised** (each needs its own go)
+- [x] D-492 follow-up verification: VERIFIED WITH OBSERVATIONS (`b00b2efe3`)
+- [x] **The recorder-fingerprint reading ratified; slice 5.1 CLOSED (D-493, `c93724bfb`)**
+- [ ] Slice 5.2: **NOT authorised** (the Principal, 2026-12-03: "Not yet")
+- [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
 - **S5G-7 list extension (the Principal, 2026-12-03, "Add 2 record types"):** `Application/Import/Ports/StoredRowIntent` and `Ports/RowResultRecord`, the port's answers (precedent `ImportRunRecord`).
 - **§H file-list extension (the Principal, 2026-12-03, "Edit both to CASCADE"):** the §D foreign keys make PostgreSQL refuse a plain `TRUNCATE org_import_runs` / `TRUNCATE org_import_package_rows` with 0A000 before their triggers; the accepted `PostgresImportRunLockTest` and `PostgresImportStoreTest` (one statement each) now use `TRUNCATE … CASCADE`; the 0A000 is pinned in `PostgresImportRowStoreTest`. Found as a stop condition in regression; work stopped until the decision (evidence 28 §E).
 - **Disclosed reading of §D:** the `^sha256:` CHECK applies to the two citation fingerprints; the recorder fingerprint (S-4's `<label>:<64 hex>`) has its own CHECK `^[a-z][a-z-]*:[0-9a-f]{64}$` (evidence 28 §B).
 - Migration date part fixed at RED: `2026_12_04_500600`.
+- **D-493 (2026-12-03):** the recorder-fingerprint reading above is **ratified** as the reading of §D; §D's text is not rewritten.
+- **Carried forward (D-492 (3), D-493 (3) V51-4) — to be named in each slice's own plan or go:** R51-9 (the form of E) at 5.2/5.3; R51-5 (every write inside `protect`) and R51-6 (a run's package matches its row's package) at 5.3; R51-8 (report state not inferred from `released` alone) at 5.5; R51-7 (clock step → fail closed) a guide pitfall; V51-3 (tighten the recorder CHECK to `record-attested:`) optional, in a later authorised slice.
 
 ## Next actions
-1. **The Principal:** decides whether the D-492 follow-up (`8f6307b8d`, evidence 29) closes slice 5.1, or asks for its independent verification first; then, separately, any go for slice 5.2.
+1. **The Principal:** gives slice 5.2 (the recorder adapter) its go when ready ("Not yet" on 2026-12-03). Nothing else is pending for slice 5.1.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
