@@ -1,0 +1,20 @@
+| Field | Coded by both | Agreed | Raw agreement | Kappa | Unavailable |
+|---|---|---|---|---|---|
+| class | 135 | 113 | 113/135 | 0.748 | 0 |
+| reconstruction-miss class | 134 | 127 | 127/134 | 0.723 | 1 |
+| locus | 134 | 125 | 125/134 | 0.642 | 1 |
+| location | 135 | 129 | 129/135 | 0.933 | 0 |
+| consequence | 135 | 109 | 109/135 | 0.760 | 0 |
+| responsibility | 135 | 91 | 91/135 | 0.076 | 0 |
+| severity | 135 | 122 | 122/135 | 0.808 | 0 |
+
+Initial agreement, computed before reconciliation. Counts, not judgements.
+
+aspects / AE: 128/135, kappa 0.692
+aspects / DR: 131/135, kappa 0.858
+aspects / EV: 111/135, kappa 0.644
+aspects / PI: 115/135, kappa 0.600
+aspects / RA: 134/135, kappa 0.853
+aspects / SU: 128/135, kappa 0.730
+
+reasons missing: coder A 0, coder B 0

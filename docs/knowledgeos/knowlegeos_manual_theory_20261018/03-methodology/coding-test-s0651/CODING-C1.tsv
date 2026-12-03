@@ -1,0 +1,1081 @@
+item	field	code	reason
+2	class	missed home	"is not a book home (sections cite sections)": a settled section home exists and is not cited.
+2	reconstruction-miss class	not a miss	A citation-form defect ("sections cite sections"), not source content stated wrongly or not carried.
+2	locus	not a miss	Not a reconstruction miss, so no locus.
+2	location	claims	Defect at "§6.6 L53", the body of claim C3.
+2	consequence	home added or corrected	Settlement: C3 now cites "(§1.2, 'Senses of authority'; ... §1.14.4-10)".
+2	responsibility	D	Section text of §6.6 C3; origin not shown in the granted records.
+2	severity	normal	Citation form only ("sections cite sections"); the split cited is the same, so no claim's verdict, scope or status changes.
+2	aspects	PI	Missed home defaults to PI (homes).
+3	class	other	"Never overcount holds for the number of lines, not for evidential weight": an unsupported generalisation, no closed-set qualifier or home at issue.
+3	reconstruction-miss class	not a miss	The defect is the section's own reasoning against "the section's own second counterexample", not a source's content.
+3	locus	not a miss	Not a reconstruction miss.
+3	location	claims	"§8.6 C4" claim text (L68-69) and the register meaning.
+3	consequence	scope or qualifier	Settlement restricts the claim: "conservative in the count of lines; not in weight".
+3	responsibility	D	Section text and register meaning; origin not shown.
+3	severity	high	"never overcount" is an unsupported generalisation in a claim and a concept meaning (CON-0128).
+3	aspects	DR	"arithmetic rechecked ... joint LR of 0.667 below single LRs of 1.5": a reasoning failure.
+4	class	dropped qualifier	"CON-0254 (ii) loses its condition" at the index and summary.
+4	reconstruction-miss class	not a miss	A restatement losing a condition is not a reconstruction miss.
+4	locus	not a miss	Not a reconstruction miss.
+4	location	restatements only	Sites are "index L36; 08.SUMMARY block 1"; "The plain-language text keeps the condition" and no claim text is faulted.
+4	consequence	fidelity only	"condition restored" at restatements whose concept carries it.
+4	responsibility	D	Index and summary restatements; origin not shown.
+4	severity	normal	A qualifier missing at a restatement whose concept/claim carries it (A6 normal example).
+4	aspects	EV	Dropped qualifier defaults to EV.
+5	class	dropped qualifier	"stated as 'not CON-0156's case' unconditionally": the premise "if 'identified' meant all dependencies" is detached from the claim.
+5	reconstruction-miss class	not a miss	A condition missing from claim wording, not source content.
+5	locus	not a miss	Not a reconstruction miss.
+5	location	claims	"8.187 C3 header L44, body L45" hold the defective text.
+5	consequence	scope or qualifier	Settlement: "Under that premise this is not CON-0156's case": the condition put back on the claim.
+5	responsibility	S	C193 SETTLEMENT W2-08 "The reading of 'identified' made a premise of reading (a)": the settlement edit wrote the partly conditioned wording.
+5	severity	high	A condition dropped from a claim whose scope it restricts leaves an unsupported generalisation (A6 high).
+5	aspects	EV	Dropped qualifier defaults to EV.
+6	class	other	"restates the universal withdrawn at A-03/I-03 and names the INVALID concept": a withdrawn statement restated, more than a label.
+6	reconstruction-miss class	not a miss	Index restatement of a withdrawn concept, not source content.
+6	locus	not a miss	Not a reconstruction miss.
+6	location	restatements only	Site "index L29 (§8.13)"; the evidence shows §8.13 C1 correct.
+6	consequence	home added or corrected	Settlement re-points from CON-0202 to "(CON-0238; CON-0202 invalid as stated)": a home re-pointed.
+6	responsibility	S	CONSOLIDATION-S0101-S0130 SETTLEMENT: "A-03, I-03 | CON-0202 INVALID as stated; CON-0238" edited §8.13 C1 and register, leaving the index row stale.
+6	severity	high	Leaves in the book the INVALID concept as current, a wrong concept status.
+6	aspects	EV; PI	EV for the wrong status ("names the INVALID concept"); PI for the re-pointing ("The current concept is CON-0238").
+7	class	missed home	"CON-0156 and §8.10 C2 are not cited (grep: 0)" though S0654's cause "is exactly CON-0156's case".
+7	reconstruction-miss class	not a miss	Missed home is not a reconstruction miss.
+7	locus	not a miss	Not a reconstruction miss.
+7	location	claims	Site "§8.181 C1", evidence "§8.181 L29".
+7	consequence	home added or corrected	Correction adds "the CON-0156 boundary ... and the interpretation mapping"; settlement applied.
+7	responsibility	S	C187 SETTLEMENT W-12 "(a) two causes added to the book's two ... (title, .1, C1)": the cause mapping was written at settlement.
+7	severity	high	Settling adds homes to a claim (CON-0156 boundary), so A6's normal test fails; a material omission of a settled home.
+7	aspects	PI	Homes and mapping ("left unmapped"; "homonym") are PI.
+8	class	missed home	Title "drops the class/standing divergence that C2's header ... carry": the home's qualification, not a closed-set qualifier.
+8	reconstruction-miss class	not a miss	Missed home is not a reconstruction miss.
+8	locus	not a miss	Not a reconstruction miss.
+8	location	restatements only	Site "§8.181 title (L1)"; C2's header carries the divergence.
+8	consequence	fidelity only	Restoring at the title what C2's header already carries.
+8	responsibility	D	Title restatement; origin not shown (C187 W-02's edit list does not show the title).
+8	severity	normal	Missing at a restatement whose claim (C2 header) carries it.
+8	aspects	PI	Missed home defaults to PI.
+9	class	other	Role tags inconsistent: "[Ded]s ... carry no separate tag" while others are "supporting (no sub-type fits)".
+9	reconstruction-miss class	not a miss	Role tagging, not source content.
+9	locus	not a miss	Not a reconstruction miss.
+9	location	role tags	Site "Role tags"; evidence "Role file §2; the headers".
+9	consequence	none	Settlement applied the tag alike; a tag change, no theory change.
+9	responsibility	S	Settlements C186 W-15, C187 W-14 and C189 W-15 set these role tags ("the [Ded] results tagged 'supporting (no sub-type fits)'"), producing the inconsistency.
+9	severity	normal	A tag alone (A6 normal example).
+9	aspects	PI	Role tags default to PI.
+10	class	other	"Content that claims rely on, or the inventory ranks, is missing from the reconstruction": source content lost, no home or qualifier class.
+10	reconstruction-miss class	limitation omitted	Most items are stated limits: "S0666 cautions (facts not probabilistic ...)", "not proven ≠ false", "can disagree" rendered "disagree".
+10	locus	missing from both	"missing from the reconstruction" and not in the claims.
+10	location	reconstruction or coverage	Site "§8.184 recon"; evidence §8.184 L18-L23.
+10	consequence	content added	Settlement: "§8.184.2: each item added".
+10	responsibility	D	Draft reconstruction; origin not shown.
+10	severity	high	A material omission: C3's "authority determined from practice a divergence" "rests on" the missing example.
+10	aspects	SU	An extraction omission found against "W1 inventory" is SU.
+11	class	other	"Matching the incumbent is not conformance" contradicts the Ded; the lost item is "evidence of".
+11	reconstruction-miss class	not a miss	A summary contradicting the book's own Ded, not source content.
+11	locus	not a miss	Not a reconstruction miss.
+11	location	restatements only	Site "08.SUMMARY block 1"; §8.22 C7 is correct.
+11	consequence	false statement corrected or withdrawn	Settlement replaces a false summary statement with "not evidence of conformance".
+11	responsibility	D	Summary restatement; origin not shown.
+11	severity	high	"contradicts §8.22 C7's Ded": leaves a contradiction in the book (high).
+11	aspects	DR	The summary misstates a derivation's conclusion ("§8.22 C7's Ded").
+12	class	other	Role "record of the estate" "fails the fidelity criterion": a role-tag defect.
+12	reconstruction-miss class	not a miss	Role tagging, not source content.
+12	locus	not a miss	Not a reconstruction miss.
+12	location	role tags	Site "register CON-0220 role".
+12	consequence	none	Settlement: role split; a tag change.
+12	responsibility	D	Register role assigned in drafting; origin not shown.
+12	severity	normal	A tag alone.
+12	aspects	PI	Role tags default to PI.
+13	class	missed home	"Cites §8.143 C1 ... without its divergences": cites the home but drops its qualification (divergence, not a closed-set qualifier).
+13	reconstruction-miss class	not a miss	Missed home is not a reconstruction miss.
+13	locus	not a miss	Not a reconstruction miss.
+13	location	claims	"§8.180 C2 L50", claim text.
+13	consequence	scope or qualifier	Settlement adds "a divergence for the class (U2) and, conditionally ..., for standing"; the home stays the same.
+13	responsibility	D	Claim text; origin not shown.
+13	severity	high	Settling changes the claim's scope of agreement with its home, so A6 normal fails.
+13	aspects	PI	Missed home defaults to PI.
+14	class	dropped qualifier	The Int asserts "with no 'not shown'" though the header carries it.
+14	reconstruction-miss class	not a miss	A qualifier dropped, not a reconstruction miss.
+14	locus	not a miss	Not a reconstruction miss.
+14	location	claims	"§8.6 L76", the claim's Int.
+14	consequence	scope or qualifier	Settlement: "(not shown; the source's assumption)" added.
+14	responsibility	D	Claim text; origin not shown.
+14	severity	high	A qualifier dropped from a claim whose scope it restricts (A6 high).
+14	aspects	EV	Dropped qualifier defaults to EV.
+15	class	dropped qualifier	Part (b): .1 item 4 says "the book has derived" where the body records "a tension, not a result": a wrong status counting as the right one missing.
+15	reconstruction-miss class	not a miss	The plain-language overstates the book's status; not source content carried wrongly into the claims.
+15	locus	not a miss	Not a reconstruction miss.
+15	location	restatements only	".1 item 4", the plain-language item; §8.180 C1 itself is correct.
+15	consequence	fidelity only	"plain language held to the body": restoring at a restatement what the claim carries.
+15	responsibility	S	C191 SETTLEMENT W-16: "Plain language 4 restated ('has derived')": the settlement edit wrote the text.
+15	severity	normal	Restatement only; no claim's verdict or scope changes.
+15	aspects	EV	Dropped qualifier/status defaults to EV.
+16	class	dropped qualifier	"The home carries 'for standing, conditionally ...'. The sentence is flat."
+16	reconstruction-miss class	not a miss	Qualifier dropped from a home citation, not source content.
+16	locus	not a miss	Not a reconstruction miss.
+16	location	claims	"§8.181 C1 'Refinement' (L29)".
+16	consequence	scope or qualifier	Settlement: qualifier "for identity and D's fields only".
+16	responsibility	D	Claim text; origin not shown (C187 W-04 accepted this qualifier but the records do not show it wrote L29).
+16	severity	high	A scope qualifier missing from a claim.
+16	aspects	EV	Dropped qualifier defaults to EV.
+17	class	dropped qualifier	Quote drops "Part of" from the home's sentence: a partial-scope qualifier lost.
+17	reconstruction-miss class	not a miss	A quotation of a book home, not source content.
+17	locus	not a miss	Not a reconstruction miss.
+17	location	anchors or quotations	The only defect is the quotation "a notation slip, not two concepts"; correction "Quote the sentence whole".
+17	consequence	fidelity only	Quotation fidelity; no theory change asked.
+17	responsibility	S	C186 SETTLEMENT W-05 check row quotes "§3.10 L42 | 'a notation slip, not two concepts' | as stated": written at settlement.
+17	severity	normal	A quotation defect is local (A6: "a wrong anchor" kind).
+17	aspects	EV	Quotation fidelity is EV.
+18	class	dropped qualifier	Summary "drops 'the order of the two not shown'".
+18	reconstruction-miss class	not a miss	A restatement qualifier, not a reconstruction miss.
+18	locus	not a miss	Not a reconstruction miss.
+18	location	restatements only	Site "SUMMARIES/08.SUMMARY.md L391"; "The header L48, index L200 and map L359 keep it".
+18	consequence	fidelity only	Restoring at the summary a qualifier the claim carries.
+18	responsibility	D	Summary restatement; origin not shown (C191 W-03's edit list does not include the summary).
+18	severity	normal	Qualifier missing at a restatement whose claim carries it.
+18	aspects	EV	Dropped qualifier defaults to EV.
+19	class	dropped qualifier	Drops "relative to the regimes listed" and "its [Ded] label": closed-set qualifier and status label.
+19	reconstruction-miss class	not a miss	Home restated without qualifiers; not source content.
+19	locus	not a miss	Not a reconstruction miss.
+19	location	claims	"§8.180 C1 L35", claim body.
+19	consequence	scope or qualifier	Settlement: "qualifier 'relative to the regimes listed'".
+19	responsibility	S	C186 SETTLEMENT W-02 wrote "§8.178 C2 (I48's 'not sufficient for placement … necessary not shown')", the restatement found faulty.
+19	severity	high	Qualifier dropped from a claim whose scope it restricts.
+19	aspects	EV	Dropped qualifier defaults to EV.
+20	class	other	"to be re-read under that decision [F22]" "outstanding"; F4 and F22 "remain listed as open questions" though decided.
+20	reconstruction-miss class	not a miss	Unfinished re-reading and stale open questions, not source content.
+20	locus	not a miss	Not a reconstruction miss.
+20	location	claims	Sites "§6.5 C0, C6" are claims (also .4, .5).
+20	consequence	content added	Settlement adds "C6 (new bullet after L92)": "C6's Hyp re-read under R4a ... the Hyp stands"; no verdict, home or scope change.
+20	responsibility	S	CONSOLIDATION-S0328-S0352 SETTLEMENT (A-01): "C6's kernel reading is to be re-read under (C + O)" was that settlement's edit, left outstanding.
+20	severity	high	Settling changes open-question status (F4 "recorded in C9 as decided"), so A6 normal fails; a wrong status was left.
+20	aspects	PI; EV	PI for open-question routing ("F4 and F22 remain listed as open questions"); EV for status ("F22 is decided").
+21	class	other	Homonym "unmarked here and in the register meaning"; no home or closed-set qualifier at issue.
+21	reconstruction-miss class	not a miss	A sense note missing, not source content stated wrongly.
+21	locus	not a miss	Not a reconstruction miss.
+21	location	claims	"§8.6 C3" (L56) and the register meaning.
+21	consequence	fidelity only	Settlement adds a "homonym note"; no theory change.
+21	responsibility	D	Claim text; origin not shown.
+21	severity	normal	A wording/sense note; no claim's verdict, scope, status or home changes.
+21	aspects	PI	Mapping a source term to the book's sense ("S0164's 'NOT ATTESTED' is the estate's 'cannot be established'") is PI.
+22	class	other	The entry "names a claim the source does not make" ("by error"); a source misattribution.
+22	reconstruction-miss class	content misstated	"The source says only that K̂_t ≠ K_t^* 'may occur' ... It does not say 'error'".
+22	locus	stated wrongly	The source's content is stated wrongly in the .6 entry.
+22	location	tail	Site "§8.183.6 L86", the .6 entry.
+22	consequence	false statement corrected or withdrawn	Correction "Restate as a clarification of the source, not a refutation"; settlement applied.
+22	responsibility	S	C189 SETTLEMENT W-11: the closure [Ded] with ".6" edited at settlement.
+22	severity	normal	Tail entry only; settling changes no claim's verdict, scope, status or home.
+22	aspects	SU	"The source says only ... 'may occur'": source understanding.
+23	class	dropped qualifier	Index "drops C1's scope: firm only for the candidate tag, PROVISIONAL for the principles".
+23	reconstruction-miss class	not a miss	Restatement qualifier, not a reconstruction miss.
+23	locus	not a miss	Not a reconstruction miss.
+23	location	restatements only	Site "index L42"; §8.26 C1 holds the scope.
+23	consequence	fidelity only	"scope added" at the index row the claim already carries.
+23	responsibility	D	Index row; origin not shown.
+23	severity	normal	Qualifier missing at a restatement whose claim carries it.
+23	aspects	EV	Dropped qualifier defaults to EV.
+24	class	dropped qualifier	Map "is stronger than §8.29 C6 as restated": "conflict" for "in tension", "undecided" lost.
+24	reconstruction-miss class	not a miss	Restatement qualifier, not a reconstruction miss.
+24	locus	not a miss	Not a reconstruction miss.
+24	location	restatements only	Site "THEORY-MAP L202".
+24	consequence	fidelity only	Map brought to the claim's restated form.
+24	responsibility	S	08.99 change log row (2026-10-28): "§8.30 (C37 settlement); §8.29 C5 header, C6; map": the C37 settlement edited C6 and the map, leaving L202 stronger.
+24	severity	normal	Restatement only; the claim carries the restated form.
+24	aspects	EV	Dropped qualifier defaults to EV.
+25	class	dropped qualifier	"'CON-0261, PROVISIONAL' is stale": a wrong status label counts as the right one missing.
+25	reconstruction-miss class	not a miss	Status label, not source content.
+25	locus	not a miss	Not a reconstruction miss.
+25	location	claims	"§8.24 C7 step 2", claim body (L84).
+25	consequence	scope or qualifier	Settlement corrects the status label to "VALIDATED"; no verdict or home change.
+25	responsibility	S	CONSOLIDATION-S0503-S0527 SETTLEMENT L27 validated CON-0261 and updated "six status tags", not §8.24 C7: the settlement left this site stale.
+25	severity	high	A wrong concept status in a claim (high names "a wrong concept status").
+25	aspects	EV	Status labels are EV.
+26	class	dropped qualifier	Index and title drop "for aggregation across slices only" and C14's scope.
+26	reconstruction-miss class	not a miss	Restatement qualifiers, not a reconstruction miss.
+26	locus	not a miss	Not a reconstruction miss.
+26	location	restatements only	Sites "index L37; §8.21 title"; "stronger than their bodies".
+26	consequence	fidelity only	"scoped as the bodies": restoring at restatements what claims carry.
+26	responsibility	D	Title and index row; origin not shown.
+26	severity	normal	Qualifiers missing at restatements whose claims carry them.
+26	aspects	EV	Dropped qualifier defaults to EV.
+27	class	missed home	"Window records cited as homes ... (the home is §8.168 C2)": a settled section home not cited.
+27	reconstruction-miss class	not a miss	Citation of homes, not source content.
+27	locus	not a miss	Not a reconstruction miss.
+27	location	claims	"§8.183 C4 L60, L66", claim text.
+27	consequence	home added or corrected	Correction "Cite §8.168 C2 and §8.180 C1"; settlement applied.
+27	responsibility	S	C189 SETTLEMENT W-07 wrote "(C188 X-2)" into C4 L58 area; W-09 cites "(§8.182 C1; C188 W-04)": settlement edits.
+27	severity	normal	Citation form only: the claim already rests on §8.168 C2's rule; no verdict, scope or status change.
+27	aspects	PI	Missed home defaults to PI.
+28	class	home misapplied or source narrowed	"Standing conferred by an act is the book's governance determination, the homonym the same line disclaims": the cited home (§8.93 C1) does not fit.
+28	reconstruction-miss class	home misapplied or source narrowed	Same-named reconstruction-miss class for a misapplied home of S0671's determination.
+28	locus	present but split or narrowed	The content is present but placed under a home that does not fit.
+28	location	claims	"§8.184 L51 (C3 header) and L52 (body)".
+28	consequence	home added or corrected	Correction re-homes to "§8.169 ... §8.185 C2", "not the standing an act confers".
+28	responsibility	S	C190 SETTLEMENT W-04 "new C3 bullet, header, title" and W-13 determination homonym: the C3 header was a settlement edit.
+28	severity	high	Settling changes a claim's home; a contradiction with §8.185 C2.
+28	aspects	PI; SU	Home misapplied defaults to PI and SU.
+29	class	other	Header and Ded "rest on S0067's 'I-5 enforced on 2 of 5'", which "L64 of the same claim withdraws".
+29	reconstruction-miss class	content misstated	"Map L386 says 'I-5 breached in practice', but the body shows breaches of the roles law RL"; L56 states S0067's overtaken reading.
+29	locus	stated wrongly	Source content stated wrongly in claim and map.
+29	location	claims	"§6.5 L54-57", claim C2 header and Ded.
+29	consequence	scope or qualifier	Settlement: header "may be only partly enforced, a possibility with no instance shown".
+29	responsibility	D	Claim text; origin not shown.
+29	severity	high	An unsupported generalisation: "No other instance of partial enforcement remains".
+29	aspects	DR; EV	DR: the Ded rests on a withdrawn premise; EV: map overstates ("I-5 breached").
+30	class	other	"No 'What does not hold' section" though the sections hold INVALID concepts.
+30	reconstruction-miss class	not a miss	Section form, not source content.
+30	locus	not a miss	Not a reconstruction miss.
+30	location	tail	The missing ".5"/".4" sections are tail parts.
+30	consequence	content added	Settlement: "new 'What does not hold' ... one entry per INVALID concept".
+30	responsibility	D	Section text; origin not shown.
+30	severity	normal	A form omission; the concepts' statuses already hold in the register.
+30	aspects	AE; EV	AE for house form ("section order"); EV for status ("INVALID concepts").
+31	class	dropped qualifier	"CON-0259's condition ... is dropped".
+31	reconstruction-miss class	not a miss	Restatement qualifier, not a reconstruction miss.
+31	locus	not a miss	Not a reconstruction miss.
+31	location	restatements only	Sites index, map, summary and ".1 L33"; register and body carry it.
+31	consequence	fidelity only	"condition added" at restatements.
+31	responsibility	D	Restatements; origin not shown.
+31	severity	normal	Qualifier missing at restatements whose concept carries it.
+31	aspects	EV	Dropped qualifier defaults to EV.
+32	class	dropped qualifier	Summary "drops ... the Src attribution ... and C2's premise ('in the kernel')".
+32	reconstruction-miss class	not a miss	Restatement label and premise, not a reconstruction miss.
+32	locus	not a miss	Not a reconstruction miss.
+32	location	restatements only	Site "08.SUMMARY block 1"; §8.23 C1, C2 carry them.
+32	consequence	fidelity only	Restoring at the summary what the claims carry.
+32	responsibility	D	Summary; origin not shown.
+32	severity	normal	Restatement only.
+32	aspects	EV	Dropped label/qualifier defaults to EV.
+33	class	other	"Renumbering is safe only if every reference is updated" "contradicts the same bullet"; an implicit premise.
+33	reconstruction-miss class	not a miss	The book's own derivation, not source content.
+33	locus	not a miss	Not a reconstruction miss.
+33	location	claims	"§8.7 C2 Ded" (L45).
+33	consequence	scope or qualifier	Settlement: "only if every reference that binds by the number is updated (... a premise)".
+33	responsibility	D	Claim text; origin not shown.
+33	severity	high	A contradiction within a claim.
+33	aspects	DR	An implicit premise and a contradictory Ded: derivation.
+34	class	other	"Window administration ... and git commit hashes ... are in theory text".
+34	reconstruction-miss class	not a miss	Administration, not source content.
+34	locus	not a miss	Not a reconstruction miss.
+34	location	restatements only	Sites are "headers", status lines and a reference row; no claim body is cited.
+34	consequence	fidelity only	"window and status lines reduced"; no theory change.
+34	responsibility	D	Section headers; origin not shown.
+34	severity	normal	Wording/administration alone.
+34	aspects	AE	Administrative execution.
+35	class	other	Pointer "(C10's W-04 correction …) does not resolve".
+35	reconstruction-miss class	not a miss	A pointer, not source content.
+35	locus	not a miss	Not a reconstruction miss.
+35	location	anchors or quotations	The only defect is an internal pointer (anchor).
+35	consequence	fidelity only	Pointer re-aimed; no theory change.
+35	responsibility	D	Section text; origin not shown.
+35	severity	normal	A wrong anchor (A6 normal example).
+35	aspects	EV	Anchor fidelity is EV.
+36	class	other	"Contradiction between claims of one section": "well founded" needs the "iff" reading; the lost item is that condition.
+36	reconstruction-miss class	not a miss	Inconsistency of the book's claims, not source content.
+36	locus	not a miss	Not a reconstruction miss.
+36	location	claims	"8.187 C3 (header L44; L45)".
+36	consequence	scope or qualifier	Settlement: "'well founded' only under the sufficiency reading".
+36	responsibility	D	Claim text; origin not shown.
+36	severity	high	A contradiction between claims.
+36	aspects	DR	"C2's [Ded] (b) shows ... no evidence establishes readiness": derivation.
+37	class	other	"empty role", non-W8 values, untagged headings: role-tag defects.
+37	reconstruction-miss class	not a miss	Role tagging.
+37	locus	not a miss	Not a reconstruction miss.
+37	location	role tags	Site "Register roles; claim headings".
+37	consequence	none	Settlement changes the "register role column" only.
+37	responsibility	D	Register roles; origin not shown.
+37	severity	normal	Tags alone.
+37	aspects	PI	Role tags default to PI.
+38	class	other	"The [Ded]'s premises are thinned": the product-form assumption, a premise outside the closed qualifier set.
+38	reconstruction-miss class	not a miss	Premises of the book's [Ded] in restatements, not source content.
+38	locus	not a miss	Not a reconstruction miss.
+38	location	claims	Sites include "C4 header L66", a claim header.
+38	consequence	scope or qualifier	Settlement: "product form added at every restatement" restricts where the [Ded] holds.
+38	responsibility	D	C191 SETTLEMENT W-09 amended only the body premise; the thinner header and restatements predate it; origin not shown otherwise.
+38	severity	high	The header states the result without its assumption, an unsupported generalisation.
+38	aspects	EV; DR	EV for the qualifier at restatements; DR for the [Ded]'s premises ("assumptions, not given").
+40	class	dropped qualifier	"'the release was legitimate' is stated as fact": the Src attribution ("Governance's word") and "basis not shown" are missing.
+40	reconstruction-miss class	not a miss	Attribution, not a reconstruction miss.
+40	locus	not a miss	Not a reconstruction miss.
+40	location	claims	"§8.15 C2 L41".
+40	consequence	scope or qualifier	Settlement: "Governance calls the release legitimate (...; its basis not shown, A-12)".
+40	responsibility	S	CONSOLIDATION-S0101-S0130 SETTLEMENT "A-12 ... §8.16 C2: 'a recorder's release, basis not shown'" edited §8.16 C2 and left §8.15 C2 stale.
+40	severity	high	A label dropped from a claim whose scope it restricts.
+40	aspects	EV	Dropped qualifier defaults to EV.
+41	class	other	"Role tag inconsistent": the Nexus example tagged differently in C1 and C3.
+41	reconstruction-miss class	not a miss	Role tagging.
+41	locus	not a miss	Not a reconstruction miss.
+41	location	role tags	Defect is in the role tags of "8.187 C3 header L44".
+41	consequence	none	Settlement changes the roles only.
+41	responsibility	D	Draft tag; origin not shown.
+41	severity	normal	A tag alone.
+41	aspects	PI	Role tags default to PI.
+42	class	dropped qualifier	Index "drops 'unless the interface is declared'"; map drops "a sketch" and a condition.
+42	reconstruction-miss class	not a miss	Restatement qualifiers.
+42	locus	not a miss	Not a reconstruction miss.
+42	location	restatements only	Sites "06.00 L11; map L78"; §6.1 L29, L34 carry them.
+42	consequence	fidelity only	Restoring at restatements what the claim carries.
+42	responsibility	D	Index and map; origin not shown.
+42	severity	normal	Qualifiers missing at restatements.
+42	aspects	EV	Dropped qualifier defaults to EV.
+43	class	missed home	Map clause lacks "a divergence for the class (U2) and ... for standing (§8.143 C1)" that §8.180 C4's header carries: the home's qualification.
+43	reconstruction-miss class	not a miss	Missed home.
+43	locus	not a miss	Not a reconstruction miss.
+43	location	restatements only	Site "THEORY-MAP L354".
+43	consequence	fidelity only	Restoring at the map what the claim header carries.
+43	responsibility	S	C186 SETTLEMENT W-01: "Title, header, .1, index, map ... restated": the map line was a settlement edit.
+43	severity	normal	Restatement only; the claim carries it.
+43	aspects	PI	Missed home defaults to PI.
+44	class	dropped qualifier	Index "drops 'silently'".
+44	reconstruction-miss class	not a miss	Restatement qualifier.
+44	locus	not a miss	Not a reconstruction miss.
+44	location	restatements only	Site "index L33"; C3 L51 carries it.
+44	consequence	fidelity only	"'silently' added" at the index and summary.
+44	responsibility	D	Index row; origin not shown.
+44	severity	normal	Qualifier missing at a restatement whose claim carries it.
+44	aspects	EV	Dropped qualifier defaults to EV.
+45	class	other	The [Ded] concludes "without stating the definition of error ... as a premise".
+45	reconstruction-miss class	not a miss	The book's derivation, not source content.
+45	locus	not a miss	Not a reconstruction miss.
+45	location	claims	"§8.183 C4 L64 [Ded]".
+45	consequence	fidelity only	Premise (iv) restates C2 (iii)'s definition already in the claim set; no theory change.
+45	responsibility	S	C189 SETTLEMENT W-11 added this [Ded] ("error only through wrong facts or a non-monotone closure").
+45	severity	normal	The definition stands in C2 (iii); making it explicit changes no verdict, scope or status.
+45	aspects	DR	A premise of a [Ded]: derivation.
+46	class	other	A source tension "Missing from the reconstruction": (A)'s tag against (B)'s treatment.
+46	reconstruction-miss class	relationship missed	A link between the source's parts ("(A) tags ... while (B) treats it") is absent.
+46	locus	missing from both	"Missing from the reconstruction" and not in the claims.
+46	location	reconstruction or coverage	Site "§8.183.2 (A)".
+46	consequence	content added	This finding's part of the settlement: "the tension recorded" (the lineage part belongs to the companion finding).
+46	responsibility	D	Draft reconstruction; origin not shown.
+46	severity	normal	A reconstruction tension; it "weakens" evidence but changes no claim's verdict here.
+46	aspects	RA	A connection between parts missed.
+47	class	dropped qualifier	Index drops "for one assignment, going forward" and "as the source treats it; Hyp as a general rule".
+47	reconstruction-miss class	not a miss	Restatement qualifiers.
+47	locus	not a miss	Not a reconstruction miss.
+47	location	restatements only	Site "index L28 (§8.12)"; C1 and C7 carry them.
+47	consequence	fidelity only	Restoring at the index what the claims carry.
+47	responsibility	D	Index row; origin not shown.
+47	severity	normal	Qualifiers missing at a restatement.
+47	aspects	EV	Dropped qualifier defaults to EV.
+48	class	home misapplied or source narrowed	"a homonym taken as a home": §8.28 C1's sense does not fit S0361's implementation sense.
+48	reconstruction-miss class	home misapplied or source narrowed	Same-named class: S0361's content homed under a misfitting home.
+48	locus	present but split or narrowed	Content present but under the wrong home.
+48	location	claims	"§8.158 C1 L35".
+48	consequence	none	"carried to a later rotation, not edited now": nothing changed.
+48	responsibility	D	Claim text; origin not shown.
+48	severity	high	Settling would re-home a claim (A6 normal test fails).
+48	aspects	PI; SU	Home misapplied defaults to PI and SU.
+49	class	dropped qualifier	Plain language "is ... CON-0239" where C1 restated it "as an analogy only": the label "an analogy" lost.
+49	reconstruction-miss class	not a miss	Restatement label.
+49	locus	not a miss	Not a reconstruction miss.
+49	location	restatements only	Site "§8.24.1 L35", the plain-language item.
+49	consequence	fidelity only	"an analogy (W-05)" restored at the restatement.
+49	responsibility	D	Plain-language text; origin not shown in the granted records.
+49	severity	normal	Restatement only.
+49	aspects	EV	Dropped qualifier defaults to EV.
+50	class	dropped qualifier	"the unscoped 'not detected' that §8.18.4 L237 withdrew. Part B: outside".
+50	reconstruction-miss class	not a miss	Restatement scope.
+50	locus	not a miss	Not a reconstruction miss.
+50	location	restatements only	Site "§8.18.1 L27", plain language; C20 carries the scope.
+50	consequence	fidelity only	Scope restored at the restatement.
+50	responsibility	D	Plain-language text; origin not shown.
+50	severity	normal	Restatement only.
+50	aspects	EV	Dropped qualifier defaults to EV.
+51	class	dropped qualifier	"restates S0112 ... without attribution, so it sits outside 'in the registrar's reading'. Part B: outside".
+51	reconstruction-miss class	not a miss	Attribution/scope.
+51	locus	not a miss	Not a reconstruction miss.
+51	location	claims	"§8.14 C1 L29".
+51	consequence	scope or qualifier	"In the same reading, ..." added.
+51	responsibility	D	Claim text; origin not shown.
+51	severity	high	Reading-scope dropped from a claim.
+51	aspects	EV	Dropped qualifier defaults to EV.
+52	class	other	Anchors off ("L236 → L235; L413 → L409").
+52	reconstruction-miss class	not a miss	Anchor defect.
+52	locus	not a miss	Not a reconstruction miss.
+52	location	anchors or quotations	The only defect is an anchor.
+52	consequence	fidelity only	"anchors corrected".
+52	responsibility	D	Draft anchors; origin not shown.
+52	severity	normal	A wrong anchor (A6 normal example).
+52	aspects	EV	Anchor fidelity is EV.
+53	class	dropped qualifier	Drops "B-07's deontic qualifier: 'not to be presumed general'".
+53	reconstruction-miss class	not a miss	Restatement qualifier.
+53	locus	not a miss	Not a reconstruction miss.
+53	location	restatements only	Sites "index L31; register CON-0215 term"; §8.15 C1 header carries it.
+53	consequence	fidelity only	Qualifier restored at restatements.
+53	responsibility	D	Index and register term; origin not shown.
+53	severity	normal	Restatement only.
+53	aspects	EV	Dropped qualifier defaults to EV.
+54	class	overstated lineage	"Lineage stated more strongly than shown".
+54	reconstruction-miss class	not a miss	Overstated lineage is not a reconstruction miss.
+54	locus	not a miss	Not a reconstruction miss.
+54	location	restatements only	Sites are header lineage lines ("§8.20 L8; §8.23 L12; ..."), no claim body cited.
+54	consequence	lineage or standing	"each lineage line states its basis".
+54	responsibility	D	Section header text; origin not shown.
+54	severity	high	Unsupported lineage generalisations ("independent reviews") bear on evidential weight of five sections.
+54	aspects	EV	Overstated lineage defaults to EV.
+55	class	other	Text in the wrong column; "pointers are stale"; Ch. 0 tracking not named.
+55	reconstruction-miss class	not a miss	Record defect.
+55	locus	not a miss	Not a reconstruction miss.
+55	location	records	Site "ch. 4 TODO T4-07 L15".
+55	consequence	none	Record rewritten ("T4-07 rewritten").
+55	responsibility	S	C186 SETTLEMENT W-14: "T4-07 updated": the update text came from that settlement's edit.
+55	severity	normal	A record alone.
+55	aspects	AE	Records default to AE.
+56	class	missed home	"carries no divergences" of §8.143 C1: home's qualification dropped.
+56	reconstruction-miss class	not a miss	Missed home.
+56	locus	not a miss	Not a reconstruction miss.
+56	location	claims	"L29 (C1 header)" and "L39 (C1 body)".
+56	consequence	scope or qualifier	"the divergences added at all three".
+56	responsibility	D	Claim text of §8.176; origin not shown.
+56	severity	high	Scope of the claim's agreement changes (A6 normal fails).
+56	aspects	PI	Missed home defaults to PI.
+57	class	missed home	"The home holds ... a divergence for the class (U2)": dropped.
+57	reconstruction-miss class	not a miss	Missed home.
+57	locus	not a miss	Not a reconstruction miss.
+57	location	claims	"§8.180 C3 L58".
+57	consequence	scope or qualifier	"Carry the divergence": applied.
+57	responsibility	D	Claim text; origin not shown.
+57	severity	high	Claim scope changes.
+57	aspects	PI	Missed home defaults to PI.
+58	class	other	"'ten cases' ... but §8.8 C2 reads 'Nine cases'": a stale count.
+58	reconstruction-miss class	not a miss	A count at the map.
+58	locus	not a miss	Not a reconstruction miss.
+58	location	restatements only	Site "Map L425".
+58	consequence	false statement corrected or withdrawn	"ten" was false; corrected to "nine cases".
+58	responsibility	S	08.99 change log row "§8.8 | (entry 46), re-tallied at the settlement": the settlement re-tallied and left the map line stale.
+58	severity	normal	A count at a map line; settling changes no claim.
+58	aspects	AE	A tally carried over: administrative execution.
+59	class	other	"No role marks"; statements stale against A-01 and A-09; header "Unchecked".
+59	reconstruction-miss class	not a miss	Restatement and tags.
+59	locus	not a miss	Not a reconstruction miss.
+59	location	restatements only	Site "06.SUMMARY".
+59	consequence	fidelity only	Summary restated to the claims; roles marked; header updated.
+59	responsibility	D	Summary; origin not shown.
+59	severity	normal	Restatement and tags only.
+59	aspects	PI; EV	PI for "No role marks"; EV for stale statements ("carry A-01 and A-09").
+60	class	dropped qualifier	(a) "Mutation supplies the detection half" lacks "not shown (W-07)"; (b) "omits the gate on moves".
+60	reconstruction-miss class	not a miss	Claim header qualifiers.
+60	locus	not a miss	Not a reconstruction miss.
+60	location	claims	"§8.20 C15 header; C1 header".
+60	consequence	scope or qualifier	"once shown at grade 2, not shown"; "any removal or move".
+60	responsibility	D	Claim headers; origin not shown.
+60	severity	high	Claim headers state more than the bodies.
+60	aspects	EV	Dropped qualifier defaults to EV.
+61	class	dropped qualifier	Drops "'in part'", "in form", "matches only for zero evidence".
+61	reconstruction-miss class	not a miss	Restatement qualifiers.
+61	locus	not a miss	Not a reconstruction miss.
+61	location	restatements only	Sites "index L200; THEORY-MAP L359"; C3 L58 carries them.
+61	consequence	fidelity only	Restoring at restatements what C3 carries.
+61	responsibility	D	Index and map; origin not shown.
+61	severity	normal	Restatement only.
+61	aspects	EV	Dropped qualifier defaults to EV.
+62	class	dropped qualifier	The row lacks "(dispatch record; not verified)" that the row above carries.
+62	reconstruction-miss class	not a miss	Record caveat.
+62	locus	not a miss	Not a reconstruction miss.
+62	location	records	Site "BOOK-OUTLINE L221", a rotation record row.
+62	consequence	none	Record caveat added.
+62	responsibility	R	A record row; origin not shown.
+62	severity	normal	A record alone.
+62	aspects	AE; EV	Records default to AE; EV for "not verified".
+63	class	missed home	Header "carries no divergences. The body (L56) carries them".
+63	reconstruction-miss class	not a miss	Missed home.
+63	locus	not a miss	Not a reconstruction miss.
+63	location	claims	"§8.154 L51 (C2 header)".
+63	consequence	scope or qualifier	Divergences appended to the header.
+63	responsibility	D	Claim header; origin not shown.
+63	severity	high	The header's scope of agreement changes.
+63	aspects	PI	Missed home defaults to PI.
+64	class	other	An asymmetric test ("By the same test E_{≤t} is also absent ... Yet it is kept") and "fails" too strong.
+64	reconstruction-miss class	not a miss	The book's reasoning over the source's tuples, not source content misstated.
+64	locus	not a miss	Not a reconstruction miss.
+64	location	claims	"C3 L57" and .6.
+64	consequence	false statement corrected or withdrawn	"Change 'fails' to 'is not shown to hold'": a conclusion withdrawn to not shown.
+64	responsibility	S	C192 SETTLEMENT W-04 wrote "the sufficiency claim fails by its own tables".
+64	severity	high	An unsupported conclusion in a claim.
+64	aspects	DR	Reasoning ("By the same test").
+65	class	dropped qualifier	"drops 'relative to the regimes listed'".
+65	reconstruction-miss class	not a miss	Restatement qualifier.
+65	locus	not a miss	Not a reconstruction miss.
+65	location	restatements only	Site "08.SUMMARY block 13, L377".
+65	consequence	fidelity only	Restatement marker.
+65	responsibility	D	Summary; origin not shown.
+65	severity	normal	Restatement only.
+65	aspects	EV	Dropped qualifier defaults to EV.
+66	class	other	"no group line for windows C19-C24"; "34 of the 43 concepts ... appear on no map line".
+66	reconstruction-miss class	not a miss	Map coverage, not source content.
+66	locus	not a miss	Not a reconstruction miss.
+66	location	restatements only	Site "THEORY-MAP".
+66	consequence	fidelity only	Map lines added restating settled sections; no theory change.
+66	responsibility	D	Map; origin not shown.
+66	severity	normal	Restatement only.
+66	aspects	PI	Mapping (map lines) is PI.
+67	class	other	"The pointer is stale; no content is missing".
+67	reconstruction-miss class	not a miss	Pointer only.
+67	locus	not a miss	Not a reconstruction miss.
+67	location	anchors or quotations	The only defect is a line pointer ("THEORY-MAP L488").
+67	consequence	fidelity only	"pointers cited by content".
+67	responsibility	O	"now at map L496, L509, L511 (+8, after C190-C193 window lines)": right when written, outdated by later settlements' map lines in the same span.
+67	severity	normal	A wrong anchor.
+67	aspects	EV	Anchor fidelity is EV.
+68	class	dropped qualifier	"generalises the ban on both directions"; only M4 bars both. "Part B: outside".
+68	reconstruction-miss class	not a miss	Restatement scope.
+68	locus	not a miss	Not a reconstruction miss.
+68	location	restatements only	Site "§8.15.1 L26", plain language; C9 holds the scope.
+68	consequence	fidelity only	Scope restored at the plain-language item.
+68	responsibility	D	Plain-language text; origin not shown.
+68	severity	normal	Restatement only.
+68	aspects	EV	Dropped qualifier defaults to EV.
+69	class	other	"Omission": a cross-source contradiction on equivalence "the book records only the 'regime' homonym".
+69	reconstruction-miss class	relationship missed	A link (contradiction) between source parts is absent.
+69	locus	missing from both	Not in the reconstruction's tensions or the claims.
+69	location	reconstruction or coverage	"§8.186 tensions (i)-(x) and §8.187 'Across' omit this".
+69	consequence	content added	"tension recorded at both sites".
+69	responsibility	D	Draft reconstruction; origin not shown.
+69	severity	normal	A recorded tension; no claim verdict changes.
+69	aspects	RA; SU	RA for the missed connection; SU since "the C193 W2 inventory item 6 lists it".
+70	class	other	Pointer "T1-50 is ... a different question".
+70	reconstruction-miss class	not a miss	Open-question routing.
+70	locus	not a miss	Not a reconstruction miss.
+70	location	tail	Site "§6.3.4", a tail part.
+70	consequence	home added or corrected	"pointer to §1.11 (S0034 L174)": re-pointed.
+70	responsibility	D	Section text; origin not shown.
+70	severity	normal	A pointer; no claim's verdict, scope or status changes.
+70	aspects	PI	Open-question routing is PI.
+71	class	dropped qualifier	"CON-0241 loses its scope".
+71	reconstruction-miss class	not a miss	Restatement scope.
+71	locus	not a miss	Not a reconstruction miss.
+71	location	restatements only	Sites "index L34; THEORY-MAP L189"; C3 header carries it.
+71	consequence	fidelity only	"scope added to both".
+71	responsibility	D	Index and map; origin not shown.
+71	severity	normal	Restatement only.
+71	aspects	EV	Dropped qualifier defaults to EV.
+72	class	dropped qualifier	§8.143 C1 settled "in form for Req's answers"; §8.182 "states only 'in direction'".
+72	reconstruction-miss class	not a miss	Home qualification.
+72	locus	not a miss	Not a reconstruction miss.
+72	location	claims	"§8.182 C1, C2" (L44, C2 header).
+72	consequence	verdict changed	Verdict word changed from "in direction" to "in form for Req's answers only".
+72	responsibility	S	C188 SETTLEMENT W-03: "A refinement, in direction ... title, C2, index, map": the settlement wrote "in direction".
+72	severity	high	A claim's verdict against its home changes.
+72	aspects	EV; PI	EV for the qualifier; PI for the home relation ("Integration to rule").
+73	class	other	Body widens scope: "for truth and" where "S0684 L194 speaks only of reasoning systems". "Part B outside".
+73	reconstruction-miss class	not a miss	Agreement scope against a home, not source content carried wrongly into the reconstruction.
+73	locus	not a miss	Not a reconstruction miss.
+73	location	claims	"8.187 C2 body L41".
+73	consequence	scope or qualifier	"'for truth and' deleted".
+73	responsibility	D	Claim text; origin not shown.
+73	severity	high	An unsupported generalisation in a claim body.
+73	aspects	EV; SU	EV for the scope; SU for "S0684 L194 speaks only of reasoning systems".
+74	class	dropped qualifier	"drop C7's scope, 'enforcement by blocking'".
+74	reconstruction-miss class	not a miss	Restatement scope.
+74	locus	not a miss	Not a reconstruction miss.
+74	location	restatements only	Sites "Map L182; 06.SUMMARY §6.4".
+74	consequence	fidelity only	Scope restored at restatements.
+74	responsibility	D	Map and summary; origin not shown.
+74	severity	normal	Restatement only.
+74	aspects	EV	Dropped qualifier defaults to EV.
+75	class	overstated lineage	"One conversation, the same adviser line" stated as fact where the settled form is "not shown independent; a presumption".
+75	reconstruction-miss class	not a miss	Lineage.
+75	locus	not a miss	Not a reconstruction miss.
+75	location	reconstruction or coverage	The "Across" parts of the .2 reconstructions.
+75	consequence	lineage or standing	"Across reads '(lineage: C1)' only".
+75	responsibility	D	Draft Across text; origin not shown.
+75	severity	normal	The Lineage bullets carry the settled form; no claim's standing changes.
+75	aspects	EV	Overstated lineage defaults to EV.
+76	class	dropped qualifier	"drops 'for truth and for choosing a theory of knowledge'": the agreement's scope.
+76	reconstruction-miss class	not a miss	Restatement scope.
+76	locus	not a miss	Not a reconstruction miss.
+76	location	restatements only	Sites "index L199; map L358"; header L66 carries it.
+76	consequence	fidelity only	Scope added at restatements.
+76	responsibility	S	C190 SETTLEMENT W-03 carried the divergences "in the index and map": those lines were settlement edits without the scope.
+76	severity	normal	Restatement only.
+76	aspects	EV	Dropped qualifier defaults to EV.
+77	class	other	"The role is empty".
+77	reconstruction-miss class	not a miss	Role tagging.
+77	locus	not a miss	Not a reconstruction miss.
+77	location	role tags	Site "register CON-0242 role".
+77	consequence	none	Role assigned; a tag.
+77	responsibility	D	Register role; origin not shown.
+77	severity	normal	A tag alone.
+77	aspects	PI	Role tags default to PI.
+78	class	dropped qualifier	"CON-0251's premise ('no shared order source') is dropped".
+78	reconstruction-miss class	not a miss	Claim header qualifier.
+78	locus	not a miss	Not a reconstruction miss.
+78	location	claims	"§8.20 C2 header" is claim text (also map, summary).
+78	consequence	scope or qualifier	"'given no shared order source' added".
+78	responsibility	D	Claim header; origin not shown.
+78	severity	high	Condition dropped from a claim header whose scope it restricts.
+78	aspects	EV	Dropped qualifier defaults to EV.
+79	class	other	S0656's richer-substrate hypothesis "Not recorded".
+79	reconstruction-miss class	relationship missed	"It restates S0652 L940-948 ... reaching the topic of §8.178": the link is absent.
+79	locus	missing from both	Not recorded in the reconstruction or claims.
+79	location	claims	Site "§8.181 C3 / .4"; the bullet is added to C3.
+79	consequence	content added	"richer-substrate bullet added".
+79	responsibility	D	Draft text; origin not shown.
+79	severity	normal	A restatement within the line; no verdict changes.
+79	aspects	SU; RA	SU: source content not extracted; RA: its relation to S0652 missed.
+80	class	overstated lineage	"'S0098: a second line' ... overstate the lineage".
+80	reconstruction-miss class	not a miss	Lineage.
+80	locus	not a miss	Not a reconstruction miss.
+80	location	claims	Includes "C8 L77", a claim body.
+80	consequence	lineage or standing	"not shown independent (a presumption of shared lineage)".
+80	responsibility	D	Section text; origin not shown.
+80	severity	high	Unsupported lineage claim in a claim body.
+80	aspects	EV	Overstated lineage defaults to EV.
+81	class	other	"a divergence in method in part" "names no part that is not one": an unsupported partial verdict.
+81	reconstruction-miss class	not a miss	Verdict against a home.
+81	locus	not a miss	Not a reconstruction miss.
+81	location	claims	"§8.185 C3" header and L50.
+81	consequence	verdict changed	"'in part' dropped": verdict changed from divergence in part to divergence.
+81	responsibility	S	C191 SETTLEMENT W-02 wrote "a divergence in method in part, as §8.181 C2".
+81	severity	high	A claim's verdict changes.
+81	aspects	PI	Verdict against a home (§8.181 C2) is placement.
+82	class	other	"Window administration in the sections".
+82	reconstruction-miss class	not a miss	Administration.
+82	locus	not a miss	Not a reconstruction miss.
+82	location	claims	Includes "§8.182 L45" Lineage bullet and "§8.183 L60" in claim C4.
+82	consequence	fidelity only	"headers reduced; text quoted in WINDOW-NOTES"; no theory change.
+82	responsibility	S	C186 SETTLEMENT W-17 "The header states the read as done (L1399-1897 compared, not re-read) and the batch-written stamps"; "(Added at settlement)" markers are settlement edits.
+82	severity	normal	Administration alone.
+82	aspects	AE	Administrative execution.
+83	class	other	Count "counts S0052, which its own reference row assigns to window C9"; "22 matches" not an error.
+83	reconstruction-miss class	not a miss	The book's count, not source content.
+83	locus	not a miss	Not a reconstruction miss.
+83	location	claims	"§8.5 C9" L65-70.
+83	consequence	false statement corrected or withdrawn	"22 matches" marked "not an error"; count corrected.
+83	responsibility	D	Claim text; origin not shown.
+83	severity	normal	A local count.
+83	aspects	SU	"a method-dependent count, not an error": reading of the source's count.
+84	class	dropped qualifier	"drops 'only' and §8.144 C2's header conditions".
+84	reconstruction-miss class	not a miss	Home qualifiers.
+84	locus	not a miss	Not a reconstruction miss.
+84	location	claims	"08.166 ... :54", claim C3.
+84	consequence	scope or qualifier	"in form for Req's answers only, given ...".
+84	responsibility	D	Claim text; origin not shown.
+84	severity	high	Scope qualifier dropped from a claim.
+84	aspects	EV	Dropped qualifier defaults to EV.
+85	class	other	"The note that these are homonyms appears only two sections later".
+85	reconstruction-miss class	not a miss	Sense note.
+85	locus	not a miss	Not a reconstruction miss.
+85	location	claims	"§8.15 C5 L65, L68".
+85	consequence	fidelity only	Note copied; no theory change.
+85	responsibility	D	Claim text; origin not shown.
+85	severity	normal	Wording/sense note alone.
+85	aspects	PI	Sense mapping of homonyms is PI.
+86	class	other	"anchors are not reproducible from the stated method".
+86	reconstruction-miss class	not a miss	Anchors.
+86	locus	not a miss	Not a reconstruction miss.
+86	location	anchors or quotations	The only defect is the S0675 anchors ("The content matches in every case").
+86	consequence	fidelity only	"extraction rule stated ...; no renumbering".
+86	responsibility	P	The anchors "follow an extraction of '541 paragraphs'": an extraction process produced the offset, not a judgement.
+86	severity	normal	Anchor issue only.
+86	aspects	EV; AE	EV for anchor fidelity; AE for the unstated extraction rule.
+87	class	other	"'Detects a missing act only if the act is referenced somewhere' is too strong. Counterexample".
+87	reconstruction-miss class	not a miss	The book's own claim.
+87	locus	not a miss	Not a reconstruction miss.
+87	location	claims	Site "§8.20 C15 / CON-0253".
+87	consequence	scope or qualifier	"... or required by a declared rule".
+87	responsibility	D	Claim and register; origin not shown.
+87	severity	high	An unsupported generalisation.
+87	aspects	DR	A counterexample: reasoning.
+88	class	other	The [Ded] "needs a premise": monotonicity and "every" minimal set.
+88	reconstruction-miss class	not a miss	The book's [Ded].
+88	locus	not a miss	Not a reconstruction miss.
+88	location	claims	"§8.181 C2 removal test [Ded] (L44)".
+88	consequence	scope or qualifier	"premise (4) ... monotone reconstructibility".
+88	responsibility	S	C187 SETTLEMENT W-01: "The removal test restated as a [Ded] with premises": the settlement wrote the [Ded].
+88	severity	high	Without the premise "removing X ... can fail while a smaller T ... succeeds": unsupported generalisation.
+88	aspects	DR	Premise of a derivation.
+89	class	other	"Stale duplication in the Lineage bullet".
+89	reconstruction-miss class	not a miss	Duplication.
+89	locus	not a miss	Not a reconstruction miss.
+89	location	claims	"8.184 C1 L31" Lineage bullet in claim C1.
+89	consequence	fidelity only	"duplicate removed".
+89	responsibility	S	"(carry text plus settlement text)"; C190 SETTLEMENT edited §8.184 (W-14 administration; Across).
+89	severity	normal	Wording alone.
+89	aspects	AE	Administrative execution.
+90	class	other	"Window administration beyond sources, date, claims and R3 notes".
+90	reconstruction-miss class	not a miss	Administration.
+90	locus	not a miss	Not a reconstruction miss.
+90	location	claims	Includes "§8.185 C3 L49", a claim body (tool note).
+90	consequence	fidelity only	"headers reduced to the house form".
+90	responsibility	D	Headers; origin not shown (the tallies are not traced in the granted records).
+90	severity	normal	Administration alone.
+90	aspects	AE	Administrative execution.
+91	class	missed home	"Header, row and map say only 'a divergence in method'" without the class/standing divergence of §8.180 C4.
+91	reconstruction-miss class	not a miss	Missed home.
+91	locus	not a miss	Not a reconstruction miss.
+91	location	claims	"§8.183 C1 header L28".
+91	consequence	scope or qualifier	Divergence added to header, row and map.
+91	responsibility	S	C189 SETTLEMENT W-01 wrote the "divergence in method" wording into C1's header, title, index and map.
+91	severity	high	The header's scope of agreement changes.
+91	aspects	PI	Missed home defaults to PI.
+92	class	other	"'cannot rewrite' clause is necessary only for a guarantee against an act that may rewrite"; counterexample.
+92	reconstruction-miss class	not a miss	The book's concept statement.
+92	locus	not a miss	Not a reconstruction miss.
+92	location	restatements only	Site "CON-0257", the register meaning; no claim text cited.
+92	consequence	scope or qualifier	"(for a guarantee against an act able to rewrite it)".
+92	responsibility	D	Register meaning; origin not shown.
+92	severity	high	An unsupported generalisation in a concept meaning.
+92	aspects	DR	A counterexample: reasoning.
+93	class	home misapplied or source narrowed	"the book's existing form of identifying a regime" while "§8.143 C1 holds the sources' 'regime' to be a homonym".
+93	reconstruction-miss class	home misapplied or source narrowed	Same-named class: the sources' "regime" mapped to a misfitting home.
+93	locus	present but split or narrowed	Present but misplaced under the wrong home.
+93	location	claims	"§8.182 C2 L39".
+93	consequence	home added or corrected	"which are not a regime (homonym, §8.143 C1)".
+93	responsibility	S	C188 SETTLEMENT W-02: "D's own rules identified by u (§8.168 C2)": the settlement wrote this text.
+93	severity	high	A claim's home relation changes.
+93	aspects	PI; SU	Home misapplied defaults to PI and SU.
+94	class	dropped qualifier	"'in form' is dropped at five sites".
+94	reconstruction-miss class	not a miss	Verdict qualifier.
+94	locus	not a miss	Not a reconstruction miss.
+94	location	claims	"§8.181 C3 header L50".
+94	consequence	verdict changed	Verdict word "is" changed to "in form" against §8.133 C2.
+94	responsibility	S	C187 SETTLEMENT W-11 "Title, C3 header, index, map: the ambiguous case": settlement-written wording.
+94	severity	high	A claim's verdict changes.
+94	aspects	EV	Dropped qualifier defaults to EV.
+96	class	dropped qualifier	"drops two qualifiers: 'where numbers are never reused (K6)' ... and 'within D'".
+96	reconstruction-miss class	not a miss	Restatement qualifiers.
+96	locus	not a miss	Not a reconstruction miss.
+96	location	restatements only	Site "register CON-0237 meaning"; §8.17 C5 L75 carries them.
+96	consequence	fidelity only	"the two qualifiers restored".
+96	responsibility	D	Register meaning; origin not shown.
+96	severity	normal	Restatement only.
+96	aspects	EV	Dropped qualifier defaults to EV.
+97	class	other	"Lineage sits in 'Across', which the checklist forbids" and cites homes; the readings are already qualified.
+97	reconstruction-miss class	not a miss	Form of lineage placement.
+97	locus	not a miss	Not a reconstruction miss.
+97	location	reconstruction or coverage	"Across" paragraphs in the .2 reconstructions.
+97	consequence	fidelity only	"lineage moved to the Lineage bullets", the reading unchanged.
+97	responsibility	S	C186 SETTLEMENT W-02: "lineage 'not shown independent of the S0526-S0645 line'; Across corrected": a settlement edit put it there.
+97	severity	normal	Form only.
+97	aspects	EV; AE	EV for lineage; AE for form ("which the checklist forbids").
+98	class	other	"(A)'s lineage ... is stated only in the header and in Across"; the Lineage bullet "covers (B)-(E) only".
+98	reconstruction-miss class	not a miss	Lineage placement and evidence.
+98	locus	not a miss	Not a reconstruction miss.
+98	location	claims	"§8.183 C1 header L28".
+98	consequence	lineage or standing	"(A) not shown independent, with L372".
+98	responsibility	S	C189 SETTLEMENT W-13 created "C1 (new Lineage bullet)" from Across.
+98	severity	normal	The evidence "support[s] dependence"; the reading is not overturned.
+98	aspects	EV	Lineage evidence is EV.
+99	class	other	"Inputs recorded in sections are not noted on the rows".
+99	reconstruction-miss class	not a miss	Record.
+99	locus	not a miss	Not a reconstruction miss.
+99	location	records	Site "TODO T8-07, T8-09 rows".
+99	consequence	none	"inputs appended to the evidence cells; status Open".
+99	responsibility	R	TODO rows are the Professor's records; origin not shown.
+99	severity	normal	A record alone.
+99	aspects	AE	Records default to AE.
+100	class	other	"This is a homonym, not a contradiction ... §8.28 C1 carries no sense note".
+100	reconstruction-miss class	not a miss	Sense note.
+100	locus	not a miss	Not a reconstruction miss.
+100	location	claims	"§8.28 C1" header (title, index, map too).
+100	consequence	fidelity only	"sense note"; "a homonym, not a conflict"; no theory change.
+100	responsibility	D	Claim text; origin not shown.
+100	severity	normal	Wording/sense note alone.
+100	aspects	SU; PI	SU: senses of "mechanism" in S0187 and S0361; PI: sense mapping.
+101	class	dropped qualifier	"(provisional)" stale and CON-0133 INVALID: wrong status labels count as the right ones missing.
+101	reconstruction-miss class	not a miss	Status labels.
+101	locus	not a miss	Not a reconstruction miss.
+101	location	restatements only	Sites "06.00 L15; 08.00 L19-25", index rows.
+101	consequence	home added or corrected	"record ≠ act = ARCH-INV-1": re-pointed to ARCH-INV-1.
+101	responsibility	S	08.99 row (consolidation S0478-S0502): "status tags §8.1-§8.3 ... (D-3: eight concepts VALIDATED)" left the 08.00 tags stale.
+101	severity	high	Leaves a wrong concept status (CON-0133 as a boundary) in the book.
+101	aspects	EV	Status labels are EV.
+102	class	missed home	"The home's qualification is dropped": §5.4 C2's "iff" form.
+102	reconstruction-miss class	not a miss	Missed home.
+102	locus	not a miss	Not a reconstruction miss.
+102	location	claims	"8.187 C2 (header L37; [Ded] L39)".
+102	consequence	home added or corrected	"C2 now names the iff form": the home's form corrected.
+102	responsibility	S	C193 SETTLEMENT W2-01: "the policy agreed in form with eligibility 'only if'": settlement-written text.
+102	severity	high	The claim's relation to its home and the [Ded]'s reading change.
+102	aspects	PI; DR	PI for the home; DR for "[Ded] restated under both readings".
+103	class	other	"Six omissions, each judged a minor loss of theory".
+103	reconstruction-miss class	unavailable	The item gives no content ("See §3"), so the miss class cannot be decided.
+103	locus	missing from both	Coverage omissions: missing from the reconstruction and claims.
+103	location	reconstruction or coverage	Site "Coverage".
+103	consequence	none	"recorded as coverage rows (TODO), no text edit".
+103	responsibility	D	Draft coverage; origin not shown.
+103	severity	normal	"each judged a minor loss".
+103	aspects	SU	Coverage omissions are extraction omissions.
+104	class	other	"'Consuming a record' where the source and C3 say 'consumes knowledge'".
+104	reconstruction-miss class	not a miss	Index wording.
+104	locus	not a miss	Not a reconstruction miss.
+104	location	restatements only	Site "index row 8.30".
+104	consequence	fidelity only	Wording aligned to C3.
+104	responsibility	D	Index row; origin not shown.
+104	severity	normal	Wording alone.
+104	aspects	EV	Restatement fidelity.
+105	class	other	Three wordings: sources conflated, a hedge dropped ("may produce"), and a plain-language contradiction.
+105	reconstruction-miss class	content misstated	"(a) 'Five sources may conflict' ... The source defines five sources ... then reuses I₁-I₄ as four example items".
+105	locus	stated wrongly	Source content stated wrongly in the reconstruction.
+105	location	reconstruction or coverage	Site "§8.182.2" (with .1 item 3).
+105	consequence	scope or qualifier	The hedge "may" restored applies first in the order.
+105	responsibility	D	Draft reconstruction; origin not shown for the whole (only part (c) follows C188 W-04's restatement).
+105	severity	normal	Reconstruction and plain-language wordings; no claim verdict changes.
+105	aspects	SU	"the source says 'may produce'": source understanding.
+106	class	other	"states the reading that its own note refutes (CON-0057 INVALID ...)".
+106	reconstruction-miss class	not a miss	The book's own claim.
+106	locus	not a miss	Not a reconstruction miss.
+106	location	claims	"§6.1 C4" header.
+106	consequence	false statement corrected or withdrawn	Header corrected to "neither necessary nor sufficient".
+106	responsibility	D	Claim header; origin not shown.
+106	severity	high	A contradiction and a wrong concept status in a claim.
+106	aspects	EV	"The claim carries no label" and status (INVALID).
+107	class	overstated lineage	"Two work items do not make two origins".
+107	reconstruction-miss class	not a miss	Lineage.
+107	locus	not a miss	Not a reconstruction miss.
+107	location	restatements only	Site "§8.17 lineage L9", a header lineage line.
+107	consequence	lineage or standing	"not shown independent (a presumption of shared lineage)".
+107	responsibility	D	Section header; origin not shown.
+107	severity	high	Unsupported independence claim affecting evidential weight.
+107	aspects	EV	Overstated lineage defaults to EV.
+108	class	other	"They collide with 'refusal' meaning no answer": an unmarked homonym.
+108	reconstruction-miss class	not a miss	Sense note.
+108	locus	not a miss	Not a reconstruction miss.
+108	location	claims	"§8.12 C1 L64" (and register meaning).
+108	consequence	fidelity only	Sense note added; no theory change.
+108	responsibility	D	Claim text; origin not shown.
+108	severity	normal	Wording alone.
+108	aspects	PI	Sense mapping is PI.
+109	class	missed home	Drops §8.178 C2's "a rival within the line": the home's qualification.
+109	reconstruction-miss class	not a miss	Missed home.
+109	locus	not a miss	Not a reconstruction miss.
+109	location	restatements only	Sites "index L199; map L358"; "header L29 ... carry it".
+109	consequence	fidelity only	Restoring at restatements what the claim carries.
+109	responsibility	S	C189 SETTLEMENT W-03: "R3 to §8.184 C1 (L29, L33) and its index row and map line": settlement-ordered edit.
+109	severity	normal	Restatement only.
+109	aspects	PI	Missed home defaults to PI.
+110	class	missed home	"The book already holds the home for conflicting evidence on one item ... 'contested' 0 times".
+110	reconstruction-miss class	not a miss	Missed home.
+110	locus	not a miss	Not a reconstruction miss.
+110	location	claims	"§8.182 C1" header, L29; "§8.183 C4" L66.
+110	consequence	home added or corrected	"contested class" added as home.
+110	responsibility	S	C189 SETTLEMENT W-08: "§8.35 C4 (i-a) as narrowed at C43 carried at the closure and at 'what is a fact'".
+110	severity	high	Settling adds a home to claims.
+110	aspects	PI	Missed home defaults to PI.
+111	class	other	"Forward uses not noted".
+111	reconstruction-miss class	not a miss	Section order notes.
+111	locus	not a miss	Not a reconstruction miss.
+111	location	restatements only	The notes belong in the index files 06.00 and 08.00.
+111	consequence	fidelity only	Forward-use notes; no theory change.
+111	responsibility	D	Index text; origin not shown.
+111	severity	normal	Local.
+111	aspects	PI	Placement (order of sections).
+112	class	other	The [Ded] "lacks a premise"; "Premise (1) quotes the definition only in part".
+112	reconstruction-miss class	not a miss	The book's derivation premise.
+112	locus	not a miss	Not a reconstruction miss.
+112	location	claims	"§8.186" C4 [Ded] L70.
+112	consequence	scope or qualifier	Premise (3) "relevant states fixed by D"; "the rival reading is trivial".
+112	responsibility	S	C192 SETTLEMENT W-01: "The [Ded] restated" with a premise: settlement-written.
+112	severity	high	"not trivial" holds only under one reading: unsupported generalisation.
+112	aspects	DR; SU	DR for the premise; SU for "quotes the definition only in part".
+113	class	other	"three kinds of duplication" where "C3 says 'two variables, not three kinds', and CON-0106 is INVALID".
+113	reconstruction-miss class	not a miss	Index restatement.
+113	locus	not a miss	Not a reconstruction miss.
+113	location	restatements only	Site "08.00 L18".
+113	consequence	home added or corrected	Re-pointed to "(CON-0164; three kinds INVALID, CON-0106)".
+113	responsibility	S	08.99 row (consolidation S0478-S0502) lists "08.00 L18 (A-11)": that settlement edited this row.
+113	severity	high	States an INVALID concept as current: wrong concept status.
+113	aspects	EV	Status.
+114	class	missed home	"The closer homes are CON-0132 and §8.40 C3".
+114	reconstruction-miss class	not a miss	Missed home.
+114	locus	not a miss	Not a reconstruction miss.
+114	location	claims	"§8.30 C3 L56".
+114	consequence	home added or corrected	"closest homes CON-0132 and §8.40 C3".
+114	responsibility	D	Claim text; origin not shown.
+114	severity	high	A claim's home changes.
+114	aspects	PI	Missed home defaults to PI.
+115	class	other	"The anchor ... does not cover designations".
+115	reconstruction-miss class	not a miss	Anchor.
+115	locus	not a miss	Not a reconstruction miss.
+115	location	anchors or quotations	Only an anchor.
+115	consequence	fidelity only	Anchor corrected.
+115	responsibility	D	Origin not shown.
+115	severity	normal	A wrong anchor.
+115	aspects	EV	Anchor fidelity.
+116	class	dropped qualifier	"The home agrees 'in form for identity and D's fields'" and the claim lacks it.
+116	reconstruction-miss class	not a miss	Home qualifier.
+116	locus	not a miss	Not a reconstruction miss.
+116	location	claims	"§8.181 C1 L29".
+116	consequence	scope or qualifier	"qualifier 'for identity and D's fields only'".
+116	responsibility	D	Claim text; origin not shown (C187 W-04 accepted the qualifier; the records do not show L29's origin).
+116	severity	high	A scope qualifier missing from a claim.
+116	aspects	EV	Dropped qualifier defaults to EV.
+117	class	other	Wording "refuted in §8.9.4 ... persists in these four places".
+117	reconstruction-miss class	not a miss	Stale restatement of the book's result.
+117	locus	not a miss	Not a reconstruction miss.
+117	location	restatements only	Index row, register term, outline and an open question; no claim text cited.
+117	consequence	false statement corrected or withdrawn	Refuted wording replaced with "an act of a third authority".
+117	responsibility	D	Restatements; origin not shown.
+117	severity	high	A refuted statement persisting contradicts §8.9.4.
+117	aspects	EV	Restatement fidelity to a refuted result.
+118	class	other	The [Ded] "needs a premise that is not listed".
+118	reconstruction-miss class	not a miss	Derivation premise.
+118	locus	not a miss	Not a reconstruction miss.
+118	location	claims	"§8.185 C4" [Ded] L72.
+118	consequence	scope or qualifier	Premise (4) "consistent = not excluded".
+118	responsibility	D	Origin not shown (C191 W-09 amended premise (2), not this one).
+118	severity	high	"Under the rival reading both give 'all states'": the conclusion depends on the premise.
+118	aspects	DR	Derivation.
+119	class	overstated lineage	"Lineage is stated as fact where the settled form is 'not shown independent'".
+119	reconstruction-miss class	not a miss	Lineage.
+119	locus	not a miss	Not a reconstruction miss.
+119	location	claims	"§8.180 C2 header" and "C4 L69".
+119	consequence	lineage or standing	Settled lineage form applied.
+119	responsibility	D	Claim text; origin not shown.
+119	severity	high	Lineage overstated in a claim header.
+119	aspects	EV	Overstated lineage defaults to EV.
+120	class	dropped qualifier	"the 'only for truth …' scope does not" travel.
+120	reconstruction-miss class	not a miss	Restatement scope.
+120	locus	not a miss	Not a reconstruction miss.
+120	location	restatements only	Sites "Row 197; map L356"; "The header ... say[s]" it.
+120	consequence	fidelity only	Scope added at restatements.
+120	responsibility	S	C188 SETTLEMENT W-01 carried the divergence in the "index row and map line": those lines were settlement edits without the scope.
+120	severity	normal	Restatement only.
+120	aspects	EV	Dropped qualifier defaults to EV.
+121	class	other	"The pointer 'T1-16, open' names ... unrelated" row.
+121	reconstruction-miss class	not a miss	Pointer and open question.
+121	locus	not a miss	Not a reconstruction miss.
+121	location	claims	"§8.13 C3 L60".
+121	consequence	home added or corrected	"pointer replaced by §9.13 L142": re-pointed.
+121	responsibility	D	Origin not shown.
+121	severity	normal	The open question stays open; no claim verdict, scope or status changes.
+121	aspects	PI	Open-question routing.
+122	class	missed home	"Settled homes missed. §8.148 C1 ... §8.135 C1 ... CON-0221".
+122	reconstruction-miss class	not a miss	Missed home.
+122	locus	not a miss	Not a reconstruction miss.
+122	location	claims	"§8.185 C3 L58" and "§8.187 C1 L31".
+122	consequence	home added or corrected	"homes added".
+122	responsibility	D	Origin not shown.
+122	severity	high	Homes added to claims.
+122	aspects	PI	Missed home defaults to PI.
+123	class	other	"the criterion is not a partition. Not stated".
+123	reconstruction-miss class	not a miss	The book's own criterion.
+123	locus	not a miss	Not a reconstruction miss.
+123	location	claims	"§6.4 C4".
+123	consequence	scope or qualifier	"Not a partition (Ded)" added to the Limit.
+123	responsibility	D	Origin not shown.
+123	severity	high	Settling changes the claim's stated limit.
+123	aspects	DR	"Responsibilities with one lifecycle but two owners ... fall under neither": reasoning.
+124	class	dropped qualifier	"Since C H2 this is a fork: rejected under reading (i)".
+124	reconstruction-miss class	not a miss	Restatement scope.
+124	locus	not a miss	Not a reconstruction miss.
+124	location	restatements only	Site "THEORY-MAP L450".
+124	consequence	fidelity only	Map brought to the claims' fork.
+124	responsibility	D	Map; origin not shown.
+124	severity	normal	Restatement only.
+124	aspects	EV	Dropped qualifier defaults to EV.
+125	class	missed home	"the precise settled home is §8.4 C3 (CON-0120)".
+125	reconstruction-miss class	not a miss	Missed home.
+125	locus	not a miss	Not a reconstruction miss.
+125	location	claims	"§6.4 C2" L26.
+125	consequence	home added or corrected	"(§8.4 C3, CON-0120 ...)" cited.
+125	responsibility	D	Origin not shown.
+125	severity	normal	A precision of citation ("Ch. 8" to §8.4 C3); no verdict, scope or status change.
+125	aspects	PI	Missed home defaults to PI.
+126	class	other	"'Reached' overstates convergence in the limit".
+126	reconstruction-miss class	content misstated	"The cited theorem, as quoted, is lim L_n(K₀)=1".
+126	locus	stated wrongly	Source content stated wrongly.
+126	location	claims	"C3 L52" (and tension (ii)).
+126	consequence	false statement corrected or withdrawn	"reached" corrected to "converges ... in the limit".
+126	responsibility	D	Origin not shown.
+126	severity	high	A source theorem misstated in a claim.
+126	aspects	SU	Source understanding.
+127	class	dropped qualifier	"CON-0257 loses 'originates independently ...' and its scope".
+127	reconstruction-miss class	not a miss	Restatement qualifiers.
+127	locus	not a miss	Not a reconstruction miss.
+127	location	restatements only	Title, index, map, summary; "The register meaning carries both".
+127	consequence	fidelity only	Restored at restatements.
+127	responsibility	D	Origin not shown.
+127	severity	normal	Restatement only.
+127	aspects	EV	Dropped qualifier defaults to EV.
+128	class	dropped qualifier	"(window C20, before review)" though "§8.13 is v2 and settled": a wrong status label.
+128	reconstruction-miss class	not a miss	Status label.
+128	locus	not a miss	Not a reconstruction miss.
+128	location	restatements only	Site "THEORY-MAP F24 row L143".
+128	consequence	fidelity only	"label corrected".
+128	responsibility	D	Map; origin not shown.
+128	severity	normal	Restatement label only.
+128	aspects	EV	Status label.
+129	class	other	"the verdict 'loose' is not shown".
+129	reconstruction-miss class	not a miss	The book's [Int].
+129	locus	not a miss	Not a reconstruction miss.
+129	location	claims	"§8.186 C4" L71.
+129	consequence	false statement corrected or withdrawn	"'loose' dropped": an unsupported conclusion withdrawn.
+129	responsibility	S	C192 SETTLEMENT W-13 wrote "loose for incompatibility, not a slip".
+129	severity	high	An unsupported conclusion in a claim.
+129	aspects	DR; SU	DR: verdict not shown; SU: "S0682 L1022-1035 lists the same relation".
+130	class	missed home	"omits §8.178 C2's 'a divergence for the class ...'".
+130	reconstruction-miss class	not a miss	Missed home.
+130	locus	not a miss	Not a reconstruction miss.
+130	location	claims	"§8.183 C4 header L59, body L62".
+130	consequence	scope or qualifier	"divergence carried".
+130	responsibility	S	C189 SETTLEMENT W-03 wrote "derived content knowledge a regime's, a rival within the line" into C4 header and body.
+130	severity	high	Claim scope changes.
+130	aspects	PI	Missed home defaults to PI.
+131	class	other	"'the DDD order changed silently' contradicts the body".
+131	reconstruction-miss class	not a miss	Map restatement.
+131	locus	not a miss	Not a reconstruction miss.
+131	location	restatements only	Site "THEORY-MAP L396".
+131	consequence	false statement corrected or withdrawn	"changed with a stated reason".
+131	responsibility	D	Origin not shown.
+131	severity	high	A contradiction in the book.
+131	aspects	EV	Restatement fidelity.
+132	class	missed home	S0684's audit-memory kernel "is a kernel defined by reconstructing ..." yet the divergence in method is not carried (§8.180 C4; §8.181 C2).
+132	reconstruction-miss class	not a miss	Missed home.
+132	locus	not a miss	Not a reconstruction miss.
+132	location	claims	"§8.187 C4".
+132	consequence	verdict changed	"audit memory a divergence in method": the verdict against the home changes.
+132	responsibility	D	Origin not shown.
+132	severity	high	A claim's verdict changes.
+132	aspects	PI	Missed home defaults to PI.
+133	class	missed home	"the conditional divergence for standing is not" carried.
+133	reconstruction-miss class	not a miss	Missed home.
+133	locus	not a miss	Not a reconstruction miss.
+133	location	claims	"§8.166 L57 (in C3)".
+133	consequence	scope or qualifier	"and, conditionally ..., standing a divergence".
+133	responsibility	D	Origin not shown.
+133	severity	high	Claim scope changes.
+133	aspects	PI	Missed home defaults to PI.
+134	class	dropped qualifier	Drops "candidate law (Int)" and "one measured instance"; also "unordered" contradicts; neither correction alone settles, so the earlier class applies.
+134	reconstruction-miss class	not a miss	Restatement.
+134	locus	not a miss	Not a reconstruction miss.
+134	location	restatements only	Site "Map L435".
+134	consequence	false statement corrected or withdrawn	"unordered" corrected to "ordered by the source as a norm".
+134	responsibility	D	Origin not shown.
+134	severity	high	"contradicts §6.6 C4".
+134	aspects	EV	Dropped qualifier defaults to EV.
+135	class	dropped qualifier	"The step is unlabelled" (Int).
+135	reconstruction-miss class	not a miss	Status label.
+135	locus	not a miss	Not a reconstruction miss.
+135	location	claims	"§8.2 C4" L41.
+135	consequence	scope or qualifier	"*Int (one source):*" added.
+135	responsibility	D	Origin not shown.
+135	severity	high	A label dropped from a claim whose scope it restricts.
+135	aspects	EV	Dropped qualifier defaults to EV.
+136	class	dropped qualifier	".6 entry ... worded more strongly than its claim": "not shown" lost.
+136	reconstruction-miss class	not a miss	Tail qualifier.
+136	locus	not a miss	Not a reconstruction miss.
+136	location	tail	Site "§8.180.6 L89".
+136	consequence	false statement corrected or withdrawn	"does not hold" withdrawn to "not shown well posed".
+136	responsibility	S	C186 SETTLEMENT W-01: ".6 restated".
+136	severity	normal	Tail entry only; the claim already says "under-specified as stated".
+136	aspects	EV	Dropped qualifier defaults to EV.
+137	class	other	Parts (ii)-(v): cross-source tensions and undefined symbols "not recorded".
+137	reconstruction-miss class	relationship missed	"(ii) S0682 L1443 ... against S0679 L396": link absent.
+137	locus	missing from both	Not recorded anywhere.
+137	location	reconstruction or coverage	"§8.186 recon; §8.187 recon".
+137	consequence	content added	"part (ii) applied ... tension recorded".
+137	responsibility	D	Origin not shown.
+137	severity	normal	Recorded tensions and coverage rows; no claim verdict changes.
+137	aspects	RA; SU	RA for the missed tension; SU for inventory items ("W1 item 16").
+138	class	missed home	Header "drops 'a divergence for the class'" of §8.178 C2.
+138	reconstruction-miss class	not a miss	Missed home.
+138	locus	not a miss	Not a reconstruction miss.
+138	location	claims	"§8.183 C3 header L50".
+138	consequence	scope or qualifier	Settlement: "header only, as ruled": divergence added.
+138	responsibility	S	C189 SETTLEMENT W-10: "§8.178 C2 cited in C3 (header and body)": the header citation was a settlement edit.
+138	severity	high	Claim header scope changes.
+138	aspects	PI	Missed home defaults to PI.

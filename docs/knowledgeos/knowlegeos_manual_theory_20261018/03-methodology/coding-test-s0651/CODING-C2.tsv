@@ -1,0 +1,1081 @@
+item	field	code	reason
+2	class	missed home	a settled home exists and the claim does not cite it: is not a book home (sections cite sections).
+2	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (is not a book home (sections cite sections)).
+2	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+2	location	claims	defective text stood in a claim header or body; Site: §6.6 C3 (body L53).
+2	consequence	home added or corrected	Settlement segment: "cite the section that holds the split" - a home was added or re-pointed.
+2	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+2	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): is not a book home (sections cite sections).
+2	aspects	PI	Default aspect of the class or a phrase of the finding shows it: is not a book home (sections cite sections).
+3	class	other	no other class fits: "never overcount" holds for lines, not evidential weight.
+3	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("never overcount" holds for lines, not evidential weight).
+3	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+3	location	claims	defective text stood in a claim header or body; Site: §8.6 C4 and CON-0128 meaning.
+3	consequence	false statement corrected or withdrawn	Settlement segment: "conservative in the count of lines; not in weight" - a statement was corrected or withdrawn as false.
+3	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+3	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "never overcount" holds for lines, not evidential weight.
+3	aspects	DR	Default aspect of the class or a phrase of the finding shows it: "never overcount" holds for lines, not evidential weight.
+4	class	dropped qualifier	a qualifier, scope or label of the claim is missing: loses its condition; plain-language text keeps the condition.
+4	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (loses its condition; plain-language text keeps the condition).
+4	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+4	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L36; 08.SUMMARY block 1.
+4	consequence	fidelity only	Settlement segment: "condition restored" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+4	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+4	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): loses its condition; plain-language text keeps the condition.
+4	aspects	EV	Default aspect of the class or a phrase of the finding shows it: loses its condition; plain-language text keeps the condition.
+5	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "not CON-0156's case" unconditionally; premise attached only to another phrase.
+5	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("not CON-0156's case" unconditionally; premise attached only to another phrase).
+5	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+5	location	claims	defective text stood in a claim header or body; Site: §8.187 C3 header L44, body L45.
+5	consequence	scope or qualifier	Settlement segment: "Under that premise this is not CON-0156's case" - a scope, qualifier or attribution was added.
+5	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+5	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "not CON-0156's case" unconditionally; premise attached only to another phrase.
+5	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "not CON-0156's case" unconditionally; premise attached only to another phrase.
+6	class	missed home	a settled home exists and the claim does not cite it: names the INVALID concept CON-0202; current concept is CON-0238.
+6	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (names the INVALID concept CON-0202; current concept is CON-0238).
+6	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+6	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L29 (§8.13).
+6	consequence	home added or corrected	Settlement segment: "CON-0238; CON-0202 invalid as stated" - a home was added or re-pointed.
+6	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+6	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): names the INVALID concept CON-0202; current concept is CON-0238.
+6	aspects	PI; EV	Default aspect of the class or a phrase of the finding shows it: names the INVALID concept CON-0202; current concept is CON-0238.
+7	class	missed home	a settled home exists and the claim does not cite it: CON-0156 and §8.10 C2 are not cited (grep: 0).
+7	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (CON-0156 and §8.10 C2 are not cited (grep: 0)).
+7	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+7	location	claims	defective text stood in a claim header or body; Site: §8.181 C1.
+7	consequence	home added or corrected	Settlement segment: "Edit made: §8.181 C1 (CON-0156 boundary added)" - a home was added or re-pointed.
+7	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+7	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): CON-0156 and §8.10 C2 are not cited (grep: 0).
+7	aspects	PI	Default aspect of the class or a phrase of the finding shows it: CON-0156 and §8.10 C2 are not cited (grep: 0).
+8	class	dropped qualifier	a qualifier, scope or label of the claim is missing: title drops the class/standing divergence that C2's header and row 196 carry.
+8	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (title drops the class/standing divergence that C2's header and row 196 carry).
+8	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+8	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.181 title (L1).
+8	consequence	fidelity only	Settlement segment: "applied with a modification (title, map, row)" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+8	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+8	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): title drops the class/standing divergence that C2's header and row 196 carry.
+8	aspects	EV	Default aspect of the class or a phrase of the finding shows it: title drops the class/standing divergence that C2's header and row 196 carry.
+9	class	other	no other class fits: carry no separate tag / tagged alike.
+9	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (carry no separate tag / tagged alike).
+9	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+9	location	role tags	defect is a role tag; Site: Role tags.
+9	consequence	none	Settlement segment: "roles: applied" - no edit to theory text (record or tag).
+9	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+9	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): carry no separate tag / tagged alike.
+9	aspects	PI	Default aspect of the class or a phrase of the finding shows it: carry no separate tag / tagged alike.
+10	class	other	no other class fits: S0666 cautions and "not proven ≠ false" are missing from the reconstruction.
+10	reconstruction-miss class	limitation omitted	Source content or link is missing or wrong in the book: S0666 cautions and "not proven ≠ false" are missing from the reconstruction.
+10	locus	missing from both	Absent from the reconstruction and not carried by the claims. (S0666 cautions and "not proven ≠ false" are missing from the reconstruction).
+10	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.184 recon.
+10	consequence	content added	Settlement segment: "each item added after it was checked" - content (premise, entry, note) was added.
+10	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+10	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): S0666 cautions and "not proven ≠ false" are missing from the reconstruction.
+10	aspects	SU	Default aspect of the class or a phrase of the finding shows it: S0666 cautions and "not proven ≠ false" are missing from the reconstruction.
+11	class	other	no other class fits: "Matching the incumbent is not conformance" contradicts §8.22 C7.
+11	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("Matching the incumbent is not conformance" contradicts §8.22 C7).
+11	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+11	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 08.SUMMARY block 1.
+11	consequence	false statement corrected or withdrawn	Settlement segment: "is not evidence of conformance" - a statement was corrected or withdrawn as false.
+11	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+11	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "Matching the incumbent is not conformance" contradicts §8.22 C7.
+11	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "Matching the incumbent is not conformance" contradicts §8.22 C7.
+12	class	other	no other class fits: tagged "record of the estate" but fails the fidelity criterion.
+12	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (tagged "record of the estate" but fails the fidelity criterion).
+12	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+12	location	role tags	defect is a role tag; Site: register CON-0220 role.
+12	consequence	none	Settlement segment: "split: report a record; cause and D clause supporting" - no edit to theory text (record or tag).
+12	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+12	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): tagged "record of the estate" but fails the fidelity criterion.
+12	aspects	PI	Default aspect of the class or a phrase of the finding shows it: tagged "record of the estate" but fails the fidelity criterion.
+13	class	dropped qualifier	a qualifier, scope or label of the claim is missing: cites §8.143 C1 without its divergences for the class (U2) and standing.
+13	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (cites §8.143 C1 without its divergences for the class (U2) and standing).
+13	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+13	location	claims	defective text stood in a claim header or body; Site: §8.180 C2 L50.
+13	consequence	scope or qualifier	Settlement segment: "applied" - a scope, qualifier or attribution was added.
+13	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+13	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): cites §8.143 C1 without its divergences for the class (U2) and standing.
+13	aspects	EV	Default aspect of the class or a phrase of the finding shows it: cites §8.143 C1 without its divergences for the class (U2) and standing.
+14	class	dropped qualifier	a qualifier, scope or label of the claim is missing: Int asserts "model sharing matters least" with no "not shown".
+14	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (Int asserts "model sharing matters least" with no "not shown").
+14	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+14	location	claims	defective text stood in a claim header or body; Site: §8.6 C5 L76.
+14	consequence	scope or qualifier	Settlement segment: "(not shown; the source's assumption)" - a scope, qualifier or attribution was added.
+14	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+14	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Int asserts "model sharing matters least" with no "not shown".
+14	aspects	EV	Default aspect of the class or a phrase of the finding shows it: Int asserts "model sharing matters least" with no "not shown".
+15	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "the book has derived" where §8.180 C1 says "which holds is not shown".
+15	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("the book has derived" where §8.180 C1 says "which holds is not shown").
+15	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+15	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.185 .1 items 3, 4.
+15	consequence	fidelity only	Settlement segment: "plain language held to the body" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+15	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+15	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "the book has derived" where §8.180 C1 says "which holds is not shown".
+15	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "the book has derived" where §8.180 C1 says "which holds is not shown".
+16	class	dropped qualifier	a qualifier, scope or label of the claim is missing: sentence is flat; the home carries "for standing, conditionally on CE's placement".
+16	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (sentence is flat; the home carries "for standing, conditionally on CE's placement").
+16	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+16	location	claims	defective text stood in a claim header or body; Site: §8.181 C1 L29.
+16	consequence	scope or qualifier	Settlement segment: "qualifier "for identity and D's fields only"" - a scope, qualifier or attribution was added.
+16	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+16	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): sentence is flat; the home carries "for standing, conditionally on CE's placement".
+16	aspects	EV	Default aspect of the class or a phrase of the finding shows it: sentence is flat; the home carries "for standing, conditionally on CE's placement".
+17	class	other	no other class fits: quotes §3.10 as "a notation slip" but the home reads "Part of".
+17	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (quotes §3.10 as "a notation slip" but the home reads "Part of").
+17	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+17	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: §8.180 C4 L62.
+17	consequence	fidelity only	Settlement segment: "Quote the sentence whole" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+17	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+17	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): quotes §3.10 as "a notation slip" but the home reads "Part of".
+17	aspects	EV	Default aspect of the class or a phrase of the finding shows it: quotes §3.10 as "a notation slip" but the home reads "Part of".
+18	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "the order of the two not shown"; header, index and map keep it.
+18	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "the order of the two not shown"; header, index and map keep it).
+18	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+18	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: SUMMARIES L391.
+18	consequence	fidelity only	Settlement segment: ", the order not shown" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+18	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+18	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "the order of the two not shown"; header, index and map keep it.
+18	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "the order of the two not shown"; header, index and map keep it.
+19	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "relative to the regimes listed" and the [Ded] label.
+19	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "relative to the regimes listed" and the [Ded] label).
+19	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+19	location	claims	defective text stood in a claim header or body; Site: §8.180 C1 L35.
+19	consequence	scope or qualifier	Settlement segment: "qualifier "relative to the regimes listed"" - a scope, qualifier or attribution was added.
+19	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+19	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): drops "relative to the regimes listed" and the [Ded] label.
+19	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "relative to the regimes listed" and the [Ded] label.
+20	class	other	no other class fits: "to be re-read under that decision [F22]" outstanding since S0328-S0352; F22 is decided.
+20	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("to be re-read under that decision [F22]" outstanding since S0328-S0352; F22 is decided).
+20	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+20	location	claims	defective text stood in a claim header or body; Site: §6.5 C0, C6, §6.5.4, §6.5.5.
+20	consequence	content added	Settlement segment: "C6's Hyp re-read under R4a; F4 moved in" - content (premise, entry, note) was added.
+20	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+20	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "to be re-read under that decision [F22]" outstanding since S0328-S0352; F22 is decided.
+20	aspects	PI; DR	Default aspect of the class or a phrase of the finding shows it: "to be re-read under that decision [F22]" outstanding since S0328-S0352; F22 is decided.
+21	class	other	no other class fits: unmarked homonym of g1's class.
+21	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (unmarked homonym of g1's class).
+21	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+21	location	claims	defective text stood in a claim header or body; Site: §8.6 C3; CON-0127 meaning.
+21	consequence	scope or qualifier	Settlement segment: "homonym note added" - a scope, qualifier or attribution was added.
+21	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+21	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): unmarked homonym of g1's class.
+21	aspects	EV	Default aspect of the class or a phrase of the finding shows it: unmarked homonym of g1's class.
+22	class	other	no other class fits: "by error" - the source says only that it "may occur".
+22	reconstruction-miss class	content misstated	Source content or link is missing or wrong in the book: "by error" - the source says only that it "may occur".
+22	locus	stated wrongly	The content is present but stated wrongly. ("by error" - the source says only that it "may occur").
+22	location	tail	defective text stood in the tail (.4-.6) only; Site: §8.183.6 L86 ".6" entry 2.
+22	consequence	false statement corrected or withdrawn	Settlement segment: "restated as a clarification of the source" - a statement was corrected or withdrawn as false.
+22	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+22	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "by error" - the source says only that it "may occur".
+22	aspects	SU	Default aspect of the class or a phrase of the finding shows it: "by error" - the source says only that it "may occur".
+23	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops C1's scope: firm only for the candidate tag.
+23	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops C1's scope: firm only for the candidate tag).
+23	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+23	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L42.
+23	consequence	fidelity only	Settlement segment: "scope added" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+23	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+23	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops C1's scope: firm only for the candidate tag.
+23	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops C1's scope: firm only for the candidate tag.
+24	class	dropped qualifier	a qualifier, scope or label of the claim is missing: stronger than §8.29 C6: undecided until a case needs it.
+24	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (stronger than §8.29 C6: undecided until a case needs it).
+24	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+24	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP L202.
+24	consequence	fidelity only	Settlement segment: "adoption is undecided until a case needs it" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+24	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+24	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): stronger than §8.29 C6: undecided until a case needs it.
+24	aspects	EV	Default aspect of the class or a phrase of the finding shows it: stronger than §8.29 C6: undecided until a case needs it.
+25	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "CON-0261, PROVISIONAL" is stale: the register has VALIDATED.
+25	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("CON-0261, PROVISIONAL" is stale: the register has VALIDATED).
+25	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+25	location	claims	defective text stood in a claim header or body; Site: §8.24 C7 step 2.
+25	consequence	lineage or standing	Settlement segment: "(CON-0261, VALIDATED at the consolidation)" - a lineage or standing statement changed.
+25	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+25	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "CON-0261, PROVISIONAL" is stale: the register has VALIDATED.
+25	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "CON-0261, PROVISIONAL" is stale: the register has VALIDATED.
+26	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops W-09's "for aggregation across slices only".
+26	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops W-09's "for aggregation across slices only").
+26	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+26	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L37; §8.21 title.
+26	consequence	fidelity only	Settlement segment: "scoped as the bodies" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+26	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+26	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops W-09's "for aggregation across slices only".
+26	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops W-09's "for aggregation across slices only".
+27	class	missed home	a settled home exists and the claim does not cite it: Window records cited as homes (home is §8.168 C2).
+27	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (Window records cited as homes (home is §8.168 C2)).
+27	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+27	location	claims	defective text stood in a claim header or body; Site: §8.183 C4 L60, L66; .4 L72.
+27	consequence	home added or corrected	Settlement segment: "Cite §8.168 C2 and §8.180 C1" - a home was added or re-pointed.
+27	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+27	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Window records cited as homes (home is §8.168 C2).
+27	aspects	PI	Default aspect of the class or a phrase of the finding shows it: Window records cited as homes (home is §8.168 C2).
+28	class	home misapplied or source narrowed	the cited home does not fit the contribution: standing by act is the homonym the same line disclaims.
+28	reconstruction-miss class	home misapplied or source narrowed	Source content or link is missing or wrong in the book: standing by act is the homonym the same line disclaims.
+28	locus	stated wrongly	The content is present but stated wrongly. (standing by act is the homonym the same line disclaims).
+28	location	claims	defective text stood in a claim header or body; Site: §8.184 C3 header L51, body L52.
+28	consequence	home added or corrected	Settlement segment: "G-1 text, with a note" - a home was added or re-pointed.
+28	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+28	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): standing by act is the homonym the same line disclaims.
+28	aspects	PI; SU	Default aspect of the class or a phrase of the finding shows it: standing by act is the homonym the same line disclaims.
+29	class	overstated lineage	the claim states more descent or support than the sources show: rest on S0067's "I-5 enforced on 2 of 5"; L64 withdraws it.
+29	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book (rest on S0067's "I-5 enforced on 2 of 5"; L64 withdraws it).
+29	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+29	location	claims	defective text stood in a claim header or body; Site: §6.5 C2 header and Ded.
+29	consequence	lineage or standing	Settlement segment: "a possibility with no instance shown" - a lineage or standing statement changed.
+29	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+29	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): rest on S0067's "I-5 enforced on 2 of 5"; L64 withdraws it.
+29	aspects	EV; DR	Default aspect of the class or a phrase of the finding shows it: rest on S0067's "I-5 enforced on 2 of 5"; L64 withdraws it.
+30	class	other	no other class fits: No "What does not hold" section although INVALID concepts held.
+30	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (No "What does not hold" section although INVALID concepts held).
+30	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+30	location	tail	defective text stood in the tail (.4-.6) only; Site: §6.1, §6.3, §8.3.
+30	consequence	content added	Settlement segment: "new "What does not hold" entries" - content (premise, entry, note) was added.
+30	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+30	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): No "What does not hold" section although INVALID concepts held.
+30	aspects	AE	Default aspect of the class or a phrase of the finding shows it: No "What does not hold" section although INVALID concepts held.
+31	class	dropped qualifier	a qualifier, scope or label of the claim is missing: CON-0259's condition is dropped: "the gate must check the survivor".
+31	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (CON-0259's condition is dropped: "the gate must check the survivor").
+31	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+31	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L36; map L191; summary; §8.20.1.
+31	consequence	fidelity only	Settlement segment: "condition added" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+31	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+31	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): CON-0259's condition is dropped: "the gate must check the survivor".
+31	aspects	EV	Default aspect of the class or a phrase of the finding shows it: CON-0259's condition is dropped: "the gate must check the survivor".
+32	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops the Src attribution (S0159, reported) and C2's premise.
+32	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops the Src attribution (S0159, reported) and C2's premise).
+32	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+32	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 08.SUMMARY block 1.
+32	consequence	fidelity only	Settlement segment: "(S0159, reported); in the kernel" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+32	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+32	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops the Src attribution (S0159, reported) and C2's premise.
+32	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops the Src attribution (S0159, reported) and C2's premise.
+33	class	other	no other class fits: contradicts the same bullet; implicit premise.
+33	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (contradicts the same bullet; implicit premise).
+33	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+33	location	claims	defective text stood in a claim header or body; Site: §8.7 C2 Ded L45.
+33	consequence	scope or qualifier	Settlement segment: "only if every reference that binds by the number is updated" - a scope, qualifier or attribution was added.
+33	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+33	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): contradicts the same bullet; implicit premise.
+33	aspects	DR	Default aspect of the class or a phrase of the finding shows it: contradicts the same bullet; implicit premise.
+34	class	other	no other class fits: Window administration and git commit hashes are in theory text.
+34	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Window administration and git commit hashes are in theory text).
+34	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+34	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: headers of §6.5-§8.9.
+34	consequence	fidelity only	Settlement segment: "window and status lines reduced" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+34	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+34	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Window administration and git commit hashes are in theory text.
+34	aspects	AE	Default aspect of the class or a phrase of the finding shows it: Window administration and git commit hashes are in theory text.
+35	class	other	no other class fits: does not resolve: pointer to C10 (commission registration).
+35	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (does not resolve: pointer to C10 (commission registration)).
+35	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+35	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: §8.20 C9 L122.
+35	consequence	fidelity only	Settlement segment: "the W-04 correction, C1 L49 and C9 L124" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+35	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+35	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): does not resolve: pointer to C10 (commission registration).
+35	aspects	EV	Default aspect of the class or a phrase of the finding shows it: does not resolve: pointer to C10 (commission registration).
+36	class	other	no other class fits: Contradiction between claims of one section (C3 vs C2).
+36	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Contradiction between claims of one section (C3 vs C2)).
+36	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+36	location	claims	defective text stood in a claim header or body; Site: 08.187 C3 header L44, L45.
+36	consequence	scope or qualifier	Settlement segment: ""well founded" only under the sufficiency reading" - a scope, qualifier or attribution was added.
+36	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+36	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Contradiction between claims of one section (C3 vs C2).
+36	aspects	DR	Default aspect of the class or a phrase of the finding shows it: Contradiction between claims of one section (C3 vs C2).
+37	class	other	no other class fits: have an empty role; not W8 values.
+37	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (have an empty role; not W8 values).
+37	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+37	location	role tags	defect is a role tag; Site: Register roles; claim headings.
+37	consequence	none	Settlement segment: "register role column filled and normalised" - no edit to theory text (record or tag).
+37	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+37	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): have an empty role; not W8 values.
+37	aspects	PI	Default aspect of the class or a phrase of the finding shows it: have an empty role; not W8 values.
+38	class	dropped qualifier	a qualifier, scope or label of the claim is missing: premises thinned: header says only "noisy model with β, η ∈ (0, 1)".
+38	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (premises thinned: header says only "noisy model with β, η ∈ (0, 1)").
+38	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+38	location	claims	defective text stood in a claim header or body; Site: §8.185 title, C4 header, .6; index; map; summary.
+38	consequence	scope or qualifier	Settlement segment: "product form added at every restatement" - a scope, qualifier or attribution was added.
+38	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+38	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): premises thinned: header says only "noisy model with β, η ∈ (0, 1)".
+38	aspects	EV	Default aspect of the class or a phrase of the finding shows it: premises thinned: header says only "noisy model with β, η ∈ (0, 1)".
+40	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "the release was legitimate" stated as fact; it is Governance's word.
+40	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("the release was legitimate" stated as fact; it is Governance's word).
+40	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+40	location	claims	defective text stood in a claim header or body; Site: §8.15 C2 L41; §8.16.4 L115.
+40	consequence	scope or qualifier	Settlement segment: "Governance calls the release legitimate" - a scope, qualifier or attribution was added.
+40	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+40	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "the release was legitimate" stated as fact; it is Governance's word.
+40	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "the release was legitimate" stated as fact; it is Governance's word.
+41	class	other	no other class fits: Role tag inconsistent.
+41	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Role tag inconsistent).
+41	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+41	location	role tags	defect is a role tag; Site: 8.187 C3 header L44.
+41	consequence	none	Settlement segment: "roles: example supporting device; mappings supporting/viewpoint" - no edit to theory text (record or tag).
+41	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+41	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Role tag inconsistent.
+41	aspects	PI	Default aspect of the class or a phrase of the finding shows it: Role tag inconsistent.
+42	class	dropped qualifier	a qualifier, scope or label of the claim is missing: index row drops "unless the interface is declared".
+42	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (index row drops "unless the interface is declared").
+42	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+42	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 06.00 L11; map L78.
+42	consequence	fidelity only	Settlement segment: "restored (applied with a modification)" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+42	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+42	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): index row drops "unless the interface is declared".
+42	aspects	EV	Default aspect of the class or a phrase of the finding shows it: index row drops "unless the interface is declared".
+43	class	dropped qualifier	a qualifier, scope or label of the claim is missing: map clause lacks the class/standing divergence; Tool missed it.
+43	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (map clause lacks the class/standing divergence; Tool missed it).
+43	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+43	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP L354.
+43	consequence	fidelity only	Settlement segment: "applied with a modification" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+43	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+43	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): map clause lacks the class/standing divergence; Tool missed it.
+43	aspects	EV	Default aspect of the class or a phrase of the finding shows it: map clause lacks the class/standing divergence; Tool missed it.
+44	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "silently" on which C3's adversarial check depends.
+44	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "silently" on which C3's adversarial check depends).
+44	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+44	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L33 (§8.17 C3).
+44	consequence	fidelity only	Settlement segment: ""silently" added" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+44	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+44	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "silently" on which C3's adversarial check depends.
+44	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "silently" on which C3's adversarial check depends.
+45	class	other	no other class fits: without stating the definition of error as a premise.
+45	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (without stating the definition of error as a premise).
+45	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+45	location	claims	defective text stood in a claim header or body; Site: §8.183 C4 L64 [Ded].
+45	consequence	content added	Settlement segment: "premise (iv) added" - content (premise, entry, note) was added.
+45	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+45	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): without stating the definition of error as a premise.
+45	aspects	DR	Default aspect of the class or a phrase of the finding shows it: without stating the definition of error as a premise.
+46	class	other	no other class fits: Missing from the reconstruction: (A) tagged "[User's analysis]" while (B) treats it as drift.
+46	reconstruction-miss class	relationship missed	Source content or link is missing or wrong in the book: Missing from the reconstruction: (A) tagged "[User's analysis]" while (B) treats it as drift.
+46	locus	missing from both	Absent from the reconstruction and not carried by the claims. (Missing from the reconstruction: (A) tagged "[User's analysis]" while (B) treats it as drift).
+46	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.183.2 (A).
+46	consequence	content added	Settlement segment: "the tension recorded; D-21 weakens D-11" - content (premise, entry, note) was added.
+46	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+46	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Missing from the reconstruction: (A) tagged "[User's analysis]" while (B) treats it as drift.
+46	aspects	RA	Default aspect of the class or a phrase of the finding shows it: Missing from the reconstruction: (A) tagged "[User's analysis]" while (B) treats it as drift.
+47	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "for one assignment, going forward", the withdrawn v1 reading.
+47	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "for one assignment, going forward", the withdrawn v1 reading).
+47	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+47	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L28 (§8.12).
+47	consequence	fidelity only	Settlement segment: "index row restated with the qualifiers" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+47	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+47	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): drops "for one assignment, going forward", the withdrawn v1 reading.
+47	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "for one assignment, going forward", the withdrawn v1 reading.
+48	class	missed home	a settled home exists and the claim does not cite it: a homonym taken as a home; closer home §8.31 C5.
+48	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (a homonym taken as a home; closer home §8.31 C5).
+48	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+48	location	claims	defective text stood in a claim header or body; Site: §8.158 C1 L35.
+48	consequence	none	Settlement segment: "carried to a later rotation, not edited now" - no edit to theory text (record or tag).
+48	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+48	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): a homonym taken as a home; closer home §8.31 C5.
+48	aspects	PI	Default aspect of the class or a phrase of the finding shows it: a homonym taken as a home; closer home §8.31 C5.
+49	class	dropped qualifier	a qualifier, scope or label of the claim is missing: says "applied to roles"; C1 restated this as an analogy only.
+49	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (says "applied to roles"; C1 restated this as an analogy only).
+49	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+49	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.24.1 L35.
+49	consequence	fidelity only	Settlement segment: "an analogy (W-05)" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+49	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+49	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): says "applied to roles"; C1 restated this as an analogy only.
+49	aspects	EV	Default aspect of the class or a phrase of the finding shows it: says "applied to roles"; C1 restated this as an analogy only.
+50	class	dropped qualifier	a qualifier, scope or label of the claim is missing: unscoped "not detected" that §8.18.4 L237 withdrew.
+50	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (unscoped "not detected" that §8.18.4 L237 withdrew).
+50	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+50	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.18.1 L27.
+50	consequence	fidelity only	Settlement segment: "unless a surviving entry cites it" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+50	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+50	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): unscoped "not detected" that §8.18.4 L237 withdrew.
+50	aspects	EV	Default aspect of the class or a phrase of the finding shows it: unscoped "not detected" that §8.18.4 L237 withdrew.
+51	class	dropped qualifier	a qualifier, scope or label of the claim is missing: restates S0112 without attribution, outside "in the registrar's reading".
+51	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (restates S0112 without attribution, outside "in the registrar's reading").
+51	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+51	location	claims	defective text stood in a claim header or body; Site: §8.14 C1 L29.
+51	consequence	scope or qualifier	Settlement segment: "In the same reading" - a scope, qualifier or attribution was added.
+51	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+51	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): restates S0112 without attribution, outside "in the registrar's reading".
+51	aspects	EV	Default aspect of the class or a phrase of the finding shows it: restates S0112 without attribution, outside "in the registrar's reading".
+52	class	other	no other class fits: Anchors: S0673 L235 cited L236; S0674 L409 cited L413.
+52	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Anchors: S0673 L235 cited L236; S0674 L409 cited L413).
+52	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+52	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: §8.185 C1; §8.185.2 L22.
+52	consequence	fidelity only	Settlement segment: "anchors corrected" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+52	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+52	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Anchors: S0673 L235 cited L236; S0674 L409 cited L413.
+52	aspects	EV	Default aspect of the class or a phrase of the finding shows it: Anchors: S0673 L235 cited L236; S0674 L409 cited L413.
+53	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops B-07's deontic qualifier "not to be presumed general".
+53	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops B-07's deontic qualifier "not to be presumed general").
+53	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+53	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L31; register CON-0215 term.
+53	consequence	fidelity only	Settlement segment: "C-5's test not to be presumed general" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+53	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+53	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops B-07's deontic qualifier "not to be presumed general".
+53	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops B-07's deontic qualifier "not to be presumed general".
+54	class	overstated lineage	the claim states more descent or support than the sources show: Lineage stated more strongly than shown.
+54	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book (Lineage stated more strongly than shown).
+54	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+54	location	claims	defective text stood in a claim header or body; Site: §8.20 L8; §8.23 L12; §8.24 L10; §8.25 L7; §8.30 L9.
+54	consequence	lineage or standing	Settlement segment: "each lineage line states its basis" - a lineage or standing statement changed.
+54	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+54	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Lineage stated more strongly than shown.
+54	aspects	EV	Default aspect of the class or a phrase of the finding shows it: Lineage stated more strongly than shown.
+55	class	other	no other class fits: update text sits in the "Issue type" column; pointers are stale.
+55	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (update text sits in the "Issue type" column; pointers are stale).
+55	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+55	location	records	defect stands in a record (TODO, outline, SEQ); Site: ch. 4 TODO T4-07 L15.
+55	consequence	none	Settlement segment: "T4-07 rewritten" - no edit to theory text (record or tag).
+55	responsibility	R	Defect is in record, not section text; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+55	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): update text sits in the "Issue type" column; pointers are stale.
+55	aspects	AE	Default aspect of the class or a phrase of the finding shows it: update text sits in the "Issue type" column; pointers are stale.
+56	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "carries no divergences".
+56	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("carries no divergences").
+56	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+56	location	claims	defective text stood in a claim header or body; Site: §8.176 title L1, C1 header L29, body L39.
+56	consequence	scope or qualifier	Settlement segment: "the divergences added at all three" - a scope, qualifier or attribution was added.
+56	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+56	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "carries no divergences".
+56	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "carries no divergences".
+57	class	dropped qualifier	a qualifier, scope or label of the claim is missing: The home holds "a divergence for the class (U2)"; the claim does not.
+57	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (The home holds "a divergence for the class (U2)"; the claim does not).
+57	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+57	location	claims	defective text stood in a claim header or body; Site: §8.180 C3 L58.
+57	consequence	scope or qualifier	Settlement segment: "applied" - a scope, qualifier or attribution was added.
+57	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+57	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): The home holds "a divergence for the class (U2)"; the claim does not.
+57	aspects	EV	Default aspect of the class or a phrase of the finding shows it: The home holds "a divergence for the class (U2)"; the claim does not.
+58	class	other	no other class fits: "ten cases" but §8.8 C2 reads "Nine cases".
+58	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("ten cases" but §8.8 C2 reads "Nine cases").
+58	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+58	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Map L425.
+58	consequence	fidelity only	Settlement segment: "nine cases, one estate" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+58	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+58	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "ten cases" but §8.8 C2 reads "Nine cases".
+58	aspects	AE	Default aspect of the class or a phrase of the finding shows it: "ten cases" but §8.8 C2 reads "Nine cases".
+59	class	other	no other class fits: No role marks; statements carry A-01 and A-09.
+59	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (No role marks; statements carry A-01 and A-09).
+59	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+59	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 06.SUMMARY.
+59	consequence	false statement corrected or withdrawn	Settlement segment: "roles marked; statements restated; header "Checked"" - a statement was corrected or withdrawn as false.
+59	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+59	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): No role marks; statements carry A-01 and A-09.
+59	aspects	AE	Default aspect of the class or a phrase of the finding shows it: No role marks; statements carry A-01 and A-09.
+60	class	dropped qualifier	a qualifier, scope or label of the claim is missing: header "Mutation supplies the detection half" is stale against W-07; omits "or move".
+60	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (header "Mutation supplies the detection half" is stale against W-07; omits "or move").
+60	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+60	location	claims	defective text stood in a claim header or body; Site: §8.20 C15 header; C1 header.
+60	consequence	scope or qualifier	Settlement segment: "would supply ... once shown at grade 2; any removal or move" - a scope, qualifier or attribution was added.
+60	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+60	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): header "Mutation supplies the detection half" is stale against W-07; omits "or move".
+60	aspects	EV	Default aspect of the class or a phrase of the finding shows it: header "Mutation supplies the detection half" is stale against W-07; omits "or move".
+61	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "in part" and "matches only for zero evidence".
+61	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "in part" and "matches only for zero evidence").
+61	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+61	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L200; THEORY-MAP L359.
+61	consequence	fidelity only	Settlement segment: "in part; not attested only for zero evidence" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+61	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+61	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "in part" and "matches only for zero evidence".
+61	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "in part" and "matches only for zero evidence".
+62	class	other	no other class fits: Add the same caveat: "(dispatch record; not verified)".
+62	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Add the same caveat: "(dispatch record; not verified)").
+62	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+62	location	records	defect stands in a record (TODO, outline, SEQ); Site: BOOK-OUTLINE L221.
+62	consequence	none	Settlement segment: "(dispatch record; not verified)" - no edit to theory text (record or tag).
+62	responsibility	R	Defect is in record, not section text; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+62	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Add the same caveat: "(dispatch record; not verified)".
+62	aspects	AE; EV	Default aspect of the class or a phrase of the finding shows it: Add the same caveat: "(dispatch record; not verified)".
+63	class	dropped qualifier	a qualifier, scope or label of the claim is missing: header "carries no divergences"; the body carries them.
+63	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (header "carries no divergences"; the body carries them).
+63	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+63	location	claims	defective text stood in a claim header or body; Site: §8.154 C2 header L51.
+63	consequence	scope or qualifier	Settlement segment: "with the divergence for the class (U2) and for standing" - a scope, qualifier or attribution was added.
+63	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+63	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): header "carries no divergences"; the body carries them.
+63	aspects	EV	Default aspect of the class or a phrase of the finding shows it: header "carries no divergences"; the body carries them.
+64	class	other	no other class fits: rests on absence from tuples yet E_{≤t} kept as common; "fails" -> "is not shown to hold".
+64	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (rests on absence from tuples yet E_{≤t} kept as common; "fails" -> "is not shown to hold").
+64	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+64	location	claims	defective text stood in a claim header or body; Site: §8.186 C3 L57; .6 item 1.
+64	consequence	false statement corrected or withdrawn	Settlement segment: ""is not shown to hold"" - a statement was corrected or withdrawn as false.
+64	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+64	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): rests on absence from tuples yet E_{≤t} kept as common; "fails" -> "is not shown to hold".
+64	aspects	DR; EV	Default aspect of the class or a phrase of the finding shows it: rests on absence from tuples yet E_{≤t} kept as common; "fails" -> "is not shown to hold".
+65	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "relative to the regimes listed".
+65	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "relative to the regimes listed").
+65	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+65	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 08.SUMMARY block 13, L377.
+65	consequence	fidelity only	Settlement segment: "summary L377: marker D-02" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+65	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+65	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "relative to the regimes listed".
+65	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "relative to the regimes listed".
+66	class	other	no other class fits: There is no group line for windows C19-C24.
+66	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (There is no group line for windows C19-C24).
+66	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+66	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP.
+66	consequence	content added	Settlement segment: "new group block with one line per section" - content (premise, entry, note) was added.
+66	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+66	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): There is no group line for windows C19-C24.
+66	aspects	AE	Default aspect of the class or a phrase of the finding shows it: There is no group line for windows C19-C24.
+67	class	other	no other class fits: "THEORY-MAP L488" pointers are stale; no content is missing.
+67	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("THEORY-MAP L488" pointers are stale; no content is missing).
+67	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+67	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: §8.180 C2 L42, .4 L74, Refs L98; T4-07.
+67	consequence	fidelity only	Settlement segment: "pointers cited by content" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+67	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+67	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "THEORY-MAP L488" pointers are stale; no content is missing.
+67	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "THEORY-MAP L488" pointers are stale; no content is missing.
+68	class	dropped qualifier	a qualifier, scope or label of the claim is missing: generalises the ban on both directions; only M4 bars both.
+68	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (generalises the ban on both directions; only M4 bars both).
+68	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+68	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.15.1 L26.
+68	consequence	fidelity only	Settlement segment: "for an unbindable receipt, not down to "missing" either" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+68	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+68	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): generalises the ban on both directions; only M4 bars both.
+68	aspects	EV	Default aspect of the class or a phrase of the finding shows it: generalises the ban on both directions; only M4 bars both.
+69	class	other	no other class fits: Omission: S0683 holds two definitions of equivalence; the book records only the homonym.
+69	reconstruction-miss class	relationship missed	Source content or link is missing or wrong in the book: Omission: S0683 holds two definitions of equivalence; the book records only the homonym.
+69	locus	missing from both	Absent from the reconstruction and not carried by the claims. (Omission: S0683 holds two definitions of equivalence; the book records only the homonym).
+69	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.186 recon; §8.187 recon.
+69	consequence	content added	Settlement segment: "tension recorded at both sites" - content (premise, entry, note) was added.
+69	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+69	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Omission: S0683 holds two definitions of equivalence; the book records only the homonym.
+69	aspects	RA; SU	Default aspect of the class or a phrase of the finding shows it: Omission: S0683 holds two definitions of equivalence; the book records only the homonym.
+70	class	other	no other class fits: T1-50 is "No authority spans the three authority systems", a different question.
+70	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (T1-50 is "No authority spans the three authority systems", a different question).
+70	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+70	location	tail	defective text stood in the tail (.4-.6) only; Site: §6.3.4.
+70	consequence	fidelity only	Settlement segment: "pointer to §1.11 with T1-50 named as related" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+70	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+70	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): T1-50 is "No authority spans the three authority systems", a different question.
+70	aspects	AE	Default aspect of the class or a phrase of the finding shows it: T1-50 is "No authority spans the three authority systems", a different question.
+71	class	dropped qualifier	a qualifier, scope or label of the claim is missing: CON-0241 loses its scope "for acts under no law a merge can violate".
+71	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (CON-0241 loses its scope "for acts under no law a merge can violate").
+71	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+71	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L34; THEORY-MAP L189.
+71	consequence	fidelity only	Settlement segment: "scope added to both" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+71	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+71	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): CON-0241 loses its scope "for acts under no law a merge can violate".
+71	aspects	EV	Default aspect of the class or a phrase of the finding shows it: CON-0241 loses its scope "for acts under no law a merge can violate".
+72	class	home misapplied or source narrowed	the cited home does not fit the contribution: states only "in direction"; the form diverges in method (S0659 L600).
+72	reconstruction-miss class	home misapplied or source narrowed	Source content or link is missing or wrong in the book: states only "in direction"; the form diverges in method (S0659 L600).
+72	locus	stated wrongly	The content is present but stated wrongly. (states only "in direction"; the form diverges in method (S0659 L600)).
+72	location	claims	defective text stood in a claim header or body; Site: §8.182 C1, C2 L44.
+72	consequence	verdict changed	Settlement segment: "in form for Req's answers only" - a verdict word or status changed.
+72	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+72	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): states only "in direction"; the form diverges in method (S0659 L600).
+72	aspects	PI; SU	Default aspect of the class or a phrase of the finding shows it: states only "in direction"; the form diverges in method (S0659 L600).
+73	class	other	no other class fits: S0684 L194 speaks only of reasoning systems, not truth.
+73	reconstruction-miss class	content misstated	Source content or link is missing or wrong in the book: S0684 L194 speaks only of reasoning systems, not truth.
+73	locus	stated wrongly	The content is present but stated wrongly. (S0684 L194 speaks only of reasoning systems, not truth).
+73	location	claims	defective text stood in a claim header or body; Site: 8.187 C2 body L41.
+73	consequence	scope or qualifier	Settlement segment: ""for truth and" deleted" - a scope, qualifier or attribution was added.
+73	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+73	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): S0684 L194 speaks only of reasoning systems, not truth.
+73	aspects	SU	Default aspect of the class or a phrase of the finding shows it: S0684 L194 speaks only of reasoning systems, not truth.
+74	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drop C7's scope, "enforcement by blocking".
+74	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drop C7's scope, "enforcement by blocking").
+74	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+74	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Map L182; 06.SUMMARY §6.4.
+74	consequence	fidelity only	Settlement segment: "enforceability by blocking needs a decidable verdict set" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+74	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+74	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drop C7's scope, "enforcement by blocking".
+74	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drop C7's scope, "enforcement by blocking".
+75	class	overstated lineage	the claim states more descent or support than the sources show: "One conversation, the same adviser line" stated as fact in Across.
+75	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book ("One conversation, the same adviser line" stated as fact in Across).
+75	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+75	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: 8.184.2 L25; 8.185.2 L23; 8.186.2 L23; 8.187.2 L22.
+75	consequence	fidelity only	Settlement segment: "Across reads "(lineage: C1)" only" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+75	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+75	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "One conversation, the same adviser line" stated as fact in Across.
+75	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "One conversation, the same adviser line" stated as fact in Across.
+76	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "for truth and for choosing a theory of knowledge".
+76	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "for truth and for choosing a theory of knowledge").
+76	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+76	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L199; map L358.
+76	consequence	fidelity only	Settlement segment: "scope added" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+76	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+76	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "for truth and for choosing a theory of knowledge".
+76	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "for truth and for choosing a theory of knowledge".
+77	class	other	no other class fits: The role is empty.
+77	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (The role is empty).
+77	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+77	location	role tags	defect is a role tag; Site: register CON-0242 role.
+77	consequence	none	Settlement segment: "role core (alternative supporting (lens))" - no edit to theory text (record or tag).
+77	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+77	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): The role is empty.
+77	aspects	PI	Default aspect of the class or a phrase of the finding shows it: The role is empty.
+78	class	dropped qualifier	a qualifier, scope or label of the claim is missing: CON-0251's premise ("no shared order source") is dropped.
+78	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (CON-0251's premise ("no shared order source") is dropped).
+78	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+78	location	claims	defective text stood in a claim header or body; Site: §8.20 C2 header; map L191; summary.
+78	consequence	scope or qualifier	Settlement segment: "given no shared order source" - a scope, qualifier or attribution was added.
+78	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+78	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): CON-0251's premise ("no shared order source") is dropped.
+78	aspects	EV	Default aspect of the class or a phrase of the finding shows it: CON-0251's premise ("no shared order source") is dropped.
+79	class	other	no other class fits: S0656 (B) L917-921 ... Not recorded.
+79	reconstruction-miss class	relationship missed	Source content or link is missing or wrong in the book: S0656 (B) L917-921 ... Not recorded.
+79	locus	missing from both	Absent from the reconstruction and not carried by the claims. (S0656 (B) L917-921 ... Not recorded).
+79	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.181 C3 / .4.
+79	consequence	content added	Settlement segment: "richer-substrate bullet added" - content (premise, entry, note) was added.
+79	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+79	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): S0656 (B) L917-921 ... Not recorded.
+79	aspects	SU	Default aspect of the class or a phrase of the finding shows it: S0656 (B) L917-921 ... Not recorded.
+80	class	overstated lineage	the claim states more descent or support than the sources show: "a second line" overstate the lineage; "not independent of the operator".
+80	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book ("a second line" overstate the lineage; "not independent of the operator").
+80	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+80	location	claims	defective text stood in a claim header or body; Site: §8.11 L9; C8 L77.
+80	consequence	lineage or standing	Settlement segment: "not shown independent (a presumption of shared lineage)" - a lineage or standing statement changed.
+80	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+80	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "a second line" overstate the lineage; "not independent of the operator".
+80	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "a second line" overstate the lineage; "not independent of the operator".
+81	class	home misapplied or source narrowed	the cited home does not fit the contribution: "in part" names no part that is not a divergence.
+81	reconstruction-miss class	home misapplied or source narrowed	Source content or link is missing or wrong in the book: "in part" names no part that is not a divergence.
+81	locus	stated wrongly	The content is present but stated wrongly. ("in part" names no part that is not a divergence).
+81	location	claims	defective text stood in a claim header or body; Site: §8.185 C3.
+81	consequence	verdict changed	Settlement segment: ""in part" dropped; divergence in method" - a verdict word or status changed.
+81	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+81	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "in part" names no part that is not a divergence.
+81	aspects	PI	Default aspect of the class or a phrase of the finding shows it: "in part" names no part that is not a divergence.
+82	class	other	no other class fits: Window administration in the sections; header notes.
+82	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Window administration in the sections; header notes).
+82	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+82	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Headers of §8.180-§8.183.
+82	consequence	fidelity only	Settlement segment: "headers reduced" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+82	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+82	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Window administration in the sections; header notes.
+82	aspects	AE	Default aspect of the class or a phrase of the finding shows it: Window administration in the sections; header notes.
+83	class	other	no other class fits: counts S0052, which its own reference row assigns to window C9.
+83	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (counts S0052, which its own reference row assigns to window C9).
+83	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+83	location	claims	defective text stood in a claim header or body; Site: §8.5 C9.
+83	consequence	false statement corrected or withdrawn	Settlement segment: "four sources (S0051, S0052, S0054, S0055)" - a statement was corrected or withdrawn as false.
+83	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+83	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): counts S0052, which its own reference row assigns to window C9.
+83	aspects	AE	Default aspect of the class or a phrase of the finding shows it: counts S0052, which its own reference row assigns to window C9.
+84	class	dropped qualifier	a qualifier, scope or label of the claim is missing: it drops "only" and §8.144 C2's header conditions.
+84	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (it drops "only" and §8.144 C2's header conditions).
+84	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+84	location	claims	defective text stood in a claim header or body; Site: §8.166 C3 L54.
+84	consequence	scope or qualifier	Settlement segment: "in form for Req's answers only, given recorded versions" - a scope, qualifier or attribution was added.
+84	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+84	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): it drops "only" and §8.144 C2's header conditions.
+84	aspects	EV	Default aspect of the class or a phrase of the finding shows it: it drops "only" and §8.144 C2's header conditions.
+85	class	other	no other class fits: homonym note appears only two sections later.
+85	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (homonym note appears only two sections later).
+85	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+85	location	claims	defective text stood in a claim header or body; Site: §8.15 C5 L65, L68; C10 L115.
+85	consequence	scope or qualifier	Settlement segment: "the note copied to the first use" - a scope, qualifier or attribution was added.
+85	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+85	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): homonym note appears only two sections later.
+85	aspects	EV	Default aspect of the class or a phrase of the finding shows it: homonym note appears only two sections later.
+86	class	other	no other class fits: anchors are not reproducible; 541 vs 548 paragraphs.
+86	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (anchors are not reproducible; 541 vs 548 paragraphs).
+86	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+86	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: 8.185 (S0675 paragraph anchors).
+86	consequence	fidelity only	Settlement segment: "extraction rule stated; no renumbering" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+86	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+86	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): anchors are not reproducible; 541 vs 548 paragraphs.
+86	aspects	EV	Default aspect of the class or a phrase of the finding shows it: anchors are not reproducible; 541 vs 548 paragraphs.
+87	class	other	no other class fits: "too strong. Counterexample: a checker that requires an act".
+87	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("too strong. Counterexample: a checker that requires an act").
+87	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+87	location	claims	defective text stood in a claim header or body; Site: §8.20 C15 / CON-0253.
+87	consequence	scope or qualifier	Settlement segment: "or required by a declared rule" - a scope, qualifier or attribution was added.
+87	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+87	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "too strong. Counterexample: a checker that requires an act".
+87	aspects	DR	Default aspect of the class or a phrase of the finding shows it: "too strong. Counterexample: a checker that requires an act".
+88	class	other	no other class fits: This needs a premise: reconstructibility monotone.
+88	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (This needs a premise: reconstructibility monotone).
+88	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+88	location	claims	defective text stood in a claim header or body; Site: §8.181 C2 removal test [Ded] L44.
+88	consequence	content added	Settlement segment: "premise (4) added" - content (premise, entry, note) was added.
+88	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+88	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): This needs a premise: reconstructibility monotone.
+88	aspects	DR	Default aspect of the class or a phrase of the finding shows it: This needs a premise: reconstructibility monotone.
+89	class	other	no other class fits: Stale duplication in the Lineage bullet.
+89	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Stale duplication in the Lineage bullet).
+89	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+89	location	claims	defective text stood in a claim header or body; Site: 8.184 C1 L31.
+89	consequence	fidelity only	Settlement segment: "duplicate removed" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+89	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+89	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Stale duplication in the Lineage bullet.
+89	aspects	AE	Default aspect of the class or a phrase of the finding shows it: Stale duplication in the Lineage bullet.
+90	class	other	no other class fits: header paragraph carries window administration.
+90	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (header paragraph carries window administration).
+90	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+90	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 8.184-8.187 header italics L3.
+90	consequence	fidelity only	Settlement segment: "headers reduced to the house form" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+90	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+90	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): header paragraph carries window administration.
+90	aspects	AE	Default aspect of the class or a phrase of the finding shows it: header paragraph carries window administration.
+91	class	dropped qualifier	a qualifier, scope or label of the claim is missing: Header, row and map say only "a divergence in method".
+91	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (Header, row and map say only "a divergence in method").
+91	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+91	location	claims	defective text stood in a claim header or body; Site: §8.183 C1 header L28; row 198; map L357.
+91	consequence	scope or qualifier	Settlement segment: "applied with a modification" - a scope, qualifier or attribution was added.
+91	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+91	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Header, row and map say only "a divergence in method".
+91	aspects	EV	Default aspect of the class or a phrase of the finding shows it: Header, row and map say only "a divergence in method".
+92	class	other	no other class fits: clause necessary only for a guarantee against an act that may rewrite.
+92	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (clause necessary only for a guarantee against an act that may rewrite).
+92	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+92	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: CON-0257.
+92	consequence	scope or qualifier	Settlement segment: "for a guarantee against an act able to rewrite it" - a scope, qualifier or attribution was added.
+92	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+92	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): clause necessary only for a guarantee against an act that may rewrite.
+92	aspects	DR	Default aspect of the class or a phrase of the finding shows it: clause necessary only for a guarantee against an act that may rewrite.
+93	class	home misapplied or source narrowed	the cited home does not fit the contribution: §8.143 C1 holds the sources' "regime" a homonym of D's fixed rules.
+93	reconstruction-miss class	home misapplied or source narrowed	Source content or link is missing or wrong in the book: §8.143 C1 holds the sources' "regime" a homonym of D's fixed rules.
+93	locus	stated wrongly	The content is present but stated wrongly. (§8.143 C1 holds the sources' "regime" a homonym of D's fixed rules).
+93	location	claims	defective text stood in a claim header or body; Site: §8.182 C2 L39.
+93	consequence	false statement corrected or withdrawn	Settlement segment: "D's own rules, which are not a regime (homonym)" - a statement was corrected or withdrawn as false.
+93	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+93	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): §8.143 C1 holds the sources' "regime" a homonym of D's fixed rules.
+93	aspects	PI; SU	Default aspect of the class or a phrase of the finding shows it: §8.143 C1 holds the sources' "regime" a homonym of D's fixed rules.
+94	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "is" against the body's "in form with"; "In form" dropped at five sites.
+94	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("is" against the body's "in form with"; "In form" dropped at five sites).
+94	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+94	location	claims	defective text stood in a claim header or body; Site: §8.181 C3 header L50; title; index; map.
+94	consequence	verdict changed	Settlement segment: ""in form" restored" - a verdict word or status changed.
+94	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+94	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "is" against the body's "in form with"; "In form" dropped at five sites.
+94	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "is" against the body's "in form with"; "In form" dropped at five sites.
+96	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops two qualifiers: "where numbers are never reused (K6)" and "within D".
+96	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops two qualifiers: "where numbers are never reused (K6)" and "within D").
+96	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+96	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: register CON-0237 meaning.
+96	consequence	fidelity only	Settlement segment: "the two qualifiers restored" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+96	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+96	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops two qualifiers: "where numbers are never reused (K6)" and "within D".
+96	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops two qualifiers: "where numbers are never reused (K6)" and "within D".
+97	class	other	no other class fits: Lineage sits in "Across", which the checklist forbids.
+97	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Lineage sits in "Across", which the checklist forbids).
+97	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+97	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.180.2-§8.183.2 Across.
+97	consequence	fidelity only	Settlement segment: "lineage moved to the Lineage bullets" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+97	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+97	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Lineage sits in "Across", which the checklist forbids.
+97	aspects	PI	Default aspect of the class or a phrase of the finding shows it: Lineage sits in "Across", which the checklist forbids.
+98	class	other	no other class fits: (A)'s lineage is stated only in the header and in Across.
+98	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ((A)'s lineage is stated only in the header and in Across).
+98	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+98	location	claims	defective text stood in a claim header or body; Site: §8.183 C1 header L28; .2 L24.
+98	consequence	lineage or standing	Settlement segment: "(A) not shown independent, with L372" - a lineage or standing statement changed.
+98	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+98	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): (A)'s lineage is stated only in the header and in Across.
+98	aspects	EV	Default aspect of the class or a phrase of the finding shows it: (A)'s lineage is stated only in the header and in Across.
+99	class	other	no other class fits: Inputs recorded in sections are not noted on the rows.
+99	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Inputs recorded in sections are not noted on the rows).
+99	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+99	location	records	defect stands in a record (TODO, outline, SEQ); Site: TODO T8-07, T8-09 rows.
+99	consequence	none	Settlement segment: "inputs appended; status Open" - no edit to theory text (record or tag).
+99	responsibility	R	Defect is in record, not section text; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+99	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Inputs recorded in sections are not noted on the rows.
+99	aspects	AE	Default aspect of the class or a phrase of the finding shows it: Inputs recorded in sections are not noted on the rows.
+100	class	other	no other class fits: uses mechanism in S0187's sense; §8.28 C1 carries no sense note.
+100	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (uses mechanism in S0187's sense; §8.28 C1 carries no sense note).
+100	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+100	location	claims	defective text stood in a claim header or body; Site: §8.28 C1 (title, index row, map, summary).
+100	consequence	scope or qualifier	Settlement segment: "sense note" - a scope, qualifier or attribution was added.
+100	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+100	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): uses mechanism in S0187's sense; §8.28 C1 carries no sense note.
+100	aspects	EV	Default aspect of the class or a phrase of the finding shows it: uses mechanism in S0187's sense; §8.28 C1 carries no sense note.
+101	class	dropped qualifier	a qualifier, scope or label of the claim is missing: CON-0133 is INVALID; "(provisional)" tags are stale.
+101	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (CON-0133 is INVALID; "(provisional)" tags are stale).
+101	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+101	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 06.00 L15; 08.00 L19-25.
+101	consequence	lineage or standing	Settlement segment: "CON-0133 invalid as new; "(provisional)" removed" - a lineage or standing statement changed.
+101	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+101	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): CON-0133 is INVALID; "(provisional)" tags are stale.
+101	aspects	EV	Default aspect of the class or a phrase of the finding shows it: CON-0133 is INVALID; "(provisional)" tags are stale.
+102	class	missed home	a settled home exists and the claim does not cite it: The home's qualification is dropped (eligible 'subject to authorization').
+102	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (The home's qualification is dropped (eligible 'subject to authorization')).
+102	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+102	location	claims	defective text stood in a claim header or body; Site: 8.187 C2 header, Ded, .4, .6.
+102	consequence	verdict changed	Settlement segment: "C2 now names the iff form" - a verdict word or status changed.
+102	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+102	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): The home's qualification is dropped (eligible 'subject to authorization').
+102	aspects	PI; DR	Default aspect of the class or a phrase of the finding shows it: The home's qualification is dropped (eligible 'subject to authorization').
+103	class	other	no other class fits: Six omissions, each judged a minor loss; no detail in the item.
+103	reconstruction-miss class	unavailable	The item gives only "six omissions" with no detail, so the miss class cannot be decided.
+103	locus	unavailable	Same: the item does not say where the omissions stand relative to reconstruction and claims.
+103	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: Coverage.
+103	consequence	none	Settlement segment: "recorded as coverage rows, no text edit" - no edit to theory text (record or tag).
+103	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+103	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Six omissions, each judged a minor loss; no detail in the item.
+103	aspects	SU	Default aspect of the class or a phrase of the finding shows it: Six omissions, each judged a minor loss; no detail in the item.
+104	class	other	no other class fits: "Consuming a record" where the source and C3 say "consumes knowledge".
+104	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("Consuming a record" where the source and C3 say "consumes knowledge").
+104	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+104	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index row 8.30.
+104	consequence	fidelity only	Settlement segment: "consuming knowledge" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+104	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+104	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "Consuming a record" where the source and C3 say "consumes knowledge".
+104	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "Consuming a record" where the source and C3 say "consumes knowledge".
+105	class	other	no other class fits: "may produce K₂ ≠ K₁" is the source; the hedge is dropped.
+105	reconstruction-miss class	content misstated	Source content or link is missing or wrong in the book: "may produce K₂ ≠ K₁" is the source; the hedge is dropped.
+105	locus	stated wrongly	The content is present but stated wrongly. ("may produce K₂ ≠ K₁" is the source; the hedge is dropped).
+105	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.182.2; §8.182.1 item 3.
+105	consequence	false statement corrected or withdrawn	Settlement segment: "verified, then applied" - a statement was corrected or withdrawn as false.
+105	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+105	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "may produce K₂ ≠ K₁" is the source; the hedge is dropped.
+105	aspects	SU; EV	Default aspect of the class or a phrase of the finding shows it: "may produce K₂ ≠ K₁" is the source; the hedge is dropped.
+106	class	other	no other class fits: states the reading that its own note refutes (CON-0057 INVALID).
+106	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (states the reading that its own note refutes (CON-0057 INVALID)).
+106	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+106	location	claims	defective text stood in a claim header or body; Site: §6.1 C4 header.
+106	consequence	false statement corrected or withdrawn	Settlement segment: "neither necessary nor sufficient (Ded)" - a statement was corrected or withdrawn as false.
+106	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+106	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): states the reading that its own note refutes (CON-0057 INVALID).
+106	aspects	DR; EV	Default aspect of the class or a phrase of the finding shows it: states the reading that its own note refutes (CON-0057 INVALID).
+107	class	overstated lineage	the claim states more descent or support than the sources show: "Two lines of support" ... Two work items do not make two origins.
+107	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book ("Two lines of support" ... Two work items do not make two origins).
+107	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+107	location	claims	defective text stood in a claim header or body; Site: §8.17 lineage L9.
+107	consequence	lineage or standing	Settlement segment: "not shown independent (a presumption of shared lineage)" - a lineage or standing statement changed.
+107	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+107	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "Two lines of support" ... Two work items do not make two origins.
+107	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "Two lines of support" ... Two work items do not make two origins.
+108	class	other	no other class fits: collide with "refusal" meaning no answer; homonym.
+108	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (collide with "refusal" meaning no answer; homonym).
+108	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+108	location	claims	defective text stood in a claim header or body; Site: register CON-0221; §8.12 C1 L64.
+108	consequence	scope or qualifier	Settlement segment: "(U's 'refusal reason'; not a refusal)" - a scope, qualifier or attribution was added.
+108	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+108	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): collide with "refusal" meaning no answer; homonym.
+108	aspects	EV	Default aspect of the class or a phrase of the finding shows it: collide with "refusal" meaning no answer; homonym.
+109	class	dropped qualifier	a qualifier, scope or label of the claim is missing: drops "a rival within the line".
+109	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (drops "a rival within the line").
+109	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+109	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: index L199; map L358.
+109	consequence	fidelity only	Settlement segment: "", a rival within the line" added" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+109	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+109	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): drops "a rival within the line".
+109	aspects	EV	Default aspect of the class or a phrase of the finding shows it: drops "a rival within the line".
+110	class	missed home	a settled home exists and the claim does not cite it: is read only against §8.35 C4 (i-a); the contested class is the settled home.
+110	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (is read only against §8.35 C4 (i-a); the contested class is the settled home).
+110	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+110	location	claims	defective text stood in a claim header or body; Site: §8.182 C1 L29; §8.183 C4 L66.
+110	consequence	home added or corrected	Settlement segment: "contested class; homonym note" - a home was added or re-pointed.
+110	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+110	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): is read only against §8.35 C4 (i-a); the contested class is the settled home.
+110	aspects	PI	Default aspect of the class or a phrase of the finding shows it: is read only against §8.35 C4 (i-a); the contested class is the settled home.
+111	class	other	no other class fits: Forward uses not noted.
+111	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (Forward uses not noted).
+111	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+111	location	records	defect stands in a record (TODO, outline, SEQ); Site: SEQ, Ch. 6 and §8.1-§8.9.
+111	consequence	content added	Settlement segment: "forward-use notes added" - content (premise, entry, note) was added.
+111	responsibility	R	Defect is in record, not section text; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+111	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Forward uses not noted.
+111	aspects	AE	Default aspect of the class or a phrase of the finding shows it: Forward uses not noted.
+112	class	other	no other class fits: The [Ded] lacks a premise; quotes the definition only in part.
+112	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (The [Ded] lacks a premise; quotes the definition only in part).
+112	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+112	location	claims	defective text stood in a claim header or body; Site: §8.186 C4 [Ded] L70.
+112	consequence	content added	Settlement segment: "premise (3) "relevant states fixed by D"" - content (premise, entry, note) was added.
+112	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+112	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): The [Ded] lacks a premise; quotes the definition only in part.
+112	aspects	DR; SU	Default aspect of the class or a phrase of the finding shows it: The [Ded] lacks a premise; quotes the definition only in part.
+113	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "three kinds" but C3 says "two variables"; CON-0106 is INVALID.
+113	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("three kinds" but C3 says "two variables"; CON-0106 is INVALID).
+113	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+113	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 08.00 L18.
+113	consequence	lineage or standing	Settlement segment: "three kinds INVALID, CON-0106" - a lineage or standing statement changed.
+113	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+113	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "three kinds" but C3 says "two variables"; CON-0106 is INVALID.
+113	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "three kinds" but C3 says "two variables"; CON-0106 is INVALID.
+114	class	missed home	a settled home exists and the claim does not cite it: "a loose home"; closer homes are CON-0132 and §8.40 C3.
+114	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book ("a loose home"; closer homes are CON-0132 and §8.40 C3).
+114	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+114	location	claims	defective text stood in a claim header or body; Site: §8.30 C3 L56.
+114	consequence	home added or corrected	Settlement segment: "closest homes CON-0132 and §8.40 C3" - a home was added or re-pointed.
+114	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+114	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "a loose home"; closer homes are CON-0132 and §8.40 C3.
+114	aspects	PI	Default aspect of the class or a phrase of the finding shows it: "a loose home"; closer homes are CON-0132 and §8.40 C3.
+115	class	other	no other class fits: anchor "§10.5 L128-131" does not cover designations.
+115	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (anchor "§10.5 L128-131" does not cover designations).
+115	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+115	location	anchors or quotations	the only defect is an anchor, pointer or quotation; Site: §8.25 C2.
+115	consequence	fidelity only	Settlement segment: "§10.5 L128-134" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+115	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+115	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): anchor "§10.5 L128-131" does not cover designations.
+115	aspects	EV	Default aspect of the class or a phrase of the finding shows it: anchor "§10.5 L128-131" does not cover designations.
+116	class	dropped qualifier	a qualifier, scope or label of the claim is missing: home agrees "in form for identity and D's fields"; the sentence is flat.
+116	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (home agrees "in form for identity and D's fields"; the sentence is flat).
+116	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+116	location	claims	defective text stood in a claim header or body; Site: §8.181 C1 L29.
+116	consequence	scope or qualifier	Settlement segment: "qualifier "for identity and D's fields only"" - a scope, qualifier or attribution was added.
+116	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+116	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): home agrees "in form for identity and D's fields"; the sentence is flat.
+116	aspects	EV	Default aspect of the class or a phrase of the finding shows it: home agrees "in form for identity and D's fields"; the sentence is flat.
+117	class	other	no other class fits: refuted in §8.9.4 but persists in these four places.
+117	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (refuted in §8.9.4 but persists in these four places).
+117	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+117	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: 08.00 L25; register CON-0152; BOOK-OUTLINE L154; §8.9.3 Q3.
+117	consequence	false statement corrected or withdrawn	Settlement segment: "changes only by an act of a third authority" - a statement was corrected or withdrawn as false.
+117	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+117	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): refuted in §8.9.4 but persists in these four places.
+117	aspects	EV	Default aspect of the class or a phrase of the finding shows it: refuted in §8.9.4 but persists in these four places.
+118	class	other	no other class fits: needs a premise that is not listed.
+118	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (needs a premise that is not listed).
+118	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+118	location	claims	defective text stood in a claim header or body; Site: §8.185 C4 [Ded].
+118	consequence	content added	Settlement segment: "premise (4) "consistent = not excluded"" - content (premise, entry, note) was added.
+118	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+118	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): needs a premise that is not listed.
+118	aspects	DR	Default aspect of the class or a phrase of the finding shows it: needs a premise that is not listed.
+119	class	overstated lineage	the claim states more descent or support than the sources show: "one voice with S0651 and S0652" stronger than "not shown independent".
+119	reconstruction-miss class	not a miss	Not a reconstruction miss: class is overstated lineage, the defect is in claim/record text, not source content missing from the book ("one voice with S0651 and S0652" stronger than "not shown independent").
+119	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+119	location	claims	defective text stood in a claim header or body; Site: §8.180 C2 header; C4 L69; Across.
+119	consequence	lineage or standing	Settlement segment: "applied" - a lineage or standing statement changed.
+119	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+119	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "one voice with S0651 and S0652" stronger than "not shown independent".
+119	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "one voice with S0651 and S0652" stronger than "not shown independent".
+120	class	dropped qualifier	a qualifier, scope or label of the claim is missing: the "only for truth ..." scope does not travel.
+120	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (the "only for truth ..." scope does not travel).
+120	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+120	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Row 197; map L356.
+120	consequence	fidelity only	Settlement segment: "agreed in direction only for truth and for choosing a theory of knowledge" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+120	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+120	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): the "only for truth ..." scope does not travel.
+120	aspects	EV	Default aspect of the class or a phrase of the finding shows it: the "only for truth ..." scope does not travel.
+121	class	other	no other class fits: pointer "T1-16, open" is unrelated to marks.
+121	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (pointer "T1-16, open" is unrelated to marks).
+121	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+121	location	claims	defective text stood in a claim header or body; Site: §8.13 C3 L60; §8.13.3 L89.
+121	consequence	false statement corrected or withdrawn	Settlement segment: "pointer replaced by §9.13 L142" - a statement was corrected or withdrawn as false.
+121	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+121	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): pointer "T1-16, open" is unrelated to marks.
+121	aspects	PI	Default aspect of the class or a phrase of the finding shows it: pointer "T1-16, open" is unrelated to marks.
+122	class	missed home	a settled home exists and the claim does not cite it: Settled homes missed (§8.148 C1, §8.135 C1, CON-0221).
+122	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (Settled homes missed (§8.148 C1, §8.135 C1, CON-0221)).
+122	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+122	location	claims	defective text stood in a claim header or body; Site: §8.185 C3; §8.187 C1.
+122	consequence	home added or corrected	Settlement segment: "homes added" - a home was added or re-pointed.
+122	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+122	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Settled homes missed (§8.148 C1, §8.135 C1, CON-0221).
+122	aspects	PI	Default aspect of the class or a phrase of the finding shows it: Settled homes missed (§8.148 C1, §8.135 C1, CON-0221).
+123	class	other	no other class fits: Responsibilities ... fall under neither, so the criterion is not a partition. Not stated.
+123	reconstruction-miss class	derivation overlooked	Source content or link is missing or wrong in the book: Responsibilities ... fall under neither, so the criterion is not a partition. Not stated.
+123	locus	missing from both	Absent from the reconstruction and not carried by the claims. (Responsibilities ... fall under neither, so the criterion is not a partition. Not stated).
+123	location	claims	defective text stood in a claim header or body; Site: §6.4 C4 (CON-0103).
+123	consequence	content added	Settlement segment: "new bullet "Not a partition (Ded)"" - content (premise, entry, note) was added.
+123	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+123	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): Responsibilities ... fall under neither, so the criterion is not a partition. Not stated.
+123	aspects	DR	Default aspect of the class or a phrase of the finding shows it: Responsibilities ... fall under neither, so the criterion is not a partition. Not stated.
+124	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "rejected" but since C H2 it is a fork.
+124	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("rejected" but since C H2 it is a fork).
+124	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+124	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP L450.
+124	consequence	fidelity only	Settlement segment: "a fork: rejected under reading (i) only" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+124	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+124	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "rejected" but since C H2 it is a fork.
+124	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "rejected" but since C H2 it is a fork.
+125	class	missed home	a settled home exists and the claim does not cite it: the precise settled home is §8.4 C3 (CON-0120).
+125	reconstruction-miss class	not a miss	Not a reconstruction miss: class is missed home, the defect is in claim/record text, not source content missing from the book (the precise settled home is §8.4 C3 (CON-0120)).
+125	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+125	location	claims	defective text stood in a claim header or body; Site: §6.4 C2.
+125	consequence	home added or corrected	Settlement segment: "(§8.4 C3, CON-0120)" - a home was added or re-pointed.
+125	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+125	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): the precise settled home is §8.4 C3 (CON-0120).
+125	aspects	PI	Default aspect of the class or a phrase of the finding shows it: the precise settled home is §8.4 C3 (CON-0120).
+126	class	other	no other class fits: "Reached" overstates convergence in the limit.
+126	reconstruction-miss class	content misstated	Source content or link is missing or wrong in the book: "Reached" overstates convergence in the limit.
+126	locus	stated wrongly	The content is present but stated wrongly. ("Reached" overstates convergence in the limit).
+126	location	claims	defective text stood in a claim header or body; Site: §8.181 C3 tension (ii) L23; C3 L52.
+126	consequence	false statement corrected or withdrawn	Settlement segment: "converges (in the limit)" - a statement was corrected or withdrawn as false.
+126	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+126	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "Reached" overstates convergence in the limit.
+126	aspects	SU	Default aspect of the class or a phrase of the finding shows it: "Reached" overstates convergence in the limit.
+127	class	dropped qualifier	a qualifier, scope or label of the claim is missing: loses "originates independently of the checked content"; register carries both.
+127	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (loses "originates independently of the checked content"; register carries both).
+127	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+127	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: §8.21 title; index L37; map L191; summary.
+127	consequence	fidelity only	Settlement segment: "both qualifiers restored" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+127	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+127	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): loses "originates independently of the checked content"; register carries both.
+127	aspects	EV	Default aspect of the class or a phrase of the finding shows it: loses "originates independently of the checked content"; register carries both.
+128	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "before review" but §8.13 is v2 and settled.
+128	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("before review" but §8.13 is v2 and settled).
+128	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+128	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP F24 row L143.
+128	consequence	fidelity only	Settlement segment: "(window C20, settled)" - wording or anchor only, a restatement qualifier restored where its claim carries it, no theory change.
+128	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+128	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): "before review" but §8.13 is v2 and settled.
+128	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "before review" but §8.13 is v2 and settled.
+129	class	other	no other class fits: the verdict "loose" is not shown.
+129	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (the verdict "loose" is not shown).
+129	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+129	location	claims	defective text stood in a claim header or body; Site: §8.186 C4 [Int].
+129	consequence	false statement corrected or withdrawn	Settlement segment: "both readings; "loose" dropped" - a statement was corrected or withdrawn as false.
+129	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+129	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): the verdict "loose" is not shown.
+129	aspects	DR	Default aspect of the class or a phrase of the finding shows it: the verdict "loose" is not shown.
+130	class	dropped qualifier	a qualifier, scope or label of the claim is missing: omits §8.178 C2's "a divergence for the class (U2)".
+130	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (omits §8.178 C2's "a divergence for the class (U2)").
+130	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+130	location	claims	defective text stood in a claim header or body; Site: §8.183 C4 header L59, body L62.
+130	consequence	scope or qualifier	Settlement segment: "divergence carried" - a scope, qualifier or attribution was added.
+130	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+130	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): omits §8.178 C2's "a divergence for the class (U2)".
+130	aspects	EV	Default aspect of the class or a phrase of the finding shows it: omits §8.178 C2's "a divergence for the class (U2)".
+131	class	other	no other class fits: "changed silently" contradicts the body "with a stated reason".
+131	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book ("changed silently" contradicts the body "with a stated reason").
+131	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+131	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: THEORY-MAP L396 (§8.10).
+131	consequence	false statement corrected or withdrawn	Settlement segment: "with a stated reason (method, not direction)" - a statement was corrected or withdrawn as false.
+131	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+131	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "changed silently" contradicts the body "with a stated reason".
+131	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "changed silently" contradicts the body "with a stated reason".
+132	class	home misapplied or source narrowed	the cited home does not fit the contribution: records only "in direction ... only for sufficiency"; the kernel definition diverges in method.
+132	reconstruction-miss class	home misapplied or source narrowed	Source content or link is missing or wrong in the book: records only "in direction ... only for sufficiency"; the kernel definition diverges in method.
+132	locus	present but split or narrowed	The content is present but narrowed to what the home says. (records only "in direction ... only for sufficiency"; the kernel definition diverges in method).
+132	location	claims	defective text stood in a claim header or body; Site: §8.187 C4.
+132	consequence	verdict changed	Settlement segment: "audit memory a divergence in method" - a verdict word or status changed.
+132	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+132	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): records only "in direction ... only for sufficiency"; the kernel definition diverges in method.
+132	aspects	PI; SU	Default aspect of the class or a phrase of the finding shows it: records only "in direction ... only for sufficiency"; the kernel definition diverges in method.
+133	class	dropped qualifier	a qualifier, scope or label of the claim is missing: the conditional divergence for standing is not carried.
+133	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (the conditional divergence for standing is not carried).
+133	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+133	location	claims	defective text stood in a claim header or body; Site: §8.166 L57 (in C3).
+133	consequence	scope or qualifier	Settlement segment: "and, conditionally on CE's placement, standing" - a scope, qualifier or attribution was added.
+133	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+133	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): the conditional divergence for standing is not carried.
+133	aspects	EV	Default aspect of the class or a phrase of the finding shows it: the conditional divergence for standing is not carried.
+134	class	dropped qualifier	a qualifier, scope or label of the claim is missing: "unordered" contradicts §6.6 C4; drops "candidate law (Int)".
+134	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book ("unordered" contradicts §6.6 C4; drops "candidate law (Int)").
+134	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+134	location	restatements only	defective text stood only in restatements (title, index, map, summary, plain-language item); Site: Map L435.
+134	consequence	scope or qualifier	Settlement segment: "four work states ... the direction law a candidate (Int)" - a scope, qualifier or attribution was added.
+134	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+134	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): "unordered" contradicts §6.6 C4; drops "candidate law (Int)".
+134	aspects	EV	Default aspect of the class or a phrase of the finding shows it: "unordered" contradicts §6.6 C4; drops "candidate law (Int)".
+135	class	dropped qualifier	a qualifier, scope or label of the claim is missing: The step is unlabelled.
+135	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (The step is unlabelled).
+135	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+135	location	claims	defective text stood in a claim header or body; Site: §8.2 C4 L41.
+135	consequence	lineage or standing	Settlement segment: "Int (one source)" - a lineage or standing statement changed.
+135	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+135	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): The step is unlabelled.
+135	aspects	EV	Default aspect of the class or a phrase of the finding shows it: The step is unlabelled.
+136	class	other	no other class fits: entry stronger than the claim: "under-specified as stated, not ill-posed".
+136	reconstruction-miss class	not a miss	Not a reconstruction miss: class is other, the defect is in claim/record text, not source content missing from the book (entry stronger than the claim: "under-specified as stated, not ill-posed").
+136	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+136	location	tail	defective text stood in the tail (.4-.6) only; Site: §8.180 .6 L89.
+136	consequence	false statement corrected or withdrawn	Settlement segment: "not shown well posed: under-specified as stated" - a statement was corrected or withdrawn as false.
+136	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+136	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): entry stronger than the claim: "under-specified as stated, not ill-posed".
+136	aspects	EV	Default aspect of the class or a phrase of the finding shows it: entry stronger than the claim: "under-specified as stated, not ill-posed".
+137	class	other	no other class fits: Cross-source tensions in the inventories are not recorded.
+137	reconstruction-miss class	relationship missed	Source content or link is missing or wrong in the book: Cross-source tensions in the inventories are not recorded.
+137	locus	missing from both	Absent from the reconstruction and not carried by the claims. (Cross-source tensions in the inventories are not recorded).
+137	location	reconstruction or coverage	defective text stood in the reconstruction or coverage; Site: §8.186 recon; §8.187 recon.
+137	consequence	content added	Settlement segment: "part (ii) applied; (iii)-(v) coverage rows" - content (premise, entry, note) was added.
+137	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+137	severity	normal	Local issue (restatement qualifier, anchor, record, tag or wording) that changes no claim anywhere (A6): Cross-source tensions in the inventories are not recorded.
+137	aspects	RA	Default aspect of the class or a phrase of the finding shows it: Cross-source tensions in the inventories are not recorded.
+138	class	dropped qualifier	a qualifier, scope or label of the claim is missing: header drops "a divergence for the class".
+138	reconstruction-miss class	not a miss	Not a reconstruction miss: class is dropped qualifier, the defect is in claim/record text, not source content missing from the book (header drops "a divergence for the class").
+138	locus	not a miss	Not a miss, as the reconstruction-miss field is "not a miss".
+138	location	claims	defective text stood in a claim header or body; Site: §8.183 C3 header L50; row 198; map L357.
+138	consequence	scope or qualifier	Settlement segment: "header only, as ruled" - a scope, qualifier or attribution was added.
+138	responsibility	D	Defect is in draft section text or its restatement; origin not shown (the change logs and settlement records could not be opened), so D or R applies.
+138	severity	high	Left unsettled it would leave a material omission, contradiction, wrong status or unsupported generalisation in the book (A6): header drops "a divergence for the class".
+138	aspects	EV	Default aspect of the class or a phrase of the finding shows it: header drops "a divergence for the class".
