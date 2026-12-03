@@ -138,7 +138,7 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-03 late night, EKS gap review): **EKS-118 E-3 COMPLETE and APPLIED** (Organisation package re-pinned to `590d20a75`, 81/81 VERBATIM, 30 of 40 critical, status still `discovery`); **K-1 DECIDED: each row at its own status** (handover to Session A to record it; package change after that); next decisions: `status: reviewed`, E-4 … E-9 (CURRENT for EKS gap review)
+## 📍 UPDATE (2026-12-03 late night, EKS gap review): **EKS-118 E-3 COMPLETE and APPLIED** (Organisation package re-pinned to `590d20a75`, 81/81 VERBATIM, 30 of 40 critical, status still `discovery`); **K-1 DECIDED: each row at its own status** (recorded as D-496 `ad643b0d2`; package revision 9 applied, K-1 closed, sha256 `948a70e0…`); next decisions: `status: reviewed`, E-4 … E-9 (CURRENT for EKS gap review)
 - **Record:** `docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md` (batches 1–6, by-reference review, outside-scope dispositions, re-pin, application). Package `docs/knowledge/portal/packages/organisation.yaml` sha256 `e5db3dd6…`.
 - **Open:** Session A reported `MISSING_PACKAGE` earlier; whether its briefing call now delivers is not checked (no briefing run; E-5 not authorised).
 

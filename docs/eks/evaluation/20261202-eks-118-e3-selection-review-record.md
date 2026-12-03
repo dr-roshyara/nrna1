@@ -2080,3 +2080,6 @@ The Principal, verbatim (answer to the application question): **"Apply (Recommen
  - id: G-1
 ```
 </details>
+
+### K-1 package correction — PRINCIPAL DECISION AND APPLICATION (2026-12-03)
+The Principal, verbatim: **"Apply (Recommended)"** (not chosen: "Apply and set reviewed"). Applied to `docs/knowledge/portal/packages/organisation.yaml`, revision 9, sha256 `948a70e0879493d58197384d7dab9f414df0087ac3fe18bcb97657e562a8f43f` (was `e5db3dd6…`), byte-identical to the proposal. Checks on the applied file: `parse_package` accepts it; EKS-110 81/81 VERBATIM at `ad643b0d2`; knowledge-lint passes; `engineering_path` 779/779. `status: discovery` unchanged; `reviewed`, E-4 … E-9 remain separate decisions.
