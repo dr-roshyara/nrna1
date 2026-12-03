@@ -10,11 +10,14 @@ Every window-specific value is derived, never carried over from an earlier brief
   * claim range and subsections     from the section's "**Cn." claim headings and "## NN.MMM.k" headings;
   * the homes each claim cites      from the claim's own text (§ references, CON-, T-, F-, D- ids);
   * the previous window             the highest-numbered review folder C<m>-… with m < n; step 2 is refused while it
-                                    has no SETTLEMENT.md (W9, Rulebook v1.6 §3: the next brief only after the
-                                    current window settles);
-  * the changed theory (§2 step 9)  every earlier window's SETTLEMENT.md whose settle event (STAGE-EVENTS.tsv) is
-                                    later than this window's first draft event, i.e. every settlement made since the
-                                    draft (W9 overlap); if the records give no such time, the previous window's;
+                                    has no committed SETTLEMENT.md (W9, Rulebook v1.6 §3: the next brief only after
+                                    the current window settles; settled means committed);
+  * the changed theory (§2 step 9)  every SETTLEMENT.md, of an earlier window or of a consolidation, whose adding commit
+                                    (git) is later than the previous step-2 brief (STAGE-EVENTS.tsv) or this window's
+                                    first draft event, whichever is earlier (decision record 2026-12-03T17:56:42Z);
+                                    the W9 recheck is asked for when a listed settlement was committed after the draft;
+                                    if the records give no such time, the latest committed settlement; for a window
+                                    briefed again after it settled, nothing committed after its own settlement counts;
   * the gate position               from `close_source.py --position` (read-only);
   * the copy list                   every top-level file of each chapter_* folder (never review/), the map files,
                                     THEMES.md, the allowed list, and tmp/tools/ files except run outputs, built from
@@ -131,13 +134,76 @@ def stage_times(folder, stage):
     return out
 
 
+def settled_at(folder):
+    """UTC time of the commit that added folder/SETTLEMENT.md (a settlement is settled when committed, not when the file
+    appears on disk); None if it is not committed or the folder is outside the repository."""
+    if not (folder / 'SETTLEMENT.md').is_file():
+        return None
+    return _settlement_commits(folder.resolve().parent).get(folder.name)
+
+
+_COMMITS = {}
+
+
+def _settlement_commits(review):
+    """{folder name: earliest UTC time of a commit adding <folder>/SETTLEMENT.md} for one review folder, from one git
+    query (cached); empty if the folder is outside a repository."""
+    if review not in _COMMITS:
+        r = subprocess.run(['git', '-C', str(review), 'log', '--diff-filter=A', '--format=@%cI', '--relative',
+                            '--name-only', '--', '*/SETTLEMENT.md'], capture_output=True, text=True)
+        out, t = {}, None
+        for line in (r.stdout.splitlines() if r.returncode == 0 else []):
+            line = line.strip()
+            if line.startswith('@'):
+                t = datetime.datetime.fromisoformat(line[1:]).astimezone(datetime.timezone.utc)
+            elif line.count('/') == 1 and line.endswith('/SETTLEMENT.md') and t:
+                k = line.split('/')[0]
+                out[k] = min(out.get(k, t), t)
+        _COMMITS[review] = {k: v.strftime('%Y-%m-%dT%H:%M:%SZ') for k, v in out.items()}
+    return _COMMITS[review]
+
+
+def settlements_before(n, review):
+    """[(label, dir, utc)] of every committed settlement of an earlier window (C<m>-…, m < n) or of a consolidation
+    (CONSOLIDATION-…), in commit order."""
+    out = [(f'C{m}', d, settled_at(d)) for m, d in windows_before(n, review)]
+    for d in review.iterdir():
+        c = re.fullmatch(r'CONSOLIDATION-(S\d{4})-(S\d{4})', d.name)
+        if c and d.is_dir():
+            out.append((f'consolidation {c.group(1)}–{c.group(2)}', d, settled_at(d)))
+    return sorted((x for x in out if x[2]), key=lambda x: x[2])
+
+
+def previous_brief_time(n, review):
+    """UTC time of the latest step-2 brief written for an earlier window (STAGE-EVENTS.tsv rows of stage step2 or
+    brief2 whose event says the brief was written), or None."""
+    best = None
+    for _, d in windows_before(n, review):
+        f = d / 'STAGE-EVENTS.tsv'
+        if not f.is_file():
+            continue
+        for line in f.read_text().splitlines()[1:]:
+            p = line.split('\t')
+            t = p[-1].strip() if p else ''
+            if (len(p) >= 3 and p[0] in ('step2', 'brief2') and re.search(r'brief.*written', p[1])
+                    and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', t)):
+                best = max(best or t, t)
+    return best
+
+
 def changed_settlements(n, review, folder):
-    """The settlements of §2 step 9: every earlier settlement made after this window's first draft event (W9
-    overlap); if the records give no such time, the previous window's settlement. [(m, dir)], in window order."""
+    """The settlements of §2 step 9 (decision record 2026-12-03T17:56:42Z): every settlement, window or consolidation,
+    committed since the previous step-2 brief, and every one committed after this window's first draft (W9 overlap).
+    If the records give neither time, or nothing was committed since, the latest committed settlement.
+    [(label, dir, utc)], in commit order."""
     drafts = stage_times(review / folder, 'draft')
-    settled = [(m, d) for m, d in windows_before(n, review) if (d / 'SETTLEMENT.md').is_file()]
-    if drafts:
-        since = [(m, d) for m, d in settled if any(t > drafts[0] for t in stage_times(d, 'settle'))]
+    marks = [t for t in (previous_brief_time(n, review), drafts[0] if drafts else None) if t]
+    settled = settlements_before(n, review)
+    own = settled_at(review / folder)          # a window briefed again after it settled: nothing committed after it counts
+    if own:
+        settled = [x for x in settled if x[2] < own]
+    if marks:
+        since = [x for x in settled if x[2] > min(marks)]
         if since:
             return since
     return settled[-1:]
@@ -314,19 +380,22 @@ def main():
         status = status.group(1) if status else 'status not stated'
         sec = a.section.lstrip('0')
         prev = previous_window(n, review)
-        if prev and not (prev[1] / 'SETTLEMENT.md').is_file():
-            die(f'W9 (Rulebook v1.6 §3): C{prev[0]} is in review; the next step-2 brief is written only after it settles')
+        if prev and not settled_at(prev[1]):
+            die(f'W9 (Rulebook v1.6 §3): C{prev[0]} is in review (no committed SETTLEMENT.md); the next step-2 brief '
+                f'is written only after it settles')
         sets = changed_settlements(n, review, folder)
-        setpaths = [f'`06-theory/manuscript/review/{d.name}/SETTLEMENT.md`' for _, d in sets]
+        setpaths = [f'`06-theory/manuscript/review/{d.name}/SETTLEMENT.md`' for _, d, _ in sets]
+        drafts = stage_times(review / folder, 'draft')
         if sets:
             secs = []
-            for m_, d in sets:
+            for lb, d, _ in sets:
                 mm = re.search(r'§(\d+\.\d+)', (d / 'SETTLEMENT.md').read_text())
-                secs.append(f'§{mm.group(1)} (C{m_})' if mm else f'C{m_}')
+                secs.append(f'§{mm.group(1)} ({lb})' if mm else lb)
             label = 'settlement' if len(sets) == 1 else 'settlements'
-            changed = (f'the {label} of {", ".join("C" + str(m_) for m_, _ in sets)}: {", ".join(setpaths)} (those files '
+            changed = (f'the {label} of {", ".join(lb for lb, _, _ in sets)}: {", ".join(setpaths)} (those files '
                        f'only; {", ".join(secs)} as settled are in the working book). Read each in full.')
-            if len(sets) > 1 or (prev and sets[-1][0] != prev[0]):
+            if (len(sets) > 1 or (prev and sets[-1][0] != f'C{prev[0]}')
+                    or (drafts and any(t > drafts[0] for _, _, t in sets))):
                 changed += (f' §{sec} was drafted before these settled (W9): check whether each citation of the sections '
                             f'they settled still holds against the settled text, and whether any settled change bears on '
                             f'§{sec}\'s verdicts.')
@@ -353,7 +422,7 @@ def main():
         cl_paths = copy_list([paths[s] for s in sids])
         (out / 'COPY-LIST-STEP2.txt').write_text('\n'.join(cl_paths) + '\n')
         derived.update({'section': sf.name, 'claims': crange, 'previous window': f'C{prev[0]}' if prev else None,
-                        'changed theory': ', '.join(f'C{m_}' for m_, _ in sets) or None,
+                        'changed theory': ', '.join(f'{lb} ({t})' for lb, _, t in sets) or None,
                         'copy list': f'{len(cl_paths)} files'})
         print(f'wrote {out / f"BRIEF-{rvid}-STEP2.md"} and {out / "COPY-LIST-STEP2.txt"}')
     for k, v in derived.items():
