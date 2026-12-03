@@ -680,7 +680,9 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Short check of Rev 1.4.1: ACCEPT (`5f00c036b`)
 - [x] **The Principal approved Rev 1.4.1 and authorised slice 5.1 only (D-491)**
 - [x] Slice 5.1 implemented test-first (D-491): worktree commit `249dc48c1`, evidence 28, guide 12
-- [ ] Slice 5.1: independent review, then the Principal's decision
+- [x] Slice 5.1 independent review: ACCEPT WITH CONDITIONS (`fcdc261c8`); **accepted with conditions R51-1/R51-2 (D-492, `b064d5671`)**
+- [x] D-492 test-only follow-up: worktree `8f6307b8d`, evidence 29 (R51-1 faults F5/F6; R51-2; R51-3; R51-4; R51-10)
+- [ ] Closing slice 5.1: the Principal's decision
 - [ ] Slices 5.2–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -690,8 +692,7 @@ No R3 path. Reclassify if the paths change materially.
 - Migration date part fixed at RED: `2026_12_04_500600`.
 
 ## Next actions
-1. **Session A:** commissions the independent read-only review of slice 5.1 (worktree `249dc48c1`, evidence 28); the report is saved.
-2. **The Principal:** decides on slice 5.1, and separately on any go for slice 5.2.
+1. **The Principal:** decides whether the D-492 follow-up (`8f6307b8d`, evidence 29) closes slice 5.1, or asks for its independent verification first; then, separately, any go for slice 5.2.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 

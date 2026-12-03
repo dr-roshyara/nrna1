@@ -30,9 +30,21 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); it awaits its independent review (see the latest UPDATE below).
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the test-only follow-up is done (`8f6307b8d`, evidence 29). Closing slice 5.1 is the Principal's decision.
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 slice 5.1 (row store, migration 500600) implemented test-first; awaiting its independent review; slices 5.2–5.6 NOT authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **slice 5.1 review ACCEPT WITH CONDITIONS; D-492 recorded; test-only follow-up done**
+- Review `fcdc261c8` (verbatim): R51-1 (the trigger's composite rule untested), R51-2 (evidence 28 §B.3 overstated); observations R51-3 … R51-10.
+- **D-492** (`b064d5671`): accepted with conditions; a test-only follow-up in slice 5.1's own files authorised.
+- **Follow-up** `8f6307b8d`, evidence 29:
+  - R51-1: release-plus-change cases, including NULL ↔ value; faults F5 (the comparison removed) and F6 (row-constructor NULL semantics) caught and reverted; the migration hash is unchanged;
+  - R51-2: corrected in evidence 29;
+  - R51-3: the runs' own trigger pinned on CASCADE, in the new test;
+  - R51-4: `ImportStoreUnavailable` + 23503;
+  - R51-10: one guide line.
+  - Organisation PG 223/897. No production change.
+- **Next:** the Principal closes slice 5.1 (or asks for verification first), then a separate go for 5.2. **Next free: D-493.**
+
+## 📍 UPDATE (2026-12-03, Session A): **S-5 slice 5.1 (row store, migration 500600) implemented test-first; awaiting its independent review; slices 5.2–5.6 NOT authorised**
 - **Built** (worktree `../nrna1-s5`, `249dc48c1`): `RowIntent`, `RowResult`, `RowWaitingReason`, `RunFailureReason`; port `ImportRowStore` + `StoredRowIntent`, `RowResultRecord`; `PostgresImportRowStore`, `RoutedImportRowStore`; migration `2026_12_04_500600`; provider binding; evidence 28; guide 12.
 - **TDD:** unit RED 36 → GREEN 36/49; PostgreSQL RED 22 (right reasons) → GREEN 23; faults F1–F4 caught and reverted (full hashes). Regression: Organisation PG 221/882; Organisation unit 605/1274; Architecture 0 failures (72 × 08006 not run); `OrganisationMigrationSetTest` 4/30.
 - **The Principal's decisions 2026-12-03:** (1) two port record types (S5G-7 extension); (2) a stop condition met in regression (the new FKs make a plain TRUNCATE of a parent return 0A000 before its trigger) → the two accepted Step 3 tests use `TRUNCATE … CASCADE` (§H extension).
