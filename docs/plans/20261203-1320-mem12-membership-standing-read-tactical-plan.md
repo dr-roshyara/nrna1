@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Status** | **CANDIDATE Rev 2.3: plan only.** Awaiting a fresh independent review and the Principal's approval. **No implementation is authorised.** This plan makes no code, test, migration, decision-row or story change. |
-| **Authorisation** | **D-489 (5)** (register §11.286, `212daa2bf`): MEM-12 tactical planning only, in parallel with S-5. It is limited to the Membership standing read needed by Communication and Deliberation: standing at a specified point in time; organisation isolation; one authoritative Membership source; no second Membership authority; evidence and acceptance criteria for A-9. **The Principal's decisions on the Rev 1 review (2026-12-03)** authorise this Rev 2, text only. They are listed in §1.2. **D-490** records them and the decisions on the Rev 2 review, and authorised Rev 2.1. **The Principal (2026-12-03)** authorised Rev 2.2 (M21R-1 … M21R-8) and this Rev 2.3 (M22R-1 … M22R-5), text only, to be recorded as D-491. **The M1-T6 change (M22R-2) is under a Principal decision gate (§9).** |
+| **Status** | **Rev 2.4: APPROVED by the Principal (D-491, 2026-12-03).** **No implementation is authorised:** M-1 waits until S-5 Steps 5–9 are completed and accepted (D-442 Q-N1), and then needs its own go. This plan makes no code, test, migration or story change. |
+| **Authorisation** | **D-489 (5)** (register §11.286, `212daa2bf`): MEM-12 tactical planning only, in parallel with S-5. It is limited to the Membership standing read needed by Communication and Deliberation: standing at a specified point in time; organisation isolation; one authoritative Membership source; no second Membership authority; evidence and acceptance criteria for A-9. **The Principal's decisions on the Rev 1 review (2026-12-03)** authorise this Rev 2, text only. They are listed in §1.2. **D-490** records them and the decisions on the Rev 2 review, and authorised Rev 2.1. **The Principal (2026-12-03)** authorised Rev 2.2 and Rev 2.3, text only, and then (**D-491**) approved this plan, authorised **Rev 2.4** (M23R-1, M23R-2; no further review), chose **M1-T6 option A**, and accepted **A-9's owner as MEM-12 + K-4** (MP:35). |
 | **Builds on** | `docs/plans/20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md` Rev 3 ("the B0 plan"; D-450, D-451; B0 ACCEPTED D-456). **This is the tactical next step after B0, not a second contract.** |
 | **Baseline** | Branch `election-flow-updated` at `fbe0c1c84` (Rev 2: `f10d20624`). |
 | **Story** | None yet. PBDIGIT-429 (B0) is DONE and is not reopened. A new story is created when M-1 is authorised (§11). |
@@ -19,7 +19,10 @@
 - **Focused review of Rev 2.1:** `docs/publicdigit/architecture/reviews/2026-12-03-mem12-standing-read-plan-rev2-1-focused-review.md` (`ea0672ba3`): **ACCEPT WITH CONDITIONS**; MAJOR M21R-1, M21R-2; MINOR M21R-3 … M21R-6; observations M21R-7, M21R-8.
 - **Rev 2.2** (`cb71061bd`): answers M21R-1 … M21R-8 (§22).
 - **Short check of Rev 2.2:** `docs/publicdigit/architecture/reviews/2026-12-03-mem12-standing-read-plan-rev2-2-short-check.md`: **ACCEPT WITH CORRECTIONS**; MAJOR M22R-1; MINOR M22R-2 (a Principal choice), M22R-3; observations M22R-4, M22R-5.
-- **Rev 2.3** (this): answers M22R-1 … M22R-5 (§23). Text only.
+- **Rev 2.3** (`e21120fcf`): answers M22R-1 … M22R-5 (§23).
+- **Short check of Rev 2.3:** `docs/publicdigit/architecture/reviews/2026-12-03-mem12-standing-read-plan-rev2-3-short-check.md` (`b1a96b0e0`): **ACCEPT WITH CORRECTIONS**; MAJOR M23R-1; MINOR M23R-2.
+- **D-491** (2026-12-03): Rev 2.4 authorised with no further review; M1-T6 option A; MP:35 accepted; the plan approved.
+- **Rev 2.4** (this): answers M23R-1, M23R-2 and applies option A (§24). Text only.
 - **Withdrawn from Rev 1 (by Rev 2):**
     - the claim that the (asOf, τ) semantics were new;
     - the C1 completeness route;
@@ -207,19 +210,15 @@ Harness:
 | # | Level | Property (unproven today) | Arrange → assert | Planted fault | File temporarily touched | RED must occur at |
 |---|---|---|---|---|---|---|
 | **M1-T4** (M12R-6) | Unit, **new** | a refused answer never yields "no members" | `CoverageKnownAtAnswer` refused (each refusal) → `items()` throws `LogicException` | `items()` returns `[]` on a refused answer | `app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtAnswer.php` (:36–38) | the `expectException` assertion of the new test |
-| **B0 T-4, reused** (M2R-3; M21R-2; M22R-1) | PG, routed, **existing test unchanged** | per-database isolation of the **read** | `MembershipThroughRoutingTest.php` T-4 (:642): setup writes each organisation's own row through the production binding; the reads then assert own term and foreign holder empty (:648–656) | **in `RoutedMemberRepository::findByHolder` only** (:43–46). **Not in `on()`**, which also serves the setup's writes (`create`, `append`): a fault there would break setup on A's `org_memberships_organisation_identity_fk` and fail for the wrong reason (M21R-2). **Mechanism (M22R-1):** while the test is routed to B, A's routed connection cannot be obtained: `RoutedOrganisationConnection::connectionFor(A)` throws `NotTheRoutedOrganisation`, and A's context was released when its routing ended. So the fault **opens A's database itself**, exactly as the fixture's `routedTo` does (:143): `$ctx = app(OrganisationConnectionFactory::class)->establish(new ResolvedOrganisation(<A>, <registry>->find(<A>)->locator()))`; then `return (new PostgresMemberRepository($ctx->connection, $this->clock))->findByHolder($tenant, $holder);`; and `release($ctx)` in a `finally` (`OrganisationConnectionFactory::establish` :38, `release` :94; `PostgresMemberRepository::__construct(Connection, LedgerClockReader)` :58). `<A>` is the test's organisation A id, fixed in the temporary fault. **A temporary fault, never committed** | `app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php` (`findByHolder`) | **`MembershipThroughRoutingTest.php`:653, in the B iteration only.** The A iteration passes (A reads its own database). In the B iteration the boundary closes on B's own connection (:651 passes), `findByHolder(B, PB)` on A's database finds nothing (`PostgresMemberRepository.php`:108 filters `organisation_id`), and `assertSame(1, 0)` fails at :653; :654 is not reached. A failure at connection setup, fixture setup or any other exception does not evidence the property (S-6) |
+| **B0 T-4, reused** (M2R-3; M21R-2; M22R-1) | PG, routed, **existing test unchanged** | per-database isolation of the **read** | `MembershipThroughRoutingTest.php` T-4 (:642): setup writes each organisation's own row through the production binding; the reads then assert own term and foreign holder empty (:648–656) | **in `RoutedMemberRepository::findByHolder` only** (:43–46). **Not in `on()`**, which also serves the setup's writes (`create`, `append`): a fault there would break setup on A's `org_memberships_organisation_identity_fk` and fail for the wrong reason (M21R-2). **Mechanism (M22R-1):** while the test is routed to B, A's routed connection cannot be obtained: `RoutedOrganisationConnection::connectionFor(A)` throws `NotTheRoutedOrganisation`, and A's context was released when its routing ended. So the fault **opens A's database itself only when the routed organisation is not A** (M23R-1). **Guard:** `if ($tenant->value() === <A>) { return $this->on($tenant)->findByHolder($tenant, $holder); }`. Without it, the fault's `establish`/`release` for A would use the same connection name as the test's routed A connection (names derive from the organisation id alone, `OrganisationConnectionFactory` :27–30, :46), purge it, and break A's own setup at `:644` with an `InvalidArgumentException`. **Otherwise** the fault opens A's database exactly as the fixture's `routedTo` does (:143): `$ctx = app(OrganisationConnectionFactory::class)->establish(new ResolvedOrganisation(<A>, <registry>->find(<A>)->locator()))`; then `return (new PostgresMemberRepository($ctx->connection, $this->clock))->findByHolder($tenant, $holder);`; and `release($ctx)` in a `finally` (`OrganisationConnectionFactory::establish` :38, `release` :94; `PostgresMemberRepository::__construct(Connection, LedgerClockReader)` :58). `<A>` is the test's organisation A id, fixed in the temporary fault. **The setup's own `findByHolder` call** (`RecordAttestedMembershipHandler` :65, through `DecideAndAppend`) **passes through the fault too**: for A it takes the guarded routed path; for B it reads A's database, finds nothing, and the setup goes on to `create` on B's own connection, so setup succeeds. **A temporary fault, never committed** | `app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php` (`findByHolder`) | **`MembershipThroughRoutingTest.php`:653, in the B iteration only.** The A iteration passes (A reads its own database). In the B iteration the boundary closes on B's own connection (:651 passes), `findByHolder(B, PB)` on A's database finds nothing (`PostgresMemberRepository.php`:108 filters `organisation_id`), and `assertSame(1, 0)` fails at :653; :654 is not reached. A failure at connection setup, fixture setup or any other exception does not evidence the property (S-6) |
 | **B0 T-5, reused** (M2R-3) | PG, routed, **existing test unchanged** | an unreadable registry raises, never a refusal or "not a member" | `MembershipThroughRoutingTest.php` T-5 (:672; asserts the `QueryException`, :690–697) | `isLedger` catches the registry error and returns `false` | `app/Contexts/Membership/Infrastructure/Organisational/RegistryRoutedLedgerSource.php` (`isLedger`, :23–26) | **:692** (`$this->fail(...)` reached because the call returned `SOURCE_NOT_LEDGER`) |
-| **M1-T6** (M2R-3; M21R-4; M22R-2: **under a Principal decision gate, see below**) | PG, routed, new, in `MembershipThroughRoutingTest` | **the real `RoutedWorkingOrganisation` supplies the organisation identity that C2's first check compares** (the increment over the unit test `CoverageKnownAtTest.php`:180–188, which uses a stub working organisation) | routed to O_A through the real `RoutedWorkingOrganisation`; ask C2 for O_B → `CROSS_ORGANISATION` | the organisation check in `CoverageKnownAt::answer` removed | `app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php` (`answer`, :68–71) | the assertion `refusal === CROSS_ORGANISATION` |
+| **M1-T6 → planted fault against B0 T-4 (option A, D-491)** (M2R-3; M21R-4; M22R-2) | PG, routed, **existing test unchanged; no new M1-T6 test** | **the real `RoutedWorkingOrganisation` supplies the organisation identity that C2's first check compares**, with all four production bindings real | B0 T-4's existing cross-organisation call (:659): routed to `$own`, ask for `$other` → `CrossOrganisation` | the organisation check in `CoverageKnownAt::answer` removed; with the real source the call then returns `SOURCE_NOT_LEDGER` (`ContainerRoutedOrganisation::isRegistryRouted` returns `false` for a non-current organisation, :37–38) | `app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php` (`answer`, :68–71); restored afterwards, full SHA-256 before = after | **`MembershipThroughRoutingTest.php`:660** (the `CrossOrganisation` assertion) |
 | **M1-T8** (M2R-2; M21R-1, M21R-3) | PG, routed, new, in `MembershipThroughRoutingTest` | **C2 on the routed path with the production bindings changes no Membership fact, membership, command or C1 event; it only advances `closed_through`** | see "M1-T8 specification" below | an `UPDATE` of one `org_membership_facts` row planted inside `RoutedMemberRepository::findByHolder` (no append-only trigger on that table in the per-organisation set) | `app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php` (`findByHolder`) | the unchanged-digest assertion for `org_membership_facts` (the digest, not only the count, must differ) |
 
-**M1-T6: corrected premise and decision gate (M21R-4; M22R-2):**
-- **Premise corrected (a factual fix, M22R-2):** Rev 2.2 said the real source and the real boundary/repository would throw `NotTheRoutedOrganisation` under the planted fault. **That is wrong for the source.** The real `RegistryRoutedLedgerSource` calls `ContainerRoutedOrganisation::isRegistryRouted`, which **returns `false`** for an organisation that is not the current one (:37–38). So with **all four production bindings**, the faulted call returns `SOURCE_NOT_LEDGER`, fails at the `CROSS_ORGANISATION` assertion, and never reaches the boundary or the repository. **No substitution is needed.**
-- **The property is already exercised by an existing routed test:** B0 T-4 makes the same routed cross-organisation call, with the production bindings, and asserts `CrossOrganisation` at **`MembershipThroughRoutingTest.php`:660**. Its comment at :658 anticipates exactly this fault.
-- **Decision gate (G-M1T6; the Principal):** D-490 retained M1-T6 as a routed test. Changing that is a **new Principal decision**, not attributed to D-490. Until the Principal decides, M1-T6 stays in the plan, with **all production bindings real (option B below)**. The options:
-  - **(A), recommended by the short check and by the Principal reviewer:** **no new M1-T6 test.** The fault "organisation check removed" (`CoverageKnownAt.php` :68–71) is planted against the existing **B0 T-4**, all production bindings real, with RED required at **:660**. This adds no duplicate test and follows "B0 T-4/T-5 reused, not duplicated" (D-490).
-  - **(B):** a new M1-T6 with all production bindings real and no double; same RED, but it duplicates :659–660.
-  - **(C):** Rev 2.2's arrangement with a substituted source. Withdrawn: the substitution is unnecessary.
-- The proposed decision is in the D-491 draft (P-5′).
+**M1-T6: decided, option A (D-491; a new Principal decision that changes D-490's M1-T6 direction; M22R-2):**
+- **No separate M1-T6 test.** The existing B0 T-4 already makes the routed cross-organisation call with all production bindings and asserts `CrossOrganisation` at `:660`; its comment at `:658` anticipates this fault.
+- **The evidence is the planted fault** "organisation check removed" against B0 T-4 unchanged, all production bindings real and no double, with **RED required at `:660`**. A failure elsewhere does not count (S-6).
+- The premise of Rev 2.2 (that a substitution was needed) was wrong and is withdrawn: the real source returns `false` and does not throw. Options (B) and (C) are not taken.
 
 **M1-T8 specification (M21R-1, M21R-3):**
 - **Bindings:** C2 resolved through the container with all four routed production bindings (`MembershipServiceProvider.php`:115–122):
@@ -237,13 +236,13 @@ Harness:
 - **Where it is read:** every count and digest on **each organisation's own routed connection** (the connection `routedTo` provides, `MembershipThroughRoutingTest.php`:147), never the default connection.
 - **Non-vacuity, before the calls:** each organisation has ≥ 1 row in `org_membership_facts` and ≥ 1 C1 row in `outbox_events` (as B0 T-7 asserted `[1, 1]`).
 - **Digest:** per table, the row count and `md5(string_agg(t::text, ',' ORDER BY <primary key>))` over all columns, taken before and after.
-- **τ relative to the fixture's scripted clock (M22R-3):** the fixture's clock answers only scripted readings, and an unexpected reading throws (`MembershipThroughRoutingTest.php`:113). For each call, the test scripts one reading R_call, strictly greater than the organisation's `closed_through` before the call (the facts are recorded at reading 100 in `recordAttested`, :618–627). It then asks at **τ = R_call** ("now") and at **τ = an instant below the facts' recording reading** ("before the facts", e.g. 50), plus an unknown holder at τ = R_call.
+- **τ relative to the fixture's scripted clock (M22R-3):** the fixture's clock answers only scripted readings, and an unexpected reading throws (`MembershipThroughRoutingTest.php`:113). For each call, the test scripts exactly one reading R_call (each close reads the clock once, `LedgerClockCloser.php`:62). **R_call must exceed both `last_recorded_at` (the facts' recording reading, 100 in `recordAttested`, :618–627) and the organisation's `closed_through` before the call** (the closer does not advance if the reading is below `last_recorded_at`, :65). **The three readings are strictly increasing** (M23R-2). It then asks at **τ = R_call** ("now") and at **τ = an instant below the facts' recording reading** ("before the facts", e.g. 50), plus an unknown holder at τ = R_call.
 - **Calls:** routed C2 calls for each organisation: τ now, τ before the facts, and an unknown holder.
 - **Assertions:**
   1. every table in the set: count and digest unchanged;
-  2. **the permitted change, asserted exactly (M22R-3):** after each call, `org_membership_ledger_clocks.closed_through` **equals that call's scripted reading R_call** and is **strictly greater** than its value before the call (`LedgerClockCloser` writes `max(closed, reading)`, `LedgerClockCloser.php`:75–78); no other column of that table changes;
+  2. **the permitted change, asserted exactly (M22R-3):** after each call, `org_membership_ledger_clocks.closed_through` **equals that call's scripted reading R_call** and its value before the call **was NULL or less than R_call** (the column is nullable and `LedgerClockRow` inserts only `organisation_id`, so it is NULL before the first close; M23R-2; `LedgerClockCloser` writes `max(closed, reading)`, :75–78). **The stored `timestamptz(6)` is compared through its microsecond representation** (the `InstantMicros` select expression), never as a raw timestamp. No other column of that table changes;
   3. **positive GREEN evidence that the routed path was reached (M22R-3):**
-     - every call's answer **is complete** (`isComplete()`), and its `closedThrough` equals R_call: this proves the routed `RoutedLedgerBoundary` closed on the organisation's own database;
+     - every call's answer **is complete** (`isComplete()`), and **`closedThroughMicros()`** equals R_call (M23R-2): this proves the routed `RoutedLedgerBoundary` closed on the organisation's own database;
      - for τ = R_call, the known holder's item has **`seq = 1` and the term recorded in that organisation's database**; for τ before the facts, the same holder has `seq = 0`; the unknown holder has the empty item: this proves `RoutedMemberRepository` read that organisation's facts;
      - the item contents differ between the two organisations, as in B0 T-4.
 - **Out of scope, stated:** the central registry (`platform_central`), which C2 reads through `isLedger`, is outside the digest.
@@ -251,7 +250,7 @@ Harness:
 
 - **Test files:**
   - `tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtAnswerTest.php` (new; M1-T4);
-  - `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php` (edited; M1-T6 and M1-T8 added, reusing its routed fixture; M21R-5).
+  - `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php` (edited; **M1-T8** added, reusing its routed fixture; M21R-5). **No M1-T6 test is added** (option A, D-491).
   - B0's T-4 and T-5 are **not duplicated**: their faults are planted against the existing tests unchanged.
 - **RED and GREEN for every row:**
   - GREEN: the test passes on the real code.
@@ -280,7 +279,7 @@ A-9 is satisfied only when **both halves** hold. **S-7 independently re-proves**
 **Membership half (MEM-12):**
 1. C2 answers per person and per set at one τ, complete or refused, and a refusal never yields "no members". Evidence: B0 T-1, T-2; M1-T4.
 2. The (asOf, τ) semantics, including retroactive facts. Evidence: the **existing** tests of §4.2, cited, not repeated.
-3. **Isolation, with planted-fault evidence:** B0 T-4 and T-5 **each shown to fail at their named assertion** under their planted faults, and M1-T6. B0 T-4 and T-5 GREEN alone do **not** satisfy this criterion (§4.3).
+3. **Isolation, with planted-fault evidence:** B0 T-4 and T-5 **each shown to fail at their named assertion** under their planted faults, including the organisation-check-removed fault at `:660` (M1-T6, option A). B0 T-4 and T-5 GREEN alone do **not** satisfy this criterion (§4.3).
 4. **No Membership write by a read, and no second authority:** **M1-T8** on the routed path with all four production bindings: no fact, membership, command or C1 change; only `closed_through` advances; shown to fail at its named assertion under its planted fault (M2R-2, M21R-1). Valid while the closer uses `NoDueScheduledResignations` (R-7); B0 T-7 counts only for the non-routed path; B0 T-6 and the guard as PBDIGIT-398 delivers it.
 5. A developer guide, an independent review and the Principal's acceptance.
 
@@ -298,7 +297,7 @@ A-9 is satisfied only when **both halves** hold. **S-7 independently re-proves**
 | Slice | Content | Tier | Precondition |
 |---|---|---|---|
 | **M-0** | this plan → a fresh independent review → the Principal's approval | — | D-489 (5) (done) |
-| **M-1** | tests only (M1-T4, M1-T6, M1-T8; planted faults against B0 T-4 and T-5) and guide `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` | **R0** | **S-5 completed** (Steps 5–9 accepted; D-442 Q-N1, M12R-5); this plan approved; a new story; its own go |
+| **M-1** | tests only (M1-T4, M1-T8; planted faults against B0 T-4, including M1-T6's, and T-5) and guide `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` | **R0** | **S-5 completed** (Steps 5–9 accepted; D-442 Q-N1, M12R-5); this plan approved; a new story; its own go |
 | ~~M-2~~ | a date-evaluation helper in Membership's Published Language | — | **deferred, outside the minimum** (PQ-3 to K-4's plan) |
 | ~~M-3~~ | the Published Language listing and guard | — | **deferred**; the guard belongs to PBDIGIT-398 (PQ-6, D-490) and the listing to K-4 (Rev 1's PQ-6 recommendation (a); M21R-8) |
 
@@ -307,7 +306,7 @@ Planning may proceed in parallel with S-5; **M-1 does not start before S-5 compl
 ## 12. Risk tier (EKS-77)
 `npm run --silent engineering-path:classify` (2026-12-03) on M-1's paths printed **Risk tier: R0 (routine; no plan required)**:
 - `tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtAnswerTest.php` (new);
-- `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php` (**edited**: M1-T6 and M1-T8 are added to it, reusing its existing routed two-organisation fixture; M21R-5). No new support file and no new test case class.
+- `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php` (**edited**: M1-T8 is added to it, reusing its existing routed two-organisation fixture; M21R-5; no M1-T6 test, option A). No new support file and no new test case class.
 - `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` and `00_index.md`.
 
 The R2 paths of Rev 1 (`MembershipLedgerIsolationTest.php`, `published-language.json`, a Published Language helper) and `tests/Architecture/Support/MembershipSourceScan.php` (R2) are **not MEM-12 paths**: they belong to PBDIGIT-398 and K-4.
@@ -321,8 +320,7 @@ The R2 paths of Rev 1 (`MembershipLedgerIsolationTest.php`, `published-language.
 - **S-6:** a planted fault does not make its test fail **at the named assertion** (§9) → stop; the property is not evidenced (M21R-2).
 
 ## 14. Principal questions still open
-1. **The MP:35 attribution:** authorise recording A-9's owner as "MEM-12 + K-4" (§10).
-2. **G-M1T6 (M22R-2):** M1-T6 option (A) (no new test; the fault planted against B0 T-4, RED at :660; recommended) or (B) (a new test with all production bindings; duplicates :659–660). This changes D-490's M1-T6 direction and is a new decision (§9).
+**None.** Decided by D-491: MP:35 (A-9's owner is MEM-12 + K-4, recorded in the master plan) and G-M1T6 (option A).
 
 Decided by D-490 and no longer open: INV-K's owner (Organisation, establishment and preservation); M1-T1 (dropped); the read-only evidence (M1-T8); the PBDIGIT-398 pointer. Everything else in §1.2 is decided.
 
@@ -392,14 +390,16 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Focused review of Rev 2.1: ACCEPT WITH CONDITIONS (`ea0672ba3`)
 - [x] Rev 2.2: M21R-1 … M21R-8 answered (§22) (`cb71061bd`)
 - [x] Short check of Rev 2.2: ACCEPT WITH CORRECTIONS
-- [x] Rev 2.3 (this): M22R-1 … M22R-5 answered (§23); M1-T6 under decision gate G-M1T6
-- [ ] A short check of the §23 rows
-- [ ] The Principal: G-M1T6 (M1-T6 option A/B), MP:35, and approval
+- [x] Rev 2.3: M22R-1 … M22R-5 answered (§23) (`e21120fcf`)
+- [x] Short check of Rev 2.3: ACCEPT WITH CORRECTIONS (`b1a96b0e0`)
+- [x] D-491: Rev 2.4 authorised; option A; MP:35 accepted; the plan approved
+- [x] Rev 2.4 (this): M23R-1, M23R-2, option A (§24)
+- [x] The Principal: G-M1T6 (A), MP:35 and approval (D-491)
 - [ ] The Principal: §14 and approval
 - [ ] M-1: **not authorised**; waits for S-5 and its own go
 
 ## 19. Next actions
-1. **Session A:** commissions a short read-only check of Rev 2.3 against §23 (M22R-1 … M22R-5); the report is saved, not committed.
+1. **No further review of Rev 2.4** (D-491). M-1 starts only after S-5 Steps 5–9 are completed and accepted, under a new story and its own go; its RED run verifies the planted-fault mechanics (S-6); the report is saved, not committed.
 2. **The Principal:** decides §14 and approves, or returns the plan.
 
 ## 20. Traceability
@@ -449,4 +449,15 @@ D-25, D-73, D-101, D-103, D-111, D-161, D-162, D-164, D-168, D-209, D-210, D-367
 | M22R-5 | OBS | harness sentence | points to `MembershipThroughRoutingTest`'s fixture | §9 | **closed** |
 
 No test named here has been run.
+
+## 24. Traceability of the Rev 2.3 short check (M23R-1, M23R-2) and D-491
+
+| Id | Class | Finding / decision | Disposition | Where in Rev 2.4 | Status |
+|---|---|---|---|---|---|
+| M23R-1 | MAJOR | the T-4 fault purged the routed A connection in A's setup | guard: the routed path when the organisation is A; the explicit connection to A only otherwise; the setup's `findByHolder` stated to pass through the fault | §9 B0 T-4 row | **condition**, met at M-1's RED (S-6) |
+| M23R-2 | MINOR | M1-T8 clock precision | NULL-or-less-than before; R_call > `last_recorded_at` and `closed_through`; strictly increasing readings; `closedThroughMicros()`; microsecond comparison | §9 M1-T8 | **closed** in the plan; tested at M-1 |
+| G-M1T6 | decision | M1-T6 option | **A (D-491):** no new test; the fault against B0 T-4, RED at `:660`; all production bindings real | §9 | **closed** |
+| MP:35 | decision | A-9's owner | **MEM-12 + K-4 (D-491)**; recorded in the master plan | §10, §14 | **closed** |
+
+No test named here has been run. No further review of this revision (D-491).
 
