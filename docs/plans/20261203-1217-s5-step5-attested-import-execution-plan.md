@@ -716,6 +716,60 @@ No architectural answer is taken from EKS; the governing sources are this plan, 
 - **V51-3** (narrow the recorder CHECK to `record-attested:`): **not** recommended for 5.2 (it needs a new migration; the resend fingerprint check already fails closed).
 - **Scope confirmed against §H:** new `Application/Import/Ports/{AttestedMembershipRecorder, RecorderAnswer}`, `Infrastructure/Import/MembershipAttestedMembershipRecorder`; edited `OrganisationServiceProvider`; tests new `MembershipAttestedMembershipRecorderTest` (unit) and `MembershipAttestedMembershipRecorderPostgresTest`; edited `tests/Architecture/baselines/published-language.json` (+5 per S5G-1: `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, `AttestedCitation`; `RefusalReason` read only as `->value`, not listed) and `tests/Architecture/MembershipAttestedRecordingCallerTest` (admits the adapter). No Membership production file.
 
+**Slice 5.3 preparation (2026-12-03; analysis only, no implementation; the Principal: "prepare slice 5.3 first"):**
+
+Engineering briefing: 88b9c414b8cc49629f3a01f48af443ee (refused, MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ImportRowExecutor.php --path app/Contexts/Organisation/Application/Import/ImportRunEndFailed.php --task "S-5 Step 5 slice 5.3: the import row executor (re-validation, steps a-d, mapping tables, write-ahead intents, crash windows, run end)")
+
+> - **Contribution:** refusal `88b9c414b8cc49629f3a01f48af443ee` at repository commit `5ed2d085790679d4ebc72bc869813504bb8bff40`
+> - **Delivery status:** refusal, reason `MISSING_PACKAGE`: nothing was supplied
+> - **Scope:** 1 candidate context(s) named
+> - **Sources:** package files `docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md`
+>
+> This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
+
+No architectural answer is taken from EKS.
+- **Scope confirmed against §H:**
+  - new `Application/Import/{ImportRowExecutor, ImportRunEndFailed}`;
+  - new test `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest`, unit only; PostgreSQL end to end is at 5.4;
+  - edited `OrganisationPersonRecordCallerTest` (admits the executor), `OrganisationImportCallerTest` (the S5G-6 one-consumer tripwire, which also closes R52-1) and `OrganisationImportBoundaryTest` (the executor names no Identity type).
+  - No provider change: the executor autowires.
+- **P1 — gap found (awaits the Principal):** §C.2/§E release the intent "together with its result" on an S-4 refusal whose table row is a **row result** (waiting `authority-date`/`authority-boundary`/transient, or final `already-recorded`/`held`/`refused-authority-*`).
+  - For the S-4 refusals that **fail the run** — the integrity list; `idempotency_key_conflict`; `conflicting-attestations`; `no-such-attestation` / `attestation-does-not-match` / `competence-not-established`; an unlisted string — the plan does not say whether the intent is released.
+  - There is no `RowResult` for "run failed", and `releaseWithResult` requires one.
+  - **Recommendation: keep the intent** (no release, no row result). The run ends `failed (<reason>)`. The row reads `outcome-unknown` (re-run required) until the cause is fixed and a re-run resends the same intent; S-4 stored nothing on a refusal.
+  - This needs no closed-slice change.
+- **P2 — R52-6 (awaits the Principal):** `fingerprintOf` takes a `RowIntent`, which needs a well-formed `recorderFingerprint`.
+  - **Recommendation:** the executor builds a provisional intent, privately, with a fixed placeholder `record-attested:` + 64 zeros. It computes `fingerprintOf(O, provisional)`, which is identical because S-4's fingerprint excludes it, then builds the frozen intent with the real value.
+  - A test pins `fingerprintOf(O, provisional) === fingerprintOf(O, frozen)`.
+  - The alternatives change a closed slice (the 5.2 port or the 5.1 Domain type).
+- **P3 — property-based state-machine tests (awaits the Principal):**
+  - **Recommendation:** add, inside `ImportRowExecutorTest` and with no new dependency, a seeded generator (fixed seeds, reproducible) over the fakes. It generates sequences of S-3, Identity and S-4 answers, transient exceptions and crash points across several runs.
+  - It asserts on every run:
+    - at most one kept intent per row;
+    - S-4 never appends twice for one row;
+    - a final row is never re-judged;
+    - an exception never releases an intent;
+    - a lost lock never ends a run;
+    - every run ends in exactly one allowed state.
+  - The seeds and iteration counts are recorded in evidence.
+- **Carried findings, how each is met:**
+  - R51-5: every own-store write inside `protect`, with a fake lock that refuses writes outside it.
+  - R51-6: the run, the intent and the result always name the same package; pinned.
+  - R51-9: E is written as `PersonEntry::fromString($result->entry)->value()`. A malformed E → `unexpected-exception` (F12-4: a Domain value refusing inside the executor's own code); no new rule.
+  - R52-1: the S5G-6 tripwire.
+  - R52-4: the mapping tables name every S-3, S-4 and authority string literally, with count pins, and an unlisted one → `unlisted-answer`.
+- **Inputs confirmed:**
+  - `RecordPersonHandler::handle(RecordPerson): PersonCommandResult` (outcome, `entry`, `personRef`);
+  - `IssuePersonReferenceHandler::handle(IssuePersonReference): PersonCommandResult`;
+  - `PersonCommandOutcome` (19 cases; only those of steps a and b are mapped);
+  - `NumberHoldings::of(O, package)`;
+  - `RegisterValidation::validate(package, holdings)`;
+  - `FailureClassifier::classify` → `FailureClass` {Transient, LockLost, Fatal};
+  - `ImportRunLifecycle::end(lease, run, state, reason)`;
+  - `ImportRowStore` (5.1);
+  - `AttestedMembershipRecorder` (5.2).
+- **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
+
 ## Next actions
 1. **The Principal:** gives slice 5.3 (the executor) its go when ready ("Not yet" on 2026-12-03); Session A can prepare it first (scope, EKS briefing, open design points incl. R52-6 and property-based state-machine tests).
 
