@@ -36,6 +36,8 @@ use App\Contexts\Organisation\Application\Import\Ports\AttestationReads;
 use App\Contexts\Organisation\Infrastructure\Import\GovernanceAttestationReads;
 use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
 use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRowStore;
+use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
+use App\Contexts\Organisation\Infrastructure\Import\MembershipAttestedMembershipRecorder;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -64,6 +66,8 @@ use Illuminate\Support\ServiceProvider;
  *   PUBLISHED C-1 and GB-4 (which autowire from Governance's own bindings). A binding only; no production caller (D-455).
  * - **S-5 Step 5, slice 5.1 (D-491):** the import rows (write-ahead intents and row results) → the ROUTED PostgreSQL
  *   store. A binding only; no production caller (D-455).
+ * - **S-5 Step 5, slice 5.2 (D-494):** the recorder → `MembershipAttestedMembershipRecorder`, over Membership's
+ *   PUBLISHED S-4 (whose handler autowires from Membership's own bindings). A binding only; no production caller (D-455).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -87,5 +91,6 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(NumberHoldings::class, PersonRecordNumberHoldings::class);
         $this->app->bind(AttestationReads::class, GovernanceAttestationReads::class);
         $this->app->bind(ImportRowStore::class, RoutedImportRowStore::class);
+        $this->app->bind(AttestedMembershipRecorder::class, MembershipAttestedMembershipRecorder::class);
     }
 }

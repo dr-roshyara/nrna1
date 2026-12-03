@@ -35,6 +35,10 @@ final class MembershipLedgerIsolationTest extends TestCase
         'database/migrations/2026_11_16_390000_create_org_membership_push_receipts.php',   // PBDIGIT-354 S2-6a (D-248)
         'database/migrations/2026_11_16_410000_hold_future_governance_parts.php',   // PBDIGIT-354 S2-6b-1 (D-246, D-272)
         'database/migrations/2026_11_17_420000_add_grouped_renewal_receipts.php',   // PBDIGIT-354 S2-6c-1 (D-177 C-3, M-8)
+        // S-5 slice 5.2 (D-495): Organisation's recorder adapter, the Organisation → Membership WRITE path through S-4's
+        // published types (S5G-1), not Election eligibility; A-3 still limits it to the published language. Replaced by
+        // PBDIGIT-398's per-file, per-symbol allowance when that is built.
+        'app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php',
     ];
     private const FORBIDDEN = [
         'App\\Contexts\\Membership\\Domain\\Organisational',

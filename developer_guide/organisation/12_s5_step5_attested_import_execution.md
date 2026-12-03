@@ -1,6 +1,6 @@
 # 12 — S-5 Step 5: attested import execution
 
-**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. Slice 5.2 not authorised. Slices 5.2–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2** (the recorder adapter, second part of this guide) implemented test-first under D-494 and D-495 (evidence 30); **awaiting its independent review**. Slices 5.3–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Step 5 executes the Importable rows of an attested package by recording each one through S-4. Every row is executed **write-ahead**: the full S-4 command is frozen as an **intent** before it is sent, resent verbatim until S-4 answers, and every answer is kept as an append-only **row result**. Slice 5.1 builds that memory: two tables in the organisation's own database and the port that reads and writes them. It calls nothing outside Organisation and decides no business rule.
@@ -79,3 +79,74 @@ END IF;
 
 ## Traceability
 Plan Rev 1.4.1 §C.3, §C.7, §D, §G, §H (slice 5.1); D-489 (S5G-5, S5G-7, S5G-8, S5G-9); D-491; the Principal's two decisions of 2026-12-03 (record types; CASCADE); evidence 28; PBDIGIT-433.
+
+---
+
+# Part 2 — slice 5.2: the recorder adapter over Membership's S-4
+
+## Purpose
+The executor (slice 5.3) sends each frozen intent to Membership's S-4 command `RecordAttestedMembership`, which records the row as a membership **fact**. Membership owns that fact; Organisation only sends. Slice 5.2 gives Organisation its own port for that call and the one adapter that answers it, translating S-4's outcome into Organisation's language. It decides nothing: mapping the answer (recorded, waiting, refused, failed) is slice 5.3's.
+
+## Where it fits
+| Layer | Type | Role |
+|---|---|---|
+| Application (Ports) | `Application/Import/Ports/AttestedMembershipRecorder` | the port: `fingerprintOf(TenantId, RowIntent)`, `record(TenantId, RowIntent)` |
+| | `RecorderAnswer` | appended, or refused with S-4's own strings |
+| Infrastructure | `Infrastructure/Import/MembershipAttestedMembershipRecorder` | the anti-corruption adapter over S-4 |
+| | `OrganisationServiceProvider` | `AttestedMembershipRecorder` → `MembershipAttestedMembershipRecorder` |
+| Tests (architecture) | `baselines/published-language.json` | +5 S-4 types (S5G-1) |
+| | `MembershipAttestedRecordingCallerTest` | the adapter is S-4's one authorised caller |
+| | `MembershipLedgerIsolationTest` | the adapter file admitted (D-495) |
+
+## Design decisions
+- **Published language only (S5G-1):** `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, `AttestedCitation`, and the already published `GovernanceDays`. `RefusalReason` and `ApplicationRefusal` are read only as `->value`.
+- **The fingerprint includes the organisation (D-494 (1)):** S-4's `fingerprint()` hashes every command field including `tenantId` and excluding the idempotency key. The adapter returns exactly S-4's `fingerprint()` of the command it builds, never a fingerprint of its own.
+- **Days:** `GovernanceDays::dayOf(date) − GovernanceDays::dayOf(1970, 1, 1)` (D-412): the one conversion, with no literal offset.
+- **The handler is resolved from the container at each call,** so S-4 runs on the routed organisation's ledger with Governance's real C-2 (Membership's own contextual binding). **Never inside a transaction; nothing caught.**
+- **The R5 guard (D-495):** `MembershipLedgerIsolationTest` keeps Election-only eligibility away from the ledger. It admits this one file as the Organisation → Membership write path, until PBDIGIT-398's per-symbol allowance replaces the exemption.
+
+## How it works
+```php
+// Infrastructure/Import/MembershipAttestedMembershipRecorder.php
+public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
+{
+    $command = $this->command($organisation, $intent);
+
+    return self::answerFrom($this->container->make(RecordAttestedMembershipHandler::class)->handle($command));
+}
+
+public static function answerFrom(CommandOutcome $outcome): RecorderAnswer
+{
+    if ($outcome->isAppended()) {
+        return RecorderAnswer::appended();
+    }
+    $domain = $outcome->domainRefusal();
+    if ($domain !== null) {
+        return RecorderAnswer::refusedByDomain($domain->value);
+    }
+    $application = $outcome->applicationRefusal()
+        ?? throw new \LogicException('S-4 answered neither appended nor refused (fail closed).');
+
+    return RecorderAnswer::refused($application->value, $outcome->authorityReason());
+}
+```
+
+## How to use and extend (slice 5.3)
+- At c0, freeze `recorderFingerprint = fingerprintOf(O, intent)`. Before every send, assert that `fingerprintOf(O, intent)` still equals it; a mismatch fails the run with `failed (integrity)` (§C.2 c).
+- Call `record` **outside** `ImportLock::protect` and outside any transaction. Classify every exception with the `FailureClassifier`.
+- Map `RecorderAnswer` by the parent §6.2 tables; an unlisted string fails the run. The S-4 strings come in two forms:
+  - `snake_case` for S-4's refusals (`membership_already_recorded`, `not_authorised`);
+  - `kebab-case` for Governance's authority reasons (`part-not-yet-in-effect`, `boundary-not-closed`).
+
+## Testing
+- Unit: `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/MembershipAttestedMembershipRecorderTest.php`. It covers the command, four day cases, S-4 fingerprint parity, and the exhaustive translation (49 domain and 9 application refusals, each count pinned).
+- PostgreSQL (isolated harness only): `MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Import/MembershipAttestedMembershipRecorderPostgresTest.php`. It covers append, original append on resend, already recorded, key conflict, authority refusal, and propagation.
+
+## Pitfalls
+- **A new `RefusalReason` or `ApplicationRefusal` case fails the count pin on purpose.** Look at it, then update the count and the 5.3 mapping tables together.
+- **Any class outside Membership that names `Membership\…\Organisational` fails R5.** Only this adapter is admitted (D-495). Do not add a second file; extend through PBDIGIT-398's mechanism.
+- **Do not wrap `record` in a transaction.** Governance refuses to run inside one, and the PostgreSQL test pins that refusal.
+- **Never count enum cases with `grep "case "`**: comment lines match too. Use `count(Enum::cases())`.
+
+## Traceability (part 2)
+Plan Rev 1.4.1 §C.4, §G "Adapter", §H (slice 5.2); D-457 Q-S5-13 (i); D-489 S5G-1, S5G-4; D-494; D-495; evidence 30; PBDIGIT-433.
