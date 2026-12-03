@@ -32,7 +32,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-489 recorded; the Step 5 plan Rev 1.1 and the MEM-12 plan Rev 1 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **D-489 recorded; Step 5 plan Rev 1.1 and MEM-12 plan Rev 1 committed (candidates); no implementation authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.2 and MEM-12 plan Rev 2 committed (candidates); fresh reviews running; no implementation authorised**
+- The reviews were committed: the Rev 1.1 focused check, ACCEPT WITH CORRECTIONS (`41f8ff71e`); the MEM-12 Rev 1 review, REVISE (`0a314a15f`).
+- The Principal's decisions: the extra Step 4 test edits fall under S5G-7 (not Q-A). For MEM-12: no C1 completeness; PBDIGIT-398 canonical with least privilege; M-1 waits for S-5; M-2/M-3 deferred; A-9 is shared with K-4, with no screen.
+- **Step 5 Rev 1.2** (`a6e2a754b`, §N F11-1 … F11-10). **MEM-12 Rev 2** (`f10d20624`, §16 M12R-1 … M12R-17; INV-K stated, owner proposed, no option selected).
+- **Next:** the fresh reviews of both (reports saved, not committed) → the Principal's approvals; slice 5.1 needs its own go. **Next free: D-490.**
+
+## 📍 UPDATE (2026-12-03, Session A): **D-489 recorded; Step 5 plan Rev 1.1 and MEM-12 plan Rev 1 committed (candidates)** *(superseded above)*
 - D-489 (`212daa2bf`): S5G-1 … S5G-9 as recommended (S5G-2 = (c)); G3 superseded for Step 5; D-486 O-2 closed as historical; the end-to-end proof starts with the attested import; authorised slices commit their own files; MEM-12 planning only.
 - The Step 5 plan review was committed verbatim (`f26c26271`). **Rev 1.1** (`b4754f0cb`) traces S5R-1 … S5R-16 (§M), plus the Step 4 plan's dated clarification.
 - **MEM-12** plan Rev 1 (`30d287712`) builds on B0: C2 is the read, consumed only via Organisation K-4 (CR-02, D-210). It raises Principal questions PQ-1 … PQ-8.
