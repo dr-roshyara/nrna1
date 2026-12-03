@@ -15,7 +15,7 @@ ok2 = bool(rows) and all(len(l.split("|")) >= 8 and re.search(r"[0-9a-f]{9}|\d{4
 tbl = "\n".join(rows)
 R = [("K1", "opens no v1.7 work" in D and "decides nothing" in D and "2026-12-03T11:33:15Z" in D, "status and freeze"),
      ("K2", ok2, "each row complete", ),
-     ("K3", all(k in tbl for k in ("edd7399b7", "a9b097365", "E-26", "E-29", "V2", "c389c8655")), "the known candidates"),
+     ("K3", all(k in tbl for k in ("edd7399b7", "a9b097365", "E-26", "E-29", "V2", "c389c8655", "V17-07", "derived status", "171017865")), "the known candidates"),
      ("K4", "A6" in D and "window_briefs.py" in D and "not candidates" in D and "A6" not in tbl, "A6 and the tool fix kept apart")]
 for c, ok, l in R: print(("PASS " if ok else "FAIL ") + c + " " + l)
 f = [c for c, ok, _ in R if not ok]; print("\nall checks pass" if not f else f"\n{len(f)} failing"); sys.exit(1 if f else 0)
