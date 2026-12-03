@@ -515,7 +515,15 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
   - all 19 Step 4 production hashes match their evidence;
   - G7 file list and boundaries verified: Governance only through the translating published-language adapter, no `gov_` table, no outside caller.
 
-  **Stopped for the independent review of Step 4 as a whole**; Step 4 acceptance is the Principal's. Step 5, production migration and production import execution: **NOT authorised**.
+  **Stopped for the independent review of Step 4 as a whole**; Step 4 acceptance is the Principal's.
+- [x] Independent review of Step 4 as a whole: **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step4-as-a-whole-independent-review.md`); no BLOCKER or MAJOR. **Step 4 accepted with condition M-1 (D-486).**
+- [x] M-1 corrected:
+  - the story's stale Step 4 checklist line is fixed;
+  - evidence 27 (`1e022413d`) corrects evidence 26 §H, and states §E's hashes as prefix matches (17 at 16 hex, 2 full), with full hashes at `c333484d0` recorded;
+  - every S-5 record was reread whole.
+
+  **M-1's closure awaits the Principal.**
+- [ ] Step 5: **NOT authorised** (drafting its plan is a separate decision). It must carry the review's Q8 items. Step 5, production migration and production import execution: **NOT authorised**.
 
 ## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
 **2026-12-02, D-474 (the Principal, on the slice 4.1 review):**

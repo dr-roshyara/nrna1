@@ -9,10 +9,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 slice 4.5 (Step 4 close-out) DONE (D-485, `c333484d0`, evidence 26); awaiting the independent review of Step 4 as a whole; Step 5 and production use NOT authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 Step 4 ACCEPTED WITH CONDITION M-1 (D-486); M-1 corrected (evidence 27, `1e022413d`); closure awaits the Principal; Step 5 NOT authorised**
+- The independent review of Step 4 as a whole returned ACCEPT WITH CONDITIONS, with no BLOCKER or MAJOR. It is committed with D-486 (`2be5bf306`).
+- M-1: the story's Step 4 checklist was stale, and evidence 26 §H overstated the consistency check. Both are corrected, and evidence 26 is preserved. Lesson: reread each record whole, not just search for the fragments being replaced.
+- **Next:** the Principal closes M-1; then decides separately on drafting the Step 5 plan (carrying the review's Q8 items). **Next free: D-487.**
+
+## 📍 UPDATE (2026-12-03, Session A): **S-5 slice 4.5 (Step 4 close-out) DONE (D-485)** *(superseded above)*
 - Regression by name: Organisation unit 569/1225; Architecture 0 failures (72 × 08006 not run); Organisation PostgreSQL 198/757; full default 815 with the 15 baseline failures identical by name, 0 errors.
 - Audit: 19 Step 4 production hashes match their evidence; G7 file list holds; Governance reached only through the translating published-language adapter; no `gov_` table; no outside caller. No production change.
-- **Next:** the Principal commissions the independent review of Step 4 as a whole; then decides Step 4 acceptance. Step 5 needs its own plan. **Next free: D-486.**
+- *(superseded above)*
 
 ## 📍 UPDATE (2026-12-03, Session A): **S-5 slice 4.4 ACCEPTED AND CLOSED (D-484)** *(superseded above)*
 - Scope A confirmed (PublicDigit S-5). The independent remediation verification returned ACCEPT (`docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step4-slice4-4-remediation-verification.md`; reruns 13/90, 198/757, unit 19/103). F-1 and F-2 are closed; O-6 and O-7 are done.
