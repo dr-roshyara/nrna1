@@ -9,6 +9,29 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 # Current Working State — PublicDigit
 
+## 🎯 Session A scope charter (standing; the Principal, 2026-12-03)
+**Session A** (session id `1956815c-03b4-4dfa-880c-cf3ab6fd45f1`) works **only on implementing PublicDigit's minimum capability**. Its scope is:
+- the master execution plan `docs/plans/20261126-2036-first-working-journey-minimal-execution-plan.md` (D-411, acceptance criteria A-1 … A-12), as amended by **D-423**: **Membership → Newsletter → a root-level knowledge-sharing Forum**;
+- in the order of **D-442**: S-5 to completion (PBDIGIT-433) → MEM-12 (the standing read side) → S-7 (Newsletter R1) → the root-level Forum → Phase 5 (the end-to-end run and the Principal's acceptance).
+
+**In scope:** the plans, test-first implementation, evidence, developer guides, ADRs where needed, independent-review commissions, and the records (register, story, plan, status, roadmap, CONTEXT, session log) for those slices.
+
+**Out of scope for Session A:**
+- KnowledgeOS, EKS or methodology work;
+- the future six-context target design;
+- Geography, committee, office or role features the journey does not need;
+- the public application journey (MEM-07);
+- S-2b, unless the Principal decides that A-6 needs it;
+- the legacy screens (D-331);
+- elections;
+- production.
+
+Session A says so and points to the right lane. It acts only if the Principal explicitly overrides the charter for that request.
+
+**Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
+
+**Current position:** waiting for the Principal's D-489 (the S-5 Step 5 gates; draft `docs/publicdigit/reviews/2026-12-03-pbdigit433-d489-draft-principal-decisions.md`, uncommitted).
+
 ## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 Step 4 ACCEPTED AND CLOSED (D-487); Step 5 plan CANDIDATE Rev 1 drafted (D-488, plan only); Step 5 implementation NOT authorised**
 - D-487: M-1 closed on evidence 27; Step 4 accepted and closed. D-488: drafting the Step 5 EP-01 plan only.
 - Plan: `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1, CANDIDATE). R2 (classifier); EKS briefing refused `MISSING_PACKAGE` (expected). It carries the Q8 items, O-1 and O-4. Slices 5.1–5.6; gates S5G-1 … S5G-9.
