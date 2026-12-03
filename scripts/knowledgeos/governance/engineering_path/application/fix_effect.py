@@ -5,10 +5,49 @@ hashing are passed in as callables or plain data). Never writes anything.
 """
 from __future__ import annotations
 
-from typing import Callable, Optional
+from dataclasses import dataclass
+from typing import Callable, Mapping, Optional, Sequence
 
 from ..domain.fix_declarations import Declarations
-from ..domain.fix_effect import CarrierPolicy
+from ..domain.fix_effect import (
+    CarrierPolicy,
+    Effect,
+    IdentityRecord,
+    IdentityState,
+    ObservedCheckout,
+    Provenance,
+    Requirement,
+    Verdict,
+)
+
+
+@dataclass(frozen=True)
+class Assessment:
+    """One checkout × one fix: the observed facts and the judgement, kept apart."""
+
+    worktree_path: str
+    checkout_id: Optional[str]
+    identity: IdentityState
+    identity_reason: str
+    branch: Optional[str]
+    head: Optional[str]
+    fix_id: str
+    requirement: Requirement
+    effect: Effect
+    provenance: Provenance
+    verdict: Verdict
+
+
+def parse_identity_record(text: str) -> Optional[IdentityRecord]:
+    """The provisioned identity file's content, or None when it is malformed."""
+    return None  # S3 RED stub
+
+
+def assess(decls: Declarations, policy: CarrierPolicy, observed: Sequence[ObservedCheckout],
+           content: Mapping[str, Mapping[str, tuple]],
+           effects: Optional[Mapping[tuple, Effect]] = None) -> tuple:
+    """Assess every observed checkout against every declared fix (S1–S3: no witness runs)."""
+    return ()  # S3 RED stub
 
 
 def verify_witness_sources(decls: Declarations,
