@@ -93,3 +93,10 @@ Header l.3 and §11 status line l.578 (8–9 Nov): never amended; contradicted i
 ## 10. Smallest next step
 - **If Option 1:** (a) the decision record's owner records the new row and header note (a product-record write, no code); (b) EKS proposes the matching package change (K-1 entry, `criticality_depends_on`), verified as before, applied only with approval. No code change; no TDD step is needed.
 - **Then, separately:** `status: reviewed`, E-4, E-5 (Session O-430's needs log first).
+
+## 11. PRINCIPAL DECISION (2026-12-03)
+The Principal, verbatim (answer to the decision question): **"Each row at its own status (Recommended)"**, i.e. Option 1, refined Reading A: each row of the decision record governs at the status it states; the header (l.3) and the §11 status line (l.578) describe the record when it was opened and are superseded in effect by D-173 and the ratified precedence of D-214.
+
+**Order of execution (nothing done yet):**
+1. **Product record (owner: the decision record's recorder, Session A):** record the decision as a new row and add a header note pointing to it. Text for the handover, to be worded by the recorder: *"The Principal, 2026-12-03, on K-1: each row of this record governs at the status it states (working, accepted, ratified, ARB, approved for development and test …). The header and the §11 status line describe the record as it was opened on 8–9 November; D-173 (acceptance of D-1 … D-172 as recorded) and D-214 (the ratified baseline: the decision record governs) supersede them in effect. D-25 and D-102 remain provisional working decisions. Evidence: `docs/eks/evaluation/20261203-2229-eks-118-k1-authority-evidence-dossier.md`."* EKS does not write into the product record.
+2. **Package (EKS, after step 1):** propose the matching change (K-1 entry closed with a citation of the new row; `criticality_depends_on` rewritten; the authority texts' "Unresolved (conflict K-1)" replaced), verified as before, applied only with the Principal's approval.
