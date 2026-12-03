@@ -4,7 +4,8 @@
 - **Source:** the EKS gap-review session's architecture diagnosis (K-2), refined over five review rounds with the Principal Reviewer (ChatGPT, relayed by the Principal), 2026-12-03.
 - **Owner:** EKS (the `engineering_path` tool). Carrier policy: the Principal.
 - **Class:** EKS tooling (R1, EP-01-Light; `scripts/**`).
-- **Status (2026-12-03):** **S1–S3 IMPLEMENTED, awaiting independent review and Principal acceptance**; S4–S6 NOT authorised.
+- **Status (2026-12-03):** **S1–S3 IMPLEMENTED; independent review ACCEPTABLE WITH CONDITIONS** (`docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`: required corrections F1 broken checkout aborts the scan, F2 unknown policy/declaration keys ignored; before S5: F3 required-but-unobserved checkouts, F4, F5, F6; F8 for S4); **awaiting the Principal's decision** on acceptance and on a correction slice. S4–S6 NOT authorised.
+  *Superseded:* S1–S3 IMPLEMENTED, awaiting independent review and Principal acceptance.
   - RED → GREEN per stage: S1 `46caa89bd` → `cd6e33b75`; S2 `268ec7d36` → `3e58a4d50`; S3 `c434a48ab` → `7ef436339`; refactor `c33385cc6`. 700/700 `engineering_path` tests (409 before), 148/148 hook tests.
   - Real-repository smoke (read-only): 8 checkouts listed, all `UNIDENTIFIED` (none provisioned); index bytes and mtimes, staged entries, HEADs and refs unchanged.
   - Guide: `developer_guide/engineering_path/06_fix_effect_model.md`.
