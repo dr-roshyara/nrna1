@@ -15,7 +15,9 @@ ck("T4", "unverified" in t and "in part" in t and "N6-02" in t, "the [consistent
 ck("T5", "to the Principal" in t and "no further round" in t and "closes nothing" in t, "open items to the Principal; no further round; the GE closes nothing")
 ck("T6", "synchronisation" in t and "separate proposal files" in t, "synchronisation preparation named as the next step, as separate proposal files")
 ck("T7", re.search(r"^> ", t, re.M) is not None and not re.search(r"v1\.6 is (now )?(approved|in force|active)", t, re.I), "copy-ready decision text; no approval claim")
-d = subprocess.run(["git", "diff", "--quiet", "062168bff", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
+# T8 pinned to its period (decision 2026-12-03T09:39:13Z, item 1): the record corrections change some of these files by
+# authority; T8 tests that nothing changed between verification 5 (062168bff) and the submission (63d260581).
+d = subprocess.run(["git", "diff", "--quiet", "062168bff", "63d260581", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
                     "RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md", "RULEBOOK-v1.6-CORRECTION-5-CLOSURE-MATRIX.md", "RULEBOOK-v1.6-CORRECTION-REPORT-5.md",
                     "RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md", "checks/check_rulebook_v16_correction5.py",
                     "checks/check_rulebook_v16_correction4.py"], cwd=M)

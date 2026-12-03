@@ -6,7 +6,7 @@
 | Belongs to | `RULEBOOK-v1.6-DRAFT.md` · `RULEBOOK-v1.6-TRACEABILITY.tsv` (207 rows: all 174 v1.5 rows carried, of which 156 carried, 6 modified and 12 extended *(corrected 2026-12-02T23:07:18Z, V3-5)*; 8 header rows; 20 binding rows; 2 experiments; 3 deferred) · checks `check_rulebook_v16_draft.py` (V1–V26) and `check_rulebook_v16_correction.py` (K1–K33), each written before the text they test |
 | Labels | **[V]** checked in the records · **[I]** interpretation · **[U]** not established |
 
-## 1. Unresolved questions (for the follow-up review, then the Principal)
+## 1. Unresolved questions (for the fifth-round verification, then the Principal) *(corrected 2026-12-03T09:39:13Z, V5-9)*
 
 1. **The workload of the new controls is unmeasured** (accepted as a limitation, decision 2026-12-02T21:33:47Z §10). It covers a verifier per window settlement, which the GE commissions, a second verifier on every correction, a second coder for every coded figure, confirming reviewers for X-4 and X-5, and a disposition for every coverage row. RQ-11 is deferred. The verifier's time is recorded as its own category, so its cost becomes visible. **No claim is made that this workload is efficient or sustainable.** [U]
 2. **The boundary rules of §10 are the Governance Engineer's drafting from the evidence** (revised in the second round; tested blind on the S0622–S0647 findings, results in `RULEBOOK-v1.6-CODING-VALIDATION.md`), mainly the S0597–S0621 coding audit (three location and two consequence disagreements, each in one direction) and the codes as used. Whether they raise agreement is untested; the first two-coder figure under them will show it. *(corrected 2026-12-02T23:07:18Z, V3-5)* **The §10 rules as revised in the third and fourth rounds are untested**: the S0651 coding test tests the frozen third-round text, and the fourth and fifth rounds' revisions are untested; any later test of them needs a decision *(corrected 2026-12-03T08:04:21Z, V4-8)*. They change the definitions, so every coded field's count restarts at v1.6. [I]
@@ -73,3 +73,11 @@ Decision §4 orders a focused adversarial re-review of the corrected provisions 
 - **The S0651 coding test (item 4):** the baseline is unchanged (`RULEBOOK-v1.6-S0651-TEST-BASELINE-DRAFT.md`, `-AMENDMENTS.md`). The test commission discloses the **known defects** in the tested text: V3-2 and V3-8, and V4-3 and V4-4 as they apply to that text (the locus labels; the reconciliation's reasons, headline agreement figure and who computes). Problems that result from these defects are not attributed to the coders.
 - **Synchronisation preparation (item 3):** follows the completion and verification of this round, on the corrected text, as separate proposal files, checks first; nothing is applied before the Principal's approval.
 - **Unchanged:** v1.5 remains authoritative; the consolidation continues under v1.5; A6 proposed and untested; NEW-1, NEW-2 and NEW-14 wait for the X-4 and X-5 approval lines.
+
+## 9. The fifth-round submission decided (decision 2026-12-03T09:39:13Z)
+
+- **Record corrections only** (item 1), checks first (`checks/check_v16_record_corrections.py`), no verification: V5-1 (R3's label), V5-8 (the round-4 script's docstring and the P3 and P10 labels), V5-9 (the §1 heading), V5-10 (below). No rule text changed.
+- **V5-10:** the owner wording of the row `v1.4 §10.1` was changed in the fifth round so that check R16 would pass, not under V4-7, and **correction report 5 §3's sentence "No owner text was changed to make it pass" is false**. The wording is kept (item 3: the same owner, named as a defined role); the row's change note now says what the change answered. The report stays as written.
+- **V5-7:** the Principal decided that the change-log grant is for the S0651 test only (item 2). That changes the rule text of §10 *responsibility*, so it is **carried to the approval decision** as a stated change; the draft is not edited now.
+- **Carried to the approval decision as open issues:** V5-2 to V5-7; V4-1, V4-3, V4-6 and RES-3 as resolved in part; the unverified owner claims (theory-turn and milestone placement; N6-02); the synchronisation drafts, unverified.
+

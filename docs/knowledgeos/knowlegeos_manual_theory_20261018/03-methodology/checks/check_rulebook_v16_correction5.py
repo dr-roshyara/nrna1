@@ -60,7 +60,7 @@ ck("R2", bd.exists() and hashlib.sha256(bd.read_bytes()).hexdigest() == BASE_DRA
 ck("R3", all(k in detect for k in ("the stage current at the date of its report", "theory turn", "milestone",
                                    "records its duty and another does not")) and "(6) a spot-check" not in detect
    and "by the date of their report" not in detect,
-   "[exact] V4-1: a detector acting at several points is placed by the date of its report; theory-turn and milestone verifiers placed; the stage-6 conflict removed; the mixed case ruled")
+   "[consistent] V4-1: a detector acting at several points is placed by the date of its report; theory-turn and milestone verifiers placed; the stage-6 conflict removed; the mixed case ruled")
 # R4 V4-2
 ck("R4", "does not find the edit faithful, the matter goes to the Principal" in ctrl2 and "A disposition is never withdrawn" in ctrl2,
    "[exact] V4-2: a revised-to-edit disposition found not faithful goes to the Principal, never withdrawn")

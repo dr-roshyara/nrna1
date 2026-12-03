@@ -13,7 +13,9 @@ Pinned (decision 2026-12-03T08:04:21Z, V4-6): the fifth round changes the draft,
 checks read the files as verification 4 read them, at commit 8f346e6e5; check_rulebook_v16_correction5.py tests the live text.
 Labels corrected on verification 4 (V4-6): P5 tests that each detector value is placed, not that the order is right, so it is
 [consistent]; P14 passes on either of two conditions and does not test that A7 names the duty, so it is [consistent]; P16 admits
-only existing check IDs. P3's "any role" test and P10's pattern are kept as verified; R16 and R15 replace them for the live text.
+only existing check IDs. P3's "any role" test and P10's pattern are kept as verification 4 read them; verification 4 found both labels overstated
+(V4-6), and verification 5 found the labels still uncorrected (V5-8); relabelled on the decision 2026-12-03T09:39:13Z, item 1. R16 and
+R15 replace them for the live text.
 """
 import csv
 import hashlib
@@ -108,7 +110,7 @@ for frag, (words, rule) in AUTH.items():
     if rule and not all(w in line(rule[0]) for w in rule[1]):
         auth_bad.append(frag + " (rule line)")
 ck("P3", not bad_role and not auth_bad and "(owner: the GE)" not in "".join(r["overlaps"] for r in ROWS if r["kind"] != "carried").replace("§12 test custody (owner: the GE)", ""),
-   f"[consistent] owners: every named owner is a defined role; the four corrected owners match the cited rule lines (bad: {bad_role[:3]}, {auth_bad})")
+   f"[consistent] owners: each owner group names at least one defined role; the four corrected owners match the cited rule lines (bad: {bad_role[:3]}, {auth_bad})")
 
 # P4 NEW-6 / V3-7: the failure path of a revised reason
 ck("P4", all(k in ctrl2 for k in ("revised to a new reason", "*supported* or *not supported*", "goes to the Principal",
@@ -151,7 +153,7 @@ MARK = re.compile(r"\*\((?:v1\.6: RQ-\d\d(?:[;,][^)]*)?|corrected [0-9TZ:\-]+(?:
 BODY = "\n".join(DL[11:])  # the header table defines the forms with placeholders; the body uses them
 allmarks = re.findall(r"\*\((?:v1\.6|corrected|decided|added)[^)]*\)\*", BODY)
 undefined = [m for m in allmarks if not MARK.fullmatch(m)]
-ck("P10", allmarks and not undefined, f"[exact] all {len(allmarks)} status marks are of a defined form (undefined: {undefined[:3]})")
+ck("P10", allmarks and not undefined, f"[consistent] all {len(allmarks)} status marks match the pattern of a mark form (undefined: {undefined[:3]})")
 
 # P11 V3-4: §6.4 consistency
 persp = line("- **perspective claims**")

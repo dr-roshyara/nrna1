@@ -9,8 +9,9 @@ R = []
 def ck(c, ok, l): R.append((c, bool(ok), l))
 c5, c4, oi = rd("checks/check_rulebook_v16_correction5.py"), rd("checks/check_rulebook_v16_correction4.py"), rd("RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md")
 ck("Z1", re.search(r'"\[consistent\] V4-1: a detector', c5) and not re.search(r'"\[exact\] V4-1: a detector', c5), "V5-1: R3 printed [consistent], as the matrix rates it")
+# Z2 reads P10's label on its own line only (check defect: the first version's re.S matched later checks' labels).
 ck("Z2", "kept as verified" not in c4 and "V5-8" in c4 and "every named owner is a defined role" not in c4
-   and not re.search(r'ck\("P10".*"\[exact\]', c4, re.S | re.M) and re.search(r'f"\[consistent\] all \{len\(allmarks\)\}', c4),
+   and not re.search(r'ck\("P10".*"\[exact\]', c4) and re.search(r'f"\[consistent\] all \{len\(allmarks\)\}', c4),
    "V5-8: the round-4 docstring states verification 4's finding; P3 and P10 labelled for what they test")
 h1 = next(l for l in oi.split("\n") if l.startswith("## 1."))
 ck("Z3", "follow-up review" not in h1 and "fifth-round verification" in h1, f"V5-9: open-issues §1 heading current ({h1[:70]})")

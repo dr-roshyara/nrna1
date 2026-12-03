@@ -15,9 +15,11 @@ R = []
 def ck(c, ok, l): R.append((c, bool(ok), l))
 ck("Y1", IX and "2026-12-03T08:04:21Z" in IX and "not applied" in IX and "unverified" in IX and "does not approve" in IX,
    "index cites the decision; nothing applied; drafts unverified; approves nothing")
+# The traceability file left this list on the decision 2026-12-03T09:39:13Z, item 1: one change note (V5-10) is corrected
+# there by authority, and check_v16_record_corrections.py Z4 tests it; no other file here may change.
 untouched = ["03-methodology/REVIEWER-INSTRUCTIONS.md", "03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md", "tmp/tools/window_briefs.py",
              "tmp/tools/test_window_briefs.py", "tmp/tools/qualifier_check.py", "tmp/tools/consolidation_gate.py", "tmp/tools/close_source.py",
-             "tmp/tools/window_checks.py", "03-methodology/RULEBOOK-v1.6-DRAFT.md", "03-methodology/RULEBOOK-v1.6-TRACEABILITY.tsv",
+             "tmp/tools/window_checks.py", "03-methodology/RULEBOOK-v1.6-DRAFT.md",
              "03-methodology/RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md"]
 d = subprocess.run(["git", "diff", "--quiet", BASE, "--"] + untouched, cwd=LANE)
 ck("Y2", d.returncode == 0 and not (M / "RULEBOOK-v1.6.md").exists(),
