@@ -52,8 +52,10 @@ def oracle(i, q, e, p):
 ALL = list(itertools.product(I, Q, E, P))
 
 
-def test_the_table_has_144_combinations():
-    assert len(ALL) == 4 * 3 * 4 * 3 == 144
+def test_the_table_has_192_combinations():
+    # review F4: a requirement is UNKNOWN unless the identity is OK, so Requirement has 4 values
+    assert {q.name for q in Q} == {"REQUIRED", "NO_REQUIREMENT", "EXCLUDED", "UNKNOWN"}
+    assert len(ALL) == 4 * 4 * 4 * 3 == 192
 
 
 @pytest.mark.parametrize("i,q,e,p", ALL, ids=lambda x: x.name)
@@ -118,7 +120,10 @@ HEALTHY = dict(isolation_ok=True, environment_ok=True)
     (WitnessObservation(**HEALTHY, absent=frozenset({"extra/c.py"}), exit_code=0), W.PASS),
     (WitnessObservation(**HEALTHY, load_failed=frozenset({"extra/c.py"}), exit_code=0), W.PASS),
     (WitnessObservation(**HEALTHY, loaded_outside_copy=True, exit_code=0), W.LOADED_OUTSIDE_COPY),
-    (WitnessObservation(**HEALTHY, exit_code=2), W.UNDECLARED_DEPENDENCY),
+    # review F8: exit 2 is "interrupted or collection error", not a diagnosis of an undeclared dependency
+    (WitnessObservation(**HEALTHY, exit_code=2), W.INVALID_RUN),
+    (WitnessObservation(**HEALTHY, exit_code=4), W.INVALID_RUN),
+    (WitnessObservation(**HEALTHY, exit_code=-9), W.INVALID_RUN),
     (WitnessObservation(**HEALTHY, load_failed=frozenset({"vendor/x.py"}), exit_code=0), W.UNDECLARED_DEPENDENCY),
     (WitnessObservation(**HEALTHY, exit_code=5), W.INVALID_RUN),
     (WitnessObservation(**HEALTHY, exit_code=3), W.INVALID_RUN),
@@ -132,6 +137,18 @@ HEALTHY = dict(isolation_ok=True, environment_ok=True)
 ], ids=lambda x: x.name if isinstance(x, W) else "")
 def test_witness_outcome_by_declared_role_not_by_message(obs, expected):
     assert classify_witness(obs, COMPS) is expected
+
+
+def test_guard_only_an_isolated_healthy_run_can_be_a_behavioural_failure():
+    """F9's condition: a counterexample counts only if its own isolation and environment checks passed."""
+    negative = {W.FAIL, W.ABSENT_REQUIRED, W.BROKEN_REQUIRED}
+    for iso, env in itertools.product((None, False, True), repeat=2):
+        if iso is True and env is True:
+            continue
+        for code in (None, 0, 1, 2, 5):
+            for absent in (frozenset(), frozenset({"fix/a.py"})):
+                obs = WitnessObservation(isolation_ok=iso, environment_ok=env, absent=absent, exit_code=code)
+                assert classify_witness(obs, COMPS) not in negative, obs
 
 
 def test_guard_unchecked_stages_mean_not_run():

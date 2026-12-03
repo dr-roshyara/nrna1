@@ -130,6 +130,38 @@ def test_an_invalid_declaration_is_rejected_with_its_problem(change, expected):
     assert expected in problems_of(mutate(change))
 
 
+@pytest.mark.parametrize("change,where", [
+    # review F2: a misspelled or unknown key is rejected with its location, never ignored
+    (lambda r: r.update(fixs=[]), "top level: unknown key 'fixs'"),
+    (lambda r: F(r).update(acceptance_comit=C_ACC), "fixes[0]: unknown key 'acceptance_comit'"),
+    (lambda r: F(r)["components"][0].update(rol="OPTIONAL"), "fixes[0].components[0]: unknown key 'rol'"),
+    (lambda r: W0(r).update(test=[f"{TFILE}::test_a"]), "fixes[0].witnesses[0]: unknown key 'test'"),
+    (lambda r: W0(r)["qualification"].update(during={}), "fixes[0].witnesses[0].qualification: unknown key 'during'"),
+    (lambda r: W0(r)["qualification"]["after"].update(evidence="x"),
+     "fixes[0].witnesses[0].qualification.after: unknown key 'evidence'"),
+])
+def test_an_unknown_key_is_rejected_with_its_location(change, where):
+    assert where in problems_of(mutate(change))
+
+
+def test_an_unknown_key_in_supersedes_is_rejected():
+    w2 = witness_v2(supersedes={"version": 1, "reason": "r", "decision_ref": "d", "aproved": True})
+    assert "unknown key 'aproved'" in problems_of(mutate(lambda r: F(r)["witnesses"].append(w2)))
+
+
+@pytest.mark.parametrize("change", [
+    # review F6: full-string matching; a trailing newline is not a valid identifier
+    lambda r: (F(r).update(acceptance_commit=C_ACC + "\n"), W0(r).update(commit=C_ACC + "\n"),
+               W0(r)["qualification"]["after"].update(commit=C_ACC + "\n")),  # consistent everywhere
+    lambda r: F(r).update(id="EKS-113\n"),
+    lambda r: W0(r).update(sha256=H1 + "\n"),
+    lambda r: F(r)["accepted_content"].update({"src/fix.py": [B1 + "\n"]}),
+])
+def test_a_trailing_newline_is_rejected(change):
+    with pytest.raises(DeclarationError):
+        parse_fix_declarations(mutate(change))
+
+
 def test_every_problem_is_listed_not_only_the_first():
     raw = mutate(lambda r: (F(r).update(acceptance_commit="bad"), W0(r).update(sha256="bad")))
     text = problems_of(raw)
@@ -250,6 +282,11 @@ def test_a_valid_policy_parses():
     (lambda p: p["fixes"]["EKS-113"].update(required=["nobody"]), "undeclared checkout"),
     (lambda p: p["checkouts"]["pd-s5"].update(instance_uuid=UUID0), "duplicate instance_uuid"),
     (lambda p: p["checkouts"]["pd-s5"].update(instance_uuid="not-a-uuid"), "instance_uuid"),
+    (lambda p: p["checkouts"]["pd-s5"].update(instance_uuid=UUID5 + "\n"), "instance_uuid"),  # F6
+    # review F2: a typo must not silently drop an obligation
+    (lambda p: p["fixes"]["EKS-113"].update(requried=["main"]), "fixes.EKS-113: unknown key 'requried'"),
+    (lambda p: p.update(aproved_by="x"), "top level: unknown key 'aproved_by'"),
+    (lambda p: p["checkouts"]["pd-s5"].update(clas="x"), "checkouts.pd-s5: unknown key 'clas'"),
 ])
 def test_an_invalid_policy_is_rejected(change, expected):
     raw = policy_raw()

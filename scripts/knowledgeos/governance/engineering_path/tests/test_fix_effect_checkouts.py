@@ -175,11 +175,66 @@ def test_a_copied_identity_file_is_a_conflict(repo):
     assert r[real(t / "wt1")].state is I.CONFLICT and r[real(t / "wt2")].state is I.CONFLICT
 
 
-@pytest.mark.parametrize("text", ["", "{}", "[]", '{"checkout_id": "x"}',
+def test_one_broken_checkout_does_not_abort_the_scan(repo):
+    """Review F1: a damaged worktree is reported as uninspectable; the others are still assessed."""
+    t = repo.parent
+    provision(repo, "main", U0)
+    provision(t / "wt2", "pd-wt2", U2)
+    (t / "wt1" / ".git").write_text("gitdir: /nonexistent/eks-122-broken\n")
+    r = resolved(repo)
+    assert (r[real(t / "wt1")].state, r[real(t / "wt1")].reason) == (I.UNIDENTIFIED, "uninspectable")
+    assert (r[real(repo)].state, r[real(t / "wt2")].state) == (I.OK, I.OK)
+
+
+def test_an_inspected_checkout_without_identity_stays_missing_not_uninspectable(repo):
+    r = resolved(repo)[real(repo.parent / "wt1")]
+    assert (r.state, r.reason) == (I.UNIDENTIFIED, "missing")
+
+
+@pytest.mark.parametrize("var", ["GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"])
+def test_inherited_git_variables_cannot_redirect_inspection(repo, monkeypatch, var):
+    """Review F5: e.g. inside a git hook GIT_DIR is set; each checkout must still be inspected as itself."""
+    t = repo.parent
+    provision(repo, "main", U0)
+    provision(t / "wt1", "pd-wt1", U1)
+    provision(t / "wt2", "pd-wt2", U2)
+    clean = {str(w): fingerprint(w) for w in (repo, t / "wt1")}
+    value = {"GIT_DIR": str(repo / ".git"), "GIT_WORK_TREE": str(repo),
+             "GIT_INDEX_FILE": str(t / "elsewhere-index"), "GIT_COMMON_DIR": str(t / "nowhere")}[var]
+    monkeypatch.setenv(var, value)
+    snapshot = dict(os.environ)
+    states = {p: (x.state, x.checkout_id) for p, x in resolved(repo).items()}
+    assert states == {real(repo): (I.OK, "main"), real(t / "wt1"): (I.OK, "pd-wt1"),
+                      real(t / "wt2"): (I.OK, "pd-wt2")}
+    assert {str(w): fingerprint(w) for w in (repo, t / "wt1")} == clean
+    assert dict(os.environ) == snapshot  # the caller's environment is not mutated
+
+
+def test_an_unidentified_checkout_has_an_unknown_requirement(repo):
+    """Review F4: without a resolved identity the requirement is unknown, not 'no requirement'."""
+    t = repo.parent
+    provision(repo, "main", U0)
+    provision(t / "wt1", "pd-wt1", U1)
+    git(repo, "worktree", "move", str(t / "wt1"), str(t / "wt1-moved"))   # drift
+    blob = git(repo, "rev-parse", "HEAD:src/fix.py")
+    policy = CarrierPolicy(checkouts={"main": U0, "pd-wt1": U1},
+                           required={"EKS-1": frozenset({"main", "pd-wt1"})}, excluded={})
+    observed = observe_checkouts(repo)
+    rows = {a.worktree_path: a for a in assess(decls_for(blob), policy, observed, {})}
+    assert rows[real(t / "wt2")].requirement.name == "UNKNOWN"        # unidentified
+    assert rows[real(t / "wt1-moved")].requirement.name == "UNKNOWN"  # drifted
+    assert rows[real(repo)].requirement is Requirement.REQUIRED
+    assert all(rows[p].verdict is V.UNKNOWN for p in rows)
+
+
+@pytest.mark.parametrize("text", [
+    # review F6: a trailing newline after the uuid is not a valid identity
+    '{"checkout_id": "x", "instance_uuid": "%s\\n", "git_dir": "/g", "worktree_path": "/w"}' % U1,
+    "", "{}", "[]", '{"checkout_id": "x"}',
                                   '{"checkout_id": "", "instance_uuid": "%s", "git_dir": "/g", "worktree_path": "/w"}' % U1,
                                   '{"checkout_id": "x", "instance_uuid": "nope", "git_dir": "/g", "worktree_path": "/w"}',
                                   '{"checkout_id": "x", "instance_uuid": "%s", "git_dir": "rel", "worktree_path": "/w"}' % U1])
-def test_guard_malformed_identity_text_is_rejected(text):
+def test_malformed_identity_text_is_rejected(text):
     assert parse_identity_record(text) is None
 
 
