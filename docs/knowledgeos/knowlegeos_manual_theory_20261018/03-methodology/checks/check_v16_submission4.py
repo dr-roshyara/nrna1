@@ -15,7 +15,9 @@ ck("S4", "unverified" in t and "rejected" in t and "stage 6" in t, "the [consist
 ck("S5", "to the Principal" in t and "no second verifier" in t and "closes nothing" in t, "open items to the Principal; no second verifier; the GE closes nothing")
 ck("S6", "synchronisation" in t and "not prepared" in t, "synchronisation preparation stated, with its state and the reason")
 ck("S7", re.search(r"^> ", t, re.M) is not None and not re.search(r"v1\.6 is (now )?(approved|in force|active)", t, re.I), "copy-ready decision text; no approval claim")
-d = subprocess.run(["git", "diff", "--quiet", "8f346e6e5", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
+# S8 pinned to its period (decision 2026-12-03T08:04:21Z): the fifth round changes these files by authority; S8 tests that
+# nothing changed between verification 4 (8f346e6e5) and the submission commit (ab95d585a).
+d = subprocess.run(["git", "diff", "--quiet", "8f346e6e5", "ab95d585a", "--", "RULEBOOK-v1.6-DRAFT.md", "RULEBOOK-v1.6-TRACEABILITY.tsv",
                     "RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md", "RULEBOOK-v1.6-CORRECTION-4-CLOSURE-MATRIX.md", "checks/check_rulebook_v16_correction4.py"], cwd=M)
 ck("S8", d.returncode == 0, "nothing the verifier verified was changed afterwards by the GE")
 ck("S9", t.count("[V]") >= 5, "the GE's own checks of the verifier's decisive claims are labelled")

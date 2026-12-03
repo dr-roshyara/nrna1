@@ -118,14 +118,23 @@ ck("R15", "**(added …)**" in hdr and "several requirements" in hdr and "severa
 # R16 every named owner is a role (every, not any)
 ROLES = ("the Principal", "the Professor", "the GE", "the Governance Engineer", "the integration review", "the raising reviewer",
          "the reviewer", "the coders", "the second coder", "the first coder", "the settlement verifier", "the second verifier",
-         "the verifier", "the concordance reviewer", "the paired readers", "the readers", "the confirming reviewer")
+         "the verifier", "the concordance reviewer", "the paired readers", "the readers", "the confirming reviewer",
+         "the editor", "a separately commissioned second coder")
+# Owner groups read "<role>, <activity>; <role>, <activity>" or "<what>: <role>". Declared notes that are not owners:
+# "RQ-nn deferred", "duty to be drafted at synchronisation …"; "kept by <role>" and "changed only by <role>" name a role.
+# (Check defect found at first GREEN run: splitting on every comma read "granting" as an owner.)
+NOTE = re.compile(r"^(RQ-\d+ deferred|duty to be drafted at synchronisation)")
 bad = []
 for r in ROWS:
     if r["kind"] == "carried": continue
     for grp in re.findall(r"\(owners?: ([^)]*)\)", r["overlaps"]):
-        for part in re.split(r";|,| and ", grp):
+        for part in grp.split(";"):
             p = part.strip()
-            if p and not any(p.startswith(x) or x in p for x in ROLES): bad.append((r["id"], p[:40]))
+            if not p or NOTE.match(p): continue
+            o = p.rsplit(":", 1)[1].strip() if ":" in p else p.split(",")[0].strip()
+            o = re.sub(r"^(kept by|changed only by) ", "", o)
+            for oo in o.split(" and "):
+                if not any(oo.strip().startswith(x) for x in ROLES): bad.append((r["id"], p[:40]))
 ck("R16", not bad, f"[consistent] V4-6 (P3): every named owner of every changed row is a defined role (not: {bad[:4]})")
 # R17 changed rows cite the decision
 ch5 = [r["id"] for r in ROWS if "corrected 5:" in r["change"]]

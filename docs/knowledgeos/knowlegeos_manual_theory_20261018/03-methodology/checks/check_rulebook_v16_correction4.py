@@ -8,6 +8,12 @@ Strength (addition (a)): a script tests text. Each check below states what it ca
                 table itself is right is for the verifier. A [consistent] claim is closed only when the verifier
                 confirms it; otherwise it is reported as unverified.
 Replaces, for this round, the weaker checks N3, N6, N8 and N12 of check_rulebook_v16_correction3.py.
+
+Pinned (decision 2026-12-03T08:04:21Z, V4-6): the fifth round changes the draft, matrix, amendments and open issues, so these
+checks read the files as verification 4 read them, at commit 8f346e6e5; check_rulebook_v16_correction5.py tests the live text.
+Labels corrected on verification 4 (V4-6): P5 tests that each detector value is placed, not that the order is right, so it is
+[consistent]; P14 passes on either of two conditions and does not test that A7 names the duty, so it is [consistent]; P16 admits
+only existing check IDs. P3's "any role" test and P10's pattern are kept as verified; R16 and R15 replace them for the live text.
 """
 import csv
 import hashlib
@@ -22,9 +28,12 @@ BASE_DRAFT_SHA = "0fefdbe9fa7c360dd8b6fc3277383a5f13ac66c6c24dad00401b4b5294a578
 BASE_AM_SHA = "ff1e3d6f4864c3664159e66ce05f6c8f367c60776ed7a5207df87ccf63e5c469"
 
 
+V4_COMMIT = "8f346e6e5"
+
+
 def rd(n):
-    p = M / n
-    return p.read_text(encoding="utf-8") if p.exists() else ""
+    r = subprocess.run(["git", "show", f"{V4_COMMIT}:./{n}"], cwd=M, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
 
 
 D = rd("RULEBOOK-v1.6-DRAFT.md")
@@ -34,7 +43,7 @@ AM = rd("RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md")
 OI = rd("RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md")
 CM4 = rd("RULEBOOK-v1.6-CORRECTION-4-CLOSURE-MATRIX.md")
 CR4 = rd("RULEBOOK-v1.6-CORRECTION-REPORT-4.md")
-ROWS = list(csv.DictReader(open(M / "RULEBOOK-v1.6-TRACEABILITY.tsv", encoding="utf-8"), delimiter="\t"))
+ROWS = list(csv.DictReader(rd("RULEBOOK-v1.6-TRACEABILITY.tsv").splitlines(), delimiter="\t"))
 byid = {r["id"]: r for r in ROWS}
 R = []
 
@@ -113,7 +122,7 @@ order_m = re.search(r"\*\*process order\*\*:(.*?)\. ", detect)
 order = order_m.group(1) if order_m else ""
 missing = [v for v in vals if order.count(v) < 1]  # the settlement verifier stands at two stages
 ck("P5", len(vals) == 13 and not missing and "first detector take **several codes**" in coded,
-   f"[exact] the process order places each of the {len(vals)} detector values (missing: {missing}); first detector a several-code field")
+   f"[consistent] the process order places each of the {len(vals)} detector values (missing: {missing}); first detector a several-code field")
 
 # P6 NEW-7: where findings carry no detecting duty, the three fields are unavailable, not inferred
 ck("P6", all(k in detect for k in ("does not record the duty", "not coded", "unavailable", "not inferred")),
@@ -162,7 +171,7 @@ ck("P13", all(k in OI for k in ("untestable on the S0651 set", "detected by", "P
 
 # P14 A7: duties for the new §10 obligations
 ck("P14", "class of each confirmed finding" in AM.split("## A7")[-1] or "the Professor codes" in D,
-   "[exact] the per-window class duty is homed (§6.5) and named for synchronisation where reviewers are involved")
+   "[consistent] the per-window class duty is homed (§6.5); either condition passes, and that A7 names it is not tested")
 
 # P15 traceability: changed rows cite the fourth decision
 ch4 = [r["id"] for r in ROWS if "corrected 4:" in r["change"]]
@@ -172,7 +181,7 @@ ck("P15", len(ch4) >= 5 and all(DC4 in byid[i]["provenance"] for i in ch4),
 # P16 closure matrix: each finding with its check and the check's strength
 need = ["NEW-4", "NEW-6", "NEW-7", "NEW-13"] + [f"V3-{i}" for i in range(1, 10)]
 rows = re.findall(r"^\| (NEW-\d+|V3-\d) \|.*\| (P\d+(?:, P\d+)*) \| (exact|consistent) \|", CM4, re.M)
-ids_here = {c for c, _, _ in R} | {f"P{i}" for i in range(16, 21)}
+ids_here = {c for c, _, _ in R} | {f"P{i}" for i in range(16, 19)}
 ck("P16", {r[0] for r in rows} >= set(need) and all(c in ids_here for _, cs, _ in rows for c in cs.split(", ")),
    "[exact] closure matrix: every finding names its check and the check's strength")
 

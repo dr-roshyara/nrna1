@@ -105,7 +105,10 @@ need14 = ["RULEBOOK-v1.6-EXPERIMENT-STATUS-EVIDENCE.md", "RULEBOOK-v1.6-REVIEWER
           "RULEBOOK-v1.6-CORRECTION-REPORT-2.md", "RULEBOOK-v1.6-CORRECTION-REPORT-3.md",
           "RULEBOOK-v1.6-FOLLOW-UP-CLOSURE-MATRIX.md", "RULEBOOK-v1.6-VERIFICATION-2.md",
           "RULEBOOK-v1.6-CODING-VALIDATION.md", "RULEBOOK-v1.6-FINAL-APPROVAL-PACKAGE.md"]
-status = line("| Status |")
+# N7 superseded in part by the fifth round (decision 2026-12-03T08:04:21Z, V4-5): the live header names the correction
+# reports together ("correction reports 2 to 5"); the header half of N7 reads the frozen baseline, which holds the
+# third-round header it tested. check_rulebook_v16_correction5.py R7 tests the live header.
+status = line("| Status |", BL)
 ck("N7", all(n in s14 for n in need14) and "CORRECTION-REPORT-2.md" in status and "CORRECTION-REPORT-3.md" in status,
    f"NEW-8: §14 classifies the second- and third-round records; the header names them (missing: {[n for n in need14 if n not in s14]})")
 ck("N8", "(v1.6; 2026" not in D, "NEW-9: no undefined mark form '(v1.6; <time>)' remains")

@@ -33,4 +33,6 @@ These duties are named here so that synchronisation does not miss them; their wo
 - the second coder's procedure (§10: stripped finding texts, agreement before reconciliation) *(added 2026-12-02T21:33:47Z)*;
 - the settlement verifier's judgement on non-edit dispositions (§6.5) *(added 2026-12-02T21:33:47Z)*;
 - the raising reviewer records in each finding the duty or check under which it found it, the Part B qualifier step included (§10, detected by) *(added 2026-12-02T22:19:11Z)*;
-- the reviewer checks for perspective claims: a result described as "verified" or "proved" by the Professor's own perspective or checks is a finding (§6.4 checklist) *(added 2026-12-02T22:19:11Z)*.
+- the reviewer checks for perspective claims: a result described as "verified" or "proved" by the Professor's own perspective or checks is a finding (§6.4 checklist) *(added 2026-12-02T22:19:11Z)*;
+- the raising reviewer gives the class of each finding by the §10 class codes, as it gives its severity; single-coded at the window (§6.4; decision 2026-12-03T08:04:21Z, item 2) *(added 2026-12-03T08:04:21Z)*;
+- each coder, the integration review included, records a reason for each code it gives (§10 reconciliation) *(added 2026-12-03T08:04:21Z)*.
