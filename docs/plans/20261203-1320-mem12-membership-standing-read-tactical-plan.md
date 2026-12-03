@@ -1,232 +1,315 @@
-# MEM-12: the Membership standing read at a point in time — tactical plan (EP-01)
+# MEM-12: the Membership standing read at a point in time, tactical plan (EP-01)
 
 | | |
 |---|---|
-| **Status** | **CANDIDATE Rev 1 — plan only, awaiting independent review and Principal approval; no implementation authorised.** No code, test, migration, decision row, story or record change is made by this plan. |
-| **Authorisation** | The Principal, 2026-12-03, stated by the commission as **D-489 part (5)**: *"MEM-12 tactical planning in parallel with S-5, provided it does not modify S-5 files or interfere with the Step 5 review. Scope is limited to the Membership standing read needed by Communication and Deliberation: standing at a specified point in time; organisation isolation; one authoritative Membership source; no second Membership authority; evidence and acceptance criteria for A-9. No MEM-12 implementation is authorised."* **Record status:** D-489 was recorded in the decision register while this plan was being drafted (`212daa2bf`, §11.286, part (5)). The wording above was taken from the commission and matches the register. (Correction by the commissioning session, 2026-12-03.) |
+| **Status** | **CANDIDATE Rev 2: plan only.** Awaiting a fresh independent review and the Principal's approval. **No implementation is authorised.** This plan makes no code, test, migration, decision-row or story change. |
+| **Authorisation** | **D-489 (5)** (register §11.286, `212daa2bf`): MEM-12 tactical planning only, in parallel with S-5. It is limited to the Membership standing read needed by Communication and Deliberation: standing at a specified point in time; organisation isolation; one authoritative Membership source; no second Membership authority; evidence and acceptance criteria for A-9. **The Principal's decisions on the Rev 1 review (2026-12-03)** authorise this Rev 2, text only. They are listed in §1.2 and are not yet a numbered register row. |
 | **Builds on** | `docs/plans/20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md` Rev 3 ("the B0 plan"; D-450, D-451; B0 ACCEPTED D-456). **This is the tactical next step after B0, not a second contract.** |
-| **Baseline** | Branch `election-flow-updated` at `44179f926`. |
-| **Author** | A drafting session working read-only. **Not an independent review.** |
-| **Story** | None yet. PBDIGIT-429 (B0) is DONE; PBDIGIT-365 is M-S1, not this work (PBDIGIT-429:5). See PQ-7. |
+| **Baseline** | Branch `election-flow-updated` at `a6e2a754b`. |
+| **Story** | None yet. PBDIGIT-429 (B0) is DONE and is not reopened. A new story is created when M-1 is authorised (§11). |
 
-## 1. Objective
+## 1. Revision history and the Principal's decisions
+### 1.1 History
+- **Rev 1** (`30d287712`): drafted by a planning agent for Session A under D-489 (5).
+- **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-12-03-mem12-standing-read-plan-independent-review.md` (`0a314a15f`): **REVISE**. MAJOR M12R-1 … M12R-5; MINOR M12R-6 … M12R-15; observations M12R-16, M12R-17.
+- **Rev 2** (this): rewritten by Session A to answer M12R-1 … M12R-17 and the Principal's decisions; traced in §16.
+  - **Withdrawn from Rev 1:**
+    - the claim that the (asOf, τ) semantics were new;
+    - the C1 completeness route;
+    - the DD-M3 guard design;
+    - tests M1-T2 and M1-T3;
+    - slices M-2 and M-3 from the minimum;
+    - "M-1 does not wait for S-5".
 
-Define, test-first and proportionately, **what Membership must still supply** so that its standing can be read **at a specified point in time**, **per organisation**, from **one authoritative source**, by the consumers that need it (Newsletter R1 audience; root-Forum posting eligibility) — and state the **acceptance criteria for A-9** (MP:35: *"Membership results and standing can be observed through an authorised read side (no second Membership authority)"*).
+### 1.2 The Principal's decisions on the Rev 1 review (2026-12-03)
 
-The plan does **not** build the consumer side (Organisation K-4), Newsletter (S-7) or the Forum, and it decides no business question. Every open business question is in §14.
-
-## 2. Background (verified in the repository)
-
-### 2.1 What the B0 plan already defines — reused unchanged
-
-| Reused from the B0 plan | Where |
+| Item | Decision |
 |---|---|
-| The read **is** C2 `CoverageKnownAt`; no new Membership read model or store (DD-1) | B0 plan :171–173 |
-| "In standing at τ" is applied by the **consumer**, at the organisation-local date of τ (DD-2) | B0 plan :174; `app/Contexts/Governance/Domain/Organisational/StandingRequirement.php`:8–9 |
-| "Identical facts" closed by S-4 itself (DD-3; D-440 (1)) | B0 plan :175 |
-| The direction rule **Membership → Organisation → Communication/Deliberation** | B0 plan §2.2 :56–77 |
-| Evidence T-1 … T-7 (attested facts, "as known at τ", termless = lapsed, two-org isolation, SOURCE_NOT_LEDGER, no second authority, read-only) — ACCEPTED (D-456) | B0 plan §6 :150–158; `tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php` |
-| The future items F-2 (K-4 + `MembershipCoveragePort`), F-3 (enumeration key = CR), F-8 (listing C2) | B0 plan §10 :209–215 |
-| Risk R-2: the isolation guard will block an Organisation consumer of C2 | B0 plan :249 |
+| M12R-1 completeness | C1 event intake is **not** proof of completeness. Rev 2 states the person-record completeness invariant and its proof obligation. **No implementation option is selected until that is established.** |
+| M12R-2 two times | Reuse the ratified CR-01 asOf/τ semantics and the existing evidence; remove duplicate tests and novelty claims. |
+| M12R-3 guards | **PBDIGIT-398 is the canonical guard proposal**; no competing DD-M3 design. **Least privilege:** Organisation's exception is narrowed to the **specific authorised adapter path**, not all of `app/Contexts/Organisation/**`. Communication and Deliberation stay prohibited from depending on Membership internals. This plan documents the scope; it does not implement guards. |
+| M12R-4 isolation | Retarget the tests to the actually unproven isolation properties; require planted-fault evidence. |
+| M12R-5 sequencing | **M-1 implementation waits until S-5 has completed** (D-442 Q-N1). Planning may proceed in parallel. |
+| M12R-9 scope | M-2 and M-3 are **outside** the current MEM-12 minimum unless separately approved; deferred. |
+| M12R-12 A-9 | A-9 requires an **authorised, testable read-side contract**, **not** a human-facing screen. Screens are a separate minimum-journey deliverable. |
+| M12R-14 legacy | Neither the legacy `members` table, `App\Models\Member`, nor an Organisation member number or capacity is authoritative Membership standing. |
+| M12R-17 send time | The Newsletter send-time τ is deferred to the S-7 plan; it must respect C2's boundary and D-367. |
+| PQ-1 | Communication and Deliberation receive standing only through Organisation's K-4. |
+| PQ-2 | No option is selected until the completeness invariant and its proof obligation are explicit (§7). |
+| PQ-3 | Deferred to K-4's plan; no premature Membership Published Language change. |
+| PQ-4 | A confirmation of the accepted organisation-local date rule (B0 DD-2, D-450, D-390), not a new rule. |
+| PQ-5 | Option (c): A-6 and S-2b stay with D-442 Q-N3. |
+| PQ-6 | Guard design is coordinated through PBDIGIT-398. |
+| PQ-7 | PBDIGIT-429 is not reopened. |
+| PQ-8 | A-9 is a shared responsibility of MEM-12 and K-4; S-7 re-proves the end-to-end consumer journey. |
+| Further directions | M1-T4 retargeted to `CoverageKnownAtAnswer::items()` throwing on refusal; M1-T2 and M1-T3 dropped; M1-T1 retargeted to genuine two-organisation paging and isolation, if retained; the consumer's date from Organisation's S-6e "today", never Membership's `OrganisationCalendar` port. |
 
-**What this plan adds:** (a) the precise point-in-time semantics (two times, not one) and how they meet D-367's single τ; (b) how the **in-force set** is obtained without a second authority (key source, paging at one τ); (c) the consumer-scoped boundary (published-language listing and guard shape) that F-2/F-8 left for later; (d) the A-9 acceptance criteria split into a Membership half and a consumer half; (e) the Principal questions those steps raise.
+## 2. Objective
+State, test-first and proportionately, what Membership must still **evidence** so that its standing can be read:
+- at a specified point in time;
+- per organisation;
+- from one authoritative source;
+- by Organisation's K-4, the only consumer Communication and Deliberation may use (CR-02:37, D-210).
 
-### 2.2 Accepted direction rule (unchanged; governs this plan)
+Also state the **Membership half of A-9** (MP:35: "Membership results and standing can be observed through an authorised read side (no second Membership authority)").
 
-- CR-02 `docs/publicdigit/reviews/2026-11-10-membership-change-request-cr-02-standing-in-c1-c2.md`:37 (ACCEPTED, ARB, D-161): *"Consumers remain Organisation (C1, C2). Communication and Deliberation receive standing through Organisation, never from Membership directly."*
-- M-TDD-01 rev 4 `docs/publicdigit/architecture/reviews/2026-11-12-m-tdd-01-rev2-membership-lifecycle-and-release-1-integration.md`:76–77 (D-210): *"Membership never reads Organisation"*; *"Communication and Deliberation never read Membership"*. The contract table :58–64 names K-1 (C2, Membership → Organisation), K-2 (C1), K-4 `MembersOfScopeAsAt(unit, τ)` / `BelongingWithAncestorsAsAt(person, τ)` (Organisation → Communication, Deliberation), K-7 `ParticipationRuleAsAt` (Governance).
-- Newsletter send, M-TDD-01 §7 :163–172: audience = K-4 at the send's τ, filtered by K-7, minus opt-outs; contact = the organisation's person profile; any source incomplete → no send.
-- **Consequence:** "the Membership standing read needed by Communication and Deliberation" is, under accepted architecture, **C2 consumed by Organisation's K-4**, which Communication and Deliberation then consume. The commission's phrase "Organisation for contacts — NOT through MEM-12" is read here as: *contacts come from Organisation's person records (D-101), not from Membership*. It is **not** read as permitting Communication or Deliberation to call Membership directly; that would breach CR-02:37 and need a Change Request under D-25 (register :491). **PQ-1 asks the Principal to confirm this reading.**
+## 3. Scope (M12R-15)
+**In scope:**
+- the C2 standing read (`CoverageKnownAt`) as the authorised read side;
+- the point-in-time semantics as ratified (CR-01 §2, §7);
+- the completeness invariant for an organisation's member key set, with its owner and proof obligation (§7);
+- the guard scope as an input to PBDIGIT-398 (§8);
+- the tests that close B0's unproven isolation properties (§9);
+- the Membership-half acceptance criteria for A-9 (§10).
 
-### 2.3 What exists in code (OBSERVED, 2026-12-03)
+**Not in scope:**
+- any production change to Membership;
+- a new C2 query or key;
+- a Membership projection;
+- the M-2 helper and the M-3 listing and guard (deferred, §11);
+- the guard implementation (PBDIGIT-398);
+- Organisation K-4 and its adapter;
+- Communication (S-7), Deliberation and screens;
+- A-6 and S-2b (D-442 Q-N3);
+- the Newsletter send-time τ (S-7);
+- the application journey (PBDIGIT-402);
+- anything outside the minimum capability (D-411, D-423).
 
-| Element | Where | Observation |
+## 4. Background (verified in the repository)
+### 4.1 Reused from the B0 plan, unchanged
+
+| Reused | Where |
+|---|---|
+| The read **is** C2 `CoverageKnownAt`; no new Membership read model or store (DD-1) | B0 plan :173 |
+| "In standing at τ" is applied by the **consumer**, at the organisation-local date of τ (DD-2, approved under D-450) | B0 plan :174 |
+| "Identical facts" are closed by S-4 itself (DD-3; D-440 (1)) | B0 plan :175 |
+| The direction rule Membership → Organisation → Communication/Deliberation | B0 plan §2.2 |
+| Evidence T-1 … T-7, ACCEPTED (D-456). **Locations (M12R-16):** T-1, T-2, T-3 and T-7 in `tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php` (its docblock :32); **T-4 and T-5 in `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php`:642 and :672**; T-6 is the existing `tests/Architecture/MembershipLedgerIsolationTest.php`, run unchanged (B0 plan :157) | B0 plan §6; guide 46 |
+| The future items F-2 (K-4 and `MembershipCoveragePort`), F-3 (an enumeration key needs a CR), F-8 (list C2 with its first consumer) | B0 plan §10 |
+
+### 4.2 Already ratified and already evidenced (M12R-2)
+- **The two times are CR-01's** (`docs/publicdigit/reviews/2026-11-09-membership-change-request-cr-01-organisation-consumer-and-as-known-at-queries.md` §2, ratified by D-73):
+  - **`asOf`** is the business date;
+  - **`τ`** is the knowledge boundary, `recordedAt ≤ τ`;
+  - "`asOf` and `τ` are never interchangeable";
+  - `KnownAt(φ, asOf, τ)`.
+  - **This plan adds no semantics.** In this plan's words, the consumer's date d is CR-01's `asOf`.
+- **The retroactive case is CR-01 §7** (a fact recorded after the boundary but effective before it). It is **already evidenced**:
+  - `tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtTest.php`:117–133;
+  - `tests/Feature/Contexts/Membership/Organisational/PostgresCoverageKnownAtTest.php`:90–106 and :113–144 (a suspension absent at τ = 200 and present at τ = 1 000).
+- **An accepted Organisation query** already carries both times: M-TDD-01 K-3 `EffectiveMembersAsAt(scopeUnit, asOf, τ)` (`docs/publicdigit/architecture/reviews/2026-11-12-m-tdd-01-rev2-membership-lifecycle-and-release-1-integration.md`:60).
+
+### 4.3 What B0 left unproven (M12R-4; `developer_guide/membership/46_mem12_b0_c2_over_attested_memberships.md`:70–75)
+
+| B0 claim | Limitation recorded in guide 46 |
+|---|---|
+| T-4: each organisation reads only its own database | **no planted fault** (a repository bound to one connection was never shown to fail the test) |
+| T-4: another organisation is refused `CROSS_ORGANISATION` | **not demonstrated with the second layer absent**: the planted fault F-T4 was still refused, by `SOURCE_NOT_LEDGER` |
+| T-3: a refused row changes nothing C2 states | the C2-equality assertion was **never shown to fail** |
+| T-5: an unreadable registry raises | **no planted fault** |
+
+None of these is settled evidence for A-9 until a planted fault shows the test can fail (§9, §10).
+
+### 4.4 The accepted direction rule
+- **CR-02** (`docs/publicdigit/reviews/2026-11-10-membership-change-request-cr-02-standing-in-c1-c2.md`:37, ARB, D-161): "Consumers remain Organisation (C1, C2). Communication and Deliberation receive standing through Organisation, never from Membership directly."
+- **M-TDD-01** :76–77 (D-210): "Membership never reads Organisation"; "Communication and Deliberation never read Membership".
+- **M-TDD-01 §7 step 5:** "Contact = the organisation's person profile (D-101)".
+
+### 4.5 Code facts (observed 2026-12-03)
+
+| Element | Where | Fact |
 |---|---|---|
-| C2 service | `app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php` | `byMembershipIds`, `byPersonRefs` (:42, :52); `MAX_KEYS = 1_000` (:31; "page with the same τ", :66); refusal order CROSS_ORGANISATION → SOURCE_NOT_LEDGER → BOUNDARY_NOT_CLOSED (:68–77); complete or refused, never partial (:80); unknown person → empty item, seq 0 (:58); "Callers wanting 'now' use the returned boundary as τ" (:27). |
-| No enumeration | `app/Contexts/Membership/Application/Organisational/Ports/MemberRepositoryPort.php`:28–30 | Only `load(id)` and `findByHolder(personRef)`; **no "list all members"** anywhere in the C2 path. |
-| Answer shape | `…/PublishedLanguage/CoverageKnownAtItem.php`; `CoverageInterval.php` | Item: `membershipId | personRef`, `seq`, `coverage`, `inForce`, `suspended`; intervals are `[from, to)` `YYYY-MM-DD`, `to = null` open-ended; "consumers compare their business dates against it without interpreting Membership time" (CoverageInterval docblock). |
-| τ type | `Domain/Organisational/Instant.php` (used at `CoverageKnownAt.php`:42) | τ is a ledger-clock **instant** (D-209), not a date. |
-| Organisation-local date | `…/Ports/OrganisationCalendar.php` | `localDateAt(TenantId, Instant): TimePoint` — consumer-owned port; production answer belongs to Organisation (S-6e, D-454). |
-| C1 event | `…/PublishedLanguage/MembershipCoverageResolved.php`:24–34; written at `Infrastructure/Organisational/PostgresMemberRepository.php`:380–381 | Carries `organisationId`, `membershipId`, **`personRef`**, `seq`, intervals; "for current views only" (:11). **No consumer in `app/`** (B0 plan :87). |
-| Organisation person records | `app/Contexts/Organisation/Domain/People/PersonRecord.php`:36, :95, :148; `IssuedPersonRef.php` | Each record may carry the Identity-issued reference R; S-5 passes `personRef = R` to S-4 (`docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md`:213). |
-| No-second-authority guard | `tests/Architecture/MembershipLedgerIsolationTest.php`:17–18, :39–49, :51, :70 | Scans `app`, `routes`, `config`, `database` excluding Membership; **forbids** all three `Organisational` namespaces (C2's PublishedLanguage included) and `org_membership*` tables; planted-fault self-test. |
-| Published-language baseline | `tests/Architecture/baselines/published-language.json` | Only Membership entry: `Membership\Domain\Member\MemberId`. S-5 Step 5 plans +5 Membership entries (`docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`:356, :390). |
-| Existing C2 evidence | `tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtTest.php` (:228–230, MAX_KEYS); `tests/Feature/Contexts/Membership/Organisational/PostgresCoverageKnownAtTest.php` (:109–124 suspension as known at τ); B0 test T-1/T-2/T-3/T-7 (:113, :130, :142, :157) | Suspension, termless, isolation, read-only already evidenced. **Not evidenced:** paging a set larger than `MAX_KEYS` at one τ while appends continue; a fact recorded after τ with an effective date before d staying invisible at τ. |
-| Communication, Deliberation, K-4 | `app/Contexts/` | **Do not exist.** |
+| C2 | `app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php` | `byMembershipIds`, `byPersonRefs`; `MAX_KEYS = 1_000` (callers page at the same τ); refusal order `CROSS_ORGANISATION` → `SOURCE_NOT_LEDGER` → `BOUNDARY_NOT_CLOSED` (:68–77); complete or refused, never partial (:80); each key resolved independently at τ (:83–100); an unknown person gives an empty item, `seq` 0 (:58) |
+| No enumeration | `…/Ports/MemberRepositoryPort.php`:28–30 | `load(id)` and `findByHolder(personRef)` only; **no τ** in the port: τ is applied in `CoverageKnownAt::item` |
+| Refusal is never "not a member" | `…/PublishedLanguage/CoverageKnownAtAnswer.php`:34–40 | `items()` throws a `LogicException` on a refused answer ("a refusal is never 'not a member'"). **No test asserting it was found** (grep; M12R-6) |
+| C1 has no completeness meaning | CR-01 §3 (:29); specification :100 | "a consumer can never infer from events that it has 'everything up to τ'. Completeness is obtained only through the queries C2 to C4." |
+| Holder-creating paths | `AdmitMemberHandler.php`, `RecordAttestedMembershipHandler.php` | grep finds **no caller of `AdmitMemberHandler` outside Membership** (the application journey, PBDIGIT-402, is not built). Attested recording is called by S-5 (Step 5, not yet implemented), which passes `personRef = R` from Organisation's own person record |
+| Organisation person records | `app/Contexts/Organisation/Domain/People/PersonRecord.php`:36, :148 | the issued reference R is **optional** on a record |
+| Guard | `tests/Architecture/MembershipLedgerIsolationTest.php`; `tests/Architecture/Support/MembershipSourceScan.php`:65–70 | file-level allowlist, literal prefix matching; the scanner is shared by `GovernanceReconstitutionGuardTest` and `MembershipDecisionCreationTest` |
+| Membership's calendar port | `…/Ports/OrganisationCalendar.php`:16–26 | a **Membership** port for its own closing step; **not** for consumers (M12R-11) |
 
-### 2.4 What the consumers need (from their records)
+## 5. Business capability and the rule protected
+- **Capability:** who is a member, and in what standing, in organisation O, at a stated point in time, according to Membership alone.
+- **Rule protected:**
+  - D-161 (only members in force and not suspended may write in forums and receive newsletters; lapsed and suspended members can still read);
+  - D-168 (an overridable default; K-7);
+  - **D-103** (one source of membership truth);
+  - D-111/D-164 (per-organisation data);
+  - D-384 ("no empty audience");
+  - D-390 (a missing term never by itself means open-ended).
+- **Not standing (M12R-14, the Principal):**
+  - the legacy `members` table and `App\Models\Member` are **not** an authoritative Membership source (`app/Services/NewsletterService.php:139-169` reads them today, frozen under D-310, D-312);
+  - **Organisation's member number and its "Member" capacity are not standing** (D-103: a reflection only).
+  - No consumer may derive standing from any of these.
 
-- **Newsletter:** audience = members in good standing at the send's τ (D-161, D-168, D-213 (1)), minus opt-outs (`docs/publicdigit/frontend/2026-11-29-frontend-requirements-minimum-capability.md`:57); preview counts with exclusions **by reason** ("not in good standing, opted out, no contact address", :75); one τ snapshot = K-4 ∩ K-7 … (PBDIGIT-406:19); D-367 (register :2314): audience and rule apply **at the send's one τ**; no shared-τ API is designed or authorised.
-- **Forum:** read = belonging (coverage) incl. lapsed and suspended; post = read ∧ K-7 (default in force and not suspended) (frontend :104–105; PBDIGIT-405:27–28; D-445 M-1 = b posting in the minimum target, register :2764).
-- **Frontend:** no "today" judgement in the browser (frontend :43).
+## 6. Strategic DDD: the five answers
 
-## 3. Business capability and the rule protected
+| Question | Answer |
+|---|---|
+| Which context owns the capability? | **Membership** (D-103; CR-01, D-73) |
+| Is another context affected, and how? | **Organisation** consumes C2 (and C1 for current views) through one adapter and composes K-4. **Communication and Deliberation** consume K-4 and K-7 only, never Membership (CR-02:37, D-210). **Governance** supplies K-7. Contacts come from Organisation's person records (D-101) |
+| Published Language? | **Yes:** C2's existing types; **no new type** (PQ-3 deferred to K-4) |
+| Does ownership change? | **No** |
+| Does the context map change? | **No** (PQ-1 confirmed) |
 
-- **Capability:** *"Who is a member, and in what standing, in organisation O, at a stated point in time — according to Membership alone."*
-- **Rule protected (product):** D-161 (register :1076): only members **in force and not suspended** may write in forums and receive newsletters; **lapsed and suspended members can still read** the forums they belong to. D-168 (:1125): this is an overridable platform default; the organisation's written rule (K-7) may differ.
-- **Rule protected (constitutional):** D-103 (:843) one source of membership truth — Membership alone states whether and since when a person is a member; D-111/D-164 per-organisation data.
-- **Risk named by the records:** D-384 (:2383) "empty audience" — members who start lapsed receive no newsletter; D-390 (:2410) a missing term never by itself means open-ended.
-- **Vocabulary (facts, not rights):** *belongs at d* ⇔ d ∈ `coverage`; *in force at d* ⇔ d ∈ `inForce`; *suspended at d* ⇔ d ∈ `suspended`; *lapsed at d* ⇔ belongs ∧ ¬in force (`ResolvedMember.php`:99, :110, per B0 plan :85). *In good standing* is the **K-7 default** applied to these facts, not a Membership verdict.
+## 7. The read contract and the completeness invariant
+### 7.1 Query and answer (unchanged C2)
+- **Per person or per set:** `byPersonRefs(O, R₁…Rₙ, τ)` (or `byMembershipIds`), paged at ≤ 1 000 keys, **every page with the same τ**.
+- **The answer** is complete (`closedThrough` plus one item per key) or refused. **A refusal is never "not a member"** (K-5). An unknown person gives the empty item, "not a member as known at τ".
 
-## 4. Strategic DDD — the five answers
+### 7.2 Time (CR-01; PQ-4 confirmed)
+- τ is the knowledge boundary (an `Instant`, D-209). The consumer's date d is CR-01's `asOf`, evaluated by the consumer against C2's `[from, to)` intervals (B0 DD-2; specification K-6).
+- **For a consumer, d is Organisation's S-6e "today"** (the organisation's own calendar, D-454; D-390 "own dates (PL-13 calendar)"), **never Membership's `OrganisationCalendar` port** (M12R-11).
+- **The Newsletter send-time τ is chosen by the S-7 plan** (M12R-17), within C2's boundary (`τ ≤ closedThrough`; "callers wanting 'now' use the returned boundary as τ", `CoverageKnownAt.php`:27) and D-367's one τ per send. No shared-τ API is designed here.
 
-| Question | Answer | Source |
-|---|---|---|
-| Which context owns the capability? | **Membership** (facts and their resolution as known at τ). | D-103; CR-01/D-73 |
-| Is another context affected, and how? | **Organisation** consumes C2 (and C1) and composes K-4 (belonging + standing per person at one τ); **Communication** and **Deliberation** consume K-4 and K-7, never Membership; **Governance** supplies K-7 (the rule). Contacts come from Organisation person records (D-101), never from MEM-12. | CR-02:37; M-TDD-01 :58–64, :76–77, :163–172 |
-| Published-Language interaction? | **Yes** — C2's existing types (`CoverageKnownAtAnswer`, `…Item`, `…Refusal`, `CoverageInterval`). No new PL type is required unless PQ-3 (b) or PQ-5 (b) is chosen. | D-73, D-77 |
-| Does ownership change? | **No.** | — |
-| Does the context map change? | **No** (under PQ-1 = confirm). A direct Communication/Deliberation → Membership edge would change it and needs a CR (D-25). | CR-02:37 |
+### 7.3 The in-force set: the completeness invariant (M12R-1; PQ-2)
+C2 answers only for the keys it is given, so a consumer listing "all members of O at τ" must supply **every** holder's key.
 
-## 5. The read contract (tactical; inside the ratified C2)
+- **C1 cannot prove that** (CR-01 §3: "a consumer can never infer from events that it has 'everything up to τ'"). Rev 1's route through C1 intake, and its `seq`-versus-`closedThrough` comparison, are **withdrawn**: `seq` is per membership stream and `closedThrough` is a ledger instant.
+- **The invariant (INV-K)** that would make option (a) complete:
+  > For every organisation O and every Membership holder H of O, there is an Organisation person record of O that carries H's person reference R.
+- **Owner (proposed, for the Principal):** **Organisation**, because K-4 relies on it and Organisation holds the records. Each holder-creating path must uphold it *before* the holder exists.
+- **Proof obligation:** INV-K must be shown **by construction, per holder-creating path**, because no enumeration exists to verify it afterwards (an enumeration would be option (b)):
+  - **Attested recording (S-5 → S-4):** S-5 creates the person record and obtains R (steps a, b) before it sends S-4 with `personRef = R` (step c). INV-K holds by construction **once S-5 Step 5 is implemented and accepted**; it is not yet evidenced.
+  - **`AdmitMemberHandler` (the application journey, PBDIGIT-402):** no caller exists today, so no holder is created by it. **When that journey is designed, it must state how it upholds INV-K.** Until then INV-K is unproven for it.
+  - **Any other holder-creating path** found later must do the same; a path that cannot is a stop condition for K-4.
+- **Status:** INV-K is **stated, not established**. **No option is selected (the Principal, PQ-2).**
+  - **(a)** keys from Organisation's person records carrying R: complete **iff** INV-K is established.
+  - **(b)** a new C2 key "all memberships of O": the formal alternative if INV-K cannot be established. It is a **Change Request** to the ratified C2 under D-25 (D-73) and **is not made silently**.
+  - **(c)** a Membership projection: not recommended (specification §7; D-210).
+- **Who decides when:** K-4's plan inventories the holder-creating paths at that time and asks the Principal to select (a) or (b).
 
-### 5.1 Query shape
+## 8. Guard scope: through PBDIGIT-398 (M12R-3, M12R-10, M12R-14)
+- **Canonical proposal:** `docs/publicdigit/backlog/PBDIGIT-398-forum-journey-boundary-guards.md` (NEW, not authorised). Rev 1's DD-M3 is withdrawn; no competing design.
+- **The Principal's least-privilege decision (2026-12-03), recorded here for PBDIGIT-398's own plan:**
+  - Organisation's exception covers **only the specific authorised adapter path** that implements Organisation's `MembershipCoveragePort` (named when K-4 is planned), **not** `app/Contexts/Organisation/**` as PBDIGIT-398's S4-entry text currently proposes. That text needs updating when PBDIGIT-398 is planned; this plan does not edit the backlog item.
+  - The exception covers only C2's published types and the `CoverageKnownAt` service (the exact entries listed in `published-language.json` when K-4 lists them, PQ-6). Within the adapter, a reference to `org_membership_*` or another `Membership\…\Organisational` type must still fail.
+  - `app/Contexts/Communication/**` and `app/Contexts/Deliberation/**` reference **no** `App\Contexts\Membership\…` type, **no** `App\Models\Member`, and **no** `members` or `org_membership_*` table name, in any layer (PBDIGIT-398's S5/S6 entry, unchanged).
+- **Mechanism (for PBDIGIT-398's plan; not implemented here):** `MembershipSourceScan` allows whole files by literal prefix (:65–70), so it cannot express "this file, these symbols only". A **per-file, per-symbol allowance** is needed in `tests/Architecture/Support/MembershipSourceScan.php` (R2). Its other consumers (`GovernanceReconstitutionGuardTest`, `MembershipDecisionCreationTest`) must stay unchanged in behaviour, proven by their existing planted cases.
 
-- **Per person:** `byPersonRefs(O, [R], τ)` → one item. **Per set:** `byPersonRefs(O, R₁…Rₙ, τ)` (or `byMembershipIds`), paged at ≤ 1 000 keys, **every page with the same τ** (`CoverageKnownAt.php`:66; spec §6 :113).
-- **No new query is proposed.** An "in-force set" query that enumerates without keys does not exist and would change the ratified C2 (B0 plan F-3; D-73) — see §5.5 and PQ-2.
+## 9. Tests (M-1; test-first; after S-5 completes)
+Harness:
+- Unit for pure logic.
+- PostgreSQL only through `scripts/testing/membership-pg.sh` (pinned digest, positive isolation gate), **never** the development database.
+- The routed harness is `MembershipPostgresTestCase` (as `MembershipThroughRoutingTest`).
+- **No test here claims to have been run.**
 
-### 5.2 Answer types
-
-- Complete: `closedThrough` + one item per key (facts as intervals). Refused: CROSS_ORGANISATION, SOURCE_NOT_LEDGER, BOUNDARY_NOT_CLOSED. **A refusal is never "not a member"** (spec §11 K-5; M-TDD-01 :58).
-- An unknown person yields the empty item with `seq` 0 — "not a member as known at τ", distinct from a refusal.
-
-### 5.3 Point-in-time semantics — two times, one τ
-
-- **τ (knowledge time)** is a ledger-clock **instant**: the answer reflects every fact with `recordedAt ≤ τ` (`CoverageKnownAt.php`:87, :91). τ must be ≤ `closedThrough`, which C2 closes before reading (A3; :75).
-- **d (valid date)** is a **Membership day** (`YYYY-MM-DD`, organisation-local). The consumer evaluates d against the intervals; C2 has no `asOf` (spec :115).
-- **"Standing at a specified point in time"** therefore means the pair **(τ, d)**. For a newsletter send, the records imply **d = the organisation's local date at τ** (`OrganisationCalendar::localDateAt(O, τ)`; S-6e "today"), and D-367 requires the same τ for K-4 and K-7 within the send. *This pairing is an interpretation from D-367, M-TDD-01 §7 and the PL-13/S-6e calendar; it is not stated as a rule anywhere — PQ-4.*
-- **Retroactive facts:** a fact recorded after τ (e.g. a suspension effective before d) is invisible at τ and visible at a later τ'. This is the intended "as known at τ" behaviour (D-73), and must be evidenced (§9 M1-T2).
-
-### 5.4 Organisation isolation
-
-- Every call names one `TenantId`; C2 refuses unless the routed working organisation equals it (:68–71); facts come from the organisation's own routed database (D-164; `RoutedMemberRepository`); non-ledger organisations are refused (D-160, D-219; `RegistryRoutedLedgerSource`). Already evidenced by B0 T-4/T-5 (D-456). MEM-12 adds a two-organisation **paging** case (§9 M1-T1).
-
-### 5.5 The in-force set without a second authority
-
-C2 answers only for keys it is given. The set of keys comes from the consumer. Options (Membership-side view; the choice binds K-4's plan, so it is PQ-2):
-
-| Option | Key source | Contract change | Assessment |
-|---|---|---|---|
-| **(a)** | Organisation keeps the keys it legitimately holds: C1 events (each carries `membershipId` + `personRef`, :27–28; spec §7 "Rebuild: C2 at τ = closedThrough for all known memberships") and its person records' R (`PersonRecord.php`:148), falling back to the `personRefs` key (D-77) | **None** | Accepted design; completeness depends on Organisation's C1 intake being caught up to `closedThrough` — Organisation-side risk (R-3). |
-| (b) | A new C2 key "all memberships of O" (B0 plan F-3, "B1") | **Yes** — CR under D-25 to the ratified C2 (D-73) | Removes the completeness dependency; widens a ratified contract. |
-| (c) | A Membership-owned materialised audience projection ("B2") | — | **Not recommended:** conflicts with spec §7 (audience is Organisation's, D-162) and D-210; B0 plan §13 item 2. |
-
-**Recommendation: (a).** Consumers never derive standing from anything but C2's answer; Membership's part is unchanged.
-
-### 5.6 "Consumers never derive standing themselves" — precise meaning
-
-Consumers never compute membership facts (coverage, term, suspension) and never read `org_membership*` (spec :120; guard :39–49). They **do** evaluate a date d against intervals C2 states — that is the accepted design (StandingRequirement.php:8–9; spec K-6). To keep that evaluation identical everywhere, PQ-3 offers a pure helper in Membership's Published Language.
-
-## 6. Query over the ledger, not a projection
-
-- **Decision proposed (DD-M1):** MEM-12 remains a **query over the ledger** (C2). Justification: C2 already resolves facts as known at τ from the append-only log (`CoverageKnownAt.php`:83–100); C1 is explicitly "current views only" (:11; spec :126–127); a projection would need staleness rules and a second store of standing, which D-103/D-162 avoid.
-- **Staleness:** not applicable to C2 (τ ≤ `closedThrough` guarantees no fact can later appear with `recordedAt ≤ τ`; A1–A3, D-209). Any C1-fed projection in Organisation is used only for keys and current views, never for an "as at τ" answer (spec :126–127).
-
-## 7. "No term recorded" rows
-
-- **Facts:** a termless attested row resolves with `coverage = [[e, null)]`, `inForce = []` — lapsed (`Admit.php`:10–11; B0 T-2 :130). D-390: without an applicable statute determination, "no term recorded" and lapsed. D-442 Q-N3 (register :2746): S-2b deferred; the synthetic pilot's register states terms; termless rows stay outside the audience until S-2b.
-- **MEM-12 does not decide A-6 or S-2b** and changes nothing about termless rows.
-- **Open question (PQ-5):** the frontend asks for exclusion counts **by reason** (frontend :75). C2 can state "lapsed" but **cannot distinguish "lapsed because no term recorded" from "lapsed because the term ended"** — both are `inForce` not containing d. Whether that distinction must be visible (A-6, D-384 "no empty audience" diagnosis) is the Principal's; options in §14.
-
-## 8. Published language and architecture tripwires
-
-- **Listing (PQ-6):** C2's four PL types and the `CoverageKnownAt` service are listed in `tests/Architecture/baselines/published-language.json` **in the slice that introduces their first consumer** (K-4) — B0 plan F-8 (an interpretation by analogy with D-408, not a rule). MEM-12 prepares the list; it does not add it ahead of a consumer.
-- **Guard shape (proposed, DD-M3):** when K-4 is authorised, `MembershipLedgerIsolationTest` is amended **by a consumer-scoped allowlist**: C2's PL types and the service may be named **only** from Organisation's adapter path (spec §7: "an adapter in Organisation infrastructure"); every other namespace (incl. future `app/Contexts/Communication/`, `app/Contexts/Deliberation/`) stays forbidden. This makes the D-210 direction rule executable without a new test file. The self-test gains planted faults: a Communication file naming C2 → caught; the Organisation adapter naming `org_membership_facts` → caught.
-- **Coordination with S-5:** S-5 Step 5 edits `published-language.json` and `MembershipAttestedRecordingCallerTest` (Step 5 plan :356, :390, :449). **MEM-12 touches neither file until S-5 Step 5 has landed**, and then extends whatever form the Principal approved there — never a second mechanism (§13 stop condition S-3).
-
-## 9. Tests (test-first; RED shown by planted faults where code already exists)
-
-Harness: Unit for pure logic; PostgreSQL only through the isolated harness `scripts/testing/membership-pg.sh` (pinned digest, positive isolation gate; script :1–25). **Never against the development database.** Reuse B0's set-up (`AttestedMembershipStandingThroughC2Test.php`; routing harness `tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php`). **Do not repeat** what B0 and `PostgresCoverageKnownAtTest` already prove (§2.3); each candidate below is re-checked against existing tests at RED and dropped if already covered.
-
-| # | Level | Arrange → act → assert | Property | Planted fault |
+| # | Level | Property (unproven today) | Arrange → assert | Planted fault (must make the test fail) |
 |---|---|---|---|---|
-| **M1-T1** | PG | Two routed orgs; O_A with 1 001+ members. Page `byPersonRefs` in ≤ 1 000-key pages at one τ; **between pages append a new admission and a suspension**. Union of pages = the answer of a single logical read at τ; the new facts are absent; O_B's members never appear; O_B's τ boundary independent | paging at one τ; isolation; no partial | a repository that ignores τ for the second page |
-| **M1-T2** | PG | Member in force; at τ₁ read; then record a suspension **effective before d** at τ₂ > τ₁. At τ₁: `suspended = []`; at τ₂: suspension present; d unchanged | (τ, d) are distinct; as known at τ | resolver using the latest log instead of `recordedAt ≤ τ` |
-| **M1-T3** | PG | Term `[e, u)`; evaluate d = u − 1 and d = u at the same τ | term end ⇒ lapsed at u; `[from, to)` | off-by-one inclusive `to` |
-| **M1-T4** | Unit | Boundary not closed ⇒ refusal; consumer stub mapping refusal → "not a member" is rejected by the test double's contract | K-5: refusal ≠ not a member | stub that returns empty items on refusal |
-| **M2-T1…T4** | Unit (only if PQ-3 = b) | `standingOn(d)` on `CoverageKnownAtItem`: belongs / in force / suspended / lapsed for d at interval edges, open `to`, multiple intervals | one evaluation everywhere | inclusive `to`; ignoring `suspended` |
-| **M3-T1** | Architecture (only with K-4) | Guard self-test: planted Communication → C2 reference caught; Organisation adapter allowed; Organisation domain naming C2 caught | D-210 executable; no second authority | allowlist by prefix instead of exact path |
+| **M1-T4** (retargeted, M12R-6) | Unit | a refused answer never yields "no members" | `CoverageKnownAtAnswer` refused (each refusal) → `items()` throws | `items()` returns `[]` on a refused answer |
+| **M1-T5** (new, M12R-4) | PG, routed | per-database isolation: O_A's read sees only O_A's database | two routed organisations with different terms for the same person R; read O_A at τ → O_A's term only | the repository bound to one fixed connection |
+| **M1-T6** (new, M12R-4) | PG or Unit | `CROSS_ORGANISATION` is decided by the organisation check itself | ask for O_B while routed to O_A, with the routed-source check stubbed to **pass** → `CROSS_ORGANISATION` | the organisation check removed (the answer must then not be `CROSS_ORGANISATION`) |
+| **M1-T7** (new, M12R-4) | PG, routed | an unreadable registry raises, never a refusal or "not a member" | the registry made unreadable → `QueryException` | the exception swallowed into a refusal |
+| **M1-T1** (optional, retargeted, M12R-8) | PG, routed | two-organisation paging keeps each organisation's boundary and items apart | two organisations; > 1 000 **keys** for O_A, mostly unknown person references (empty items, cheap); pages at one τ; O_B never appears | **in `CoverageKnownAt::item`**: τ ignored for the second page (the port has no τ) |
 
-Evidence per slice: suite output from the isolated harness, planted-fault log (reverted before commit), Architecture suite shows no new failures beyond the known PBDIGIT-358 set (B0 plan :163).
+- **Dropped:** M1-T2 (already evidenced, §4.2) and M1-T3 (no d-evaluation exists in Membership; B0 T-1 already asserts `inForce = [[e, u)]`).
+- **Carried, not added:** B0's T-3 equality limitation (§4.3) is not an A-9 isolation property. It stays a recorded limitation.
+- **Evidence per test:**
+  - RED by the planted fault (the full SHA-256 of the touched file before and after);
+  - GREEN on the real code;
+  - the harness output;
+  - the Architecture suite with no new failure beyond the known PBDIGIT-358 set.
 
-## 10. Acceptance criteria for A-9
-
-A-9 (MP:35) is satisfied only when **both halves** hold; this plan delivers the first.
+## 10. A-9: shared acceptance (PQ-8; M12R-12)
+A-9 is satisfied only when **both halves** hold. **S-7 independently re-proves** the consumer journey end to end (D-489 (3)). A-9 needs an **authorised, testable read-side contract, not a human-facing screen**; screens are a separate deliverable (PBDIGIT-431).
 
 **Membership half (MEM-12):**
-1. C2 answers per person and for a paged set at one τ, complete or refused (B0 T-1…T-5 + M1-T1, M1-T4).
-2. (τ, d) semantics evidenced, incl. retroactive facts and term end (M1-T2, M1-T3).
-3. Two-organisation isolation, incl. paging (B0 T-4 + M1-T1).
-4. Read-only and no second authority (B0 T-6, T-7; guard unchanged or consumer-scoped per §8).
-5. Developer guide; independent review; the Principal's acceptance.
+1. C2 answers per person and per paged set at one τ, complete or refused. Evidence: B0 T-1, T-2, T-6, T-7; M1-T4 (and M1-T1 if retained).
+2. The (asOf, τ) semantics, including retroactive facts. Evidence: the **existing** tests of §4.2, cited, not repeated.
+3. **Isolation, with planted-fault evidence:** M1-T5, M1-T6, M1-T7. B0 T-4 and T-5 alone do **not** satisfy this criterion (§4.3).
+4. Read-only and no second authority: B0 T-6, T-7, and the guard as PBDIGIT-398 delivers it.
+5. A developer guide, an independent review and the Principal's acceptance.
 
-**Consumer half (not MEM-12; K-4's plan):** Organisation's `MembershipCoveragePort` adapter calls C2 in-process at the caller's τ; `MembersOfScopeAsAt(root, τ)` returns per person belonging and inForce/suspended at that τ; refusal propagates; Communication/Deliberation consume K-4 only. **PQ-8 asks where A-9 is declared satisfied.**
+**Consumer half (K-4's plan; not MEM-12):**
+- Organisation's adapter calls C2 in-process at the caller's τ.
+- `MembersOfScopeAsAt(root, τ)` returns, per person, belonging and in-force/suspended at that τ.
+- A refusal propagates.
+- Communication and Deliberation consume K-4 only.
+- **INV-K, or option (b), is established (§7.3).**
+
+**Record follow-up (for the Principal):** MP:35 names MEM-12 as A-9's owner. The shared responsibility means the master plan's attribution would read "MEM-12 + K-4". Session A does not edit the master plan without a go.
 
 ## 11. Slices
 
 | Slice | Content | Tier | Precondition |
 |---|---|---|---|
-| **M-0** | This plan → independent review → Principal approval | — | D-489 (5) recorded (done, `212daa2bf`) |
-| **M-1** | Tests only (M1-T1…T4) + guide `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` | R0 | Approval; a story id (PQ-7); does not wait for S-5 (touches no S-5 file) |
-| **M-2** | Only if PQ-3 = (b): pure `standingOn(d)` in Membership PL + unit tests | R2 | PQ-3 decided (and a CR act if the Principal rules it one) |
-| **M-3** | Only with K-4's authorised plan: PL listing + consumer-scoped guard (M3-T1) | R2 | S-5 Step 5 landed; K-4 plan approved |
+| **M-0** | this plan → a fresh independent review → the Principal's approval | — | D-489 (5) (done) |
+| **M-1** | tests only (M1-T4 … M1-T7; M1-T1 optional) and guide `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` | **R0** | **S-5 completed** (Steps 5–9 accepted; D-442 Q-N1, M12R-5); this plan approved; a new story; its own go |
+| ~~M-2~~ | a date-evaluation helper in Membership's Published Language | — | **deferred, outside the minimum** (PQ-3 to K-4's plan) |
+| ~~M-3~~ | the Published Language listing and guard | — | **deferred**; the guard belongs to PBDIGIT-398 and the listing to K-4 (PQ-6) |
+
+Planning may proceed in parallel with S-5; **M-1 does not start before S-5 completes.** The D-451 exception (B0 before S-5) applied only to PBDIGIT-429 and is not reused.
 
 ## 12. Risk tier (EKS-77)
+`npm run --silent engineering-path:classify` (2026-12-03) on M-1's paths printed **Risk tier: R0 (routine; no plan required)**:
+- `tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtAnswerTest.php` (new);
+- `tests/Feature/Contexts/Membership/Organisational/StandingReadIsolationTest.php` (new; the routed harness);
+- `developer_guide/membership/48_mem12_standing_read_at_a_point_in_time.md` and `00_index.md`.
 
-`npm run --silent engineering-path:classify` run 2026-12-03 on the intended paths:
+The R2 paths of Rev 1 (`MembershipLedgerIsolationTest.php`, `published-language.json`, a Published Language helper) and `tests/Architecture/Support/MembershipSourceScan.php` (R2) are **not MEM-12 paths**: they belong to PBDIGIT-398 and K-4.
 
-| Path | Tier |
-|---|---|
-| `app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtItem.php` (M-2) | R2 |
-| `app/Contexts/Membership/Application/Organisational/PublishedLanguage/StandingOn.php` (M-2, new, if needed) | R2 |
-| `tests/Architecture/MembershipLedgerIsolationTest.php` (M-3) | R2 |
-| `tests/Architecture/baselines/published-language.json` (M-3) | R2 |
-| `tests/Feature/Contexts/Membership/Organisational/StandingReadAtPointInTimeTest.php` (M-1, new) | R0 |
-| `tests/Unit/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtItemStandingOnTest.php` (M-2) | R0 |
-| `developer_guide/membership/48_mem12_standing_read.md`, `developer_guide/membership/00_index.md` | R0 |
+## 13. Stop conditions
+- **S-1:** any M-1 test needs a production change → stop; return to the Principal.
+- **S-2:** a test shows a termless row in force → stop; D-390/D-346 to the Principal (B0 R-1).
+- **S-3:** any MEM-12 step would edit an S-5 file, `published-language.json` or a guard file → stop.
+- **S-4:** any design needs a Communication/Deliberation → Membership edge → stop; it would need a CR (D-25).
+- **S-5:** any need for an enumeration key or a projection → stop (§7.3, option (b) is a CR).
+- **S-6:** a planted fault does not make its test fail → stop; the property is not evidenced.
 
-**Printed tier for the set: R2 (plan required, EP-01).** M-1 alone is R0. Reclassify if any path changes (e.g. the guide filename finalised as `48_mem12_standing_read_at_a_point_in_time.md`, still under `developer_guide/**`, R0).
+## 14. Principal questions still open
+1. **INV-K's owner:** confirm **Organisation** as the owner of INV-K and its per-path proof obligation (§7.3). Alternatively, name another owner.
+2. **The MP:35 attribution:** authorise recording A-9's owner as "MEM-12 + K-4" (§10).
+3. **M1-T1:** keep it (optional two-organisation paging evidence) or drop it.
 
-## 13. Design decisions (proposed) and stop conditions
+Everything else in §1.2 is decided.
 
-- **DD-M1** query over the ledger (§6). **DD-M2** no new C2 query; keys from the consumer (§5.5, subject to PQ-2). **DD-M3** consumer-scoped guard, no new architecture file (§8). **DD-M4** (τ, d) as two times; d evaluated by the consumer (or by the PL helper, PQ-3).
-- **Stop conditions:** **S-1** any test needs a production change outside an approved M-2/M-3 → stop, revise. **S-2** a test shows a termless row in force → stop; D-390/D-346 conflict to the Principal (B0 R-1). **S-3** any MEM-12 step would edit an S-5 file (`published-language.json`, S-5 tripwires, Organisation Import paths) before S-5 Step 5 lands → stop. **S-4** any design needing Communication/Deliberation → Membership → stop; CR (PQ-1). **S-5** any need for an enumeration key or a projection → stop; PQ-2.
+## 15. Risks
+- **R-1:** a termless row in force at test time (S-2).
+- **R-2:** INV-K cannot be established for a future holder-creating path. Then option (b) (a CR) is needed before K-4 can produce a complete audience. Owned by K-4's plan.
+- **R-3:** the guard change to the shared `MembershipSourceScan` disturbs its two other guards. Owned by PBDIGIT-398's plan, through those guards' planted cases.
+- **R-4:** M-1 waits for S-5. Its schedule depends on S-5's slices; accepted by the Principal (M12R-5).
+- **R-5:** the routed harness for M1-T5 … M1-T7 is `MembershipPostgresTestCase`; unknown runtime cost.
 
-## 14. Principal questions (none decided here)
+## 16. Traceability of the review findings (M12R-1 … M12R-17)
 
-| # | Question | Options | Recommendation |
-|---|---|---|---|
-| **PQ-1** | Confirm that "the Membership standing read needed by Communication and Deliberation" reaches them **only through Organisation K-4** (CR-02:37, D-210), and that "Organisation for contacts — NOT through MEM-12" means contacts are Organisation's, not Membership's | (a) confirm; (b) authorise a CR for a direct edge (D-25) | **(a)** |
-| **PQ-2** | How does K-4 obtain the full key set for an organisation's in-force set? | (a) C1 intake + person-record R + `personRefs` key, no contract change; (b) CR for an enumeration key; (c) Membership projection | **(a)**; (b) only if K-4's plan shows (a) cannot be complete |
-| **PQ-3** | Should Membership publish a pure date-evaluation helper (`standingOn(d)`) so every consumer evaluates `[from, to)` identically? | (a) no — consumers evaluate (spec K-6); (b) yes, additive PL method — and decide whether it is a CR-01 amendment under D-25 (as D-77 was) | **(b)**, recorded as an additive CR act, because it removes divergent interval arithmetic without changing meaning |
-| **PQ-4** | For a newsletter send, is d = the organisation's local date at the send's τ? | (a) yes (S-6e calendar, D-367); (b) a separately chosen business date | **(a)**; belongs to S-7's plan, recorded now so MEM-12 tests use it |
-| **PQ-5** | Must the audience preview distinguish "no term recorded" from "term ended"? | (a) no — both "not in good standing"; (b) yes — needs a new PL fact (CR, D-25) or an S-2b-owned marker; (c) defer to S-2b | **(c)**; MEM-12 changes nothing; A-6/S-2b stay with D-442 Q-N3 |
-| **PQ-6** | When are C2's types listed in `published-language.json`? | (a) with K-4 (first consumer); (b) now, ahead of a consumer | **(a)** (B0 plan F-8) |
-| **PQ-7** | Story id for M-1 | (a) a new PBDIGIT story for MEM-12 standing read; (b) reuse PBDIGIT-429 (DONE) | **(a)**; this plan creates none |
-| **PQ-8** | Where is A-9 declared satisfied? | (a) after MEM-12 M-1 + K-4 consumer evidence; (b) only at S-7 end to end | **(a)**, with S-7 re-proving it end to end |
-
-## 15. Task checklist
-
-- [ ] Independent review of this Rev 1
-- [ ] Principal: PQ-1 … PQ-8 and approval (or revision)
-- [ ] Story created by the commissioning session (PQ-7)
-- [ ] M-1: RED (planted faults) → GREEN → evidence → guide 48 → review → acceptance
-- [ ] M-2 / M-3 only when their preconditions hold
-
-## 16. Progress
-
-- 2026-12-03: canonical discovery done (§2); classifier run (§12); briefing obtained (§17); Rev 1 drafted. Nothing implemented.
+| Id | Class | Finding (short) | Disposition (Principal 2026-12-03 unless noted) | Where in Rev 2 | Status |
+|---|---|---|---|---|---|
+| M12R-1 | MAJOR | C1 cannot prove completeness | INV-K stated with owner proposal and proof obligation; no option selected | §4.5, §7.3, §14 Q1 | **closed in the plan**; INV-K open (K-4) |
+| M12R-2 | MAJOR | two times not new; duplicate test | CR-01 §2/§7 cited; M1-T2 dropped; PQ-4 a confirmation | §4.2, §7.2, §9 | **closed** |
+| M12R-3 | MAJOR | DD-M3 duplicates PBDIGIT-398 | PBDIGIT-398 canonical; least-privilege adapter scope recorded | §8 | **closed** in the plan; PBDIGIT-398 text update pending its plan |
+| M12R-4 | MAJOR | B0 isolation evidence overstated | limits stated; M1-T5 … M1-T7 with planted faults; A-9 criterion 3 requires them | §4.3, §9, §10 | **condition**, met at M-1 |
+| M12R-5 | MAJOR | "M-1 does not wait for S-5" | M-1 waits for S-5 (D-442 Q-N1) | §11 | **closed** |
+| M12R-6 | MINOR | M1-T4 tested a test double | retargeted to `items()` throwing | §4.5, §9 | **condition**, met at M-1 |
+| M12R-7 | MINOR | M1-T3 duplicates | dropped | §9 | **closed** |
+| M12R-8 | MINOR | M1-T1 scale and fault location | keys not members; fault in `CoverageKnownAt::item`; optional | §9, §14 Q3 | **closed** in the plan |
+| M12R-9 | MINOR | M-2, M-3 beyond the minimum | deferred | §3, §11 | **closed** |
+| M12R-10 | MINOR | scanner mechanism | per-file, per-symbol allowance; `MembershipSourceScan.php` named, for PBDIGIT-398 | §8, §12 | **closed** in the plan |
+| M12R-11 | MINOR | wrong calendar port | Organisation S-6e "today" | §4.5, §7.2 | **closed** |
+| M12R-12 | MINOR | human-observable read? | a testable read-side contract, not a screen; shared A-9; MP:35 follow-up | §10, §14 Q2 | **closed** in the plan; record follow-up open |
+| M12R-13 | MINOR | stale S-5 citations | the S-5 line citations removed; the coupling is stated by file (`published-language.json`, guards) in S-3 | §13 | **closed** |
+| M12R-14 | MINOR | legacy and Organisation-local representations | excluded as standing; covered by PBDIGIT-398's S5/S6 guard | §5, §8 | **closed** in the plan |
+| M12R-15 | MINOR | no Scope section | §3 added | §3 | **closed** |
+| M12R-16 | OBS | T-4/T-5 location; EKS gaps; guide name; D-489 wording | corrected; the gaps listed in §17; guide name single; D-489 (5) cited from the register | §4.1, §11, §17, header | **closed** |
+| M12R-17 | OBS | send-time τ | deferred to S-7 within C2's boundary and D-367 | §7.2 | **closed** (S-7) |
 
 ## 17. Engineering briefing (EKS-85)
+Engineering briefing: 4ee8c47d9f974749b90f30b3ae0b80e2 (delivered; 16 critical items; package NOT authoritative; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php --path app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtItem.php --task "MEM-12 standing read tactical plan Rev 2")
 
-Engineering briefing: ebe895b2afe042e4982eb862c53bdc9d (delivered, exit 0; 16 critical items; package NOT authoritative; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php --path app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtItem.php --task "MEM-12 standing read tactical plan")
-
-- **How it shapes the plan:** the critical items relied on here are D-25 (CR approval → PQ-1, PQ-2 (b), PQ-3, PQ-5 (b)), D-103 (one source), D-160/D-219 (ledger only), D-164/D-111 (per-organisation data), D-210 (direction rule). Each was read at its source in the register (:491, :843, :1068, :1102, :866, :1433) and via M-TDD-01 :76–77. **No rule here rests on the briefing alone.** Conflict K-1 (authority of the register's rows) is unresolved; each row's authority is as its source states. Gap G-7 (the package is not exhaustive) applies: D-161, D-168, D-367, D-384, D-390, D-442 were found by direct search, not by the briefing.
+- **Re-runs:** the briefing was re-run for Rev 2 at `a6e2a754b` (the first re-run printed id `925ceb6e95a04ed58c0e9a1c5e37a35a`; the second, recorded here, `4ee8c47d…`, to capture the full text). Rev 1's briefing was `ebe895b2afe042e4982eb862c53bdc9d` at `44179f926`.
+- **How it shapes the plan:** the critical items relied on (D-25, D-101, D-103, D-111, D-162, D-164, D-210) were each read at their source in the register. **No rule here rests on the briefing alone.** D-73, D-161, D-367, D-384, D-390 and D-442 were found by direct search, not by the briefing (gap G-7).
+- **Conflict K-1** (the record's authority is not stated uniformly): unresolved; each row's authority is as its source states.
+- **Gaps (M12R-16), as printed:**
+  - **G-1:** Membership has one knowledge card (draft);
+  - **G-2:** decisions have no structured status or supersession;
+  - **G-4:** conflict detection between decisions is not modelled;
+  - **G-5:** legacy Membership code (`App\Models\Member`, legacy screens and routes) lies outside the code path. It is relevant to §5 and §8;
+  - **G-6:** the execution status of the D-162/D-177/D-210 build gates is not recorded as data;
+  - **G-7:** the decision list is a selection, not an exhaustive scan.
 - **EKS hook reminders received:** none.
 
 **EKS contribution record (copied unedited):**
 
-- **Contribution:** briefing `ebe895b2afe042e4982eb862c53bdc9d` at repository commit `44179f926a9556a0ba50b255cc6c42e86e831630`
+- **Contribution:** briefing `4ee8c47d9f974749b90f30b3ae0b80e2` at repository commit `a6e2a754b9b973237692b8f8df681dfa7cf9c5e1`
 - **Delivery status:** briefing (prepared and printed)
 - **Scope:** context `membership`; app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php -> membership (code_path app/Contexts/Membership); app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtItem.php -> membership (code_path app/Contexts/Membership)
 - **Supplied:** 16 critical item(s): D-25, D-75, D-101, D-103, D-111, D-143, D-160, D-162, D-164, D-177, D-210, D-219, D-284, D-289, D-331, D-413; 0 by reference: none; 10 verification reference(s)
@@ -235,40 +318,17 @@ Engineering briefing: ebe895b2afe042e4982eb862c53bdc9d (delivered, exit 0; 16 cr
 
 This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
 
-## 18. Risks
+## 18. Progress
+- [x] Rev 1 (`30d287712`); independent review REVISE (`0a314a15f`)
+- [x] The Principal's decisions on the review (2026-12-03)
+- [x] Rev 2 (this)
+- [ ] A fresh independent review of Rev 2
+- [ ] The Principal: §14 Q1 … Q3 and approval
+- [ ] M-1: **not authorised**; waits for S-5 and its own go
 
-- **R-1** A termless row in force at test time (stop S-2). **R-2** The guard collides with K-4 (B0 R-2) — addressed by DD-M3, not yet decided. **R-3** Option (a)'s completeness depends on Organisation's C1 intake reaching `closedThrough`; a missed key silently drops a member from the audience — K-4's plan must prove completeness (e.g. compare C1 intake `seq` high-water with `closedThrough`). **R-4** M1-T1 needs > 1 000 members in the isolated harness; runtime cost unknown (U). **R-5** The commission's wording (PQ-1) could be read as a direct edge; acting on that reading would breach CR-02:37. **R-6** S-5 Step 5 is under review concurrently; any shared-file edit risks interference (stop S-3).
+## 19. Next actions
+1. **Session A:** commissions a fresh, read-only review of Rev 2 (the Principal's instruction of 2026-12-03); the report is saved, not committed.
+2. **The Principal:** decides §14 and approves, or returns the plan.
 
-## 19. Open questions
-
-All business questions are §14 PQ-1 … PQ-8. Technical unknowns: R-4; whether M1-T2/T3 are already covered by an existing test (checked at RED).
-
-## 20. Next actions
-
-1. D-489 (5) is recorded (`212daa2bf`). The Principal commissions an independent review of this Rev 1.
-2. The Principal decides PQ-1 … PQ-8 and approves or returns the plan.
-3. No implementation until then.
-
-## 21. Traceability
-
-Classes: **AD** accepted decision · **DF** documented fact · **I** interpretation · **P** proposal · **U** unknown.
-
-| Claim | Source | Class |
-|---|---|---|
-| Planning authorised, implementation not | D-489 (5), register §11.286 (`212daa2bf`) | AD |
-| Communication/Deliberation receive standing only through Organisation | CR-02:37 (D-161); M-TDD-01 :76–77 (D-210) | AD |
-| K-4 shape; Newsletter one τ | M-TDD-01 :61, :163–172; D-367 (:2314) | AD |
-| C2 shape, refusals, paging at one τ | `CoverageKnownAt.php`:27, :31, :58, :66–80; spec §6 :110–115 | DF / AD (D-162) |
-| No enumeration in C2 | `MemberRepositoryPort.php`:28–30 | DF |
-| C1 carries personRef; current views only | `MembershipCoverageResolved.php`:11, :24–34 | DF |
-| Organisation holds R on person records; S-5 passes R to S-4 | `PersonRecord.php`:148; S-5 plan :213 | DF / P (plan) |
-| Standing applied by consumer | `StandingRequirement.php`:8–9; spec K-6 | DF / AD |
-| D-161 / D-168 standing rule | register :1076, :1125 | AD |
-| Termless = lapsed; S-2b deferred | `Admit.php`:10–11; D-390 (:2410); D-442 Q-N3 (:2746); B0 T-2 | DF / AD |
-| B0 accepted, A-9 not satisfied | D-456 (:2830) | AD |
-| A-9 wording | MP:35 (D-411) | AD |
-| (τ, d) pairing for a send | D-367; M-TDD-01 §7; `OrganisationCalendar.php` | I (PQ-4) |
-| Key source (a) is sufficient | spec §7 :117–129; C1 fields | I (PQ-2; R-3) |
-| Consumer-scoped guard | spec §7 adapter; guard :39–49 | P (DD-M3) |
-| S-5 Step 5 edits the PL baseline | Step 5 plan :356, :390, :449 | DF (plan) |
-| Supersedes | nothing; extends `20261129-1920-gb5-mem12-membership-standing-read-contract-plan.md` Rev 3 | — |
+## 20. Traceability
+D-25, D-73, D-101, D-103, D-111, D-161, D-162, D-164, D-168, D-209, D-210, D-367, D-384, D-390, D-411, D-423, D-442, D-450, D-451, D-454, D-456, D-489 · CR-01 §2, §3, §7 · CR-02:37 · M-TDD-01 :60, :76–77, §7 · B0 plan Rev 3 · guide 46 · PBDIGIT-398, PBDIGIT-402, PBDIGIT-429, PBDIGIT-431 · review `0a314a15f`. **Supersedes:** nothing; extends the B0 plan. Rev 1 is in history (`30d287712`).
