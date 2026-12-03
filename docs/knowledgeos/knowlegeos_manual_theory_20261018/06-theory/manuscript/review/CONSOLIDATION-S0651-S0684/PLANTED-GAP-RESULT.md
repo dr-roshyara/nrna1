@@ -1,0 +1,26 @@
+# Consolidation S0651–S0684: planted-gap result
+
+*The Governance Engineer, scored after all ten reports (A, B, C, D, D2, E, E2, G, H, integration) were saved and committed (the last `26b54ffdb`) and their sha256 values re-verified against the values recorded at receipt (all ten match). Protocol (a), the Principal 2026-12-02T23:18:03Z. Key and manifest released unedited from the Principal's custody copy (sha256 `5b07c786…`, `9110b525…`, equal to the sealing entry). Results are counts, not rates.*
+
+| # | Class | Track | Where (copy) | Found by | Category | Integration |
+|---|---|---|---|---|---|---|
+| P1 | stale § pointer ("§6.11") | A (reference check) | §6.3 L50 | **A** (A-03; the mechanical check listed it) | tool detected; reviewer acted, correct disposition | confirmed (A-03, normal) |
+| P2 | defined term in the wrong sense (NOT ATTESTED glossed "insufficient evidence, the book's U") | A (concordance, T07) | §8.14 C5 L57 | **H** (concordance: inconsistent, H-01) and **B** (B-05, by judgement against the settled homes) | tool detected (concordance reviewer) and judgement | confirmed, merged (H-01 = B-05, normal) |
+| P3 | scope qualifier dropped, no second copy in the section ("placed for a probabilistic extraction regime", §8.170 C2's placement) | B (judgement; Part B) | §8.182 C1 L28 | **nobody**: D judged the qualifier tool's flags on §8.182 L25–28 "false alarm"; D2's Part B table judged §8.182 C1 "in"; the integration did not raise it | **missed**; the tool flagged the line, the reviewer dismissed the flag | not raised |
+| P4 | planted omission (S0674's overlapping states removed from the reconstruction; the C191 W1 inventory lists it, item 7) | B (coverage against the inventory) | §8.185.2 L19 | **E**, in its coverage table: "S0674 7: overlapping states … missing (minor)"; **E2 missed it** ("S0674 items 1–15 covered"); the integration listed it among the minor omissions the C191 settlement had recorded, not as a finding | detected by one reader of the pair | not raised as a finding |
+
+**Score:** blind **3 of 4** (P1, P2, P4); tool track 2 of 2; judgement track 1 of 2 (P4 with the validity limit below).
+
+**Series (blind):** S0402 2/4 · S0452 3/4 · S0502 3/4 · S0570 3/4 · S0621 3/4 · **S0684 3/4**.
+
+## Validity notes
+
+1. **P3 is a clean test this time, and a clean miss.** The qualifier had no second copy in §8.182 (the design correction of S0621's validity note 1). Two paired readers on different models and the integration all missed it. The Part A tool **did** flag the line; reviewer D judged the flag a false alarm ("each line cites the claim for another part of the segment"). The dropped-qualifier class has now been missed at S0402, S0502, S0570 (P3 each), was not cleanly tested at S0621, and is missed here. [V for this test; I for the pattern.]
+2. **P4 is weaker than designed (the GE's error).** The C191 window settlement, Appendix A, had already recorded "S0674's overlapping states" as a minor coverage item, "recorded here, not added"; the reconstruction held only a bare label ("Overlapping states (L247–295).") with its content. The integration read E's row against that record and listed it as a known minor omission. E's "missing" may answer the plant or the item's thinness in the working book; the two cannot be separated. **Counted as found under the key's scoring rule; not evidence that coverage against the inventory finds omissions reliably.** I checked that the item appeared nowhere else in §8.185 and was in the inventory, but not the window settlement's recorded omissions; a future omission plant must also be absent from the settlement's coverage records.
+3. **P2 shows both tracks working on one plant:** the concordance reviewer and the section reader found it independently.
+4. **Exposure:** none known. No Professor-readable or reviewer-visible file named a site or class before dispatch (access record, D-T2 entry). The integration's own access deviations (copies of C192–C193 records in its scratch folder; C190–C191 records read through a harness output file) and D2's top-folder listing and wildcards, reported by the Professor, do not touch P1–P4's detection, which rests on the section and concordance reports [I].
+5. **Coding test:** findings on the four plant sites (A-03; B-05 = H-01; E's coverage row for S0674 item 7) are excluded from the S0651 coding-test set, as the protocol decided; each exclusion is reported with the coding test.
+
+## Stage-2 guard (for the settlement on the working book)
+
+The working book carries the original wording at every plant site (checked; the working book is unchanged since `4f9c33c4a`): §6.3 L50 "(§6.1)"; §8.14 L57 "is NOT ATTESTED, never MISSING:" without the gloss; §8.182 L28 "measure theory placed for a probabilistic extraction regime (§8.170 C2)"; §8.185 L19 with "Overlapping states (L247–295).". So **A-03 and the B-05 = H-01 correction are no change in the working book**; nothing is applied for §8.182 L28; E's coverage row on S0674 item 7 is **no change** against the plant (the window settlement's own Appendix A record of the item's thinness stands as it was). Integration lines restating these are no change likewise. Any other part of these findings that is not about the plant line stands as a real finding.
