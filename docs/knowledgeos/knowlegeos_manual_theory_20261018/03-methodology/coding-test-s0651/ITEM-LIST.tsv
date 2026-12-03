@@ -1,0 +1,145 @@
+item	reviewer_ids	traceability_row	excluded	unavailable_reference
+1	D2 F20	S55	no (in question at Q-A6: recorded, no edit; 08.99 is history)	no
+2	A-24	A6	no	no
+3	A-02	A2	no	no
+4	C-02	C3	no	no
+5	E-04 = E2 F8(b,c)	S4	no	no
+6	B-02	B2	no	no
+7	D2 F16	S54	no	no
+8	D2 F04	S50	no	no
+9	D2 F19	S54	no	no
+10	E2 F16	S27	no	yes
+11	C-11	C1	no	no
+12	B-17	B4	no	no
+13	D-03	S32	no	no
+14	A-12	A6	no	no
+15	E2 F5(a)(b)	S20	no	no
+16	D2 F17	S47	no	no
+17	D-20	S46	no	no
+18	E-08	S8	no	yes
+19	D-02	S31	no	no
+20	A-16	A6	no	no
+21	A-13	A6	no	no
+22	D-18 = D2 F10	S46	no	no
+23	C-14	C3	no	no
+24	C-13	C3	no	no
+25	C-09	C1	no	no
+26	C-05	C3	no	no
+27	D-13	S42	no	no
+28	G-1	S29	no	no
+29	A-01	A1	no	no
+30	A-19	A6	no	no
+31	C-03	C3	no	no
+32	C-12	C3	no	no
+33	A-15	A6	no	no
+34	A-18	A6	no	no
+35	C-07	C3	no	no
+36	E-02	S2	no	no
+37	A-21	A6	no	no
+38	E-07	S7	no	yes
+39	C-23	C6	no (in question at Q-A6: a question answered by the Q2 ruling, no edit)	no
+40	B-06	B1	no	no
+41	E-12 = E2 F14	S13	no	yes
+42	A-10	A5	no	no
+43	D2 F03	S50	no	no
+44	B-21	B1	no	no
+45	D-16	S45	no	no
+46	D-21	S48	no	no
+47	B-01	B1	no	no
+48	C-16	C4	no	no
+49	C-08	C3	no	no
+50	B-14	B4	no	no
+51	B-15	B4	no	no
+52	E-13 = E2 F17	S14	no	no
+53	B-04	B1	no	no
+54	C-10	C3	no	no
+55	D-19	S46	no	no
+56	G-4	G1	no	no
+57	D-04	S33	no	no
+58	A-07	A4	no	no
+59	A-22	A6	no	no
+60	C-06	C3	no	no
+61	E2 F15	S26	no	yes
+62	E2 F18	S28	no	yes
+63	G-2	G1	no	no
+64	E2 F2	S19	no	yes
+65	INT-S58	S58	no	no
+66	B-19	B4	no	no
+67	D-01 = D2 F08	S30	no	no
+68	B-13	B4	no	no
+69	E-11 = E2 F13(i)	S11	no	yes
+70	A-23	A6	no	no
+71	B-03	B1	no	no
+72	D2 F21	S56	no	no
+73	E-03	S3	no	yes
+74	A-09	A6	no	no
+75	E-10 = E2 F6	S10	no	yes
+76	E-06	S6	no	no
+77	B-16	B4	no	no
+78	C-01	C1	no	no
+79	D-09	S38	no	no
+80	B-10	B1	no	no
+81	E2 F9	S22	no	no
+82	D-14 = D2 F14	S43	no	no
+83	A-14	A6	no	no
+84	H-02	H1	no	no
+85	B-18	B4	no	no
+86	E-14 = E2 F4	S15	no	no
+87	C-20	C3	no	no
+88	D2 F11	S52	no	no
+89	E-15	S16	no	yes
+90	E-09 = E2 F3	S9	no	yes
+91	D2 F05	S50	no	no
+92	C-21	C3	no	no
+93	D-15	S44	no	no
+94	D-08 = D2 F02	S37	no	no
+95	H-03	H2	no (in question at Q-A6: a recommendation, not a correction)	no
+96	B-12	B4	no	no
+97	D-10 = D2 F13a	S39	no	no
+98	D-11	S40	no	no
+99	C-22	C5	no	no
+100	C-15	C2	no	no
+101	A-11	A6	no	no
+102	E-01 = E2 F8(a, part)	S1	no	no
+103	D2 F15	S53	no	no
+104	C-19	C3	no	no
+105	D2 F18	S54	no	no
+106	A-04	A4	no	no
+107	B-11	B1	no	no
+108	B-22	B4	no	no
+109	E-05	S5	no	yes
+110	D2 F01	S49	no	no
+111	A-20	A6	no	no
+112	E2 F1	S18	no	yes
+113	A-05	A4	no	no
+114	C-17	C3	no	no
+115	C-18	C3	no	no
+116	D-07	S36	no	no
+117	A-06	A6	no	no
+118	E2 F11	S24	no	yes
+119	D-12 = D2 F13b	S41	no	no
+120	D2 F07	S51	no	no
+121	B-09	B1	no	no
+122	E2 F7	S21	no	no
+123	A-25	A6	no	no
+124	B-08	B1	no	no
+125	A-26	A6	no	no
+126	D2 F12	S52	no	no
+127	C-04	C3	no	no
+128	B-20	B4	no	no
+129	E2 F12	S25	no	yes
+130	D-06	S35	no	no
+131	B-07	B1	no	no
+132	E2 F10	S23	no	yes
+133	G-3	G1	no	no
+134	A-08	A4	no	no
+135	A-17	A6	no	no
+136	D-17 = D2 F09	S46	no	no
+137	E2 F13(ii)-(v)	S12	no	no
+138	D-05 = D2 F06	S34	no	no
+—	E coverage S0674 item 7	S17	planted-gap protocol (E's coverage row on S0674 item 7, plant P4)	no
+—	D2 F22	S57	rejected at the settlement (the integration's reasons)	no
+—	D2 F23	S57	rejected at the settlement (the integration's reasons)	no
+—	D2 F24	S57	rejected at the settlement (the integration's reasons)	no
+—	A-03	A3	planted-gap protocol (A-03, plant P1)	no
+—	B-05 = H-01	B3	planted-gap protocol (B-05=H-01, plant P2)	no
