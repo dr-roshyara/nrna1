@@ -14,4 +14,4 @@
 
 **Kept apart (these are not candidates), so they are not mistaken for v1.7 work:**
 - **A6** (the high/normal severity boundary) is an open decision for the Principal under v1.6, not a v1.7 change. In C194, W1-02 and W1-03 sat on the boundary (3 high findings as the instructions stand, 1 under the other reading).
-- **`window_briefs.py`**: the step-2 brief misses a consolidation settlement made since the previous window. This is a tooling fix awaiting the Principal's authorisation (needed before the first window after the next consolidation); it changes no rule.
+- **`window_briefs.py`**: the step-2 brief missed a consolidation settlement made since the previous window, and the W9 recheck when a settlement was committed after the draft. A tooling fix, authorised by the decision of 2026-12-03T17:56:42Z (`8861658b1`) and made test-first (RED `309dac443`, GREEN `ab13a4602`): settlements are counted by their commit, consolidations included. It changes no rule.
