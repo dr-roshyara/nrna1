@@ -1,6 +1,6 @@
-"""Checks window_briefs.py against Rulebook v1.5 and the amended REVIEWER-INSTRUCTIONS.md (the Principal,
-2026-12-02: "fix window_briefs.py to produce v1.5-compliant briefs, test first, verified against RULEBOOK-v1.5.md and
-the amended REVIEWER-INSTRUCTIONS.md"). Each requirement is read from the rulebook or the instructions where they
+"""Checks window_briefs.py against Rulebook v1.6 and the synchronised REVIEWER-INSTRUCTIONS.md (v1.6 synchronisation,
+decision record 2026-12-03T11:33:15Z, changes W-1 to W-4, tests first; first written for v1.5 on the Principal's
+2026-12-02 instruction "fix window_briefs.py ... test first"). Each requirement is read from the rulebook or the instructions where they
 state it, so a brief that drifts from them fails. Window-specific values are checked against settled windows
 (C168: one reviewer named W1, W9 overlap; C156: the older single-reviewer form), none carried over from another.
 Run: python3 -I tmp/tools/test_window_briefs.py <scratch dir>"""
@@ -9,7 +9,7 @@ import pathlib, re, shutil, subprocess, sys
 W = pathlib.Path(__file__).resolve().parents[2]
 TOOL = W / 'tmp/tools/window_briefs.py'
 REVIEW = W / '06-theory/manuscript/review'
-RB = (W / '03-methodology/RULEBOOK-v1.5.md').read_text()
+RB = (W / '03-methodology/RULEBOOK-v1.6.md').read_text()
 RI = (W / '03-methodology/REVIEWER-INSTRUCTIONS.md').read_text()
 SCR = pathlib.Path(sys.argv[1])
 fails = []
@@ -69,7 +69,7 @@ assert 'the falsification and challenge records (§2 step 2)' in RB, '§6.1 chan
 assert '**Refutation adequacy:**' in RI and 'judge **every** candidate R2 lists' in RI and 'A reference to a claim that does not exist' in RI
 assert 'Deliver each report once, directly through the hand-back' in RI
 
-# 1. C168, reviewer W1: a v1.5 window after an overlap (W9).
+# 1. C168, reviewer W1: a window after an overlap (W9), briefed under v1.6.
 out = SCR / 'test-window-briefs-C168'
 shutil.rmtree(out, ignore_errors=True)
 r = run(['--window', 'C168', '--sources', 'S0621', '--section', '08.162', '--reviewer', 'W1',
@@ -78,15 +78,16 @@ assert r.returncode == 0, r.stderr
 s1 = (out / 'BRIEF-W1-STEP1.md').read_text()
 s2 = (out / 'BRIEF-W1-STEP2.md').read_text()
 for name, s in (('step 1', s1), ('step 2', s2)):
-    check('Rulebook v1.5' in s and '03-methodology/RULEBOOK-v1.5.md' in s, f'{name}: does not cite Rulebook v1.5 and its file')
+    check('Rulebook v1.6' in s and '03-methodology/RULEBOOK-v1.6.md' in s, f'{name}: does not cite Rulebook v1.6 and its file')
+    check('v1.5' not in s, f'{name}: still names v1.5')
     check('v1.4' not in s, f'{name}: still names v1.4')
     check('WORKING-INSTRUCTIONS-IN-FORCE' not in s, f'{name}: still cites the superseded working-instructions index')
-    check('amended with v1.5' in s, f'{name}: does not say REVIEWER-INSTRUCTIONS.md is the amended version')
+    check('synchronised with v1.6' in s, f'{name}: does not say REVIEWER-INSTRUCTIONS.md is the synchronised version')
     check('efficiency-pilot' not in s, f'{name}: still describes the efficiency pilot form')
 # step 1
 check('C168 W1 STEP 1: BLIND INVENTORY' in s1, 'step 1: hand-back header not derived from window and reviewer')
 check('| S0621 |' in s1 and '| 80 |' in s1, 'step 1: source row or its line count missing')
-check(f'Rulebook v1.5 §3, skim only a purely operational source: {SKIM}' in s1, 'step 1: skim rule not as §3 states it')
+check(f'Rulebook v1.6 §3, skim only a purely operational source: {SKIM}' in s1, 'step 1: skim rule not as §3 states it')
 check('§2 step 1a' in s1, 'step 1: the extraction list (§2 step 1a) is not named as the reference')
 check('c168-w1-' in s1, 'step 1: scratch prefix not derived')
 check('ranked' in s1 and 'most important first' in s1, 'step 1: the inventory is not asked for as a ranked list')
@@ -102,11 +103,15 @@ for w in ('C164-S0603-S0612', 'C165-S0613', 'C166-S0614-S0619', 'C167-S0620'):
     check(f'review/{w}/SETTLEMENT.md' in s2, f'step 2: changed theory (§2 step 9) omits the settlement of {w}')
 check('review/C163-S0602/SETTLEMENT.md' not in s2, 'step 2: lists a settlement made before the draft')
 check('in full' in s2 and '§2 step 9' in s2, 'step 2: changed theory not stated in full (§2 step 9)')
-check('X-2' in s2 and 'settlement-edit row' in s2, 'step 2: X-2 rows of the previous settlements not to be checked')
+check('X-2' not in s2, 'step 2: still sets the X-2 task (ended at v1.6; the settlement verifier replaces it, §6.5)')
+check('Changed theory since the draft' in s2, 'step 2: the changed-theory listing (§2 step 9) was dropped with X-2')
+check('chapter-summary and block-summary lines' in s2, 'step 2: the Part B hand review of summary lines (§6.4) missing')
+check('perspective claim' in s2, 'step 2: perspective claims (§6.4 checklist) missing')
+check('found under' in s2 and 'class' in s2 and 'Rulebook §10 class codes' in s2, 'step 2: the findings table lacks found under and class (§10)')
 access = s2.split('## Access (binding)')[1]
 for w in ('C164-S0603-S0612', 'C167-S0620'):
     check(f'{w}/SETTLEMENT.md' in access, f'step 2: {w} settlement not on the allowed list')
-check('RULEBOOK-v1.5.md' in access, 'step 2: rulebook not on the allowed list')
+check('RULEBOOK-v1.6.md' in access, 'step 2: rulebook not on the allowed list')
 # step 2: the form and the duties
 check('§2 step 1a' in s2 and 'Across' in s2, 'step 2: reconstruction (§2 step 1a) and Across not asked for')
 check('§2 step 1b' in s2 and 'TODO.md' in s2, 'step 2: unhomed entries (§2 step 1b) not asked for')
