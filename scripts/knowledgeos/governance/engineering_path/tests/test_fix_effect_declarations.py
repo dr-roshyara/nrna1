@@ -98,6 +98,8 @@ W0 = lambda raw: raw["fixes"][0]["witnesses"][0]  # noqa: E731
 @pytest.mark.parametrize("change,expected", [
     (lambda r: r.update(version=2), "version"),
     (lambda r: r.update(fixes=[]), "no fixes"),
+    (lambda r: r.update(version=True), "version must be 1"),  # follow-up: True == 1 in Python
+    (lambda r: r.update(version=1.0), "version must be 1"),
     (lambda r: F(r).update(acceptance_commit="2abc"), "acceptance_commit"),
     (lambda r: F(r).update(parent_commit=C_ACC), "parent_commit"),
     (lambda r: F(r).update(record="/abs/x.md"), "record"),
@@ -287,6 +289,12 @@ def test_a_valid_policy_parses():
     (lambda p: p["fixes"]["EKS-113"].update(requried=["main"]), "fixes.EKS-113: unknown key 'requried'"),
     (lambda p: p.update(aproved_by="x"), "top level: unknown key 'aproved_by'"),
     (lambda p: p["checkouts"]["pd-s5"].update(clas="x"), "checkouts.pd-s5: unknown key 'clas'"),
+    # focused verification (follow-up): a boolean is not a version, although True == 1 in Python
+    (lambda p: p.update(version=True), "version must be 1"),
+    # focused verification (follow-up): an entry naming a fix but no checkout states nothing
+    (lambda p: p["fixes"].update({"EKS-2": {}}), "fixes.EKS-2 must name at least one required or excluded checkout"),
+    (lambda p: p["fixes"]["EKS-113"].update(required=[], excluded=[]),
+     "fixes.EKS-113 must name at least one required or excluded checkout"),
 ])
 def test_an_invalid_policy_is_rejected(change, expected):
     raw = policy_raw()
