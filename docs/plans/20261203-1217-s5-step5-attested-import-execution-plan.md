@@ -1,6 +1,6 @@
-# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (CANDIDATE Rev 1.4)
+# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (CANDIDATE Rev 1.4.1)
 
-**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A); **D-490** (Rev 1.3 authorised, text only, answering F12-1 … F12-8); **the Principal, 2026-12-03** (Rev 1.4 authorised, text only, answering F13-1 … F13-7; to be recorded as D-491) · **Status:** CANDIDATE Rev 1.4, for a focused finding-by-finding check and then the Principal's approval. **Nothing in this plan is authorised for implementation:** slice 5.1 needs the approval of this plan and its own separate go. · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
+**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A); **D-490** (Rev 1.3 authorised, text only, answering F12-1 … F12-8); **the Principal, 2026-12-03** (Rev 1.4 authorised, text only, answering F13-1 … F13-7; to be recorded as D-491); Rev 1.4.1 (text only, F14-1, F14-2) · **Status:** CANDIDATE Rev 1.4.1, for a focused finding-by-finding check and then the Principal's approval. **Nothing in this plan is authorised for implementation:** slice 5.1 needs the approval of this plan and its own separate go. · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
 
 Engineering briefing: 7c917ffb2b8b447c87d9c809441756e8 (refused, MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ImportRowExecutor.php --path app/Contexts/Organisation/Application/Import/ExecuteAttestedImportHandler.php --task "S-5 Step 5 plan: attested import execution, write-ahead intents, cumulative report")
 
@@ -30,7 +30,9 @@ The refusal is expected: no knowledge package exists for the Organisation contex
 - **Rev 1.3** (`fbe0c1c84`): answers F12-1 … F12-8 (§O). **Changes:** the header, the revision history, §B, §C.2, §C.6, §C.7, §D, §E, §F, §G, §H 5.4, §J, the risk table, the Progress and the new §O. **No new reason value, no new vocabulary, no change of business scope.**
 - **Focused check of Rev 1.3:** `docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step5-plan-rev1-3-focused-check.md` (`48b3e7deb`): **ACCEPT WITH CORRECTIONS**; MINOR F13-1, F13-2; observations F13-3 … F13-7.
 - **The Principal (2026-12-03):** accepted the new `ImportLockLost` for a lock lost in **any** `end(failed)` attempt, with the original as `previous` and **the secondary lock-loss message carried in the new message**; Rev 1.4 authorised, text only.
-- **Rev 1.4** (this): answers F13-1 … F13-7 (§P). Text only; the lock-loss rule is now stated once in §C.2 item 6 and referenced everywhere else.
+- **Rev 1.4** (`8d3621564`): answers F13-1 … F13-7 (§P).
+- **Short check of Rev 1.4:** `docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step5-plan-rev1-4-short-check.md`: **ACCEPT WITH CORRECTIONS**; F14-1 (MINOR, text), F14-2 (OBSERVATION); mechanism compatible with the existing types.
+- **Rev 1.4.1** (this): F14-1 and F14-2 only (§P updated). No other substantive change. Text only; the lock-loss rule is now stated once in §C.2 item 6 and referenced everywhere else.
 
 ## A. Objective, business place and authority
 **Objective:** a run of an attested package executes **only the snapshot's Importable rows**. For each row it creates the S-3 person record, Identity's reference and the S-4 attested membership. It does so idempotently and crash-safely, under the session lock taken in Step 4. It ends with a truthful run state and a cumulative per-row report.
@@ -450,7 +452,7 @@ The parent §6.2 tables and §7 are **adopted unchanged**. Step 5 adds only:
   - the classification for `NotTheRoutedOrganisation`, the append-inside-transaction refusal, an unreadable member log and an unexplained `PersonRecordConflict` → `failed`; a lost-connection `QueryException` in an external call → waiting;
   - **S5R-3:** a row with a kept intent that re-validation would no longer find Importable is resent, never reclassified;
   - **S5R-6, F11-3:** an own-store write failure (c0, d, the release) **or read failure** (`keptIntent`, `latestResults`, the re-read after `freeze`, the holdings read) → `failed (own-store-failure)`, even when the classifier says transient;
-  - **F11-6:** the final `end(completed)` throwing `ImportLockLost` → no further transition; throwing anything else → one `end(failed, own-store-failure)`, then the original or `ImportRunEndFailed`; a lost CAS → `ended: false`;
+  - **F11-6 (F14-1):** the final `end(completed)` throwing `ImportLockLost` → no further transition; throwing anything else → one `end(failed, own-store-failure)`, whose outcome is tested in each case: **success** → the original propagates; **lost CAS** → the original propagates; **`ImportLockLost`** → a new `ImportLockLost` (the lock-loss rule, §C.2 item 6); **any other exception** → `ImportRunEndFailed`. A lost CAS on the final end itself → `ended: false`;
   - **F11-9:** a row already final is not re-judged by re-validation;
   - **S5R-6 (relabelled, F12-8):** after a transient error, the lock proof runs before the next external call, and a failed proof stops all further S-3/S-4 calls;
   - **F12-4:** an exception raised inside the executor's own code → `failed (unexpected-exception)`;
@@ -552,7 +554,7 @@ Approval of this plan authorises no slice. All production paths are under `app/C
 
 **Edited accepted files** (complete, S5R-1/S5R-9):
 - production: `ExecuteAttestedImportHandler`, `PreCheckResult` (Step 4), `OrganisationServiceProvider`;
-- tests: `ExecuteAttestedImportHandlerTest` (three pass-reaching tests and the helpers at :26, :127-131, :134) and `ExecuteAttestedImportPostgresTest` (two pass-reaching tests and the helpers at :14, :62, :93, :159, :233), §B and §C.1; `OrganisationPersonRecordCallerTest`, `MembershipAttestedRecordingCallerTest`, `OrganisationImportCallerTest`, `OrganisationImportBoundaryTest`; `baselines/published-language.json`;
+- tests: `ExecuteAttestedImportHandlerTest` (three pass-reaching tests and the helpers at :26, :127-131, :134) and `ExecuteAttestedImportPostgresTest` (two pass-reaching tests; the helpers at :14, :62, :93; and the closure return types inside two test bodies at :159 and :233, F14-2), §B and §C.1; `OrganisationPersonRecordCallerTest`, `MembershipAttestedRecordingCallerTest`, `OrganisationImportCallerTest`, `OrganisationImportBoundaryTest`; `baselines/published-language.json`;
 - records: the Step 4 plan's "Clarifications after approval" (a dated entry for S5G-2, appended with the D-489 records, nothing rewritten).
 
 **No Membership, Governance or Identity production file. No R3 path.** A path outside this list is a stop condition.
@@ -672,13 +674,15 @@ No R3 path. Reclassify if the paths change materially.
 - [x] D-490: Rev 1.3 authorised; the broader outcome-unknown trigger and the one `end(failed)` attempt accepted
 - [x] Rev 1.3: F12-1 … F12-8 answered (§O) (`fbe0c1c84`)
 - [x] Focused check of Rev 1.3: ACCEPT WITH CORRECTIONS (`48b3e7deb`)
-- [x] Rev 1.4 (this): F13-1 … F13-7 answered (§P)
-- [ ] A short check of the §P rows
+- [x] Rev 1.4: F13-1 … F13-7 answered (§P) (`8d3621564`)
+- [x] Short check of Rev 1.4: ACCEPT WITH CORRECTIONS (F14-1, F14-2)
+- [x] Rev 1.4.1 (this): F14-1, F14-2
+- [ ] A short check of Rev 1.4.1
 - [ ] The Principal approves the plan
 - [ ] Slices 5.1–5.6: **NOT authorised** (each needs its own go)
 
 ## Next actions
-1. **Session A:** commissions a short read-only check of Rev 1.4 against §P (F13-1 … F13-7) (the Principal's instruction of 2026-12-03); the report is saved, not committed.
+1. **Session A:** commissions a short read-only check of Rev 1.4.1 (F14-1, F14-2) (the Principal's instruction of 2026-12-03); the report is saved, not committed.
 2. **The Principal:** reviews it, approves the plan or asks for corrections, and separately gives slice 5.1 its go.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
@@ -728,7 +732,7 @@ No R3 path. Reclassify if the paths change materially.
 | Id | Class | Finding (short) | Disposition (D-490) | Where in Rev 1.3 | Verification required | Status |
 |---|---|---|---|---|---|---|
 | F12-1 | MINOR | a kept-intent row can wait at a/b and stay outcome-unknown after a normal run | the broader trigger accepted; the two statements corrected; a 5.5 test added | §C.2 item 6, §C.6 | slice 5.5 report test | **condition**, met at 5.5 |
-| F12-2 | MINOR | `:159` and `:233` are inside test bodies | stated as body edits | §B, §C.5, §G, §H 5.4 (both columns), §M S5R-1 (completed in Rev 1.4, F13-2) | slice 5.4 diff | **closed** in the plan (Rev 1.4) |
+| F12-2 | MINOR | `:159` and `:233` are inside test bodies | stated as body edits | §B, §C.5, §G, §H 5.4 (both columns), §H edited-file list, §M S5R-1 (completed in Rev 1.4, F13-2; Rev 1.4.1, F14-2) | slice 5.4 diff | **closed** in the plan (Rev 1.4) |
 | F12-3 | MINOR | "four" tests | replaced by "the tests and helper edits named in §B and §C.1" | §J stop conditions, risk table | — | **closed** |
 | F12-4 | MINOR | no value for executor-internal failures | `unexpected-exception` restored to any other non-transient exception, including the executor's own code | §C.7, §G | executor test | **condition**, met at 5.3 |
 | F12-5 | MINOR | §E mentioned only writes | own-store reads and writes, including the final `end` | §E | — | **closed** |
@@ -742,8 +746,8 @@ No R3 path. Reclassify if the paths change materially.
 
 | Id | Class | Finding (short) | Disposition | Where in Rev 1.4 | Status |
 |---|---|---|---|---|---|
-| F13-1 | MINOR | older text still sent a lost lock into `ImportRunEndFailed` | the lock-loss rule stated once and referenced; every location qualified; §F rows added for F12-4 and F12-6 | §C.2 item 6 (the rule; the generic path), §E, §F, §G S5R-5, §J open answer 1 | **closed** in the plan; tested at 5.3 |
-| F13-2 | MINOR | `:159`/`:233` body edits not propagated | propagated | §C.5, §G, §H 5.4, §M S5R-1, §O F12-2 | **closed** in the plan |
+| F13-1 | MINOR | older text still sent a lost lock into `ImportRunEndFailed` | the lock-loss rule stated once and referenced; every location qualified; §F rows added for F12-4 and F12-6 | §C.2 item 6 (the rule; the generic path), §E, §F, §G S5R-5 and F11-6 (F14-1, Rev 1.4.1), §J open answer 1 | **closed** in the plan (Rev 1.4.1); tested at 5.3 |
+| F13-2 | MINOR | `:159`/`:233` body edits not propagated | propagated | §C.5, §G, §H 5.4, §H edited-file list (F14-2, Rev 1.4.1), §M S5R-1, §O F12-2 | **closed** in the plan (Rev 1.4.1) |
 | F13-3 | OBS | the secondary lock-loss cause discarded | the Principal: its message is carried; its own `previous` chain is not (stated) | §C.2 item 6 | **closed** |
 | F13-4 | OBS | the F12-1 case missing from §G's report list | added | §G Report | **closed** |
 | F13-5 | OBS | "until a later run resends" only for waiting results | qualified; the final case's apparent unreachability stated with its evidence limit | §C.2 item 6 | **closed** |
