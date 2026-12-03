@@ -35,6 +35,18 @@ Engineering briefing: skipped — not a product change (EKS tooling under `scrip
 ## Progress
 S1–S3 complete (2026-12-03). **Deviation (stated):** declaration parsing sits in `domain/fix_declarations.py`, not `application/fix_effect_declarations.py`, following the existing precedent (`domain/classification.parse_rules`); source verification and the policy cross-check sit in `application/fix_effect.py`.
 
+## Correction slice after the independent review (authorised 2026-12-03)
+Review: `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md` (ACCEPTABLE WITH CONDITIONS). **Principal decision (2026-12-03):** S1–S3 accepted with conditions; F9 rule kept (a single qualified, isolated behavioural failure suffices, even when a sibling witness is inconclusive); correction slice F1, F2, F4, F5, F6, F8 authorised, test-first; F3 goes into the S5 contract; no S4–S6, sandbox, provisioning or policy change. Same paths, so the tier stays R1.
+
+- **F1** one broken checkout must not abort the scan: per-checkout git failures become `UNIDENTIFIED`, reason `uninspectable` (inspected-and-missing stays `missing`).
+- **F2** unknown keys rejected at every declaration and policy level, with their paths.
+- **F4** requirement is `UNKNOWN` unless the identity is `OK` (a new `Requirement.UNKNOWN`; the verdict table grows from 144 to 192 combinations; the oracle formula is unchanged).
+- **F5** inherited `GIT_*` variables are dropped from every adapter git call; the caller's environment is not mutated.
+- **F6** identifiers validated with full-string matching (no trailing newline).
+- **F8** pytest exit code 2 is `INVALID_RUN` (interrupted or collection error), not an undeclared dependency.
+- **F9** kept; the domain docstring and the guide state the condition; a property test pins that nothing failing isolation or environment checks can be a behavioural failure.
+- **F3 (S5 contract):** S5 must compare the policy's required checkout set with the observed identities and report every required checkout that is missing or unresolved before any aggregate result; a policy uuid held under another checkout id is a conflict.
+
 ## Risks
 - Witness hermeticity (R-2) is declared, not detected, in S2.
 - S1–S3 alone always yield effect UNDETERMINED for required checkouts (no witnesses run until S4): honest, not useful yet.
