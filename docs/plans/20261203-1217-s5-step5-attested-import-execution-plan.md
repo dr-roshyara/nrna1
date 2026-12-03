@@ -1,6 +1,6 @@
-# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (CANDIDATE Rev 1.4.1)
+# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (APPROVED Rev 1.4.1, D-491)
 
-**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A); **D-490** (Rev 1.3 authorised, text only, answering F12-1 … F12-8); **the Principal, 2026-12-03** (Rev 1.4 authorised, text only, answering F13-1 … F13-7; to be recorded as D-491); Rev 1.4.1 (text only, F14-1, F14-2) · **Status:** CANDIDATE Rev 1.4.1, for a focused finding-by-finding check and then the Principal's approval. **Nothing in this plan is authorised for implementation:** slice 5.1 needs the approval of this plan and its own separate go. · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
+**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A); **D-490** (Rev 1.3 authorised, text only, answering F12-1 … F12-8); **the Principal, 2026-12-03** (Rev 1.4 authorised, text only, answering F13-1 … F13-7; to be recorded as D-491); Rev 1.4.1 (text only, F14-1, F14-2) · **Status:** **APPROVED Rev 1.4.1 (D-491, 2026-12-03). Slice 5.1 ONLY is authorised for implementation** (test-first; it commits its own files). Slices 5.2–5.6, Steps 6–9, production migration, merge, push and deployment are **not** authorised; each later slice needs its own go · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
 
 Engineering briefing: 7c917ffb2b8b447c87d9c809441756e8 (refused, MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ImportRowExecutor.php --path app/Contexts/Organisation/Application/Import/ExecuteAttestedImportHandler.php --task "S-5 Step 5 plan: attested import execution, write-ahead intents, cumulative report")
 
@@ -677,9 +677,10 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Rev 1.4: F13-1 … F13-7 answered (§P) (`8d3621564`)
 - [x] Short check of Rev 1.4: ACCEPT WITH CORRECTIONS (F14-1, F14-2)
 - [x] Rev 1.4.1 (this): F14-1, F14-2
-- [ ] A short check of Rev 1.4.1
-- [ ] The Principal approves the plan
-- [ ] Slices 5.1–5.6: **NOT authorised** (each needs its own go)
+- [x] Short check of Rev 1.4.1: ACCEPT (`5f00c036b`)
+- [x] **The Principal approved Rev 1.4.1 and authorised slice 5.1 only (D-491)**
+- [ ] Slice 5.1: **authorised (D-491)**, test-first
+- [ ] Slices 5.2–5.6: **NOT authorised** (each needs its own go)
 
 ## Next actions
 1. **Session A:** commissions a short read-only check of Rev 1.4.1 (F14-1, F14-2) (the Principal's instruction of 2026-12-03); the report is saved, not committed.

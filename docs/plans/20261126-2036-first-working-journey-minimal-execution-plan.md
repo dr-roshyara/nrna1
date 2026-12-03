@@ -32,7 +32,7 @@
 | A-6 | Members whose statutes say membership does not expire are in force, **not lapsed** (no "empty audience", D-384) | S-2b (G-5), S-4 |
 | A-7 | The organisation holds the minimum person and contact data (the contact address, never the login address) | S-3 |
 | A-8 | Eligible memberships are created add-only. **Ambiguous, conflicting or unreliable rows are held** and resolved under an audited rule | S-3, S-4, S-5 and the D-392 rules |
-| A-9 | Membership results and standing can be observed through an authorised read side (no second Membership authority) | MEM-12 |
+| A-9 | Membership results and standing can be observed through an authorised read side (no second Membership authority) | **MEM-12 + K-4** (D-491, 2026-12-03: MEM-12 delivers Membership's authoritative standing read; Organisation's K-4 delivers the consumer-facing composition and contract; S-7 re-proves the consumer journey end to end) |
 | A-10 | A legitimate editor is designated, and can sign in | editor designation (exists, S3-1d-2), S-6, and G-2 if self-designated |
 | A-11 | The editor creates and sends Newsletter R1; **recipients are derived from authoritative Membership standing** at the send's τ; delivery is traced; failure is never reported as success | S-7 (Communication; D-367) |
 | A-12 | Throughout: organisation isolation, authority, privacy, context ownership. **The Architecture suite shows no new failure beyond the 4 known PBDIGIT-358 ones** | every slice |
