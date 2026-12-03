@@ -138,7 +138,12 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-03, EKS gap review): session scope ADOPTED and saved; nothing else authorised (CURRENT for EKS gap review)
+## 📍 UPDATE (2026-12-03 14:32, EKS gap review): baseline check report and Phase 0 ledger SAVED; E-1 experiment designed, NOT authorised (CURRENT for EKS gap review)
+- **Saved (not accepted):** `docs/eks/evaluation/20261203-1432-eks-baseline-check-report.md` (Part I as delivered; Part II corrections C-1 … C-5) and `docs/eks/evaluation/20261203-1432-eks-phase0-ledger-and-e1-experiment-design.md`.
+- **Phase 0 result:** for the plan-time briefing the largest loss is **supply** (6 of 9 product plans refused), being fixed by EKS-118; activation works (9 of 9 plans carry the line); **use is unmeasured** (22/22 `agent_use: not observed`). **C-5:** plans are written in main, so G-NEW-1 is medium, not high, for the briefing chain.
+- **Next (Principal):** authorise E-1 (narrowed EKS-87: 6 scratch planning sessions, gold standard fixed first) and name the gold author; launch the independent review with C-1 … C-5; preservation method still open.
+
+## 📍 UPDATE (2026-12-03, EKS gap review): session scope ADOPTED and saved; nothing else authorised (superseded by the entry above)
 - **Scope:** `docs/eks/architecture/brainstorming/20261203-1411-eks-pks-knowledgeos-gap-session-scope.md`. Find where PKS → EKS → KnowledgeOS → AI session → outcome breaks; fix only confirmed gaps, test first, independently reviewed, Principal-accepted. Adopted by the Principal: "now also fix this for you" · "and save it".
 - **New finding G-NEW-1 (awaiting independent review):** EKS-113/115/117/120 are not in effect in any worktree. Reproduced: `classify app/Services/Voting` gives R1 in `nrna1-s5` and `nrna1-pbdigit429` (main refuses). Briefings there lack verification refs and the contribution record. EKS-119 reached the worktrees only by copy commits.
 - **⚠ Preservation (Principal's act, first):** `election-flow-updated` 748 commits on no remote + 51 uncommitted files; the 6 PublicDigit worktree branches have no upstream (s5 194, s6e 65, pbdigit429 47 local-only commits). Method (push or bundle) undecided.
