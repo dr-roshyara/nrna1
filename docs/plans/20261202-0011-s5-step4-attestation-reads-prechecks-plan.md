@@ -507,7 +507,7 @@ They lie in §10's directories and tiers, inside Organisation, and are what §6.
 - [x] Slice 4.4 conditions (D-483): F-1 three PostgreSQL refusal tests (unavailable, unreadable, reference date in future; GREEN at once, tests only), F-2 evidence 25 (exact K1–K10 changes; K3 reconciled), O-6 guide, O-7 status — `3a86e4116`; Organisation PostgreSQL 198. Independent verification ACCEPT (`docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step4-slice4-4-remediation-verification.md`; reruns 13/90, 198/757, unit 19/103). **F-1, F-2 CLOSED; O-6, O-7 done; slice 4.4 CLOSED (D-484).** Observations kept in D-484:
   - **OBS-1:** K2's recorded count covers the handler test only. The command test's 7 failures are an inference; no fault was replanted;
   - **OBS-2:** redundant status wording; cosmetic.
-- [ ] Slice 4.5 (Step 4 close-out): **NOT authorised** (a separate Principal decision). Step 5, production migration and production import execution: **NOT authorised**.
+- [ ] Slice 4.5 (Step 4 close-out): **AUTHORISED (D-485), in progress.** Regression by name, including the full default suite once; a consolidated audit of 4.1–4.4; evidence 26; guide 11; records. Stop for the independent review of Step 4 as a whole. Step 5, production migration and production import execution: **NOT authorised**.
 
 ## Clarifications after approval (dated; the Rev 2.3 text above and its approval history are unchanged)
 **2026-12-02, D-474 (the Principal, on the slice 4.1 review):**
