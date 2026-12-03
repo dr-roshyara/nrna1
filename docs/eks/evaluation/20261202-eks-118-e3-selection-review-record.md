@@ -33,14 +33,14 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-371 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 2** | the joining-date prohibition was delivered nowhere (D-370 outside scope); the platform-check clause is covered in general form by D-148 | clause 2 → 'the PublicDigit joining date is never used (D-370 unchanged on this point);' (verbatim, own row l.2334); residual: the three checks and the basis definitions |
 | D-372 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 1** | 'the conflict' / 'declared conflict' presupposed an omitted duty to declare | new clause 1 'the registrar may record a defensible determination, and must declare known conflicting evidence.' (verbatim, own row l.2335); residual: the declaration form |
 | D-373 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSES 1, 2** | the delivered clause bound only the software; the row also forbids a recorded determination from a period | clauses 1, 2: the period sentence and the registrar's evidence condition (verbatim, own row l.2336); residual: the 'Not decided' rule |
-| D-374 | critical | yes | PENDING | PENDING | | |
+| D-374 | critical | yes | **CRITICAL** | **YES** | clause 1 contradicts PQ-3 directly | none to the extract (metadata); residual: the PQ-3 withdrawal |
 | D-375 | by reference | n/a | PENDING | PENDING | | |
 | D-376 | critical | partial | **CRITICAL** | **OPTION (b)** | clause 1 contradicted D-433 Q-1; clause 2 ambiguous next to D-433/D-381 | extract = ownership clause only; record the lost platform-contact/registrar-record protection as a limitation (D-369's row names D-193 R-B; its delivered clauses do not) |
-| D-377 | critical | yes | PENDING | PENDING | | |
+| D-377 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 3 BY THE HEADLINE AS CLAUSE 1** | the prohibition named in the justification was in no clause | new clause 1 'EP-01 exposes no application command for changing the time-zone setting (plan v4.1 §4.1, §5):' (verbatim, own row l.2353); residual: the registrar reading and 'No administrator office … is defined' (in substance D-381 cl. 1, 2) |
 | D-378 | critical | yes | **CRITICAL** | **ADD QUALIFIER** | the qualifier makes the restriction's temporary scope explicit; EP-01's current status is unknown and is recorded as such | add 'This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):'; keep the atomic-refusal clause |
-| D-379 | critical | yes | PENDING | PENDING | | |
-| D-381 | critical | yes | PENDING | PENDING | | |
-| D-388 | critical | yes | PENDING | PENDING | | |
+| D-379 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 3 BY THE HEADLINE AS CLAUSE 1** | the conditions had no subject; 'when an authorised change exists' was lost | new clause 1 'A later time-zone setting, when an authorised change exists, is forward-only and reasoned (plan v4.1 §4.1):' (verbatim, own row l.2355); residual: 'a non-empty reason', 'never rewritten' (D-369 cl. 3) |
+| D-381 | critical | yes | **CRITICAL** | **YES** | complete and self-contained | none (metadata only) |
+| D-388 | critical | yes | **CRITICAL** | **PARTIAL, ACCEPTED** | all three clauses load-bearing (D-414 relies on clause 3) | none to the extract (metadata); residual: the refused/held-rows rule, 'ordinary Membership acts', the new-package/no-delta-import rule |
 | D-389 | critical | yes | PENDING | PENDING | | |
 | D-391 | by reference | n/a | PENDING | PENDING | | |
 | D-392 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTED** | ownership sentence and safeguards (3), (4) kept; the correspondence chain sentence and the rest stay by reference | none to the extract (metadata; residual list names the chain sentence) |
@@ -680,4 +680,125 @@ All source text at `94467bcbf` (rows unchanged at HEAD). Every proposed clause v
 **Counts after Batch 5 (if decided):** critical items not yet presented: **4** (D-389, D-413, D-418, D-426); by-reference dispositions: **11**; outside-scope dispositions: **9**.
 
 **Package:** NOT changed. Batch 5 decisions PENDING.
+
+### Batch 5 — PRINCIPAL DECISIONS (2026-12-03)
+**The Principal, verbatim** (answer to the E-3 Batch 5 question, which set out the five recommendations): **"Approve all (Recommended)"**. Each decision takes the curator's recommendation as set out in the Batch 5 table above (option (a) for D-388).
+
+| ID | Criticality | Completeness | Change implied |
+|---|---|---|---|
+| D-374 | critical | yes | metadata only; residual: the PQ-3 withdrawal |
+| D-377 | critical | partial → replace clause 3 by the headline as clause 1 | the prohibition; residual: registrar reading, "No administrator office … is defined" |
+| D-379 | critical | partial → replace clause 3 by the headline as clause 1 | the rule with its condition; residual: "a non-empty reason", "never rewritten" |
+| D-381 | critical | yes | metadata only |
+| D-388 | critical | partial, accepted | metadata only; residual: refused/held rows, ordinary Membership acts, new-package rule |
+
+**Package:** NOT changed (`082b0ec9…`). Applied only at E-3 completion, with Batches 1–4.
+
+### Batch 5 — proposed package diff, on top of the confirmed Batch 1–4 proposal (NOT applied)
+Generated by the Batch 4 generator extended with the Batch 5 decisions (`gen_b5.py`, scratchpad); the Batch 1–4 proposal was regenerated by the unchanged Batch 4 generator and is byte-identical to the saved one.
+
+```diff
+@@ -3,7 +3,7 @@
+ package: organisation-governing-knowledge
+ knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
+ product: publicdigit
+-revision: 5 (E-3 batches 1 to 4 decisions applied; proposed)
++revision: 6 (E-3 batches 1 to 5 decisions applied; proposed)
+ status: discovery
+ scope:
+   context: organisation
+@@ -553,8 +553,9 @@
+   - text: The calendar answers only from the moment the organisation's first time zone is established.
+   - text: For an instant before that establishment instant, the organisation's local-date answer is a refusal, never a date.
+   - text: A historical extension (answers before the establishment instant) is added only when a real consumer requires it, with its own decision.
+-  selection_basis: the rule, the refusal and the scope limit; the label '(D4)' precedes the first clause. Selected by the AI curator (O-3); E-3
+-    human selection review pending
++  selection_basis: 'the rule, the refusal and the scope limit; the label ''(D4)'' precedes the first clause; the withdrawal of PQ-3 is a residual.
++    Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-375
+   kind: clarification
+   applicability: the CalendarDate year range
+@@ -622,11 +623,14 @@
+   critical: true
+   criticality_justification: 'Critical: no application command for changing the time zone until an administrator office is defined and authorised.'
+   extract:
++  - text: 'EP-01 exposes no application command for changing the time-zone setting (plan v4.1 §4.1, §5):'
+   - text: the domain change method exists for domain behaviour and tests only;
+   - text: changes wait for an organisation administrator office, which must be defined and authorised before production;
+-  - text: No administrator office, role or permission is defined by this decision.
+-  selection_basis: the restriction and its condition; the label '(U-2)' precedes the row. Selected by the AI curator (O-3); E-3 human selection
+-    review pending
++  selection_basis: 'the prohibition itself (clause 1 added by E-3 batch 5, replacing ''No administrator office … is defined''; verified verbatim
++    from this row only), the restriction and its condition; the label ''(U-2)'' precedes the row; the registrar reading and ''No administrator
++    office … is defined'' are residuals, delivered in substance by D-381 clauses 1 and 2. Original selection: the AI curator (O-3). E-3 Principal
++    selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall
++    E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-378
+   kind: scope rule (EP-01 restriction)
+   applicability: recording established existence
+@@ -673,11 +677,14 @@
+   critical: true
+   criticality_justification: 'Critical: the forward-only and reasoned conditions are not stated elsewhere.'
+   extract:
++  - text: 'A later time-zone setting, when an authorised change exists, is forward-only and reasoned (plan v4.1 §4.1):'
+   - text: '`effectiveFrom` is not earlier than its recording instant;'
+   - text: it is strictly after the last setting's `effectiveFrom`;
+-  - text: it carries a non-empty reason;
+-  selection_basis: the three conditions; 'earlier settings are never rewritten' is conveyed by D-369. Selected by the AI curator (O-3); E-3 human
+-    selection review pending
++  selection_basis: 'the rule with its condition (clause 1 added by E-3 batch 5 so that the conditions have their subject, replacing ''it carries
++    a non-empty reason''; verified verbatim from this row only) and the two ordering conditions; ''a non-empty reason'' is a residual (conveyed
++    by ''reasoned''); ''earlier settings are never rewritten'' is conveyed by D-369 clause 3. Original selection: the AI curator (O-3). E-3 Principal
++    selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall
++    E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-381
+   kind: ownership or authority rule
+   applicability: who may establish the time zone and record established existence
+@@ -700,8 +707,9 @@
+   - text: the founding registrar (D-148), acting on the organisation's founding decision and evidence, is the authority basis for the initial
+       establishment of the time zone and the recording of established existence;
+   - text: a future organisation administrator office may manage later settings, but its definition and permissions are deferred.
+-  selection_basis: the authority basis and the deferral; the label '(PQ-1) Registrar first:' precedes them. Selected by the AI curator (O-3);
+-    E-3 human selection review pending
++  selection_basis: 'the authority basis and the deferral; the label ''(PQ-1) Registrar first:'' precedes them. Original selection: the AI curator
++    (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
++    The overall E-3 review is in progress; package status stays discovery until E-3 completion'
+ - id: D-388
+   kind: prohibition
+   applicability: the member import
+@@ -725,8 +733,10 @@
+       one.
+   - text: no matching on names or contacts, and no merging;
+   - text: an attested package is never changed.
+-  selection_basis: the three prohibitions; the outcome list is left to the source. Selected by the AI curator (O-3); E-3 human selection review
+-    pending
++  selection_basis: 'the three prohibitions; the outcome list, the refused/held-rows rule and the new-package rule are residuals (E-3 batch 5:
++    partial, accepted). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03;
++    docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). The overall E-3 review is in progress; package status stays discovery
++    until E-3 completion'
+ - id: D-389
+   kind: ownership or authority rule
+   applicability: the import coordinator
+@@ -1102,8 +1112,14 @@
+ - 'D-372: the declaration form (''no conflicting evidence known'' or ''conflicting evidence known'', referencing it), ''records their determination,
+   or records nothing'' and ''The record stays challengeable (D-148)'''
+ - 'D-373: ''Not decided: a deliberate domain rule interpreting period statements. It would need its own Principal decision.'''
++- 'D-374: ''Withdraws the approved but unrecorded PQ-3 ("the first time zone applies from the founding date")'' (clause 1 contradicts PQ-3 directly)'
++- 'D-377: ''the founding registrar''s initial establishment is read as the organisation setting its time zone under D-369'' and ''No administrator
++  office, role or permission is defined by this decision'' (in substance D-381 clauses 1 and 2)'
++- 'D-379: ''it carries a non-empty reason'' and ''earlier settings are never rewritten (D-369)'''
+ - 'D-381: ''In P1 this gives CalendarAuthority''s question its meaning only'' (later rows, D-433 and D-452, built the check)'
+-- 'D-388: the outcome list and ''How correspondence is recognised is not decided here'''
++- 'D-388: the outcome list; ''Such changes go only through ordinary Membership acts''; ''refused and held rows stay outside the membership facts
++  and are reported''; ''Corrections come as a new package (complete or supplemental), attested on its own; there is no delta import''; and ''How
++  correspondence is recognised is not decided here'''
+ - 'D-392: the correspondence chain sentence, the ''is not'' list and safeguards (1), (2), (5) … (10)'
+ - 'D-433: Q-4, Q-6 … Q-8 and the slice authorisations'
+ - 'D-446: Q-S3-2 … Q-S3-6, Q-S3-7a (a contact e-mail is replaced in place; the old address is not kept), Q-S3-9 (caller tripwire), Q-S3-11 and
+```
+
+**Verification (executed 2026-12-03):** `parse_package` accepts the proposal; **EKS-110 `verify_extracts`: 76/76 VERBATIM** at `94467bcbf` (two replacements; D-377 and D-379 new clause 1 verified). Same 40 ids; 29 critical; no criticality flag changed; no item exceeds three clauses. Committed package sha256 unchanged.
+
+**Next:** the Principal confirms (or corrects) the Batch 5 diff; then Batch 6 (D-389, D-413, D-418, D-426), the last critical batch.
 
