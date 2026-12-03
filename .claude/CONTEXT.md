@@ -7,7 +7,62 @@
 - **Known:** `tmp/tools/test_allowed_order.py` fails one test (hard-coded position S0651; pre-existing). The P5 unit 01 brief header says v1.5 in force (stale since 11:46:11Z).
 - **Next:** the Professor starts S0685 in a fresh session under v1.6; the Principal decides A6.
 
-## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, latest): consolidation S0622–S0647 SETTLED (`c212f0fca`); gate 0 of 25; X-1 continues: S0651 in a fresh Professor session; handover `06-theory/HANDOVER-S0651.md` (CURRENT for this lane)
+## 📍 UPDATE (2026-12-03, KnowledgeOS manual theory, latest): Rulebook v1.6 IN FORCE since 2026-12-03T11:46:11Z (Q7 hold ended); P5 unit 01 ACCEPTED (`445017206`); waiting for the Principal's choice: S0685 or P5 unit 02 (CURRENT for this lane)
+
+- **Acceptance notes (the Principal):** the Relationships "holds" is the outline's mark, not a primitive result; the Authority outline mark (✓ on CON-0016, now PROVISIONAL) goes to the next Ch. 1 consolidation.
+- **Brief header corrected** (`0d1590ffe`): v1.6 in force since 11:46:11Z; the Q7 hold ended at activation.
+- **Next:** wait. If S0685: a fresh Professor session under v1.6 from HANDOVER-S0685.md and CARRY-TO-S0685-ONWARD.md. If unit 02: Part III (laws) is the natural next unit, brief and checks first.
+
+## 📍 UPDATE (2026-12-03, KnowledgeOS manual theory): P5 integration unit 01 written, blind-reviewed and settled (`7aa8e915a`); waiting for the GE's check *(superseded above)*
+
+- **Authority:** the Principal authorised P5 before activation; answers: map §8.12–§8.187, then the Part II primitive table; one blind reviewer + GE.
+- **Done:** brief and checks first, RED (`bcbf69416`); writer (`ce8c9575e`, `07a73dabe`); review commission (`d9ab64756`); review saved verbatim (sha256 `8b31cbc5…`), 23 findings, 5 high, all verified; 22 applied, R-17 rejected (`7aa8e915a`). Checks GREEN (0 failures; 19 checker tests). No corpus source opened; nothing in the book edited.
+- **Main correction:** R-01, the brief omitted the Principal's 2026-11-27 restatement (primitives = D's kinds and fields with A_T; concepts an index). Fixed in PART-II.md.
+- **Open:** BOOK-OUTLINE §1 Authority ✓ vs CON-0016 PROVISIONAL (proposal, not edited). Next: the GE checks the unit; then the Principal. Reading still holds (Q7).
+
+## 📍 UPDATE (2026-12-03, KnowledgeOS manual theory): consolidation S0651–S0684 SETTLED (`27ac035ba`); Q7 DECIDED 2026-12-03T10:47:44Z: reading holds until Rulebook v1.6 is approved, synchronised and activated; next span from S0685 is the first under v1.6, fresh Professor session; recorded `39e6bfa89`; no Professor action until activation; S0651 coding test run by two GE-commissioned coders (CURRENT for this lane)
+
+- **Done:** stage 2 Parts 1–3 (`1db77dea3`, `6666071e1`, `1d55b44d8`); SETTLEMENT.md, CARRY-TO-S0685-ONWARD.md (items 1–14), BOOK-OUTLINE row 221 settled, HANDOVER-S0685.md §9 (`27ac035ba`). Highs E-01, A-01, A-02 corrected; plant sites P1–P4 unchanged; none failed verification; E2 F15 rejection reversed (Q4).
+- **Q7:** the Principal's answer carried both bracketed alternatives; not decided. S0685 is not read until the Principal chooses.
+- **Known open:** D-06 citers not corrected (carry 6); CON-0150/0267/0206 verdicts vs PROVISIONAL (carry 4); later-source anchors unverified under Q2 (carry 14).
+- **Next actor:** the Principal (Q7); the GE (settlement check, coding test materials: P1–P4 excluded, integration E/E2 codes unavailable). This session did not take on GE work (role separation).
+
+## 📍 UPDATE (2026-12-03, KnowledgeOS manual theory): consolidation S0651–S0684 SETTLEMENT PROPOSAL (stage 1) committed `45aa7e4f9`; waiting for the GE's check and the Principal's decision *(superseded above)*
+
+- **State:** reviews A–H and the integration done and saved; GE scored the planted-gap test (blind 3 of 4, `f34d724a1`). Proposal `review/CONSOLIDATION-S0651-S0684/SETTLEMENT-PROPOSAL.md` + `TRACEABILITY.tsv` (77 rows, 156 findings). Working book unchanged since `4f9c33c4a`.
+- **Highs verified by the Professor:** E-01 (§8.187 C2 vs §5.4 C2's iff form; source S0684, not S0682), A-01 (§6.5 C2 instance withdrawn at L64, S0078 L208), A-02 (§8.6 C4, joint LR 0.667 < 1.5).
+- **Found:** the quote tool opened S0913 (A) and S0915 (C) (cited later sources, allowed, not excluded) against SCOPE §2.4's wording (Q2); the integration's E/E2 rows mis-described (16 rows) and five D2/E2 findings undispositioned (Q3, Q4); "S0681-dependent items" in §8.187 do not exist; S1296 (cited in §5.4 C2) is now excluded (carried).
+- **Stage-2 guard:** A-03, B-05 = H-01, §8.182 L28, E's S0674 item 7: no change.
+- **Next:** the GE checks the proposal; the Principal decides Q1–Q7. Nothing applied; S0685 not read.
+
+## 📍 UPDATE (2026-12-03, KnowledgeOS manual theory): consolidation S0651–S0684 COMMISSIONED; briefs committed `4f9c33c4a`; reviewers NOT dispatched (waiting for the GE) (superseded by the entry above)
+
+- **State:** the Principal commissioned the consolidation (design accepted as proposed; rotation Ch. 6 and §8.00–§8.30; under Rulebook v1.5; its findings precede the fourth-round §10 corrections). Briefs in `06-theory/manuscript/review/CONSOLIDATION-S0651-S0684/`: SCOPE, REVIEWER-NOTE, commissions A, B, C (rotation), D/D2 (§8.180–§8.183), E/E2 (§8.184–§8.187), G/H (concordance, C3-TERMS 13 terms), integration. Also 08.SUMMARY row/block 14, BOOK-OUTLINE rotation row L221, THEORY-MAP counts line L537 (633 at S0684).
+- **Due by rotation order:** this is the consolidation at which a GE-prepared frozen copy and brief check (G1–G8) must come before any reviewer starts (template §1.2 item 4).
+- **GE check (relayed by the Principal, 2026-12-03):** briefs at `4f9c33c4a` pass G1–G8, no correction. Frozen copy NOT yet built (follows the Principal's decision on the GE's preparation); the freeze point is `4f9c33c4a`.
+- **Started (2026-12-03):** the GE built the frozen copy at `07f7c66cd`; the Principal authorised the start. Reviewers A, B, C, D, E, G, H dispatched on the Professor's model, D2 and E2 on Sonnet. Then: save each report verbatim with sha256, commit; integration; stop after the integration report is committed, before any settlement proposal; the GE scores; no settlement until the Principal says so.
+- **Reviews done (2026-12-03):** reports A, B, C, D, D2, E, E2, G, H and the integration report saved verbatim with sha256 and committed (integration last). STOPPED before any settlement proposal: the GE completes its scoring step; no settlement until the Principal says so.
+- **Superseded hold:** wait. No reviewer, no change to the briefs or the working book (chapters, THEORY-MAP, BOOK-OUTLINE, summaries, register, TODO files), no S0685, nothing in `00-access/`, until the Principal says the copy is built and checked and authorises the start; then dispatch A, B, C, D, D2, E, E2, G, H (D2, E2 on the other model), then the integration, under v1.5. Not authorised for the Professor: S0685, v1.5 changes, the fourth round, v1.6 synchronisation (GE's work).
+
+(Supersedes the entry below as CURRENT for the manual-theory lane.)
+
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory): span S0651–S0684, ALL windows C186–C193 SETTLED; consolidation proposed, NOT started *(superseded above)*
+
+- **State:** under the Principal's decision (C193 resumption), a fresh reviewer W2 repeated C193 steps 1–2; 15 findings (1 high), all accepted after verification; C193 settled `1d47e11ff`. Proposed commission `06-theory/manuscript/review/CONSOLIDATION-S0651-S0684-PROPOSED-COMMISSION.md` (`ccef212f6`). Handover `06-theory/HANDOVER-S0685.md` with addendum §8.
+- **Open with the Principal:** authorise the consolidation and its rotation (proposed Ch. 6 and §8.00–§8.30) and design; the topic (§8.178), the warrant fork, §8.175 C2, L268, T8-09 (a), T9-04, T10-11, T5-08, S0681's status.
+- **Next:** stopped. No consolidation, no reading past S0684, until the Principal commissions it.
+
+(Supersedes the entry below as CURRENT for the manual-theory lane.)
+
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory): X-1 span S0651–S0684 read to the gate (25 of 25); C186–C192 SETTLED; C193 step 2 INTERRUPTED (usage limit), not settled; handover `06-theory/HANDOVER-S0685.md` (`116fd2409`) (CURRENT for this lane)
+
+- **State:** §8.180–§8.186 settled (C192 last, `b8e49b7d5`); §8.187 (C193) carried against settled text, step-2 brief sent (`a051edb5c`); the reviewer stopped on the weekly usage limit (resets 2026-12-06 11:00 Europe/Berlin) before its report. Reading position S0684; S0685 refused by the gate.
+- **Open with the Principal:** how C193 resumes (same reviewer after the reset, or fresh steps 1–2); the topic (§8.178), the warrant fork (§8.106 C2; T9-20), the fork (§8.175 C2), L268; S0681 not on the allowed list.
+- **Next:** settle C193; then the consolidation S0651–S0684 as the Principal commissions it.
+
+(Supersedes the entry below as CURRENT for the manual-theory lane.)
+
+## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory): consolidation S0622–S0647 SETTLED (`c212f0fca`); gate 0 of 25; X-1 continues: S0651 in a fresh Professor session; handover `06-theory/HANDOVER-S0651.md` (CURRENT for this lane)
 
 - **State:** proposal `0567d6547` approved as written with Q1–Q9; stage 2 in three Parts (`c2885029c`, `3f86bb2e8`, `6f6f604ba`); highs I48, B-01, B-02 corrected; the Principal's spot-check findings B5, B7, C1, C4, B4 applied after verification; SCOPE §2.4's wording corrected in the settlement record (exclusion = the files in EXCLUDED-CORPUS.tsv only). Carry list `manuscript/review/CARRY-TO-S0651-ONWARD.md`.
 - **Open with the Principal:** the fork (§8.175 C2), the topic (§8.178), the L268 fork candidate.
