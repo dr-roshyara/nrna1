@@ -26,3 +26,5 @@
 **Gate:** 11 of 25 before this window (`close_source.py --position`, last settled consolidation S0684); after it, 16 of 25.
 
 **Result:** reading may begin.
+
+**Added at settlement (W1-18; the record above is kept as written).** Two items the draft reached and this record did not list: **T9-14** (which statements are the same item), reached by C3's dimension resolver, **may be reached**, open, input only; **CE's placement** (THEORY-MAP L141, open; F22's context), on which the divergence from "regimes reason" for standing rests (§8.143 C1), **bears on**, open, carried as a condition. **§5.4 C4's limit 1** (which dimension set is meant), reached by C3 (W1-04), **may be reached**, open, input only.
