@@ -17,7 +17,10 @@ sec = next((T / "chapter_08").glob("08.188-*.md")).read_text(encoding="utf-8")
 log = [l for l in (T / "chapter_08/08.99-change-log.md").read_text(encoding="utf-8").splitlines() if "settlement C194" in l]
 row = "\n".join(log)
 s9 = st.split("## 9.", 1)[-1] if "## 9." in st else ""
-R = [("S1", "supersession is declared by a governed act (§8.14 C3 L43; CON-0214, provisional); the vendor's release does not by itself make 2.69 superseded" in w102
+# S1 accepts a sentence-initial capital only (corrected 2026-12-03 after the first run: the restated row begins a sentence,
+# "Supersession …"; the words are unchanged; disclosed in the commit and to the Principal).
+S1W = "upersession is declared by a governed act (§8.14 C3 L43; CON-0214, provisional); the vendor's release does not by itself make 2.69 superseded"
+R = [("S1", re.search(r"[Ss]" + re.escape(S1W), w102) is not None
        and "is an organisation's act (§1.14.1)" in w102 and "The vendor's release a supersession" not in w102, "SETTLEMENT §1 W1-02"),
      ("S2", "in §8.14 C3's sense (CON-0214, provisional)" in sec and "in the book's sense" not in sec, "§8.188 L35"),
      ("S3", len(log) == 1 and "CON-0214 (b), provisional" in row and "determine = derive" in row
