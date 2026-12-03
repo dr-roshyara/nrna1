@@ -50,7 +50,8 @@ s9 = sec(9)
 ck("D10", all(k in s9 for k in ("RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv", "29", "check_v16_sync_targets.py", "MV-0", "not authorised")),
    "synchronisation readiness and its dependencies")
 s10 = sec(10)
-ck("D11", "not ready for approval" in s10 and "2026-12-02T22:19:11Z §2" in s10, "the recommendation: not ready, with the condition")
+# updated after the results (6cb419b6d): the recommendation states the condition met and the Principal's decision next
+ck("D11", "ready for the Principal's decision" in s10 and "2026-12-02T22:19:11Z §2" in s10 and "is met" in s10, "the recommendation: the condition met, the decision the Principal's")
 closed = re.findall(r"\b(?:V[345]-\d+|RES-\d)\b[^\n|]*\|[^\n]*\b(?:closed|resolved by the GE)\b", D)
 ck("D12", D and not closed and not re.search(r"v1\.6 is approved", D, re.I), "nothing closed by the GE; no approval claimed", f"{closed[:3]}")
 ck("D13", all(k in D for k in ("V5-1", "V5-8", "V5-9", "V5-10", "0b7a82775", "without verification", "NEW-1", "NEW-2", "NEW-14", "X-4", "X-5")),

@@ -79,12 +79,13 @@ Also carried [V: OPEN-ISSUES §3]: effects inside v1.6 cannot be separated where
 
 ## 8. The S0651 coding-test evidence
 
-The test is **pending**. No coder has started; the test is not authorised (**Q-A6** open).
+**Completed and reported** (2026-12-03): `coding-test-s0651/RESULTS-REPORT.md` (`6cb419b6d`). The **Principal's review is pending** (G7).
 
-- **Commission:** `S0651-CODING-TEST-COMMISSION-DRAFT.md`, with Q-A1 to Q-A5 decided as recommended (2026-12-03T10:47:44Z).
-- **Prepared:** item list, 138 items, seed 20261203 (`82721bb84`); stripped items (`433efc381`); agreement and leak tools with 15 tests (`tmp/tools/coding_agreement.py`, `coding_leak_check.py`).
-- **Before G7:** Q-A6 → two coders (one on each model, blind) → one reconciliation round → the GE's report (initial agreement per field, disagreements, reasons, reconciled codes, unresolved items, known-defect effects, unavailable fields, limitations) → the Principal's review. **The GE proposes no threshold**: whether each field's agreement is sufficient is the Principal's judgement.
-- **This section is completed when the results exist.**
+- **How it ran:** Q-A6 (2026-12-03T11:06:40Z). The item list (`82721bb84`) and stripped items (`433efc381`) were coded by C1 (opus) and C2 (sonnet), fresh and blind, in one symmetric reconciliation round. The GE changed no code.
+- **Initial agreement:** class 113/135 (kappa 0.748); reconstruction-miss class 127/134 (0.723); locus 125/134 (0.642); location 129/135 (0.933); consequence 109/135 (0.760); severity with A6 122/135 (0.808); aspects per value 111–134/135 (0.600–0.858). Responsibility 91/135 (0.076) reflects C2's refused access to the change logs, not the rule: S and O are single-coder.
+- **After reconciliation, unresolved items:** class 7, reconstruction-miss class 3, locus 7, location 2, consequence 19, severity 7.
+- **Disclosed defects:** the locus codes came from the fifth-round draft, not the baseline; rulebook §4 was not granted; C2's initial reasons were generated from templates.
+- **The GE proposes no threshold.** Whether each field's agreement is sufficient is the Principal's judgement.
 
 ## 9. Synchronisation readiness [V: package C, `e1ca726f2`]
 
@@ -96,11 +97,6 @@ The test is **pending**. No coder has started; the test is not authorised (**Q-A
 
 ## 10. Recommendation [I]
 
-**v1.6 is not ready for approval.** The decision **2026-12-02T22:19:11Z §2** bars approval before the S0651 coding test is completed and reported to the Principal, and the test has not started (§8).
+**v1.6 is ready for the Principal's decision.** The condition of **2026-12-02T22:19:11Z §2** (the S0651 coding test completed and reported) is met (§8, `6cb419b6d`). What remains is the Principal's own review of the results (G7) and the decisions listed in `RULEBOOK-v1.6-FINAL-ASSESSMENT.md` §4. The GE recommends taking them in one sitting.
 
-What the Principal can do now, without waiting:
-1. **Q-A6:** authorise the coding test (copy-ready text in the GE's report of `433efc381`).
-2. Decide, or ask the GE to draft options for, **V5-2 to V5-6**, the **V5-7 wording** and the **two owner claims**, so that the approval decision has nothing open but the test results.
-3. Optionally, **MV-0**.
-
-When the results are reported, the GE completes §8 and puts the approval question with copy-ready text. Approval then leads to synchronisation and activation at S0685.
+*Earlier state (2026-12-03, before the results): "v1.6 is not ready for approval" while the test was pending.*
