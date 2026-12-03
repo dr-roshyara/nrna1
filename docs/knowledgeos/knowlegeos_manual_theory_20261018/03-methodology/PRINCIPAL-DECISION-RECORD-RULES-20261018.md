@@ -2869,3 +2869,23 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 - **Q7 is not decided:** the bracket was issued unfilled, and an unfilled choice is never read as authorisation. Stage 2, the handover and the stop are authorised; resuming reading at S0685, and X-1's continuation, wait for the Principal's choice. The handover names S0685 as the next position, pending Q7.
 - **GE notes, no disagreement:** the Professor's recommendations adopted are Q1 (approve, with the stage-2 guard and the three highs), Q3 (reconcile the integration's E/E2 rows at stage 2 from the reports), Q4 (stage 2 judges the five findings on source and home, each judgement stated), Q5 (A-01's partial case kept as a possibility, Ded, no instance shown; the GE's check asks that the header say so plainly) and Q6 (X-2 rows kept, unchanged in form). The coding-test line is carried into the S0651 coding-test commission with the disclosures of decision 2026-12-03T08:04:21Z, item 4.
+
+## Addendum 2026-12-03T09:39:13Z: Rulebook v1.6 fifth-round submission decided; not approval (recorded by the Governance Engineer)
+- **Context:** `RULEBOOK-v1.6-FIFTH-ROUND-SUBMISSION.md` (`63d260581`) with verification 5 (sha256 `101dc304…`). The Principal first sent the copy-ready text with its three brackets unfilled; the GE did not read it as a decision and asked. The Principal answered the GE's three questions with "Corrections-only edit (Recommended)", "S0651 test only (Recommended)" and "Keep role wording (Recommended)". The decision, with those choices filled into the issued text:
+
+  Principal decision on the fifth-round submission (decision 2026-12-03T08:04:21Z). v1.6 is not approved; v1.5 remains authoritative; the consolidation continues under v1.5.
+  1. V5-1 to V5-10 and the parts resolved in part: carried, with a corrections-only edit of the record errors V5-1, V5-8, V5-9, V5-10, checked first, without a further verification.
+  2. V5-7: the change-log grant is for the S0651 test only.
+  3. V5-10: keep the role wording.
+  This decision does not approve, synchronise or activate v1.6.
+
+- **GE clarifications, no disagreement:**
+  1. **V5-7 changes rule text** (Draft §10 *responsibility*), which item 1's corrections-only edit of record errors does not cover. So the draft is not edited now: V5-7 is **carried to the approval decision** with this answer, as a stated rule-text change ("a second coder has the change logs only where its commission supplies them; for the S0651 test, by the Principal's grant, decision 2026-12-02T23:07:18Z §3").
+  2. **The corrections-only edit:**
+     - V5-1: R3's printed label becomes [consistent];
+     - V5-8: the round-4 script's docstring and the P3 and P10 labels state what verification 4 found;
+     - V5-9: the open-issues §1 heading;
+     - V5-10: the traceability row's change note states that the change answered R16, not V4-7, and open issues §8 records that correction report 5 §3's sentence is false. The report itself stays as written.
+     
+     No rule text changes. Checks first; no verification follows (item 1).
+  3. **Carried to the approval decision as open issues:** V5-2 to V5-7, the parts resolved in part (V4-1, V4-3, V4-6, RES-3), the unverified owner claims (theory-turn and milestone placement; N6-02), and the synchronisation drafts (unverified).
