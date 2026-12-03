@@ -138,7 +138,11 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-03 19:10, EKS gap review): K-2 = EKS-122, S1–S3 IMPLEMENTED (700/700), awaiting independent review and Principal acceptance; S4–S6 NOT authorised (CURRENT for EKS gap review)
+## 📍 UPDATE (2026-12-03 late, EKS gap review): EKS-122 independent review ACCEPTABLE WITH CONDITIONS (saved); S1–S3 accepted with conditions; review corrections F1/F2/F4/F5/F6/F8 IMPLEMENTED (774/774, 148/148); awaiting verification and final acceptance; S4–S6 NOT authorised (CURRENT for EKS gap review)
+- **Review:** `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`. Corrections RED `6de65a79e` → GREEN `c1c6732b6`. F9 kept; F3 in the S5 contract.
+- **Next (Principal):** verify the corrections (the same fresh-context reviewer, focused) and accept S1–S3; then carrier policy, policy location, identity provisioning, sandbox probes (S4). Then the main chain: supply (K-1), consumption → existing outcome observer.
+
+## 📍 UPDATE (2026-12-03 19:10, EKS gap review): K-2 = EKS-122, S1–S3 IMPLEMENTED (700/700), awaiting independent review and Principal acceptance; S4–S6 NOT authorised (superseded by the entry above)
 - **Done:** the fix-effect model (effect, provenance and compliance kept apart; provisioned, read-only checkout identity; versioned, qualified witnesses), declaration validation, read-only checkout facts. Backlog `docs/knowledgeos/backlog/EKS-122-k2-fix-effect-check.md`; plan `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`; guide `developer_guide/engineering_path/06_fix_effect_model.md`. Real-repository smoke read-only: 8 checkouts `UNIDENTIFIED` (none provisioned), nothing changed.
 - **Next (Principal):** (1) carrier policy (proposal: 113/119/120 required in main + 6 PublicDigit worktrees; 115/117 required in main only; `kos-v11-ddd` excluded); (2) policy file location; (3) authorise identity provisioning (8 untracked files in git's per-checkout directories); (4) permission for the sandbox probes (S4); then S4–S6. Independent review of S1–S3. E-1 parked. Then back to the main chain: supply (K-1, EKS-118 E-3), consumption → existing outcome observer.
 

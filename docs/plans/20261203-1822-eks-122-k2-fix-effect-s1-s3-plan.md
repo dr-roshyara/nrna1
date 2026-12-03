@@ -45,6 +45,7 @@ Review: `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md` 
 - **F6** identifiers validated with full-string matching (no trailing newline).
 - **F8** pytest exit code 2 is `INVALID_RUN` (interrupted or collection error), not an undeclared dependency.
 - **F9** kept; the domain docstring and the guide state the condition; a property test pins that nothing failing isolation or environment checks can be a behavioural failure.
+- **Progress:** RED `6de65a79e` (23 failed, 291 passed: F1 the scan aborts with a git error; F2 9 unknown-key cases accepted; F4 `NO_REQUIREMENT` shown; F5 `GIT_DIR`/`GIT_INDEX_FILE`/`GIT_COMMON_DIR` redirect or abort, `GIT_WORK_TREE` already harmless (a guard); F6 5 trailing-newline cases accepted; F8 exit 2 labelled undeclared) → GREEN `c1c6732b6`; 774/774 + 148/148; real smoke with `GIT_DIR` set, integrity unchanged. F6 fixed at the five pattern definitions (`\A…\Z`) rather than at ten call sites.
 - **F3 (S5 contract):** S5 must compare the policy's required checkout set with the observed identities and report every required checkout that is missing or unresolved before any aggregate result; a policy uuid held under another checkout id is a conflict.
 
 ## Risks

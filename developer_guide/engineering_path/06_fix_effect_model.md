@@ -47,13 +47,19 @@ classify_witness(WitnessObservation(isolation_ok=True, environment_ok=True,
 | 5 | a required component present but not loadable | `BROKEN_REQUIRED` |
 | 6 | something undeclared failed to load | `UNDECLARED_DEPENDENCY` |
 | 7 | code loaded from outside the copy | `LOADED_OUTSIDE_COPY` |
-| 8 | timeout; then pytest exit 0 / 1 / 2 / other | `INVALID_RUN`; then `PASS` / `FAIL` / `UNDECLARED_DEPENDENCY` / `INVALID_RUN` |
+| 8 | timeout; then pytest exit 0 / 1 / anything else | `INVALID_RUN`; then `PASS` / `FAIL` / `INVALID_RUN` |
+
+Exit code 2 means "interrupted or collection error". It is inconclusive (`INVALID_RUN`), not a diagnosis; an undeclared dependency is established only by stage 6 (review F8).
 
 **2. A fix's effect** (`effect_of`): an isolation failure voids the run (`UNDETERMINED`); one `FAIL`, `ABSENT_REQUIRED` or `BROKEN_REQUIRED` is enough for `NOT_IN_EFFECT`; only all-`PASS` gives `IN_EFFECT`; anything else is `UNDETERMINED`.
 
+*Why one failure suffices (review F9, kept by the Principal):* a failing outcome can only come from a valid witness whose own isolation and environment checks passed (stage order above), so it is a valid counterexample even when a sibling witness was inconclusive. An inconclusive observation is never counted as a failure.
+
 **3. Provenance** (`provenance_of`) over the required components: any working content different from HEAD gives `UNCOMMITTED_IMPLEMENTATION`; otherwise any committed content outside the fix's accepted-content set gives `UNKNOWN_PROVENANCE`; otherwise `ACCEPTED_IMPLEMENTATION`. Missing facts never count as accepted.
 
-**4. Identity** (`resolve_identities`): stale or no record → `UNIDENTIFIED` (reason `stale`, `missing`, `malformed` or `unreadable`); a duplicate id or uuid among the scanned checkouts, or a uuid different from the policy's → `CONFLICT`; a recorded git directory or worktree path different from the observed one → `DRIFT`; else `OK`.
+**4. Identity** (`resolve_identities`): stale or no record → `UNIDENTIFIED` (reason `stale`, `missing`, `malformed`, `unreadable`, or `uninspectable` when git cannot inspect the checkout at all, e.g. a broken `.git` pointer; the scan continues with the other checkouts, review F1); a duplicate id or uuid among the scanned checkouts, or a uuid different from the policy's → `CONFLICT`; a recorded git directory or worktree path different from the observed one → `DRIFT`; else `OK`.
+
+**The requirement** (`requirement_of`) is looked up in the policy only for an identity that is `OK`; otherwise it is `Requirement.UNKNOWN`, never "no requirement" (review F4).
 
 **5. The verdict** (`verdict`), first matching rule wins:
 
@@ -84,17 +90,19 @@ rows = assess(decls, policy, observed, content)          # effects omitted until
 
 ## Testing
 
-`python3 -m pytest scripts/knowledgeos/governance/engineering_path/tests -q` (700 tests at S3).
+`python3 -m pytest scripts/knowledgeos/governance/engineering_path/tests -q` (774 tests after the review corrections).
 
-- `test_fix_effect_domain.py`: all 144 combinations of identity × requirement × effect × provenance, checked against an **independent oracle** written as one defining formula per verdict (not the production if-chain), plus "unknown never becomes compliant".
+- `test_fix_effect_domain.py`: all 192 combinations of identity (4) × requirement (4) × effect (4) × provenance (3), checked against an **independent oracle** written as one defining formula per verdict (not the production if-chain), plus "unknown never becomes compliant".
 - `test_fix_effect_declarations.py`: one rejection test per rule; every problem listed; versioning; source verification with fake git reads.
 - `test_fix_effect_checkouts.py`: throwaway git repositories with linked worktrees; moved, deleted, renamed, detached, copied-identity cases; before/after fingerprints and index modification times.
 
 ## Pitfalls
 
 - **For the main checkout, its own git directory is the common directory.** A tool that read identity via `--git-common-dir` would make every linked worktree look like main. Always use `--git-path`.
+- **Inherited `GIT_*` variables are dropped** from every adapter git call (inside a git hook, `GIT_DIR` would make every checkout read main's identity). Do not bypass `_git` (review F5).
+- **Declarations and the policy accept only known keys** at every level; a misspelled key such as `requried` is rejected with its path, so a typo can never drop an obligation (review F2). Identifiers are anchored `\A…\Z`: a trailing newline is invalid (review F6).
 - **Never use `git status` or `git diff` in this adapter:** they may refresh the index. `hash-object` without `-w`, `rev-parse`, `ls-files` and `for-each-ref` do not write.
 - **The full fingerprint reads every tracked and non-ignored file.** It is meant for the integrity check around a run, not for frequent use on large checkouts.
 - **Witness hermeticity is declared, not detected.** A test that reads the live repository (e.g. EKS-119's `test_t1b_live_repository_output_within_default_budget`) must not be selected as a witness.
 
-**Traceability:** EKS-122 (`docs/knowledgeos/backlog/EKS-122-k2-fix-effect-check.md`); plan `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`; commits `46caa89bd` (S1 RED), `cd6e33b75` (S1 GREEN), `268ec7d36` (S2 RED), `3e58a4d50` (S2 GREEN), `c434a48ab` (S3 RED), `7ef436339` (S3 GREEN), `c33385cc6` (refactor).
+**Traceability:** EKS-122 (`docs/knowledgeos/backlog/EKS-122-k2-fix-effect-check.md`); plan `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`; commits `46caa89bd` (S1 RED), `cd6e33b75` (S1 GREEN), `268ec7d36` (S2 RED), `3e58a4d50` (S2 GREEN), `c434a48ab` (S3 RED), `7ef436339` (S3 GREEN), `c33385cc6` (refactor); independent review `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`; review corrections `6de65a79e` (RED), `c1c6732b6` (GREEN).

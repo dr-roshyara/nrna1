@@ -4,7 +4,8 @@
 - **Source:** the EKS gap-review session's architecture diagnosis (K-2), refined over five review rounds with the Principal Reviewer (ChatGPT, relayed by the Principal), 2026-12-03.
 - **Owner:** EKS (the `engineering_path` tool). Carrier policy: the Principal.
 - **Class:** EKS tooling (R1, EP-01-Light; `scripts/**`).
-- **Status (2026-12-03, later):** **S1–S3 ACCEPTED WITH CONDITIONS by the Principal; correction slice F1, F2, F4, F5, F6, F8 AUTHORISED (test-first); F9 rule kept; F3 in the S5 contract** (plan, section "Correction slice"). S4–S6 NOT authorised.
+- **Status (2026-12-03, latest):** **Correction slice IMPLEMENTED** (RED `6de65a79e`: 23 failed, 291 passed; GREEN `c1c6732b6`); 774/774 `engineering_path`, 148/148 hook tests; real-repository smoke with `GIT_DIR` set: 8 checkouts inspected, integrity unchanged. **Awaiting verification of the corrections and the Principal's final acceptance of S1–S3.** F3 in the S5 contract; S4–S6 NOT authorised.
+  *Superseded:* S1–S3 ACCEPTED WITH CONDITIONS by the Principal; correction slice F1, F2, F4, F5, F6, F8 AUTHORISED (test-first); F9 rule kept; F3 in the S5 contract (plan, section "Correction slice").
   *Superseded:* **S1–S3 IMPLEMENTED; independent review ACCEPTABLE WITH CONDITIONS** (`docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`: required corrections F1 broken checkout aborts the scan, F2 unknown policy/declaration keys ignored; before S5: F3 required-but-unobserved checkouts, F4, F5, F6; F8 for S4); **awaiting the Principal's decision** on acceptance and on a correction slice. S4–S6 NOT authorised.
   *Superseded:* S1–S3 IMPLEMENTED, awaiting independent review and Principal acceptance.
   - RED → GREEN per stage: S1 `46caa89bd` → `cd6e33b75`; S2 `268ec7d36` → `3e58a4d50`; S3 `c434a48ab` → `7ef436339`; refactor `c33385cc6`. 700/700 `engineering_path` tests (409 before), 148/148 hook tests.
