@@ -6,8 +6,6 @@ CLAIM BOUNDARY (do not weaken):
 - COMPLIANCE is a judgement against the Principal's carrier policy. The tool never
   invents an obligation, and unknown evidence never becomes COMPLIANT.
 Nothing here reads files, runs git or executes tests; adapters supply the facts.
-
-S1 RED: the types are the contract; the decision functions are conservative stubs.
 """
 from __future__ import annotations
 
@@ -136,31 +134,122 @@ class CarrierPolicy:
     excluded: Mapping[str, frozenset]            # fix_id -> checkout ids
 
 
+_REQUIRED_ROLES = (DependencyRole.REQUIRED_OWNED, DependencyRole.REQUIRED_DEPENDENCY)
+_NEGATIVE = (WitnessOutcome.FAIL, WitnessOutcome.ABSENT_REQUIRED, WitnessOutcome.BROKEN_REQUIRED)
+
+
 def classify_witness(obs: WitnessObservation, components: Iterable[Component]) -> WitnessOutcome:
-    return WitnessOutcome.NOT_RUN  # S1 RED stub
+    """Stage order: validity → isolation → environment → presence → load → origin → exit code.
+
+    A stage's failure is attributed by the DECLARED role of the component, never by
+    reading an error message. Later stages count only once the earlier ones passed.
+    """
+    if not obs.witness_valid:
+        return WitnessOutcome.INVALID_WITNESS
+    if obs.isolation_ok is not True:
+        return WitnessOutcome.ISOLATION_FAILURE if obs.isolation_ok is False else WitnessOutcome.NOT_RUN
+    if obs.environment_ok is not True:
+        return WitnessOutcome.ENVIRONMENT_FAILURE if obs.environment_ok is False else WitnessOutcome.NOT_RUN
+    roles = {c.path: c.role for c in components}
+    problems = [(path, roles.get(path)) for path in sorted(obs.absent | obs.load_failed)]
+    if any(role is DependencyRole.ENVIRONMENT for _, role in problems):
+        return WitnessOutcome.ENVIRONMENT_FAILURE
+    if any(path in obs.absent and role in _REQUIRED_ROLES for path, role in problems):
+        return WitnessOutcome.ABSENT_REQUIRED
+    if any(path in obs.load_failed and role in _REQUIRED_ROLES for path, role in problems):
+        return WitnessOutcome.BROKEN_REQUIRED
+    if any(role is None for _, role in problems):
+        return WitnessOutcome.UNDECLARED_DEPENDENCY
+    if obs.loaded_outside_copy:
+        return WitnessOutcome.LOADED_OUTSIDE_COPY
+    if obs.timed_out:
+        return WitnessOutcome.INVALID_RUN
+    if obs.exit_code is None:
+        return WitnessOutcome.NOT_RUN
+    return {0: WitnessOutcome.PASS, 1: WitnessOutcome.FAIL,
+            2: WitnessOutcome.UNDECLARED_DEPENDENCY}.get(obs.exit_code, WitnessOutcome.INVALID_RUN)
 
 
 def effect_of(outcomes: Iterable[WitnessOutcome]) -> Effect:
-    return Effect.UNDETERMINED  # S1 RED stub
+    """An isolation failure voids the run; one proven failure suffices; all must pass."""
+    seen = list(outcomes)
+    if not seen or WitnessOutcome.ISOLATION_FAILURE in seen:
+        return Effect.UNDETERMINED
+    if any(o in _NEGATIVE for o in seen):
+        return Effect.NOT_IN_EFFECT
+    if all(o is WitnessOutcome.PASS for o in seen):
+        return Effect.IN_EFFECT
+    return Effect.UNDETERMINED
 
 
 def provenance_of(evidence: Iterable[ContentEvidence]) -> Provenance:
-    return Provenance.UNKNOWN_PROVENANCE  # S1 RED stub
+    """Uncommitted outranks unknown outranks accepted; no evidence is unknown."""
+    seen = list(evidence)
+    if not seen:
+        return Provenance.UNKNOWN_PROVENANCE
+    if any(e.working_blob != e.committed_blob for e in seen):
+        return Provenance.UNCOMMITTED_IMPLEMENTATION
+    if all(e.committed_blob is not None and e.committed_blob in e.accepted_blobs for e in seen):
+        return Provenance.ACCEPTED_IMPLEMENTATION
+    return Provenance.UNKNOWN_PROVENANCE
 
 
 def resolve_identities(observed: Sequence[ObservedCheckout],
                        policy_uuids: Mapping[str, str]) -> tuple:
-    return tuple(IdentityResolution(IdentityState.UNIDENTIFIED, "stub", None) for _ in observed)
+    """Resolve every observed checkout's identity; ambiguity never matches silently."""
+    records = [o.record for o in observed if not o.stale and o.record is not None]
+    id_count: dict = {}
+    uuid_count: dict = {}
+    for r in records:
+        id_count[r.checkout_id] = id_count.get(r.checkout_id, 0) + 1
+        uuid_count[r.instance_uuid] = uuid_count.get(r.instance_uuid, 0) + 1
+
+    def one(o: ObservedCheckout) -> IdentityResolution:
+        if o.stale:
+            return IdentityResolution(IdentityState.UNIDENTIFIED, "stale", None)
+        r = o.record
+        if r is None:
+            return IdentityResolution(IdentityState.UNIDENTIFIED, o.record_problem or "missing", None)
+        if id_count[r.checkout_id] > 1:
+            return IdentityResolution(IdentityState.CONFLICT, "duplicate checkout_id", r.checkout_id)
+        if uuid_count[r.instance_uuid] > 1:
+            return IdentityResolution(IdentityState.CONFLICT, "duplicate instance_uuid", r.checkout_id)
+        expected = policy_uuids.get(r.checkout_id)
+        if expected is not None and expected != r.instance_uuid:
+            return IdentityResolution(IdentityState.CONFLICT, "instance_uuid differs from the policy",
+                                      r.checkout_id)
+        if r.git_dir != o.git_dir or r.worktree_path != o.worktree_path:
+            return IdentityResolution(IdentityState.DRIFT, "recorded path differs from the observed path",
+                                      r.checkout_id)
+        return IdentityResolution(IdentityState.OK, "ok", r.checkout_id)
+
+    return tuple(one(o) for o in observed)
 
 
 def requirement_for(policy: CarrierPolicy, checkout_id: str, fix_id: str) -> Requirement:
-    return Requirement.NO_REQUIREMENT  # S1 RED stub
+    if checkout_id in policy.excluded.get(fix_id, frozenset()):
+        return Requirement.EXCLUDED
+    if checkout_id in policy.required.get(fix_id, frozenset()):
+        return Requirement.REQUIRED
+    return Requirement.NO_REQUIREMENT
 
 
 def should_run_witnesses(identity: IdentityState, requirement: Requirement) -> bool:
-    return True  # S1 RED stub
+    """Only a confidently identified, excluded checkout is skipped."""
+    return not (identity is IdentityState.OK and requirement is Requirement.EXCLUDED)
 
 
 def verdict(identity: IdentityState, requirement: Requirement, effect: Effect,
             provenance: Provenance) -> Verdict:
-    return Verdict.UNKNOWN  # S1 RED stub
+    """Precedence: identity → exclusion → no requirement → violation → compliance → unknown."""
+    if identity is not IdentityState.OK:
+        return Verdict.UNKNOWN
+    if requirement is Requirement.EXCLUDED:
+        return Verdict.EXCLUDED
+    if requirement is Requirement.NO_REQUIREMENT:
+        return Verdict.NO_REQUIREMENT
+    if effect is Effect.NOT_IN_EFFECT:
+        return Verdict.VIOLATION
+    if effect is Effect.IN_EFFECT and provenance is Provenance.ACCEPTED_IMPLEMENTATION:
+        return Verdict.COMPLIANT
+    return Verdict.UNKNOWN
