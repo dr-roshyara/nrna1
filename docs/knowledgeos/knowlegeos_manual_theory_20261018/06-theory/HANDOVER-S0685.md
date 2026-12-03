@@ -76,3 +76,9 @@ The consolidation S0651–S0684 is **settled** (`manuscript/review/CONSOLIDATION
 - **For the Governance Engineer:** the S0651 coding test takes the four plant sites out of its set (SETTLEMENT §1) and treats the integration's E/E2 codes (proposal §6.3) as unavailable; the recount from the reports is STAGE2-PART-3 §5. X-2 at the windows of this span: 0 caught, 15 missed, 11 no row; 68 X-2 rows at this settlement. Tools: carry item 9 (`corpus_quote_check.py` position guard and the "(Lnnn)" form).
 - **Known open after stage 2:** the D-06 citers (carry item 6), found by R3 and not corrected; CON-0150, CON-0267, CON-0206 (VALIDATED by one reviewer against PROVISIONAL); the later-source anchors unverified under Q2 (item 14).
 - **Still pending with the Principal (unchanged from §6):** the §8.178 topic; the warrant fork; the fork on S0393's removal; THEORY-MAP L268; T8-09 (a), T9-04, T10-11; S0681's status.
+
+## 10. Addendum: Q7 decided (2026-12-03)
+
+> Principal decision 2026-12-03T10:47:44Z: Q7 — reading holds. S0685 is not read until Rulebook v1.6 is approved, synchronised and activated; the next span (from S0685) is the first under v1.6, started in a fresh Professor session from HANDOVER-S0685.md and CARRY-TO-S0685-ONWARD.md. The S0651 coding test is authorised (Q-A6, 2026-12-03T11:06:40Z) and is run by two coders commissioned by the GE; this session does not run it. No action for the Professor until activation.
+
+§9's "Q7 is not decided" is superseded (left as written). **For the next Professor session:** start only after Rulebook v1.6 is approved, synchronised and activated; read under v1.6 from S0685, from this handover and `manuscript/review/CARRY-TO-S0685-ONWARD.md`. Check the activation record before the first `close_source.py` call.

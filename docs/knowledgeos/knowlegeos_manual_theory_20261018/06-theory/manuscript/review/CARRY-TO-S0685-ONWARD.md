@@ -1,6 +1,6 @@
 # Items carried to the next consolidation (from S0685; the Professor's list)
 
-*Started 2026-12-03, at the settlement of the consolidation S0651–S0684 (`CONSOLIDATION-S0651-S0684/SETTLEMENT.md`; proposal `45aa7e4f9`, approved as proposed). These are the items the Professor owes at or before the next consolidation. Its range is the 25 allowed sources read in order after S0684, from S0685 (the files in `EXCLUDED-CORPUS.tsv` are not counted; `close_source.py --position` reports them); its scope is built when it opens. Reading at S0685 waits for the Principal's Q7.*
+*Started 2026-12-03, at the settlement of the consolidation S0651–S0684 (`CONSOLIDATION-S0651-S0684/SETTLEMENT.md`; proposal `45aa7e4f9`, approved as proposed). These are the items the Professor owes at or before the next consolidation. Its range is the 25 allowed sources read in order after S0684, from S0685 (the files in `EXCLUDED-CORPUS.tsv` are not counted; `close_source.py --position` reports them); its scope is built when it opens. Reading at S0685 waits for Rulebook v1.6's approval, synchronisation and activation (the Principal's Q7, 2026-12-03T10:47:44Z); the next span is the first under v1.6.*
 
 | # | Item | Source | State |
 |---|---|---|---|

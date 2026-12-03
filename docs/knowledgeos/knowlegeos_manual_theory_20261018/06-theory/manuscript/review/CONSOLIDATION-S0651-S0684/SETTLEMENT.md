@@ -111,3 +111,9 @@ Three Parts in sequence, one writer at a time (each a fork of the Professor's se
 ## 8. Carried; reading
 
 `review/CARRY-TO-S0685-ONWARD.md`. **Q7 is not decided** (the answer reached the Professor with both alternatives in brackets): reading holds; S0685 is not read until the Principal chooses. The handover is `06-theory/HANDOVER-S0685.md` §9 (addendum).
+
+## 9. Addendum: Q7 decided (2026-12-03)
+
+> Principal decision 2026-12-03T10:47:44Z: Q7 — reading holds. S0685 is not read until Rulebook v1.6 is approved, synchronised and activated; the next span (from S0685) is the first under v1.6, started in a fresh Professor session from HANDOVER-S0685.md and CARRY-TO-S0685-ONWARD.md. The S0651 coding test is authorised (Q-A6, 2026-12-03T11:06:40Z) and is run by two coders commissioned by the GE; this session does not run it. No action for the Professor until activation.
+
+§8's "Q7 is not decided" and the Q7 row of the answers table are superseded by this addendum (left as written). Reading holds; the next span, from S0685, is the first under Rulebook v1.6, after its approval, synchronisation and activation.
