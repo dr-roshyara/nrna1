@@ -1,0 +1,32 @@
+# EKS-122 — K-2: is an accepted EKS fix in effect in the checkouts that must carry it?
+
+- **Raised:** 2026-12-03.
+- **Source:** the EKS gap-review session's architecture diagnosis (K-2), refined over five review rounds with the Principal Reviewer (ChatGPT, relayed by the Principal), 2026-12-03.
+- **Owner:** EKS (the `engineering_path` tool). Carrier policy: the Principal.
+- **Class:** EKS tooling (R1, EP-01-Light; `scripts/**`).
+- **Status (2026-12-03):** **S1–S3 AUTHORISED by the Principal** ("Authorise S1–S3"); S4–S6 NOT authorised.
+- **Plan:** `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`.
+
+## Problem
+An accepted EKS fix is verified only in the checkout where it was made. Nothing establishes whether it is in effect in any other checkout, and no record states which checkouts must carry it (evidence: RC-A/C/H closed in main only; EKS-119 reached the worktrees by copy commits; EKS-120 "not propagated … needs a separate act"). File hashes and commit ancestry both give wrong answers on real cases (EKS-119's post-fix content differs from main's because EKS-120 changed the file later).
+
+## Design baseline (accepted direction)
+- **Effect** (an observation): qualified, versioned behavioural witnesses (the fix's own accepted tests, pinned to the acceptance commit and the file's sha256), static witnesses only for untested text; `IN_EFFECT` / `NOT_IN_EFFECT` / `UNDETERMINED` / `NOT_EVALUATED`.
+- **Provenance** (identity of the content): `ACCEPTED_IMPLEMENTATION` / `UNCOMMITTED_IMPLEMENTATION` / `UNKNOWN_PROVENANCE`.
+- **Compliance** (a judgement against the Principal's carrier policy): `COMPLIANT` / `VIOLATION` / `UNKNOWN` / `NO_REQUIREMENT` / `EXCLUDED`; identity problems first; unknown evidence never compliant.
+- **Checkout identity:** a provisioned `eks-checkout-id` file in each checkout's own git directory (`--git-path`), read only by the diagnostic.
+- **Dependency semantics:** environment → presence → load → witness exit code; never error-message matching.
+- Read-only; witnesses only in a verified sandbox (S4); no propagation, no deployment platform, no second outcome observer.
+
+## Stages
+| Stage | Contents | Authorised |
+|---|---|---|
+| S1 | pure domain functions; exhaustive truth-table tests with an independent oracle | yes |
+| S2 | declaration validation (fixes, witnesses, versions, qualification, replacement chains, dependencies, carrier policy shape) | yes |
+| S3 | read-only checkout listing, identity reading, provenance evidence, integrity fingerprint | yes |
+| S4 | sandbox runner and qualification | **no** (needs the probe permission) |
+| S5 | `eks_path.py fix-effect` command | no |
+| S6 | regression against the 8 real checkouts | no |
+
+## Out of scope
+Propagation; identity provisioning; the real carrier policy and the real fix declarations (they need the Principal's decision and S4 qualification evidence); the KnowledgeOS doctor; the outcome observer.
