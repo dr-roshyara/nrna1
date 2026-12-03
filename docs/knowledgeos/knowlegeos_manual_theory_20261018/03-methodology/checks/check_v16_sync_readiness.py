@@ -41,7 +41,7 @@ untouched = ["03-methodology/REVIEWER-INSTRUCTIONS.md", "03-methodology/CONSOLID
 # Pinned at approval (decision 2026-12-03T11:33:15Z): synchronisation now applies these files, so "nothing applied" is
 # checked as the state at 202d2323e, the last commit before the approved text was published (the before-state check).
 d = subprocess.run(["git", "diff", "--quiet", "63d260581", "202d2323e", "--"] + untouched, cwd=L)
-absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/RULEBOOK-v1.6.md"], cwd=L, capture_output=True).returncode != 0
+absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:./03-methodology/RULEBOOK-v1.6.md"], cwd=L, capture_output=True).returncode != 0
 ck("C6", d.returncode == 0 and absent, "nothing applied: the live artefacts and the draft unchanged; no RULEBOOK-v1.6.md")
 IX = (M / "RULEBOOK-v1.6-SYNC-PROPOSAL-INDEX.md").read_text(encoding="utf-8")
 ck("C7", all(k in IX for k in ("RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv", "check_v16_sync_targets.py", "missing synchronisation work",

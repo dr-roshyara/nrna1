@@ -24,7 +24,7 @@ untouched = ["03-methodology/REVIEWER-INSTRUCTIONS.md", "03-methodology/CONSOLID
 # Pinned at approval (decision 2026-12-03T11:33:15Z): synchronisation now applies these files, so "nothing applied" is
 # checked as the state at 202d2323e, the last commit before the approved text was published (the before-state check).
 d = subprocess.run(["git", "diff", "--quiet", BASE, "202d2323e", "--"] + untouched, cwd=LANE)
-absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/RULEBOOK-v1.6.md"], cwd=LANE, capture_output=True).returncode != 0
+absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:./03-methodology/RULEBOOK-v1.6.md"], cwd=LANE, capture_output=True).returncode != 0
 ck("Y2", d.returncode == 0 and absent,
    "nothing applied: reviewer instructions, brief template, tools, the verified draft, matrix and amendments unchanged; no RULEBOOK-v1.6.md")
 a7 = [x for x in AM.split("## A7")[-1].split("\n") if x.startswith("- ")]
@@ -45,7 +45,7 @@ gt = g.read_text(encoding="utf-8") if g.exists() else ""
 run = subprocess.run([sys.executable, "-I", str(g)], capture_output=True, text=True) if g.exists() else None
 # Pinned at activation (2026-12-03T11:46:11Z): the gate was written before approval (present at 202d2323e) and blocked
 # until synchronisation and activation were recorded; after activation it must pass, so the live run is checked for that.
-pre = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/checks/check_v16_start_preconditions.py"], cwd=M, capture_output=True).returncode == 0
+pre = subprocess.run(["git", "cat-file", "-e", "202d2323e:./checks/check_v16_start_preconditions.py"], cwd=M, capture_output=True).returncode == 0
 ck("Y8", run is not None and pre and run.returncode == 0 and "all preconditions met" in run.stdout
    and all(k in gt for k in ("approved", "RULEBOOK-v1.6.md", "REVIEWER-INSTRUCTIONS", "CONSOLIDATION-BRIEF-TEMPLATE", "window_briefs", "coding test", "activation")),
    "start gate written before approval; it passes after activation (pinned); it gates approval, the published text, reviewer instructions, template, tools, the coding test and activation")
