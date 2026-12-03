@@ -13,3 +13,9 @@
 - **Similarity (moved from §8.182 at settlement, W-14):** 0.6% containment in S0656 (SOURCE-SIMILARITY): no copying shown, not independence.
 - **Project-rule influence (D-T1, K10):** none (added at settlement, W-14).
 - **Settled** 2026-12-02 (SETTLEMENT.md): 14 findings, 2 high, all accepted.
+
+**Annotations at consolidation S0651–S0684 (2026-12-03; E-09 = E2 F3, D-14 = D2 F14; stage 2 Part 3).** Window administration removed from §8.182 (drafting order, carry re-reads, review reports and finding tallies, tool notes, window records cited as homes); it stands here, verbatim as it stood:
+- the header as it stood: *Window C188 (2026-12-02). Source: S0659 of `brainstorming/phase_measure_theory/`, read whole. L606–1209 is an exact copy of L1–604, compared mechanically and counted once; L605 is the interlocutor's next heading. Drafted while C186 (§8.180) and C187 (§8.181) were in review (W9); both were cited as drafts and re-read against their settled text (C186, C187) before C188's step 2 (carry). Window administration is in `review/C188-S0659/`.*
+- the status line as it stood: "Status: **settled** (review C188, W-01–W-14; review/C188-S0659/SETTLEMENT.md)."
+- §8.182 C1, the Lineage bullet: "Low textual overlap (WINDOW-NOTES) shows no copying, not independence."
+The section keeps its sources, date, copy and extraction facts, the sections it cites as settled, "title restated (filename kept)" where it applies, and the pointer to this folder; the status line is in the house form (`review/C188-S0659/SETTLEMENT.md`). One-line W-tags in the body stay.
