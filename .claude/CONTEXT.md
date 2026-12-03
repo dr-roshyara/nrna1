@@ -1,5 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-03 11:46Z, KnowledgeOS manual theory, GE): **Rulebook v1.6 APPROVED (2026-12-03T11:33:15Z), SYNCHRONISED (11:45:51Z) and ACTIVATED (11:46:11Z); reading may resume at S0685 under v1.6; v1.6 frozen** (CURRENT for this lane, rulebook)
+
+- **Done:** approval recorded verbatim (`0493a559e`); `RULEBOOK-v1.6.md` published with V5-2 B, V5-3 A, V5-4 A, V5-5 A, V5-6 A+C, Owner 1 B, V5-7 B (`4a7dc6e0b`); Owner 2 TSV correction (`48f770d70`); REVIEWER-INSTRUCTIONS S1–S11/C-1..C-3 (`1a2057f04`); brief template T-1..T-9 (`313e4b8c6`); window_briefs W-1..W-4 tests first (`63e85d3b4`, `ef21150b8`); METHOD-VERSIONS 62/63 (`0217833c2`); sync targets 35/0; start gates G1–G8 all met.
+- **Open for the Principal:** A6 (severity high/normal boundary) not applied: the approved §10 says "in force only from synchronisation" but A6 is not among the 29 authorised changes. Strategy proposal G1–G6 and P2/P3/P4/P6 undecided (P5 authorised separately, running).
+- **Known:** `tmp/tools/test_allowed_order.py` fails one test (hard-coded position S0651; pre-existing). The P5 unit 01 brief header says v1.5 in force (stale since 11:46:11Z).
+- **Next:** the Professor starts S0685 in a fresh session under v1.6; the Principal decides A6.
+
 ## 📍 UPDATE (2026-12-02, KnowledgeOS manual theory, latest): consolidation S0622–S0647 SETTLED (`c212f0fca`); gate 0 of 25; X-1 continues: S0651 in a fresh Professor session; handover `06-theory/HANDOVER-S0651.md` (CURRENT for this lane)
 
 - **State:** proposal `0567d6547` approved as written with Q1–Q9; stage 2 in three Parts (`c2885029c`, `3f86bb2e8`, `6f6f604ba`); highs I48, B-01, B-02 corrected; the Principal's spot-check findings B5, B7, C1, C4, B4 applied after verification; SCOPE §2.4's wording corrected in the settlement record (exclusion = the files in EXCLUDED-CORPUS.tsv only). Carry list `manuscript/review/CARRY-TO-S0651-ONWARD.md`.
