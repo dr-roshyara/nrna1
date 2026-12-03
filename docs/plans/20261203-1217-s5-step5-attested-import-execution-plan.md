@@ -1,6 +1,6 @@
-# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (CANDIDATE Rev 1.2)
+# S-5 Step 5: attested import execution, write-ahead intents and the cumulative report, tactical plan (CANDIDATE Rev 1.3)
 
-**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A) · **Status:** CANDIDATE Rev 1.2, for a focused finding-by-finding check and then the Principal's approval. **Nothing in this plan is authorised for implementation:** slice 5.1 needs the approval of this plan and its own separate go. · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
+**Story:** PBDIGIT-433 · **Authority:** D-488 (Rev 1, plan only); **D-489** (the gates S5G-1 … S5G-9 and Q-A … Q-E decided; Rev 1.1 authorised, text only); **the Principal, 2026-12-03** (Rev 1.2 authorised, text only, answering F11-1 … F11-10; the extra Step 4 test edits fall under S5G-7, not Q-A); **D-490** (Rev 1.3 authorised, text only, answering F12-1 … F12-8) · **Status:** CANDIDATE Rev 1.3, for a focused finding-by-finding check and then the Principal's approval. **Nothing in this plan is authorised for implementation:** slice 5.1 needs the approval of this plan and its own separate go. · **Parent plan:** `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457) §5.1, §6.1 "Changed since attestation", §6.2, §6.4, §6.5, §6.6, §6.7, §6.8, §7, §8, §10, §11, §11a, §13 step 5 · **Previous step:** Step 4 plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` (Rev 2.3, D-473); Step 4 accepted and closed (D-487) · **Branch:** `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD **`674c1e241`**, clean; Rev 1 cited `1e022413d`, and the difference is two developer-guide files only, no code; S5R-14).
 
 Engineering briefing: 7c917ffb2b8b447c87d9c809441756e8 (refused, MISSING_PACKAGE; scope: --package docs/eks/architecture/brainstorming/20261127-2130-eks-s2-membership-pilot-package-draft.md --path app/Contexts/Organisation/Application/Import/ImportRowExecutor.php --path app/Contexts/Organisation/Application/Import/ExecuteAttestedImportHandler.php --task "S-5 Step 5 plan: attested import execution, write-ahead intents, cumulative report")
 
@@ -25,6 +25,9 @@ The refusal is expected: no knowledge package exists for the Organisation contex
 - **Focused check of Rev 1.1:** `docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step5-plan-rev1-1-focused-check.md` (`41f8ff71e`): **ACCEPT WITH CORRECTIONS**; MAJOR F11-1; MINOR F11-2 … F11-7; observations F11-8 … F11-10.
 - **The Principal's decision (2026-12-03):** Rev 1.2 is authorised, text only. The additional Step 4 test and helper edits **fall under S5G-7** (a complete affected-file list) and **do not extend Q-A**; Q-A remains the decision superseding G3. (Not yet a numbered register row.)
 - **Rev 1.2** (this): answers F11-1 … F11-10 (§N). **Changes:** the header, the revision history, §B, §C.1, §C.2, §C.5, §C.6, §C.7, §D, §E, §F, §G, §H, §J, the risk table, the Progress, Next actions and §M S5R-1, and the new §N. **Unchanged:** every D-489 decision, the design, the slice order and the risk tier. **No new business rule and no new reason vocabulary:** the `reason` CHECK (F11-7) constrains the format of S-4's existing strings only.
+- **Focused check of Rev 1.2:** `docs/publicdigit/architecture/reviews/2026-12-03-pbdigit433-s5-step5-plan-rev1-2-focused-check.md`: **ACCEPT WITH CORRECTIONS**; MINOR F12-1 … F12-5; observations F12-6 … F12-8.
+- **D-490:** the Principal accepted the broader `outcome-unknown` trigger and the one `end(failed, own-store-failure)` attempt after a failed final end, and authorised Rev 1.3 (text only).
+- **Rev 1.3** (this): answers F12-1 … F12-8 (§O). **Changes:** the header, the revision history, §B, §C.2, §C.6, §C.7, §D, §E, §F, §G, §H 5.4, §J, the risk table, the Progress and the new §O. **No new reason value, no new vocabulary, no change of business scope.**
 
 ## A. Objective, business place and authority
 **Objective:** a run of an attested package executes **only the snapshot's Importable rows**. For each row it creates the S-3 person record, Identity's reference and the S-4 attested membership. It does so idempotently and crash-safely, under the session lock taken in Step 4. It ends with a truthful run state and a cumulative per-row report.
@@ -98,7 +101,7 @@ The refusal is expected: no knowledge package exists for the Organisation contex
   - unit `ExecuteAttestedImportHandlerTest.php`: `test_a_pass_reads_today_exactly_once_and_opens_no_run` (:273-283), `test_r42_5_the_date_check_is_given_the_c1_part_and_the_pass_carries_that_very_instance` (:309-323) and **`test_stale_runs_are_marked_first_and_reported` (:391-398; F11-1)**, which uses the passing `setUp` defaults with `stale = 2`;
   - PostgreSQL `ExecuteAttestedImportPostgresTest.php`: `test_an_attested_package_in_effect_passes_and_leaves_no_run` (:103-115) and `test_a_stale_running_run_is_interrupted_first` (:239-…, it reaches a pass at :247).
 
-  **The other 16 unit and 11 PostgreSQL tests** end at a refusal, `run-in-progress` or `package-unknown`, or throw. **Their test bodies stay unchanged; the shared helpers they use are edited** (F11-1, corrected): `PreCheckResult` is `final readonly`, so once `handle()` returns `ImportExecutionResult` every `PreCheckResult` type hint becomes a `TypeError` under `strict_types`.
+  **The other 16 unit and 11 PostgreSQL tests** end at a refusal, `run-in-progress` or `package-unknown`, or throw. **Their test bodies stay unchanged, except the closure return types inside two PostgreSQL test bodies (`:159` in `test_a_busy_knowledge_boundary…`, `:233` in `test_a_concurrent_attempt…`; F12-2); the shared helpers they use are edited** (F11-1, corrected): `PreCheckResult` is `final readonly`, so once `handle()` returns `ImportExecutionResult` every `PreCheckResult` type hint becomes a `TypeError` under `strict_types`.
 - **The helper and type-hint edits (F11-1; S5G-7, not Q-A), by file and line at `674c1e241`:**
   - unit `ExecuteAttestedImportHandlerTest.php`:
     - `:26` the `use …\PreCheckResult` import → `ImportExecutionResult`;
@@ -108,8 +111,8 @@ The refusal is expected: no knowledge package exists for the Organisation contex
     - `:14` the import;
     - `:62` `execute(…): PreCheckResult` → `ImportExecutionResult`;
     - `:93` `assertOneRefusedRun(PreCheckResult $result, …)`;
-    - `:159` `fn (): PreCheckResult => …`;
-    - `:233` `fn (ImportLease $lease): PreCheckResult => …`.
+    - `:159` `fn (): PreCheckResult => …` (inside the body of the test at :154, not a helper; F12-2);
+    - `:233` `fn (ImportLease $lease): PreCheckResult => …` (inside the body of the test at :227, not a helper; F12-2).
   - Any edit beyond this list found at RED is a stop-and-report.
 - **S-4 on an identical resend:** `DecideAndAppend.php:59-61, 139-149` checks the idempotency key first and returns `CommandOutcome::ofAppended` with the **original** `Appended`. There is no separate "already applied" outcome (S5R-12).
 - **S-3/Identity step b** can also return `invalid-input` (`IssuePersonReferenceHandler.php:24-25`), which the parent's step-b table does not list (S5R-13).
@@ -170,16 +173,21 @@ This is the one class that names S-3 and the recorder port. Its order is:
    - **The lock is proven again after every transient error (S5R-6):** before the next external call, the executor runs a no-op `ImportLock::protect($lease, fn () => null)`. A class-`08` error can mean the session, and with it the lock, is gone. If the proof fails, `ImportLockLost` propagates and no further S-3 or S-4 call is made. Idempotency would keep a lockless continuation correct, but the guard must not rest on it.
 6. **The run's end:**
    - every Importable row final → `completed`;
-   - any row waiting → `completed-with-waiting`. An `outcome-unknown` row (§C.6) cannot remain after a run that ends normally: every kept intent this run touches is resent and gets a result. It can only be left by an earlier, interrupted run, which a later run resolves;
+   - any row waiting → `completed-with-waiting`. **An `outcome-unknown` row (§C.6) can remain after a run that ends normally (F12-1):** parent §6.2 runs step a for every non-final row, and step b when R is null, before c. So a row with a kept intent from an earlier, interrupted run can wait at a or b (e.g. S-3 `store-unavailable`) without its kept intent being resent; the waiting result carries no `intent_id`, and the row stays `outcome-unknown` until a later run resends the intent;
    - a failure → `failed (<reason>)`, with the reason from the closed set of §C.7.
 
    The end is made through `lifecycle.end`, a compare-and-set `WHERE state = 'running'`. **A lost CAS means the run is no longer `running` (S5R-5)**, for example because another process marked it `interrupted` after this one lost its lock. While `protect` proves the lock before the update, this is not expected to be reachable. It is still reported as `executed(…, ended: false)` and never assumed. (Rev 1's "the run is later marked `interrupted`" was wrong: a run that lost the CAS is already not `running`.)
    - **Lock lost (`ImportLockLost`, `FailureClass::LockLost`): no `end` is attempted** (it would need the lock), and **no other state transition is ever attempted after a lost lock** (F11-6). The exception propagates, and a later run marks this one `interrupted`.
    - **The final `end(completed | completed-with-waiting)` itself fails (F11-6):**
      - if it throws `ImportLockLost`: the lost-lock rule above applies (no further transition, propagate);
-     - if it throws any other exception (an own-store write failure of the run row): the executor attempts **one** `end(failed, own-store-failure)`. If that succeeds, the original exception propagates; if it throws, `ImportRunEndFailed` (below) carries both;
+     - if it throws any other exception (an own-store write failure of the run row): the executor attempts **one** `end(failed, own-store-failure)` (accepted by D-490). Then:
+       - it succeeds → the original exception propagates;
+       - **it loses its compare-and-set** (the run is already not `running`) → the original exception propagates, and no further transition is attempted (F12-6 (a));
+       - **it throws `ImportLockLost`** → the lock-loss rule below applies (F12-6 (b));
+       - it throws anything else → `ImportRunEndFailed` (below) carries both;
      - a lost CAS on the final end is reported (`ended: false`), as above, and is not an exception.
-     - An executor test pins each of the three cases.
+     - **A lock lost during any `end(failed)` attempt (F12-6 (b)):** the executor throws a new **`ImportLockLost`** whose message records that the lock was lost while recording a failure, and whose `getPrevious()` is the **original** exception. A lost lock is therefore never reported as an ordinary store failure or wrapped in `ImportRunEndFailed`, the original is kept, and no further transition is attempted. (`ImportLockLost` is Organisation's own `RuntimeException` in `Ports/`, so this needs no new type.)
+     - Executor tests pin each case: the final end's lock loss, its other failure with the second attempt succeeding, losing its CAS, losing the lock, or throwing otherwise.
    - **Any other failing exception:** the executor attempts `end(failed, <reason>)`. Then:
      - if the end succeeds or reports a lost CAS, the **original exception propagates unchanged**;
      - if the end itself throws, the executor throws **`ImportRunEndFailed`** (a new Application exception, `RuntimeException`), whose `getPrevious()` is the **original** exception and whose readonly `endFailure` property is the secondary one. PHP cannot attach a `previous` to an existing exception, so this named wrapper is how both are kept, and neither is ever swallowed.
@@ -278,8 +286,8 @@ The analysis put to the Principal follows, kept for the record:
   | 4 | **`not-yet-attempted`** | no result and no intent |
 
   - **Why outcome-unknown comes first:** a kept intent newer than the latest result means a send may have happened after that result. The example from the check: the latest result is `waiting(authority-date)` from a released intent I1, and a kept intent I2 has no result after a crash. That row is `outcome-unknown`, not `waiting`.
-  - **Every result written at step c or later carries its `intent_id` (F11-2):** `recorded`, `already-recorded`, `held`, the refusals, and **every waiting result at step c** (transient, `concurrent_modification`, `record_time_unavailable`, `authority-date`, `authority-boundary`). Results at steps a and b, and `changed-since-attestation`, carry none, because no intent exists for them yet.
-  - **Tests in slice 5.5:** each state, plus the overlap case above (a waiting result for I1 and a kept I2 without a result → `outcome-unknown`).
+  - **Every result written at step c or later carries its `intent_id` (F11-2):** `recorded`, `already-recorded`, `held`, the refusals, and **every waiting result at step c** (transient, `concurrent_modification`, `record_time_unavailable`, `authority-date`, `authority-boundary`). **Results at steps a and b, and `changed-since-attestation`, carry no `intent_id`, even when a kept intent exists (F12-1).** By precedence 1, such a row stays `outcome-unknown` while its kept intent has no referencing result.
+  - **Tests in slice 5.5:** each state, plus the overlap case above (a waiting result for I1 and a kept I2 without a result → `outcome-unknown`), **and the F12-1 case** (a kept intent, then a later run's waiting result at step a or b with no `intent_id` → `outcome-unknown`).
 - **S4R-12:** run-level importer and citation are not shown; `ImportRunRecord` and `runs()` are **unchanged**. Per-row citation comes from intents, which Step 5 owns. A later read need would be a further, disclosed contract change.
 - **Truthfulness:** a waiting row is never counted as recorded, and a run with waiting rows is never shown as `completed`.
 - **D-486 O-4:** the report's text for a run refused `conflicting-attestations` reads "the cited part is absent from the package's attestation list, or the package's attestations disagree". It does not call this a genuine conflict. **No new reason code:** the stored value is Step 4's accepted contract.
@@ -318,9 +326,9 @@ Domain enums, each pinned by a `cases()` test with its count, so that adding a v
   | `attestation-contradicts-pre-check` | `not_authorised` + `no-such-attestation` / `attestation-does-not-match` / `competence-not-established` |
   | `unlisted-answer` | any S-3, Identity or S-4 outcome, refusal or authority string not in the tables (S5V-6) |
   | `own-store-failure` | any own-store read or write failed, including the holdings re-validation read and the final `end` write (F11-3, F11-6) |
-  | `unexpected-exception` | any other non-transient exception in an external call (S5V-1) |
+  | `unexpected-exception` | any other non-transient exception (S5V-1), **including one raised inside the import executor's own code**, e.g. a Domain `RowIntent` constructor refusing a value or a programming error (F12-4) |
 
-  **Every reachable failure has a value (F11-3):** a lost lock has none, because no transition follows it (§C.2 item 6). A transient error in an external call is a waiting row, not a run failure.
+  **Every reachable failure has a value (F11-3):** a lost lock has none, because no transition follows it (§C.2 item 6). A transient error in an external call is a waiting row, not a run failure. Every other failure maps to `own-store-failure` (any own-store read or write) or `unexpected-exception` (anything else, including the executor's own code).
 
 These names are design detail inside the parent's tables. They add no business rule. **The mapping is many-to-one, not one-to-one (F11-4):** every parent §6.2 row, and every S5V-1/S5V-6 case, maps to **exactly one** value, but one value can cover several rows. For example, `integrity` covers about 14 parent rows, and `person-store-unavailable` covers S-3's `store-unavailable` at a and b plus an allow-listed database error in an S-3 call.
 
@@ -341,7 +349,7 @@ A new organisation-database migration: `2026_12_04_500600_create_organisation_im
   - freezing is `INSERT … ON CONFLICT DO NOTHING` followed by a re-read, so the first writer wins (parent §6.2);
   - **a trigger** makes every column immutable except `released_at` going from null to a value once; DELETE and TRUNCATE are refused (precedent `org_import_recorded_once()`, the 500400 run rules).
 - **`org_import_row_results`:**
-  - **append-only**: (organisation_id, package, row_id, seq, run_id, kind, result, reason, entry, intent_id, recorded_at); `result` is the §C.7 value, and `reason` keeps S-4's refusal or authority string where one exists (no personal data; constrained by the CHECK below);
+  - **append-only**: (organisation_id, package, row_id, seq, run_id, kind, result, reason, entry, intent_id, recorded_at); `result` is the §C.7 value, and `reason` keeps the refusal or outcome string the step returned where one exists: S-4's refusal and authority strings, and S-3's and Identity's outcome strings (no personal data; constrained by the CHECK below; F12-7);
   - the latest result per row is the highest `seq`;
   - the trigger refuses UPDATE, DELETE and TRUNCATE.
 
@@ -389,7 +397,7 @@ It has a Postgres implementation and a routed wrapper, following the precedents 
 - **Refusal by S-4:** the intent is released **together with** its result in one `protect` (S5R-7), and the row waits or ends final per the table. The next run freezes a fresh intent with that run's day (§C.3).
 - **Exception:**
   - transient (allow-list), in an external call → the row waits; the lock is proven again before the next external call (S5R-6); the run continues;
-  - an own-store write failure → run `failed (own-store-failure)` (S5R-6);
+  - an own-store **read or write** failure, **including the final `end`** → run `failed (own-store-failure)`, as §C.2 items 5 and 6 define (S5R-6; F12-5);
   - `ImportLockLost` → propagated, with no `end` attempt (S5R-5);
   - any other → `end(failed, reason)` attempted, then the original propagates, or `ImportRunEndFailed` if the end itself throws (§C.2).
 - **Lock lost mid-run:** `protect` throws `ImportLockLost`, which propagates; nothing further is written. A later run marks this one `interrupted`.
@@ -434,7 +442,10 @@ The parent §6.2 tables and §7 are **adopted unchanged**. Step 5 adds only:
   - **S5R-3:** a row with a kept intent that re-validation would no longer find Importable is resent, never reclassified;
   - **S5R-6, F11-3:** an own-store write failure (c0, d, the release) **or read failure** (`keptIntent`, `latestResults`, the re-read after `freeze`, the holdings read) → `failed (own-store-failure)`, even when the classifier says transient;
   - **F11-6:** the final `end(completed)` throwing `ImportLockLost` → no further transition; throwing anything else → one `end(failed, own-store-failure)`, then the original or `ImportRunEndFailed`; a lost CAS → `ended: false`;
-  - **F11-9:** a row already final is not re-judged by re-validation; after a transient error, the lock proof runs before the next external call, and a failed proof stops all further S-3/S-4 calls;
+  - **F11-9:** a row already final is not re-judged by re-validation;
+  - **S5R-6 (relabelled, F12-8):** after a transient error, the lock proof runs before the next external call, and a failed proof stops all further S-3/S-4 calls;
+  - **F12-4:** an exception raised inside the executor's own code → `failed (unexpected-exception)`;
+  - **F12-6:** the second `end(failed)` losing its CAS → the original propagates; any `end(failed)` attempt losing the lock → `ImportLockLost` with the original as `previous`, never `ImportRunEndFailed`;
   - **S5R-5:** `ImportLockLost` → no `end` attempt; a failing `end(failed)` → `ImportRunEndFailed` with previous = the original and `endFailure` = the secondary; a lost CAS → `ended: false`;
   - **S5R-13:** step b `invalid-input` → `failed (integrity)`;
   - **S5R-7:** an S-4 refusal writes the release and the result together (a fake store that fails the second write leaves neither).
@@ -524,7 +535,7 @@ Approval of this plan authorises no slice. All production paths are under `app/C
 | **5.1** | row store and migration 500600 | — / S5G-5, S5G-7, S5G-8, S5G-9 | **new:** `Domain/Import/{RowIntent, RowResult, RowWaitingReason, RunFailureReason}`, `Application/Import/Ports/ImportRowStore`, `Infrastructure/Import/{PostgresImportRowStore, RoutedImportRowStore}`, `Infrastructure/Database/OrganisationMigrations/2026_12_0x_500600_create_organisation_import_rows.php`; **edited:** `Infrastructure/OrganisationServiceProvider` | **new:** `tests/Unit/Contexts/Organisation/Import/{RowIntentTest, RowReasonSetsTest}`, `tests/Feature/Contexts/Organisation/Import/PostgresImportRowStoreTest`; **run:** `tests/Architecture/OrganisationMigrationSetTest` | the §D constraints and triggers proven on PostgreSQL; forward-only |
 | **5.2** | recorder | 5.1 / S5G-1, S5G-4 | **new:** `Application/Import/Ports/{AttestedMembershipRecorder, RecorderAnswer}`, `Infrastructure/Import/MembershipAttestedMembershipRecorder`; **edited:** `OrganisationServiceProvider` (binding) | **new:** `tests/Unit/Contexts/Organisation/Import/MembershipAttestedMembershipRecorderTest`, `tests/Feature/Contexts/Organisation/Import/MembershipAttestedMembershipRecorderPostgresTest`; **edited:** `tests/Architecture/baselines/published-language.json` (+5), `tests/Architecture/MembershipAttestedRecordingCallerTest` (admits the adapter) | translation exhaustive; `RefusalReason` strings pinned; day round trip; fingerprint stability; routed S-4 and real C-2 on PostgreSQL; ratchet green; no transaction around S-4 |
 | **5.3** | executor | 5.1, 5.2 / S5G-2, S5G-6 | **new:** `Application/Import/{ImportRowExecutor, ImportRunEndFailed}` | **new:** `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest`; **edited:** `tests/Architecture/OrganisationPersonRecordCallerTest` (admits the executor), `tests/Architecture/OrganisationImportCallerTest` (the S5G-6 one-consumer tripwire, excluding the adapter and the provider binding), `tests/Architecture/OrganisationImportBoundaryTest` (the executor names no Identity type) | every mapping row with a count pin; crash windows (a)–(d); a later day; S5R-3, S5R-5, S5R-6, S5R-13; faults |
-| **5.4** | handover and result | 5.3 / S5G-3 | **new:** `Application/Import/ImportExecutionResult`; **edited:** `Application/Import/ExecuteAttestedImportHandler`, `Application/Import/PreCheckResult` (the `stored` value of a pass; docblock :19-20 and the `passed()` signature), `OrganisationServiceProvider` (binding) | **edited:** `tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest` (2 rewritten tests and 1 unchanged body, §C.1; the helpers :26, :127-131, :134, §B), `tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest` (2 named tests, §C.1; the helpers :14, :62, :93, :159, :233, §B; plus the end-to-end pass and the waiting path, **without the report**) | G3 superseded explicitly (Q-A); release in the call result only; the other 16 + 11 Step 4 test bodies unchanged |
+| **5.4** | handover and result | 5.3 / S5G-3 | **new:** `Application/Import/ImportExecutionResult`; **edited:** `Application/Import/ExecuteAttestedImportHandler`, `Application/Import/PreCheckResult` (the `stored` value of a pass; docblock :19-20 and the `passed()` signature), `OrganisationServiceProvider` (binding) | **edited:** `tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest` (2 rewritten tests and 1 unchanged body, §C.1; the helpers :26, :127-131, :134, §B), `tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest` (2 named tests, §C.1; the helpers :14, :62, :93, :159, :233, §B; plus the end-to-end pass and the waiting path, **without the report**) | G3 superseded explicitly (Q-A); release in the call result only; the other 16 + 11 Step 4 test bodies unchanged except the closure return types at PostgreSQL :159 and :233 (§B, F12-2) |
 | **5.5** | report | 5.1, 5.4 / — | **new:** `Application/Import/ImportReport` (and its answer types) | **new:** `tests/Unit/Contexts/Organisation/Import/ImportReportTest`, `tests/Feature/Contexts/Organisation/Import/ImportReportPostgresTest` | the four report states (S5R-4); citation through `intent_id`; O-4 wording; no personal data; reproducible from records |
 | **5.6** | Step 5 close-out | 5.1–5.5 | none expected | none new | regression by name; fault audit with full hashes; evidence; guide 12; records. **States explicitly that it implies nothing about Steps 6–9, S-5's acceptance, merge or production use.** Then the **review of Step 5 as a whole** (S5G-9) |
 
@@ -567,14 +578,14 @@ Every recommendation below was accepted. The "Decision" column records D-489.
 - **Q-A:** G3 superseded for Step 5; its two named assertions (unit :273-279, PostgreSQL :104-111) are rewritten in 5.4. The other Step 4 test and helper edits fall under **S5G-7**, as the Principal decided on 2026-12-03 (F11-8).
 - **Q-B:** D-486 O-2 closed as historical; not rewritten.
 - **Q-C:** the review report is committed (`f26c26271`).
-- **Q-D:** this Rev 1.1, text only.
-- **Q-E:** D-489 (`212daa2bf`) and this Rev 1.1 are committed.
+- **Q-D:** Rev 1.1, text only (F12-8).
+- **Q-E:** D-489 (`212daa2bf`) and Rev 1.1 are committed.
 
 **Stop conditions (parent §11, plus):**
 - S-4's fingerprint is not stable across runs for a kept intent;
 - the fixture cannot make the real C-2 check answer Authorised;
 - **the harness cannot hold the routed Membership ledger** (S5G-4, S5R-10);
-- a Step 4 test beyond the four named in §C.1 would need to change;
+- a Step 4 test or helper edit beyond the tests and helper edits named in §B and §C.1 would be needed (F12-3);
 - a Membership, Governance or Identity production change becomes necessary;
 - a path outside §H is needed;
 - migration 500600's PostgreSQL behaviour contradicts §D;
@@ -592,7 +603,7 @@ Every recommendation below was accepted. The "Decision" column records D-489.
 | a transaction around S-3 or S-4 | the design and its planted fault |
 | the mapping tables' size | per-row pinned tests; a count pin |
 | personal data in outputs | synthetic `.test` only; the report and logs carry no name or e-mail |
-| superseding accepted Step 4 evidence (G3) silently | D-489 Q-A; the four tests named; any further edit is a stop condition |
+| superseding accepted Step 4 evidence (G3) silently | D-489 Q-A; the tests and helper edits named in §B and §C.1 (F12-3); any further edit is a stop condition |
 | the first PostgreSQL run of the container-resolved S-4 handler with the real C-2 binding (the routed repository has run before, PBDIGIT-429) | the S5G-4 stop condition; 5.2 PostgreSQL tests |
 | a lockless continuation after a transient error | the lock proof before the next external call (S5R-6) |
 | an uncertain row reported as recorded or not | the `outcome-unknown` state (S5R-4) |
@@ -647,13 +658,16 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Rev 1.1: S5R-1 … S5R-16 answered (§M) (`b4754f0cb`)
 - [x] Focused check of Rev 1.1: ACCEPT WITH CORRECTIONS (`41f8ff71e`)
 - [x] The Principal: Rev 1.2 authorised; the extra Step 4 edits under S5G-7 (2026-12-03)
-- [x] Rev 1.2 (this): F11-1 … F11-10 answered (§N)
-- [ ] A fresh, focused check of Rev 1.2
+- [x] Rev 1.2: F11-1 … F11-10 answered (§N) (`a6e2a754b`)
+- [x] Focused check of Rev 1.2: ACCEPT WITH CORRECTIONS
+- [x] D-490: Rev 1.3 authorised; the broader outcome-unknown trigger and the one `end(failed)` attempt accepted
+- [x] Rev 1.3 (this): F12-1 … F12-8 answered (§O)
+- [ ] A fresh, focused check of Rev 1.3
 - [ ] The Principal approves the plan
 - [ ] Slices 5.1–5.6: **NOT authorised** (each needs its own go)
 
 ## Next actions
-1. **Session A:** commissions a fresh, read-only focused check of Rev 1.2 against §N and §M (the Principal's instruction of 2026-12-03); the report is saved, not committed.
+1. **Session A:** commissions a fresh, read-only focused check of Rev 1.3 against §O, §N and §M (the Principal's instruction of 2026-12-03); the report is saved, not committed.
 2. **The Principal:** reviews it, approves the plan or asks for corrections, and separately gives slice 5.1 its go.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
@@ -697,4 +711,19 @@ No R3 path. Reclassify if the paths change materially.
 | F11-10 | OBS | off-by-one citation | `:90` for the insert | §B, §G Fixture | — | **closed** |
 
 "Closed" means closed in the plan text. Every "condition" stays open until the named slice's evidence and its independent review show it met. **Nothing here claims PostgreSQL behaviour or implementation correctness has been demonstrated.**
+
+## O. Traceability of the focused check of Rev 1.2 (F12-1 … F12-8)
+
+| Id | Class | Finding (short) | Disposition (D-490) | Where in Rev 1.3 | Verification required | Status |
+|---|---|---|---|---|---|---|
+| F12-1 | MINOR | a kept-intent row can wait at a/b and stay outcome-unknown after a normal run | the broader trigger accepted; the two statements corrected; a 5.5 test added | §C.2 item 6, §C.6 | slice 5.5 report test | **condition**, met at 5.5 |
+| F12-2 | MINOR | `:159` and `:233` are inside test bodies | stated as body edits | §B, §H 5.4 | slice 5.4 diff | **closed** in the plan |
+| F12-3 | MINOR | "four" tests | replaced by "the tests and helper edits named in §B and §C.1" | §J stop conditions, risk table | — | **closed** |
+| F12-4 | MINOR | no value for executor-internal failures | `unexpected-exception` restored to any other non-transient exception, including the executor's own code | §C.7, §G | executor test | **condition**, met at 5.3 |
+| F12-5 | MINOR | §E mentioned only writes | own-store reads and writes, including the final `end` | §E | — | **closed** |
+| F12-6 | OBS | the second `end(failed)`: lost CAS; lock loss | lost CAS → the original propagates; lock loss → `ImportLockLost` with the original as `previous`, never `ImportRunEndFailed`; no further transition | §C.2 item 6, §G | executor tests | **condition**, met at 5.3 |
+| F12-7 | OBS | `reason` sources named differently | aligned: S-4, S-3 and Identity strings | §D | — | **closed** |
+| F12-8 | OBS | "this Rev 1.1"; a mislabelled clause; D-490 | corrected; the clause relabelled S5R-6; D-490 recorded | §J, §G, header | — | **closed** |
+
+"Closed" means closed in the plan text. **Nothing here claims PostgreSQL behaviour or implementation correctness has been demonstrated.**
 
