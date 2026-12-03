@@ -1,6 +1,6 @@
 # Consolidation brief template (fixed; maintained by the Governance Engineer)
 
-*Applies under Rulebook v1.5 (approved 2026-12-01T22:57:21Z); rulebook section numbers unchanged; reviewer duties per the amended `REVIEWER-INSTRUCTIONS.md`.*
+*Applies under Rulebook v1.6 (approved 2026-12-03T11:33:15Z; from its activation, first span S0685); rulebook section numbers unchanged; reviewer duties per the synchronised `REVIEWER-INSTRUCTIONS.md`.*
 
 | Field | Value |
 |---|---|
@@ -27,9 +27,10 @@
 ### 1.2 Before any reviewer starts
 
 1. Fill in `SCOPE.md` (§2), copy `REVIEWER-NOTE.md` (§3), write each commission (§4) and the integration commission (§5).
-   Check every brief against `03-methodology/RULEBOOK-v1.5.md` (which carries the working instructions since 2026-12-01; the former index is history) and cite it in `SCOPE.md`.
+   Check every brief against `03-methodology/RULEBOOK-v1.6.md` (in force from its activation; v1.5 and the former index are history) and cite it in `SCOPE.md`.
 2. Check the **coverage plan** (§2.6): every section in scope is read in full by at least one named reviewer. If one reviewer cannot cover a long chapter, plan a split commission now, not after the review (S0200: Ch. 8, about 4,100 lines, was read in full by neither A nor B, and needed reviewer C).
 3. Commit the briefs with a neutral subject, and report the commit to the Principal for the Governance Engineer.
+   **Settlement plan** (Rulebook v1.6 §6.5 control 2): name one **settlement verifier per stage-2 Part** in your settlement plan. The Governance Engineer commissions each from §7, confirms its access and evidence, and never verifies itself.
 4. **Test consolidation** (every second): reviewers start only after the Governance Engineer has seen the briefs (the Governance Engineer prepares the copy anyway). **Other consolidations:** reviewers may start at once; the Governance Engineer checks the briefs afterwards, and any defect found is corrected in the next brief.
 
 ### 1.3 The Governance Engineer's check of a brief
@@ -132,6 +133,9 @@ The frozen copy `BOOK-UNDER-REVIEW/` only. You may read any part of the copy tha
 5. **R3** for each correction you propose; give each inbound line a disposition.
 6. **Chapter summaries** (when SCOPE §2.1 lists them) for the chapters of your sections: each summary line against the settled sections it cites. Defects: a claim no section makes, a wrong section number or label, a result stated more strongly or more widely than its section, a settled change missing. The section wins; a summary is never evidence.
 
+7. **Summary lines and perspective claims** (REVIEWER-INSTRUCTIONS step 2): the Part B hand review covers the chapter-summary and block-summary lines that restate a qualified claim in your sections; a perspective claim (a result "verified" or "proved" by the Professor's own perspective or checks) is a finding.
+8. **Each finding** gets its **found under** (the duty or check under which you found it) and its **class** (by the Rulebook §10 class codes), as REVIEWER-INSTRUCTIONS Report item 2 says.
+
 Nothing outside your sections is in scope; note out-of-scope observations as one line each. If you cannot cover something, say so rather than skimming it.
 
 ## Rules (the Principal)
@@ -140,7 +144,7 @@ Nothing outside your sections is in scope; note out-of-scope observations as one
 - Edit nothing in the repository. No corpus or book text to any outside service. Do not reproduce any private person's name or any outside author's name.
 
 ## Report
-- Tables: findings (ID · section · finding · severity: critical / high / normal · evidence · correction · R3 lines · resolved when); concept verdicts (ID · verdict · reason); coverage (item · status · home); R2 (word · judgement); coverage of sections (read in full / not).
+- Tables: findings (ID · section · finding · severity: critical / high / normal · found under · class · evidence · correction · R3 lines · resolved when); concept verdicts (ID · verdict · reason); coverage (item · status · home); R2 (word · judgement); coverage of sections (read in full / not).
 - A summary of at most 15 lines, and one line on process independence.
 - End with every file you opened and every command and search you ran (REVIEWER-NOTE item 7).
 - Deliver it once, beginning "CONSOLIDATION <Sfirst>–<Slast>: REPORT <X>".
@@ -167,12 +171,15 @@ Nothing outside your sections is in scope; note out-of-scope observations as one
 6. **Coverage:** list any section in scope that no reviewer read in full, and the concepts left without a verdict. Do not fill the gap.
 7. **Access deviations** *(when any reviewer disclosed one; otherwise omit this item)*: disclosed by the reviewers; weigh them, do not re-run them: <each deviation, by reviewer, from the reports' file lists and the Professor's access notes>. Check a sample of the findings of any reviewer who read outside the copy on the copy, and say whether any rests on such a read.
 8. **Decisions in scope** *(when the scope includes the Principal's decisions; otherwise omit this item)*: the decision record's text for each, quoted: <quotations, with the addendum's date>. Against this text, say for each finding about them what the record decides, what the copy treats as decided beyond it, and what therefore needs a question to the Principal (state it in one sentence, with the options), rather than an edit.
+9. **Coverage dispositions:** dispose of **every** coverage row any reader marked **MISSING or DISTORTED**: a finding, or JUSTIFIABLY EXCLUDED with its reason; a row one reader marked and the other did not is never dropped for that reason (REVIEWER-INSTRUCTIONS, integration review).
+10. **Coding, as first coder:** code every confirmed finding of the scope by Rulebook §10, the reconstruction-miss class with its locus included, with a reason for each code (REVIEWER-INSTRUCTIONS, Coding findings). Your codes stand after your report.
+11. **Developments:** one line: were the developments reported in the span confirmed, contested or unreviewed? Then list the open development candidates in scope by their IDs, and the gaps found in review (the development agenda).
 
 ## Rules (the Principal)
 <the three lines of §4's "Rules (the Principal)", copied verbatim>
 
 ## Report
-- Tables: findings (ID(s) · verdict · severity · chapter · evidence · correction); R3 (correction · inbound line · disposition); conflicts (pair · resolution · reason); rotated-chapter defects; coverage gaps.
+- Tables: findings (ID(s) · verdict · severity · chapter · evidence · correction); R3 (correction · inbound line · disposition); conflicts (pair · resolution · reason); rotated-chapter defects; coverage gaps; the coverage-disposition table (reader · row · mark · disposition · reason); the coding table (finding ID · each field's code · reason).
 - A summary of at most 10 lines, and one line on process independence.
 - End with every file you opened and every command and search you ran.
 - Deliver it once, beginning "CONSOLIDATION <Sfirst>–<Slast>: INTEGRATION REPORT".
@@ -192,3 +199,27 @@ Nothing outside your sections is in scope; note out-of-scope observations as one
 | 2026-11-03 | REVIEWER-NOTE item 4: `02-FILES.jsonl` added to "Do not open" (it names 58 non-allowed sources with summaries) | Principal, 2026-11-03 (sent with the ten-source trial line); access record entry of 2026-11-03 |
 | 2026-11-03 | §1.2 item 1: briefs checked against and citing `WORKING-INSTRUCTIONS-IN-FORCE.md` | Principal, 2026-11-03 ("approve", the index of working instructions) |
 | 2026-12-02 | §1.2 item 1: briefs checked against `RULEBOOK-v1.5.md`; the index is history | Rulebook v1.5 approval, decision record 2026-12-01T22:57:21Z |
+| 2026-12-03 | Rulebook v1.6 synchronisation (T-1 to T-9 of `RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv`): status line and §1.2 item 1 to `RULEBOOK-v1.6.md`; one settlement verifier per stage-2 Part (§1.2); commission tasks 7–8 and the columns found under and class; integration tasks 9–11 (coverage dispositions, first coding, developments) and their tables; the X-2 and X-3 tasks gone with the reviewer instructions; new §7 settlement-verifier commission | Rulebook v1.6 approval and synchronisation authorisation, decision record 2026-12-03T11:33:15Z |
+
+---
+
+## 7. Settlement-verifier commission (fixed form; the Governance Engineer commissions one per settlement position)
+
+```markdown
+# Consolidation <Sfirst>–<Slast>: settlement verifier, <stage-2 Part or settlement position> (commission)
+
+*<date>. Rulebook v1.6 §6.5 control 2. Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md`, section Settlement verification. Commissioned by the Governance Engineer, who confirms your access and evidence and does not verify.*
+
+## Independence
+You are not the editor, not the author of any wording you verify, and not a reviewer of the scope being settled. If any of these is not true, say so and stop.
+
+## Files you may open: only these
+<the change record of the settlement> · <for each edit: its source passage and its home claim, whole> · <the rejected findings and other non-edit dispositions> · <every R3 location>. Nothing in `00-access/`; no git history.
+
+## Task
+Each edit: faithful / faithful in part / not faithful, with the phrase read and a counter-evidence search whose limit you state. Each non-edit disposition: supported / not supported. Each R3 location read or disposed of with a reason. You judge fidelity, never the finding.
+
+## Report
+- Table: edit · source or home read · judgement · phrase · counter-evidence search · reason; and the dispositions table.
+- End with every file you opened and every search you ran. Deliver it once; it is saved verbatim with its sha256.
+```
