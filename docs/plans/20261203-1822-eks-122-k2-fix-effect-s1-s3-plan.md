@@ -49,6 +49,18 @@ Review: `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md` 
 - **F7 (S4/S6 contract; Principal decision 2026-12-03, recorded late; the focused verification found it unrecorded):** `content_facts` uses `git hash-object --path`, which applies the checkout's configured clean filters and can therefore run external programs. Before S4/S6, establish whether that can happen in any checkout and keep it out of the diagnostic boundary. Recording this changes no code.
 - **F3 (S5 contract):** S5 must compare the policy's required checkout set with the observed identities and report every required checkout that is missing or unresolved before any aggregate result; a policy uuid held under another checkout id is a conflict.
 
+## Acceptance and follow-up (the Principal, 2026-12-03)
+**Decisions:** "accept S1–S3, authorise the follow-up and save it."
+- **S1–S3 ACCEPTED**, limited to the implemented and verified S1–S3 behaviour. **Not established:** that any fix is in effect in any of the eight checkouts (none has an identity); carrier-policy compliance; S4, S5, S6; F7; verification by a different model or a human (both reviews were fresh-context agents on the same model).
+- **Focused verification saved verbatim:** `docs/eks/evaluation/20261203-2046-eks-122-correction-slice-focused-verification.md` (ACCEPTABLE WITH CONDITIONS).
+- **Follow-up (authorised, test-first):** RED `872f686a4` (5 failed, 62 passed: `version: True` and `1.0` accepted in declarations and policy; `{"EKS-2": {}}` and an entry with both lists empty accepted) → GREEN `488cc8240` (67/67; 779/779 `engineering_path`; 148/148 hooks). Guide C1: `requirement_of` listed; "a typo can never drop an obligation" narrowed to keys; checkout ids stated as unpatterned.
+- **S4 contract (recorded):**
+  - **C2:** `witness_valid` may be set only for a witness that is qualified and whose source `verify_witness_sources` has verified at its pinned commit; S1–S3 establish neither (the F9 guarantee rests on this).
+  - **Stage order:** "loaded from outside the copy" and timeout must be decided before "absent required" and "broken required", so that a run which loaded code from elsewhere can never yield a behavioural counterexample. Today's order (guide, "How it works" §1) ranks them after; S4 changes it test-first.
+  - **F7:** see the correction-slice section.
+- **S5 contract (recorded):** **C3:** an identity record that carries a policy uuid under another checkout id (including `"main\n"`) must not resolve `OK`/`NO_REQUIREMENT`; checkout ids get a format rule; together with F3 (required-but-unobserved checkouts reported before any aggregate).
+- **Not authorised:** S4–S6, identity provisioning, carrier policy, sandbox probes.
+
 ## Risks
 - Witness hermeticity (R-2) is declared, not detected, in S2.
 - S1–S3 alone always yield effect UNDETERMINED for required checkouts (no witnesses run until S4): honest, not useful yet.

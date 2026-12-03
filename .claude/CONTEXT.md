@@ -138,7 +138,12 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-03 late, EKS gap review): EKS-122 independent review ACCEPTABLE WITH CONDITIONS (saved); S1–S3 accepted with conditions; review corrections F1/F2/F4/F5/F6/F8 IMPLEMENTED (774/774, 148/148); awaiting verification and final acceptance; S4–S6 NOT authorised (CURRENT for EKS gap review)
+## 📍 UPDATE (2026-12-03 night, EKS gap review): **EKS-122 S1–S3 ACCEPTED by the Principal** (limited to verified S1–S3 behaviour; no fix shown in effect in any checkout); focused verification saved; follow-up done (RED `872f686a4` → GREEN `488cc8240`, 779/779, 148/148); S4–S6 NOT authorised; next: K-1 (CURRENT for EKS gap review)
+- **Records:** verification `docs/eks/evaluation/20261203-2046-eks-122-correction-slice-focused-verification.md`; plan section "Acceptance and follow-up" (C2, C3, stage order in the S4/S5 contracts; F7 in S4/S6).
+- **Main chain, corrected:** EKS-73 (retrospective replay) is CLOSED, "no further retrospective replay; no prospective card trial", so no new replay. The proposed next proof is an **automatic briefing-selection check** on one Membership task not used to build the pilot package (not PBDIGIT-415), expected set fixed beforehand by the Principal; it needs K-1 first and separate authorisation. EKS-123 (empty-PKS start) recorded, research only.
+- **Next (Principal):** K-1, reading I1 / I2 / I3 of the Organisation decision record's authority, plus two ambiguities (does D-173's "through D-172" cover the rows; does D-106 still bind D-25). Then the selection-check case and protocol; then briefing → outcome link; GR-18 / SD-1.
+
+## 📍 UPDATE (2026-12-03 late, EKS gap review): EKS-122 independent review ACCEPTABLE WITH CONDITIONS (saved); S1–S3 accepted with conditions; review corrections IMPLEMENTED (774/774, 148/148) (superseded by the entry above)
 - **Review:** `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`. Corrections RED `6de65a79e` → GREEN `c1c6732b6`. F9 kept; F3 in the S5 contract.
 - **Next (Principal):** verify the corrections (the same fresh-context reviewer, focused) and accept S1–S3; then carrier policy, policy location, identity provisioning, sandbox probes (S4). Then the main chain: supply (K-1), consumption → existing outcome observer.
 

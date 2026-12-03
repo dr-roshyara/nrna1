@@ -8,13 +8,13 @@
 | Is what runs the accepted implementation? | `Provenance`: `ACCEPTED_IMPLEMENTATION` / `UNCOMMITTED_IMPLEMENTATION` / `UNKNOWN_PROVENANCE` | observation |
 | Must this checkout carry it, and does it? | `Verdict`: `COMPLIANT` / `VIOLATION` / `UNKNOWN` / `NO_REQUIREMENT` / `EXCLUDED` | judgement against the Principal's carrier policy |
 
-**Status.** S1–S3 are implemented: the pure model, declaration validation, and read-only checkout facts. **No witness runs yet** (S4, the sandbox runner, is not authorised), so a required fix is always `UNDETERMINED` and its verdict `UNKNOWN`. That is the honest result, not a defect. There is no command yet (S5).
+**Status.** S1–S3 are implemented and accepted by the Principal (2026-12-03; acceptance limited to the verified S1–S3 behaviour): the pure model, declaration validation, and read-only checkout facts. **No witness runs yet** (S4, the sandbox runner, is not authorised), so a required fix is always `UNDETERMINED` and its verdict `UNKNOWN`. That is the honest result, not a defect. There is no command yet (S5).
 
 ## Where it fits
 
 | Layer | File | Contents |
 |---|---|---|
-| domain | `scripts/knowledgeos/governance/engineering_path/domain/fix_effect.py` | the enums, the facts (`WitnessObservation`, `ContentEvidence`, `ObservedCheckout`, `IdentityRecord`, `CarrierPolicy`) and the pure functions `classify_witness`, `effect_of`, `provenance_of`, `resolve_identities`, `requirement_for`, `should_run_witnesses`, `verdict` |
+| domain | `scripts/knowledgeos/governance/engineering_path/domain/fix_effect.py` | the enums, the facts (`WitnessObservation`, `ContentEvidence`, `ObservedCheckout`, `IdentityRecord`, `CarrierPolicy`) and the pure functions `classify_witness`, `effect_of`, `provenance_of`, `resolve_identities`, `requirement_for`, `requirement_of`, `should_run_witnesses`, `verdict` |
 | domain | `domain/fix_declarations.py` | `FixDefinition`, `WitnessDefinition` (versioned), `parse_fix_declarations`, `parse_carrier_policy` (reject, never repair) |
 | application | `application/fix_effect.py` | `verify_witness_sources` (git content at the pinned commit), `check_policy_against`, `parse_identity_record`, `assess` |
 | adapter | `adapters/checkout_facts.py` | `list_worktrees`, `observe_checkouts`, `content_facts`, `fingerprint` (all read-only) |
@@ -90,7 +90,7 @@ rows = assess(decls, policy, observed, content)          # effects omitted until
 
 ## Testing
 
-`python3 -m pytest scripts/knowledgeos/governance/engineering_path/tests -q` (774 tests after the review corrections).
+`python3 -m pytest scripts/knowledgeos/governance/engineering_path/tests -q` (779 tests after the follow-up).
 
 - `test_fix_effect_domain.py`: all 192 combinations of identity (4) × requirement (4) × effect (4) × provenance (3), checked against an **independent oracle** written as one defining formula per verdict (not the production if-chain), plus "unknown never becomes compliant".
 - `test_fix_effect_declarations.py`: one rejection test per rule; every problem listed; versioning; source verification with fake git reads.
@@ -100,9 +100,9 @@ rows = assess(decls, policy, observed, content)          # effects omitted until
 
 - **For the main checkout, its own git directory is the common directory.** A tool that read identity via `--git-common-dir` would make every linked worktree look like main. Always use `--git-path`.
 - **Inherited `GIT_*` variables are dropped** from every adapter git call (inside a git hook, `GIT_DIR` would make every checkout read main's identity). Do not bypass `_git` (review F5).
-- **Declarations and the policy accept only known keys** at every level; a misspelled key such as `requried` is rejected with its path, so a typo can never drop an obligation (review F2). Identifiers are anchored `\A…\Z`: a trailing newline is invalid (review F6).
+- **Declarations and the policy accept only known keys** at every level; a misspelled key such as `requried` is rejected with its path (review F2). This catches typos in **keys** only: a misspelled **fix id** or **checkout id** is not caught here. A fix id unknown to the declarations is reported by `check_policy_against` (which `assess` does not call), and an unobserved or misspelled checkout id is the S5 completeness check (F3). Fix ids, witness ids, commits, sha256 values and UUIDs are anchored `\A…\Z`, so a trailing newline is invalid (review F6); **checkout ids have no format rule yet** (S5). `version` must be the integer `1` (`True` and `1.0` are rejected), and a policy fix entry must name at least one required or excluded checkout (follow-up).
 - **Never use `git status` or `git diff` in this adapter:** they may refresh the index. `hash-object` without `-w`, `rev-parse`, `ls-files` and `for-each-ref` do not write.
 - **The full fingerprint reads every tracked and non-ignored file.** It is meant for the integrity check around a run, not for frequent use on large checkouts.
 - **Witness hermeticity is declared, not detected.** A test that reads the live repository (e.g. EKS-119's `test_t1b_live_repository_output_within_default_budget`) must not be selected as a witness.
 
-**Traceability:** EKS-122 (`docs/knowledgeos/backlog/EKS-122-k2-fix-effect-check.md`); plan `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`; commits `46caa89bd` (S1 RED), `cd6e33b75` (S1 GREEN), `268ec7d36` (S2 RED), `3e58a4d50` (S2 GREEN), `c434a48ab` (S3 RED), `7ef436339` (S3 GREEN), `c33385cc6` (refactor); independent review `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`; review corrections `6de65a79e` (RED), `c1c6732b6` (GREEN).
+**Traceability:** EKS-122 (`docs/knowledgeos/backlog/EKS-122-k2-fix-effect-check.md`); plan `docs/plans/20261203-1822-eks-122-k2-fix-effect-s1-s3-plan.md`; commits `46caa89bd` (S1 RED), `cd6e33b75` (S1 GREEN), `268ec7d36` (S2 RED), `3e58a4d50` (S2 GREEN), `c434a48ab` (S3 RED), `7ef436339` (S3 GREEN), `c33385cc6` (refactor); independent review `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md`; review corrections `6de65a79e` (RED), `c1c6732b6` (GREEN); focused verification `docs/eks/evaluation/20261203-2046-eks-122-correction-slice-focused-verification.md`; follow-up `872f686a4` (RED), `488cc8240` (GREEN). S1–S3 ACCEPTED by the Principal (2026-12-03).
