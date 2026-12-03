@@ -151,7 +151,7 @@ Each law or concept of Ch. 0 and Ch. 1 is classed by **form** (prohibition: what
 | §8.6 C6 (automation produces evidence, not standing) | kernel candidate | an instance of A1 |
 | §8.8 C1 (stored is not true; non-consultation, CON-0141) | kernel candidate | a premise of §9.8 |
 | §8.9 C2 (recusal; E_ρ(o)) | application | an assurance policy of the estate; F32, F35 |
-| §8.9 C7 (a shared contract changes only by its own act) | kernel candidate (Hyp) | the kernel/application boundary |
+| §8.9 C7 (a shared contract changes only by an act of a third authority; consolidation S0651–S0684, A-06) | kernel candidate (Hyp) | the kernel/application boundary |
 | §8.10 C2 (a true finding stays true of its time) | kernel candidate | history (§9.8) |
 | §8.10 C7 (the candidate law) | open | kernel law or estate policy (§8.10 C7) |
 | §8.11 C4 (a barred process should not record on the barred lane) | kernel candidate | record soundness (§9.8 H4) |
