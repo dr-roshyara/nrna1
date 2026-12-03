@@ -155,7 +155,10 @@ old = git("show", f"{V4_COMMIT}:./RULEBOOK-v1.6-DRAFT.md").split("\n")
 ox = [x for x in old if x.startswith(("- **X-4", "- **X-5"))]; nx = [x for x in DL if x.startswith(("- **X-4", "- **X-5"))]
 shaok = all(hashlib.sha256((M / f).read_bytes()).hexdigest() == (M / f"SHA256-{f[:-3]}.txt").read_text().split()[0]
             for f in ("RULEBOOK-v1.6-VERIFICATION-2.md", "RULEBOOK-v1.6-VERIFICATION-3.md", "RULEBOOK-v1.6-VERIFICATION-4.md"))
-ri = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "--", "RULEBOOK-v1.5.md", "REVIEWER-INSTRUCTIONS.md"], cwd=M).returncode == 0
+# Pinned at synchronisation (decision 2026-12-03T11:33:15Z): REVIEWER-INSTRUCTIONS.md is now synchronised, so its
+# "unchanged" is checked as the state at 202d2323e, the last commit before synchronisation; v1.5 stays a live check.
+ri = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "--", "RULEBOOK-v1.5.md"], cwd=M).returncode == 0
+ri = ri and subprocess.run(["git", "diff", "--quiet", "94daf9c60", "202d2323e", "--", "REVIEWER-INSTRUCTIONS.md"], cwd=M).returncode == 0
 ck("R19", removed == 18 and len(ox) == 2 and ox == nx and shaok and ri,
    f"[exact] preserved: v1.5 verbatim except the 18 declared lines ({removed}); X-4, X-5; reviewer instructions; verifications 2-4")
 # R20 the test disclosure (decision item 4) recorded; the round reported

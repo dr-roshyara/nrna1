@@ -176,7 +176,10 @@ keep = ["RULEBOOK-v1.5.md", "REVIEWER-INSTRUCTIONS.md", "RULEBOOK-v1.6-REVIEW-LA
         "RULEBOOK-v1.6-FOLLOW-UP-REVIEW-LANE.md", "RULEBOOK-v1.6-FOLLOW-UP-REVIEW-THEORY.md", "RULEBOOK-v1.6-REVIEW-RESPONSE-MATRIX.md"]
 shas = all((M / f"SHA256-{n}.txt").read_text().split()[0] == hashlib.sha256((M / f"{n}.md").read_bytes()).hexdigest()
            for n in ["RULEBOOK-v1.6-REVIEW-LANE", "RULEBOOK-v1.6-REVIEW-THEORY", "RULEBOOK-v1.6-FOLLOW-UP-REVIEW-LANE", "RULEBOOK-v1.6-FOLLOW-UP-REVIEW-THEORY"])
-ck("M33", unchanged(keep, "433ea7047") and shas, "v1.5, reviewer instructions, all four reviews and the first response matrix unchanged; sha256 match")
+# Pinned at synchronisation (decision 2026-12-03T11:33:15Z): REVIEWER-INSTRUCTIONS.md is now synchronised, so its
+# "unchanged" is checked as the state at 202d2323e, the last commit before synchronisation; v1.5 stays a live check.
+ri_pin = subprocess.run(["git", "diff", "--quiet", "433ea7047", "202d2323e", "--", "REVIEWER-INSTRUCTIONS.md"], cwd=M).returncode == 0
+ck("M33", unchanged([k for k in keep if k != "REVIEWER-INSTRUCTIONS.md"], "433ea7047") and ri_pin and shas, "v1.5, reviewer instructions, all four reviews and the first response matrix unchanged; sha256 match")
 
 for cid, ok, label in R:
     print(("PASS" if ok else "FAIL"), cid, label)

@@ -139,7 +139,8 @@ am = M / 'RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md'
 a = am.read_text(encoding='utf-8') if am.exists() else ''
 check('K29 severity boundary rule as proposed amendment text for synchronisation; REVIEWER-INSTRUCTIONS.md not edited',
       has(a, 'proposed', 'synchronisation', 'severity') and
-      subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', 'REVIEWER-INSTRUCTIONS.md'], cwd=M).returncode == 0)
+      # pinned at synchronisation (decision 2026-12-03T11:33:15Z): not edited up to 202d2323e, the last commit before it
+      subprocess.run(['git', 'diff', '--quiet', '94daf9c60', '202d2323e', '--', 'REVIEWER-INSTRUCTIONS.md'], cwd=M).returncode == 0)
 ag = (REPO / '.claude/agents/kos-lane-reviewer.md').read_text(encoding='utf-8')
 check('K30 D7: the lane reviewer may open 00-access files explicitly named in an authorised commission, nothing else there',
       'explicitly named' in ag and DEC in ag and 'Never** open `00-access/`' not in ag)

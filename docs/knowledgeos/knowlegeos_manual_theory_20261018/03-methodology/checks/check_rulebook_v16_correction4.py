@@ -190,7 +190,10 @@ ck("P16", {r[0] for r in rows} >= set(need) and all(c in ids_here for _, cs, _ i
 # P17 preserved
 shaok = all(hashlib.sha256((M / f).read_bytes()).hexdigest() == (M / f"SHA256-{f[:-3]}.txt").read_text().split()[0]
             for f in ("RULEBOOK-v1.6-VERIFICATION-2.md", "RULEBOOK-v1.6-VERIFICATION-3.md"))
-unchanged = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "--", "RULEBOOK-v1.5.md", "REVIEWER-INSTRUCTIONS.md"], cwd=M).returncode == 0
+# Pinned at synchronisation (decision 2026-12-03T11:33:15Z): REVIEWER-INSTRUCTIONS.md is now synchronised, so its
+# "unchanged" is checked as the state at 202d2323e, the last commit before synchronisation; v1.5 stays a live check.
+unchanged = subprocess.run(["git", "diff", "--quiet", "94daf9c60", "--", "RULEBOOK-v1.5.md"], cwd=M).returncode == 0
+unchanged = unchanged and subprocess.run(["git", "diff", "--quiet", "94daf9c60", "202d2323e", "--", "REVIEWER-INSTRUCTIONS.md"], cwd=M).returncode == 0
 old = subprocess.run(["git", "show", "2e5189244:./RULEBOOK-v1.6-DRAFT.md"], cwd=M, capture_output=True, text=True).stdout
 ox = [x for x in old.split("\n") if x.startswith(("- **X-4", "- **X-5"))]
 nx = [x for x in DL if x.startswith(("- **X-4", "- **X-5"))]
