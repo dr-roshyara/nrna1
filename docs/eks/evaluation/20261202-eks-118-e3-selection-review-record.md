@@ -16,25 +16,25 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 |---|---|---|---|---|---|---|
 | D-75 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTABLE** | two clauses from D-75's own row (l.670); XD-3 act, §2 (3) and C-1 … C-5 stay by reference | none |
 | D-101 | critical | yes | **CRITICAL** | **YES** | ownership and non-disclosure sentences convey the rule, including "address as supplied"; D-101 decides the owner that D-75 defers to (INV-AFF-1) | none (metadata only) |
-| D-102 | by reference | n/a | PENDING | PENDING | | |
+| D-102 | by reference | n/a | **CRITICAL** (by-reference review, 2026-12-03) | **YES** | the basis omitted three Organisation-facing constraints nothing delivers | promoted: three clauses (belonging; selection grants nothing; account creation creates no affiliation) |
 | D-103 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | the only route by which Organisation learns membership (CR-01 C1/C2) was omitted; CR-01 appeared nowhere in the package | add 'Whether, and since when, a person is a member is stated only by Membership (RAT), which Organisation consumes through the ratified CR-01 contract …' (verbatim, own row l.843) |
 | D-148 | critical | yes | **CRITICAL** | **PARTIAL → AMEND CLAUSE 1** | clause 1's "such entry" had no referent (curation defect) | clause 1 → 'The registrar records the organisation's current committees and office holders from evidence (e.g. the last congress or election minutes). Every such entry …' (verbatim, own row l.1002); clauses 2, 3 kept |
-| D-179 | by reference | n/a | PENDING | PENDING | | |
+| D-179 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis holds: covered by D-354 clause 3 | none |
 | D-233 | critical | yes | **CRITICAL** | **PARTIAL → ADD PUBLICATION SENTENCE AS CLAUSE 1** | "it" had no referent; `RoutedOrganisation` appeared nowhere in the package | new clause 1 'Platform publishes the organisation-routing contract: …' (verbatim, own row l.1629); existing clause becomes clause 2 |
 | D-239 | critical | yes | **CRITICAL** | **PARTIAL → ADD PORT CLAUSE** | production ownership needs the port to be intelligible; port clause verbatim, D-239 row l.1677 only | add 'Membership defines and owns a consumer-side port `OrganisationCalendar`' |
-| D-278 | by reference | n/a | PENDING | PENDING | | |
+| D-278 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis holds: plan approval; registrar delivered by D-148 | none |
 | D-280 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | the contract-test obligation binding S4's adapter (relied on by D-420) was omitted | add 'One contract test, run against the interim adapter and later against S4's, proves they agree; roots of two organisations never coincide.' (verbatim, own row l.1843) |
 | D-288 | critical | yes | **CRITICAL** | **YES** | the production lock, its scope and who may lift it are conveyed; lock reaffirmed by D-454 | none to the extract (metadata); gap note G-1 corrected (batch 3 proposal (b)) |
-| D-335 | by reference | n/a | PENDING | PENDING | | |
-| D-339 | by reference | n/a | PENDING | PENDING | | |
+| D-335 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis named the wrong covering items | exclusion basis corrected |
+| D-339 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis was a non-sequitur; D-233 named | exclusion basis corrected |
 | D-354 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | D-102's exclusion basis claimed coverage of 'login address is Identity's' that no extract gave | add 'Unchanged: Identity owns and verifies only the login address (D-102); … D-113 …' (verbatim, own row l.2245); residual: the D-351 consequence |
-| D-356 | by reference | n/a | PENDING | PENDING | | |
+| D-356 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | coverage by D-426 is narrower; stated as partial | exclusion basis corrected |
 | D-369 | critical | yes | **CRITICAL** | **PARTIAL, ACCEPTED** | 'set by the owner or administrator' alone would invite a legacy-role check (D-160); D-377 carries the operational answer; history delivered only here | none to the extract (metadata); residual: 'set by …' and the 'Not decided' list |
 | D-371 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 2** | the joining-date prohibition was delivered nowhere (D-370 outside scope); the platform-check clause is covered in general form by D-148 | clause 2 → 'the PublicDigit joining date is never used (D-370 unchanged on this point);' (verbatim, own row l.2334); residual: the three checks and the basis definitions |
 | D-372 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 1** | 'the conflict' / 'declared conflict' presupposed an omitted duty to declare | new clause 1 'the registrar may record a defensible determination, and must declare known conflicting evidence.' (verbatim, own row l.2335); residual: the declaration form |
 | D-373 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSES 1, 2** | the delivered clause bound only the software; the row also forbids a recorded determination from a period | clauses 1, 2: the period sentence and the registrar's evidence condition (verbatim, own row l.2336); residual: the 'Not decided' rule |
 | D-374 | critical | yes | **CRITICAL** | **YES** | clause 1 contradicts PQ-3 directly | none to the extract (metadata); residual: the PQ-3 withdrawal |
-| D-375 | by reference | n/a | PENDING | PENDING | | |
+| D-375 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis holds: technical bound, not a domain rule | none |
 | D-376 | critical | partial | **CRITICAL** | **OPTION (b)** | clause 1 contradicted D-433 Q-1; clause 2 ambiguous next to D-433/D-381 | extract = ownership clause only; record the lost platform-contact/registrar-record protection as a limitation (D-369's row names D-193 R-B; its delivered clauses do not) |
 | D-377 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 3 BY THE HEADLINE AS CLAUSE 1** | the prohibition named in the justification was in no clause | new clause 1 'EP-01 exposes no application command for changing the time-zone setting (plan v4.1 §4.1, §5):' (verbatim, own row l.2353); residual: the registrar reading and 'No administrator office … is defined' (in substance D-381 cl. 1, 2) |
 | D-378 | critical | yes | **CRITICAL** | **ADD QUALIFIER** | the qualifier makes the restriction's temporary scope explicit; EP-01's current status is unknown and is recorded as such | add 'This is an EP-01 restriction, pending a correction or challenge procedure, not a permanent domain invariant (plan v4.1 §4.2):'; keep the atomic-refusal clause |
@@ -42,31 +42,31 @@ Principal columns stay `PENDING` until the Principal decides. "Curator's origina
 | D-381 | critical | yes | **CRITICAL** | **YES** | complete and self-contained | none (metadata only) |
 | D-388 | critical | yes | **CRITICAL** | **PARTIAL, ACCEPTED** | all three clauses load-bearing (D-414 relies on clause 3) | none to the extract (metadata); residual: the refused/held-rows rule, 'ordinary Membership acts', the new-package/no-delta-import rule |
 | D-389 | critical | yes | **CRITICAL** | **YES** | self-contained; the other contexts' ownership is delivered by D-75 cl. 1 and D-103 cl. 3 | none to the extract (metadata); residual: Identity/Membership ownership sentences, failure/recovery contract |
-| D-391 | by reference | n/a | PENDING | PENDING | | |
+| D-391 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | safeguards (1)–(4) not accounted for | exclusion basis corrected |
 | D-392 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTED** | ownership sentence and safeguards (3), (4) kept; the correspondence chain sentence and the rest stay by reference | none to the extract (metadata; residual list names the chain sentence) |
-| D-408 | by reference | n/a | PENDING | PENDING | | |
+| D-408 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | the ratchet does not enforce 'no Domain type'; limitation stated | exclusion basis corrected |
 | D-413 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | 'never a matching key' was delivered by no extract | add 'Unchanged: the member number is still never an identity, a `PersonRef`, a membership id, a matching key or merge authority (D-392).' (verbatim, own row l.2531) |
-| D-416 | by reference | n/a | PENDING | PENDING | | |
+| D-416 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis holds: gate addressed by D-433 Q-1 (source) and D-452 | none |
 | D-418 | critical | yes | **CRITICAL** | **PARTIAL → ADD CLAUSE 3** | the one existing reader of the clock was not named | add 'P2's `OrganisationClock` adapter reads it.' (verbatim, own row l.2548); residual: 'the same clock as Governance's knowledge boundary' |
 | D-426 | critical | yes | **CRITICAL** | **PARTIAL → REPLACE CLAUSE 2 BY THE CONSUMER SENTENCE AS CLAUSE 1** | the rules had no subject; the only permitted route was omitted | new clause 1 'A consumer that needs "today" as a Governance `Day` … takes it as `GovernanceDays::dayOf(…)` applied to `OrganisationCalendarQuery::today()`.' (verbatim, own row l.2649); residual: 'no UTC or server date', (2)–(4) |
 | D-433 | critical | partial | **CRITICAL** | **AMEND CLAUSE 1** | clause 1's "this entry" had no referent (curation defect) | clause 1 replaced by the whole Q-5 passage "The founding registrar's local entry E … create a second one." (verbatim, own row); clauses 2, 3 kept |
 | D-446 | critical | partial | **CRITICAL** | **PARTIAL, ACCEPTED** | Q-S3-1, Q-S3-7b, Q-S3-10 kept; Q-S3-7a recorded as a residual | none to the extract (metadata; residual list names Q-S3-7a) |
 | D-447 | critical | yes | **CRITICAL** | **YES** | D-446 alone leaves the registrar-number question open (S3I-8); D-447 decides it | none |
 | D-452 | critical | partial | **CRITICAL** | **AMEND CLAUSE 2** | the narrow override of D-356 and D-426 (1) was implicit (curation defect) | clause 2 replaced by the full scope sentence "It applies only to … never a fallback for `today()`." (verbatim, own row) |
-| D-453 | by reference | n/a | PENDING | PENDING | | |
+| D-453 | by reference | n/a | **BY REFERENCE** (by-reference review, 2026-12-03) | n/a | basis holds: review disposition within D-452's scope | none |
 
 ### Known relevant decisions outside the approved scope (completeness challenge; the scope is not widened)
 | ID | Route | Principal's disposition (Missing for E-6 / adequately handled) |
 |---|---|---|
-| D-414 | cited in D-413 and D-446 clauses | PENDING |
-| D-276 | cited in D-280 clause | PENDING |
-| D-251 | cited in D-288 clause | PENDING |
-| D-254 | cited in D-288 clause | PENDING |
-| D-164 | scope note A.5 | PENDING |
-| D-343 | scope note A.5 | PENDING |
-| D-370 | G-2 condition (6) | PENDING |
-| D-380 | G-2 condition (6) | PENDING |
-| D-420 | binds S4's future `UnitsAsAt` adapter through D-280's contract test; not cited by Organisation code at `2f552ac1a` (added by E-3 batch 3 decision (a), 2026-12-03; scope not widened) | PENDING |
+| D-414 | cited in D-413 and D-446 clauses | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-276 | cited in D-280 clause | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-251 | cited in D-288 clause | **ADEQUATELY HANDLED** (D-288 clause) (outside-scope decision, 2026-12-03) |
+| D-254 | cited in D-288 clause | **ADEQUATELY HANDLED** (D-288 clause) (outside-scope decision, 2026-12-03) |
+| D-164 | scope note A.5 | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-343 | scope note A.5 | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-370 | G-2 condition (6) | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-380 | G-2 condition (6) | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
+| D-420 | binds S4's future `UnitsAsAt` adapter through D-280's contract test; not cited by Organisation code at `2f552ac1a` (added by E-3 batch 3 decision (a), 2026-12-03; scope not widened) | **MISSING for E-6**, marked outside scope (outside-scope decision, 2026-12-03) |
 
 ## 2. Batches (curator's evidence and recommendations; Principal decisions recorded separately in §1)
 
@@ -1102,3 +1102,17 @@ Tally: 7 Missing, 2 adequately handled.
 **One interpretation to confirm.** §7's class definition says *Missing* is knowledge "inside the approved scope note"; these rows are outside it, while the plan's risk row (line 200) calls a need for D-370 or D-380 "a legitimate **Missing** result". Recommendation: the E-6 evaluator reports such needs as **Missing**, marked *outside scope*, so that the scope's limits are visible separately from the curation's own recall. This adds a mark to the report and no new class or metric.
 
 **Not a recommendation now:** whether D-414, D-276, D-164 or D-420 belong in a later scope revision is a question for after the pilot (trigger (b)); the scope stays as approved.
+
+### Outside-scope items — PRINCIPAL DECISION (2026-12-03)
+The Principal, verbatim (answer to the decision question): **"Approve all (Recommended)"**. Recorded: D-414, D-276, D-164, D-343, D-370, D-380 and D-420 are **Missing** for E-6; D-251 and D-254 are **adequately handled** by D-288's delivered clause. The E-6 evaluator reports a need answered only by one of these rows as *Missing*, marked *outside scope* (a reporting mark; no new class or metric). The scope is not widened.
+
+**All E-3 decisions are now taken:** 29 critical items (Batches 1–6), 11 by-reference items, 9 outside-scope items. Remaining E-3 steps (no decision content): re-pin `reviewed_at_commit` to the current source, re-verify every extract, and present the consolidated diff for the Principal's approval to apply. Applying the package, setting it to reviewed and E-4 … E-9 are not authorised by these decisions.
+
+### Re-pin and consolidated verification (2026-12-03)
+- **Source moved** from `94467bcbf` to `590d20a75` (the current HEAD) by 23 appended rows, D-473 … D-495, and the "Next free" line (the only deleted line). No existing row changed, and none of the 23 rows cites any of the 40 in-scope items or D-420. Provenance line numbers are identical at both commits. `CLAUDE.md`, `.claude/CLAUDE.md` (external dependency of D-288), the context map, the XD-3 act and `published-language.json` are unchanged; all 11 `test_refs` exist at `590d20a75`.
+- **Re-pinned proposal** (`gen_final.py`, scratchpad): `reviewed_at_commit` and every provenance commit `590d20a75`; revision "8 (E-3 complete: all decisions applied; proposed)"; the "E-3 review is in progress" wording becomes "E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it". The re-pin delta against the approved proposal changes only commit ids and that wording (+89 / −88 lines).
+- **Verification:** `parse_package` accepts it; **EKS-110 `verify_extracts`: 81/81 VERBATIM at `590d20a75`**; 40 items, **30 critical** (29 + D-102), at most 3 clauses each; status `discovery`. Proposal sha256 `e7795333c3e3c8c5…`.
+- **Consolidated change against the live package** (`082b0ec9…`, revision 1): +264 / −129 lines; extracts changed in 19 items (D-102, D-103, D-148, D-233, D-239, D-280, D-354, D-371, D-372, D-373, D-376, D-377, D-378, D-379, D-413, D-418, D-426, D-433, D-452). Every part of it is one of the confirmed diffs recorded above (Batches 1–6, the by-reference review) plus this re-pin.
+- **Not changed by applying:** the scope (40 rows), K-1 (carried), `status: discovery`. The file's header comment ("candidate … (E-1). NOT reviewed, NOT approved.") is kept, with the E-1 wording updated to state that the E-3 decisions are applied and the status is not set to reviewed.
+
+**Next:** the Principal's approval to apply the proposal to `docs/knowledge/portal/packages/organisation.yaml`. E-4 … E-9 and the reviewed status remain separate decisions.
