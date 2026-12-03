@@ -2,3 +2,16 @@ w10	W10 record written	2026-12-03T13:53:06Z
 read	S0692, S0693, S0695, S0696, S0703 read and closed (full; S0695 L1-804 = S0693 L1-804 by difflib, counted once)	2026-12-03T13:55:39Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:04:24Z
 draft	§8.189 drafted; index row 204, map line 363; no TODO row (no new development candidate)	2026-12-03T14:04:31Z
+step1	step-1 brief written (BRIEF-W1-STEP1.md, window_briefs.py v1.6, no hand correction)	2026-12-03T14:06:00Z
+step1	step-1 blind inventory dispatched (kos-lane-reviewer, fresh, W1)	2026-12-03T14:06:00Z
+step1	step-1 inventory received and saved (STEP1-INVENTORY-W1.md, sha256 1c60cb7a…); W1 disclosed exposure to the draft commit subject (S0695 copy), checked by its own diff	2026-12-03T14:08:39Z
+step2	step-2 brief and copy list written (window_briefs.py; no hand correction: changed theory = C194 settlement, the latest settled change, which predates the draft)	2026-12-03T14:08:54Z
+step2	step-2 review dispatched (same W1, continued)	2026-12-03T14:08:54Z
+step2	step-2 report received and saved (REVIEW-REPORT-W1.md, sha256 4203e19f…); W1 disclosed one wildcard wc and one grep -rn on two named files (not relied on)	2026-12-03T14:17:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:22:49Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T14:24:32Z
+settle	W1-01..W1-16 checked against sources and homes; all accepted (W1-03 (iii), W1-13 in part); §8.189, index 204, map 363, change-log row, WINDOW-NOTES, W10 edited; CHECK-REPORT-SETTLEMENT (R1 0, M 210/0, QC 6 H disposed, T 0); R3-SETTLEMENT (223 hits: 7 corrected, 216 unaffected); SETTLEMENT-DIFF; SETTLEMENT.md; not committed	2026-12-03T14:26:27Z
+handoff	"Window C195 settlement ready for its verifier" reported to the Principal	2026-12-03T14:26:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T15:09:02Z
+correct	C195 corrected after V1 (X-01–X-11, S-1–S-4; SETTLEMENT §9–§10; CORRECTION-DIFF.txt; CHECK-REPORT-CORRECTIONS.md); not committed; ready for the second verifier	2026-12-03T15:09:41Z
+decision	Principal decision 2026-12-03T17:35:52Z (f27b15e31, option A) applied: P-1–P-6 (SETTLEMENT §9–§10; CORRECTION-DIFF.txt appended); not committed; for the GE string check T1–T5	2026-12-03T17:40:34Z

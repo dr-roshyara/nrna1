@@ -12,6 +12,7 @@
 - **Safeguard (§3):** no source skimmed.
 - **A6:** not adopted; severity follows `REVIEWER-INSTRUCTIONS.md` as it stands; any finding whose severity turns on the high/normal boundary is recorded for the Principal at the settlement.
 - **Qualifications:** the Principal's decision 2026-12-03T13:58:53Z (`a9b097365`): the Professor's qualifications and methods are those of Rulebook v1.6 L64–L66, L102 and L379; nothing changes in practice.
-- **Observation for the next consolidation (not a finding; §8.188 is settled):** §8.188 C1 quotes "detects, never decides" citing "(CON-0080, provisional; §5.4.2)"; the phrase is in CON-0080's register row, not in §5.4's text.
+- **Observation for the next consolidation (not a finding; §8.188 is settled):** §8.188 C1 quotes "detects, never decides" citing "(CON-0080, provisional; §5.4.2)"; the phrase is in CON-0080's register row and in §5.4 C9 (L169, the bullet heading **"Detects, never decides" is a must-never only**, in §5.4.3), not in §5.4.2. *(Corrected at the settlement, W1-16: the draft line said "not in §5.4's text", from a case-sensitive search.)*
 - **Open record question for the Principal (from C194):** §8.188's status line, index row 203 and map line 362 still read as pending verification after the C194 commit (`171017865`).
 - **Line count corrected (recorded):** W10 gives S0695 as 1,310 lines and the window as 3,528, from `wc -l`, which counts newline characters; S0695's last line (L1311) has no final newline, so the file has 1,311 lines and the window 3,529. Nothing else depends on the count.
+- **Settlement (W1-16, W1-03):** W1-03 is high by the reviewer; under the other reading of the A6 boundary it is normal (an Across omission with no claim relying on it). Recorded for the Principal; A6 not adopted.
