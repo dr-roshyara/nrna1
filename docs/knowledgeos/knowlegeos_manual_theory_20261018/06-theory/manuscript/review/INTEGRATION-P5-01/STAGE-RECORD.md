@@ -36,7 +36,7 @@ After (GREEN): `p5_integration_check: 0 failure(s)` (exit 0). The checker's own 
 ## 4. Not decided (for the reviewer and the Professor)
 
 1. **Further candidates seen in §8.12–§8.187, not added as rows:** ownership and its three roles (§8.16, CON-0230); role read from the record (§8.24); absence and kinds of unknown (§8.40, §8.148, CON-0212). Each could be a primitive, a law or an input; adding a row would be a theory claim beyond this unit.
-2. **Multi-part mappings:** 50 sections carry two parts; the primary-part order (first listed) is the writer's judgement.
+2. **Multi-part mappings:** 43 sections carry two parts; the primary-part order (first listed) is the writer's judgement.
 3. **App. B:** only §8.96 (KnowledgeClaim as owner rejected) is mapped there; many sections record "what does not hold", which App. B gathers from every section anyway (TARGET-TOC).
 4. **§8.178:** mapped V and A (the §8.178 topic pending with the Principal); not resolved here.
 
