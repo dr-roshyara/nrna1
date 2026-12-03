@@ -83,7 +83,7 @@ _HEX40 = re.compile(r"^[0-9a-f]{40}$")
 _HEX64 = re.compile(r"^[0-9a-f]{64}$")
 _FIX_ID = re.compile(r"^[A-Z][A-Z0-9]*-[0-9]+$")
 _WITNESS_ID = re.compile(r"^W-[A-Za-z0-9-]+$")
-_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+UUID_PATTERN = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")  # lowercase
 _BEFORE_OK = (WitnessOutcome.FAIL, WitnessOutcome.ABSENT_REQUIRED, WitnessOutcome.BROKEN_REQUIRED)
 _REQUIRED = (DependencyRole.REQUIRED_OWNED, DependencyRole.REQUIRED_DEPENDENCY)
 _KINDS = ("behavioural", "static")
@@ -351,7 +351,7 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
             problems.append(f"checkouts.{cid!r} must map an id to its instance_uuid and class")
             continue
         uuid = entry.get("instance_uuid")
-        if not (isinstance(uuid, str) and _UUID.match(uuid)):
+        if not (isinstance(uuid, str) and UUID_PATTERN.match(uuid)):
             problems.append(f"checkouts.{cid}.instance_uuid must be a lowercase UUID")
             continue
         if not _text(entry.get("class")):

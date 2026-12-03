@@ -6,11 +6,10 @@ hashing are passed in as callables or plain data). Never writes anything.
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass
 from typing import Callable, Mapping, Optional, Sequence
 
-from ..domain.fix_declarations import Declarations
+from ..domain.fix_declarations import UUID_PATTERN, Declarations
 from ..domain.fix_effect import (
     CarrierPolicy,
     ContentEvidence,
@@ -47,7 +46,6 @@ class Assessment:
     verdict: Verdict
 
 
-_UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 _RECORD_KEYS = {"checkout_id", "instance_uuid", "git_dir", "worktree_path"}
 _REQUIRED_ROLES = (DependencyRole.REQUIRED_OWNED, DependencyRole.REQUIRED_DEPENDENCY)
 
@@ -65,7 +63,7 @@ def parse_identity_record(text: str) -> Optional[IdentityRecord]:
     cid, uuid, git_dir, worktree = (data[k] for k in ("checkout_id", "instance_uuid", "git_dir", "worktree_path"))
     if not (isinstance(cid, str) and cid.strip()):
         return None
-    if not (isinstance(uuid, str) and _UUID.match(uuid)):
+    if not (isinstance(uuid, str) and UUID_PATTERN.match(uuid)):
         return None
     if not all(isinstance(p, str) and p.startswith("/") for p in (git_dir, worktree)):
         return None
