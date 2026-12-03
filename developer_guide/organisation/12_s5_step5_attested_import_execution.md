@@ -1,6 +1,6 @@
 # 12 — S-5 Step 5: attested import execution
 
-**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29). Slices 5.2–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. Slice 5.2 not authorised. Slices 5.2–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Step 5 executes the Importable rows of an attested package by recording each one through S-4. Every row is executed **write-ahead**: the full S-4 command is frozen as an **intent** before it is sent, resent verbatim until S-4 answers, and every answer is kept as an append-only **row result**. Slice 5.1 builds that memory: two tables in the organisation's own database and the port that reads and writes them. It calls nothing outside Organisation and decides no business rule.
@@ -24,7 +24,7 @@ Step 5 executes the Importable rows of an attested package by recording each one
 - **Every write inside `ImportLock::protect`** — the store never opens a transaction; S-3, Identity and S-4 are never called inside one (§D "Writes").
 - **The database enforces the rules, not only the code** (S5R-7): keys, composite FKs (a result can cite only its own row's intent), CHECKs and triggers, each pinned by SQLSTATE and name.
 - **`RowIntent` holds plain strings for `memberIdIfNew` and `factId` (R51-10, D-492):** §C.3 says they come from `ImportIdentifiers`, an Application type; the Domain cannot depend on it, so the executor (slice 5.3) passes its string values.
-- **Recorder fingerprint (disclosed reading, evidence 28 §B):** S-4's own fingerprint has the form `<label>:<64 hex>`; only the two citation fingerprints are `sha256:`.
+- **Recorder fingerprint (ratified by D-493 as the reading of §D):** S-4's own fingerprint has the form `<label>:<64 hex>`; only the two citation fingerprints are `sha256:`.
 
 ## How it works
 ```php
