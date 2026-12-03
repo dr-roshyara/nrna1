@@ -34,6 +34,8 @@ use App\Contexts\Organisation\Application\Import\PersonRecordNumberHoldings;
 use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
 use App\Contexts\Organisation\Application\Import\Ports\AttestationReads;
 use App\Contexts\Organisation\Infrastructure\Import\GovernanceAttestationReads;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRowStore;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -60,6 +62,8 @@ use Illuminate\Support\ServiceProvider;
  *   through the routed S-3 port). A binding only; no production caller (D-455).
  * - **S-5 Step 4, slice 4.1 (D-473):** the attestation reads → `GovernanceAttestationReads`, over Governance's
  *   PUBLISHED C-1 and GB-4 (which autowire from Governance's own bindings). A binding only; no production caller (D-455).
+ * - **S-5 Step 5, slice 5.1 (D-491):** the import rows (write-ahead intents and row results) → the ROUTED PostgreSQL
+ *   store. A binding only; no production caller (D-455).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -82,5 +86,6 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(FailureClassifier::class, SqlStateFailureClassifier::class);
         $this->app->bind(NumberHoldings::class, PersonRecordNumberHoldings::class);
         $this->app->bind(AttestationReads::class, GovernanceAttestationReads::class);
+        $this->app->bind(ImportRowStore::class, RoutedImportRowStore::class);
     }
 }

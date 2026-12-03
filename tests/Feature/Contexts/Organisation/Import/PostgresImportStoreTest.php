@@ -244,7 +244,9 @@ final class PostgresImportStoreTest extends ImportPostgresTestCase
         yield 'update row field' => ["UPDATE org_import_package_rows SET name = 'Eve Example' WHERE row_id = 'r-001'"];
         yield 'update row outcome' => ["UPDATE org_import_package_rows SET outcome = 'importable', reason = NULL WHERE row_id = 'r-002'"];
         yield 'delete row' => ["DELETE FROM org_import_package_rows WHERE row_id = 'r-002'"];
-        yield 'truncate rows' => ['TRUNCATE org_import_package_rows'];
+        // CASCADE since 500600 (S-5 slice 5.1, D-491 + the Principal's §H extension): the row intents and results reference
+        // the rows, so a plain TRUNCATE meets the FK guard (0A000) before this trigger (pinned in PostgresImportRowStoreTest)
+        yield 'truncate rows' => ['TRUNCATE org_import_package_rows CASCADE'];
     }
 
     #[DataProvider('forbiddenChanges')]

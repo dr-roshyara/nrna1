@@ -658,6 +658,8 @@ final class PostgresImportRunLockTest extends ImportPostgresTestCase
         $this->assertRefusedByDatabase($db, "UPDATE org_import_runs SET state = 'running', ended_at = NULL", [], 'P0001', 'leaves only the running state');
         $this->assertRefusedByDatabase($db, "UPDATE org_import_runs SET package = 'pkg-2'", [], 'P0001', 'identity never changes');
         $this->assertRefusedByDatabase($db, 'DELETE FROM org_import_runs', [], 'P0001', 'never removed');
-        $this->assertRefusedByDatabase($db, 'TRUNCATE org_import_runs', [], 'P0001', 'never removed');
+        // CASCADE since 500600 (S-5 slice 5.1, D-491 + the Principal's §H extension): the row intents and results reference
+        // the runs, so a plain TRUNCATE meets the FK guard (0A000) before this trigger (pinned in PostgresImportRowStoreTest)
+        $this->assertRefusedByDatabase($db, 'TRUNCATE org_import_runs CASCADE', [], 'P0001', 'never removed');
     }
 }
