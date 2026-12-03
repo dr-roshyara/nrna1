@@ -20,7 +20,7 @@ idx = first(C8 / "08.00-index.md", "| 8.191 |"); mp = first(T / "THEORY-MAP.md",
 r320 = next((l for l in (C8 / "08.99-change-log.md").read_text(encoding="utf-8").splitlines() if "settlement C197" in l), "")
 c2h = next((l for l in lines if l.startswith("**C2.")), ""); c3h = next((l for l in lines if l.startswith("**C3.")), "")
 item5 = next((l for l in lines if re.match(r"^5\. ", l)), "")
-dot4 = sf.split(".4 ", 1)[1].split("\n## ", 1)[0] if ".4 " in sf else ""
+dot4 = sf.split("## 8.191.4", 1)[1].split("\n## ", 1)[0] if "## 8.191.4" in sf else ""  # section .4 (narrowed before any fix: ".4 " matched "§5.4 C4")
 st_hist = "\n".join(sec(n) for n in (9, 11)); st_rest = "\n".join(l for l in st.splitlines() if l not in st_hist.splitlines())
 head = next((l for l in st.splitlines() if l.startswith("**Status:")), "")
 xs = re.findall(r"^\| ([XY]-\d+)", sec(10) + "\n" + sec(11), re.M)
@@ -36,7 +36,8 @@ R = [("G1", "no place for the book's third answer, standing" in item5, ".1 item 
      ("G3", not any("of any dimension" in t for t in (sf, idx, mp, r320, st_rest)), "'of any dimension' absent outside the fix history"),
      ("G4", "\"Decision state\" among its dimension areas (L284)" in dot4 and "(L323–331)" in dot4, ".4 challenge C2"),
      ("G5", "L3 (the window header" in sec(4) and "L98 (the references row" in sec(4), "§4 L3 and L98"),
-     ("G6", "fall under the C198/W9 disposition" in sec(3), "§3 R flags on map 366"),
+     ("G6", "The R flags on THEORY-MAP.md:366 (C198's map line) fall under the C198/W9 disposition" in sec(3),  # V2's count-free wording (tightened before any fix)
+            "§3 R flags on map 366"),
      ("G7", "status not intrinsic agreed for standing" in c2h and "status not intrinsic agreed for standing" in idx
             and "*agreed for standing*" in sf and "in form with status not intrinsic" not in sf + idx + mp, "misgrade corrected"),
      ("G8", "in form a minimality question" in c3h, "C3 header 'in form'"),
