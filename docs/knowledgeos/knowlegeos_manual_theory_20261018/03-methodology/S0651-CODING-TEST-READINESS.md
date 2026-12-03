@@ -30,7 +30,7 @@
 ## 3. Stripping procedure
 
 1. For each item, the GE copies from the reviewer's own report the finding text, the site and the evidence, and from the settlement row the change made (for *consequence*).
-2. **Removed:** every recorded code or judgement of grade or kind: the severity grade; the class, checklist class and X-3 tags; the integration's verdict wording and confirmation remarks; the reviewer's name and the report it came from.
+2. **What is removed:** every recorded code or judgement of grade or kind: the severity grade; the class, checklist class and X-3 tags; the integration's verdict wording and confirmation remarks; the reviewer's name and the report it came from.
 3. `coding_leak_check.py` is run on the item file. Every hit is shown; the GE strips it **by hand**, or records why the word is the finding's own wording (for example "a high-level claim"). The tool decides nothing on its own.
 4. The item file and the item list are saved with their sha256 values, and their hashes are recorded before the coders start. No item text is changed after that.
 
