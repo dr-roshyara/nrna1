@@ -1,0 +1,10 @@
+w10	W10 record written (C198: S0712, S0713, S0715, S0716, S0718; overlapping C197 under W9)	2026-12-03T19:10:12Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T19:20:23Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T19:20:54Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T19:28:32Z
+read	S0712, S0713, S0715, S0716, S0718 read whole and closed (full) [logged late; done before the check of 19:20:23Z, the stamp is that bound; the closes are in READ-LOG]	2026-12-03T19:20:23Z
+draft	§8.192 drafted with index row 207 and map line 366; WINDOW-NOTES; checks R1 0, R2 D 63, M 182/0, QC 6, T 0; not committed (waits on C197; W9) [logged late; done before the check of 19:20:23Z, the stamp is that bound]	2026-12-03T19:20:23Z
+recheck	draft corrected against C197 settlement (W1-03, W1-04, W1-09 reliances); checks R1 0, M 188/0, QC 6, T 0	2026-12-03T19:28:42Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T19:42:22Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T22:23:20Z
+recheck	final recheck of §8.192 against the committed §8.191 (38ba42e34): draft-stands citations removed (13), decision divergence conditioned (L29, L34, L38, L43), R flags on L29/L32/L38/L41 disposed; CHECK-REPORT-RECHECK.md R1 0, M 188/0, QC 6, T 0	2026-12-03T22:23:35Z
