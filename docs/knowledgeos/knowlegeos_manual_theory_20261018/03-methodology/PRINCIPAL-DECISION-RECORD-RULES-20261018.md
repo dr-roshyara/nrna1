@@ -2889,3 +2889,101 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
      
      No rule text changes. Checks first; no verification follows (item 1).
   3. **Carried to the approval decision as open issues:** V5-2 to V5-7, the parts resolved in part (V4-1, V4-3, V4-6, RES-3), the unverified owner claims (theory-turn and milestone placement; N6-02), and the synchronisation drafts (unverified).
+
+## Addendum 2026-12-03T09:51:24Z: parallel v1.6 readiness preparation commissioned, with the GE's amendments; not approval (recorded by the Governance Engineer)
+- **Context:** the adviser proposed that the GE prepare v1.6 readiness in parallel with the Professor's S0651–S0684 settlement. The GE agreed and proposed three amendments; the Principal answered the GE's question "Do you issue the adviser's parallel v1.6 readiness commission …?" with "Issue with GE amendments (Recommended)".
+- **The commission issued (verbatim, the adviser's text):**
+
+  # Principal Commission — Parallel v1.6 Readiness Preparation
+  **Date:** 2026-12-03
+  **Authority:** Principal
+  **Responsible:** Governance Engineer
+  **Priority:** Parallel preparation alongside the Professor's S0651–S0684 settlement.
+  ## 1. Objective
+  Continue v1.6 readiness work in parallel with the Professor's current settlement work.
+  The Professor remains responsible for completing the S0651–S0684 settlement under v1.5.
+  The Governance Engineer is authorised to prepare the remaining v1.6 evidence, testing and governance materials without waiting for the settlement to finish.
+  This commission does not approve v1.6, authorise the S0651 coding test, authorise synchronisation or activate v1.6.
+  ## 2. Work package A — S0651 coding-test commission
+  Prepare the complete coding-test commission.
+  It must:
+  - Use the frozen third-round v1.6 test baseline and amendments.
+  - Explicitly state that the fifth-round draft does not replace the frozen baseline.
+  - Disclose V3-2, V3-8, V4-3 and V4-4 as known defects applicable to the tested text.
+  - Treat consequences of those defects as limitations of the test, not coder failures.
+  - Treat the integration E/E2 rows as unavailable.
+  - Apply the Principal's restrictions on change-log access.
+  - Specify the coding fields, sampling method, coder independence, agreement calculation, reconciliation procedure and unresolved-difference reporting.
+  - State clearly which fields cannot be tested using S0651 findings produced under v1.5.
+  - Define the required test outputs and evidence.
+  - Include checks before the commission is submitted.
+  Do not start the coding test. Submit the commission to the Principal for explicit authorisation.
+  ## 3. Work package B — test execution readiness
+  Prepare the test data inventory, anonymisation or stripping procedure, coding sheets, reconciliation template and analysis procedure.
+  Define how the following will be reported separately:
+  - Initial coder agreement.
+  - Disagreements by field.
+  - Reasons supplied or missing.
+  - Reconciled codes.
+  - Unresolved differences.
+  - Known-defect effects.
+  - Unavailable fields.
+  - Limitations of the test.
+  Do not invent acceptance thresholds. Identify where a threshold or judgement requires the Principal's decision.
+  Do not alter the frozen baseline or test evidence.
+  ## 4. Work package C — synchronisation readiness
+  Review the existing synchronisation proposals.
+  Verify completeness against the actual repository, including METHOD-VERSIONS.md and every operational artefact that refers to rulebook versions or affected duties.
+  Record the omission of v1.5 from METHOD-VERSIONS.md and its separately authorised repair status.
+  Distinguish:
+  - missing synchronisation work;
+  - proposed changes;
+  - verified changes;
+  - changes awaiting Principal approval.
+  Prepare checks for each proposed operational change.
+  Do not apply synchronisation. Do not edit live operational artefacts.
+  ## 5. Work package D — v1.6 approval dossier
+  Prepare a Principal decision dossier containing:
+  1. Current status of all eight start gates.
+  2. V5-2 to V5-6 and their unresolved design questions.
+  3. V5-7's decided S0651-only grant restriction and required rule-text change.
+  4. Partly resolved V4-1, V4-3, V4-6 and RES-3.
+  5. The two unverified owner claims.
+  6. A6's proposed and untested status.
+  7. All accepted limitations and their implications.
+  8. The coding-test evidence, when available.
+  9. Synchronisation readiness and outstanding dependencies.
+  10. A clear recommendation on approval readiness.
+  Do not close findings or make decisions reserved for the Principal.
+  ## 6. Parallel-work boundaries
+  The following work remains independent and must not be disrupted:
+  - Professor's S0651–S0684 settlement.
+  - Q7, which remains a Principal decision.
+  - The frozen S0651 test baseline.
+  - The v1.5 operational process.
+  No S0685 reading is authorised by this commission.
+  ## 7. Required reporting
+  Submit each work package separately as it becomes ready.
+  For each package, provide:
+  - Files created or modified.
+  - Checks written before changes and their results.
+  - Evidence and traceability.
+  - Open questions.
+  - Risks and limitations.
+  - Decisions required from the Principal.
+  Maintain accurate session logs and CONTEXT.
+  ## 8. Stop conditions
+  Stop before:
+  - Running the S0651 coding test.
+  - Applying synchronisation.
+  - Publishing v1.6 as approved.
+  - Activating v1.6.
+  Submit the coding-test commission and readiness reports to the Principal.
+  The Principal retains all approval, authorisation and activation authority.
+  **The purpose of this commission is to eliminate avoidable waiting time, not to bypass governance gates.**
+
+- **The GE's amendments, issued with it:**
+  1. **Population:** the coding test codes the consolidation's confirmed findings, which stage 2 is still settling; the commission states the population rule now, and the item list is drawn only after the settlement is committed.
+  2. **Coding sheets:** prepared as empty templates until the item list is fixed; no finding text is stripped or entered before then.
+  3. **Change logs:** the grant is for the S0651 test only (decision 2026-12-03T09:39:13Z); the commission names each change log it needs and asks the Principal to grant it by name; until then S and O are untestable.
+- **GE notes:** "the separately authorised v1.5 register repair" (package C) has not been authorised; its status is recorded as **not authorised**, with the copy-ready line offered. The parallel work does not touch the Professor's files.
