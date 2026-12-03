@@ -1,0 +1,78 @@
+id	reviewers	site	group	severity	disposition	part	basis	note
+S1	E-01=E2 F8(a, part)	8.187 C2 L37, L39, L64, L74; index L202; map L361; summary L393	span	high	APPLY-MODIFIED	3	verified by the Professor (stage 1)	E's text; source S0684 L134-140 (not S0682, the integration's field); §5.4 C2 is iff for eligibility, subject to authorization; (b) holds for the policy as written, fails under §5.4 C2's form; applied jointly with S2 (E-02)
+S2	E-02	8.187 C3 L44-45 against C2	span	normal	APPLY	3	integration: accepted on reviewer evidence	"well founded" only under a sufficiency reading or an unstated rule; one edit with S1
+S3	E-03	8.187 C2 body L41	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	delete "for truth and"; Part B outside
+S4	E-04=E2 F8(b,c)	8.187 C3 header L44, L45; summary L393	span	normal	APPLY	3	integration (as E-04 = F8(b))	premise on "identified" before "not CON-0156's case"; summary keeps (4')
+S5	E-05	index L199; map L358 (§8.184 C1)	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	add "a rival within the line"; the integration placed it at §8.183 / C189
+S6	E-06	index L199; map L358 (§8.184 C4)	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	scope "for truth and for choosing a theory of knowledge" inserted
+S7	E-07	8.185 title, C4 header L66, .6 L96; index L200; map L359; summary L391; 8.186 title	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	product form named as assumption; the integration placed it at §8.186 C3
+S8	E-08	summary L391 (§8.185)	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	append "the order not shown"
+S9	E-09=E2 F3	8.184-8.187 header L3; 8.185 L49	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	administration moved to WINDOW-NOTES as annotations; one-line W-tags stay
+S10	E-10=E2 F6	8.184.2 L25; 8.185.2 L23; 8.186.2 L23; 8.187.2 L22	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	Across keeps "(lineage: C1)" only
+S11	E-11=E2 F13(i)	8.186 C4; 8.187.2 Across	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	S0682 L819 against S0680 L96-103 / S0683 L1770 recorded as a tension
+S12	E2 F13(ii)-(v)	8.186.2; 8.187.2	span	normal	APPLY (ii); RECORD (iii)-(v)	3	not dispositioned by the integration	(ii) S0682 L1443 against S0679 L396 verified at stage 2; (iii)-(v) optional, recorded as unhomed coverage
+S13	E-12=E2 F14	8.187 C3 header L44	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	one tag per object as C1
+S14	E-13=E2 F17	8.185 C1 L31; 8.185.2 L22	span	normal	APPLY	3	integration (matches)	L236->L235; L413->L409
+S15	E-14=E2 F4	8.185 (S0675 anchors)	span	normal	APPLY-MODIFIED	3	integration (matches)	state the extraction rule if recoverable; otherwise renumber on the 548 w:p elements (S0675 is a span source)
+S16	E-15	8.184 C1 L31	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	one copy of the duplicated phrase; the integration placed it at §8.186
+S17	E coverage S0674 item 7	8.185.2 L19	guard	minor	NO CHANGE (stage-2 guard, P4)	0	PLANTED-GAP-RESULT	the working book carries "Overlapping states (L247-295)."; C191 Appendix A stands as it was
+S18	E2 F1	8.186 C4 [Ded] premise (1)	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	definition quoted whole; the integration placed it at §8.187 C1; E's observation (not a finding) is the same point
+S19	E2 F2	8.186 C3 L57; .6 item 1	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	the integration placed it at §8.187
+S20	E2 F5(a)(b)	8.185 .1	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S21	E2 F7	8.185 C3; CON-0221	span	normal	APPLY-MODIFIED	3	integration (modified)	CON-0221 only; §8.148 C1 and §8.135 C1 rejected by the integration
+S22	E2 F9	8.185 C3	span	normal	APPLY	3	integration (matches)	divergence in method (reconstruct knowledge-bearing activity)
+S23	E2 F10	8.187 C4	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	audit memory: divergence in method; the integration placed it at §8.185 as a homonym
+S24	E2 F11	8.185 C4 [Ded]	span	normal	APPLY	3	integration row mis-described (pairing right); site and content from the report	missing premise on "consistent"; the integration placed it at §8.186
+S25	E2 F12	8.186 C4 [Int]	span	normal	VERIFY, then APPLY	3	integration row mis-described (pairing right); site and content from the report	reviewer's own low confidence
+S26	E2 F15	index L200; map L359	span	low	REJECTED (to confirm)	3	integration rejection recorded under "D2 F15"	"true as restricted"; the ID is most probably E2's
+S27	E2 F16	8.184.2	span	normal	VERIFY, then APPLY	3	not dispositioned by the integration	S0671 L33-37 and others; one clause each
+S28	E2 F18	BOOK-OUTLINE L221	span	low	APPLY	3	integration row mis-described (pairing right); site and content from the report	"the second dispatched on a different model (dispatch record; not verified)", as S0622 Q3
+S29	G-1	8.184 C3 L51; title L1	span	normal	APPLY	3	verified by the integration	§8.184 L37 judged separately (integration §4)
+S30	D-01=D2 F08	8.180 L42, L74, L98; map L354; T4-07	span	normal	APPLY	3	verified by the integration	map line numbers recomputed after the stage-2 edits
+S31	D-02	8.180 C1 L35; index L195; map L355; summary L377	span	normal	APPLY	3	verified by the integration	with the integration's hand-found summary L377
+S32	D-03	8.180 C2 L50	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S33	D-04	8.180 C3 L58	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S34	D-05=D2 F06	8.183 C3 header L50	span	normal	APPLY-MODIFIED	3	integration (modified)	header only
+S35	D-06	8.183 C4 L59, L62	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S36	D-07	8.181 C1 L29	span	normal	APPLY	3	integration: accepted on reviewer evidence	judged together with S47 (D2 F17), same line
+S37	D-08=D2 F02	8.181 C3 header L50; title; plain language L12; index L196; map L355	span	normal	APPLY	3	verified by the integration	insert "in form"
+S38	D-09	8.181 C3 / .4	span	normal	APPLY	3	integration: accepted on reviewer evidence	S0656 (B) L917-923
+S39	D-10=D2 F13a	8.180.2-8.183.2 Across	span	normal	APPLY	3	verified by the integration	
+S40	D-11	8.183 C1 L28; .2 L24	span	normal	VERIFY, then APPLY	3	integration: accepted on reviewer evidence	
+S41	D-12=D2 F13b	8.180 C4 L69; C2 header	span	normal	APPLY	3	verified by the integration	
+S42	D-13	8.183 C4 L60, L66; .4 L72	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S43	D-14=D2 F14	8.180-8.183 headers; 8.182 L45; 8.183 L34-35, L67	span	normal	APPLY	3	verified by the integration	as S9
+S44	D-15	8.182 C2 L39	span	normal	APPLY	3	verified by the integration	
+S45	D-16	8.183 C4 L64 [Ded]	span	normal	APPLY	3	verified by the integration	D upheld over D2
+S46	D-17=D2 F09; D-18=D2 F10; D-19; D-20	8.180 .6 L89; 8.183 .6 L86; T4-07 L15; 8.180 C4 L62	span	normal	APPLY	3	integration: accepted on reviewer evidence	four rows of one kind, each verified before editing
+S47	D2 F17	8.181 C1 L29	span	normal	VERIFY with S36	3	integration "R" without a reason	query: whether "conditionally on CE's placement" is needed
+S48	D-21	8.183.2 (A)	span	low	VERIFY, then APPLY	3	integration: accepted on reviewer evidence	
+S49	D2 F01	8.182 C1 L29, header; 8.183 C4 L66	span	normal	APPLY	3	verified by the integration	contested class (§9.18 L67); not at the plant line L28
+S50	D2 F03, F04, F05	map L354; 8.181 title; 8.183 C1 L28, row 198, map L357	span	normal	APPLY-MODIFIED	3	integration (reclassed)	divergence in method; F03 is map L354 (C186), not §8.181
+S51	D2 F07	index L197; map L356	span	normal	APPLY	3	verified by the integration	not the plant line
+S52	D2 F11, F12	8.181 C2 L44; 8.181 C3 L23, L52	span	normal	APPLY	3	integration: accepted on reviewer evidence	
+S53	D2 F15	coverage (six omissions)	span	normal	RECORD as unhomed coverage rows	3	not dispositioned by the integration	as S0622 §6
+S54	D2 F16, F18, F19	8.181 C1; 8.182.2; role tags	span	normal	VERIFY, then APPLY	3	integration: accepted on reviewer evidence	
+S55	D2 F20	08.99 L299	span	normal	NO CHANGE (record)	0	not dispositioned by the integration	the change log is history; recorded in SETTLEMENT
+S56	D2 F21	8.182 L44	span	normal	APPLY-MODIFIED	3	integration (modified)	carry "in form for Req's answers only"
+S57	D2 F22, F23, F24	—	span	—	REJECTED	0	integration	reasons accepted
+S58	integration (hand-found)	summary block 13 L377	span	normal	APPLY	3	integration	with S31
+A1	A-01	§6.5 C2 L54-57, L64; map L386; CON-0132; 06.SUMMARY §6.5; §6.4 L32, L35	rotation Ch.6	high	APPLY	1	verified by the Professor (stage 1)	S0067 L65, S0078 L208 read; grade "may be only partly enforced" as a possibility (Ded, no instance) unless stage 2 finds a surviving instance; map L386 as A states
+A2	A-02	§8.6 C4 L68-69; CON-0128	rotation Ch.8	high	APPLY	1	verified by the Professor (stage 1)	arithmetic rechecked: .6/.4=1.5, .2/.3=0.667; "conservative in the count of lines, not in weight"; §8.132 L111, §8.135 L75, §8.156 L29-45 read at stage 2 (R3)
+A3	A-03	§6.3 L50	guard	normal	NO CHANGE (stage-2 guard, P1)	0	PLANTED-GAP-RESULT	the working book reads "(§6.1)"; the remark on 06.99 L45 is a record, no edit
+A4	A-04, A-05, A-07, A-08	§6.1 C4; index L18; map L425; map L435	rotation	normal	APPLY	1	verified by the integration	
+A5	A-10	06.00 L11; map L78	rotation	normal	APPLY-MODIFIED	1	integration (modified)	map already has "unless the interface is declared"
+A6	A-06, A-09, A-11-A-26	Ch. 6; §8.1-§8.9; register; map; 06.SUMMARY	rotation	normal	APPLY	1	integration: accepted on reviewer evidence	each verified before editing; A-23 corrects the T1-50 pointer
+B1	B-01, B-03, B-04, B-06-B-11, B-21	§8.10-§8.19; index; map; register	rotation	normal	APPLY	2	integration (present in the copy)	
+B2	B-02	index L29 (§8.13)	rotation	normal (from high)	APPLY	2	integration (lowered)	
+B3	B-05=H-01	§8.14 L57	guard	normal	NO CHANGE (stage-2 guard, P2)	0	PLANTED-GAP-RESULT	the working book carries no gloss
+B4	B-12-B-20, B-22	§8.11-§8.18; register; map	rotation	normal	APPLY	2	integration: accepted on reviewer evidence	B-19: one group line for C19-C24; B-20: F24 label
+C1	C-01, C-09, C-11	§8.20 C2; map L191; summary block 1; §8.24 C7; index L40	rotation	normal	APPLY	2	verified by the integration	
+C2	C-15	§8.28 C1 (title, index, map L201, summary)	rotation	normal	APPLY	2	integration: accepted on reviewer evidence	carry item 7 closed: a homonym
+C3	C-02-C-08, C-10, C-12-C-14, C-17-C-21	§8.20-§8.30; index; map; summary block 1	rotation	normal/minor	APPLY	2	integration: accepted on reviewer evidence	
+C4	C-16	§8.158 C1 L35	outside scope	minor	CARRY	0	one line, out of rotation	to §8.158's rotation
+C5	C-22	chapter_08/TODO.md T8-07, T8-09	rotation	minor	APPLY	2	integration: accepted on reviewer evidence	inputs noted on the rows
+C6	C-23	§8.20 References (S0915, S0991, S2389)	question	minor	QUESTION (Q2)	0	verified by the Professor (stage 1)	see proposal §3; no anchor edit
+G1	G-2, G-3, G-4	§8.154 L51; §8.166 L57; §8.176 L1, L29, L39	outside span	normal	APPLY	2	integration: accepted on reviewer evidence	§8.143 C1 qualifier carried
+H1	H-02	§8.166 L54	outside span	normal	APPLY	2	integration: accepted on reviewer evidence	
+H2	H-03	CON-0221	record	—	RECORD (recommendation)	0	integration	carried
