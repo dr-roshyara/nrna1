@@ -18,7 +18,11 @@ s9 = st.split("## 9.", 1)[1].split("\n## ", 1)[0] if "## 9." in st else ""
 s10 = st.split("## 10.", 1)[1] if "## 10." in st else ""
 log = (T / "manuscript/chapter_08/08.99-change-log.md").read_text(encoding="utf-8").splitlines()
 row319 = [l for l in log if "C196" in l and "settlement C194" not in l]
-nt = [l for l in st.splitlines() + row319 if re.search(r"[Nn]ot touched", l) and re.search(r"\b203\b|\b362\b", l)]
+# V2's three places only (SETTLEMENT's note near the head, §3, change-log row 319); §2 is the historical change record and is
+# not rewritten (narrowed before any fix, 2026-12-03, disclosed in the commit).
+s2 = st.split("## 2.", 1)[1].split("\n## ", 1)[0] if "## 2." in st else ""
+outside2 = [l for l in st.splitlines() if l not in s2.splitlines()]
+nt = [l for l in outside2 + row319 if re.search(r"[Nn]ot touched", l) and re.search(r"\b203\b|\b362\b", l)]
 bad_nt = [l[:80] for l in nt if not re.search(r"X-11|K-4|supersed", l)]
 x1011 = [l for l in s10.splitlines() if re.match(r"^\| X-1[01]", l)]
 c194 = (RV / "C194-S0685-S0691/SETTLEMENT.md").read_text(encoding="utf-8").splitlines()
