@@ -44,3 +44,7 @@ After (GREEN): `p5_integration_check: 0 failure(s)` (exit 0). The checker's own 
 
 - BOOK-OUTLINE §1: Authority's ✓ against CON-0016 PROVISIONAL (D-2).
 - TARGET-TOC Part III/IV/V "existing sections" columns could cite this map once settled.
+
+## 6. Review
+
+Blind review R-01–R-23 settled: `REVIEW-SETTLEMENT.md` (22 applied, R-17 rejected; final check 0 failures). PART-II.md, PRIMITIVES.tsv (16 index rows) and SECTION-MAP.tsv revised there; §1–§5 above describe the pre-review state.
