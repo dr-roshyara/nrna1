@@ -1123,3 +1123,960 @@ The Principal, verbatim (answer to the application question): **"Apply (Recommen
 - **Checks on the applied file:** `parse_package` accepts it; **EKS-110 81/81 VERBATIM** at `590d20a75`; `npm run knowledge-lint` passes (37 documents); `engineering_path` tests 779/779.
 - **Unchanged:** `status: discovery`; the 40-row scope; K-1 carried.
 - **Not done (separate decisions):** setting `status: reviewed` (the plan's E-3 step ends with it); E-4 … E-9; any briefing run against the applied package.
+
+### K-1 package correction after D-496 — proposal (2026-12-03; NOT applied; Principal approval PENDING)
+**Source verified:** D-496 at `ad643b0d2` (§11.293): (1) each row governs at the status it states; (2) the header and §11 status line describe the record as opened on 8–9 November, superseded in effect by D-173 and D-214; (3) D-25 and D-102 remain provisional working decisions; (4) no other row's status changes. A dated header note (record line 5) points to D-496; the header and §11 texts are kept. The commit changes only the note, the new row and the "Next free" line (9 insertions, 1 deletion); D-25 and D-102 are untouched. The record is identical at `ad643b0d2` and HEAD `ec30bd34b`.
+
+**Proposal** (`gen_k1.py`, scratchpad; the applied revision 8 generator with only these changes):
+- K-1 closed: `conflicts: []`; `conflicts_note` records "K-1 … is closed by D-496 (the Principal, 2026-12-03): each row governs at the status it states."
+- `criticality_depends_on` (first entry) rewritten: critical markings no longer depend on a reading of authority; "Critical (R-c) means the item must be delivered; it says nothing about the item's standing, which `authority` states (e.g. D-102 is a provisional working direction, D-496 (3))". The G-1 entry is unchanged.
+- Every `authority` (40): "Unresolved (conflict K-1)" and the header/§11 quotations removed; the row's own capacity and date kept verbatim; D-496 cited. D-75 keeps its ARB act. **D-102 adds:** "Standing: a provisional working direction, not a ratified decision (D-106 act §2; D-496 (3)); critical here means it must be delivered, not that it is ratified."
+- Every `status_basis` (40): the §11 quotation replaced by "each row states its own status in prose (D-496)"; gap G-1 kept.
+- Re-pinned to `ad643b0d2`: provenance lines +2 (the header note), commits; `external_dependencies` re-assessed at that commit (the CLAUDE.md files, context map, XD-3 act, `published-language.json` and the Organisation architecture tests are unchanged since `590d20a75`). Revision "9 (K-1 closed by D-496; proposed)".
+- **Unchanged:** the 40 items, the 30 critical markings, every extract and selection/exclusion basis, residuals, gaps, `status: discovery`.
+
+**Verification:** `parse_package` accepts it; **EKS-110 81/81 VERBATIM at `ad643b0d2`**; 40 items, 30 critical, `conflicts` empty. Semantic checks (by search, then reading each hit): "Unresolved" 0, "conflict K-1" 0, "Reading A/B" 0; every "ratif…" occurrence is D-102's own provenance ("not yet a ratified architecture decision"), D-102's new standing sentence, or D-103's extract about the ratified CR-01 contract (correct); no working decision is described as ratified; D-25 is in no item. Per-item fields changed: only `provenance`, `authority`, `status_basis` (40 each). knowledge-lint registers only the `knowledge_id`, which does not change; it is run at application. **Proposed file sha256 `948a70e0879493d58197384d7dab9f414df0087ac3fe18bcb97657e562a8f43f`** (live: `e5db3dd6…`).
+
+**Limitation (unchanged, G-1):** "as the row states it" points to the row; the package does not extract each row's own status phrase as data (only D-75's ARB marking and D-102's standing are stated). Closing G-1 is a product-record matter.
+
+<details><summary>Exact proposed diff against the live package (938 lines)</summary>
+
+```diff
+@@ -3,7 +3,7 @@
+ package: organisation-governing-knowledge
+ knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
+ product: publicdigit
+-revision: '8 (E-3 complete: all decisions applied; proposed)'
++revision: 9 (K-1 closed by D-496; proposed)
+ status: discovery
+ scope:
+   context: organisation
+@@ -11,7 +11,7 @@
+   - app/Contexts/Organisation/**
+ owner: 'product (PublicDigit / the Principal); Option A: no named maintainer'
+ maintenance: 'triggers (b), (d), (e) of EKS-99 D-Q1-5 (owner of (b) and (e): the Principal, O-2)'
+-reviewed_at_commit: 590d20a75
++reviewed_at_commit: ad643b0d2
+ selection: 'EKS-118 plan §13 Annex A (approved, P2-3): every decision row cited by app/Contexts/Organisation code at 2f552ac1a (39), plus the
+   context-map anchor D-103; 40 items'
+ critical_rule: 'contract v1 §2.5: R-c applicability, R-a kinds, R-b up to three verbatim clauses; C-1 (b)'
+@@ -19,15 +19,14 @@
+   (C-1 (b))
+ external_dependencies:
+ - text: .claude/CLAUDE.md and CLAUDE.md (database rules)
+-  assessed_at_commit: 590d20a75
++  assessed_at_commit: ad643b0d2
+   used_by: 'D-288 (assessed: NOT adequate coverage; the L1 text forbids destructive commands on the development database and does not state the
+     production migration lock)'
+   reassessment_trigger: any change to the CLAUDE.md database or migration rules
+ criticality_depends_on:
+-- 'K-1: every critical marking except D-75 assumes the row''s recorded Principal act can govern (Reading A). Under Reading B (header and §11 status
+-  line govern; only ARB-marked rows and rows covered by a ratification act carry a ratified basis) the critical set is {D-75}: no other in-scope
+-  row is ARB-marked, and no ratification act covering one was found (checked 2026-12-02: ratification documents and the ARB rulings log). If K-1
+-  is decided as Reading B, the critical set must be re-derived (trigger (b))'
++- 'K-1 is closed by D-496 (each row governs at the status it states): the critical markings do not depend on a reading of the record''s authority.
++  Critical (R-c) means the item must be delivered; it says nothing about the item''s standing, which `authority` states (e.g. D-102 is a provisional
++  working direction, D-496 (3))'
+ - 'Status unknown (G-1): rows whose gates or restrictions may have been executed or lifted since (e.g. D-371''s production gate, D-378''s EP-01
+   restriction) stay critical because their status is not recorded; D-288''s lock is recorded as still in force (D-454)'
+ consumer_contract: 'contract v1 §2.4: rely on references resolving at reviewed_at_commit and verbatim extracts; do not assume completeness, currency
+@@ -44,15 +43,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 670
+-    commit: 590d20a75
++    line: 672
++    commit: ad643b0d2
+     capacity_date: 'direct: "Yes I accept XD-3"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct: "Yes I accept XD-3"''. The row is marked ARB, so under both readings of K-1 it carries an ARB
+-    basis; its act is `2026-11-09-identity-xd3-arb-act.md` (named in the row). Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct: "Yes I accept XD-3"''. Each row of the decision record governs at the status it
++    states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on 8–9
++    November 2026. The row is marked ARB; its act is `2026-11-09-identity-xd3-arb-act.md` (named in the row).'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -70,16 +67,14 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 831
+-    commit: 590d20a75
++    line: 833
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-10: "B", the answer to the question "A, B or C?" (A adopt INV-AFF-1 as worded; B decide ownership now, mechanism
+       later; C leave it open)'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-10: "B", the answer to the question "A, B or C?" (A adopt INV-AFF-1 as worded; B decide
+-    ownership now, mechanism later; C leave it open)''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-10: "B", the answer to the question "A, B or C?" (A adopt INV-AFF-1 as
++    worded; B decide ownership now, mechanism later; C leave it open)''. Each row of the decision record governs at the status it states itself
++    (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -99,21 +94,20 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 837
+-    commit: 590d20a75
++    line: 839
++    commit: ad643b0d2
+     capacity_date: 'via paste, accepted: the Principal DDD Architect''s notes of 2026-11-10 ("Identity … should not own all authorisation decisions";
+       "record this as an accepted working architectural direction … not yet a ratified architecture decision"), accepted by the Principal ("I
+       accept the recommendations written in the document"). Recorded with two precisions by the recorder: "e-mail verification" read as login-address
+       verification; "organisation discovery and selection" split into Identity''s discovery mechanism and a session working context.'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''via paste, accepted: the Principal DDD Architect''s notes of 2026-11-10 ("Identity … should not own all
+-    authorisation decisions"; "record this as an accepted working architectural direction … not yet a ratified architecture decision"), accepted
+-    by the Principal ("I accept the recommendations written in the document"). Recorded with two precisions by the recorder: "e-mail verification"
+-    read as login-address verification; "organisation discovery and selection" split into Identity''s discovery mechanism and a session working
+-    context.''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''via paste, accepted: the Principal DDD Architect''s notes of 2026-11-10 ("Identity … should
++    not own all authorisation decisions"; "record this as an accepted working architectural direction … not yet a ratified architecture decision"),
++    accepted by the Principal ("I accept the recommendations written in the document"). Recorded with two precisions by the recorder: "e-mail
++    verification" read as login-address verification; "organisation discovery and selection" split into Identity''s discovery mechanism and a
++    session working context.''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing
++    K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026. Standing: a provisional working direction,
++    not a ratified decision (D-106 act §2; D-496 (3)); critical here means it must be delivered, not that it is ratified.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -136,17 +130,15 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 843
+-    commit: 590d20a75
++    line: 845
++    commit: ad643b0d2
+     capacity_date: 'via paste, accepted: coherence review 2026-11-10 decision B-2, option (a) "reflection", recommended in the Principal DDD Architect''s
+       note of 2026-11-10 ("accept B-1, B-2 option A, B-3 and B-4"), accepted by the Principal ("I accept the recommendations written in the document")'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''via paste, accepted: coherence review 2026-11-10 decision B-2, option (a) "reflection", recommended in
+-    the Principal DDD Architect''s note of 2026-11-10 ("accept B-1, B-2 option A, B-3 and B-4"), accepted by the Principal ("I accept the recommendations
+-    written in the document")''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''via paste, accepted: coherence review 2026-11-10 decision B-2, option (a) "reflection",
++    recommended in the Principal DDD Architect''s note of 2026-11-10 ("accept B-1, B-2 option A, B-3 and B-4"), accepted by the Principal ("I
++    accept the recommendations written in the document")''. Each row of the decision record governs at the status it states itself (D-496, the
++    Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -167,14 +159,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1002
+-    commit: 590d20a75
++    line: 1004
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-10: "Founding registrar by act (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-10: "Founding registrar by act (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-10: "Founding registrar by act (Recommended)"''. Each row of the decision
++    record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -195,14 +186,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1181
+-    commit: 590d20a75
++    line: 1183
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-11: "Security notice to login address (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-11: "Security notice to login address (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-11: "Security notice to login address (Recommended)"''. Each row of the
++    decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status
++    line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -215,16 +205,15 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1629
+-    commit: 590d20a75
++    line: 1631
++    commit: ad643b0d2
+     capacity_date: 'direct: "I accept the recommendations" (Principal DDD review of task 10 Stage A, recommending D-1 A, D-2 A, D-3 and D-4 as
+       proposed, plus the consistency condition), 2026-11-14'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct: "I accept the recommendations" (Principal DDD review of task 10 Stage A, recommending D-1 A,
+-    D-2 A, D-3 and D-4 as proposed, plus the consistency condition), 2026-11-14''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct: "I accept the recommendations" (Principal DDD review of task 10 Stage A, recommending
++    D-1 A, D-2 A, D-3 and D-4 as proposed, plus the consistency condition), 2026-11-14''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -244,15 +233,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1677
+-    commit: 590d20a75
++    line: 1679
++    commit: ad643b0d2
+     capacity_date: 'direct: "I accept the recommendations written in the document" (the document: "Q-4 APPROVED: Option A"), 2026-11-15'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct: "I accept the recommendations written in the document" (the document: "Q-4 APPROVED: Option A"),
+-    2026-11-15''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct: "I accept the recommendations written in the document" (the document: "Q-4 APPROVED:
++    Option A"), 2026-11-15''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing
++    K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -271,14 +258,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1832
+-    commit: 590d20a75
++    line: 1834
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-17: "Approve"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-17: "Approve"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-17: "Approve"''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -290,14 +276,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1843
+-    commit: 590d20a75
++    line: 1845
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-17: "Derived from the org id"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-17: "Derived from the org id"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-17: "Derived from the org id"''. Each row of the decision record governs
++    at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record
++    as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -318,14 +303,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 1887
+-    commit: 590d20a75
++    line: 1889
++    commit: ad643b0d2
+     capacity_date: 'direct, 2026-11-18: "Option B"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''direct, 2026-11-18: "Option B"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''direct, 2026-11-18: "Option B"''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -344,15 +328,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2152
+-    commit: 590d20a75
++    line: 2154
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-19: "Governance S3-1c plan revision 3 is approved for development and testing."'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-19: "Governance S3-1c plan revision 3 is approved for development and testing."''.
+-    Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-19: "Governance S3-1c plan revision 3 is approved for development and
++    testing."''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s
++    header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -365,14 +347,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2184
+-    commit: 590d20a75
++    line: 2186
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-21: "F-01 gate … = Option 3 + re-review (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-21: "F-01 gate … = Option 3 + re-review (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-21: "F-01 gate … = Option 3 + re-review (Recommended)"''. Each row of
++    the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status
++    line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -385,15 +366,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2245
+-    commit: 590d20a75
++    line: 2247
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-23: "(a)" (keep the existing model: the organisation''s member profile holds the contact address)'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-23: "(a)" (keep the existing model: the organisation''s member profile holds the contact
+-    address)''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-23: "(a)" (keep the existing model: the organisation''s member profile
++    holds the contact address)''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing
++    K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -416,15 +395,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2254
+-    commit: 590d20a75
++    line: 2256
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-23: "Q-S3D-3 — bring forward the minimum Organisation calendar capability" (recommendation accepted)'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-23: "Q-S3D-3 — bring forward the minimum Organisation calendar capability" (recommendation
+-    accepted)''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-23: "Q-S3D-3 — bring forward the minimum Organisation calendar capability"
++    (recommendation accepted)''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing
++    K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -439,16 +416,14 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2323
+-    commit: 590d20a75
++    line: 2325
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: DM-7 Option A; "timezone must be set in organisation''s setting by the organsiation onwer or administrator
+       of the organisation"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: DM-7 Option A; "timezone must be set in organisation''s setting by the organsiation
+-    onwer or administrator of the organisation"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: DM-7 Option A; "timezone must be set in organisation''s setting
++    by the organsiation onwer or administrator of the organisation"''. Each row of the decision record governs at the status it states itself
++    (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -467,14 +442,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2334
+-    commit: 590d20a75
++    line: 2336
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: D1 "Yes — allow established existence"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: D1 "Yes — allow established existence"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: D1 "Yes — allow established existence"''. Each row of the decision
++    record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -493,14 +467,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2335
+-    commit: 590d20a75
++    line: 2337
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: D2 "Record with declared conflict"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: D2 "Record with declared conflict"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: D2 "Record with declared conflict"''. Each row of the decision record
++    governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -520,14 +493,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2336
+-    commit: 590d20a75
++    line: 2338
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: D3 "No automatic date from a period"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: D3 "No automatic date from a period"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: D3 "No automatic date from a period"''. Each row of the decision
++    record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -549,14 +521,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2337
+-    commit: 590d20a75
++    line: 2339
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: D4 "Timezone only from its establishment instant"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: D4 "Timezone only from its establishment instant"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: D4 "Timezone only from its establishment instant"''. Each row of
++    the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status
++    line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -575,14 +546,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2351
+-    commit: 590d20a75
++    line: 2353
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: PD-1 acknowledged'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: PD-1 acknowledged''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: PD-1 acknowledged''. Each row of the decision record governs at
++    the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record
++    as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -594,14 +564,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2352
+-    commit: 590d20a75
++    line: 2354
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: U-1 Option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: U-1 Option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: U-1 Option A''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -623,14 +592,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2353
+-    commit: 590d20a75
++    line: 2355
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: U-2 Option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: U-2 Option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: U-2 Option A''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -650,14 +618,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2354
+-    commit: 590d20a75
++    line: 2356
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: U-3 Option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: U-3 Option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: U-3 Option A''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -677,14 +644,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2355
+-    commit: 590d20a75
++    line: 2357
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: PQ-4 Option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: PQ-4 Option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: PQ-4 Option A''. Each row of the decision record governs at the
++    status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened
++    on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -704,14 +670,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2357
+-    commit: 590d20a75
++    line: 2359
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: PQ-1 Option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: PQ-1 Option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: PQ-1 Option A''. Each row of the decision record governs at the
++    status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened
++    on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -729,14 +694,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2408
+-    commit: 590d20a75
++    line: 2410
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: A-2 approved as recommended'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: A-2 approved as recommended''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: A-2 approved as recommended''. Each row of the decision record governs
++    at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record
++    as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -756,14 +720,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2409
+-    commit: 590d20a75
++    line: 2411
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: A-3 approved as recommended'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: A-3 approved as recommended''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: A-3 approved as recommended''. Each row of the decision record governs
++    at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record
++    as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -782,14 +745,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2411
+-    commit: 590d20a75
++    line: 2413
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: A-5 approved with safeguards 1–5'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: A-5 approved with safeguards 1–5''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: A-5 approved with safeguards 1–5''. Each row of the decision record
++    governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -802,14 +764,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2424
+-    commit: 590d20a75
++    line: 2426
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-26: PDR-1 Option A accepted, with safeguards 1–10'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-26: PDR-1 Option A accepted, with safeguards 1–10''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-26: PDR-1 Option A accepted, with safeguards 1–10''. Each row of the
++    decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status
++    line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -829,14 +790,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2495
+-    commit: 590d20a75
++    line: 2497
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: PD-6 B'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: PD-6 B''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: PD-6 B''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -850,14 +810,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2531
+-    commit: 590d20a75
++    line: 2533
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: DB-2 option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: DB-2 option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: DB-2 option A''. Each row of the decision record governs at the
++    status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened
++    on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -876,14 +835,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2546
+-    commit: 590d20a75
++    line: 2548
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: PD-2 option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: PD-2 option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: PD-2 option A''. Each row of the decision record governs at the
++    status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened
++    on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -896,14 +854,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2548
+-    commit: 590d20a75
++    line: 2550
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: PD-4 option A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: PD-4 option A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: PD-4 option A''. Each row of the decision record governs at the
++    status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened
++    on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -922,14 +879,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2649
+-    commit: 590d20a75
++    line: 2651
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: "Defer P3b-1 too (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: "Defer P3b-1 too (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: "Defer P3b-1 too (Recommended)"''. Each row of the decision record
++    governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -952,14 +908,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2692
+-    commit: 590d20a75
++    line: 2694
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-27: "Approve all, start S-6c-1 (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-27: "Approve all, start S-6c-1 (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-27: "Approve all, start S-6c-1 (Recommended)"''. Each row of the decision
++    record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -981,14 +936,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2770
+-    commit: 590d20a75
++    line: 2772
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-28: "Approve all, start S-3 (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-28: "Approve all, start S-3 (Recommended)"''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-28: "Approve all, start S-3 (Recommended)"''. Each row of the decision
++    record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe
++    the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -1009,15 +963,13 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2776
+-    commit: 590d20a75
++    line: 2778
++    commit: ad643b0d2
+     capacity_date: 'Principal, 2026-11-28: "Fix all, test-first (Recommended)"; "Allow, assigned once (Recommended)"'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''Principal, 2026-11-28: "Fix all, test-first (Recommended)"; "Allow, assigned once (Recommended)"''. Unresolved
+-    (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''Principal, 2026-11-28: "Fix all, test-first (Recommended)"; "Allow, assigned once (Recommended)"''.
++    Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header
++    and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -1035,16 +987,15 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2806
+-    commit: 590d20a75
++    line: 2808
++    commit: ad643b0d2
+     capacity_date: 'The Principal, 2026-11-29: "Approve all as recommended (Recommended)", on the Principal DDD Architect''s review of Rev 2 ("I
+       follow the writing"); recorded by Session A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''The Principal, 2026-11-29: "Approve all as recommended (Recommended)", on the Principal DDD Architect''s
+-    review of Rev 2 ("I follow the writing"); recorded by Session A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''The Principal, 2026-11-29: "Approve all as recommended (Recommended)", on the Principal
++    DDD Architect''s review of Rev 2 ("I follow the writing"); recorded by Session A''. Each row of the decision record governs at the status
++    it states itself (D-496, the Principal, 2026-12-03, closing K-1); the record''s header and §11 status line describe the record as opened on
++    8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: true
+@@ -1067,16 +1018,14 @@
+   source: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+   provenance:
+     file: docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md
+-    line: 2812
+-    commit: 590d20a75
++    line: 2814
++    commit: ad643b0d2
+     capacity_date: 'The Principal, 2026-11-30: "Fix all, test-first (Recommended)" and "Accept, disclose it (Recommended)"; recorded by Session
+       A'
+-  authority: 'as the source states it: the record header (line 3) reads ''PROPOSED discovery evidence. Not accepted, not ratified.''; the row''s
+-    §11 status line (record line 578) reads ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation,
+-    except where marked ARB (rulings by the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model
+-    document §26).''; Capacity / date: ''The Principal, 2026-11-30: "Fix all, test-first (Recommended)" and "Accept, disclose it (Recommended)";
+-    recorded by Session A''. Unresolved (conflict K-1).'
+-  status_basis: 'not stated as data: the decision record has no structured status (gap G-1). The §11 status line says ''Working decisions only'';
++  authority: 'as the row states it: Capacity / date: ''The Principal, 2026-11-30: "Fix all, test-first (Recommended)" and "Accept, disclose it
++    (Recommended)"; recorded by Session A''. Each row of the decision record governs at the status it states itself (D-496, the Principal, 2026-12-03,
++    closing K-1); the record''s header and §11 status line describe the record as opened on 8–9 November 2026.'
++  status_basis: 'not stated as data: the decision record has no structured status (gap G-1); each row states its own status in prose (D-496);
+     whether the row''s conditions are executed is not recorded in the record'
+   superseded_by: not recorded
+   critical: false
+@@ -1094,20 +1043,10 @@
+ - tests/Architecture/OrganisationProvisioningProcessTest.php
+ - tests/Architecture/OrganisationQueueArchitectureTest.php
+ - tests/Architecture/OrganisationRoutingDefaultConnectionTest.php
+-conflicts:
+-- id: K-1
+-  dec1_type: 5 conflict between records (escalated to the Principal)
+-  text: 'The decision record''s authority is not uniform: its header and the §11 status line say the rows are PROPOSED working decisions, none
+-    ratified except where marked ARB, while each row records a Principal act. Reading A: the rows'' recorded acts govern. Reading B: the header
+-    and status line govern. Unresolved; the Principal''s product decision (EKS-99 D-Q1-7: carried)'
+-  evidence:
+-  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L3: ''PROPOSED discovery evidence.
+-    Not accepted, not ratified.'''
+-  - 'docs/publicdigit/reviews/2026-11-08-organisation-strategic-discovery-record-structure-mandates-conventions.md#L578 (§11, holds all 40 rows):
+-    ''PROPOSED discovery evidence. Working decisions only. None is ratified or authorises implementation, except where marked ARB (rulings by
+-    the Principal as human ARB Chief, which still need recording in their own governed artifacts; see model document §26).'''
+-conflicts_note: 'found by inspection only (gap G-2). Source-declared qualifications, not conflicts: D-452 Q-E2 narrowly overrides D-356 and D-426
+-  (1) for the founding-registrar authority check only; D-433 Q-1 and D-452 address the gate D-376 and D-416 set; D-447 qualifies D-446 Q-S3-6
++conflicts: []
++conflicts_note: 'found by inspection only (gap G-2). K-1 (the record''s header and §11 status line against its rows) is closed by D-496 (the Principal,
++  2026-12-03): each row governs at the status it states. Source-declared qualifications, not conflicts: D-452 Q-E2 narrowly overrides D-356 and
++  D-426 (1) for the founding-registrar authority check only; D-433 Q-1 and D-452 address the gate D-376 and D-416 set; D-447 qualifies D-446 Q-S3-6
+   for the registrar''s record'
+ gaps:
+ - id: G-1
+```
+</details>
