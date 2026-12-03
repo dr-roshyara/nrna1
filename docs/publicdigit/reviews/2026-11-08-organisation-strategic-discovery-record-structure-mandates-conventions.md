@@ -2,6 +2,8 @@
 
 **Status:** **PROPOSED discovery evidence. Not accepted, not ratified.** This record preserves an interactive discovery conversation between the Principal and Claude (Architecture Session A). It defines no bounded context, no tactical model, no ADR and no implementation. It changes no existing decision. The ratified Membership Architecture and the frozen Adjudication workstream are untouched.
 
+**Note (2026-12-03, D-496, §11.293):** the status line above, and the §11 status line, describe this record **as it was opened on 8–9 November 2026**. They are not the current authority of its rows: **each row governs at the status it states itself** (working, accepted, ratified, ARB, approved for development and test, …); D-173 and D-214 superseded the opening status in effect. D-25 and D-102 remain provisional working decisions. The text above is kept as written.
+
 **Placement:** `php scripts/doc-placement.php --scope=product-specific --domain=publicdigit` → `docs/publicdigit` (exit 0); `reviews/` convention.
 **Baseline:** branch `election-flow-updated`, HEAD `f34fcf979`.
 **Recorded by:** Claude (Architecture Session A), on the Principal's instruction "Yes, write the discovery record and session log" (8 November 2026). The recorder records; it does not decide.
@@ -3063,4 +3065,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-495 | **The Principal's decision of 2026-12-03 on a stop condition met in S-5 slice 5.2.** The accepted guard `tests/Architecture/MembershipLedgerIsolationTest.php` (R5, PBDIGIT-271: Election-only eligibility never consults the Membership ledger) forbids any code outside Membership from naming `Membership\Application\Organisational` or `Membership\Domain\Organisational`, where S-4's published types (S5G-1) live; the recorder adapter therefore failed it. Plan Rev 1.4.1 §H did not list this test.<br>**(1)** Its `ALLOWLIST` admits **exactly one file**, `app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php` (the guard's own convention: one exact file per change, never a pattern), as a **disclosed §H extension**. Reason: it is the Organisation → Membership **write** path through Membership's published S-4, not Election eligibility; the ArchitectureRatchet A-3 rule still limits the file to the published-language types.<br>**(2) Condition:** when PBDIGIT-398 builds the per-file, per-symbol allowance in `MembershipSourceScan` (MEM-12 plan Rev 2.4, R2), it **replaces** this file-level exemption.<br>**(3)** No other guard is changed; slice 5.2 otherwise stays within §H and D-494. | the Principal, 2026-12-03 (AskUserQuestion: "A: exact-file allowlist") |
 
-**Next free: D-496.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.293 Decision D-496 (K-1: each row of this record governs at the status it states)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-496 | **The Principal's decision of 2026-12-03 on K-1 (the authority of this decision record).**<br>**(1)** Each row of this record governs **at the status it states itself**: working, accepted, ratified, ARB, approved for development and test, and so on.<br>**(2)** The record's header ("PROPOSED discovery evidence. Not accepted, not ratified.") and the §11 status line ("Working decisions only …") describe the record **as it was opened on 8–9 November 2026**. **D-173** (acceptance of D-1 … D-172 as recorded) and **D-214** (the ratified baseline: the decision record governs) supersede them in effect. The header and §11 texts are not rewritten; a header note points here.<br>**(3)** **D-25 and D-102 remain provisional working decisions.**<br>**(4)** This decision changes no other row's status and authorises no implementation. | the Principal, 2026-12-03 (EKS-118 K-1; evidence `docs/eks/evaluation/20261203-2229-eks-118-k1-authority-evidence-dossier.md`, `e19646f48`); recorded by Session A |
+
+**Next free: D-497.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
