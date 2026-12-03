@@ -30,9 +30,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-489 recorded; the Step 5 plan Rev 1.1 and the MEM-12 plan Rev 1 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
+**Current position:** D-490 recorded; the Step 5 plan Rev 1.3 and the MEM-12 plan Rev 2.1 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.2 and MEM-12 plan Rev 2 committed (candidates); fresh reviews running; no implementation authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **D-490 recorded; Step 5 plan Rev 1.3 and MEM-12 plan Rev 2.1 committed (candidates); fresh focused reviews running; no implementation authorised**
+- D-490 (`e55048a8b`):
+  - S-5: S5G-7 attribution; the broader outcome-unknown trigger; one `end(failed)` attempt; a lock loss is never a store failure.
+  - MEM-12: INV-K owned by Organisation (establishment and preservation); a routed read-only check in M-1; M1-T1 dropped; least-privilege guard scope; PQ-1 … PQ-8 preserved.
+- Commits:
+  - Rev 1.3 `fbe0c1c84`; Rev 2.1 `1f088a8d1`;
+  - review reports `b9e25e6c3` and `4e0de68f3`;
+  - PBDIGIT-398 pointer `0282ffc83`.
+- **Next:** the fresh focused reviews (reports saved, not committed) → the Principal approves the plans → a separate go for slice 5.1. **Next free: D-491.**
+
+## 📍 UPDATE (2026-12-03, Session A): **Step 5 plan Rev 1.2 and MEM-12 plan Rev 2 committed (candidates)** *(superseded above)*
 - The reviews were committed: the Rev 1.1 focused check, ACCEPT WITH CORRECTIONS (`41f8ff71e`); the MEM-12 Rev 1 review, REVISE (`0a314a15f`).
 - The Principal's decisions: the extra Step 4 test edits fall under S5G-7 (not Q-A). For MEM-12: no C1 completeness; PBDIGIT-398 canonical with least privilege; M-1 waits for S-5; M-2/M-3 deferred; A-9 is shared with K-4, with no screen.
 - **Step 5 Rev 1.2** (`a6e2a754b`, §N F11-1 … F11-10). **MEM-12 Rev 2** (`f10d20624`, §16 M12R-1 … M12R-17; INV-K stated, owner proposed, no option selected).
