@@ -119,7 +119,10 @@ ck("R15", "**(added …)**" in hdr and "several requirements" in hdr and "severa
 ROLES = ("the Principal", "the Professor", "the GE", "the Governance Engineer", "the integration review", "the raising reviewer",
          "the reviewer", "the coders", "the second coder", "the first coder", "the settlement verifier", "the second verifier",
          "the verifier", "the concordance reviewer", "the paired readers", "the readers", "the confirming reviewer",
-         "the editor", "a separately commissioned second coder")
+         "the editor", "a separately commissioned second coder",
+         # added at the Owner 2 B correction (decision 2026-12-03T11:33:15Z): a defined role, §10 first-detector stage (5)
+         # "the settlement verifier at the consolidation's stage-2 Parts", §6.5
+         "the stage-2 settlement verifier")
 # Owner groups read "<role>, <activity>; <role>, <activity>" or "<what>: <role>". Declared notes that are not owners:
 # "RQ-nn deferred", "duty to be drafted at synchronisation …"; "kept by <role>" and "changed only by <role>" name a role.
 # (Check defect found at first GREEN run: splitting on every comma read "granting" as an owner.)
