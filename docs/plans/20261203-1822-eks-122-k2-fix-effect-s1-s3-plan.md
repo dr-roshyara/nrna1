@@ -24,15 +24,16 @@ Engineering briefing: skipped — not a product change (EKS tooling under `scrip
 - D6 Declarations are rejected with every problem listed; never repaired.
 
 ## Task checklist
-- [ ] S1 RED: domain tests against conservative stubs; record failed/passed
-- [ ] S1 GREEN
-- [ ] S2 RED / GREEN
-- [ ] S3 RED / GREEN (fixture git repositories)
-- [ ] Regression: whole `engineering_path` suite; read-only smoke on the real worktree list (refs, HEADs, index hashes before = after)
-- [ ] Guide 06 + index; backlog status; session log
+- [x] S1 RED (`46caa89bd`): 84 failed (all assertions), 135 passed incl. 18 guards
+- [x] S1 GREEN (`cd6e33b75`): 219/219
+- [x] S2 RED (`268ec7d36`): 46 failed (40 did-not-raise, 3 assertions, 3 StopIteration from the empty stub parse), 1 guard passed; GREEN (`3e58a4d50`)
+- [x] S3 RED (`c434a48ab`): 15 failed (empty stub results), 7 guards passed; GREEN (`7ef436339`)
+- [x] Refactor (`c33385cc6`): one UUID pattern
+- [x] Regression: 700/700 `engineering_path`, 148/148 hook tests; real-repository smoke read-only (index bytes and mtimes, staged entries, HEADs, refs before = after; 8 checkouts `UNIDENTIFIED`)
+- [x] Guide 06 + index; backlog status; session log
 
 ## Progress
-(updated as stages land)
+S1–S3 complete (2026-12-03). **Deviation (stated):** declaration parsing sits in `domain/fix_declarations.py`, not `application/fix_effect_declarations.py`, following the existing precedent (`domain/classification.parse_rules`); source verification and the policy cross-check sit in `application/fix_effect.py`.
 
 ## Risks
 - Witness hermeticity (R-2) is declared, not detected, in S2.
