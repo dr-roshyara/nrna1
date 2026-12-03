@@ -30,9 +30,25 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. Slice 5.2 NOT authorised ("Not yet").
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); awaiting its independent review.
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **slice 5.1 CLOSED (D-493); slice 5.2 not yet authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **S-5 slice 5.2 (recorder adapter) implemented test-first; awaiting its independent review; slices 5.3–5.6 NOT authorised**
+- **Preparation:** `5a71cb1fb`. EKS `50f4be43` was REFUSED (MISSING_PACKAGE). R51-9: E is the S-3 `PersonEntry`, which the recorder never sees.
+- **D-494** (`844c22cb0`): §C.4 read as `fingerprintOf(TenantId, RowIntent)`; R51-9 at 5.3 only; slice 5.2 ONLY authorised.
+- **Stop condition met:** the R5 `MembershipLedgerIsolationTest` forbids naming `Membership\…\Organisational` outside Membership. **D-495** (`ed50f58ec`): the adapter file alone is admitted; PBDIGIT-398's per-symbol allowance replaces this.
+- **Built** (`f7890b8ac`):
+  - `AttestedMembershipRecorder`, `RecorderAnswer`, `MembershipAttestedMembershipRecorder`;
+  - the binding;
+  - published-language +5;
+  - the caller test and R5 test admissions.
+- **Tests:**
+  - unit RED 11 → GREEN 12/180;
+  - PG RED 6 → GREEN 6/29 (the S5G-4 stop condition did not occur);
+  - faults F1–F4 caught and reverted;
+  - Organisation PG 229/926; unit 617/1454; Architecture 0 failures (72 × 08006 not run).
+- **Next:** the independent review of slice 5.2 → the Principal's decision → a separate go for 5.3. **Next free: D-496.**
+
+## 📍 UPDATE (2026-12-03, Session A): **slice 5.1 CLOSED (D-493); slice 5.2 not yet authorised**
 - Verification of the D-492 follow-up (`b00b2efe3`, verbatim): VERIFIED WITH OBSERVATIONS. It reran Organisation PG 223/897, unit 605/1274, `OrganisationMigrationSetTest` 4/30, Architecture 0 failures (72 × 08006 not run).
 - **D-493** (`c93724bfb`):
   - the recorder-fingerprint reading of §D ratified (citation fingerprints `sha256:`; recorder `<label>:<64 hex>`);

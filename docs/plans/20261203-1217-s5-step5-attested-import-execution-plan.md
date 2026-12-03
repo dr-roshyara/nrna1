@@ -684,7 +684,10 @@ No R3 path. Reclassify if the paths change materially.
 - [x] D-492 test-only follow-up: worktree `8f6307b8d`, evidence 29 (R51-1 faults F5/F6; R51-2; R51-3; R51-4; R51-10)
 - [x] D-492 follow-up verification: VERIFIED WITH OBSERVATIONS (`b00b2efe3`)
 - [x] **The recorder-fingerprint reading ratified; slice 5.1 CLOSED (D-493, `c93724bfb`)**
-- [ ] Slice 5.2: **NOT authorised** (the Principal, 2026-12-03: "Not yet")
+- [x] Slice 5.2 prepared (`5a71cb1fb`); **D-494** (`844c22cb0`): §C.4 read as `fingerprintOf(TenantId, RowIntent)`, R51-9 at 5.3 only, **slice 5.2 ONLY authorised**
+- [x] **D-495** (`ed50f58ec`): stop condition (the R5 `MembershipLedgerIsolationTest`) → the adapter file admitted, a §H extension
+- [x] Slice 5.2 implemented test-first: worktree `f7890b8ac`, evidence 30, guide 12 part 2
+- [ ] Slice 5.2: independent review, then the Principal's decision
 - [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -713,7 +716,7 @@ No architectural answer is taken from EKS; the governing sources are this plan, 
 - **Scope confirmed against §H:** new `Application/Import/Ports/{AttestedMembershipRecorder, RecorderAnswer}`, `Infrastructure/Import/MembershipAttestedMembershipRecorder`; edited `OrganisationServiceProvider`; tests new `MembershipAttestedMembershipRecorderTest` (unit) and `MembershipAttestedMembershipRecorderPostgresTest`; edited `tests/Architecture/baselines/published-language.json` (+5 per S5G-1: `RecordAttestedMembership`, `RecordAttestedMembershipHandler`, `CommandOutcome`, `ApplicationRefusal`, `AttestedCitation`; `RefusalReason` read only as `->value`, not listed) and `tests/Architecture/MembershipAttestedRecordingCallerTest` (admits the adapter). No Membership production file.
 
 ## Next actions
-1. **The Principal:** gives slice 5.2 (the recorder adapter) its go when ready ("Not yet" on 2026-12-03). Nothing else is pending for slice 5.1.
+1. **Session A / the Principal:** the independent read-only review of slice 5.2 (worktree `f7890b8ac`, evidence 30), then the Principal's decision. Slice 5.3 is not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
