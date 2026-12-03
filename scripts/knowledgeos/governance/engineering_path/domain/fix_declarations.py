@@ -125,7 +125,7 @@ def parse_fix_declarations(raw: Any) -> Declarations:
         raise DeclarationError(["the declaration must be a mapping"])
     problems: list = []
     _unknown_keys(raw, _KEYS_TOP, "top level", problems)
-    if raw.get("version") != 1:
+    if not (_int(raw.get("version")) and raw.get("version") == 1):  # True and 1.0 equal 1 in Python
         problems.append("version must be 1")
     fixes_raw = raw.get("fixes")
     if not isinstance(fixes_raw, list) or not fixes_raw:
@@ -359,7 +359,7 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
         raise DeclarationError(["the carrier policy must be a mapping"])
     problems: list = []
     _unknown_keys(raw, _KEYS_POLICY, "top level", problems)
-    if raw.get("version") != 1:
+    if not (_int(raw.get("version")) and raw.get("version") == 1):  # True and 1.0 equal 1 in Python
         problems.append("version must be 1")
     if not _text(raw.get("approved_by")):
         problems.append("approved_by must name the approver")
@@ -410,6 +410,8 @@ def parse_carrier_policy(raw: Any) -> CarrierPolicy:
                 if cid not in c_raw:
                     problems.append(f"fixes.{fid}.{key} names undeclared checkout {cid}")
             sets[key] = frozenset(ids)
+        if not (sets["required"] or sets["excluded"]):
+            problems.append(f"fixes.{fid} must name at least one required or excluded checkout")
         for cid in sorted(sets["required"] & sets["excluded"]):
             problems.append(f"fixes.{fid}: {cid} is both required and excluded")
         required[fid], excluded[fid] = sets["required"], sets["excluded"]
