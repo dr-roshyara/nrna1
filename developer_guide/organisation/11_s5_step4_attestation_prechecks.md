@@ -1,6 +1,6 @@
 # 11 — S-5 Step 4: attestation reads and pre-checks
 
-**Status (2026-12-03):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), accepted with conditions (D-483), conditions F-1/F-2 met (evidence 25) and independently verified, **closed (D-484)**; 4.5, Step 5 and production use are not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 2.3 approved (D-473). **Slice 4.1** (attestation reads) **closed (D-475)**. **Slice 4.2** (the pure pre-checks, second part of this guide) implemented test-first (D-476; evidence 20), accepted with conditions (D-477), conditions corrected (evidence 21), **closed (D-478)**. **Slice 4.3** (the run's inputs, third part of this guide) implemented test-first under D-479 and D-478's controls F1–F3 (evidence 22), remediated (evidence 23), **closed (D-481)**. **Slice 4.4** (the command and handler, fourth part) implemented test-first under D-482 (evidence 24), accepted with conditions (D-483), conditions F-1/F-2 met (evidence 25) and independently verified, **closed (D-484)**. **Slice 4.5** (the Step 4 close-out, last part) done under D-485 (evidence 26); **awaiting the independent review of Step 4 as a whole**. Step 5 and production use are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Before an attested register package is executed, the import must know what Governance recorded about it: the **one cited part** (C-1) and **every attestation of the package** (GB-4). Slice 4.1 gives Organisation its own port for those two questions and one adapter that answers it from Governance's **published** reads. It decides nothing: comparing the answers with the stored package is slice 4.2, and **found is not authority** (C-2 is Step 5's).
@@ -106,8 +106,8 @@ public function packageAttestations(PackageAttestationsList $list, AttestedPart 
 }
 ```
 
-### How to use it (slice 4.4 will)
-An illustration of the call sequence only — slice 4.4 designs and tests the real handler (corrected by review R42-1, D-477):
+### How to use it (an illustration; slice 4.4 built the real handler)
+An illustration of the call sequence only (corrected by review R42-1, D-477). The real, tested coordinator is `ExecuteAttestedImportHandler`, described in the slice 4.4 part below; call that, not this sequence:
 ```php
 // $organisation: TenantId; $importStore: ImportStore; $reads: AttestationReads; $calendar: OrganisationCalendarQuery
 $stored = $importStore->find($organisation, $package);              // null → package-unknown (handler, 4.4)
@@ -298,6 +298,32 @@ Ask for the routed organisation, outside any transaction. There is no production
 - **Historical:** the planted faults K1–K10 were run once by Session A (evidence 24 §E; exact changes in evidence 25 §B). The verifier checked them by reasoning and replanted none.
 - **Inference only (OBS-1):** for K2 only the handler test was run. The command test's 7 expected failures were never executed.
 
-**Not authorised:** slice 4.5 (the Step 4 close-out: full default suite, records consolidation, the Step 4 review), Step 5, production migration and production import.
+**Not authorised at D-484:** slice 4.5 (the Step 4 close-out: full default suite, records consolidation, the Step 4 review), Step 5, production migration and production import. *(Slice 4.5 was later authorised by D-485; see the Step 4 close-out below. Everything else stays unauthorised.)*
 
-**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §E, §F, §G, §H 4.1–4.4 · D-473 (G1, G2a, G2b, G3, G4, G5, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479, D-480, D-481 (slice 4.3), D-482, D-483, D-484 (slice 4.4), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–25.
+## Step 4 close-out (slice 4.5, D-485)
+**What Step 4 delivers:** from a submitted package to `pre-checks-passed` or a recorded refusal, under the lock, inside Organisation. **What it does not deliver:** execution (Step 5). A pass still imports nothing. Full audit: evidence 26.
+
+**Step 4 at a glance**
+| Concern | Where | Slice |
+|---|---|---|
+| What Governance recorded (C-1 and GB-4) | `AttestationReads` → `GovernanceAttestationReads` (translating adapter over Governance's published language) | 4.1 |
+| The rules | `ImportPreChecks` (pure), `PreCheckRefusal` (nine reasons, retryability derived) | 4.2 |
+| A refused attempt's inputs | `RunInputs`, migration 500500 | 4.3 |
+| One attempt, end to end | `ExecuteAttestedImport` → `ExecuteAttestedImportHandler` → `PreCheckResult` | 4.4 |
+
+**Re-running the Step 4 regression** (the slice 4.5 commands; results in evidence 26 §C):
+```bash
+php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation   # 569 / 1225
+php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture   # 0 failures; 72 × 08006 = not run, never "passed"
+MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
+  bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation   # 198 / 757
+MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=<same> bash scripts/testing/membership-pg.sh   # full default: 815, the 15 baseline failures by name
+```
+**Compare failures by name, not by count.** Diff the sorted failure names against evidence 12 §8. Anything outside that list is a new failure. The default suite does not contain `tests/Feature/Contexts/Organisation` or any unit test: run those separately.
+
+**For Step 5 (observations to pick up, evidence 26 §G):**
+- O-2: the handler drops `LockedRun::$release`; consider it for the report;
+- the G6 fixture is decided again at Step 5;
+- the hand-off on a pass is `PreCheckResult::$attested` and `$today` under the same lock (plan §C, G3).
+
+**Traceability:** PBDIGIT-433 · plan `docs/plans/20261202-0011-s5-step4-attestation-reads-prechecks-plan.md` Rev 2.3 §C, §D, §E, §F, §G, §H 4.1–4.5, §I · D-485 (slice 4.5) · D-473 (G1, G2a, G2b, G3, G4, G5, G6, G7), D-474, D-475 (slice 4.1), D-476, D-477, D-478 (slice 4.2; 4.3 readiness and controls), D-479, D-480, D-481 (slice 4.3), D-482, D-483, D-484 (slice 4.4), D-457 Q-S5-13 (i), D-460 (c), D-376, D-356, D-397, D-412 · evidence 18–26.
