@@ -2834,3 +2834,24 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. **Check strength (addition (a)):** the round's checks are labelled [exact] or [consistent]. A [consistent] check shows that the text agrees with a rule line it cites, by an authority table the GE wrote; such a claim is closed only when the verifier confirms it. Otherwise it is reported as unverified.
   5. **Synchronisation preparation** produces proposals in separate files only: no edit to `REVIEWER-INSTRUCTIONS.md`, the brief template, the tools or the start-gate check. It follows the fourth round, so that it rests on the corrected text, and is submitted with the fourth-round package, marked as unverified drafts. The round's one verifier verifies the round; the drafts are reviewed at approval.
   6. **The submission point** is Decision 1 §7: after the corrections and their verification. The GE then stops.
+
+## Addendum 2026-12-03T08:04:21Z: Rulebook v1.6 fifth correction round authorised; reviewer classification; synchronisation sequence; not approval (recorded by the Governance Engineer)
+- **Principal (verbatim):** answered the GE's question "Do you issue the decision now?" with "Issue, item 4 amended (Recommended)". The text issued, the adviser's with item 4 as the GE amended it:
+
+  Principal Decision on Rulebook v1.6 Fourth-Round Submission
+  Reference: Fourth-round submission `ab95d585a`
+  Rulebook v1.6 is not approved. Rulebook v1.5 remains authoritative.
+  1. Fifth correction round: Authorised. GE shall correct V4-1 through V4-8 and the three verification-3 residues only. Checks must be written before corrections. One fresh independent verifier is authorised. Every finding rejected, unresolved or only partly resolved must be returned to me. No further correction round is authorised by this decision.
+  2. Reviewer classification obligations: The Professor's provisional coding at window settlement does not, by itself, satisfy the reviewer classification obligations. Reviewers must provide the required classification under the applicable review procedure. The Professor's provisional coding remains supplementary evidence.
+  3. Synchronisation preparation: Synchronisation preparation follows completion and independent verification of the fifth correction round. The drafts must use the resulting corrected text. No synchronisation changes may be applied before my separate approval.
+  4. S0651 coding-test baseline: The frozen third-round baseline remains unchanged. The coding test must disclose the defects known in the tested text that bear on coding (V3-2 and V3-8, and V4-3 and V4-4 as they apply to that text), and must not attribute resulting classification or agreement problems to the coders without accounting for them.
+  5. Existing consolidation: The Professor continues the already commissioned S0651–S0684 consolidation under v1.5. This decision does not interrupt or modify that commission.
+  This decision does not approve, synchronise or activate v1.6. Any matter outside this scope requires a separate decision.
+  GE must record this decision verbatim with the UTC timestamp, state any disagreement before acting, and stop at the authorised submission point.
+
+- **GE's disagreement, stated before issue and resolved by it:** the adviser's item 4 named V4-1 to V4-4 as defects of the tested text; the tested text is the frozen third-round baseline, whose coding-relevant known defects are V3-2 and V3-8 (V4-3 and V4-4 as they apply). The Principal issued the amended item 4.
+- **GE clarifications, before implementing** (no disagreement):
+  1. **The verifier** is fresh: neither the third- nor the fourth-round verifier, nor the editor (Decision 1 §4.5 read as continuing).
+  2. **Item 2 is a new reviewer duty.** It enters `REVIEWER-INSTRUCTIONS.md` only at synchronisation (A7). The fifth round moves the class duty in §6.5 and §10 to the raising reviewer, keeps the Professor's settlement coding as supplementary, and states that the per-window class figure is unavailable until the duty applies. Single-coded at the window, like severity.
+  3. **The three verification-3 residues** are those the fourth verifier listed (VERIFICATION-4 §4 item 3): the wording "the consolidation that finds the defect"; S and O single-coder unless change logs are supplied; the counter-evidence search limited to the same sources.
+  4. **Submission point:** after the corrections and their one verification; then synchronisation preparation, checks first, as separate proposal files, submitted with or after the fifth-round package as the Principal's item 3 sets; the GE then stops.
