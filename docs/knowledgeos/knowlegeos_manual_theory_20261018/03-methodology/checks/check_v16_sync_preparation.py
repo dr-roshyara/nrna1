@@ -21,8 +21,11 @@ untouched = ["03-methodology/REVIEWER-INSTRUCTIONS.md", "03-methodology/CONSOLID
              "tmp/tools/test_window_briefs.py", "tmp/tools/qualifier_check.py", "tmp/tools/consolidation_gate.py", "tmp/tools/close_source.py",
              "tmp/tools/window_checks.py", "03-methodology/RULEBOOK-v1.6-DRAFT.md",
              "03-methodology/RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md"]
-d = subprocess.run(["git", "diff", "--quiet", BASE, "--"] + untouched, cwd=LANE)
-ck("Y2", d.returncode == 0 and not (M / "RULEBOOK-v1.6.md").exists(),
+# Pinned at approval (decision 2026-12-03T11:33:15Z): synchronisation now applies these files, so "nothing applied" is
+# checked as the state at 202d2323e, the last commit before the approved text was published (the before-state check).
+d = subprocess.run(["git", "diff", "--quiet", BASE, "202d2323e", "--"] + untouched, cwd=LANE)
+absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/RULEBOOK-v1.6.md"], cwd=LANE, capture_output=True).returncode != 0
+ck("Y2", d.returncode == 0 and absent,
    "nothing applied: reviewer instructions, brief template, tools, the verified draft, matrix and amendments unchanged; no RULEBOOK-v1.6.md")
 a7 = [x for x in AM.split("## A7")[-1].split("\n") if x.startswith("- ")]
 sids = re.findall(r"^## (S\d+)\. ", RI, re.M)

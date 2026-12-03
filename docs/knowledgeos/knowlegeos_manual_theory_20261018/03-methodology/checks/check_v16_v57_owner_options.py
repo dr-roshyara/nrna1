@@ -20,7 +20,8 @@ bad = [k for k, s in parts.items() if len(re.findall(r"^\| \*\*[A-Z]\*\* \|", s,
 ck("P3", T and not bad, "at least two options and a recommendation per part", f"{bad}")
 bad = [k for k in parts if not re.search(rf"^> {re.escape(k)}: .*\[.+/.+\]", T, re.M)]
 ck("P4", T and not bad, "a copy-ready line per part, choices in brackets", f"{bad}")
-tsv = subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "RULEBOOK-v1.6-TRACEABILITY.tsv"], cwd=M).returncode == 0
+# Pinned at approval (decision 2026-12-03T11:33:15Z; Owner 2 B corrects the TSV): unchanged from this paper (8e2921454) to 202d2323e.
+tsv = subprocess.run(["git", "diff", "--quiet", "8e2921454", "202d2323e", "--", "RULEBOOK-v1.6-TRACEABILITY.tsv"], cwd=M).returncode == 0
 ck("P5", hashlib.sha256((M / "RULEBOOK-v1.6-DRAFT.md").read_bytes()).hexdigest().startswith("92d0c786") and tsv, "the draft and the TSV unchanged")
 for c, ok, l, d in R: print(("PASS " if ok else "FAIL ") + c + " " + l + ("" if ok or not d else f" ({d})"))
 f = [c for c, ok, *_ in R if not ok]

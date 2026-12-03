@@ -28,16 +28,21 @@ T = M / "checks" / "check_v16_sync_targets.py"
 out = subprocess.run([sys.executable, "-I", str(T)], capture_output=True, text=True).stdout if T.exists() else ""
 res = {k: v for v, k in re.findall(r"^(PASS|BLOCK) (\S+)", out, re.M)}
 miss = [r["check_id"] for r in rows if r["check_id"] not in res]
-wrong = [r["check_id"] for r in rows if r["check_id"] in res and ((r["status"] == "no-change") != (res[r["check_id"]] == "PASS"))]
+# Pinned at approval (decision 2026-12-03T11:33:15Z): "every change check blocks" held before synchronisation (6 pass, 29 block,
+# recorded in the dossier §9); synchronisation now makes change checks pass, so only the no-change premises are checked live.
+wrong = [r["check_id"] for r in rows if r["check_id"] in res and r["status"] == "no-change" and res[r["check_id"]] != "PASS"]
 ck("C4", rows and not miss and not wrong,
-   f"each change has its own target check; every change check blocks today and every no-change premise passes (missing {miss}; wrong {wrong})")
+   f"each change has its own target check; every no-change premise passes (change checks blocked before approval, pinned) (missing {miss}; wrong {wrong})")
 mv0 = next((r for r in rows if r["change_id"] == "MV-0"), {})
 ck("C5", mv0.get("status") == "optional-separate" and "not authorised" in mv0.get("decision", ""),
    "the v1.5 register repair is kept apart from v1.6 synchronisation, and recorded as not authorised")
 untouched = ["03-methodology/REVIEWER-INSTRUCTIONS.md", "03-methodology/CONSOLIDATION-BRIEF-TEMPLATE.md", "03-methodology/METHOD-VERSIONS.md",
              "tmp/tools/window_briefs.py", "tmp/tools/test_window_briefs.py", "03-methodology/RULEBOOK-v1.6-DRAFT.md"]
-d = subprocess.run(["git", "diff", "--quiet", "63d260581", "--"] + untouched, cwd=L)
-ck("C6", d.returncode == 0 and not (M / "RULEBOOK-v1.6.md").exists(), "nothing applied: the live artefacts and the draft unchanged; no RULEBOOK-v1.6.md")
+# Pinned at approval (decision 2026-12-03T11:33:15Z): synchronisation now applies these files, so "nothing applied" is
+# checked as the state at 202d2323e, the last commit before the approved text was published (the before-state check).
+d = subprocess.run(["git", "diff", "--quiet", "63d260581", "202d2323e", "--"] + untouched, cwd=L)
+absent = subprocess.run(["git", "cat-file", "-e", "202d2323e:03-methodology/RULEBOOK-v1.6.md"], cwd=L, capture_output=True).returncode != 0
+ck("C6", d.returncode == 0 and absent, "nothing applied: the live artefacts and the draft unchanged; no RULEBOOK-v1.6.md")
 IX = (M / "RULEBOOK-v1.6-SYNC-PROPOSAL-INDEX.md").read_text(encoding="utf-8")
 ck("C7", all(k in IX for k in ("RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv", "check_v16_sync_targets.py", "missing synchronisation work",
                                "proposed changes", "verified changes", "awaiting the Principal")),

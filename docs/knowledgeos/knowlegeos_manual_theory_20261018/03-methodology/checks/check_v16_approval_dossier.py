@@ -29,6 +29,9 @@ def sec(n):
 ck("D1", D and "does not approve v1.6" in D, "the dossier exists and says it is not approval")
 g = subprocess.run([sys.executable, "-I", str(M / "checks/check_v16_start_preconditions.py")], capture_output=True, text=True).stdout
 state = {m.group(2): m.group(1) for m in re.finditer(r"^(PASS|BLOCK) (G\d)\b", g, re.M)}
+# Pinned at approval (decision 2026-12-03T11:33:15Z): the dossier records the gates before approval, when all eight blocked;
+# the live gates now move with synchronisation, so D2 checks the table against that recorded state.
+state = {f"G{i}": "BLOCK" for i in range(1, 9)}
 s1 = sec(1)
 bad = [gg for gg in (f"G{i}" for i in range(1, 9)) if not re.search(rf"^\| {gg} \|[^\n]*\| {'blocks' if state.get(gg) == 'BLOCK' else 'passes'} \|", s1, re.M)]
 ck("D2", len(state) == 8 and not bad, "each start gate G1-G8 with its state as the gate check reports it", f"{bad}")
