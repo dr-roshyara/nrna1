@@ -15,9 +15,16 @@ L = pathlib.Path(__file__).resolve().parent.parent.parent; T = L / "06-theory"
 R_ = T / "manuscript/review/C195-S0692-S0703"
 st = (R_ / "SETTLEMENT.md").read_text(encoding="utf-8")
 s9 = st.split("## 9.", 1)[-1] if "## 9." in st else ""
-rows = [l for l in st.splitlines() if re.match(r"^\| [A-Z]+-\S+ \| V1 on ", l)]
+# Layout corrected 2026-12-03 after the first run on the finished corrections (disclosed): the check assumed C194's layout
+# ("| E-nn | V1 on <item> |" rows; the diff appended to SETTLEMENT-DIFF.txt). C195 keeps the corrections in a table of their own,
+# SETTLEMENT.md §10 ("| X-nn | <V1 rows> |", "| S-n |"), and the diff in CORRECTION-DIFF.txt. The substance required is unchanged:
+# each V1 item, both gaps and the status line named by its own row; the diff present.
+s10 = st.split("## 10.", 1)[1] if "## 10." in st else ""
+rows = [l for l in st.splitlines() if re.match(r"^\| [A-Z]+-\S+ \| V1 on ", l)] + \
+       [l for l in s10.splitlines() if re.match(r"^\| [XS]-\d+", l)]
 items = ["E-01b", "E-03b", "E-06", "E-08a", "E-08d", "E-11a", "E-11b", "E-13a", "E-14c", "I-1", "M-1", "N-4"]
-miss = [i for i in items if not any(re.search(r"\| V1 on [^|]*" + re.escape(i), r) for r in rows)]
+col2 = lambda r: r.split("|")[2] if r.count("|") > 3 else ""
+miss = [i for i in items if not any(i in col2(r) for r in rows)]
 gaps = {"title C2": lambda r: "title" in r.lower() and "C2" in r, "§1 T4": lambda r: "§1" in r and "T4" in r,
         "status": lambda r: "status" in r.lower()}
 miss += [g for g, f in gaps.items() if not any(f(r) for r in rows)]
@@ -34,9 +41,11 @@ left = [f"{k}: {o}" for k, t in places.items() for o in OLD if o in t]
 left += [f"{k}: finds nothing necessary" for k, t in places.items()
          for l in t.splitlines() if "finds nothing necessary" in l and "§8.87" not in l]
 dif = (R_ / "SETTLEMENT-DIFF.txt").read_text(encoding="utf-8")
+cdif = (R_ / "CORRECTION-DIFF.txt").read_text(encoding="utf-8") if (R_ / "CORRECTION-DIFF.txt").exists() else ""
 R = [("C1", "VERIFIER-REPORT-V1.md" in s9 and "b331820cfb95" in s9, "§9 cites V1 with its sha256"),
      ("C2", not miss, "a correction row for each V1 item, both gaps and the status line", miss),
      ("C3", bool(row204) and bool(line363) and not left, "the replaced wording gone", left[:8]),
-     ("C4", bool(re.search(r"^(---|\+\+\+|#+).*V1", dif, re.M)), "a diff section after V1", "")]
+     ("C4", bool(re.search(r"^(---|\+\+\+|#+).*V1", dif, re.M)) or all(k in cdif for k in ("after V1", "08.189-", "08.00-index", "THEORY-MAP", "08.99-change-log")),
+      "a diff after V1 covering §8.189, the index, the map and the change log", "")]
 for c, ok, l, *d in R: print(("PASS " if ok else "FAIL ") + c + " " + l + ("" if ok or not d or not d[0] else f" ({d[0]})"))
 f = [c for c, ok, *_ in R if not ok]; print("\nall checks pass" if not f else f"\n{len(f)} failing: {', '.join(f)}"); sys.exit(1 if f else 0)
