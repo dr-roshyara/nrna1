@@ -30,9 +30,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-490 recorded, D-491 drafted; the Step 5 plan Rev 1.4 and the MEM-12 plan Rev 2.2 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
+**Current position:** D-490 recorded, D-491 drafted; the Step 5 plan Rev 1.4.1 and the MEM-12 plan Rev 2.3 are committed candidates, awaiting their checks or reviews and the Principal's approval (see the latest UPDATE below).
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.4 and MEM-12 plan Rev 2.2 committed (candidates); D-491 drafted; short checks running; no implementation authorised**
+## 📍 UPDATE (2026-12-03, latest, Session A): **Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.3 committed (candidates); D-491 draft updated; short checks running; no implementation authorised**
+- **Rev 1.4.1** (`779e0559f`): F14-1 (the §G F11-6 test outcomes) and F14-2 (the §H file list). No other change.
+- **Rev 2.3** (`e21120fcf`):
+  - M22R-1: the T-4 fault opens A's database explicitly; RED at :653 in the B iteration;
+  - M22R-3: positive GREEN for M1-T8;
+  - M22R-4/5: wording;
+  - M22R-2: M1-T6's premise corrected and **placed under decision gate G-M1T6** (option A recommended; B stands until decided).
+- D-491 draft updated (P-5′ = the M1-T6 decision; P-8). Uncommitted, not recorded.
+- **Next:** the short checks → the Principal: D-491 (including G-M1T6), MP:35, approval of Rev 1.4.1 → slice 5.1's separate go. **Next free: D-491.**
+
+## 📍 UPDATE (2026-12-03, Session A): **Step 5 plan Rev 1.4 and MEM-12 plan Rev 2.2 committed (candidates)** *(superseded above)*
 - Review reports committed: `48b3e7deb` (Rev 1.3) and `ea0672ba3` (Rev 2.1).
 - **Rev 1.4** (`8d3621564`, §P):
   - one lock-loss rule for every `end(failed)` attempt: a new `ImportLockLost`, with the original as `previous` and the secondary's message carried; checked against the existing types;
