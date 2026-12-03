@@ -1,12 +1,12 @@
 # P5 integration, unit 01: the section map of §8.12–§8.187 and the Part II primitive table
 
-*2026-12-03. The Professor. Rulebook v1.5 in force; v1.6 not yet activated.*
+*2026-12-03. The Professor. Rulebook v1.6 in force since 2026-12-03T11:46:11Z. **Header corrected at the Principal's request** (acceptance `445017206`): it first read "Rulebook v1.5 in force; v1.6 not yet activated", which was wrong when this brief was written.*
 
 ## Authority
 
 - The Principal, 2026-12-03: "P5 is authorised to run now, before activation." (P5 as in `06-theory/RESEARCH-STRATEGY-PROPOSAL-20261203.md` §4, corrected `88c4094b6`.)
 - The Principal's answers, 2026-12-03: the first unit is **"Map, then Part II"**: (1) map §8.12–§8.187 to the Parts of TARGET-TOC; (2) write Part II's missing primitive table. Review: **one blind reviewer + the GE**.
-- Q7 (2026-12-03T10:47:44Z) stands: reading holds. **P5 opens no corpus source**, moves no reading position, and changes no rule.
+- Q7 (2026-12-03T10:47:44Z): reading held until v1.6's activation; the hold ended with the activation at 11:46:11Z *(corrected; this line first read "Q7 … stands: reading holds")*. **P5 opens no corpus source**, moves no reading position, and changes no rule.
 
 ## What it produces (in this folder)
 
