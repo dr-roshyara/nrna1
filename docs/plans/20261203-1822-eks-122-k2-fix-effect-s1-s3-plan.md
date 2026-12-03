@@ -46,6 +46,7 @@ Review: `docs/eks/evaluation/20261203-1846-eks-122-s1-s3-independent-review.md` 
 - **F8** pytest exit code 2 is `INVALID_RUN` (interrupted or collection error), not an undeclared dependency.
 - **F9** kept; the domain docstring and the guide state the condition; a property test pins that nothing failing isolation or environment checks can be a behavioural failure.
 - **Progress:** RED `6de65a79e` (23 failed, 291 passed: F1 the scan aborts with a git error; F2 9 unknown-key cases accepted; F4 `NO_REQUIREMENT` shown; F5 `GIT_DIR`/`GIT_INDEX_FILE`/`GIT_COMMON_DIR` redirect or abort, `GIT_WORK_TREE` already harmless (a guard); F6 5 trailing-newline cases accepted; F8 exit 2 labelled undeclared) → GREEN `c1c6732b6`; 774/774 + 148/148; real smoke with `GIT_DIR` set, integrity unchanged. F6 fixed at the five pattern definitions (`\A…\Z`) rather than at ten call sites.
+- **F7 (S4/S6 contract; Principal decision 2026-12-03, recorded late; the focused verification found it unrecorded):** `content_facts` uses `git hash-object --path`, which applies the checkout's configured clean filters and can therefore run external programs. Before S4/S6, establish whether that can happen in any checkout and keep it out of the diagnostic boundary. Recording this changes no code.
 - **F3 (S5 contract):** S5 must compare the policy's required checkout set with the observed identities and report every required checkout that is missing or unresolved before any aggregate result; a policy uuid held under another checkout id is a conflict.
 
 ## Risks
