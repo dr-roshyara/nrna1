@@ -10,7 +10,7 @@ Every window-specific value is derived, never carried over from an earlier brief
   * claim range and subsections     from the section's "**Cn." claim headings and "## NN.MMM.k" headings;
   * the homes each claim cites      from the claim's own text (§ references, CON-, T-, F-, D- ids);
   * the previous window             the highest-numbered review folder C<m>-… with m < n; step 2 is refused while it
-                                    has no SETTLEMENT.md (W9, Rulebook v1.5 §3: the next brief only after the
+                                    has no SETTLEMENT.md (W9, Rulebook v1.6 §3: the next brief only after the
                                     current window settles);
   * the changed theory (§2 step 9)  every earlier window's SETTLEMENT.md whose settle event (STAGE-EVENTS.tsv) is
                                     later than this window's first draft event, i.e. every settlement made since the
@@ -20,10 +20,11 @@ Every window-specific value is derived, never carried over from an earlier brief
                                     THEMES.md, the allowed list, and tmp/tools/ files except run outputs, built from
                                     the current book at each run (never copied from an earlier window).
 
-The briefs follow Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`) and the amended REVIEWER-INSTRUCTIONS.md
-(A1–A5): the extraction list of §2 step 1a, unhomed entries (§2 step 1b), changed theory in full (§2 step 9) with the
-X-2 settlement-edit rows, Part B and the checklist of recurring defects (§6.4), the §10 finding classes
-(fixed 2026-12-02 on the Principal's direction; `test_window_briefs.py` reads these requirements from the rulebook).
+The briefs follow Rulebook v1.6 (`03-methodology/RULEBOOK-v1.6.md`) and the synchronised REVIEWER-INSTRUCTIONS.md
+(S1–S11; decision record 2026-12-03T11:33:15Z, changes W-1 to W-3): the extraction list of §2 step 1a, unhomed entries
+(§2 step 1b), changed theory in full (§2 step 9; a listing, not the verification, which is the settlement verifier's,
+§6.5), Part B with the hand review of summary lines and the checklist with perspective claims (§6.4), found under and
+the §10 class per finding (first fixed for v1.5 on 2026-12-02 on the Principal's direction; `test_window_briefs.py` reads these requirements from the rulebook).
 
 Usage:
   window_briefs.py --window C157 --sources S0571,S0572 --section 08.151 [--step 1|2|all] [--reviewer W1]
@@ -167,9 +168,9 @@ def copy_list(sources_paths):
 
 STEP1 = """# {win}, the window commission{rvt}: step 1 (blind inventory)
 
-*{date} (UTC). Window reviewer W (Opus). Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`, in force since 2026-12-01; the earlier rulebook and the working-instructions index are history). Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; amended with v1.5, A1–A5). Where either differs from the Principal's decision record, the record wins. W = `{wrel}/`.*
+*{date} (UTC). Window reviewer W (Opus). Rulebook v1.6 (`03-methodology/RULEBOOK-v1.6.md`, in force from its activation; the earlier rulebooks and the working-instructions index are history). Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; synchronised with v1.6, S1–S11). Where either differs from the Principal's decision record, the record wins. W = `{wrel}/`.*
 
-Write the blind inventory (REVIEWER-INSTRUCTIONS "Step 1") of the sources below, in index order, each read whole to its last line, each from its own file (read long files in consecutive parts; some files have no final newline). For each source, write a **ranked** list of its theory, most important first, one line each, with its line reference: concepts and definitions; claims and results; distinctions; assumptions; logical and mathematical relations; exceptions and counterexamples; contradictions with other sources; changes over time; open questions; domain rules, invariants and boundaries. Length: about 10–15 lines per source, plus at most one short cross-source table. Mark your own judgements [I]. For each source, also give **your depth judgement**: full, or skim. Under Rulebook v1.5 §3, skim only a purely operational source: a diagram, a log, a listing, a form. The extraction list of Rulebook v1.5 §2 step 1a is the reference for what a source's knowledge includes; the length limit stays. Hand back and stop.
+Write the blind inventory (REVIEWER-INSTRUCTIONS "Step 1") of the sources below, in index order, each read whole to its last line, each from its own file (read long files in consecutive parts; some files have no final newline). For each source, write a **ranked** list of its theory, most important first, one line each, with its line reference: concepts and definitions; claims and results; distinctions; assumptions; logical and mathematical relations; exceptions and counterexamples; contradictions with other sources; changes over time; open questions; domain rules, invariants and boundaries. Length: about 10–15 lines per source, plus at most one short cross-source table. Mark your own judgements [I]. For each source, also give **your depth judgement**: full, or skim. Under Rulebook v1.6 §3, skim only a purely operational source: a diagram, a log, a listing, a form. The extraction list of Rulebook v1.6 §2 step 1a is the reference for what a source's knowledge includes; the length limit stays. Hand back and stop.
 
 | S-ID | Path (repository-relative) | Lines |
 |---|---|---|
@@ -182,13 +183,13 @@ All are on `docs/knowledgeos/knowledgeos-s-series-theory/corpus-access/CORPUS-AL
 - A finding is not resolved because code or tests pass.
 
 ## Access (binding)
-- **Allowed:** `03-methodology/REVIEWER-INSTRUCTIONS.md`, `03-methodology/RULEBOOK-v1.5.md`, this brief, and the sources above. **Nothing else**: not the book, the register, the map, the review folders, or any other corpus file, including files the sources cite, and not the web addresses a source lists. The inventory is blind.
+- **Allowed:** `03-methodology/REVIEWER-INSTRUCTIONS.md`, `03-methodology/RULEBOOK-v1.6.md`, this brief, and the sources above. **Nothing else**: not the book, the register, the map, the review folders, or any other corpus file, including files the sources cite, and not the web addresses a source lists. The inventory is blind.
 - **A file you may not open, you may not search either** (no grep, listing or pattern over it). This applies to every path not listed as allowed.
 - **No git history:** do not run `git log`, `git show`, `git diff`, `git blame` or any other command that reads earlier versions of a file or lists a commit's files. Read each allowed file as it is on disk.
 - **No globs (the Principal, 2026-11-03):** every search, listing, read or copy names its files one by one, by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders.
 - **The allowed list (the Principal, 2026-11-03)** is `{allowed}`. Locate sources only through it.
 - **Copy list (the Principal, 2026-11-02):** you may copy to your scratch directory only the sources listed above, each by its own path. No directory copy (no `cp -r`, `rsync` or glob). Copy nothing else.
-- **Rulebook (the Principal, 2026-12-01):** `03-methodology/RULEBOOK-v1.5.md` is in force and may be read.
+- **Rulebook (the Principal, 2026-12-03):** `03-methodology/RULEBOOK-v1.6.md` is in force and may be read.
 - **Never open** {never1}, and do not rely on anything a source says about them; mark such items "(access)". Never `.env*`, `_batch_input*`, sealed, hold-out or quarantine files, or `docs/knowledgeos/chronological-read/*`. No searches or listings of `docs/knowledgeos/`, except a targeted check of the {nword} source path{plural} above against the allowed list (one fixed-string grep per path).
 - If a file is refused or not allowed, do not inspect it another way. Record it and continue.
 - If you write a scratch file, name it `{scr}-<name>.txt`.
@@ -203,30 +204,29 @@ Begin "{win}{rvs} STEP 1: BLIND INVENTORY". A file may hold more than one reply;
 
 STEP2 = """# {win}, the window commission{rvt}: step 2 (review)
 
-*{date} (UTC). Window reviewer W (Opus), the same reviewer as step 1, after your step-1 inventory was saved with its sha256 (`{shafile}`). Rulebook v1.5 (`03-methodology/RULEBOOK-v1.5.md`, in force); `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; amended with v1.5, A1–A5). Where either differs from the Principal's decision record, the record wins. Re-read your saved inventory first (`{invfile}` in this folder). Generated by `tmp/tools/window_briefs.py` after the previous window settled (W9); the copy list in this folder was built from the current book.*
+*{date} (UTC). Window reviewer W (Opus), the same reviewer as step 1, after your step-1 inventory was saved with its sha256 (`{shafile}`). Rulebook v1.6 (`03-methodology/RULEBOOK-v1.6.md`, in force); `03-methodology/REVIEWER-INSTRUCTIONS.md` (transition review; synchronised with v1.6, S1–S11). Where either differs from the Principal's decision record, the record wins. Re-read your saved inventory first (`{invfile}` in this folder). Generated by `tmp/tools/window_briefs.py` after the previous window settled (W9); the copy list in this folder was built from the current book.*
 
 ## The object
 - `06-theory/manuscript/{secrel}` ({status}) and its rows in `chapter_{ch}/{ch}.00-index.md`, `chapter_{ch}/{ch}.99-change-log.md` (where it has one yet) and `THEORY-MAP.md` (window {win}; gate at generation: {gate}).
-- **The window form under Rulebook v1.5:** reconstruction first ({sec}.2, per source, closing with Across; §2 step 1a, whose extraction list is the reference), then mapping; unhomed contributions recorded in the reconstruction and in Ch. {chn}'s `TODO.md` (§2 step 1b); administration in `WINDOW-NOTES.md` (§4); checks in one generated `CHECK-REPORT.md` (§2 step 8: R1, R2, quote check, mechanical checks, qualifier check Part A, each separate); stage boundaries in `STAGE-EVENTS.tsv`, including the draft event before step 1 (§3).
+- **The window form under Rulebook v1.6:** reconstruction first ({sec}.2, per source, closing with Across; §2 step 1a, whose extraction list is the reference), then mapping; unhomed contributions recorded in the reconstruction and in Ch. {chn}'s `TODO.md` (§2 step 1b); administration in `WINDOW-NOTES.md` (§4); checks in one generated `CHECK-REPORT.md` (§2 step 8: R1, R2, quote check, mechanical checks, qualifier check Part A, each separate); stage boundaries in `STAGE-EVENTS.tsv`, including the draft event before step 1 (§3).
 - `W10-DEPENDENCY.md` (made before the window), `WINDOW-NOTES.md`, `CHECK-REPORT.md` and `STAGE-EVENTS.tsv` in this folder. Check every claim they make against the text. Check the W10 record: does any item it lists as independent in fact constrain the draft, and is any open question or fork the draft reaches missing from it?
-- **Changed theory since the draft (Rulebook v1.5 §2 step 9), in full:** {changed}
-- **X-2 (Rulebook v1.5 §13):** check each settlement-edit row of {x2own}, and any settlement-edit row of the other settlements named above whose cited home §{sec} also cites, against its cited home: the phrase read there, the home's qualifier or label carried, consistent or not.
+- **Changed theory since the draft (Rulebook v1.6 §2 step 9), in full:** {changed}
 - Quotations are in the house form (quotation with a line reference in parentheses) or the Rulebook's anchor form `"…" [Snnnn Lx]`; check each against the single source file it cites.
 
 ## The role classification (W8; applied since C112)
 Each claim carries one role: **core theory** (removal: deleting it would take a premise from, or change, a settled result), **application** (object: true only of one named product, estate component or design candidate), **supporting device** (replacement: it could be dropped or swapped with no core claim changing; a lens, viewpoint, notation or example), **record of the estate** (fidelity: true just when it reports the estate correctly). Criteria in that order; a claim with parts of different roles is split. Supporting devices and records of the estate that map to an existing settled result are one line each, with their home (§8.140.4). Research plans are records (§8.128.3; C138 W-17). **A wrong role tag counts as a finding.**
 
 ## Questions
-1. The REVIEWER-INSTRUCTIONS checks for a transition review: each claim and each one-line item against the cited source and book lines; labels; homes (does each home say what is claimed for it, in its own words?); the quote check; R3 for any correction. **R2:** judge every candidate R2 lists for §{sec}, one by one. **Validity** (REVIEWER-INSTRUCTIONS "Step 3"): attack every new or changed concept, definition and derived result. **The challenge records** (Rulebook v1.5 §2 step 2: counterexample, boundary, rival, falsifier): judge each as adequate or inadequate with the reason (refutation adequacy; for a derivation, with a proof-step table, or "not assessed"). **A reference to a claim that does not exist** is checked against your inventory and the sources before it is treated as an index error: content missing, or pointer stale?
-2. Completeness against your inventory (REVIEWER-INSTRUCTIONS "Step 2"): mark each inventory point **COVERED**, **MISSING**, **DISTORTED**, **CONTRADICTED**, **OPEN** or **JUSTIFIABLY EXCLUDED**; what did §{sec} leave out, and is any omission a loss of theory? Classify every finding as theory defect, theory omission or source defect; name any new topic or fork the theory map lacks. Check each restatement call against your inventory (Rulebook v1.5 §2 step 3a, item 5): an item your inventory shows as different, recorded as a restatement, is a finding. Is {sec}.2's reconstruction faithful to each source on its own terms, free of book homes, and does it record the sources' own tensions and close with Across? Is every unhomed contribution recorded (§2 step 1b)?
+1. The REVIEWER-INSTRUCTIONS checks for a transition review: each claim and each one-line item against the cited source and book lines; labels; homes (does each home say what is claimed for it, in its own words?); the quote check; R3 for any correction. **R2:** judge every candidate R2 lists for §{sec}, one by one. **Validity** (REVIEWER-INSTRUCTIONS "Step 3"): attack every new or changed concept, definition and derived result. **The challenge records** (Rulebook v1.6 §2 step 2: counterexample, boundary, rival, falsifier): judge each as adequate or inadequate with the reason (refutation adequacy; for a derivation, with a proof-step table, or "not assessed"). **A reference to a claim that does not exist** is checked against your inventory and the sources before it is treated as an index error: content missing, or pointer stale?
+2. Completeness against your inventory (REVIEWER-INSTRUCTIONS "Step 2"): mark each inventory point **COVERED**, **MISSING**, **DISTORTED**, **CONTRADICTED**, **OPEN** or **JUSTIFIABLY EXCLUDED**; what did §{sec} leave out, and is any omission a loss of theory? Classify every finding as theory defect, theory omission or source defect; name any new topic or fork the theory map lacks. Check each restatement call against your inventory (Rulebook v1.6 §2 step 3a, item 5): an item your inventory shows as different, recorded as a restatement, is a finding. Is {sec}.2's reconstruction faithful to each source on its own terms, free of book homes, and does it record the sources' own tensions and close with Across? Is every unhomed contribution recorded (§2 step 1b)?
 3. **Role tags:** is each role right by the criteria (rule (A)), one tag per object?
 {claimqs}
 {nq}. Lineage, standing and administration: is each statement of lineage within its evidence (the book's form "not shown independent; a presumption of shared lineage" unless more is shown)? Is an adviser's reply given the standing of an argument, never of an act (THEORY-MAP L7; §1.6)? WINDOW-NOTES.md's facts, including the gate and the read; project-rule influence (D-T1; K10). Whether anything depends on, or contradicts, an open question the draft names.
-{nqb}. **Qualifier check, Part B (Rulebook v1.5 §6.4).** For every claim of §{sec} whose header carries a restrictive qualifier, quote every body sentence that states an agreement, an existence, a decision or a scope, and mark each *inside the qualifier* or *outside*; "outside" is a finding. Check the index row and theory-map line of the section by hand **before** reading the Part A flags (CHECK-REPORT.md, section QC); then dispose of each flag (confirmed or false alarm, with the reason) and record which hand-found drops the tool also found. Put the table in your report, claim by claim.
-{nqc}. **The checklist of recurring defects (Rulebook v1.5 §6.4):** an existing settled home missed or its qualification dropped; **home misapplied or source narrowed** (§2 step 3); lineage stated beyond its evidence; an extraction item of §2 step 1a missing from the reconstruction; an unhomed contribution (§2 step 1b) not recorded in Ch. {chn}'s `TODO.md`. Classify each finding also by the §10 classes (missed home, home misapplied or source narrowed, dropped qualifier, overstated lineage, other).
+{nqb}. **Qualifier check, Part B (Rulebook v1.6 §6.4).** For every claim of §{sec} whose header carries a restrictive qualifier, quote every body sentence that states an agreement, an existence, a decision or a scope, and mark each *inside the qualifier* or *outside*; "outside" is a finding. Check the index row and theory-map line of the section by hand **before** reading the Part A flags (CHECK-REPORT.md, section QC); then dispose of each flag (confirmed or false alarm, with the reason) and record which hand-found drops the tool also found. Part B also covers, by hand, the **chapter-summary and block-summary lines** that restate a qualified claim of §{sec}; your judgement is authoritative and the tool's flags advisory. Record the lines you checked. Put the table in your report, claim by claim.
+{nqc}. **The checklist of recurring defects (Rulebook v1.6 §6.4):** an existing settled home missed or its qualification dropped; **home misapplied or source narrowed** (§2 step 3); lineage stated beyond its evidence; an extraction item of §2 step 1a missing from the reconstruction; an unhomed contribution (§2 step 1b) not recorded in Ch. {chn}'s `TODO.md`; **a perspective claim**: a result described as "verified" or "proved" by the Professor's own perspective or checks, rather than offered as a claim for review, is a finding. Give each finding also its **class** by the Rulebook §10 class codes (missed home, home misapplied or source narrowed, dropped qualifier, overstated lineage, other), and its **found under** (the duty or check under which you found it).
 {extra}
 ## Access (binding)
-- **Allowed:** this brief, your saved inventory, `W10-DEPENDENCY.md`, `WINDOW-NOTES.md`, `CHECK-REPORT.md`, `STAGE-EVENTS.tsv`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/RULEBOOK-v1.5.md`; the settlement files named under "Changed theory" ({setlist}); `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder); `06-theory/manuscript/SUMMARIES/THEMES.md`; `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the window sources {srclist}, each read whole from its own file; and, at the lines §{sec} or a named settlement row cites, the earlier sources they name, each located through the allowed list.
+- **Allowed:** this brief, your saved inventory, `W10-DEPENDENCY.md`, `WINDOW-NOTES.md`, `CHECK-REPORT.md`, `STAGE-EVENTS.tsv`; `03-methodology/REVIEWER-INSTRUCTIONS.md`; `03-methodology/RULEBOOK-v1.6.md`; the settlement files named under "Changed theory" ({setlist}); `06-theory/manuscript/review/CONSOLIDATION-S0378-S0402/ROLE-CLASSIFICATION-PROPOSAL.md` (the role criteria, approved as W8); the working book (the top-level files in `06-theory/manuscript/chapter_*/`, never a `review/` subfolder); `06-theory/manuscript/SUMMARIES/THEMES.md`; `06-theory/CONCEPT-REGISTER.tsv`, `06-theory/THEORY-MAP.md`, `06-theory/manuscript/BOOK-OUTLINE.md`, `06-theory/RESEARCH-PURPOSE.md`; W's tools (`tmp/tools/`, run on a scratch copy only); the window sources {srclist}, each read whole from its own file; and, at the lines §{sec} or a named settlement row cites, the earlier sources they name, each located through the allowed list.
 - **No git history:** do not run `git log`, `git show`, `git diff`, `git blame` or any other command that reads earlier versions of a file or lists a commit's files. Read each allowed file as it is on disk.
 - **No globs (the Principal, 2026-11-03):** every search, listing, read or copy names its files one by one, by full path; no wildcard (`*`, `?`, `[...]`), no recursive search (`grep -r`, `find`), and no directory listing over corpus or book folders.
 - **The allowed list (the Principal, 2026-11-03)** is `{allowed}`. Locate sources only through it.
@@ -239,7 +239,7 @@ Each claim carries one role: **core theory** (removal: deleting it would take a 
 Open your report with a disclosure of your starting context: the instruction files you were given (for example CLAUDE.md files), the repository state shown to you (git status), any recent commit subjects shown, and any other system prompt or injected text. For each, state whether you used it, and if so where. It changes nothing else in this brief.
 
 ## Report
-Begin "{win}{rvs} REVIEW REPORT". In the six parts of REVIEWER-INSTRUCTIONS "Report": **Assessment** (3 lines); **Findings table**; **Concept verdicts**; **Coverage**; **Next steps for the theory**; **Limits**; at most about 1,200 words before the appendix. Findings table ({rvid}-nn · severity (critical / high / normal) · type (theory defect / theory omission / source defect) · R/N · §10 class · claim · evidence · correction · R3 lines), where R/N marks whether the finding concerns a restatement item (R) or new theory (N); give the R and N counts after the table, and the count of role-tag findings. Concept verdicts: VALIDATED, INVALID or PROVISIONAL, with a one-line reason and scope, for each new or changed concept; and a verdict per claim ({crange}; §{sec}.3 by source). Deliver the report once, through the hand-back. End with every file opened and every command and search run.
+Begin "{win}{rvs} REVIEW REPORT". In the six parts of REVIEWER-INSTRUCTIONS "Report": **Assessment** (3 lines); **Findings table**; **Concept verdicts**; **Coverage**; **Next steps for the theory**; **Limits**; at most about 1,200 words before the appendix. Findings table ({rvid}-nn · severity (critical / high / normal) · found under · class (Rulebook §10 class codes) · type (theory defect / theory omission / source defect) · R/N · claim · evidence · correction · R3 lines), where R/N marks whether the finding concerns a restatement item (R) or new theory (N); give the R and N counts after the table, and the count of role-tag findings. Concept verdicts: VALIDATED, INVALID or PROVISIONAL, with a one-line reason and scope, for each new or changed concept; and a verdict per claim ({crange}; §{sec}.3 by source). Deliver the report once, through the hand-back. End with every file opened and every command and search run.
 """
 
 
@@ -315,7 +315,7 @@ def main():
         sec = a.section.lstrip('0')
         prev = previous_window(n, review)
         if prev and not (prev[1] / 'SETTLEMENT.md').is_file():
-            die(f'W9 (Rulebook v1.5 §3): C{prev[0]} is in review; the next step-2 brief is written only after it settles')
+            die(f'W9 (Rulebook v1.6 §3): C{prev[0]} is in review; the next step-2 brief is written only after it settles')
         sets = changed_settlements(n, review, folder)
         setpaths = [f'`06-theory/manuscript/review/{d.name}/SETTLEMENT.md`' for _, d in sets]
         if sets:
@@ -330,9 +330,8 @@ def main():
                 changed += (f' §{sec} was drafted before these settled (W9): check whether each citation of the sections '
                             f'they settled still holds against the settled text, and whether any settled change bears on '
                             f'§{sec}\'s verdicts.')
-            x2own = f'the previous window\'s settlement (C{prev[0]})' if prev else 'the settlement named above'
         else:
-            changed, x2own = 'no earlier settlement found.', 'any settlement named above (none)'
+            changed = 'no earlier settlement found.'
         claimqs, q = [], 4
         for lab, head, homes in cl:
             hs = '; '.join(homes) if homes else 'no home cited'
@@ -344,7 +343,7 @@ def main():
             extra = ''.join(f'{q + 3 + i}. *(hand-written)* {l}\n' for i, l in enumerate(lines))
         srcs = ', '.join(sids[:-1]) + (' and ' if len(sids) > 1 else '') + sids[-1]
         txt = STEP2.format(win=win, date=a.date, secrel=sf.relative_to(MS).as_posix(), status=status, ch=ch,
-                           chn=str(int(ch)), gate=gate_line(), sec=sec, changed=changed, x2own=x2own,
+                           chn=str(int(ch)), gate=gate_line(), sec=sec, changed=changed,
                            setlist=', '.join(setpaths) if setpaths else 'none',
                            claimqs='\n'.join(claimqs), nq=q, nqb=q + 1, nqc=q + 2, extra=extra, srclist=srcs,
                            allowed=allowed_abs, wrel=WREL, folder=folder, never2=NEVER_STEP2, scr=scr, crange=crange,
