@@ -64,6 +64,14 @@ The six rows, as §9.22.5 states them (grounds quoted from the table):
 - **Form checks (computation, Rulebook L102):** [I] prefer **exhaustive enumeration of every record in D up to a stated bound** (number of entries, items, scopes) to random probes. Within its bound an exhaustive check finds every counterexample. A random probe (turn 2's 3,000 and 2,464 records) bounds only the frequency of failures. Report the bound, the count of records, and, for any sampling, the seed and the sample size. A form check proves no general claim (turn 2's §6).
 - **Countermodels:** for every re-mark to C, an exhibited system meeting Req in which the law fails, as for laws 7, 8 and 10a in turn 2.
 
+**Amended 2026-12-03 (GE, after an adviser review relayed by the Principal; still a proposal for the Professor):**
+- **The statement before any code.** Each row's statement, premises and falsifier are written down before any model is run, so the computation tests a fixed claim.
+- **Extend the existing finite models; build no second one.** The evaluator CE* already has an executable finite model, `tmp/tools/ce_model.py` (version 24, a toy that tests form). Other existing models: `kernel_model.py`, `kernel_type_model.py`, `req_a_model.py`, `t902_state_model.py`, `anchor_model.py`. [V] (files on disk, 2026-12-03.) Bounded enumeration should drive these models, not a new one.
+- **A minimal countermodel** for any failure: the smallest failing record by number of entries, found by enumerating in size order. It shows the exact premise a failure turns on.
+- **SAT/SMT only as a recorded method.** An SMT solver can decide some rows' constraints over larger bounds. None is installed ([V]: `z3` not importable, 2026-12-03). Adding one is a tooling choice the Professor records under L102; no corpus text goes into it.
+- **Row 30, scoped [I].** §9.22.5 marks Fd only "Q1's values and marks on a merged record in D"; the merge function itself is C and depends on the identity rule (T9-18, open). A hypothesis to test, not a result: if CE* reads a record as a set of entries with their citations (not their positions), Q1's order-independence reduces to the merge acting as a join, i.e. associative, commutative and idempotent, under the identity rule. The proof would then hold conditionally on T9-18, and would say so. Join-semilattices (and replicated data types that converge whatever the delivery order) are a possible outside benchmark (Ext, checked against its text). Q2's sequence stays order-dependent under Question O (c), as §9.22.5 already states.
+- **What computation proves.** A bounded exhaustive check proves a row only within its bound; a general claim needs the written proof.
+
 ## 7. Limits
 
 - No new primitive; A_T is not changed; T9-26 (origin's independence), T9-21, D-05 and every decision listed in §3 stay where they are.
