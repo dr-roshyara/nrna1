@@ -29,3 +29,5 @@
 **Gate:** 16 of 25 before this window (`close_source.py --position`, last settled consolidation S0684); after it, 21 of 25. The gate (25) falls at S0723 if S0719, S0720, S0721 and S0723 follow.
 
 **Result:** reading may begin.
+
+**Note at settlement (2026-12-03; P-01, W1-03, W1-12).** Settled homes the draft did not list, found at review or settlement: §8.107 (S0408, the earlier reply on the same book; S0718 a near-copy family with it), §8.134 C3 (the record's undecidedness, typed absence; not its Boundary Zero), §5.4 C4's confirmed list. T9-14 (identity through change) is reached by S0718's Rule 3 and was listed in the draft's §8.192.4 as not reached (this record did not list it); it stays open, nothing in §8.192 decides it. The record above is kept as written.
