@@ -1,6 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-04 12:10:50Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 second verification not yet passing (ND-1 major); CORRECTED (round 3, `9b48fc859`) and UNDER THIRD VERIFICATION, corrected sites only (commission `b925541ac`); consolidation preparation still waits for the Principal to start a fresh Professor session** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-04 12:18:54Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 PASSED independent verification (third verification minor-only, applied; decision 12:16:03Z); candidate `bef609a95`; APPROVAL PACKAGE with the Principal (`RULEBOOK-v1.7-APPROVAL-PACKAGE.md`); consolidation preparation waits for the fresh Professor session** (CURRENT for this lane)
+
+- Next: the Principal decides the package (approval; departures; four open items; two-part synchronisation). Then tools test-first during the consolidation; shared documents after it settles; S0651 A6 test; activation at S0724.
+
+## 📍 UPDATE (2026-12-04 12:10:50Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 second verification not yet passing (ND-1 major); CORRECTED (round 3, `9b48fc859`) and UNDER THIRD VERIFICATION, corrected sites only (commission `b925541ac`); consolidation preparation still waits for the Principal to start a fresh Professor session** (superseded 2026-12-04 by the entry above)
 
 - Second verification `d5e2a9b94`; correction report 3; six checks pass.
 - Next: save the third verifier's report (marker "RULEBOOK v1.7 VERIFICATION 3 REPORT"). If it passes, or finds minor defects only, the approval package goes to the Principal with the open items (O4 among them). The S0651 A6 test must run before A6's activation.
