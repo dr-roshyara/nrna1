@@ -1,0 +1,11 @@
+w10	W10 record written (C200: S0721, S0723; overlapping C199 under W9)	2026-12-04T06:42:11Z
+deviation	Professor ran grep -n "S0723" on 02-FILES.jsonl (never-open file; tools only) with stdout and stderr sent to /dev/null; no content seen; to be reported to the GE	2026-12-04T06:46:03Z
+start	S0723 start recorded (close_source.py --start)	2026-12-04T06:46:03Z
+read	S0721, S0723 read whole and closed (full) [stamp after the closes, in READ-LOG]	2026-12-04T06:46:30Z
+similarity	source_similarity.py S0721 S0723 --record C200: S0721 0.7% (S0710), S0723 1.4% (S0720); no near-copy family	2026-12-04T06:46:30Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T06:53:57Z
+draft	§8.194 drafted with index row 209 and map line 368; WINDOW-NOTES; quote fixes (8 exact-count replacements); not committed (waits on C199; W9)	2026-12-04T06:54:40Z
+check	CHECK-REPORT generated (window_checks.py): R1 0, R2 D 52, M 179/0, QC 3 claims 11 flags, T 0	2026-12-04T06:54:40Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T08:03:48Z
+check	CHECK-REPORT rerun after the W9 recheck: R1 0, R2 D 53, M 209/0, QC 3 claims 14 flags, T 0	2026-12-04T08:03:48Z
+w9	W9 recheck against the settled §8.193 (C199 8a8842408), fresh Professor session: draft marks removed (23), F13a, lenses in part, improvement wording, D* infinite a reading, S0722 wording; quote check 294/55; restatement search run; WINDOW-NOTES updated	2026-12-04T08:04:26Z
