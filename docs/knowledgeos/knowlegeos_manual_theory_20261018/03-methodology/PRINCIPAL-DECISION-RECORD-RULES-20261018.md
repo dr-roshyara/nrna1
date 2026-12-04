@@ -3424,3 +3424,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. The GE's string check of the adopted wording runs before Part 4 commits; no second verifier (decision 14:48:21Z).
   5. The verifier's disclosed directory listing (to resolve file names; no finding rests on it) is noted; the report stands.
 - **What this does not decide:** the settlement (SETTLEMENT.md, carry list, K11); v1.7's synchronisation or activation; S0724.
+
+## Addendum 2026-12-04T16:50:09Z: the go for v1.7's synchronisation (recorded by the Governance Engineer)
+- **Context:** the consolidation S0685–S0723 settled (`20f32a948`; GE check `check_settlement.py` 13/13). The approval (12:26:51Z, item 4) put the second part of synchronisation, the shared documents, after the consolidation settles and before S0724. The GE asked for the word "the GE may synchronise v1.7 now".
+- **Principal (message of 2026-12-04, received 16:50:09Z), verbatim, as received (with its trailing quotation mark):** The GE may synchronise v1.7 now."
+- **What this decides:**
+  1. The GE carries out v1.7's synchronisation as the approval (12:26:51Z, item 4) and the draft's Synchronisation section list it: `REVIEWER-INSTRUCTIONS.md` (A6 with its added line as amended; C-02's exact-wording duty; the extract's existence), `CONSOLIDATION-BRIEF-TEMPLATE.md` (C-01's pointers), the window templates, O4's wording, the stop-list pointer; the remaining tools (`rulebook_extract.py`, `window_status.py` if B-03 is tooling) and the start-gate check; `RULEBOOK-v1.7-TRACEABILITY.tsv`; each change test-first, against a target check written before it.
+  2. §6.5 control 2 in v1.7 and the reviewer instructions are brought into line with the decision of 14:48:21Z (one verifier per settlement, on Sonnet), as that decision stated.
+- **What this does not decide:** v1.7's activation (a separate decision, after synchronisation is confirmed); the A6 test on the five S0651 disagreements and its result (a condition of A6's activation); X-6 (only by its own approval line); X-7's start (its own line); L-23 (whether `CONSOLIDATION-BRIEF-TEMPLATE.md` is the home of the SETTLEMENT pointers), which the GE puts to the Principal with the synchronisation result.
