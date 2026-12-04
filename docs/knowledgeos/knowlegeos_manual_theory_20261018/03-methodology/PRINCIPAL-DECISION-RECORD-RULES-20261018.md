@@ -3413,3 +3413,14 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. Part 4 may start on its own files; its map and register edits wait until Part 2 commits; commits stay in sequence. This confirms what the Professor reported from its own session.
   3. T13 for Ch. 9 and Part 4, and the held B-16 and C-10, are carried unapplied, with the reason that the moves would shift cited lines (the Professor's count: up to 296 citations into the headers, 213 in frozen review records). This confirms what the Professor reported from its own session.
 - **What this does not decide:** Part 4's verification (one Sonnet verifier, 14:48:21Z); the settlement; v1.7's synchronisation or activation.
+
+## Addendum 2026-12-04T16:17:56Z: Part 4's verifier items applied as one batch; item 8 by option (b); item 10 record-only (recorded by the Governance Engineer)
+- **Context:** Part 4's only verifier (`VERIFIER-REPORT-PART-4.md`, `d010b8089`, sha256 `12344458…`; Sonnet) found no edit not faithful, 5 faithful in part, and listed items 1–9 for the Principal (its §10), each with exact wording, and item 10 optional or record-only. For item 8 (§8.189 L27) the Professor proposed option (b). The Professor relayed the Principal's decision from its own session; that relay was not recorded; the GE asked for it in this channel.
+- **Principal (message of 2026-12-04, received 16:17:56Z), verbatim:** "Part 4: apply the verifier's exact fixes, items 1–9, in one batch; item 8 by option (b); item 10 record-only."
+- **What this decides:**
+  1. The Professor applies items 1–7 and 9 in the verifier's exact wording, as one batch.
+  2. Item 8 by option (b): §8.189 L27 "(CON-0098, not yet reviewed)" becomes "(CON-0098, provisional)", the register's status, recorded as an I-19-type staleness edit; the record's reason is corrected (the phrase "not yet reviewed" is in CON-0098's basis cell; its reviewed cell lists two consolidation reviews). This wording is the Professor's, not the verifier's; the GE's string check confirms the register's status cell.
+  3. Item 10 is record-only: noted in the change record, no book edit.
+  4. The GE's string check of the adopted wording runs before Part 4 commits; no second verifier (decision 14:48:21Z).
+  5. The verifier's disclosed directory listing (to resolve file names; no finding rests on it) is noted; the report stands.
+- **What this does not decide:** the settlement (SETTLEMENT.md, carry list, K11); v1.7's synchronisation or activation; S0724.
