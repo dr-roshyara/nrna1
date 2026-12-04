@@ -14,7 +14,9 @@ Cases, each the shape of a real miss:
  (5) a source not on the allowed list: NOT-ALLOWED flag (the file is never opened);
  (6) a book line reference "§8.1 L4" with a quotation, checked against the section file under --root;
  (7) comma lists "S0002 L1, L3" and en-dash spans "L2–3" are each read;
- (8) exit status 1 when any flag is raised, 0 when none."""
+ (8) exit status 1 when any flag is raised, 0 when none;
+ (9) a quotation that occurs twice: the occurrence nearest the cited line is named (in the real C198 case the first occurrence
+     is S0716 L320, the nearest L342)."""
 import pathlib, subprocess, sys
 
 if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
@@ -27,6 +29,8 @@ src = R / 'corpus'; src.mkdir(parents=True, exist_ok=True)
     '1. **What is represented**: the state',                         # L3
     'filler',                                                        # L4
     '2. **What is not represented**: the boundary',                  # L5
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h',                          # L6-L13
+    'What is not represented, again',                                # L14
     '']), encoding='utf-8')
 (src / 's2.md').write_text('\n'.join([
     'The purpose is to prevent an invalid inference:',               # L1
@@ -56,6 +60,7 @@ txt.write_text('\n'.join([
     '- case6: "A kept distinction" (§8.1 L5)',                       # L10: book line, correct
     '- case6b: "A missing phrase" (§8.1 L5)',                        # L11: book line, quote absent
     '- case7: a list (S0001 L1, L3)',                                # L12: both content, no flag
+    '- case9: "What is not represented" (S0001 L13)',                # L13: two occurrences (L5, L14); the nearest, L14, named
     '']), encoding='utf-8')
 tool = pathlib.Path(__file__).resolve().parent / 'line_ref_check.py'
 def run(*extra):
@@ -80,6 +85,7 @@ checks = [
     ('(6) a correct book line reference not flagged', clean(10)),
     ('(6b) a book line reference whose quotation is absent flagged', flag('QUOTE', 11)),
     ('(7) a comma list of content lines not flagged', clean(12)),
+    ('(9) with two occurrences, the one nearest the cited line is named (real C198: L342, not L320)', flag('QUOTE', 13, 'found at L14')),
     ('(8) exit status 1 when flags are raised', p.returncode == 1),
     ('(5b) the file not on the list was never named in the output', 'secret.md' not in out),
 ]
