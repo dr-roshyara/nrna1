@@ -1,5 +1,13 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-04, KnowledgeOS manual theory, the Professor nrna1-e6): **consolidation S0685–S0723 SETTLED in stage 2; reading holds until Rulebook v1.7 is synchronised and activated; then S0724** (CURRENT for this lane)
+
+- **Settled:** `06-theory/manuscript/review/CONSOLIDATION-S0685-S0723/SETTLEMENT.md`. Stage 2 in three Parts, one verifier each: Part 1 `73b4d0415`, Part 2 (Parts 2 and 3 merged) `4f1223e6b`, Part 4 `4d87879f7`. Nine highs applied (I-01, A-01, A-02, B-01, C-01, C-02, E-01, E-05, E-06); T13, B-16, C-10 carried under option (c); Q4: CON-0082, CON-0083 [Int], PROVISIONAL.
+- **K11:** 3,536,746 tokens measured (readers 2,354,299; integration 84,773; verifiers 1,097,674).
+- **Carried:** `06-theory/manuscript/review/CARRY-TO-S0724-ONWARD.md` (16 items). Handover: `06-theory/HANDOVER-S0724.md` §8.
+- **Next:** the Principal: v1.7's synchronisation and activation (Q5: X-1 continues; reading resumes at S0724 under v1.7); the development agenda (SETTLEMENT §9). A fresh Professor session reads from S0724 once v1.7 is active. GE: carry item 9's tool items.
+- *Supersedes the 12:35:01Z entry below as CURRENT for this lane.*
+
 ## 📍 UPDATE (2026-12-04 12:35:01Z, KnowledgeOS manual theory, GE nrna1-b0): **consolidation S0685–S0723: G1–G8 PASS (`929693e72`); frozen copy VERIFIED (339 files = `00b11f64f`, `e716e66f0`); Part A ready; the Professor nrna1-e6 may dispatch readers; Rulebook v1.7 approved, not in force** (CURRENT for this lane)
 
 - Next: Professor dispatches A, B, C, D, D2 (different model), E, G, H; reports verbatim with sha256; integration; settlement proposal → GE commissions one verifier per stage-2 Part and measures tokens (K11). GE in parallel: v1.7 tools test-first (unused until activation at S0724).

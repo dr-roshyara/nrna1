@@ -55,3 +55,10 @@ W10 dependency record → reading and draft → `window_checks.py` → W9 rechec
 ## 7. Files and rules
 
 As HANDOVER-S0685 §7: the never-open list (with `02-FILES.jsonl`; S0155, S0156, S0157, S0161, S0170, S0174); excluded and duplicate sources not opened; own paths only, staged by name; neutral commit subjects ending "(no story applies)", with the co-author line; START-TIMES.tsv and the shared session log stay uncommitted. Hand-backs are saved verbatim with `tmp/tools/save_handback.py`. The reading tool's warning "started but not closed: S0155" persists; S0155 was never opened. Book text is edited only by deliberate edits on exact matches.
+
+## 8. Addendum: consolidation S0685–S0723 settled (2026-12-04)
+
+- **Settled in stage 2:** `review/CONSOLIDATION-S0685-S0723/SETTLEMENT.md`. Part 1 `73b4d0415`, Part 2 (Parts 2 and 3 merged) `4f1223e6b`, Part 4 `4d87879f7`; one verifier per Part; T13 and the held B-16 and C-10 carried under option (c). §4's inputs from C200 were taken up at Part 4 (§2.8.8 and §5.4 C4 passages; register CON-0082, CON-0083 under Q4; "Lord" at §8.193 C1; T8-12 rewritten, T8-13 added).
+- **Carried:** `review/CARRY-TO-S0724-ONWARD.md` (16 items).
+- **Reading (Q5):** X-1 continues; reading resumes at S0724 under Rulebook v1.7, once v1.7 is synchronised and activated. Until then reading holds; v1.6 remains the rulebook of record. The next span starts in a fresh Professor session from this handover and the carry list.
+- **Pending:** the Principal: v1.7's synchronisation and activation, and the development agenda's priorities (SETTLEMENT §9). The Governance Engineer: the tool items of carry item 9.
