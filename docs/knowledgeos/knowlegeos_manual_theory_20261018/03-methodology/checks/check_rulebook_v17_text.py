@@ -6,7 +6,9 @@ T2 every decided change's proposed text from RULEBOOK-v1.7-DRAFT.md is in the te
    except where the text lists it under "Departures from the draft" with its reason: C-01 (2), C-02 (2), C-03, C-04, C-05 (X-7), C-06,
    C-07, B-02, B-04
 T3 what was decided out is absent: B-03's sentence (tooling only), B-05's wording (waits)
-T4 v1.6 preserved: every v1.6 line after its header table is a line of v1.7, verbatim, except the lines the changes rewrite (at most 6)
+T4 v1.6 preserved: every v1.6 line after its header table is a line of v1.7, verbatim, except the lines the changes rewrite, named by
+   their opening words in ALLOWED (corrected for correction round 1, decision 2026-12-04T11:43:59Z: stale v1.6 lines rewritten under
+   reviews L-9, L-20, T-9, T-17 and the §13 table under Q2; the earlier limit "at most 6" is replaced by this explicit list)
 T5 v1.6's section headings all present, in the same order; no section added
 T6 the [P5] paragraph for v1.7 (broken series, new baseline, 11:25:57Z); §3 keeps v1.6's limits as the standing window, X-7's limits
    only while X-7 runs
@@ -37,8 +39,12 @@ b3, b5 = blocks("B-03"), blocks("B-05")
 t3 = [f"{e} present" for e, b in (("B-03", b3), ("B-05", b5)) if b and norm(b[0]) in t]
 body16 = v16.split("\n## ", 1)[1].splitlines()
 lines17 = set(t.splitlines())
+ALLOWED = ("0. Principles and concerns", "- **The window**", "3. **Reports**", "     1. **Change record**", "   - severity: critical",
+           "  - per source, its highest **text similarity**", "   - *(v1.6: RQ-07, RQ-10)* *(corrected 2026-12-02T23:07:18Z)*",
+           "    - **severity**:", "| — | — | *(none yet)* | — |", "| `RULEBOOK-v1.5.md` |", "| `RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md` |",
+           "| `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md` |")
 changed = [l for l in body16 if l.strip() and l not in lines17]
-t4 = [] if len(changed) <= 6 else [f"{len(changed)} v1.6 lines not kept: " + "; ".join(c[:50] for c in changed[:8])]
+t4 = [c[:60] for c in changed if not c.startswith(ALLOWED)]
 h16 = re.findall(r"^#{2,3} .*$", v16, re.M); h17 = re.findall(r"^#{2,3} .*$", t.split("\n## Departures from the draft", 1)[0], re.M)
 t5 = [] if h16 == h17 else [f"headings differ: {[h for h in h16 if h not in h17][:3]} / {[h for h in h17 if h not in h16][:3]}"]
 w = next((l for l in t.splitlines() if l.startswith("- **The window**")), "")
