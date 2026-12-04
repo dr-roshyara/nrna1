@@ -689,7 +689,10 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.2 implemented test-first: worktree `f7890b8ac`, evidence 30, guide 12 part 2
 - [x] Slice 5.2 independent review: ACCEPT (`4b330f7ab`); **slice 5.2 ACCEPTED and CLOSED (D-497, `9a8793448`)**; R52-2 fixed (worktree `271bbcc2c`)
 - [x] Slice 5.3 prepared (`7eee551fe`); **D-498** (`48afd848e`): P1 a run-failing S-4 refusal keeps the intent; P2 provisional intent for the fingerprint; P3 seeded property-based tests
-- [ ] Slice 5.3: **NOT authorised** ("Record decisions only"); carries R51-5, R51-6, R51-9, R52-1, R52-4, R52-6 (D-497 (4), D-498 (4))
+- [x] **D-500** (`8bfa04b64`): the GO for slice 5.3 (confirmed against a stale pasted text: "GO stands")
+- [x] Slice 5.3 implemented test-first: worktree `fb9854db1`, evidence 31, guide 12 part 3 (R51-5/6/9, R52-1/4/6 met; D-498 P1–P3 applied)
+- [ ] Slice 5.3: independent review, then the Principal's decision
+- [ ] Slices 5.4–5.6: **NOT authorised** (each its own go)
 - [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -772,7 +775,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **The Principal:** gives slice 5.3 (the executor) its go when ready; it is prepared and its design points are decided (D-498).
+1. **Session A / the Principal:** the independent read-only review of slice 5.3 (worktree `fb9854db1`, evidence 31), then the Principal's decision. Slice 5.4 is not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
