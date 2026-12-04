@@ -3360,3 +3360,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **§14 dependency rows** for the v1.7 records and tools are added; the draft named the tools under Synchronisation, not as rows.
 
 - **What this does not decide:** activation (at S0724, after synchronisation is verified); A6 in force before its test on the five S0651 disagreements has run and its results are reported; X-6 (its own approval line); synchronisation of shared documents during the consolidation. `RULEBOOK-v1.6.md` stays in force until v1.7's activation; the consolidation S0685–S0723 runs under v1.6.
+
+## Addendum 2026-12-04T13:00:26Z: the integration review of the consolidation S0685–S0723 may be dispatched (recorded by the Governance Engineer)
+- **Context:** the Professor (nrna1-e6) saved the eight reader reports A, B, C, D, D2, E, G, H word for word with their sha256 and a dispatch record (`1c2386280`); the GE verified them (`check_reports_received.py`, record `GE-CHECK-BRIEFS.md` § Reports received, `4c227874d`). The Professor held the integration for the Principal's word.
+- **Principal (verbatim, message of 2026-12-04, received 13:00:26Z):** "The integration review may be dispatched now."
+- **What this decides:** the Professor dispatches the integration review per `INTEGRATION-COMMISSION.md` as committed in `00b11f64f`, on the eight reports of `1c2386280`, under Rulebook v1.6. The GE's record of Part A's coverage limit (`4c227874d`: Part A covered only §9.03 of Ch. 9; Ch. 9's qualifier check rests on the readers' hand Part B) is an input the integration should know.
+- **What this does not decide:** the settlement (the Professor proposes it; the GE's §6.5 verifiers and K11 follow; the Principal settles); any edit to the book or to the records the findings name; the findings themselves; v1.7's synchronisation of shared documents or its activation.
