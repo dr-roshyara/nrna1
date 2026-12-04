@@ -32,6 +32,10 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared; its design decisions recorded (D-498); slice 5.3 NOT authorised ("Record decisions only").
 
+## 📍 UPDATE (2026-12-04, Session O-430): **PBDIGIT-430 implemented test-first on branch `organisation/pbdigit430-iana-zone-known` (worktree `../nrna1-pbdigit430`); awaiting acceptance; not merged, not pushed**
+- EKS-118 E-5: needs log → briefing `4ce54c93` → RED `020291b21` → GREEN `c15539b53`. Evidence `docs/publicdigit/organisation/evidence/2026-12-03-pbdigit430/` (`00` needs log, `01` briefing, `02` use record). Guide `developer_guide/organisation/06_…`.
+- **Next action (not O-430's):** the Principal's acceptance/merge decision; E-6 separately.
+
 ## 📍 UPDATE (2026-12-04, latest, Session A): **slice 5.3 prepared; D-498 recorded; slice 5.3 not yet authorised**
 - **Preparation** (`7eee551fe`): EKS `88b9c414` was REFUSED (MISSING_PACKAGE). The §H scope is confirmed.
 - **D-498** (`48afd848e`):
