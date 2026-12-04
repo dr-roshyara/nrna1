@@ -1,0 +1,8 @@
+w10	W10 record written (C203: S0737-S0741, S0743-S0745; X-7, 8 sources, 3,338 lines; no overlap; GE nrna1-01)	2026-12-04T22:43:14Z
+start	S0737 start recorded (close_source.py --start); S0738-S0741, S0743-S0745 each started after the previous close [stamps in START-TIMES]	2026-12-04T22:44:00Z
+read	S0737-S0741, S0743-S0745 read whole and closed (full) [stamps in READ-LOG]; S0738 = S0737 plus L1 heading and closing # (diff); S0745 L72-238 = L240-406 (diff, trailing newline only); S0741 copy F0432 not opened	2026-12-04T22:45:10Z
+similarity	source_similarity.py --record C203 (K9, at the draft, before step 1)	2026-12-04T22:45:10Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:52:55Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:55:12Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:55:13Z
+draft	§8.197 drafted with index row 212 and map line 371; WINDOW-NOTES written; quote and line fixes applied before the draft commit; draft to be committed before step 1 (K8)	2026-12-04T22:55:51Z
