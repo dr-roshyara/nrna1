@@ -27,6 +27,9 @@ Usage:
   close_source.py --position
   close_source.py --status S0113 [S…]               (read state; rows from before the last RESTART count as UNREAD)
   close_source.py --open                            (sources started but not closed; --start also warns)
+  close_source.py --window S0724,S0725 [--x7] [--series]  (read-only: the window's count and lines against Rulebook v1.7 §3;
+                    standard at most 5 within about 4,000 lines; --x7, only while X-7 runs: at most 8 within about 6,000;
+                    --series: up to 10 within the same cap; added sources are not counted here; exit 0 within, 1 over, 2 refused)
   close_source.py --open-branch BRANCH-02 slug      (Amendment 32b: snapshot of the theory map before the branch)
 """
 import sys, json, hashlib, csv, re, glob, datetime, pathlib, unicodedata
@@ -190,6 +193,31 @@ if sys.argv[1:] == ['--open']:
     for s, t in o:
         print(f'  {s} started {t}')
     sys.exit(0 if not o else 1)
+
+if sys.argv[1:2] == ['--window']:
+    # Rulebook v1.7 §3 (the window) and §13 X-7 (C-05, V17-15; synchronisation 2026-12-04T16:50:09Z). Read-only.
+    rest = sys.argv[2:]
+    x7, series = '--x7' in rest, '--series' in rest
+    lst = [a for a in rest if a not in ('--x7', '--series')]
+    if len(lst) != 1 or not re.fullmatch(r'S\d{4}(,S\d{4})*', lst[0]):
+        sys.exit(print('close_source --window: give one comma-separated list S0000,S0000,... and only --x7 or --series', file=sys.stderr) or 2)
+    sids = lst[0].split(',')
+    bad = [s for s in sids if PATH.get(s) not in ALLOWED]
+    if bad:
+        sys.exit(print(f'close_source --window: refused, not on the allowed list or excluded (not opened): {", ".join(bad)}', file=sys.stderr) or 2)
+    REPO = W.parents[2]
+    per = [(s, len((REPO / PATH[s]).read_text(encoding='utf-8', errors='replace').splitlines())) for s in sids]
+    total = sum(n for _, n in per)
+    cap = 6000 if x7 else 4000
+    most = 10 if series else (8 if x7 else 5)
+    kind = ('X-7 (only while X-7 runs, by its own approval line): ' if x7 else 'standard (§3): ') + \
+           (f'a coherent series up to 10 within about {cap:,} lines' if series else f'at most {most} within about {cap:,} lines')
+    over = [r for r, o in (('count', len(sids) > most), ('lines', total > cap)) if o]
+    print(f'window: {", ".join(f"{s} ({n})" for s, n in per)}')
+    print(f'limits: {kind}')
+    print(f'{len(sids)} sources, {total} lines: ' + ('WITHIN' if not over else f'OVER ({" and ".join(over)})'))
+    print('added sources (at most 3, logged search) are counted separately (§3); "about" is the rulebook\'s word: the cap is applied as stated')
+    sys.exit(1 if over else 0)
 
 argv = sys.argv[1:]
 dry = '--dry' in argv
