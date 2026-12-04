@@ -21,6 +21,9 @@ S11 BOOK-OUTLINE L222: "settled in stage 2, 2026-12-04" and the settlement's pat
     unchanged
 S12 the HANDOVER-S0724 addendum names SETTLEMENT.md and CARRY-TO-S0724-ONWARD.md
 S13 .claude/CONTEXT.md: an entry for this lane naming "consolidation S0685–S0723 … SETTLED" (the C200 entry's "SPAN … C200 SETTLED" does not count) and S0724 pending v1.7
+Note (added after the handover addendum was written): S10 and S12 first found the addendum only under a heading beginning
+"## Addendum"; the handover numbers its sections, and the addendum is "## 8. Addendum: …". The pattern now allows a section number.
+The GE's correction of the GE's own test, made after the text was written; recorded in the session log.
 Usage: python3 -I 00-access/consolidations/S0685-S0723/check_settlement.py"""
 import csv, hashlib, pathlib, re, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; L = H.parents[2]; REPO = L.parents[2]
@@ -68,7 +71,7 @@ ck('S8', all('option (c)' in x and '15:33:04Z' in x for x in (SET, CAR)), 'T13 o
 items = {int(m.group(1)): m.group(0) for m in re.finditer(r'^\| (\d+) \|.*$', CAR, re.M)}
 ck('S9', sorted(items) == list(range(1, 17)) and 'T8-13' in items[6] and all(k in items[8] for k in ('C43', '05.04 L199', 'CON-0080', 'L306', 'L311', 'BOOK-OUTLINE L175'))
    and 'T13' in items[15], 'carry list: 16 items, items 6, 8, 15')
-ho = (re.findall(r'^## Addendum.*?(?=^## |\Z)', HO, re.M | re.S) or [''])[-1]
+ho = (re.findall(r'^## (?:\d+\. )?Addendum.*?(?=^## |\Z)', HO, re.M | re.S) or [''])[-1]
 act = lambda x: re.search(r'v1\.7 (is )?(now )?in force|v1\.7 (is )?activated', x)
 ck('S10', all('S0724' in x and 'v1.7' in x and 'synchronised' in x and 'activated' in x and not act(x) for x in (SET, ho)), 'Q5 as decided; v1.7 not said to be in force')
 ol = t(L / '06-theory/manuscript/BOOK-OUTLINE.md').split('\n'); l222 = ol[221] if len(ol) > 221 else ''
