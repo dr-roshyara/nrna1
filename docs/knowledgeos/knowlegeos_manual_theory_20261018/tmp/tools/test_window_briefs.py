@@ -4,13 +4,16 @@ decision record 2026-12-03T11:33:15Z, changes W-1 to W-4, tests first; first wri
 state it, so a brief that drifts from them fails. Window-specific values are checked against settled windows
 (C168: one reviewer named W1, W9 overlap; C156: the older single-reviewer form), none carried over from another.
 Cases 4-5 (decision 2026-12-03T17:56:42Z): settlements counted by commit, consolidations included.
+v1.7 synchronisation (decision 2026-12-04T16:50:09Z; target S9), changed before the tool: the briefs cite Rulebook v1.7 and its
+file, the instructions synchronised with v1.7, and the step-2 form names the v1.7 controls of CHECK-REPORT.md (L, the line check,
+line_ref_check.py; CC, the copies check, claim_copies_check.py, advisory); the requirements are read from RULEBOOK-v1.7.md.
 Run: python3 -I tmp/tools/test_window_briefs.py <scratch dir>"""
 import pathlib, re, shutil, subprocess, sys
 
 W = pathlib.Path(__file__).resolve().parents[2]
 TOOL = W / 'tmp/tools/window_briefs.py'
 REVIEW = W / '06-theory/manuscript/review'
-RB = (W / '03-methodology/RULEBOOK-v1.6.md').read_text()
+RB = (W / '03-methodology/RULEBOOK-v1.7.md').read_text()
 RI = (W / '03-methodology/REVIEWER-INSTRUCTIONS.md').read_text()
 SCR = pathlib.Path(sys.argv[1])
 fails = []
@@ -79,11 +82,12 @@ assert r.returncode == 0, r.stderr
 s1 = (out / 'BRIEF-W1-STEP1.md').read_text()
 s2 = (out / 'BRIEF-W1-STEP2.md').read_text()
 for name, s in (('step 1', s1), ('step 2', s2)):
-    check('Rulebook v1.6' in s and '03-methodology/RULEBOOK-v1.6.md' in s, f'{name}: does not cite Rulebook v1.6 and its file')
+    check('Rulebook v1.7' in s and '03-methodology/RULEBOOK-v1.7.md' in s, f'{name}: does not cite Rulebook v1.7 and its file')
+    check('RULEBOOK-v1.6.md' not in s, f'{name}: still cites RULEBOOK-v1.6.md')
     check('v1.5' not in s, f'{name}: still names v1.5')
     check('v1.4' not in s, f'{name}: still names v1.4')
     check('WORKING-INSTRUCTIONS-IN-FORCE' not in s, f'{name}: still cites the superseded working-instructions index')
-    check('synchronised with v1.6' in s, f'{name}: does not say REVIEWER-INSTRUCTIONS.md is the synchronised version')
+    check('synchronised with v1.7' in s, f'{name}: does not say REVIEWER-INSTRUCTIONS.md is the synchronised version')
     check('efficiency-pilot' not in s, f'{name}: still describes the efficiency pilot form')
 # step 1
 check('C168 W1 STEP 1: BLIND INVENTORY' in s1, 'step 1: hand-back header not derived from window and reviewer')
@@ -112,7 +116,8 @@ check('found under' in s2 and 'class' in s2 and 'Rulebook §10 class codes' in s
 access = s2.split('## Access (binding)')[1]
 for w in ('C164-S0603-S0612', 'C167-S0620'):
     check(f'{w}/SETTLEMENT.md' in access, f'step 2: {w} settlement not on the allowed list')
-check('RULEBOOK-v1.6.md' in access, 'step 2: rulebook not on the allowed list')
+check('RULEBOOK-v1.7.md' in access, 'step 2: rulebook not on the allowed list')
+check('line_ref_check.py' in s2 and 'claim_copies_check.py' in s2, 'step 2: the v1.7 controls L and CC of CHECK-REPORT.md not named')
 # step 2: the form and the duties
 check('§2 step 1a' in s2 and 'Across' in s2, 'step 2: reconstruction (§2 step 1a) and Across not asked for')
 check('§2 step 1b' in s2 and 'TODO.md' in s2, 'step 2: unhomed entries (§2 step 1b) not asked for')
