@@ -3306,3 +3306,25 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. **A planted-gap test** at this consolidation, under Rulebook v1.6 §12 (plants by the GE in a frozen copy; custody; blinding; scoring; two-stage settlement). The protocol, scope and safeguards go to the Principal **before anything is commissioned** (working instruction K1).
   4. **X-1 continues:** the next span (from S0724) starts in a **fresh Professor session**; its measures are compared within v1.6/v1.7 spans as the [P5] treatments state.
 - **What this does not decide:** v1.7's approval; the **authorisation** of the consolidation commission (the GE proposes it; the Principal authorises it); the plants' number and content (the GE's, sealed under §12); X-6 and X-7 (each by its own approval line).
+
+## Addendum 2026-12-04T11:43:59Z: v1.7 Q1 option B (A6 line amended), Q2 standing practices in §13, Q3 X-7 from S0724; planted-gap test withdrawn; the S0685–S0723 consolidation commission authorised (recorded by the Governance Engineer)
+- **Context:** the response matrix (`RULEBOOK-v1.7-REVIEW-RESPONSE-MATRIX.md`, `8a60d5102`) put Q1–Q3 to the Principal; the GE also asked for the planted-gap test (none due: S0651–S0684 carried one) and the consolidation commission's authorisation (`af310729b`).
+- **Principal (message of 2026-12-04, received 11:43:59Z):** the Principal pasted an adviser's review and its recommended decision message, saying "Analyse what chatgpt wrote and follow prompt instructions and suggestions if you agree. I follow the writing." The adopted decision message, verbatim (its section 4):
+  > "**Q1: Option B.** Adopt the amended A6 wording proposed in the response matrix. Test it against all five S0651 disagreements before activation."
+  > "**Q2: Yes.** Include all four standing practices in §13 and continue them under v1.7."
+  > "**Q3: S0724.** Start X-7 with v1.7 at S0724. Record the combination of v1.7 changes and larger windows as a limitation of the comparison."
+  > "**Planted-gap test: Withdrawn.** S0651–S0684 already included the required test."
+  > "**S0723 consolidation commission: Authorised.** Proceed with the consolidation commissions and associated preparation."
+  > "GE is authorised to apply the accepted corrections, implement the decisions above in the candidate, extend the checks before editing, and commission independent verification."
+  > "The corrected candidate must pass independent verification before being submitted for my approval. Synchronisation and activation remain separate approval gates."
+  > "X-6 is not authorised for live use by these decisions; it requires its own approval. X-7 is authorised to start at S0724 under the stated comparison limitation."
+  > "Rulebook v1.6 remains in force until v1.7 is approved, synchronised and activated."
+- **What this decides:**
+  1. **Q1:** A6's added line is amended to (the adviser's text, verbatim): "Among findings not critical, and subject to Rulebook §6.5's F4 rule, a finding in the reconstruction (.2), in the tail (§10: .4–.6) or in a record (§10 location records) is normal unless it is a material omission or a wrong concept status, or settling it changes a claim's verdict, scope, status or home." Testing it on the **five S0651 disagreements** is an **activation condition** for A6, with the results reported.
+  2. **Q2:** §13 lists, and v1.7 continues, the four standing practices: minor deviations judged by analogy (interpretation, 10:33:02Z); the V2 standing default (07:15:22Z); a fresh Professor session per window (07:29:14Z); excluded lists are not banned (07:36:55Z).
+  3. **Q3:** X-7 starts with v1.7 at S0724; this decision is X-7's **approval line**, conditional on v1.7's activation; the combination of the v1.7 changes and larger windows is recorded as a limitation of the comparison. **X-6 is not authorised for live use** by these decisions.
+  4. **Planted-gap test: Withdrawn.** At S0685–S0723 the frozen copy equals the working book, built and verified by the GE file by file (v1.6 §12).
+  5. **Consolidation commission: Authorised.** The GE proceeds with the readers' commissions, briefs (G1–G8), the frozen copy and the review, under v1.6.
+  6. The GE applies the accepted corrections to the v1.7 candidate (checks extended first) and commissions **independent verification**; approval, synchronisation and activation stay separate gates; **v1.6 remains in force** until v1.7 is approved, synchronised and activated.
+- **Disagreement (the GE, stated before acting):** the adopted text's table gives the Professor "Continue the authorised S0723 consolidation work". The Professor's session has stopped; the consolidation's readers and integration are independent reviewers the GE commissions; the Professor acts at the consolidation only where v1.6 §12 gives it a role (the development agenda's synthesis, after the integration review). The GE proceeds on that reading.
+- **What this does not decide:** v1.7's approval; X-6's live use; the plants (none); any reading past S0723.
