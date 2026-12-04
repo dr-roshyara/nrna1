@@ -10,7 +10,7 @@ V5 the Task names T34-T38, T50, T51; VERIFY-FIRST; all 315 R3 lines read or disp
    wording (#3, #5, #9, #10, #13, #24, #25, #35); the non-edit dispositions; the 09.99 form question; fidelity, never the finding
 Usage: python3 -I 00-access/consolidations/S0685-S0723/check_part1_verifier_commission.py"""
 import hashlib, pathlib, re, subprocess, sys
-H = pathlib.Path(__file__).resolve().parent; L = H.parents[1]; F = L / '06-theory/manuscript/review/CONSOLIDATION-S0685-S0723'
+H = pathlib.Path(__file__).resolve().parent; L = H.parents[2];  # the lane root (corrected: parents[1] was 00-access/) F = L / '06-theory/manuscript/review/CONSOLIDATION-S0685-S0723'
 FILES = ['06-theory/CONCEPT-REGISTER.tsv', '06-theory/THEORY-MAP.md', '06-theory/manuscript/SUMMARIES/09.SUMMARY.md',
          '06-theory/manuscript/chapter_09/09.00-index.md', '06-theory/manuscript/chapter_09/09.01-kernel-scaffold.md',
          '06-theory/manuscript/chapter_09/09.04-invariants-that-cannot-fail.md',
@@ -26,7 +26,7 @@ res = [('V1 sections and marker', bool(t) and all(sec(s) for s in ('Independence
 st = sec('State')
 res.append(('V2 state: every Part 1 file with its current sha256', all(f'`{f}`' in st and hashlib.sha256((L / f).read_bytes()).hexdigest() in st for f in FILES)))
 out = subprocess.run(['git', 'status', '--porcelain', '--', '06-theory'], cwd=L, capture_output=True, text=True).stdout.split('\n')
-changed = {x[3:] for x in out if x.strip()}
+changed = {x[3:] for x in out if x.strip()} - {str(c.relative_to(L.parents[2]))}  # the commission itself is the GE's file
 rel = {str((L / f).relative_to(L.parents[2])) for f in FILES}
 res.append(('V3 no other change under 06-theory/', changed == rel))
 nv = sec('Never')
