@@ -3383,3 +3383,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. **Q4:** CON-0082 ("readable") and CON-0083 ("detectable only by search") are marked [Int] in their meanings and stay PROVISIONAL.
   5. **Q5:** X-1 continues; reading resumes at S0724 under Rulebook v1.7, once it is synchronised and activated; no reading before.
 - **What this does not decide:** v1.7's activation itself (it follows synchronisation of the shared documents after this settlement, verified); A6 in force before its S0651 test runs and its results are reported; X-6; any edit outside the proposal's four Parts.
+
+## Addendum 2026-12-04T14:35:17Z: stage-2 Parts 2 and 3 of the consolidation S0685–S0723 merged into one Part with one verifier (recorded by the Governance Engineer)
+- **Context:** the Principal asked why the consolidation takes so long; the GE offered the merge of Parts 2 and 3 (both Ch. 9, sharing the index, summary, map and register) as one way to save a verification cycle, at the cost of a larger verification.
+- **Principal (verbatim, message of 2026-12-04, received 14:35:17Z):** "Parts 2 and 3 are merged into one Part with one verifier; Part 4 stays separate."
+- **What this decides:** the merged Part covers the settlement proposal §11's Part 2 and Part 3 scopes together: §9.10–§9.23, `chapter_09/TODO.md`, their index, summary, map and register lines; with what Part 1 routed to them (§9.11 L27 and L43; the A-12 TODO half; §9.20 L24). It has one verifier under Rulebook v1.6 §6.5 (and a second verifier for its corrections, as for any Part). Part 4 stays separate. It amends Q1 of the decision 13:49:20Z ("four Parts") in that respect only: three Parts.
+- **What this does not decide:** Part 1's #54 and #56 (the second verifier's two faithful-in-part edits, which go to the Principal); the settlement; v1.7's synchronisation or activation.
