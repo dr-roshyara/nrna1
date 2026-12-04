@@ -1,0 +1,10 @@
+w10	W10 record written (C201: S0724-S0730; first v1.7 window, X-7; no overlap)	2026-12-04T17:31:52Z
+start	S0724 start recorded (close_source.py --start); S0725-S0730 each started after the previous close [stamps in START-TIMES]	2026-12-04T17:32:27Z
+read	S0724, S0725, S0726, S0727, S0728, S0729, S0730 read whole and closed (full) [stamps in READ-LOG]; F0422 (identical copy of S0725) not opened	2026-12-04T17:35:36Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T17:44:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T17:45:39Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T17:46:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T17:47:50Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T17:48:43Z
+check	CHECK-REPORT generated and rerun (window_checks.py); quote fixes and L329 correction applied before the draft commit	2026-12-04T17:48:43Z
+draft	§8.195 drafted with index row 210, map line 369 and TODO T8-14; WINDOW-NOTES written; draft to be committed before step 1 (K8)	2026-12-04T17:49:14Z
