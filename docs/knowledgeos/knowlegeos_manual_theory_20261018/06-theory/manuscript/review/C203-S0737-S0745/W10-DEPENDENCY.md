@@ -29,3 +29,5 @@
 **Gate:** 12 of 25 before this window; 20 of 25 after it.
 
 **Result:** reading may begin.
+
+**Note at settlement (W1-13; appended, the text above kept as written).** CON-0012 (decision-readiness, provisional; Ch. 1 §1.17.1) was reached in §8.197 C2, C3, C4 and .4 but was not listed above; §8.184 C2 appeared in the forecast only and is reached in C3 and C4. Neither constrained drafting: both are cited as existing homes, input only, not regraded.

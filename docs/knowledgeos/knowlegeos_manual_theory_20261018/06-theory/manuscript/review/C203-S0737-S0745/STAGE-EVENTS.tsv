@@ -6,3 +6,22 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:52:55Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:55:12Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-04T22:55:13Z
 draft	§8.197 drafted with index row 212 and map line 371; WINDOW-NOTES written; quote and line fixes applied before the draft commit; draft to be committed before step 1 (K8)	2026-12-04T22:55:51Z
+commit	draft committed 37336753a (K8, before step 1) [time from date -u at commit]	2026-12-04T22:56:10Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --reviewer W1); sha256 7227ce24814d	2026-12-04T22:56:44Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus)	2026-12-04T22:56:44Z
+handback1	W1 step-1 inventory saved verbatim (save_handback.py; marker "C203 W1 STEP 1: BLIND INVENTORY"); sha256 dc0b4f875960	2026-12-04T23:01:08Z
+brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra-questions EXTRA-QUESTIONS-STEP2.txt: the git-reliance duty of the Principal's decision 18:03:40Z, carried from C202); COPY-LIST-STEP2 383 files; sha256 c891cc3b11e2	2026-12-04T23:01:08Z
+dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path, sha256 c891cc3b11e2)	2026-12-04T23:01:08Z
+handback2	W1 step-2 report saved verbatim (save_handback.py; marker "C203 W1 REVIEW REPORT"); sha256 d61c90fda2ac; 15 findings (R 7, N 8)	2026-12-04T23:11:43Z
+deviation	Professor: one grep with two globs (08.197-*.md, 08.196-*.md in chapter_08/) refused by the permission system, not run, nothing read; rewritten with full names (time of the record; the refusal was earlier in the settlement)	2026-12-04T23:17:18Z
+settle-edits	dispositions checked against the named lines; settlement edits to §8.197, row 212, map 371, W10 note and WINDOW-NOTES annotations as single editor edits (records appended)	2026-12-04T23:17:18Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T23:18:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T23:19:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T23:20:35Z
+settlement-proposed	SETTLEMENT.md drafted (W1-01–W1-15 accepted; E 33, I 3, M 3, N 3); SETTLEMENT-DIFF, R3-SETTLEMENT, CHECK-REPORT-SETTLEMENT (23:20Z); proposed to the GE for its scope check	2026-12-04T23:22:23Z
+scope-fix	SETTLEMENT.md L5: practice (1) cited with its time (issued by 2026-12-03T19:04:20Z, an upper bound), as C200-C202; the GE scope check S6 (23:22:40Z)	2026-12-04T23:23:03Z
+scope-pass	the GE scope check (check_settlement_scope.py C203-S0737-S0745 8.197 15) re-run: S1, S2, S3, S5, S6 pass (as reported by the GE nrna1-01)	2026-12-04T23:23:08Z
+verifier-dispatch	V1 (Sonnet, fresh and blind, one verifier) dispatched by the GE nrna1-01; commission VERIFIER-COMMISSION-V1.md (the GE's; uncommitted, into the settlement commit), with a section 7 task on the Professor's refused glob (23:17:18Z), W1's refused glob and W1's reading beyond its brief	2026-12-04T23:23:58Z
+v1-fixes	V1 fixes F1-F8 and the section 7(c) fix applied in its wording, single editor edits (fix-string check 2a29ad16c)	2026-12-04T23:35:58Z
+settled-status	settled status lines written (SETTLEMENT head, section 8.197 status, index 212, map 371, change-log row); SETTLEMENT sections 7, 9, 10 added; check_c203_settled_status.py 4/4, check_c203_v1_fixes.py 21/21	2026-12-04T23:37:04Z
+commit	settlement commit (one), by name, own paths only [time from date -u before commit]	2026-12-04T23:37:04Z
