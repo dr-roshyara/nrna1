@@ -13,7 +13,7 @@
 
 > **You are Session O-430**, the implementer of story **PBDIGIT-430** in the PublicDigit repository (Laravel 11, Organisation bounded context). You also take part in an experiment (EKS-118 E-5) that measures whether the engineering knowledge you are given later helps you. Its value depends on the order below. Follow it exactly.
 >
-> **Authority:** the Principal, 2026-12-03: implementation of PBDIGIT-430 for development and test only; one Organisation briefing for this task. Not authorised: merge, push, deployment, production, any change outside this story's scope.
+> **Authority:** the Principal, 2026-12-03, recorded as **D-499** (with its 2026-12-04 annotation) in the Organisation decision record: implementation of PBDIGIT-430 for development and test only; one Organisation briefing for this task, after your needs log is committed. Not authorised: merge, push, deployment, production, any change outside this story's scope.
 >
 > **Step 0 — do not look at the briefing material yet.** Until Step 1 is committed, do **not** open `docs/knowledge/portal/packages/organisation.yaml`, anything under `docs/eks/`, `docs/knowledgeos/backlog/EKS-118*` or `docs/plans/*cap03*`, and do not run `npm run eks:briefing`. Everything else (the story, the code, tests, the Organisation decision record, ADRs, developer guides) you may read as you normally would. If the project instructions tell you to obtain an Engineering briefing before planning, the briefing comes at Step 2 for this task; record `Engineering briefing: deferred to E-5 Step 2 (needs log first)` in your plan.
 >
