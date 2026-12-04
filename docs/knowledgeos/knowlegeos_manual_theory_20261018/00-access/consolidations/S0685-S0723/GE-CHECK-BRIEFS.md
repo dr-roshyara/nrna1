@@ -1,0 +1,18 @@
+# Consolidation S0685–S0723: the Governance Engineer's check of the briefs (G1–G8)
+
+*2026-12-04, the GE (nrna1-b0). Briefs: commit `00b11f64f` (the Professor, nrna1-e6). Check: `check_briefs_g.py` in this folder (`c4e5a5809`), written by the GE before this judgement, independently of the Professor's own pre-check. Rulebook v1.6 governs (v1.7 approved 12:26:51Z, not in force).*
+
+| # | Result | Evidence and judgement |
+|---|---|---|
+| G1 | **pass** | all 9 commissions carry a "Files you may open" list with the `00-access/` ban; the note bans the working book [V] |
+| G2 | **pass** | no test, key, plant, comparison or seeded wording in the folder [V]; no planted-gap test at this consolidation (decision 11:43:59Z) |
+| G3 | **pass** | 50 concepts first-homed in Ch. 9 in the register, 50 in SCOPE §2.2, sets equal [V]; none first-homed in §8.188–§8.194 [V]. Scope: Ch. 9 rotated in full (decision 11:30:19Z); the span's sections, rows, map lines; T8-12; the C200 R3 "reassess" lines. [V] since `39e6bfa89` the book outside §8.188–§8.194 changed only in the index rows, change-log rows, `chapter_08/TODO.md` (one row) and THEORY-MAP lines, as SCOPE §2.1 says |
+| G4 | **pass** | 14 `../` paths exist; the seven inventories on D's, D2's and the integration's lists; every integration input exists in all seven window folders; role criteria, carry list and handover exist; no file named in a task is missing from its list [V] |
+| G5 | **pass, on reading** | the script failed on "S0713": a parser error of the GE's check, reading "S0713's second file" as S0713. [V] S0713 has one allowed file, so its second file is not allowed and rightly never opened. Never-list = S0651–S0684's list + the span's non-allowed S0689, S0690, S0701, S0702, S0705, S0714, S0717, S0722 [V]; the span's excluded S0694, S0697–S0700, S0704 equal `EXCLUDED-CORPUS.tsv` [V]; S0913 and S0916 (cited by Ch. 9) are allowed [V] |
+| G6 | **pass** | R2 with `--scope`; the D3 check (note item 7) [V] |
+| G7 | **pass, on reading** | the note's items 2, 4, 6, 10, 11, 12 differ from S0651–S0684's. Judged: 2 names v1.6 (required); 4 adds R3's one-claim-per-argument (the tool's behaviour, C200); 6 adds numbered reads for line numbers (C200 W1-16); 10 puts Part B before the GE's Part A flags, consistent with v1.6 (Part B authoritative, flags advisory) and keeping the hand check independent of the tool; 11 is the span's checklist (changes per span by practice); 12 states v1.6's Report item 2. None weakens a safeguard |
+| G8 | **pass** | D and D2 identical apart from the names; "different model" stated [V]; the model actually used is recorded at dispatch (not verified, as before) |
+
+**The Professor's seven points:** (1) the GE produces `QUALIFIER-PART-A.txt` in the folder, from the frozen copy, before dispatch; (2) confirmed [V], as G3; (3), (4), (5), (6) agreed; (7) `08.SUMMARY.md` row 14's "unchecked until reviewed" is out of scope here; it is not edited before the freeze and goes to this consolidation's settlement as a records item (the integration's carry list, task 14).
+
+**Next:** the frozen copy `BOOK-UNDER-REVIEW/`, equal to the working book at the freeze, built and verified file by file with a sha256 manifest; then Part A. Until then the working book is not edited and nothing is dispatched.
