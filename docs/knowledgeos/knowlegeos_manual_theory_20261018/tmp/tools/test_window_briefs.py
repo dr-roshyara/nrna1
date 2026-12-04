@@ -92,7 +92,7 @@ for name, s in (('step 1', s1), ('step 2', s2)):
 # step 1
 check('C168 W1 STEP 1: BLIND INVENTORY' in s1, 'step 1: hand-back header not derived from window and reviewer')
 check('| S0621 |' in s1 and '| 80 |' in s1, 'step 1: source row or its line count missing')
-check(f'Rulebook v1.6 §3, skim only a purely operational source: {SKIM}' in s1, 'step 1: skim rule not as §3 states it')
+check(f'Rulebook v1.7 §3, skim only a purely operational source: {SKIM}' in s1, 'step 1: skim rule not as §3 states it')  # v1.7 (corrected after the tool change: missed when the test was updated first)
 check('§2 step 1a' in s1, 'step 1: the extraction list (§2 step 1a) is not named as the reference')
 check('c168-w1-' in s1, 'step 1: scratch prefix not derived')
 check('ranked' in s1 and 'most important first' in s1, 'step 1: the inventory is not asked for as a ranked list')
