@@ -28,7 +28,8 @@ T = [
  ('§3 §9.22 L104', 'not forced (L-mono, given a Req-meeting system over D, not shown, L52)' in s22),
  ('§3 §9.19 L226, L318', 'by kind (T4, for s₀ without kind i)' in s19 and 'and s₀ without kind i' in s19.split('\n')[317]),
  ('§3 §9.17 L64', '(CON-0261, validated; PROVISIONAL when labelled at the C31 review)' in s17),
- ('#78 stray quotes', 'the sense of "expressible" (B-12); status unchanged' in reg and '"coinciding" scoped to the per-carrier rule examined (B-01); status unchanged' in reg),
+ ('#78 stray quotes', 'the sense of "expressible" (B-12); status unchanged' in reg and '"coinciding" scoped to the per-carrier rule examined (B-01); status unchanged' in reg
+     and not any('status unchanged"\t' in x for x in reg.split('\n') if x.startswith(('CON-0189\t', 'CON-0190\t')))),  # the stray closing quote gone
  ('report unchanged', hashlib.sha256(REP.read_bytes()).hexdigest().startswith('08dc033783fc1155')),
 ]
 for lab, v in T: print(('PASS ' if v else 'FAIL ') + lab)
