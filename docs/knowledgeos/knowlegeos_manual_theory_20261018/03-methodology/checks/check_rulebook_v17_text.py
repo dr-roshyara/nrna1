@@ -4,7 +4,7 @@ T1 header: a candidate, not approved and not in force; cites 10:55:30Z, 11:11:05
    synchronised and activated; the draft named
 T2 every decided change's proposed text from RULEBOOK-v1.7-DRAFT.md is in the text (normalised: leading ", " and a trailing "." removed),
    except where the text lists it under "Departures from the draft" with its reason; after verification N10 (6b206a2c0) a listed
-   departure passes only for C-05 block 1, and a block corrected after review only while check_rulebook_v17_correction1.py passes: C-01 (2), C-02 (2), C-03, C-04, C-05 (X-7), C-06,
+   departure passes only for C-05 block 1, and a block corrected after review only while its mapped correction1 tests pass (O-c, d5e2a9b94): C-01 (2), C-02 (2), C-03, C-04, C-05 (X-7), C-06,
    C-07, B-02, B-04
 T3 what was decided out is absent: B-03's sentence (tooling only), B-05's wording (waits)
 T4 v1.6 preserved: every v1.6 line, its header table included (verification L-2, 6b206a2c0), is a line of v1.7, verbatim, except the lines the changes rewrite, named by
@@ -31,7 +31,11 @@ norm = lambda s: re.sub(r"^[,;]\s*", "", s.strip()).rstrip(".").strip()
 dep = (re.search(r"^## Departures from the draft.*?(?=^## |\Z)", t, re.M | re.S) or [""])[0]
 import subprocess
 DEP_OK = {"C-05 block 1"}  # verification N10 (6b206a2c0): only this block may depart without a correction1 test
-corr1_ok = subprocess.run([sys.executable, "-I", str(M / "checks" / "check_rulebook_v17_correction1.py")], capture_output=True).returncode == 0
+_c1 = subprocess.run([sys.executable, "-I", str(M / "checks" / "check_rulebook_v17_correction1.py")], capture_output=True, text=True).stdout
+_passed = {l.split()[1] for l in _c1.splitlines() if l.startswith("PASS ")}
+# verification 2, O-c (d5e2a9b94): each corrected block passes only while ITS correction1 tests pass
+CORR_MAP = {"C-01 block 1": {"L-1", "L-14"}, "C-01 block 2": {"L-1"}, "C-02 block 1": {"L-16"}, "C-03 block 1": {"L-3"},
+            "C-04 block 1": {"L-4"}, "C-05 block 2": {"L-5", "L-6"}, "C-06 block 1": {"L-13"}, "C-07 block 1": {"Q1"}}
 want = {"C-01": 2, "C-02": 2, "C-03": 1, "C-04": 1, "C-05": 2, "C-06": 1, "C-07": 1, "B-02": 1, "B-04": 1}
 t2 = []
 for eid, n in want.items():
@@ -41,8 +45,9 @@ for eid, n in want.items():
         name = f"{eid} block {k + 1}"
         if norm(b) in t: continue
         if name in DEP_OK and name in dep: continue  # a departure of substance, confirmed by the Principal at approval
-        if name in dep and corr1_ok: continue  # corrected after review: fidelity tested by check_rulebook_v17_correction1.py
-        t2.append(f"{name} missing" + ("" if name in dep else " and no departure recorded") + ("" if corr1_ok else "; correction1 check fails"))
+        ok = name in CORR_MAP and CORR_MAP[name] <= _passed
+        if name in dep and ok: continue  # corrected after review: its own correction1 tests pass
+        t2.append(f"{name} missing" + ("" if name in dep else " and no departure recorded") + ("" if ok else "; no passing correction1 test mapped to it"))
 b3, b5 = blocks("B-03"), blocks("B-05")
 t3 = [f"{e} present" for e, b in (("B-03", b3), ("B-05", b5)) if b and norm(b[0]) in t]
 body16 = v16.splitlines()  # whole file, header table included (verification L-2, 6b206a2c0)
