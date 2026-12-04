@@ -6,3 +6,18 @@ similarity	source_similarity.py --record C202 (K9, at the draft, before step 1)	
 check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:03:04Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:05:50Z
 draft	§8.196 drafted with index row 211 and map line 370; WINDOW-NOTES written; quote and formula fixes applied before the draft commit; draft to be committed before step 1 (K8)	2026-12-04T19:06:55Z
+commit	draft committed b6473b461 (K8, before step 1) [time from date -u at commit]	2026-12-04T19:07:06Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --reviewer W1); sha256 e0d8282fc7ad	2026-12-04T19:07:37Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus)	2026-12-04T19:07:37Z
+handback1	W1 step-1 inventory saved verbatim (save_handback.py; marker "C202 W1 STEP 1: BLIND INVENTORY"); sha256 40f231b56e3a	2026-12-04T19:10:59Z
+brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra-questions EXTRA-QUESTIONS-STEP2.txt: the git-reliance duty of the Principal's decision 18:03:40Z); COPY-LIST-STEP2 382 files; sha256 72b14af61e53	2026-12-04T19:11:28Z
+dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path, sha256 72b14af61e53)	2026-12-04T19:11:45Z
+handback2	W1 review report saved verbatim (save_handback.py; marker "C202 W1 REVIEW REPORT"); sha256 c1452f5afa28; 14 findings	2026-12-04T19:21:46Z
+deviation	Professor access deviation while checking W1-09: one sed over S0724 L1203-1211 named by a glob (phase_measure_theory/20260826-11*atharva*.md) instead of its full path; the glob may have matched S0724 and S0728 (both window C201, both on the allowed list; not listed to find out), and the printed lines (1203-1211 of the stream) fall within S0724's 1,211; the no-glob rule (the Principal, 2026-11-03) breached once; nothing drawn from the output; recorded for the GE	2026-12-04T19:22:46Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:27:20Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:28:51Z
+settle	settlement drafted: W1-01-W1-14 accepted; E 41, I 3, M 2, N 4 by single editor edits; R3-SETTLEMENT, CHECK-REPORT-SETTLEMENT, SETTLEMENT-DIFF (diff -u of pre-edit copies); to the GE for its scope check	2026-12-04T19:30:03Z
+ge	settlement sent to the GE nrna1-ba for its scope check (direct line)	2026-12-04T19:30:18Z
+scope	GE scope check PASSED (check_settlement_scope.py; 19:30:20Z); V1 commissioned and dispatched by the GE (Sonnet, 19:31:29Z); edits held until V1 report and string check	2026-12-04T19:31:42Z
+fixes	V1 fixes F-1-F-10 and (e) applied as single editor edits in V1 wording; check_c202_v1_fixes.py 18/18 (exit 0)	2026-12-04T19:47:54Z
+status	settled status lines written (SETTLEMENT, section, index 211, map 370, change-log row); check_c202_settled_status.py 4/4 (exit 0); settlement commit next [time from date -u]	2026-12-04T19:47:54Z

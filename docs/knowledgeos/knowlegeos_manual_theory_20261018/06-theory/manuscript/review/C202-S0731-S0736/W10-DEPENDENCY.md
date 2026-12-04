@@ -25,3 +25,5 @@
 **Gate:** 7 of 25 before this window; 12 of 25 after it.
 
 **Result:** reading may begin.
+
+**Note at settlement (W1-13; appended, the record above kept as written).** (a) The commit id `6a8a08ff6` in the header is taken from the Principal's commissioning pointer for this session ("settled at 6a8a08ff6"), not from git history; that C201 is settled traces on disk to §8.195 L5 and C201 `SETTLEMENT.md` L5. §8.196 does not rely on the id. (b) The draft also reached G7 (§8.51 C5; §8.196.4, S0734's Source kept from the Observer, input), not listed above under "may be reached".
