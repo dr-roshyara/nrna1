@@ -1,6 +1,6 @@
 # PBDIGIT-430: `PhpIanaZoneRules::isKnown` may accept tzdb entries that are not zones
 
-**Status:** `DESIGNATED — EKS-118 P3-3 pilot task (D-471); implementation NOT authorised (needs G-2 and a separate go)` · created 2026-11-29 by Session A · **Context:** Organisation (Calendar, PL-13 P2) · **Found by:** the independent validation of S-6e plan Rev 2 (S6EV-15), **outside S-6e's scope**.
+**Status:** `implementation authorised (dev/test only, D-499); E-5 briefing authorised` (previously: DESIGNATED — EKS-118 P3-3 pilot task, D-471) · created 2026-11-29 by Session A · **Context:** Organisation (Calendar, PL-13 P2) · **Found by:** the independent validation of S-6e plan Rev 2 (S6EV-15), **outside S-6e's scope**.
 
 ## Observation (not yet verified on the project's runtime PHP)
 - On the local PHP 8.5.11 with the system tzdb, `\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC)` lists `leapseconds` and `tzdata.zi`, which `new \DateTimeZone(...)` refuses.
