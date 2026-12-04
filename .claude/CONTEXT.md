@@ -1,6 +1,13 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-04 ~10:45Z, KnowledgeOS manual theory, GE nrna1-b0): **SPAN S0685–S0723 COMPLETE: C200 SETTLED (`e2a8edcf1`); span handover `fd055126b` (06-theory/HANDOVER-S0724.md); gate 25 of 25; next: the Principal opens the S0723 consolidation with the v1.7 agenda** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-04 ~11:30Z, KnowledgeOS manual theory, GE nrna1-b0): **A6 DECIDED (option B, 10:55:30Z); Phase A of the v1.6 retrospective done (`51c73bf1f`); v1.7 agenda corrected (`e5c8045b3`); next: the Principal opens the S0723 consolidation** (CURRENT for this lane)
+
+- **A6:** option B of the brief (`b45bf36e3`), for v1.7's reviewer text; v1.6 unchanged until v1.7 is activated.
+- **Phase A (analysis only):** verifier runs about 11 % of elapsed settlement time C194–C200; corrections stage and waits dominate; 67 of 113 correction rows (C197–C200) change a restatement or record; V2 in part: V1 wording 8/94, the Professor's own 5/12 (p 0.0062). Phases B and C not authorised.
+- **Agenda:** V17-08 and V17-13 (with V17-09 widened to a string check of every wording) first.
+- **Open for the GE:** unchanged from the entry below (two tool notes; list files 07:36:55Z, 07:39:38Z; cost comparison).
+
+## 📍 UPDATE (2026-12-04 ~10:45Z, KnowledgeOS manual theory, GE nrna1-b0): **SPAN S0685–S0723 COMPLETE: C200 SETTLED (`e2a8edcf1`); span handover `fd055126b` (06-theory/HANDOVER-S0724.md); gate 25 of 25; next: the Principal opens the S0723 consolidation with the v1.7 agenda** (superseded ~11:30Z)
 
 - **Settled under v1.6:** C194–C200 (C199 `8a8842408`, C200 `e2a8edcf1`: V1 `6381bb0b7` 45/22/0, V2 `719f6c046` 24/4/0, standing default). The Professor's commission is complete; its session has stopped.
 - **Decisions 2026-12-04 (later):** 08:02:21Z (V17-16 fixed test-first, `a64183595`); 08:10:52Z (window-size evidence now; a larger window from the next span through v1.7; note `6dcb6ed49`); 08:16:57Z (direct line standing for this lane, V17-17); 10:33:02Z (the Professor's grep on 02-FILES.jsonl a minor deviation by analogy; V17-18).
