@@ -1,0 +1,5 @@
+Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation  (HEAD e98923c9d, before any code change; PHP 8.5.11, tzdb 2026.3)
+
+Time: 00:00.157, Memory: 16.00 MB
+
+OK (162 tests, 464 assertions)
