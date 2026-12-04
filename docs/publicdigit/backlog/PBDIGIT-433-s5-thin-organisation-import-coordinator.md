@@ -72,7 +72,8 @@ A party joins PublicDigit with its existing member register. The competent organ
   - [x] Follow-up verified: VERIFIED WITH OBSERVATIONS (`b00b2efe3`); **recorder-fingerprint reading ratified; slice 5.1 CLOSED (D-493, `c93724bfb`)**
   - [x] **Slice 5.2** recorder adapter (D-494; D-495 after a stop condition: the R5 guard admits the adapter file): worktree `f7890b8ac`, evidence 30, guide 12 part 2. Unit RED 11 → GREEN 12/180; PG RED 6 → GREEN 6/29; faults F1–F4; Organisation PG 229/926; unit 617/1454; Architecture 0 failures (72 × 08006 not run)
   - [x] Slice 5.2 review: ACCEPT (`4b330f7ab`); **slice 5.2 ACCEPTED and CLOSED (D-497)**
-  - [ ] Slice 5.3: NOT authorised ("Not yet"); slices 5.4–5.6 NOT authorised (each its own go)
+  - [x] Slice 5.3 prepared (`7eee551fe`); design decisions P1–P3 recorded (**D-498**)
+  - [ ] Slice 5.3: NOT authorised ("Record decisions only"); slices 5.4–5.6 NOT authorised (each its own go)
 - [ ] Steps 6–9 (each after the Principal's go) → independent implementation review → acceptance → merge
 
-**Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455, D-473, D-474, D-475, D-476, D-477, D-478, D-479, D-480, D-481, D-482, D-483, D-484, D-485, D-486, D-487, D-488, D-489, D-490, D-491, D-492, D-493, D-494, D-495, D-497 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.
+**Traceability:** D-387, D-388, D-389, D-392, D-397, D-398, D-403, D-408, D-413, D-414, D-439, D-440, D-441, D-442, D-455, D-473, D-474, D-475, D-476, D-477, D-478, D-479, D-480, D-481, D-482, D-483, D-484, D-485, D-486, D-487, D-488, D-489, D-490, D-491, D-492, D-493, D-494, D-495, D-497, D-498 · MP:59 · technical contract TC-1 … TC-5, TC-9 · roadmap FWJ-S5.

@@ -30,9 +30,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 NOT authorised ("Not yet").
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared; its design decisions recorded (D-498); slice 5.3 NOT authorised ("Record decisions only").
 
-## 📍 UPDATE (2026-12-03, latest, Session A): **slice 5.2 CLOSED (D-497); slice 5.3 not yet authorised**
+## 📍 UPDATE (2026-12-04, latest, Session A): **slice 5.3 prepared; D-498 recorded; slice 5.3 not yet authorised**
+- **Preparation** (`7eee551fe`): EKS `88b9c414` was REFUSED (MISSING_PACKAGE). The §H scope is confirmed.
+- **D-498** (`48afd848e`):
+  - P1 (a plan gap): a run-failing S-4 refusal keeps the intent; no release, no row result; the row reads outcome-unknown until a re-run;
+  - P2: the recorder fingerprint at c0 comes from an executor-private provisional intent;
+  - P3: seeded property-based state-machine tests in `ImportRowExecutorTest`;
+  - carried: R51-5/6/9, R52-1/4/6.
+- **Next:** the Principal's GO for slice 5.3. **Next free: D-499.**
+
+## 📍 UPDATE (2026-12-03, Session A): **slice 5.2 CLOSED (D-497); slice 5.3 not yet authorised**
 - **Review** `4b330f7ab` (verbatim): ACCEPT, no blocker or major. It reproduced every run and hash, and F1–F3 exactly.
 - **D-497** (`9a8793448`):
   - slice 5.2 closed;

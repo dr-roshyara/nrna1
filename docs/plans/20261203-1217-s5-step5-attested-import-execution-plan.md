@@ -688,7 +688,8 @@ No R3 path. Reclassify if the paths change materially.
 - [x] **D-495** (`ed50f58ec`): stop condition (the R5 `MembershipLedgerIsolationTest`) → the adapter file admitted, a §H extension
 - [x] Slice 5.2 implemented test-first: worktree `f7890b8ac`, evidence 30, guide 12 part 2
 - [x] Slice 5.2 independent review: ACCEPT (`4b330f7ab`); **slice 5.2 ACCEPTED and CLOSED (D-497, `9a8793448`)**; R52-2 fixed (worktree `271bbcc2c`)
-- [ ] Slice 5.3: **NOT authorised** (the Principal, 2026-12-03: "Not yet"); carries R51-5, R51-6, R51-9, R52-1, R52-4, R52-6 (D-497 (4))
+- [x] Slice 5.3 prepared (`7eee551fe`); **D-498** (`48afd848e`): P1 a run-failing S-4 refusal keeps the intent; P2 provisional intent for the fingerprint; P3 seeded property-based tests
+- [ ] Slice 5.3: **NOT authorised** ("Record decisions only"); carries R51-5, R51-6, R51-9, R52-1, R52-4, R52-6 (D-497 (4), D-498 (4))
 - [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -771,7 +772,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **The Principal:** gives slice 5.3 (the executor) its go when ready ("Not yet" on 2026-12-03); Session A can prepare it first (scope, EKS briefing, open design points incl. R52-6 and property-based state-machine tests).
+1. **The Principal:** gives slice 5.3 (the executor) its go when ready; it is prepared and its design points are decided (D-498).
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
