@@ -27,3 +27,5 @@
 **Result:** reading may begin.
 
 *(Later, 2026-12-04T08:04Z; this record is kept as written before the reading. The Principal's decisions of 07:36:55Z (`2d3fb6b91`: S0689, S0690, S0701, S0702, S0714 exact duplicates, counted once, not read; S0705 excluded from reading, cited by reference only) and 07:39:38Z (`d9380a49c`: S0722 an exact duplicate of S0721, counted once) answer the access questions in the last table row; none was opened. C199 settled `8a8842408`; the citations of §8.193 "as its draft stands" were rechecked against it and the marks removed from §8.194 (WINDOW-NOTES, the W9 recheck).)*
+
+*(Later, at settlement, 2026-12-04; W1's records check: this record foresaw T9-15 only as "may be reached" (W1-07 finds it reached); it did not foresee §8.191 C3, C4 (W1-06), §5.4.2's Z4 and §5.4's "Lord" (W1-08), §8.65 C4 and §8.143 C1 (W1-11); each is now cited in §8.194. Kept as written before the reading.)*
