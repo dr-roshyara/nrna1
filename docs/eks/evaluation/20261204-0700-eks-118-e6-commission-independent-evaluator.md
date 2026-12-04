@@ -20,6 +20,8 @@
 > - the curator's delivery record `docs/eks/evaluation/20261204-0630-eks-118-e5-delivery-record.md` (facts to verify, not an evaluation) and the E-3 record `docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md` (the "outside-scope" dispositions).
 > Verify claims against these files; cite path:line and commits.
 >
+> **Reading order (independence; added 2026-12-04 on the Principal Reviewer's advice, scope unchanged):** (1) the §7 protocol; (2) the primary evidence: the needs log, the unchanged briefing, the use record, the diff, the package and the source decisions; (3) classify the needs and assess use **on your own**; (4) only then read the curator's delivery record and the E-3 record, compare, and record every disagreement. The plan's E-5 row has accumulated dated annotations; where its wording conflicts, the primary evidence governs.
+>
 > **Do, per §7:**
 > 1. **Needs.** Take every need in the log. Keep the log's marks `task` / `context` / `prior` and before/after briefing. O-430 was **not blind** (the commission named the fix direction; the start-up hook showed D-499): a need already answered before the briefing, or known from context, is not credited to the briefing.
 > 2. **Classify each in-scope need into exactly one bucket**: **R** Recalled, **A** Ambiguous (only when unsure between R and a lower class; record why and the candidate class), **P** Partial, **M** Missing. Needs that are not product knowledge (code mechanics, tooling) are **Out of scope**, counted separately. A need answered only by a decision outside the approved 40-row scope is **M, marked "outside scope"** (E-3 decision). Check `R + A + P + M` = in-scope needs.
