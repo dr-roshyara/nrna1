@@ -1,0 +1,20 @@
+id	draft_item	class	v17_location	change	decision	evidence	limits
+V17-01	—	D (not ripe)	none	no change: reproducibility of each computational use	draft §3 class D; approval 12:26:51Z	0 cases	not adopted; revisit on evidence
+V17-02	—	D (not ripe)	none	no change: never-embed rule	draft §3 class D; approval 12:26:51Z	0 breaches	not adopted
+V17-03	—	C (second span)	none	no change: separate count of computational finds	draft §3 class C	one span of evidence	waits for a second span
+V17-04	B-01	B	§6.4 L191	restatements outside the qualifier checks reviewed as copies	class B decided 2026-12-04T11:25:57Z	draft B-01 evidence	lexical aid only
+V17-05	B-02	B	§6 L187	a blind role's starting context without outcomes	class B decided 11:25:57Z	draft B-02 evidence	disclosure, not prevention
+V17-06	—	D (not ripe)	none	no change: question-driven spans	draft §3 class D	a change of direction, the Principal's strategic choice	not adopted
+V17-07	B-03	B (tooling only)	§14 window_status.py row	a derived window status, written by window_status.py from the settlement's head	class B decided 11:25:57Z (tooling only)	draft B-03 evidence	tool written test-first at synchronisation
+V17-08	C-01	A	§4 L159; §6.5 L202; §14 L396; §1 L33	one home per claim; SETTLEMENT §1/§3 point by ID; claim_copies_check.py advisory	approval 12:26:51Z; response matrix 8a60d5102	draft C-01 evidence; tool test 20 cases	tool advisory until an acceptance test with planted drops; L-23 to the Principal
+V17-09	C-02	A	§6.5 L202	merged into C-02: quote check on adopted wording	approval 12:26:51Z	draft C-02 evidence	evidence of strings, never of fidelity
+V17-10	C-02	A	§2 step 8 L130	line references checked by line_ref_check.py	approval 12:26:51Z	draft C-02 evidence; tool test	evidence of strings, never of fidelity
+V17-11	B-04	B	§10 L229	text similarity measured at the draft	class B decided 11:25:57Z	draft B-04 evidence	a measure, not a verdict
+V17-12	C-03	A	§6 L183; §13 L324; §14 L398	generated role extracts (rulebook_extract.py); live use only by the decision on X-6	approval 12:26:51Z; 11:43:59Z	draft C-03 evidence	not used in a live window before X-6 is decided
+V17-13	C-02	A	§6.5 L202; §14 L397	before any correction wording is applied: line check, quote check, GE string check	approval 12:26:51Z	draft C-02 evidence	evidence of strings, never of fidelity
+V17-14	C-04	A (experiment X-6)	§13 L324	a cheaper model for bounded tasks, after a trial on settled windows	approval 12:26:51Z; 11:43:59Z (not live)	draft C-04 evidence	X-6 only by its own approval line; one verifier on Sonnet decided separately 14:48:21Z
+V17-15	C-05	A (experiment X-7)	§3 L140; §13 L325	larger windows while X-7 runs (8 sources, about 6,000 lines; series up to 10)	X-7 approval line 11:43:59Z Q3	draft C-05 evidence	starts at S0724 only if v1.7 is activated; comparison limitation recorded
+V17-16	—	done without rule text	none	window_checks.py --sources	fixed a64183595	—	—
+V17-17	C-06	A	§14 L406	the direct line, and questions that never block	approval 12:26:51Z	draft C-06 evidence	routine items listed; audit
+V17-18	B-05	B	§13 row 10:33:02Z L306	minor access deviations on lane files judged by analogy; stop list pointed to at synchronisation	class B decided 11:25:57Z; O4/stop list 12:26:51Z	the case of 10:33:02Z	until V17-18 is decided further
+A6	C-07	A (decided)	§6.4 L205; §10 L241; REVIEWER-INSTRUCTIONS.md Severity	the high/normal boundary, with its added line as amended, applied to the reviewer instructions at synchronisation	2026-12-04T10:55:30Z (option B); 11:43:59Z (line amended)	S0651 under A6 122/135, kappa 0.808 (A6 decision brief b45bf36e3)	in force from activation; its test on the five S0651 disagreements is an activation condition
