@@ -29,3 +29,5 @@
 **Gate:** 0 of 25 before this window; 7 of 25 after it.
 
 **Result:** reading may begin.
+
+**Note at settlement (W1-18; appended, the record above kept as written).** The draft reached, beyond the rows above: carry item 6 and F16 (§8.195 C4, the kernel question with no pool) and T9-14 (C3, C4, the observation's identity). Carry item 6 was listed above only under "CARRY-TO-S0724-ONWARD items 1–16, independent of drafting"; F16 and T9-14 were not listed. T5-08 (C3), listed above as "may be reached", was reached. They are inputs, not decided here.
