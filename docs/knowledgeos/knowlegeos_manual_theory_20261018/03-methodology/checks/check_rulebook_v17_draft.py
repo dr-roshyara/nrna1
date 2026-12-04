@@ -22,7 +22,7 @@ reg = set(re.findall(r"^\| (V17-\d\d) \|", (M / "RULEBOOK-v1.7-CANDIDATES.md").r
 def entries(kind):
     out = {}
     for m in re.finditer(rf"^### {kind}-\d\d \(([^)]*)\).*?(?=^### |^## |\Z)", t, re.M | re.S):
-        for i in re.findall(r"V17-\d\d", m.group(1)[:7] + m.group(1)): out.setdefault(i, []).append(m.group(0))
+        for i in set(re.findall(r"V17-\d\d", m.group(1))): out.setdefault(i, []).append(m.group(0))
     return out
 d1 = [s for s in ("draft", "decides nothing", "2026-12-04T11:11:05Z", "2026-12-04T10:55:30Z", "approved, synchronised and activated",
                   "section numbers") if s not in t]
