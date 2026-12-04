@@ -29,7 +29,8 @@ mp = next((l for l in (T / "THEORY-MAP.md").read_text(encoding="utf-8").splitlin
 row = next((l for l in (C8 / "08.99-change-log.md").read_text(encoding="utf-8").splitlines() if f"settlement {win}" in l), "")
 head = next((l for l in st.splitlines() if l.startswith("**Status:")), "").split(".**", 1)[0]
 places = {"section status": status, "index": idx[:400], "map": mp[:200], "change-log": row[:200], "SETTLEMENT head": head}
-bad3 = [k for k, t in places.items() if not t or ("awaiting" not in t and "not committed" not in t) or re.search(r"\bsettled\b", t)]
+# "settled" followed by a section sign names an earlier, settled section (e.g. "the settled §8.193"), not this window (C200)
+bad3 = [k for k, t in places.items() if not t or ("awaiting" not in t and "not committed" not in t) or re.search(r"\bsettled\b(?!\s*§)", t)]
 need = ["SETTLEMENT-DIFF.txt", "R3-SETTLEMENT.txt", "CHECK-REPORT-SETTLEMENT.md", "REVIEW-REPORT-W1.md", "SHA256-REVIEW-W1.txt"]
 miss5 = [x for x in need if not (F / x).is_file()]
 p1 = st.split("working practice (1)", 1)[1][:80] if "working practice (1)" in st else "19:04:20Z (not cited)"
