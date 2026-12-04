@@ -3441,3 +3441,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. The **start gate** (`checks/check_v17_start_gate.py`) is built test-first and is a target for activation.
   3. Target S12 of `check_v17_sync_targets.py` is narrowed to this decision: it passes when both tools are recorded as carried here, and fails if either is used before it exists.
 - **What this does not decide:** v1.7's activation; the A6 test on the five S0651 disagreements; X-6.
+
+## Addendum 2026-12-04T17:15:46Z: v1.7 synchronisation confirmed (recorded by the Governance Engineer; not a decision)
+- **Authority:** the Principal's go 2026-12-04T16:50:09Z (record `61a3e5951`), the approval 12:26:51Z item 4, the one-verifier decision 14:48:21Z, and the tools-carry decision 17:10:54Z (`3b1628e5b`).
+- **Result [V]:** `checks/check_v17_sync_targets.py` (written failing first, `2b0644861`: 0 of 14): **14 pass, 0 fail**.
+- **What was applied, each against its target written before it:**
+  - `REVIEWER-INSTRUCTIONS.md`, `RULEBOOK-v1.7.md` (§6.5 control 2 brought into line with 14:48:21Z; O4's six "proposed A7" phrases and two "within v1.6 spans" reworded; the stop list pointed to in the §13 row 10:33:02Z), `CONSOLIDATION-BRIEF-TEMPLATE.md`: `084ad53b2` (S1–S8);
+  - `RULEBOOK-v1.7-TRACEABILITY.tsv`, 18 V17 rows and A6: `6cb0b7f65` (S14);
+  - `window_checks.py` with the controls L and CC: test `80986d1c8`, tool `c364a436f` (S11);
+  - `window_briefs.py` under v1.7: test `6e79c0c37`, tool `88e32b03b` (S9; one test line corrected after the tool change, disclosed there);
+  - `close_source.py --window`, v1.7 §3 and X-7 limits: test `807d0e242`, tool `d28946b5e` (S10);
+  - S12 narrowed to the carry decision (`76f671422`); the start gate `checks/check_v17_start_gate.py` (`e7e85986c`, S13).
+- **Disclosed:** the record of 16:50:09Z was committed while one key of its check failed (the command hid the exit status; key corrected `593770ba3`, record not rewritten). The start gate's G7 blocks only on reads opened since the settlement; an open read of S0155 (started 2026-10-24) was found and is carried as a record anomaly.
+- **Not part of synchronisation:** RULEBOOK-v1.7's Status row still reads "not in force until its activation" (changed at activation); `rulebook_extract.py` and `window_status.py` carried (17:10:54Z); L-23 (whether the brief template is the home of the SETTLEMENT pointers) is open for the Principal.
+- **Start gate now:** G1, G2, G7 pass; G3 passes with this entry; **G4** (the A6 test on the five S0651 disagreements), **G5** (the Principal's activation at S0724) and **G6** (Status rows) remain.
