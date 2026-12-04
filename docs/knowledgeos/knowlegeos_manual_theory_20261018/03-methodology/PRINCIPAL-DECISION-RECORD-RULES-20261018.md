@@ -3241,3 +3241,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. No control's logic or output changes; C200's checks use the fixed tool.
   3. The V17-16 entry is corrected to say only the report's header was affected.
 - **What this does not decide:** any rule text or v1.7 change; the other tools' argument handling; the list files; A6.
+
+## Addendum 2026-12-04T08:10:52Z: the window size: an evidence note now; a larger window in the next span if the evidence allows, through v1.7 (recorded by the Governance Engineer)
+- **Context:** the Principal asked (08:09:58Z) "can we increase the window size ?". The GE answered: the window (Rulebook v1.6 §3: at most 5 sources within about 4,000 lines) is rule text; v1.6 is frozen; bigger windows are already the cost lever V17-15 on the S0723 agenda (decision 07:29:14Z, `d5b8dff37`); C200 is this span's last window, so a change now saves nothing. The GE offered an evidence note (tokens and verifier quality by window size, C194–C200).
+- **Principal (verbatim, message of 2026-12-04, 08:10:52Z, the answer to the GE's offer):** "yes prepare the evidence note now and if possible encrease in next span."
+- **What this decides:**
+  1. The GE prepares the window-size evidence note now, test-first (check before the note).
+  2. The aim is a larger window from the next span (after the S0723 consolidation), **if the evidence allows**. Because v1.6 is frozen, the change is made as v1.7 rule text under V17-15 at the S0723 consolidation; v1.6 §3 stays in force until v1.7 is approved, synchronised and activated.
+- **What this does not decide:** the new limits (source count, line cap); any other v1.7 candidate; any change to C200, which keeps the v1.6 window; A6.
