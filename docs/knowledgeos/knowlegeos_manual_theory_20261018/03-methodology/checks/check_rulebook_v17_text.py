@@ -3,10 +3,11 @@
 T1 header: a candidate, not approved and not in force; cites 10:55:30Z, 11:11:05Z, 11:25:57Z; v1.6 in force until v1.7 is approved,
    synchronised and activated; the draft named
 T2 every decided change's proposed text from RULEBOOK-v1.7-DRAFT.md is in the text (normalised: leading ", " and a trailing "." removed),
-   except where the text lists it under "Departures from the draft" with its reason: C-01 (2), C-02 (2), C-03, C-04, C-05 (X-7), C-06,
+   except where the text lists it under "Departures from the draft" with its reason; after verification N10 (6b206a2c0) a listed
+   departure passes only for C-05 block 1, and a block corrected after review only while check_rulebook_v17_correction1.py passes: C-01 (2), C-02 (2), C-03, C-04, C-05 (X-7), C-06,
    C-07, B-02, B-04
 T3 what was decided out is absent: B-03's sentence (tooling only), B-05's wording (waits)
-T4 v1.6 preserved: every v1.6 line after its header table is a line of v1.7, verbatim, except the lines the changes rewrite, named by
+T4 v1.6 preserved: every v1.6 line, its header table included (verification L-2, 6b206a2c0), is a line of v1.7, verbatim, except the lines the changes rewrite, named by
    their opening words in ALLOWED (corrected for correction round 1, decision 2026-12-04T11:43:59Z: stale v1.6 lines rewritten under
    reviews L-9, L-20, T-9, T-17 and the §13 table under Q2; the earlier limit "at most 6" is replaced by this explicit list)
 T5 v1.6's section headings all present, in the same order; no section added
@@ -28,21 +29,30 @@ def blocks(eid):
     return ["\n".join(l[2:] for l in b.splitlines()) for b in re.findall(r"(?:^> .*\n?)+", m.group(0), re.M)] if m else []
 norm = lambda s: re.sub(r"^[,;]\s*", "", s.strip()).rstrip(".").strip()
 dep = (re.search(r"^## Departures from the draft.*?(?=^## |\Z)", t, re.M | re.S) or [""])[0]
+import subprocess
+DEP_OK = {"C-05 block 1"}  # verification N10 (6b206a2c0): only this block may depart without a correction1 test
+corr1_ok = subprocess.run([sys.executable, "-I", str(M / "checks" / "check_rulebook_v17_correction1.py")], capture_output=True).returncode == 0
 want = {"C-01": 2, "C-02": 2, "C-03": 1, "C-04": 1, "C-05": 2, "C-06": 1, "C-07": 1, "B-02": 1, "B-04": 1}
 t2 = []
 for eid, n in want.items():
     bs = blocks(eid)
     if len(bs) != n: t2.append(f"{eid}: draft has {len(bs)} blocks, expected {n}"); continue
     for k, b in enumerate(bs):
-        if norm(b) not in t and f"{eid} block {k + 1}" not in dep: t2.append(f"{eid} block {k + 1} missing and no departure recorded")
+        name = f"{eid} block {k + 1}"
+        if norm(b) in t: continue
+        if name in DEP_OK and name in dep: continue  # a departure of substance, confirmed by the Principal at approval
+        if name in dep and corr1_ok: continue  # corrected after review: fidelity tested by check_rulebook_v17_correction1.py
+        t2.append(f"{name} missing" + ("" if name in dep else " and no departure recorded") + ("" if corr1_ok else "; correction1 check fails"))
 b3, b5 = blocks("B-03"), blocks("B-05")
 t3 = [f"{e} present" for e, b in (("B-03", b3), ("B-05", b5)) if b and norm(b[0]) in t]
-body16 = v16.split("\n## ", 1)[1].splitlines()
+body16 = v16.splitlines()  # whole file, header table included (verification L-2, 6b206a2c0)
 lines17 = set(t.splitlines())
 ALLOWED = ("0. Principles and concerns", "- **The window**", "3. **Reports**", "     1. **Change record**", "   - severity: critical",
            "  - per source, its highest **text similarity**", "   - *(v1.6: RQ-07, RQ-10)* *(corrected 2026-12-02T23:07:18Z)*",
            "    - **severity**:", "| — | — | *(none yet)* | — |", "| `RULEBOOK-v1.5.md` |", "| `RULEBOOK-v1.6-DRAFT-OPEN-ISSUES.md` |",
-           "| `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md` |")
+           "| `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md` |",
+           "# Rulebook", "| Status |", "| Replaces |", "| Structure |", "The Principal's later decisions are of",
+           "| `window_status.py` |", "| **Operational decision** |", "    - **location**", "    - **detected by**")
 changed = [l for l in body16 if l.strip() and l not in lines17]
 t4 = [c[:60] for c in changed if not c.startswith(ALLOWED)]
 h16 = re.findall(r"^#{2,3} .*$", v16, re.M); h17 = re.findall(r"^#{2,3} .*$", t.split("\n## Departures from the draft", 1)[0], re.M)
