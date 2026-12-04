@@ -1,16 +1,23 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-04 ~12:20Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 CORRECTED (round 1, `5fe98c4c5`) and UNDER INDEPENDENT VERIFICATION (commission `a868ecffa`); consolidation S0685–S0723 AUTHORISED (11:43:59Z, no planted-gap test); next: the Principal starts a fresh Professor session to prepare the consolidation briefs (`review/CONSOLIDATION-S0685-S0723-PREPARATION-HANDOVER.md`)** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-04 11:59:53Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 VERIFIED (first verifier: not yet passing; N1, N2 major), CORRECTED (round 2, `f731c6406`) and UNDER SECOND VERIFICATION, corrected sites only (commission `6dbcb26fb`); consolidation preparation still waits for a fresh Professor session** (CURRENT for this lane)
+
+- Verification report saved verbatim `6b206a2c0` (sha256 6b3c39d1…): 46 rows, 26 made, 13 in part, 0 not made (one sub-part), 10 new defects (major 2: N1 07:36:55Z misstated; N2 A6 in force before activation).
+- Round 2: check RED `114ccbbc4` (correction2, 22 tests; text check T2/T4 strengthened), GREEN `f731c6406` (all four checks pass); `RULEBOOK-v1.7-CORRECTION-REPORT-2.md`. O4 ("proposed A7" sweep) left to synchronisation, with reason. Departures added: L-14/T-18 (.2/.4), L-23 (no settlement template exists).
+- Next: save the second verifier's report (marker "RULEBOOK v1.7 VERIFICATION 2 REPORT"); if it passes, the approval package to the Principal. The Principal starts the fresh Professor session (handover `9b6f74b15`). The S0651 A6 test is still to run before activation.
+- *Correction:* the headings of the three entries below were estimates written ahead of the clock (~12:20Z, ~12:00Z, ~11:50Z); they are replaced by the commit times (11:50:38Z, 11:33:58Z, 11:28:12Z).
+
+## 📍 UPDATE (2026-12-04 11:50:38Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 CORRECTED (round 1, `5fe98c4c5`) and UNDER INDEPENDENT VERIFICATION (commission `a868ecffa`); consolidation S0685–S0723 AUTHORISED (11:43:59Z, no planted-gap test); next: the Principal starts a fresh Professor session to prepare the consolidation briefs (`review/CONSOLIDATION-S0685-S0723-PREPARATION-HANDOVER.md`)** (superseded 2026-12-04 by the entry above)
 
 - Reviews L (`56d4881b0`) and T (`2700bbf55`); response matrix `8a60d5102` (36 accept, 2 in part, 1 no change, 7 to the Principal, all decided 11:43:59Z).
 - Decisions 11:43:59Z (`5dc46c734`): A6 line amended (S0651 five-item test = activation condition); four standing practices in §13; X-7 from S0724; X-6 not live.
 - GE correction: the Professor prepares consolidation briefs (practice `4f9c33c4a`); GE checks G1–G8, builds the frozen copy.
 
-## 📍 UPDATE (2026-12-04 ~12:00Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 REVIEW RUNNING (L and T, commission `c826cf017`); consolidation S0685–S0723 PROPOSED COMMISSION committed (`af310729b`, rotation Ch. 9); next: the Principal confirms or withdraws the planted-gap test (none due: S0651–S0684 had one) and authorises the commission** (superseded ~12:20Z)
+## 📍 UPDATE (2026-12-04 11:33:58Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 REVIEW RUNNING (L and T, commission `c826cf017`); consolidation S0685–S0723 PROPOSED COMMISSION committed (`af310729b`, rotation Ch. 9); next: the Principal confirms or withdraws the planted-gap test (none due: S0651–S0684 had one) and authorises the commission** (superseded ~12:20Z)
 
 - Decision 11:30:19Z (`12bcbb94c`): review yes; rotation as proposed; planted-gap yes (GE correction pending confirmation); X-1 continues.
 
-## 📍 UPDATE (2026-12-04 ~11:50Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 class B and [P5] DECIDED (11:25:57Z, `f4d65e6fc`); v1.7 CANDIDATE TEXT committed (`03-methodology/RULEBOOK-v1.7.md`); next: independent review of v1.7; the Principal's answers for the theory consolidation commission (rotation, planted-gap test, X-1)** (superseded ~12:00Z)
+## 📍 UPDATE (2026-12-04 11:28:12Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 class B and [P5] DECIDED (11:25:57Z, `f4d65e6fc`); v1.7 CANDIDATE TEXT committed (`03-methodology/RULEBOOK-v1.7.md`); next: independent review of v1.7; the Principal's answers for the theory consolidation commission (rotation, planted-gap test, X-1)** (superseded ~12:00Z)
 
 - Class B: B-01 absorbed by C-01; B-02, B-04 enter; B-03 tooling only; B-05 waits. [P5]: series broken at the v1.7 boundary, first v1.7 consolidation the new baseline.
 
