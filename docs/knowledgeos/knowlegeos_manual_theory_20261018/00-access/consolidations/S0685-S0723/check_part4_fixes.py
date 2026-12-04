@@ -32,7 +32,8 @@ T = [
  ('5b I-21 record row lists map L363', any(x.startswith('| I-21') and 'L363' in x for x in rec.split('\n'))),
  ('6 I-25 T9-03 added at the six sites, old form gone', (s189 + idx + mp).count(I25N) >= 6 and I25O not in s189 + idx + mp),
  ('7a C196 annotation', 'I-13 (L27: the similarity figure, already recorded at L7 of this file)' in c196),
- ('7b C195 annotation lists L23 and L28', 'L23' in c195 and 'L28' in c195),
+ ('7b C195 annotation: the findings list (before "Administration moved") names L23 and L28; corrected before the fix, the first form passed vacuously',
+     'L23' in c195.split('Administration moved')[0] and 'L28' in c195.split('Administration moved')[0]),
  ('8 §8.189 L27 option (b); register status; record reason names the basis cell', '(CON-0098, provisional)' in ln(s189, 27) and '(CON-0098, not yet reviewed)' not in s189
      and reg['CON-0098'][7].strip().upper() == 'PROVISIONAL' and any('CON-0098' in x and 'basis' in x for x in rec.split('\n'))),
  ('9 §4a TODO L22, L23 relabelled', 'edited at Part 4 (I-09)' in rec and 'new row T8-13 (I-28–I-32); restates no corrected wording' in rec),
