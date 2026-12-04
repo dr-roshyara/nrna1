@@ -1,0 +1,10 @@
+w10	W10 record written (C199: S0719, S0720; overlapping C198 under W9)	2026-12-03T22:53:08Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T23:01:53Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-03T23:02:57Z
+read	S0719, S0720 read whole and closed (full) [stamp after the closes, in READ-LOG]	2026-12-03T22:54:00Z
+similarity	source_similarity.py S0719 S0720 --record C199: S0719 0.6% (S0706), S0720 0.7% (S0719); no near-copy family	2026-12-03T22:54:57Z
+draft	§8.193 drafted with index row 208 and map line 367; WINDOW-NOTES; not committed (waits on C198; W9)	2026-12-03T23:02:00Z
+check	CHECK-REPORT generated (window_checks.py): R1 0, R2 D 67, M 231/0, QC 3 claims 25 flags, T 0	2026-12-03T23:02:57Z
+correct	draft corrected for C198 V1 (Boundary Zero/Z1 misapplied: C1 header and body, index 208, map 367)	2026-12-04T06:10:28Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T06:41:18Z
+recheck	draft rechecked against committed §8.192 (80064811b): marks removed (23 + index 1), one citation moved to S0712 L41–46; checks R1 0, M 234/0, QC 22, T 0	2026-12-04T06:41:30Z
