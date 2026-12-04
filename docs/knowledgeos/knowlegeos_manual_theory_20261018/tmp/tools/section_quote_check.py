@@ -9,7 +9,8 @@ whitespace removed). Read-only; prints counts and the UNMATCHED strings only (no
 An unmatched string is a CANDIDATE, not a finding: formulas, quotations of the book, ellipses and capture spans
 between two quotations are expected classes; the user disposes of each.
 
-Usage: python3 -I section_quote_check.py --section 08.193 --sources S0719,S0720 [--root DIR]
+Usage: python3 -I section_quote_check.py --section 08.193 --sources S0719,S0720 [--root LANE]
+--root names the lane root (the folder holding 02-FILES.jsonl and 06-theory/), default this tool's lane; for tests.
 Source paths are resolved from 02-FILES.jsonl by the tool (the user does not open it).
 Exit: 0 always when it runs (unmatched strings are candidates); 2 on bad arguments or an unknown source.
 """
@@ -18,7 +19,6 @@ import json, pathlib, re, sys
 if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
     print(__doc__); sys.exit(0)
 W = pathlib.Path(__file__).resolve().parents[2]
-R = W.parents[2]
 a = sys.argv[1:]
 opt = {k: a[a.index(k) + 1] for k in ('--section', '--sources', '--root') if k in a and a.index(k) + 1 < len(a)}
 if '--section' not in opt or '--sources' not in opt or not re.fullmatch(r'\d{2}\.\d+', opt['--section']):
@@ -27,7 +27,9 @@ if '--section' not in opt or '--sources' not in opt or not re.fullmatch(r'\d{2}\
 srcs = [s.strip() for s in opt['--sources'].split(',') if s.strip()]
 if any(not re.fullmatch(r'S\d{4}', s) for s in srcs):
     print('bad --sources (expected S0001,S0002 with commas):', opt['--sources']); sys.exit(2)
-root = pathlib.Path(opt.get('--root', W / '06-theory/manuscript'))
+W = pathlib.Path(opt['--root']).resolve() if '--root' in opt else W
+R = W.parents[2]  # corpus paths in 02-FILES.jsonl are relative to the repository root (an absolute path stands as is)
+root = W / '06-theory/manuscript'
 ch = opt['--section'].split('.')[0]
 files = sorted((root / f'chapter_{ch}').glob(opt['--section'] + '-*.md'))
 if len(files) != 1:

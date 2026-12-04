@@ -11,9 +11,11 @@ Two checks, both read-only; flags are CANDIDATES, not findings:
                        line; a ';' inside (…) or […] does not split)
                        must also contain QUAL, else flag. Several QUALs: ANCHOR=QUAL1|QUAL2 (any one suffices).
                        Example: --carry "value only for=ratio of counts" --carry "E10's licence=within §5.4 C4"
+                       Make QUAL specific: any occurrence in the segment satisfies it, even in another clause.
   --file F             a file of such lines ("phrase: …" or "carry: ANCHOR=QUAL"), one per line, # comments.
 
-Usage: python3 -I restatement_search.py --section 08.193 [--phrase …] [--carry …] [--file F] [--also PATH …]
+Usage: python3 -I restatement_search.py --section 08.193 [--phrase …] [--carry …] [--file F] [--also PATH …] [--root LANE]
+--root names the lane root (the folder holding 06-theory/), default this tool's lane; for tests.
 Exit: 0 nothing flagged · 1 something flagged · 2 bad arguments.
 """
 import pathlib, re, sys
@@ -21,7 +23,6 @@ import pathlib, re, sys
 if '-h' in sys.argv[1:] or '--help' in sys.argv[1:] or len(sys.argv) == 1:
     print(__doc__); sys.exit(0)
 W = pathlib.Path(__file__).resolve().parents[2]
-T = W / '06-theory'
 a = sys.argv[1:]
 section, phrases, carries, also = None, [], [], []
 i = 0
@@ -32,6 +33,7 @@ while i < len(a):
     elif k == '--phrase': phrases.append(v)
     elif k == '--carry': carries.append(v)
     elif k == '--also': also.append(pathlib.Path(v))
+    elif k == '--root': W = pathlib.Path(v).resolve()
     elif k == '--file':
         for line in pathlib.Path(v).read_text(encoding='utf-8').splitlines():
             line = line.strip()
@@ -40,6 +42,7 @@ while i < len(a):
             (phrases if kind.strip() == 'phrase' else carries if kind.strip() == 'carry' else []).append(val.strip())
     else: print('unknown option', k); sys.exit(2)
     i += 2
+T = W / '06-theory'
 if not section or not re.fullmatch(r'\d{2}\.\d+', section):
     print('--section NN.NNN required (with its leading zero, e.g. 08.193)'); sys.exit(2)
 carry = []
