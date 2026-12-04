@@ -9,6 +9,8 @@ For each target it lists every line in another section file, CONCEPT-REGISTER.ts
   - cites the concept ID hosted at the claim (found from its `[CON-nnnn · …]` tag), or
   - cites only the section (weaker; listed separately, so a person can check whether the claim is meant).
 Output: target · kind (claim / concept / section-only) · file:line · the line, truncated. Exit 0.
+Refused (exit 2, nothing listed): a target of no form above (one per argument; no ranges), a claim whose home section is
+  not found, or no target (the Principal, 2026-12-04T06:17:30Z).
 Limits: explicit citations only. Paraphrase without a citation is not found; "C3" alone after a section cited
 earlier in the paragraph is found only as section-only. The output is a list to read, not a verdict.
 """
@@ -34,6 +36,23 @@ def home(sec):
     hits = [h for h in M.glob(f'chapter_{int(ch):02d}/{int(ch):02d}.{int(s):02d}-*.md')]
     return hits[0] if hits else None
 
+
+# Refuse input it cannot read, before any listing (the Principal, 2026-12-04T06:17:30Z): an unreadable target used to
+# give empty lists and exit 0, read as "no citations" (C198, a range "§8.192 C1–C4").
+CLAIM = r'§?\s*(\d+)\.(\d+)\s*,?\s*(C\d+[a-z]?)?$'
+NUMBERED = r'(\d+)\.(\d+)\.(\d+)-(\d+)$'
+bad = []
+for tgt in targets:
+    m = re.match(CLAIM, tgt.strip()) or re.match(NUMBERED, tgt.strip())
+    if not m and not re.match(r'CON-\d{4}$', tgt):
+        bad.append(f'{tgt}: not a section, claim ("§5.7 C3"), numbered claim ("1.14.3-2") or concept ID (one per argument; no ranges)')
+    elif m and home(f'{m.group(1)}.{m.group(2)}') is None:
+        bad.append(f'{tgt}: home section §{m.group(1)}.{m.group(2)} not found under {M}')
+if not targets:
+    bad.append('no target given')
+if bad:
+    print('inbound_citations.py: refused, nothing listed:', *bad, sep='\n  ', file=sys.stderr)
+    sys.exit(2)
 
 for tgt in targets:
     m = re.match(r'§?\s*(\d+)\.(\d+)\s*,?\s*(C\d+[a-z]?)?$', tgt.strip())
