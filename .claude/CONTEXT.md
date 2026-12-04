@@ -6,6 +6,7 @@
 - **Before it:** synchronisation confirmed 14/14 (`d94df1ea7`). A6 test (`7f0650abe`, `03-methodology/RULEBOOK-v1.7-A6-TEST.md`): severity 3/5 agree (earlier 0/5), location 5/5; the residual splits are items 46 and 69 (omitted tensions in .2).
 - **Start gate:** `python3 -I 03-methodology/checks/check_v17_start_gate.py` → OPEN. Run it again before the first source of S0724.
 - **Who acts next:** the Professor, in a fresh session, from `HANDOVER-S0724` and `CARRY-TO-S0724-ONWARD.md`.
+- **Later (18:46Z–19:10Z):** C201 (S0724–S0730) SETTLED `6a8a08ff6`; C202 under way from S0731 (Professor session nrna1-79). A fresh session per settled window for the Professor and the GE (standing decision 07:29:14Z) applies; GE nrna1-b0 handed over in `03-methodology/GE-HANDOVER-20261204.md` and stopped. The next GE session starts from that handover.
 - **Open for the Principal (not blocking):** L-23 (brief template as home of the SETTLEMENT pointers); whether "standing" belongs in A6's list (verdict, scope, status, home). **Carried:** `rulebook_extract.py`, `window_status.py`; the S0155 open read (2026-10-24) anomaly; the v1.8 cost proposal (offered).
 
 ## 📍 UPDATE (2026-12-04, KnowledgeOS manual theory, the Professor nrna1-e6): **consolidation S0685–S0723 SETTLED in stage 2; reading holds until Rulebook v1.7 is synchronised and activated; then S0724** (superseded by the GE's update of 17:23:59Z above)
