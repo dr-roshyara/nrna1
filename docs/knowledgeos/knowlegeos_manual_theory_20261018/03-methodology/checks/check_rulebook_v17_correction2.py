@@ -23,7 +23,7 @@ intro = line("The Principal's later decisions are of")
 r0736 = line("| 2026-12-04T07:36:55Z |"); r0729 = line("| 2026-12-04T07:29:14Z |"); r1033 = line("| 2026-12-04T10:33:02Z |")
 p0 = next((l for l in rule.splitlines() if "v1.7's changes, like v1.6's, enter together" in l), "")
 stat = line("| Status |", head)
-v09 = line("| V17-09 |", ag); ev = line("- **Evidence [V]:** Phase A", dr)
+v09 = line("| V17-09 |", ag); ev = next((l for l in dr.splitlines() if l.startswith("- **Evidence [V]:**") and "Fisher" in l), "")  # C-02's line, not C-01's
 T = {
  "L-7": (x7, ["V2 standing default (2026-12-04T07:15:22Z)", "fresh session per window (2026-12-04T07:29:14Z)"], []),
  "L-12": (loc, ["change-log row", ".5 or .6 copy"], []),
