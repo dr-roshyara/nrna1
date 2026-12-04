@@ -36,10 +36,10 @@ T = {
  "T-6": (det, ["X-6 (counted apart", "an X-6 finding"], []),
  "T-12a": (v09, ["Note after review T-12", "cluster"], []),
  "T-12b": (ev, ["Note after review T-12", "cluster"], []),
- "T-15": (dep, ["At approval this section moves to the correction record"], []),
+ "T-15": (dep, ["At approval this section moves to the approval record"], []),  # superseded by verification 2 O-b (d5e2a9b94)
  "N1": (r0736, ["not necessary for the reading", "may check it when it finds important facts inside it"], ["a source on one is not read"]),
  "N2": (sev10 + sev, ["in force from v1.7's activation", "activation"], ["in force from v1.7's synchronisation"]),
- "N2-Q1": (sev10, ["requires its test on the five S0651 disagreements", "reported to the Principal"], []),
+ "N2-Q1": (sev10, ["its test on the five S0651 disagreements", "a condition of A6's activation"], []),  # superseded by verification 2 ND-4 (d5e2a9b94)
  "N3": (kinds + intro, ["**Standing operational decision**", "six kinds"], ["five kinds"]),
  "N4": (hand, ["until an amendment (§13) changes the copies check's use"], ["until the copies check passes its acceptance test"]),
  "N5": (r0729 + r1033, ["for the Governance Engineer", "handover first", "relied on by no finding"], []),
