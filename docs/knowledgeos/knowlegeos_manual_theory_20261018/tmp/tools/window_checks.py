@@ -13,6 +13,10 @@ Controls, each run as its own tool or function, its command and exit code record
   (each run appends a line to STAGE-EVENTS.tsv beside --out: the first run marks the end of drafting)
   QC   qualifier_check.py --section <sec>            (K12, D-4 Part A: restrictive qualifiers against closing verdicts
        and restatements; flags are candidates; Part B is the reviewer's step on the claim's body)
+  L    line_ref_check.py <section>                   (Rulebook v1.7 §2 step 8, V17-10: line references against their lines;
+       a flag is corrected or explained before the review)
+  CC   claim_copies_check.py --section <sec>         (Rulebook v1.7 §4, V17-08: copies lacking their home's qualifier;
+       advisory until its acceptance test; Part B stays authoritative)
   T    the read-log tag check: status tags against the register, and VALIDATED rows of T/BRANCH origin against their
        review, as close_source.py does it at every close (logic reproduced here, so it can run at any time)
 """
@@ -105,6 +109,19 @@ rep += ['## QC: qualifier check (K12, Part A)', f'`python3 -I tmp/tools/qualifie
         'that states agreement, existence, a decision or a scope, and mark it inside or outside the qualifier).', ''] + \
        body + ['']
 summary.append(('QC', qc[0][4:] if qc else 'no output'))
+
+# L (v1.7, V17-10)
+c, o = run([str(T / 'line_ref_check.py'), secfile])
+rep += ['## L: line references (Rulebook v1.7 §2 step 8)', f'`python3 -I tmp/tools/line_ref_check.py <section>` · exit {c}', '',
+        'Flags are candidates: each is corrected or explained before the review. A pass is a precondition, never acceptance.', ''] + \
+       o.rstrip('\n').split('\n') + ['']
+summary.append(('L', 'no flag' if c == 0 else ('flags raised' if c == 1 else f'error (exit {c})')))
+
+# CC (v1.7, V17-08)
+c, o = run([str(T / 'claim_copies_check.py'), '--section', sec])
+rep += ['## CC: copies check (Rulebook v1.7 §4, advisory)', f'`python3 -I tmp/tools/claim_copies_check.py --section {sec}` · exit {c}', '',
+        'Flags are candidates, not findings; Part B (the reviewer) stays authoritative.', ''] + o.rstrip('\n').split('\n') + ['']
+summary.append(('CC', 'no flag' if c == 0 else ('flags raised' if c == 1 else f'error (exit {c})')))
 
 # T
 reg = list(csv.DictReader(open(W / '06-theory/CONCEPT-REGISTER.tsv', encoding='utf-8'), delimiter='\t'))
