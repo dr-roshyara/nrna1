@@ -3,7 +3,10 @@
 T1 the note exists and states its decision, method, limits and that it changes no rule.
 T2 every settled window C194-C198 has a table row; C199 has a row marked not settled.
 T3 every minute figure in the table equals the figure recomputed here from STAGE-EVENTS.tsv and commit times.
-Read-only. Exit 0 if all pass, 1 otherwise."""
+T4 the note has a "## Tokens per span" section (the Principal, 2026-12-04) stating its weights as assumed and its source as local.
+T5 only with --transcripts DIR (the local session-record folder, never committed): every weighted figure in that section's
+   table equals the figure recomputed from the records; without it T5 is skipped and says so.
+Usage: check_time_per_stage_note.py [--transcripts DIR]. Read-only. Exit 0 if all pass, 1 otherwise."""
 import subprocess, datetime as dt, re, pathlib, sys
 L = pathlib.Path(__file__).resolve().parents[2]
 R = L / '06-theory/manuscript/review'
@@ -45,4 +48,47 @@ for d in W:
     want = minutes(d)
     got = [int(c) if re.fullmatch(r'-?\d+', c) else None for c in cells[:len(want)]]
     if got != want: fails.append(f'T3: {w} table {got} != recomputed {want}')
-print('\n'.join(fails) if fails else 'T1-T3 PASS'); sys.exit(1 if fails else 0)
+# T4-T5: tokens per span
+import json, collections
+sec = t.split('## Tokens per span', 1)
+if len(sec) < 2: fails.append('T4: "## Tokens per span" missing')
+else:
+    body = sec[1].split('\n## ', 1)[0]
+    for need in ('assumed', 'local session records', 'output x5', 'cache writes x1.25', 'cache reads x0.1'):
+        if need not in body: fails.append(f'T4: "{need}" missing in Tokens per span')
+SPEC = {  # row label -> (session-record globs, since, until)
+    'v1.5 Professor session': (['de6a5b46-602e-4732-8085-afc6fb1aa4aa.jsonl'], None, None),
+    'v1.5 Professor agents': (['de6a5b46-602e-4732-8085-afc6fb1aa4aa/subagents/*.jsonl'], None, None),
+    'v1.6 Professor session': (['6a6962d0-9416-4862-ab80-df84a8689d9d.jsonl'], None, '2026-12-04T07:20:46'),
+    'v1.6 Professor agents': (['6a6962d0-9416-4862-ab80-df84a8689d9d/subagents/*.jsonl'], None, '2026-12-04T07:20:46'),
+    'v1.6 verifiers V1 and V2': (['5efbc843-db06-4834-8413-0f6779d15e69/subagents/*.jsonl'], '2026-12-03T11:46', '2026-12-04T07:20:46'),
+}
+MATCH = {'v1.6 verifiers V1 and V2': r'SETTLEMENT VERIFIER|settlement verifier'}  # first user message of the agent
+def weighted(globs, since, until, root, match=None):
+    tot = 0.0
+    for g in globs:
+        for f in sorted(root.glob(g)):
+            if match:
+                head = open(f, encoding='utf-8', errors='replace').read(20000)
+                if not re.search(match, head): continue
+            seen = set()
+            for line in open(f, encoding='utf-8', errors='replace'):
+                if '"usage"' not in line: continue
+                try: o = json.loads(line)
+                except Exception: continue
+                m = o.get('message') or {}; u = m.get('usage'); ts = o.get('timestamp', '')
+                if not u or m.get('id') in seen or (since and ts < since) or (until and ts >= until): continue
+                seen.add(m.get('id'))
+                tot += (u.get('input_tokens') or 0) + 1.25 * (u.get('cache_creation_input_tokens') or 0) \
+                       + 0.1 * (u.get('cache_read_input_tokens') or 0) + 5 * (u.get('output_tokens') or 0)
+    return round(tot / 1e6, 1)
+if '--transcripts' in sys.argv:
+    root = pathlib.Path(sys.argv[sys.argv.index('--transcripts') + 1])
+    for label, (globs, since, until) in SPEC.items():
+        row = re.search(rf'^\| {re.escape(label)} \| ([\d.]+) M \|', t, re.M)
+        if not row: fails.append(f'T5: no row "{label}"'); continue
+        want = weighted(globs, since, until, root, MATCH.get(label))
+        if abs(float(row.group(1)) - want) > 0.1: fails.append(f'T5: {label} note {row.group(1)} != recomputed {want}')
+else:
+    print('T5 skipped: no --transcripts DIR given')
+print('\n'.join(fails) if fails else 'T1-T5 PASS' if '--transcripts' in sys.argv else 'T1-T4 PASS'); sys.exit(1 if fails else 0)
