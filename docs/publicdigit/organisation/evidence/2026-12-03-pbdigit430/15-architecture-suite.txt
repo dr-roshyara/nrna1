@@ -1,0 +1,32 @@
+Architecture suite before vs after the fix (PBDIGIT-430). Command: php -d memory_limit=-1 vendor/bin/phpunit --testsuite Architecture --display-deprecations
+Worktrees have no .env and no database: DB-backed Architecture tests error identically in both runs (as in the P2 baseline 00b).
+
+BEFORE (6e1bb46bb, adapter unchanged):
+Tests: 476, Assertions: 2868, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+AFTER (c15539b53, fix):
+Tests: 476, Assertions: 2868, Errors: 72, Deprecations: 4, PHPUnit Deprecations: 5, Skipped: 1.
+
+Error causes after the fix:
+      1 Constant PDO
+     72 Illuminate\Database\QueryException
+      1 Tests\Support\Outbox\OutboxTestHarness
+      1 Tests\Unit\Contexts\Governance\Application\Approval\ApprovalProcessStateTest
+      1 Tests\Unit\Domain\Committee\Constitutional\ConstitutionalArbitrationKernelTest
+
+Set of erroring tests (and deprecation sites) identical before/after, absolute path prefixes removed: yes
+Failures (assertion) in either run: 0 / 0
+
+Organisation Architecture tests in the erroring set: 0
+
+The 11 Organisation Architecture tests the briefing lists as verification references, run one by one after the fix (c15539b53):
+OrganisationCalendarAuthorityBindingTest         OK (6 tests, 16 assertions)
+OrganisationCalendarCallerTest                   OK (1 test, 1 assertion)
+OrganisationCalendarConversionGuardTest          OK (17 tests, 17 assertions)
+OrganisationCalendarNoLegacyTimezoneTest         OK (2 tests, 8 assertions)
+OrganisationEntryPathsTest                       OK (3 tests, 8 assertions)
+OrganisationMigrationSetTest                     OK (4 tests, 26 assertions)
+OrganisationPersonRecordBoundaryTest             OK (6 tests, 196 assertions)
+OrganisationPersonRecordCallerTest               OK (1 test, 1 assertion)
+OrganisationProvisioningProcessTest              OK (7 tests, 10 assertions)
+OrganisationQueueArchitectureTest                OK (6 tests, 46 assertions)
+OrganisationRoutingDefaultConnectionTest         OK (2 tests, 28 assertions)

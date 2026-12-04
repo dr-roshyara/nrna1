@@ -1,0 +1,21 @@
+Organisation calendar Feature tests, isolated PostgreSQL harness (PBDIGIT-430, after GREEN c15539b53). Command: MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 MEMBERSHIP_PG_EVIDENCE_DIR=<scratch> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Calendar
+
+run.txt (harness record, credentials never written):
+commit: c15539b5391a6eff0f87fcbb93502a11cf7efad4
+image: docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+image_digest: sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822
+server_version: 15.19 (Debian 15.19-1.pgdg13+2)
+system_identifier: 7715329903076188194
+platform_databases: platform_pg_central,platform_pg_org_a,platform_pg_org_b,platform_pg_org_c
+host: 127.0.0.1 (port published at random)
+started: 2026-12-04T07:20:36+01:00
+
+suite.exit: 0
+
+suite.txt (tail):
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD                       43 / 43 (100%)
+
+Time: 01:46.069, Memory: 28.00 MB
+
+OK, but there were issues!
+Tests: 43, Assertions: 155, Deprecations: 1.
