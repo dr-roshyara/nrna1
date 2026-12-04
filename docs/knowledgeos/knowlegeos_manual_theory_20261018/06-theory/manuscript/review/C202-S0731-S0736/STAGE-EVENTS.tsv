@@ -1,0 +1,8 @@
+gate	v1.7 start gate run: G1-G6 pass, G7 FAIL (expects S0723; position S0730); the GE nrna1-b0 ruled it the spent S0724 activation gate, not applicable to C202 (direct-line message, ~18:53Z; the GE reading of the gate text, not a Principal decision)	2026-12-04T18:52:00Z
+w10	W10 record written (C202: S0731, S0733-S0736; X-7; no overlap)	2026-12-04T18:54:23Z
+start	S0731 start recorded (close_source.py --start); S0733-S0736 each started after the previous close [stamps in START-TIMES]	2026-12-04T18:54:24Z
+read	S0731, S0733, S0734, S0735, S0736 read whole and closed (full) [stamps in READ-LOG]; S0736 = S0735 L515-752 and S0735 L1-256 = L258-513 by diff	2026-12-04T18:55:12Z
+similarity	source_similarity.py --record C202 (K9, at the draft, before step 1)	2026-12-04T18:55:19Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:03:04Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-04T19:05:50Z
+draft	§8.196 drafted with index row 211 and map line 370; WINDOW-NOTES written; quote and formula fixes applied before the draft commit; draft to be committed before step 1 (K8)	2026-12-04T19:06:55Z
