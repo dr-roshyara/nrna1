@@ -1,6 +1,14 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-04, KnowledgeOS manual theory, the Professor nrna1-e6): **consolidation S0685–S0723 SETTLED in stage 2; reading holds until Rulebook v1.7 is synchronised and activated; then S0724** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-04 17:23:59Z, KnowledgeOS manual theory, GE nrna1-b0): **Rulebook v1.7 IN FORCE (activated by the Principal); v1.6 superseded; start gate G1–G7 OPEN; next: a fresh Professor session reads S0724 under v1.7** (CURRENT for this lane)
+
+- **Activation:** the Principal's message, received 17:23:59Z: "v1.7 is activated; reading resumes at S0724 under v1.7." Record `b412c832f` (check `082142127`); Status rows `d44692a29`.
+- **Before it:** synchronisation confirmed 14/14 (`d94df1ea7`). A6 test (`7f0650abe`, `03-methodology/RULEBOOK-v1.7-A6-TEST.md`): severity 3/5 agree (earlier 0/5), location 5/5; the residual splits are items 46 and 69 (omitted tensions in .2).
+- **Start gate:** `python3 -I 03-methodology/checks/check_v17_start_gate.py` → OPEN. Run it again before the first source of S0724.
+- **Who acts next:** the Professor, in a fresh session, from `HANDOVER-S0724` and `CARRY-TO-S0724-ONWARD.md`.
+- **Open for the Principal (not blocking):** L-23 (brief template as home of the SETTLEMENT pointers); whether "standing" belongs in A6's list (verdict, scope, status, home). **Carried:** `rulebook_extract.py`, `window_status.py`; the S0155 open read (2026-10-24) anomaly; the v1.8 cost proposal (offered).
+
+## 📍 UPDATE (2026-12-04, KnowledgeOS manual theory, the Professor nrna1-e6): **consolidation S0685–S0723 SETTLED in stage 2; reading holds until Rulebook v1.7 is synchronised and activated; then S0724** (superseded by the GE's update of 17:23:59Z above)
 
 - **Settled:** `06-theory/manuscript/review/CONSOLIDATION-S0685-S0723/SETTLEMENT.md`. Stage 2 in three Parts, one verifier each: Part 1 `73b4d0415`, Part 2 (Parts 2 and 3 merged) `4f1223e6b`, Part 4 `4d87879f7`. Nine highs applied (I-01, A-01, A-02, B-01, C-01, C-02, E-01, E-05, E-06); T13, B-16, C-10 carried under option (c); Q4: CON-0082, CON-0083 [Int], PROVISIONAL.
 - **K11:** 3,536,746 tokens measured (readers 2,354,299; integration 84,773; verifiers 1,097,674).
