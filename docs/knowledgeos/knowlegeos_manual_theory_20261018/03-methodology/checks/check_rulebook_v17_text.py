@@ -22,13 +22,14 @@ if not P.exists():
 t = P.read_text(encoding="utf-8"); v16 = (M / "RULEBOOK-v1.6.md").read_text(encoding="utf-8")
 dr = (M / "RULEBOOK-v1.7-DRAFT.md").read_text(encoding="utf-8")
 head = t.split("\n## ", 1)[0]
-t1 = [s for s in ("candidate", "not approved", "not in force", "2026-12-04T10:55:30Z", "2026-12-04T11:11:05Z", "2026-12-04T11:25:57Z",
+t1 = [s for s in ("candidate", "not in force", "2026-12-04T10:55:30Z", "2026-12-04T11:11:05Z", "2026-12-04T11:25:57Z",
                   "approved, synchronised and activated", "RULEBOOK-v1.7-DRAFT.md") if s not in head]
+t1 += [] if ("not approved" in head or "APPROVED 2026-12-04T12:26:51Z" in head) else ["neither not approved nor APPROVED 12:26:51Z"]  # after approval
 def blocks(eid):
     m = re.search(rf"^### {eid} \(.*?(?=^### |^## |\Z)", dr, re.M | re.S)
     return ["\n".join(l[2:] for l in b.splitlines()) for b in re.findall(r"(?:^> .*\n?)+", m.group(0), re.M)] if m else []
 norm = lambda s: re.sub(r"^[,;]\s*", "", s.strip()).rstrip(".").strip()
-dep = (re.search(r"^## Departures from the draft.*?(?=^## |\Z)", t, re.M | re.S) or [""])[0]
+dep = (re.search(r"^## Departures from the draft.*?(?=^## |\Z)", t, re.M | re.S) or [""])[0] or (re.search(r"^## Addendum 2026-12-04T12:26:51Z.*?(?=^## Addendum|\Z)", (M / "PRINCIPAL-DECISION-RECORD-RULES-20261018.md").read_text(encoding="utf-8"), re.M | re.S) or [""])[0]  # after approval (12:26:51Z) the Departures section lives in the approval record
 import subprocess
 DEP_OK = {"C-05 block 1"}  # verification N10 (6b206a2c0): only this block may depart without a correction1 test
 _c1 = subprocess.run([sys.executable, "-I", str(M / "checks" / "check_rulebook_v17_correction1.py")], capture_output=True, text=True).stdout

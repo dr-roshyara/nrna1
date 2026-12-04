@@ -12,7 +12,7 @@ t = (M / "RULEBOOK-v1.7.md").read_text(encoding="utf-8")
 ag = (M / "RULEBOOK-v1.7-AGENDA-20261204.md").read_text(encoding="utf-8")
 dr = (M / "RULEBOOK-v1.7-DRAFT.md").read_text(encoding="utf-8")
 rule = t.split("\n## Departures from the draft", 1)[0]
-dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0]
+dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0] or (re.search(r"^## Addendum 2026-12-04T12:26:51Z.*?(?=^## Addendum|\Z)", (M / "PRINCIPAL-DECISION-RECORD-RULES-20261018.md").read_text(encoding="utf-8"), re.M | re.S) or [""])[0]  # after approval (12:26:51Z) the Departures section lives in the approval record
 line = lambda pre, s=rule: next((l for l in s.splitlines() if l.startswith(pre)), "")
 head = rule.split("\n## ", 1)[0]
 x7 = line("- **X-7"); home = line("- **One home per claim**"); cr = line("     1. **Change record**")

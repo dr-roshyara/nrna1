@@ -12,7 +12,7 @@ head = rule.split("\n## ", 1)[0]
 p5 = line("**[P5] for the v1.7 transition**"); x6 = line("- **X-6"); x7 = line("- **X-7"); dl = line("**The direct line**")
 home = line("- **One home per claim**"); ext = line("**Role extracts**"); cr = line("     1. **Change record**")
 sev = line("   - severity: critical"); sev10 = line("    - **severity**:"); tab = rule.split("| Date | Kind | Change | Decision record |", 1)[-1].split("\n\n", 1)[0]
-dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0]
+dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0] or (re.search(r"^## Addendum 2026-12-04T12:26:51Z.*?(?=^## Addendum|\Z)", (M / "PRINCIPAL-DECISION-RECORD-RULES-20261018.md").read_text(encoding="utf-8"), re.M | re.S) or [""])[0]  # after approval (12:26:51Z) the Departures section lives in the approval record
 v16marks = next(l for l in v16.splitlines() if l.startswith("| Status marks |"))
 T = {
  "L-1": (cr, ["one line per copy edited", "whatever the copies check lists", "never the inventory"], ["listed by the copies check's output, not as separate rows"]),

@@ -8,7 +8,7 @@ import pathlib, re, sys
 M = pathlib.Path(__file__).resolve().parent.parent
 t = (M / "RULEBOOK-v1.7.md").read_text(encoding="utf-8")
 rule = t.split("\n## Departures from the draft", 1)[0]
-dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0]
+dep = (re.search(r"^## Departures from the draft.*", t, re.M | re.S) or [""])[0] or (re.search(r"^## Addendum 2026-12-04T12:26:51Z.*?(?=^## Addendum|\Z)", (M / "PRINCIPAL-DECISION-RECORD-RULES-20261018.md").read_text(encoding="utf-8"), re.M | re.S) or [""])[0]  # after approval (12:26:51Z) the Departures section lives in the approval record
 line = lambda pre, s=rule: next((l for l in s.splitlines() if l.startswith(pre)), "")
 head = rule.split("\n## ", 1)[0]
 r0736 = line("| 2026-12-04T07:36:55Z |"); sod = line("| **Standing operational decision** |"); sev = line("   - severity: critical")
