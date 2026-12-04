@@ -3283,3 +3283,16 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. The **theory consolidation** of S0685–S0723 (reviewers, integration review, coverage, concordance, coding, carry list, development agenda) runs **under v1.6**, by its rules, and starts only after the Principal **authorises its commission**, which the GE proposes.
   4. Rulebook v1.6 stays in force until v1.7 is **approved, synchronised and activated**; v1.7 applies forward only, from the clean span boundary the Principal names in the activation decision.
 - **What this does not decide:** Phases B and C of the v1.6 retrospective; X-1's continuation (a fresh Professor session per span); whether this consolidation carries a planted-gap test; the rotation; the class C and D candidates (unchanged: wait / not ripe); any reading past S0723 (S0724 stays refused until the consolidation settles).
+
+## Addendum 2026-12-04T11:25:57Z: Rulebook v1.7 draft: class B as the GE recommended; the [P5] treatment as proposed (recorded by the Governance Engineer)
+- **Context:** the GE's v1.7 draft (`RULEBOOK-v1.7-DRAFT.md`, `de24fea1c`) put B-01 to B-05 and the [P5] question to the Principal, each with the GE's recommendation (decision 2026-12-04T11:11:05Z: class B decided on the draft).
+- **Principal (verbatim, message of 2026-12-04, received 11:25:57Z):** "B as recommended, [P5] as proposed"
+- **What this decides:**
+  1. **B-01** (V17-04): no separate text; absorbed by C-01 (pointers in SETTLEMENT §1/§3 and the copies check).
+  2. **B-02** (V17-05): enters v1.7 as drafted (commit subjects carry no outcomes or counts while a blind role of the same scope is still to run; a blind role's commission states what its starting context may show).
+  3. **B-03** (V17-07): tooling only (`window_status.py`, built test-first at synchronisation); no rule text.
+  4. **B-04** (V17-11): enters v1.7 as drafted (text similarity measured at the draft, before the step-1 inventory).
+  5. **B-05** (V17-18): waits for a second case; until then such deviations are decided case by case by analogy.
+  6. **[P5]**: as for the v1.6 transition, the v1.7 changes enter together at one span boundary; every findings-based series is declared broken at the v1.7 boundary, and the first v1.7 consolidation is the new baseline; X-6 runs on settled windows only, so it touches no live series.
+  7. Class A (C-01 to C-07) and the decided class B items proceed to the GE's integrated v1.7 text, which then goes to independent review.
+- **What this does not decide:** v1.7's approval, synchronisation or activation (each the Principal's separate decision); the activation boundary (proposed S0724); X-1's continuation; whether the consolidation carries a planted-gap test; the rotation; X-6's and X-7's start (each by its own approval line).
