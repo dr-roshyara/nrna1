@@ -1,6 +1,6 @@
 # 12 — S-5 Step 5: attested import execution
 
-**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2** (the recorder adapter, second part of this guide) implemented test-first under D-494 and D-495 (evidence 30); independent review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slices 5.3–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2** (the recorder adapter, second part of this guide) implemented test-first under D-494 and D-495 (evidence 30); independent review ACCEPT; **slice 5.2 CLOSED (D-497)**. **Slice 5.3** (the executor, third part) implemented test-first under D-500 and D-498 (evidence 31); **awaiting its independent review**. Slices 5.4–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Step 5 executes the Importable rows of an attested package by recording each one through S-4. Every row is executed **write-ahead**: the full S-4 command is frozen as an **intent** before it is sent, resent verbatim until S-4 answers, and every answer is kept as an append-only **row result**. Slice 5.1 builds that memory: two tables in the organisation's own database and the port that reads and writes them. It calls nothing outside Organisation and decides no business rule.
@@ -150,3 +150,63 @@ public static function answerFrom(CommandOutcome $outcome): RecorderAnswer
 
 ## Traceability (part 2)
 Plan Rev 1.4.1 §C.4, §G "Adapter", §H (slice 5.2); D-457 Q-S5-13 (i); D-489 S5G-1, S5G-4; D-494; D-495; evidence 30; PBDIGIT-433.
+
+---
+
+# Part 3 — slice 5.3: the import row executor
+
+## Purpose
+The executor is where an attested register becomes members. For each Importable row of the snapshot it:
+1. records the person in Organisation (S-3);
+2. obtains the Identity reference if missing (through S-3);
+3. freezes the write-ahead intent;
+4. sends it to Membership's S-4;
+5. records the answer.
+
+It decides nothing about authority. Membership decides the fact, and Governance (inside S-4) decides the authority. It maps every answer by the parent §6.2 tables, and fails the run on anything it does not know.
+
+## Where it fits
+| Layer | Type | Role |
+|---|---|---|
+| Application | `Application/Import/ImportRowExecutor` | re-validation, steps a–d, the tables, release, exceptions, the run's end |
+| | `ImportRunEndFailed` | a failure whose recording failed too (both kept) |
+| Tests (architecture) | `OrganisationPersonRecordCallerTest` | the executor may name only `RecordPersonHandler` and `IssuePersonReferenceHandler` |
+| | `OrganisationImportCallerTest` | S5G-6: the executor is the recorder port's only consumer |
+| | `OrganisationImportBoundaryTest` | the executor names no Identity, Membership or Governance type |
+
+## Design decisions
+- **The tables are data** (`STEP_A`, `STEP_B`, `S4_DOMAIN`, `S4_APPLICATION`), literal and count-pinned (R52-4). `decision()` turns any unlisted string into `fail:unlisted-answer` (S5V-6).
+- **Release only with a row result (D-498 (1)).** A `final:` or `wait:` S-4 refusal releases the intent together with its result in one `protect`. A `fail:` refusal keeps the intent: the row reads `outcome-unknown` until a re-run resends it. No exception ever releases.
+- **The fingerprint (D-498 (2), R52-6).** It is computed from a provisional intent (`PROVISIONAL_FINGERPRINT`), because S-4 leaves that field out of its fingerprint. It is asserted before every send.
+- **A kept intent governs** (S5V-3), and its row is never reclassified (S5R-3).
+- **Own-store failures always fail the run;** only external calls can make a row wait (S5R-6). After an external transient error, the lock is proven again before the next external call.
+- **The lost-lock rule:** no transition after a lost lock. If recording a failure loses the lock, a new `ImportLockLost` carries the original.
+
+## How it works
+```php
+// Application/Import/ImportRowExecutor.php — one row, steps a → d (abridged)
+$a = $this->external(fn () => $this->recordPerson->handle(new RecordPerson($o, $ids->personRecordingKey(), $name, …, $p, $id)), …);
+$decision = self::decision(self::STEP_A, $a->outcome->value);          // continue | issue-reference | final:… | wait:… | fail:…
+// … b: IssuePersonReference(E) when R is null …
+$intent = $kept ?? $this->write($lease, fn () => $this->rows->freeze($o, $p, $id, $run, $this->newIntent(…)), $fail);
+if ($this->recorder->fingerprintOf($o, $intent->intent) !== $intent->intent->recorderFingerprint) {
+    return RunFailureReason::Integrity;
+}
+$answer = $this->external(fn () => $this->recorder->record($o, $intent->intent), …);
+```
+
+## How to use and extend (slice 5.4)
+- The handover (`ExecuteAttestedImportHandler`) calls `execute($lease, $run, $stored, $cited, $importer, $today)` after `open(Running)`. It passes the pre-check's `today` and the C-1 `AttestedPart` instance (S5G-2 (c), R42-5), then wraps the returned `{state, ended}` into `ImportExecutionResult`.
+- **A new S-3 or S-4 answer** is added to its table and to the literal pin in the test, together with the parent table entry. Never only in code.
+
+## Testing
+- `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`: 58 tests. S-3 is real, over the People doubles; every port is faked. The fakes refuse a write outside `protect` (R51-5). It includes 20 seeded property-based state-machine runs (D-498 (3)).
+
+## Pitfalls
+- **Never call S-3, Identity or S-4 inside `protect`,** and never write an own-store row outside it.
+- **Do not catch exceptions around the recorder or S-3 yourself:** the executor's `external()` classifies them. A swallowed exception would look like an answer.
+- **`assertSame` on an associative array compares key order too.** Sort before comparing when order is not the invariant.
+- **The test helper must not be named `run()`** (PHPUnit's final method). I repeated this mistake from slice 5.1.
+
+## Traceability (part 3)
+Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; evidence 31; PBDIGIT-433.

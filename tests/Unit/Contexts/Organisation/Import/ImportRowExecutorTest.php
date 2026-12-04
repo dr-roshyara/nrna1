@@ -1,0 +1,1072 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Contexts\Organisation\Import;
+
+use App\Contexts\Organisation\Application\Import\ImportIdentifiers;
+use App\Contexts\Organisation\Application\Import\ImportRowExecutor;
+use App\Contexts\Organisation\Application\Import\ImportRunEndFailed;
+use App\Contexts\Organisation\Application\Import\ImportRunLifecycle;
+use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
+use App\Contexts\Organisation\Application\Import\Ports\ImportLease;
+use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
+use App\Contexts\Organisation\Application\Import\Ports\ImportLockLost;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
+use App\Contexts\Organisation\Application\Import\Ports\LockRelease;
+use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\RecorderAnswer;
+use App\Contexts\Organisation\Application\Import\Ports\RowResultRecord;
+use App\Contexts\Organisation\Application\Import\Ports\StoredRowIntent;
+use App\Contexts\Organisation\Application\Import\Ports\StoredSubmission;
+use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
+use App\Contexts\Organisation\Application\People\IssuePersonReferenceHandler;
+use App\Contexts\Organisation\Application\People\PersonCommandOutcome;
+use App\Contexts\Organisation\Application\People\RecordPerson;
+use App\Contexts\Organisation\Application\People\RecordPersonHandler;
+use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
+use App\Contexts\Organisation\Domain\Import\AttestedPart;
+use App\Contexts\Organisation\Domain\Import\NumberHolding;
+use App\Contexts\Organisation\Domain\Import\PackageRow;
+use App\Contexts\Organisation\Domain\Import\RegisterPackage;
+use App\Contexts\Organisation\Domain\Import\RegisterValidation;
+use App\Contexts\Organisation\Domain\Import\RowIntent;
+use App\Contexts\Organisation\Domain\Import\RowResult;
+use App\Contexts\Organisation\Domain\Import\RowWaitingReason;
+use App\Contexts\Organisation\Domain\Import\RunFailureReason;
+use App\Contexts\Organisation\Domain\Import\RunState;
+use App\Contexts\Organisation\Domain\Import\ValidationSnapshot;
+use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
+use App\Contexts\Shared\Domain\ValueObjects\ActorId;
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+use PHPUnit\Framework\TestCase;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\FakePersonReferences;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\InMemoryPersonRecordRepository;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\SequencePersonEntryGenerator;
+
+/**
+ * S-5 Step 5, slice 5.3 (PBDIGIT-433; plan Rev 1.4.1 §C.2, §C.7, §G "Executor", "Crash windows"; parent §6.2; D-498;
+ * D-500): the import row executor, with S-3 REAL over the People test doubles and every port faked. The fakes refuse a
+ * write outside `ImportLock::protect` (R51-5) and keep at most one kept intent per row.
+ * - The mapping tables are pinned literally with their counts (R52-4); an unlisted answer fails the run.
+ * - D-498 (1): a run-failing S-4 refusal KEEPS the intent; (2): the recorder fingerprint comes from a provisional intent;
+ *   (3): seeded property-based state-machine runs.
+ * Synthetic data only.
+ */
+final class ImportRowExecutorTest extends TestCase
+{
+    private const ORG = '0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60';
+    private const PKG = 'pkg-1';
+    private const RUN = 'run-1';
+    private const FP_P = 'sha256:1111111111111111111111111111111111111111111111111111111111111111';
+    private const FP_V = 'sha256:2222222222222222222222222222222222222222222222222222222222222222';
+
+    private ExecLock $lock;
+    private ExecRunStore $runStore;
+    private ExecRowStore $rows;
+    private ExecRecorder $recorder;
+    private ExecHoldings $holdings;
+    private InMemoryPersonRecordRepository $people;
+    private FakePersonReferences $references;
+    private SequencePersonEntryGenerator $entries;
+
+    protected function setUp(): void
+    {
+        $this->lock = new ExecLock();
+        $this->runStore = new ExecRunStore();
+        $this->rows = new ExecRowStore($this->lock);
+        $this->recorder = new ExecRecorder();
+        foreach (['r-001', 'r-002', 'r-003'] as $row) {
+            $this->recorder->rowByMember[ImportIdentifiers::for(self::org(), self::PKG, $row)->memberIdIfNew()] = $row;
+        }
+        $this->holdings = new ExecHoldings();
+        $this->people = new InMemoryPersonRecordRepository();
+        $this->references = new FakePersonReferences();
+        $this->entries = new SequencePersonEntryGenerator();
+    }
+
+    private static function org(): TenantId
+    {
+        return TenantId::fromString(self::ORG);
+    }
+
+    private static function lease(string $package = self::PKG): ImportLease
+    {
+        return new ImportLease(self::org(), $package);
+    }
+
+    private static function package(string $id = self::PKG): RegisterPackage
+    {
+        return RegisterPackage::submit($id, '2026-11-01',
+            new PackageRow('r-001', 'M-0001', 'Ada Example', '2020-01-15', '2027-01-14', 'ada@synthetic-pilot.test'),
+            new PackageRow('r-002', 'M-0002', 'Bob Example', '2021-06-01', null, null),
+            new PackageRow('r-003', null, null, '2021-06-01', null, null),
+        );
+    }
+
+    private static function stored(string $id = self::PKG): StoredSubmission
+    {
+        $p = self::package($id);
+
+        return new StoredSubmission($p, self::FP_P, ValidationSnapshot::of('snap-001', $p, self::FP_P, RegisterValidation::validate($p, [])), self::FP_V);
+    }
+
+    private static function cited(): AttestedPart
+    {
+        return AttestedPart::of('res-a', 'p-att', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01', RegisterValidation::VERSION,
+            CalendarDate::of(2026, 11, 20), CalendarDate::of(2026, 11, 21));
+    }
+
+    private function executor(): ImportRowExecutor
+    {
+        return new ImportRowExecutor($this->rows, $this->recorder,
+            new RecordPersonHandler($this->people, $this->references, $this->entries),
+            new IssuePersonReferenceHandler($this->people, $this->references),
+            $this->holdings, $this->lock, new ImportRunLifecycle($this->lock, $this->runStore), new SqlStateFailureClassifier());
+    }
+
+    /** @return array{state: RunState, ended: bool} */
+    private function exec(?CalendarDate $today = null, string $run = self::RUN, ?StoredSubmission $stored = null, string $package = self::PKG): array
+    {
+        return $this->executor()->execute(self::lease($package), $run, $stored ?? self::stored(), self::cited(),
+            ActorId::fromString('importer-1'), $today ?? CalendarDate::of(2026, 12, 3));
+    }
+
+    /** @return array<string, array{0: string, 1: ?string}> row → [latest result value, reason] */
+    private function latest(): array
+    {
+        $out = [];
+        foreach ($this->rows->latestResults(self::org(), self::PKG) as $r) {
+            $out[$r->row] = [$r->result->value, $r->reason];
+        }
+
+        return $out;
+    }
+
+    private static function transient(string $state = '40001'): \PDOException
+    {
+        $e = new \PDOException("transient {$state}");
+        $e->errorInfo = [$state];
+
+        return $e;
+    }
+
+    // ---- the mapping tables, literal, with count pins (R52-4) ---------------------------------------------------------
+
+    public function test_the_step_a_table_is_exactly_the_parent_table(): void
+    {
+        self::assertSame([
+            'recorded' => 'continue',
+            'recorded-reference-pending' => 'issue-reference',
+            'already-recorded' => 'continue',
+            'member-number-held-by-another-record' => 'final:changed-since-attestation',
+            'invalid-input' => 'fail:integrity',
+            'store-unavailable' => 'wait:person-store-unavailable',
+        ], ImportRowExecutor::STEP_A);
+    }
+
+    public function test_the_step_b_table_is_exactly_the_parent_table_plus_s5r13(): void
+    {
+        self::assertSame([
+            'issued' => 'continue',
+            'already-issued' => 'continue',
+            'identity-unavailable' => 'wait:reference-pending',
+            'store-unavailable' => 'wait:person-store-unavailable',
+            'concurrent-change' => 'wait:person-concurrent-change',
+            'no-such-record' => 'fail:integrity',
+            'invalid-input' => 'fail:integrity',
+        ], ImportRowExecutor::STEP_B);
+    }
+
+    public function test_the_s4_domain_table_is_exactly_the_parent_table(): void
+    {
+        self::assertSame([
+            'membership_already_recorded' => 'final:already-recorded',
+            'membership_held_different_facts' => 'final:held',
+            'open_ended_term_needs_determination' => 'fail:integrity',
+            'effective_date_after_register_reference_date' => 'fail:integrity',
+            'invalid_initial_term' => 'fail:integrity',
+            'duplicate_fact_id' => 'fail:integrity',
+            'admission_basis_missing' => 'fail:integrity',
+            'effective_date_after_decision_date' => 'fail:integrity',
+        ], ImportRowExecutor::S4_DOMAIN);
+    }
+
+    public function test_the_s4_application_table_is_exactly_the_parent_table(): void
+    {
+        self::assertSame([
+            'not_authorised' => [
+                'part-not-yet-in-effect' => 'wait:authority-date',
+                'before-decision' => 'wait:authority-date',
+                'conflicting-attestations' => 'fail:conflicting-attestations',
+                'no-such-attestation' => 'fail:attestation-contradicts-pre-check',
+                'attestation-does-not-match' => 'fail:attestation-contradicts-pre-check',
+                'competence-not-established' => 'fail:attestation-contradicts-pre-check',
+            ],
+            'authority_undetermined' => [
+                'boundary-not-closed' => 'wait:authority-boundary',
+                'basis-not-established' => 'final:refused-authority-basis-not-established',
+                'competence-undetermined' => 'final:refused-authority-competence-undetermined',
+            ],
+            'concurrent_modification' => 'wait:membership-concurrent-modification',
+            'record_time_unavailable' => 'wait:membership-record-time-unavailable',
+            'idempotency_key_conflict' => 'fail:idempotency-key-conflict',
+            'member_not_found' => 'fail:integrity',
+            'valid_time_not_storable' => 'fail:integrity',
+            'own_act_not_applicable' => 'fail:integrity',
+            'declaration_not_found' => 'fail:integrity',
+        ], ImportRowExecutor::S4_APPLICATION);
+    }
+
+    public function test_every_table_decision_names_a_value_of_the_closed_sets(): void
+    {
+        $tokens = [...array_values(ImportRowExecutor::STEP_A), ...array_values(ImportRowExecutor::STEP_B), ...array_values(ImportRowExecutor::S4_DOMAIN)];
+        foreach (ImportRowExecutor::S4_APPLICATION as $entry) {
+            $tokens = [...$tokens, ...(is_array($entry) ? array_values($entry) : [$entry])];
+        }
+        foreach ($tokens as $token) {
+            [$kind, $value] = array_pad(explode(':', $token, 2), 2, null);
+            match ($kind) {
+                'continue', 'issue-reference' => self::assertNull($value),
+                'final' => self::assertNotNull(RowResult::tryFrom((string) $value), $token),
+                'wait' => self::assertNotNull(RowWaitingReason::tryFrom((string) $value), $token),
+                'fail' => self::assertNotNull(RunFailureReason::tryFrom((string) $value), $token),
+            };
+        }
+    }
+
+    public function test_an_unlisted_answer_is_an_unlisted_answer(): void
+    {
+        $listedA = 0;
+        foreach (PersonCommandOutcome::cases() as $o) {
+            $decision = ImportRowExecutor::decision(ImportRowExecutor::STEP_A, $o->value);
+            isset(ImportRowExecutor::STEP_A[$o->value]) ? $listedA++ : self::assertSame('fail:unlisted-answer', $decision, $o->value);
+        }
+        self::assertSame(6, $listedA);
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::STEP_B, 'set'));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::S4_DOMAIN, 'period_already_ended'));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, 'not_authorised', 'competence-kind-not-recognised'));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, 'not_authorised', null));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, 'authority_undetermined', 'no-reason-given'));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, 'something_new'));
+        self::assertSame('wait:authority-date', ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, 'not_authorised', 'before-decision'));
+    }
+
+    // ---- the pass ---------------------------------------------------------------------------------------------------
+
+    public function test_every_importable_row_is_recorded_once_and_the_run_completes(): void
+    {
+        $result = $this->exec();
+
+        self::assertSame([RunState::Completed, true], [$result['state'], $result['ended']]);
+        self::assertSame(['r-001' => ['recorded', null], 'r-002' => ['recorded', null]], $this->latest(), 'the held row r-003 is never executed');
+        self::assertSame([[self::RUN, 'completed', null]], $this->runStore->ends);
+        foreach ($this->rows->latestResults(self::org(), self::PKG) as $r) {
+            self::assertNotNull($r->intent, 'a result at step c cites its intent');
+            self::assertFalse($r->intent->released, 'an appended intent stays frozen for good');
+            self::assertMatchesRegularExpression('/^person:[0-9a-z-]+$/', (string) $r->entry, 'E is the S-3 person entry');
+        }
+        self::assertSame(['r-001' => 1, 'r-002' => 1], $this->recorder->appends);
+    }
+
+    public function test_the_frozen_intent_carries_the_row_the_citation_the_day_and_s4s_fingerprint(): void
+    {
+        $this->exec(CalendarDate::of(2026, 12, 3));
+
+        $intent = $this->rows->keptIntent(self::org(), self::PKG, 'r-001')?->intent ?? self::fail('a kept intent');
+        self::assertEquals([CalendarDate::of(2020, 1, 15), CalendarDate::of(2027, 1, 14), CalendarDate::of(2026, 12, 3)],
+            [$intent->effectiveAt, $intent->initialTermUntil, $intent->recordingDate]);
+        self::assertSame(['res-a', 'p-att', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01', 'importer-1'],
+            [$intent->resolutionRef, $intent->partRef, $intent->package, $intent->packageFingerprint, $intent->snapshot,
+                $intent->snapshotFingerprint, $intent->referenceDate, $intent->importer]);
+        self::assertSame($this->recorder->fingerprintOf(self::org(), $intent), $intent->recorderFingerprint, 'R52-6 / D-498 (2)');
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-002')?->intent->initialTermUntil, 'no term recorded');
+    }
+
+    public function test_a_re_run_skips_final_rows(): void
+    {
+        $this->exec();
+        $calls = $this->recorder->calls;
+
+        $result = $this->exec(run: 'run-2');
+
+        self::assertSame(RunState::Completed, $result['state']);
+        self::assertSame($calls, $this->recorder->calls, 'no S-4 call for a final row');
+    }
+
+    // ---- re-validation (§C.2 step 1) -----------------------------------------------------------------------------
+
+    public function test_a_row_no_longer_importable_is_changed_since_attestation_and_not_executed(): void
+    {
+        $this->holdings->holdings = ['M-0002' => NumberHolding::OtherRecord];
+
+        $this->exec();
+
+        self::assertSame(['changed-since-attestation', 'number-already-held'], $this->latest()['r-002']);
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-002'));
+        self::assertArrayNotHasKey('r-002', $this->recorder->appends);
+    }
+
+    public function test_a_row_with_a_kept_intent_is_never_reclassified_s5r3(): void
+    {
+        $this->exec();                                            // r-001, r-002 recorded …
+        $this->rows->forgetResult('r-002');                      // … then a crash before the result (window d)
+        $this->holdings->holdings = ['M-0002' => NumberHolding::OtherRecord];
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame('recorded', $this->latest()['r-002'][0], 'the kept intent is resent, not reclassified');
+        self::assertSame(1, $this->recorder->appends['r-002'], 'S-4 returned the original append');
+    }
+
+    public function test_a_final_row_is_not_re_judged_by_re_validation(): void
+    {
+        $this->exec();
+        $this->holdings->holdings = ['M-0001' => NumberHolding::OtherRecord];
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+    }
+
+    // ---- steps a and b ------------------------------------------------------------------------------------------------
+
+    public function test_a_person_store_outage_makes_the_row_wait_and_a_re_run_completes_it(): void
+    {
+        $this->people->unavailable = true;
+
+        $first = $this->exec();
+
+        self::assertSame([RunState::CompletedWithWaiting, true], [$first['state'], $first['ended']]);
+        self::assertSame(['person-store-unavailable', 'store-unavailable'], $this->latest()['r-001']);
+        self::assertNull($this->rows->latestResults(self::org(), self::PKG)[0]->intent, 'a step-a result carries no intent');
+        $this->people->unavailable = false;
+
+        self::assertSame(RunState::Completed, $this->exec(run: 'run-2')['state']);
+    }
+
+    public function test_identity_unavailable_waits_with_e_and_a_re_run_issues_the_reference(): void
+    {
+        $this->references->unavailable = true;
+
+        $this->exec();
+
+        [$result, $reason] = $this->latest()['r-001'];
+        self::assertSame(['reference-pending', 'identity-unavailable'], [$result, $reason]);
+        self::assertStringStartsWith('person:', (string) $this->rows->latestResults(self::org(), self::PKG)[0]->entry, 'E where one exists');
+        $this->references->unavailable = false;
+
+        self::assertSame(RunState::Completed, $this->exec(run: 'run-2')['state']);
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+    }
+
+    public function test_a_number_taken_mid_run_is_changed_since_attestation(): void
+    {
+        (new RecordPersonHandler($this->people, $this->references, $this->entries))
+            ->handle(new RecordPerson(self::org(), 'another-package-key', 'Eve Example', 'M-0002', null, 'pkg-other', 'r-9'));
+
+        $this->exec();
+
+        self::assertSame(['changed-since-attestation', 'member-number-held-by-another-record'], $this->latest()['r-002']);
+    }
+
+    // ---- step c: S-4's answers --------------------------------------------------------------------------------------
+
+    public function test_an_authority_date_refusal_waits_and_releases_and_a_later_day_freezes_a_fresh_intent(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('not_authorised', 'part-not-yet-in-effect')]];
+
+        $this->exec(CalendarDate::of(2026, 12, 3));
+
+        $r = $this->rows->latestResults(self::org(), self::PKG)[0];
+        self::assertSame(['authority-date', 'part-not-yet-in-effect'], [$r->result->value, $r->reason]);
+        self::assertTrue($r->intent?->released, 'released together with its result');
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'));
+
+        $this->exec(CalendarDate::of(2026, 12, 4), 'run-2');
+
+        $intent = $this->rows->keptIntent(self::org(), self::PKG, 'r-001')?->intent ?? self::fail('a fresh kept intent');
+        self::assertEquals(CalendarDate::of(2026, 12, 4), $intent->recordingDate, 'the later run freezes its own day');
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+    }
+
+    public function test_a_permanent_authority_refusal_is_final_and_released(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('authority_undetermined', 'basis-not-established')]];
+
+        $this->exec();
+
+        self::assertSame(['refused-authority-basis-not-established', 'basis-not-established'], $this->latest()['r-001']);
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'));
+    }
+
+    public function test_already_recorded_and_held_are_final(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refusedByDomain('membership_already_recorded')],
+            'r-002' => [RecorderAnswer::refusedByDomain('membership_held_different_facts')]];
+
+        $this->exec();
+
+        self::assertSame(['r-001' => ['already-recorded', 'membership_already_recorded'], 'r-002' => ['held', 'membership_held_different_facts']], $this->latest());
+    }
+
+    /** D-498 (1): a run-failing S-4 refusal keeps the intent; no row result; the run stops. */
+    public function test_a_run_failing_refusal_keeps_the_intent_writes_no_result_and_stops_the_run(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('idempotency_key_conflict', null)]];
+
+        $result = $this->exec();
+
+        self::assertSame([RunState::Failed, true], [$result['state'], $result['ended']]);
+        self::assertSame([[self::RUN, 'failed', 'idempotency-key-conflict']], $this->runStore->ends);
+        self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the intent is kept');
+        self::assertSame([], $this->latest(), 'no row result, and r-002 was not executed');
+    }
+
+    public function test_an_unlisted_s4_string_fails_the_run_as_an_unlisted_answer(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('not_authorised', 'competence-kind-not-recognised')]];
+
+        $this->exec();
+
+        self::assertSame([[self::RUN, 'failed', 'unlisted-answer']], $this->runStore->ends);
+    }
+
+    public function test_the_fingerprint_is_asserted_before_every_send(): void
+    {
+        $this->exec();
+        $this->rows->forgetResult('r-001');
+        $this->recorder->salt = 'the-adapter-changed';         // the stored fingerprint no longer matches the rebuilt command
+        $calls = count($this->recorder->calls);
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame([['run-2', 'failed', 'integrity']], array_slice($this->runStore->ends, 1));
+        self::assertCount($calls, $this->recorder->calls, 'nothing is sent after a mismatch');
+    }
+
+    // ---- exceptions ------------------------------------------------------------------------------------------------
+
+    public function test_a_transient_error_at_s4_waits_keeps_the_intent_reproves_the_lock_and_continues(): void
+    {
+        $this->recorder->script = ['r-001' => [self::transient('08006')]];
+
+        $result = $this->exec();
+
+        self::assertSame(RunState::CompletedWithWaiting, $result['state']);
+        $r = $this->rows->latestResults(self::org(), self::PKG)[0];
+        self::assertSame(['membership-unavailable', null], [$r->result->value, $r->reason]);
+        self::assertFalse($r->intent?->released, 'an exception never releases an intent');
+        self::assertSame('recorded', $this->latest()['r-002'][0], 'the run continues');
+        self::assertContains('proof', $this->lock->log, 'the lock is proven again after a transient error');
+    }
+
+    public function test_a_failed_lock_proof_after_a_transient_error_stops_every_further_call(): void
+    {
+        $this->recorder->script = ['r-001' => [self::transient('08006')]];
+        $this->lock->loseOnProof = true;
+
+        try {
+            $this->exec();
+            self::fail('ImportLockLost must propagate');
+        } catch (ImportLockLost) {
+        }
+
+        self::assertSame(['r-001'], $this->recorder->calls, 'no S-4 call after the lost proof');
+        self::assertSame([], $this->runStore->ends, 'no transition after a lost lock');
+    }
+
+    public function test_a_non_transient_exception_fails_the_run_keeps_the_intent_and_propagates(): void
+    {
+        $crash = new \RuntimeException('S-4 blew up');
+        $this->recorder->script = ['r-001' => [$crash]];
+
+        try {
+            $this->exec();
+            self::fail('the exception must propagate');
+        } catch (\RuntimeException $e) {
+            self::assertSame($crash, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'unexpected-exception']], $this->runStore->ends);
+        self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'));
+    }
+
+    public function test_an_end_failed_that_throws_otherwise_is_import_run_end_failed_with_both(): void
+    {
+        $crash = new \RuntimeException('S-4 blew up');
+        $secondary = new \RuntimeException('run row unwritable');
+        $this->recorder->script = ['r-001' => [$crash]];
+        $this->runStore->throwOnEnd = [$secondary];
+
+        try {
+            $this->exec();
+            self::fail('ImportRunEndFailed expected');
+        } catch (ImportRunEndFailed $e) {
+            self::assertSame($crash, $e->getPrevious());
+            self::assertSame($secondary, $e->endFailure);
+        }
+    }
+
+    public function test_an_end_failed_that_loses_the_lock_is_a_new_import_lock_lost_with_the_original(): void
+    {
+        $crash = new \RuntimeException('S-4 blew up');
+        $this->recorder->script = ['r-001' => [$crash]];
+        $this->lock->loseOnEnd = true;
+
+        try {
+            $this->exec();
+            self::fail('ImportLockLost expected');
+        } catch (ImportLockLost $e) {
+            self::assertSame($crash, $e->getPrevious());
+            self::assertStringContainsString('lost while ending', $e->getMessage(), 'the secondary message is carried');
+        }
+    }
+
+    public function test_an_own_store_write_failure_fails_the_run_even_when_transient(): void
+    {
+        $this->rows->failAppend = self::transient('40001');
+
+        try {
+            $this->exec();
+            self::fail('the own-store failure must propagate');
+        } catch (\PDOException) {
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+    }
+
+    public function test_an_own_store_read_failure_fails_the_run(): void
+    {
+        $this->rows->failRead = new \RuntimeException('cannot read the results');
+
+        try {
+            $this->exec();
+            self::fail('the own-store failure must propagate');
+        } catch (\RuntimeException) {
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+    }
+
+    public function test_the_final_end_losing_the_lock_propagates_with_no_further_transition(): void
+    {
+        $this->lock->loseOnEnd = true;
+
+        try {
+            $this->exec();
+            self::fail('ImportLockLost expected');
+        } catch (ImportLockLost) {
+        }
+
+        self::assertSame([], $this->runStore->ends);
+    }
+
+    public function test_the_final_end_throwing_otherwise_records_one_own_store_failure_and_propagates_the_original(): void
+    {
+        $original = new \RuntimeException('run row unwritable');
+        $this->runStore->throwOnEnd = [$original];
+
+        try {
+            $this->exec();
+            self::fail('the original must propagate');
+        } catch (\RuntimeException $e) {
+            self::assertSame($original, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+    }
+
+    public function test_a_lost_cas_on_the_final_end_is_reported_not_thrown(): void
+    {
+        $this->runStore->cas = false;
+
+        self::assertSame([RunState::Completed, false], array_values($this->exec()));
+    }
+
+    public function test_an_exception_in_the_executors_own_code_is_unexpected(): void
+    {
+        $bad = new StoredSubmission(RegisterPackage::submit(self::PKG, '2026-11-01',
+            new PackageRow('r-001', 'M-0001', 'Ada Example', '2020-01-15', '2027-01-14', 'ada@synthetic-pilot.test')),
+            self::FP_P, self::stored()->snapshot, self::FP_V);            // a snapshot whose row r-002 is not in the package
+
+        try {
+            $this->exec(stored: $bad);
+            self::fail('an exception must propagate');
+        } catch (\Throwable $e) {
+            self::assertNotInstanceOf(ImportLockLost::class, $e);
+        }
+
+        self::assertSame('unexpected-exception', $this->runStore->ends[0][2] ?? null);
+    }
+
+    // ---- R51-5, R51-6 ------------------------------------------------------------------------------------------------
+
+    public function test_every_own_store_write_is_inside_protect_r51_5(): void
+    {
+        $this->exec();
+
+        self::assertSame(0, $this->rows->writesOutsideProtect);
+        self::assertGreaterThan(0, $this->rows->writes);
+    }
+
+    public function test_the_run_the_intents_and_the_results_name_the_leases_package_r51_6(): void
+    {
+        try {
+            $this->exec(stored: self::stored('pkg-2'));
+            self::fail('a package other than the lease\'s must be refused');
+        } catch (\Throwable) {
+        }
+
+        self::assertSame([], $this->recorder->calls);
+        self::assertSame('unexpected-exception', $this->runStore->ends[0][2] ?? null);
+    }
+
+    // ---- crash windows (a)–(d) (parent §6.2) ------------------------------------------------------------------------
+
+    public function test_crash_window_a_after_s3_committed_the_record(): void
+    {
+        $crashed = false;
+        $this->references->onCall = function () use (&$crashed): void {   // S-3 asks Identity AFTER its commit
+            if (!$crashed) {
+                $crashed = true;
+                throw new \RuntimeException('crash after step a committed');
+            }
+        };
+        try {
+            $this->exec();
+            self::fail('the crash must propagate');
+        } catch (\RuntimeException) {
+        }
+        self::assertSame(1, $this->people->count(), 'the record was committed before the crash');
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame(['recorded', 'recorded'], [$this->latest()['r-001'][0], $this->latest()['r-002'][0]]);
+        self::assertSame(2, $this->people->count(), 'S-3 replayed its own record: no duplicate');
+        self::assertSame(['r-001' => 1, 'r-002' => 1], $this->recorder->appends);
+    }
+
+    public function test_crash_window_b_after_the_reference_was_issued_before_the_intent(): void
+    {
+        $this->recorder->failFingerprint = new \RuntimeException('crash after step b, before c0');
+        try {
+            $this->exec();
+            self::fail('the crash must propagate');
+        } catch (\RuntimeException) {
+        }
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'no intent was frozen');
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+        self::assertSame(1, $this->recorder->appends['r-001']);
+    }
+
+    public function test_crash_window_c_after_the_append_with_a_later_day_is_recorded_with_the_original_day(): void
+    {
+        $this->recorder->crashAfterAppend = ['r-001'];
+        try {
+            $this->exec(CalendarDate::of(2026, 12, 3));
+        } catch (\RuntimeException) {
+        }
+
+        $this->exec(CalendarDate::of(2026, 12, 5), 'run-2');
+
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+        self::assertSame(1, $this->recorder->appends['r-001'], 'the resend returned the original append');
+        self::assertEquals(CalendarDate::of(2026, 12, 3), $this->rows->keptIntent(self::org(), self::PKG, 'r-001')?->intent->recordingDate);
+    }
+
+    public function test_crash_window_d_the_result_write_fails_after_the_append(): void
+    {
+        $this->rows->failAppend = new \RuntimeException('result write failed');
+        try {
+            $this->exec();
+        } catch (\RuntimeException) {
+        }
+        $this->rows->failAppend = null;
+
+        $this->exec(run: 'run-2');
+
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+        self::assertSame(1, $this->recorder->appends['r-001']);
+    }
+
+    // ---- D-498 (3): seeded property-based state-machine runs ---------------------------------------------------------
+
+    /** @return iterable<string, array{int}> */
+    public static function seeds(): iterable
+    {
+        foreach ([11, 23, 37, 41, 59, 61, 73, 89, 97, 101, 211, 307, 401, 503, 601, 701, 809, 907, 1009, 2027] as $seed) {
+            yield "seed {$seed}" => [$seed];
+        }
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('seeds')]
+    public function test_random_runs_keep_every_invariant(int $seed): void
+    {
+        mt_srand($seed);
+        $answers = static fn (): mixed => match (mt_rand(0, 9)) {
+            0 => RecorderAnswer::refused('not_authorised', 'part-not-yet-in-effect'),
+            1 => RecorderAnswer::refused('authority_undetermined', 'boundary-not-closed'),
+            2 => RecorderAnswer::refused('concurrent_modification', null),
+            3 => self::transient('40P01'),
+            4 => new \RuntimeException('crash'),
+            5 => 'crash-after-append',
+            default => null,                                   // S-4's own behaviour
+        };
+        for ($runNo = 1; $runNo <= 6; $runNo++) {
+            $this->people->unavailable = mt_rand(0, 9) === 0;
+            $this->references->unavailable = mt_rand(0, 9) === 0;
+            $this->recorder->script = ['r-001' => [$answers()], 'r-002' => [$answers()]];
+            $this->lock->loseOnProof = mt_rand(0, 19) === 0;
+            $endsBefore = count($this->runStore->ends);
+            $finalBefore = array_filter($this->rows->latestByRow(), static fn (RowResultRecord $r) => $r->isFinal());
+            $resultsBefore = $this->rows->results;
+            $releasesBefore = $this->rows->releases;
+            $lockLost = false;
+            try {
+                $this->exec(CalendarDate::of(2026, 12, 2 + $runNo), "run-{$runNo}");
+            } catch (ImportLockLost) {
+                $lockLost = true;
+            } catch (\Throwable) {
+            }
+
+            // at most one kept intent per row, and S-4 never appends twice for a row
+            foreach (['r-001', 'r-002'] as $row) {
+                self::assertLessThanOrEqual(1, $this->rows->keptCount($row), "seed {$seed} run {$runNo}: one kept intent");
+                self::assertLessThanOrEqual(1, $this->recorder->appends[$row] ?? 0, "seed {$seed} run {$runNo}: one append");
+            }
+            // a final row is never re-judged
+            foreach ($finalBefore as $row => $record) {
+                self::assertSame($record->seq, $this->rows->latestByRow()[$row]->seq, "seed {$seed} run {$runNo}: final row {$row} re-judged");
+            }
+            // an exception never releases an intent: every new release is paired with a refusal answer of this run
+            self::assertSame(count($this->rows->releases) - count($releasesBefore), $this->recorder->refusalsAnswered, "seed {$seed}: releases");
+            // a lost lock never ends a run; otherwise at most one successful end, in an allowed state
+            $newEnds = array_slice($this->runStore->ends, $endsBefore);
+            if ($lockLost) {
+                self::assertSame([], $newEnds, "seed {$seed} run {$runNo}: no end after a lost lock");
+            } else {
+                self::assertCount(1, $newEnds, "seed {$seed} run {$runNo}: exactly one end");
+                self::assertContains($newEnds[0][1], ['completed', 'completed-with-waiting', 'failed'], "seed {$seed} run {$runNo}");
+            }
+            self::assertGreaterThanOrEqual(count($resultsBefore), count($this->rows->results), 'results are append-only');
+            $this->recorder->refusalsAnswered = 0;
+            $this->lock->loseOnProof = false;
+        }
+        // a final eventual run with every fault off completes
+        $this->people->unavailable = $this->references->unavailable = false;
+        $this->recorder->script = [];
+        $this->recorder->crashAfterAppend = [];
+        self::assertSame(RunState::Completed, $this->exec(CalendarDate::of(2026, 12, 20), 'run-final')['state'], "seed {$seed}: converges");
+        $appends = $this->recorder->appends;
+        ksort($appends, SORT_STRING);                          // the order rows were appended in is not the invariant
+        self::assertSame(['r-001' => 1, 'r-002' => 1], $appends, "seed {$seed}: one fact per row");
+    }
+}
+
+// ---- test doubles -------------------------------------------------------------------------------------------------------
+
+final class ExecLock implements ImportLock
+{
+    public bool $inside = false;
+    public bool $loseOnProof = false;
+    public bool $loseOnEnd = false;
+    /** @var list<string> */
+    public array $log = [];
+
+    public function acquire(TenantId $organisation, string $package): ?ImportLease
+    {
+        return new ImportLease($organisation, $package);
+    }
+
+    public function protect(ImportLease $lease, \Closure $operation): mixed
+    {
+        if ($this->inside) {
+            throw new \LogicException('protect never nests');
+        }
+        $f = new \ReflectionFunction($operation);
+        if ($f->getClosureThis() === null && $f->getStaticVariables() === []) {         // the executor's no-op lock proof
+            $this->log[] = 'proof';
+            if ($this->loseOnProof) {
+                throw new ImportLockLost('lost on the proof (test double)');
+            }
+        }
+        if ($this->loseOnEnd && $f->getClosureThis() instanceof ImportRunLifecycle) {
+            throw new ImportLockLost('the lock was lost while ending (test double)');
+        }
+        $this->inside = true;
+        try {
+            return $operation();
+        } finally {
+            $this->inside = false;
+        }
+    }
+
+    public function release(ImportLease $lease): LockRelease
+    {
+        return LockRelease::Released;
+    }
+}
+
+final class ExecRunStore implements ImportRunStore
+{
+    /** @var list<array{0: string, 1: string, 2: ?string}> */
+    public array $ends = [];
+    public bool $cas = true;
+    /** @var list<\Throwable> */
+    public array $throwOnEnd = [];
+
+    public function interruptStale(TenantId $organisation, string $package): int
+    {
+        return 0;
+    }
+
+    public function open(TenantId $organisation, string $package, RunState $state, ?string $reason, RunInputs $inputs): string
+    {
+        return 'run-x';
+    }
+
+    public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
+    {
+        if ($this->throwOnEnd !== []) {
+            throw array_shift($this->throwOnEnd);
+        }
+        if (!$this->cas) {
+            return false;
+        }
+        $this->ends[] = [$run, $to->value, $reason];
+
+        return true;
+    }
+
+    public function runs(TenantId $organisation, string $package): array
+    {
+        return [];
+    }
+}
+
+final class ExecRowStore implements ImportRowStore
+{
+    /** @var list<StoredRowIntent> every frozen intent, released ones replaced in place */
+    public array $intents = [];
+    /** @var list<RowResultRecord> */
+    public array $results = [];
+    /** @var list<string> intent ids released */
+    public array $releases = [];
+    public int $writes = 0;
+    public int $writesOutsideProtect = 0;
+    public ?\Throwable $failAppend = null;
+    public ?\Throwable $failRead = null;
+    private int $next = 0;
+
+    public function __construct(private readonly ExecLock $lock)
+    {
+    }
+
+    private function write(): void
+    {
+        $this->writes++;
+        if (!$this->lock->inside) {
+            $this->writesOutsideProtect++;
+            throw new \LogicException('an own-store write outside ImportLock::protect (R51-5)');
+        }
+    }
+
+    public function keptIntent(TenantId $organisation, string $package, string $row): ?StoredRowIntent
+    {
+        foreach ($this->intents as $i) {
+            if ($i->row === $row && !$i->released) {
+                return $i;
+            }
+        }
+
+        return null;
+    }
+
+    public function keptCount(string $row): int
+    {
+        return count(array_filter($this->intents, static fn (StoredRowIntent $i) => $i->row === $row && !$i->released));
+    }
+
+    public function freeze(TenantId $organisation, string $package, string $row, string $run, RowIntent $intent): StoredRowIntent
+    {
+        $this->write();
+        $kept = $this->keptIntent($organisation, $package, $row);
+        if ($kept !== null) {
+            return $kept;
+        }
+        $stored = new StoredRowIntent('intent-' . ++$this->next, $row, $run, $intent, false);
+        $this->intents[] = $stored;
+
+        return $stored;
+    }
+
+    public function releaseWithResult(TenantId $organisation, string $package, string $row, string $run, string $intentId,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry): bool
+    {
+        $this->write();
+        foreach ($this->intents as $k => $i) {
+            if ($i->intentId === $intentId && !$i->released) {
+                $before = [$this->intents, $this->results, $this->releases];
+                $this->intents[$k] = new StoredRowIntent($i->intentId, $i->row, $i->runId, $i->intent, true);
+                $this->releases[] = $intentId;
+                try {
+                    $this->appendResult($organisation, $package, $row, $run, $result, $reason, $entry, $intentId);
+                } catch (\Throwable $e) {
+                    [$this->intents, $this->results, $this->releases] = $before;   // both or neither
+                    throw $e;
+                }
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function appendResult(TenantId $organisation, string $package, string $row, string $run,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry, ?string $intentId): int
+    {
+        $this->write();
+        if ($this->failAppend !== null) {
+            throw $this->failAppend;
+        }
+        $seq = 1 + max([0, ...array_map(static fn (RowResultRecord $r) => $r->row === $row ? $r->seq : 0, $this->results)]);
+        $intent = null;
+        foreach ($this->intents as $i) {
+            if ($i->intentId === $intentId) {
+                $intent = $i;
+            }
+        }
+        $this->results[] = new RowResultRecord($row, $seq, $run, $result, $reason, $entry, $intent);
+
+        return $seq;
+    }
+
+    /** @return array<string, RowResultRecord> */
+    public function latestByRow(): array
+    {
+        $latest = [];
+        foreach ($this->results as $r) {
+            if (!isset($latest[$r->row]) || $r->seq > $latest[$r->row]->seq) {
+                $latest[$r->row] = $r;
+            }
+        }
+        ksort($latest, SORT_STRING);
+
+        return $latest;
+    }
+
+    public function latestResults(TenantId $organisation, string $package): array
+    {
+        if ($this->failRead !== null) {
+            throw $this->failRead;
+        }
+        $out = [];
+        foreach ($this->latestByRow() as $r) {
+            $intent = null;
+            foreach ($this->intents as $i) {
+                if ($r->intent !== null && $i->intentId === $r->intent->intentId) {
+                    $intent = $i;
+                }
+            }
+            $out[] = new RowResultRecord($r->row, $r->seq, $r->runId, $r->result, $r->reason, $r->entry, $intent);
+        }
+
+        return $out;
+    }
+
+    public function keptIntents(TenantId $organisation, string $package): array
+    {
+        return array_values(array_filter($this->intents, static fn (StoredRowIntent $i) => !$i->released));
+    }
+
+    /** Test-only: simulate a crash before the result was written (window d) by removing the row's results. */
+    public function forgetResult(string $row): void
+    {
+        $this->results = array_values(array_filter($this->results, static fn (RowResultRecord $r) => $r->row !== $row));
+    }
+}
+
+/**
+ * S-4 as a test double: the fingerprint is a hash of every command field except the recorder fingerprint and the key
+ * (as S-4's); `record` answers a scripted value per row, or S-4's own behaviour — an identical key returns the ORIGINAL
+ * append, another key for an appended row is `membership_already_recorded`.
+ */
+final class ExecRecorder implements AttestedMembershipRecorder
+{
+    /** @var array<string, list<mixed>> row → answers to give before S-4's own behaviour */
+    public array $script = [];
+    /** @var list<string> rows whose first append crashes AFTER the append */
+    public array $crashAfterAppend = [];
+    /** @var list<string> */
+    public array $calls = [];
+    /** @var array<string, int> row → appended facts */
+    public array $appends = [];
+    /** @var array<string, string> row → the key that appended */
+    private array $keys = [];
+    public int $refusalsAnswered = 0;
+    public string $salt = '';
+    /** @var array<string, string> memberIdIfNew → row (set by the test from ImportIdentifiers) */
+    public array $rowByMember = [];
+    public ?\Throwable $failFingerprint = null;
+
+    public function fingerprintOf(TenantId $organisation, RowIntent $intent): string
+    {
+        if ($this->failFingerprint !== null) {
+            $e = $this->failFingerprint;
+            $this->failFingerprint = null;
+            throw $e;
+        }
+        $fields = get_object_vars($intent);
+        unset($fields['recorderFingerprint'], $fields['idempotencyKey']);
+
+        return 'record-attested:' . hash('sha256', $this->salt . $organisation->value() . serialize($fields));
+    }
+
+    public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
+    {
+        $row = $this->rowByMember[$intent->memberIdIfNew] ?? throw new \LogicException('an intent for an unknown row (test double)');
+        $this->calls[] = $row;
+        $scripted = isset($this->script[$row]) && $this->script[$row] !== [] ? array_shift($this->script[$row]) : null;
+        if ($scripted instanceof \Throwable) {
+            throw $scripted;
+        }
+        if ($scripted instanceof RecorderAnswer) {
+            $this->refusalsAnswered++;
+
+            return $scripted;
+        }
+        if (isset($this->keys[$row])) {
+            if ($this->keys[$row] === $intent->idempotencyKey) {
+                return RecorderAnswer::appended();                         // the ORIGINAL append (S5R-12)
+            }
+            $this->refusalsAnswered++;
+
+            return RecorderAnswer::refusedByDomain('membership_already_recorded');
+        }
+        $this->keys[$row] = $intent->idempotencyKey;
+        $this->appends[$row] = ($this->appends[$row] ?? 0) + 1;
+        if ($scripted === 'crash-after-append' || in_array($row, $this->crashAfterAppend, true)) {
+            $this->crashAfterAppend = array_values(array_diff($this->crashAfterAppend, [$row]));
+            throw new \RuntimeException('crash after the append (window c)');
+        }
+
+        return RecorderAnswer::appended();
+    }
+}
+
+final class ExecHoldings implements NumberHoldings
+{
+    /** @var array<string, NumberHolding> */
+    public array $holdings = [];
+
+    public function of(TenantId $organisation, RegisterPackage $package): array
+    {
+        return $this->holdings;
+    }
+}

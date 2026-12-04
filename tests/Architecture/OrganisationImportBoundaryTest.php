@@ -96,4 +96,17 @@ final class OrganisationImportBoundaryTest extends TestCase
         }
         $this->assertDoesNotMatchRegularExpression(self::C1_GB4, 'use App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays;');
     }
+
+    /**
+     * S-5 Step 5, slice 5.3 (D-500; plan Rev 1.4.1 §H): the executor reaches Identity ONLY through S-3
+     * (`IssuePersonReference`); it names no Identity type, nor any Membership or Governance type (the recorder port and the
+     * attestation answers are Organisation's own language).
+     */
+    public function test_the_executor_names_no_identity_membership_or_governance_type(): void
+    {
+        $code = self::organisationCode()['app/Contexts/Organisation/Application/Import/ImportRowExecutor.php'] ?? null;
+
+        $this->assertNotNull($code, 'the executor exists');
+        $this->assertDoesNotMatchRegularExpression('/App\\\\Contexts\\\\(Identity|Membership|Governance)\\\\/', $code);
+    }
 }

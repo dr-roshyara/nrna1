@@ -76,4 +76,38 @@ final class OrganisationImportCallerTest extends TestCase
         }
         $this->assertSame([], $callers, 'an S-5 import type is named outside Organisation (D-455: no entry point; plan §G)');
     }
+
+    /**
+     * S-5 Step 5, slice 5.3 (D-500; plan Rev 1.4.1 §H, D-489 S5G-6; closes R52-1): the recorder port has ONE consumer,
+     * the executor, which sends only intents frozen with the pre-check's `today` (S5G-2 (c)). Besides it, only the port
+     * itself, its adapter and the provider binding may name `AttestedMembershipRecorder` anywhere in `app/`.
+     */
+    public function test_the_recorder_port_has_one_consumer_the_executor(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $allowed = [
+            'app/Contexts/Organisation/Application/Import/Ports/AttestedMembershipRecorder.php',
+            'app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php',
+            'app/Contexts/Organisation/Infrastructure/OrganisationServiceProvider.php',
+            'app/Contexts/Organisation/Application/Import/ImportRowExecutor.php',
+        ];
+        $users = [];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/app", \FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() !== 'php') {
+                continue;
+            }
+            $code = '';
+            foreach (token_get_all((string) file_get_contents($file->getPathname())) as $t) {
+                $code .= is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t;
+            }
+            if (preg_match('/\bAttestedMembershipRecorder\b/', $code) === 1) {
+                $users[] = substr($file->getPathname(), strlen($root) + 1);
+            }
+        }
+        sort($users);
+        $expected = $allowed;
+        sort($expected);
+
+        $this->assertSame($expected, $users, 'S5G-6: the executor is the recorder port\'s only consumer');
+    }
 }
