@@ -24,3 +24,5 @@
 **Gate:** 21 of 25 before this window (`close_source.py --position`, last settled consolidation S0684); after it, 23 of 25. The gate (25) falls at S0723, at the end of C200.
 
 **Result:** reading may begin.
+
+*(after W1, W1-15 (a): T5-08 and E8 (Hyp) were also reached (§8.193.4). (c): the order is shown by the tools' stamps: this record 2026-12-03T22:53:08Z; S0719 started 22:53:18Z and closed 22:54:28Z; S0720 started 22:54:28Z and closed 22:54:43Z (`close_source.py`; the start stamps in `tmp/corpus-reading/START-TIMES.tsv`, the closes in READ-LOG); that each source was read whole between its start and its close is the Professor's statement, not shown by the stamps; the STAGE-EVENTS `read` row (22:54:00Z, "after the closes") precedes both closes (S0719 22:54:28Z; S0720 22:54:43Z) *(after V1, X-25; after V2, Y-03)*.)*
