@@ -27,3 +27,15 @@ The model is the one requested at dispatch; whether each ran on it is not verifi
 | D | 12:54:18Z | `3eeaa8c250a48f88c6b67f81dc69b0ffcd81302e07381c70562111f9db68d0b1` | 122,439 · 77 · 840 s (the reader reports one context compaction; the token figure is as the harness reported it) |
 | A | 12:54:18Z | `ab9ea1ee24f58899321deda9183a7d8475e64fd7020c49456834928ee001a6d4` | 305,689 · 72 · 841 s |
 | B | 12:54:37Z | `f5155728079747e8f5931a28d81e0b30bbc017e94d5cac3d1332cfe825e99570` | 342,226 · 73 · 858 s |
+
+## Integration review
+
+| Role | Agent type | Model | Dispatched (UTC) | Authority | Basis |
+|---|---|---|---|---|---|
+| Integration | kos-lane-reviewer | session default (claude-opus-5-5) | 2026-12-04T13:01:32Z | Principal, 2026-12-04T13:00:26Z (decision record addendum, `bcc4f02f6`) | INTEGRATION-COMMISSION.md as committed in `00b11f64f`; the eight reports of `1c2386280`; the GE's Part A coverage fact (GE-CHECK-BRIEFS.md, `4c227874d`) given in the dispatch text, since 00-access is outside its list |
+
+- **13:03:13Z, a correction sent to the running integration:** the GE corrected the Part A fact (GE-CHECK-BRIEFS.md § Reports received → Correction, `954381de0`; check R5 `3cbcfc3f5`). Only "**Cn." headers are parsed. §9.01–§9.05 were parsed, and §9.03 is the only qualified header, with 0 flags. The other 18 Ch. 9 sections, which use other forms, were not parsed. The Professor sent this wording to the integration by message, to replace the earlier sentence under task 7.
+
+| Hand-back | Saved (UTC) | sha256 | Harness usage (tokens · tool uses · duration) |
+|---|---|---|---|
+| Integration | 13:20:44Z | `835728b5e1bc7381e650e9b6fa8400fd3de642e4296ea188d9086511c562137c` | 84,773 · 102 · 1,152 s (the reviewer reports one context compaction; the token figure is as the harness reported it) |
