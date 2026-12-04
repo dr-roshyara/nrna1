@@ -3265,3 +3265,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. The grep is a minor access deviation by analogy with §6 item 6. It stays recorded in SETTLEMENT §7, and C200 settles without a stop.
   2. The gap in §6 item 6 (a lane file that is neither book, nor allowed corpus, nor on the stop list) is entered in the v1.7 register as **V17-18**.
 - **What this does not decide:** any change to v1.6; any wider permission to open `02-FILES.jsonl` (A5 stands: tools may read it, the Professor and reviewers do not open it); the wording of §7, which follows V2's exact fix under the standing default; A6 the severity amendment.
+
+## Addendum 2026-12-04T10:55:30Z: A6 adopted for Rulebook v1.7 as option B; Phase A of the v1.6 retrospective authorised (recorded by the Governance Engineer)
+- **Context:** the GE's A6 decision brief (`03-methodology/A6-DECISION-BRIEF-20261204.md`, `b45bf36e3`) set out A6 and the severity definitions verbatim, the evidence (S0651 under A6: 122/135, kappa 0.808, about half the findings high; without A6: 48 of 50, kappa 0.48; the span C194–C200: 24 high of 115), and options A–C; the GE recommended B. The GE also proposed Phase A of the Principal Reviewer's v1.6 retrospective (C194–C200), analysis only. The GE asked: "answer A6 (A, B or C) and say yes or no to Phase A".
+- **Principal (verbatim, message of 2026-12-04, 10:55:30Z):** "A6 option B, and yes run Phase A"
+- **What this decides:**
+  1. **A6, option B**, as the brief's decision text reads: A6 is adopted for Rulebook v1.7 as drafted in `RULEBOOK-v1.6-REVIEWER-INSTRUCTIONS-PROPOSED-AMENDMENTS.md` §A6, with one added line: "A finding in the reconstruction (.2), in the tail or in a record is normal unless settling it changes a claim's verdict, scope, status or home." The critical grade, F1–F4 and the critical stop are unchanged. Until v1.7 is activated, severity follows `REVIEWER-INSTRUCTIONS.md` as it stands. The first v1.7 span reports severity under v1.7 beside the v1.6 figures.
+  2. **Phase A** of the v1.6 retrospective is authorised: analysis only of the settled records C194–C200, within the freeze (no rule changed, no work reopened); checks before the report.
+- **What this does not decide:** any other v1.7 candidate or the opening of the S0723 consolidation; Phases B and C; any change to v1.6 before v1.7's activation.
