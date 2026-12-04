@@ -1,0 +1,630 @@
+Qualifier check, Part A, for the consolidation S0685-S0723: run by the Governance Engineer (nrna1-b0) on 2026-12-04 over the scope (SCOPE §2.1), on the frozen copy BOOK-UNDER-REVIEW/ (freeze commit 00b11f64f; COPY-MANIFEST.txt sha256 7aea78906c1599561b46ac9f2abe27950c2b32ebb682688bfec51d9a16ad6c58).
+Tool: the copy's tmp/tools/qualifier_check.py, sha256 f5d0bd1f2945e71ab90e4e25701a4e79432fbedc294eb2b5111f727f3e68a151. Command: python3 -I <copy>/tmp/tools/qualifier_check.py --root <copy> --section 09.01 ... --section 09.23 --section 08.188 ... --section 08.194 (30 sections). Exit 0.
+Flags are candidates, not findings. Readers dispose of each flag in their sections only after their Part B hand check (REVIEWER-NOTE item 10); flags in no reader's sections are left to the integration.
+----
+# Qualifier check (Part A)
+
+*30 section file(s) in scope; 27 qualified claim(s); 559 flag(s). Kinds: H header qualifier in no closing verdict; V verdict qualifier not in the header (information); R restatement overlapping a qualified segment without its key; C claim-level citation to check by hand. Flags are candidates, not findings.*
+
+## §9.03
+`06-theory/manuscript/chapter_09/09.03-say-no-and-learn.md`
+
+Qualified claims: C5. Flags: 0.
+
+
+## §8.188
+`06-theory/manuscript/chapter_08/08.188-an-ideal-state-as-a-reference-for-comparison-an-infinite-ideal-under-three-readings-and-an-unknown-dimension-kept-from-an-unknown-value.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 102.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | conditionally | header L29 | header qualifier in no closing verdict |
+| H | C1 | for the class | header L29 | header qualifier in no closing verdict |
+| R | C1 | conditionally | THEORY-MAP.md:363 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | THEORY-MAP.md:363 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | conditionally | chapter_08/08.189-a-sta…:38 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.189-a-sta…:38 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.189-a-sta…:38 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | not shown | chapter_08/08.189-a-sta…:38 | segment "lineage one conversation, not shown independent…" |
+| R | C1 | conditionally | chapter_08/08.189-a-sta…:41 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.189-a-sta…:41 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.189-a-sta…:41 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | in direction | chapter_08/08.189-a-sta…:41 | segment "a descriptive and a normative ideal kept apart, in direction…" |
+| R | C1 | in direction | chapter_08/08.189-a-sta…:41 | segment ""Old" relative to its reference, stale, relational, not supe…" |
+| R | C1 | in direction | chapter_08/08.189-a-sta…:41 | segment "probability on the extraction of the ideal state, a refineme…" |
+| R | C1 | conditionally | chapter_08/08.189-a-sta…:51 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | conditionally | chapter_08/08.189-a-sta…:51 | segment "regimes reason" for choosing a theory of knowledge, a diverg…" |
+| R | C1 | conditionally | chapter_08/08.189-a-sta…:54 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.189-a-sta…:54 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.189-a-sta…:54 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | conditionally | chapter_08/08.190-a-ful…:1 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.190-a-ful…:1 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.190-a-ful…:1 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | conditionally | chapter_08/08.190-a-ful…:1 | segment "regimes reason" for choosing a theory of knowledge, a diverg…" |
+| R | C1 | for the class | chapter_08/08.190-a-ful…:1 | segment "regimes reason" for choosing a theory of knowledge, a diverg…" |
+| R | C1 | in part | chapter_08/08.190-a-ful…:31 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:33 | segment "a descriptive and a normative ideal kept apart, in direction…" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:33 | segment "probability on the extraction of the ideal state, a refineme…" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:33 | segment ""The document says X" not knowledge that X, agreed in direct…" |
+| R | C1 | conditionally | chapter_08/08.190-a-ful…:35 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.190-a-ful…:35 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | conditionally | chapter_08/08.190-a-ful…:35 | segment "regimes reason" for choosing a theory of knowledge, a diverg…" |
+| R | C1 | for the class | chapter_08/08.190-a-ful…:35 | segment "regimes reason" for choosing a theory of knowledge, a diverg…" |
+| R | C1 | conditionally | chapter_08/08.190-a-ful…:54 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.190-a-ful…:54 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.190-a-ful…:54 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | only | chapter_08/08.190-a-ful…:54 | segment ""Logic gives: O_t ⊭ I_t", offered as what "the determination…" |
+| R | C1 | conditionally | chapter_08/08.191-a-cor…:43 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.191-a-cor…:43 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.191-a-cor…:43 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | in direction | chapter_08/08.191-a-cor…:43 | segment "a descriptive and a normative ideal kept apart, in direction…" |
+| R | C1 | in direction | chapter_08/08.191-a-cor…:43 | segment ""Old" relative to its reference, stale, relational, not supe…" |
+| R | C1 | in direction | chapter_08/08.191-a-cor…:43 | segment "probability on the extraction of the ideal state, a refineme…" |
+| R | C1 | conditionally | chapter_08/08.192-twelv…:29 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.192-twelv…:29 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:29 | segment "Compare(O_t, I_t, R_t) in part with the gap operator relativ…" |
+| R | C1 | only | chapter_08/08.192-twelv…:29 | segment ""Logic gives: O_t ⊭ I_t", offered as what "the determination…" |
+| R | C1 | conditionally | chapter_08/08.192-twelv…:31 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.192-twelv…:31 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in direction | chapter_08/08.192-twelv…:31 | segment "a descriptive and a normative ideal kept apart, in direction…" |
+| R | C1 | in direction | chapter_08/08.192-twelv…:31 | segment "probability on the extraction of the ideal state, a refineme…" |
+| R | C1 | conditionally | chapter_08/08.193-a-len…:53 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | for the class | chapter_08/08.193-a-len…:53 | segment "S0685 and S0688, the ideal state as a reference: the fact ma…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "a descriptive and a normative ideal kept apart, in direction…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment ""Old" relative to its reference, stale, relational, not supe…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "probability on the extraction of the ideal state, a refineme…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment ""The document says X" not knowledge that X, agreed in direct…" |
+| H | C2 | not shown | header L42 | header qualifier in no closing verdict |
+| H | C2 | conditionally | header L42 | header qualifier in no closing verdict |
+| R | C2 | conditionally | THEORY-MAP.md:363 | segment "structural completeness and question-relative completeness c…" |
+| R | C2 | conditionally | chapter_08/08.189-a-sta…:27 | segment "structural completeness and question-relative completeness c…" |
+| R | C2 | not shown | chapter_08/08.190-a-ful…:1 | segment "the ideal "sufficient to determine the answer to every admis…" |
+| R | C2 | only | chapter_08/08.190-a-ful…:1 | segment "structural completeness and question-relative completeness c…" |
+| R | C2 | conditionally | chapter_08/08.190-a-ful…:1 | segment "structural completeness and question-relative completeness c…" |
+| R | C2 | conditionally | chapter_08/08.190-a-ful…:50 | segment "structural completeness and question-relative completeness c…" |
+| R | C2 | not shown | chapter_08/08.190-a-ful…:54 | segment "the ideal "sufficient to determine the answer to every admis…" |
+| H | C3 | only | header L52 | header qualifier in no closing verdict |
+| R | C3 | in part | chapter_08/08.189-a-sta…:1 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in direction | chapter_08/08.189-a-sta…:9 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | only | chapter_08/08.189-a-sta…:9 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.189-a-sta…:9 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.189-a-sta…:29 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.189-a-sta…:29 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.189-a-sta…:30 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | only | chapter_08/08.189-a-sta…:31 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.189-a-sta…:31 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in part | chapter_08/08.189-a-sta…:34 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in direction | chapter_08/08.190-a-ful…:42 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in direction | chapter_08/08.190-a-ful…:42 | segment ""strong evidence concerning these dimensions, but there is u…" |
+| R | C3 | in direction | chapter_08/08.190-a-ful…:42 | segment ""Knowledge completeness = dimension coverage + information c…" |
+| R | C3 | only | chapter_08/08.191-a-cor…:49 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.191-a-cor…:49 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.191-a-cor…:56 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.191-a-cor…:56 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.192-twelv…:29 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:29 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:33 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:48 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.193-a-len…:33 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:33 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:40 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:53 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | only | chapter_08/08.193-a-len…:53 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:53 | segment ""strong evidence concerning these dimensions, but there is u…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:53 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:53 | segment ""Knowledge completeness = dimension coverage + information c…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:57 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.194-the-a…:38 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.194-the-a…:48 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C3 | only | chapter_08/08.194-the-a…:53 | segment "S0691, the dimension space: an unknown dimension kept from a…" |
+| R | C3 | in part | chapter_08/08.194-the-a…:53 | segment "a probability or confidence that the dimensional model is "c…" |
+| R | C4 | in part | chapter_08/08.189-a-sta…:38 | segment "the closing question "How is an ideal state of Knowledge def…" |
+| R | C4 | in part | chapter_08/08.189-a-sta…:47 | segment "the closing question "How is an ideal state of Knowledge def…" |
+
+## §8.189
+`06-theory/manuscript/chapter_08/08.189-a-status-report-counted-with-its-copy-dimensions-that-change-without-the-world-a-coverage-percentage-that-needs-a-finite-relevant-set-and-conflict-kept-for-an-act.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 138.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | not shown | header L27 | header qualifier in no closing verdict |
+| H | C1 | in part | header L27 | header qualifier in no closing verdict |
+| H | C1 | only | header L27 | header qualifier in no closing verdict |
+| H | C1 | for a finite relevant | header L27 | header qualifier in no closing verdict |
+| R | C1 | in part | THEORY-MAP.md:364 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | for a finite relevant | THEORY-MAP.md:364 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | SUMMARIES/08.SUMMARY.md:403 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | SUMMARIES/08.SUMMARY.md:403 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | SUMMARIES/08.SUMMARY.md:403 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:39 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:39 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:41 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:41 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | only | chapter_08/08.190-a-ful…:41 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:43 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:43 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.190-a-ful…:43 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:43 | segment "the observer's dimension set changing while the object does …" |
+| R | C1 | in direction | chapter_08/08.190-a-ful…:43 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:43 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.190-a-ful…:43 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:44 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:44 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.190-a-ful…:44 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:50 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:50 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.190-a-ful…:50 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:53 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.190-a-ful…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | for a finite relevant | chapter_08/08.190-a-ful…:55 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| C | C1 | in direction, not shown, in part, only, for a finite relevant | chapter_08/08.190-a-ful…:76 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C1 | not shown | chapter_08/08.191-a-cor…:49 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.191-a-cor…:49 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.191-a-cor…:49 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | only | chapter_08/08.191-a-cor…:49 | segment "unknown dimension ≠ non-existent dimension in direction with…" |
+| R | C1 | only | chapter_08/08.191-a-cor…:49 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.191-a-cor…:49 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.191-a-cor…:56 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.191-a-cor…:56 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.191-a-cor…:56 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | only | chapter_08/08.191-a-cor…:56 | segment "unknown dimension ≠ non-existent dimension in direction with…" |
+| R | C1 | only | chapter_08/08.191-a-cor…:56 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.191-a-cor…:56 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:29 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | only | chapter_08/08.192-twelv…:29 | segment "unknown dimension ≠ non-existent dimension in direction with…" |
+| R | C1 | only | chapter_08/08.192-twelv…:29 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.192-twelv…:29 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:33 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:33 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.192-twelv…:33 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:34 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:38 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:38 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:38 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.192-twelv…:38 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:44 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:44 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:44 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:48 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:54 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in direction | chapter_08/08.192-twelv…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.192-twelv…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.192-twelv…:55 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in direction | chapter_08/08.192-twelv…:55 | segment "the observer's dimension set changing while the object does …" |
+| R | C1 | in part | chapter_08/08.193-a-len…:1 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | only | chapter_08/08.193-a-len…:1 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.193-a-len…:1 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.193-a-len…:26 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | in part | chapter_08/08.193-a-len…:33 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in part | chapter_08/08.193-a-len…:40 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.193-a-len…:45 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.193-a-len…:45 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "C_fact, C_coverage and C_model a refinement within the line …" |
+| R | C1 | in part | chapter_08/08.193-a-len…:53 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "the observer's dimension set changing while the object does …" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:53 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | only | chapter_08/08.193-a-len…:53 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.193-a-len…:53 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.193-a-len…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:55 | segment "the observer's dimension set changing while the object does …" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:55 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.193-a-len…:55 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | in direction | chapter_08/08.193-a-len…:55 | segment "unknown dimension ≠ non-existent dimension in direction with…" |
+| R | C1 | for a finite relevant | chapter_08/08.193-a-len…:55 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.193-a-len…:57 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | for a finite relevant | chapter_08/08.193-a-len…:57 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:36 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:36 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:43 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:43 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:43 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:48 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | for a finite relevant | chapter_08/08.194-the-a…:48 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:50 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:50 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | for a finite relevant | chapter_08/08.194-the-a…:50 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:55 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:55 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:55 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:56 | segment "S0692, S0696 and S0703 on dimensions: value uncertainty kept…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:56 | segment "P(D, X ∣ O) a restatement of S0691's P(D_t, I_t ∣ O_{≤t}), h…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:56 | segment "𝒟 "may be unbounded/potentially infinite", "no guaranteed fi…" |
+| R | C1 | only | chapter_08/08.194-the-a…:56 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| R | C1 | for a finite relevant | chapter_08/08.194-the-a…:56 | segment "a coverage percentage as a ratio of counts with a value only…" |
+| H | C2 | only | header L38 | header qualifier in no closing verdict |
+| C | C2 | in direction, only | chapter_08/08.190-a-ful…:32 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C2 | only | chapter_08/08.192-twelv…:29 | segment "equivalence question-relative a restatement of S0682 (§8.186…" |
+| R | C2 | in direction | chapter_08/08.192-twelv…:35 | segment "equivalence question-relative a restatement of S0682 (§8.186…" |
+| H | C3 | for a normative reference | header L51 | header qualifier in no closing verdict |
+| R | C3 | in part | THEORY-MAP.md:364 | segment "of its 22 questions, several with homes in D: who establishe…" |
+| R | C3 | for a normative reference | THEORY-MAP.md:364 | segment ""Changes to the reference state can create new Knowledge wit…" |
+| R | C3 | for a normative reference | THEORY-MAP.md:366 | segment ""Changes to the reference state can create new Knowledge wit…" |
+| R | C3 | in part | SUMMARIES/08.SUMMARY.md:403 | segment "of its 22 questions, several with homes in D: who establishe…" |
+| R | C3 | for a normative reference | SUMMARIES/08.SUMMARY.md:403 | segment ""Changes to the reference state can create new Knowledge wit…" |
+| R | C4 | in part | THEORY-MAP.md:364 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:403 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | only | chapter_08/08.190-a-ful…:40 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | in direction | chapter_08/08.190-a-ful…:52 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.190-a-ful…:52 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | in direction | chapter_08/08.190-a-ful…:52 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | only | chapter_08/08.190-a-ful…:52 | segment "the kernel admission question and Remove(X) the removal test…" |
+| R | C4 | in direction | chapter_08/08.190-a-ful…:57 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | in part | chapter_08/08.190-a-ful…:60 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | in part | chapter_08/08.190-a-ful…:65 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | only | chapter_08/08.190-a-ful…:67 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.192-twelv…:29 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.192-twelv…:29 | segment "the kernel admission question and Remove(X) the removal test…" |
+| R | C4 | only | chapter_08/08.192-twelv…:34 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | in part | chapter_08/08.192-twelv…:38 | segment ""historically valid, obsolete, superseded" in part with the …" |
+| R | C4 | in direction | chapter_08/08.192-twelv…:45 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.192-twelv…:45 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.192-twelv…:45 | segment "the kernel admission question and Remove(X) the removal test…" |
+| R | C4 | only | chapter_08/08.194-the-a…:27 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.194-the-a…:27 | segment "the kernel admission question and Remove(X) the removal test…" |
+| R | C4 | only | chapter_08/08.194-the-a…:33 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+| R | C4 | only | chapter_08/08.194-the-a…:54 | segment "S0703 on deciding and on the kernel: conflict preserved and …" |
+
+## §8.190
+`06-theory/manuscript/chapter_08/08.190-a-full-thread-counted-with-its-copies-decision-sufficiency-kept-from-knowledge-completeness-two-orders-on-knowledge-states-and-an-owners-decision-an-act.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 85.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | not shown | header L31 | header qualifier in no closing verdict |
+| H | C1 | only | header L31 | header qualifier in no closing verdict |
+| H | C1 | conditionally | header L31 | header qualifier in no closing verdict |
+| H | C1 | for the class | header L31 | header qualifier in no closing verdict |
+| V | C1 | in part | L35 | verdict "in part" scopes beyond the header |
+| R | C1 | conditionally | THEORY-MAP.md:365 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | for the class | THEORY-MAP.md:365 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | conditionally | SUMMARIES/08.SUMMARY.md:404 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | for the class | SUMMARIES/08.SUMMARY.md:404 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | only | SUMMARIES/08.SUMMARY.md:407 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | conditionally | SUMMARIES/08.SUMMARY.md:407 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | for the class | SUMMARIES/08.SUMMARY.md:407 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | only | chapter_08/08.191-a-cor…:31 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | conditionally | chapter_08/08.191-a-cor…:31 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| R | C1 | for the class | chapter_08/08.191-a-cor…:31 | segment ""Knowledge starts with comparison, not accumulation" and kno…" |
+| H | C2 | in part | header L39 | header qualifier in no closing verdict |
+| H | C2 | only | header L39 | header qualifier in no closing verdict |
+| H | C2 | for S0691's D | header L39 | header qualifier in no closing verdict |
+| R | C2 | in part | SUMMARIES/08.SUMMARY.md:404 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | only | SUMMARIES/08.SUMMARY.md:407 | segment "without the premise the confidence is bounded only by P(D* f…" |
+| R | C2 | in part | chapter_08/08.192-twelv…:38 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | in part | chapter_08/08.192-twelv…:48 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | in part | chapter_08/08.192-twelv…:54 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | in part | chapter_08/08.193-a-len…:54 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | in direction | chapter_08/08.193-a-len…:55 | segment "knowledge completeness "coverage of the state" in direction …" |
+| R | C2 | in part | chapter_08/08.193-a-len…:57 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | in direction | chapter_08/08.193-a-len…:67 | segment "knowledge completeness "coverage of the state" in direction …" |
+| R | C2 | in part | chapter_08/08.194-the-a…:51 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| R | C2 | for S0691's D | chapter_08/08.194-the-a…:51 | segment ""New dimension ruled irrelevant" a dimension wrongly taken a…" |
+| R | C2 | in part | chapter_08/08.194-the-a…:55 | segment ""I don't know whether dimension X exists" input to T9-15 (§8…" |
+| H | C3 | for the inclusion under | header L50 | header qualifier in no closing verdict |
+| H | C3 | only | header L50 | header qualifier in no closing verdict |
+| R | C3 | in part | THEORY-MAP.md:364 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | in form | SUMMARIES/08.SUMMARY.md:404 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | SUMMARIES/08.SUMMARY.md:404 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | SUMMARIES/08.SUMMARY.md:404 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | for the inclusion under | SUMMARIES/08.SUMMARY.md:407 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in part | SUMMARIES/08.SUMMARY.md:407 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:29 | segment "the three temporal predicates in part with correctness at it…" |
+| C | C3 | in part, in direction, for the inclusion under, in form, only | chapter_08/08.192-twelv…:31 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C3 | for the inclusion under | chapter_08/08.192-twelv…:34 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:34 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | for the inclusion under | chapter_08/08.192-twelv…:38 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:38 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:38 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:38 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | for the inclusion under | chapter_08/08.192-twelv…:44 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:48 | segment "the four labels in part with the three-way cut (§8.14 C3; CO…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:48 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:48 | segment ""preserve enough information to reconstruct and recalculate"…" |
+| R | C3 | in part | chapter_08/08.192-twelv…:48 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | for the inclusion under | chapter_08/08.192-twelv…:55 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | only | chapter_08/08.192-twelv…:63 | segment "the requirement hypothesis, no deletion and K_t2 superseding…" |
+| R | C3 | for the inclusion under | chapter_08/08.193-a-len…:51 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:53 | segment "the reality and knowledge timelines in direction with world …" |
+| R | C3 | for the inclusion under | chapter_08/08.193-a-len…:53 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:53 | segment ""an unknown portion of the gap" in direction with E10's lice…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:53 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | in part | chapter_08/08.193-a-len…:56 | segment "the three temporal predicates in part with correctness at it…" |
+| R | C3 | for the inclusion under | chapter_08/08.193-a-len…:57 | segment "I_t the complete actual state, the reading S0703 asks about,…" |
+| H | C4 | only | header L64 | header qualifier in no closing verdict |
+| H | C4 | conditionally | header L64 | header qualifier in no closing verdict |
+| H | C4 | for the evidential class | header L64 | header qualifier in no closing verdict |
+| R | C4 | for the evidential class | THEORY-MAP.md:364 | segment "regimes reason", a divergence for the evidential class (U2) …" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:404 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | only | SUMMARIES/08.SUMMARY.md:407 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | only | SUMMARIES/08.SUMMARY.md:407 | segment "history not collapsed in direction with the append-only reco…" |
+| R | C4 | in part | chapter_08/08.191-a-cor…:1 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | conditionally | chapter_08/08.191-a-cor…:1 | segment "regimes reason", a divergence for the evidential class (U2) …" |
+| R | C4 | only | chapter_08/08.191-a-cor…:31 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | for the evidential class | chapter_08/08.191-a-cor…:39 | segment "regimes reason", a divergence for the evidential class (U2) …" |
+| R | C4 | only | chapter_08/08.191-a-cor…:44 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | in direction | chapter_08/08.191-a-cor…:44 | segment "the owner's decision "a new fact/dimension", within D an act…" |
+| R | C4 | only | chapter_08/08.191-a-cor…:74 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | only | chapter_08/08.191-a-cor…:74 | segment ""unless an explicit rule gives the system authority" in dire…" |
+| R | C4 | only | chapter_08/08.192-twelv…:29 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | only | chapter_08/08.192-twelv…:34 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | in part | chapter_08/08.192-twelv…:38 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | in direction | chapter_08/08.192-twelv…:43 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | in part | chapter_08/08.192-twelv…:43 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | in direction | chapter_08/08.192-twelv…:43 | segment "the owner's decision "a new fact/dimension", within D an act…" |
+| R | C4 | only | chapter_08/08.193-a-len…:44 | segment "Conflict, determination and decision (L740–958, L4617–5153):…" |
+| R | C4 | only | chapter_08/08.193-a-len…:44 | segment ""unless an explicit rule gives the system authority" in dire…" |
+| R | C4 | in part | chapter_08/08.193-a-len…:44 | segment "the direction + or − a statement's bearing on the proposed d…" |
+| R | C4 | only | chapter_08/08.193-a-len…:44 | segment "the direction + or − a statement's bearing on the proposed d…" |
+
+## §8.191
+`06-theory/manuscript/chapter_08/08.191-a-correct-determination-not-yet-knowledge-legitimation-by-act-a-sentence-an-expression-not-a-dimension-and-parsing-not-validation.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 54.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | conditionally | header L29 | header qualifier in no closing verdict |
+| H | C1 | not adopted | header L29 | header qualifier in no closing verdict |
+| H | C1 | for the class | header L29 | header qualifier in no closing verdict |
+| H | C1 | for the textbook's modal | header L29 | header qualifier in no closing verdict |
+| H | C1 | only | header L29 | header qualifier in no closing verdict |
+| R | C1 | conditionally | THEORY-MAP.md:365 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | for the class | THEORY-MAP.md:365 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | in part | SUMMARIES/08.SUMMARY.md:405 | segment "understanding, like knowledge attribution, with no kind, inp…" |
+| R | C1 | conditionally | chapter_08/08.192-twelv…:29 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | not adopted | chapter_08/08.192-twelv…:29 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | for the class | chapter_08/08.192-twelv…:29 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | for the textbook's modal | chapter_08/08.192-twelv…:29 | segment "safety, ability and recognition with no counterpart, as §8.1…" |
+| R | C1 | conditionally | chapter_08/08.192-twelv…:33 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | not adopted | chapter_08/08.192-twelv…:33 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | for the class | chapter_08/08.192-twelv…:33 | segment "the summary's "epistemic attribution that regimes project fr…" |
+| R | C1 | for the textbook's modal | chapter_08/08.192-twelv…:33 | segment "safety, ability and recognition with no counterpart, as §8.1…" |
+| H | C2 | only | header L39 | header qualifier in no closing verdict |
+| H | C2 | conditionally | header L39 | header qualifier in no closing verdict |
+| H | C2 | for the class | header L39 | header qualifier in no closing verdict |
+| R | C2 | conditionally | THEORY-MAP.md:365 | segment ""organizational knowledge" what the organisation has adopted…" |
+| R | C2 | conditionally | THEORY-MAP.md:365 | segment "E, all with explicit separation, in part with D: acts and ev…" |
+| R | C2 | in form | THEORY-MAP.md:366 | segment "the owner's decision "can itself become a dimension", a soci…" |
+| R | C2 | in form | THEORY-MAP.md:366 | segment "reification in direction with a stored status adding no requ…" |
+| R | C2 | conditionally | THEORY-MAP.md:366 | segment "E, all with explicit separation, in part with D: acts and ev…" |
+| R | C2 | in part | SUMMARIES/08.SUMMARY.md:405 | segment "E, all with explicit separation, in part with D: acts and ev…" |
+| R | C2 | in part | chapter_08/08.192-twelv…:43 | segment "E, all with explicit separation, in part with D: acts and ev…" |
+| R | C2 | conditionally | chapter_08/08.192-twelv…:43 | segment "E, all with explicit separation, in part with D: acts and ev…" |
+| V | C3 | in part | L51 | verdict "in part" scopes beyond the header |
+| R | C3 | in form | THEORY-MAP.md:366 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:1 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:29 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:29 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in direction | chapter_08/08.192-twelv…:31 | segment "S0709 and S0710, sentences, statements and dimensions (S0709…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:32 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:32 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:38 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:38 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:41 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in direction | chapter_08/08.192-twelv…:41 | segment "a derived value kept from an observed one, in direction with…" |
+| R | C3 | in direction | chapter_08/08.192-twelv…:41 | segment ""semantic parsing itself cannot establish completeness" in d…" |
+| R | C3 | in form | chapter_08/08.192-twelv…:41 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in form | chapter_08/08.193-a-len…:37 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.193-a-len…:37 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in form | chapter_08/08.193-a-len…:43 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:67 | segment "S0709 and S0710, sentences, statements and dimensions (S0709…" |
+| R | C3 | in form | chapter_08/08.193-a-len…:67 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:67 | segment "a derived value kept from an observed one, in direction with…" |
+| R | C3 | in direction | chapter_08/08.193-a-len…:67 | segment ""semantic parsing itself cannot establish completeness" in d…" |
+| R | C3 | in form | chapter_08/08.194-the-a…:36 | segment "the semantic parser and the reverse generator a refinement w…" |
+| R | C3 | in form | chapter_08/08.194-the-a…:36 | segment "the smallest unit, "a semantically resolved assertion … toge…" |
+| R | C3 | in form | chapter_08/08.194-the-a…:41 | segment "the semantic parser and the reverse generator a refinement w…" |
+| H | C4 | only | header L60 | header qualifier in no closing verdict |
+| R | C4 | in form | THEORY-MAP.md:366 | segment "the approval sentence's event, actor, object and basis in fo…" |
+| R | C4 | in form | chapter_08/08.194-the-a…:36 | segment "the approval sentence's event, actor, object and basis in fo…" |
+
+## §8.192
+`06-theory/manuscript/chapter_08/08.192-twelve-open-points-restated-a-dimension-not-a-statement-kinds-of-absence-zero-a-lens-not-a-dimension-and-underdetermination-kept.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 67.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | not shown | header L29 | header qualifier in no closing verdict |
+| V | C1 | in part | L34 | verdict "in part" scopes beyond the header |
+| R | C1 | in direction | chapter_08/08.193-a-len…:67 | segment "knowledge not probability (L266) in direction with a book th…" |
+| H | C2 | only | header L38 | header qualifier in no closing verdict |
+| V | C2 | in form | L43 | verdict "in form" scopes beyond the header |
+| R | C2 | in direction | chapter_08/08.193-a-len…:67 | segment "primitive and derived statements in direction with derived a…" |
+| R | C2 | in direction | chapter_08/08.193-a-len…:67 | segment ""These are the dimensions currently identified …" in directi…" |
+| H | C3 | only | header L48 | header qualifier in no closing verdict |
+| H | C3 | for a finite relevant | header L48 | header qualifier in no closing verdict |
+| R | C3 | only | chapter_08/08.193-a-len…:1 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| R | C3 | only | chapter_08/08.193-a-len…:1 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:1 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:26 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:29 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:29 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:29 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:31 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | only | chapter_08/08.193-a-len…:31 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:32 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | only | chapter_08/08.193-a-len…:33 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| R | C3 | only | chapter_08/08.193-a-len…:33 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:33 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:43 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:43 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:43 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:45 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | only | chapter_08/08.193-a-len…:45 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:45 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:45 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:57 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.193-a-len…:57 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.193-a-len…:57 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| C | C3 | in direction, not shown, only, for a finite relevant | chapter_08/08.193-a-len…:76 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C3 | only | chapter_08/08.194-the-a…:1 | segment "S0716's Zero-B, a dimension that "may not exist or may not b…" |
+| R | C3 | only | chapter_08/08.194-the-a…:1 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:1 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:36 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:36 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:38 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | only | chapter_08/08.194-the-a…:38 | segment "S0716's Zero-B, a dimension that "may not exist or may not b…" |
+| R | C3 | only | chapter_08/08.194-the-a…:38 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:38 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:38 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:39 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | only | chapter_08/08.194-the-a…:39 | segment "S0716's Zero-B, a dimension that "may not exist or may not b…" |
+| R | C3 | only | chapter_08/08.194-the-a…:39 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:39 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:39 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:43 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:43 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:44 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:44 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:44 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:50 | segment "S0715 and S0716, Zero and the boundary of what is represente…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:50 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:50 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | only | chapter_08/08.194-the-a…:54 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| R | C3 | only | chapter_08/08.194-the-a…:54 | segment "S0716's Zero-B, a dimension that "may not exist or may not b…" |
+| R | C3 | only | chapter_08/08.194-the-a…:54 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:54 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | for a finite relevant | chapter_08/08.194-the-a…:54 | segment ""never report" "We know 95% of Nexus." "unless it has a defe…" |
+| R | C3 | in direction | chapter_08/08.194-the-a…:73 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| R | C3 | only | chapter_08/08.194-the-a…:73 | segment "Not represented ≠ Nonexistent in direction with §2.8.8's pre…" |
+| H | C4 | only | header L60 | header qualifier in no closing verdict |
+| R | C4 | only | chapter_08/08.193-a-len…:44 | segment ""CANDIDATE → KNOWLEDGE ❌" and "UNDERDETERMINED → DETERMINED …" |
+| R | C4 | in part | chapter_08/08.194-the-a…:41 | segment "its six rules in direction with settled results, one in part…" |
+| R | C4 | only | chapter_08/08.194-the-a…:41 | segment ""CANDIDATE → KNOWLEDGE ❌" and "UNDERDETERMINED → DETERMINED …" |
+
+## §8.193
+`06-theory/manuscript/chapter_08/08.193-a-lens-not-an-identity-the-three-non-confusions-restated-a-synthesis-corrected-by-its-review-and-complete-knowledge-an-ideal-without-a-defined-convergence.md`
+
+Qualified claims: C1, C2, C3. Flags: 93.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | only | header L26 | header qualifier in no closing verdict |
+| R | C1 | only | THEORY-MAP.md:367 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | in part | THEORY-MAP.md:367 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | only | SUMMARIES/08.SUMMARY.md:407 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | in part | SUMMARIES/08.SUMMARY.md:407 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:36 | segment ""No finite representation should silently infer exhaustion" …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:36 | segment "the three rules a restatement within the line, each holding …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:36 | segment ""More dimensions ≠ more complete knowledge" agreed in direct…" |
+| R | C1 | only | chapter_08/08.194-the-a…:38 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:38 | segment ""No finite representation should silently infer exhaustion" …" |
+| R | C1 | in part | chapter_08/08.194-the-a…:44 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:44 | segment ""No finite representation should silently infer exhaustion" …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:44 | segment "the three rules a restatement within the line, each holding …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:44 | segment ""More dimensions ≠ more complete knowledge" agreed in direct…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:48 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:50 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:50 | segment "the three rules a restatement within the line, each holding …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:50 | segment ""More dimensions ≠ more complete knowledge" agreed in direct…" |
+| R | C1 | only | chapter_08/08.194-the-a…:53 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:53 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | only | chapter_08/08.194-the-a…:54 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:54 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:54 | segment ""No finite representation should silently infer exhaustion" …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:54 | segment ""More dimensions ≠ more complete knowledge" agreed in direct…" |
+| R | C1 | only | chapter_08/08.194-the-a…:56 | segment "the boundary's kinds in direction with Ch. 2's kinds of empt…" |
+| R | C1 | in part | chapter_08/08.194-the-a…:56 | segment "the extended Zero list in part a restatement within the line…" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:56 | segment ""No finite representation should silently infer exhaustion" …" |
+| R | C1 | not shown | chapter_08/08.194-the-a…:56 | segment ""More dimensions ≠ more complete knowledge" agreed in direct…" |
+| H | C2 | only | header L37 | header qualifier in no closing verdict |
+| H | C2 | for a finite relevant | header L37 | header qualifier in no closing verdict |
+| H | C2 | for scope dimensions | header L37 | header qualifier in no closing verdict |
+| H | C2 | for the record | header L37 | header qualifier in no closing verdict |
+| R | C2 | only | THEORY-MAP.md:367 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for a finite relevant | THEORY-MAP.md:367 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for scope dimensions | THEORY-MAP.md:367 | segment "hierarchical dimensions in direction for scope dimensions (§…" |
+| R | C2 | in part | THEORY-MAP.md:367 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | only | THEORY-MAP.md:367 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | only | SUMMARIES/08.SUMMARY.md:407 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for a finite relevant | SUMMARIES/08.SUMMARY.md:407 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | in part | SUMMARIES/08.SUMMARY.md:407 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | only | SUMMARIES/08.SUMMARY.md:407 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | for a finite relevant | chapter_08/08.194-the-a…:48 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for scope dimensions | chapter_08/08.194-the-a…:48 | segment "hierarchical dimensions in direction for scope dimensions (§…" |
+| R | C2 | in part | chapter_08/08.194-the-a…:48 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | only | chapter_08/08.194-the-a…:56 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | not shown | chapter_08/08.194-the-a…:56 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for a finite relevant | chapter_08/08.194-the-a…:56 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | in part | chapter_08/08.194-the-a…:56 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | only | chapter_08/08.194-the-a…:56 | segment "the review's Derivable, Discoverable, Unknown dimension and …" |
+| R | C2 | for the record | chapter_08/08.194-the-a…:56 | segment "Space, State, Observer and Representation kept apart in dire…" |
+| R | C2 | in direction | chapter_08/08.194-the-a…:65 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | only | chapter_08/08.194-the-a…:65 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | not shown | chapter_08/08.194-the-a…:65 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | for a finite relevant | chapter_08/08.194-the-a…:65 | segment "S0720 (a) and (b), the synthesis and its review (L1–1455): t…" |
+| R | C2 | in direction | chapter_08/08.194-the-a…:65 | segment "meta-knowledge, its "how" (evidence, extractor, reasoning) i…" |
+| H | C3 | not shown | header L51 | header qualifier in no closing verdict |
+| H | C3 | only | header L51 | header qualifier in no closing verdict |
+| H | C3 | for two orders | header L51 | header qualifier in no closing verdict |
+| H | C3 | for Ω | header L51 | header qualifier in no closing verdict |
+| H | C3 | for D_t | header L51 | header qualifier in no closing verdict |
+| R | C3 | for two orders | 08.00-index.md:208 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | only | THEORY-MAP.md:367 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | THEORY-MAP.md:367 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | in part | THEORY-MAP.md:367 | segment "lenses as mechanisms for discovering dimensions in part with…" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:407 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | SUMMARIES/08.SUMMARY.md:407 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:407 | segment ""Discover D* − D_t" not computable by the observer, only D_t…" |
+| R | C3 | only | chapter_08/08.194-the-a…:1 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:1 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | only | chapter_08/08.194-the-a…:1 | segment ""Discover D* − D_t" not computable by the observer, only D_t…" |
+| R | C3 | for D_t | chapter_08/08.194-the-a…:1 | segment "D_1 ⊂ D_2 ⊂ ⋯ the observer's dimensional model, a participan…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:36 | segment "with K_t finite at each t and D* infinite, a reading, the re…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:36 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:36 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:42 | segment "with K_t finite at each t and D* infinite, a reading, the re…" |
+| R | C3 | only | chapter_08/08.194-the-a…:42 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:42 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:42 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | only | chapter_08/08.194-the-a…:42 | segment ""Discover D* − D_t" not computable by the observer, only D_t…" |
+| R | C3 | for Ω | chapter_08/08.194-the-a…:42 | segment ""Discover D* − D_t" not computable by the observer, only D_t…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:48 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | in part | chapter_08/08.194-the-a…:48 | segment "lenses as mechanisms for discovering dimensions in part with…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:50 | segment "with K_t finite at each t and D* infinite, a reading, the re…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:50 | segment ""K_t → K*" read as set convergence of the dimension sets, ∪_…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:50 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | in part | chapter_08/08.194-the-a…:50 | segment "lenses as mechanisms for discovering dimensions in part with…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:51 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:53 | segment ""Quality" with eight criteria not combined, an order not def…" |
+| R | C3 | for D_t | chapter_08/08.194-the-a…:53 | segment "D_1 ⊂ D_2 ⊂ ⋯ the observer's dimensional model, a participan…" |
+| R | C3 | in part | chapter_08/08.194-the-a…:53 | segment "lenses as mechanisms for discovering dimensions in part with…" |
+| R | C3 | not shown | chapter_08/08.194-the-a…:57 | segment "with K_t finite at each t and D* infinite, a reading, the re…" |
+| R | C3 | in direction | chapter_08/08.194-the-a…:58 | segment "complete knowledge "All relevant dimensions … identified + t…" |
+| R | C3 | for two orders | chapter_08/08.194-the-a…:58 | segment ""Quality" with eight criteria not combined, an order not def…" |
+
+## §8.194
+`06-theory/manuscript/chapter_08/08.194-the-absence-lens-read-in-order-its-branch-citations-checked-ten-non-collapses-mapped-and-a-decreasing-distance-not-convergence.md`
+
+Qualified claims: C1, C2, C3. Flags: 20.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | for their spans | header L27 | header qualifier in no closing verdict |
+| H | C2 | for S0716 | header L36 | header qualifier in no closing verdict |
+| H | C2 | for S0720's lenses | header L36 | header qualifier in no closing verdict |
+| H | C2 | only | header L36 | header qualifier in no closing verdict |
+| H | C2 | for a finite relevant | header L36 | header qualifier in no closing verdict |
+| V | C2 | not shown | L41 | verdict "not shown" scopes beyond the header |
+| V | C2 | not shown | L45 | verdict "not shown independent" scopes beyond the header |
+| R | C2 | for S0720's lenses | 08.00-index.md:209 | segment "lens variation and Boundary(L_i) in part with lenses that in…" |
+| R | C2 | for a finite relevant | 08.00-index.md:209 | segment "/D_t/ / /D*/ for /D*/ = ∞ a restatement within the line of a…" |
+| R | C2 | for S0716 | THEORY-MAP.md:368 | segment ""unresolved" for a dependency not established after an empty…" |
+| R | C2 | for S0720's lenses | THEORY-MAP.md:368 | segment "lens variation and Boundary(L_i) in part with lenses that in…" |
+| R | C2 | for S0716 | SUMMARIES/08.SUMMARY.md:408 | segment ""unresolved" for a dependency not established after an empty…" |
+| R | C2 | for S0720's lenses | SUMMARIES/08.SUMMARY.md:408 | segment "lens variation and Boundary(L_i) in part with lenses that in…" |
+| H | C3 | for a sum without | header L48 | header qualifier in no closing verdict |
+| H | C3 | in form | header L48 | header qualifier in no closing verdict |
+| H | C3 | only | header L48 | header qualifier in no closing verdict |
+| R | C3 | in form | THEORY-MAP.md:368 | segment ""Undetermined" the record's undecidedness, in direction with…" |
+| R | C3 | only | THEORY-MAP.md:368 | segment ""Undetermined" the record's undecidedness, in direction with…" |
+| R | C3 | in form | SUMMARIES/08.SUMMARY.md:408 | segment ""Undetermined" the record's undecidedness, in direction with…" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:408 | segment ""Undetermined" the record's undecidedness, in direction with…" |
+
+QC: 27 qualified claim(s), 559 flag(s)
