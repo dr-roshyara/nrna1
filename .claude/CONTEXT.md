@@ -1,6 +1,10 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
-## 📍 UPDATE (2026-12-04 ~11:50Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 class B and [P5] DECIDED (11:25:57Z, `f4d65e6fc`); v1.7 CANDIDATE TEXT committed (`03-methodology/RULEBOOK-v1.7.md`); next: independent review of v1.7; the Principal's answers for the theory consolidation commission (rotation, planted-gap test, X-1)** (CURRENT for this lane)
+## 📍 UPDATE (2026-12-04 ~12:00Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 REVIEW RUNNING (L and T, commission `c826cf017`); consolidation S0685–S0723 PROPOSED COMMISSION committed (`af310729b`, rotation Ch. 9); next: the Principal confirms or withdraws the planted-gap test (none due: S0651–S0684 had one) and authorises the commission** (CURRENT for this lane)
+
+- Decision 11:30:19Z (`12bcbb94c`): review yes; rotation as proposed; planted-gap yes (GE correction pending confirmation); X-1 continues.
+
+## 📍 UPDATE (2026-12-04 ~11:50Z, KnowledgeOS manual theory, GE nrna1-b0): **v1.7 class B and [P5] DECIDED (11:25:57Z, `f4d65e6fc`); v1.7 CANDIDATE TEXT committed (`03-methodology/RULEBOOK-v1.7.md`); next: independent review of v1.7; the Principal's answers for the theory consolidation commission (rotation, planted-gap test, X-1)** (superseded ~12:00Z)
 
 - Class B: B-01 absorbed by C-01; B-02, B-04 enter; B-03 tooling only; B-05 waits. [P5]: series broken at the v1.7 boundary, first v1.7 consolidation the new baseline.
 
