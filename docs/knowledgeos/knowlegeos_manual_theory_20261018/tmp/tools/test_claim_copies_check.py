@@ -21,7 +21,9 @@ Cases:
  (6) a pointer ("§8.1 C1") without restating words is not flagged;
  (7) a claim with no qualifier in its header yields no flag, even where a copy restates it;
  (8) "for X" after an agreement word is a key ("agreed for the kernel");
- (9) exit status 1 when any flag is raised, 0 when none; the tool reads nothing outside --root."""
+ (9) exit status 1 when any flag is raised, 0 when none; the tool reads nothing outside --root;
+ (10) a bold line reference such as "**L179 (as it stood):** … only …" is not a claim (real case: §9.19 L1, found on the frozen copy
+      at S0685-S0723); claim IDs carry one or two digits."""
 import pathlib, subprocess, sys
 
 if len(sys.argv) != 2 or sys.argv[1] in ('-h', '--help'):
@@ -62,6 +64,7 @@ sec.write_text('\n'.join([
     '## 8.1.6 What does not hold',                                                      # L29
     '- The archive stays readable everywhere.',                                         # L30 .6: lacks "for the kernel" (M3)
     '- See §8.1 C1.',                                                                   # L31 .6: pointer, no flag
+    '**L179 (as it stood):** the evaluator only weighs grades',                         # L32 not a claim
     '']), encoding='utf-8')
 (ch / '08.00-index.md').write_text('| § | File | Summary |\n|---|---|---|\n'
     '| 8.1 | `08.01-sample.md` | the migration preserves identifiers |\n', encoding='utf-8')   # index row: lacks "not shown" (T4)
@@ -102,6 +105,7 @@ checks = [
     ('(6) pointer "§8.1 C1" not flagged', none_at('.6 L31')),
     ('(7) unqualified C5 never flagged', not any(r.startswith('| C5 ') for r in rows)),
     ('(9) exit status 1 when flags raised', p.returncode == 1),
+    ('(10) "**L179 (as it stood):**" not a claim', 'L179' not in out),
     ('(9b) nothing outside --root named', 'outside.md' not in out),
 ]
 sec.write_text('# 8.1 Clean\n\n## 8.1.3 Claims\n**C1. The ledger keeps lineage, in form (Src).**\n', encoding='utf-8')
