@@ -64,7 +64,7 @@ sec.write_text('\n'.join([
     '## 8.1.6 What does not hold',                                                      # L29
     '- The archive stays readable everywhere.',                                         # L30 .6: lacks "for the kernel" (M3)
     '- See §8.1 C1.',                                                                   # L31 .6: pointer, no flag
-    '**L179 (as it stood):** the evaluator only weighs grades',                         # L32 not a claim
+    '**L179 (as it stood): the evaluator weighs grades only.**',                        # L32 not a claim (qualifier inside the bold)
     '']), encoding='utf-8')
 (ch / '08.00-index.md').write_text('| § | File | Summary |\n|---|---|---|\n'
     '| 8.1 | `08.01-sample.md` | the migration preserves identifiers |\n', encoding='utf-8')   # index row: lacks "not shown" (T4)
