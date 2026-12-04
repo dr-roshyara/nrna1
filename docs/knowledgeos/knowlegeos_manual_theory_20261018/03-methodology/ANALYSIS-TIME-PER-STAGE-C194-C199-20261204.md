@@ -31,6 +31,28 @@ For each window, ten stamps (UTC): from its `STAGE-EVENTS.tsv`, the first row of
 4. **[I] Under v1.6 a window costs about 1.5–4.5 hours elapsed** (C194–C197), against 12–20 minutes per window under v1.4 (`ANALYSIS-WINDOW-TIMES-AND-SAVINGS-20261103.md` §1). The added stages (V1, corrections, V2) take about 25–50 minutes of work; the rest is serial waiting, because only one window is settled at a time.
 5. **[I] For the v1.7 agenda (not a proposal):** the cost to examine is the serial queue (W9 plus control 2), not the length of any one stage.
 
+## Tokens per span
+
+Added on the Principal's request of 2026-12-04 ("yes, add it to the note"), after the GE first answered "more costly" from elapsed time alone; that answer was wrong for tokens.
+
+**Method.** Token counts from the local session records only (nothing sent anywhere), counted once per model reply. Two spans of 25 sources each, both read to the gate: **v1.5**, S0651–S0684 (C186–C192 settled, C193 interrupted, consolidation and handover included); **v1.6**, S0685–S0723 up to 2026-12-04T07:20:46Z (C194–C198 settled, C199 in verification, C200 drafted; no consolidation yet). One figure per row, in millions of input-token equivalents, with **assumed** weights: plain input x1, output x5, cache writes x1.25, cache reads x0.1. The weights are an assumption about relative price, not a bill; no money figure is given.
+
+| Row | Weighted tokens | |
+|---|---|---|
+| v1.5 Professor session | 24.9 M | |
+| v1.5 Professor agents | 45.8 M | drafting helpers and W1 reviewers (24 agents) |
+| v1.6 Professor session | 30.8 M | |
+| v1.6 Professor agents | 8.8 M | W1 reviewers (6 agents) |
+| v1.6 verifiers V1 and V2 | 12.0 M | commissioned by the GE; C199's V1 counted only up to the cut-off |
+
+**Findings.**
+1. **[V] The Professor's cost fell by about 44%** (70.7 M to 39.6 M per 25 sources so far): v1.6's Professor started far fewer agents, which outweighs the session's own growth.
+2. **[V] With the verifiers, the v1.6 span so far costs 51.6 M**, against 70.7 M for the whole v1.5 span.
+3. **[I] The finished v1.6 span will probably cost about the same as v1.5**: C199's corrections and V2, all of C200 and the S0723 consolidation remain (perhaps 15–25 M more).
+4. **[I] v1.6's cost is elapsed time, not tokens.** Its tokens buy verified settlements.
+
+**Limits.** Session records also contain work outside the windows (the v1.5 session includes the consolidation and handover); the GE's own session mixes lane and other work and is not counted (about 14.5 M under v1.6, roughly 28 M in the v1.5 period, most of it drafting v1.6); the weights are assumed; the session-record folder is local and not committed, so T5 runs only where it exists.
+
 ## Limits
 
 - Commit times measure **elapsed** time between saved steps, not active work; a verifier's report is committed some minutes after it arrives.
