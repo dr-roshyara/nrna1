@@ -74,3 +74,9 @@ Expected: `RESOLVED`, operable, role `governance`, `authorized_to_act: true`.
 - tracking `.claude/runtime/` in git (a separate decision, if wanted);
 - the six-role model, CAP-01, EKS-118, O-1;
 - any self-engineering investigation beyond this check.
+
+## Brainstorm (the Principal, 2026-12-04): role-to-role communication by session messages — NOT AUTHORISED, pilot candidate
+- **Idea:** let the EKS roles (Governance Engineer, Architect, Implementation Engineer, Reviewer/Evaluator) talk directly, using Claude Code's session-to-session messages, instead of the Principal relaying each handover by paste.
+- **Existing parts (consume, do not duplicate):** transport = Claude Code messages between named sessions, already used by the KnowledgeOS lane since 2026-12-04 07:15Z (Professor ↔ GE; the Principal's conditions: routine items only, every decision to the Principal, each message logged with its time in the session log); identity and authority = the role lanes above (work item + scope + cited Principal act); the harness treats another session's message as a report, never as user approval.
+- **Rules proposed:** (1) a message carries information, never authority ("report saved", "check passed"; never "approved", "merge"); (2) every decision goes to the Principal; (3) independence: reviewers and evaluators receive only their commission verbatim and message only back to the commissioner; the reviewed party sends them no conclusions (the E-6 anchoring lesson); (4) every message is logged in the day's session log; (5) labels are self-declared, so scope, not name, is the protection.
+- **Evidence:** one lane, one day. On 2026-12-04 the Principal relayed about eight routine handovers by paste (D-499, D-502, O-430 and Session A reports). Not promoted (ES-006.1).
