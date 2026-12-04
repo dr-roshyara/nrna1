@@ -30,9 +30,25 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Scope is not authorisation.** Every slice still needs its own plan and go (D-411). Work discovered along the way becomes a backlog item, never a scope extension. This charter binds Session A only. Other sessions and lanes are unaffected.
 
-**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500) and **implemented test-first** (worktree `fb9854db1`, evidence 31); awaiting its independent review.
+**Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-04, latest, Session A): **S-5 slice 5.3 (the executor) implemented test-first; awaiting its independent review; slices 5.4–5.6 NOT authorised**
+## 📍 UPDATE (2026-12-04, latest, Session A): **slice 5.3 accepted with conditions (D-501); C1–C3 follow-up done; awaiting its verification**
+- **Review** `6a5f439ad` (verbatim):
+  - R53-1: a c0 build failure was recorded as `own-store-failure`;
+  - R53-2: eight surviving mutants;
+  - R53-3: the property invariants were partly unexercised or guaranteed by the doubles;
+  - R53-4: the fingerprint pin used only the double.
+- **D-501** (`a97cd31d5`): accept with conditions; one follow-up authorised, including a behaviour-preserving extraction for M2/M10.
+- **Follow-up** `4464c1678`, evidence 32:
+  - C1: the intent is built outside `protect`;
+  - C2: all eight mutants killed (replayed on scratch copies), plus M11 and F7;
+  - C3: the property test forces each fault family; the real-adapter pin added;
+  - 68/2744; unit 685/4198; Architecture 0 failures (72 × 08006 not run); Organisation PG 229/926;
+  - evidence 31's two overclaims corrected.
+- **Plan:** the stale Progress line corrected (S-2).
+- **Next:** the short independent verification → the Principal closes 5.3 → a separate go for 5.4. **Next free: D-502.**
+
+## 📍 UPDATE (2026-12-04, Session A): **S-5 slice 5.3 (the executor) implemented test-first; awaiting its independent review; slices 5.4–5.6 NOT authorised**
 - **D-500** (`8bfa04b64`): the GO, confirmed against a stale pasted text ("GO stands").
 - **Built:** `ImportRowExecutor` and `ImportRunEndFailed`, plus three architecture-test edits. Among them, the S5G-6 one-consumer tripwire closes R52-1.
 - **Tables:** literal and count-pinned (R52-4). D-498 P1 (keep the intent), P2 (provisional fingerprint) and P3 (20 seeded property-based runs) are applied.

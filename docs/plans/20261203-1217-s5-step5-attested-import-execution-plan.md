@@ -691,9 +691,10 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.3 prepared (`7eee551fe`); **D-498** (`48afd848e`): P1 a run-failing S-4 refusal keeps the intent; P2 provisional intent for the fingerprint; P3 seeded property-based tests
 - [x] **D-500** (`8bfa04b64`): the GO for slice 5.3 (confirmed against a stale pasted text: "GO stands")
 - [x] Slice 5.3 implemented test-first: worktree `fb9854db1`, evidence 31, guide 12 part 3 (R51-5/6/9, R52-1/4/6 met; D-498 P1–P3 applied)
-- [ ] Slice 5.3: independent review, then the Principal's decision
+- [x] Slice 5.3 review: ACCEPT WITH CONDITIONS (`6a5f439ad`); **accepted with conditions C1–C3 (D-501, `a97cd31d5`)**
+- [x] D-501 follow-up: worktree `4464c1678`, evidence 32 (C1 fix; C2 mutants M1/M2/M3/M6/M9/M10/M12/M13 killed, + M11, F7; C3 property test and real-adapter pin)
+- [ ] Slice 5.3: short independent verification of the follow-up (D-501 (3)), then the Principal closes it
 - [ ] Slices 5.4–5.6: **NOT authorised** (each its own go)
-- [ ] Slices 5.3–5.6: **NOT authorised** (each needs its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
 - **S5G-7 list extension (the Principal, 2026-12-03, "Add 2 record types"):** `Application/Import/Ports/StoredRowIntent` and `Ports/RowResultRecord`, the port's answers (precedent `ImportRunRecord`).
@@ -775,7 +776,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **Session A / the Principal:** the independent read-only review of slice 5.3 (worktree `fb9854db1`, evidence 31), then the Principal's decision. Slice 5.4 is not authorised.
+1. **Session A / the Principal:** the short independent verification of the D-501 follow-up (worktree `4464c1678`, evidence 32), then the Principal closes slice 5.3. Slice 5.4 is not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
