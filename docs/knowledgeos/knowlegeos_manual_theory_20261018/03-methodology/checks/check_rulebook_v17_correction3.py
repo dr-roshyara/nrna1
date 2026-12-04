@@ -18,7 +18,7 @@ ccc = line("| `claim_copies_check.py` |"); marks = line("| Status marks (v1.7) |
 dl14 = next((l for l in dep.splitlines() if l.startswith("- **L-14/T-18**")), ""); dl23 = next((l for l in dep.splitlines() if l.startswith("- **L-23**")), "")
 ital = next((l for l in dep.splitlines() if l.startswith("*Not rule text")), "")
 T = {
- "ND-1": (r0736, ["an exception to §7's first bullet for sources on an excluded list only", "§7 otherwise stands"], []),
+ "ND-1": (r0736, ["an exception to §7's first bullet's allowed-list clause only", "the rest of §7"], []),  # superseded by verification 3 NV-1 (d7945c558; decision 12:16:03Z)
  "ND-2": (home, ["except where §6.5's change record requires before and after"], []),
  "ND-3": (sev, ["without A6, as it stood before v1.7's synchronisation"], ["follows `REVIEWER-INSTRUCTIONS.md` as it stands"]),
  "ND-4": (sev + sev10, ["is a condition of A6's activation (decided 2026-12-04T11:43:59Z)"], ["which requires its test", "reported to the Principal"]),
@@ -31,7 +31,7 @@ T = {
  "ND-10": (stat, ["`6b206a2c0`: not yet passing", "RULEBOOK-v1.7-VERIFICATION-2.md"], []),
  "D-L14": (dl14, [".4 (open questions) is reviewed as section text like .2", "arguably the better one"], [".4 is commentary", "judged this the better text"]),
  "D-L23": (dl23, ["`CONSOLIDATION-BRIEF-TEMPLATE.md`", "at synchronisation"], []),
- "O-a": (dep, ["(proposed A7)", "A7's date", "the Principal decides"], []),
+ "O-a": (dep, ["\"proposed A7\"", "A7's date", "the Principal decides"], []),  # superseded by verification 3 NV-5 (d7945c558; decision 12:16:03Z)
  "O-b": (ital, ["approval record"], ["moves to the correction record"]),
 }
 fails = []
