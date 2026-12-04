@@ -1,6 +1,6 @@
 # Consolidation brief template (fixed; maintained by the Governance Engineer)
 
-*Applies under Rulebook v1.6 (approved 2026-12-03T11:33:15Z; from its activation, first span S0685); rulebook section numbers unchanged; reviewer duties per the synchronised `REVIEWER-INSTRUCTIONS.md`.*
+*Applies under Rulebook v1.7 (approved 2026-12-04T12:26:51Z, synchronised under the decision 2026-12-04T16:50:09Z; from its activation, first span S0724; until then Rulebook v1.6 governs); rulebook section numbers unchanged; reviewer duties per the synchronised `REVIEWER-INSTRUCTIONS.md`.*
 
 | Field | Value |
 |---|---|
@@ -27,10 +27,11 @@
 ### 1.2 Before any reviewer starts
 
 1. Fill in `SCOPE.md` (§2), copy `REVIEWER-NOTE.md` (§3), write each commission (§4) and the integration commission (§5).
-   Check every brief against `03-methodology/RULEBOOK-v1.6.md` (in force from its activation; v1.5 and the former index are history) and cite it in `SCOPE.md`.
+   Check every brief against `03-methodology/RULEBOOK-v1.7.md` (in force from its activation; v1.6, v1.5 and the former index are history from then) and cite it in `SCOPE.md`.
 2. Check the **coverage plan** (§2.6): every section in scope is read in full by at least one named reviewer. If one reviewer cannot cover a long chapter, plan a split commission now, not after the review (S0200: Ch. 8, about 4,100 lines, was read in full by neither A nor B, and needed reviewer C).
 3. Commit the briefs with a neutral subject, and report the commit to the Principal for the Governance Engineer.
-   **Settlement plan** (Rulebook v1.6 §6.5 control 2): name one **settlement verifier per stage-2 Part** in your settlement plan. The Governance Engineer commissions each from §7, confirms its access and evidence, and never verifies itself.
+   **Settlement plan** (Rulebook v1.7 §6.5 control 2; one verifier per settlement, on Sonnet, the Principal's decision 2026-12-04T14:48:21Z): name one **settlement verifier per stage-2 Part**, run on Sonnet, in your settlement plan; there is no second verifier, and what the verifier does not accept goes to the Principal. The Governance Engineer commissions each from §7, confirms its access and evidence, and never verifies itself.
+   **SETTLEMENT pointers** (Rulebook v1.7 §4, one home per claim; C-01, V17-08): `SETTLEMENT.md` §1 and §3 point to claims by ID and § and do not restate their wording; a correction is made in the home, and the copies follow it.
 4. **Test consolidation** (every second): reviewers start only after the Governance Engineer has seen the briefs (the Governance Engineer prepares the copy anyway). **Other consolidations:** reviewers may start at once; the Governance Engineer checks the briefs afterwards, and any defect found is corrected in the next brief.
 
 ### 1.3 The Governance Engineer's check of a brief
@@ -200,6 +201,7 @@ Nothing outside your sections is in scope; note out-of-scope observations as one
 | 2026-11-03 | §1.2 item 1: briefs checked against and citing `WORKING-INSTRUCTIONS-IN-FORCE.md` | Principal, 2026-11-03 ("approve", the index of working instructions) |
 | 2026-12-02 | §1.2 item 1: briefs checked against `RULEBOOK-v1.5.md`; the index is history | Rulebook v1.5 approval, decision record 2026-12-01T22:57:21Z |
 | 2026-12-03 | Rulebook v1.6 synchronisation (T-1 to T-9 of `RULEBOOK-v1.6-SYNC-CHANGE-MATRIX.tsv`): status line and §1.2 item 1 to `RULEBOOK-v1.6.md`; one settlement verifier per stage-2 Part (§1.2); commission tasks 7–8 and the columns found under and class; integration tasks 9–11 (coverage dispositions, first coding, developments) and their tables; the X-2 and X-3 tasks gone with the reviewer instructions; new §7 settlement-verifier commission | Rulebook v1.6 approval and synchronisation authorisation, decision record 2026-12-03T11:33:15Z |
+| 2026-12-04 | Rulebook v1.7 synchronisation: status line and §1.2 item 1 to `RULEBOOK-v1.7.md`; the settlement plan names one verifier per stage-2 Part, on Sonnet, no second verifier (§1.2); SETTLEMENT §1 and §3 point to claims by ID (C-01, V17-08; whether this template is their home is L-23, put to the Principal with the synchronisation result); §7 under v1.7, the verifier on Sonnet with exact wording that passes the line and quote checks | the Principal's decisions 2026-12-04T12:26:51Z (approval, item 4), 14:48:21Z (one verifier) and 16:50:09Z (synchronisation go) |
 
 ---
 
@@ -208,7 +210,7 @@ Nothing outside your sections is in scope; note out-of-scope observations as one
 ```markdown
 # Consolidation <Sfirst>–<Slast>: settlement verifier, <stage-2 Part or settlement position> (commission)
 
-*<date>. Rulebook v1.6 §6.5 control 2. Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md`, section Settlement verification. Commissioned by the Governance Engineer, who confirms your access and evidence and does not verify.*
+*<date>. Rulebook v1.7 §6.5 control 2: you are the only verifier of this position, run on Sonnet; there is no second verifier, and what you do not accept goes to the Principal with your exact wording, which must pass the line and quote checks. Instruction: `03-methodology/REVIEWER-INSTRUCTIONS.md`, section Settlement verification. Commissioned by the Governance Engineer, who confirms your access and evidence and does not verify.*
 
 ## Independence
 You are not the editor, not the author of any wording you verify, and not a reviewer of the scope being settled. If any of these is not true, say so and stop.
