@@ -22,9 +22,19 @@ if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
 W = pathlib.Path(__file__).resolve().parents[2]
 T = W / 'tmp' / 'tools'
 a = sys.argv[1:]
-opt = {k: a[a.index(k) + 1] for k in ('--section', '--sources', '--out') if k in a}
+# V17-16 (decision 2026-12-04T08:02:21Z): refuse unreadable arguments before any control runs or anything is written.
+opt, i = {}, 0
+while i < len(a):
+    if a[i] in ('--section', '--sources', '--out') and a[i] not in opt and i + 1 < len(a):
+        opt[a[i]] = a[i + 1]; i += 2
+    else:
+        sys.exit(f'window_checks: unexpected argument {a[i]!r} (an option given twice, without a value, or a stray '
+                 f'argument; a source list is one argument, comma-separated: --sources S0719,S0720)')
+if not re.fullmatch(r'S\d{4}(,S\d{4})*', opt.get('--sources', '')):
+    sys.exit(f'window_checks: --sources must be one argument of the form S0000,S0000,... (got '
+             f'{opt.get("--sources", "nothing")!r})')
 sec, out = opt['--section'], pathlib.Path(opt['--out'])
-sources = [s for s in opt.get('--sources', '').split(',') if s]
+sources = opt['--sources'].split(',')
 secfile = sorted(glob.glob(str(W / f'06-theory/manuscript/chapter_*/{sec}-*.md')))
 assert len(secfile) == 1, f'section file for {sec}: {secfile}'
 secfile = secfile[0]
