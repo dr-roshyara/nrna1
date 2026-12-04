@@ -21,3 +21,7 @@
 **Gate counts reconciled (W1-18; added at settlement).** "16 of 25" (this file; W10) counts sources read in order since S0684 to the end of C197. The step-2 brief's "19 of 25 at generation" (generated 2026-12-03T19:13:51Z) also counts S0712, S0713 and S0715, read under W9 for C198 before the brief was generated. Both are correct for their moment; after C198, 21 of 25.
 
 **STAGE-EVENTS order (W1 appendix E; added at settlement).** The row `recheck` stamped 19:08:39Z follows the `check` row stamped 19:08:56Z because the recheck was logged after the checks were rerun; the rows are kept as written.
+
+## Consolidation S0685–S0723, stage 2 Part 4 (2026-12-04; annotation, the window record not otherwise changed)
+
+- Findings applied to §8.191: I-24 (L1: "within D"), E-12 from Part 2 (L39, L42, L46: current authority, CE*'s value, in place of "standing"). Administration moved out of the section (I-13), verbatim as it stood: L3 "the highest containment of each in an earlier source is under 2% (`SOURCE-SIMILARITY.tsv`, row C197)".

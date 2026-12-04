@@ -16,3 +16,7 @@
 - **Open record question for the Principal (from C194):** §8.188's status line, index row 203 and map line 362 still read as pending verification after the C194 commit (`171017865`).
 - **Line count corrected (recorded):** W10 gives S0695 as 1,310 lines and the window as 3,528, from `wc -l`, which counts newline characters; S0695's last line (L1311) has no final newline, so the file has 1,311 lines and the window 3,529. Nothing else depends on the count.
 - **Settlement (W1-16, W1-03):** W1-03 is high by the reviewer; under the other reading of the A6 boundary it is normal (an Across omission with no claim relying on it). Recorded for the Principal; A6 not adopted.
+
+## Consolidation S0685–S0723, stage 2 Part 4 (2026-12-04; annotation, the window record not otherwise changed)
+
+- Findings applied to §8.189: I-01 (L51, L54), I-13 (L3, L23, L28, L39, L61), I-14 (L19, L57: the textbook named by role, A7), I-19 (L27, L28), I-21 (L21, L23), I-25 (L1, L12, L38, L46, L65); L23 and L28 by R3; item 8 (L27, L32: CON-0098 provisional). Completed at the Principal's decision 2026-12-04T16:17:56Z (verifier Part 4, §5). Administration moved out of the section (I-13), verbatim as it stood: L3 "(difflib: 804 of 804 lines identical)"; L23 "(shared 5-token text 0.8%, `SOURCE-SIMILARITY.tsv`)"; L28 "(0.8% shared text)"; L39 "Compared with S0693 by difflib, 804 of 804 lines identical" and "The similarity tool records 57.0% containment of S0695 in S0693"; L61 "as narrowed at C43" (now "as narrowed there", §8.35 C4 (i-a)).
