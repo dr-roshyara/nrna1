@@ -23,6 +23,9 @@ use App\Contexts\Organisation\Application\Import\Ports\StoredSubmission;
 use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Application\People\IssuePersonReferenceHandler;
 use App\Contexts\Organisation\Application\People\PersonCommandOutcome;
+use App\Contexts\Organisation\Application\People\PersonCommandResult;
+use App\Contexts\Organisation\Infrastructure\Import\MembershipAttestedMembershipRecorder;
+use Illuminate\Container\Container;
 use App\Contexts\Organisation\Application\People\RecordPerson;
 use App\Contexts\Organisation\Application\People\RecordPersonHandler;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
@@ -84,6 +87,19 @@ final class ImportRowExecutorTest extends TestCase
         $this->people = new InMemoryPersonRecordRepository();
         $this->references = new FakePersonReferences();
         $this->entries = new SequencePersonEntryGenerator();
+        // C2 (R51-5, mutants M6/M12): S-3, Identity and S-4 are never called inside ImportLock::protect
+        $lock = $this->lock;
+        $this->people->beforeSave = static function () use ($lock): void {
+            if ($lock->inside) {
+                throw new \LogicException('S-3 was called inside ImportLock::protect (R51-5)');
+            }
+        };
+        $this->references->onCall = static function () use ($lock): void {
+            if ($lock->inside) {
+                throw new \LogicException('Identity was called inside ImportLock::protect (R51-5)');
+            }
+        };
+        $this->recorder->lock = $lock;
     }
 
     private static function org(): TenantId
@@ -112,9 +128,9 @@ final class ImportRowExecutorTest extends TestCase
         return new StoredSubmission($p, self::FP_P, ValidationSnapshot::of('snap-001', $p, self::FP_P, RegisterValidation::validate($p, [])), self::FP_V);
     }
 
-    private static function cited(): AttestedPart
+    private static function cited(string $resolution = 'res-a'): AttestedPart
     {
-        return AttestedPart::of('res-a', 'p-att', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01', RegisterValidation::VERSION,
+        return AttestedPart::of($resolution, 'p-att', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01', RegisterValidation::VERSION,
             CalendarDate::of(2026, 11, 20), CalendarDate::of(2026, 11, 21));
     }
 
@@ -127,9 +143,10 @@ final class ImportRowExecutorTest extends TestCase
     }
 
     /** @return array{state: RunState, ended: bool} */
-    private function exec(?CalendarDate $today = null, string $run = self::RUN, ?StoredSubmission $stored = null, string $package = self::PKG): array
+    private function exec(?CalendarDate $today = null, string $run = self::RUN, ?StoredSubmission $stored = null, string $package = self::PKG,
+        ?AttestedPart $cited = null): array
     {
-        return $this->executor()->execute(self::lease($package), $run, $stored ?? self::stored(), self::cited(),
+        return $this->executor()->execute(self::lease($package), $run, $stored ?? self::stored(), $cited ?? self::cited(),
             ActorId::fromString('importer-1'), $today ?? CalendarDate::of(2026, 12, 3));
     }
 
@@ -657,6 +674,7 @@ final class ImportRowExecutorTest extends TestCase
         } catch (\RuntimeException) {
         }
         self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'no intent was frozen');
+        self::assertSame('unexpected-exception', $this->runStore->ends[0][2] ?? null, 'R53-1: not an own-store failure');
 
         $this->exec(run: 'run-2');
 
@@ -694,6 +712,158 @@ final class ImportRowExecutorTest extends TestCase
         self::assertSame(1, $this->recorder->appends['r-001']);
     }
 
+    // ---- D-501 follow-up: C1 (R53-1) and C2 (R53-2) -----------------------------------------------------------------
+
+    /** C1: a Domain refusal while the intent is built (here a padded citation) is the executor's own code, not the store. */
+    public function test_a_failure_building_the_intent_is_unexpected_not_own_store_c1(): void
+    {
+        try {
+            $this->exec(cited: self::cited('res-a '));
+            self::fail('the RowIntent refusal must propagate');
+        } catch (\InvalidArgumentException) {
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'unexpected-exception']], $this->runStore->ends);
+        self::assertNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'nothing was frozen');
+    }
+
+    /** M1 / S5R-13 family: an S-3 `invalid-input` at step a fails the run `integrity` (a kept intent bypasses re-validation). */
+    public function test_an_s3_invalid_input_at_step_a_fails_the_run_integrity_m1(): void
+    {
+        $this->exec();
+        $this->rows->forgetResult('r-001');                     // a kept intent, no result (window d)
+        $p = RegisterPackage::submit(self::PKG, '2026-11-01',
+            new PackageRow('r-001', 'M 0001', 'Ada Example', '2020-01-15', '2027-01-14', 'ada@synthetic-pilot.test'),
+            new PackageRow('r-002', 'M-0002', 'Bob Example', '2021-06-01', null, null),
+            new PackageRow('r-003', null, null, '2021-06-01', null, null));
+        $tampered = new StoredSubmission($p, self::FP_P, self::stored()->snapshot, self::FP_V);   // a member number S-3 refuses
+
+        $result = $this->exec(run: 'run-2', stored: $tampered);
+
+        self::assertSame(RunState::Failed, $result['state']);
+        self::assertSame(['run-2', 'failed', 'integrity'], $this->runStore->ends[1]);
+    }
+
+    /** M2 / M10 (disclosed reading 1): the person-answer contract checks, through the extracted decision. */
+    public function test_a_person_answer_without_e_or_r_is_integrity_m2_m10(): void
+    {
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_A, PersonCommandResult::of(PersonCommandOutcome::Recorded), true),
+            '`recorded` with no E and no R');
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_A, PersonCommandResult::of(PersonCommandOutcome::RecordedReferencePending), true),
+            'a recorded person with no E');
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_A, PersonCommandResult::of(PersonCommandOutcome::AlreadyRecorded), true),
+            '`already-recorded` with no E');
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_B, PersonCommandResult::of(PersonCommandOutcome::Issued), false),
+            '`issued` with no R');
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_B, PersonCommandResult::of(PersonCommandOutcome::AlreadyIssued), false),
+            '`already-issued` with no R');
+        self::assertSame('wait:person-store-unavailable', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_A, PersonCommandResult::of(PersonCommandOutcome::StoreUnavailable), true));
+        self::assertSame('fail:integrity', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_B, PersonCommandResult::of(PersonCommandOutcome::NoSuchRecord), false));
+        self::assertSame('fail:unlisted-answer', ImportRowExecutor::personDecision(ImportRowExecutor::STEP_A, PersonCommandResult::of(PersonCommandOutcome::Set), true));
+    }
+
+    /** M3: a lost compare-and-set on the release fails the run `integrity`, and nothing is written. */
+    public function test_a_lost_release_cas_fails_the_run_integrity_m3(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('not_authorised', 'part-not-yet-in-effect')]];
+        $this->rows->releaseCas = false;
+
+        $this->exec();
+
+        self::assertSame([[self::RUN, 'failed', 'integrity']], $this->runStore->ends);
+        self::assertSame([], $this->latest());
+    }
+
+    /** M9 (F12-1): a waiting result at step a carries no intent, even while the row has a kept intent. */
+    public function test_a_step_a_result_carries_no_intent_even_with_a_kept_intent_m9(): void
+    {
+        $this->exec();
+        $this->rows->forgetResult('r-001');
+        $this->people->unavailable = true;
+
+        $this->exec(run: 'run-2');
+
+        $r = $this->rows->latestByRow()['r-001'];
+        self::assertSame('person-store-unavailable', $r->result->value);
+        self::assertNull($r->intent, 'no intent_id at step a (F12-1)');
+        self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the kept intent stays');
+    }
+
+    /** M13 (F12-6 (a)): an `end(failed)` that loses its compare-and-set → the ORIGINAL propagates. */
+    public function test_an_end_failed_losing_its_cas_propagates_the_original_m13(): void
+    {
+        $crash = new \RuntimeException('S-4 blew up');
+        $this->recorder->script = ['r-001' => [$crash]];
+        $this->runStore->cas = false;
+
+        try {
+            $this->exec();
+            self::fail('the original must propagate');
+        } catch (\RuntimeException $e) {
+            self::assertSame($crash, $e);
+        }
+    }
+
+    /** F11-6 (F14-1): the final end throws otherwise, and the ONE `end(failed, own-store-failure)` then loses its CAS. */
+    public function test_the_final_end_failing_then_the_second_end_losing_its_cas_propagates_the_original(): void
+    {
+        $original = new \RuntimeException('run row unwritable');
+        $this->runStore->throwOnEnd = [$original];
+        $this->runStore->cas = false;
+
+        try {
+            $this->exec();
+            self::fail('the original must propagate');
+        } catch (\RuntimeException $e) {
+            self::assertSame($original, $e);
+        }
+        self::assertSame(2, $this->runStore->endCalls, 'exactly one second attempt');
+    }
+
+    /** F11-6 (F14-1): the final end throws otherwise, and the second end loses the lock → a new ImportLockLost. */
+    public function test_the_final_end_failing_then_the_second_end_losing_the_lock_is_a_new_import_lock_lost(): void
+    {
+        $original = new \RuntimeException('run row unwritable');
+        $this->runStore->throwOnEnd = [$original, new ImportLockLost('lost on the second end (test double)')];
+
+        try {
+            $this->exec();
+            self::fail('ImportLockLost expected');
+        } catch (ImportLockLost $e) {
+            self::assertSame($original, $e->getPrevious());
+            self::assertStringContainsString('lost on the second end', $e->getMessage());
+        }
+    }
+
+    /** F11-6 (F14-1): the final end throws otherwise, and the second end throws otherwise → ImportRunEndFailed with both. */
+    public function test_the_final_end_failing_then_the_second_end_failing_is_import_run_end_failed(): void
+    {
+        $original = new \RuntimeException('run row unwritable');
+        $secondary = new \RuntimeException('still unwritable');
+        $this->runStore->throwOnEnd = [$original, $secondary];
+
+        try {
+            $this->exec();
+            self::fail('ImportRunEndFailed expected');
+        } catch (ImportRunEndFailed $e) {
+            self::assertSame($original, $e->getPrevious());
+            self::assertSame($secondary, $e->endFailure);
+        }
+    }
+
+    /** R53-4: the REAL adapter's fingerprint of the provisional intent equals that of the frozen one (D-498 (2)). */
+    public function test_the_real_adapters_fingerprint_ignores_the_recorder_fingerprint_r53_4(): void
+    {
+        $this->exec();
+        $frozen = $this->rows->keptIntent(self::org(), self::PKG, 'r-001')?->intent ?? self::fail('a kept intent');
+        $fields = get_object_vars($frozen);
+        $fields['recorderFingerprint'] = ImportRowExecutor::PROVISIONAL_FINGERPRINT;
+        $provisional = RowIntent::of(...array_values($fields));
+        $real = new MembershipAttestedMembershipRecorder(new Container());
+
+        self::assertSame($real->fingerprintOf(self::org(), $provisional), $real->fingerprintOf(self::org(), $frozen));
+    }
+
     // ---- D-498 (3): seeded property-based state-machine runs ---------------------------------------------------------
 
     /** @return iterable<string, array{int}> */
@@ -708,24 +878,42 @@ final class ImportRowExecutorTest extends TestCase
     public function test_random_runs_keep_every_invariant(int $seed): void
     {
         mt_srand($seed);
-        $answers = static fn (): mixed => match (mt_rand(0, 9)) {
+        $answers = static fn (): mixed => match (mt_rand(0, 11)) {
             0 => RecorderAnswer::refused('not_authorised', 'part-not-yet-in-effect'),
             1 => RecorderAnswer::refused('authority_undetermined', 'boundary-not-closed'),
             2 => RecorderAnswer::refused('concurrent_modification', null),
             3 => self::transient('40P01'),
             4 => new \RuntimeException('crash'),
             5 => 'crash-after-append',
+            6 => RecorderAnswer::refused('idempotency_key_conflict', null),     // a run-failing (`fail:`) answer
             default => null,                                   // S-4's own behaviour
         };
-        for ($runNo = 1; $runNo <= 6; $runNo++) {
-            $this->people->unavailable = mt_rand(0, 9) === 0;
-            $this->references->unavailable = mt_rand(0, 9) === 0;
+        // C3 (R53-3): the first three runs FORCE each fault family, so each invariant is exercised on every seed
+        $exercised = ['lock-lost' => 0, 'fail-answer' => 0, 'store-fault' => 0];
+        for ($runNo = 1; $runNo <= 8; $runNo++) {
+            $mode = [1 => 'store-fault', 2 => 'fail-answer', 3 => 'lose-lock'][$runNo] ?? 'random';
+            $this->people->unavailable = $mode === 'random' && mt_rand(0, 9) === 0;
+            $this->references->unavailable = $mode === 'random' && mt_rand(0, 9) === 0;
             $this->recorder->script = ['r-001' => [$answers()], 'r-002' => [$answers()]];
-            $this->lock->loseOnProof = mt_rand(0, 19) === 0;
+            if ($mode === 'store-fault') {
+                $this->recorder->script = [];                      // S-4's own behaviour, so a result write is reached and fails
+            }
+            if ($mode === 'fail-answer') {
+                $this->recorder->script = ['r-001' => [RecorderAnswer::refused('idempotency_key_conflict', null)], 'r-002' => [RecorderAnswer::refused('idempotency_key_conflict', null)]];
+            }
+            $this->rows->failAppend = $mode === 'store-fault' || ($mode === 'random' && mt_rand(0, 19) === 0) ? new \RuntimeException('result write failed') : null;
+            $this->lock->loseOnNthProtect = $mode === 'lose-lock' ? 1 : ($mode === 'random' && mt_rand(0, 9) === 0 ? mt_rand(1, 4) : 0);
+            $this->lock->protects = 0;
             $endsBefore = count($this->runStore->ends);
             $finalBefore = array_filter($this->rows->latestByRow(), static fn (RowResultRecord $r) => $r->isFinal());
-            $resultsBefore = $this->rows->results;
-            $releasesBefore = $this->rows->releases;
+            $keptBefore = $this->rows->keptIntents(self::org(), self::PKG);
+            $resultsBefore = count($this->rows->results);
+            $this->rows->releasedRows = [];
+            $this->rows->redundantFreezes = 0;
+            $this->recorder->releasingRefusals = [];
+            $this->recorder->failingAnswers = 0;
+            $this->recorder->callsByRow = [];
+            $faultsBefore = $this->rows->appendFaults;
             $lockLost = false;
             try {
                 $this->exec(CalendarDate::of(2026, 12, 2 + $runNo), "run-{$runNo}");
@@ -733,29 +921,46 @@ final class ImportRowExecutorTest extends TestCase
                 $lockLost = true;
             } catch (\Throwable) {
             }
+            $exercised['lock-lost'] += $lockLost ? 1 : 0;
+            $exercised['fail-answer'] += $this->recorder->failingAnswers;
+            $exercised['store-fault'] += $this->rows->appendFaults - $faultsBefore;
+            $where = "seed {$seed} run {$runNo} ({$mode})";
 
-            // at most one kept intent per row, and S-4 never appends twice for a row
-            foreach (['r-001', 'r-002'] as $row) {
-                self::assertLessThanOrEqual(1, $this->rows->keptCount($row), "seed {$seed} run {$runNo}: one kept intent");
-                self::assertLessThanOrEqual(1, $this->recorder->appends[$row] ?? 0, "seed {$seed} run {$runNo}: one append");
+            // the executor never freezes over a kept intent (a kept intent governs, S5V-3) — the double would hide it
+            self::assertSame(0, $this->rows->redundantFreezes, "{$where}: froze over a kept intent");
+            // a kept intent from before the run is resent unchanged: it is still kept, or released together with a result
+            foreach ($keptBefore as $kept) {
+                $now = $this->rows->keptIntent(self::org(), self::PKG, $kept->row);
+                self::assertTrue($now === null || $now->intentId === $kept->intentId, "{$where}: kept intent of {$kept->row} replaced");
             }
-            // a final row is never re-judged
+            // a final row is never re-judged, and S-4 is never called for it
             foreach ($finalBefore as $row => $record) {
-                self::assertSame($record->seq, $this->rows->latestByRow()[$row]->seq, "seed {$seed} run {$runNo}: final row {$row} re-judged");
+                self::assertSame($record->seq, $this->rows->latestByRow()[$row]->seq, "{$where}: final row {$row} re-judged");
+                self::assertArrayNotHasKey($row, $this->recorder->callsByRow, "{$where}: S-4 called for final row {$row}");
             }
-            // an exception never releases an intent: every new release is paired with a refusal answer of this run
-            self::assertSame(count($this->rows->releases) - count($releasesBefore), $this->recorder->refusalsAnswered, "seed {$seed}: releases");
-            // a lost lock never ends a run; otherwise at most one successful end, in an allowed state
+            // only a row-result S-4 refusal of THIS run releases (never an exception, never a `fail:` answer)
+            foreach ($this->rows->releasedRows as $row) {
+                self::assertContains($row, $this->recorder->releasingRefusals, "{$where}: {$row} released without a releasing refusal");
+            }
+            // a lost lock never ends a run; otherwise exactly one end, in an allowed state
             $newEnds = array_slice($this->runStore->ends, $endsBefore);
             if ($lockLost) {
-                self::assertSame([], $newEnds, "seed {$seed} run {$runNo}: no end after a lost lock");
+                self::assertSame([], $newEnds, "{$where}: no end after a lost lock");
             } else {
-                self::assertCount(1, $newEnds, "seed {$seed} run {$runNo}: exactly one end");
-                self::assertContains($newEnds[0][1], ['completed', 'completed-with-waiting', 'failed'], "seed {$seed} run {$runNo}");
+                self::assertCount(1, $newEnds, "{$where}: exactly one end");
+                self::assertContains($newEnds[0][1], ['completed', 'completed-with-waiting', 'failed'], $where);
             }
-            self::assertGreaterThanOrEqual(count($resultsBefore), count($this->rows->results), 'results are append-only');
-            $this->recorder->refusalsAnswered = 0;
-            $this->lock->loseOnProof = false;
+            self::assertGreaterThanOrEqual($resultsBefore, count($this->rows->results), "{$where}: results are append-only");
+            // structural sanity (guaranteed by the doubles themselves, disclosed in evidence 32 — not executor evidence)
+            foreach (['r-001', 'r-002'] as $row) {
+                self::assertLessThanOrEqual(1, $this->rows->keptCount($row));
+                self::assertLessThanOrEqual(1, $this->recorder->appends[$row] ?? 0);
+            }
+        }
+        $this->rows->failAppend = null;
+        $this->lock->loseOnNthProtect = 0;
+        foreach ($exercised as $family => $count) {
+            self::assertGreaterThan(0, $count, "seed {$seed}: the {$family} path was never exercised");
         }
         // a final eventual run with every fault off completes
         $this->people->unavailable = $this->references->unavailable = false;
@@ -775,6 +980,9 @@ final class ExecLock implements ImportLock
     public bool $inside = false;
     public bool $loseOnProof = false;
     public bool $loseOnEnd = false;
+    /** C3: lose the lock on the Nth protect of a run (0 = never); `protects` is reset by the test per run */
+    public int $loseOnNthProtect = 0;
+    public int $protects = 0;
     /** @var list<string> */
     public array $log = [];
 
@@ -787,6 +995,9 @@ final class ExecLock implements ImportLock
     {
         if ($this->inside) {
             throw new \LogicException('protect never nests');
+        }
+        if ($this->loseOnNthProtect > 0 && ++$this->protects === $this->loseOnNthProtect) {
+            throw new ImportLockLost("lost on protect #{$this->protects} (test double)");
         }
         $f = new \ReflectionFunction($operation);
         if ($f->getClosureThis() === null && $f->getStaticVariables() === []) {         // the executor's no-op lock proof
@@ -830,8 +1041,11 @@ final class ExecRunStore implements ImportRunStore
         return 'run-x';
     }
 
+    public int $endCalls = 0;
+
     public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
+        $this->endCalls++;
         if ($this->throwOnEnd !== []) {
             throw array_shift($this->throwOnEnd);
         }
@@ -861,6 +1075,13 @@ final class ExecRowStore implements ImportRowStore
     public int $writesOutsideProtect = 0;
     public ?\Throwable $failAppend = null;
     public ?\Throwable $failRead = null;
+    /** C2 (M3): false → releaseWithResult loses its compare-and-set */
+    public bool $releaseCas = true;
+    /** C3: freezes attempted while the row already had a kept intent (the executor must use the kept one) */
+    public int $redundantFreezes = 0;
+    /** @var list<string> rows released (reset by the test per run) */
+    public array $releasedRows = [];
+    public int $appendFaults = 0;
     private int $next = 0;
 
     public function __construct(private readonly ExecLock $lock)
@@ -897,6 +1118,8 @@ final class ExecRowStore implements ImportRowStore
         $this->write();
         $kept = $this->keptIntent($organisation, $package, $row);
         if ($kept !== null) {
+            $this->redundantFreezes++;
+
             return $kept;
         }
         $stored = new StoredRowIntent('intent-' . ++$this->next, $row, $run, $intent, false);
@@ -909,6 +1132,9 @@ final class ExecRowStore implements ImportRowStore
         RowResult|RowWaitingReason $result, ?string $reason, ?string $entry): bool
     {
         $this->write();
+        if (!$this->releaseCas) {
+            return false;
+        }
         foreach ($this->intents as $k => $i) {
             if ($i->intentId === $intentId && !$i->released) {
                 $before = [$this->intents, $this->results, $this->releases];
@@ -920,6 +1146,7 @@ final class ExecRowStore implements ImportRowStore
                     [$this->intents, $this->results, $this->releases] = $before;   // both or neither
                     throw $e;
                 }
+                $this->releasedRows[] = $row;
 
                 return true;
             }
@@ -933,6 +1160,7 @@ final class ExecRowStore implements ImportRowStore
     {
         $this->write();
         if ($this->failAppend !== null) {
+            $this->appendFaults++;
             throw $this->failAppend;
         }
         $seq = 1 + max([0, ...array_map(static fn (RowResultRecord $r) => $r->row === $row ? $r->seq : 0, $this->results)]);
@@ -1014,6 +1242,21 @@ final class ExecRecorder implements AttestedMembershipRecorder
     /** @var array<string, string> memberIdIfNew → row (set by the test from ImportIdentifiers) */
     public array $rowByMember = [];
     public ?\Throwable $failFingerprint = null;
+    /** C2 (M6): S-4 must never be called inside ImportLock::protect */
+    public ?ExecLock $lock = null;
+    /** @var list<string> rows answered this run with a refusal whose decision is a row result (final or waiting) */
+    public array $releasingRefusals = [];
+    public int $failingAnswers = 0;
+    /** @var array<string, int> */
+    public array $callsByRow = [];
+
+    private function noteRefusal(string $row, RecorderAnswer $answer): void
+    {
+        $decision = $answer->domainRefusal() !== null
+            ? ImportRowExecutor::decision(ImportRowExecutor::S4_DOMAIN, $answer->domainRefusal())
+            : ImportRowExecutor::decision(ImportRowExecutor::S4_APPLICATION, (string) $answer->applicationRefusal(), $answer->authorityReason());
+        str_starts_with($decision, 'fail:') ? $this->failingAnswers++ : $this->releasingRefusals[] = $row;
+    }
 
     public function fingerprintOf(TenantId $organisation, RowIntent $intent): string
     {
@@ -1030,14 +1273,21 @@ final class ExecRecorder implements AttestedMembershipRecorder
 
     public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
     {
+        if ($this->lock?->inside === true) {
+            throw new \LogicException('S-4 was called inside ImportLock::protect (R51-5)');
+        }
         $row = $this->rowByMember[$intent->memberIdIfNew] ?? throw new \LogicException('an intent for an unknown row (test double)');
         $this->calls[] = $row;
+        $this->callsByRow[$row] = ($this->callsByRow[$row] ?? 0) + 1;
         $scripted = isset($this->script[$row]) && $this->script[$row] !== [] ? array_shift($this->script[$row]) : null;
         if ($scripted instanceof \Throwable) {
             throw $scripted;
         }
         if ($scripted instanceof RecorderAnswer) {
             $this->refusalsAnswered++;
+            if (!$scripted->isAppended()) {
+                $this->noteRefusal($row, $scripted);
+            }
 
             return $scripted;
         }
@@ -1046,8 +1296,10 @@ final class ExecRecorder implements AttestedMembershipRecorder
                 return RecorderAnswer::appended();                         // the ORIGINAL append (S5R-12)
             }
             $this->refusalsAnswered++;
+            $answer = RecorderAnswer::refusedByDomain('membership_already_recorded');
+            $this->noteRefusal($row, $answer);
 
-            return RecorderAnswer::refusedByDomain('membership_already_recorded');
+            return $answer;
         }
         $this->keys[$row] = $intent->idempotencyKey;
         $this->appends[$row] = ($this->appends[$row] ?? 0) + 1;

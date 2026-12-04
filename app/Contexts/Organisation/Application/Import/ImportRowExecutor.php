@@ -151,6 +151,29 @@ final class ImportRowExecutor
     }
 
     /**
+     * The decision for an S-3 answer at step a (`$needsEntry`) or b, with the contract checks of evidence 31 §B reading 1
+     * (D-501 (2), mutants M2/M10): `already-recorded` with no R → `issue-reference`; a person answer that continues or
+     * issues with no E, or that continues with no R → `fail:integrity`.
+     *
+     * @param array<string, string> $table `STEP_A` or `STEP_B`
+     */
+    public static function personDecision(array $table, PersonCommandResult $result, bool $needsEntry): string
+    {
+        $decision = self::decision($table, $result->outcome->value);
+        if ($decision === 'continue' && $result->outcome === PersonCommandOutcome::AlreadyRecorded && $result->personRef === null) {
+            $decision = 'issue-reference';
+        }
+        if (in_array($decision, ['continue', 'issue-reference'], true) && $needsEntry && $result->entry === null) {
+            return 'fail:' . RunFailureReason::Integrity->value;
+        }
+        if ($decision === 'continue' && $result->personRef === null) {
+            return 'fail:' . RunFailureReason::Integrity->value;
+        }
+
+        return $decision;
+    }
+
+    /**
      * Executes the run `$run`, opened `running` under `$lease` by the handover, and ends it.
      *
      * @return array{state: RunState, ended: bool} the state the run was ended as; `ended` false on a lost compare-and-set
@@ -258,18 +281,12 @@ final class ImportRowExecutor
         if ($a === null) {
             return $this->result($lease, $run, $id, RowWaitingReason::PersonStoreUnavailable, null, null, null, $fail);
         }
-        $decision = self::decision(self::STEP_A, $a->outcome->value);
-        if ($decision === 'continue' && $a->outcome === PersonCommandOutcome::AlreadyRecorded && $a->personRef === null) {
-            $decision = 'issue-reference';
-        }
+        $decision = self::personDecision(self::STEP_A, $a, true);
         if (!in_array($decision, ['continue', 'issue-reference'], true)) {
             return $this->tableResult($lease, $run, $id, $decision, $a->outcome->value, self::entry($a), null, $fail);
         }
-        $entry = self::entry($a);
-        if ($entry === null || ($decision === 'continue' && $a->personRef === null)) {
-            return RunFailureReason::Integrity;                        // a recorded person with no entry, or `recorded` with no R
-        }
-        $personRef = $a->personRef;
+        $entry = (string) self::entry($a);                             // personDecision guarantees E here
+        $personRef = $decision === 'continue' ? $a->personRef : null;
 
         // b — Identity issues R through S-3
         if ($personRef === null) {
@@ -278,19 +295,21 @@ final class ImportRowExecutor
             if ($b === null) {
                 return $this->result($lease, $run, $id, RowWaitingReason::PersonStoreUnavailable, null, $entry, null, $fail);
             }
-            $decision = self::decision(self::STEP_B, $b->outcome->value);
+            $decision = self::personDecision(self::STEP_B, $b, false);
             if ($decision !== 'continue') {
                 return $this->tableResult($lease, $run, $id, $decision, $b->outcome->value, $entry, null, $fail);
             }
-            $personRef = $b->personRef ?? null;
-            if ($personRef === null) {
-                return RunFailureReason::Integrity;                    // issued with no R
-            }
+            $personRef = (string) $b->personRef;                       // personDecision guarantees R here
         }
 
-        // c0 — the write-ahead intent: the kept one governs (S5V-3); otherwise frozen now, first writer wins
-        $intent = $kept ?? $this->write($lease, fn (): StoredRowIntent => $this->rows->freeze($o, $p, $id, $run,
-            $this->newIntent($o, $p, $ids, $row, $personRef, $cited, $importer, $today)), $fail);
+        // c0 — the write-ahead intent: the kept one governs (S5V-3); otherwise built HERE, outside the protected write,
+        // so a refusal while building it is the executor's own code (F12-4; R53-1), then frozen — first writer wins
+        if ($kept !== null) {
+            $intent = $kept;
+        } else {
+            $fresh = $this->newIntent($o, $p, $ids, $row, (string) $personRef, $cited, $importer, $today);
+            $intent = $this->write($lease, fn (): StoredRowIntent => $this->rows->freeze($o, $p, $id, $run, $fresh), $fail);
+        }
 
         // c — the stored S-4 fingerprint is asserted before EVERY send; then exactly the stored intent is sent
         if ($this->recorder->fingerprintOf($o, $intent->intent) !== $intent->intent->recorderFingerprint) {

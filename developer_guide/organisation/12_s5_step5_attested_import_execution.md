@@ -1,6 +1,6 @@
 # 12 — S-5 Step 5: attested import execution
 
-**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2** (the recorder adapter, second part of this guide) implemented test-first under D-494 and D-495 (evidence 30); independent review ACCEPT; **slice 5.2 CLOSED (D-497)**. **Slice 5.3** (the executor, third part) implemented test-first under D-500 and D-498 (evidence 31); **awaiting its independent review**. Slices 5.4–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
+**Status (2026-12-03):** plan Rev 1.4.1 approved (D-491; `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md`). **Slice 5.1** (the row store and migration 500600, this first part) implemented test-first under D-491 (evidence 28); independent review ACCEPT WITH CONDITIONS; **accepted with conditions R51-1/R51-2 (D-492)**; the test-only follow-up done (evidence 29) and independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2** (the recorder adapter, second part of this guide) implemented test-first under D-494 and D-495 (evidence 30); independent review ACCEPT; **slice 5.2 CLOSED (D-497)**. **Slice 5.3** (the executor, third part) implemented test-first under D-500 and D-498 (evidence 31); review ACCEPT WITH CONDITIONS; **accepted with conditions C1–C3 (D-501)**; follow-up done (evidence 32), awaiting its verification. Slices 5.4–5.6 are not authorised. Development and test only (D-288); no production caller (D-455).
 
 ## Purpose
 Step 5 executes the Importable rows of an attested package by recording each one through S-4. Every row is executed **write-ahead**: the full S-4 command is frozen as an **intent** before it is sent, resent verbatim until S-4 answers, and every answer is kept as an append-only **row result**. Slice 5.1 builds that memory: two tables in the organisation's own database and the port that reads and writes them. It calls nothing outside Organisation and decides no business rule.
@@ -177,6 +177,8 @@ It decides nothing about authority. Membership decides the fact, and Governance 
 ## Design decisions
 - **The tables are data** (`STEP_A`, `STEP_B`, `S4_DOMAIN`, `S4_APPLICATION`), literal and count-pinned (R52-4). `decision()` turns any unlisted string into `fail:unlisted-answer` (S5V-6).
 - **Release only with a row result (D-498 (1)).** A `final:` or `wait:` S-4 refusal releases the intent together with its result in one `protect`. A `fail:` refusal keeps the intent: the row reads `outcome-unknown` until a re-run resends it. No exception ever releases.
+- **The intent is built OUTSIDE the protected write (C1, R53-1).** A refusal while building it (a `RowIntent` value, the recorder's `fingerprintOf`) is the executor's own code → `unexpected-exception`, never `own-store-failure`. Only the `freeze` itself runs inside `protect`.
+- **`personDecision()` (D-501 extraction)** holds the person-answer contract checks (no E, no R → integrity), so they are testable although the real S-3 never produces such answers.
 - **The fingerprint (D-498 (2), R52-6).** It is computed from a provisional intent (`PROVISIONAL_FINGERPRINT`), because S-4 leaves that field out of its fingerprint. It is asserted before every send.
 - **A kept intent governs** (S5V-3), and its row is never reclassified (S5R-3).
 - **Own-store failures always fail the run;** only external calls can make a row wait (S5R-6). After an external transient error, the lock is proven again before the next external call.
@@ -206,7 +208,8 @@ $answer = $this->external(fn () => $this->recorder->record($o, $intent->intent),
 - **Never call S-3, Identity or S-4 inside `protect`,** and never write an own-store row outside it.
 - **Do not catch exceptions around the recorder or S-3 yourself:** the executor's `external()` classifies them. A swallowed exception would look like an answer.
 - **`assertSame` on an associative array compares key order too.** Sort before comparing when order is not the invariant.
+- **A test double can guarantee an invariant by itself** (R53-3): "one kept intent" and "one append" are enforced by `ExecRowStore` and `ExecRecorder`, not proven about the executor. Prove the executor's own behaviour instead, e.g. "never freezes over a kept intent", and make every fault family actually occur.
 - **The test helper must not be named `run()`** (PHPUnit's final method). I repeated this mistake from slice 5.1.
 
 ## Traceability (part 3)
-Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; evidence 31; PBDIGIT-433.
+Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; D-501; evidence 31, 32; PBDIGIT-433.
