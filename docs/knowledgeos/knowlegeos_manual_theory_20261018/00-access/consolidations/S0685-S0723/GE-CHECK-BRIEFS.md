@@ -16,3 +16,9 @@
 **The Professor's seven points:** (1) the GE produces `QUALIFIER-PART-A.txt` in the folder, from the frozen copy, before dispatch; (2) confirmed [V], as G3; (3), (4), (5), (6) agreed; (7) `08.SUMMARY.md` row 14's "unchecked until reviewed" is out of scope here; it is not edited before the freeze and goes to this consolidation's settlement as a records item (the integration's carry list, task 14).
 
 **Next:** the frozen copy `BOOK-UNDER-REVIEW/`, equal to the working book at the freeze, built and verified file by file with a sha256 manifest; then Part A. Until then the working book is not edited and nothing is dispatched.
+
+## Freeze, copy and Part A (added after the check)
+
+- **Frozen copy** `BOOK-UNDER-REVIEW/`: 339 files written from the freeze commit `00b11f64f` (`git show`, not the working tree); `check_frozen_copy.py` (`2c1e73fab`, written before the copy) F1–F6 all pass: the exact file set, every file byte-equal to the freeze commit, the working book equal to it, `COPY-MANIFEST.txt` with one sha256 per file. Committed in `e716e66f0`.
+- **Qualifier check Part A** `QUALIFIER-PART-A.txt`: the copy's `qualifier_check.py` over the 30 sections in scope (§9.01–§9.23, §8.188–§8.194), on the copy; 27 qualified claims, 559 flags (candidates); provenance in its header.
+- **G2 rerun after the freeze:** the script now finds 30 hits, all in `COPY-MANIFEST.txt` (book file names, e.g. "boundary-test", "comparison", "key") and `QUALIFIER-PART-A.txt` (the tool's word "key" and quotations of book text). [V] Each hit is book text or tool vocabulary; none is a test, key or plant signal (no planted-gap test runs). G2 stays a pass, on reading.
