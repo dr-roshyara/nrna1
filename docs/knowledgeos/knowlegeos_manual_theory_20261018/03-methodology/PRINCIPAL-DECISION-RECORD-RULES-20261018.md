@@ -3455,3 +3455,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Disclosed:** the record of 16:50:09Z was committed while one key of its check failed (the command hid the exit status; key corrected `593770ba3`, record not rewritten). The start gate's G7 blocks only on reads opened since the settlement; an open read of S0155 (started 2026-10-24) was found and is carried as a record anomaly.
 - **Not part of synchronisation:** RULEBOOK-v1.7's Status row still reads "not in force until its activation" (changed at activation); `rulebook_extract.py` and `window_status.py` carried (17:10:54Z); L-23 (whether the brief template is the home of the SETTLEMENT pointers) is open for the Principal.
 - **Start gate now:** G1, G2, G7 pass; G3 passes with this entry; **G4** (the A6 test on the five S0651 disagreements), **G5** (the Principal's activation at S0724) and **G6** (Status rows) remain.
+
+## Addendum 2026-12-04T17:23:59Z: v1.7 activated; reading resumes at S0724 under v1.7 (recorded by the Governance Engineer)
+- **Context:** synchronisation confirmed 14/14 (17:15:46Z). The A6 test on the five S0651 disagreements has been reported in `RULEBOOK-v1.7-A6-TEST.md` (`7f0650abe`): severity agreement 3 of 5 (earlier 0 of 5), location 5 of 5, with two residual splits on omitted tensions in the reconstruction. Start gate: G1–G4 and G7 passed; G5 (this activation) and G6 (Status rows) remained.
+- **Principal (message of 2026-12-04, received 17:23:59Z), verbatim, as received:** "v1.7 is activated; reading resumes at S0724 under v1.7."
+- **What this decides:**
+  1. Rulebook v1.7 is **in force** from 2026-12-04T17:23:59Z; Rulebook v1.6 is **superseded** from the same time. Spans read before it stay under the rulebook in force when they were read.
+  2. **A6** (the boundary between high and normal, with its added line as amended 11:43:59Z) is in force with v1.7: its activation condition, the test with its results reported, is met by `RULEBOOK-v1.7-A6-TEST.md` as the Principal accepted it by this activation.
+  3. Reading resumes at **S0724**, the first span under v1.7, in a fresh Professor session (from `HANDOVER-S0724` and `CARRY-TO-S0724-ONWARD.md`).
+  4. The GE changes the **Status** rows of `RULEBOOK-v1.7.md` (in force) and `RULEBOOK-v1.6.md` (superseded), then runs the **start gate** (`checks/check_v17_start_gate.py`, G1–G7) until it is OPEN; S0724 starts only after that.
+- **What this does not decide:** L-23 (whether the brief template is the home of the SETTLEMENT pointers); the standing question raised by the A6 test (whether "standing" belongs among A6's verdict, scope, status or home); the S0155 open-read anomaly; X-6; the carried tools.
