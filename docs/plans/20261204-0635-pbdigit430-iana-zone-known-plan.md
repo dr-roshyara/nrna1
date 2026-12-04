@@ -1,6 +1,6 @@
 # PBDIGIT-430 — `PhpIanaZoneRules::isKnown` accepts only constructible zone ids (EP-01-Light plan)
 
-**Status:** IN PROGRESS · **Implementer:** Session O-430 · **Worktree/branch:** `../nrna1-pbdigit430` · `organisation/pbdigit430-iana-zone-known`
+**Status:** IMPLEMENTED (awaiting acceptance; not merged) · **Implementer:** Session O-430 · **Worktree/branch:** `../nrna1-pbdigit430` · `organisation/pbdigit430-iana-zone-known`
 **Authority:** D-499 (1) (dev/test only; D-471 conditions 1–3 and 6) and its 2026-12-04 annotation. **Not authorised:** merge, push, deployment, production.
 
 Engineering briefing: 4ce54c9348a24f35a44103536981a3a2 (briefing, exit 0; scope: --package docs/knowledge/portal/packages/organisation.yaml --path app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php --task "PBDIGIT-430: isKnown must accept only zone ids that \DateTimeZone constructs"); EKS-118 E-5 Step 2, run after the needs log was committed (`475c2adc0`). Saved unchanged in `docs/publicdigit/organisation/evidence/2026-12-03-pbdigit430/01-briefing.md`.
@@ -32,10 +32,10 @@ Engineering briefing: 4ce54c9348a24f35a44103536981a3a2 (briefing, exit 0; scope:
 ## Task checklist
 - [x] Needs log committed before the briefing (`475c2adc0`); briefing saved (`e98923c9d`)
 - [x] Risk tier; baseline unit run (162 OK)
-- [ ] RED: `leapseconds`/`tzdata.zi` reported as known; `localDateOf` throws an unnamed exception
-- [ ] GREEN: smallest fix in `isKnown`
-- [ ] Organisation calendar tests (unit, PostgreSQL harness) and the Architecture suite
-- [ ] `02-briefing-use.md`; developer guide + index; story status; session log, CONTEXT-publicdigit
+- [x] RED `020291b21`: `leapseconds`/`tzdata.zi` reported as known; `localDateOf` throws the unnamed `DateInvalidTimeZoneException` (`12-red.txt`)
+- [x] GREEN `c15539b53`: smallest fix in `isKnown`; adapter 9 OK, Organisation unit 164 OK (`13-green.txt`)
+- [x] Calendar PostgreSQL 43 OK (`14`); Architecture identical before/after, 0 failures, the 72 DB errors are the known no-database baseline; 11 Organisation guards OK (`15`) — `cecb2abc8`
+- [x] `02-briefing-use.md`; developer guide 06 + index; story status; session log, CONTEXT-publicdigit
 
 ## Progress
 See the checklist above and the evidence folder.
@@ -47,4 +47,4 @@ See the checklist above and the evidence folder.
 - Is the local PHP 8.5.11 CLI "the project's runtime PHP"? There is no Dockerfile; `composer.json` says `^8.3`. Recorded, not resolved (needs log #2).
 
 ## Next actions
-RED → GREEN → regression → Step 4/5 records.
+Acceptance and merge are separate acts (D-499 (4)); E-6 evaluates the briefing separately.
