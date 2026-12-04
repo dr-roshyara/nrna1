@@ -20,7 +20,8 @@ Batch 2, tools and records (each test-first):
  S10 close_source.py: the window limits while X-7 runs (8 sources, about 6,000 lines; a series up to 10) and §3's standing limits
      otherwise; its test passes
  S11 window_checks.py runs line_ref_check.py; its test passes
- S12 rulebook_extract.py and window_status.py exist, each with a passing test
+ S12 rulebook_extract.py and window_status.py exist, each with a passing test; NARROWED by the decision 2026-12-04T17:10:54Z:
+     both carried (recorded there) and not used by the brief template or the window briefs
  S13 the start-gate check checks/check_v17_start_gate.py exists
  S14 RULEBOOK-v1.7-TRACEABILITY.tsv: a row for every V17 change ID of the draft
 Usage: python3 -I 03-methodology/checks/check_v17_sync_targets.py [--scratch DIR]"""
@@ -59,7 +60,10 @@ ck('S9', 'Rulebook v1.7' in WB and 'line_ref_check' in WB and 'claim_copies_chec
 cs = t(TL / 'close_source.py')
 ck('S10', 'X-7' in cs and '6000' in cs.replace(',', '') and test('close_source_x7'), 'close_source X-7 limits, tested')
 ck('S11', 'line_ref_check' in t(TL / 'window_checks.py') and test('window_checks'), 'window_checks runs line_ref_check, tested')
-ck('S12', (TL / 'rulebook_extract.py').exists() and test('rulebook_extract') and (TL / 'window_status.py').exists() and test('window_status'), 'extract and status tools, tested')
+# S12 narrowed by the Principal's decision 2026-12-04T17:10:54Z (record 3b1628e5b): both tools carried, not targets for activation.
+add = (re.search(r'^## Addendum 2026-12-04T17:10:54Z.*?(?=^## |\Z)', t(M / 'PRINCIPAL-DECISION-RECORD-RULES-20261018.md'), re.M | re.S) or [''])[0]
+used = any(f'EXTRACT-' in x for x in (BT, WB)) or 'window_status.py' in WB
+ck('S12', all(k in add for k in ('rulebook_extract.py', 'window_status.py', 'carried')) and not used, 'extract and status tools carried (17:10:54Z), not used')
 ck('S13', (M / 'checks/check_v17_start_gate.py').exists(), 'start-gate check')
 ids = sorted(set(re.findall(r'V17-\d+', DR))); tr = t(M / 'RULEBOOK-v1.7-TRACEABILITY.tsv')
 ck('S14', ids and all(re.search(rf'^{i}\t', tr, re.M) for i in ids), f'traceability rows for {len(ids)} change IDs')
