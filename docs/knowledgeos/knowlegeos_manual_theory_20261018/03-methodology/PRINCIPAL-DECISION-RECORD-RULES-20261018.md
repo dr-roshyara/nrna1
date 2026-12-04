@@ -3296,3 +3296,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   6. **[P5]**: as for the v1.6 transition, the v1.7 changes enter together at one span boundary; every findings-based series is declared broken at the v1.7 boundary, and the first v1.7 consolidation is the new baseline; X-6 runs on settled windows only, so it touches no live series.
   7. Class A (C-01 to C-07) and the decided class B items proceed to the GE's integrated v1.7 text, which then goes to independent review.
 - **What this does not decide:** v1.7's approval, synchronisation or activation (each the Principal's separate decision); the activation boundary (proposed S0724); X-1's continuation; whether the consolidation carries a planted-gap test; the rotation; X-6's and X-7's start (each by its own approval line).
+
+## Addendum 2026-12-04T11:30:19Z: the v1.7 candidate goes to independent review; the S0685–S0723 consolidation: rotation as proposed, a planted-gap test, X-1 continues (recorded by the Governance Engineer)
+- **Context:** the v1.7 candidate text (`RULEBOOK-v1.7.md`, `a3241eb42`) was committed under the decisions of 11:11:05Z and 11:25:57Z. The GE asked whether to commission its independent review as for v1.6, and for the rotation, a planted-gap test and X-1 for the theory consolidation's commission.
+- **Principal (verbatim, message of 2026-12-04, received 11:30:19Z):** "yes to the review; rotation as proposed; planted-gap yes; X-1 continues"
+- **What this decides:**
+  1. The GE commissions the **independent review** of the v1.7 candidate as for v1.6: **reviewer L** (lane: method and governance) and **reviewer T** (theory: research-method soundness), working separately and **blind** to each other's reports until both are in; **review only** (no correction, approval, synchronisation or activation). Corrections and an independent verification follow, as for v1.6.
+  2. **Rotation:** as the GE proposes it from `BOOK-OUTLINE.md`'s rotation order, stated in the consolidation commission.
+  3. **A planted-gap test** at this consolidation, under Rulebook v1.6 §12 (plants by the GE in a frozen copy; custody; blinding; scoring; two-stage settlement). The protocol, scope and safeguards go to the Principal **before anything is commissioned** (working instruction K1).
+  4. **X-1 continues:** the next span (from S0724) starts in a **fresh Professor session**; its measures are compared within v1.6/v1.7 spans as the [P5] treatments state.
+- **What this does not decide:** v1.7's approval; the **authorisation** of the consolidation commission (the GE proposes it; the Principal authorises it); the plants' number and content (the GE's, sealed under §12); X-6 and X-7 (each by its own approval line).
