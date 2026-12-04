@@ -3216,3 +3216,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. S0705 is **excluded from reading**; the published book may be cited by reference from a lawful copy, with short quotations only.
   3. **Excluded lists are not banned**: a source on an excluded list (S0705 included) is not necessary for the reading, but the Professor may check it when it finds important facts inside it. [I, the GE's recommendation, not decided:] each such check is recorded in the window's notes (source, lines, reason), so that verifiers can follow it, and verifier commissions may then open the lines the record cites.
 - **What this does not decide:** changes to the list files themselves (`INCLUDED-CORPUS.tsv`, `EXCLUDED-CORPUS.tsv`, `CORPUS-ALLOWED.tsv`), which the GE makes test-first after checking the tools that read them; any v1.7 change; A6.
+
+## Addendum 2026-12-04T07:39:38Z: S0722 counted once as a duplicate of S0721 (recorded by the Governance Engineer)
+- **Context:** after the decision of 07:36:55Z, the Professor noted that S0722 (between S0721 and S0723) was not named in it and stays unopened. The GE looked it up in `docs/knowledgeos/chronological-read/00-ROADMAP-VALIDATED.jsonl` [V]: `EXACT-DUPLICATE-OF:S0721`; it is on no access list.
+- **Principal (verbatim, the answer to the GE's question of 2026-12-04):** Question: "S0722 (between S0721 and S0723) is also on no access list. The reading roadmap shows it is an exact byte-for-byte copy of S0721, which C200 reads. Treat it like the other five duplicates?" Answer: "Yes, counted once (Recommended)". The option read: "Recorded as allowed and as a duplicate of S0721; not read again; window records cite S0721. No token cost."
+- **What this decides:** S0722 is allowed and counted once as an exact duplicate of S0721; it is not read again; window records cite S0721.
+- **What this does not decide:** changes to the list files (as at 07:36:55Z); any v1.7 change; A6.
