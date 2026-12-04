@@ -138,7 +138,7 @@
 - **Carried:** `docs/knowledgeos/knowlegeos_manual_theory_20261018/06-theory/manuscript/review/CARRY-TO-S0478-S0502.md` (the 455 concordance lines, judged in full without sampling; notes; out-of-rotation one-liners; the Governance Engineer's note on the access record).
 - **Next action:** reading under W10 from S0479 (S0478 is not on the allowed list).
 
-## 📍 UPDATE (2026-12-04, EKS gap review): **EKS-118 E-6 EXECUTED** (`0a943d8d7`); awaiting the Principal's decisions on its §15 matters (CURRENT for EKS-118)
+## 📍 UPDATE (2026-12-04, EKS gap review): **EKS-118 E-6 EXECUTED** (`0a943d8d7`); §15 matters DECIDED 2026-12-04 (all as recommended; E-3 addendum) (CURRENT for EKS-118)
 - **E-4** done (R-104); **E-5** executed (3 of 5 criteria met, 2 partly); **E-6** report `docs/eks/evaluation/20261204-eks-118-e6-independent-evaluation.md`: in-scope 14 of 29 needs; R 2 · A 1 · P 4 · M 7 (6 outside scope: D-421/D-424/D-471/D-499; 1 the exact-text rule in code); strict 2/14, generous 3/14; noise 23 of 30; D-452 the only knowledge added (one test assertion).
 - **Curator verified** the key facts; deviation: the evaluator was launched by O-430 (disclosed, §13.7).
 - **Next (Principal):** §15 matters 1–6 (scope calls; #24 bucket; extend "outside scope"; record the E-3 list omission; D-S2 (a) premise at PBDIGIT-430 acceptance; log timestamps). Then, separately: EKS improvement (G-3 selection rule first), E-7/E-8/E-9, GR-18 / SD-1. PBDIGIT-430 acceptance and merge is a product act (Session A).
