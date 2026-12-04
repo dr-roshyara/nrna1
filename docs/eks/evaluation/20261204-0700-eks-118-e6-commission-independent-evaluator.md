@@ -1,8 +1,8 @@
-# EKS-118 E-6 — commission for the independent evaluator (PROPOSED; not authorised)
+# EKS-118 E-6 — commission for the independent evaluator (authorised 2026-12-04)
 
 | | |
 |---|---|
-| **Status** | PROPOSED. E-6 starts only on the Principal's explicit go. |
+| **Status** | **AUTHORISED** by the Principal, 2026-12-04: "Authorise E-6". |
 | **Basis** | the Principal Reviewer's E-6 commission (relayed 2026-12-04), adapted by the EKS session (the curator) to the plan's confirmed evaluation protocol: `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md` §7 (confirmed by the Principal, P2-4). Where the two differ, §7 governs; differences are listed in §B. |
 | **Evaluator** | a new Claude Code session opened by the Principal. Not the curator (the EKS session), not Session O-430 (the implementer). |
 
