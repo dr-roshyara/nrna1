@@ -3091,4 +3091,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 
 *Annotation to D-499 (the Principal, 2026-12-04):* D-471 condition 4 is fulfilled, not lifted: G-2 was passed on 2026-12-02 (EKS-118 plan §5; `docs/plans/20261201-0654-cap03-organisation-curation-pilot-plan.md` lines 101–103, Principal Act "G-2: Start of EKS-118 CAP-03 Organisation Curation Pilot", which authorised E-1 and E-2 only); E-5, the briefing, was authorised by this decision (D-499 (2)). ARB ruling R-104 does not replace condition 4; it only allows the reviewed package to be shown in the briefing. O-430 may run the briefing after its knowledge-needs log is committed.
 
-**Next free: D-500.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.297 Decision D-500 (S-5 slice 5.3 authorised)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-500 | **The Principal's GO for S-5 Step 5 slice 5.3, the executor.** **Slice 5.3 ONLY is AUTHORISED**, test-first, within plan Rev 1.4.1 §C.2, §G and §H, and D-498:<br>• new `Application/Import/{ImportRowExecutor, ImportRunEndFailed}`;<br>• new `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest`, including D-498 (3)'s seeded property-based state-machine tests;<br>• edited `tests/Architecture/{OrganisationPersonRecordCallerTest, OrganisationImportCallerTest (the S5G-6 one-consumer tripwire), OrganisationImportBoundaryTest}`.<br>The slice covers: the mapping tables, naming the strings literally, with count pins and `unlisted-answer`; steps a–d; the fingerprint check before every send; crash windows (a)–(d); the run-end and lock-loss rules. It carries R51-5, R51-6, R51-9, R52-1, R52-4 and R52-6.<br>Stop after the slice for its independent review. Slices 5.4–5.6, merge, push and production use remain NOT authorised. A path outside §H is a stop condition. | the Principal, 2026-12-04 (AskUserQuestion: "GO for S-5 slice 5.3") |
+
+**Next free: D-501.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
