@@ -3592,3 +3592,16 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. **The GE session nrna1-ba continues** past the settled window C205 and serves the window from S0763 and the following ones. This is an exception to 07:29:14Z for the **GE only**. The handover `GE-HANDOVER-20261205-C205.md` stays on file.
   2. **X-1 is unchanged:** a **fresh Professor session** for the window from **S0763**, as for every window; C206 is measured on the same terms as C201–C205.
 - **What this does not decide:** how many windows the GE session continues (a later fresh GE session follows a handover, as before); any change to X-1 or X-7 or to the rule text; the open items carried in `GE-HANDOVER-20261205-C205.md` §2 and the earlier handovers.
+
+## Addendum 2026-12-05T19:59:31Z: the GE and the Professor each keep one session across windows, changed after every 100 file reads (recorded by the Governance Engineer)
+- **Context:** window C205 settled (`b3f17b04c`); the Professor nrna1-73 wrote `06-theory/HANDOVER-S0763.md` (`418afe3ce`) and stopped. Under 19:45:52Z the GE session nrna1-ba continues and the Professor stays a fresh session per window (X-1, continued 18:17:21Z; the standing decision 2026-12-04T07:29:14Z). The GE had given the Principal a commission for a fresh Professor session for the window from S0763; that session was not yet started.
+- **Principal (message in the GE's channel, received 2026-12-05T19:59:31Z, the time of the GE's `date -u` on receipt), verbatim, as received:** "from now on GE and professor should work on same sesson. we can change them after every 100 file reads ."
+- **What this decides** *(GE's reading, not the Principal's words)*:
+  1. From now on the GE and the Professor each keep **one session across windows**: the next Professor session serves the window from S0763 and the windows after it; the GE session nrna1-ba continues.
+  2. The sessions are **changed after every 100 file reads**, a handover first, as before.
+  3. This replaces, for the Professor, the fresh session per window (**X-1**) and 19:45:52Z's "Fresh Professor (as now)"; for the GE it extends 19:45:52Z.
+- **What this does not decide:**
+  - what **counts as a file read** for the 100 (sources read in index order by `close_source.py`, or every file opened by a session), who counts it, and whether the GE and the Professor change together;
+  - whether **X-7** continues and how its measures treat the change: from **C206** the windows are no longer read in fresh sessions, a break in the series the sheet must record;
+  - the **rule text** (v1.7 §13's X-1; the decision 07:29:14Z);
+  - the form of the **handover** at each change.
