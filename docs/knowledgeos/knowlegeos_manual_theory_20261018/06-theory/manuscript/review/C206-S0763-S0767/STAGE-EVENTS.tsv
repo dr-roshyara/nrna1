@@ -14,3 +14,9 @@ brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra
 dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path)	2026-12-05T20:15:12Z
 handback2	W1 step-2 review saved verbatim (save_handback.py); REVIEW-REPORT-W1; 13 findings (R 2, N 11; high 2, normal 11); no question for the Principal	2026-12-05T20:27:17Z
 handover	The Professor (nrna1-43) hands over at this clean point for capacity (addendum 20:12:41Z (b)); settlement not started, no before-copy taken; HANDOVER-C206-SETTLEMENT.md	2026-12-05T20:27:56Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T20:42:25Z
+resume2	The Professor nrna1-4d (fresh session, addendum 20:12:41Z (b)) continues from HANDOVER-C206-SETTLEMENT.md; first message to the GE sent after reading the handover items, before any edit [recording time; the event itself before 20:36:06Z, not stamped]	2026-12-05T20:43:45Z
+before-copies	Before-copies of the seven files taken by literal full path into the session scratchpad, with sha256, before any settlement edit	2026-12-05T20:36:06Z
+settle-edits	Settlement edits W1-01-W1-13 to §8.200, the index row of §8.200 (rejoined to its table), map line 374, W10 and WINDOW-NOTES (appended notes), single editor edits [recording time; the edits made between 20:36:06Z and 20:42:25Z, not stamped]	2026-12-05T20:43:45Z
+check-settlement	CHECK-REPORT-SETTLEMENT generated (window_checks.py); section_quote_check.py run	2026-12-05T20:42:25Z
+r3	R3-SETTLEMENT.txt (inbound_citations.py, §8.200 C1-C4), rerun after the change-log row	2026-12-05T20:43:33Z

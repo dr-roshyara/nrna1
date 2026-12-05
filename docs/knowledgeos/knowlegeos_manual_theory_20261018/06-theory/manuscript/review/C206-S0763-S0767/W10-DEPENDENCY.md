@@ -27,3 +27,5 @@
 **Record observation (not a deviation; not ruled on).** S0763's row on `CORPUS-ALLOWED.tsv` carries `1787754238` in the date column where its neighbours carry `2026-08-26`; the path, hash and `disk: match` are given as for the others. Seen while taking titles; reported to the GE.
 
 **Result:** reading may begin (S0763 next).
+
+**Note at settlement (2026-12-05, the Professor nrna1-4d; added, the text above unchanged; W1-13 (c)).** Carry item 17 was listed as independent of drafting, but the draft cited E10 without its status at C4 (W1-04); repaired at settlement (§8.200 C4 header and *Six boundaries*). Homes reached and not forecast above: CON-0080 and §5.4 C2 (the gap operator, its criticality and Zero-blocking), §8.195 C2, §8.122, §8.128, §8.147, §8.153 and Ch. 1 §1.14.3; and the consolidation's S-18 and S-27 (agenda items 6 and 5), now input at §8.200.4.
