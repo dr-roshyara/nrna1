@@ -1,0 +1,8 @@
+w10	W10 record written (C204: S0746-S0749, S0754; X-7, 5 sources, 2,649 lines; no overlap; last five before the gate; GE: a fresh session, name on its first message)	2026-12-05T06:19:14Z
+start	S0746 start recorded (close_source.py --start); S0747-S0749, S0754 each started after the previous close [stamps in START-TIMES]	2026-12-05T06:20:25Z
+read	S0746-S0749, S0754 read whole and closed (full) [stamps in READ-LOG]; S0747 L1-167 = S0745 L72-238 (diff); S0747 L712-1250 = S0746 L1-539 (diff)	2026-12-05T06:20:25Z
+similarity	source_similarity.py --record C204 (K9, at the draft, before step 1)	2026-12-05T06:20:25Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:27:04Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:28:38Z
+check	CHECK-REPORT generated (window_checks.py), two runs; quote and line fixes between them	2026-12-05T06:29:19Z
+draft	§8.198 drafted with index row 213 and map line 372; WINDOW-NOTES written; draft to be committed before step 1 (K8)	2026-12-05T06:29:19Z
