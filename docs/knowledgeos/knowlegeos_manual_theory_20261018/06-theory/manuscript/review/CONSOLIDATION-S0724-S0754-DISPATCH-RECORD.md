@@ -24,3 +24,4 @@ Each report is saved verbatim from the agent's task transcript by `tmp/tools/sav
 | Reader | Returned (UTC) | Candidates | sha256 |
 |---|---|---|---|
 | G | 2026-12-05T08:41:21Z (saved) | 2 (longest taken) | `5ee0a2898beed1110a81da8df7a1346879d070de483e08a69f1f27b1d2ef87e8` (harness usage: 250,938 tokens, 45 tool uses, 580 s) |
+| H | 2026-12-05T08:45:05Z (saved) | 2 (longest taken) | `0d36ac26225caa014c2684da17ca83b29db9a8c72f72d436dbc46b0ade49ec65` (harness usage: 349,392 tokens, 51 tool uses, 752 s) |
