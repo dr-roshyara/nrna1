@@ -16,3 +16,6 @@
 - **Access.** No file outside the allowed list and the lane opened; `02-FILES.jsonl` not opened; no git history; every source path taken from `CORPUS-ALLOWED.tsv` and named in full. Listings by `ls` of lane folders by full path (`tmp/tools/`, `tmp/corpus-reading/`, `review/C205-S0755-S0761/`, `chapter_08/`, the lane root). No glob, no `cd`, no path in a shell variable. One `close_source.py --help` (unsupported; an IndexError, read-only), which the GE noted as a tool observation.
 - **Record observation.** S0763's row on `CORPUS-ALLOWED.tsv` carries `1787754238` in its date column (W10).
 - **Gate.** 6 of 30 before this window; 11 of 30 after it.
+
+**Note after the draft (2026-12-05; added, the notes above unchanged).**
+- **Tool observation (the GE's, reported to the Principal; not the Professor's deviation, not ruled on):** `window_briefs.py` runs `git log --diff-filter=A` itself (its L149–152, as its header L15–16 states) to time each SETTLEMENT.md and select the settlements the step-2 brief lists ("changed theory"). The times underlie no text of §8.200.

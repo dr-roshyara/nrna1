@@ -4,3 +4,13 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-05T20:09:00Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-05T20:11:05Z
 similarity	source_similarity.py --record C206 (K9, at the draft, before step 1)	2026-12-05T20:11:20Z
 draft	§8.200 drafted with index row 215 and map line 374; WINDOW-NOTES written; checks run; draft to be committed before step 1 (K8)	2026-12-05T20:11:20Z
+commit	draft committed 46549bb9e (K8, before step 1) [hash read by git log -1 on the Professor's own commit; time from date -u at commit]	2026-12-05T20:11:33Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --reviewer W1)	2026-12-05T20:12:09Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus); full-path rule stated in the dispatch	2026-12-05T20:12:09Z
+stop	Stopped after W1 step-1 dispatch at the GE's word: the git log -1 on the draft commit is a git-history deviation (decisions 2026-12-04T18:03:40Z, 2026-12-05T07:58:58Z); W1 step 1 runs to completion and its inventory is saved; no step 2 and no settlement step until the Principal answers	2026-12-05T20:12:36Z
+resume	Resumed under the Principal's addendum 2026-12-05T20:12:41Z (read in the decision record L3637-3643): (a) the git-history deviation accepted as recorded, one case; (b) the Professor decides an earlier change of its session; W1 step 2 to be dispatched once the step-1 inventory is saved	2026-12-05T20:13:21Z
+handback1	W1 step-1 inventory saved verbatim (save_handback.py; marker "C206 W1 STEP 1: BLIND INVENTORY"; tool printed "2 candidates", carry item 9); sha256 af404c58cfdf	2026-12-05T20:15:12Z
+brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra-questions EXTRA-QUESTIONS-STEP2.txt: the git-reliance duty with addendum 20:12:41Z, and the full-path rule); copy list 386 files; sha256 0c25dff103d8	2026-12-05T20:15:12Z
+dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path)	2026-12-05T20:15:12Z
+handback2	W1 step-2 review saved verbatim (save_handback.py); REVIEW-REPORT-W1; 13 findings (R 2, N 11; high 2, normal 11); no question for the Principal	2026-12-05T20:27:17Z
+handover	The Professor (nrna1-43) hands over at this clean point for capacity (addendum 20:12:41Z (b)); settlement not started, no before-copy taken; HANDOVER-C206-SETTLEMENT.md	2026-12-05T20:27:56Z
