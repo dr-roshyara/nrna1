@@ -3,7 +3,7 @@
 package: organisation-governing-knowledge
 knowledge_id: PKG-ORGANISATION-GOVERNING-PILOT
 product: publicdigit
-revision: 9 (K-1 closed by D-496; proposed)
+revision: 10 (text-only, after E-8 finding P1-F1 - stale status wording corrected; authorised by the Principal 2026-12-05)
 status: 'reviewed; index, not authority; display-only ARB act R-104 in engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md; not approved; act not verified by EKS'
 scope:
   context: organisation
@@ -60,7 +60,7 @@ decisions:
   - text: Person ≠ Account, no linking or takeover by matching email or name
   selection_basis: 'the two clauses carrying the ownership rule and the two prohibitions; the label ''ARB.'' and ''XD-3 Identity act:'' precede
     them in the row. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-101
   kind: ownership or authority rule
   applicability: Organisation's person records, affiliations and contact data
@@ -87,7 +87,7 @@ decisions:
   - text: They are kept within that organisation and never disclosed to another organisation (XD-3 §2 items 3 to 5).
   selection_basis: 'the ownership sentence and the non-disclosure sentence; the sign-in mechanism text is left to the source. Original selection:
     the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-102
   kind: ownership or authority rule (Identity); prohibition
   applicability: what an account, a login or a selected organisation does not grant in an organisation
@@ -122,8 +122,8 @@ decisions:
   selection_basis: 'the three Organisation-facing constraints (promoted by the E-3 by-reference review: the earlier exclusion basis named only
     the contact/login split, delivered by D-101 and D-354, and omitted these; verified verbatim from this row only); Identity''s own responsibilities
     are residuals. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 7 (by-reference review),
-    2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status stays
-    discovery until the Principal sets it'
+    2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status set
+    to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-103
   kind: prohibition; ownership or authority rule
   applicability: Organisation affiliations in the capacity 'Member'
@@ -152,7 +152,7 @@ decisions:
   selection_basis: 'the rule, its prohibition and the only route by which Organisation learns membership (CR-01 C1/C2; clause 3 added by E-3 batch
     3; verified verbatim from this row only). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
     (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status
-    stays discovery until the Principal sets it'
+    set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-148
   kind: ownership or authority rule
   applicability: anything the founding registrar records (committees, office holders, calendar facts)
@@ -179,7 +179,7 @@ decisions:
   selection_basis: 'what the registrar records and its challengeability (clause 1 amended by E-3 batch 3 so that ''such entry'' has its referent;
     verified verbatim from this row only), the platform''s limit, and the source of the registrar''s authority. Original selection: the AI curator
     (O-3). E-3 Principal selection decision RECORDED for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-179
   kind: prohibition (Identity)
   applicability: messages sent to an account's login address
@@ -226,7 +226,7 @@ decisions:
   selection_basis: 'the published routing contract (clause 1 added by E-3 batch 3 so that ''it'' has its referent; verified verbatim from this
     row only) and the consumer rule for Organisation-owned contexts; the routing details (D-2 … D-4) are residuals. Original selection: the AI
     curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-239
   kind: ownership or authority rule
   applicability: the production implementation of the organisation calendar
@@ -251,7 +251,7 @@ decisions:
   selection_basis: 'the port and its production-implementation ownership (E-3 decision 4; port clause verified verbatim from this row only); Membership''s
     own prohibitions are left to the source. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
     (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status
-    stays discovery until the Principal sets it'
+    set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-278
   kind: approval act (Governance plan)
   applicability: Governance S3-1 work
@@ -296,7 +296,7 @@ decisions:
   selection_basis: 'the derivation, Organisation''s obligation and the contract test that binds S4''s adapter (clause 3 added by E-3 batch 3;
     D-420 relies on it; verified verbatim from this row only). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED
     for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03);
-    package status stays discovery until the Principal sets it'
+    package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-288
   kind: freeze
   applicability: any Organisation change that adds or alters database migrations
@@ -321,7 +321,7 @@ decisions:
   - text: the Human Arb Chief alone decides the later signing (D-251, D-254).
   selection_basis: 'the lock, its scope and who may lift it. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED
     for this item (batch 3, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03);
-    package status stays discovery until the Principal sets it'
+    package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-335
   kind: approval act (Governance plan)
   applicability: Governance S3-1c work
@@ -388,7 +388,7 @@ decisions:
   selection_basis: 'the ownership, the access rule and the Identity side it leaves unchanged (clause 3 added by E-3 batch 4, so that D-102''s
     and D-179''s exclusion bases hold; verified verbatim from this row only); the D-351 consequence is a residual. Original selection: the AI
     curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 4, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-356
   kind: prohibition; scope rule
   applicability: the minimum organisation calendar
@@ -435,7 +435,7 @@ decisions:
   selection_basis: 'the ownership, the prohibition on inference and the history rule; the label ''(DM-7, Option A, refined)'' precedes the first
     clause; ''set by the owner or administrator'' and the ''Not decided'' list are residuals (E-3 batch 4: partial, accepted). Original selection:
     the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 4, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-371
   kind: invariant; prohibition
   applicability: the organisation's established existence
@@ -460,7 +460,7 @@ decisions:
   selection_basis: 'the presentation rule, the joining-date prohibition (clause 2 replaced by E-3 batch 4; verified verbatim from this row only)
     and the production gate; the label ''(D1)'' precedes the row; the platform''s three checks and the basis definitions are residuals. Original
     selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 4, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-372
   kind: prohibition
   applicability: recording evidence-based determinations
@@ -486,7 +486,7 @@ decisions:
   selection_basis: 'the registrar''s duty to declare (clause 1 added by E-3 batch 4, so that ''the conflict'' and ''declared conflict'' have their
     referent; verified verbatim from this row only) and the two prohibitions; the declaration form is a residual. Original selection: the AI curator
     (O-3). E-3 Principal selection decision RECORDED for this item (batch 4, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-373
   kind: prohibition
   applicability: dates derived from periods
@@ -514,7 +514,7 @@ decisions:
   selection_basis: 'the prohibition in full, the registrar''s evidence condition and the software rule (clauses 1 and 2 added by E-3 batch 4;
     verified verbatim from this row only); ''Not decided: a deliberate domain rule interpreting period statements'' is a residual. Original selection:
     the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 4, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-374
   kind: invariant; scope rule
   applicability: the organisation calendar's answers before the time zone is established
@@ -539,7 +539,7 @@ decisions:
   - text: A historical extension (answers before the establishment instant) is added only when a real consumer requires it, with its own decision.
   selection_basis: 'the rule, the refusal and the scope limit; the label ''(D4)'' precedes the first clause; the withdrawal of PQ-3 is a residual.
     Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-375
   kind: clarification
   applicability: the CalendarDate year range
@@ -585,7 +585,7 @@ decisions:
     contact or registrar record is treated as authority'' is NOT delivered (read the source); D-369''s row also names D-193 R-B (platform contacts
     carry no authority), but D-369''s delivered clauses do not state it. The EP-01 wiring text is left out because D-433 and D-452 changed it.
     Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-377
   kind: prohibition
   applicability: changing the organisation's time-zone setting
@@ -611,7 +611,7 @@ decisions:
     from this row only), the restriction and its condition; the label ''(U-2)'' precedes the row; the registrar reading and ''No administrator
     office … is defined'' are residuals, delivered in substance by D-381 clauses 1 and 2. Original selection: the AI curator (O-3). E-3 Principal
     selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions
-    complete (2026-12-03); package status stays discovery until the Principal sets it'
+    complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-378
   kind: scope rule (EP-01 restriction)
   applicability: recording established existence
@@ -637,7 +637,7 @@ decisions:
   selection_basis: 'the restriction, its EP-01 scope qualifier and how it is guaranteed (E-3 decision 2). EP-01''s current status is unknown;
     the rule is not presented as permanent. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
     (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status
-    stays discovery until the Principal sets it'
+    set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-379
   kind: invariant
   applicability: later time-zone settings
@@ -663,7 +663,7 @@ decisions:
     a non-empty reason''; verified verbatim from this row only) and the two ordering conditions; ''a non-empty reason'' is a residual (conveyed
     by ''reasoned''); ''earlier settings are never rewritten'' is conveyed by D-369 clause 3. Original selection: the AI curator (O-3). E-3 Principal
     selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions
-    complete (2026-12-03); package status stays discovery until the Principal sets it'
+    complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-381
   kind: ownership or authority rule
   applicability: who may establish the time zone and record established existence
@@ -687,7 +687,7 @@ decisions:
   - text: a future organisation administrator office may manage later settings, but its definition and permissions are deferred.
   selection_basis: 'the authority basis and the deferral; the label ''(PQ-1) Registrar first:'' precedes them. Original selection: the AI curator
     (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-388
   kind: prohibition
   applicability: the member import
@@ -712,8 +712,8 @@ decisions:
   - text: an attested package is never changed.
   selection_basis: 'the three prohibitions; the outcome list, the refused/held-rows rule and the new-package rule are residuals (E-3 batch 5:
     partial, accepted). Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 5, 2026-12-03;
-    docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status stays discovery until
-    the Principal sets it'
+    docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status set to reviewed
+    by the Principal on 2026-12-03 (R-104)'
 - id: D-389
   kind: ownership or authority rule
   applicability: the import coordinator
@@ -738,7 +738,7 @@ decisions:
   selection_basis: 'ownership, the prohibition and the no-atomicity statement; the Identity and Membership ownership sentences (delivered in substance
     by D-75 clause 1 and D-103 clause 3) and the failure/recovery sentence are residuals. Original selection: the AI curator (O-3). E-3 Principal
     selection decision RECORDED for this item (batch 6, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions
-    complete (2026-12-03); package status stays discovery until the Principal sets it'
+    complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-391
   kind: ownership or authority rule
   applicability: the registrar's self-designation
@@ -783,7 +783,7 @@ decisions:
   - text: (4) missing, ambiguous, conflicting or unreliable correspondence is Held for human resolution (D-388);
   selection_basis: 'the ownership sentence and two safeguards; the ''is not'' list is a residual. Original selection: the AI curator (O-3). E-3
     Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-408
   kind: prohibition (Governance published language)
   applicability: importing Governance answer types
@@ -828,7 +828,7 @@ decisions:
   selection_basis: 'the invariant, its consequence and the standing prohibition on using the number as identity or matching key (clause 3 added
     by E-3 batch 6; delivered by no other extract; verified verbatim from this row only). Original selection: the AI curator (O-3). E-3 Principal
     selection decision RECORDED for this item (batch 6, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions
-    complete (2026-12-03); package status stays discovery until the Principal sets it'
+    complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-416
   kind: scope rule
   applicability: calendar-recording authority outside tests
@@ -872,7 +872,7 @@ decisions:
   selection_basis: 'the rule, its prohibition and the one existing reader of the clock (clause 3 added by E-3 batch 6; verified verbatim from
     this row only); ''the same clock as Governance''s knowledge boundary'' is a residual. Original selection: the AI curator (O-3). E-3 Principal
     selection decision RECORDED for this item (batch 6, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions
-    complete (2026-12-03); package status stays discovery until the Principal sets it'
+    complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-426
   kind: prohibition
   applicability: code that uses the organisation's 'today'
@@ -901,7 +901,7 @@ decisions:
     verified verbatim from this row only) and two rules of (1); ''no UTC or server date (D-239, D-418)'' (in substance D-418 clause 2 and ''no
     other conversion'') and (2)–(4) are residuals. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this
     item (batch 6, 2026-12-03; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package
-    status stays discovery until the Principal sets it'
+    status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-433
   kind: ownership or authority rule; prohibition
   applicability: the founding registrar's local entry and the calendar authority adapter
@@ -929,7 +929,7 @@ decisions:
   selection_basis: 'Q-5''s entry rule in full (clause 1 amended by E-3 batch 2 so that ''this entry'' has its referent; verified verbatim from
     this row only), and two standing constraints from Q-1; the approval and slice authorisations are residuals. Original selection: the AI curator
     (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-446
   kind: ownership or authority rule; invariant; scope rule
   applicability: Organisation's person record (S-3)
@@ -956,7 +956,7 @@ decisions:
       and then never changes or is removed.
   selection_basis: 'three answers that constrain code; the approval, Q-S3-9 tripwire and ''Not authorised'' list are residuals. Original selection:
     the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-447
   kind: clarification of an invariant
   applicability: the founding registrar's person record
@@ -980,7 +980,7 @@ decisions:
       if no other record ever held it, D-413; then never changed, D-446 Q-S3-10).
   selection_basis: 'the clarification itself. Original selection: the AI curator (O-3). E-3 Principal selection decision RECORDED for this item
     (batch 1, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md). E-3 decisions complete (2026-12-03); package status
-    stays discovery until the Principal sets it'
+    set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-452
   kind: scope rule; ownership or authority rule
   applicability: the calendar-recording authority (S-6e) and the organisation calendar
@@ -1011,7 +1011,7 @@ decisions:
   selection_basis: 'the exception, its full scope sentence including the explicit narrow override of D-356 and D-426 (1) (clause 2 amended by
     E-3 batch 2; verified verbatim from this row only), and the failure rule; the approval and other answers are residuals. Original selection:
     the AI curator (O-3). E-3 Principal selection decision RECORDED for this item (batch 2, 2026-12-02; docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md).
-    E-3 decisions complete (2026-12-03); package status stays discovery until the Principal sets it'
+    E-3 decisions complete (2026-12-03); package status set to reviewed by the Principal on 2026-12-03 (R-104)'
 - id: D-453
   kind: review disposition
   applicability: S-6e review findings
@@ -1108,4 +1108,4 @@ residuals_note: residuals are binding content delivered by reference only; the l
 curation_note: Curated by the EKS session (AI curator, O-3) on 2026-12-02 under G-2 (E-1). The curator knew the evaluation task (PBDIGIT-430,
   Organisation calendar) when judging criticality; R-c was applied context-wide, not to that task, but the knowledge is a stated limitation for
   E-6. Critical 30 of 40. E-3 (human selection review) decisions complete on 2026-12-03 (docs/eks/evaluation/20261202-eks-118-e3-selection-review-record.md);
-  re-pinned to the current source and re-verified; status stays 'discovery' until the Principal sets it
+  re-pinned to the current source and re-verified; status set to reviewed by the Principal on 2026-12-03 (R-104)

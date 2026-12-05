@@ -86,3 +86,5 @@
 One task; post-hoc rule; E-6 labels not yet audited by E-8; text search of the record (a row that names a concept in other words is missed); the curator diagnoses their own rule; same model family throughout.
 
 *Traceability:* EKS-118; gap G-3 (stage 1) and the briefing contract DEC-1 §7.2 (stage 2); commands reproducible from §2–§3 at the stated commits. No code, package, rule or record other than this file was changed.
+
+*Annotation (2026-12-05):* E-8 (`a3d9c87fa`) reproduced the E-6 totals this diagnosis uses (R 2 · A 1 · P 4 · M 7, noise 23 of 30) from the primary evidence, with two placement differences (#24, #25) that cancel out; the inputs "as given, pending E-8" are now independently confirmed in total, not per need.
