@@ -17,6 +17,9 @@
   * effort            every row carries start= and stop= times: start is recorded by --start, stop is the close.
   * consolidation     (Rulebook v1.4 §12) full / skim refused once 25 sources have been read in order since the last
                       settled consolidation or milestone review (consolidation_gate.py); --position shows the count.
+                      From S0755 the limit is the Professor's figure for the span, 30-50, recorded in
+                      review/CONSOLIDATION-INTERVAL.tsv; none or out of range gives 30 (the Principal, 2026-12-05T18:22:52Z,
+                      18:23:43Z; a recorded exception to Rulebook v1.7 §5).
 A row is written only if every check passes.
 
 Usage:
