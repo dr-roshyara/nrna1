@@ -1,0 +1,8 @@
+w10	W10 record written before any source was started (C207: S0768-S0773; X-7, 6 sources, 5,840 lines; no overlap; GE nrna1-ba)	2026-12-05T22:28:01Z
+read	S0768-S0773 each started (close_source.py --start), read whole with numbered lines and closed (full) [stamps in READ-LOG]	2026-12-05T22:31:49Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:38:33Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:39:36Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:40:54Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:41:49Z
+similarity	source_similarity.py --record C207 (K9, at the draft, before step 1) [recording time; run before the first check row]	2026-12-05T22:42:43Z
+draft	§8.201 drafted with its index row and map line 375 (and the open-fork annotation at map line 599); WINDOW-NOTES written; checks run; draft to be committed before step 1 (K8)	2026-12-05T22:42:43Z
