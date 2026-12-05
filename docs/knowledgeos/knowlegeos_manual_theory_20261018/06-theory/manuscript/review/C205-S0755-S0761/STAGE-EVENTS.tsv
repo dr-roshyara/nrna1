@@ -1,0 +1,7 @@
+start	S0755 start recorded (close_source.py --start), before the W10 record (deviation, recorded in W10-DEPENDENCY)	2026-12-05T18:40:51Z
+w10	W10 record written after S0755 was read and before S0757 was started (C205: S0755, S0757-S0761; X-7, 6 sources, 5,425 lines; no overlap; GE nrna1-ba)	2026-12-05T18:41:15Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T18:52:49Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T18:54:19Z
+read	S0755, S0757-S0761 read whole and closed (full) [stamps in READ-LOG]; S0758 = S0757 L483-781 (diff)	2026-12-05T18:49:30Z
+similarity	source_similarity.py --record C205 (K9, at the draft, before step 1)	2026-12-05T18:49:30Z
+draft	§8.199 drafted with index row 214 and map line 373; WINDOW-NOTES written; draft to be committed before step 1 (K8)	2026-12-05T18:55:01Z
