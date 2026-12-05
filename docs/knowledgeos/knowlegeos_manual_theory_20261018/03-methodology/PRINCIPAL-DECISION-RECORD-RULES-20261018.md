@@ -3617,3 +3617,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **X-7 continues** with its measures and its stop rule; the measurement sheet records a **series break at C206** (windows no longer read in a fresh session each), so C206 onward is not compared like for like with C201–C205.
   3. **The GE and the Professor change together:** both write a **handover** and stop at the first settled window after 100 sources have been read.
 - **What this does not decide:** from which source the count starts (the GE's reading: the sources read by the sessions serving from S0763, the first window under 19:59:31Z); the rule text (v1.7 §13's X-1; the decision 07:29:14Z); X-7's window size or any other X-7 term.
+
+## Addendum 2026-12-05T20:04:54Z: fresh sessions only after 100 sources read (recorded by the Governance Engineer)
+- **Context:** after the decisions 2026-12-05T19:59:31Z (one session across windows for the GE and the Professor, changed after every 100 file reads) and 20:00:22Z (a file read is a source read in index order; X-7 continues with a break at C206; the two roles change together), the Principal asked whether the GE could stay; the GE answered that those decisions keep it. The Principal then wrote in the GE's channel.
+- **Principal (message in the GE's channel, received 2026-12-05T20:04:54Z, the time of the GE's `date -u` on receipt), verbatim, as received:** "GE and professor should be fresh session only after 100 file reads."
+- **What this decides** *(GE's reading, not the Principal's words)*:
+  1. It restates 19:59:31Z and 20:00:22Z: fresh GE and Professor sessions come **only after 100** sources read.
+  2. "Only" adds: **no fresh session at any other point**, at a settled window or at a **consolidation**; the standing decision 2026-12-04T07:29:14Z (a fresh session per settled window) **no longer applies** to either role.
+- **What this does not decide:** the rule text (v1.7 §13's X-1; 07:29:14Z); any change to X-7's terms beyond 20:00:22Z; what happens if a session cannot continue for a technical reason (the GE's reading: a handover and a fresh session, reported to the Principal).
