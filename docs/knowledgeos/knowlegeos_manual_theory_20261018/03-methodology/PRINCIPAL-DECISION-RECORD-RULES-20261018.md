@@ -3605,3 +3605,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - whether **X-7** continues and how its measures treat the change: from **C206** the windows are no longer read in fresh sessions, a break in the series the sheet must record;
   - the **rule text** (v1.7 §13's X-1; the decision 07:29:14Z);
   - the form of the **handover** at each change.
+
+## Addendum 2026-12-05T20:00:22Z: how the session change of 19:59:31Z takes effect (recorded by the Governance Engineer)
+- **Context:** the decision 2026-12-05T19:59:31Z (the GE and the Professor each keep one session across windows, changed after every 100 file reads) left open what counts as a file read, X-7, and whether the two roles change together. The GE asked three questions with options in its channel (decision 07:39:33Z).
+- **Principal (answers in the GE's channel, received 2026-12-05T20:00:22Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - what counts as a file read: "Sources read (Recommended)"
+  - X-7: "Continue, break recorded"
+  - the change: "Together"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **A file read** for the 100 is a corpus source closed full or skim in index order, as `close_source.py` counts it.
+  2. **X-7 continues** with its measures and its stop rule; the measurement sheet records a **series break at C206** (windows no longer read in a fresh session each), so C206 onward is not compared like for like with C201–C205.
+  3. **The GE and the Professor change together:** both write a **handover** and stop at the first settled window after 100 sources have been read.
+- **What this does not decide:** from which source the count starts (the GE's reading: the sources read by the sessions serving from S0763, the first window under 19:59:31Z); the rule text (v1.7 §13's X-1; the decision 07:29:14Z); X-7's window size or any other X-7 term.
