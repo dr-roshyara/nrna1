@@ -3625,3 +3625,11 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. It restates 19:59:31Z and 20:00:22Z: fresh GE and Professor sessions come **only after 100** sources read.
   2. "Only" adds: **no fresh session at any other point**, at a settled window or at a **consolidation**; the standing decision 2026-12-04T07:29:14Z (a fresh session per settled window) **no longer applies** to either role.
 - **What this does not decide:** the rule text (v1.7 §13's X-1; 07:29:14Z); any change to X-7's terms beyond 20:00:22Z; what happens if a session cannot continue for a technical reason (the GE's reading: a handover and a fresh session, reported to the Principal).
+
+## Addendum 2026-12-05T20:05:41Z: an earlier fresh session not forbidden; the work does not stop (recorded by the Governance Engineer)
+- **Context:** the decision 2026-12-05T20:04:54Z ("fresh session only after 100 file reads"), restating 19:59:31Z; the GE read "only" as no fresh session at any other point. The Principal then wrote in the GE's channel.
+- **Principal (message in the GE's channel, received 2026-12-05T20:05:41Z, the time of the GE's `date -u` on receipt), verbatim, as received:** "its not forbidden to start a fresh session erlier but the program should not stop"
+- **What this decides** *(GE's reading, not the Principal's words)*:
+  1. A fresh session **earlier** than 100 sources read is **not forbidden**; 100 is the **latest point** for a change, not the only one. This qualifies the GE's reading of "only" at 20:04:54Z.
+  2. **The work must not stop:** a change, earlier or at 100, comes with a **handover**, and the next session carries on from it without a pause in the reading programme; the sessions do not stop at a settled window or a consolidation to wait for a change.
+- **What this does not decide:** who decides an earlier change and on what ground (the Principal, or a session that reports a limit such as its context); whether the GE and the Professor still change **together** at an earlier change (20:00:22Z says together at 100); the rule text; that decisions remain the Principal's (unchanged).
