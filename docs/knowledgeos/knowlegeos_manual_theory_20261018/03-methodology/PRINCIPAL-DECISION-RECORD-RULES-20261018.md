@@ -3556,3 +3556,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **X-7 continues:** larger windows (at most 8 sources within about 6,000 lines) from S0755, with its measures and its stop rule as v1.7 §13 states them.
   3. **Reading resumes at S0755 under Rulebook v1.7**, with a fresh Professor session.
 - **What this does not decide:** any change to v1.7's text (X-7's *Runs* clause ends it "at the first v1.7 consolidation, where the Principal continues or stops it"; this answer continues it, and whether and how §13 records the continuation is for the Principal); the next consolidation's design; the open points carried (C204 §10 point 1 and the carry list `review/CARRY-TO-S0755-ONWARD.md`); the deviations reported at this settlement (not ruled).
+
+## Addendum 2026-12-05T18:22:52Z: the consolidation interval, from 25 to a range of 30–50 chosen by the Professor (recorded by the Governance Engineer)
+- **Context:** after Q3 (18:17:21Z), the Principal asked whether the consolidation interval could be raised. The GE stated the rule: Rulebook v1.7 §5 (L249), "A consolidation every 25 sources read in index order", the same figure since v1.4, enforced by `close_source.py`, which refuses the next full or skim source once 25 have been read since the last settled consolidation. The GE noted that a rule-text change and a tool change would be needed, and that no measure covers a span of 50. It offered a formal question with options.
+- **Principal (message in the GE's channel, received 2026-12-05T18:22:52Z, the time of the GE's `date -u` on receipt), verbatim, as received:** "yes professor can decide with ai intelligence between 30 to 50. If the result is not good, then it keeps only 30 if it has capacity it can go upt 50."
+- **What this decides** *(GE's reading, not the Principal's words)*:
+  1. The consolidation interval becomes a **range: between 30 and 50 sources read** in index order, in place of the fixed 25.
+  2. **The Professor chooses** the interval within that range, by its own judgement.
+  3. **30 is kept** if the result is not good; the Professor may go **up to 50** if there is capacity.
+- **What this does not decide:**
+  - the **rule text**: v1.7 §5 still names 25, and an amendment or a recorded exception has to name the range;
+  - the **tool change**: `close_source.py` still refuses at 25 until it is changed, test first;
+  - what counts as a result **"not good"** and as **"capacity"**, which measure judges them, and who judges them (the Professor, the GE's measures, or the Principal);
+  - when the range starts: whether it applies to the span from **S0755**;
+  - any change to X-7 (window size) or X-1.
