@@ -26,3 +26,5 @@ Each report is saved verbatim from the agent's task transcript by `tmp/tools/sav
 | G | 2026-12-05T08:41:21Z (saved) | 2 (longest taken) | `5ee0a2898beed1110a81da8df7a1346879d070de483e08a69f1f27b1d2ef87e8` (harness usage: 250,938 tokens, 45 tool uses, 580 s) |
 | H | 2026-12-05T08:45:05Z (saved) | 2 (longest taken) | `0d36ac26225caa014c2684da17ca83b29db9a8c72f72d436dbc46b0ade49ec65` (harness usage: 349,392 tokens, 51 tool uses, 752 s) |
 | A | 2026-12-05T08:46:25Z (saved) | 2 (longest taken) | `110479bf26765c0025e2da7a63538060470e8db9d8a81a95497bfc3164d0f9c5` (harness usage: 236,755 tokens, 67 tool uses, 888 s) |
+| B | 2026-12-05T08:48:59Z (saved) | 2 (longest taken) | `ea845fbc00c8cab46aa8022f3d6a1dc4e90cba6e125af34c5730f8e26c8becdf` (harness usage: 300,772 tokens, 86 tool uses, 1,042 s) |
+| D2 | 2026-12-05T08:49:11Z (saved) | 2 (longest taken) | `97771edd6b06cf283d1cf346a2604922dcb2357f5312905ce7b32906a598ccb2` (harness usage: 411,576 tokens, 74 tool uses, 1,044 s) |
