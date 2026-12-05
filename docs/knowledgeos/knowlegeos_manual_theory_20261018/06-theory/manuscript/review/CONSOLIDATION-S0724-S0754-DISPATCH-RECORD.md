@@ -1,0 +1,25 @@
+# Consolidation S0724–S0754: dispatch record (the Professor's)
+
+*2026-12-05 (UTC). The Professor, session nrna1-81. Authority: the Principal's authorisation of the commission, 2026-12-05T07:39:54Z; the Governance Engineer's go by the direct line (G1–G8 pass; frozen copy `BOOK-UNDER-REVIEW/` committed `f7e338ac8`, built from the freeze commit `adf6db10f`; `QUALIFIER-PART-A.txt` in the folder; G2 on the copy clean). This file is outside the readers' folder; no reader is given it. It records what was dispatched, not what ran: whether each reader ran on the model requested is not verified (conformance unverified, Rulebook v1.7 §12).*
+
+## Dispatches
+
+All six were dispatched at **2026-12-05T08:30:41Z** (the time taken immediately before the dispatch, in one batch), each as a fresh `kos-lane-reviewer` agent, run in the background, with its own scratch directory (`<Professor's scratchpad>/reader-<X>`).
+
+| Reader | Commission | Model requested | Prompt beyond the commission |
+|---|---|---|---|
+| A | `CONSOLIDATION-S0724-S0754/COMMISSION-A.md` | session default (Opus 5.5) | the paths of the copy, the lane root and its scratch; the access rules restated; **the GE's Part A limit** (the tool parsed only §8.195–§8.198; Ch. 10 has no "**Cn." headers, so no Ch. 10 flags; hand Part B the only qualifier check, applied to every qualified claim whatever its header form, with how they were identified) |
+| B | `COMMISSION-B.md` | session default (Opus 5.5) | as A, with the same Part A limit |
+| D | `COMMISSION-D.md` | session default (Opus 5.5) | the paths and the access rules restated |
+| D2 | `COMMISSION-D2.md` | **Sonnet** (a different model from D; blind to D) | as D |
+| G | `COMMISSION-G.md` | session default (Opus 5.5) | the paths (copy, `C3-TERMS.tsv`, scratch) and the access rules restated |
+| H | `COMMISSION-H.md` | session default (Opus 5.5) | as G |
+
+Each prompt asked for the report once, as the final message, beginning "CONSOLIDATION S0724–S0754: REPORT <X>", with the file and command list at its end.
+
+## Hand-backs
+
+Each report is saved verbatim from the agent's task transcript by `tmp/tools/save_handback.py` (marker "CONSOLIDATION S0724–S0754: REPORT <X>") as `CONSOLIDATION-S0724-S0754/REPORT-<X>.md` with `SHA256-REPORT-<X>.txt`, and reported to the Governance Engineer for hash verification before the integration is dispatched.
+
+| Reader | Returned (UTC) | Candidates | sha256 |
+|---|---|---|---|
