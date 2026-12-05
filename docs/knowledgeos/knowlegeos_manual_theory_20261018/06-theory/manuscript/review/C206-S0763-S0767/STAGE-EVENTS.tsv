@@ -20,3 +20,6 @@ before-copies	Before-copies of the seven files taken by literal full path into t
 settle-edits	Settlement edits W1-01-W1-13 to §8.200, the index row of §8.200 (rejoined to its table), map line 374, W10 and WINDOW-NOTES (appended notes), single editor edits [recording time; the edits made between 20:36:06Z and 20:42:25Z, not stamped]	2026-12-05T20:43:45Z
 check-settlement	CHECK-REPORT-SETTLEMENT generated (window_checks.py); section_quote_check.py run	2026-12-05T20:42:25Z
 r3	R3-SETTLEMENT.txt (inbound_citations.py, §8.200 C1-C4), rerun after the change-log row	2026-12-05T20:43:33Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T21:07:13Z
+before-copies-v1	Before-copies of six files taken again by literal full path after the GE committed its checks RED (12174a2f1), with sha256 (SETTLEMENT §10)	2026-12-05T21:05:01Z
+v1-fixes	V1 exact fixes F1-F16, F16b, F20 and the optional F17-F19 applied as single editor edits; settled status lines written (§8.200 L5, the index row of §8.200, map 374, change-log row, SETTLEMENT head) [recording time; book edits and the change-log status made between 21:05:01Z and 21:07:13Z; the SETTLEMENT head and §7-§10 after the check row]	2026-12-05T21:08:28Z
