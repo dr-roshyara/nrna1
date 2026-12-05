@@ -1,8 +1,8 @@
 # PBDIGIT-430 — exact launch prompt of the EKS-118 E-6 independent evaluator
 
-- **Source:** Session O-430's own Claude Code transcript (session `80186cf2-da1b-437a-8515-b6502ccaa795`), line 541, `Agent` tool call `toolu_01U5sS1h7AmL1MLBwYj6gTvE`, timestamp 2026-12-04T07:23:18.240Z. The prompt was extracted programmatically from the call's `prompt` field and written here without editing.
+- **Source:** Session O-430's own Claude Code transcript (session `80186cf2-da1b-437a-8515-b6502ccaa795`), line 542 (1-based; corrected 2026-12-05 from 541, a 0-based count, found by Session A's check), `Agent` tool call `toolu_01U5sS1h7AmL1MLBwYj6gTvE`, timestamp 2026-12-04T07:23:18.240Z. The prompt was extracted programmatically from the call's `prompt` field and written here without editing.
 - **Launch parameters (same call):** `description` "E-6 independent EKS-118 evaluation"; `subagent_type` "general-purpose"; `run_in_background` "true".
-- **Completeness:** complete. The transcript stores the whole `prompt` field of the call (7398 characters); nothing is missing or uncertain. It is the only `Agent` call for E-6 in the transcript (the other `Agent` call, line 471, is the implementation reviewer).
+- **Completeness:** complete. The transcript stores the whole `prompt` field of the call (7398 characters); nothing is missing or uncertain. It is the only `Agent` call for E-6 in the transcript (the other `Agent` call, line 472 (1-based; corrected from 471), is the implementation reviewer).
 - **Integrity of the prompt text alone:** SHA-256 of the exact prompt string (UTF-8, no trailing newline added) = `c6d30bc2a03302882325374033d194160327e128cf98b25aacda6b27b1860879`. Everything between the two fence lines below is that string, followed by one newline before the closing fence.
 - Recorded by Session O-430 at the Principal's instruction (2026-12-05). The prompt contains O-430's typing of the Principal's commission plus O-430's practical notes, exactly as sent.
 
