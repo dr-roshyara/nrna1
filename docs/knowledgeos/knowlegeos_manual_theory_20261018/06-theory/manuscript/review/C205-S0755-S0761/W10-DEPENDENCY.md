@@ -27,3 +27,5 @@
 | X-6 role extracts | independent | not used in a live window |
 
 **Result:** reading continues (S0757 next).
+
+**Note at settlement (2026-12-05; W1-14; added, the record above unchanged).** The row for C204 §10 point 1 promised that a source bearing on the product order would be recorded as input. S0760 L175 and S0761 L694 bear on it; the draft did not record them. They are now input in §8.199.4, not resolved. CON-0012, CON-0204 and T8-15 were reached by the window and were not forecast above.

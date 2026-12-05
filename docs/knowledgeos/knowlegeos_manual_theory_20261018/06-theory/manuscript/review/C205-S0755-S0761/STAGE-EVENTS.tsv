@@ -5,3 +5,18 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-05T18:54:19Z
 read	S0755, S0757-S0761 read whole and closed (full) [stamps in READ-LOG]; S0758 = S0757 L483-781 (diff)	2026-12-05T18:49:30Z
 similarity	source_similarity.py --record C205 (K9, at the draft, before step 1)	2026-12-05T18:49:30Z
 draft	§8.199 drafted with index row 214 and map line 373; WINDOW-NOTES written; draft to be committed before step 1 (K8)	2026-12-05T18:55:01Z
+commit	draft committed 9758bc46a (K8, before step 1) [time from date -u at commit]	2026-12-05T18:55:16Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --reviewer W1); sha256 98b2c62c588f	2026-12-05T18:55:39Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus)	2026-12-05T18:55:39Z
+handback1	W1 step-1 inventory saved verbatim (save_handback.py; marker "C205 W1 STEP 1: BLIND INVENTORY"); sha256 ffce4754ef6f	2026-12-05T18:59:26Z
+brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra-questions EXTRA-QUESTIONS-STEP2.txt: the git-reliance duty of 18:03:40Z, carried from C202-C204, and the full-path rule after W1 step 1 held paths in a shell variable); COPY-LIST-STEP2 385 files; sha256 952f5026c47b	2026-12-05T18:59:48Z
+dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path, sha256 952f5026c47b)	2026-12-05T18:59:48Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T19:15:50Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T19:18:59Z
+handback2	W1 step-2 review saved verbatim (save_handback.py); REVIEW-REPORT-W1 sha256 eae1254765c9; 17 findings (R 5, N 12; high 5, normal 12); no question for the Principal	2026-12-05T19:09:07Z
+settle-edits	settlement edits W1-01 to W1-17 applied to §8.199, index row 214, map line 373; notes added to W10 and WINDOW-NOTES (records unchanged above the notes)	2026-12-05T19:17:52Z
+check-settlement	CHECK-REPORT-SETTLEMENT generated (window_checks.py); section_quote_check run; R3-SETTLEMENT (inbound_citations.py); SETTLEMENT-DIFF from copies rebuilt by reversing the edits (no git history)	2026-12-05T19:18:59Z
+settlement	SETTLEMENT.md written (W1-01 to W1-17 accepted, W1-09 narrowed; E 36, I 3, M 6, N 4); change-log row appended; R3 rerun on the final state; settlement awaiting its fidelity verifier (the GE commissions V1)	2026-12-05T19:22:43Z
+v1-commissioned	the GE commissioned V1 (Sonnet, one verifier); commission 395c0f55b, sha256 dc4f81c9; scope check 5/5 at 19:23:04Z; the GE matched the rebuilt section before-copy to the draft (a18ea3be, 124 lines); row 214, map 373, W10 and WINDOW-NOTES not compared; the Professor holds edits and status lines	2026-12-05T19:24:32Z
+v1-fixes	V1 report saved by the GE (1cb55be6), checks RED c6985edf0; V1 4 exact fixes applied in its wording; settled status lines written (SETTLEMENT head, section L5, row 214, map 373, change-log row)	2026-12-05T19:39:47Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T19:40:20Z

@@ -19,3 +19,8 @@
 - **Project-rule influence (D-T1; K10).** None used in the theory.
 - **Access.** No file outside the allowed list and the lane opened; `02-FILES.jsonl` not opened (tools only); no git history of any kind; every source path taken from `CORPUS-ALLOWED.tsv` and named in full. Two listings by `ls` of lane folders by full path (`tmp/tools/`, `review/C204-S0746-S0754/`, `chapter_08/`, `06-theory/`, `manuscript/`), no glob. One `book_search.py` call was run after `cd /tmp` (an absolute path); reported. Several commands named lane files through a shell variable set to a full path in the same command (`F=…; … $F`): a path built from a shell variable, against HANDOVER-S0755 §3; reported to the GE, not ruled on.
 - **Gate.** 0 of 30 before this window; 6 of 30 after it.
+
+**Notes at settlement (2026-12-05; added, the notes above unchanged).**
+- **Homes read at settlement**, beyond those listed above: §8.188 C1 (its header), §8.197 C3 (the ideal, the Revision formula, the S0743 L282 question), §8.198 C1 (the S-36 homonym), §8.192 C2 (its [Ded] as written), §8.190 C3 (its mappings of §8.142 C1 and §8.143 C1, with their qualifiers). §8.142 C1 and §8.143 C1 are still cited through §8.190 C3's mapping and were not reopened. §9.18 is no longer cited (W1-11).
+- **Source lines re-read at settlement**, from the window's own sources: S0755 L172–181, L703–712; S0757 L586–597; S0759 L551–578; S0760 L173–176, L428–438, L530–540, L667–674, L728–732, L895–899, L991–994, L1471–1474, L1488–1494; S0761 L690–697, L775–780, L1029–1034.
+- **W1-09, narrowed:** S0760 L669–673 gives Sārathi → G_t, guidance, not a recommendation; the edit says "a role whose output is guidance".
