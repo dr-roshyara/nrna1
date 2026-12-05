@@ -72,5 +72,61 @@ class Gate(unittest.TestCase):
         self.assertFalse(g.check(reads(151, 174) + reads(151, 174), -1, self.review, ORDER)[0])
 
 
+ORDER9 = {f'S{n:04d}': n - 1 for n in range(1, 900)}
+
+
+class Interval(unittest.TestCase):
+    """The range 30-50 chosen by the Professor per span, from S0755 (decisions 2026-12-05T18:22:52Z and 18:23:43Z)."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.review = pathlib.Path(self.tmp.name)
+        (self.review / 'CONSOLIDATION-S0724-S0754').mkdir()
+        (self.review / 'CONSOLIDATION-S0724-S0754' / 'SETTLEMENT.md').write_text('x')
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def record(self, *rows):
+        (self.review / 'CONSOLIDATION-INTERVAL.tsv').write_text(
+            'after\tlimit\tchosen_utc\treason\n' + ''.join('\t'.join(r) + '\n' for r in rows))
+
+    def test_no_record_closes_at_30(self):
+        self.assertFalse(g.check(reads(755, 783), -1, self.review, ORDER9)[0])
+        due, msg = g.check(reads(755, 784), -1, self.review, ORDER9)
+        self.assertTrue(due)
+        self.assertIn('30 of 30', msg)
+        self.assertIn('no figure recorded', msg)
+
+    def test_recorded_45(self):
+        self.record(('S0754', '45', '2026-12-05T19:00:00Z', 'capacity'))
+        self.assertFalse(g.check(reads(755, 798), -1, self.review, ORDER9)[0])
+        due, msg = g.check(reads(755, 799), -1, self.review, ORDER9)
+        self.assertTrue(due)
+        self.assertIn('45 of 45', msg)
+
+    def test_refused_at_50(self):
+        self.record(('S0754', '50', 't', 'r'))
+        self.assertFalse(g.check(reads(755, 803), -1, self.review, ORDER9)[0])
+        self.assertTrue(g.check(reads(755, 804), -1, self.review, ORDER9)[0])
+
+    def test_out_of_range_gives_30(self):
+        for bad in ('60', '25', 'x'):
+            self.record(('S0754', bad, 't', 'r'))
+            due, msg = g.check(reads(755, 784), -1, self.review, ORDER9)
+            self.assertTrue(due, bad)
+            self.assertIn('30 of 30', msg)
+            self.assertIn('outside 30–50', msg)
+
+    def test_record_for_another_span_ignored(self):
+        self.record(('S0800', '50', 't', 'r'))
+        self.assertTrue(g.check(reads(755, 784), -1, self.review, ORDER9)[0])
+
+    def test_before_s0755_still_25(self):
+        self.assertEqual(g.span_limit(self.review, 'S0723', ORDER9)[0], 25)
+
+    def test_explicit_limit_still_honoured(self):
+        self.assertTrue(g.check(reads(755, 764), -1, self.review, ORDER9, limit=10)[0])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)
