@@ -31,3 +31,5 @@
 **Deviation before this record (reported to the GE).** One `sed` naming `CORPUS-ALLOWED.tsv` at a wrong path (the lane root); the file is not there ("No such file or directory") and nothing was read. The path was then taken from `close_source.py` L49 by a fixed-string grep, and the rows read by fixed-string grep of the S-IDs.
 
 **Result:** reading may begin (S0768 next).
+
+**Note at settlement (W1-15; appended, the record above unchanged).** This record named no "independent of" or "waits on" entry for the open fork of the semantic interpreter (THEORY-MAP, open forks from C70–C71), which the draft reached and annotated (§8.201 C4; map open-fork line); the window bears on it as input, the fork not decided. Homes reached by the draft but not forecast here: §8.56, §8.65, §8.70, §8.93, §8.122, §8.147, §9.20, §5.4 (S-36).

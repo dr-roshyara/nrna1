@@ -6,3 +6,16 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:40:54Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-05T22:41:49Z
 similarity	source_similarity.py --record C207 (K9, at the draft, before step 1) [recording time; run before the first check row]	2026-12-05T22:42:43Z
 draft	§8.201 drafted with its index row and map line 375 (and the open-fork annotation at map line 599); WINDOW-NOTES written; checks run; draft to be committed before step 1 (K8)	2026-12-05T22:42:43Z
+commit	draft committed a3a598d75 (K8, before step 1) [hash from the commit output; time from date -u after the commit]	2026-12-05T22:42:59Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --step 1 --reviewer W1)	2026-12-05T22:43:08Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus); full-path rule stated in the dispatch	2026-12-05T22:43:24Z
+save1	W1 step-1 hand-back saved verbatim (save_handback.py; 2 candidates; sha256 in SHA256-STEP1-W1.txt)	2026-12-05T22:46:13Z
+brief2	BRIEF-W1-STEP2 and COPY-LIST-STEP2 generated (window_briefs.py --step 2 --reviewer W1, with EXTRA-QUESTIONS-STEP2.txt)	2026-12-05T22:46:26Z
+dispatch2	W1 step 2 dispatched (kos-lane-reviewer, opus); full-path rule stated in the dispatch	2026-12-05T22:46:44Z
+save2	W1 step-2 report saved verbatim (save_handback.py; sha256 in SHA256-REVIEW-W1.txt)	2026-12-05T22:58:43Z
+before	before-copies taken (8 files, session scratchpad c207-before/, sha256 in SETTLEMENT)	2026-12-05T22:59:14Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T23:05:21Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T23:06:45Z
+settle-edits	settlement edits to §8.201, the index row, map lines 375 and 599, W10 (appended note), WINDOW-NOTES, change-log row [bounds: after the before-copies 22:59:14Z, before the first settlement check run 23:05:21Z; recording time of this row below]	2026-12-05T23:06:59Z
+r3	inbound_citations.py for §8.201 C1-C4 (R3-SETTLEMENT.txt)	2026-12-05T23:06:07Z
+check-settlement	CHECK-REPORT-SETTLEMENT generated (window_checks.py); the run at 23:05:21Z wrote to CHECK-REPORT.md, overwriting the draft report (see SETTLEMENT §7)	2026-12-05T23:06:45Z
