@@ -3534,3 +3534,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (answer in the GE's channel, received 2026-12-05T16:57:59Z, the time of the GE's `date -u` on receipt), verbatim, as received:** "Add to Part 4 (Recommended)"
 - **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: §8.197 L61 is added to Part 4 as **one more site**, reassessed by the Professor and judged by **Part 4's verifier** in the same cycle; the not-supported disposition of Part 3 is resolved by the Principal (§6.5 item 2), so the Professor's adapted W18 clause stands with this answer recorded; the approved Part 4 scope is **otherwise unchanged**; the GE's Part 4 commission names L61.
 - **What this does not decide:** the wording at L61 (the Professor's, under Part 4's verifier); the other Part 3 fixes (W1–W17, under the GE's string check); Q3 (X-1, X-7 and the resumption at S0755), at settlement.
+
+## Addendum 2026-12-05T17:32:21Z: two items of stage 2 Part 4 of the consolidation S0724–S0754 (recorded by the Governance Engineer)
+- **Context:** Part 4's settlement verifier (`VERIFIER-REPORT-PART-4.md`, `eb62c7c08`, sha256 `f5e69d15…9cbf`) found a second "(by `diff`)" label at §8.198 L21 and wrote that "08.99 row L474 and the record's E20 take the second segment" (the row is in fact L475); and it wrote "If the Principal accepts R-d, R-e, R-f and R-g", four restatement fixes in its exact wording. The Professor (nrna1-81) put both to the Principal (STAGE2-PART-4.md §8.3); the GE asked in its channel (decision 07:39:33Z).
+- **Principal (answers in the GE's channel, received 2026-12-05T17:32:21Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - item 1 (the record of E20's second segment): "New row, keep history (Recommended)"
+  - item 2 (R-d to R-g): "Adopt them (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. E20's second segment at §8.198 L21 is recorded as a **new row** in 08.99 and as the Professor's fix **W7**; row L475 and the record's §1 E20 are kept **as history**, unrewritten.
+  2. R-d, R-e, R-f and R-g are **adopted** in Part 4 in the verifier's wording, as the Professor's W2, W3, W6 and W10, each under the GE's **string check** written first; their wording comes from the verifier and stands **unverified for fidelity** (one verifier, no second verifier, v1.7 §6.5 item 2).
+- **What this does not decide:** the other Part 4 fixes (W1, W4, W5, W7–W9, W11–W13, under the string check); the settlement (SETTLEMENT.md, the carry list, BOOK-OUTLINE L223, the settled status lines); Q3 (X-1, X-7 and the resumption at S0755).
