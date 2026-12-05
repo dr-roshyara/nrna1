@@ -3582,3 +3582,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. **Who judges:** the **Professor** chooses before each span and **records why**. The GE reports the X-7 measures at each consolidation: cost per source, the verifier's claim-row share, residual defects. Any concern goes to the Principal.
   3. **The rule text:** the addendum of 18:22:52Z stands as a **recorded exception** to **v1.7 §5** from **S0755**; the next rulebook revision writes the range into §5; no amendment round now.
 - **What this does not decide:** numeric **thresholds** for "not good" or "capacity"; any change to **X-7** (window size) or **X-1**.
+
+## Addendum 2026-12-05T19:45:52Z: the GE session continues past window C205; the Professor's fresh session per window kept (recorded by the Governance Engineer)
+- **Context:** window C205 (S0755, S0757–S0761) settled at `b3f17b04c`, confirmed against HEAD; the GE (session nrna1-ba) wrote its handover `03-methodology/GE-HANDOVER-20261205-C205.md` (`f1e516d21`) under the standing decision 2026-12-04T07:29:14Z (a fresh session per settled window for the Professor and the GE). The Principal asked, in the GE's channel, "cant we stay in same session". The GE stated that 07:29:14Z is the Principal's, and that for the Professor the fresh session per window is X-1, continued 2026-12-05T18:17:21Z as part of the measured X-7 package. It asked two questions with options (decision 07:39:33Z).
+- **Principal (answers in the GE's channel, received 2026-12-05T19:45:52Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - the GE session: "GE continues here"
+  - the Professor session: "Fresh Professor (as now)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **The GE session nrna1-ba continues** past the settled window C205 and serves the window from S0763 and the following ones. This is an exception to 07:29:14Z for the **GE only**. The handover `GE-HANDOVER-20261205-C205.md` stays on file.
+  2. **X-1 is unchanged:** a **fresh Professor session** for the window from **S0763**, as for every window; C206 is measured on the same terms as C201–C205.
+- **What this does not decide:** how many windows the GE session continues (a later fresh GE session follows a handover, as before); any change to X-1 or X-7 or to the rule text; the open items carried in `GE-HANDOVER-20261205-C205.md` §2 and the earlier handovers.
