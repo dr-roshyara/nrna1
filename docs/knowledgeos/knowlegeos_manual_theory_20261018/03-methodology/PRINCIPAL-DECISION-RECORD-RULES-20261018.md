@@ -3512,3 +3512,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 
 ## Addendum 2026-12-05T08:11:34Z: a decision of the consolidation S0724–S0754 recorded in the access record (recorded by the Governance Engineer)
 - The Principal's decision received 2026-12-05T08:11:34Z in the GE's channel is recorded verbatim in `00-access/ACCESS-RECORD.md`, entry 2026-12-05T08:11:34Z, as at S0651–S0684 (entry 2026-12-02T23:18:03Z). Its content is kept there for blinding.
+
+## Addendum 2026-12-05T13:39:11Z: the consolidation S0724–S0754 settlement proposal, Q1 and Q2 answered (recorded by the Governance Engineer)
+- **Context:** the Professor's (nrna1-81) settlement proposal `06-theory/manuscript/review/CONSOLIDATION-S0724-S0754/SETTLEMENT-PROPOSAL.md` (`1e542b339`, sha256 `13244d48…`), §13 Q1–Q3. The GE asked Q1 and Q2 in its channel (decision 07:39:33Z); Q3 waits for the GE's measurement sheet (decision 07:39:54Z: X-7 and X-1 at settlement).
+- **Principal (answers in the GE's channel, received 2026-12-05T13:39:11Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - Q1 (the dispositions): "Approve as proposed (Recommended)"
+  - Q2 (S-09 and S-10): "(i) Corrections of record (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. The proposal's dispositions are approved: the four highs, the rejections and severity changes, the plant-site no-changes, the coverage dispositions with their two corrections of support, the VERIFY-FIRST rows, and stage 2 in **four Parts** in sequence, each with one independent verifier on **Sonnet** commissioned by the GE, the GE's string and settled-status checks written and committed **RED** first.
+  2. **S-09** and **S-10** are applied as corrections of record: new `08.99-change-log.md` rows naming each fault, the old rows kept as history. For S-10 this corrects the record only; **C204 §10 point 1** (whether §8.198 C3 should state the product-order result) **stays open** on the substance.
+- **What this does not decide:** Q3, X-1, X-7 (continue or stop) and the resumption of reading at S0755, which come at settlement on the GE's measurement sheet.
