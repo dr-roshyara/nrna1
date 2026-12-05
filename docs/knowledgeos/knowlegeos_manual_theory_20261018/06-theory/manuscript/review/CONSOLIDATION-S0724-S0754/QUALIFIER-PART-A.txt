@@ -1,0 +1,112 @@
+Qualifier check, Part A, for the consolidation S0724-S0754: run by the Governance Engineer (nrna1-bf) on 2026-12-05 over the scope (SCOPE §2.1), on the frozen copy BOOK-UNDER-REVIEW/ (freeze commit adf6db10f).
+Tool: the copy's tmp/tools/qualifier_check.py, sha256 f5d0bd1f2945e71ab90e4e25701a4e79432fbedc294eb2b5111f727f3e68a151. Command: python3 -I <copy>/tmp/tools/qualifier_check.py --root <copy> --section 10.01 ... --section 10.05 --section 08.195 ... --section 08.198 (9 sections). Exit 0.
+Flags are candidates, not findings. Readers dispose of each flag in their sections only after their Part B hand check (REVIEWER-NOTE item 10); flags in no reader's sections are left to the integration.
+----
+# Qualifier check (Part A)
+
+*9 section file(s) in scope; 6 qualified claim(s); 71 flag(s). Kinds: H header qualifier in no closing verdict; V verdict qualifier not in the header (information); R restatement overlapping a qualified segment without its key; C claim-level citation to check by hand. Flags are candidates, not findings.*
+
+## §8.195
+`06-theory/manuscript/chapter_08/08.195-lord-as-omega-withdrawn-within-the-line-omega-untyped-a-third-incompleteness-reduced-and-the-ideal-state-split-from-its-knowledge.md`
+
+Qualified claims: C1, C3, C4. Flags: 34.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | only | header L32 | header qualifier in no closing verdict |
+| R | C1 | in part | THEORY-MAP.md:369 | segment "Ω's elements unfixed across the files, dimensions (S0724 L43…" |
+| R | C1 | only | THEORY-MAP.md:372 | segment "S0724, S0725 and S0726, the Lord lens revised against a scri…" |
+| R | C1 | only | SUMMARIES/08.SUMMARY.md:420 | segment "S0724, S0725 and S0726, the Lord lens revised against a scri…" |
+| R | C1 | only | chapter_08/08.196-the-k…:44 | segment ""not as immutable records" (S0724 L537; S0726 L58) in direct…" |
+| R | C1 | in form | chapter_08/08.196-the-k…:44 | segment "S0726's kernel lists, recalculability in form with re-derivi…" |
+| R | C1 | in part | chapter_08/08.196-the-k…:72 | segment "Ω's elements unfixed across the files, dimensions (S0724 L43…" |
+| R | C1 | in part | chapter_08/08.197-chapt…:64 | segment "Ω's elements unfixed across the files, dimensions (S0724 L43…" |
+| C | C1 | only, not shown, in part, in direction, in form | chapter_08/08.197-chapt…:107 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C1 | only | chapter_08/08.198-krish…:1 | segment "S0724, S0725 and S0726, the Lord lens revised against a scri…" |
+| R | C1 | in part | chapter_08/08.198-krish…:1 | segment "Ω's elements unfixed across the files, dimensions (S0724 L43…" |
+| C | C1 | only, not shown, in part, in direction, in form | chapter_08/08.198-krish…:86 | cites the qualified claim; no topical overlap found, check by hand |
+| H | C3 | for K_t | header L60 | header qualifier in no closing verdict |
+| H | C3 | only | header L60 | header qualifier in no closing verdict |
+| R | C3 | for K_t | THEORY-MAP.md:371 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | only | THEORY-MAP.md:372 | segment "actual, demonstrated and apparent completeness (L517–537), d…" |
+| R | C3 | only | THEORY-MAP.md:372 | segment ""We don't know that this dimension exists" representable as …" |
+| R | C3 | for K_t | SUMMARIES/08.SUMMARY.md:419 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:420 | segment "actual, demonstrated and apparent completeness (L517–537), d…" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:420 | segment ""We don't know that this dimension exists" representable as …" |
+| R | C3 | only | chapter_08/08.196-the-k…:58 | segment "actual, demonstrated and apparent completeness (L517–537), d…" |
+| R | C3 | for K_t | chapter_08/08.196-the-k…:71 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | for K_t | chapter_08/08.197-chapt…:1 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | only | chapter_08/08.197-chapt…:47 | segment "actual, demonstrated and apparent completeness (L517–537), d…" |
+| R | C3 | for K_t | chapter_08/08.197-chapt…:58 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | for K_t | chapter_08/08.197-chapt…:61 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | for K_t | chapter_08/08.197-chapt…:91 | segment "its closing K_t → S*_t, K_t ≠ S*_t (L1186–1196) either resto…" |
+| R | C3 | in part | chapter_08/08.197-chapt…:91 | segment "the ideal value and V* − V̂ "when the value space permits" i…" |
+| R | C4 | in direction | 08.00-index.md:210 | segment ""Lord is a philosophical lens, not a mathematical object" (L…" |
+| R | C4 | in part | THEORY-MAP.md:369 | segment "S0729, the twenty-four questions, and the kernel question of…" |
+| R | C4 | in direction | THEORY-MAP.md:369 | segment ""Lord is a philosophical lens, not a mathematical object" (L…" |
+| R | C4 | in direction | SUMMARIES/08.SUMMARY.md:417 | segment ""Lord is a philosophical lens, not a mathematical object" (L…" |
+| R | C4 | in part | chapter_08/08.196-the-k…:43 | segment "S0729, the twenty-four questions, and the kernel question of…" |
+| R | C4 | in part | chapter_08/08.196-the-k…:60 | segment "S0729, the twenty-four questions, and the kernel question of…" |
+
+## §8.196
+`06-theory/manuscript/chapter_08/08.196-the-knower-added-a-human-knower-and-an-instrument-an-ideal-state-of-the-observer-withdrawn-and-four-zero-boundaries.md`
+
+Qualified claims: C2. Flags: 16.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C2 | only | header L49 | header qualifier in no closing verdict |
+| R | C2 | in part | chapter_08/08.197-chapt…:33 | segment "the nine Zero states in part with Ch. 2's kinds of empty ans…" |
+| R | C2 | only | chapter_08/08.197-chapt…:47 | segment "the unknown unknown and its "dimension-discovery mechanism" …" |
+| R | C2 | in direction | chapter_08/08.197-chapt…:50 | segment "Observer, Source, Interpreter and Decision Owner kept apart …" |
+| R | C2 | in part | chapter_08/08.197-chapt…:51 | segment "the nine Zero states in part with Ch. 2's kinds of empty ans…" |
+| R | C2 | in direction | chapter_08/08.197-chapt…:61 | segment "S0734, the review of S0731's answers (L1–1323): S0731's Idea…" |
+| R | C2 | in direction | chapter_08/08.197-chapt…:61 | segment "Observer, Source, Interpreter and Decision Owner kept apart …" |
+| R | C2 | in part | chapter_08/08.198-krish…:1 | segment "five completenesses in part a restatement within the line of…" |
+| R | C2 | in part | chapter_08/08.198-krish…:1 | segment "the nine Zero states in part with Ch. 2's kinds of empty ans…" |
+| R | C2 | in part | chapter_08/08.198-krish…:52 | segment "five completenesses in part a restatement within the line of…" |
+| R | C2 | only | chapter_08/08.198-krish…:52 | segment "the unknown unknown and its "dimension-discovery mechanism" …" |
+| R | C2 | in part | chapter_08/08.198-krish…:52 | segment "the nine Zero states in part with Ch. 2's kinds of empty ans…" |
+| R | C2 | in direction | chapter_08/08.198-krish…:59 | segment "S0734, the review of S0731's answers (L1–1323): S0731's Idea…" |
+| R | C2 | in direction | chapter_08/08.198-krish…:59 | segment "Observer, Source, Interpreter and Decision Owner kept apart …" |
+| R | C2 | in direction | chapter_08/08.198-krish…:68 | segment "the unknown unknown and its "dimension-discovery mechanism" …" |
+| R | C2 | only | chapter_08/08.198-krish…:68 | segment "the unknown unknown and its "dimension-discovery mechanism" …" |
+
+## §8.197
+`06-theory/manuscript/chapter_08/08.197-chapter-one-as-an-observation-an-intermediary-and-two-layers-an-ideal-revised-by-the-knower-and-possibility-tests-called-validation.md`
+
+Qualified claims: C3. Flags: 18.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| V | C3 | in part | L60 | verdict "in part" scopes beyond the header |
+| V | C3 | in part | L65 | verdict "in part" scopes beyond the header |
+| V | C3 | not shown | L69 | verdict "not shown independent" scopes beyond the header |
+| R | C3 | in form | chapter_08/08.198-krish…:1 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:1 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:30 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:36 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:36 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:38 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:38 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:39 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:39 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| C | C3 | in form, only, in direction | chapter_08/08.198-krish…:40 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C3 | in form | chapter_08/08.198-krish…:52 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:52 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:55 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | in form | chapter_08/08.198-krish…:62 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+| R | C3 | only | chapter_08/08.198-krish…:62 | segment "the Knower's ideal state, I_N, the Knower's current model of…" |
+
+## §8.198
+`06-theory/manuscript/chapter_08/08.198-krishna-and-the-saarathi-role-the-frame-kept-with-the-knower-relevance-kept-from-knowledge-and-zero-applied-to-the-model.md`
+
+Qualified claims: C2. Flags: 3.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| V | C2 | not adopted | L46 | verdict "not adopted" scopes beyond the header |
+| V | C2 | not adopted | L48 | verdict "not adopted" scopes beyond the header |
+| V | C2 | not shown | L49 | verdict "not shown independent" scopes beyond the header |
+
+QC: 6 qualified claim(s), 71 flag(s)
