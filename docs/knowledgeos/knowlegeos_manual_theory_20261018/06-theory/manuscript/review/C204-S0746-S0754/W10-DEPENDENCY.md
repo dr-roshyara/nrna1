@@ -23,3 +23,5 @@
 | X-6 role extracts | independent | not used in a live window |
 
 **Result:** reading may begin.
+
+**Note at settlement (W1-11; appended, the text above kept as written).** T5-08 (priority per decision, criticality set by an act) is reached in §8.198 C3 and .4 but was not listed above; §8.147, §8.151 and Ch. 1 §1.14.3 are cited and were not forecast. None constrained drafting: each is cited as an existing home, input only, not regraded. The homes cited through other homes' mappings and not reopened (WINDOW-NOTES) led to W1-07, E10's "only" the book's reading [Int] at §2.8.8 L262, corrected at settlement.

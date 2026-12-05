@@ -6,3 +6,21 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:27:04Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:28:38Z
 check	CHECK-REPORT generated (window_checks.py), two runs; quote and line fixes between them	2026-12-05T06:29:19Z
 draft	§8.198 drafted with index row 213 and map line 372; WINDOW-NOTES written; draft to be committed before step 1 (K8)	2026-12-05T06:29:19Z
+commit	draft committed e7d9eb56c (K8, before step 1) [time from date -u at commit]	2026-12-05T06:29:26Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py, as is; --reviewer W1); sha256 51752aea9846	2026-12-05T06:29:50Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, opus)	2026-12-05T06:29:50Z
+handback1	W1 step-1 inventory saved verbatim (save_handback.py; marker "C204 W1 STEP 1: BLIND INVENTORY"); sha256 abb703d3428b	2026-12-05T06:32:23Z
+brief2	BRIEF-W1-STEP2 generated (window_briefs.py --step 2 --reviewer W1 --extra-questions EXTRA-QUESTIONS-STEP2.txt: the git-reliance duty of the Principal's decision 18:03:40Z, carried from C202-C203); a first generation with --review-dir naming the window folder (no previous window found) overwritten before dispatch; COPY-LIST-STEP2 384 files; sha256 9adedeff63e5	2026-12-05T06:32:45Z
+dispatch2	W1 step 2 dispatched (the same reviewer resumed; brief by path, sha256 9adedeff63e5)	2026-12-05T06:32:45Z
+handback2	W1 step-2 report saved verbatim (save_handback.py; marker "C204 W1 REVIEW REPORT"); sha256 d9110c68ba89; 12 findings (R 4, N 8)	2026-12-05T06:41:58Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:45:38Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T06:48:30Z
+settle-edits	W1-01-W1-12 applied as single editor edits (E-01-E-16, I-1-I-2, M-1-M-3, N-1-N-3); E-16 (title) after the settlement copies check; SETTLEMENT-DIFF.txt regenerated; TODO unchanged (diff -q)	2026-12-05T06:50:38Z
+check	CHECK-REPORT-SETTLEMENT generated (window_checks.py) after the last edit to section 8.198; section quote check; R3 (inbound_citations.py, R3-SETTLEMENT.txt)	2026-12-05T06:48:30Z
+settlement-proposed	SETTLEMENT.md written (status: drafted, awaiting its fidelity verifier, not committed); sent to the GE for its scope check	2026-12-05T06:50:38Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T07:06:37Z
+verifier-dispatch	V1 (Sonnet, fresh and blind, one verifier) dispatched by the GE nrna1-ef; commission VERIFIER-COMMISSION-V1.md (the GE's; uncommitted, into the settlement commit), with a section 7 task on the step-2 brief regenerated, W1's three deviations and the Professor's copies fix E-16	2026-12-05T06:51:56Z
+verifier-report	VERIFIER-REPORT-V1.md saved verbatim by the GE (sha256 c44753946c66); GE string check check_c204_v1_fixes.py committed RED 738986261; settled-status check committed RED 34e63fa02	2026-12-05T07:03:39Z
+v1-fixes	V1's 14 exact fixes applied as single editor edits in its wording; check_c204_v1_fixes.py 16/16; CHECK-REPORT-SETTLEMENT regenerated (07:06:37Z)	2026-12-05T07:06:37Z
+settled-status	settled status lines written (SETTLEMENT head, section 8.198 status, row 213, map 372, change-log row); SETTLEMENT sections 9 and 10	2026-12-05T07:07:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T07:08:00Z
