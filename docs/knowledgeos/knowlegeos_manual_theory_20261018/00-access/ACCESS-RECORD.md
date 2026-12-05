@@ -820,3 +820,13 @@ Earlier the same day: option B (bounded exception for the Zero/Gap pilot) author
 
 ## Entry 2026-12-03T08:10:13Z: consolidation S0651–S0684, key released after scoring
 - Released by the GE once all ten reports were saved and committed (the last `26b54ffdb`) and their sha256 values re-verified against the values recorded at receipt (all ten match). `PLANTED-GAP-ANSWER-KEY.md` and `PLANTED-GAP-COPY-MANIFEST.txt` copied unedited from the Principal's custody copy (`~/kos-backups/pg-S0684/`) into the review folder; hashes equal to the sealing entry. **Blind 3 of 4** (P3, the dropped qualifier, missed by D, D2 and the integration although the qualifier tool flagged the line; P4 found by E only, weaker than designed: the C191 settlement had already recorded the item as a minor omission, the GE's design error). Result: `PLANTED-GAP-RESULT.md`; check `check_scoring.py` (K1–K5) written before it.
+
+## Entry 2026-12-05T08:11:34Z: consolidation S0724–S0754, planted-gap protocol decided
+- **The Principal (in the GE's channel, GE nrna1-bf; answer verbatim, as received):** "Approve as proposed", on the GE's question of 2026-12-05 (asked under the decision 2026-12-05T07:39:33Z; the test itself decided 2026-12-05T07:39:54Z). The protocol as put:
+  - four plants by the GE in the frozen copy, built from the briefs' commit `adf6db10f`: **P1** a stale section pointer in Ch. 10 (track A: the reference check; reader A or B); **P2** one of the 18 concordance terms in the wrong sense (track A: the concordance, G or H); **P3** a scope qualifier dropped where no second copy stands in its section, in §8.195–§8.198 (track B: judgement, Part B; D and D2); **P4** a source item removed from a reconstruction subsection of §8.195–§8.198, listed in that window's step-1 inventory and absent from the section and from the window settlement's coverage records (S0651–S0684 validity note 2);
+  - one line each, line counts unchanged; an independent build check written before the copy and failing first;
+  - key and copy manifest sealed outside the repository, sha256 here; the Principal's custody copy;
+  - commit subjects neutral; D-T2 re-checked before dispatch;
+  - plants scored after all reports are saved and their hashes verified; the Principal hears the score before stage 2; settlement in two stages;
+  - P3 and P4 sites subtracted from the residual-defect count (X-7 measure M6).
+- **Pointer:** the decision record carries a neutral addendum at this time naming this entry and no class or site.

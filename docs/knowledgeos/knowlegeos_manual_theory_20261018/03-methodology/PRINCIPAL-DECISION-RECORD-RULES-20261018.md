@@ -3509,3 +3509,6 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. (a) is a **one-case** acceptance, as C201's: the Professor **resumes**; the briefs `82144181b` and the SCOPE fix `adf6db10f` stand; the consolidation relies on nothing from git (the GE took every hash it needed from git itself); the two minor deviations are recorded. The stop list and the decision 2026-12-04T18:03:40Z stay **unchanged**.
   2. (b) is recorded as a disclosed deviation of the GE; the GE's preparation subjects are **neutral** from here on.
 - **What this does not decide:** any future git-history deviation, which again stops the work and comes to the Principal; any change to the stop list.
+
+## Addendum 2026-12-05T08:11:34Z: a decision of the consolidation S0724–S0754 recorded in the access record (recorded by the Governance Engineer)
+- The Principal's decision received 2026-12-05T08:11:34Z in the GE's channel is recorded verbatim in `00-access/ACCESS-RECORD.md`, entry 2026-12-05T08:11:34Z, as at S0651–S0684 (entry 2026-12-02T23:18:03Z). Its content is kept there for blinding.
