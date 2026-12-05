@@ -28,3 +28,4 @@ Each report is saved verbatim from the agent's task transcript by `tmp/tools/sav
 | A | 2026-12-05T08:46:25Z (saved) | 2 (longest taken) | `110479bf26765c0025e2da7a63538060470e8db9d8a81a95497bfc3164d0f9c5` (harness usage: 236,755 tokens, 67 tool uses, 888 s) |
 | B | 2026-12-05T08:48:59Z (saved) | 2 (longest taken) | `ea845fbc00c8cab46aa8022f3d6a1dc4e90cba6e125af34c5730f8e26c8becdf` (harness usage: 300,772 tokens, 86 tool uses, 1,042 s) |
 | D2 | 2026-12-05T08:49:11Z (saved) | 2 (longest taken) | `97771edd6b06cf283d1cf346a2604922dcb2357f5312905ce7b32906a598ccb2` (harness usage: 411,576 tokens, 74 tool uses, 1,044 s) |
+| D | 2026-12-05T08:51:36Z (saved) | 2 (longest taken; checked: no "REPORT D2" in it) | `5601b994ab7bdb33f7ec937c418efbc0f70d71bd93bfda33ea204ac332c24249` (harness usage: 212,194 tokens, 79 tool uses, 1,195 s; D's context was compacted during its run, which it discloses) |
