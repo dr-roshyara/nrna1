@@ -3499,3 +3499,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. **X-7 measures M1–M6** authorised as proposal §5 defines them, with the GE's recount of the v1.6 comparators (cycle tokens in M1; claim rows in M2) first, each by a check written first; **X-7's continuation and X-1 are decided at settlement**, on the measurement sheet.
   5. **Open items stay open:** C204 SETTLEMENT §7 and §10; GE-HANDOVER-20261205-C204 §2 (including the previous GE's glob); the C203 and C202 items. They are carried and their state reported by the integration.
 - **What this does not decide:** X-7 continue or stop; X-1; the open items themselves; the plants and the protocol (each to the Principal).
+
+## Addendum 2026-12-05T07:58:58Z: two deviations at the consolidation S0724–S0754 accepted as recorded (recorded by the Governance Engineer)
+- **Context:** (a) the Professor (nrna1-81), after committing the briefs `82144181b`, ran `git log -1` and `git show --stat HEAD` on its own commit (git history, on the stop list), and disclosed two minor deviations: one `wc` beginning with `cd` to an absolute path, then absolute paths only; one for-loop building paths from a loop variable over its own four span sections. Nothing else was opened through them. Under the decision 2026-12-04T18:03:40Z the work stopped and the case came to the Principal. (b) The GE's own commit subject `01b4f8a52` names the test, where v1.7 §12 item 3 asks for neutral preparation subjects; readers have no git history. The GE asked both questions in its channel (decision 2026-12-05T07:39:33Z).
+- **Principal (answers in the GE's channel, received 2026-12-05T07:58:58Z), verbatim, as received:**
+  - (a) the Professor's deviations: "Accept as recorded"
+  - (b) the GE's commit subject: "Accept as recorded"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. (a) is a **one-case** acceptance, as C201's: the Professor **resumes**; the briefs `82144181b` and the SCOPE fix `adf6db10f` stand; the consolidation relies on nothing from git (the GE took every hash it needed from git itself); the two minor deviations are recorded. The stop list and the decision 2026-12-04T18:03:40Z stay **unchanged**.
+  2. (b) is recorded as a disclosed deviation of the GE; the GE's preparation subjects are **neutral** from here on.
+- **What this does not decide:** any future git-history deviation, which again stops the work and comes to the Principal; any change to the stop list.
