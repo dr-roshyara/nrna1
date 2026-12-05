@@ -3475,3 +3475,27 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. The step-1 reviewer **confirms §8.195 relies on nothing from git**; its report says so with its evidence. *(GE's implementation note, not the Principal's words: the Professor adds that duty to the brief before dispatch if the brief does not carry it.)*
   4. *(GE's reading, not the Principal's words: the message accepts this deviation only and changes no rule.)* So this is a **one-case exception**: §3 stop (d), §6 item 6 and working instruction A1 (the ruling 2026-11-02T02:56:29Z) stay **unchanged**.
 - **What this does not decide:** any change to the stop list or to A1; any future git-history deviation, which stops the work again and comes to the Principal.
+
+## Addendum 2026-12-05T07:39:33Z: the GE asks the Principal and conveys the Professor's authorisation (recorded by the Governance Engineer)
+- **Context:** the consolidation S0724–S0754 was due and not started; the GE's proposed commission (`b8e7a4c1d`) awaited the Principal; the Professor (session nrna1-81) waited for authorisation. The GE (session nrna1-bf) had told the Principal that the next step was the Principal's.
+- **Principal (message in the GE's channel, received 2026-12-05T07:39:33Z), verbatim, as received:** "as GE its your duty to ask me and authorize prof for his job : can you udpate your duty ?"
+- **What this decides** *(GE's reading, not the Principal's words)*:
+  1. The GE **asks the Principal**, in its own channel, for each decision the lane's work needs, as soon as it is due, rather than waiting for the Principal to raise it.
+  2. When the Principal has decided, the GE **records the decision** (verbatim, receipt time, check first), and **conveys the authorisation to the Professor by the direct line**, citing the addendum. The Professor acts on that message.
+  3. The decision **stays the Principal's**: the GE conveys and does not decide, extend or interpret beyond its marked reading; a question the Principal has not answered is not authorised.
+- **What this does not decide:** whether this is a standing operational decision to be listed in v1.7 §13 (open for the Principal; the GE applies it in this consolidation); any change to v1.7 §14 (the direct line carries routine items; this adds the conveying of recorded authorisations).
+
+## Addendum 2026-12-05T07:39:54Z: the consolidation S0724–S0754 commission authorised as proposed (recorded by the Governance Engineer)
+- **Context:** the GE's proposed commission `06-theory/manuscript/review/CONSOLIDATION-S0724-S0754-PROPOSED-COMMISSION.md` (`b8e7a4c1d`), §7 questions 1–6, asked by the GE under the addendum above, as four questions with options.
+- **Principal (answers in the GE's channel, received 2026-12-05T07:39:54Z), verbatim, as received:**
+  - Q1 rotation: "Ch. 10 in full (Recommended)"
+  - Q3 planted-gap test: "Run it (Recommended)"
+  - Q2, Q4, Q5 (X-7 measures; timing of X-7 and X-1): "As proposed (Recommended)"
+  - Q6 open items: "Stay open (Recommended)"
+- **What this decides** *(the options' texts as the GE put them; GE's reading where marked)*:
+  1. The consolidation S0724–S0754 is **authorised** on the proposal `b8e7a4c1d`, under v1.7 §12; the Professor is session nrna1-81.
+  2. **Rotation:** Ch. 10 in full.
+  3. **Planted-gap test runs** (v1.7 §12 items 1–7): the GE makes 3–4 plants; the protocol goes to the Principal **before anything is commissioned** (K1), and the Principal hears the independent build check before readers start; plant sites are subtracted from the residual-defect count (proposal §4). *(GE's reading: the Professor's briefs and book records are preparation and may proceed; no reader is commissioned until the protocol is approved.)*
+  4. **X-7 measures M1–M6** authorised as proposal §5 defines them, with the GE's recount of the v1.6 comparators (cycle tokens in M1; claim rows in M2) first, each by a check written first; **X-7's continuation and X-1 are decided at settlement**, on the measurement sheet.
+  5. **Open items stay open:** C204 SETTLEMENT §7 and §10; GE-HANDOVER-20261205-C204 §2 (including the previous GE's glob); the C203 and C202 items. They are carried and their state reported by the integration.
+- **What this does not decide:** X-7 continue or stop; X-1; the open items themselves; the plants and the protocol (each to the Principal).
