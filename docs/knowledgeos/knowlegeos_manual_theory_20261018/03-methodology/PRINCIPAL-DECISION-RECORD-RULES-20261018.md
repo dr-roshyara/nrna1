@@ -3570,3 +3570,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - what counts as a result **"not good"** and as **"capacity"**, which measure judges them, and who judges them (the Professor, the GE's measures, or the Principal);
   - when the range starts: whether it applies to the span from **S0755**;
   - any change to X-7 (window size) or X-1.
+
+## Addendum 2026-12-05T18:23:43Z: how the consolidation interval of 18:22:52Z takes effect (recorded by the Governance Engineer)
+- **Context:** the decision 2026-12-05T18:22:52Z (the Professor chooses a consolidation interval between 30 and 50 sources read) left open the tool change, who judges, and the rule text. The GE asked three questions with options in its channel (decision 07:39:33Z).
+- **Principal (answers in the GE's channel, received 2026-12-05T18:23:43Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - the tool: "Yes, change it (Recommended)"
+  - who judges: "Professor, on GE measures (Recommended)"
+  - the rule text: "Recorded exception (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **The tool:** the GE changes `close_source.py` (its `consolidation_gate`) **test first**, before S0755 starts. The gate does not close **below 30** sources read and refuses **at 50**; the Professor's chosen figure is recorded per span.
+  2. **Who judges:** the **Professor** chooses before each span and **records why**. The GE reports the X-7 measures at each consolidation: cost per source, the verifier's claim-row share, residual defects. Any concern goes to the Principal.
+  3. **The rule text:** the addendum of 18:22:52Z stands as a **recorded exception** to **v1.7 §5** from **S0755**; the next rulebook revision writes the range into §5; no amendment round now.
+- **What this does not decide:** numeric **thresholds** for "not good" or "capacity"; any change to **X-7** (window size) or **X-1**.
