@@ -1,0 +1,6 @@
+w10	W10 record written before any source was started (C206: S0763-S0767; X-7, 5 sources, 5,242 lines; no overlap; GE nrna1-ba)	2026-12-05T20:01:56Z
+read	S0763-S0767 each started (close_source.py --start), read whole with numbered lines and closed (full) [stamps in READ-LOG]	2026-12-05T20:03:07Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T20:09:00Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-05T20:11:05Z
+similarity	source_similarity.py --record C206 (K9, at the draft, before step 1)	2026-12-05T20:11:20Z
+draft	§8.200 drafted with index row 215 and map line 374; WINDOW-NOTES written; checks run; draft to be committed before step 1 (K8)	2026-12-05T20:11:20Z
