@@ -33,3 +33,7 @@ Each report is saved verbatim from the agent's task transcript by `tmp/tools/sav
 ## Integration
 
 The Governance Engineer's reports-received check passed (all six reports match their sha256 and begin with their markers; REPORT-D holds no D2 text; the frozen copy still verified), and the GE gave the go by the direct line. The integration reviewer was dispatched at **2026-12-05T08:52:41Z** (the time taken immediately before the dispatch) as a fresh `kos-lane-reviewer` agent, run in the background, on the session default model (Opus 5.5), with its own scratch directory (`<Professor's scratchpad>/integration`), under `CONSOLIDATION-S0724-S0754/INTEGRATION-COMMISSION.md`. The prompt beyond the commission: the paths (lane root, folder, copy, tools, allowed list, scratch); the access rules restated; four inputs, none a ruling: the Part A limit for Ch. 10; reader D's starting context showed a commit subject naming report G (the GE's addition: weigh whether it bears on D's independence from G); the concordance count difference (713 on the book at the freeze commit, per the GE); the readers' disclosed deviations for task 18. Report asked once, beginning "CONSOLIDATION S0724–S0754: INTEGRATION REPORT".
+
+| Report | Returned (UTC) | Candidates | sha256 |
+|---|---|---|---|
+| INTEGRATION | 2026-12-05T09:14:44Z (saved) | 2 (longest taken) | `47ce4aa132e2d429815057f4a2f5b2c3bf6181144374a976dc91957d4b1af9d9` (harness usage: 394,677 tokens, 91 tool uses, 1,294 s) |
