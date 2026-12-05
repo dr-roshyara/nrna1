@@ -1,5 +1,12 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-05 17:50Z, KnowledgeOS manual theory, the Professor nrna1-81): **consolidation S0724–S0754 SETTLED in stage 2; S0755 pending Q3** (CURRENT for this lane)
+
+- **Settled:** `06-theory/manuscript/review/CONSOLIDATION-S0724-S0754/SETTLEMENT.md`. The first consolidation under Rulebook v1.7, with a planted-gap test (blind 3 of 4). Stage 2 in four Parts, one Sonnet verifier each, each committed after the GE's string check passed: Part 1 `b0edb3e3b`, Part 2 `cc6ce1c1b`, Part 3 `5d3a7c074`, Part 4 `5369a271a`. Four highs applied (S-02, R-01, R-03, R-15); 184 edits verified, 0 not faithful. The Principal's answers 13:39:11Z, 16:11:59Z, 16:57:59Z, 17:32:21Z.
+- **Carried:** `06-theory/manuscript/review/CARRY-TO-S0755-ONWARD.md` (18 items). S-09, S-10 corrections of record; C204 §10 point 1 open with the Principal. Handover: `06-theory/HANDOVER-S0755.md` §4.
+- **Next:** **S0755 pending Q3** (X-1, the X-7 measures, reading at S0755 under v1.7), which the GE asks the Principal after its measurement sheet. A fresh Professor session for the next step. The development agenda: SETTLEMENT §8.
+- *Supersedes the 17:23:59Z entry below as CURRENT for this lane.*
+
 ## 📍 UPDATE (2026-12-04 17:23:59Z, KnowledgeOS manual theory, GE nrna1-b0): **Rulebook v1.7 IN FORCE (activated by the Principal); v1.6 superseded; start gate G1–G7 OPEN; next: a fresh Professor session reads S0724 under v1.7** (CURRENT for this lane)
 
 - **Activation:** the Principal's message, received 17:23:59Z: "v1.7 is activated; reading resumes at S0724 under v1.7." Record `b412c832f` (check `082142127`); Status rows `d44692a29`.

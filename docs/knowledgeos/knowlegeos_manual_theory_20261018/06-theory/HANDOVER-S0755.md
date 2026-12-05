@@ -37,3 +37,13 @@
   - `02-FILES.jsonl` is opened only by tools;
   - the six never-open S-IDs stay closed.
 - Uncommitted by design: `tmp/corpus-reading/START-TIMES.tsv` and the shared session log.
+
+## 4. Addendum: the consolidation S0724–S0754, settled (2026-12-05, the Professor nrna1-81)
+
+*Written at the settlement by the Professor of the consolidation (session nrna1-81). §1–§3 above stand as written by nrna1-7e; this section adds what the consolidation changed. It decides nothing.*
+
+- **Settled in stage 2, 2026-12-05:** `manuscript/review/CONSOLIDATION-S0724-S0754/SETTLEMENT.md`. Four Parts, one verifier each (Sonnet), each committed after the Governance Engineer's string check passed: Part 1 `b0edb3e3b`, Part 2 `cc6ce1c1b`, Part 3 `5d3a7c074`, Part 4 `5369a271a`. The Principal's answers: 13:39:11Z (Q1, Q2), 16:11:59Z, 16:57:59Z, 17:32:21Z (SETTLEMENT, head).
+- **Carried:** `manuscript/review/CARRY-TO-S0755-ONWARD.md` (18 items). S-09 and S-10 are corrections of record; C204 §10 point 1 stays open with the Principal (this file §2 item 1 relates to it).
+- **Gate:** with the settlement, the consolidation gate counts from S0754. Position S0754; next in order **S0755**.
+- **Q3** (X-1, the X-7 measures at this baseline, and reading at S0755 under Rulebook v1.7) is the Principal's. The Governance Engineer asks it after its measurement sheet. No source is read from S0755 before the Principal's word.
+- **For the next session:** start from this file, `SETTLEMENT.md` (its §8, the development agenda) and `CARRY-TO-S0755-ONWARD.md`. The access rules of §3 apply unchanged. Per the standing decision of 2026-12-04T07:29:14Z, the next step starts in a fresh session; this session ends at its settlement.
