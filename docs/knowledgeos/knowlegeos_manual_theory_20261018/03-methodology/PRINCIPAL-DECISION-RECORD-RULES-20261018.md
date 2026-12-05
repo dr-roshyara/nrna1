@@ -3544,3 +3544,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   1. E20's second segment at §8.198 L21 is recorded as a **new row** in 08.99 and as the Professor's fix **W7**; row L475 and the record's §1 E20 are kept **as history**, unrewritten.
   2. R-d, R-e, R-f and R-g are **adopted** in Part 4 in the verifier's wording, as the Professor's W2, W3, W6 and W10, each under the GE's **string check** written first; their wording comes from the verifier and stands **unverified for fidelity** (one verifier, no second verifier, v1.7 §6.5 item 2).
 - **What this does not decide:** the other Part 4 fixes (W1, W4, W5, W7–W9, W11–W13, under the string check); the settlement (SETTLEMENT.md, the carry list, BOOK-OUTLINE L223, the settled status lines); Q3 (X-1, X-7 and the resumption at S0755).
+
+## Addendum 2026-12-05T18:17:21Z: Q3 at the settlement of the consolidation S0724–S0754 (recorded by the Governance Engineer)
+- **Context:** the consolidation S0724–S0754 is settled (`eaad144c9`; every check confirmed against HEAD in a clean export). The settlement proposal's §13 Q3 (X-1, the X-7 measures, the resumption of reading at S0755 under v1.7) waited for the GE's measurement sheet (decision 2026-12-05T07:39:54Z, item 4). The sheet `03-methodology/MEASUREMENT-SHEET-X7-S0724-S0754-20261205.md` (`e218ce62a`; its check `b4e4ed0d7`, written first) gave M1–M6 side by side with the v1.6 references, each crossing the series break. The GE reported this consolidation's deviations first, without ruling on them, and asked Q3 in its channel (decision 07:39:33Z) as three questions with options, with no recommendation.
+- **Principal (answers in the GE's channel, received 2026-12-05T18:17:21Z, the time of the GE's `date -u` on receipt), verbatim, as received:**
+  - Q3 (a), X-1: "Continue X-1"
+  - Q3 (b), X-7: "Continue X-7"
+  - Q3 (c), the resumption: "Resume at S0755"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **X-1 continues:** a fresh Professor session per window from S0755.
+  2. **X-7 continues:** larger windows (at most 8 sources within about 6,000 lines) from S0755, with its measures and its stop rule as v1.7 §13 states them.
+  3. **Reading resumes at S0755 under Rulebook v1.7**, with a fresh Professor session.
+- **What this does not decide:** any change to v1.7's text (X-7's *Runs* clause ends it "at the first v1.7 consolidation, where the Principal continues or stops it"; this answer continues it, and whether and how §13 records the continuation is for the Principal); the next consolidation's design; the open points carried (C204 §10 point 1 and the carry list `review/CARRY-TO-S0755-ONWARD.md`); the deviations reported at this settlement (not ruled).
