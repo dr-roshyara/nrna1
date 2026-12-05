@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-05 18:17:21Z, KnowledgeOS manual theory, GE nrna1-bf): **Q3 decided: X-1 and X-7 continue; reading resumes at S0755 under Rulebook v1.7** (CURRENT for this lane)
+
+- Settlement `eaad144c9` confirmed against HEAD; X-7 measurement sheet `03-methodology/MEASUREMENT-SHEET-X7-S0724-S0754-20261205.md` (`e218ce62a`); decision `5c908daf4`; GE handover `03-methodology/GE-HANDOVER-20261205-S0724-S0754.md`.
+- **Next:** the Principal starts a fresh Professor session for S0755 (and a fresh GE session).
+- *Supersedes the 17:50Z entry below as CURRENT for this lane.*
+
 ## 📍 UPDATE (2026-12-05 17:50Z, KnowledgeOS manual theory, the Professor nrna1-81): **consolidation S0724–S0754 SETTLED in stage 2; S0755 pending Q3** (CURRENT for this lane)
 
 - **Settled:** `06-theory/manuscript/review/CONSOLIDATION-S0724-S0754/SETTLEMENT.md`. The first consolidation under Rulebook v1.7, with a planted-gap test (blind 3 of 4). Stage 2 in four Parts, one Sonnet verifier each, each committed after the GE's string check passed: Part 1 `b0edb3e3b`, Part 2 `cc6ce1c1b`, Part 3 `5d3a7c074`, Part 4 `5369a271a`. Four highs applied (S-02, R-01, R-03, R-15); 184 edits verified, 0 not faithful. The Principal's answers 13:39:11Z, 16:11:59Z, 16:57:59Z, 17:32:21Z.
