@@ -14,7 +14,8 @@ use Psr\Log\LoggerInterface;
 /**
  * PL-13 P2 (plan Rev 2.3 §3 P2, §6 A; D-239, D-375, R2-3): the time-zone rules from PHP's installed IANA tzdb.
  *
- * - A zone is known when its identifier is one the installed tzdb lists (exact text; deprecated links included).
+ * - A zone is known when its identifier is one the installed tzdb lists (exact text; deprecated links included) AND
+ *   `\DateTimeZone` constructs it (PBDIGIT-430, D-499: listed non-zone entries such as `leapseconds` are not zones).
  *   Offset texts ("+02:00") and made-up names are not zones. No default zone, no UTC substitute. Note (review P2-10 b):
  *   the tzdb itself lists some fixed-offset zones (e.g. `Etc/GMT+2`, `EST`); they are valid IANA identifiers and are
  *   accepted as such — choosing one is the recorder's decision, not a default.
@@ -34,9 +35,21 @@ final class PhpIanaZoneRules implements ZoneRules
 
     public function isKnown(ZoneId $zone): bool
     {
-        $this->known ??= array_fill_keys(\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), true);
+        $this->known ??= array_fill_keys(array_filter(\DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC), self::constructs(...)), true);
 
         return isset($this->known[$zone->value()]);
+    }
+
+    /** PBDIGIT-430: the listing can name tzdb files that are not zones (e.g. `leapseconds`, `tzdata.zi`); they are not known. */
+    private static function constructs(string $id): bool
+    {
+        try {
+            new \DateTimeZone($id);
+
+            return true;
+        } catch (\DateInvalidTimeZoneException) {
+            return false;
+        }
     }
 
     public function localDateOf(ZoneId $zone, Instant $instant): CalendarDate

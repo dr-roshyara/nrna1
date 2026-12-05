@@ -59,6 +59,10 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Disclosed:** the array return shape (`ImportExecutionResult` is a 5.4 file); contract violations → `integrity`; a blank name is passed as absent; the reason-string precedence.
 - **Next:** the independent review of slice 5.3 → the Principal → a separate go for 5.4. **Next free: D-501.**
 
+## 📍 UPDATE (2026-12-04, Session O-430): **PBDIGIT-430 implemented test-first on branch `organisation/pbdigit430-iana-zone-known` (worktree `../nrna1-pbdigit430`); awaiting acceptance; not merged, not pushed**
+- EKS-118 E-5: needs log → briefing `4ce54c93` → RED `020291b21` → GREEN `c15539b53`. Evidence `docs/publicdigit/organisation/evidence/2026-12-03-pbdigit430/` (`00` needs log, `01` briefing, `02` use record). Guide `developer_guide/organisation/06_…`.
+- **Next action (not O-430's):** the Principal's acceptance/merge decision; E-6 separately.
+
 ## 📍 UPDATE (2026-12-04, Session A): **slice 5.3 prepared; D-498 recorded; slice 5.3 not yet authorised**
 - **Preparation** (`7eee551fe`): EKS `88b9c414` was REFUSED (MISSING_PACKAGE). The §H scope is confirmed.
 - **D-498** (`48afd848e`):

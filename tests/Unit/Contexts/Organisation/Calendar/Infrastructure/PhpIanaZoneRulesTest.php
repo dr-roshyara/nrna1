@@ -45,6 +45,45 @@ final class PhpIanaZoneRulesTest extends TestCase
         self::assertSame([], $this->log->records, 'isKnown never writes a warning (R2-3)');
     }
 
+    /**
+     * PBDIGIT-430 (D-471, D-499): the tzdb listing can contain entries that are not zones. On PHP 8.5.11 with the
+     * system tzdb 2026.3 these are `leapseconds` and `tzdata.zi`, which `\DateTimeZone` refuses. They are not known zones.
+     */
+    public function test_a_listed_tzdb_entry_that_is_not_a_zone_is_not_known(): void
+    {
+        $listed = \DateTimeZone::listIdentifiers(\DateTimeZone::ALL_WITH_BC);
+        $known = array_values(array_filter($listed, fn (string $id): bool => $this->rules->isKnown(ZoneId::fromString($id))));
+        $notConstructible = array_values(array_filter($known, static function (string $id): bool {
+            try {
+                new \DateTimeZone($id);
+
+                return false;
+            } catch (\Exception) {
+                return true;
+            }
+        }));
+
+        self::assertSame([], $notConstructible, 'every known id must be a zone \DateTimeZone constructs');
+        foreach (['leapseconds', 'tzdata.zi'] as $entry) {
+            self::assertFalse($this->rules->isKnown(ZoneId::fromString($entry)), $entry);
+        }
+        self::assertTrue($this->rules->isKnown(ZoneId::fromString('Etc/GMT+12')), 'D-452 Q-E2: the authority-day zone stays known');
+        self::assertTrue($this->rules->isKnown(ZoneId::fromString('US/Pacific')), 'deprecated links stay known');
+        self::assertSame([], $this->log->records, 'isKnown never writes a warning (R2-3)');
+    }
+
+    public function test_a_listed_entry_that_is_not_a_zone_is_unusable_by_name_with_one_operator_warning(): void
+    {
+        try {
+            $this->rules->localDateOf(ZoneId::fromString('leapseconds'), F::at('2026-01-14T12:00:00Z'));
+            self::fail('expected ZoneRulesUnusable');
+        } catch (ZoneRulesUnusable) {
+        }
+
+        self::assertCount(1, $this->log->records);
+        self::assertSame('leapseconds', $this->log->records[0][2]['zone_id'] ?? null);
+    }
+
     public function test_the_local_date_follows_the_zone_not_utc(): void
     {
         self::assertSame('2026-01-15', $this->localDate('Asia/Kathmandu', '2026-01-14T18:15:00Z'));   // UTC+05:45 → next day

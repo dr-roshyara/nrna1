@@ -1,0 +1,30 @@
+RED (PBDIGIT-430). Command: php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Calendar/Infrastructure/PhpIanaZoneRulesTest.php  (test change only; adapter unchanged at HEAD 6e1bb46bb; PHP 8.5.11, tzdb 2026.3)
+
+There was 1 error:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_a_listed_entry_that_is_not_a_zone_is_unusable_by_name_with_one_operator_warning
+DateInvalidTimeZoneException: DateTimeZone::__construct(): Unknown or bad timezone (leapseconds)
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit430/app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php:50
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit430/tests/Unit/Contexts/Organisation/Calendar/Infrastructure/PhpIanaZoneRulesTest.php:78
+
+--
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Calendar\Infrastructure\PhpIanaZoneRulesTest::test_a_listed_tzdb_entry_that_is_not_a_zone_is_not_known
+every known id must be a zone \DateTimeZone constructs
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 []
++Array &0 [
++    0 => 'leapseconds',
++    1 => 'tzdata.zi',
++]
+
+/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1-pbdigit430/tests/Unit/Contexts/Organisation/Calendar/Infrastructure/PhpIanaZoneRulesTest.php:66
+
+ERRORS!
+Tests: 9, Assertions: 22, Errors: 1, Failures: 1.

@@ -1,0 +1,7 @@
+Command: npm run --silent engineering-path:classify -- <the five intended paths> (2026-12-04, worktree nrna1-pbdigit430, HEAD e98923c9d)
+Risk tier: R1 (EP-01-Light)
+  R1  app/Contexts/Organisation/Infrastructure/Calendar/PhpIanaZoneRules.php  ← local production or tooling change  [app/**]
+  R0  developer_guide/organisation/00_index.md  ← documentation, plans and session records  [developer_guide/**]
+  R0  developer_guide/organisation/06_pbdigit430_iana_zone_known.md  ← documentation, plans and session records  [developer_guide/**]
+  R0  docs/publicdigit/backlog/PBDIGIT-430-iana-zone-rules-iskown-accepts-non-zone-tzdb-entries.md  ← documentation, plans and session records  [docs/**]
+  R0  tests/Unit/Contexts/Organisation/Calendar/Infrastructure/PhpIanaZoneRulesTest.php  ← ordinary tests (no fitness function, no invariant guard)  [tests/**]
