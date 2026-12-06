@@ -145,6 +145,8 @@ No git command except the draft commit; no `cd`; no path in a shell or loop vari
 
 **V1's own deviations**, as V1 reports them (VERIFIER-REPORT-V1 §8): two of its commands began with a shell variable assignment (`B=x;` and a second); the harness's permission classifier refused both before they ran, nothing was read or written, and V1 reissued both without a variable. Its other commands named literal full paths (`sed`, `grep`, `cut`/`head`/`tail`, one `python3 -I -c` reading only `SETTLEMENT-DIFF.txt`); no `cd`, glob, git, listing or recursive search. For the GE; not ruled on here.
 
+**The Professor's deviation while applying V1's fixes (nrna1-12; recorded after `62d842285`, as the GE agreed).** At 2026-12-06T05:21:18Z one command held a timestamp, not a path, in a shell variable (`T=$(date …)`, then `echo`). It printed the time and nothing else, and no record row uses it; the v1-fixes row's time is from a fresh `date -u`. Reported to the GE; not ruled on here.
+
 **F9 edits a row in place.** V1's F9 corrects the settle-edits row of STAGE-EVENTS in place (row 19), not by an appended row; applied in V1's exact wording, as the GE's check tests it. Recorded as a change to an existing record row; the GE noted it and did not rule on it.
 
 ## 8. For the GE

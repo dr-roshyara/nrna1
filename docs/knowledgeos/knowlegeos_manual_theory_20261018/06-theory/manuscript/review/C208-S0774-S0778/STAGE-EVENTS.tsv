@@ -1,0 +1,6 @@
+w10	W10 record written before any source was started (C208: S0774-S0778; X-7, 5 sources, 5,981 lines; no overlap; GE nrna1-ba)	2026-12-06T05:24:01Z
+read	S0774-S0778 each started (close_source.py --start), read whole with numbered lines and closed (full) [stamps in READ-LOG]; S0777 L430-1099 = S0776 L496-1165 and S0778 L1-429 = S0777 L1-429 by diff (exit 0)	2026-12-06T05:25:16Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:32:01Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:33:30Z
+similarity	source_similarity.py S0774-S0778 --record C208 (in-window repeats confirmed by diff; recording time of this row)	2026-12-06T05:34:12Z
+draft	08.202 drafted with the index row and map line 376; final check run 05:33:30Z; WINDOW-NOTES written	2026-12-06T05:34:12Z
