@@ -16,6 +16,11 @@ save2	W1 step-2 report saved verbatim (save_handback.py; sha256 in SHA256-REVIEW
 before	before-copies taken (8 files, session scratchpad c207-before/, sha256 in SETTLEMENT)	2026-12-05T22:59:14Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-05T23:05:21Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-05T23:06:45Z
-settle-edits	settlement edits to §8.201, the index row, map lines 375 and 599, W10 (appended note), WINDOW-NOTES, change-log row [bounds: after the before-copies 22:59:14Z, before the first settlement check run 23:05:21Z; recording time of this row below]	2026-12-05T23:06:59Z
+settle-edits	settlement edits to §8.201, the index row, map lines 375 and 599, W10 (appended note), WINDOW-NOTES, change-log row [bounds: after the before-copies 22:59:14Z, before the first settlement check run 23:05:21Z for every file but the change log, whose row was appended at 23:05:57Z (its modification time in SETTLEMENT-DIFF.txt); recording time of this row below]	2026-12-05T23:06:59Z
 r3	inbound_citations.py for §8.201 C1-C4 (R3-SETTLEMENT.txt)	2026-12-05T23:06:07Z
 check-settlement	CHECK-REPORT-SETTLEMENT generated (window_checks.py); the run at 23:05:21Z wrote to CHECK-REPORT.md, overwriting the draft report (see SETTLEMENT §7)	2026-12-05T23:06:45Z
+commit-settlement	settlement committed 70d1d0b6e for the verifier [hash from the commit output; time from date -u after the commit]; this row is after SETTLEMENT-DIFF	2026-12-05T23:08:46Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:20:09Z
+before-v1	before-copies for V1 fixes taken (7 files, session scratchpad c207-before-v1/, sha256 in SETTLEMENT section 9)	2026-12-06T05:16:35Z
+v1-fixes	V1 fixes F1-F16, F14b, F14c and the settled status lines applied [bounds: after the before-copies 05:16:35Z, before the R3 rerun 05:19:29Z for the book, the index, the map and the change log; SETTLEMENT section 9 written after the check run 05:20:09Z; recording time of this row below]	2026-12-06T05:21:24Z
+r3-v1	inbound_citations.py for section 8.201 C1-C2 after V1 fixes (R3-V1-FIXES.txt)	2026-12-06T05:19:29Z

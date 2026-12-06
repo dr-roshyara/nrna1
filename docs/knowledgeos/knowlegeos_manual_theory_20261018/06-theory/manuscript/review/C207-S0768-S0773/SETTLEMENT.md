@@ -2,9 +2,9 @@
 
 *2026-12-05 (UTC). The Professor: session nrna1-12, a fresh session continuing from `06-theory/HANDOVER-S0768.md`. Rulebook v1.7; X-7 continued with a series break at C206 (20:00:22Z); the consolidation interval 30 (`review/CONSOLIDATION-INTERVAL.tsv`). The GE: session nrna1-ba. Input: `REVIEW-W1.md` (sha256 `4b894841ad1c3962df809ca1cc1554167f9133bf3d19c5dbc30bd2b12332c3cb`, `SHA256-REVIEW-W1.txt`; saved verbatim by `save_handback.py` from W1's transcript, not retyped), after W1's blind inventory `STEP1-INVENTORY-W1.md` (sha256 `b73f7c2a28186e26c2bec6240ff35ca1a805b06e609859fa3fa624f0e6a36ed1`). Draft: `a3a598d75` (hash from the commit's own output).*
 
-**Status: drafted; settlement edits applied; awaiting the verifier V1.** No settled status line is written until the GE has saved V1's report and committed its checks RED, V1's fixes are applied, and the GE has confirmed every check against HEAD.
+**Status: settled** (W1-01–W1-15; verified by V1 (`VERIFIER-REPORT-V1.md`, sha256 `7518ac9a2e3cba8d4fe8ed8ec69f45bdab57e470d112a15dd29f5b19650484a4`, Sonnet, one verifier under Rulebook v1.7 §6.5 control 2; commission `VERIFIER-COMMISSION-V1.md`, the GE's, `2a6eefa39`): 48 rows, 39 faithful, 9 faithful in part, 0 not faithful; V1's required exact fixes (F1 and F2 in two places each, F3–F5, F6 in two places, F7–F10) applied in its wording, with the optional F11–F16, F14b and F14c (§9), checked by the GE's string check `check_c207_v1_fixes.py` (committed RED `921fb6e25`), no further verification). The verifier was other than the Professor (the editor) and other than reviewer W1. Under the Principal's working practice (1) (issued by 2026-12-03T19:04:20Z, an upper bound), settled status lines are written only in the settlement commit itself.
 
-**Git reliance (question 11 of the step-2 brief; the Principal's decision 2026-12-04T18:03:40Z).** W1 confirmed, with evidence, that §8.201 relies on nothing from git (REVIEW-W1, Appendix C): a grep of §8.201 for git, commit, hashes and dates matched only "Gita", the L3 date and the L25 stamps; the L3 date traced to W10 L3 and WINDOW-NOTES L3; the L3 line counts to `wc` on disk (S0768 1,110 newlines, 1,111 lines by the reading tool's numbering, its last line without a newline); the L25 stamps to the filenames on `CORPUS-ALLOWED.tsv`; "settled" to index rows 212–215 and the settlement status lines; the repeat (L20) to WINDOW-NOTES L9; the STAGE-EVENTS hash underlies nothing in §8.201. The settlement adds no git-derived content: the change-log row names the draft by the hash taken from the commit's own output.
+**Git reliance (question 11 of the step-2 brief; the Principal's decision 2026-12-04T18:03:40Z).** W1 confirmed, with evidence, that §8.201 relies on nothing from git (REVIEW-W1, Appendix C): a grep of §8.201 for git, commit, hashes and dates matched only "Gita", the L3 date and the L25 stamps; the L3 date traced to W10 L3 and WINDOW-NOTES L3; the L3 line counts to `wc` on disk (S0768 1,110 newlines, 1,111 lines by the reading tool's numbering, its last line without a newline); the L25 stamps to the filenames on `CORPUS-ALLOWED.tsv`; "settled" to index rows 212–215 and the settlement status lines; the repeat (L20) to WINDOW-NOTES L9; the STAGE-EVENTS hash underlies nothing in §8.201. The settlement adds no git-derived content to §8.201: the change-log row alone names the draft by the hash taken from the commit's own output.
 
 **Project-rule influence (D-T1, K10):** none found. W1 disclosed its starting context (its role text; the CLAUDE.md files; a git-status snapshot and five commit subjects, including the draft's, which carries no outcome; MCP instructions and the attribution reminder; the dispatch; its step-1 inventory) and used none of it for content.
 
@@ -22,7 +22,7 @@ New in the window folder: this file, `SETTLEMENT-DIFF.txt`, `CHECK-REPORT-SETTLE
 
 ## 1. Dispositions
 
-All 15 findings accepted, each checked before acceptance against the lines it names: S0768 L400–421 (L418 "but can itself **be expressed by statements**"), L1039–1050, L1001–1005, L1057–1059; S0769 L216–232, L789–792, L954–958, L1365–1377; S0770 L434–437; S0771 L125–130, L248–253, L353–363, L373–383; S0772 L255–259; S0773 L1–8, L380–390; the homes §8.192 C2 (L38, "consistent with the composition, not derived from it"; the phrase "motivated, not derived" W1 also gives is not in §8.192 and is not used), §8.198 (no "reading discipline" in the file: the draft's phrase was unsupported), §8.200 C4 (L65: M_t withdrawn, "the candidates moved to Lord").
+All 15 findings accepted, each checked before acceptance against the lines it names: S0768 L400–421 (L419 "but can itself **be expressed by statements**"), L1039–1050, L1001–1005, L1057–1059; S0769 L216–232, L789–792, L954–958, L1365–1377; S0770 L434–437; S0771 L125–130, L248–253, L353–363, L373–383; S0772 L255–259; S0773 L1–8, L380–390; the homes §8.192 C2 (L38, "consistent with the composition, not derived from it"; the phrase "motivated, not derived" W1 also gives is not in §8.192 and is not used), §8.198 (no "reading discipline" in the file: the draft's phrase was unsupported), §8.200 C4 (L65: M_t withdrawn, "the candidates moved to Lord").
 
 | W-nn | Sev | Class (reviewer's) | Disposition | Resolved where |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ Tags: E-nn §8.201; I-n the index row of §8.201 (file line 216); M-n THEORY-MAP
 | E-08 | W1-07; W1-02; W1-10 | C1 header (L29): "asserted, not derived, as §8.192 C2 holds for S0713 ("consistent with the composition, not derived from it")"; "not instantiated by its own example: its formula asks one D and one V for both participants and the example gives two dimensions and two values; the formula, met by any value the two participants share and not naming the relationship type, does not express the requirement it states [Ded, from the file's own terms]; the verdict "not reducible to statements" (L1049) compatible with the requirement on the file's own distinction, a relationship expressible by statements but ≠ Statement (L404–421) [Int]"; "or values as the leaves of sub-dimensions on a rival reading, the hierarchy itself an open question (.4)" (two edits) | W1 (substance); Professor (wording) | S0768 L400–421, L1039–1050; §8.192 L38 | "asserted, not derived"; "[Ded, from the file's own terms]"; "[Int]" |
 | E-09 | W1-07 | C1 *Dimension, value, statement* (L31): "as there, the distinction is asserted, not derived (§8.192 C2: "consistent with the composition, not derived from it")" | W1 (substance); Professor (wording) | §8.192 L38 | "asserted, not derived" |
 | E-10 | W1-10 | C1 *Origin of dimensions* (L33): "A rival reading, a tree of sub-dimensions whose leaves are values, removes the tension for the leaves but not for Elder, a value of Status (L845) and a leaf of Social_Relationship (L996). The hierarchy itself, "Dimensions can form hierarchies." (L1001) and "The space of dimensions has structure. It is not just a flat set." (L1005), left open by the file (L1059), is a contribution with no home in the book; recorded as an open question (.4)." | W1 (substance); Professor (wording) | S0768 L1001–1005, L1057–1059 | — |
-| E-11 | W1-02 | C1 *Relationship* (L36): "The formula is met by any value the two participants share, and Relationship_Type does not occur in it, so it does not express the requirement it states [Ded, from the file's own terms]. The verdict … is compatible with the requirement on the file's own distinction, a relationship ≠ Statement "but can itself **be expressed by statements**" (L418): expressible, not reducible [Int]" (was "denies what the requirement asserts") | W1 | S0768 L400–421, L1039–1050 | "[Ded, from the file's own terms]"; "[Int]" |
+| E-11 | W1-02 | C1 *Relationship* (L36): "The formula is met by any value the two participants share, and Relationship_Type does not occur in it, so it does not express the requirement it states [Ded, from the file's own terms]. The verdict … is compatible with the requirement on the file's own distinction, a relationship ≠ Statement "but can itself **be expressed by statements**" (L419): expressible, not reducible [Int]" (was "denies what the requirement asserts") | W1 | S0768 L400–421, L1039–1050 | "[Ded, from the file's own terms]"; "[Int]" |
 | E-12 | W1-03 | C2 header (L41): "asserted, not derived: it follows if the known dimensions are the adopted ones (L954–958), the candidate set expanded by observation (L1369–1375), and the file's example, Relationship_To_Arjuna observed and not represented (L218–230; L254; L1082), is no instance against it [Int]" (was "against the file's own Relationship_To_Arjuna … a tension within the file") | W1 | S0769 L216–232, L954–958, L1365–1377 | "asserted, not derived"; "[Int]" |
 | E-13 | W1-13 | C2 header (L41): "the book mapping dimension discovery as a pipeline, parsing a proposal (§8.191 C3)" (was ""capability" a function of the system (§8.198 C1)") | W1 | §8.198 (no "reading discipline"); §8.191 C3 (header) | "a proposal" |
 | E-14 | W1-03 | C2 *Lord and the chain of sets* (L46): "It follows if the known dimensions are the adopted ones, drawn from the candidates (L954–958), and "observation can recursively expand the candidate set" (L1369; Refine, L1375). … is observed and not represented, so not known, and is no instance against it. The inclusion is asserted, not derived (.2, (v), withdrawn at settlement)." | W1 | as E-12 | "asserted, not derived" |
@@ -100,7 +100,7 @@ Tags: E-nn §8.201; I-n the index row of §8.201 (file line 216); M-n THEORY-MAP
 ## 3. Non-edit dispositions
 
 - **W1's concept verdicts** recorded as its verdicts: no new concept; C1's contradiction half INVALID as stated, repaired by E-01, E-03, E-08, E-11, E-36; C2's chain-of-sets tension INVALID as stated, repaired by E-05, E-12, E-14, E-33; C3's Invariant 4 mapping incomplete and its restatement call, repaired by E-17–E-21; C4's fork mapping INVALID as stated, repaired by E-24, E-26, E-27, E-30, E-34, E-37, M-2; the Invariant 3 and 𝓜 [Ded] and the statement-as-output tension VALIDATED.
-- **W1's coverage** (§4): 85 items, 66 COVERED; MISSING 6: S0768 #10 (E-10, E-31), S0771 #3 (E-06 (xix)), S0771 #13 (E-19, E-21); S0768 #11 (L932, a statement about another's status), #14 (the order L729–745) and S0769 #12 (the Zero heuristic "conflict → incomplete dimension") recorded here, not added: the first is input to σ (§8.199 C4), already the home of the statement's status in C1; the second restates S0763's order (§8.200 C1); the third is a heuristic of Part 2, recorded with its siblings as a design candidate in C2 *Part 2*. DISTORTED 4, repaired (S0768 #12 by W1-02's edits; S0769 #8 by W1-03's; S0772 #7 by W1-04's; S0771 #1 by W1-06's).
+- **W1's coverage** (§4): 85 items, 66 COVERED; MISSING 6: S0768 #10 (E-10, E-31), S0771 #3 (E-06 (xix)), S0771 #13 (E-19, E-21); S0768 #11 (L932, a statement about another's status), #14 (the order L729–745) and S0769 #12 (the Zero heuristic "conflict → incomplete dimension") recorded here, not added: the first is input to σ (§8.199 C4), already the home of the statement's status in C1; the second is the order S0768 sets out for Question 2 (L729–745); §8.200 C1 does not state S0763's sequence, so whether it restates it is not checked here; the third is a heuristic of Part 2, recorded with its siblings as a design candidate in C2 *Part 2*. DISTORTED 4, repaired (S0768 #12 by W1-02's edits; S0769 #8 by W1-03's; S0772 #7 by W1-04's; S0771 #1 by W1-06's).
 - **W1's Appendix E**, second and third points: S0768's Q_0 → O_0 → D_new → Q_1 stays in .2 (in direction with Lord's candidates, already C1); S0771 L204's "me / I" is the merged referent .2 (vii) records. No edit.
 - **W1's QC and CC observations** (Appendix A): QC sees one qualified claim (C3) of four, as at C205 and C206; the CC flags name C3's qualifiers at sites that are C4's; the tool found none of the hand-found drops. A tool observation; recorded, not ruled on.
 - **W1's R2 judgement** (59 tier-D at the draft, none needing a definition): recorded; the settled text's tier D is 70 (§5).
@@ -130,19 +130,82 @@ Findings 15 (high 5, normal 10, critical 0; R 3, N 12; role-tag findings 1); acc
 **The Professor's deviations in this settlement (nrna1-12).**
 1. One command named §8.192's file with a glob (`chapter_08/08.192-*.md`), while checking W1-07. The harness's permission classifier refused it; it did not run and nothing was read. The filename was then taken from the index by fixed-string search and named in full. Reported to the GE.
 2. The first check run after the edits (23:05:21Z) wrote to `CHECK-REPORT.md`, the draft's report, committed with the draft; it now holds that settlement run. The draft's report as it stood is in the draft commit, which this settlement does not read; the settled run is `CHECK-REPORT-SETTLEMENT.md` (23:06:45Z). C206 kept the two apart; this did not. Reported to the GE.
-3. The settle-edits row carries its recording time, with the event's bounds stated in the row.
-4. **The report's file name (the GE's request, 23:09:09Z).** W1's step-2 report was saved as `REVIEW-W1.md`; the rule and the GE's tools expect `REVIEW-REPORT-W1.md`. The GE asked for a `git mv`. The harness's permission classifier refused the `git mv` (it did not run; nothing changed), and the commission allows no git command but commits of the Professor's own records. The Professor did not seek another way to the rename; the file stands as `REVIEW-W1.md`, content and sha256 unchanged. Reported to the GE; the route is for the GE and the Principal.
+3. The settle-edits row carries its recording time, with the event's bounds stated in the row. The upper bound, the first settlement check run at 23:05:21Z, holds for every file but the change log, whose row was appended at 23:05:57Z (its modification time in `SETTLEMENT-DIFF.txt`); V1 found the bound as first written not supported (its §4, §7(c)), and the row is corrected in place by F9 (§9).
+4. **The report's file name (the GE's request, 23:09:09Z).** W1's step-2 report was saved as `REVIEW-W1.md`; the rule and the GE's tools expect `REVIEW-REPORT-W1.md`. The GE asked for a `git mv`. The harness's permission classifier refused the `git mv` (it did not run; nothing changed), and the commission allows no git command but commits of the Professor's own records. The Professor did not seek another way to the rename; the file stands as `REVIEW-W1.md`, content and sha256 unchanged. Reported to the GE; the route is for the GE and the Principal. **Decided:** the Principal's addendum 2026-12-06T05:00:02Z (`0d2a97240`; the GE's check `68b2995ea`), verbatim "Keep the name (Recommended)": `REVIEW-W1.md` keeps its name for this one case, content and sha256 unchanged; no git operation; later windows use `REVIEW-REPORT-W1.md`.
 5. **§2's form.** §2 was first written as a bullet list; at the GE's request (S2 found "0 tags") it is rewritten as the C205/C206 table, with the tags unchanged, and §1's "Resolved where" names each finding's tags. E-23 (C3 *Lineage*, W1-14) was in the list; it is a row of the table.
 No git command except the draft commit; no `cd`; no path in a shell or loop variable; no listing of a folder; `02-FILES.jsonl` and `EXCLUDED-CORPUS.tsv` not opened.
 
 **Before W10** (recorded there and in WINDOW-NOTES): one `sed` naming `CORPUS-ALLOWED.tsv` at a wrong path, nothing read.
 
-**W1's access**, as W1 reports it (REVIEW-W1 Appendix F; WINDOW-NOTES): an unused `S=/dev/null;` (a path in a shell variable, unused) and two no-op assignments or loops; a grep of `COPY-LIST-STEP2.txt` (named in the brief, not under "Allowed"); S0711 L30–34 and S0766 L349–352 read, earlier sources at lines §8.201 cites, as the brief allows. For the GE; not ruled on here.
+**W1's access**, as W1 reports it (REVIEW-W1 Appendix F; WINDOW-NOTES): an unused `S=/dev/null;` (a path in a shell variable, unused) and two no-op assignments or loops, a loop over line ranges and S-IDs with every path literal, a scratch file in the session scratchpad; a grep of `COPY-LIST-STEP2.txt` (named in the brief, not under "Allowed"); S0711 L30–34 and S0766 L349–352 read, earlier sources at lines §8.201 cites, as the brief allows. For the GE; not ruled on here.
 
 **Tool observations.** (a) `window_briefs.py`'s step-2 brief gives a copy example with a loop variable and `$SCR`, a path held in a shell variable, against the full-path rule the dispatch states. (b) `window_briefs.py` reads git (commit times of settlements) to list the changed theory, as at C206. (c) `window_checks.py` appends a "check" row to STAGE-EVENTS at each run, its text naming `CHECK-REPORT` whatever `--out` names. (d) `save_handback.py` found two candidates for each hand-back (the dispatch's quotation of the marker and the report) and kept the longer, the report.
 
 **Times (W1's observation D).** The stamps in START-TIMES and READ-LOG are the tools' own recordings at each start and close; W1's step 1 ran 22:43:24Z–22:46:13Z as recorded. They are measured, not estimated. For the GE; not ruled on here.
 
+**V1's own deviations**, as V1 reports them (VERIFIER-REPORT-V1 §8): two of its commands began with a shell variable assignment (`B=x;` and a second); the harness's permission classifier refused both before they ran, nothing was read or written, and V1 reissued both without a variable. Its other commands named literal full paths (`sed`, `grep`, `cut`/`head`/`tail`, one `python3 -I -c` reading only `SETTLEMENT-DIFF.txt`); no `cd`, glob, git, listing or recursive search. For the GE; not ruled on here.
+
+**F9 edits a row in place.** V1's F9 corrects the settle-edits row of STAGE-EVENTS in place (row 19), not by an appended row; applied in V1's exact wording, as the GE's check tests it. Recorded as a change to an existing record row; the GE noted it and did not rule on it.
+
 ## 8. For the GE
 
-The settlement is ready for V1. The before-copies, `SETTLEMENT-DIFF.txt` and this file name every change. No question for the Principal arises from W1's report; the deviations and tool observations in §7 are reported for the GE's records.
+Handed to V1 at `70d1d0b6e` and `06b22dc35`. V1's report and the GE's RED checks are at `921fb6e25`; V1's fixes and the settled status lines are in the settlement commit that follows (§9). No question for the Principal arises from V1's report; V1's deviations and the open "rule (A)" point (§9) are reported for the GE's records.
+
+## 9. Verifier V1 and its fixes
+
+**V1** (`VERIFIER-REPORT-V1.md`, sha256 `7518ac9a2e3cba8d4fe8ed8ec69f45bdab57e470d112a15dd29f5b19650484a4`, `SHA256-VERIFIER-V1.txt`; saved by the GE verbatim from V1's transcript): 48 rows (E 38, I 4, M 2, N 4); 39 faithful, 9 faithful in part (E-03, E-08, E-09, E-11, E-13, E-15, E-33 with required fixes; E-10, E-38 with optional ones), 0 not faithful.
+
+**Before-copies for V1's fixes**, taken 2026-12-06T05:16:35Z, after the GE's RED commit and before the first fix, by literal full path into the session scratchpad (`c207-before-v1/`), with sha256: §8.201 `72ba8a27e1fb…`, index `7d057603cfbe…`, map `b06f150a648a…`, change log `a0b8331ae32f…`, SETTLEMENT `c2a9d5f5faf5…`, WINDOW-NOTES `3683dd9adf36…`, STAGE-EVENTS `9d9ec5e0c50e…`. `SETTLEMENT-DIFF-V1.txt` is `diff -u` of those copies with the files after the fixes.
+
+**Required fixes, applied in V1's exact wording** (each by one editor edit whose old string occurred once):
+- F1 (two places, §8.201 C1 *Relationship* and .4): S0768 L419 for L418.
+- F2 (two places, this file's E-11 row and §1): L419 for L418.
+- F3 (.1 item 1): "for one of them, S0713, it is consistent with a composition and not derived from it, under the reading §8.192 C2 states".
+- F4 (C1 header): "under its stated reading".
+- F5 (C1 *Dimension, value, statement*): §8.192 C2's reading and "the reply motivates it by the contradiction case and does not derive it".
+- F6 (two places, the C2 header and *A capability; the Sārathi*): §8.191 C3's own objects (semantic parser, extraction pipeline, dimension resolver), parsing a proposal under §8.56 C1's reading (a). The words were confirmed in §8.191 L49 (named through the index) before use.
+- F7 (.4 challenge, C2): "if they are the adopted ones".
+- F8 (WINDOW-NOTES, *Unhomed*): dimension hierarchies recorded as an open question in §8.201.4.
+- F9 (STAGE-EVENTS row 19): the bound for the change log, 23:05:57Z. §7 item 3 says the same.
+- F10 (§3, S0768 #14): the order S0768 sets out for Question 2; whether it restates S0763's is not checked.
+
+**V1's two "not supported" dispositions and their resolution:**
+- §3, S0768 #14 "restates S0763's order (§8.200 C1)": not supported; resolved by F10.
+- §7(c), the settle-edits bounds: not supported for the change-log row; resolved by F9 and §7 item 3.
+
+**Optional fixes, all applied in V1's wording:**
+- F11 (.6, "it does with S0767's").
+- F12 (C1 *Origin of dimensions*, Elder a value under two dimensions [Int]).
+- F13 (two places, .4: "which the file's own distinction (L415–419) does not make"; "the deduction valid as written (the formula itself ill-typed, C3)").
+- F14 (C2 *Part 2*: Heuristic 6, S0769 L732, against conflict kept for an act, §8.189 C4 [Int]).
+  - Before use, S0769 L732 was read ("Conflicting information → Incomplete dimension.").
+  - §8.189 C4's header was read ("conflict preserved and the owner deciding", by the index filename).
+  - V1's note calls "(L627)" a placeholder, but its old string holds no L627 (the GE's point (2)); the old and new strings were applied as given.
+- F14b (§1, "to §8.201: the change-log row alone").
+- F14c (§7, W1's access: the loop with literal paths and the scratch file).
+- F15 (C3 header, S0770 L209; read before use: "Those require observation/evidence/context.").
+- F16 (title, "whether "core" means a core domain not stated").
+
+**Not fixed, as V1 judged:** R-f (the title, index and map scope of "asserted, not derived (§8.192 C2; §8.199 C4)", carried by C1's header after F4), R-i (the .4 T8-13 (e) pointer), and the I-3/index carriage of "core" (R-h fixed in the title by F16 only). §5's CC note on .6 L109 ("only with S0767's") describes the run of 23:06:45Z; after F11 the item reads "with S0767's".
+
+**V1's open reliance point on W1-12's "rule (A)":**
+- V1 finds no "rule (A)" in RULEBOOK-v1.7 by fixed-string search, and W1 did not open the role-criteria file. Whether the label came from the C204–C206 settlements W1 read is not shown.
+- The edit that follows (E-25, E-35) is faithful to the role criteria either way (criteria 2 and 3).
+- The label "rule A" in E-25's "Read before editing" cell names nothing in the role file. The commission `2a6eefa39` gives the criteria; the cell is left as written, and this note records the point.
+- Not ruled on here; for the GE.
+
+**After the fixes:**
+- R3 was rerun for C1 and C2, as V1 recommends (`R3-V1-FIXES.txt`, 05:19:29Z). Claim citations: 0 for each. Section-only: the index row (L216) and map line 375, both settled by hand in this commit.
+- `window_checks.py` was run into `CHECK-REPORT-V1-FIXES.md` (05:20:09Z; the earlier reports are not overwritten): R1 0; R2 tier A/B/C 0, tier D 70; Q 0; M 190 resolved / 0 unresolved; T 0.
+  - QC: the same 6 flags as §5.
+  - L: the same 11 pairing false alarms.
+  - CC: 17 flags, the 16 of §5 and change-log L498, the V1 summary in the C207 row, which names fixes and restates no C3 segment.
+- `section_quote_check.py`: the one new unmatched string, "→ Knowledge Identity", is a quotation of the book (§8.191 L49, L53) carried by F6.
+- The GE's `check_c207_v1_fixes.py`: 14/14 pass.
+
+**Settled status lines** (written in this commit only):
+- §8.201 L5, naming `VERIFIER-REPORT-V1.md`;
+- the index row of §8.201 (L216);
+- THEORY-MAP line 375;
+- the change-log C207 row (L498), with a summary of V1's fixes appended;
+- this file's head.
