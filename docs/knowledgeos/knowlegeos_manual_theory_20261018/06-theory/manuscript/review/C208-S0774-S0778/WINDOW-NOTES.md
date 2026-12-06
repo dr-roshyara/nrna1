@@ -22,3 +22,4 @@
 - **Before W10 (for the GE; not ruled on).** `wc -l` on the literal paths of S0774–S0781 to size the scope (line counts only, no content); S0779–S0781 are beyond the window. The GE recorded it, no ruling.
 - **Tool observation.** `window_checks.py` appends a "check" row to STAGE-EVENTS at each run, as at C206 and C207.
 - **Gate.** 17 of 30 before this window; 22 of 30 after it.
+- **Settlement (2026-12-06).** W1 step 1 (blind) saved 05:38:44Z, step 2 saved 05:48:47Z as `REVIEW-REPORT-W1.md`; twelve findings dispositioned in `SETTLEMENT.md` (all accepted, W1-11 in part); checks on the settled text in a new `CHECK-REPORT-SETTLEMENT.md`, the draft's `CHECK-REPORT.md` kept. STAGE-EVENTS row 2 ("read", 05:25:16Z) is a recording time written after the five sources were closed, as W1 observed; the reading stamps are in START-TIMES and READ-LOG. Deviations of the settlement (a TODO row without a before-copy; one guessed section path, nothing read) in `SETTLEMENT.md` §7.

@@ -4,3 +4,12 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:32:01Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:33:30Z
 similarity	source_similarity.py S0774-S0778 --record C208 (in-window repeats confirmed by diff; recording time of this row)	2026-12-06T05:34:12Z
 draft	08.202 drafted with the index row and map line 376; final check run 05:33:30Z; WINDOW-NOTES written	2026-12-06T05:34:12Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py --step 1 --reviewer W1)	2026-12-06T05:35:05Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, Opus; blind; brief by path)	2026-12-06T05:35:18Z
+save1	W1 step-1 inventory saved verbatim (save_handback.py; sha256 in SHA256-STEP1-W1.txt)	2026-12-06T05:38:44Z
+brief2	BRIEF-W1-STEP2 and COPY-LIST-STEP2 generated (window_briefs.py --step 2 --reviewer W1, extra questions EXTRA-QUESTIONS-STEP2.txt)	2026-12-06T05:38:58Z
+dispatch2	W1 step 2 dispatched to the same reviewer (brief by path)	2026-12-06T05:39:13Z
+save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; sha256 in SHA256-REVIEW-W1.txt)	2026-12-06T05:48:47Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:54:49Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:55:41Z
+settlement	W1 findings dispositioned (SETTLEMENT.md); before-copies 05:49Z; checks to CHECK-REPORT-SETTLEMENT.md (05:55:41Z); R3 05:56:15Z; change-log row L499; T8-16 opened	2026-12-06T05:57:56Z

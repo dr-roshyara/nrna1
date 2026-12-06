@@ -1,0 +1,28 @@
+== §8.202 C1  (home: 06-theory/manuscript/chapter_08/08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md; concept IDs at the claim: none)
+  -- claim: 0
+  -- concept: 0
+  -- section-only: 3
+     06-theory/manuscript/chapter_08/08.99-change-log.md:499  | 2026-12-06 | settlement C208 (**reviewed**; W1-01–W1-12 accepted, W1-11 in part; awaiting the settlement verifier; W1 confirmed §8.202 relies on nothing from 
+     06-theory/manuscript/chapter_08/TODO.md:27  | **T8-16** | **Kinds of proposition with distinct epistemic semantics; unhomed** | unhomed (§2 step 1b; window C208, at settlement on W1's next step 1) | §8.20
+     06-theory/THEORY-MAP.md:376  - **Window C208** (§8.202, reviewed; W1 settled, awaiting the settlement verifier): S0774–S0778, five files on a review of the model, a knowledge atom, evidence
+== §8.202 C2  (home: 06-theory/manuscript/chapter_08/08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md; concept IDs at the claim: none)
+  -- claim: 0
+  -- concept: 0
+  -- section-only: 3
+     06-theory/manuscript/chapter_08/08.99-change-log.md:499  | 2026-12-06 | settlement C208 (**reviewed**; W1-01–W1-12 accepted, W1-11 in part; awaiting the settlement verifier; W1 confirmed §8.202 relies on nothing from 
+     06-theory/manuscript/chapter_08/TODO.md:27  | **T8-16** | **Kinds of proposition with distinct epistemic semantics; unhomed** | unhomed (§2 step 1b; window C208, at settlement on W1's next step 1) | §8.20
+     06-theory/THEORY-MAP.md:376  - **Window C208** (§8.202, reviewed; W1 settled, awaiting the settlement verifier): S0774–S0778, five files on a review of the model, a knowledge atom, evidence
+== §8.202 C3  (home: 06-theory/manuscript/chapter_08/08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md; concept IDs at the claim: none)
+  -- claim: 1
+     06-theory/manuscript/chapter_08/TODO.md:27  | **T8-16** | **Kinds of proposition with distinct epistemic semantics; unhomed** | unhomed (§2 step 1b; window C208, at settlement on W1's next step 1) | §8.20
+  -- concept: 0
+  -- section-only: 2
+     06-theory/manuscript/chapter_08/08.99-change-log.md:499  | 2026-12-06 | settlement C208 (**reviewed**; W1-01–W1-12 accepted, W1-11 in part; awaiting the settlement verifier; W1 confirmed §8.202 relies on nothing from 
+     06-theory/THEORY-MAP.md:376  - **Window C208** (§8.202, reviewed; W1 settled, awaiting the settlement verifier): S0774–S0778, five files on a review of the model, a knowledge atom, evidence
+== §8.202 C4  (home: 06-theory/manuscript/chapter_08/08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md; concept IDs at the claim: none)
+  -- claim: 0
+  -- concept: 0
+  -- section-only: 3
+     06-theory/manuscript/chapter_08/08.99-change-log.md:499  | 2026-12-06 | settlement C208 (**reviewed**; W1-01–W1-12 accepted, W1-11 in part; awaiting the settlement verifier; W1 confirmed §8.202 relies on nothing from 
+     06-theory/manuscript/chapter_08/TODO.md:27  | **T8-16** | **Kinds of proposition with distinct epistemic semantics; unhomed** | unhomed (§2 step 1b; window C208, at settlement on W1's next step 1) | §8.20
+     06-theory/THEORY-MAP.md:376  - **Window C208** (§8.202, reviewed; W1 settled, awaiting the settlement verifier): S0774–S0778, five files on a review of the model, a knowledge atom, evidence
