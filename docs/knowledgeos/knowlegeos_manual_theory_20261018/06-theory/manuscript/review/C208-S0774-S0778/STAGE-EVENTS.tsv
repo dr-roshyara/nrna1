@@ -13,3 +13,4 @@ save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; 
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:54:49Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:55:41Z
 settlement	W1 findings dispositioned (SETTLEMENT.md); before-copies 05:49Z; checks to CHECK-REPORT-SETTLEMENT.md (05:55:41Z); R3 05:56:15Z; change-log row L499; T8-16 opened	2026-12-06T05:57:56Z
+scope-fix	status wording and practice (1) time corrected after the GE scope check (S3, S6); check rerun: all pass; SETTLEMENT-DIFF regenerated	2026-12-06T05:59:51Z
