@@ -14,3 +14,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:54:49Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T05:55:41Z
 settlement	W1 findings dispositioned (SETTLEMENT.md); before-copies 05:49Z; checks to CHECK-REPORT-SETTLEMENT.md (05:55:41Z); R3 05:56:15Z; change-log row L499; T8-16 opened	2026-12-06T05:57:56Z
 scope-fix	status wording and practice (1) time corrected after the GE scope check (S3, S6); check rerun: all pass; SETTLEMENT-DIFF regenerated	2026-12-06T05:59:51Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T06:18:09Z
+v1-fixes	V1 fixes F1-F13 applied (required and optional); settled status lines written; check_c208_v1_fixes 14/14, check_c208_settled_status S1-S6 pass; SETTLEMENT-DIFF-V1 and CHECK-REPORT-V1-FIXES written	2026-12-06T09:52:03Z
