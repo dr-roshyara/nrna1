@@ -1,0 +1,5 @@
+w10	W10 record written before any source was started (C209: S0779-S0783; X-7, 5 sources, 3,998 lines; no overlap; GE nrna1-ba)	2026-12-06T09:53:37Z
+read	S0779-S0783 each started (close_source.py --start), read whole with numbered lines and closed (full) [stamps in READ-LOG; this row a recording time]; S0780 L1-479 = S0778 L430-908 (diff: final newline only); S0781 L496-1291 = S0779 L1-796 (diff exit 0)	2026-12-06T09:54:38Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:00:21Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:02:30Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:03:46Z
