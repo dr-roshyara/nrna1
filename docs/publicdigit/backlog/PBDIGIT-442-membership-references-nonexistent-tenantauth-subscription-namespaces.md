@@ -14,3 +14,6 @@
 
 ## Not in scope
 Any change before the questions are answered and a story is authorised.
+
+## Correction (2026-12-07; status unchanged — re-scoping or closing is the Principal's)
+These references are **already known**: baselined A-3 entries of class `"artefact (dangling)"` with remediation "delete the dead code path when touched" (`tests/Architecture/baselines/architecture-ratchet.json` l.1024, 1080, 1087, 1108). `EloquentTenantUserRepository.php` is itself an importer (l.1157), not only a referrer. What remains open and new is only question 1: **is the path live at runtime?** Source: EFEF Draft 1 review `ac4dd55af` (§3), verified by the author of this item.

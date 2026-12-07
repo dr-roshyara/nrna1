@@ -43,3 +43,12 @@
 Any code, test, rule, threshold, baseline, deptrac change, scheduled collection, briefing-contract change, package change or new EKS capability. The design study and both backlog items need separate Principal decisions.
 
 *Traceability:* EKS-118 context (G-3 briefing contract, DEC-1 §7.2); backlog `PBDIGIT-441`, `PBDIGIT-442`; book chapters cited by number.
+
+## Correction (2026-12-07, after the EFEF Draft 1 independent review `ac4dd55af`; verified by the author)
+The text above is kept as written; these corrections govern where they differ.
+1. **§3 bullet 1 and §4 correction 2 were wrong.** An accepted rule forbids the Committee ⇄ Membership edges: ratchet rule **A-3** (`tests/Architecture/ArchitectureRatchetTest.php`; hexagonal baseline `docs/publicdigit/architecture/publicdigit-hexagonal-ddd-baseline.md`, ACCEPTED 2026-11-13). The three non-published Domain/Application edges are already listed as known A-3 violations in the shrink-only baseline `tests/Architecture/baselines/architecture-ratchet.json` (l.618, 989, 996), and remediation is assigned to **R-2** (baseline §5, §11, §12). `MemberId` is published language (`published-language.json`). This is recorded debt with remediation, not an unreviewed condition.
+2. **F7 was not new.** All TenantAuth/Subscription references (including `EloquentTenantUserRepository.php` itself) are baselined A-3 entries of class `"artefact (dangling)"`, remediation "delete the dead code path when touched" (l.1024, 1080, 1087, 1108, 1157).
+3. **F4 was imprecise:** one of ten recommendations was decided (two decision records for `REC-eaf245474a`).
+4. **F6** (six-context cycle) is now parser-confirmed by the reviewer.
+5. **Canonical discovery missed** the PARKED Engineering Assessment Commission (`docs/knowledgeos/KnowledgeOS_Research_Backlog.md:61`; `KnowledgeOS_Deferred_Architecture_Register.md:36`), which covers the same question.
+**Cause:** the author named the ratchet but did not read its baselines before claiming novelty.

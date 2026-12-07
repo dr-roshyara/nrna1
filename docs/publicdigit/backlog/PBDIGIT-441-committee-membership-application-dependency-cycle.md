@@ -15,3 +15,6 @@
 
 ## Not in scope
 A hard cycle rule or baseline (not approved, per the Principal Reviewer 2026-12-07); any code change before the questions are answered and a decision exists.
+
+## Correction (2026-12-07; status unchanged — re-scoping or closing is the Principal's)
+"No accepted rule forbids it today" is **wrong**. Ratchet rule A-3 (hexagonal baseline, ACCEPTED 2026-11-13) forbids these edges; they are already baselined A-3 violations (`tests/Architecture/baselines/architecture-ratchet.json` l.618, 989, 996), and remediation is assigned to **R-2** (Governance–Membership, baseline §5/§11/§12). Questions 1, 2 and 4 are largely answered there. **Recommendation:** fold this item into R-2 rather than run a new investigation. Source: EFEF Draft 1 review `ac4dd55af` (B-1), verified by the author of this item.
