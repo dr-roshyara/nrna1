@@ -3655,3 +3655,21 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (answer in the GE's channel, received at or before 2026-12-07T13:31:24Z, the time of the GE's first `date -u` after receipt), verbatim, as received:** "Resume nrna1-12 (Recommended)"
 - **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: the same session is resumed, **one case**; it carries what it read and drafted, writes the window notes and commits the draft; the break is recorded as a deviation in **SETTLEMENT §7**. The resumed session (shown in the session list as a branched session, identifying itself as the Professor) committed the draft as `c9c407401` (2026-12-07T13:24:49Z) and goes on to **W1**; **no fresh Professor** is commissioned for C209.
 - **What this does not decide:** a **later stop without a handover** (it comes to the Principal); the rule text; the session-change rule of **100 sources** (decisions 2026-12-05T19:59:31Z–20:05:41Z), whose count continues in the resumed session.
+
+## Addendum 2026-12-07T15:32:19Z: the consolidation S0755–S0786: rotation, X-7, measures and open items (recorded by the Governance Engineer)
+- **Context:** C210 (S0784–S0786, §8.204) was settled (`e307b3ab1`) and confirmed by the GE against HEAD at 2026-12-07T15:28:21Z; `close_source.py --position` stands at 30 of 30, so the consolidation is due. The GE put the four questions of §7 of its proposed commission (`06-theory/manuscript/review/CONSOLIDATION-S0755-S0786-PROPOSED-COMMISSION.md`, at `0d8d15e4c`) to the Principal in its channel. Under the X-7 claim-row rule, C210 has 13/28 claim rows in part (46 %; 14/29 with E-08). It is the first window above the 32 % reference; C205–C209 were at 1/27–8/26, and no row was not faithful.
+- **Principal (answers in the GE's channel, received at or before 2026-12-07T15:32:19Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1 rotation: "Ch. 0 and Ch. 1 (Recommended)"
+  - Q2 X-7: "Decide at settlement (Recommended)"
+  - Q3 measures: "Authorise as proposed (Recommended)"
+  - Q4 open items: "Stay open, carried (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **Rotation:** Ch. 0 and Ch. 1 are reviewed in full (the fifth cycle), as `BOOK-OUTLINE.md`'s rotation table gives it; §8.199–§8.204 are reviewed as the span sections.
+  2. **X-7** is decided at the consolidation's settlement, on the measurement sheet, as at S0724–S0754. C210's 13/28 (46 %) is recorded there. Nothing is read before the consolidation.
+  3. **Measures M1–M6** are authorised as §5 of the commission defines them. M1 counts a cycle's tokens by message time from C206, the series break. M2's join is extended to rows labelled like "E-01 title", tested first on the C207 and C208 reports. Each measure is computed by a check written first.
+  4. **Open items** (§6: the deviations C205–C210, among them the GE's own; the tool observations; the reading times; C204 §10 point 1, C209 F12, the stop-rule wording) **stay open and carried**; the integration reports their state, and the Principal rules on them separately.
+- **What this does not decide:**
+  - The start of the consolidation's readers: the Professor (nrna1-67) writes SCOPE.md and the briefs, and the GE checks them against G1–G8 before any reader starts.
+  - The X-7 stop-rule wording ("first three larger windows"), which stays an open item.
+  - Any ruling on a deviation.
+  - The rule text.
