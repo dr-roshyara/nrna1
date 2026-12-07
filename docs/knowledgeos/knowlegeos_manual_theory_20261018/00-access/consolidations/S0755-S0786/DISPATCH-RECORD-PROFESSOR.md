@@ -16,3 +16,13 @@
 **Dispatch prompts** each named the lane root, the commission, the reviewer note, the frozen copy and the scratch folder by full path. Each repeated the access rules (literal full paths; no glob and no Glob tool; no `cd`; no shell or loop variables; no loops; filenames by `grep -F`; no git) and the rules on editing, outside services and persons. A and B were also told that Part A parsed none of the Ch. 0–1 files, so their Part B is the only qualifier check there (the GE's request). G and H were told to run the copy's own concordance tool. No reader was given another reader's report or any file in `00-access/`.
 
 The integration reviewer is dispatched after all eight reports are saved, each with its sha256.
+
+## Supplementary read (reader S)
+
+*Dispatched 2026-12-07, after the Principal's decision on G-07 ("Supplementary read", addendum 2026-12-07T16:29:53Z), the term-list repair `6b3816d61` (confirmed by the GE) and the GE's G1/G2/G4 pass on `COMMISSION-S.md` (`72e654d47`). This records what was requested, not a verification of what ran.*
+
+| Reader | Commission | Agent type | Model requested | Scratch folder |
+|---|---|---|---|---|
+| S | `COMMISSION-S.md` | kos-lane-reviewer (a new agent; it read no window of this span) | session default (Opus 5.5; no override) | `/tmp/claude-1891886374/s/367339677447/scratchpad/reader-S/` |
+
+The dispatch prompt names the lane root, the commission, the reviewer note, the frozen copy and the scratch folder by full path, and repeats the access rules. S is not given G's or H's report or any file in `00-access/`.
