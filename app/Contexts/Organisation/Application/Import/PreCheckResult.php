@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Contexts\Organisation\Application\Import;
 
+use App\Contexts\Organisation\Application\Import\Ports\StoredSubmission;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
 use App\Contexts\Organisation\Domain\Import\AttestedPart;
 use App\Contexts\Organisation\Domain\Import\PreCheckRefusal;
@@ -16,8 +17,9 @@ use App\Contexts\Organisation\Domain\Import\PreCheckRefusal;
  * - `package-unknown`: a well-formed id that was never submitted; nothing recorded (G5).
  * - `refused(reason, run)`: a pre-check refused; the refused run is recorded with its inputs. Only the REASON is
  *   stored; retryability is derived from it (`PreCheckRefusal::retryable()`).
- * - `pre-checks-passed(attested, today)`: every pre-check passed; **no run is opened** (G3). `attested` is the exact
- *   part the C-1 read returned (R42-5); `today` serves the date checks only (Step 5 captures its own, Q-S5-6 (d)).
+ * - `pre-checks-passed(attested, today, stored)`: every pre-check passed; the pass is followed by `open(Running)` in the
+ *   same lock (G3 superseded for Step 5, D-489 Q-A). `attested` is the exact part the C-1 read returned (R42-5); `today`
+ *   is the run's single `today`, passed explicitly to execution (D-489); `stored` is the package `find` read (S5R-9).
  * `interrupted` counts the stale `running` runs marked `interrupted` right after the lock (0 when not acquired).
  */
 final readonly class PreCheckResult
@@ -34,6 +36,7 @@ final readonly class PreCheckResult
         public ?AttestedPart $attested,
         public ?CalendarDate $today,
         public int $interrupted,
+        public ?StoredSubmission $stored = null,
     ) {
     }
 
@@ -52,14 +55,14 @@ final readonly class PreCheckResult
         return new self(self::REFUSED, $reason, $run, null, null, 0);
     }
 
-    public static function passed(AttestedPart $attested, CalendarDate $today): self
+    public static function passed(AttestedPart $attested, CalendarDate $today, StoredSubmission $stored): self
     {
-        return new self(self::PASSED, null, null, $attested, $today, 0);
+        return new self(self::PASSED, null, null, $attested, $today, 0, $stored);
     }
 
     public function withInterrupted(int $interrupted): self
     {
-        return new self($this->outcome, $this->refusal, $this->run, $this->attested, $this->today, $interrupted);
+        return new self($this->outcome, $this->refusal, $this->run, $this->attested, $this->today, $interrupted, $this->stored);
     }
 
     public function isRunInProgress(): bool

@@ -28,11 +28,20 @@ use App\Contexts\Organisation\Domain\Import\RunState;
  * 3. C-1 → stage 1; 4. GB-4 → stage 2; 5. `today` read ONCE → stage 3. Each input is read only after the earlier stage
  *    passed (S4P-6). **R42-5: stages 2 and 3 are given exactly the part the C-1 read returned.**
  * 6. A refusal → `ImportRunLifecycle::open(Refused, reason, the command's RunInputs)` inside `protect`.
- * 7. A pass → `pre-checks-passed(attested, today)`; NO run is opened (G3).
- * Reads run outside any transaction (Governance's boundary close refuses one); only the refused-run write is protected.
+ * 7. A pass → `pre-checks-passed(attested, today, stored)`.
+ *
+ * **S-5 Step 5, slice 5.4 (plan Rev 1.4.1 §C.1, §C.5; D-489 Q-A, S5G-2, S5G-3; D-504):** in the SAME lock body, a pass
+ * opens ONE `running` run (`open(Running)`, through `protect`; G3 superseded for Step 5) and hands it to
+ * `ImportRowExecutor` with the pass's stored package, the C-1 part (R42-5), the command's importer and the pass's single
+ * `today` (S5G-2). `ImportLockLost` from `open` propagates and nothing executes. The result is `ImportExecutionResult`:
+ * the Step 4 outcomes unchanged, or `executed(run, state, ended)`; plus `interrupted` and the verified `release`
+ * (S5G-3: the call result only, never the run state). No counts (D-504 G-1).
+ *
+ * Reads run outside any transaction (Governance's boundary close refuses one); only the run writes are protected.
  * Every other failure PROPAGATES — store unavailable, `NotTheRoutedOrganisation`, Governance's own refusals,
- * `AttestationAnswerUnexpected`, an out-of-range day, `ImportLockLost`, a rejected run write — nothing more is recorded
- * and `underLock` releases the lock. No automatic retry. Development and test only; no production caller (D-455).
+ * `AttestationAnswerUnexpected`, an out-of-range day, `ImportLockLost`, a rejected run write, and whatever the executor
+ * lets propagate — and `underLock` releases the lock. No automatic retry. Development and test only; no production
+ * caller (D-455).
  */
 final readonly class ExecuteAttestedImportHandler
 {
@@ -42,18 +51,36 @@ final readonly class ExecuteAttestedImportHandler
         private AttestationReads $reads,
         private OrganisationCalendarQuery $calendar,
         private ImportPreChecks $checks,
+        private ImportRowExecutor $executor,
     ) {
     }
 
-    public function handle(ExecuteAttestedImport $command): PreCheckResult
+    public function handle(ExecuteAttestedImport $command): ImportExecutionResult
     {
         $locked = $this->lifecycle->underLock($command->organisation, $command->package,
-            fn (ImportLease $lease): PreCheckResult => $this->preCheck($lease, $command));
+            fn (ImportLease $lease): ImportExecutionResult => $this->preCheckThenExecute($lease, $command));
         if (!$locked->acquired) {
-            return PreCheckResult::runInProgress();
+            return ImportExecutionResult::runInProgress();
         }
 
-        return $locked->value->withInterrupted($locked->interrupted);
+        return $locked->value->withLock($locked->interrupted, $locked->release);
+    }
+
+    /** §C.1: one closure — the pre-checks, then, after a pass only, `open(Running)` and the executor. */
+    private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $command): ImportExecutionResult
+    {
+        $pre = $this->preCheck($lease, $command);
+        if (!$pre->isPassed()) {
+            return ImportExecutionResult::fromPreCheck($pre);
+        }
+        $stored = $pre->stored ?? throw new \LogicException('A pass carries the stored package (unreachable).');
+        $attested = $pre->attested ?? throw new \LogicException('A pass carries the C-1 part (unreachable).');
+        $today = $pre->today ?? throw new \LogicException('A pass carries today (unreachable).');
+
+        $run = $this->lifecycle->open($lease, RunState::Running, null, $command->inputs);   // first write; protect re-proves the lock
+        $ended = $this->executor->execute($lease, $run, $stored, $attested, $command->inputs->importer, $today);
+
+        return ImportExecutionResult::executed($run, $ended['state'], $ended['ended']);
     }
 
     private function preCheck(ImportLease $lease, ExecuteAttestedImport $command): PreCheckResult
@@ -90,7 +117,7 @@ final readonly class ExecuteAttestedImportHandler
             return $this->refuse($lease, $command, $refusal);
         }
 
-        return PreCheckResult::passed($cited, CalendarDate::of((int) $today->year(), (int) $today->month(), (int) $today->day()));
+        return PreCheckResult::passed($cited, CalendarDate::of((int) $today->year(), (int) $today->month(), (int) $today->day()), $stored);
     }
 
     private function refuse(ImportLease $lease, ExecuteAttestedImport $command, PreCheckRefusal $reason): PreCheckResult

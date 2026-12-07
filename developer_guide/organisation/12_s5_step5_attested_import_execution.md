@@ -215,3 +215,84 @@ $answer = $this->external(fn () => $this->recorder->record($o, $intent->intent),
 
 ## Traceability (part 3)
 Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; D-501; D-503 (slice 5.3 CLOSED); evidence 31, 32, 33; PBDIGIT-433.
+
+# Part 4 — slice 5.4: the handover and the result
+
+## Purpose
+Slice 5.4 makes S-5 a working import end to end, without the report. One `ExecuteAttestedImport` call now runs these steps, all inside one lock:
+1. the Step 4 pre-checks;
+2. after a pass, it opens a `running` run;
+3. the executor of part 3 runs that run and ends it.
+
+The call returns `ImportExecutionResult`.
+
+## Where it fits
+| Layer | Type | Role |
+|---|---|---|
+| Application | `Application/Import/ExecuteAttestedImportHandler` | pre-checks → `open(Running)` → `ImportRowExecutor::execute`, in one `underLock` closure |
+| | `Application/Import/ImportExecutionResult` (new) | the call's result: the Step 4 outcomes, or `executed(run, state, ended)`; plus `interrupted` and `release` |
+| | `Application/Import/PreCheckResult` | internal to the handler now; a pass also carries the `StoredSubmission` that `find` read |
+| Infrastructure | `OrganisationServiceProvider` | **unchanged**: the container autowires the executor from the existing bindings |
+
+## Design decisions
+- **G3 is superseded for Step 5 (D-489 Q-A).** A pass opens ONE `running` run through `protect` before any row. A lost lock at `open` propagates, and nothing executes.
+- **The same lock body (§C.1).** The pass is not returned and re-entered: `preCheckThenExecute` continues in the same closure. The stored package comes from the pass (`pre.stored`), with no second `find` (S5R-9).
+- **One `today` (S5G-2).** The executor gets the pass's `today`; the handler reads no second one.
+- **The release is information, in the call result only (S5G-3).** It is never persisted, never in the report, and never changes the run state.
+- **No counts (D-504 G-1).** `executed` carries `run`, `state` and `ended` only. The counts per state and per waiting reason come from slice 5.5's report alone.
+- **The handler test uses the real executor (D-504 G-2).** `ImportRowExecutor` is `final`, so the test builds it over fake ports (`Step5RowStore`, `Step5Recorder`, `Step5NoHoldings`) and the People doubles.
+
+## How it works
+```php
+public function handle(ExecuteAttestedImport $command): ImportExecutionResult
+{
+    $locked = $this->lifecycle->underLock($command->organisation, $command->package,
+        fn (ImportLease $lease): ImportExecutionResult => $this->preCheckThenExecute($lease, $command));
+    if (!$locked->acquired) {
+        return ImportExecutionResult::runInProgress();
+    }
+
+    return $locked->value->withLock($locked->interrupted, $locked->release);
+}
+
+private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $command): ImportExecutionResult
+{
+    $pre = $this->preCheck($lease, $command);
+    if (!$pre->isPassed()) {
+        return ImportExecutionResult::fromPreCheck($pre);
+    }
+    // … stored, attested and today taken from the pass …
+    $run = $this->lifecycle->open($lease, RunState::Running, null, $command->inputs);
+    $ended = $this->executor->execute($lease, $run, $stored, $attested, $command->inputs->importer, $today);
+
+    return ImportExecutionResult::executed($run, $ended['state'], $ended['ended']);
+}
+```
+
+## How to use and extend (slice 5.5)
+- **Read the result by outcome:**
+  - `isRunInProgress()`, `isPackageUnknown()` and `isRefused()` (with `refusal`, `run` and `retryable()`) are the Step 4 outcomes, unchanged;
+  - `isExecuted()` comes with `run`, `state` and `ended`.
+  - `ended === false` means the run was no longer `running` when the executor tried to end it. Never assume it ended.
+- **Slice 5.5's report** reads the row store, never `ImportExecutionResult`. Do not add counts to the result (D-504 G-1).
+
+## Testing
+- **Unit:** `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest.php`, 23 tests.
+  - Three Step 4 tests reach a pass: two are rewritten (§C.1), and the stale-runs test's body is unchanged.
+  - The new tests cover:
+    - a lost lock at `open`;
+    - the release and `interrupted`;
+    - the pass's `today` and the C-1 citation as the executor uses them;
+    - a waiting row.
+  - The fakes keep one shared write log, so "the run is opened before any row, and ended last" is one assertion.
+- **PostgreSQL**, isolated harness only: `MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest.php`, 15 tests.
+  - **End to end:** an attested package with Importable, already-lapsed, projected-lapsed, Held and Refused rows records E, R, one membership and the contact for exactly the Importable rows. A re-run changes nothing.
+  - **The waiting path:** with Identity unavailable, the run ends `completed-with-waiting` (`reference-pending`). A re-run, with the production binding back, completes it.
+
+## Pitfalls
+- **To make Identity unavailable on PostgreSQL,** bind `PersonReferences` to an instance (`$this->app->instance(...)`). Give the production binding back with `forgetInstance`. The handler is resolved afresh on each call, so the next call sees the change.
+- **`PreCheckResult` is internal now.** A test that type-hints it for `handle()`'s value gets a `TypeError` under `strict_types`.
+- **A type change hides a test's own RED.** Against the pre-slice code, every PostgreSQL test fails on the return type first, so the two new tests' own assertions were not seen failing (evidence 34 §C).
+
+## Traceability (part 4)
+Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); evidence 34; PBDIGIT-433.

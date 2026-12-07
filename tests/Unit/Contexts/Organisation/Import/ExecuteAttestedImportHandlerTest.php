@@ -23,7 +23,23 @@ use App\Contexts\Organisation\Application\Import\Ports\LockRelease;
 use App\Contexts\Organisation\Application\Import\Ports\PackageAttestationsList;
 use App\Contexts\Organisation\Application\Import\Ports\RunInputs;
 use App\Contexts\Organisation\Application\Import\Ports\StoredSubmission;
-use App\Contexts\Organisation\Application\Import\PreCheckResult;
+use App\Contexts\Organisation\Application\Import\ImportExecutionResult;
+use App\Contexts\Organisation\Application\Import\ImportRowExecutor;
+use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
+use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\RecorderAnswer;
+use App\Contexts\Organisation\Application\Import\Ports\RowResultRecord;
+use App\Contexts\Organisation\Application\Import\Ports\StoredRowIntent;
+use App\Contexts\Organisation\Application\People\IssuePersonReferenceHandler;
+use App\Contexts\Organisation\Application\People\RecordPersonHandler;
+use App\Contexts\Organisation\Domain\Import\RowIntent;
+use App\Contexts\Organisation\Domain\Import\RowResult;
+use App\Contexts\Organisation\Domain\Import\RowWaitingReason;
+use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\FakePersonReferences;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\InMemoryPersonRecordRepository;
+use Tests\Unit\Contexts\Organisation\People\Application\Doubles\SequencePersonEntryGenerator;
 use App\Contexts\Organisation\Application\Published\OrganisationCalendarQuery;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
 use App\Contexts\Organisation\Domain\Calendar\OrganisationTimeZone;
@@ -70,11 +86,17 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
     private Step4AttestationReads $reads;
     private OrganisationTimeZoneRepository $zones;
     private object $clock;
+    private Step5RowStore $rows;
+    private Step5Recorder $recorder;
+    private InMemoryPersonRecordRepository $people;
 
     protected function setUp(): void
     {
         $this->lock = new Step4Lock();
         $this->runs = new Step4RunStore($this->lock);
+        $this->rows = new Step5RowStore($this->lock, $this->runs);
+        $this->recorder = new Step5Recorder($this->lock);
+        $this->people = new InMemoryPersonRecordRepository();
         $this->store = new Step4ImportStore(self::stored());
         $this->reads = new Step4AttestationReads($this->lock);
         $this->reads->partAnswer = CitedPartAnswer::found(self::part());
@@ -124,14 +146,21 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
         return new ExecuteAttestedImport(F::orgA(), $package, 'res-a', 'p-att', ActorId::fromString('importer-1'));
     }
 
+    /** Slice 5.4 (D-504 G-2): the REAL executor over fake ports and the People doubles (the executor is `final`). */
     private function handler(?OrganisationTimeZoneRepository $zones = null): ExecuteAttestedImportHandler
     {
-        return new ExecuteAttestedImportHandler(new ImportRunLifecycle($this->lock, $this->runs), $this->store, $this->reads,
+        $lifecycle = new ImportRunLifecycle($this->lock, $this->runs);
+        $executor = new ImportRowExecutor($this->rows, $this->recorder,
+            new RecordPersonHandler($this->people, new FakePersonReferences(), new SequencePersonEntryGenerator()),
+            new IssuePersonReferenceHandler($this->people, new FakePersonReferences()),
+            new Step5NoHoldings(), $this->lock, $lifecycle, new SqlStateFailureClassifier());
+
+        return new ExecuteAttestedImportHandler($lifecycle, $this->store, $this->reads,
             new OrganisationCalendarQuery($zones ?? $this->zones, new InMemoryEstablishedExistenceRepository(), new FixedOffsetZoneRules(), $this->clock),
-            new ImportPreChecks());
+            new ImportPreChecks(), $executor);
     }
 
-    private function assertRefusedAndRecorded(PreCheckResult $result, PreCheckRefusal $reason): void
+    private function assertRefusedAndRecorded(ImportExecutionResult $result, PreCheckRefusal $reason): void
     {
         $this->assertTrue($result->isRefused(), 'expected a refusal');
         $this->assertSame($reason, $result->refusal);
@@ -270,16 +299,85 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
 
     // ---- today, read once (plan §G test 9) ----------------------------------------------------------------------------
 
-    public function test_a_pass_reads_today_exactly_once_and_opens_no_run(): void
+    /** Slice 5.4 (D-489 Q-A, G3 superseded): a pass opens ONE `running` run, protected, before any row; then it executes. */
+    public function test_a_pass_reads_today_exactly_once_and_opens_one_running_run_before_the_executor(): void
     {
         $result = $this->handler()->handle(self::command());
 
-        $this->assertTrue($result->isPassed());
+        $this->assertTrue($result->isExecuted(), 'the pass continues into execution in the same lock');
         $this->assertSame(1, $this->clock->calls, 'today() read once');
-        $this->assertSame([], $this->runs->opened, 'a passed pre-check opens no run (G3)');
+        $this->assertCount(1, $this->runs->opened, 'exactly one run is opened');
+        $this->assertSame([RunState::Running, null, true], [$this->runs->opened[0]['state'], $this->runs->opened[0]['reason'], $this->runs->opened[0]['protected']]);
+        $this->assertSame(['importer-1', 'res-a', 'p-att'], [$this->runs->opened[0]['inputs']->importer->value(),
+            $this->runs->opened[0]['inputs']->resolutionRef, $this->runs->opened[0]['inputs']->partRef], 'the run carries the command\'s inputs');
+        $this->assertSame(['interrupt:protected', 'open:running:protected', 'row:freeze:r-001:protected', 'row:result:r-001:recorded:protected', 'end:completed:protected'],
+            $this->runs->writes, 'the run is opened before any row is touched, and ended last (one shared write log)');
         $this->assertSame(['C-1', 'GB-4'], $this->reads->calls);
-        $this->assertTrue($result->today->equals(CalendarDate::of(2026, 11, 25)));
+        $this->assertSame(['run-1', RunState::Completed, true], [$result->run, $result->state, $result->ended]);
         $this->assertSame(1, $this->lock->released);
+    }
+
+    /** §C.1: `ImportLockLost` from `open(running)` propagates and NOTHING executes; the lock is still released. */
+    public function test_a_lost_lock_at_open_propagates_and_no_s3_or_s4_call_is_made(): void
+    {
+        $this->lock->loseOnProtectCall = 2;   // 1 = the stale marking, 2 = open(running)
+
+        try {
+            $this->handler()->handle(self::command());
+            $this->fail('ImportLockLost must propagate');
+        } catch (ImportLockLost) {
+            $this->addToAssertionCount(1);
+        }
+        $this->assertSame([[], ['interrupt:protected'], 0], [$this->runs->opened, $this->runs->writes, count($this->recorder->intents)], 'no run, no row, no S-4 call');
+        $this->assertSame(0, $this->people->saves, 'no S-3 call');
+        $this->assertSame(1, $this->lock->released);
+    }
+
+    /** S5G-3 (call result only) and `interrupted`: both come from `underLock` and are carried by the executed result. */
+    public function test_the_executed_result_carries_the_verified_release_and_interrupted(): void
+    {
+        $this->runs->stale = 1;
+
+        $result = $this->handler()->handle(self::command());
+
+        $this->assertTrue($result->isExecuted());
+        $this->assertSame([LockRelease::Released, 1], [$result->release, $result->interrupted]);
+        $this->assertFalse($result->retryable(), 'an executed attempt is not a refusal to retry');
+
+        $this->setUp();
+        $this->lock->releaseAnswer = LockRelease::NotHeld;
+        $notHeld = $this->handler()->handle(self::command());
+
+        $this->assertSame(LockRelease::NotHeld, $notHeld->release, 'the verified release is passed on as it is');
+        $this->assertSame([RunState::Completed, true], [$notHeld->state, $notHeld->ended], 'and never changes the run state (S5G-3)');
+    }
+
+    /** S5G-2, R42-5: execution is given the pre-check's `today` and the C-1 part (its citation is what the intent cites). */
+    public function test_the_executor_is_given_the_pre_checks_today_and_the_c1_part(): void
+    {
+        $this->handler()->handle(self::command());
+
+        $this->assertCount(1, $this->recorder->intents);
+        $intent = $this->recorder->intents[0];
+        $this->assertTrue($intent->recordingDate->equals(CalendarDate::of(2026, 11, 25)), 'the run\'s single today (read once)');
+        $this->assertSame(1, $this->clock->calls, 'execution read no second today');
+        $this->assertSame(['res-a', 'p-att', 'pkg-1', self::FP_P, 'snap-001', self::FP_V, '2026-11-01', 'importer-1'],
+            [$intent->resolutionRef, $intent->partRef, $intent->package, $intent->packageFingerprint, $intent->snapshot,
+                $intent->snapshotFingerprint, $intent->referenceDate, $intent->importer]);
+    }
+
+    /** A pass whose rows wait ends `completed-with-waiting` (here: S-4 unavailable through a transient error). */
+    public function test_a_waiting_row_ends_the_run_completed_with_waiting(): void
+    {
+        $e = new \PDOException('transient 08006');
+        $e->errorInfo = ['08006'];
+        $this->recorder->throwOnce = $e;
+
+        $result = $this->handler()->handle(self::command());
+
+        $this->assertSame([RunState::CompletedWithWaiting, true], [$result->state, $result->ended]);
+        $this->assertSame(['row:freeze:r-001:protected', 'row:result:r-001:membership-unavailable:protected', 'end:completed-with-waiting:protected'],
+            array_slice($this->runs->writes, -3), 'the intent is kept and the row waits');
     }
 
     public function test_a_date_refusal_also_reads_today_once(): void
@@ -316,8 +414,12 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
 
         $result = $this->handler()->handle(self::command());
 
-        $this->assertTrue($result->isPassed(), 'the dates were checked against the C-1 part');
-        $this->assertSame($c1, $result->attested, 'the very instance C-1 returned is handed on (Step 5 continues from it)');
+        $this->assertTrue($result->isExecuted(), 'the dates were checked against the C-1 part');
+        // Slice 5.4 (D-504 G-2): with the real executor the instance is not observable; what it sends is. The intent
+        // cites C-1's part, and the run was not refused for the listed part's future effective day.
+        $this->assertCount(1, $this->recorder->intents);
+        $this->assertSame([$c1->resolutionRef, $c1->partRef, $c1->snapshotFingerprint],
+            [$this->recorder->intents[0]->resolutionRef, $this->recorder->intents[0]->partRef, $this->recorder->intents[0]->snapshotFingerprint]);
     }
 
     // ---- exceptions propagate; nothing recorded; the lock is released (plan §G test 6, S4R-5, tests 2 and 7) ----------
@@ -428,11 +530,14 @@ final class Step4Lock implements ImportLock
         }
     }
 
+    /** Slice 5.4 (S5G-3): what the release reports; the handler must pass on exactly this. */
+    public LockRelease $releaseAnswer = LockRelease::Released;
+
     public function release(ImportLease $lease): LockRelease
     {
         $this->released++;
 
-        return LockRelease::Released;
+        return $this->releaseAnswer;
     }
 }
 
@@ -468,9 +573,15 @@ final class Step4RunStore implements ImportRunStore
         return 'run-1';
     }
 
+    /** Slice 5.4 (D-504 G-2): the real executor ends the run it was given (a compare-and-set that this fake always wins). */
     public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
-        throw new \LogicException('Step 4 never ends a run');
+        if ($run !== 'run-1') {
+            throw new \LogicException("an unknown run '{$run}' was ended");
+        }
+        $this->writes[] = 'end:' . $to->value . ($reason === null ? '' : ":{$reason}") . ':' . ($this->lock->inside ? 'protected' : 'UNPROTECTED');
+
+        return true;
     }
 
     public function runs(TenantId $organisation, string $package): array
@@ -536,6 +647,124 @@ final class Step4AttestationReads implements AttestationReads
         }
 
         return $this->listAnswer ?? throw new \LogicException('no GB-4 answer arranged');
+    }
+}
+
+/** Slice 5.4: a minimal row store for the real executor. Writes go to the run store's log, so their order is one list. */
+final class Step5RowStore implements ImportRowStore
+{
+    /** @var array<string, StoredRowIntent> intentId → intent */
+    private array $intents = [];
+    /** @var list<RowResultRecord> */
+    private array $results = [];
+
+    public function __construct(private readonly Step4Lock $lock, private readonly Step4RunStore $log)
+    {
+    }
+
+    private function write(string $what): void
+    {
+        $this->log->writes[] = 'row:' . $what . ':' . ($this->lock->inside ? 'protected' : 'UNPROTECTED');
+    }
+
+    public function keptIntent(TenantId $organisation, string $package, string $row): ?StoredRowIntent
+    {
+        foreach ($this->intents as $i) {
+            if ($i->row === $row && !$i->released) {
+                return $i;
+            }
+        }
+
+        return null;
+    }
+
+    public function freeze(TenantId $organisation, string $package, string $row, string $run, RowIntent $intent): StoredRowIntent
+    {
+        $this->write("freeze:{$row}");
+
+        return $this->keptIntent($organisation, $package, $row)
+            ?? $this->intents['intent-' . (count($this->intents) + 1)] = new StoredRowIntent('intent-' . (count($this->intents) + 1), $row, $run, $intent, false);
+    }
+
+    public function releaseWithResult(TenantId $organisation, string $package, string $row, string $run, string $intentId,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry): bool
+    {
+        $kept = $this->intents[$intentId] ?? null;
+        if ($kept === null || $kept->released) {
+            return false;
+        }
+        $this->intents[$intentId] = new StoredRowIntent($kept->intentId, $kept->row, $kept->runId, $kept->intent, true);
+        $this->appendResult($organisation, $package, $row, $run, $result, $reason, $entry, $intentId);
+
+        return true;
+    }
+
+    public function appendResult(TenantId $organisation, string $package, string $row, string $run,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry, ?string $intentId): int
+    {
+        $this->write("result:{$row}:{$result->value}");
+        $seq = count(array_filter($this->results, static fn (RowResultRecord $r): bool => $r->row === $row)) + 1;
+        $this->results[] = new RowResultRecord($row, $seq, $run, $result, $reason, $entry, $intentId === null ? null : $this->intents[$intentId]);
+
+        return $seq;
+    }
+
+    public function latestResults(TenantId $organisation, string $package): array
+    {
+        $latest = [];
+        foreach ($this->results as $r) {
+            $latest[$r->row] = $r;
+        }
+        ksort($latest);
+
+        return array_values($latest);
+    }
+
+    public function keptIntents(TenantId $organisation, string $package): array
+    {
+        return array_values(array_filter($this->intents, static fn (StoredRowIntent $i): bool => !$i->released));
+    }
+}
+
+/** Slice 5.4: S-4 behind the recorder port; appends every intent it is sent. Never inside `protect` (R51-5). */
+final class Step5Recorder implements AttestedMembershipRecorder
+{
+    /** @var list<RowIntent> */
+    public array $intents = [];
+    public ?\Throwable $throwOnce = null;
+
+    public function __construct(private readonly Step4Lock $lock)
+    {
+    }
+
+    public function fingerprintOf(TenantId $organisation, RowIntent $intent): string
+    {
+        $fields = get_object_vars($intent);
+        unset($fields['recorderFingerprint'], $fields['idempotencyKey']);
+
+        return 'record-attested:' . hash('sha256', $organisation->value() . serialize($fields));
+    }
+
+    public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
+    {
+        if ($this->lock->inside) {
+            throw new \LogicException('S-4 was called inside ImportLock::protect (R51-5)');
+        }
+        if ($this->throwOnce !== null) {
+            [$e, $this->throwOnce] = [$this->throwOnce, null];
+            throw $e;
+        }
+        $this->intents[] = $intent;
+
+        return RecorderAnswer::appended();
+    }
+}
+
+final class Step5NoHoldings implements NumberHoldings
+{
+    public function of(TenantId $organisation, RegisterPackage $package): array
+    {
+        return [];
     }
 }
 
