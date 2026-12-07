@@ -22,3 +22,10 @@
 **The GE's own deviation:** the check's G3 first read only the path form of `book_location` and failed (2 against 25); the GE corrected its parser twice (the "Ch. n §" form; the no-home rows, whose "Ch. 1" follows a semicolon) and recorded both corrections in the script. The briefs were not changed between the runs.
 
 **Next:** the frozen copy `BOOK-UNDER-REVIEW/`, equal to the working book at the freeze, built and verified file by file with a sha256 manifest (holding `tmp/tools/book_search.py`, `term_concordance.py` and `book_synonyms.tsv`); then `QUALIFIER-PART-A.txt` in the folder. Until then the working book is not edited and nothing is dispatched.
+
+## The frozen copy and Part A (added 2026-12-07, after the table, which is not rewritten)
+
+- **Copy:** `BOOK-UNDER-REVIEW/` built by the GE from the freeze commit `ee01991cc`, blob by blob (349 files: `06-theory/` top-level files except handovers, `manuscript/` top-level files, `SUMMARIES/`, every chapter folder's files, and `tmp/tools/book_search.py`, `book_synonyms.tsv`, `qualifier_check.py`, `term_concordance.py`). No planted-gap test, so no file differs. Manifest: `COPY-MANIFEST.sha256` in this folder. `check_frozen_copy.py` (`05a797e5a`, written and committed RED before the copy): F1–F6 all pass [V].
+- **Part A:** `QUALIFIER-PART-A.txt` in the reviewers' folder; the copy's `qualifier_check.py` (sha256 `f5d0bd1f…`, as at S0724–S0754) over the 32 section files in scope; exit 0; 19 qualified claims, 408 flags, all in §8.199–§8.204. **None of the 26 files of Ch. 0 and Ch. 1 has a "**Cn." claim header, so the tool parsed none of them** (stated in the file's head); readers A and B do the only qualifier check there (carry item 2).
+- **G2 rerun** with Part A in the folder: pass, on reading. 41 hits, every one either the tool's "key" (a qualifier key) or "comparison"/"comparing" in the book's own text (S0777–S0779's comparison of assertions; "Comparison ≠ Challenge") [V].
+- **Ready for dispatch on the GE's side**, subject to the Professor's choice on the recommendation above (note item 13). The note is not part of the copy, so a change to it needs no rebuild.

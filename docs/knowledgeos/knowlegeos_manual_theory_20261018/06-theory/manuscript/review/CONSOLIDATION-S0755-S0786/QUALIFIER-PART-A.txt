@@ -1,0 +1,466 @@
+Qualifier check, Part A, for the consolidation S0755-S0786: run by the Governance Engineer (nrna1-ba) on 2026-12-07 over the scope (SCOPE §2.1), on the frozen copy BOOK-UNDER-REVIEW/ (freeze commit ee01991cc).
+Tool: the copy's tmp/tools/qualifier_check.py, sha256 f5d0bd1f2945e71ab90e4e25701a4e79432fbedc294eb2b5111f727f3e68a151. Command: python3 -I <copy>/tmp/tools/qualifier_check.py --root <copy> --section 00.01 ... --section 00.09 --section 01.01 ... --section 01.17 --section 08.199 ... --section 08.204 (32 sections). Exit 0.
+Files not parsed: the tool reads only claim headers beginning "**Cn."; none of the 26 files of Ch. 0 (00.01-00.09) and Ch. 1 (01.01-01.17) has one, so the report below lists only §8.199-§8.204. Readers A and B do the only qualifier check in Ch. 0 and Ch. 1 (Part B, by hand), and say so (carry item 2).
+Flags are candidates, not findings. Readers dispose of each flag in their sections only after their Part B hand check (REVIEWER-NOTE item 10); flags in no reader's sections are left to the integration.
+----
+# Qualifier check (Part A)
+
+*32 section file(s) in scope; 19 qualified claim(s); 408 flag(s). Kinds: H header qualifier in no closing verdict; V verdict qualifier not in the header (information); R restatement overlapping a qualified segment without its key; C claim-level citation to check by hand. Flags are candidates, not findings.*
+
+## §8.199
+`06-theory/manuscript/chapter_08/08.199-a-lens-that-guides-two-knower-positions-an-inventory-of-open-points-and-a-knowledge-structure-over-an-open-dimension-space.md`
+
+Qualified claims: C1, C2, C4. Flags: 84.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | for S0743 L282 | header L31 | header qualifier in no closing verdict |
+| H | C1 | for S0746 | header L31 | header qualifier in no closing verdict |
+| R | C1 | for S0743 L282 | 08.00-index.md:214 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | 08.00-index.md:214 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | THEORY-MAP.md:373 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | THEORY-MAP.md:373 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | THEORY-MAP.md:374 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | THEORY-MAP.md:374 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | THEORY-MAP.md:375 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | THEORY-MAP.md:375 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | THEORY-MAP.md:377 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | THEORY-MAP.md:377 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | THEORY-MAP.md:378 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | THEORY-MAP.md:378 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | SUMMARIES/08.SUMMARY.md:429 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | SUMMARIES/08.SUMMARY.md:429 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | SUMMARIES/08.SUMMARY.md:430 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | SUMMARIES/08.SUMMARY.md:430 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | SUMMARIES/08.SUMMARY.md:431 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | SUMMARIES/08.SUMMARY.md:431 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | SUMMARIES/08.SUMMARY.md:433 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | SUMMARIES/08.SUMMARY.md:433 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | SUMMARIES/08.SUMMARY.md:434 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | SUMMARIES/08.SUMMARY.md:434 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | in direction | chapter_08/08.200-an-or…:33 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | chapter_08/08.200-an-or…:33 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | chapter_08/08.200-an-or…:33 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | in direction | chapter_08/08.200-an-or…:33 | segment "Knowledge ≠ Understanding ≠ Guidance ≠ Decision (L379) with …" |
+| R | C1 | for S0743 L282 | chapter_08/08.200-an-or…:38 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | chapter_08/08.200-an-or…:38 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | not shown | chapter_08/08.200-an-or…:46 | segment "NewKnowledge → Reinterpretation(ExistingKnowledge) (L157–163…" |
+| R | C1 | for S0743 L282 | chapter_08/08.200-an-or…:57 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | chapter_08/08.200-an-or…:57 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | chapter_08/08.201-a-dim…:29 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | chapter_08/08.201-a-dim…:29 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | in direction | chapter_08/08.201-a-dim…:34 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0743 L282 | chapter_08/08.201-a-dim…:34 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | for S0746 | chapter_08/08.201-a-dim…:34 | segment "the three lens questions (L31–63; L739–747), Lord a lens on …" |
+| R | C1 | in direction | chapter_08/08.201-a-dim…:34 | segment "Knowledge ≠ Understanding ≠ Guidance ≠ Decision (L379) with …" |
+| R | C1 | in direction | chapter_08/08.201-a-dim…:34 | segment "the question about the question (L414–424) and "The Knower o…" |
+| V | C2 | not shown | L54 | verdict "not shown independent" scopes beyond the header |
+| R | C2 | not adopted | SUMMARIES/08.SUMMARY.md:434 | segment ""KnowledgeOS adapts its role to the Knower's context and rel…" |
+| R | C2 | in direction | chapter_08/08.200-an-or…:48 | segment "Dhṛtarāṣṭra and Arjuna as two Knower positions, remote and "…" |
+| R | C2 | not adopted | chapter_08/08.204-knowl…:38 | segment ""KnowledgeOS adapts its role to the Knower's context and rel…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:40 | segment "Dhṛtarāṣṭra and Arjuna as two Knower positions, remote and "…" |
+| R | C2 | not adopted | chapter_08/08.204-knowl…:40 | segment ""KnowledgeOS adapts its role to the Knower's context and rel…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:89 | segment "Dhṛtarāṣṭra and Arjuna as two Knower positions, remote and "…" |
+| R | C2 | not adopted | chapter_08/08.204-knowl…:89 | segment ""KnowledgeOS adapts its role to the Knower's context and rel…" |
+| H | C4 | only | header L69 | header qualifier in no closing verdict |
+| V | C4 | in part | L80 | verdict "in part" scopes beyond the header |
+| V | C4 | in part | L81 | verdict "in part" scopes beyond the header |
+| V | C4 | in form | L82 | verdict "in form" scopes beyond the header |
+| V | C4 | not adopted | L84 | verdict "not adopted" scopes beyond the header |
+| V | C4 | in part | L84 | verdict "in part" scopes beyond the header |
+| V | C4 | not shown | L86 | verdict "not shown independent" scopes beyond the header |
+| R | C4 | only | 08.00-index.md:214 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | THEORY-MAP.md:373 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | THEORY-MAP.md:375 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | SUMMARIES/08.SUMMARY.md:429 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.200-an-or…:29 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| C | C4 | only, in direction | chapter_08/08.200-an-or…:33 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C4 | only | chapter_08/08.200-an-or…:38 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| C | C4 | only, in direction | chapter_08/08.200-an-or…:40 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C4 | only | chapter_08/08.200-an-or…:42 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.200-an-or…:48 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.200-an-or…:54 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | in direction | chapter_08/08.200-an-or…:66 | segment "the six dimension states (S0760 L241–281; S0761 L225–238) in…" |
+| R | C4 | only | chapter_08/08.200-an-or…:69 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:31 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| C | C4 | only, in direction | chapter_08/08.201-a-dim…:32 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C4 | only | chapter_08/08.201-a-dim…:41 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:44 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:46 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:50 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:62 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:86 | segment "the six dimension states (S0760 L241–281; S0761 L225–238) in…" |
+| R | C4 | only | chapter_08/08.203-propo…:57 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| C | C4 | only, in direction | chapter_08/08.203-propo…:62 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C4 | only | chapter_08/08.204-knowl…:28 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.204-knowl…:30 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.204-knowl…:34 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| R | C4 | only | chapter_08/08.204-knowl…:40 | segment "S0760 and S0761, a knowledge structure over an open dimensio…" |
+| C | C4 | only, in direction | chapter_08/08.204-knowl…:89 | cites the qualified claim; no topical overlap found, check by hand |
+| C | C4 | only, in direction | chapter_08/08.204-knowl…:90 | cites the qualified claim; no topical overlap found, check by hand |
+
+## §8.200
+`06-theory/manuscript/chapter_08/08.200-an-order-of-questions-an-observation-act-an-observation-of-the-knower-proposed-and-zero-a-capability-of-known-boundaries.md`
+
+Qualified claims: C3, C4. Flags: 92.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| V | C3 | not shown | L59 | verdict "not shown independent" scopes beyond the header |
+| R | C3 | not adopted | THEORY-MAP.md:376 | segment "S0766, a progressive investigation (L1–544): Q_0 → O_0 → D_n…" |
+| R | C3 | not adopted | THEORY-MAP.md:378 | segment "S0766, a progressive investigation (L1–544): Q_0 → O_0 → D_n…" |
+| R | C3 | not adopted | SUMMARIES/08.SUMMARY.md:432 | segment "S0766, a progressive investigation (L1–544): Q_0 → O_0 → D_n…" |
+| R | C3 | not adopted | SUMMARIES/08.SUMMARY.md:434 | segment "S0766, a progressive investigation (L1–544): Q_0 → O_0 → D_n…" |
+| R | C3 | not adopted | chapter_08/08.201-a-dim…:48 | segment "S0766, a progressive investigation (L1–544): Q_0 → O_0 → D_n…" |
+| H | C4 | only | header L62 | header qualifier in no closing verdict |
+| H | C4 | for A_t | header L62 | header qualifier in no closing verdict |
+| H | C4 | for an item examined | header L62 | header qualifier in no closing verdict |
+| H | C4 | for S0761 L236 | header L62 | header qualifier in no closing verdict |
+| V | C4 | not adopted | L68 | verdict "not adopted" scopes beyond the header |
+| R | C4 | for A_t | THEORY-MAP.md:374 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | only | THEORY-MAP.md:375 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | THEORY-MAP.md:375 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for an item examined | THEORY-MAP.md:375 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | THEORY-MAP.md:375 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | THEORY-MAP.md:375 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | only | THEORY-MAP.md:376 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | THEORY-MAP.md:376 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | THEORY-MAP.md:376 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | in part | THEORY-MAP.md:376 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | for A_t | THEORY-MAP.md:377 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for an item examined | THEORY-MAP.md:378 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | THEORY-MAP.md:378 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | THEORY-MAP.md:378 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | for an item examined | SUMMARIES/08.SUMMARY.md:431 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | SUMMARIES/08.SUMMARY.md:431 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:431 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:432 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:434 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | SUMMARIES/08.SUMMARY.md:434 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for an item examined | SUMMARIES/08.SUMMARY.md:434 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | SUMMARIES/08.SUMMARY.md:434 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | SUMMARIES/08.SUMMARY.md:434 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:1 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:1 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:29 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:29 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | chapter_08/08.201-a-dim…:29 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:29 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:29 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:29 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:29 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:34 | segment "S0767, Zero as a capability (L1–1430): Zero "a KnowledgeOS e…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:34 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:34 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:41 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:41 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | chapter_08/08.201-a-dim…:41 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:41 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:45 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:45 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:45 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:45 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:48 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:49 | segment "S0767, Zero as a capability (L1–1430): Zero "a KnowledgeOS e…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:49 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:54 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | chapter_08/08.201-a-dim…:54 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:54 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:54 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:54 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:60 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for A_t | chapter_08/08.201-a-dim…:60 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:60 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:60 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:60 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:67 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | chapter_08/08.201-a-dim…:67 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for an item examined | chapter_08/08.201-a-dim…:67 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.201-a-dim…:67 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:67 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:70 | segment "S0767, Zero as a capability (L1–1430): Zero "a KnowledgeOS e…" |
+| R | C4 | in direction | chapter_08/08.201-a-dim…:70 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | chapter_08/08.201-a-dim…:70 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | only | chapter_08/08.202-a-kno…:1 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | chapter_08/08.202-a-kno…:1 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | for an item examined | chapter_08/08.202-a-kno…:30 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.202-a-kno…:30 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | only | chapter_08/08.202-a-kno…:34 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | chapter_08/08.202-a-kno…:45 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | chapter_08/08.204-knowl…:28 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | in part | chapter_08/08.204-knowl…:28 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in direction | chapter_08/08.204-knowl…:30 | segment "S0767, Zero as a capability (L1–1430): Zero "a KnowledgeOS e…" |
+| R | C4 | only | chapter_08/08.204-knowl…:30 | segment "Zero naming an unrepresented dimension "only if \(d\) is alr…" |
+| R | C4 | only | chapter_08/08.204-knowl…:30 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for an item examined | chapter_08/08.204-knowl…:30 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | for S0761 L236 | chapter_08/08.204-knowl…:30 | segment "the synthesis's "Dimension Assessed as Absent", "We have det…" |
+| R | C4 | in direction | chapter_08/08.204-knowl…:30 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in part | chapter_08/08.204-knowl…:30 | segment "Zero does not prioritise (L847–895), "unless we later explic…" |
+| R | C4 | in direction | chapter_08/08.204-knowl…:30 | segment "Conflict ≠ Falsehood, Unknown ≠ False, Unresolved ≠ Invalid …" |
+| R | C4 | for A_t | chapter_08/08.204-knowl…:91 | segment "the six boundaries, unknown, undefined, unrepresented, unres…" |
+
+## §8.201
+`06-theory/manuscript/chapter_08/08.201-a-dimension-a-semantic-axis-dimensions-reconstructed-from-intent-parsing-not-knowledge-and-semantic-reconstruction-owned-with-replaceable-parsers.md`
+
+Qualified claims: C3. Flags: 23.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C3 | only | header L54 | header qualifier in no closing verdict |
+| V | C3 | not shown | L64 | verdict "not shown independent" scopes beyond the header |
+| R | C3 | only | THEORY-MAP.md:375 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | only | THEORY-MAP.md:375 | segment "Invariant 4's Z(K) → Candidates and D_Zero's Moral_Obligatio…" |
+| R | C3 | not adopted | THEORY-MAP.md:376 | segment "Semantic Reconstruction with Dimension Discovery one output …" |
+| R | C3 | only | THEORY-MAP.md:376 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | in direction | THEORY-MAP.md:603 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | only | THEORY-MAP.md:603 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | not adopted | SUMMARIES/08.SUMMARY.md:432 | segment "Semantic Reconstruction with Dimension Discovery one output …" |
+| R | C3 | only | SUMMARIES/08.SUMMARY.md:432 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | not adopted | chapter_08/08.202-a-kno…:1 | segment "Semantic Reconstruction with Dimension Discovery one output …" |
+| R | C3 | only | chapter_08/08.202-a-kno…:1 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | not adopted | chapter_08/08.202-a-kno…:30 | segment "Semantic Reconstruction with Dimension Discovery one output …" |
+| R | C3 | only | chapter_08/08.202-a-kno…:34 | segment "Invariant 4's Z(K) → Candidates and D_Zero's Moral_Obligatio…" |
+| R | C3 | not adopted | chapter_08/08.202-a-kno…:35 | segment "Semantic Reconstruction with Dimension Discovery one output …" |
+| R | C3 | in direction | chapter_08/08.202-a-kno…:35 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | only | chapter_08/08.202-a-kno…:35 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | in direction | chapter_08/08.202-a-kno…:40 | segment "the Sanskrit lens "not evidence that the KnowledgeOS ontolog…" |
+| R | C3 | in direction | chapter_08/08.202-a-kno…:40 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | in direction | chapter_08/08.202-a-kno…:45 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | only | chapter_08/08.202-a-kno…:45 | segment "termination at Z(K_t) = ∅ (L323) in direction with E10's lic…" |
+| R | C3 | in direction | chapter_08/08.202-a-kno…:45 | segment "Invariant 4, Zero and Lord "Sources, Not Authorities" (L375–…" |
+| R | C3 | only | chapter_08/08.202-a-kno…:45 | segment "Invariant 4's Z(K) → Candidates and D_Zero's Moral_Obligatio…" |
+
+## §8.202
+`06-theory/manuscript/chapter_08/08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 112.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | in direction | header L30 | header qualifier in no closing verdict |
+| H | C1 | only | header L30 | header qualifier in no closing verdict |
+| R | C1 | only | 08.00-index.md:217 | segment "its Zero both a source of dimensions (L348) and "Does not De…" |
+| R | C1 | only | THEORY-MAP.md:376 | segment "its Zero both a source of dimensions (L348) and "Does not De…" |
+| R | C1 | only | SUMMARIES/08.SUMMARY.md:432 | segment "its Zero both a source of dimensions (L348) and "Does not De…" |
+| H | C2 | in form | header L38 | header qualifier in no closing verdict |
+| H | C2 | in direction | header L38 | header qualifier in no closing verdict |
+| H | C2 | only | header L38 | header qualifier in no closing verdict |
+| H | C2 | in part | header L38 | header qualifier in no closing verdict |
+| R | C2 | only | 08.00-index.md:217 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in part | 08.00-index.md:217 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | only | THEORY-MAP.md:376 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in part | THEORY-MAP.md:376 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | THEORY-MAP.md:378 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | only | SUMMARIES/08.SUMMARY.md:432 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in part | SUMMARIES/08.SUMMARY.md:432 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | SUMMARIES/08.SUMMARY.md:434 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.203-propo…:1 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.203-propo…:29 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | only | chapter_08/08.203-propo…:31 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in part | chapter_08/08.203-propo…:31 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.203-propo…:57 | segment "S0775, the knowledge atom and Question 3A (L1–1821): Proposi…" |
+| R | C2 | in direction | chapter_08/08.203-propo…:57 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | only | chapter_08/08.203-propo…:57 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.203-propo…:57 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in direction | chapter_08/08.203-propo…:57 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.203-propo…:62 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in direction | chapter_08/08.203-propo…:62 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.204-knowl…:1 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.204-knowl…:23 | segment "S0775, the knowledge atom and Question 3A (L1–1821): Proposi…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:23 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.204-knowl…:23 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:23 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.204-knowl…:23 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.204-knowl…:28 | segment "S0775, the knowledge atom and Question 3A (L1–1821): Proposi…" |
+| R | C2 | only | chapter_08/08.204-knowl…:28 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.204-knowl…:28 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in part | chapter_08/08.204-knowl…:28 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.204-knowl…:30 | segment "S0775, the knowledge atom and Question 3A (L1–1821): Proposi…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:30 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | only | chapter_08/08.204-knowl…:30 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.204-knowl…:30 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:30 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.204-knowl…:30 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | only | chapter_08/08.204-knowl…:34 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in part | chapter_08/08.204-knowl…:34 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.204-knowl…:48 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in form | chapter_08/08.204-knowl…:50 | segment "S0775, the knowledge atom and Question 3A (L1–1821): Proposi…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:50 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.204-knowl…:50 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:50 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | in part | chapter_08/08.204-knowl…:50 | segment "Observation → Candidate Proposition(s) (L1095) in direction …" |
+| R | C2 | only | chapter_08/08.204-knowl…:51 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:52 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | only | chapter_08/08.204-knowl…:52 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in direction | chapter_08/08.204-knowl…:53 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | only | chapter_08/08.204-knowl…:53 | segment "Validate from Assertion to Knowledge (L740) and Epistemicall…" |
+| R | C2 | in form | chapter_08/08.204-knowl…:53 | segment "K_t = 𝓔_t(𝓐_t) (L1207) in form with knowledge as a time-inde…" |
+| H | C3 | in direction | header L48 | header qualifier in no closing verdict |
+| H | C3 | for counting content | header L48 | header qualifier in no closing verdict |
+| H | C3 | not adopted | header L48 | header qualifier in no closing verdict |
+| R | C3 | not adopted | 08.00-index.md:217 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | not adopted | THEORY-MAP.md:376 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | for counting content | THEORY-MAP.md:377 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | not adopted | THEORY-MAP.md:377 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | for counting content | THEORY-MAP.md:378 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | not adopted | SUMMARIES/08.SUMMARY.md:432 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | for counting content | SUMMARIES/08.SUMMARY.md:433 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | for counting content | SUMMARIES/08.SUMMARY.md:434 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | for counting content | chapter_08/08.203-propo…:1 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | not adopted | chapter_08/08.203-propo…:1 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | for counting content | chapter_08/08.203-propo…:39 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | in direction | chapter_08/08.203-propo…:44 | segment "S0776, evidence and the epistemic state (L1–1165; repeated a…" |
+| R | C3 | in direction | chapter_08/08.203-propo…:44 | segment "the evaluation in direction with logical state kept apart fr…" |
+| R | C3 | in direction | chapter_08/08.203-propo…:44 | segment "Grandfather ∧ Opponent no contradiction (L912–940) and logic…" |
+| R | C3 | for counting content | chapter_08/08.204-knowl…:48 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | not adopted | chapter_08/08.204-knowl…:48 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | for counting content | chapter_08/08.204-knowl…:55 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | in direction | chapter_08/08.204-knowl…:65 | segment "S0776, evidence and the epistemic state (L1–1165; repeated a…" |
+| R | C3 | in direction | chapter_08/08.204-knowl…:65 | segment "support a function of evidence, proposition and context, Sup…" |
+| R | C3 | in direction | chapter_08/08.204-knowl…:65 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | for counting content | chapter_08/08.204-knowl…:65 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | in direction | chapter_08/08.204-knowl…:65 | segment "Grandfather ∧ Opponent no contradiction (L912–940) and logic…" |
+| R | C3 | for counting content | chapter_08/08.204-knowl…:69 | segment ""ten copies of the same source" not ten times the evidence (…" |
+| R | C3 | not adopted | chapter_08/08.204-knowl…:69 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| R | C3 | not adopted | chapter_08/08.204-knowl…:77 | segment "Sārathi choosing the next epistemic action, STOP among them …" |
+| H | C4 | not adopted | header L57 | header qualifier in no closing verdict |
+| H | C4 | only | header L57 | header qualifier in no closing verdict |
+| H | C4 | in direction | header L57 | header qualifier in no closing verdict |
+| H | C4 | not shown | header L57 | header qualifier in no closing verdict |
+| R | C4 | not adopted | 08.00-index.md:217 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | only | 08.00-index.md:217 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | not adopted | THEORY-MAP.md:376 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | only | THEORY-MAP.md:376 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | not adopted | THEORY-MAP.md:377 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | not adopted | THEORY-MAP.md:378 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | not adopted | SUMMARIES/08.SUMMARY.md:432 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | only | SUMMARIES/08.SUMMARY.md:432 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | not adopted | SUMMARIES/08.SUMMARY.md:434 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | not adopted | chapter_08/08.203-propo…:20 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | not adopted | chapter_08/08.203-propo…:24 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | in direction | chapter_08/08.203-propo…:24 | segment "Σ = (Acquisition, Support, Resolution, Validity, Conflict) (…" |
+| R | C4 | not shown | chapter_08/08.203-propo…:24 | segment ""five independent dimensions" (L477) asserted, not shown: As…" |
+| R | C4 | not shown | chapter_08/08.203-propo…:29 | segment ""five independent dimensions" (L477) asserted, not shown: As…" |
+| R | C4 | only | chapter_08/08.203-propo…:34 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | not adopted | chapter_08/08.203-propo…:39 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | not adopted | chapter_08/08.203-propo…:57 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | only | chapter_08/08.203-propo…:57 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | in direction | chapter_08/08.203-propo…:57 | segment "Σ = (Acquisition, Support, Resolution, Validity, Conflict) (…" |
+| R | C4 | only | chapter_08/08.203-propo…:61 | segment "the comparison rules not yielding their own example: compati…" |
+| R | C4 | not adopted | chapter_08/08.203-propo…:68 | segment "S0777 and S0778, comparing and challenging assertions and th…" |
+| R | C4 | in direction | chapter_08/08.203-propo…:68 | segment "Σ = (Acquisition, Support, Resolution, Validity, Conflict) (…" |
+
+## §8.203
+`06-theory/manuscript/chapter_08/08.203-proposition-equality-kept-from-assertion-equality-conflict-not-contradiction-update-not-overwrite-and-a-knowledge-state-that-contains-its-own-history.md`
+
+Qualified claims: C1, C2, C3, C4. Flags: 75.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | in form | header L29 | header qualifier in no closing verdict |
+| H | C1 | in direction | header L29 | header qualifier in no closing verdict |
+| H | C1 | only | header L29 | header qualifier in no closing verdict |
+| H | C1 | Int step | header L29 | header qualifier in no closing verdict |
+| H | C1 | not adopted | header L29 | header qualifier in no closing verdict |
+| R | C1 | not adopted | THEORY-MAP.md:378 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | not adopted | SUMMARIES/08.SUMMARY.md:434 | segment "Comparison ≠ Challenge (L703–707) agreed with the document, …" |
+| R | C1 | not adopted | SUMMARIES/08.SUMMARY.md:434 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:1 | segment "Comparison ≠ Challenge (L703–707) agreed with the document, …" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:1 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:23 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:23 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | Int step | chapter_08/08.204-knowl…:23 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:23 | segment "Zero reporting that two assertions "cannot currently be reco…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:23 | segment "a knowledge state not the set of only true or confirmed asse…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:23 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:28 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | only | chapter_08/08.204-knowl…:28 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | only | chapter_08/08.204-knowl…:28 | segment "Zero reporting that two assertions "cannot currently be reco…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:28 | segment "Comparison ≠ Challenge (L703–707) agreed with the document, …" |
+| R | C1 | only | chapter_08/08.204-knowl…:28 | segment "a knowledge state not the set of only true or confirmed asse…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:28 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:30 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:30 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | only | chapter_08/08.204-knowl…:30 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | Int step | chapter_08/08.204-knowl…:30 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:30 | segment "Comparison ≠ Challenge (L703–707) agreed with the document, …" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:30 | segment "a knowledge state not the set of only true or confirmed asse…" |
+| R | C1 | only | chapter_08/08.204-knowl…:30 | segment "a knowledge state not the set of only true or confirmed asse…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:30 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:31 | segment "six kinds of conflict (L164–255) a refinement within the lin…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:31 | segment "six kinds of conflict (L164–255) a refinement within the lin…" |
+| R | C1 | only | chapter_08/08.204-knowl…:31 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:31 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | in direction | chapter_08/08.204-knowl…:32 | segment "the challenge score left "experimental candidate calculus" (…" |
+| R | C1 | Int step | chapter_08/08.204-knowl…:38 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:38 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:69 | segment "comparison as an observation of the epistemic space and Meta…" |
+| R | C1 | Int step | chapter_08/08.204-knowl…:74 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:77 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:77 | segment "six kinds of conflict (L164–255) a refinement within the lin…" |
+| R | C1 | only | chapter_08/08.204-knowl…:77 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | Int step | chapter_08/08.204-knowl…:77 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | only | chapter_08/08.204-knowl…:77 | segment "Zero reporting that two assertions "cannot currently be reco…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:94 | segment "S0779, the reply on comparing and challenging assertions (L1…" |
+| R | C1 | in form | chapter_08/08.204-knowl…:94 | segment "six kinds of conflict (L164–255) a refinement within the lin…" |
+| R | C1 | only | chapter_08/08.204-knowl…:94 | segment "the logical contradiction's example, Version 3.69 against 3.…" |
+| R | C1 | only | chapter_08/08.204-knowl…:94 | segment "Zero reporting that two assertions "cannot currently be reco…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:94 | segment "Comparison ≠ Challenge (L703–707) agreed with the document, …" |
+| R | C1 | only | chapter_08/08.204-knowl…:94 | segment "a knowledge state not the set of only true or confirmed asse…" |
+| R | C1 | not adopted | chapter_08/08.204-knowl…:94 | segment "comparison as an observation of the epistemic space and Meta…" |
+| H | C2 | in direction | header L39 | header qualifier in no closing verdict |
+| H | C2 | only | header L39 | header qualifier in no closing verdict |
+| H | C2 | in form | header L39 | header qualifier in no closing verdict |
+| H | C3 | in form | header L47 | header qualifier in no closing verdict |
+| H | C3 | in direction | header L47 | header qualifier in no closing verdict |
+| H | C3 | only | header L47 | header qualifier in no closing verdict |
+| H | C3 | not adopted | header L47 | header qualifier in no closing verdict |
+| R | C3 | in form | chapter_08/08.204-knowl…:28 | segment "S0782, the reply on updating and preserving (L1–737): Propos…" |
+| R | C3 | in form | chapter_08/08.204-knowl…:28 | segment ""KnowledgeOS never destroys epistemic history." (L669) agree…" |
+| R | C3 | only | chapter_08/08.204-knowl…:34 | segment "DecisionConflict(Knower, {P_1, P_2}, Context) (L229) in dire…" |
+| R | C3 | only | chapter_08/08.204-knowl…:77 | segment "DecisionConflict(Knower, {P_1, P_2}, Context) (L229) in dire…" |
+| H | C4 | in part | header L57 | header qualifier in no closing verdict |
+| H | C4 | not shown | header L57 | header qualifier in no closing verdict |
+| R | C4 | in part | chapter_08/08.204-knowl…:1 | segment "Lord candidates kept in ℒ_t apart from 𝒜_t (L146–160), in pa…" |
+| R | C4 | not shown | chapter_08/08.204-knowl…:28 | segment ""full formal specification" (L695) not shown, the reply's op…" |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:33 | cites the qualified claim; no topical overlap found, check by hand |
+| R | C4 | in part | chapter_08/08.204-knowl…:34 | segment "Lord candidates kept in ℒ_t apart from 𝒜_t (L146–160), in pa…" |
+| R | C4 | not shown | chapter_08/08.204-knowl…:38 | segment ""full formal specification" (L695) not shown, the reply's op…" |
+| R | C4 | not shown | chapter_08/08.204-knowl…:41 | segment ""full formal specification" (L695) not shown, the reply's op…" |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:42 | cites the qualified claim; no topical overlap found, check by hand |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:43 | cites the qualified claim; no topical overlap found, check by hand |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:64 | cites the qualified claim; no topical overlap found, check by hand |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:69 | cites the qualified claim; no topical overlap found, check by hand |
+| C | C4 | in part, not shown | chapter_08/08.204-knowl…:76 | cites the qualified claim; no topical overlap found, check by hand |
+
+## §8.204
+`06-theory/manuscript/chapter_08/08.204-knowledge-a-typed-model-not-a-ladder-a-knowledge-state-relative-to-its-knower-a-type-system-that-uses-inclusion-for-components-and-coherence-kept-from-conflict-freedom.md`
+
+Qualified claims: C1, C2, C3, C4, C5. Flags: 22.
+
+| Kind | Claim | Qualifier | Where | Note |
+|---|---|---|---|---|
+| H | C1 | Int step | header L28 | header qualifier in no closing verdict |
+| H | C1 | for S0783 | header L28 | header qualifier in no closing verdict |
+| H | C1 | in direction | header L28 | header qualifier in no closing verdict |
+| H | C2 | in direction | header L38 | header qualifier in no closing verdict |
+| H | C2 | in form | header L38 | header qualifier in no closing verdict |
+| H | C2 | only | header L38 | header qualifier in no closing verdict |
+| H | C2 | for S0507 | header L38 | header qualifier in no closing verdict |
+| R | C2 | for S0507 | 08.00-index.md:219 | segment "a persisted "materialized derived view" (L1254) a cache, in …" |
+| R | C2 | for S0507 | THEORY-MAP.md:378 | segment "a persisted "materialized derived view" (L1254) a cache, in …" |
+| R | C2 | for S0507 | SUMMARIES/08.SUMMARY.md:434 | segment "a persisted "materialized derived view" (L1254) a cache, in …" |
+| H | C3 | only | header L48 | header qualifier in no closing verdict |
+| H | C3 | Int step | header L48 | header qualifier in no closing verdict |
+| H | C3 | in direction | header L48 | header qualifier in no closing verdict |
+| H | C3 | in form | header L48 | header qualifier in no closing verdict |
+| H | C4 | only | header L60 | header qualifier in no closing verdict |
+| H | C4 | Int step | header L60 | header qualifier in no closing verdict |
+| H | C4 | not shown | header L60 | header qualifier in no closing verdict |
+| H | C5 | only | header L69 | header qualifier in no closing verdict |
+| H | C5 | in direction | header L69 | header qualifier in no closing verdict |
+| H | C5 | in form | header L69 | header qualifier in no closing verdict |
+| H | C5 | Int step | header L69 | header qualifier in no closing verdict |
+| H | C5 | for standing only | header L69 | header qualifier in no closing verdict |
+
+QC: 19 qualified claim(s), 408 flag(s)
