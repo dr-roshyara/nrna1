@@ -13,3 +13,7 @@ brief2	BRIEF-W1-STEP2 and COPY-LIST-STEP2 generated (window_briefs.py --step 2 -
 dispatch2	W1 step 2 dispatched to the same reviewer (brief by path; literal cp per file or read in place, no loop)	2026-12-07T14:31:18Z
 save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; sha256 in SHA256-REVIEW-W1.txt); 17 findings, 0 critical	2026-12-07T14:41:45Z
 handover	HANDOVER-PROFESSOR-C210.md written at a clean point (W1 report saved; settlement not started; no before-copies)	2026-12-07T14:42:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:56:31Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:58:07Z
+takeover	the Professor nrna1-67 (fresh session after the handover of nrna1-12) read the commission items; first message to the GE; before-copies of the section, index, map, change log, TODO, WINDOW-NOTES and STAGE-EVENTS in the scratchpad	2026-12-07T14:46:38Z
+settlement	W1 findings W1-01-W1-17 dispositioned (SETTLEMENT.md); every home W1 names read at its line; checks to CHECK-REPORT-SETTLEMENT.md (final 14:58:07Z); R3 14:58:37Z; change-log row L501; recording time of this row	2026-12-07T14:59:17Z
