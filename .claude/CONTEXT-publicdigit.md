@@ -32,6 +32,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
+## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.3 CLOSED (D-503); slice 5.4 not authorised**
+- Independent verification of the D-501 follow-up: VERIFIED WITH OBSERVATIONS (`b1590aa05`).
+- The Principal chose "Small fix, then close". Worktree `6e2fcaa1a`, evidence 33:
+  - M9b killed;
+  - M9c/M9d unreachable (R set once, never cleared);
+  - evidence 32's three overclaims corrected;
+  - no production change;
+  - `ImportRowExecutorTest` 69/2748; Organisation unit 686/4202.
+- **Next:** the Principal's GO, or not, for slice 5.4. Next free decision: D-504.
+
 ## 📍 UPDATE (2026-12-05, EKS session): **PBDIGIT-430 MERGED locally** into `election-flow-updated` (merge `95dafe5bc`; accepted D-502; authorised by the Principal after the E-6 launch prompt was saved)
 - Merged by the EKS session (not the implementer); conflicts in `.claude/sessions/2026-12-04.md` and this file resolved by hand, keeping both sides; story heading and status fixed at merge time; guide index row 06 updated.
 - Merged tree and main tree: Organisation unit 164 OK (472 assertions); `OrganisationCalendarConversionGuardTest` 17 OK; evidence checksums 11 OK. Other sessions' uncommitted changes untouched.
