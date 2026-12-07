@@ -68,3 +68,8 @@
 **Decision-fidelity defects:** G3-Q1 "ADR first" (and an ADR deliverable); §5(1) dispositions. **Not applied:** C-2. **Partly applied:** C-1, C-4, C-5, C-6, C-7, C-11, C-14, C-15. **Factual:** §11 EKS-122. Everything else checked passes. This matrix is an interested-party factual check; the independent re-check, if any, is the Principal's decision (Q-6).
 
 *Recorded Draft 5: commit `530abed52`, sha256 `2d6df0c304b0627c8645200e122e3965537a02d30332fc1edaae29b54c9484f7`.*
+
+## Addendum (2026-12-07, after the Principal Reviewer's review of Draft 5 and of this check)
+- **C-10:** re-graded **PARTIAL / PRINCIPAL DECISION REQUIRED** (agreed): Draft 5 leaves branch handling, push restriction, existing repository obligations and adoption of G-3 outputs unspecified, not only "open".
+- **C-12:** the PASS stands for what C-12 asks of Draft 5 (cite the committed predecessor, `d420ba36e`; Draft 5 itself is now committed at `530abed52`). Agreed addition: Draft 5.1 must cite Draft 5 by path and commit, and any approval must cite Draft 5.1's own commit.
+- **C-16:** agreed that the absence of an implementation proposal is correct before the ADR.
