@@ -277,12 +277,14 @@ private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $
 - **Slice 5.5's report** reads the row store, never `ImportExecutionResult`. Do not add counts to the result (D-504 G-1).
 
 ## Testing
-- **Unit:** `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest.php`, 23 tests.
+- **Unit:** `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ExecuteAttestedImportHandlerTest.php`, 27 tests.
   - Three Step 4 tests reach a pass: two are rewritten (§C.1), and the stale-runs test's body is unchanged.
   - The new tests cover:
     - a lost lock at `open`;
-    - the release and `interrupted`;
-    - the pass's `today` and the C-1 citation as the executor uses them;
+    - the release and `interrupted`, on an executed and on a refused result (D-505 C3);
+    - the pass's `today` on two different clock days (D-505 C2) and the C-1 citation as the executor uses them;
+    - a lost end compare-and-set → `ended: false` (D-505 C1);
+    - the run id `open` returned is the one executed and ended (R54-5);
     - a waiting row.
   - The fakes keep one shared write log, so "the run is opened before any row, and ended last" is one assertion.
 - **PostgreSQL**, isolated harness only: `MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=<pinned image> bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Import/ExecuteAttestedImportPostgresTest.php`, 15 tests.
@@ -293,6 +295,7 @@ private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $
 - **To make Identity unavailable on PostgreSQL,** bind `PersonReferences` to an instance (`$this->app->instance(...)`). Give the production binding back with `forgetInstance`. The handler is resolved afresh on each call, so the next call sees the change.
 - **`PreCheckResult` is internal now.** A test that type-hints it for `handle()`'s value gets a `TypeError` under `strict_types`.
 - **A type change hides a test's own RED.** Against the pre-slice code, every PostgreSQL test fails on the return type first, so the two new tests' own assertions were not seen failing (evidence 34 §C).
+- **A fixture that always gives the same answer hides a fault.** A constant run id, one fixed clock day and an end compare-and-set that always wins each let a mutant survive (R54-1, R54-2, R54-5). Make the double's answer configurable, and test a second value.
 
 ## Traceability (part 4)
-Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); evidence 34; PBDIGIT-433.
+Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); D-505; evidence 34, 35; PBDIGIT-433.

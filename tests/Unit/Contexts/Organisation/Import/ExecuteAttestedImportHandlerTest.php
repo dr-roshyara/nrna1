@@ -366,6 +366,54 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
                 $intent->snapshotFingerprint, $intent->referenceDate, $intent->importer]);
     }
 
+    /** D-505 C1 (R54-1, M4): an end that loses its compare-and-set is reported as `ended: false`, never assumed. */
+    public function test_a_lost_end_compare_and_set_is_reported_as_not_ended(): void
+    {
+        $this->runs->endWins = false;
+
+        $result = $this->handler()->handle(self::command());
+
+        $this->assertTrue($result->isExecuted());
+        $this->assertSame([RunState::Completed, false], [$result->state, $result->ended]);
+    }
+
+    /** D-505 C2 (R54-2, M2): the recording date is the pass's `today`, whatever day the organisation's clock says. */
+    public function test_the_recording_date_follows_the_pass_today_on_another_day(): void
+    {
+        $this->clock = new IncrementingClock(F::micros('2026-11-27T12:00:00Z'));
+
+        $this->handler()->handle(self::command());
+
+        $this->assertCount(1, $this->recorder->intents);
+        $this->assertTrue($this->recorder->intents[0]->recordingDate->equals(CalendarDate::of(2026, 11, 27)), 'the pass\'s today, not a fixed day');
+        $this->assertSame(1, $this->clock->calls);
+    }
+
+    /** D-505 C3 (R54-3, M10): a refused result carries the verified release and `interrupted` too (S5G-3). */
+    public function test_a_refused_result_carries_the_release_and_interrupted(): void
+    {
+        $this->runs->stale = 2;
+        $this->lock->releaseAnswer = LockRelease::NotHeld;
+        $this->reads->partAnswer = CitedPartAnswer::notFound();
+
+        $result = $this->handler()->handle(self::command());
+
+        $this->assertTrue($result->isRefused());
+        $this->assertSame([LockRelease::NotHeld, 2], [$result->release, $result->interrupted]);
+    }
+
+    /** D-505 (R54-5, M9): the run that `open` returned is the one executed and ended — never an assumed id. */
+    public function test_the_run_open_returned_is_the_one_executed_and_ended(): void
+    {
+        $this->runs->runId = 'run-7';
+
+        $result = $this->handler()->handle(self::command());
+
+        $this->assertSame(['run-7', RunState::Completed, true], [$result->run, $result->state, $result->ended]);
+        $this->assertSame(['run-7'], array_map(static fn (RowResultRecord $r): string => $r->runId, $this->rows->latestResults(F::orgA(), 'pkg-1')),
+            'the row result belongs to the opened run');
+    }
+
     /** A pass whose rows wait ends `completed-with-waiting` (here: S-4 unavailable through a transient error). */
     public function test_a_waiting_row_ends_the_run_completed_with_waiting(): void
     {
@@ -404,7 +452,8 @@ final class ExecuteAttestedImportHandlerTest extends TestCase
         $this->assertRefusedAndRecorded($result, PreCheckRefusal::ConflictingAttestations);
     }
 
-    public function test_r42_5_the_date_check_is_given_the_c1_part_and_the_pass_carries_that_very_instance(): void
+    /** Renamed by D-505 (R54-4): the instance itself is not observable with the real executor; the citation it sends is. */
+    public function test_r42_5_the_date_check_is_given_the_c1_part_and_the_intent_cites_it(): void
     {
         // C-1's part is in effect since 2026-11-21; GB-4 lists a part with the same citation and six fields but an
         // effective day in the future. Given C-1's part, the dates pass; a handler that took the listed part would refuse.
@@ -570,18 +619,23 @@ final class Step4RunStore implements ImportRunStore
         }
         $this->opened[] = ['state' => $state, 'reason' => $reason, 'inputs' => $inputs, 'protected' => $this->lock->inside];
 
-        return 'run-1';
+        return $this->runId;
     }
 
-    /** Slice 5.4 (D-504 G-2): the real executor ends the run it was given (a compare-and-set that this fake always wins). */
+    /** D-505 (R54-5, M9): the id `open` returns; the handler must execute and end exactly this run. */
+    public string $runId = 'run-1';
+    /** D-505 C1 (R54-1, M4): what the end's compare-and-set answers (false = the run was no longer `running`). */
+    public bool $endWins = true;
+
+    /** Slice 5.4 (D-504 G-2): the real executor ends the run it was given. */
     public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
-        if ($run !== 'run-1') {
+        if ($run !== $this->runId) {
             throw new \LogicException("an unknown run '{$run}' was ended");
         }
         $this->writes[] = 'end:' . $to->value . ($reason === null ? '' : ":{$reason}") . ':' . ($this->lock->inside ? 'protected' : 'UNPROTECTED');
 
-        return true;
+        return $this->endWins;
     }
 
     public function runs(TenantId $organisation, string $package): array
