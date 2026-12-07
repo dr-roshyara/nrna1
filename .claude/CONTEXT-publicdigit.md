@@ -32,7 +32,18 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.5 CLOSED (D-509); slice 5.6 not authorised**
+## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.6 (the Step 5 close-out) done (D-510); awaiting the review of Step 5 as a whole**
+- **Worktree `9a7367452`, evidence 38:** no code change.
+- **Regression by name:**
+  - the Step 5 unit files all OK; Organisation unit 709/4270;
+  - Architecture 0 failures (72 × 08006 not run);
+  - Organisation PG 234/981;
+  - the full isolated suite 815 with exactly the 15 PBDIGIT-432 failures.
+- **Fault audit:** 8 plan faults not planted before are planted now and all killed.
+  - **Observation:** the lock-loss rule in `finish()` is caught only by two property seeds.
+- **Next:** the independent review of Step 5 as a whole (S5G-9), then the Principal's decision. Next free decision: D-511.
+
+## 📍 UPDATE (2026-12-07, Session A): **S-5 slice 5.5 CLOSED (D-509); slice 5.6 not authorised**
 - **Review:** ACCEPT WITH CONDITIONS (`859c4ef8f`).
 - **D-508:** accepted with test-only conditions; PBDIGIT-443 opened (the report's snapshot consistency).
 - **Follow-up:** worktree `a8046746d`, evidence 37. M1, M2, M5 and M6 killed; 15/40; PG 3/32; unit 709/4270.

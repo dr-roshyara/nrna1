@@ -698,7 +698,13 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.4: independent review ACCEPT WITH CONDITIONS (`4796cb8d8`); accepted with conditions (D-505); test-only follow-up worktree `e9e4a687b`, evidence 35; verified (`145204c5b`); **slice 5.4 CLOSED (D-506)**
 - [x] Slice 5.5 authorised (D-507; R-1 O-4 for refused runs only, R-2 null for an unsubmitted package); implemented test-first, worktree `8e511e3a1`, evidence 36 (unit 709/4266; Architecture 0 failures, 72 × 08006 not run; Organisation PG 234/979; faults R1–R5 killed)
 - [x] Slice 5.5: independent review ACCEPT WITH CONDITIONS (`859c4ef8f`); accepted with conditions (D-508; PBDIGIT-443 opened); test-only follow-up worktree `a8046746d`, evidence 37; verified (`585ceb648`); **slice 5.5 CLOSED (D-509)**
-- [ ] Slice 5.6: NOT authorised (needs its own GO)
+- [x] Slice 5.6 authorised (D-510); the close-out done, worktree `9a7367452`, evidence 38:
+  - regression by name;
+  - Architecture 0 failures (72 × 08006 not run);
+  - Organisation PG 234/981;
+  - the full isolated suite 815 with exactly the 15 PBDIGIT-432 failures;
+  - the fault audit across Step 5, including 8 plan faults planted now, all killed.
+- [ ] Step 5 as a whole: independent review (S5G-9), then the Principal's decision
 - [ ] Slices 5.4–5.6: **NOT authorised** (each its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -781,7 +787,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **The Principal:** slice 5.5 is CLOSED (D-509). Next: the GO, or not, for slice 5.6 (the Step 5 close-out, then the review of Step 5 as a whole, S5G-9). Slice 5.6 is not authorised.
+1. **Session A / the Principal:** the independent review of Step 5 as a whole (S5G-9; worktree `9a7367452`, evidence 28–38), then the Principal's decision on Step 5. S-5 Steps 6–9 are not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
