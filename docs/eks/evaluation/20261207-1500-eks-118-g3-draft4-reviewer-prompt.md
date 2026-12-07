@@ -170,3 +170,121 @@ Your final responsibility is to tell the Principal whether Draft 4 faithfully tr
 - **DQ-6:** D-442's order is S-5 → MEM-12 → S-7; the only near-term Membership task is MEM-12, so six eligible Membership tasks may be far off.
 - **Launch:** you were launched by the curator at the Principal's direction (see the header). Assess what this does and does not do to independence (review question G).
 - **Report:** return the full report as your final message; do not create, edit or commit any file.
+
+## Part C — the Principal Reviewer's addendum (relayed by the Principal 2026-12-07, after the review was launched; verbatim)
+
+**Curator's notes on Part C (facts to verify, not changes to it):**
+1. Part C says "The Principal has opened this session". For this review that is not so: the reviewer is a subagent launched by the curator at the Principal's direction (header). The header governs that fact.
+2. Part C §2.A cites "§5(6)" for the one-paired-outcome rule. In the decision record at `a8b89af7b` that rule is §5 **point 5**; point 6 concerns the "Not authorised" scope.
+3. Part C §2.D's report rule matches the header: the reviewer commits nothing; the curator records the returned report verbatim.
+
+# Additional instructions for the independent G-3 Draft 4 review
+
+You are reviewing G-3 Design Commission Draft 4. The Principal has opened this session specifically for an independent review.
+
+Follow the existing G-3 reviewer prompt in full. This addendum supplies additional facts and questions that must be independently verified. These are not conclusions or instructions to accept the curator's position.
+
+## 1. Verify the exact artefact
+
+Review:
+
+`docs/eks/architecture/brainstorming/20261207_1529_chatgpt_review.md`
+
+Expected SHA-256:
+
+`811608ee589990fb4013d3ac281b94a986d8fa4e13a16a7a4bf127e79320fd92`
+
+Verify the hash before reviewing. If it differs, stop and report the discrepancy.
+
+## 2. Additional governing and repository facts to verify
+
+Read the governing G-3 Principal decision record at commit:
+
+`a8b89af7b`
+
+Pay particular attention to §5 and its clarifications.
+
+Independently verify these additional observations from the EKS curator:
+
+### A. DQ-5: measurement design and the one-outcome constraint
+
+The commission asks to distinguish package-scope effects from briefing-selection effects.
+
+The Principal's §5(6) decision establishes one paired directional outcome per eligible task for the prospective sign test.
+
+Assess whether the commission's proposed separation of the two effects:
+
+- can be achieved descriptively without introducing additional inferential outcomes;
+- would require two paired outcomes per task;
+- would change the pre-authorised measurement design;
+- or can be specified without contradicting the Principal's decision.
+
+Do not silently reinterpret the one-outcome requirement. Identify the smallest correction needed, if any.
+
+### B. DQ-6: six-task measurement feasibility
+
+The Principal selected a sign-test threshold from six eligible tasks.
+
+The current Membership delivery sequence and D-442 reportedly place the next relevant work after S-5, with MEM-12 as the only near-term Membership task.
+
+Check whether the commission assumes that six eligible tasks will be available too soon or whether its measurement plan can legitimately remain descriptive until the required sample exists.
+
+Do not manufacture tasks merely to reach six observations.
+
+Do not weaken the pre-specified sign-test requirements.
+
+### C. Existing task and product sequencing
+
+Verify the relevant task references, including D-411 and D-442, against their current governing records.
+
+Determine whether the Membership package pilot can be designed independently of the current delivery sequence without implying that curation, review, promotion or implementation is already authorised.
+
+Keep the root-level product priority and existing delivery constraints intact.
+
+### D. Reviewer independence and report handling
+
+The EKS curator has already disclosed that it authored the research finding underlying the EFEF proposal.
+
+For this G-3 review, assess the commission independently and do not rely on the curator's conclusions.
+
+The original review instructions are read-only. Do not modify the commission, repository, session logs, package, plans, tickets or decisions.
+
+Do not commit a report unless the Principal separately authorises a report-writing location and commit.
+
+## 3. Required review questions
+
+In addition to the original review criteria, answer:
+
+1. Does Draft 4 preserve the one-paired-outcome-per-task constraint?
+2. Can package-scope and briefing-selection effects be distinguished without changing that constraint?
+3. Is the six-task sign-test requirement realistic given the current task sequence?
+4. Does the Membership pilot remain a separate, gated validation activity?
+5. Are all G-3 decisions and §5 clarifications represented correctly?
+6. Does the commission avoid granting authority through its design language?
+7. Are the proposed deliverables proportionate to the actual research question?
+8. Are any facts or references stale at the inspected repository revision?
+
+## 4. Review rules
+
+- Read the source documents and repository evidence yourself.
+- Separate [F] facts, [I] interpretations, [H] hypotheses, [R] recommendations and [Q] open questions.
+- Do not implement or begin the G-3 design.
+- Do not change the commission.
+- Do not change any decision, task, package or plan.
+- Do not create branches or worktrees.
+- Do not merge, push or deploy.
+- Do not treat a recommendation as Principal approval.
+
+## 5. Final response
+
+Return:
+
+1. Verdict: ACCEPT / ACCEPT WITH CONDITIONS / RETURN FOR REVISION.
+2. Findings ranked by severity.
+3. Specific evidence and references.
+4. Analysis of DQ-5 and DQ-6.
+5. Exact minimal corrections required, if any.
+6. Remaining questions requiring Principal authority.
+7. Explicit confirmation that no repository or project artefacts were modified.
+
+Stop after delivering the review. The Principal decides whether Draft 4 is revised or authorised.
