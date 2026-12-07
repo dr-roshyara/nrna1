@@ -299,3 +299,75 @@ private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $
 
 ## Traceability (part 4)
 Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); D-505; D-506 (slice 5.4 CLOSED); evidence 34, 35; PBDIGIT-433.
+
+# Part 5 — slice 5.5: the cumulative report
+
+## Purpose
+`ImportReport` answers "what has this package's import done so far?" from the stored records alone. For every row of the attested snapshot V it gives:
+- the validation outcome;
+- for each Importable row, one of four report states, the latest result, the run that produced it, E, and the part and importer its fact cites.
+
+It also gives counts per state, per final result and per waiting reason, and every run with its state.
+
+## Where it fits
+| Layer | Type | Role |
+|---|---|---|
+| Application | `Application/Import/ImportReport` | the query: `of(organisation, package): ?PackageImportReport`; reads `ImportStore`, `ImportRowStore`, `ImportRunStore`; no lock, no write |
+| | `PackageImportReport`, `ImportReportRow`, `ImportReportRun`, `ReportRowState` | its answer types (not published) |
+| Infrastructure | — | nothing new: the container autowires the report from the routed stores |
+
+## Design decisions
+- **Four states, in precedence order (S5R-4, F11-2).** `ImportReport::importableRow` evaluates them in this order:
+  1. `outcome-unknown`: a kept intent that the latest result does not reference;
+  2. `final`;
+  3. `waiting`;
+  4. `not-yet-attempted`.
+
+  `outcome-unknown` comes first because a kept intent newer than the latest result may already have been sent.
+- **The citation comes through the result's `intent_id` (S5R-4).** Released intents are included, so a refusal still shows what it cited. For `outcome-unknown` the citation is the kept intent's. A result with no intent shows none.
+- **The O-4 wording is for refused runs only (D-507 R-1).** A run refused `conflicting-attestations` at the pre-check carries the note "the cited part is absent from the package's attestation list, or the package's attestations disagree". A run that failed mid-run with that reason keeps its plain reason. No new reason code.
+- **No submitted package means no report (D-507 R-2):** `of()` returns null.
+- **No personal data (parent §8 item 7):** row ids, outcomes, E and references only. Never the name or the contact.
+- **Not in the report:** the lock release (S5G-3) and run-level citation (S4R-12).
+
+## How it works
+```php
+// 1. outcome-unknown: a kept intent the latest result does not reference (S5R-4; F12-1)
+if ($kept !== null && $latest?->intent?->intentId !== $kept->intentId) {
+    return self::row($id, $kind, $validationReason, ReportRowState::OutcomeUnknown, null, null, $latest, $kept);
+}
+if ($latest === null) {
+    return self::row($id, $kind, $validationReason, ReportRowState::NotYetAttempted, null, null, null, null);
+}
+$state = $latest->result instanceof RowResult ? ReportRowState::Final : ReportRowState::Waiting;
+
+return self::row($id, $kind, $validationReason, $state, $latest->result->value, $latest->reason, $latest, $latest->intent);
+```
+
+## How to use and extend
+- `app(ImportReport::class)->of($organisation, $package)`. It is read-only: call it any time, inside or outside a run.
+- **`outcome-unknown` means "re-run required".** Never present it as recorded or as not recorded.
+- **A new state** must be added to `ReportRowState` (the counts include every case) and placed explicitly in the precedence order.
+
+## Testing
+- **Unit:** `tests/Unit/Contexts/Organisation/Import/ImportReportTest.php`, 15 tests. They cover:
+  - each state;
+  - the overlap case (a waiting result of a released intent and a newer kept intent);
+  - the F12-1 case (a later step-a/b result without an intent);
+  - a refusal with a released intent;
+  - `changed-since-attestation`;
+  - counts;
+  - the O-4 wording for refused runs only;
+  - no name or e-mail;
+  - no lock, and no write (the row store is sealed).
+- **PostgreSQL**, isolated harness: `tests/Feature/Contexts/Organisation/Import/ImportReportPostgresTest.php`, 3 tests.
+  - After the end-to-end import, the report matches the tables row by row.
+  - `not-yet-attempted` → `waiting` (Identity unavailable) → `outcome-unknown` for an intent frozen through the store.
+  - A package never submitted has no report.
+
+## Pitfalls
+- **Cite through the result, not the row.** A row's kept intent can be newer than its latest result. Citing the kept intent for a final result shows the wrong part (planted fault R1, evidence 36).
+- **Compare intent ids, not presence.** "Has a kept intent and a latest result" is not enough for `final`/`waiting`. The latest result must reference that very intent (fault R2).
+
+## Traceability (part 5)
+Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); evidence 36; PBDIGIT-433.
