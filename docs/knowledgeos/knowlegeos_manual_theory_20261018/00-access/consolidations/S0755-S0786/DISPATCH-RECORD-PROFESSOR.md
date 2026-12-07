@@ -26,3 +26,13 @@ The integration reviewer is dispatched after all eight reports are saved, each w
 | S | `COMMISSION-S.md` | kos-lane-reviewer (a new agent; it read no window of this span) | session default (Opus 5.5; no override) | `/tmp/claude-1891886374/s/367339677447/scratchpad/reader-S/` |
 
 The dispatch prompt names the lane root, the commission, the reviewer note, the frozen copy and the scratch folder by full path, and repeats the access rules. S is not given G's or H's report or any file in `00-access/`.
+
+## Integration reviewer
+
+*Dispatched 2026-12-07, after the GE's check of REPORT-S (`0ba63669c`) and of the integration commission's inputs (`7d0fec27e`). This records what was requested, not a verification of what ran.*
+
+| Reviewer | Commission | Agent type | Model requested | Scratch folder |
+|---|---|---|---|---|
+| integration | `INTEGRATION-COMMISSION.md` | kos-lane-reviewer (a new agent) | session default (Opus 5.5; no override) | `/tmp/claude-1891886374/s/367339677447/scratchpad/integration/` |
+
+The dispatch prompt names the lane root, the commission, the reviewer note, the frozen copy and the scratch folder by full path, and repeats the access rules. The reviewer gets nothing in `00-access/`.
