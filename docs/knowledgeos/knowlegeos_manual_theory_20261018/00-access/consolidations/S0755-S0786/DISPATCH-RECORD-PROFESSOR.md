@@ -1,0 +1,18 @@
+# Consolidation S0755–S0786: dispatch record (the Professor nrna1-67; Professor-only)
+
+*Dispatched 2026-12-07, about 15:58Z (scratch folders created 15:57:44Z, the eight dispatches immediately after, in one batch), after the GE's G1–G8 pass on `ee01991cc` and its frozen copy and Part A (`260917c14`), and after REVIEWER-NOTE item 13 was completed (`a29175777`) on the GE's recommendation. This is a record of what was requested, not a verification of what ran (carry item 1).*
+
+| Reader | Commission | Agent type | Model requested | Scratch folder |
+|---|---|---|---|---|
+| A | `COMMISSION-A.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `/tmp/claude-1891886374/s/367339677447/scratchpad/reader-A/` |
+| B | `COMMISSION-B.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `…/reader-B/` |
+| D | `COMMISSION-D.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `…/reader-D/` |
+| D2 | `COMMISSION-D2.md` | kos-lane-reviewer | **Sonnet** (override, `model: sonnet`) | `…/reader-D2/` |
+| E | `COMMISSION-E.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `…/reader-E/` |
+| E2 | `COMMISSION-E2.md` | kos-lane-reviewer | **Sonnet** (override, `model: sonnet`) | `…/reader-E2/` |
+| G | `COMMISSION-G.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `…/reader-G/` |
+| H | `COMMISSION-H.md` | kos-lane-reviewer | session default (Opus 5.5; no override) | `…/reader-H/` |
+
+**Dispatch prompts** each named the lane root, the commission, the reviewer note, the frozen copy and the scratch folder by full path. Each repeated the access rules (literal full paths; no glob and no Glob tool; no `cd`; no shell or loop variables; no loops; filenames by `grep -F`; no git) and the rules on editing, outside services and persons. A and B were also told that Part A parsed none of the Ch. 0–1 files, so their Part B is the only qualifier check there (the GE's request). G and H were told to run the copy's own concordance tool. No reader was given another reader's report or any file in `00-access/`.
+
+The integration reviewer is dispatched after all eight reports are saved, each with its sha256.
