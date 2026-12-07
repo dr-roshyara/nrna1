@@ -32,7 +32,14 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.5 (the report) implemented test-first (D-507); awaiting its independent review**
+## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.5 CLOSED (D-509); slice 5.6 not authorised**
+- **Review:** ACCEPT WITH CONDITIONS (`859c4ef8f`).
+- **D-508:** accepted with test-only conditions; PBDIGIT-443 opened (the report's snapshot consistency).
+- **Follow-up:** worktree `a8046746d`, evidence 37. M1, M2, M5 and M6 killed; 15/40; PG 3/32; unit 709/4270.
+- **Verification:** VERIFIED WITH OBSERVATIONS (`585ceb648`). **D-509: slice 5.5 CLOSED.**
+- **Next:** the Principal's GO, or not, for slice 5.6 (the Step 5 close-out). Next free decision: D-510.
+
+## 📍 UPDATE (2026-12-07, Session A): **S-5 slice 5.5 (the report) implemented test-first (D-507); awaiting its independent review**
 - **D-507:** GO for slice 5.5. R-1: the O-4 wording is for refused runs only. R-2: an unsubmitted package has no report.
 - **Worktree `8e511e3a1`, evidence 36:** the read-only `ImportReport` and its answer types, with no edits to existing files.
 - **Results:**

@@ -697,7 +697,7 @@ No R3 path. Reclassify if the paths change materially.
 - [x] Slice 5.4 authorised (D-504; G-1 no counts in `executed`, G-2 the handler test uses the real executor); implemented test-first, worktree `337cbb7f9`, evidence 34 (unit 690/4219; Architecture 0 failures, 72 × 08006 not run; Organisation PG 231/949; faults H1–H4 killed)
 - [x] Slice 5.4: independent review ACCEPT WITH CONDITIONS (`4796cb8d8`); accepted with conditions (D-505); test-only follow-up worktree `e9e4a687b`, evidence 35; verified (`145204c5b`); **slice 5.4 CLOSED (D-506)**
 - [x] Slice 5.5 authorised (D-507; R-1 O-4 for refused runs only, R-2 null for an unsubmitted package); implemented test-first, worktree `8e511e3a1`, evidence 36 (unit 709/4266; Architecture 0 failures, 72 × 08006 not run; Organisation PG 234/979; faults R1–R5 killed)
-- [ ] Slice 5.5: independent review, then the Principal's decision
+- [x] Slice 5.5: independent review ACCEPT WITH CONDITIONS (`859c4ef8f`); accepted with conditions (D-508; PBDIGIT-443 opened); test-only follow-up worktree `a8046746d`, evidence 37; verified (`585ceb648`); **slice 5.5 CLOSED (D-509)**
 - [ ] Slice 5.6: NOT authorised (needs its own GO)
 - [ ] Slices 5.4–5.6: **NOT authorised** (each its own go)
 
@@ -781,7 +781,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **Session A / the Principal:** the independent review of slice 5.5 (worktree `8e511e3a1`, evidence 36), then the Principal's decision. Slice 5.6 is not authorised.
+1. **The Principal:** slice 5.5 is CLOSED (D-509). Next: the GO, or not, for slice 5.6 (the Step 5 close-out, then the review of Step 5 as a whole, S5G-9). Slice 5.6 is not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
