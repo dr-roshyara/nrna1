@@ -298,4 +298,4 @@ private function preCheckThenExecute(ImportLease $lease, ExecuteAttestedImport $
 - **A fixture that always gives the same answer hides a fault.** A constant run id, one fixed clock day and an end compare-and-set that always wins each let a mutant survive (R54-1, R54-2, R54-5). Make the double's answer configurable, and test a second value.
 
 ## Traceability (part 4)
-Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); D-505; evidence 34, 35; PBDIGIT-433.
+Plan Rev 1.4.1 §B, §C.1, §C.5, §G, §H 5.4; D-489 Q-A, S5G-2, S5G-3, S5G-7; D-504 (G-1, G-2); D-505; D-506 (slice 5.4 CLOSED); evidence 34, 35; PBDIGIT-433.
