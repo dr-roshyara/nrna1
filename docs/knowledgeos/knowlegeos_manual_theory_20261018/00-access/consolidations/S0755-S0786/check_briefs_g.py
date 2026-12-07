@@ -26,7 +26,10 @@ ck("G2", not bad, f"no plant, seeded or answer-key wording (bad: {bad}); {len(hi
 # G3: concepts first-homed in Ch. 0-1 equal SCOPE §2.2's list; none first-homed in §8.199-§8.204; book changes since S0724-S0754's settlement
 rows = list(csv.DictReader(open(L / "06-theory/CONCEPT-REGISTER.tsv", encoding="utf-8"), delimiter="\t"))
 first = {r["concept_id"]: r["book_location"].split(";")[0].strip() for r in rows}
-h01 = {c for c, h in first.items() if h.startswith(("chapter_00/", "chapter_01/"))}
+# first home in Ch. 0-1, written as a path or as "Ch. 0 §"/"Ch. 1 §" (corrected after the first run, which read the path form only);
+# plus the rows with no home in the text yet that SCOPE §2.2 lists as recorded there
+h01 = {c for c, h in first.items() if h.startswith(("chapter_00/", "chapter_01/")) or re.match(r"Ch\. [01] §", h)}
+h01 |= {r["concept_id"] for r in rows if r["book_location"].startswith("none in the text yet") and "Ch. 1" in r["book_location"]}
 hsp = sorted(c for c, h in first.items() if (m := re.match(r"chapter_08/08\.(\d+)-", h)) and 199 <= int(m.group(1)) <= 204)
 s22 = txt["SCOPE.md"].split("## 2.2", 1)[1].split("## 2.3", 1)[0]
 listed = set(re.findall(r"CON-\d{4}", s22.split("**Homed in §8.199", 1)[0]))
