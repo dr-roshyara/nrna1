@@ -32,7 +32,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.4 CLOSED (D-506); slice 5.5 not authorised**
+## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.5 (the report) implemented test-first (D-507); awaiting its independent review**
+- **D-507:** GO for slice 5.5. R-1: the O-4 wording is for refused runs only. R-2: an unsubmitted package has no report.
+- **Worktree `8e511e3a1`, evidence 36:** the read-only `ImportReport` and its answer types, with no edits to existing files.
+- **Results:**
+  - unit 709/4266;
+  - Architecture 0 failures (72 × 08006 not run);
+  - Organisation PG 234/979: the report matches the tables row by row; not-yet-attempted → waiting → outcome-unknown;
+  - faults R1–R5 killed.
+- **Next:** the independent review of slice 5.5, then the Principal's decision (D-508). Slice 5.6 is not authorised.
+
+## 📍 UPDATE (2026-12-07, Session A): **S-5 slice 5.4 CLOSED (D-506); slice 5.5 not authorised**
 - **Review:** ACCEPT WITH CONDITIONS (`4796cb8d8`).
 - **D-505:** accepted with conditions C1–C3 (test-only).
 - **Follow-up:** worktree `e9e4a687b`, evidence 35. M2, M4, M9 and M10 killed; handler test 27/131; unit 694/4230; no production change.
