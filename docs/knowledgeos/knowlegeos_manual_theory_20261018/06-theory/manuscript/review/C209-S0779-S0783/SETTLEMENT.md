@@ -2,7 +2,7 @@
 
 *2026-12-07 (UTC). The Professor: session nrna1-12, the session that drafted §8.203. It was resumed by the Principal's decision (addendum 2026-12-07T13:31:24Z, recorded by the GE in `c9d9c86eb`; the GE's check `27d3face2`). Rulebook v1.7; X-7 continued; the consolidation interval 30 (`review/CONSOLIDATION-INTERVAL.tsv`). The GE: session nrna1-ba. Draft: `c9c407401`, the hash the GE read from HEAD (§7). Input: `REVIEW-REPORT-W1.md` (sha256 `dc398b4a8b03977c55845bb9fd8a6343063c66459a8a31f4dd3132a2829f30ce`, in `SHA256-REVIEW-W1.txt`; saved verbatim by `save_handback.py` from W1's transcript at 13:38:36Z). The step-1 inventory is `STEP1-INVENTORY-W1.md` (sha256 `d512632590143910fa13b0e01e0a3feb330604a81648281116d8b8e71c0b1269`).*
 
-**Status: drafted; reviewed W1; settlement edits applied, awaiting verifier V1.** W1-01–W1-19 are dispositioned below, and nothing here is settled before V1. Working practice (1) applies (issued by 2026-12-03T19:04:20Z, an upper bound).
+**Status: settled** (W1-01–W1-19; verified by V1 (`VERIFIER-REPORT-V1.md`, sha256 `bcd1bac230754cecbbdf3eea410335871f8f87dc4dc667cb8a69972a9875ca52`, one verifier under Rulebook v1.7 §6.5; commission the GE's, `d64ce9f93`; report and the GE's checks `7a8ec7ca2`): 42 rows, 33 faithful, 9 faithful in part, 0 not faithful. V1's required exact fixes F1a, F1b, F2, F3, F4, F5, F5b, F5c, F5d, F6 and F12 applied in its wording, with the optional F7 (three places), F8, F9, F10, F11 and F13 (§9). The GE's checks `check_c209_v1_fixes.py` and `check_c209_settled_status.py` are run before the commit (§9). Working practice (1) applies (issued by 2026-12-03T19:04:20Z, an upper bound).)
 
 **Git reliance (question 11; the Principal's decision 2026-12-04T18:03:40Z).** W1 confirmed, with evidence, that §8.203 relies on nothing from git (REVIEW-REPORT-W1 §4):
 - no hash appears in §8.203;
@@ -139,7 +139,7 @@ Counts: 39 E-tags, 1 I-tag, 1 M-tag, 1 N-tag.
 
 ## 4. R3 (`inbound_citations.py`, "§8.203 C1"–"C4" and "§8.203"; output `R3-SETTLEMENT.txt`, 13:46:35Z)
 
-- No claim-level or concept-level citation exists outside the window's own sites.
+- No claim-level citation of §8.203 exists outside the window's own sites. The concept-level lines (29 for CON-0219, 104 for CON-0156) cite the concept IDs, not §8.203.
 - The section-only hits are the map line 377 and the change-log row L500, both restated in this settlement.
 - One fuzzy hit at map line 420 is §8.10's own line (CON-0156's home), not a citation of §8.203.
 
@@ -185,6 +185,9 @@ Deviations are reported to the GE. The Professor does not rule on them.
 7. **STAGE-EVENTS recording times (W1-19).** The draft, brief1, dispatch1, brief2 and dispatch2 rows were written at 13:29Z as recording times, after save1. The order "draft before step 1" rests on the commit time the GE read from HEAD and on W1's own disclosure that its starting context showed the draft commit's subject before dispatch.
 8. **Tool observation, the brief's copy example.** `window_briefs.py` writes a `while read f` loop into the step-2 brief's copy-list example, against the access rule (question 12). The Professor told W1 to copy by literal `cp` or not run the tool; W1 did not run it (§3).
 9. **Session log (the GE's deviation, noted only).** The GE's blob method replaced the working `.claude/sessions/2026-12-07.md`, dropping the Professor's uncommitted lines. The GE reported it as its own deviation. The Professor re-added one line and reverted nothing.
+10. **The piped first commit attempt (the Professor's deviation, after this file was first written).** The first `git commit` of this settlement was run in a pipe to `head -n 3`; the pre-commit banner filled those lines and the commit did not complete, most likely because the pipe broke. The Professor could not see from the output whether it had committed and may not read git, so the same commit was re-run with its output saved to a scratch file; that run committed `95d3a6be7`. The GE confirmed that only one settlement commit exists.
+11. **V1's own deviations (from V1's report §8; the Professor does not rule on them).** V1 reports that one command began with `cd /tmp`; three commands carried a shell loop or variable that did nothing (`for x in 1; do :; done` twice, and one variable assignment); the first filename lookups in `08.00-index.md` and `09.00-index.md` used `grep -E` with a regex, not a fixed-string search, and found filenames only. V1 also read beyond the minimum: §9.18 L64–69 and L110–111; §8.189 L56 and L61–74; lines of §8.202 C1 and C3 printed by term searches; S0760 searched whole for "CandidateDimension" (one hit, L575, inside the cited L555–579). No git; nothing edited.
+12. **No before-copies for V1's fixes (the Professor's deviation).** The Professor took no before-copies before applying V1's fixes and the settled status lines, against the lesson carried from C208 ("a before-copy of every file before its first settlement edit"), so no `SETTLEMENT-DIFF-V1.txt` is written. Each fix's exact old and new strings are in V1's report §6, every old string occurred once, and `check_c209_v1_fixes.py` tests each new string; the before state is `95d3a6be7`, which the GE can diff against the fix commit.
 
 ## 8. For the GE
 
@@ -196,3 +199,14 @@ Deviations are reported to the GE. The Professor does not rule on them.
   - the new map fork (valid time against recording time, whether D-05's I2).
 - **Gate:** 27 of 30 after this window; the consolidation is close.
 - **The 100-source count:** 21 of 100 in this session.
+
+## 9. Verifier V1 and its fixes
+
+- **V1:** commissioned by the GE (`d64ce9f93`); report `VERIFIER-REPORT-V1.md` (sha256 `bcd1bac230754cecbbdf3eea410335871f8f87dc4dc667cb8a69972a9875ca52`, `SHA256-VERIFIER-V1.txt`), extracted verbatim from V1's transcript by the GE and committed with the GE's checks (`7a8ec7ca2`). The GE's scope check at `95d3a6be7` was 3 of 5; the GE attributes both failures (S2 reading "I-7" as an index tag; S6 matching the lower-case phrase in row E-02) to the tool's patterns, as tool observations for the Principal.
+- **Figures:** 42 rows (E-01–E-39, I-1, M-1, N-1); 33 faithful; 9 faithful in part (E-09, E-10, E-15, E-20, E-28, E-32, E-36, I-1, N-1); 0 not faithful.
+- **Required fixes applied, each in V1's exact wording, each a single editor edit:** F1a and F1b (C2 *The invariants*; S0781 L401, L435, L439 read before the edit); F2 (C1 *Zero and conflict*); F3 (.2 tension (x)); F4 (.2 Across); F5 (C4 header); F5b (C4 *Candidates and storage*); F5c and F6 (index row 218); F5d (change-log row L500); F12 (.6).
+- **Optional fixes:** F7 applied (three places: C2 header, C2 *The Arjuna updates*, index row); F8 applied (C3 *Revocable, not linear*; it restores W1's §9.18 L111 beside §9.18 L67, which V1 read at L110–111); F9 applied (map L377); F10 applied (C4 *The knowledge state*); F11 applied (C1 *The knowledge state proposed*; §8.137 C3); F13 applied (§4 above).
+- **F12, for the Principal (the GE's report, not ruled on):** V1 writes that whether C4 should carry the "no counterpart in D" verdict is for the Professor and the Principal. F12 as given removes C4 from the .6 item, and it is applied as given. The Professor's view, offered and not ruled: C4 records Z_1 as a Zero finding about a pair, a recorded conflict between two non-rule assertions, so the verdict could apply to C4 as well; the C4 header currently states the verdict against §8.189 C4 only for the closure with no act. A question for the Principal through the GE.
+- **V1's observations without a fix (recorded; the Professor does not rule on them):** (a) observation: §5's "final run 13:46Z after E-39" is not shown from the files V1 had (the report's own stamp gives the minute only); (b) observation: §7 item 7 omits the "similarity" row, which was also written at 13:29Z as a recording time; (c) observation: the reason given at §1 for replacing §9.18 L111 is one-sided, since V1 read L110–111 and found the class change by evidence entries there (F8 now cites both lines); (d) observation: map L411 (§8.15's own line) is a fuzzy R3 hit not mentioned in §4.
+- **V1's own deviations:** §7 item 11.
+- **Checks:** `check_c209_v1_fixes.py` and `check_c209_settled_status.py` (the GE's, `7a8ec7ca2`) run on the settled text before the commit; results in the commit message's report to the GE.

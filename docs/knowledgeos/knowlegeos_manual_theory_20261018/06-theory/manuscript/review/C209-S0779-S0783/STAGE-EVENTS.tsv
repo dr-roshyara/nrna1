@@ -14,3 +14,5 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-07T13:46:02Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-07T13:47:25Z
 save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; sha256 in SHA256-REVIEW-W1.txt)	2026-12-07T13:38:36Z
 settlement	W1 findings W1-01-W1-19 dispositioned (SETTLEMENT.md); before-copies 13:38:51Z; checks to CHECK-REPORT-SETTLEMENT.md (final 13:46Z); R3 13:46:35Z; change-log row L500; recording time of this row	2026-12-07T13:50:00Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:09:27Z
+v1-fixes	V1 fixes F1a, F1b, F2-F6, F5b-F5d, F12 (required) and F7, F8, F9, F10, F11, F13 (optional) applied; settled status lines written; check_c209_v1_fixes 12/12, check_c209_settled_status S1-S7 pass; CHECK-REPORT-V1-FIXES.md; no before-copies (SETTLEMENT section 7 item 12); recording time of this row	2026-12-07T14:09:42Z
