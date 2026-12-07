@@ -372,4 +372,4 @@ return self::row($id, $kind, $validationReason, $state, $latest->result->value, 
 - **Compare intent ids, not presence.** "Has a kept intent and a latest result" is not enough for `final`/`waiting`. The latest result must reference that very intent (fault R2).
 
 ## Traceability (part 5)
-Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); D-508; evidence 36, 37; PBDIGIT-433; PBDIGIT-443 (snapshot consistency, open).
+Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); D-508; D-509 (slice 5.5 CLOSED); evidence 36, 37; PBDIGIT-433; PBDIGIT-443 (snapshot consistency, open).
