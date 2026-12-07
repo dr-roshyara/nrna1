@@ -373,3 +373,31 @@ return self::row($id, $kind, $validationReason, $state, $latest->result->value, 
 
 ## Traceability (part 5)
 Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); D-508; D-509 (slice 5.5 CLOSED); evidence 36, 37; PBDIGIT-433; PBDIGIT-443 (snapshot consistency, open).
+
+# Part 6 — slice 5.6: Step 5 close-out (summary)
+
+## What Step 5 delivers (on the branch only; nothing merged)
+`ExecuteAttestedImportHandler` takes an attested register package from pre-checks to recorded memberships in one lock, and `ImportReport` reads back what happened. The pieces, by slice:
+
+| Slice | Delivers | Closed by |
+|---|---|---|
+| 5.1 | the row store: write-ahead intents (first writer wins, released only together with a row result) and append-only results; migration 500600 | D-493 |
+| 5.2 | the recorder adapter over Membership's S-4 (`AttestedMembershipRecorder`) | D-497 |
+| 5.3 | the import row executor: re-validation, steps a–d, the mapping tables, the exception and lock-loss rules | D-503 |
+| 5.4 | the handover: a pass opens one `running` run in the same lock and executes it; `ImportExecutionResult` | D-506 |
+| 5.5 | the cumulative report: four row states in precedence, the citation through the result's intent, no personal data | D-509 |
+
+## Reading order for a newcomer
+Parts 1 → 5 above, then evidence 38 (the close-out: regression by name and the fault audit across the step).
+
+## Known limits carried forward
+- **PBDIGIT-443:** the report is consistent only when no run is in progress.
+- **D-501 to D-509 observations on record**, among them:
+  - M5 (an identical rebuilt attested part cannot be told apart);
+  - M9c/M9d (unreachable step-b sites);
+  - `PreCheckResult`'s dead members (R54-7).
+- **The 15 pre-existing failures of the full isolated PostgreSQL suite** (PBDIGIT-432) are outside S-5.
+- **Step 5 implies nothing about Steps 6–9,** S-5's acceptance, merge or production use.
+
+## Traceability (part 6)
+Plan Rev 1.4.1 §H 5.6, §I; D-510; evidence 38; PBDIGIT-433.
