@@ -1,0 +1,8 @@
+w10	W10 record written before any source was started (C210: S0784-S0786; X-7, 3 sources, 5,249 lines; no overlap; GE nrna1-ba)	2026-12-07T14:11:39Z
+read	S0784-S0786 each started (close_source.py --start), read whole with numbered lines and closed (full) [stamps in READ-LOG; this row a recording time]; no in-window repeat seen	2026-12-07T14:14:14Z
+similarity	source_similarity.py S0784 S0785 S0786 --record C210: highest containment 4.1% (S0784 in S0761), 2.9% (S0785 in S0784), 0.6% (S0786 in S0785); no repeat, no diff needed	2026-12-07T14:14:14Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:22:27Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:24:10Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:25:15Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:26:43Z
+draft	08.204 drafted with index row 219 and map line 378; final check run 14:26:43Z; WINDOW-NOTES written; draft committed next (commit output to a scratch file)	2026-12-07T14:27:35Z
