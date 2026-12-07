@@ -1,6 +1,6 @@
 # Consolidation S0755–S0786: proposed commission (for the Principal's authorisation)
 
-*2026-12-07 (UTC). The Governance Engineer (session nrna1-ba), in the form of `CONSOLIDATION-S0724-S0754-PROPOSED-COMMISSION.md`, under Rulebook v1.7 §12 and §13, with the recorded exception of 2026-12-05T18:22:52Z and 18:23:43Z (interval 30–50, chosen by the Professor). **This is a proposal. Nothing in it is started, frozen or dispatched.** Where it differs from the rulebook, the rulebook wins. The Professor for this consolidation is session nrna1-67 (from C210's settlement; decision 2026-12-05T20:12:41Z (b)), unless the Principal names another. Written while C210 is still being settled; §1's last row is completed when C210 is settled, before the Principal is asked.*
+*2026-12-07 (UTC). The Governance Engineer (session nrna1-ba), in the form of `CONSOLIDATION-S0724-S0754-PROPOSED-COMMISSION.md`, under Rulebook v1.7 §12 and §13, with the recorded exception of 2026-12-05T18:22:52Z and 18:23:43Z (interval 30–50, chosen by the Professor). **This is a proposal. Nothing in it is started, frozen or dispatched.** Where it differs from the rulebook, the rulebook wins. The Professor for this consolidation is session nrna1-67 (from C210's settlement; decision 2026-12-05T20:12:41Z (b)), unless the Principal names another. Written while C210 was being settled; §1's last row and §5's C210 figure completed after the GE confirmed C210 against HEAD (2026-12-07T15:28:21Z), before the Principal is asked.*
 
 ## 1. Why it is due [V]
 
@@ -13,7 +13,7 @@
 | C207 | S0768–S0773 | §8.201 | `62d842285` |
 | C208 | S0774–S0778 | §8.202 | `699cfb8a5` |
 | C209 | S0779–S0783 | §8.203 | `b6cf760dd` |
-| C210 | S0784–S0786 | §8.204 | *(settling; draft `601034cba`)* |
+| C210 | S0784–S0786 | §8.204 | `e307b3ab1` |
 
 Not read: S0756 and S0762 (no corpus row; neither on `EXCLUDED-CORPUS.tsv`). Copies counted once, as each settlement records: S0777 L430–1099 = S0776 L496–1165 and S0778 L1–429 = S0777 L1–429 (C208); S0780 L1–479 = S0778 L430–908, across windows, and S0781 L496–1291 = S0779 L1–796 (C209).
 
@@ -48,7 +48,7 @@ As at S0724–S0754 (`CONSOLIDATION-S0724-S0754-PROPOSED-COMMISSION.md` §3), un
 
 ## 5. X-7 (for the Principal, Q2 and Q3)
 
-**Q2: does X-7 continue or stop?** Decided at settlement, on the measurement sheet, as at S0724–S0754 (decision 2026-12-05T07:39:54Z, item 4). The stop rule was not triggered: V1's claim-row share in part (the rule of `check_measurement_sheet_x7.py`, M2 (b), applied by the GE in a scratch copy) was C205 1/27, C206 8/26, C207 7/30, C208 2/24 (3/25 with the two rows the rule's join misses), C209 6/30; no row not faithful; C210 to come.
+**Q2: does X-7 continue or stop?** Decided at settlement, on the measurement sheet, as at S0724–S0754 (decision 2026-12-05T07:39:54Z, item 4). The stop rule was not triggered: V1's claim-row share in part (the rule of `check_measurement_sheet_x7.py`, M2 (b), applied by the GE in a scratch copy) was C205 1/27, C206 8/26, C207 7/30, C208 2/24 (3/25 with the two rows the rule's join misses), C209 6/30, C210 13/28 (46 %; 14/29 if E-08, which the rule classes as a restatement, is counted as a claim row); no row not faithful. C210 is the first window above the 32 % reference; whether it triggers the report depends on which windows are "the first three larger windows" (an open item, §6). The GE reports it and does not rule.
 
 **Q3: the measures, counted as at S0724–S0754 (M1–M6), with the GE's checks written first.**
 
