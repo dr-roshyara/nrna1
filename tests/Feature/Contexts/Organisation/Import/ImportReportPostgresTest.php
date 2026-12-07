@@ -145,6 +145,12 @@ final class ImportReportPostgresTest extends AttestationReadsPostgresTestCase
 
         $this->assertSame(ReportRowState::OutcomeUnknown, $r->rows[0]->state, 'a kept intent the latest result does not reference');
         $this->assertSame([$kept->intentId, 'res-kept', 'p-kept', 'importer-kept'], [$r->rows[0]->intent, $r->rows[0]->resolutionRef, $r->rows[0]->partRef, $r->rows[0]->importer]);
+        // D-508 R55-5: the citation equals the KEPT intent as stored, read straight from the table
+        $stored = $this->db(self::A)->selectOne('SELECT intent_id, resolution_ref, part_ref, importer FROM org_import_row_intents
+            WHERE package = ? AND row_id = ? AND released_at IS NULL', [self::E2E, 'r-001']);
+        $this->assertSame([(string) $stored->intent_id, $stored->resolution_ref, $stored->part_ref, $stored->importer],
+            [$r->rows[0]->intent, $r->rows[0]->resolutionRef, $r->rows[0]->partRef, $r->rows[0]->importer]);
+        $this->assertSame([null, null], [$r->rows[0]->result, $r->rows[0]->reason], 'not shown as the earlier reference-pending wait');
         $this->assertSame(['outcome-unknown' => 1, 'final' => 0, 'waiting' => 2, 'not-yet-attempted' => 0], $r->stateCounts);
     }
 

@@ -168,6 +168,7 @@ final class ImportReportTest extends TestCase
 
         $this->assertSame(ReportRowState::OutcomeUnknown, $row->state, 'outcome-unknown wins over waiting (precedence 1)');
         $this->assertSame([$i2->intentId, 'res-2'], [$row->intent, $row->resolutionRef], 'the citation is the kept intent\'s');
+        $this->assertSame([null, null], [$row->result, $row->reason], 'D-508 R55-3: never shown as the older waiting result');
     }
 
     /** F12-1 (F13-4): a kept intent, then a later run's waiting result at step a or b (no intent) → outcome-unknown. */
@@ -179,6 +180,7 @@ final class ImportReportTest extends TestCase
         $row = $this->report()->rows[0];
 
         $this->assertSame([ReportRowState::OutcomeUnknown, $i->intentId, 'run-2'], [$row->state, $row->intent, $row->run]);
+        $this->assertSame([null, null], [$row->result, $row->reason], 'D-508 R55-3: the step-a/b wait does not speak for the kept intent');
     }
 
     /** A final result from an S-4 refusal has only a RELEASED intent: the citation still comes through the result's intent_id. */
@@ -223,10 +225,12 @@ final class ImportReportTest extends TestCase
         $this->rows->appendResult(self::org(), self::PKG, 'r-001', 'run-1', RowResult::Recorded, null, 'E-1', $i->intentId);
         $this->rows->appendResult(self::org(), self::PKG, 'r-002', 'run-1', RowWaitingReason::ReferencePending, 'identity-unavailable', 'E-2', null);
         $this->rows->appendResult(self::org(), self::PKG, 'r-003', 'run-1', RowWaitingReason::ReferencePending, 'identity-unavailable', 'E-3', null);
+        $this->rows->freeze(self::org(), self::PKG, 'r-004', 'run-1', self::intent('r-004'));   // D-508 R55-2: an outcome-unknown row
 
         $r = $this->report();
 
-        $this->assertSame(['outcome-unknown' => 0, 'final' => 1, 'waiting' => 2, 'not-yet-attempted' => 1], $r->stateCounts);
+        $this->assertSame(['outcome-unknown' => 1, 'final' => 1, 'waiting' => 2, 'not-yet-attempted' => 0], $r->stateCounts,
+            'outcome-unknown is counted as itself, never as final');
         $this->assertSame(['recorded' => 1], $r->finalCounts);
         $this->assertSame(['reference-pending' => 2], $r->waitingCounts);
     }
@@ -237,25 +241,33 @@ final class ImportReportTest extends TestCase
             new ImportRunRecord('run-1', self::PKG, RunState::Refused, 'conflicting-attestations'),
             new ImportRunRecord('run-2', self::PKG, RunState::Failed, 'conflicting-attestations'),
             new ImportRunRecord('run-3', self::PKG, RunState::CompletedWithWaiting, null),
+            new ImportRunRecord('run-4', self::PKG, RunState::Refused, 'package-integrity'),
         ];
 
         $runs = $this->report()->runs;
 
-        $this->assertSame([['run-1', 'refused', 'conflicting-attestations'], ['run-2', 'failed', 'conflicting-attestations'], ['run-3', 'completed-with-waiting', null]],
+        $this->assertSame([['run-1', 'refused', 'conflicting-attestations'], ['run-2', 'failed', 'conflicting-attestations'],
+            ['run-3', 'completed-with-waiting', null], ['run-4', 'refused', 'package-integrity']],
             array_map(static fn ($r): array => [$r->run, $r->state->value, $r->reason], $runs));
         $this->assertSame("the cited part is absent from the package's attestation list, or the package's attestations disagree", $runs[0]->note, 'D-486 O-4');
         $this->assertNull($runs[1]->note, 'D-507 R-1: a run that failed mid-run keeps its plain reason');
         $this->assertNull($runs[2]->note);
+        $this->assertNull($runs[3]->note, 'D-508 R55-1: O-4 belongs to conflicting-attestations only, not to every refusal');
     }
 
     // ---- personal data, no lock --------------------------------------------------------------------------------------
 
+    /** D-508 R55-4: all four states are present (final r-001, waiting r-002, outcome-unknown r-003, not-yet-attempted r-004). */
     public function test_the_report_carries_no_name_and_no_email(): void
     {
         $i = $this->rows->freeze(self::org(), self::PKG, 'r-001', 'run-1', self::intent('r-001'));
         $this->rows->appendResult(self::org(), self::PKG, 'r-001', 'run-1', RowResult::Recorded, null, 'E-1', $i->intentId);
+        $this->rows->appendResult(self::org(), self::PKG, 'r-002', 'run-1', RowWaitingReason::ReferencePending, 'identity-unavailable', 'E-2', null);
+        $this->rows->freeze(self::org(), self::PKG, 'r-003', 'run-1', self::intent('r-003'));
 
-        $dump = serialize($this->report());
+        $report = $this->report();
+        $this->assertSame(['outcome-unknown' => 1, 'final' => 1, 'waiting' => 1, 'not-yet-attempted' => 1], $report->stateCounts, 'every state is in the dump');
+        $dump = serialize($report);
 
         foreach (['Ada Example', 'Bea Example', 'Cy Example', 'Di Example', 'ada@synthetic-pilot.test', 'bea@synthetic-pilot.test', '@'] as $personal) {
             $this->assertStringNotContainsString($personal, $dump);

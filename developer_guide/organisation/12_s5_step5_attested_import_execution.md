@@ -345,7 +345,8 @@ return self::row($id, $kind, $validationReason, $state, $latest->result->value, 
 ```
 
 ## How to use and extend
-- `app(ImportReport::class)->of($organisation, $package)`. It is read-only: call it any time, inside or outside a run.
+- `app(ImportReport::class)->of($organisation, $package)`. It is read-only and takes no lock.
+- **It is consistent when no run of the package is in progress (D-508, R55-6).** Its reads are separate statements that share no snapshot. A report taken while a run shows `running` may mix two moments; for example, a row may show `not-yet-attempted` between its outcome-unknown and final states. A snapshot fix is PBDIGIT-443, not scheduled.
 - **`outcome-unknown` means "re-run required".** Never present it as recorded or as not recorded.
 - **A new state** must be added to `ReportRowState` (the counts include every case) and placed explicitly in the precedence order.
 
@@ -356,13 +357,14 @@ return self::row($id, $kind, $validationReason, $state, $latest->result->value, 
   - the F12-1 case (a later step-a/b result without an intent);
   - a refusal with a released intent;
   - `changed-since-attestation`;
-  - counts;
-  - the O-4 wording for refused runs only;
-  - no name or e-mail;
+  - counts, including an outcome-unknown row (D-508);
+  - the O-4 wording for `conflicting-attestations` refused runs only, and not for another refusal reason (D-508);
+  - an outcome-unknown row's `result` and `reason` are null (D-508);
+  - no name or e-mail, with all four states present (D-508);
   - no lock, and no write (the row store is sealed).
 - **PostgreSQL**, isolated harness: `tests/Feature/Contexts/Organisation/Import/ImportReportPostgresTest.php`, 3 tests.
   - After the end-to-end import, the report matches the tables row by row.
-  - `not-yet-attempted` → `waiting` (Identity unavailable) → `outcome-unknown` for an intent frozen through the store.
+  - `not-yet-attempted` → `waiting` (Identity unavailable) → `outcome-unknown` for an intent frozen through the store. Its citation is compared with `org_import_row_intents` (D-508).
   - A package never submitted has no report.
 
 ## Pitfalls
@@ -370,4 +372,4 @@ return self::row($id, $kind, $validationReason, $state, $latest->result->value, 
 - **Compare intent ids, not presence.** "Has a kept intent and a latest result" is not enough for `final`/`waiting`. The latest result must reference that very intent (fault R2).
 
 ## Traceability (part 5)
-Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); evidence 36; PBDIGIT-433.
+Plan Rev 1.4.1 §C.6, §G "Report", §H 5.5; S5R-4; F11-2; F12-1; S4R-12; D-486 O-4; D-507 (R-1, R-2); D-508; evidence 36, 37; PBDIGIT-433; PBDIGIT-443 (snapshot consistency, open).
