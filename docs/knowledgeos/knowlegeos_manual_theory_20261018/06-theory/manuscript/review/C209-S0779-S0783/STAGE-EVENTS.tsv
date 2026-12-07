@@ -3,3 +3,14 @@ read	S0779-S0783 each started (close_source.py --start), read whole with numbere
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:00:21Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:02:30Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-06T10:03:46Z
+similarity	source_similarity.py S0779-S0783 --record C209 (run 2026-12-06 after the read; repeats confirmed by diff; recording time of this row)	2026-12-07T13:29:14Z
+draft	08.203 drafted with index row 218 and map line 377; final check run 10:03:46Z; WINDOW-NOTES written; draft committed (hash not captured, see WINDOW-NOTES and the GE message); recording time of this row	2026-12-07T13:29:14Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py --step 1 --reviewer W1); recording time of this row	2026-12-07T13:29:14Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, Opus; blind; brief by path); recording time of this row	2026-12-07T13:29:14Z
+save1	W1 step-1 inventory saved verbatim (save_handback.py; sha256 in SHA256-STEP1-W1.txt)	2026-12-07T13:28:35Z
+brief2	BRIEF-W1-STEP2 and COPY-LIST-STEP2 generated (window_briefs.py --step 2 --reviewer W1, extra questions EXTRA-QUESTIONS-STEP2.txt); recording time of this row	2026-12-07T13:29:14Z
+dispatch2	W1 step 2 dispatched to the same reviewer (brief by path; literal cp per file required over the brief loop example); recording time of this row	2026-12-07T13:29:14Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T13:46:02Z
+check	CHECK-REPORT generated (window_checks.py)	2026-12-07T13:47:25Z
+save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; sha256 in SHA256-REVIEW-W1.txt)	2026-12-07T13:38:36Z
+settlement	W1 findings W1-01-W1-19 dispositioned (SETTLEMENT.md); before-copies 13:38:51Z; checks to CHECK-REPORT-SETTLEMENT.md (final 13:46Z); R3 13:46:35Z; change-log row L500; recording time of this row	2026-12-07T13:50:00Z
