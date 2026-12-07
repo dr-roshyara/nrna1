@@ -6,3 +6,10 @@ check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:24:10Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:25:15Z
 check	CHECK-REPORT generated (window_checks.py)	2026-12-07T14:26:43Z
 draft	08.204 drafted with index row 219 and map line 378; final check run 14:26:43Z; WINDOW-NOTES written; draft committed next (commit output to a scratch file)	2026-12-07T14:27:35Z
+brief1	BRIEF-W1-STEP1 generated (window_briefs.py --step 1 --reviewer W1)	2026-12-07T14:28:07Z
+dispatch1	W1 step 1 dispatched (kos-lane-reviewer, Opus; blind; brief by path)	2026-12-07T14:28:20Z
+save1	W1 step-1 inventory saved verbatim (save_handback.py; sha256 in SHA256-STEP1-W1.txt)	2026-12-07T14:30:46Z
+brief2	BRIEF-W1-STEP2 and COPY-LIST-STEP2 generated (window_briefs.py --step 2 --reviewer W1, extra questions EXTRA-QUESTIONS-STEP2.txt; tool printed previous window: None)	2026-12-07T14:31:12Z
+dispatch2	W1 step 2 dispatched to the same reviewer (brief by path; literal cp per file or read in place, no loop)	2026-12-07T14:31:18Z
+save2	W1 review report saved verbatim as REVIEW-REPORT-W1.md (save_handback.py; sha256 in SHA256-REVIEW-W1.txt); 17 findings, 0 critical	2026-12-07T14:41:45Z
+handover	HANDOVER-PROFESSOR-C210.md written at a clean point (W1 report saved; settlement not started; no before-copies)	2026-12-07T14:42:27Z
