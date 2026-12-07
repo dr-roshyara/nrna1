@@ -42,3 +42,7 @@
 - Report locations in `docs/eks/evaluation/` were chosen by the curator; no Principal act confirms them (review Q-7).
 
 *Traceability:* EKS-118, G-3. No commission text, package, decision or code changed by this file.
+
+## Correction (2026-12-07, re-verification at HEAD `25bfa7b46`)
+§2's last bullet was **wrong when written**: D-503 was not the latest row. **D-504** (l.3122; commit `5a07567f4`, 2026-12-07 15:47 +0100, already an ancestor of `8234e468d`) records the Principal's **GO for S-5 Step 5 slice 5.4: "Slice 5.4 ONLY is AUTHORISED", test-first** (plan Rev 1.4.1 §C.1, §C.5, §G, §H 5.4), with two plan gaps settled (G-1, G-2). Next free: **D-505**. Slices 5.5–5.9 and MEM-12 M-1 remain unauthorised (D-491 gate unchanged). **Cause:** the curator searched for D-503 by name and relied on the session log instead of reading the record's last rows.
+All other facts re-verified unchanged between `8234e468d` and `25bfa7b46` (decision record, E-8, diagnosis, `briefing.py`, `.claude/CONTEXT-publicdigit.md`: no diff); Draft 4 baseline at `d420ba36e` still hashes `811608ee…fd92`.
