@@ -3151,4 +3151,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-509 | **S-5 Step 5 slice 5.5 (the cumulative report) is CLOSED.** The independent verification of the D-508 follow-up (`docs/publicdigit/architecture/reviews/2026-12-07-pbdigit433-s5-step5-slice5-5-follow-up-verification.md`, `585ceb648`) is **VERIFIED WITH OBSERVATIONS**:<br>• R55-1 … R55-6 are met at worktree `a8046746d` (evidence 37);<br>• no production file changed;<br>• M1, M2, M5, M6 and the verifier's M7 are killed;<br>• `ImportReportTest` 15/40; Organisation unit 709/4270.<br>**On record, not acted on:**<br>• not-yet-attempted counting is now guarded by one test only (the personal-data precondition);<br>• the R55-5 query relies on the tenant connection;<br>• evidence 37's wording points;<br>• the PostgreSQL result (3/32) rests on the implementer's run;<br>• R55-7, R55-8;<br>• PBDIGIT-443 (open).<br>Slice 5.6, merge, push and production use remain NOT authorised; slice 5.6 needs its own GO. | the Principal, 2026-12-07 (AskUserQuestion: "Close 5.5"); recorded by Session A |
 
-**Next free: D-510.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.307 Decision D-510 (S-5 slice 5.6, the Step 5 close-out, authorised)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-510 | **The Principal's GO for S-5 Step 5 slice 5.6, the Step 5 close-out.** **Slice 5.6 ONLY is AUTHORISED**, within plan Rev 1.4.1 §H 5.6 and §I:<br>• regression by name;<br>• the fault audit with full hashes (consolidating slices 5.1–5.5);<br>• the closing evidence, guide 12 and the records.<br>**No production or test file is expected to change;** any such change is a stop-and-report. The evidence states explicitly that it implies nothing about Steps 6–9, S-5's acceptance, merge or production use. Then the **independent review of Step 5 as a whole** (S5G-9), and the Principal's decision. Steps 6–9, merge, push and production use remain NOT authorised. | the Principal, 2026-12-07 ("GO for S-5 slice 5.6"); recorded by Session A |
+
+**Next free: D-511.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
