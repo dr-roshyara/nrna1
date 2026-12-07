@@ -3673,3 +3673,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - The X-7 stop-rule wording ("first three larger windows"), which stays an open item.
   - Any ruling on a deviation.
   - The rule text.
+
+## Addendum 2026-12-07T16:29:53Z: the uses missed through the term-list defect are covered by a supplementary read (recorded by the Governance Engineer)
+- **Context:** in the consolidation S0755–S0786, the Professor's term list `C3-TERMS.tsv` (commit `ee01991cc`) has rows T09, T16 and T17 with 3 tab-separated fields, not 4. The last search form of each row ("preserved history", "a projection of", "nothing but an act confers") is joined to the definition text and so can never match. Reader G found this as G-07 and listed 7 unsearched lines for "preserved history"; reader H (T11–T20) was still running on the same file. The Professor did not change the file mid-run. The GE's brief check (G1–G8) did not test the file's structure. The GE asked the Principal in its channel.
+- **Principal (answer in the GE's channel, received at or before 2026-12-07T16:29:53Z, the time of the GE's first `date -u` after receipt), verbatim, as received:** "Supplementary read (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*:
+  1. H finishes unchanged; G's and H's reports stand as they ran.
+  2. The Professor repairs the three rows in a separate, recorded commit, checked first by the GE: four fields each, and nothing else changed.
+  3. A fresh reader marks every use of the three missed forms only, on the frozen copy, before the integration starts. That reader is not the Professor and reviewed no window of this span.
+- **What this does not decide:**
+  - The judgement of the missed uses, which belongs to the supplementary reader and the integration.
+  - The GE's missed structure check, recorded as the GE's deviation.
+  - The rule text.
