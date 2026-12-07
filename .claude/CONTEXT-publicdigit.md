@@ -32,7 +32,20 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.3 CLOSED (D-503); slice 5.4 not authorised**
+## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.4 implemented test-first (D-504); awaiting its independent review**
+- **D-504:** GO for slice 5.4. G-1: `executed` carries no counts (the 5.5 report does). G-2: the handler test uses the real executor over fakes.
+- **Worktree `337cbb7f9`, evidence 34:**
+  - new `ImportExecutionResult`;
+  - the handler opens one `running` run after a pass, in the same lock, and runs the executor;
+  - `PreCheckResult` carries the stored package; the provider is unchanged.
+- **Results:**
+  - unit 690/4219;
+  - Architecture 0 failures (72 × 08006 not run);
+  - Organisation PG 231/949, including the end-to-end pass with a no-change re-run, and the Identity-unavailable waiting path completed by a re-run;
+  - faults H1–H4 killed.
+- **Next:** the independent review of slice 5.4, then the Principal's decision (D-505). Slice 5.5 is not authorised.
+
+## 📍 UPDATE (2026-12-07, Session A): **S-5 slice 5.3 CLOSED (D-503); slice 5.4 not authorised**
 - Independent verification of the D-501 follow-up: VERIFIED WITH OBSERVATIONS (`b1590aa05`).
 - The Principal chose "Small fix, then close". Worktree `6e2fcaa1a`, evidence 33:
   - M9b killed;
