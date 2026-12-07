@@ -202,14 +202,16 @@ $answer = $this->external(fn () => $this->recorder->record($o, $intent->intent),
 - **A new S-3 or S-4 answer** is added to its table and to the literal pin in the test, together with the parent table entry. Never only in code.
 
 ## Testing
-- `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`: 58 tests. S-3 is real, over the People doubles; every port is faked. The fakes refuse a write outside `protect` (R51-5). It includes 20 seeded property-based state-machine runs (D-498 (3)).
+- `php vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`: 69 tests (49 methods + 20 seeds). S-3 is real, over the People doubles; every port is faked. The fakes refuse a write outside `protect` (R51-5). It includes 20 seeded property-based state-machine runs (D-498 (3)).
+- **To make an exception escape S-3** (not an S-3 answer), set `$this->s3People = new ExecThrowingPeople($this->people, $error)`: its first `findByRecordingKey` throws `$error` once (M9b, D-503).
 
 ## Pitfalls
 - **Never call S-3, Identity or S-4 inside `protect`,** and never write an own-store row outside it.
 - **Do not catch exceptions around the recorder or S-3 yourself:** the executor's `external()` classifies them. A swallowed exception would look like an answer.
 - **`assertSame` on an associative array compares key order too.** Sort before comparing when order is not the invariant.
-- **A test double can guarantee an invariant by itself** (R53-3): "one kept intent" and "one append" are enforced by `ExecRowStore` and `ExecRecorder`, not proven about the executor. Prove the executor's own behaviour instead, e.g. "never freezes over a kept intent", and make every fault family actually occur.
+- **A test double can guarantee an invariant by itself** (R53-3): "one kept intent" and "one append" are enforced by `ExecRowStore` and `ExecRecorder`, not proven about the executor. Prove the executor's own behaviour instead, e.g. "never freezes over a kept intent", and make every fault family actually occur. A port without a removal method guarantees "append-only" by itself too (evidence 33 §D).
+- **A mutant has sibling sites.** M9 ("a step-a/b wait carries no intent") has four sites. The step-a S-3 answer and the step-a transient error are killed. The two step-b sites cannot run while an intent is kept, because a record's R is set once and never cleared, so they are disclosed as unreachable rather than tested (evidence 33 §C).
 - **The test helper must not be named `run()`** (PHPUnit's final method). I repeated this mistake from slice 5.1.
 
 ## Traceability (part 3)
-Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; D-501; evidence 31, 32; PBDIGIT-433.
+Plan Rev 1.4.1 §C.2, §C.7, §G, §H (slice 5.3); parent §6.2; D-489 S5G-2, S5G-6; D-497 (4); D-498; D-500; D-501; D-503 (slice 5.3 CLOSED); evidence 31, 32, 33; PBDIGIT-433.

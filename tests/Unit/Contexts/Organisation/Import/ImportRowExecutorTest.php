@@ -73,6 +73,8 @@ final class ImportRowExecutorTest extends TestCase
     private InMemoryPersonRecordRepository $people;
     private FakePersonReferences $references;
     private SequencePersonEntryGenerator $entries;
+    /** When set, S-3's RecordPersonHandler reads through it instead of `$people` (D-503 follow-up, M9b). */
+    private ?ExecThrowingPeople $s3People = null;
 
     protected function setUp(): void
     {
@@ -137,7 +139,7 @@ final class ImportRowExecutorTest extends TestCase
     private function executor(): ImportRowExecutor
     {
         return new ImportRowExecutor($this->rows, $this->recorder,
-            new RecordPersonHandler($this->people, $this->references, $this->entries),
+            new RecordPersonHandler($this->s3People ?? $this->people, $this->references, $this->entries),
             new IssuePersonReferenceHandler($this->people, $this->references),
             $this->holdings, $this->lock, new ImportRunLifecycle($this->lock, $this->runStore), new SqlStateFailureClassifier());
     }
@@ -789,6 +791,25 @@ final class ImportRowExecutorTest extends TestCase
         self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the kept intent stays');
     }
 
+    /**
+     * M9b (the slice 5.3 follow-up verification): a TRANSIENT error escaping S-3 at step a waits with no intent, even
+     * while the row has a kept intent — the other step-a waiting site, not the S-3 `store-unavailable` answer above.
+     */
+    public function test_a_transient_error_at_step_a_waits_with_no_intent_even_with_a_kept_intent_m9b(): void
+    {
+        $this->exec();
+        $this->rows->forgetResult('r-001');
+        $this->s3People = new ExecThrowingPeople($this->people, self::transient('40001'));
+
+        $this->exec(run: 'run-2');
+
+        self::assertTrue($this->s3People->thrown, 'the transient error was raised inside S-3');
+        $r = $this->rows->latestByRow()['r-001'];
+        self::assertSame(['person-store-unavailable', null], [$r->result->value, $r->reason], 'the transient-error wait, not an S-3 answer');
+        self::assertNull($r->intent, 'no intent_id at step a (F12-1)');
+        self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the kept intent stays');
+    }
+
     /** M13 (F12-6 (a)): an `end(failed)` that loses its compare-and-set → the ORIGINAL propagates. */
     public function test_an_end_failed_losing_its_cas_propagates_the_original_m13(): void
     {
@@ -1320,5 +1341,50 @@ final class ExecHoldings implements NumberHoldings
     public function of(TenantId $organisation, RegisterPackage $package): array
     {
         return $this->holdings;
+    }
+}
+
+/** Delegates to the People double; the first `findByRecordingKey` throws `$error` once, so an exception escapes S-3. */
+final class ExecThrowingPeople implements \App\Contexts\Organisation\Application\People\Ports\PersonRecordRepository
+{
+    public bool $thrown = false;
+
+    public function __construct(private readonly InMemoryPersonRecordRepository $inner, private readonly \Throwable $error)
+    {
+    }
+
+    public function find(TenantId $organisation, \App\Contexts\Organisation\Domain\People\PersonEntry $entry): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord
+    {
+        return $this->inner->find($organisation, $entry);
+    }
+
+    public function findByRecordingKey(TenantId $organisation, \App\Contexts\Organisation\Domain\People\RecordingKey $key): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord
+    {
+        if (!$this->thrown) {
+            $this->thrown = true;
+            throw $this->error;
+        }
+
+        return $this->inner->findByRecordingKey($organisation, $key);
+    }
+
+    public function findByImportOrigin(TenantId $organisation, \App\Contexts\Organisation\Domain\People\ImportOrigin $origin): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord
+    {
+        return $this->inner->findByImportOrigin($organisation, $origin);
+    }
+
+    public function findByMemberNumber(TenantId $organisation, \App\Contexts\Organisation\Domain\People\MemberNumber $number): ?\App\Contexts\Organisation\Application\People\Ports\VersionedPersonRecord
+    {
+        return $this->inner->findByMemberNumber($organisation, $number);
+    }
+
+    public function findByReference(TenantId $organisation, \App\Contexts\Organisation\Domain\People\IssuedPersonRef $ref): ?\App\Contexts\Organisation\Domain\People\PersonRecord
+    {
+        return $this->inner->findByReference($organisation, $ref);
+    }
+
+    public function save(\App\Contexts\Organisation\Domain\People\PersonRecord $record, ?int $expectedVersion): void
+    {
+        $this->inner->save($record, $expectedVersion);
     }
 }
