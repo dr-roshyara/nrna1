@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""GE check of the §8.196 trial package (Stage A decisions 2026-12-08T21:38:28Z, §5), written before the package.
+P1 the eleven package items, each a numbered heading "## 1." .. "## 11."
+P2 the five sources: each in the index, on the allowed list, not excluded, disk "match", and its line count as stated in the package
+P3 both commissions marked DRAFT and not sent; the verifier's sequence has the inventory frozen (sha256 committed) before disclosure
+P4 the acceptance criteria table: every criterion of condition 3.5 (1-9) has a row with a threshold; raw counts required
+P5 no claim of perfect blindness; residual routes listed; the base-state difference reported as an open point for the Principal
+P6 the statement that no trial ran, no commission was sent, no pilot began and no hold was lifted
+Usage: python3 -I 03-methodology/checks/check_trial_8196_package.py"""
+import csv, json, pathlib, re, sys
+M = pathlib.Path(__file__).resolve().parent.parent; L = M.parent; REPO = L.parents[2]
+f = M / "TRIAL-8196-PACKAGE-20261208.md"; t = f.read_text(encoding="utf-8") if f.is_file() else ""
+p1 = [str(i) for i in range(1, 12) if not re.search(rf"^## {i}\. ", t, re.M)]
+idx = {json.loads(l)["source_id"]: json.loads(l)["path"] for l in open(L / "02-FILES.jsonl", encoding="utf-8") if l.strip()}
+al = {r["source_id"]: r for r in csv.DictReader(open(L.parent / "knowledgeos-s-series-theory/corpus-access/CORPUS-ALLOWED.tsv", encoding="utf-8"), delimiter="\t")}
+ex = {r["source_id"] for r in csv.DictReader(open(L / "EXCLUDED-CORPUS.tsv", encoding="utf-8"), delimiter="\t")}
+p2 = []
+for s in ("S0731", "S0733", "S0734", "S0735", "S0736"):
+    if s not in idx or s not in al or s in ex or al[s]["disk"] != "match" or al[s]["path"] != idx[s]: p2.append(f"{s} status"); continue
+    n = sum(1 for _ in open(REPO / idx[s], encoding="utf-8"))
+    if not re.search(rf"\| {s} \| `{re.escape(idx[s])}` \| {n} \|", t): p2.append(f"{s} row ({n} lines)")
+if "S0732" not in t: p2.append("S0732 gap")
+p3 = [s for s in ("DRAFT, not sent: Professor commission", "DRAFT, not sent: verifier commission", "INVENTORY.md", "sha256", "before the GE discloses") if s not in t]
+crit = (re.search(r"^## 9\. .*?(?=^## 10\. )", t, re.M | re.S) or [""])[0]
+p4 = [str(i) for i in range(1, 10) if not re.search(rf"^\| AC{i} \| .+ \| .+ \|", crit, re.M)] + ([] if "raw counts" in crit else ["raw counts"])
+p5 = [s for s in ("not perfectly blind", "Residual routes", "6a8a08ff6") if s not in t] + (["perfect-blindness claim"] if re.search(r"(fully|perfectly|completely) blind(?!ed comparison)", t.replace("not perfectly blind", "")) else [])
+p6 = [s for s in ("no trial has been executed", "no commission has been sent", "no pilot has begun", "no hold has been lifted") if s not in t]
+R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity")]
+for c, x, l in R: print(("PASS " if not x else "FAIL ") + c + " " + l + ("" if not x else f" ({x})"))
+fl = [c for c, x, _ in R if x]; print("\nall checks pass" if not fl else f"\n{len(fl)} failing"); sys.exit(1 if fl else 0)
