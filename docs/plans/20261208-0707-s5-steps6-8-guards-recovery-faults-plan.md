@@ -309,11 +309,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Slice 7.2 (PostgreSQL concurrency and isolation): D-519; worktree `9800e255c`, evidence 45; 4/39; 4 planted faults killed; Organisation PG 248/1104.
 - [x] Step 7: independent review ACCEPT WITH CONDITIONS (`e3a3cafcb`); D-520: accepted with conditions, PBDIGIT-444 opened; slice 7.3 (`1a7fb7a14`, evidence 46) verified with observations (`2ae8b7cd8`); D-521: wording corrected (`4950ff6f0`, evidence 47); **Step 7 CLOSED (D-521)**.
 - [x] Slice 8.1 (D-522): the executor's unit gaps, test-only (`0620853af`, evidence 48); 8 faults killed, incl. the Step 6 review's X2/X4. Review ACCEPT WITH CONDITIONS (`518ac38a4`); D-523: fix-up 8.1b (`e106a63e8`, `c32c5a4e4`, evidence 49), checked (`b07885f9c`); D-524: touch-up (`210269442`, evidence 50). **Slice 8.1 CLOSED (D-524).**
-- [x] Slice 8.2 (D-525): R5X-5, `ImportRowExecutor::storableReason`, production, test-first (`c7f2b109b`, evidence 51); 6 faults killed (F82-6 after the alphabet samples); awaiting its review.
-- [ ] Slice 8.3, with its own GO.
+- [x] Slice 8.2 (D-525): R5X-5, `ImportRowExecutor::storableReason`, production, test-first (`c7f2b109b`, evidence 51); review ACCEPT WITH CONDITIONS (`2c013365f`); D-526: fix-up 8.2b (`626033fb7`, evidence 52). **Slice 8.2 CLOSED (D-526).**
+- [ ] Slice 8.3, with its own GO. It now includes **R82-6** (D-526 (3)): a PostgreSQL test writing one mapped `invalid-shape-*` result, a condition for closing Step 8.
 
 ## L. Next actions
-1. **Session A:** commission the independent review of slice 8.2 (`c7f2b109b`, evidence 51). Then **the Principal's** decision, and the GO, or not, for slice 8.3.
+1. **The Principal:** slice 8.2 is CLOSED (D-526). Next: the GO, or not, for slice 8.3 (§C.3 items 4–7, plus R82-6).
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
