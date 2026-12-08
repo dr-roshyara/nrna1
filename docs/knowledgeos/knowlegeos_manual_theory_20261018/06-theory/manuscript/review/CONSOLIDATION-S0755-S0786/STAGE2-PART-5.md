@@ -393,3 +393,92 @@ A Python search of `06-theory` (review folders, change logs and Ch. 1 excluded; 
 
 - The gate `check_part5_gate.py` as corrected by the GE (`2e830a887`; written at `97678bf9a`) passed G0–G7 on the working tree before the commit. This record is committed in the same commit as the edits; the commit id and the gate's output at HEAD are in my report to the GE, since a file cannot name the commit that contains it.
 - Next: the GE's gate, the commit, the verifier on P5-01, P5-02, P5-03, P5-04, P5-05, P5-06, P5-07, P5-08, P5-09, P5-10, P5-11, P5-12, P5-13, P5-14, P5-15, P5-16, P5-17, P5-18, P5-19, P5-20, P5-21, P5-22, P5-23, P5-24, P5-25, P5-26, P5-27, P5-28, P5-29, P5-30, P5-31, P5-32, P5-33, P5-34, P5-35, P5-36, P5-37, P5-38, P5-39, P5-40, P5-41, P5-42, P5-43, P5-44; the found sites of 6.5 to the Principal or the placement default; then the batch pass.
+
+## 7. Fix round (after the verifier)
+
+*Written after the GE's go (nrna1-ba, 2026-12-08; fix check `00-access/consolidations/S0755-S0786/check_part5_verifier_fixes.py`, committed RED at `3f837fbcd`). Lines 1–395 above are the record as committed at `cb8a42f5b`, unchanged.*
+
+**Sources:**
+- `VERIFIER-REPORT-PART-5.md` (`c33295d8c`, sha256 812f225d): 44 edits judged; 41 faithful, 3 in part (#11, #27, #34), 0 not faithful; fixes F1–F8.
+- `VERIFIER-SUPPLEMENT-PART-5.md` (`0757e11a0`, sha256 6115411d).
+- `VERIFIER-SUPPLEMENT-2-PART-5.md` (`ec41f559f`, sha256 9c67f5a8): #11 changed to faithful and F2 withdrawn; F8 replaced; F10 new.
+- The Principal's decisions 2026-12-08T13:53:16Z (the add-on (a) and (b)), 2026-12-08T14:46:21Z ("Send back once"; "Correct the cite") and 2026-12-08T15:04:53Z (the report and both supplements accepted with limits).
+
+### 7.1 Fixes
+
+| Fix | Site | Status |
+|---|---|---|
+| F1 | §8.22 L122 (C9 header) | applied |
+| F2 | §5.01 L27 | withdrawn (second supplement); the line is untouched |
+| F3 | §2.08 L276 | applied |
+| F4 | §8.26 L60 | applied |
+| F5a | `08.00-index.md` L159 | applied |
+| F5b | `THEORY-MAP.md` L318 | applied |
+| F6 | `08.00-index.md` L161 | applied |
+| F7 | §8.159 L37 | applied |
+| F8 | §2.11 L29 | applied, in the second supplement's wording |
+| F10 | §8.146 L38 | applied (the supplement names L39; see §7.4 item 1) |
+| add-on (a), Part 4 #1 | `08.00-index.md` L217, `THEORY-MAP.md` L376, `SUMMARIES/08.SUMMARY.md` L432 | applied: "not of items [Ded, from the file's own terms, with an Int step]", in the inclusion segment only |
+| add-on (b), Part 4 #57 | `08.00-index.md` L218, `THEORY-MAP.md` L377, §8.204 title L1 | applied: "the contested class for conflicting evidence on one item (§9.18 L67)"; no summary site (the GE's correction) |
+
+Each old string was asserted once on its line and kept in place after the new one, annotated *(consolidation S0755–S0786, Part 5 verifier Fn: was "…")* or *(consolidation S0755–S0786, Part 5 fix round, add-on (a)/(b), Part 4 #n: was "…")*. Line counts are kept. One row appended to `08.99-change-log.md` (L520), naming "S0755–S0786"; Ch. 2 is recorded there, as in §6, since 02.99 is closed.
+
+### 7.2 Correction of a cite (the Principal, 2026-12-08T14:46:21Z, "Correct the cite")
+
+§6.6 disposes of the change-log flags with "(Rulebook §4, entry 52a)". That cite is wrong: entry 52a is the METHOD-VERSIONS entry on the two-step rewrite. The ground is **Rulebook §4 L159** ("a change log's "before" text is not a copy") for each row's "before" text, together with a hand check of its "after" cells. §6.6's lines stay as written; this correction governs them. No rule text changes.
+
+**Hand check of the "after" cells** (the Professor, not verified):
+- 08.99 L513: names the readings applied (A1-recognized; A1-as-form at §8.19, §8.32, §8.33; the quotation at §8.117). It restates no claim's verdict.
+- 08.99 L514: quotes the new wordings of the edited lines, elided with "…"; each fragment keeps the qualifiers of its line ("provisional", "in form", "open for two inputs", "only where regenerated"). It restates no claim's verdict beyond the lines quoted.
+- 08.99 L515: points to Part 4's intended wordings (`STAGE2-PART-4.md` §1) and names the T8-15 bullets. It restates no claim.
+- 08.99 L520 (this round): its "after" cell gives only the two add-on wordings, each with its label or scope. It restates no claim's verdict.
+
+### 7.3 Checks (the five tools, `python3 -I`, from the lane root)
+
+| Tool | Result |
+|---|---|
+| `mechanical_checks.py --root . --files` (the 10 files and 08.99) | refs: 11 files; resolved 7308; unresolved 1, §2.08 L247 "§2.8.5" [no subsection heading], already there before this round and not on a changed line (carried); section numbers shared 0; subsection numbers occurring twice 0 |
+| `corpus_quote_check.py` (the 10 files) | 41 found, 0 not found |
+| `register_home_check.py --root .` | rows with a section home 254; flags 0 |
+| `claim_copies_check.py --root .` (§8.22, §2.08, §8.26, §8.159, §2.11, §8.146, §8.204, §8.144, §8.202, §8.203, §8.145) | 593 flags, candidates; 25 on changed lines, disposed in §7.5. Run also on a scratch copy with the before-copies: 581 flags; the "Int step" lack at index L217 and map L376 (§8.202 C2) is gone after (a) |
+| `inbound_citations.py --root .` (§8.22 C9, §8.146 C1, §8.202 C2, §8.203 C3, §8.204 C5, §8.144 C2) | claim-citing lines 3, 5, 27, 9, 0, 36; concept-citing 93, 0, 0, 104, 0, 0; not read line by line. The fixes restore a qualifier or a label the home already carries (F1 brings §8.22 C9's header into line with its body, L125), so no citing line can come to disagree with its home through this round |
+### 7.4 Deviations of my own
+
+1. **F10's line.** The supplement anchors F10 at §8.146 L39; the old string is on L38 (L38 at `cb8a42f5b` too) and occurs once in the file. I applied it at L38 and record the anchor here and in 08.99 L520.
+2. **08.99 L520, first write:** my script escaped the quotes of F3's old string, writing backslashes into the row. I replaced that segment with a code span before any check ran.
+3. **Part 6 shared files with Part 5** while Part 5's verifier read the working tree (12 files): my Part 6 commission excluded Part 5's lines but did not check for shared files. Reported to the GE (nrna1-ba, 2026-12-08). The verifier states no judgement rests on a Part 6 line.
+
+### 7.5 Copies-check flags on changed lines
+
+| Claim | Site | File | Lacks | Disposition |
+|---|---|---|---|---|
+| C1 | change-log L520 | 08.99-change-log.md | in part; only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | index L161 | 08.00-index.md | in direction | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C2 | change-log L520 | 08.99-change-log.md | in direction | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | index L161 | 08.00-index.md | in direction | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C1 | title L1 | 08.204-knowledge-a-typed-model-not-a-ladder-a-knowledge-state-relative-to-its-knower-a-type-system-that-uses-inclusion-for-components-and-coherence-kept-from-conflict-freedom.md | for S0783 | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C1 | change-log L520 | 08.99-change-log.md | in direction; for S0783 | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | title L1 | 08.204-knowledge-a-typed-model-not-a-ladder-a-knowledge-state-relative-to-its-knower-a-type-system-that-uses-inclusion-for-components-and-coherence-kept-from-conflict-freedom.md | for S0507 | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C2 | change-log L520 | 08.99-change-log.md | in form; in direction; only; for S0507 | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | change-log L520 | 08.99-change-log.md | in form; in direction; only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C4 | change-log L520 | 08.99-change-log.md | only; not shown | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C5 | change-log L520 | 08.99-change-log.md | in form; in direction; only; for standing only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | map L318 | THEORY-MAP.md | for Q1's values | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C3 | index L159 | 08.00-index.md | for producers' content | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C1 | index L217 | 08.00-index.md | only | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C1 | map L376 | THEORY-MAP.md | only | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C2 | index L217 | 08.00-index.md | in part; only | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C2 | map L376 | THEORY-MAP.md | in part; only | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C3 | index L217 | 08.00-index.md | not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C3 | map L376 | THEORY-MAP.md | not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C3 | map L377 | THEORY-MAP.md | not adopted; for counting content | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C4 | index L217 | 08.00-index.md | only; not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C4 | map L376 | THEORY-MAP.md | only; not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C4 | map L377 | THEORY-MAP.md | not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C1 | map L377 | THEORY-MAP.md | not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+| C3 | map L377 | THEORY-MAP.md | not adopted | carried: flagged already before this round (the same lacks, or more); this round changed only its fix's segment; for the batch pass, where P1's promotion test applies |
+
+### 7.6 State
+
+- The fix check `check_part5_verifier_fixes.py` (`3f837fbcd`) passed on the working tree before the commit. This record is committed with the fixes; the commit id is in my report to the GE.
+- Part 6's fix round follows this commit; it waits for Part 6's supplement and the GE's check.
