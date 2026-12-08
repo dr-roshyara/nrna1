@@ -42,6 +42,17 @@ M7.7 open items at the hold: a list of at least one bullet, each citing a record
 M7.8 limits name: documented control contribution; not established; unattributed; transcripts; the earlier transcript; no book or corpus
      text; 2–3 hours.
 M7.9 no book text: no run of 8 words of the M7 section occurs in a book file (06-theory/*.md, 06-theory/manuscript/chapter_*/*.md).
+M7.10 tokens by phase (decision 2026-12-08T06:18:44Z item 1, merged into this M7 by 2026-12-08T20:15:30Z) [V], needs --transcripts: weights
+     as M1 (input x1, cache writes x1.25, cache reads x0.1, output x5), millions to one decimal; assistant messages deduplicated by message
+     id; the lane's sessions, main and subagents: the Professor sessions of check_measurement_sheet_x7_s0755_s0786.py (PROF) and the GE
+     session c865d76e; each message goes to the phase in which its timestamp falls, phases starting at the committer time of: review
+     e307b3ab1 (C210's settlement), integration 212898fba (dispatch), proposal 940783f25 (integration report), part 1 669e2fc43, part 2
+     9a51e4a49, part 3 a38c216d8, part 4 4954766d5, part 5 8a6cfd7bb, part 6 006a98284 (each Part's commission; its fix rounds inside it),
+     ending at the hold bfd9c3da7. Phases overlap in the work from Part 4 on; attribution is by time, a limit the sheet states. Names:
+     `m7 tokens M <phase>` (review, integration, proposal, part 1 ... part 6) and `m7 tokens M total`.
+Correction before the sheet (GE, 2026-12-08, after the merge): M7.2's professor role named only 8c6c85b1; the Professor session 535741d4
+     (in PROF) was also active in the boundary. The professor role is now every PROF main file, agents every subagent file of PROF and the
+     GE session. Disclosed to the Principal.
 --print: print every recomputed figure as `name = value`.
 --final: no verifier cell reads "pending" (allowed before the independent verifier has classified).
 Usage: python3 -I 03-methodology/checks/check_measurement_sheet_x7_m7_s0755_s0786.py [--transcripts DIR] [--print] [--final]"""
@@ -146,8 +157,9 @@ if '--transcripts' in sys.argv:
                 elif b[1] == 'user' and b[4]: k['waiting'] += g; k['wn'] += night(a[0], b[0])
                 else: k['unattributed'] += g
         return k
-    roles = {'ge': sorted(root.glob('c865d76e*.jsonl')), 'professor': sorted(root.glob('8c6c85b1*.jsonl')),
-             'agents': sorted(root.glob('c865d76e*/subagents/*.jsonl')) + sorted(root.glob('8c6c85b1*/subagents/*.jsonl'))}
+    PROF = ['98919b3e', '7a34d6e9', 'fd784931', 'd4cf1f4e', '695245ca', 'dd52a9cb', '535741d4', '8c6c85b1']
+    roles = {'ge': sorted(root.glob('c865d76e*.jsonl')), 'professor': sorted(f for s in PROF for f in root.glob(s + '*.jsonl')),
+             'agents': sorted(f for s in PROF + ['c865d76e'] for f in root.glob(s + '*/subagents/*.jsonl'))}
     e2 = {}
     for r, fs in roles.items():
         k = kinds(fs)
@@ -156,6 +168,26 @@ if '--transcripts' in sys.argv:
         if r == 'ge': e2['m7 principal wait h'] = round(k['pw'], 1); e2['m7 principal wait night h'] = round(k['pwn'], 1); qn = k['q']
     bad = want(e2, 0.05) + want({'m7 principal questions': qn})
     ck('M7.2', bad if roles['ge'] and roles['professor'] else ['transcripts not found'], 'time figures')
+    PH = [('review', 'e307b3ab1'), ('integration', '212898fba'), ('proposal', '940783f25'), ('part 1', '669e2fc43'), ('part 2', '9a51e4a49'),
+          ('part 3', 'a38c216d8'), ('part 4', '4954766d5'), ('part 5', '8a6cfd7bb'), ('part 6', '006a98284'), ('end', 'bfd9c3da7')]
+    pt = [(n, ts(git('log', '-1', '--format=%cI', h).strip())) for n, h in PH]
+    tok, seen = {n: 0.0 for n, _ in pt[:-1]}, set()
+    for f in roles['ge'] + roles['professor'] + roles['agents']:
+        for l in open(f, encoding='utf-8'):
+            if '"usage"' not in l: continue
+            try: j = json.loads(l)
+            except Exception: continue
+            if j.get('type') != 'assistant' or not j.get('timestamp'): continue
+            msg = j.get('message') or {}; u = msg.get('usage') or {}; mid = msg.get('id')
+            if not u or mid in seen: continue
+            t = ts(j['timestamp'])
+            ph = next((pt[i][0] for i in range(len(pt) - 1) if pt[i][1] <= t < pt[i + 1][1]), None)
+            if not ph: continue
+            seen.add(mid)
+            tok[ph] += (u.get('input_tokens', 0) + 1.25 * u.get('cache_creation_input_tokens', 0) + 0.1 * u.get('cache_read_input_tokens', 0)
+                        + 5 * u.get('output_tokens', 0)) / 1e6
+    e10 = {f'm7 tokens M {n}': round(v, 1) for n, v in tok.items()}; e10['m7 tokens M total'] = round(sum(tok.values()), 1)
+    ck('M7.10', want(e10, 0.05), 'tokens by phase')
 else:
     print('SKIP M7.2 time figures: no --transcripts DIR given')
 # M7.3
