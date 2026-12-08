@@ -400,4 +400,4 @@ Parts 1 → 5 above, then evidence 38 (the close-out: regression by name and the
 - **Step 5 implies nothing about Steps 6–9,** S-5's acceptance, merge or production use.
 
 ## Traceability (part 6)
-Plan Rev 1.4.1 §H 5.6, §I; D-510; evidence 38; PBDIGIT-433.
+Plan Rev 1.4.1 §H 5.6, §I; D-510; D-511 (Step 5 ACCEPTED AND CLOSED); evidence 38, 39 (the carry-overs for Steps 6–8 are listed in evidence 39 §B); PBDIGIT-433.
