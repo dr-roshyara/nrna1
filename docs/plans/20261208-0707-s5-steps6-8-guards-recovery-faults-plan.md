@@ -306,11 +306,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Step 6: independent review ACCEPT WITH CONDITIONS (`2eddc6049`); D-516: accepted with conditions; slice 6.3, the guard hardening (`41ac5420c`, evidence 42), verified with observations (`e60d8bc94`); D-517: wording corrected and heredoc reading pinned (`e199ffd2e`, `313b2f6fb`, evidence 43); **Step 6 CLOSED (D-517)**. R6-4 goes to slice 8.1.
 - [x] Slice 7.1 (PostgreSQL recovery, refusals, C2, R5X-7, personal data): D-518; worktree `ab3809d81`, evidence 44; 10/84; 8 planted faults killed (F71-7 after tightening the R5X-7 assertion: the trigger AND the FK protect the record); Organisation PG 244/1065.
 - [x] Slice 7.2 (PostgreSQL concurrency and isolation): D-519; worktree `9800e255c`, evidence 45; 4/39; 4 planted faults killed; Organisation PG 248/1104.
-- [ ] Step 7: independent review (J-6), then the Principal's decision.
+- [x] Step 7: independent review ACCEPT WITH CONDITIONS (`e3a3cafcb`); D-520: accepted with conditions, PBDIGIT-444 opened; slice 7.3 (`1a7fb7a14`, evidence 46) verified with observations (`2ae8b7cd8`); D-521: wording corrected (`4950ff6f0`, evidence 47); **Step 7 CLOSED (D-521)**.
 - [ ] Slices 8.1 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **Session A:** the independent review of Step 7 (slices 7.1 and 7.2). Then **the Principal's** decision, and the GO, or not, for slice 8.1.
+1. **The Principal:** Step 7 is CLOSED (D-521). Next: the GO, or not, for slice 8.1 (unit gaps R5X-1, R5X-2, R53-5, R5X-6, R6-4).
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.

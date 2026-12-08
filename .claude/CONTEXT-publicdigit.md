@@ -32,7 +32,21 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 slice 7.2 done (D-519); Step 7 under independent review**
+## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 Step 7 CLOSED (D-521); slice 8.1 not authorised**
+- **Review:** Step 7 ACCEPT WITH CONDITIONS (`e3a3cafcb`).
+- **D-520:** test-only slice 7.3 (`1a7fb7a14`, evidence 46):
+  - the later day observed;
+  - no re-freeze of a kept intent;
+  - the intent kept after window d;
+  - distinct backends;
+  - row-targeted overrides;
+  - the personal-data wording narrowed.
+- **PBDIGIT-444 opened:** an S-3 integrity exception chain carries name and e-mail bindings; outside S-5.
+- **Check:** VERIFIED WITH OBSERVATIONS (`2ae8b7cd8`).
+- **D-521:** the wording corrected (`4950ff6f0`, evidence 47). Step 7 CLOSED.
+- **Next:** the Principal's GO, or not, for slice 8.1. Next free decision: D-522.
+
+## 📍 UPDATE (2026-12-08, Session A): **S-5 slice 7.2 done (D-519); Step 7 under independent review**
 - **Worktree `9800e255c`, evidence 45:** `ImportConcurrencyIsolationPostgresTest`, 4 tests:
   - the two-connection race;
   - two packages with one number, interleaved (S-3's refusal) and sequential (`number-already-held`);
