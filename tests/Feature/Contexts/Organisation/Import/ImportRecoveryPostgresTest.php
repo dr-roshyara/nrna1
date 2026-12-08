@@ -409,7 +409,7 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
         $this->app->instance(ImportRowStore::class, $store);
         $chain = [];
         try {
-            $this->execute(self::E2E);                              // the first recorded result write fails (window d)
+            $this->execute(self::E2E);                              // r-001's recorded result write fails (window d)
         } catch (\Throwable $e) {
             for ($x = $e; $x !== null; $x = $x->getPrevious()) {
                 $chain[] = get_class($x) . ': ' . $x->getMessage();

@@ -130,7 +130,7 @@ Each fault is a **one-shot, test-only override** of a port, bound with `$this->a
 | `RecoveryReferences` | `PersonReferences` | window a: throw before asking Identity; window b: let Identity issue R, then throw |
 | `RecoveryRecorder::appendThenThrow` | `AttestedMembershipRecorder` | window c: the real S-4 appends, then the call throws |
 | `RecoveryRecorder::around` | `AttestedMembershipRecorder` | the authority-boundary refusal: hold `gov_decision_log_heads FOR UPDATE` on a second connection around the one S-4 call |
-| `RecoveryRowStore` | `ImportRowStore` | window d: the first `recorded` result write throws (inside `protect`, so nothing commits) |
+| `RecoveryRowStore` | `ImportRowStore` | window d: the first `recorded` result write **of the named row** (`r-001` by default) throws (inside `protect`, so nothing commits) |
 | `FixedOrganisationClock` | `OrganisationClock` | a later day: the organisation's clock one day ahead (the database clock is not moved) |
 
 **A staged transient error carries SQLSTATE 08006**, so the classifier lets the row wait.
@@ -155,7 +155,7 @@ Each fault is a **one-shot, test-only override** of a port, bound with `$this->a
 - **Keep the later-day package to one Importable row that already has a kept intent.** A fresh intent on a later day would reach Membership's ledger clock, which this plan does not verify.
 
 ## Traceability (part 4)
-Plan Rev 2.1 §C.2 items 1–9 and 13, technique notes; D-518; evidence 44; PBDIGIT-433.
+Plan Rev 2.1 §C.2 items 1–9 and 13, technique notes; D-518; D-520; evidence 44, 46; PBDIGIT-433; PBDIGIT-444 (open).
 
 # Part 5 — slice 7.2: concurrency and isolation on PostgreSQL
 
@@ -172,7 +172,7 @@ Slice 7.2 proves on PostgreSQL that:
 | Test | Staging | Proves |
 |---|---|---|
 | the race | a **second backend** on A's database (its `pg_backend_pid()` asserted different, D-520 R7-6) acquires the package's session lock (`PostgresSessionImportLock` over a second connection, as `PostgresImportRunLockTest::lockTwo`) | the handler on the first backend answers `run-in-progress` and records nothing (no run, intent or person); after the release, a run completes |
-| interleaved | `InterleaveRecorder`, a one-shot `instance()` override: on package 1's **first** S-4 call (r-001) it runs package 2's whole import, then sends package 1's intent. It disarms itself first, so package 2's own S-4 calls pass through | package 2 takes M-6000; package 1's r-002 then reaches S-3, which refuses it (`member-number-held-by-another-record`) → `changed-since-attestation`. Re-validation ran once, before. One holder of the number |
+| interleaved | `InterleaveRecorder`, a one-shot `instance()` override: on package 1's S-4 call **for r-001** (targeted by r-001's member id, D-520 R7-7) it runs package 2's whole import, then sends package 1's intent. It disarms itself first, so package 2's own S-4 calls pass through | package 2 takes M-6000; package 1's r-002 then reaches S-3, which refuses it (`member-number-held-by-another-record`) → `changed-since-attestation`. Re-validation ran once, before. One holder of the number |
 | sequential | none: both packages attested, then run one after the other | package 2 is refused at re-validation (`number-already-held`), **before** S-3; no person is recorded for it; one holder |
 | isolation | B first gets its own organ, zone, package and a completed import, so its tables are not empty; then A imports a package with the same member number | every base table of B's database, compared by row count and a digest of its rows, is unchanged; the same number in A and B does not clash |
 
@@ -182,4 +182,4 @@ Slice 7.2 proves on PostgreSQL that:
 - **The race needs a second backend.** A nested attempt in the same session is refused too: Step 3's `test_the_same_session_cannot_acquire_a_lock_it_already_holds`, and the existing same-session case in `ExecuteAttestedImportPostgresTest`. But only another backend shows the cross-process race.
 
 ## Traceability (part 5)
-Plan Rev 2.1 §C.2 items 10–12; J-8 (D-513); D-519; evidence 45; PBDIGIT-433.
+Plan Rev 2.1 §C.2 items 10–12; J-8 (D-513); D-519; D-520; evidence 45, 46; PBDIGIT-433.
