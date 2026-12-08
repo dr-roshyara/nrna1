@@ -3716,3 +3716,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. The settlement is not paused: Parts 2–5 continue as approved.
   4. X-7 is decided at settlement, on the measurement sheet, as decided at 2026-12-07T15:32:19Z, with M7 and the origin analysis.
 - **What this does not decide:** the X-7 outcome; the stop-rule wording ("the first three larger windows"); window size; any finding's wording; the rule text. The token figures above are the GE's, from local session records, and are not yet checked.
+
+## Addendum 2026-12-08T06:53:52Z: three points of the stage-2 Part 1 verifier report, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the Part 1 verifier (Sonnet, commissioned by the GE, `4eeb1a5f3`) reported on Part 1 (`469817c7c`). The report is saved verbatim as `06-theory/manuscript/review/CONSOLIDATION-S0755-S0786/VERIFIER-REPORT-PART-1.md` (`0bff144c9`, sha256 `243b301f776fe97a30c9380cd30a5b8c9088cecf4239136b63e0a3ecd4b34a05`): 29 edits, 26 faithful, 3 in part, 0 not faithful; fixes F1–F12 (F1–F3 required). It names three points beyond fidelity. The GE put them to the Principal.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T06:53:52Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, where B's five concepts are tagged: "In Part 2 (Recommended)"
+  - Q2, CON-0016's tag: "Core, with F3's wording"
+  - Q3, restatements outside Ch. 0–1 not among Q3's Part 5 inputs: "Add to Part 5 (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. CON-0013, CON-0014, CON-0015, CON-0023 and CON-0266 are tagged in Part 2 with reader B's findings. The Professor's reading of "the 16" stands, and Part 1 stays as edited on this point.
+  2. CON-0016 stays core; F3's wording is applied to its tag cell (§9.19 L192 and L209; the reading of the provenance and standing halves not shown).
+  3. Six lines are added to Part 5, each checked against its home first, under Part 5's verifier, with the verifier's F6–F8 and F10–F12 as the proposed wording: §5.01 L27, §8.38 L49 and §8.142 L98 (A-03); §2.8 L33 and §9.07 L122 (A-15); §2.8 L276 (A-13).
+- **What this does not decide:** F1 and F2, which the Professor applies as required fixes, and the optional fixes F4, F5 and F9, which the Professor applies or not and records; the verifier's and the Professor's deviations, reported, not ruled; the R3 count difference (the record's 911 lines against the verifier's 874); the rule text.
