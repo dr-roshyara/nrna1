@@ -19,6 +19,9 @@ G6 the record: STAGE2-PART-5.md L1-L169 unchanged; the appended part names each 
    "no site found"), and inbound_citations.py, mechanical_checks.py, corpus_quote_check.py, register_home_check.py and
    claim_copies_check.py
 G7 SETTLEMENT-DIFF-PART-5.txt equals `git diff 8a6cfd7bb` of the commission's §4 files, byte for byte
+Correction (GE, after the Professor's first run on the edits): G1 counted files other sessions committed after 8a6cfd7bb (the GE's
+   VERIFIER-REPORT-PART-4.md and its SHA256 file, c70ea8051). G1 now fails a non-Part path only if its working tree differs from HEAD,
+   that is, an uncommitted change outside the Part. No other test changed.
 Usage: python3 -I 00-access/consolidations/S0755-S0786/check_part5_gate.py"""
 import collections, pathlib, re, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; L = H.parents[2]
@@ -112,7 +115,8 @@ c5, c4 = base(REC), git('show', f'{B}:./{R}STAGE2-PART-4.md')
 g0 = sorted({i for i, s, _ in S5 if s not in c5} | {f'{i} {r}' for i, r, s, _ in S4 if s not in c4})
 changed = [p[len(pre):] for p in git('diff', '--name-only', B, '--', '06-theory/').split() if p] + \
           [p for p in git('ls-files', '--others', '--exclude-standard', '06-theory/').split() if p]
-g1 = sorted({p for p in changed if p not in FILES + [REC, DIFF]})
+def head(p): return subprocess.run(['git', 'show', f'HEAD:./{p}'], cwd=L, capture_output=True).stdout
+g1 = sorted({p for p in changed if p not in FILES + [REC, DIFF] and (L / p).exists() and (L / p).read_bytes() != head(p)})
 for p in FILES:
     if p not in CLS and len(base(p).splitlines()) != len(now(p).splitlines()): g1.append(f'{p}: line count')
 g2 = []
