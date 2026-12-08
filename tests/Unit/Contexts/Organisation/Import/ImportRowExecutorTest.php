@@ -698,14 +698,35 @@ final class ImportRowExecutorTest extends TestCase
      */
     public function test_a_kept_intent_governs_a_re_run_citing_another_part_and_naming_another_importer_r53_5(): void
     {
+        $this->assertTheKeptIntentGovernsARerun(self::otherPart(), 'importer-2');
+    }
+
+    /** D-523 R81-3: another agreeing part alone (the same importer). */
+    public function test_a_kept_intent_governs_a_re_run_citing_only_another_part_r53_5(): void
+    {
+        $this->assertTheKeptIntentGovernsARerun(self::otherPart(), 'importer-1');
+    }
+
+    /** D-523 R81-3: another importer alone (the same part). */
+    public function test_a_kept_intent_governs_a_re_run_naming_only_another_importer_r53_5(): void
+    {
+        $this->assertTheKeptIntentGovernsARerun(self::cited(), 'importer-2');
+    }
+
+    private static function otherPart(): AttestedPart
+    {
+        return AttestedPart::of('res-b', 'p-att-2', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01',
+            RegisterValidation::VERSION, CalendarDate::of(2026, 11, 20), CalendarDate::of(2026, 11, 21));
+    }
+
+    private function assertTheKeptIntentGovernsARerun(AttestedPart $cited, string $importer): void
+    {
         $this->recorder->script = ['r-001' => [self::transient('08006')]];
         $this->exec();                                                     // r-001 waits; its intent is kept
         $kept = $this->rows->keptIntent(self::org(), self::PKG, 'r-001') ?? self::fail('a kept intent');
-        $other = AttestedPart::of('res-b', 'p-att-2', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01',
-            RegisterValidation::VERSION, CalendarDate::of(2026, 11, 20), CalendarDate::of(2026, 11, 21));
         $this->recorder->sent = [];
 
-        $this->executor()->execute(self::lease(), 'run-2', self::stored(), $other, ActorId::fromString('importer-2'),
+        $this->executor()->execute(self::lease(), 'run-2', self::stored(), $cited, ActorId::fromString($importer),
             CalendarDate::of(2026, 12, 3));
 
         $sent = array_values(array_filter($this->recorder->sent, static fn (array $s): bool => $s[0] === 'r-001'));
@@ -737,13 +758,41 @@ final class ImportRowExecutorTest extends TestCase
         }
 
         self::assertSame(2, $this->runStore->endCalls);
+        self::assertSame([[self::RUN, 'failed', 'idempotency-key-conflict'], [self::RUN, 'failed', 'own-store-failure']],
+            $this->runStore->attempts, 'D-523 R81-1: the end that threw carried the table reason; the one retry did not');
         self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends, 'the table reason is not on the run');
         self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the intent is kept for the re-run');
     }
 
     /**
-     * R6-4 (D-516 (3)): a TRANSIENT exception that reaches the outer catch unwrapped (S-4's `fingerprintOf` is called
-     * outside `external()`) fails the run `unexpected-exception`; only a lost lock skips the end.
+     * D-523 R81-2: the PRE-SEND `fingerprintOf` (the stored fingerprint asserted before every send) is outside `external()`
+     * too. With a kept intent no new intent is built, so this is the first fingerprint call; a transient failure there
+     * fails the run `unexpected-exception`, never `integrity` and never a wait, and nothing is sent.
+     */
+    public function test_a_transient_exception_at_the_pre_send_fingerprint_check_fails_the_run_unexpected_exception_r81_2(): void
+    {
+        $this->recorder->script = ['r-001' => [self::transient('08006')]];
+        $this->exec();                                                     // r-001 waits; its intent is kept
+        $failure = self::transient('40001');
+        $this->recorder->failFingerprint = $failure;
+        $this->recorder->sent = [];
+
+        try {
+            $this->exec(run: 'run-2');
+            self::fail('the exception must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($failure, $e);
+        }
+
+        self::assertSame([['run-2', 'failed', 'unexpected-exception']], array_slice($this->runStore->ends, 1));
+        self::assertSame([], $this->recorder->sent, 'nothing was sent');
+        self::assertSame(0, $this->rows->redundantFreezes, 'no new intent was built, so the pre-send call was the one that threw');
+    }
+
+    /**
+     * R6-4 (D-516 (3)): a TRANSIENT exception that reaches the outer catch unwrapped fails the run `unexpected-exception`;
+     * only a lost lock skips the end. Here the throwing call is `newIntent`'s `fingerprintOf` (no kept intent yet); the
+     * pre-send call is pinned by the R81-2 test above.
      */
     public function test_a_transient_exception_reaching_the_outer_catch_fails_the_run_unexpected_exception_r6_4(): void
     {
@@ -1226,10 +1275,13 @@ final class ExecRunStore implements ImportRunStore
     }
 
     public int $endCalls = 0;
+    /** @var list<array{0: string, 1: string, 2: ?string}> D-523 R81-1: every ATTEMPTED end, including those that throw */
+    public array $attempts = [];
 
     public function end(TenantId $organisation, string $package, string $run, RunState $to, ?string $reason): bool
     {
         $this->endCalls++;
+        $this->attempts[] = [$run, $to->value, $reason];
         if ($this->throwOnEnd !== []) {
             throw array_shift($this->throwOnEnd);
         }
