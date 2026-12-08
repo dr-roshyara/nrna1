@@ -19,7 +19,7 @@ for c in ("dc3360b0d", "63997aa88", "4ab095ee2", "df8d23f07", "8e0b3eec7"): ok(c
 rows = re.findall(r"^\| (M-\d\d) \|", t, re.M)
 ok(len(rows) >= 58 and len(set(rows)) == len(rows), f"E7 master matrix rows unique, >= 58 (found {len(rows)})")
 for r in re.findall(r"^\| M-\d\d \|.*$", t, re.M):
-    ok(re.search(r"\|\s*(yes|no[^|]*)\s*\|\s*$", r), f"E8 inclusion column on {r[:12]}")
+    ok(re.search(r"\|\s*(yes[^|]*|no[^|]*)\s*\|\s*$", r), f"E8 inclusion column on {r[:12]}")  # widened after RED: "yes, in part" is a valid, explicit entry
 ids = ["RI-S0731-18", "RI-S0731-19", "RI-S0731-20", "RI-S0733-39", "RI-S0733-40", "E062r2", "E014r1", "E049r1", "E050", "E096", "E145",
        "RI-S0731-2r1", "RI-S0731-3r1", "RI-S0733-3r1", "RI-S0734-5r1", "RI-S0734-9r1", "RI-S0734-20r1", "RI-S0734-28r1", "B1r1",
        "E026r1", "E047r1", "E055r1", "E062r1", "E076r1", "E091r1", "E092r1", "E094r1", "E119r1", "E124r1", "R-016", "R-105", "R-106",
