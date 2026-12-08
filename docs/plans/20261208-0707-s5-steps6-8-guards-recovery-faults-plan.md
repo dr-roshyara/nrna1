@@ -302,10 +302,12 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Rev 2.1: C678-1 … C678-8 answered (§O).
 - [x] The Principal's decisions J-1 … J-8 (all (a)) and the plan's approval: **D-513**.
 - [x] Slice 6.1 (the guards): D-514; worktree `88fafd2ff`, evidence 40. G-INT, G-CTX, G-SQL and G-PR are GREEN-at-once, proven by 7 planted faults, including the parent's 3 Boundary faults. Architecture 521, 0 failures (72 × 08006 not run).
-- [ ] Slices 6.2 … 8.3, each with its own GO.
+- [x] Slice 6.2 (R53-7): D-515; worktree `8af53d6f3`, evidence 41. RED (an `end` after a wrapped lost lock), then GREEN 70/2750; unit 710/4272; Architecture 0 failures; Organisation PG 234/981.
+- [ ] Step 6: independent review (J-6), then the Principal's decision.
+- [ ] Slices 7.1 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **The Principal:** the GO, or not, for slice 6.2 (R53-7, the outer catch; J-1; test-first). Then the independent review of Step 6.
+1. **Session A:** the independent review of Step 6 (slices 6.1 and 6.2). Then **the Principal's** decision, and the GO, or not, for slice 7.1.
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
