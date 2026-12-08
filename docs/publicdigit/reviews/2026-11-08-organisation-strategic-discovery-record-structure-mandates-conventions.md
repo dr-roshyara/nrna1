@@ -3235,4 +3235,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-523 | **The Principal's decision on the slice 8.1 review** (`docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-step8-slice8-1-independent-review.md`, `518ac38a4`: ACCEPT WITH CONDITIONS). **"Fix-up slice 8.1b"**, test-only, in `ImportRowExecutorTest.php` and its doubles:<br>• **R81-1:** record every attempted end (including those that throw); assert the first is `[run-1, failed, idempotency-key-conflict]`; re-plant R1/R2;<br>• **R81-2:** a test with a kept intent, so the pre-send `fingerprintOf` throws first and the run fails `unexpected-exception`; plant R5;<br>• **R81-3:** R53-5 also as part-only and importer-only tests;<br>• **R81-4, R81-5:** the guide wording; the mutant texts recorded.<br>**No production file.** Then a short independent check; then the Principal closes slice 8.1. Slices 8.2 and 8.3 need their own GO. | the Principal, 2026-12-08 (AskUserQuestion: "Fix-up slice 8.1b"); recorded by Session A |
 
-**Next free: D-524.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.321 Decision D-524 (slice 8.1b check; touch-up, then slice 8.1 closes)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-524 | **The Principal's decision on the slice 8.1b check** (`docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-step8-slice8-1b-verification.md`, `b07885f9c`: VERIFIED WITH OBSERVATIONS).<br>**(1) "Touch-up, then close":** test-only. The recorder double records each `fingerprintOf` input, and the R81-2 test asserts that the throwing call carried the kept intent's stored fingerprint (not `PROVISIONAL_FINGERPRINT`); F81-5 is planted against it. The R81-2 docblock and message are corrected. Evidence 50 corrects evidence 49 §C's R2 note ("differs" is unsupported) and §A's silence about `c32c5a4e4`. No production file.<br>**(2) Slice 8.1 closes on Session A's run** (as D-521). Slices 8.2 and 8.3 need their own GO. | the Principal, 2026-12-08 (AskUserQuestion: "Touch-up, then close"); recorded by Session A |
+
+**Next free: D-525.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
