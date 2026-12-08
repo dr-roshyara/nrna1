@@ -3943,3 +3943,9 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (answer in the GE's channel, received at or before 2026-12-08T20:13:18Z, the time of the GE's first `date -u` after receipt), verbatim, as received:** "Approve + night split (Recommended)"
 - **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: the M7 check is approved; the GE first adds one [V] figure to it, committed failing: the part of each wait falling between 22:00 and 06:00 UTC, reported beside the total, nothing reclassified; then the sheet.
 - **What this does not decide:** whether v1.7 is retained, amended or reconsidered; the rule text.
+
+## Addendum 2026-12-08T20:15:30Z: one M7, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** "M7" was decided at 06:18:44Z as the consolidation's tokens by phase, its check before the sheet. The GE put the fitness measure (decided 20:00:25Z; check `da3cb56b1`) under the same name without searching the decision record first: the GE's oversight, reported to the Principal.
+- **Principal (answer in the GE's channel, received at or before 2026-12-08T20:15:30Z, the time of the GE's first `date -u` after receipt), verbatim, as received:** "Merge into one M7 (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: one M7. The 06:18:44Z tokens by phase become M7.10 of the same check, its boundary ending at the hold (settlement has not happened), with the phases review, integration, proposal, Parts 1–6 and fix rounds; one check, one section of the sheet, committed failing before the sheet.
+- **What this does not decide:** whether v1.7 is retained, amended or reconsidered; the origin analysis and the X-7 decision (06:18:44Z items 2 and 4, which wait with the settlement); the rule text.
