@@ -11,8 +11,11 @@ W4 no other line changed: every book, map, outline, TODO and register file of Pa
    from e31201323 holds the new string of an applied fix
 W5 01.99-change-log.md: L1-L71 unchanged; L72-L75 differ only where F6 and F11c-d apply; rows appended after L75, each naming
    "S0755–S0786"; the appended rows carry F1's and F4's new strings (table pipes read as "\|" or "|")
-W6 STAGE2-PART-2.md: its 291 lines at e31201323 unchanged; an appended section names the report's sha256 prefix e07d385f, the decision
+W6 STAGE2-PART-2.md: its lines at e31201323 (292) unchanged; an appended section names the report's sha256 prefix e07d385f, the decision
    2026-12-08T08:16:45Z, and each fix F1-F10, F11a-F11d and F12-F17 with "applied" or "not applied"
+Correction (GE, after the Professor's first run on the applied fixes; W6's test otherwise unchanged): W6 encoded the record's length as 291,
+   a figure the GE took from the Professor's message instead of deriving it; the record at e31201323 has 292 lines (its sha256
+   fb514a19... covers all 292). W6 now takes the length from e31201323 itself.
 Usage: python3 -I 00-access/consolidations/S0755-S0786/check_part2_verifier_fixes.py"""
 import pathlib, re, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; L = H.parents[2]
@@ -61,8 +64,8 @@ if not app: w5.append('no row appended')
 if any('S0755–S0786' not in a for a in app): w5.append('a row without S0755–S0786')
 w5 += [f for f in ('F1', 'F4') if f in FX and FX[f][2] not in apptxt]
 b, n = base(REC).splitlines(), now(REC).splitlines()
-w6 = [] if len(b) == 291 and n[:291] == b and len(n) > 291 else ['record L1-L291 changed or not extended']
-tail = '\n'.join(n[291:])
+w6 = [] if len(b) == 292 and n[:len(b)] == b and len(n) > len(b) else [f'record L1-L{len(b)} changed or not extended']
+tail = '\n'.join(n[len(b):])
 w6 += [x for x in ('e07d385f', '2026-12-08T08:16:45Z') if x not in tail]
 w6 += [f for f in FX if not re.search(rf'\b{f}\b[^\n]*\b(not applied|applied)\b', tail)]
 R = [('W1 fixes answering findings applied', w1), ('W2 optional fixes applied or untouched', w2), ('W3 F17 not applied', w3),
