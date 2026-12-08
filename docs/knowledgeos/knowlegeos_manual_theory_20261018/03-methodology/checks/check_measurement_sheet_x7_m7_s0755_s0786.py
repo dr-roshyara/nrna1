@@ -59,10 +59,15 @@ Corrections after the first run on the sheet (GE, 2026-12-08, disclosed to the P
      M7.9 now drops backtick code spans (paths, commits, figure names) before comparing; the prose is compared as before. (c) --final did
      not reach M7.6's verifier column; it now does. (d) After 20:25:35Z the controls table gained two assignment-basis columns
      (explicit, interpretation, unassigned); --final now fails on any "pending" cell of a control row.
+M7.11 role by phase (decision 2026-12-08T21:07:01Z) [V, derived], needs --transcripts: M7.2's rule applied per role and phase; active and
+     tool hours apart (disjoint by construction: each gap has exactly one kind); agents split by their first message into verifier,
+     integration, reader, other; phases as M7.10 (a gap before review's start counts as 'before review'). Names `m7 split <role> <phase>
+     <active|tool> h` (two decimals, non-zero only), `m7 split active total h`, `m7 split tool total h`; each role's split must sum to
+     its M7.2 figure exactly. Derived from event timestamps, never a time sheet; what a role did inside an interval is not recorded.
 --print: print every recomputed figure as `name = value`.
 --final: no verifier cell reads "pending" (allowed before the independent verifier has classified).
 Usage: python3 -I 03-methodology/checks/check_measurement_sheet_x7_m7_s0755_s0786.py [--transcripts DIR] [--print] [--final]"""
-import json, pathlib, re, subprocess, sys
+import collections, json, pathlib, re, subprocess, sys
 from datetime import datetime, timezone
 L = pathlib.Path(__file__).resolve().parents[2]; REPO = L.parents[2]; P = 'docs/knowledgeos/knowlegeos_manual_theory_20261018/'
 M = L / '03-methodology'; REV = L / '06-theory/manuscript/review/CONSOLIDATION-S0755-S0786'
@@ -194,6 +199,52 @@ if '--transcripts' in sys.argv:
                         + 5 * u.get('output_tokens', 0)) / 1e6
     e10 = {f'm7 tokens M {n}': round(v, 1) for n, v in tok.items()}; e10['m7 tokens M total'] = round(sum(tok.values()), 1)
     ck('M7.10', want(e10, 0.05), 'tokens by phase')
+    # M7.11 (decision 2026-12-08T21:07:01Z): the M7.2 rule, split by role and phase; derived, not a time sheet
+    def agentrole(f):
+        for l in open(f, encoding='utf-8'):
+            try: j = json.loads(l)
+            except Exception: continue
+            if j.get('type') == 'user':
+                cc = (j.get('message') or {}).get('content')
+                s = (cc if isinstance(cc, str) else ' '.join(x.get('text', '') for x in cc if isinstance(x, dict)))[:3000].upper()
+                if 'VERIFIER' in s or ('VERIFY' in s and 'PART' in s): return 'verifier'
+                if 'INTEGRATION' in s: return 'integration'
+                if re.search(r'READER [A-Z]|COMMISSION-[A-Z]|REPORT-[A-Z]', s): return 'reader'
+                return 'other'
+        return 'other'
+    split = collections.defaultdict(float); tot = collections.defaultdict(float)
+    for r, fs in roles.items():
+        for f in fs:
+            rr = agentrole(f) if r == 'agents' else r
+            ev, names = [], {}
+            for l in open(f, encoding='utf-8'):
+                try: j = json.loads(l)
+                except Exception: continue
+                if j.get('type') not in ('user', 'assistant') or not j.get('timestamp'): continue
+                t = ts(j['timestamp'])
+                if not A <= t <= B: continue
+                c = (j.get('message') or {}).get('content'); uses, res = [], []
+                if isinstance(c, list):
+                    for x in c:
+                        if not isinstance(x, dict): continue
+                        if x.get('type') == 'tool_use': uses.append(x.get('id')); names[x.get('id')] = x.get('name')
+                        if x.get('type') == 'tool_result': res.append(x.get('tool_use_id'))
+                ev.append((t, uses, res))
+            ev.sort(key=lambda e: e[0])
+            for a, b in zip(ev, ev[1:]):
+                g = (b[0] - a[0]).total_seconds() / 3600; hit = [u for u in a[1] if u in b[2]]
+                ph = next((pt[i][0] for i in range(len(pt) - 1) if pt[i][1] <= a[0] < pt[i + 1][1]), 'before review')
+                if hit and names.get(hit[0]) == 'AskUserQuestion': continue
+                kk = 'tool' if hit else ('active' if g * 3600 <= 300 else None)
+                if kk: split[(rr, ph, kk)] += g; tot[(r, kk)] += g
+    e11 = {f'm7 split {rr} {ph} {kk} h': round(v, 2) for (rr, ph, kk), v in split.items() if round(v, 2) > 0}
+    e11['m7 split active total h'] = round(sum(v for (_, _, kk), v in split.items() if kk == 'active'), 2)
+    e11['m7 split tool total h'] = round(sum(v for (_, _, kk), v in split.items() if kk == 'tool'), 2)
+    named = {k for k in vals if k.startswith('m7 split ')}
+    b11 = want(e11, 0.005) + [f'{k} not recomputed' for k in named - set(e11)]
+    b11 += [f'{r} {kk}: split {tot[(r, kk)]:.4f} != M7.2' for r in roles for kk in ('active', 'tool')
+            if abs(tot[(r, kk)] - kinds(roles[r])[kk]) > 1e-6]
+    ck('M7.11', b11, 'role-by-phase split (derived), reconciled with M7.2')
 else:
     print('SKIP M7.2 time figures: no --transcripts DIR given')
 # M7.3
