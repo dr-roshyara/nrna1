@@ -1,5 +1,7 @@
 # Proposal: a Research Analysis and Integration Register, and the Professor's responsibilities
 
+*Superseded by `PROPOSAL-RESEARCH-OPERATING-MODEL-AND-REGISTER-20261208.md` (the Principal's instruction of 2026-12-08T21:15:43Z); kept as history.*
+
 *Governance Engineer (nrna1-ba), 2026-12-08, at the Principal's instruction recorded at 2026-12-08T21:09:49Z. A proposal for the Principal's decision: it is not binding and changes no Rulebook text. The consolidation hold stands; S0787 stays closed. Check: `03-methodology/checks/check_research_register_proposal.py`. Labels: [V] verified against the files; [I] the GE's reading.*
 
 ## 1. What already exists, and what is missing [V, then I]
