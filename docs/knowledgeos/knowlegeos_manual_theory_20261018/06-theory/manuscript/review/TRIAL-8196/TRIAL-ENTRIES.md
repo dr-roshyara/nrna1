@@ -1851,3 +1851,267 @@ All five are adviser replies of **one conversation**, stamped 2026-08-26 12:18 (
 ---
 
 Closing line (counted by script over this file): 5 source records (4 with entries; S0736 a copy whose claims are recorded once under S0735) · 60 parts (S0731 15, S0733 17, S0734 12, S0735 15, S0736 1) · 98 claim entries (S0731 17, S0733 38, S0734 28, S0735 15, S0736 0) · 150 relation edges: restatement 77, contradiction 37, alternative 20, extension 16, new candidate 0 · 4 forks (F-T1–F-T4, trial-local, all open) · 30 unresolved entries in 20 rows of the unresolved table (and every entry's proposition status is open; no verification recorded).
+
+## Responses to the verifier's findings
+
+*Professor, 2026-12-08. Append-only: no earlier line of this file is changed. Each revision line (R-nnn) carries the finding and object · the verifier's conclusion · my response · references · disposition · whether it stays unresolved. New content follows its line with a new identifier and names what it supersedes; the superseded text stays above as written. Opened for this round, besides what I could open before: `VERIFIER-REPORT.md` only (not INVENTORY.md, nothing under 00-access). Inventory items (I-…) are answered from the report's descriptions and the sources.*
+
+**Edge numbering.** I numbered this file's 150 edges in order by script, so they match the report's E-numbers. Examples: E050 = RI-S0733-16 → CON-0237; E104–E105 = RI-S0734-19's two edges; E119 = RI-S0734-27 → RI-S0733-32; E145 = RI-S0735-12 → §8.153 L82. New edges start at E151.
+
+### Section 1 of the report: inventory items not tied to a V-finding
+
+- **R-001 · §1 S0731 / I-S0731-20** · Verifier: omission requiring correction. RI-S0731-5 lists "the Knower itself" (L118) beside "the Knower's perspective on Ω" (L124) and records no tension between them. · Response: accepted. The ideal state is called both the Knower and the Knower's perspective on Ω, which are two different things. · Refs: S0731 L115–124. · Disposition: corrected (new entry RI-S0731-18). · Unresolved: yes. Which of the two S0731 means is open.
+
+#### RI-S0731-18 (new; adds to RI-S0731-5, supersedes nothing)
+- **Claim (Int):** S0731 states the ideal state in two ways that are not one thing: "The Knower itself: The Knower is eternal, unchanging" (L118) and "Ideal State = the Knower's perspective on Ω" (L124).
+- **Own words:** the ideal is first the knower, then the knower's view of Ω.
+- **Sources:** S0731 L115–133. **Concepts:** CON-0098.
+- **Relations:** `contradiction` → RI-S0731-5 (E155). Within the source, definitional: an entity against that entity's perspective.
+- **Approach:** F-T2, line (a).
+- **Assessment (challenge, contradiction within the source):** The two may be meant as one ("the ideal is the witness standpoint"), and L131 "the witness perspective" supports that reading. Still, "the Knower itself" (L118) names the bearer, not its view. Open.
+- **Verification:** none. Mandatory: SF, LOG. **Status:** open. **Reading state:** understood. **Next action:** verify (SF, LOG).
+
+- **R-002 · §1 S0731 / I-S0731-22** · Verifier: omission requiring correction. At L192, Ω is equated with "the Knower's perspective", against L124. E017 records only the tension between resolving and preserving. · Response: accepted. L180 and L192 make "the Knower's perspective" the standpoint *of* Ω. L124 makes it a perspective *on* Ω. · Refs: S0731 L180, L192, L124. · Disposition: corrected (new entry RI-S0731-19). · Unresolved: yes.
+
+#### RI-S0731-19 (new; adds to RI-S0731-9, supersedes nothing)
+- **Claim (Int):** S0731 identifies Ω with the Knower's perspective ("resolved from Ω (the Knower's perspective)", L192; L180), while L124 gives the Knower a perspective *on* Ω.
+- **Own words:** Ω is once the place one looks from and once the thing looked at.
+- **Sources:** S0731 L177–192, L124. **Concepts:** CON-0098.
+- **Relations:** `contradiction` → RI-S0731-5 (E156). Within the source, definitional.
+- **Approach:** F-T2, line (a).
+- **Assessment (challenge, contradiction within the source):** The parenthesis at L192 may gloss only "resolved", not Ω. L180's list item puts the two side by side without "=". Open.
+- **Verification:** none. Mandatory: SF, LOG. **Status:** open. **Reading state:** understood. **Next action:** verify (SF).
+
+- **R-003 · §1 S0731 / I-S0731-23** · Verifier: omission requiring correction. L71 implies that the system is the Knower, which bears on F-T1 line (a), and the register does not record it. · Response: accepted as an interpretation. L71 puts "The state is not the Knower" next to "The system is not its knowledge state", which maps the Knower onto the system. S0733 L921 attributes "Knower = system/consciousness" to its synthesis, so the reading is current in the line. · Refs: S0731 L71; S0733 L919–923. · Disposition: corrected (new entry RI-S0731-20; F-T1 line (a) now cites it). · Unresolved: yes. It rests on a juxtaposition, not a stated identity.
+
+#### RI-S0731-20 (new; adds to F-T1 line (a), supersedes nothing)
+- **Claim (Int):** S0731 L71 implies that the system is the Knower: "The state is not the Knower. The system is not its knowledge state."
+- **Own words:** the system stands where the Knower stood.
+- **Sources:** S0731 L71; with L341–350. **Concepts:** none found.
+- **Relations:**
+  - `contradiction` → RI-S0733-22 (E157). S0733 refuses "Knower = system" as an architecture decision.
+  - `contradiction` → RI-S0735-2 (E158). S0735: "I would not say: KnowledgeOS is the Knower."
+- **Approach:** F-T1, line (a).
+- **Assessment (challenge, interpretation):** The two sentences may make two parallel distinctions with no identity between them. What would settle it: no other line of S0731 names the system as the Knower. Open.
+- **Verification:** none. Mandatory: SF, CMP, LOG. **Status:** open. **Reading state:** understood. **Next action:** verify (SF).
+
+- **R-004 · §1 S0733 / I-S0733-02** · Verifier: not an assessable claim. The identity of the uploaded synthesis is a provenance question, recorded under Batch lineage. · Response: agreed. · Refs: Batch lineage. · Disposition: kept, with reason (provenance, not a claim). · Unresolved: yes. The synthesis is still unidentified.
+- **R-005 · §1 S0733 / I-S0733-41** · Verifier: retained as unresolved, of low significance. Ω is an uncounted fifth fundamental beside S0733's four. · Response: agreed. S0733 places Ω above the four (L1280, L1871) but counts four (L56, L1520). I add no entry, because the point bears on no relation. · Refs: S0733 L56–86, L1280–1281, L1520–1526. · Disposition: kept, with reason (low significance; noted here). · Unresolved: yes.
+- **R-006 · §1 S0734 / I-S0734-02** · Verifier: not an assessable claim. The count 10/25/8 is recorded in the reconstruction. · Response: agreed. · Refs: S0734 L7, L11–1158, L1166–1177. · Disposition: kept. · Unresolved: no.
+- **R-007 · §1 S0734 / I-S0734-33** · Verifier: retained as unresolved, a difference of interpretation. The register reads RI-S0734-12 as a restatement of RI-S0733-4 (E095); the inventory reads it as a status-label conflict. · Response: both readings hold, on different objects. On substance (relationships needed in the state), E095 stands. On status, S0733's scorecard says relationship is "Confirmed as first-class" (L1241, L1929), while S0734 says it "is missing as a first-class primitive" (L595). That is a contradiction between the two labels, so I add it as a second edge. · Refs: S0733 L1241, L1929; S0734 L595–646. · Disposition: corrected (E095 kept; new edge E154). · Unresolved: no on the label; the substantive restatement stands.
+
+  - **E154 (new):** RI-S0734-12 `contradiction` → RI-S0733-31. S0733's scorecard grades relationship "Confirmed as first-class" (L1241); S0734 calls it missing as a first-class primitive (L595). This contradicts a status label, not the substance.
+
+- **R-008 · §1 S0735 / I-S0735-16** · Verifier: retained as unresolved, judged of low significance. The question is where dimensions sit in the S0735 diagram. · Response: agreed. S0735 puts dimensions *inside* the OBSERVATION box (L28–33), while S0733's pipeline puts them *after* Observation (L1293–1296). This is a drawing difference, and no claim in the batch depends on it. · Refs: S0735 L21–61; S0733 L1279–1317. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-009 · §1 S0736 / I-S0736-14** · Verifier: retained as unresolved. The criterion for an "authoritative" translation is an open question in the source, not a claim. · Response: agreed. I note it as an open question under RI-S0735-9. · Refs: S0736 L229 (= S0735 L743). · Disposition: kept, with reason (an open question). · Unresolved: yes.
+- **R-010 · §1 self-correction** · Verifier (fact): the inventory missed that S0734 L353 refers to S0733, and the register's lineage is correct on this. · Response: noted. · Refs: S0734 L353. · Disposition: kept. · Unresolved: no.
+
+### Part maps and counts (V-01 to V-06)
+
+- **R-011 · V-01 / S0731 part map** · Verifier: supported; P15 as a digest holds. · Response: none needed. · Refs: S0731 L1–454. · Disposition: kept. · Unresolved: no.
+- **R-012 · V-02 / B1 rationale** · Verifier: confirmed source-fidelity error. "Otherwise no claim: a digest … adding nothing" is contradicted by Part B's "Newly defined" Fact and Reason and by its added Truth definition. · Response: accepted. Part B does add content. Note: the "Newly defined" label for Reason is at L1628; L1630 is the opening "\[" of the formula. · Refs: S0733 L1596–1606, L1626–1636, L1675–1689. · Disposition: corrected (B1r1 below). · Unresolved: no.
+
+  - **B1r1 (supersedes the B1 row of S0733's part map):** B1 · L1514–1965 · the boundary is the separator and the new title · yields RI-S0733-37 and RI-S0733-38 for its departures, plus RI-S0733-39 (Fact and Reason graded "Newly defined", L1598, L1628) and RI-S0733-40 (Truth = "Correspondence with reality", L1686). Its definitions of completeness, confidence, sufficiency and priority (L1664–1669) are recorded at RI-S0733-10. Otherwise a digest of L1–1512 in the same order.
+
+- **R-013 · V-02 / I-S0733-38** · Verifier: omission. Part B states Fact (L1598) and Reason as "Newly defined", while Part A marks Fact "not yet final" (L381). · Response: accepted. · Refs: S0733 L381, L1596–1606, L1626–1636. · Disposition: corrected (new entry RI-S0733-39). · Unresolved: yes (Part B's author and standing are unknown).
+
+#### RI-S0733-39 (new; supersedes nothing)
+- **Claim (Src, Part B):** Part B presents Fact ("Fact = Proposition + Observation + Context + Time + Provenance", L1600–1603) and Reason (L1630–1633) under "Newly defined" (L1598, L1628).
+- **Own words:** the digest upgrades a candidate to a definition.
+- **Sources:** S0733 L1596–1606, L1626–1636; against L381–383. **Concepts:** none found.
+- **Relations:** `contradiction` → RI-S0733-8 (E159). Within the source: Part A says "Candidate domain definition — not yet final" (L381) and "The Gita doesn't prove this schema" (L383).
+- **Assessment (challenge, contradiction within the source):** "Newly defined" may mean only "newly introduced in this round", not "final". The word "defined", against "not yet final", leaves the grade higher than Part A's. Open.
+- **Verification:** none. Mandatory: SF, LOG. **Status:** open. **Reading state:** understood. **Next action:** verify (SF).
+
+- **R-014 · V-02 / I-S0733-43** · Verifier: omission. Part B adds "Truth = Correspondence with reality" (L1686), and the register does not record it. · Response: accepted. This is a substantive addition: Part A lists truth as "Not fully answered" (L1245) and defines none. · Refs: S0733 L1675–1689, L1245, L1933. · Disposition: corrected (new entry RI-S0733-40). · Unresolved: yes.
+
+#### RI-S0733-40 (new; supersedes nothing)
+- **Claim (Src, Part B):** "Truth: Correspondence with reality" (L1686), in a table beside trust ("epistemic weight assigned to a source") and evidence ("supporting data/observations").
+- **Own words:** Part B adopts a correspondence account of truth in a table cell.
+- **Sources:** S0733 L1675–1689; against L1245 and L1933 ("What is truth? Not fully answered"). **Concepts:** none found.
+- **Relations:**
+  - `contradiction` → RI-S0733-31 (E160). Within the source, the same Part B grades truth "Not fully answered" (L1933) and needing formalization.
+  - `alternative` → §8.195 C3 (E161). The book keeps truth apart from determination: "Undetermined" is the record's undecidedness, not a truth value of the world. The book adopts no theory of truth, and it computes the truth of content nowhere (§8.191 C4, as I read its claim line in round 1) (definitional).
+- **Assessment (challenge, alternative):** A one-cell correspondence definition gives no test. It also does not say how a record could know that it holds. In its favour: as a gloss it is the ordinary reading and harms nothing if it is not used as a criterion. Open.
+- **Verification:** none. Mandatory: SF, CMP, LOG. **Status:** open. **Reading state:** understood. **Next action:** verify (CMP).
+
+- **R-015 · V-02 / L1664–1669 definitions** · Verifier: only these are recorded, at RI-S0733-10. · Response: agreed, and they are recorded there. · Refs: S0733 L1664–1671. · Disposition: kept. · Unresolved: no.
+- **R-016 · V-02 / "three places" against "twice"** · Verifier: the register is inconsistent with itself. The source record says Part B differs "in three places"; RI-S0733-37 says "twice". · Response: I disagree that the two are inconsistent. The record names the three places as RI-S0733-37 and RI-S0733-38. RI-S0733-37's "twice" covers its own (i) and (ii), and RI-S0733-38 is the third. The count is now out of date, however: with RI-S0733-39 and RI-S0733-40, Part B departs in five places. · Refs: source record of S0733 ("It differs from Part A in three places (RI-S0733-37, RI-S0733-38)"); RI-S0733-37 (i), (ii); RI-S0733-38. · Disposition: disagreement open on the inconsistency (both positions kept); count corrected to five. · Unresolved: yes (the disagreement).
+- **R-017 · V-03 / S0734 part map** · Verifier: supported. · Response: none needed. · Refs: S0734 L1–1323. · Disposition: kept. · Unresolved: no.
+- **R-018 · V-04 / S0735 part map** · Verifier: supported. · Response: none needed. · Refs: S0735 L1–752. · Disposition: kept. · Unresolved: no.
+- **R-019 · V-04 / "first occurrence in index order"** · Verifier: inconclusive. Index positions are not available, so the order assumed was S-ID order. · Response: accepted. I assumed that S-ID order is index order and did not say so. The commission lists the sources "in index order (S0731, S0733, S0734, S0735, S0736)", so the order is given by the commission, not checked against `INCLUDED-CORPUS.tsv`. · Refs: the commission's list; S0735 source record. · Disposition: corrected (premise stated). · Unresolved: yes, until checked against the index.
+- **R-020 · V-05 / S0736 part map** · Verifier: supported. · Response: none needed. · Refs: S0736 L1–238. · Disposition: kept. · Unresolved: no.
+- **R-021 · V-06 / closing counts** · Verifier: supported by script. · Response: none needed; the revised counts follow at the end of this section. · Refs: the closing line. · Disposition: kept. · Unresolved: no.
+
+### Source fidelity (V-07 to V-13)
+
+- **R-022 · V-07 / 93 entries** · Verifier: supported within the stated scope. · Response: none needed. · Refs: the entries. · Disposition: kept. · Unresolved: no.
+- **R-023 · V-08 / RI-S0731-2** · Verifier: partially verified, a difference of interpretation. The own words "the lens device, not an identity" leave out the boxed identity form at L32 and L426. · Response: accepted. S0731 has both forms: the lens form "Krishna →lens Ω" (L14) and the identity forms "Lord = the whole …" (L32) and "Dedicate to the Lord: Surrender to the Knowledge Space (Ω)" (L426). My own words reported only the first. · Refs: S0731 L13–15, L30–34, L424–427. · Disposition: corrected (RI-S0731-2r1 below; edge E153 at R-052). · Unresolved: yes (whether S0731 holds the lens or the identity).
+
+  - **RI-S0731-2r1 (supersedes RI-S0731-2's "Own words" and "Assessment"; the claim and E003 stay):** **Own words:** S0731 uses both the lens device (L14) and the identity form (L32, L426) without telling them apart. **Assessment (challenge, ambiguous; replaces "routine restatement"):** the identity form is the rival that the line withdrew (§8.195 C1). Read with L32, S0731 restates the rival as well as the lens. Open which reading S0731 holds.
+
+- **R-024 · V-09 / RI-S0731-3** · Verifier: confirmed source-fidelity error in the assessment. "Unresolved between the two readings" ignores L191 ("Exist within the field (K_t)") and L408 ("The Field (knowledge state, K_t)"). · Response: accepted. The body equates the field with K_t at L191 and L408, not only the box and the summary row. The charitable reading does not survive. · Refs: S0731 L62, L191, L408, L443. · Disposition: corrected (RI-S0731-3r1). · Unresolved: no on the reading; the contradiction edges E004–E006 stay subject to CMP and LOG.
+
+  - **RI-S0731-3r1 (supersedes RI-S0731-3's Assessment):** **Assessment (challenge, contradiction):** S0731 equates the field, its "state", with the knowledge state K_t at L62, L191, L408 and L443. The reading "field = the known thing" is not supported by the text. The contradiction with keeping the state apart from knowledge of it (§8.195 C3; §8.170 C1) holds on S0731's text. **Reading state:** understood. **Next action:** verify (CMP, LOG).
+
+- **R-025 · V-10 / RI-S0733-11 "notation slip"** · Verifier: difference of interpretation. "RequiredVersion ≥ 3.85" constrains a variable, and the rule "Version < RequiredVersion" is consistent with it. · Response: accepted. I misread it: the "≥" bounds the required version, and the rule compares against that variable. There is no slip. · Refs: S0733 L548–572. · Disposition: corrected (the parenthetical note in RI-S0733-11's Assessment is withdrawn). · Unresolved: no.
+- **R-026 · V-11 / RI-S0734-5 quotation** · Verifier: confirmed source-fidelity error (minor). The source has "We don't yet know." · Response: accepted. · Refs: S0734 L296. · Disposition: corrected (RI-S0734-5r1). · Unresolved: no.
+
+  - **RI-S0734-5r1 (supersedes the quotation in RI-S0734-5's Claim):** read "We don't yet know" (L296) where the entry has "We don't know yet".
+
+- **R-027 · V-12 / RI-S0734-9** · Verifier: partially verified. The entry states "P = 1 and P = 0 under the same C, T is one" as an assertion; the source poses it as a question (L457–475). · Response: accepted. S0734 asks "Is it … ?" (L457–475) and answers only the second case ("Probably not", L491). Its conclusion (L495–501) is that a contradiction "needs context, time, proposition identity, and perhaps observer identity". · Refs: S0734 L449–501. · Disposition: corrected (RI-S0734-9r1). · Unresolved: no.
+
+  - **RI-S0734-9r1 (supersedes RI-S0734-9's Claim text):** **Claim (Src):** S0734 asks whether a contradiction is P = 1 and P = 0 under the same C and T, or also across contexts. It answers the cross-context case "Probably not" (L491) and concludes that Contradiction(P) "needs context, time, proposition identity, and perhaps observer identity" (L495–501).
+
+- **R-028 · V-13 / Batch lineage and the S0735 "extended after its stamp" remark** · Verifier: inconclusive; both are labelled [Int]. The chain in which S0734 reads S0731 and S0733 is supported. · Response: agreed. The remark about S0735's stamp is an inference from the stamps and from identical text, nothing more. · Refs: S0735 L515–752; S0736 L1–238; file stamps. · Disposition: kept, with reason (labelled Int). · Unresolved: yes.
+
+### Comparison (V-14 to V-32)
+
+- **R-029 · V-14 / 129 edges** · Verifier: supported within the stated scope. · Response: none needed. · Refs: as listed in the report. · Disposition: kept. · Unresolved: no.
+- **R-030 · V-15 / E050 (RI-S0733-16 → CON-0237)** · Verifier: contradicted; a confirmed comparison error (homonym). CON-0237 concerns *silently* choosing a side in a concurrent-*append* conflict on the record, not conflicting evidence on content. · Response: accepted. I read the term in the register's second column ("a conflict never resolved by choosing a side") and not its meaning column. · Refs: frozen CONCEPT-REGISTER.tsv, CON-0237 row. · Disposition: corrected (E050 withdrawn; CON-0237 removed from RI-S0733-16's and RI-S0731-8's Concepts and from RI-S0733-15's). · Unresolved: no.
+
+  - **E050r1 (supersedes E050):** no replacement edge. The register meaning of "never resolved by choosing a side" for content conflict is carried by §8.189 C4 (E049, E014) and §9.18 L67 (the contested class).
+
+- **R-031 · V-16 / E014 (RI-S0731-8 → §8.189 C4 and CON-0237)** · Verifier: partially verified. The §8.189 C4 part holds; the CON-0237 part is the V-15 error. · Response: accepted. · Refs: as in R-030. · Disposition: corrected (E014r1: target §8.189 C4 only). · Unresolved: no.
+- **R-032 · V-16 / E049 (RI-S0733-15 → §8.189 C4)** · Verifier: partially verified, for the same reason. · Response: accepted. The edge reason's ", CON-0237" clause is withdrawn. · Refs: as above. · Disposition: corrected (E049r1: target §8.189 C4 only). · Unresolved: no.
+- **R-033 · V-17 / E062 (RI-S0733-26 → CON-0156 and §8.190 C3)** · Verifier: contradicted; a confirmed comparison error. §8.190 C3 says the Monday–Tuesday case is "a change of evidence, **not CON-0156's case**", because CON-0156 needs a later act that changes the world. · Response: accepted. I quoted §8.190 C3 selectively; I had read the phrase "not CON-0156's case" in round 1. S0733's example (L1062–1088) is a discovery about an unchanged world, so CON-0156 does not apply. · Refs: frozen §8.190 C3 (L50); CON-0156 row ("a later act that changes the world supersedes the question"); S0733 L1058–1092. · Disposition: corrected (E062r1). · Unresolved: no.
+
+  - **E062r1 (supersedes E062):** RI-S0733-26 `restatement` → §8.190 C3. This is the Monday–Tuesday dependency, "a change of evidence, not CON-0156's case", where "historically valid" is a homonym of "true of its time". S0733's "superseded … not logically false" restates the line's own reading, which the book classifies as a change of evidence. The tag CON-0156 is removed from RI-S0733-26's Concepts.
+  - **E062r2 (new, adds):** RI-S0733-26 `alternative` → CON-0156. S0733 calls the Monday claim "superseded", which is CON-0156's word, but no act changed the world. The book reserves supersession for that case. This is a difference of vocabulary (definitional).
+
+- **R-034 · V-18 / E055 (RI-S0733-20 → "§8.195 C3")** · Verifier: contradicted, a comparison error in the locator and the attribution. The clause is in §8.195 **C2** (L47), in the S0724/S0729 context, not in C3 (S0730). The substance holds. · Response: accepted. I checked the frozen §8.195: L47 (C2) and its derivation at L53 carry the reduction and "S0729 leaves open (L176)". · Refs: frozen §8.195 L47, L53, L12. · Disposition: corrected (E055r1). · Unresolved: no.
+
+  - **E055r1 (supersedes E055):** RI-S0733-20 `restatement` → §8.195 C2. Relationship incompleteness is reduced to Type I or II wherever every relationship is read as a dimension; it is a third kind only if some relationships are not dimensions, "which S0729 leaves open (L176)" [Ded, under that reading]. This is Zero-3.
+
+- **R-035 · V-18 / E094 (RI-S0734-11 → "§8.195 C3 (title clause)")** · Verifier: the same locator error. · Response: accepted. The clause is in the section title (L1) and in C2 (L47, L53), not in C3. · Refs: frozen §8.195 L1, L47, L53. · Disposition: corrected (E094r1). · Unresolved: no.
+
+  - **E094r1 (supersedes E094):** RI-S0734-11 `restatement` → §8.195 C2. S0729 asks "Are all relationships dimensions?" (S0729 L176, as §8.195 C2 records) and leaves it open; S0734 asks the same question.
+
+- **R-036 · V-19 / E091, the §2.4 part** · Verifier: partially verified; a difference of interpretation. §2.4 is RM's taxonomy of *rule* conflicts. · Response: accepted in part. §2.4's thesis, that apparent conflicts are mostly not conflicts once scope is read, is the same structural point. Its object, rules, is different from S0734's propositions. I narrow the edge rather than withdraw it. · Refs: frozen §2.4 L1–3; S0734 L449–501. · Disposition: corrected (E091r1). · Unresolved: yes. Whether the rule taxonomy transfers to content propositions is not shown.
+
+  - **E091r1 (supersedes E091's §2.4 part):** RI-S0734-9 `extension` → §2.4. The book's taxonomy says most apparent *rule* conflicts are not conflicts; S0734 applies the scope point (context, time) to *propositions*. The transfer is not shown.
+
+- **R-037 · V-19 / E091, the CON-0241 part** · Verifier: a confirmed comparison error (homonym). CON-0241 concerns two contents at one sequence position in a record merge. · Response: accepted. · Refs: CON-0241 row. · Disposition: corrected (CON-0241 removed from E091 and from RI-S0734-9's Concepts). · Unresolved: no.
+- **R-038 · V-20 / E096 (RI-S0734-12 → CON-0064)** · Verifier: unsupported by the presented evidence. CON-0064 is one order per relation type on the archetypes, and no restatement is shown. · Response: accepted. CON-0064 orders relation types between record items. S0734's claim is that relations are not derivable from their relata, which CON-0064 does not state. · Refs: CON-0064 row; S0734 L595–646. · Disposition: corrected (E096 withdrawn; CON-0064 removed from RI-S0734-12's and RI-S0734-11's Concepts). · Unresolved: yes. No book home for "relations not derivable from relata" was found; the nearest is §8.195 C2's "relations between items with no kind in D (§8.143 C1)", which I have not compared.
+- **R-039 · V-21 / E145 (RI-S0735-12 → §8.153 L82)** · Verifier: inconclusive. Only the label "Krishna" matches, and a shared label does not show a restatement, as the entry itself concedes. · Response: accepted. The edge kind overstated what the entry's own assessment says. · Refs: frozen §8.153 L82; §8.135 L9. · Disposition: corrected (E145 withdrawn as a restatement and replaced by a note). · Unresolved: yes. The earlier Krishna lens's meaning lies outside the kernel corpus.
+
+  - **E145r1 (supersedes E145):** no edge. Note: the label "Krishna" for a lens already exists in the line (§8.153 L82; §8.135 L9). Whether S0735's Krishna lens is the same lens or a homonym is undetermined.
+
+- **R-040 · V-22 / E026 (RI-S0731-14 → §8.193 C2)** · Verifier: partially verified; a difference of interpretation. In §8.193 C2, S0720's witness is **Ω** ("Ω 'the witness' (L363)"), not a Knower distinct from Ω; the KnowledgeState ≠ Knower part holds. · Response: I disagree in part. The frozen §8.193.2 (L20) reconstructs S0720 as saying *both* "The knower is not the knowledge state; the knower is the witness of the knowledge state" (S0720 L164) and "Ω is the witness" (S0720 L363). So S0720 does have a Knower-witness of the knowledge state, which is exactly S0731's L341–347. I agree that C2's "preserve the witness" (S0720 L436) is the Ω-witness strand, so my edge pointed at the wrong strand. I keep the restatement and move its target to the reconstruction line. · Refs: frozen §8.193 L20 (S0720 L164, L363, L436), L37, L43; S0731 L323–350. · Disposition: disagreement open on "not a Knower" (both positions kept); edge corrected (E026r1). · Unresolved: yes (the disagreement).
+
+  - **E026r1 (supersedes E026):** RI-S0731-14 `restatement` → §8.193.2 L20. S0720 says "the knower is the witness of the knowledge state" (S0720 L164); S0731's "Knower = the witness of K_t" is that statement. The book's position on it is the review's KnowledgeState ≠ Knower, in direction with producer and entry kept apart (§8.193 C2, L43).
+
+- **R-041 · V-22 / E124 (RI-S0735-1 → §8.193 C2)** · Verifier: partially verified, for the same reason. · Response: the same partial disagreement. "Witness with no referent" in C2 (L37, L43) concerns "preserve the witness", the Ω strand. S0735 gives a referent to the Knower strand (S0720 L164). · Refs: frozen §8.193 L20, L37, L43. · Disposition: disagreement open (both positions kept); edge corrected (E124r1). · Unresolved: yes.
+
+  - **E124r1 (supersedes E124):** RI-S0735-1 `extension` → §8.193.2 L20. S0720's "the knower is the witness of the knowledge state" (L164) has no stated referent; S0735 supplies one, a human.
+
+- **R-042 · V-23 / E003 (RI-S0731-2 → §8.193 C1)** · Verifier: partially verified. S0731 also uses the identity form (L32), which the book treats as a rival within the line that was withdrawn (§8.195 C1); the register has no edge to §8.195 C1. · Response: accepted (see R-023). E003 stays for the lens form; the new edge is E153 (R-052). · Refs: S0731 L14, L32, L426; frozen §8.195 C1 (L32). · Disposition: corrected (edge added). · Unresolved: yes (which form S0731 holds).
+- **R-043 · V-24 / E007 (RI-S0731-4 → §8.194 C3)** · Verifier: partially verified. "Restatement" understates a change of standing: the book records a hypothesis, S0731 asserts a fact. · Response: kept. E007's reason already says "S0731 asserts it as a fact", and RI-S0731-4's Assessment calls it "a premise stated as a result". The content restated is the same. The difference is S0731's standing, which is recorded as a challenge, not a different relation. · Refs: S0731 L100; frozen §8.194 C3 (L48). · Disposition: kept, with reason (the standing change is already in the edge reason and the assessment). · Unresolved: no.
+- **R-044 · V-25 / E047 (RI-S0733-13 → CON-0217)** · Verifier: partially verified; a difference of interpretation. CON-0217's four dimensions are subject, epistemic status, provenance and reproducibility, and a "quality" axis may overlap with epistemic status, so "extension" is not shown. · Response: accepted. I had not read CON-0217's meaning (round 1 Assessment). With the row now read, S0733's "knowledge quality" (clear / interest-driven / corrupted, L580–584) may be epistemic status or may be source bias. · Refs: CON-0217 row; S0733 L576–626. · Disposition: corrected (E047r1). · Unresolved: yes.
+
+  - **E047r1 (supersedes E047):** RI-S0733-13 `alternative` → CON-0217. "Knowledge quality" possibly overlaps CON-0217's *epistemic status* dimension (how well known). S0733 offers it as a distinct concept without saying how it differs; overlap or distinction is undetermined.
+
+- **R-045 · V-26 / E076 (RI-S0733-38 → §1.1)** · Verifier: partially verified; a difference of interpretation. §1.1 separates knowledge from capabilities; Part B speaks of decision and will. · Response: accepted. The edge's main target is wrong; its second clause ("the decision an act (§8.190 C4)") carries the relation. · Refs: S0733 L1693–1701; frozen §8.190 C4. · Disposition: corrected (E076r1). · Unresolved: no.
+
+  - **E076r1 (supersedes E076):** RI-S0733-38 `restatement` → §8.190 C4. Knowledge → Determination → Decision, the decision an act; Part B's "action requires decision" restates this. "Will" adds no content.
+
+- **R-046 · V-27 / E092 (RI-S0734-10 → §8.192 C1)** · Verifier: partially verified. The target also says S0712's Assertion is "not well posed" (no criterion), and the edge omits this. · Response: accepted. I checked frozen §8.192 L29, L32, L41. S0734's "semantic proposition" has no criterion either ("the smallest unit that can carry an independently meaningful claim", L537 gives a role, not a test). · Refs: frozen §8.192 L29, L32, L41; S0734 L505–551. · Disposition: corrected (E092r1). · Unresolved: no.
+
+  - **E092r1 (supersedes E092):** RI-S0734-10 `restatement` → §8.192 C1. S0712's Assertion is the smallest-unit candidate "with no criterion stated, so not well posed (§8.180 C4)". S0734's semantic proposition restates the candidate and shares the defect: a role is stated, no criterion.
+
+- **R-047 · V-28 / E098 (RI-S0734-14 → §8.190 C3 / §8.155)** · Verifier: partially verified. The §8.190 C3 part holds, but "three things in D" is not in §8.155's title, which reads "three temporal questions kept apart". · Response: I disagree. The heading line of the frozen §8.155 (L1) reads "… '0/20' a census, not a rate; **three temporal questions, three things in D**; …". The phrase "kept apart … agreed" is in the file *name*, not in the heading. Both are titles of a kind, and my phrase is in the heading line. · Refs: frozen 08.155, L1 (read by `head -1` in this round). · Disposition: disagreement open (both positions kept). · Unresolved: yes, until the verifier re-reads L1.
+- **R-048 · V-29 / E119 (RI-S0734-27 → RI-S0733-32)** · Verifier: partially verified. The P replaced by M is in S0733 §2 (L98), not in its pipeline (L1279–1316). · Response: accepted. The pipeline has no tuple. S0734's O = (N, R_t, C, T, M) changes S0733 §2's P (L98) to M, which matches S0733 §22's Method (L968). · Refs: S0733 L94–108, L962–970, L1279–1317; S0734 L1236. · Disposition: corrected (E119r1). · Unresolved: no.
+
+  - **E119r1 (supersedes E119's reason; kind and target kept):** RI-S0734-27 `restatement` → RI-S0733-32. S0734 restates S0733's pipeline (L1279–1317) with DecisionSufficiency inserted. Its observation tuple takes M (method) from S0733 §22 (L968) in place of S0733 §2's P (purpose, L98).
+
+- **R-049 · V-30 / E046 (RI-S0733-12 → §8.50 C1)** · Verifier: inconclusive; title-level, not read whole. · Response: agreed; this was already marked "needs further reading". · Refs: RI-S0733-12. · Disposition: kept, with reason (inconclusive, as marked). · Unresolved: yes (read §8.49 C1 and §8.50 C1 whole).
+- **R-050 · V-30 / E097 (RI-S0734-13 → §8.138)** · Verifier: inconclusive; title-level. · Response: agreed. · Refs: RI-S0734-13. · Disposition: kept, with reason. · Unresolved: yes (read §8.138's claims).
+- **R-051 · V-30 / E103 (RI-S0734-18 → §9.16)** · Verifier: inconclusive; title-level. · Response: agreed. · Refs: RI-S0734-18. · Disposition: kept, with reason. · Unresolved: yes (read §9.16).
+- **R-052 · V-30 / E107 (RI-S0734-20 → §8.42)** · Verifier: supported at title level. · Response: none needed. · Refs: E107. · Disposition: kept. · Unresolved: no.
+- **R-053 · V-31 / CON-0001 on RI-S0733-5** · Verifier: contradicted, a homonym. CON-0001 is "nature (dimension)", not the general concept of dimension. · Response: accepted. · Refs: CON-0001 row. · Disposition: corrected (tag removed; RI-S0733-5's Concepts: none found). · Unresolved: no.
+- **R-054 · V-31 / CON-0086 on RI-S0734-13** · Verifier: contradicted, a homonym. CON-0086 is "context type", instances of bounded contexts. · Response: accepted. · Refs: CON-0086 row. · Disposition: corrected (tag removed; RI-S0734-13's Concepts: none found). · Unresolved: no.
+- **R-055 · V-31 / CON-0228 on RI-S0734-24** · Verifier: unsupported. It concerns a field's absence concluded, about identity binding. · Response: accepted. · Refs: CON-0228 row. · Disposition: corrected (tag removed; RI-S0734-24 keeps CON-0082 and CON-0083). · Unresolved: no.
+- **R-056 · V-31 / CON-0109 on RI-S0734-4** · Verifier: a note. CON-0109 is INVALID and is tagged without its status. · Response: accepted. · Refs: CON-0109 row ("as stated (INVALID) … restated form: CON-0165"). · Disposition: corrected (the tag now reads "CON-0109 (INVALID as stated; restated form CON-0165)"). · Unresolved: no.
+- **R-057 · V-32 / RI-S0733-20 ↔ RI-S0734-24 (and §1 I-S0734-27)** · Verifier: an omitted relation; the two are competing Zero taxonomies. · Response: accepted. S0733's four boundaries are levels (value, dimension, relationship, representation); S0734's nine statuses are kinds of empty or contested answer. They overlap in part (UNREPRESENTABLE ~ Zero-4) and are cut on different principles. · Refs: S0733 L869–911; S0734 L1077–1125. · Disposition: corrected (E151). · Unresolved: yes (whether the two are one taxonomy at two grains).
+
+  - **E151 (new):** RI-S0734-24 `alternative` → RI-S0733-20. Two classifications of Zero: by level of the model (S0733) and by kind of answer (S0734). Only UNREPRESENTABLE and Zero-4 coincide (methodological / definitional).
+
+- **R-058 · V-32 / RI-S0731-17 ↔ RI-S0735-2 (and §1 I-S0735-15)** · Verifier: an omitted relation, "acts" against "instrument". · Response: accepted. S0731 makes KnowledgeOS "a system that acts" (L433) and lists its acting first (L424). S0735 makes it "an epistemic instrument", with acting and deciding left to the human (L60, L142, L244). I record an alternative, not a contradiction: S0731's "act" is "knowledge extraction and processing" (L424), which an instrument also does. · Refs: S0731 L424–435; S0735 L63–81, L142–144, L240–246. · Disposition: corrected (E152). · Unresolved: yes (whether S0731's "acts" includes deciding).
+
+  - **E152 (new):** RI-S0735-2 `alternative` → RI-S0731-17. KnowledgeOS is "a system that acts" in S0731 and "an epistemic instrument" whose human user acts and decides in S0735. This is a difference of framing, and a contradiction only if S0731's acting includes deciding (definitional).
+
+- **R-059 · V-32 / RI-S0731-2 → §8.195 C1** · Verifier: an omitted relation, the identity form. · Response: accepted (see R-023, R-042). · Refs: S0731 L32, L426; frozen §8.195 C1 (L32). · Disposition: corrected (E153). · Unresolved: yes.
+
+  - **E153 (new):** RI-S0731-2 `restatement` → §8.195 C1. The identity form Lord = Ω (S0724, S0726) is "a rival within the line to the lens device … withdrawn within the window". S0731's "Lord = the whole …" (L32) and "Surrender to the Knowledge Space (Ω)" for the Lord (L426) restate the withdrawn rival, beside S0731's own lens form (L14).
+
+### Logical validity (V-33 to V-39)
+
+- **R-060 · V-33 / RI-S0733-9 (Arjuna derivation)** · Verifier: supported within the stated scope. · Response: none needed. RI-S0733-9's status stays open; the argument from Arjuna does not establish the claim. · Refs: S0733 L391–449. · Disposition: kept. · Unresolved: no on the derivation; the proposition rests on §8.190 C2.
+- **R-061 · V-34 / RI-S0734-20 assessment** · Verifier: unsupported. "Authorized but poorly evidenced … suggests legitimate yet weak" goes beyond L958–962, which lists the case to show Truth ≠ Legitimacy and does not say whether it is legitimate. · Response: accepted. The within-source tension I alleged is not shown. · Refs: S0734 L956–970. · Disposition: corrected (RI-S0734-20r1). · Unresolved: no on this point; the contradiction edges E106–E108 stay as recorded (E106 is inconclusive by reading, V-38).
+
+  - **RI-S0734-20r1 (supersedes the second and third sentences of RI-S0734-20's Assessment):** **Assessment (challenge, contradiction):** S0734 lists three cases (L958–962) to show that truth, evidence and authority come apart. It does not say which of them is legitimate. Whether evidence and reason are conditions of legitimacy therefore rests on the formula at L945–955 alone. What would settle it: whether "legitimacy" is the book's standing or a broader quality judgment. Open.
+
+- **R-062 · V-35 / RI-S0733-3 ("the same observation two observations under two purposes")** · Verifier: partially verified. The inference holds only if observations are identified by tuple equality, which the entry does not state. · Response: accepted. · Refs: S0733 L94–108. · Disposition: corrected (RI-S0733-3r1). · Unresolved: yes (how observations are identified is open in the line).
+
+  - **RI-S0733-3r1 (supersedes the sentence "Putting P inside O makes the same observation two observations under two purposes"):** If observations are identified by their tuple (N, R, C, T, P), putting P inside O makes one act of observing two observations under two purposes [Ded, under that premise]. S0733 states no identity criterion for observations.
+
+- **R-063 · V-36 / RI-S0734-28 ("not independent (Value is the value of a Dimension)")** · Verifier: partially verified. "Not shown sufficient" holds; Value's dependence on Dimension does not by itself stop both being primitives. · Response: accepted. · Refs: S0734 L1315–1323. · Disposition: corrected (RI-S0734-28r1). · Unresolved: yes (sufficiency of the six).
+
+  - **RI-S0734-28r1 (supersedes RI-S0734-28's Assessment first sentence):** The six are not shown sufficient: no derivation of Decision or Relationship from them is given (L1315–1323). Value depends on Dimension, but that alone does not make either of them non-primitive.
+
+- **R-064 · V-37 / E004 (RI-S0731-3 → §8.195 C3)** · Verifier: supported within the stated scope, given V-09. · Response: none needed. · Refs: R-024. · Disposition: kept. · Unresolved: no.
+- **R-065 · V-37 / E005 (RI-S0731-3 → §8.170 C1)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-066 · V-37 / E006 (RI-S0731-3 → RI-S0734-2)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-067 · V-37 / E012 (RI-S0731-6 → RI-S0731-15)** · Verifier: supported (L155 against L377). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-068 · V-37 / E016 (RI-S0731-9 → RI-S0734-23)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-069 · V-37 / E017 (RI-S0731-9 → RI-S0731-8)** · Verifier: supported. · Response: none needed; R-002 adds the second within-source tension. · Disposition: kept. · Unresolved: no.
+- **R-070 · V-37 / E022 (RI-S0731-12 → RI-S0734-10)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-071 · V-37 / E035 (RI-S0733-3 → RI-S0733-23)** · Verifier: supported (L98 against L968). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-072 · V-37 / E051 (RI-S0733-16 → §8.194 C2)** · Verifier: supported (S0733 L774 against ZI-09). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-073 · V-37 / E116 (RI-S0734-24 → §8.194 C2)** · Verifier: supported (S0734 L1114 against ZI-09). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-074 · V-37 / E074 (RI-S0733-37 → RI-S0733-33)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-075 · V-37 / E075 (RI-S0733-37 → RI-S0733-30)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-076 · V-37 / E078 (RI-S0734-1 → RI-S0731-1)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-077 · V-37 / E080 (RI-S0734-2 → RI-S0731-3)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-078 · V-37 / E082 (RI-S0734-3 → RI-S0731-5)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-079 · V-37 / E093 (RI-S0734-10 → RI-S0731-12)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-080 · V-37 / E108 (RI-S0734-20 → RI-S0731-13)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-081 · V-37 / E114 (RI-S0734-23 → RI-S0731-9)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-082 · V-37 / E122 (RI-S0734-28 → RI-S0734-12)** · Verifier: supported (L595–646 against L1319). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-083 · V-37 / E123 (RI-S0734-28 → RI-S0735-9)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-084 · V-37 / E141 (RI-S0735-9 → RI-S0734-28)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-085 · V-37 / E136 (RI-S0735-7 → RI-S0733-33)** · Verifier: supported (S0735 L166 against S0733 L1366). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-086 · V-37 / E149 (RI-S0735-14 → RI-S0731-1)** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-087 · V-38 / E019 (RI-S0731-10 → CON-0156, reading b)** · Verifier: inconclusive as to which reading the source holds; the logic is valid under each reading. · Response: agreed. The entry already conditions the edge on reading (b). · Refs: S0731 L221–226. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-088 · V-38 / E023 (RI-S0731-13 → Ch. 1 A1)** · Verifier: inconclusive (standing or a homonym). · Response: agreed; the entry leaves it open. · Refs: S0731 L301–319. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-089 · V-38 / E024 (RI-S0731-13 → §8.191 C2)** · Verifier: inconclusive, the same question. · Response: agreed. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-090 · V-38 / E039 (RI-S0733-6 → §8.147 C1)** · Verifier: inconclusive (reduction, or necessary conditions). · Response: agreed; the entry leaves it open. · Refs: S0733 L273–286. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-091 · V-38 / E106 (RI-S0734-20 → §1.3)** · Verifier: inconclusive, the same homonym question as E023. · Response: agreed. · Disposition: kept, with reason. · Unresolved: yes.
+- **R-092 · V-39 / RI-S0731-11** · Verifier: supported (self-defeating under the strict reading). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-093 · V-39 / RI-S0733-5 against RI-S0733-20** · Verifier: supported (Zero-3 subsumed if a relationship is a dimension). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-094 · V-39 / RI-S0734-3** · Verifier: supported ("ideal/actual values" mixes the normative and the descriptive). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-095 · V-39 / RI-S0734-27 against RI-S0734-24** · Verifier: supported (Conflict a determination value at L1271, a Zero status at L1114). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-096 · V-39 / RI-S0735-7** · Verifier: supported. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-097 · V-39 / RI-S0735-11** · Verifier: supported (four levels, then "level 5"). · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-098 · V-39 / RI-S0734-9 (observer-identity consequence)** · Verifier: supported, conditional on "perhaps". · Response: none needed. · Disposition: kept. · Unresolved: no.
+
+### Formal validity, evidence and novelty (V-40 to V-45)
+
+- **R-099 · V-40 / RI-S0733-21, E057** · Verifier: partially verified. The book's step is valid under its reading; whether S0733's d is bound or free cannot be decided from the text. · Response: agreed; this is the open point the entry states. · Refs: S0733 L881–887; frozen §8.195 C3 (L60–66). · Disposition: kept, with reason. · Unresolved: yes.
+- **R-100 · V-41 / RI-S0735-3, E130** · Verifier: supported within scope. · Response: none needed. · Disposition: kept. · Unresolved: no.
+- **R-101 · V-42 / RI-S0733-28 (S*_t − K_t)** · Verifier: supported (a 4-tuple minus an 8-tuple is undefined; the source says "conceptually", L1159). · Response: none needed. I note the source's "conceptually" as its own hedge. · Refs: S0733 L1137–1167. · Disposition: kept. · Unresolved: no.
+- **R-102 · V-43 / RI-S0734-16** · Verifier: supported but trivial; S0734 does not itself assert that D* is infinite. · Response: agreed; the entry conditions it. · Disposition: kept. · Unresolved: no.
+- **R-103 · V-44 / EMP** · Verifier: no empirical claim, nothing to check. · Response: agreed. · Disposition: kept. · Unresolved: no.
+- **R-104 · V-45 / NOV** · Verifier: no new-candidate relation, so no NOV object; the four searches reproduce as reported. · Response: agreed; novelty stays unsearched. · Refs: section 0. · Disposition: kept. · Unresolved: yes (no logged novelty search exists for RI-S0733-13, -18, -30, RI-S0731-15).
+
+**Correction to the S0733 source record's count (adds, supersedes nothing above):** Part B departs from Part A in five places: RI-S0733-37 (i) and (ii), RI-S0733-38, RI-S0733-39 and RI-S0733-40.
+
+Closing line of this round (to be recounted by script; see below).
+
+**Errata to this section (append-only; the lines above stay as written):**
+- **R-105 · erratum to R-023 and R-042** · Verifier: — (my own error). · Response: R-023 says "edge E153 at R-052" and R-042 says "E153 (R-052)". E153 is recorded at **R-059**; R-052 answers E107. · Refs: R-059. · Disposition: corrected. · Unresolved: no.
+- **R-106 · erratum to R-030** · Verifier: — (completes V-15). · Response: CON-0237 is also tagged on **RI-S0731-9**, with the same homonym error, so the tag is removed there too. · Refs: CON-0237 row; RI-S0731-9 Concepts. · Disposition: corrected. · Unresolved: no.
+
+**New edge index (this round):** E151 (R-057) · E152 (R-058) · E153 (R-059) · E154 (R-007) · E155 (RI-S0731-18) · E156 (RI-S0731-19) · E157, E158 (RI-S0731-20) · E159 (RI-S0733-39) · E160, E161 (RI-S0733-40) · E062r2 (R-033, an added edge carrying the r-suffix of the edge it accompanies).
+
+Closing line of this round (counted by script over this section): 106 revision lines (R-001–R-106) · dispositions: corrected 40, kept 62, disagreement open 4 (R-016, R-040, R-041, R-047) · additions: 5 new entries (RI-S0731-18, -19, -20; RI-S0733-39, -40), 12 new edges (E151–E161, E062r2), 10 replacement edges (E026r1, E047r1, E055r1, E062r1, E076r1, E091r1, E092r1, E094r1, E119r1, E124r1), 8 revised content items (RI-S0731-2r1, RI-S0731-3r1, RI-S0733-3r1, RI-S0734-5r1, RI-S0734-9r1, RI-S0734-20r1, RI-S0734-28r1, B1r1), 3 edges withdrawn without replacement (E050, E096, E145) and 2 narrowed (E014, E049), concept tags removed on 9 entries and 1 annotated · 36 revision lines mark the matter unresolved (yes).
