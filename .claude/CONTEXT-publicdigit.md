@@ -32,7 +32,15 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-07, latest, Session A): **S-5 slice 5.6 (the Step 5 close-out) done (D-510); awaiting the review of Step 5 as a whole**
+## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 Step 5 ACCEPTED AND CLOSED (D-511); Steps 6–9 not authorised**
+- **Whole-step review (S5G-9):** ACCEPT WITH CONDITIONS (`7a70a9e1e`): no blocker, no major; the parts fit end to end.
+- **D-511, "Accept, correct, carry":** evidence 39 (worktree `b9fe033bf`, records only) corrects evidence 38 and names the carry-overs for the Step 6–8 plan:
+  - R53-7 → Step 6;
+  - R5X-7, R5X-9 → Step 7;
+  - R5X-1, -2, -5, -6, R53-5 and the unplanted plan faults → Step 8.
+- **Next:** the Principal's authority for the S-5 Steps 6–8 plan. Next free decision: D-512.
+
+## 📍 UPDATE (2026-12-07, Session A): **S-5 slice 5.6 (the Step 5 close-out) done (D-510); awaiting the review of Step 5 as a whole**
 - **Worktree `9a7367452`, evidence 38:** no code change.
 - **Regression by name:**
   - the Step 5 unit files all OK; Organisation unit 709/4270;

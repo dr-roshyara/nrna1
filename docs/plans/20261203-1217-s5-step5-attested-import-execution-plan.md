@@ -704,7 +704,7 @@ No R3 path. Reclassify if the paths change materially.
   - Organisation PG 234/981;
   - the full isolated suite 815 with exactly the 15 PBDIGIT-432 failures;
   - the fault audit across Step 5, including 8 plan faults planted now, all killed.
-- [ ] Step 5 as a whole: independent review (S5G-9), then the Principal's decision
+- [x] Step 5 as a whole: independent review ACCEPT WITH CONDITIONS (S5G-9, `7a70a9e1e`); evidence 39 (worktree `b9fe033bf`) corrects evidence 38 and names the Step 6–8 carry-overs (§B); **Step 5 ACCEPTED AND CLOSED (D-511)**
 - [ ] Slices 5.4–5.6: **NOT authorised** (each its own go)
 
 **Slice 5.1 implementation notes (2026-12-03; the approved text above is not rewritten):**
@@ -787,7 +787,7 @@ No architectural answer is taken from EKS.
 - **Size:** 5.3 is the largest slice: every mapping row, crash windows (a)–(d), the end and lock-loss rules, and the property tests. It stays one slice as §H approves, all at unit level with fakes.
 
 ## Next actions
-1. **Session A / the Principal:** the independent review of Step 5 as a whole (S5G-9; worktree `9a7367452`, evidence 28–38), then the Principal's decision on Step 5. S-5 Steps 6–9 are not authorised.
+1. **Step 5 is CLOSED (D-511).** This plan is complete. Next: the Principal's authority for a new plan for S-5 Steps 6–8. That plan must carry the evidence 39 §B carry-overs. S-5 Steps 6–9 are not authorised.
 
 ## M. Traceability of the independent review findings (S5R-1 … S5R-16)
 
