@@ -6,6 +6,12 @@ P3 both commissions marked DRAFT and not sent; the verifier's sequence has the i
 P4 the acceptance criteria table: every criterion of condition 3.5 (1-9) has a row with a threshold; raw counts required
 P5 no claim of perfect blindness; residual routes listed; the base-state difference reported as an open point for the Principal
 P6 the statement that no trial ran, no commission was sent, no pilot began and no hold was lifted
+Revision (instruction 2026-12-08T21:46:43Z):
+P7 both baselines compared: 20f32a948 and 6a8a08ff6, each with its check and manifest named; the choice left to the Principal
+P8 AC table has five columns (criterion, threshold, what is counted, how checked, if not met); AC3 has the four dispositions; AC5 the
+   five distinctions; the design signals marked provisional
+P9 the correction-history fields; the access audit's four categories
+P10 every outstanding approval gate listed
 Usage: python3 -I 03-methodology/checks/check_trial_8196_package.py"""
 import csv, json, pathlib, re, sys
 M = pathlib.Path(__file__).resolve().parent.parent; L = M.parent; REPO = L.parents[2]
@@ -20,11 +26,20 @@ for s in ("S0731", "S0733", "S0734", "S0735", "S0736"):
     n = sum(1 for _ in open(REPO / idx[s], encoding="utf-8"))
     if not re.search(rf"\| {s} \| `{re.escape(idx[s])}` \| {n} \|", t): p2.append(f"{s} row ({n} lines)")
 if "S0732" not in t: p2.append("S0732 gap")
-p3 = [s for s in ("DRAFT, not sent: Professor commission", "DRAFT, not sent: verifier commission", "INVENTORY.md", "sha256", "before the GE discloses") if s not in t]
+p3 = [s for s in ("DRAFT — NOT SENT: Professor commission", "DRAFT — NOT SENT: verifier commission", "INVENTORY.md", "sha256", "before the GE discloses") if s not in t]
 crit = (re.search(r"^## 9\. .*?(?=^## 10\. )", t, re.M | re.S) or [""])[0]
 p4 = [str(i) for i in range(1, 10) if not re.search(rf"^\| AC{i} \| .+ \| .+ \|", crit, re.M)] + ([] if "raw counts" in crit else ["raw counts"])
 p5 = [s for s in ("not perfectly blind", "Residual routes", "6a8a08ff6") if s not in t] + (["perfect-blindness claim"] if re.search(r"(fully|perfectly|completely) blind(?!ed comparison)", t.replace("not perfectly blind", "")) else [])
 p6 = [s for s in ("no trial has been executed", "no commission has been sent", "no pilot has begun", "no hold has been lifted") if s not in t]
-R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity")]
+p7 = [s for s in ("20f32a948", "6a8a08ff6", "check_frozen_copy.py", "check_frozen_copy_b.py", "COPY-MANIFEST-B.sha256", "The Principal decides") if s not in t]
+p8 = ([] if re.search(r"^\| # \| Criterion \| Threshold \| What is counted \| How it is checked \| If not met \|", crit, re.M) else ["columns"]) + [s for s in (
+      "not an assessable claim", "omission requiring correction", "retained as unresolved", "confirmed source-fidelity error",
+      "confirmed comparison error", "difference of interpretation", "insufficient evidence to decide", "unresolved disagreement", "provisional") if s not in crit]
+p9 = [s for s in ("finding identifier", "verifier conclusion", "Professor's response", "supporting source references", "resulting disposition",
+      "remains unresolved", "evidenced by the tool record", "prohibited accesses detected", "limitations of the available access record",
+      "suspected or confirmed breach") if s not in t]
+g = (re.search(r"^## 11\. .*", t, re.M | re.S) or [""])[0]
+p10 = [s for s in ("baseline", "criteria", "package", "Professor commission", "verifier commission") if s not in g]
+R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity"), ("P7", p7, "baselines"), ("P8", p8, "criteria"), ("P9", p9, "history, audit"), ("P10", p10, "gates")]
 for c, x, l in R: print(("PASS " if not x else "FAIL ") + c + " " + l + ("" if not x else f" ({x})"))
 fl = [c for c, x, _ in R if x]; print("\nall checks pass" if not fl else f"\n{len(fl)} failing"); sys.exit(1 if fl else 0)
