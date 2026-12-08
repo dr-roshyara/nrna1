@@ -27,7 +27,7 @@ for s in ("S0731", "S0733", "S0734", "S0735", "S0736"):
     if not re.search(rf"\| {s} \| `{re.escape(idx[s])}` \| {n} \|", t): p2.append(f"{s} row ({n} lines)")
 if "S0732" not in t: p2.append("S0732 gap")
 p3 = [s for s in ("DRAFT — NOT SENT: Professor commission", "DRAFT — NOT SENT: verifier commission", "INVENTORY.md", "sha256", "before the GE discloses") if s not in t]
-crit = (re.search(r"^## 9\. .*?(?=^## 10\. )", t, re.M | re.S) or [""])[0]
+crit = (re.search(r"^## 6\. .*?(?=^## 7\. )", t, re.M | re.S) or [""])[0]   # criteria in §6 after the revision of 21:46:43Z (were §9)
 p4 = [str(i) for i in range(1, 10) if not re.search(rf"^\| AC{i} \| .+ \| .+ \|", crit, re.M)] + ([] if "raw counts" in crit else ["raw counts"])
 p5 = [s for s in ("not perfectly blind", "Residual routes", "6a8a08ff6") if s not in t] + (["perfect-blindness claim"] if re.search(r"(fully|perfectly|completely) blind(?!ed comparison)", t.replace("not perfectly blind", "")) else [])
 p6 = [s for s in ("no trial has been executed", "no commission has been sent", "no pilot has begun", "no hold has been lifted") if s not in t]
