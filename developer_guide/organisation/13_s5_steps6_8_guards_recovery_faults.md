@@ -41,3 +41,39 @@ The older checks stay:
 
 ## Traceability (part 1)
 Plan Rev 2.1 §C.1 items 1–4, §D 6.1; parent plan §6.6, §8 (Boundary faults); D-455; D-513; D-514; evidence 40; PBDIGIT-433.
+
+# Part 2 — slice 6.2: a lost lock is recognised anywhere in the exception chain (R53-7)
+
+## Purpose
+**The lock-loss rule:** after a lost lock, no further state transition is attempted, because the run no longer owns its package.
+- `own()`, `external()` and `finish()` already apply it by classifying the **whole exception chain** (`FailureClassifier::classify`).
+- `execute()`'s outer catch matched `ImportLockLost` **by type** only. So a lost lock wrapped in another exception, e.g. by a driver, reached the generic catch, which attempted `end(failed, unexpected-exception)` without the lock.
+- Slice 6.2 makes the outer catch classify by the chain too.
+
+## Where it fits
+`app/Contexts/Organisation/Application/Import/ImportRowExecutor.php`, `execute()`, the generic `catch (\Throwable $e)`.
+
+## How it works
+```php
+} catch (\Throwable $e) {
+    // R53-7 (D-515): a lost lock anywhere in the chain (as own(), external() and finish() classify) → no end
+    if ($e === $handled || $this->classifier->classify($e) === FailureClass::LockLost) {
+        throw $e;
+    }
+    $fail(RunFailureReason::UnexpectedException, $e);
+}
+```
+- **The exception propagates unchanged:** the caller sees exactly what was thrown.
+- **The typed `catch (ImportLockLost $e)` above it stays.** `SqlStateFailureClassifier` looks for `ImportLockLost` anywhere in the chain first, so the two agree.
+
+## Testing
+`test_a_wrapped_lost_lock_propagates_unchanged_and_attempts_no_end_r53_7`:
+- **Set-up:** the S-4 double throws `new \RuntimeException('…', 0, new ImportLockLost(…))`.
+- **Asserts:** the same instance propagates, and `ends === []`.
+- **RED** on the old code: one `end(failed, unexpected-exception)`.
+
+## Pitfalls
+- **Classify, never `instanceof`, wherever the lock-loss rule applies.** A new catch in the executor must use `FailureClassifier`, or a wrapped lost lock will slip through it.
+
+## Traceability (part 2)
+Plan Rev 2.1 §C.1 item 5, §D 6.2; J-1 (D-513); D-515; R53-7 (the 5.3 review); evidence 39 §B; evidence 41; PBDIGIT-433.

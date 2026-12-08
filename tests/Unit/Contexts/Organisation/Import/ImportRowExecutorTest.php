@@ -496,6 +496,26 @@ final class ImportRowExecutorTest extends TestCase
         self::assertSame([], $this->runStore->ends, 'no transition after a lost lock');
     }
 
+    /**
+     * R53-7 (D-513 J-1, D-515): a lost lock WRAPPED in another exception is still a lost lock. `external()` classifies
+     * by the chain and rethrows it; the outer catch must classify by the chain too, so no `end` is attempted and the
+     * exception propagates unchanged.
+     */
+    public function test_a_wrapped_lost_lock_propagates_unchanged_and_attempts_no_end_r53_7(): void
+    {
+        $wrapped = new \RuntimeException('a driver wrapped the lost lock', 0, new ImportLockLost('lost under the driver (test double)'));
+        $this->recorder->script = ['r-001' => [$wrapped]];
+
+        try {
+            $this->exec();
+            self::fail('the wrapped lost lock must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($wrapped, $e, 'propagated unchanged, never wrapped into a run failure');
+        }
+
+        self::assertSame([], $this->runStore->ends, 'the lock-loss rule: no transition after a lost lock');
+    }
+
     public function test_a_non_transient_exception_fails_the_run_keeps_the_intent_and_propagates(): void
     {
         $crash = new \RuntimeException('S-4 blew up');

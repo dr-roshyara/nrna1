@@ -201,7 +201,8 @@ final class ImportRowExecutor
         } catch (ImportLockLost $e) {
             throw $e;
         } catch (\Throwable $e) {
-            if ($e === $handled) {
+            // R53-7 (D-515): a lost lock anywhere in the chain (as own(), external() and finish() classify) → no end
+            if ($e === $handled || $this->classifier->classify($e) === FailureClass::LockLost) {
                 throw $e;
             }
             $fail(RunFailureReason::UnexpectedException, $e);
