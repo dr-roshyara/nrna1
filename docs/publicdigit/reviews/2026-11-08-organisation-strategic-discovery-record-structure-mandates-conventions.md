@@ -3181,4 +3181,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-514 | **The Principal's GO for S-5 slice 6.1, the guards** (plan Rev 2.1 §C.1 items 1–4, §D 6.1; D-513). **Slice 6.1 ONLY is AUTHORISED**, test-only:<br>• G-INT, G-CTX, G-SQL and G-PR;<br>• edited `tests/Architecture/OrganisationImportCallerTest.php` and `tests/Architecture/OrganisationImportBoundaryTest.php`;<br>• each guard is proven by a planted fault on a temporary worktree, including the three Boundary faults (a Membership import in Organisation Domain, a second consumer of the recorder, the executor naming Identity).<br>**No production file.** If G-SQL fails on an existing file, that is a stop-and-report. Slice 6.2 and later need their own GO. | the Principal, 2026-12-08 ("GO for S-5 slice 6.1"); recorded by Session A |
 
-**Next free: D-515.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.312 Decision D-515 (S-5 slice 6.2 authorised)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-515 | **The Principal's GO for S-5 slice 6.2, R53-7** (plan Rev 2.1 §C.1 item 5, §D 6.2; J-1 (a), D-513). **Slice 6.2 ONLY is AUTHORISED**, test-first:<br>• edit `app/Contexts/Organisation/Application/Import/ImportRowExecutor.php`, the outer catch of `execute()` only: it classifies by the exception chain, so a wrapped `ImportLockLost` propagates with no `end` attempt;<br>• edit `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`.<br>No other production file. Then the independent review of Step 6 (slices 6.1 and 6.2; J-6). Slices 7.1 and later need their own GO. | the Principal, 2026-12-08 ("GO for S-5 slice 6.2"); recorded by Session A |
+
+**Next free: D-516.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
