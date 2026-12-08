@@ -190,6 +190,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
      - **(a) keep and pin:** a test pins the behaviour, and a plan note states the loss. A re-run reproduces the table failure and records it then.
      - **(b′) carry it in the exception:** `finish` wraps the end failure in an exception whose message names the table reason (production, Organisation only).
    - **Recommendation: (a).** The cause recurs deterministically on the re-run, and (b′) adds an exception path for a double failure that has no other consumer.
+   - **Plan note (J-5 (a), D-513; pinned in slice 8.1, D-522):** **known limitation:** when the `end` of a table-driven run failure throws and the one `end(failed, own-store-failure)` succeeds, the table reason is recorded neither on the run nor in the propagated exception. The re-run reproduces the table failure and records it then. Pinned by `ImportRowExecutorTest::test_a_table_failure_whose_end_throws_loses_the_table_reason_pinned_r5x_6` (evidence 48).
 4. **Planted-fault reconciliation (P678-4): every parent §8 planted fault**, each on scratch copies or a temporary worktree, never a repository edit, with full hashes:
 
    | Parent §8 planted fault | Status / where |
@@ -307,10 +308,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Slice 7.1 (PostgreSQL recovery, refusals, C2, R5X-7, personal data): D-518; worktree `ab3809d81`, evidence 44; 10/84; 8 planted faults killed (F71-7 after tightening the R5X-7 assertion: the trigger AND the FK protect the record); Organisation PG 244/1065.
 - [x] Slice 7.2 (PostgreSQL concurrency and isolation): D-519; worktree `9800e255c`, evidence 45; 4/39; 4 planted faults killed; Organisation PG 248/1104.
 - [x] Step 7: independent review ACCEPT WITH CONDITIONS (`e3a3cafcb`); D-520: accepted with conditions, PBDIGIT-444 opened; slice 7.3 (`1a7fb7a14`, evidence 46) verified with observations (`2ae8b7cd8`); D-521: wording corrected (`4950ff6f0`, evidence 47); **Step 7 CLOSED (D-521)**.
-- [ ] Slices 8.1 … 8.3, each with its own GO.
+- [x] Slice 8.1 (D-522): the executor's unit gaps, test-only (`0620853af`, evidence 48); 8 faults killed, incl. the Step 6 review's X2/X4; awaiting its review.
+- [ ] Slices 8.2 and 8.3, each with its own GO.
 
 ## L. Next actions
-1. **The Principal:** Step 7 is CLOSED (D-521). Next: the GO, or not, for slice 8.1 (unit gaps R5X-1, R5X-2, R53-5, R5X-6, R6-4).
+1. **Session A:** commission the independent review of slice 8.1 (`0620853af`, evidence 48). Then **the Principal's** decision, and the GO, or not, for slice 8.2 (R5X-5).
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.

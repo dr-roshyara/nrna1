@@ -32,7 +32,14 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 Step 7 CLOSED (D-521); slice 8.1 not authorised**
+## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 slice 8.1 done (D-522); under independent review**
+- **D-522:** GO for slice 8.1, test-only.
+- **Done (`0620853af`, evidence 48):** 7 executor unit tests for R5X-1, R5X-2 (×3), R53-5, R5X-6 (pinned limitation; plan note in §C.3 item 3) and R6-4.
+- **Faults:** 8 killed, incl. the Step 6 review's X2/X4.
+- **Regression:** 77/2774; Organisation unit 717/4296. No production change.
+- **Next:** the independent review of 8.1, then the Principal's decision and the GO, or not, for slice 8.2. Next free decision: D-523.
+
+## 📍 UPDATE (2026-12-08, Session A): **S-5 Step 7 CLOSED (D-521); slice 8.1 not authorised**
 - **Review:** Step 7 ACCEPT WITH CONDITIONS (`e3a3cafcb`).
 - **D-520:** test-only slice 7.3 (`1a7fb7a14`, evidence 46):
   - the later day observed;
