@@ -162,6 +162,14 @@ def render_markdown(document: Mapping[str, Any]) -> str:
     head = [f"- **Briefing ID:** `{document['briefing_id']}`",
             f"- **Repository commit:** `{document['head_commit']}`",
             f"- **Package sources:** {', '.join(f'`{s}`' for s in document['package_sources']) or 'none'}"]
+    if "resolution_commit" in document:   # EKS-118 G-3 slice 1 (EKS-ADR-G3-01 §4.3, §4.11)
+        state = (f"branch `{document['head_branch']}`" if document.get("head_state") == "branch"
+                 else "detached HEAD")
+        head.append(f"- **Resolution commit:** `{document['resolution_commit']}` ({state}); "
+                    "sources are read from this commit")
+        if document.get("dirty_inputs"):
+            head.append("- **Uncommitted inputs (reported, not used; the briefing reflects the committed "
+                        "snapshot):** " + ", ".join(f"`{d['path']}` ({d['kind']})" for d in document["dirty_inputs"]))
     if document["outcome"] == "refusal":
         lines = ["# Engineering Briefing: REFUSED", "", *head, "",
                  f"**Reason:** `{result['reason']}`", "", result["message"], "", "## Candidates", ""]

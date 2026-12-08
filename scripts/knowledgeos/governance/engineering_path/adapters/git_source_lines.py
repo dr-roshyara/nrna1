@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Callable
 
 from ..domain.briefing import SourceLines, VerificationUnavailable
+from .git_snapshot import git_env
 
 _HEX_ID = re.compile(r"[0-9a-fA-F]{4,64}")
 
@@ -49,7 +50,8 @@ def git_source_lines(repo_root: Path, run: Callable[..., subprocess.CompletedPro
 
     def git(*args: str) -> subprocess.CompletedProcess:
         try:
-            return run(["git", "-C", root, *args], capture_output=True, timeout=30)
+            # EKS-118 G-3 slice 1 (EKS-ADR-G3-01 §4.3 item 3): no inherited GIT_*, replacement off
+            return run(["git", "-C", root, *args], capture_output=True, timeout=30, env=git_env())
         except (OSError, subprocess.SubprocessError) as exc:
             raise VerificationUnavailable(f"git could not be run to verify extracts: {exc}") from exc
 

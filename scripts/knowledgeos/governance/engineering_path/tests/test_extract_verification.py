@@ -25,6 +25,7 @@ from pathlib import Path
 
 import pytest
 
+from .snapshot_double import WorkingTreeSnapshot
 from .test_briefing import CONTEXTS, PILOT, SCHEMA, REPO, _item, _package, _req
 
 # Stage A (RED) marked the tests that need EKS-110 code strict xfail; stage B removed the marker.
@@ -355,7 +356,7 @@ def _cli(tmp_path, monkeypatch, capsys, source_lines):
     from ..adapters.cli import main
     from .test_cli_briefing import PACKAGE, SCHEMA as CLI_SCHEMA
     monkeypatch.setattr(briefing_cli, "_source_lines", lambda root: source_lines)
-    monkeypatch.setattr(briefing_cli, "_head_commit", lambda root: "h" * 40)
+    monkeypatch.setattr(briefing_cli, "_snapshot", lambda root: WorkingTreeSnapshot(root, "h" * 40))  # G-3 slice 1
     (tmp_path / "contexts.yaml").write_text(CLI_SCHEMA, encoding="utf-8")
     (tmp_path / "package.yaml").write_text(PACKAGE, encoding="utf-8")
     obs = tmp_path / "obs.jsonl"
@@ -394,12 +395,14 @@ def _cli_real(tmp_path, monkeypatch, capsys, package_text, root):
     from ..adapters import briefing_cli
     from ..adapters.cli import main
     from .test_cli_briefing import SCHEMA as CLI_SCHEMA
-    monkeypatch.setattr(briefing_cli, "_head_commit", lambda r: "h" * 40)
-    (tmp_path / "contexts.yaml").write_text(CLI_SCHEMA, encoding="utf-8")
-    (tmp_path / "package.yaml").write_text(package_text, encoding="utf-8")
+    # G-3 slice 1: schema and package are served by a snapshot double from the root's working
+    # tree; the verbatim check below still runs the REAL git adapter against `root`
+    monkeypatch.setattr(briefing_cli, "_snapshot", lambda r: WorkingTreeSnapshot(r, "h" * 40))
+    (root / "contexts.yaml").write_text(CLI_SCHEMA, encoding="utf-8")
+    (root / "package.yaml").write_text(package_text, encoding="utf-8")
     obs = tmp_path / "obs.jsonl"
-    rc = main(["briefing", "--schema", str(tmp_path / "contexts.yaml"), "--repo-root", str(root),
-               "--package", str(tmp_path / "package.yaml"), "--observations", str(obs), "--context", "alpha"])
+    rc = main(["briefing", "--schema", str(root / "contexts.yaml"), "--repo-root", str(root),
+               "--package", str(root / "package.yaml"), "--observations", str(obs), "--context", "alpha"])
     out = capsys.readouterr()
     lines = obs.read_text(encoding="utf-8").splitlines() if obs.exists() else []
     return rc, out.out, out.err, [json.loads(x) for x in lines]

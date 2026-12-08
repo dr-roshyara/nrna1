@@ -22,6 +22,7 @@ import json
 import pytest
 
 from knowledgeos.governance.engineering_path.adapters.cli import main
+from knowledgeos.governance.engineering_path.tests.snapshot_double import WorkingTreeSnapshot
 
 # Stage A (RED, c96e117d0) committed these tests under a module-wide strict xfail;
 # stage B removed the marker once the command made all of them pass.
@@ -90,7 +91,8 @@ def _strict_loads(text):
 def env(tmp_path, monkeypatch):
     from knowledgeos.governance.engineering_path.adapters import briefing_cli
     monkeypatch.setattr(briefing_cli, "_new_id", lambda: FIXED_ID)
-    monkeypatch.setattr(briefing_cli, "_head_commit", lambda root: FIXED_HEAD)
+    # EKS-118 G-3 slice 1: sources come from a snapshot; this double serves env's files at FIXED_HEAD
+    monkeypatch.setattr(briefing_cli, "_snapshot", lambda root: WorkingTreeSnapshot(root, FIXED_HEAD))
     monkeypatch.setattr(briefing_cli, "_now", lambda: FIXED_NOW)
     # EKS-110: the synthetic package's one clause is verbatim at its cited line (the check
     # itself is tested in test_extract_verification.py); every other line is absent
@@ -636,6 +638,9 @@ def _git_cited(env, package=PACKAGE):
     git("commit", "-q", "-m", "record")
     head = git("rev-parse", "HEAD")
     (env / "package.yaml").write_text(package.replace("commit: 'abc1234'", f"commit: '{head}'"), encoding="utf-8")
+    # EKS-118 G-3 slice 1: the command reads schema and package from the resolution commit
+    git("add", "contexts.yaml", "package.yaml")
+    git("commit", "-q", "-m", "schema and package")
 
 
 def _subprocess_run(env, *extra, stdout=None, preexec_fn=None):
@@ -651,6 +656,7 @@ def _subprocess_run(env, *extra, stdout=None, preexec_fn=None):
 
 @needs_dev_full
 def test_small_refusal_to_a_full_disk_exits_2_and_records_output_failed(env):
+    _git_cited(env)   # EKS-118 G-3 slice 1: without a resolution commit the boundary error (exit 2) comes first
     with open("/dev/full", "w") as full:
         proc = _subprocess_run(env, "--path", "src/Gamma/X.php", stdout=full)
     assert proc.returncode == 2, proc.stderr          # not 120 from a second shutdown flush
@@ -1068,9 +1074,17 @@ def test_f2_supplied_line_is_exact_with_order_and_by_reference(capsys, env):
 def test_f2_json_is_byte_identical_to_the_pre_eks117_output(capsys, env):
     # Golden produced by the pre-EKS-117 adapter (c87e59030^) for this exact input.
     # Normalisation, documented: the per-run temporary path of the package file -> <ENV>.
+    # EKS-118 G-3 slice 1 (EKS-ADR-G3-01 §4.7.1) adds exactly four envelope keys; with them
+    # removed, the output is still byte-identical (the result itself is unchanged).
+    from knowledgeos.governance.engineering_path.adapters.briefing_output import dumps_strict
     rc, out, _ = run(capsys, env, "--context", "alpha")
     assert rc == 0
-    assert out.replace(str(env), "<ENV>") == _PRE_EKS117_JSON
+    document = _strict_loads(out)
+    added = {k: document.pop(k) for k in ("resolution_commit", "head_state", "head_branch", "dirty_inputs")}
+    assert added == {"resolution_commit": FIXED_HEAD, "head_state": "branch", "head_branch": "main",
+                     "dirty_inputs": []}
+    rendered = dumps_strict(document)
+    assert (rendered if rendered.endswith("\n") else rendered + "\n").replace(str(env), "<ENV>") == _PRE_EKS117_JSON
 
 
 # Pre-EKS-117 JSON for the synthetic PACKAGE (generated from c87e59030^ by the EKS-117 correction round).

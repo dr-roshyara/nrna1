@@ -58,8 +58,9 @@ from typing import Any
 from ..application.briefing import prepare_briefing
 from ..domain.briefing import Briefing, Refusal, ScopeRequest, SourceLines, VerificationUnavailable
 from .briefing_output import dumps_strict, render_markdown, to_strict_json_value
+from .git_snapshot import Snapshot, SnapshotUnavailable, resolve_snapshot
 from .git_source_lines import git_source_lines
-from .package_files import context_map_loader, package_loader
+from .package_files import snapshot_context_map_loader, snapshot_package_loader
 from .repository_paths import PathRefused, to_repository_relative
 
 OBSERVATION_SCHEMA = "eks.briefing.observation/v2"   # v2 (EKS-92): explicit `event`; `delivered` -> `contained`
@@ -81,13 +82,34 @@ def _source_lines(repo_root: Path) -> SourceLines:
     return git_source_lines(repo_root)
 
 
-def _head_commit(repo_root: Path) -> str:
+def _snapshot(repo_root: Path) -> Snapshot:
+    """EKS-118 G-3 slice 1: HEAD resolved ONCE, before any source is read (the resolution
+    commit); package and schema are read from it, never from the working tree."""
+    return resolve_snapshot(repo_root)
+
+
+def _pinned_source(raw: str, repo_root: Path) -> tuple[str | None, str]:
+    """A source path as given (relative to the working directory, or absolute) -> its
+    repository-relative path, or None when it lies outside the repository and cannot be
+    pinned; plus the name used in messages (outside: a pseudonym, never the local path)."""
+    absolute = raw if raw.startswith("/") else os.path.join(os.getcwd(), raw)
     try:
-        out = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"],
-                             capture_output=True, text=True, timeout=10, check=True)
-        return out.stdout.strip() or "unknown"
-    except (OSError, subprocess.SubprocessError):
-        return "unknown"
+        rel = to_repository_relative(absolute, repo_root)
+        return rel, rel
+    except PathRefused:
+        return None, _pseudonym("outside-repository", absolute)
+
+
+def _dirty_inputs(snapshot: Snapshot, cited: list[tuple[str | None, str]]) -> list[dict[str, str]]:
+    """Uncommitted change of a cited input: REPORTED, never used (ADR §4.11)."""
+    found: list[dict[str, str]] = []
+    for rel, _ in cited:
+        if rel is None or any(d["path"] == rel for d in found):
+            continue
+        kind = snapshot.change(rel)
+        if kind:
+            found.append({"path": rel, "kind": kind})
+    return found
 
 
 # --- parser -------------------------------------------------------------------------
@@ -103,7 +125,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("--task", default="", help="the task description (carried, never interpreted)")
     b.add_argument("--format", choices=("json", "markdown"), default="json")
     b.add_argument("--repo-root", type=Path, default=Path.cwd(),
-                   help="absolute paths are made relative to this root (default: the current directory)")
+                   help="the repository: its HEAD is the resolution commit the schema and packages are read "
+                        "from; absolute paths are made relative to it (default: the current directory)")
 
 
 # --- request -----------------------------------------------------------------------
@@ -234,11 +257,21 @@ def run(args: argparse.Namespace) -> int:
               "(no briefing, no observation)", file=sys.stderr)
         return 2
     try:
+        snapshot = _snapshot(args.repo_root)   # FIRST: no source is read before the commit is fixed
+    except SnapshotUnavailable as exc:
+        print(f"error: no resolution commit ({exc}); boundary error, no briefing, no observation",
+              file=sys.stderr)
+        return 2
+    try:
         request = _build_request(args)
         sources = [str(p) for p in args.package]
+        schema = _pinned_source(str(args.schema), args.repo_root)
+        packages = [_pinned_source(s, args.repo_root) for s in sources]
+        dirty = _dirty_inputs(snapshot, [schema, *packages])
         try:
-            result = prepare_briefing(request, context_map_loader(args.schema),
-                                      package_loader([Path(p) for p in sources]),
+            result = prepare_briefing(request,
+                                      snapshot_context_map_loader(snapshot.read, snapshot.commit, *schema),
+                                      snapshot_package_loader(snapshot.read, snapshot.commit, packages),
                                       source_lines=_source_lines(args.repo_root))
         except VerificationUnavailable as exc:   # EKS-110: never a briefing with an unverified quote
             print(f"error: extracts could not be verified ({exc}); boundary error, no briefing, no observation",
@@ -248,10 +281,14 @@ def run(args: argparse.Namespace) -> int:
             print("error: input is too deeply nested to process (boundary error; no briefing, no observation)",
                   file=sys.stderr)
             return 2
-        briefing_id, head, now = _new_id(), _head_commit(args.repo_root), _now()
+        briefing_id, head, now = _new_id(), snapshot.commit, _now()
         envelope = {
             "briefing_id": briefing_id,
-            "head_commit": head,
+            "head_commit": head,                 # = resolution_commit (EKS-ADR-G3-01 §4.7.1)
+            "resolution_commit": snapshot.commit,
+            "head_state": snapshot.head_state,
+            "head_branch": snapshot.head_branch,
+            "dirty_inputs": dirty,
             "generated_at": now,
             "outcome": "refusal" if isinstance(result, Refusal) else "briefing",
             "package_sources": sources,
