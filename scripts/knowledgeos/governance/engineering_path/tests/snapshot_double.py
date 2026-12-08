@@ -24,3 +24,26 @@ class WorkingTreeSnapshot:
 
     def change(self, path: str) -> Optional[str]:
         return None
+
+    # --- identity facts (slice 2): fixed, so the older tests' output stays deterministic ---
+
+    def blob(self, path: str, commit: Optional[str] = None) -> Optional[str]:
+        return "b" * 40 if commit is None and self.read(path) is not None else None
+
+    def working_blobs(self, files) -> list:
+        return [None for _ in files]
+
+    def resolve_commit(self, cited: str) -> Optional[str]:
+        return None
+
+    def history_fingerprint(self) -> list:
+        return ["r" * 40]
+
+    def shallow(self) -> bool:
+        return False
+
+    def grafts_present(self) -> bool:
+        return False
+
+    def git_version(self) -> str:
+        return "git version (test double)"

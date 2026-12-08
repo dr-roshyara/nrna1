@@ -170,6 +170,13 @@ def render_markdown(document: Mapping[str, Any]) -> str:
         if document.get("dirty_inputs"):
             head.append("- **Uncommitted inputs (reported, not used; the briefing reflects the committed "
                         "snapshot):** " + ", ".join(f"`{d['path']}` ({d['kind']})" for d in document["dirty_inputs"]))
+    rep = document.get("reproducibility")
+    if rep:   # EKS-118 G-3 slice 2 (EKS-ADR-G3-01 §4.10)
+        head.append(f"- **Execution:** {rep['execution']} ({rep['use']})"
+                    + (": " + "; ".join(rep["incomplete"]) if rep["incomplete"] else ""))
+        head.append(f"- **Source snapshot reproducible:** {'yes' if rep['source_snapshot_reproducible'] else 'no'}")
+    for d in document.get("package_drift") or []:   # §4.3 item 4: reported, never reconciled
+        head.append(f"- **Package drift:** `{d['path']}`: {d['state']}")
     if document["outcome"] == "refusal":
         lines = ["# Engineering Briefing: REFUSED", "", *head, "",
                  f"**Reason:** `{result['reason']}`", "", result["message"], "", "## Candidates", ""]

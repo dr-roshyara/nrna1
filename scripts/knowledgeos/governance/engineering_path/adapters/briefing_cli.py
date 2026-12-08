@@ -58,9 +58,11 @@ from typing import Any
 from ..application.briefing import prepare_briefing
 from ..domain.briefing import Briefing, Refusal, ScopeRequest, SourceLines, VerificationUnavailable
 from .briefing_output import dumps_strict, render_markdown, to_strict_json_value
+from . import execution_identity as ei
+from ..domain.briefing import SourceError
 from .git_snapshot import Snapshot, SnapshotUnavailable, resolve_snapshot
 from .git_source_lines import git_source_lines
-from .package_files import snapshot_context_map_loader, snapshot_package_loader
+from .package_files import parse_package_bytes, snapshot_context_map_loader, snapshot_package_loader
 from .repository_paths import PathRefused, to_repository_relative
 
 OBSERVATION_SCHEMA = "eks.briefing.observation/v2"   # v2 (EKS-92): explicit `event`; `delivered` -> `contained`
@@ -98,6 +100,68 @@ def _pinned_source(raw: str, repo_root: Path) -> tuple[str | None, str]:
         return rel, rel
     except PathRefused:
         return None, _pseudonym("outside-repository", absolute)
+
+
+def _tool_files() -> tuple[Path | None, list[Path]]:
+    """EKS-118 G-3 slice 2: the executed entry point (the `__main__` file, e.g. eks_path.py) and
+    every imported module of the tool's own package (test modules excluded), as real paths."""
+    main_file = getattr(sys.modules.get("__main__"), "__file__", None)
+    entry = Path(main_file).resolve() if main_file else None
+    modules = []
+    for name, module in list(sys.modules.items()):
+        file = getattr(module, "__file__", None)
+        if file and (name == _OWN_PACKAGE or name.startswith(_OWN_PACKAGE + ".")) and ".tests" not in name:
+            modules.append(Path(file).resolve())
+    return entry, sorted(set(modules) - ({entry} if entry else set()))
+
+
+_OWN_PACKAGE = __name__.split(".")[0]   # "knowledgeos"
+
+
+def _relative_or_none(file: Path, repo_root: Path) -> str | None:
+    try:
+        return to_repository_relative(str(file), repo_root)
+    except PathRefused:
+        return None
+
+
+def _reviewed_at(snapshot: Snapshot, rel: str | None) -> str | None:
+    raw = snapshot.read(rel) if rel is not None else None
+    if raw is None:
+        return None
+    try:
+        data = parse_package_bytes(raw, rel)
+    except SourceError:
+        return None
+    value = data.get("reviewed_at_commit") if isinstance(data, dict) else None
+    return None if value is None else str(value)
+
+
+def _identity(args: argparse.Namespace, snapshot: Snapshot, request: ScopeRequest,
+              schema: tuple[str | None, str], packages: list[tuple[str | None, str]]
+              ) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
+    """EKS-118 G-3 slice 2 (EKS-ADR-G3-01 §4.10, §4.3): what produced this briefing."""
+    root = args.repo_root
+    entry, modules = _tool_files()
+    tool_paths = ([entry] if entry else []) + list(modules)
+    arguments = {
+        "schema": schema[1], "packages": [shown for _, shown in packages],
+        "contexts": list(request.contexts), "paths": [_observed_path(p, root) for p in request.paths],
+        "refs": list(request.refs),
+        "task_text_sha256": hashlib.sha256(request.task_text.encode("utf-8")).hexdigest(),
+        "task_text_length": len(request.task_text), "format": args.format,
+        "observations": _observed_path(str(args.observations), root)}
+    identities = {
+        "source_snapshot": ei.source_identity(snapshot, [("schema", *schema)] + [("package", *p) for p in packages]),
+        "tool": ei.tool_identity(snapshot, entry, modules, lambda f: _relative_or_none(f, root),
+                                 lambda raw: _pseudonym("outside-repository", raw)),
+        "dependency": ei.dependency_identity(tool_paths, _OWN_PACKAGE),
+        "runtime": ei.runtime_identity(snapshot),
+        "configuration": ei.configuration_identity(arguments, getattr(sys.stdout, "encoding", None)),
+    }
+    identities, reproducibility = ei.finish(identities)
+    drift = ei.package_drift(snapshot, [(rel, shown, _reviewed_at(snapshot, rel)) for rel, shown in packages])
+    return identities, reproducibility, drift
 
 
 def _dirty_inputs(snapshot: Snapshot, cited: list[tuple[str | None, str]]) -> list[dict[str, str]]:
@@ -281,6 +345,7 @@ def run(args: argparse.Namespace) -> int:
             print("error: input is too deeply nested to process (boundary error; no briefing, no observation)",
                   file=sys.stderr)
             return 2
+        identities, reproducibility, drift = _identity(args, snapshot, request, schema, packages)
         briefing_id, head, now = _new_id(), snapshot.commit, _now()
         envelope = {
             "briefing_id": briefing_id,
@@ -289,6 +354,9 @@ def run(args: argparse.Namespace) -> int:
             "head_state": snapshot.head_state,
             "head_branch": snapshot.head_branch,
             "dirty_inputs": dirty,
+            "execution_identity": identities,    # slice 2 (EKS-ADR-G3-01 §4.10)
+            "reproducibility": reproducibility,
+            "package_drift": drift,              # §4.3 item 4: reported, never reconciled
             "generated_at": now,
             "outcome": "refusal" if isinstance(result, Refusal) else "briefing",
             "package_sources": sources,

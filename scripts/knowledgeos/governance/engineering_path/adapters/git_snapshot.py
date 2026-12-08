@@ -18,11 +18,14 @@ would redirect it), with GIT_OPTIONAL_LOCKS=0 and with object replacement disabl
 (GIT_NO_REPLACE_OBJECTS=1): a commit id fixes its content only if `git replace` cannot
 alter what git returns. Read-only: nothing here writes to the repository.
 
-NOT HERE (slice 2): blob ids, history fingerprint, shallow/grafts flags, package drift.
+IDENTITY FACTS (slice 2): blob ids at a commit, working-tree blob ids (`hash-object`, never
+`-w`), the history fingerprint (metadata, NOT a repository identity), shallow and grafts
+flags, the Git version, and resolving a cited commit id. Still read-only.
 """
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -72,6 +75,52 @@ class Snapshot:
             return None if file.read_bytes() == committed else "modified"
         except OSError:
             return "modified"
+
+    # --- identity facts (EKS-118 G-3 slice 2; EKS-ADR-G3-01 §4.3 items 4-6, §4.10) -----------
+
+    def blob(self, path: str, commit: Optional[str] = None) -> Optional[str]:
+        """The blob id of `path` (relative to repo_root) at `commit` (default: the resolution
+        commit), or None when it is not there."""
+        if not path or path.startswith("-") or "\0" in path:
+            return None
+        out = self._git("rev-parse", "--verify", "--quiet", f"{commit or self.commit}:./{path}")
+        if out.returncode != 0:
+            return None
+        return out.stdout.decode("ascii", "replace").strip() or None
+
+    def working_blobs(self, files: list[Path]) -> list[Optional[str]]:
+        """Blob ids the working-tree files WOULD have (`git hash-object`, never `-w`)."""
+        present = [f for f in files if f.is_file()]
+        ids: dict[Path, str] = {}
+        if present:
+            out = self._git("hash-object", "--", *[str(f) for f in present])
+            if out.returncode == 0:
+                ids = dict(zip(present, out.stdout.decode("ascii", "replace").split()))
+        return [ids.get(f) for f in files]
+
+    def resolve_commit(self, cited: str) -> Optional[str]:
+        """A cited hexadecimal commit id -> its full id, or None (same rule as the verbatim check)."""
+        if not re.fullmatch(r"[0-9a-fA-F]{4,64}", cited):
+            return None
+        out = self._git("rev-parse", "--verify", "--quiet", "--end-of-options", f"{cited}^{{commit}}")
+        full = out.stdout.decode("ascii", "replace").strip() if out.returncode == 0 else ""
+        return full if full and full.lower().startswith(cited.lower()) else None
+
+    def history_fingerprint(self) -> list[str]:
+        out = self._git("rev-list", "--max-parents=0", self.commit)
+        return sorted(out.stdout.decode("ascii", "replace").split()) if out.returncode == 0 else []
+
+    def shallow(self) -> bool:
+        out = self._git("rev-parse", "--is-shallow-repository")
+        return out.returncode != 0 or out.stdout.strip() != b"false"
+
+    def grafts_present(self) -> bool:
+        out = self._git("rev-parse", "--path-format=absolute", "--git-path", "info/grafts")
+        return out.returncode == 0 and Path(out.stdout.decode("utf-8", "surrogateescape").strip()).exists()
+
+    def git_version(self) -> str:
+        out = self._git("--version")
+        return out.stdout.decode("utf-8", "replace").strip() if out.returncode == 0 else ""
 
 
 def _call(run: Runner, root: Path, *args: str) -> subprocess.CompletedProcess:

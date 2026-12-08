@@ -1,5 +1,11 @@
 <!-- Archived on 2026-09-28: entries dated 2026-08-30 and earlier moved to CONTEXT-ARCHIVE-2026-07-08.md, split losslessly (byte-for-byte verified) from the original CONTEXT.md. Active/current entries (2026-09 onward) remain here. This file is overwhelmingly KnowledgeOS content (checked directly: 0 purely-PublicDigit blocks in this active period). PublicDigit-specific engineering notes now go in the separate CONTEXT-publicdigit.md (started empty 2026-09-28) -- neither that file nor CONTEXT-ARCHIVE-2026-07-08.md is wired into any hook/settings.json reference the way this file is, so they won't surface automatically; this note is what makes them discoverable. -->
 
+## 📍 UPDATE (2026-12-09, EKS session, EKS-118 G-3): **ADR EKS-ADR-G3-01 ACCEPTED; slices 1 (`109b39491`) and 2 implemented; STOP for the Principal's review before slice 3** (CURRENT for this lane)
+
+- Accepted ADR: `docs/eks/evaluation/20261209-0023-eks-118-g3-adr-eks-adr-g3-01-accepted.md`; decisions and GO: G-3 decision record §10.
+- Slice 1 pinned sources; slice 2 execution identity (every briefing `NOT_REPRODUCIBLE` until a dependency lock and PKS contract/scope-rule fields exist). Guides `developer_guide/eks_briefing/06`, `07`.
+- **Next:** the Principal reviews slice 2, then decides slice 3's scope: (a) N-3 disclosure text and placement only (recommended) or (b) with the classification that makes unattested items restricted (empties current briefings). Not pushed.
+
 ## 📍 UPDATE (2026-12-05 18:17:21Z, KnowledgeOS manual theory, GE nrna1-bf): **Q3 decided: X-1 and X-7 continue; reading resumes at S0755 under Rulebook v1.7** (CURRENT for this lane)
 
 - Settlement `eaad144c9` confirmed against HEAD; X-7 measurement sheet `03-methodology/MEASUREMENT-SHEET-X7-S0724-S0754-20261205.md` (`e218ce62a`); decision `5c908daf4`; GE handover `03-methodology/GE-HANDOVER-20261205-S0724-S0754.md`.

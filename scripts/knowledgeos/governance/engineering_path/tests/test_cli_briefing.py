@@ -1074,7 +1074,7 @@ def test_f2_supplied_line_is_exact_with_order_and_by_reference(capsys, env):
 def test_f2_json_is_byte_identical_to_the_pre_eks117_output(capsys, env):
     # Golden produced by the pre-EKS-117 adapter (c87e59030^) for this exact input.
     # Normalisation, documented: the per-run temporary path of the package file -> <ENV>.
-    # EKS-118 G-3 slice 1 (EKS-ADR-G3-01 §4.7.1) adds exactly four envelope keys; with them
+    # EKS-118 G-3 slices 1 and 2 (EKS-ADR-G3-01 §4.7.1) add envelope keys only; with them
     # removed, the output is still byte-identical (the result itself is unchanged).
     from knowledgeos.governance.engineering_path.adapters.briefing_output import dumps_strict
     rc, out, _ = run(capsys, env, "--context", "alpha")
@@ -1083,6 +1083,8 @@ def test_f2_json_is_byte_identical_to_the_pre_eks117_output(capsys, env):
     added = {k: document.pop(k) for k in ("resolution_commit", "head_state", "head_branch", "dirty_inputs")}
     assert added == {"resolution_commit": FIXED_HEAD, "head_state": "branch", "head_branch": "main",
                      "dirty_inputs": []}
+    slice2 = {k: document.pop(k) for k in ("execution_identity", "reproducibility", "package_drift")}
+    assert slice2["reproducibility"]["execution"] == "NOT_REPRODUCIBLE"
     rendered = dumps_strict(document)
     assert (rendered if rendered.endswith("\n") else rendered + "\n").replace(str(env), "<ENV>") == _PRE_EKS117_JSON
 
