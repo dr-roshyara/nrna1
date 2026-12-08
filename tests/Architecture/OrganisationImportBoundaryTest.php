@@ -109,4 +109,225 @@ final class OrganisationImportBoundaryTest extends TestCase
         $this->assertNotNull($code, 'the executor exists');
         $this->assertDoesNotMatchRegularExpression('/App\\\\Contexts\\\\(Identity|Membership|Governance)\\\\/', $code);
     }
+
+    // ---- S-5 Steps 6–8 plan Rev 2.1 §C.1 items 2–4 (D-513, D-514; parent §6.6) --------------------------------------
+
+    /** The only `App\` types outside Organisation that Organisation Domain and Application may name (G-CTX). */
+    private const SHARED_ALLOWED = ['App\Contexts\Shared\Domain\ValueObjects\TenantId', 'App\Contexts\Shared\Domain\ValueObjects\ActorId'];
+
+    /**
+     * Every `App\…` name a PHP source references, fully resolved: qualified and fully-qualified names, and group `use`
+     * (`use App\Contexts\{Membership\X, Y}` gives `App\Contexts\Membership\X` and `App\Contexts\Y`). Comments are ignored.
+     *
+     * @return list<string>
+     */
+    private static function appNames(string $source): array
+    {
+        $tokens = array_values(array_filter(token_get_all($source), static fn ($t): bool => !is_array($t) || !in_array($t[0], [T_WHITESPACE, T_COMMENT, T_DOC_COMMENT], true)));
+        $names = [];
+        for ($i = 0, $n = count($tokens); $i < $n; $i++) {
+            $t = $tokens[$i];
+            if (!is_array($t) || !in_array($t[0], [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED], true)) {
+                continue;
+            }
+            $prefix = ltrim($t[1], '\\');
+            if (($tokens[$i + 1][0] ?? null) === T_NS_SEPARATOR && ($tokens[$i + 2] ?? null) === '{') {   // group use
+                for ($j = $i + 3; $j < $n && $tokens[$j] !== '}'; $j++) {
+                    if (is_array($tokens[$j]) && in_array($tokens[$j][0], [T_STRING, T_NAME_QUALIFIED], true)
+                        && !(is_array($tokens[$j - 1]) && $tokens[$j - 1][0] === T_AS)) {
+                        $names[] = $prefix . '\\' . $tokens[$j][1];
+                    }
+                }
+                $i = $j;
+                continue;
+            }
+            $names[] = $prefix;
+        }
+
+        return array_values(array_filter($names, static fn (string $name): bool => str_starts_with($name, 'App\\')));
+    }
+
+    /** @return list<string> the names in $source that G-CTX forbids */
+    private static function foreignNames(string $source): array
+    {
+        return array_values(array_filter(self::appNames($source), static fn (string $name): bool =>
+            !str_starts_with($name, 'App\Contexts\Organisation\\') && $name !== 'App\Contexts\Organisation'
+            && !in_array($name, self::SHARED_ALLOWED, true)));
+    }
+
+    /** @return list<array{string, list<string>}> */
+    public static function foreignSamples(): array
+    {
+        return [
+            ["<?php use App\\Contexts\\Membership\\Domain\\Organisational\\MemberId;", ['App\Contexts\Membership\Domain\Organisational\MemberId']],
+            ["<?php use App\\Contexts\\{Membership\\Domain\\X, Identity\\Y};", ['App\Contexts\Membership\Domain\X', 'App\Contexts\Identity\Y']],
+            ["<?php use App\\Contexts\\Organisation\\{Domain\\A, Application\\B};", []],
+            ["<?php \$u = \\App\\Models\\User::find(1);", ['App\Models\User']],
+            ["<?php use App\\Contexts\\Shared\\Domain\\ValueObjects\\{TenantId, ActorId};", []],
+            ["<?php use App\\Contexts\\Shared\\Domain\\ValueObjects\\TenantId;", []],
+            ["<?php use App\\Contexts\\Shared\\Other\\Thing;", ['App\Contexts\Shared\Other\Thing']],
+            ["<?php namespace App\\Contexts\\Organisation\\Domain\\Import; use Ramsey\\Uuid\\Uuid;", []],
+            ["<?php // use App\\Contexts\\Membership\\X;\n", []],
+        ];
+    }
+
+    /** @param list<string> $expected */
+    #[\PHPUnit\Framework\Attributes\DataProvider('foreignSamples')]
+    public function test_the_foreign_name_scanner_finds_what_it_must_and_nothing_else(string $source, array $expected): void
+    {
+        $this->assertSame($expected, self::foreignNames($source));
+    }
+
+    /**
+     * G-CTX (parent §6.6: "Organisation Domain and Application import no other context"): every Organisation Domain and
+     * Application file names no `App\` type outside Organisation, except `TenantId` and `ActorId`. Group `use` is resolved.
+     * Vendor names (`Ramsey\Uuid`) are not `App\` and are allowed. Does NOT verify names built in strings or reflection.
+     */
+    public function test_organisation_domain_and_application_name_no_other_context(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $offenders = [];
+        foreach (['Domain', 'Application'] as $layer) {
+            foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/app/Contexts/Organisation/$layer", \FilesystemIterator::SKIP_DOTS)) as $file) {
+                if ($file->getExtension() !== 'php') {
+                    continue;
+                }
+                foreach (self::foreignNames((string) file_get_contents($file->getPathname())) as $name) {
+                    $offenders[] = substr($file->getPathname(), strlen($root) + 1) . ' → ' . $name;
+                }
+            }
+        }
+
+        $this->assertSame([], $offenders, 'Organisation Domain and Application speak Organisation language only');
+    }
+
+    /** G-PR (parent §6.6 tripwire 3): the executor reaches Identity only through S-3; it never names the `PersonReferences` port. */
+    public function test_the_executor_never_names_person_references(): void
+    {
+        $code = self::organisationCode()['app/Contexts/Organisation/Application/Import/ImportRowExecutor.php'] ?? null;
+
+        $this->assertNotNull($code, 'the executor exists');
+        $this->assertDoesNotMatchRegularExpression('/\bPersonReferences\b/', $code);
+    }
+
+    /** System catalogs the import's lock adapter may read (G-SQL). */
+    private const SQL_CATALOGS = ['pg_locks', 'pg_database'];
+    /** Upper-case words that follow a table keyword in SQL without being a table (`DO UPDATE SET`, `FOR UPDATE NOWAIT`). */
+    private const SQL_NOT_TABLES = ['SET', 'NOWAIT', 'SKIP', 'OF', 'ONLY', 'LATERAL'];
+
+    /**
+     * The relations a PHP source's SQL names: from string literals only (comments and code are not SQL), after the
+     * UPPER-CASE keywords FROM, JOIN, INTO, UPDATE, TABLE and TRUNCATE (prose in messages is lower case); plus the
+     * argument of `->table('…')` / `::table('…')`. CTE names declared anywhere in the file (`WITH x AS`, `, y AS (`) are
+     * returned separately.
+     *
+     * @return array{relations: list<string>, ctes: list<string>}
+     */
+    private static function sqlRelations(string $source): array
+    {
+        $literals = [];
+        $code = '';
+        foreach (token_get_all($source) as $t) {
+            if (!is_array($t)) {
+                $code .= $t;
+                continue;
+            }
+            if (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true)) {
+                continue;
+            }
+            if ($t[0] === T_CONSTANT_ENCAPSED_STRING) {
+                $literals[] = substr($t[1], 1, -1);
+            } elseif ($t[0] === T_ENCAPSED_AND_WHITESPACE) {
+                $literals[] = $t[1];
+            }
+            $code .= $t[1];
+        }
+        $relations = [];
+        $ctes = [];
+        foreach ($literals as $sql) {
+            preg_match_all('/\b(?:FROM|JOIN|INTO|UPDATE|TABLE|TRUNCATE)\s+(?:ONLY\s+)?([A-Za-z_][A-Za-z0-9_.]*)/', $sql, $m);
+            foreach ($m[1] as $name) {
+                if (!in_array($name, self::SQL_NOT_TABLES, true)) {
+                    $relations[] = $name;
+                }
+            }
+            preg_match_all('/(?:\bWITH\s+(?:RECURSIVE\s+)?|,\s*)([a-z_][a-z0-9_]*)\s+AS\s*\(/i', $sql, $c);
+            array_push($ctes, ...$c[1]);
+        }
+        preg_match_all('/(?:->|::)table\(\s*[\'"]([^\'"]+)[\'"]/', $code, $q);
+        array_push($relations, ...$q[1]);
+
+        return ['relations' => $relations, 'ctes' => array_values(array_unique($ctes))];
+    }
+
+    /** @return list<string> the relations G-SQL forbids in $source */
+    private static function foreignRelations(string $source): array
+    {
+        ['relations' => $relations, 'ctes' => $ctes] = self::sqlRelations($source);
+
+        return array_values(array_unique(array_filter($relations, static fn (string $r): bool =>
+            !str_starts_with($r, 'org_import_') && !in_array($r, self::SQL_CATALOGS, true) && !in_array($r, $ctes, true))));
+    }
+
+    /** @return list<array{string, list<string>}> */
+    public static function sqlSamples(): array
+    {
+        return [
+            ["<?php \$db->select('SELECT run_id FROM org_import_runs WHERE organisation_id = ?');", []],
+            ["<?php \$db->select('SELECT * FROM org_memberships');", ['org_memberships']],
+            ["<?php \$db->insert('INSERT INTO org_person_records (a) VALUES (?)');", ['org_person_records']],
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs r JOIN gov_decision_log_heads h ON true');", ['gov_decision_log_heads']],
+            ["<?php const K = 'WITH k AS (SELECT 1)'; \$db->select('SELECT 1 FROM k JOIN pg_locks l ON true');", []],
+            ["<?php \$db->update('UPDATE org_import_row_intents SET released_at = now()');", []],
+            ["<?php \$db->insert('INSERT INTO org_import_row_intents (a) VALUES (?) ON CONFLICT DO UPDATE SET a = 1');", []],
+            ["<?php \$db->table('members')->get();", ['members']],
+            ["<?php throw new \\RuntimeException('The run history cannot be read from the store.');", []],
+            ["<?php // SELECT * FROM org_memberships\n", []],
+        ];
+    }
+
+    /** @param list<string> $expected */
+    #[\PHPUnit\Framework\Attributes\DataProvider('sqlSamples')]
+    public function test_the_sql_relation_scanner_finds_what_it_must_and_nothing_else(string $source, array $expected): void
+    {
+        $this->assertSame($expected, self::foreignRelations($source));
+    }
+
+    /**
+     * G-SQL (parent §6.6: "no SQL on other contexts' tables"): the import's Infrastructure names in its SQL only its own
+     * `org_import_*` tables, the lock adapter's system catalogs and the CTEs it declares. Every other relation, e.g.
+     * Membership's `org_memberships*` or S-3's `org_person_records`, is reached through its owner's port. Does NOT verify
+     * SQL built at run time from variables, or SQL in other directories.
+     */
+    public function test_the_import_infrastructure_names_only_its_own_tables_in_sql(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $offenders = [];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/app/Contexts/Organisation/Infrastructure/Import", \FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() !== 'php') {
+                continue;
+            }
+            foreach (self::foreignRelations((string) file_get_contents($file->getPathname())) as $relation) {
+                $offenders[] = substr($file->getPathname(), strlen($root) + 1) . ' → ' . $relation;
+            }
+        }
+
+        $this->assertSame([], $offenders, 'the import touches only its own tables');
+    }
+
+    /** G-SQL is not vacuous: the scanner finds the import's own tables in the real files. */
+    public function test_the_sql_scanner_sees_the_import_tables_in_the_real_files(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $seen = [];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/app/Contexts/Organisation/Infrastructure/Import", \FilesystemIterator::SKIP_DOTS)) as $file) {
+            if ($file->getExtension() === 'php') {
+                array_push($seen, ...self::sqlRelations((string) file_get_contents($file->getPathname()))['relations']);
+            }
+        }
+
+        foreach (['org_import_runs', 'org_import_row_intents', 'org_import_row_results'] as $table) {
+            $this->assertContains($table, $seen);
+        }
+    }
 }

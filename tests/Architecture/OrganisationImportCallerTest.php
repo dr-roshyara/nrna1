@@ -110,4 +110,55 @@ final class OrganisationImportCallerTest extends TestCase
 
         $this->assertSame($expected, $users, 'S5G-6: the executor is the recorder port\'s only consumer');
     }
+
+    /** S-5 Steps 6–8 plan Rev 2.1 §C.1 item 1 (G-INT; D-513, D-514; parent §6.6; D-455): the names no Organisation entry point may use. */
+    private const ENTRY_NAMES = '/\b(SubmitRegisterPackage|SubmitRegisterPackageHandler|ExecuteAttestedImport|ExecuteAttestedImportHandler|ImportRunLifecycle|ImportReport|PackageImportReport)\b/';
+
+    /** @return list<array{string, bool}> */
+    public static function entrySamples(): array
+    {
+        return [
+            ['$h = app(ExecuteAttestedImportHandler::class);', true],
+            ['new SubmitRegisterPackage($o, $p);', true],
+            ['use App\Contexts\Organisation\Application\Import\ImportReport;', true],
+            ['fn (PackageImportReport $r) => $r;', true],
+            ['$l = app(ImportRunLifecycle::class);', true],
+            ['new ImportReportRow();', false],
+            ['ExecuteAttestedImportPostgresTest', false],
+            ['SubmitRegisterPackageReceipt', false],
+        ];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('entrySamples')]
+    public function test_the_entry_name_pattern_flags_what_it_must_and_nothing_else(string $code, bool $flagged): void
+    {
+        $this->assertSame($flagged, preg_match(self::ENTRY_NAMES, $code) === 1, $code);
+    }
+
+    /**
+     * G-INT: inside Organisation, no production file outside `Application/Import` names the import commands, their
+     * handlers, the run lifecycle or the report. No exemption, not even the provider: it is where an entry point (a
+     * route, command or job) would be registered. The `routes/` and `config/` side is the test above. Does NOT verify
+     * names built in strings, reflection or container resolution by string id.
+     */
+    public function test_no_organisation_file_outside_the_import_application_names_an_import_entry(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $offenders = [];
+        foreach (new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator("$root/app/Contexts/Organisation", \FilesystemIterator::SKIP_DOTS)) as $file) {
+            $path = substr($file->getPathname(), strlen($root) + 1);
+            if ($file->getExtension() !== 'php' || str_starts_with($path, 'app/Contexts/Organisation/Application/Import/')) {
+                continue;
+            }
+            $code = '';
+            foreach (token_get_all((string) file_get_contents($file->getPathname())) as $t) {
+                $code .= is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t;
+            }
+            if (preg_match(self::ENTRY_NAMES, $code) === 1) {
+                $offenders[] = $path;
+            }
+        }
+
+        $this->assertSame([], $offenders, 'D-455: S-5 has no production entry point inside Organisation either');
+    }
 }
