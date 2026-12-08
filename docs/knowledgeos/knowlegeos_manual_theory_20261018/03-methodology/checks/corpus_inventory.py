@@ -5,6 +5,7 @@ Sources: 02-FILES.jsonl (the index: order and S-IDs); ../knowledgeos-s-series-th
 which close_source.py loads); EXCLUDED-CORPUS.tsv (subtracted from the allowed list by close_source.py); INCLUDED-CORPUS.tsv (a record of
 the F-series, changes no tool); tmp/corpus-reading/READ-LOG-CHRONO-20261018.tsv (the read log). The reading position is the held
 window's last source, S0786 (S0787 closed). Read = a read-log row with depth "full" for that S-ID (any time, in or out of order).
+Reconciliation (2026-12-08T21:38:28Z): the allowed list and the index are also compared by S-ID, because close_source.py matches by path.
 Usage: python3 -I 03-methodology/checks/corpus_inventory.py [--check]"""
 import collections, csv, json, pathlib, re, sys
 W = pathlib.Path(__file__).resolve().parents[2]
@@ -35,6 +36,18 @@ v['governing after S0786 remaining'] = sum(s not in full for s in after)
 v['included rows'] = len(inc); v['included distinct F-IDs'] = len({r['F_id'] for r in inc})
 v['included S-series sources'] = sum(r['relation'] == 'S-series source' for r in inc); v['included identical copies'] = sum(r['relation'] != 'S-series source' for r in inc)
 v['included S-IDs in governing set'] = len({r['S_id'] for r in inc if r['relation'] == 'S-series source'} & set(eff))
+# reconciliation by S-ID (instruction 2026-12-08T21:38:28Z, §4): the allowed list and the index share S-IDs; paths can differ
+aid = {r['source_id']: r['path'] for r in al}; exid = {r['source_id'] for r in ex}
+renamed = sorted(s for s, q in aid.items() if s in P and P[s] != q)
+v['allowed S-IDs in index'] = len(set(aid) & set(order)); v['allowed S-IDs with another index path'] = len(renamed)
+v['allowed S-IDs with another index path, list'] = ' '.join(renamed)
+v['allowed renamed: index path exists on disk'] = sum((W.parents[2] / P[s]).exists() for s in renamed)
+v['allowed renamed: allowed path exists on disk'] = sum((W.parents[2] / aid[s]).exists() for s in renamed)
+v['excluded S-IDs on allowed list'] = len(exid & set(aid)); v['excluded S-IDs in index'] = len(exid & set(order))
+v['rule set by S-ID (allowed minus excluded)'] = len(set(aid) - exid)
+v['rule set by S-ID, read full'] = len((set(aid) - exid) & full)
+v['rule set by S-ID after S0786'] = sum(order.index(s) > pos for s in set(aid) - exid if s in order)
+v['skim-only up to S0786, list'] = ' '.join(s for s in before if s not in full)
 v['read-log rows'] = len(log); v['read-log distinct S-IDs'] = len(anyread); v['read-log S-IDs not in index'] = len(anyread - set(order))
 R = W / '03-methodology/CORPUS-INVENTORY-20261208.md'
 if '--check' in sys.argv:
