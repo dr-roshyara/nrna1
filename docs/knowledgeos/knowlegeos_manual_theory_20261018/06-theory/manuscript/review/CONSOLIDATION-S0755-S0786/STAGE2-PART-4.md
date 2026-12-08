@@ -316,8 +316,8 @@ None of these was edited. The index (L217–220), THEORY-MAP (L376–378) and th
 ### 6.5 State
 
 - Working tree: the three sections, `TODO.md`, the change log, the three WINDOW-NOTES, this record and `SETTLEMENT-DIFF-PART-4.txt`. Index, map and summary not edited.
-- Not committed. The GE's gate `check_part4_gate.py` (`9a19235f7`) was written for all 63 rows. Its G3, G5 and G6 are asked to be rescoped to the 28 rows of 6.1, and its G1 base to account for `abde5a3c7`.
-- Next: the GE's rescoped gate; then commit; then the verifier on the K-C rows (proposal P3).
+- Committed as `c4e15b53a`. The GE's gate `check_part4_gate.py`, written at `9a19235f7` for all 63 rows, was rescoped by the GE to concepts first (`3f1c248fc`); it passed G0–G7 on the working tree before the commit and at HEAD after it. *(Corrected in Part 4's fix round, 2026-12-08: this bullet stated the record as uncommitted and named the gate only as written; the verifier found it unsupported.)*
+- Next (as of the commit): the verifier on the K-C rows (proposal P3).
 
 ### 6.6 Copies-check flags on changed lines (the Principal's Q2, "Changed lines only", 13:33:23Z)
 
@@ -366,3 +366,24 @@ None of these was edited. The index (L217–220), THEORY-MAP (L376–378) and th
 ### 6.7 The rescoped gate
 
 The GE rescoped `check_part4_gate.py` to concepts first (`3f1c248fc`) after my edits, and recorded that as their deviation. I ran it as before, without opening it; its output is in my report to the GE.
+
+## 7. Fix round (the verifier's fixes)
+
+*Appended 2026-12-08. Lines at `c4e15b53a` are unchanged outside §6.5, which is corrected above.*
+
+**Basis.**
+- The verifier's report `VERIFIER-REPORT-PART-4.md` (sha256 prefix f14740fa; `c70ea8051`): 32 edits judged, 31 faithful, 1 faithful in part (#32), 0 not faithful; F1 required, F2 and F3 optional.
+- Its supplement `VERIFIER-SUPPLEMENT-PART-4.md` (sha256 prefix 5a60d8f4; `b3048d676`), which changes nothing.
+- The Principal's decisions 2026-12-08T13:53:16Z (Q1 "Send back once"; Q2 "Part 5 add-on") and 2026-12-08T14:14:11Z (record `564815f1c`: the report accepted with its limits).
+- The commit fixed: `c4e15b53a`. The GE's fix check: `check_part4_verifier_fixes.py` (`a46c3855f`).
+
+| Fix | Site | Status | Note |
+|---|---|---|---|
+| F1 (required, #32) | §8.203 L29 | **applied** | "Comparison ≠ Challenge (L703–707), the reply agreeing with the document, a restatement within the line"; annotated in place |
+| F2 (optional, #32) | §8.203 L34 | **applied** (by default, 12:44:47Z Q2) | "is the reply agreeing with the document, a restatement within the line"; annotated in place |
+| F3 (optional, #38) | §8.204 L38 | **applied** (by default, 12:44:47Z Q2) | "§8.189 C4), in direction with conflict kept for an act (§8.189 C4)"; no in-place annotation, since the fix string runs into E-01's existing annotation; the old wording is in the 08.99 row |
+
+- **The record's account of the commit** (§6.5) is corrected as the verifier found it unsupported: it now names `c4e15b53a` and the gate's pass.
+- **The Q2 add-on** (§8.202 C2's label without #1's Int step at index L217, map L376, summary L432; the contested class without #57's scope at index L218 and the summary) goes to Part 5's fix round under the GE's extended gate, not here.
+- **Change log:** one row appended to `08.99-change-log.md` for F1–F3.
+- **Deviation of my own:** F3 has no in-place annotation (above).
