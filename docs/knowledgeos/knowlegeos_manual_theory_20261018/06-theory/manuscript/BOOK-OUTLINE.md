@@ -25,7 +25,7 @@
 
 | Law (kind) | Where | State |
 |---|---|---|
-| Only an act confers standing (A1) | §1.6, §1.14.2 | axiom |
+| Only an act confers recognized standing (A1-recognized) | §1.6, §1.14.2 | axiom *(consolidation S0755–S0786, P5-09, A-03: was "Only an act confers standing (A1)")* |
 | Record ≠ act; the residual trust assumption | §1.12 | ~ |
 | Role laws: recorder ≠ decider, producer ≠ verifier | §1.14.3; §5.5 C1–C2; §9.4 C3 | ~ |
 | Derivation may narrow visibility, never widen it, unless widened by a recorded act | §1.7 | ~ |
