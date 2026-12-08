@@ -3881,3 +3881,13 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - The added rows: "Include (Recommended)"
 - **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*: Part 6's fix round edits the 96 listed rows P6-51–P6-146 only (with F5–F8). A bare "A1" used as a citation stays as it is. The verdict-shaped remainder ("with A1", "under A1" and the like) goes to the carry list for the batch pass, under the same rule: a reading where a line states A1's content or a verdict with or against it. P6-143–P6-146 are included, gated with the rest and judged by the Part 6 verifier.
 - **What this does not decide:** the reading at any row (the GE's check of the list and the Part 6 verifier); §1.13 L48 (Ch. 1, carried); the rule text.
+
+## Addendum 2026-12-08T18:23:12Z: the Part 6 fix-round verifier report, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the fix-round verifier (commission `40990d1ab`) delivered `06-theory/manuscript/review/CONSOLIDATION-S0755-S0786/VERIFIER-REPORT-PART-6-FIXES.md` (`7e563cfbf`, sha256 `f2e59ccd63576b36…`): 91 edits, 90 faithful, 1 in part (P6-61); 5 non-edits supported; all dispositions supported; optional F1 (P6-61) and layout fixes F2–F11; promotion candidates. It opened no claim body whole (each row judged from the diff hunk and a whole-line string check) and does not state "read everything listed". It also notes that the record does not mention the gate correction `dbf11c926`.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T18:23:12Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Report: "Send back once (Recommended)"
+  - P6-61: "F1: recognized (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  - The report is sent back once to the same verifier, to read each row's claim body whole (with the .1, .3, front-matter, index, map, summary and outline blocks and the claims they restate), confirm or change its judgements, and state "read everything listed". The fixes wait for that supplement and the GE's fix check.
+  - P6-61 (§8.106 L93) takes F1: the old words "within D standing reads only recorded acts" with the label "(A1-recognized, §9.12 L59)", since the line is about what the evaluator reads.
+- **What this does not decide:** the layout fixes F2–F11 (the standing default) and the promotion candidates (the carry list); the record's silence on the gate correction `dbf11c926`; the verifier's and the Professor's deviations, reported, not ruled; the rule text.
