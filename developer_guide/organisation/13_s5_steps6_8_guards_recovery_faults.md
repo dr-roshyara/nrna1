@@ -77,3 +77,33 @@ Plan Rev 2.1 §C.1 items 1–4, §D 6.1; parent plan §6.6, §8 (Boundary faults
 
 ## Traceability (part 2)
 Plan Rev 2.1 §C.1 item 5, §D 6.2; J-1 (D-513); D-515; R53-7 (the 5.3 review); evidence 39 §B; evidence 41; PBDIGIT-433.
+
+# Part 3 — slice 6.3: hardening the guards (D-516)
+
+## Purpose
+The Step 6 review found shapes of foreign reference that the slice 6.1 scanners did not see:
+- `use App\{…}`;
+- a lower-case `app\`;
+- comma joins, `USING`, lower-case SQL and quoted names;
+- a CTE named like a table.
+
+None was in the code, but each would have let a later change through. Slice 6.3 closes them, test-first.
+
+## What changed (in `OrganisationImportBoundaryTest.php`)
+- **G-CTX:** a one-segment group prefix (`use App\{…}`) is resolved, and names are compared case-insensitively, because PHP class names are.
+- **G-SQL:**
+  - **keywords:** `USING` is added, and SQL is read in any case. A lower-case keyword counts only before a name with `_` or `.`, so prose in exception messages is not SQL;
+  - **lists and names:** comma `FROM` lists and quoted names are read;
+  - **aliases:** an alias is never an SQL keyword;
+  - **CTEs:** a CTE name never contains `_`, so it cannot shadow a table.
+- **A per-file non-vacuity test** pins the exact relations each SQL-bearing import file names.
+
+## Pitfalls
+- **A wider SQL pattern can swallow the next keyword.** The first alias pattern read `Join` as the preceding table's alias and hid the joined table. Always add a sample for `FROM t JOIN x` and `FROM t, x` when you touch the pattern.
+- **Disclose what a scanner does not see.** The docblock lists the remaining limits (concatenation, constants, query-builder `from`/`join`, `COPY`, `FROM (`, Eloquent, other directories).
+
+## Testing
+`php -d memory_limit=-1 vendor/bin/phpunit tests/Architecture/OrganisationImportBoundaryTest.php` → 47 tests. Every review survivor (M3, M4, M6–M9) is replayed and killed (evidence 42 §C).
+
+## Traceability (part 3)
+The Step 6 review R6-1, R6-2, R6-3, R6-5; D-516; evidence 42; PBDIGIT-433.

@@ -117,7 +117,9 @@ final class OrganisationImportBoundaryTest extends TestCase
 
     /**
      * Every `App\…` name a PHP source references, fully resolved: qualified and fully-qualified names, and group `use`
-     * (`use App\Contexts\{Membership\X, Y}` gives `App\Contexts\Membership\X` and `App\Contexts\Y`). Comments are ignored.
+     * (`use App\Contexts\{Membership\X, Y}` gives `App\Contexts\Membership\X` and `App\Contexts\Y`), including a single-
+     * segment prefix (`use App\{Contexts\…}`, slice 6.3). Names are compared case-insensitively (`app\…` is `App\…`).
+     * Comments are ignored. Not seen: names built in strings, and relative names (`namespace\X`, which stay in Organisation).
      *
      * @return list<string>
      */
@@ -127,11 +129,13 @@ final class OrganisationImportBoundaryTest extends TestCase
         $names = [];
         for ($i = 0, $n = count($tokens); $i < $n; $i++) {
             $t = $tokens[$i];
-            if (!is_array($t) || !in_array($t[0], [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED], true)) {
+            $groupPrefix = ($tokens[$i + 1][0] ?? null) === T_NS_SEPARATOR && ($tokens[$i + 2] ?? null) === '{';
+            // a qualified name; or (slice 6.3, R6-1) a single-segment group prefix, `use App\{…}`, which PHP gives as T_STRING
+            if (!is_array($t) || !(in_array($t[0], [T_NAME_QUALIFIED, T_NAME_FULLY_QUALIFIED], true) || ($t[0] === T_STRING && $groupPrefix))) {
                 continue;
             }
             $prefix = ltrim($t[1], '\\');
-            if (($tokens[$i + 1][0] ?? null) === T_NS_SEPARATOR && ($tokens[$i + 2] ?? null) === '{') {   // group use
+            if ($groupPrefix) {   // group use
                 for ($j = $i + 3; $j < $n && $tokens[$j] !== '}'; $j++) {
                     if (is_array($tokens[$j]) && in_array($tokens[$j][0], [T_STRING, T_NAME_QUALIFIED], true)
                         && !(is_array($tokens[$j - 1]) && $tokens[$j - 1][0] === T_AS)) {
@@ -144,15 +148,18 @@ final class OrganisationImportBoundaryTest extends TestCase
             $names[] = $prefix;
         }
 
-        return array_values(array_filter($names, static fn (string $name): bool => str_starts_with($name, 'App\\')));
+        // PHP class names are case-insensitive (slice 6.3, R6-1): `app\…` is `App\…`
+        return array_values(array_filter($names, static fn (string $name): bool => str_starts_with(strtolower($name), 'app\\')));
     }
 
-    /** @return list<string> the names in $source that G-CTX forbids */
+    /** @return list<string> the names in $source that G-CTX forbids (compared case-insensitively) */
     private static function foreignNames(string $source): array
     {
+        $allowed = array_map('strtolower', self::SHARED_ALLOWED);
+
         return array_values(array_filter(self::appNames($source), static fn (string $name): bool =>
-            !str_starts_with($name, 'App\Contexts\Organisation\\') && $name !== 'App\Contexts\Organisation'
-            && !in_array($name, self::SHARED_ALLOWED, true)));
+            !str_starts_with(strtolower($name), 'app\contexts\organisation\\') && strtolower($name) !== 'app\contexts\organisation'
+            && !in_array(strtolower($name), $allowed, true)));
     }
 
     /** @return list<array{string, list<string>}> */
@@ -168,6 +175,12 @@ final class OrganisationImportBoundaryTest extends TestCase
             ["<?php use App\\Contexts\\Shared\\Other\\Thing;", ['App\Contexts\Shared\Other\Thing']],
             ["<?php namespace App\\Contexts\\Organisation\\Domain\\Import; use Ramsey\\Uuid\\Uuid;", []],
             ["<?php // use App\\Contexts\\Membership\\X;\n", []],
+            // slice 6.3 (D-516, R6-1): a single-segment group prefix, and case-insensitive names
+            ["<?php use App\\{Contexts\\Membership\\Domain\\Organisational\\MemberId};", ['App\Contexts\Membership\Domain\Organisational\MemberId']],
+            ["<?php use \\App\\{Contexts\\Identity\\Y};", ['App\Contexts\Identity\Y']],
+            ["<?php use app\\Contexts\\Membership\\Domain\\Organisational\\MemberId;", ['app\Contexts\Membership\Domain\Organisational\MemberId']],
+            ["<?php use APP\\CONTEXTS\\ORGANISATION\\Domain\\A; use app\\contexts\\shared\\domain\\valueobjects\\TENANTID;", []],
+            ["<?php use App\\{Contexts\\Organisation\\Domain\\A, Contexts\\Shared\\Domain\\ValueObjects\\ActorId};", []],
         ];
     }
 
@@ -244,14 +257,32 @@ final class OrganisationImportBoundaryTest extends TestCase
         }
         $relations = [];
         $ctes = [];
+        $ident = '"?([A-Za-z_][A-Za-z0-9_.]*)"?';                          // a (possibly quoted) relation name
+        // an optional alias, never an SQL keyword (otherwise `FROM t JOIN x` would read JOIN as t's alias and miss x)
+        $alias = '(?:\s+(?:AS\s+)?(?!(?:JOIN|LEFT|RIGHT|INNER|OUTER|CROSS|FULL|NATURAL|WHERE|ON|USING|GROUP|ORDER|LIMIT|OFFSET|HAVING|SET|FOR|RETURNING|UNION|WINDOW)\b)[A-Za-z_]\w*)?';
         foreach ($literals as $sql) {
-            preg_match_all('/\b(?:FROM|JOIN|INTO|UPDATE|TABLE|TRUNCATE)\s+(?:ONLY\s+)?([A-Za-z_][A-Za-z0-9_.]*)/', $sql, $m);
-            foreach ($m[1] as $name) {
-                if (!in_array($name, self::SQL_NOT_TABLES, true)) {
-                    $relations[] = $name;
+            // slice 6.3 (R6-2): USING; any case. An UPPER-CASE keyword takes any name; a lower- or mixed-case one only a
+            // name with `_` or `.` (a table), so prose such as "from the store" is not read as SQL.
+            preg_match_all('/\b(FROM|JOIN|INTO|UPDATE|TABLE|TRUNCATE|USING)\s+(?:ONLY\s+)?' . $ident . '(' . $alias
+                . '(?:\s*,\s*' . $ident . $alias . ')*)/i', $sql, $m, PREG_SET_ORDER);
+            foreach ($m as $hit) {
+                $names = [$hit[2]];
+                if (in_array(strtoupper($hit[1]), ['FROM', 'USING'], true)) {          // R6-2: a comma-separated FROM list
+                    preg_match_all('/,\s*' . $ident . '/', $hit[3], $more);
+                    array_push($names, ...$more[1]);
+                }
+                $upper = $hit[1] === strtoupper($hit[1]);
+                foreach ($names as $name) {
+                    if (in_array(strtoupper($name), self::SQL_NOT_TABLES, true)) {
+                        continue;
+                    }
+                    if ($upper || preg_match('/[_.]/', $name) === 1) {
+                        $relations[] = $name;
+                    }
                 }
             }
-            preg_match_all('/(?:\bWITH\s+(?:RECURSIVE\s+)?|,\s*)([a-z_][a-z0-9_]*)\s+AS\s*\(/i', $sql, $c);
+            // R6-3: a CTE name never looks like a table (no `_` or `.`), so it cannot shadow one
+            preg_match_all('/(?:\bWITH\s+(?:RECURSIVE\s+)?|,\s*)([a-z][a-z0-9]*)\s+AS\s*\(/i', $sql, $c);
             array_push($ctes, ...$c[1]);
         }
         preg_match_all('/(?:->|::)table\(\s*[\'"]([^\'"]+)[\'"]/', $code, $q);
@@ -283,6 +314,19 @@ final class OrganisationImportBoundaryTest extends TestCase
             ["<?php \$db->table('members')->get();", ['members']],
             ["<?php throw new \\RuntimeException('The run history cannot be read from the store.');", []],
             ["<?php // SELECT * FROM org_memberships\n", []],
+            // slice 6.3 (D-516, R6-2, R6-3)
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs r, org_memberships m');", ['org_memberships']],
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs AS r, org_import_row_results AS s, gov_decision_log_heads h');", ['gov_decision_log_heads']],
+            ["<?php \$db->delete('DELETE FROM org_import_runs r USING org_memberships m WHERE true');", ['org_memberships']],
+            ["<?php \$db->select('select count(*) from org_memberships');", ['org_memberships']],
+            ["<?php \$db->select('Select 1 From org_import_runs Join org_person_records p ON true');", ['org_person_records']],
+            ["<?php \$db->select('SELECT 1 FROM \"org_memberships\"');", ['org_memberships']],
+            ["<?php const A = 'WITH org_memberships AS (SELECT 1) SELECT 1'; \$db->select('SELECT count(*) FROM org_memberships');", ['org_memberships']],
+            ["<?php \$db->select('SELECT a, org_memberships AS (SELECT 1) FROM org_memberships');", ['org_memberships']],
+            ["<?php throw new \\LogicException('a run moved from running into failed and from the store');", []],
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs WHERE state IN (?, ?) ORDER BY run_id');", []],
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs JOIN org_memberships ON true');", ['org_memberships']],
+            ["<?php \$db->select('SELECT 1 FROM org_import_runs, org_memberships WHERE true');", ['org_memberships']],
         ];
     }
 
@@ -296,8 +340,13 @@ final class OrganisationImportBoundaryTest extends TestCase
     /**
      * G-SQL (parent §6.6: "no SQL on other contexts' tables"): the import's Infrastructure names in its SQL only its own
      * `org_import_*` tables, the lock adapter's system catalogs and the CTEs it declares. Every other relation, e.g.
-     * Membership's `org_memberships*` or S-3's `org_person_records`, is reached through its owner's port. Does NOT verify
-     * SQL built at run time from variables, or SQL in other directories.
+     * Membership's `org_memberships*` or S-3's `org_person_records`, is reached through its owner's port.
+     *
+     * Reads (slice 6.3, D-516): FROM / JOIN / INTO / UPDATE / TABLE / TRUNCATE / USING in any case (a lower-case keyword
+     * only before a name with `_` or `.`), comma-separated FROM lists, quoted names, `->table('…')`; CTE names never contain
+     * `_`, so a CTE cannot shadow a table. Does NOT verify: SQL built at run time or split across a concatenation or a
+     * constant (`'… FROM ' . self::T`), query-builder `->from()` / `->join()`, `COPY`, `FROM (…)` sub-queries' inner
+     * relations when the keyword is followed by `(`, Eloquent models of other contexts, or SQL in other directories.
      */
     public function test_the_import_infrastructure_names_only_its_own_tables_in_sql(): void
     {
@@ -329,5 +378,27 @@ final class OrganisationImportBoundaryTest extends TestCase
         foreach (['org_import_runs', 'org_import_row_intents', 'org_import_row_results'] as $table) {
             $this->assertContains($table, $seen);
         }
+    }
+
+    /**
+     * Slice 6.3 (D-516, R6-5): non-vacuity PER FILE. Each SQL-bearing import file is read, and the scanner sees exactly the
+     * relations it really names (so a file that stopped being scanned, or a token kind that stopped being read, fails).
+     */
+    public function test_the_sql_scanner_sees_each_import_files_relations(): void
+    {
+        $root = dirname(__DIR__, 2) . '/app/Contexts/Organisation/Infrastructure/Import/';
+        $expected = [
+            'PostgresImportStore.php' => ['org_import_package_rows', 'org_import_packages'],
+            'PostgresImportRowStore.php' => ['org_import_row_intents', 'org_import_row_results'],
+            'PostgresImportRunStore.php' => ['org_import_runs'],
+            'PostgresSessionImportLock.php' => ['k', 'pg_database', 'pg_locks'],
+        ];
+        foreach ($expected as $file => $relations) {
+            ['relations' => $seen, 'ctes' => $ctes] = self::sqlRelations((string) file_get_contents($root . $file));
+            $seen = array_values(array_unique($seen));
+            sort($seen);
+            $this->assertSame($relations, $seen, $file);
+        }
+        $this->assertSame(['k'], self::sqlRelations((string) file_get_contents($root . 'PostgresSessionImportLock.php'))['ctes'], 'the lock adapter declares the CTE k');
     }
 }
