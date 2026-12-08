@@ -53,6 +53,11 @@ M7.10 tokens by phase (decision 2026-12-08T06:18:44Z item 1, merged into this M7
 Correction before the sheet (GE, 2026-12-08, after the merge): M7.2's professor role named only 8c6c85b1; the Professor session 535741d4
      (in PROF) was also active in the boundary. The professor role is now every PROF main file, agents every subagent file of PROF and the
      GE session. Disclosed to the Principal.
+Corrections after the first run on the sheet (GE, 2026-12-08, disclosed to the Principal; no rule of a measure changed):
+     (a) the figure-name pattern admitted lower case only, so M7.10's own names (`m7 tokens M ...`) could never be read; it now admits
+     upper case. (b) M7.9 compared code spans too: the book's change logs cite the same review paths, so a path matched as "book text";
+     M7.9 now drops backtick code spans (paths, commits, figure names) before comparing; the prose is compared as before. (c) --final did
+     not reach M7.6's verifier column; it now does.
 --print: print every recomputed figure as `name = value`.
 --final: no verifier cell reads "pending" (allowed before the independent verifier has classified).
 Usage: python3 -I 03-methodology/checks/check_measurement_sheet_x7_m7_s0755_s0786.py [--transcripts DIR] [--print] [--final]"""
@@ -69,7 +74,7 @@ FINAL = '--final' in sys.argv; R = []
 def ck(n, bad, lab): R.append((n, not bad, lab + ('' if not bad else f' ({str(bad)[:300]})')))
 sheet = SHEET.read_text(encoding='utf-8') if SHEET.exists() else ''
 m = re.search(r'^## M7\..*?(?=^## (?!M7)|\Z)', sheet, re.M | re.S); sec = m.group(0) if m else ''
-vals = {k.strip(): v.replace(',', '') for k, v in re.findall(r'`(m7 [a-z0-9 ]+?) = ([0-9][0-9.,]*)`', sec)}
+vals = {k.strip(): v.replace(',', '') for k, v in re.findall(r'`(m7 [A-Za-z0-9 ]+?) = ([0-9][0-9.,]*)`', sec)}
 def want(exp, tol=0.0):
     if '--print' in sys.argv:
         for k, v in exp.items(): print(f'`{k} = {v}`')
@@ -260,6 +265,7 @@ else:
         if c[3] != '—' and any(x.strip() not in controls for x in c[3].split(';')): b6.append(f'{fid}: later controls')
         if c[4] not in CLS or c[5] not in OUT: b6.append(f'{fid}: class/outcome')
         if c[6] != '—' and not git('cat-file', '-t', c[6]).strip() == 'commit': b6.append(f'{fid}: correction')
+        if FINAL and (len(c) < 8 or c[7] in ('', 'pending')): b6.append(f'{fid}: verifier reading')
 if hdr is not None:
     _, crows = table('Control')
     for r in crows:
@@ -278,6 +284,6 @@ def sh(t):
     w = re.findall(r'\w+', t.lower()); return {' '.join(w[i:i + 8]) for i in range(len(w) - 7)}
 book = set()
 for f in list((L / '06-theory').glob('*.md')) + list((L / '06-theory/manuscript').glob('chapter_*/*.md')): book |= sh(f.read_text(encoding='utf-8'))
-ck('M7.9', sorted(sh(sec) & book)[:5] if sec else ['no section'], 'no book text')
+ck('M7.9', sorted(sh(re.sub(r'`[^`]*`', ' ', sec)) & book)[:5] if sec else ['no section'], 'no book text')
 for n, ok, lab in R: print(('PASS ' if ok else 'FAIL ') + n + ' ' + lab)
 f = [n for n, ok, _ in R if not ok]; print('\nall pass' if not f else f'\n{len(f)} failing: {", ".join(f)}'); sys.exit(1 if f else 0)
