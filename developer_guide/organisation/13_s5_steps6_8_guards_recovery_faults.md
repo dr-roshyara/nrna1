@@ -108,3 +108,51 @@ None was in the code, but each would have let a later change through. Slice 6.3 
 
 ## Traceability (part 3)
 The Step 6 review R6-1, R6-2, R6-3, R6-5; D-516; evidence 42; PBDIGIT-433.
+
+# Part 4 — slice 7.1: recovery, refusals and C2 on PostgreSQL
+
+## Purpose
+The unit tests prove the executor's recovery logic with doubles. Slice 7.1 proves it on PostgreSQL, through the **production wiring**: the container-resolved handler, the real S-3 and Identity, the real recorder over the routed S-4 with the real C-2, and the routed stores. That covers:
+- each crash window a–d;
+- a refusal through the whole import;
+- a run-failing refusal;
+- C2's answer for the imported memberships;
+- the absence of personal data.
+
+## Where it fits
+`tests/Feature/Contexts/Organisation/Import/ImportRecoveryPostgresTest.php` (10 tests; the isolated harness only).
+
+## How the faults are staged (no production seam)
+Each fault is a **one-shot, test-only override** of a port, bound with `$this->app->instance(Port::class, $override)`. It wraps the real adapter resolved before the override, fires once, then delegates unchanged. `tearDown` forgets every override.
+
+| Override | Port | Staging |
+|---|---|---|
+| `RecoveryReferences` | `PersonReferences` | window a: throw before asking Identity; window b: let Identity issue R, then throw |
+| `RecoveryRecorder::appendThenThrow` | `AttestedMembershipRecorder` | window c: the real S-4 appends, then the call throws |
+| `RecoveryRecorder::around` | `AttestedMembershipRecorder` | the authority-boundary refusal: hold `gov_decision_log_heads FOR UPDATE` on a second connection around the one S-4 call |
+| `RecoveryRowStore` | `ImportRowStore` | window d: the first `recorded` result write throws (inside `protect`, so nothing commits) |
+| `FixedOrganisationClock` | `OrganisationClock` | a later day: the organisation's clock one day ahead (the database clock is not moved) |
+
+**A staged transient error carries SQLSTATE 08006**, so the classifier lets the row wait.
+
+## What each test proves
+| Test | Proves |
+|---|---|
+| window a | E recorded without R; the re-run issues R: one E, one membership |
+| window b | Identity's R not saved by S-3; the re-run gets **the same** R (`issued`; Identity is idempotent on (O, E)) |
+| window c | S-4 appended; the re-run resends the **kept** intent; S-4 returns the original append: one membership, one fact |
+| window c, later day | the re-run on the next day still sends the intent frozen with the **first** day (S5P-1); one intent, one fact |
+| window d | the run fails `own-store-failure`; the re-run records the row: one membership, fact and result |
+| authority boundary | `waiting(authority-boundary)`, the intent released with its result; the re-run records |
+| idempotency conflict | a different command under the S-5 key fails the run `idempotency-key-conflict`; the intent is kept, there is no result, the report says `outcome-unknown` |
+| C2 | r-001 in force through 2027-01-14; r-002 in force only through 2025-12-31; r-003 covered, never in force (D-390) |
+| R5X-7 | `DELETE` on `org_person_records` is refused by its trigger ("a person record is never deleted (S-3)"), so a kept-intent row cannot lose its person. A **second** protection exists: the foreign key from `org_member_numbers`, since every Importable row has a member number. The test asserts the trigger's own message so it can tell them apart (evidence 44 §D) |
+| personal data | no name or e-mail in the exception chain, the report or the logs |
+
+## Pitfalls
+- **C2 through the container answers `source-not-ledger` in this harness** (no central registry is seeded). The test builds C2 as its precedent `AttestedMembershipStandingThroughC2Test` does, with that precedent's test-only stubs.
+- **A helper must not be called `count()` or `run()`;** both are PHPUnit final methods. I repeated this mistake once more here; the helper is now `rowsIn()`.
+- **Keep the later-day package to one Importable row that already has a kept intent.** A fresh intent on a later day would reach Membership's ledger clock, which this plan does not verify.
+
+## Traceability (part 4)
+Plan Rev 2.1 §C.2 items 1–9 and 13, technique notes; D-518; evidence 44; PBDIGIT-433.
