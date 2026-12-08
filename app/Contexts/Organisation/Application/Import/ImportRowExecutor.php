@@ -240,7 +240,7 @@ final class ImportRowExecutor
             }
             if (!isset($kept[$row]) && !($now[$row] ?? null)?->kind->isImportable()) {
                 $this->write($lease, fn (): int => $this->rows->appendResult($o, $p, $row, $run, RowResult::ChangedSinceAttestation,
-                    $now[$row]?->reason, null, null), $fail);
+                    self::storableReason($now[$row]?->reason), null, null), $fail);
                 continue;
             }
             $pending[] = $row;
@@ -488,5 +488,20 @@ final class ImportRowExecutor
         }
 
         return $out;
+    }
+
+    /**
+     * R5X-5 (D-525; plan Rev 2.1 §C.3 item 2, J-4 (a)): a re-validation reason as the results store accepts it
+     * (`^[a-z][a-z0-9_-]{0,63}$`, migration 500600). `:` becomes `-`, and each capital becomes `-` and its lower case:
+     * `invalid-shape:startDate` → `invalid-shape-start-date`. A CHECK-safe reason passes unchanged. The mapping lives
+     * here, not in `RegisterValidation`, because the validation reason is part of fp(V) (`ImportFingerprints`).
+     */
+    public static function storableReason(?string $reason): ?string
+    {
+        if ($reason === null) {
+            return null;
+        }
+
+        return strtolower((string) preg_replace('/[A-Z]/', '-$0', str_replace(':', '-', $reason)));
     }
 }

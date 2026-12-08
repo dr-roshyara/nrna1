@@ -31,6 +31,8 @@ use App\Contexts\Organisation\Application\People\RecordPersonHandler;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
 use App\Contexts\Organisation\Domain\Import\AttestedPart;
 use App\Contexts\Organisation\Domain\Import\NumberHolding;
+use App\Contexts\Organisation\Domain\Import\OutcomeKind;
+use App\Contexts\Organisation\Domain\Import\RowOutcome;
 use App\Contexts\Organisation\Domain\Import\PackageRow;
 use App\Contexts\Organisation\Domain\Import\RegisterPackage;
 use App\Contexts\Organisation\Domain\Import\RegisterValidation;
@@ -388,6 +390,64 @@ final class ImportRowExecutorTest extends TestCase
         $this->exec();
 
         self::assertSame(['changed-since-attestation', 'member-number-held-by-another-record'], $this->latest()['r-002']);
+    }
+
+    /** @return iterable<string, array{0: PackageRow, 1: string}> D-525 R5X-5: each shape refusal, and the reason as stored */
+    public static function invalidShapes(): iterable
+    {
+        yield 'startDate' => [new PackageRow('r-001', 'M-0001', 'Ada Example', '15.01.2020', '2027-01-14', null), 'invalid-shape-start-date'];
+        yield 'termEnd' => [new PackageRow('r-001', 'M-0001', 'Ada Example', '2020-01-15', '2027-13-01', null), 'invalid-shape-term-end'];
+        yield 'name' => [new PackageRow('r-001', 'M-0001', str_repeat('n', 201), '2020-01-15', '2027-01-14', null), 'invalid-shape-name'];
+        yield 'contactEmail' => [new PackageRow('r-001', 'M-0001', 'Ada Example', '2020-01-15', '2027-01-14', 'not-an-address'), 'invalid-shape-contact-email'];
+    }
+
+    /**
+     * R5X-5 (D-525; plan §C.3 item 2): a stored snapshot declares r-001 Importable, but re-validation refuses it with
+     * `invalid-shape:<field>`. The `changed-since-attestation` result must be STORABLE (the results CHECK, enforced by the
+     * double as PostgreSQL does) with the mapped reason, and the run must complete, not fail `own-store-failure`.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidShapes')]
+    public function test_a_shape_refusal_on_re_validation_is_stored_with_a_check_safe_reason_r5x_5(PackageRow $row, string $stored): void
+    {
+        $package = RegisterPackage::submit(self::PKG, '2026-11-01', $row);
+        $snapshot = ValidationSnapshot::of('snap-001', $package, self::FP_P, [RowOutcome::of('r-001', OutcomeKind::Importable, null)]);
+        self::assertSame(OutcomeKind::Refused, RegisterValidation::validate($package, [])[0]->kind, 'the staging: re-validation refuses r-001');
+
+        $result = $this->exec(stored: new StoredSubmission($package, self::FP_P, $snapshot, self::FP_V));
+
+        self::assertSame(RunState::Completed, $result['state']);
+        self::assertSame(['r-001' => ['changed-since-attestation', $stored]], $this->latest());
+        self::assertSame([], $this->recorder->calls, 'the row was not executed');
+    }
+
+    /**
+     * R5X-5 guard (D-525): EVERY reason `RegisterValidation` can produce (its `$refuse(...)`/`$hold(...)` literals, pinned
+     * with their count so a new reason is noticed) is CHECK-safe once mapped, and the CHECK-safe ones pass unchanged.
+     */
+    public function test_every_validation_reason_is_check_safe_once_mapped_r5x_5(): void
+    {
+        $source = (string) file_get_contents((new \ReflectionClass(RegisterValidation::class))->getFileName());
+        preg_match_all('/\$(?:refuse|hold)\(\'([^\']+)\'\)/', $source, $m);
+        $reasons = array_values(array_unique($m[1]));
+        sort($reasons);
+
+        self::assertSame(['contradictory-term', 'invalid-shape:contactEmail', 'invalid-shape:name', 'invalid-shape:startDate',
+            'invalid-shape:termEnd', 'member-number-duplicated', 'member-number-invalid', 'member-number-missing',
+            'number-already-held', 'start-after-reference-date', 'start-date-unavailable'], $reasons, 'the pinned reason set');
+        foreach ($reasons as $reason) {
+            $mapped = ImportRowExecutor::storableReason($reason);
+            self::assertMatchesRegularExpression(ExecRowStore::REASON_CHECK, (string) $mapped, $reason);
+            if (preg_match(ExecRowStore::REASON_CHECK, $reason) === 1) {
+                self::assertSame($reason, $mapped, 'a CHECK-safe reason passes unchanged');
+            }
+        }
+        self::assertSame(['invalid-shape-start-date', 'invalid-shape-term-end', 'invalid-shape-name', 'invalid-shape-contact-email'],
+            array_map(ImportRowExecutor::storableReason(...), ['invalid-shape:startDate', 'invalid-shape:termEnd', 'invalid-shape:name',
+                'invalid-shape:contactEmail']), 'the plan §C.3 item 2 table');
+        self::assertNull(ImportRowExecutor::storableReason(null));
+        foreach (['a', 'membership_already_recorded', 'x9_y-z', 'number-already-held'] as $safe) {    // the CHECK's whole alphabet
+            self::assertSame($safe, ImportRowExecutor::storableReason($safe), "the rule: a CHECK-safe reason passes unchanged ({$safe})");
+        }
     }
 
     // ---- step c: S-4's answers --------------------------------------------------------------------------------------
@@ -1306,6 +1366,9 @@ final class ExecRunStore implements ImportRunStore
 
 final class ExecRowStore implements ImportRowStore
 {
+    /** D-525 R5X-5: the results CHECK `org_import_row_results_reason` (migration 500600), enforced on every stored reason */
+    public const REASON_CHECK = '/^[a-z][a-z0-9_-]{0,63}$/';
+
     /** @var list<StoredRowIntent> every frozen intent, released ones replaced in place */
     public array $intents = [];
     /** @var list<RowResultRecord> */
@@ -1410,6 +1473,9 @@ final class ExecRowStore implements ImportRowStore
         if ($this->failAppend !== null) {
             $this->appendFaults++;
             throw $this->failAppend;
+        }
+        if ($reason !== null && preg_match(self::REASON_CHECK, $reason) !== 1) {     // D-525 R5X-5: as PostgreSQL would refuse it
+            throw new \LogicException("org_import_row_results_reason CHECK refuses '{$reason}' (test double of migration 500600)");
         }
         $seq = 1 + max([0, ...array_map(static fn (RowResultRecord $r) => $r->row === $row ? $r->seq : 0, $this->results)]);
         $intent = null;

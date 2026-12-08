@@ -219,3 +219,44 @@ Application layer, `App\Contexts\Organisation\Application\Import\ImportRowExecut
 
 ## Traceability (part 6)
 Plan Rev 2.1 §C.3 items 1 and 3; J-5 (a) (D-513); D-516 (3) (R6-4); D-522; D-523 (8.1b); evidence 48, 49; PBDIGIT-433.
+
+# Part 7 — slice 8.2: a CHECK-safe `changed-since-attestation` reason (R5X-5, D-525)
+
+## Purpose
+When re-validation refuses a row that the attested snapshot declared Importable, the executor writes a final `changed-since-attestation` result carrying the validation reason. Four reasons (`invalid-shape:startDate`, `:termEnd`, `:name`, `:contactEmail`) violate the results CHECK `org_import_row_results_reason` (`^[a-z][a-z0-9_-]{0,63}$`, migration 500600). On PostgreSQL that write would be refused, and the run would fail `own-store-failure` instead of recording the row. This slice maps the reason before it is stored.
+
+## Where it fits
+Application layer: `App\Contexts\Organisation\Application\Import\ImportRowExecutor`, at its only `changed-since-attestation` write (step 1, re-validation).
+
+## Design decisions
+- **J-4 (a) (D-513), plan Rev 2.1 §C.3 item 2:** one pure function, `ImportRowExecutor::storableReason(?string): ?string`.
+- **The rule:** `:` → `-`; each capital → `-` plus its lower case; `null` stays `null`; a CHECK-safe reason passes unchanged.
+- **Not in `RegisterValidation`:** the validation reason is part of fp(V) (`ImportFingerprints`). Changing it there would change every snapshot fingerprint. The snapshot keeps the raw reason; only the stored row result carries the mapped one.
+
+| Validation reason | Stored reason |
+|---|---|
+| `invalid-shape:startDate` | `invalid-shape-start-date` |
+| `invalid-shape:termEnd` | `invalid-shape-term-end` |
+| `invalid-shape:name` | `invalid-shape-name` |
+| `invalid-shape:contactEmail` | `invalid-shape-contact-email` |
+
+## How it works
+```php
+$this->write($lease, fn (): int => $this->rows->appendResult($o, $p, $row, $run, RowResult::ChangedSinceAttestation,
+    self::storableReason($now[$row]?->reason), null, null), $fail);
+```
+
+## Testing
+- **The double enforces the CHECK:** `ExecRowStore::REASON_CHECK` refuses any stored reason that PostgreSQL would refuse. Every existing test still passes under it, so no other reason the executor writes violates the CHECK in these tests.
+- **`test_a_shape_refusal_on_re_validation_is_stored_with_a_check_safe_reason_r5x_5`:** four data sets. The snapshot says Importable; re-validation refuses. The run completes, and the row stores the mapped reason. It was RED before the fix: the double refused the raw reason.
+- **`test_every_validation_reason_is_check_safe_once_mapped_r5x_5`:**
+  - the guard reads `RegisterValidation`'s `$refuse('…')`/`$hold('…')` literals and pins the set of 11, so a new reason is noticed;
+  - it asserts each is CHECK-safe once mapped, the plan's table, `null`, and the unchanged rule on samples from the CHECK's whole alphabet.
+
+## Pitfalls
+- **The guard reads source literals.** A reason built dynamically would escape it, so keep reasons literal.
+- **Test the rule, not just today's inputs.** No validation reason contains `_`, so "CHECK-safe passes unchanged" needed its own samples (fault F82-6, evidence 51).
+- **The unit proof runs on the double's copy of the CHECK.** The real constraint is exercised only when a PostgreSQL test writes such a row (evidence 51 §E).
+
+## Traceability (part 7)
+Plan Rev 2.1 §C.3 item 2; J-4 (a) (D-513); D-525; evidence 51; PBDIGIT-433.
