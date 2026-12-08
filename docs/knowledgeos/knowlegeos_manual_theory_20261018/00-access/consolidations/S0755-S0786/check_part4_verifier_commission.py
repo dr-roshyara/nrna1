@@ -11,6 +11,8 @@ V4 the task names each K-C row judged (#1-#9, #12, #13, #18, #19, #30-#34, #38, 
    #59-#61), the two highs (E2-01, E-01), VERIFY-FIRST, the record's §6.3 deviations, the §6.6 flag dispositions, the claim-site
    rule for #32 and #41-#43, the batch rows as not judged, the window records, R3, the gate, and the "read everything listed" duty
 V5 the report form: the opening line, the tables, exact fixes as F1, F2, ... with old and new strings, the reading statement, the files and commands
+Correction (GE, after the first run on the draft commission): V2 inherited Part 3's "more than 30 lane paths"; the list is narrowed by
+   the decision 12:44:47Z Q3, so V2 requires more than 20. No other test changed.
 Usage: python3 -I 00-access/consolidations/S0755-S0786/check_part4_verifier_commission.py"""
 import hashlib, pathlib, re, subprocess, sys
 L = pathlib.Path(__file__).resolve().parents[3]; F = L / '06-theory/manuscript/review/CONSOLIDATION-S0755-S0786'
@@ -26,7 +28,7 @@ bad = [f for f in files if tab.get(f) != hashlib.sha256(git('show', f'c4e15b53a:
 ck('V1', c and len(files) == 10 and not bad and len(tab) == 10, f'State table: {len(tab)} rows for {len(files)} files (bad {bad[:4]})')
 paths = sorted({p for p in re.findall(r'`((?:03-methodology|06-theory|tmp/tools)/[^`\s]+)`', c)})
 miss = [p for p in paths if not (L / p).exists()]
-ck('V2', c and len(paths) > 30 and not miss, f'{len(paths)} lane paths named (missing {miss})')
+ck('V2', c and len(paths) > 20 and not miss, f'{len(paths)} lane paths named (missing {miss})')
 nev = c.split('## Never', 1)[1].split('\n## ', 1)[0] if '## Never' in c else ''
 need = ['00-access/', 'no `git`', 'REPORT-A.md', 'REPORT-B.md', 'REPORT-D2.md', 'COMMISSION-', 'INTEGRATION-COMMISSION.md', 'SCOPE.md', 'REVIEWER-NOTE.md', 'C3-TERMS.tsv', 'QUALIFIER-PART-A.txt',
         'HANDOVER-', 'EXCLUDED-CORPUS.tsv', 'glob', 'loop', 'shell variable', 'grep -F', 'S0756', 'S0762', 'S0732', 'S0742', 'S2444']
