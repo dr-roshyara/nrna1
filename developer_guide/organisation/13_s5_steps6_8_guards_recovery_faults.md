@@ -139,15 +139,15 @@ Each fault is a **one-shot, test-only override** of a port, bound with `$this->a
 | Test | Proves |
 |---|---|
 | window a | E recorded without R; the re-run issues R: one E, one membership |
-| window b | Identity's R not saved by S-3; the re-run gets **the same** R (`issued`; Identity is idempotent on (O, E)) |
-| window c | S-4 appended; the re-run resends the **kept** intent; S-4 returns the original append: one membership, one fact |
-| window c, later day | the re-run on the next day still sends the intent frozen with the **first** day (S5P-1); one intent, one fact |
-| window d | the run fails `own-store-failure`; the re-run records the row: one membership, fact and result |
+| window b | Identity's R not saved by S-3; the re-run gets **the same** R (asserted). By reading, S-3 answers `issued`, because Identity is idempotent on (O, E); this is not asserted (D-520 R7-4) |
+| window c | S-4 appended; the re-run resends the **kept** intent and **freezes no new one** (`CountingRowStore`, D-520 R7-3); S-4 returns the original append: one membership, one fact |
+| window c, later day | **observed** (D-520 R7-2): run 2 reads the fixed clock (one day later, inside the zone history), and the intent it sends to S-4 carries the **first** day (S5P-1); one intent, one fact |
+| window d | the run fails `own-store-failure`; the intent is **kept** without a result (D-520 R7-5); the re-run records the row: one membership, fact and result |
 | authority boundary | `waiting(authority-boundary)`, the intent released with its result; the re-run records |
 | idempotency conflict | a different command under the S-5 key fails the run `idempotency-key-conflict`; the intent is kept, there is no result, the report says `outcome-unknown` |
 | C2 | r-001 in force through 2027-01-14; r-002 in force only through 2025-12-31; r-003 covered, never in force (D-390) |
 | R5X-7 | `DELETE` on `org_person_records` is refused by its trigger ("a person record is never deleted (S-3)"), so a kept-intent row cannot lose its person. A **second** protection exists: the foreign key from `org_member_numbers`, since every Importable row has a member number. The test asserts the trigger's own message so it can tell them apart (evidence 44 §D) |
-| personal data | no name or e-mail in the exception chain, the report or the logs |
+| personal data | no name or e-mail in the **logs** or the **report** of a waiting and a failing run. The exception leg sees only the staged exception, so it does **not** prove that production exception text is clean: an S-3 integrity failure chains a `QueryException` carrying the bindings (D-520 R7-1; PBDIGIT-444, open) |
 
 ## Pitfalls
 - **C2 through the container answers `source-not-ledger` in this harness** (no central registry is seeded). The test builds C2 as its precedent `AttestedMembershipStandingThroughC2Test` does, with that precedent's test-only stubs.
@@ -171,7 +171,7 @@ Slice 7.2 proves on PostgreSQL that:
 ## How it works
 | Test | Staging | Proves |
 |---|---|---|
-| the race | a **second backend** on A's database acquires the package's session lock (`PostgresSessionImportLock` over a second connection, as `PostgresImportRunLockTest::lockTwo`) | the handler on the first backend answers `run-in-progress` and records nothing (no run, intent or person); after the release, a run completes |
+| the race | a **second backend** on A's database (its `pg_backend_pid()` asserted different, D-520 R7-6) acquires the package's session lock (`PostgresSessionImportLock` over a second connection, as `PostgresImportRunLockTest::lockTwo`) | the handler on the first backend answers `run-in-progress` and records nothing (no run, intent or person); after the release, a run completes |
 | interleaved | `InterleaveRecorder`, a one-shot `instance()` override: on package 1's **first** S-4 call (r-001) it runs package 2's whole import, then sends package 1's intent. It disarms itself first, so package 2's own S-4 calls pass through | package 2 takes M-6000; package 1's r-002 then reaches S-3, which refuses it (`member-number-held-by-another-record`) → `changed-since-attestation`. Re-validation ran once, before. One holder of the number |
 | sequential | none: both packages attested, then run one after the other | package 2 is refused at re-validation (`number-already-held`), **before** S-3; no person is recorded for it; one holder |
 | isolation | B first gets its own organ, zone, package and a completed import, so its tables are not empty; then A imports a package with the same member number | every base table of B's database, compared by row count and a digest of its rows, is unchanged; the same number in A and B does not clash |

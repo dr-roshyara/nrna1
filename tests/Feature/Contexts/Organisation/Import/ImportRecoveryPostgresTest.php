@@ -203,10 +203,13 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
         $this->assertSame([1, 1], [$this->rowsIn('org_memberships'), $this->rowsIn('org_membership_facts')], 'S-4 appended before the failure');
 
         $this->app->forgetInstance(AttestedMembershipRecorder::class);
+        $counting = new CountingRowStore(app(ImportRowStore::class));   // D-520 R7-3: does the re-run freeze anything?
+        $this->app->instance(ImportRowStore::class, $counting);
         $second = $this->execute(self::ONE);
 
         $this->assertSame([RunState::Completed, 'recorded', $kept->intent_id], [$second->state, ...array_values($this->latest(self::ONE, 'r-001'))],
             'the kept intent was resent; S-4 returned the original Appended');
+        $this->assertSame(0, $counting->freezes, 'the kept intent governs: the re-run froze no new intent (not merely "first writer wins")');
         $this->assertSame([1, 1], [$this->rowsIn('org_memberships'), $this->rowsIn('org_membership_facts')], 'exactly one membership and one fact');
     }
 
@@ -220,12 +223,22 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
 
         // the organisation's clock, one day later (a test double of the port; the database clock is not moved)
         $nowMicros = (int) $this->db(self::A)->selectOne('SELECT floor(extract(epoch FROM clock_timestamp()) * 1000000)::bigint AS us')->us;
-        $this->app->instance(OrganisationClock::class, new FixedOrganisationClock(Instant::fromEpochMicros($nowMicros + 86_400_000_000)));
+        $later = $nowMicros + 86_400_000_000;
+        $laterDay = (new \DateTimeImmutable('@' . intdiv($later, 1_000_000)))->setTimezone(new \DateTimeZone('Europe/Berlin'))->format('Y-m-d');
+        $this->assertGreaterThan((new \DateTimeImmutable('2026-01-10T12:00:00Z'))->getTimestamp() * 1_000_000, $later, 'inside the zone history (plan §I)');
+        $this->assertNotSame($day, $laterDay, 'the later instant is another organisation day');
+        $clock = new FixedOrganisationClock(Instant::fromEpochMicros($later));
+        $this->app->instance(OrganisationClock::class, $clock);
+        $sent = RecoveryRecorder::spy(app(AttestedMembershipRecorder::class));   // D-520 R7-2: observe what run 2 sends
+        $this->app->instance(AttestedMembershipRecorder::class, $sent);
         $second = $this->execute(self::ONE);
 
+        $this->assertGreaterThanOrEqual(1, $clock->reads, 'run 2 read the organisation clock: the later day was in effect');
+        $this->assertSame([$day], array_map(static fn (RowIntent $i): string => sprintf('%04d-%02d-%02d', $i->recordingDate->year(), $i->recordingDate->month(), $i->recordingDate->day()), $sent->sent),
+            'on the later day, run 2 sent the intent frozen with the FIRST day (S5P-1)');
         $this->assertSame([RunState::Completed, 'recorded'], [$second->state, $this->latest(self::ONE, 'r-001')['result']]);
         $intents = $this->db(self::A)->select('SELECT recording_date::text AS d FROM org_import_row_intents WHERE package = ?', [self::ONE]);
-        $this->assertSame([$day], array_map(static fn (object $r): string => $r->d, $intents), 'one intent, frozen with the first day (S5P-1)');
+        $this->assertSame([$day], array_map(static fn (object $r): string => $r->d, $intents), 'one intent');
         $this->assertSame([1, 1], [$this->rowsIn('org_memberships'), $this->rowsIn('org_membership_facts')]);
     }
 
@@ -246,6 +259,8 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
         $run = $this->db(self::A)->selectOne('SELECT state, reason FROM org_import_runs WHERE package = ?', [self::ONE]);
         $this->assertSame(['failed', 'own-store-failure'], [$run->state, $run->reason]);
         $this->assertSame([null, 1], [$this->latest(self::ONE, 'r-001')['result'], $this->rowsIn('org_membership_facts')], 'no result; S-4 had appended');
+        $this->assertSame(1, $this->rowsIn('org_import_row_intents WHERE package = ? AND released_at IS NULL', [self::ONE]),
+            'D-520 R7-5: the intent is kept without a result (an exception never releases)');
 
         $this->app->forgetInstance(ImportRowStore::class);
         $second = $this->execute(self::ONE);
@@ -374,6 +389,12 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
 
     // ---- C.2 item 13: no personal data in exceptions, the report or the logs ------------------------------------------
 
+    /**
+     * Proves (D-520, narrowed by R7-1): the **logs** (every `MessageLogged`) and the **report** of a waiting and a failing
+     * run carry no name or e-mail. The **exception** leg examines only the chain these runs propagate, which is the test's
+     * staged exception: it does NOT prove that production exception text is free of personal data. A real S-3
+     * `PersonRecordIntegrityFailure` chains a `QueryException` whose message carries the bindings (PBDIGIT-444, open).
+     */
     public function test_waiting_and_failing_runs_leave_no_name_or_email_in_exceptions_report_or_logs(): void
     {
         $this->e2ePackage();
@@ -407,7 +428,11 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
     }
 }
 
-/** A one-shot `PersonReferences` override: throws BEFORE asking Identity (window a) or AFTER Identity issued R (window b). */
+/**
+ * A one-shot `PersonReferences` override: throws BEFORE asking Identity (window a) or AFTER Identity issued R (window b).
+ * It fires on the first reference request, which is the first Importable row in V's order (D-520 R7-7: disclosed, not
+ * targeted; a person entry is not known before S-3 creates it).
+ */
 final class RecoveryReferences implements PersonReferences
 {
     public ?string $issued = null;
@@ -430,14 +455,26 @@ final class RecoveryReferences implements PersonReferences
     }
 }
 
-/** A one-shot `AttestedMembershipRecorder` override around the real adapter. */
+/**
+ * A one-shot `AttestedMembershipRecorder` override around the real adapter. It fires on the first S-4 call; the packages
+ * it is used with have ONE Importable row, so that call is that row's (D-520 R7-7: the row order is the only targeting).
+ * `spy()` never fires; it only records what is sent.
+ */
 final class RecoveryRecorder implements AttestedMembershipRecorder
 {
     private bool $armed = true;
+    /** @var list<RowIntent> every intent sent through this override */
+    public array $sent = [];
 
-    /** @param \Closure(\Closure(): RecorderAnswer): RecorderAnswer $around */
-    private function __construct(private readonly AttestedMembershipRecorder $inner, private readonly \Closure $around)
+    /** @param ?\Closure(\Closure(): RecorderAnswer): RecorderAnswer $around */
+    private function __construct(private readonly AttestedMembershipRecorder $inner, private readonly ?\Closure $around)
     {
+    }
+
+    /** D-520 R7-2: records every intent sent, and delegates unchanged. */
+    public static function spy(AttestedMembershipRecorder $inner): self
+    {
+        return new self($inner, null);
     }
 
     /** Window c: the real S-4 appends, then the call fails. */
@@ -462,7 +499,8 @@ final class RecoveryRecorder implements AttestedMembershipRecorder
 
     public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
     {
-        if (!$this->armed) {
+        $this->sent[] = $intent;
+        if (!$this->armed || $this->around === null) {
             return $this->inner->record($organisation, $intent);
         }
         $this->armed = false;
@@ -471,12 +509,15 @@ final class RecoveryRecorder implements AttestedMembershipRecorder
     }
 }
 
-/** A one-shot `ImportRowStore` override: the first `recorded` result write fails (inside `protect`, so nothing commits). */
+/**
+ * A one-shot `ImportRowStore` override: the first `recorded` result write OF THE NAMED ROW fails (inside `protect`, so
+ * nothing commits). D-520 R7-7: targeted at a row, not at whichever row comes first.
+ */
 final class RecoveryRowStore implements ImportRowStore
 {
     public ?\RuntimeException $thrown = null;
 
-    public function __construct(private readonly ImportRowStore $inner)
+    public function __construct(private readonly ImportRowStore $inner, private readonly string $targetRow = 'r-001')
     {
     }
 
@@ -499,7 +540,7 @@ final class RecoveryRowStore implements ImportRowStore
     public function appendResult(TenantId $organisation, string $package, string $row, string $run,
         RowResult|RowWaitingReason $result, ?string $reason, ?string $entry, ?string $intentId): int
     {
-        if ($this->thrown === null && $result === RowResult::Recorded) {
+        if ($this->thrown === null && $result === RowResult::Recorded && $row === $this->targetRow) {
             throw $this->thrown = new \RuntimeException('the result write failed (staged by the test)');
         }
 
@@ -517,15 +558,63 @@ final class RecoveryRowStore implements ImportRowStore
     }
 }
 
-/** The organisation's clock at a fixed instant (C.2 item 4; the port's test double, `instance()`-bound). */
+/** The organisation's clock at a fixed instant (C.2 item 4; the port's test double, `instance()`-bound); counts its reads (D-520 R7-2). */
 final class FixedOrganisationClock implements OrganisationClock
 {
+    public int $reads = 0;
+
     public function __construct(private readonly Instant $at)
     {
     }
 
     public function now(): Instant
     {
+        $this->reads++;
+
         return $this->at;
+    }
+}
+
+/** D-520 R7-3: delegates unchanged and counts `freeze` calls, so a test sees whether a kept intent was re-frozen. */
+final class CountingRowStore implements ImportRowStore
+{
+    public int $freezes = 0;
+
+    public function __construct(private readonly ImportRowStore $inner)
+    {
+    }
+
+    public function keptIntent(TenantId $organisation, string $package, string $row): ?\App\Contexts\Organisation\Application\Import\Ports\StoredRowIntent
+    {
+        return $this->inner->keptIntent($organisation, $package, $row);
+    }
+
+    public function freeze(TenantId $organisation, string $package, string $row, string $run, RowIntent $intent): \App\Contexts\Organisation\Application\Import\Ports\StoredRowIntent
+    {
+        $this->freezes++;
+
+        return $this->inner->freeze($organisation, $package, $row, $run, $intent);
+    }
+
+    public function releaseWithResult(TenantId $organisation, string $package, string $row, string $run, string $intentId,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry): bool
+    {
+        return $this->inner->releaseWithResult($organisation, $package, $row, $run, $intentId, $result, $reason, $entry);
+    }
+
+    public function appendResult(TenantId $organisation, string $package, string $row, string $run,
+        RowResult|RowWaitingReason $result, ?string $reason, ?string $entry, ?string $intentId): int
+    {
+        return $this->inner->appendResult($organisation, $package, $row, $run, $result, $reason, $entry, $intentId);
+    }
+
+    public function latestResults(TenantId $organisation, string $package): array
+    {
+        return $this->inner->latestResults($organisation, $package);
+    }
+
+    public function keptIntents(TenantId $organisation, string $package): array
+    {
+        return $this->inner->keptIntents($organisation, $package);
     }
 }

@@ -9,6 +9,7 @@ use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRep
 use App\Contexts\Organisation\Application\Import\ExecuteAttestedImport;
 use App\Contexts\Organisation\Application\Import\ExecuteAttestedImportHandler;
 use App\Contexts\Organisation\Application\Import\ImportExecutionResult;
+use App\Contexts\Organisation\Application\Import\ImportIdentifiers;
 use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
 use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
 use App\Contexts\Organisation\Application\Import\Ports\RecorderAnswer;
@@ -136,6 +137,9 @@ final class ImportConcurrencyIsolationPostgresTest extends AttestationReadsPostg
     {
         $this->submitAndAttest(self::A, 'race-pkg', new PackageRow('r-001', 'M-5001', null, '2020-01-15', '2027-01-14', null));
         $second = $this->lockOnSecondBackend();
+        $this->assertNotSame((int) $this->db(self::A)->selectOne('SELECT pg_backend_pid() AS p')->p,
+            (int) DB::connection(self::SECOND)->selectOne('SELECT pg_backend_pid() AS p')->p,
+            'D-520 R7-6: a genuinely different backend (the same session would refuse too, through HELD_HERE)');
         $lease = $second->acquire(self::org(self::A), 'race-pkg');
         $this->assertNotNull($lease, 'the second backend holds the package lock');
 
@@ -163,8 +167,9 @@ final class ImportConcurrencyIsolationPostgresTest extends AttestationReadsPostg
             new PackageRow('r-002', 'M-6000', null, '2020-01-15', '2027-01-14', null));
         $this->submitAndAttest(self::A, 'pkg-two', new PackageRow('r-001', 'M-6000', null, '2021-01-15', '2027-01-14', null));
         $package2 = null;
-        // one-shot: on package 1's FIRST S-4 call (r-001), import package 2 completely, then send package 1's intent
+        // one-shot, targeted (D-520 R7-7): on package 1's S-4 call FOR r-001, import package 2 completely, then send it
         $this->app->instance(AttestedMembershipRecorder::class, new InterleaveRecorder(app(AttestedMembershipRecorder::class),
+            ImportIdentifiers::for(self::org(self::A), 'pkg-one', 'r-001')->memberIdIfNew(),
             function () use (&$package2): void {
                 $package2 = $this->execute('pkg-two');
             }));
@@ -217,12 +222,13 @@ final class ImportConcurrencyIsolationPostgresTest extends AttestationReadsPostg
     }
 }
 
-/** One-shot: on the first S-4 call, run `$before` (package 2's whole import), then send the intent through the real adapter. */
+/** One-shot, targeted: on the S-4 call for the named row (by its member id), run `$before`, then send the intent unchanged. */
 final class InterleaveRecorder implements AttestedMembershipRecorder
 {
     private bool $armed = true;
 
-    public function __construct(private readonly AttestedMembershipRecorder $inner, private readonly \Closure $before)
+    public function __construct(private readonly AttestedMembershipRecorder $inner, private readonly string $targetMemberId,
+        private readonly \Closure $before)
     {
     }
 
@@ -233,7 +239,7 @@ final class InterleaveRecorder implements AttestedMembershipRecorder
 
     public function record(TenantId $organisation, RowIntent $intent): RecorderAnswer
     {
-        if ($this->armed) {
+        if ($this->armed && $intent->memberIdIfNew === $this->targetMemberId) {
             $this->armed = false;                                    // disarmed first: package 2's own S-4 calls pass straight through
             ($this->before)();
         }
