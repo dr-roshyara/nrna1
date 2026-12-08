@@ -1,6 +1,6 @@
 """Check of TRIAL-8196-REPORT.md against package b382eb27a §9 item 4 and §6 (structure only; not the judgement)."""
 import pathlib,re,sys,subprocess
-P=pathlib.Path('03-methodology/TRIAL-8196-REPORT-20261208.md')
+P=pathlib.Path('03-methodology/TRIAL-8196-REPORT.md')
 fails=[]
 def ok(c,m):
     if not c: fails.append(m)
