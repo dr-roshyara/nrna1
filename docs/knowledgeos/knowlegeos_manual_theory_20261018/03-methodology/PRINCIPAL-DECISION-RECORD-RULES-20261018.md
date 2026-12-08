@@ -3700,3 +3700,19 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. E-01 is applied; C209's F12 stays open and carried.
   5. Q4 stands as decided at 2026-12-07T15:32:19Z: X-7 is decided at settlement, on the measurement sheet.
 - **What this does not decide:** any finding's wording (the Parts' verifiers judge fidelity; what a verifier does not accept goes to the Principal); C209's F12; the X-7 stop-rule wording; the rule text.
+
+## Addendum 2026-12-08T06:18:44Z: consolidation cost, origin of defects and the timing of X-7, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the Principal asked whether something is wrong in the reading, since the time goes into settlement and consolidation. The GE gave the figures it had and put three questions. The figures are the GE's:
+  - tokens weighted as in M1, from local session records, not yet checked: 37.3 M for the consolidation so far (Part 1 of 5 edited) against 68.4 M for reading C205–C210;
+  - from the integration: 72 confirmed defects in §8.199–§8.204, 105 per 1,000 section lines (78.6 at S0724–S0754); window verifiers missed at least 11;
+  - C210's claim-row share in part 46 %, the first window above the 32 % reference.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T06:18:44Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, consolidation cost: "Add M7 (Recommended)"
+  - Q2, origin of defects: "Analyse at settlement (Recommended)"
+  - Q3, when X-7 is decided: "At settlement (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. M7 is added to the measurement sheet: the consolidation's tokens from C210's settlement (`e307b3ab1`) to the settlement's last commit, by phase (review, integration, proposal, Parts 1–5). The GE writes its check before the sheet.
+  2. The Professor writes a short origin analysis with SETTLEMENT.md: how many defects came from drafting, from settlement edits and from records, and which window checks missed them, from the responsibility column of the integration's coding table (§12a). The GE checks its figures against §12a. It is input to the X-7 decision.
+  3. The settlement is not paused: Parts 2–5 continue as approved.
+  4. X-7 is decided at settlement, on the measurement sheet, as decided at 2026-12-07T15:32:19Z, with M7 and the origin analysis.
+- **What this does not decide:** the X-7 outcome; the stop-rule wording ("the first three larger windows"); window size; any finding's wording; the rule text. The token figures above are the GE's, from local session records, and are not yet checked.
