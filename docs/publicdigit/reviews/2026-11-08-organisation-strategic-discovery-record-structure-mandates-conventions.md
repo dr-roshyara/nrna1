@@ -3205,4 +3205,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-518 | **The Principal's GO for S-5 slice 7.1, PostgreSQL recovery, refusals, C2, R5X-7 and personal data** (plan Rev 2.1 §C.2 items 1–9 and 13, technique notes; §D 7.1; D-513). **Slice 7.1 ONLY is AUTHORISED**, test-only:<br>• new `tests/Feature/Contexts/Organisation/Import/ImportRecoveryPostgresTest.php`, run in the isolated harness;<br>• faults are staged only by one-shot, targeted, test-only container overrides (`instance()`), never by a production seam;<br>• each GREEN-at-once test is proven by a planted fault.<br>**No production file.** A test showing a production defect, or a staging needing a production seam, is a stop-and-report. Slice 7.2 and later need their own GO. | the Principal, 2026-12-08 ("GO for S-5 slice 7.1"); recorded by Session A |
 
-**Next free: D-519.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.316 Decision D-519 (S-5 slice 7.2 authorised)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-519 | **The Principal's GO for S-5 slice 7.2, PostgreSQL concurrency and isolation** (plan Rev 2.1 §C.2 items 10–12; §D 7.2; D-513, J-7 (a), J-8 (a)). **Slice 7.2 ONLY is AUTHORISED**, test-only:<br>• new `tests/Feature/Contexts/Organisation/Import/ImportConcurrencyIsolationPostgresTest.php`, run in the isolated harness;<br>• the two-connection race at the handler;<br>• two packages carrying one member number, interleaved (a one-shot recorder override runs package 2's import inside package 1's first S-4 call) and sequential, each with its single outcome;<br>• organisation B untouched end to end;<br>• each GREEN-at-once test proven by a planted fault.<br>**No production file.** A revealed production defect, or a staging needing a production seam, is a stop-and-report. Then the independent review of Step 7. | the Principal, 2026-12-08 ("GO for S-5 slice 7.2"); recorded by Session A |
+
+**Next free: D-520.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
