@@ -244,8 +244,221 @@ Only for the commission (§5's list): S0755, S0759, S0761, S0763, S0764, S0765, 
 1. **Hash abbreviations in a message.** In my message to the GE with the commission, three hash endings were wrong: THEORY-MAP, 08.00-index's attribution, and the change log ("…2c2a" for "…4c2a"). The commission file is right. I corrected the first two; the GE found the third.
 2. **R3 helper.** The claim lines were listed by a `python3 -I` one-off that reads the R3 output file, with fixed-string `grep -o` checks on the cited sections.
 3. **Line hunks.** Lines changed were read from `git diff -U0` hunk headers. Adjacent lines merge into one hunk, so the list in §6.1 gives ranges.
-4. **Shell variables.** Paths were held in shell variables (`C=`, `P=`, `F=`, `B=`), each set to a literal path in the same command.
+4. **Shell variables.** Paths were held in shell variables (`C=`, `P=`, `F=`, `B=`), each set to a literal path in the same command. 5. **Copies check not run.** `claim_copies_check.py`, which Rulebook §4 and the proposal's §11 item 5 name before the settlement commit, was not run; the verifier's run lists 147 flags, to be given dispositions.
 
 ## 11. State
 
 Edits complete; checks run. Committed with `SETTLEMENT-DIFF-PART-3.txt`, before the verifier, as the GE asked (§5).
+
+## 12. Verifier fixes (after the verifier's report and its supplement)
+
+**Basis.**
+- The verifier's report `VERIFIER-REPORT-PART-3.md` (sha256 prefix 7817a94b; `374c94a52`) judged 33 rows: 32 faithful, 1 faithful in part (#21, INT-01), 0 not faithful. It gave F1 (required), F2 and F3 (optional), and F4 (optional, Part 4).
+- The Principal decided on it at 2026-12-08T12:07:09Z (`5e2ba0a34`): Q1 "Send back" (the same verifier to read its listed files and rerun §7's checks); Q2 "Keep non-edit" (F2, F3 not applied; §6.4's non-edit stands); Q3 "Add to Part 5" (TODO row T8-15, lacking the M_t and I-for-Interpretation inputs of rows #11 and #20).
+- The supplement `VERIFIER-SUPPLEMENT-PART-3.md` (sha256 prefix af8617e7; `1a7ef452f`) changed no judgement of #1–#33 and no fix F1–F4. It judged §7/§10's account not supported in part (the copies check not run, and the omission not listed in §10) and gave F7 (required), F5 and F6 (optional).
+- The Principal decided on it at 2026-12-08T12:27:49Z (`8b9e0a47f`): Q1 "Accept with limits"; Q2 "Dispose in fix round" (the copies check run here, each flag disposed, below); Q3 "Part 5 with index" (F5, F6, the index L214 copy and C2's unconfirmed "not adopted" flag to Part 5); Q4 "Keep, note for X-7" (rows #8, #18, #27, #32 keep "application"; the GE records the tension with the Rulebook's Known gap, §4 L167, as an observation for X-7).
+- The GE's string check `00-access/consolidations/S0755-S0786/check_part3_verifier_fixes.py` (`97d31b260`), base `e493ed197`, run without being opened.
+
+### 12.1 The fixes
+
+| Fix | Site | Status |
+|---|---|---|
+| F1 | §8.200 L24, tension (xviii) | **applied**, in the verifier's wording; old string kept in a change-log row (`08.99-change-log.md` L507) |
+| F2 | THEORY-MAP L375 | **not applied** (12:07:09Z Q2) |
+| F3 | `SUMMARIES/08.SUMMARY.md` L431 | **not applied** (12:07:09Z Q2) |
+| F4 | §8.204 L30 | **not applied** here; Part 4's (§8.204 unchanged from `e493ed197`) |
+| F5 | `SUMMARIES/08.SUMMARY.md` L429 | **not applied** here; to Part 5 (12:27:49Z Q3) |
+| F6 | THEORY-MAP L373 | **not applied** here; to Part 5 (12:27:49Z Q3) |
+| F7 | this record, L247 (the supplement says L246) | **applied**, in the verifier's wording |
+
+No other line of Part 3's files changed. The sections, index, map, summary and three WINDOW-NOTES files keep their line counts. `SETTLEMENT-DIFF-PART-3.txt` is unchanged. The change log keeps L1–506 and gains one row.
+
+### 12.2 The copies check, run
+
+`python3 -I tmp/tools/claim_copies_check.py --root . --section 08.199 --section 08.200 --section 08.201`, after F1: 147 flags (exit 1), the verifier's count. Qualified claims: §8.199 C1, C2, C4; §8.200 C2, C3, C4; §8.201 C3. Flags are candidates; each has a disposition below.
+
+**Disposition codes.**
+- **A**, false alarm: the key "for …" is a phrase naming whose holding a citation reports ("as §8.197 C3 holds for S0743 L282", "as §8.198 C1 records for S0746", "as §8.199 C4 holds for A_t", "for S0761 L236", "which E1 carries only for an item examined"), not a qualifier of the claim's verdict.
+- **B**, false alarm: the line restates another item or another claim; the keyed qualifier belongs to an item of the claim's header that the line does not restate.
+- **P**, false alarm: the qualifier is in the line in other words (§8.199 L10 "in the direction the book holds"; L13 "close to the two ways the book already orders knowledge"; L112, "that the window shows …" listed as not holding, for "not shown").
+- **S**, false alarm: a status or header line (sources, line counts, verification); it restates no claim.
+- **R**, false alarm: a .5 role line; it assigns a role and names a home, a pointer, and restates no verdict.
+- **N**, false alarm: a .6 line; it states a reading that does not hold, with its own condition, not a copy of the qualified item.
+- **H**, false alarm: a dated change-log row of an earlier settlement (L496–501); a record, kept unchanged (L1–506).
+- **G**, false alarm: a change-log row of Part 3 (L502–506); it records the edit and the items corrected, each with its own qualifier, not the claim whole.
+- **X4**, not Part 3's line: a copy of §8.202–§8.204 (map L376–378, summary L432–434) citing these claims; to Part 4, which edits those lines, for its disposition.
+- **X5**, not Part 3's line: map L603 (the closing line) and summary L27; to Part 5 for its disposition.
+- **C**, confirmed: §8.199 C4's "only" (S0761 "counted with them, only what it adds reported") lacking at the title L1, index L214, map L373 and summary L429. Needs an edit: to Part 5, not made now. The title L1 is a site the supplement did not name; it goes with F5, F6 and the index copy.
+- **U**, unconfirmed: §8.199 C2's "not adopted" at index L214, map L373 and summary L429; to Part 5 (12:27:49Z Q3), where it is traced.
+
+**Totals by code** (a flag may carry two codes, A with another): A 39, B 30, R 23, X4 21, N 18, H 18, G 8, S 5, C 4, P 3, U 3, X5 2. Confirmed: 4 (code C), all to Part 5; unconfirmed: 3 (code U), to Part 5; carried to Part 4: 21; to Part 5 for disposition: 2; false alarm: the rest.
+
+| # | Claim | Site | Lacks | Disposition |
+|---|---|---|---|---|
+| 1 | §8.199 C1 | title L1 | for S0743 L282; for S0746 | A |
+| 2 | §8.199 C1 | status L3 | in direction; not shown; for S0743 L282; for S0746 | A + S |
+| 3 | §8.199 C1 | .1 L9 | in direction; not shown; for S0743 L282; for S0746 | A + B |
+| 4 | §8.199 C1 | .1 L10 | in direction; not shown; for S0743 L282; for S0746 | A + P |
+| 5 | §8.199 C1 | .1 L11 | in direction; not shown; for S0743 L282; for S0746 | A + B |
+| 6 | §8.199 C1 | .1 L12 | in direction; not shown; for S0743 L282; for S0746 | A + B |
+| 7 | §8.199 C1 | .1 L13 | in direction; not shown; for S0743 L282; for S0746 | A + B |
+| 8 | §8.199 C1 | .1 L14 | in direction; not shown; for S0743 L282; for S0746 | A + B |
+| 9 | §8.199 C1 | .5 L102 | in direction; not shown; for S0743 L282; for S0746 | A + R |
+| 10 | §8.199 C1 | .5 L103 | in direction; not shown; for S0743 L282; for S0746 | A + R |
+| 11 | §8.199 C1 | .5 L107 | in direction; not shown; for S0743 L282; for S0746 | A + R |
+| 12 | §8.199 C1 | .6 L111 | in direction; not shown; for S0743 L282; for S0746 | A + N |
+| 13 | §8.199 C1 | .6 L112 | in direction; not shown; for S0743 L282; for S0746 | A + P |
+| 14 | §8.199 C1 | .6 L115 | in direction; not shown; for S0743 L282; for S0746 | A + N |
+| 15 | §8.199 C1 | index L214 | for S0743 L282; for S0746 | A |
+| 16 | §8.199 C1 | map L373 | for S0743 L282; for S0746 | A |
+| 17 | §8.199 C1 | map L374 | for S0743 L282; for S0746 | A |
+| 18 | §8.199 C1 | map L375 | for S0743 L282; for S0746 | A |
+| 19 | §8.199 C1 | map L377 | for S0743 L282; for S0746 | X4 |
+| 20 | §8.199 C1 | map L378 | for S0743 L282; for S0746 | X4 |
+| 21 | §8.199 C1 | change-log L496 | for S0743 L282; for S0746 | H |
+| 22 | §8.199 C1 | change-log L497 | not shown; for S0743 L282; for S0746 | H |
+| 23 | §8.199 C1 | change-log L500 | not shown; for S0743 L282; for S0746 | H |
+| 24 | §8.199 C1 | change-log L501 | not shown; for S0743 L282; for S0746 | H |
+| 25 | §8.199 C1 | change-log L502 | not shown; for S0743 L282; for S0746 | G |
+| 26 | §8.199 C1 | change-log L506 | in direction; not shown; for S0743 L282; for S0746 | G |
+| 27 | §8.199 C1 | summary L429 | for S0743 L282; for S0746 | A |
+| 28 | §8.199 C1 | summary L430 | for S0743 L282; for S0746 | A |
+| 29 | §8.199 C1 | summary L431 | for S0743 L282; for S0746 | A |
+| 30 | §8.199 C1 | summary L433 | for S0743 L282; for S0746 | X4 |
+| 31 | §8.199 C1 | summary L434 | for S0743 L282; for S0746 | X4 |
+| 32 | §8.199 C2 | title L1 | not adopted | B |
+| 33 | §8.199 C2 | .1 L9 | in direction; not adopted | B |
+| 34 | §8.199 C2 | .1 L10 | in direction; not adopted | B |
+| 35 | §8.199 C2 | .1 L11 | in direction; not adopted | B |
+| 36 | §8.199 C2 | .1 L12 | in direction; not adopted | B |
+| 37 | §8.199 C2 | .1 L14 | in direction; not adopted | B |
+| 38 | §8.199 C2 | .5 L102 | in direction; not adopted | R |
+| 39 | §8.199 C2 | .5 L103 | in direction; not adopted | R |
+| 40 | §8.199 C2 | .6 L111 | in direction; not adopted | N |
+| 41 | §8.199 C2 | .6 L112 | in direction; not adopted | N |
+| 42 | §8.199 C2 | index L214 | not adopted | U |
+| 43 | §8.199 C2 | map L373 | not adopted | U |
+| 44 | §8.199 C2 | map L377 | not adopted | X4 |
+| 45 | §8.199 C2 | map L378 | not adopted | X4 |
+| 46 | §8.199 C2 | change-log L497 | not adopted | H |
+| 47 | §8.199 C2 | change-log L500 | not adopted | H |
+| 48 | §8.199 C2 | change-log L501 | not adopted | H |
+| 49 | §8.199 C2 | change-log L502 | not adopted | G |
+| 50 | §8.199 C2 | summary L429 | not adopted | U |
+| 51 | §8.199 C2 | summary L434 | not adopted | X4 |
+| 52 | §8.199 C4 | title L1 | only | C |
+| 53 | §8.199 C4 | .1 L9 | in direction; only | B |
+| 54 | §8.199 C4 | .1 L10 | in direction | B |
+| 55 | §8.199 C4 | .1 L11 | in direction | B |
+| 56 | §8.199 C4 | .1 L13 | in direction; only | P |
+| 57 | §8.199 C4 | .1 L14 | in direction; only | B |
+| 58 | §8.199 C4 | .5 L103 | in direction; only | R |
+| 59 | §8.199 C4 | .5 L105 | in direction; only | R |
+| 60 | §8.199 C4 | .5 L106 | in direction; only | R |
+| 61 | §8.199 C4 | .5 L107 | in direction; only | R |
+| 62 | §8.199 C4 | .6 L113 | in direction; only | N |
+| 63 | §8.199 C4 | .6 L115 | in direction; only | N |
+| 64 | §8.199 C4 | index L214 | only | C |
+| 65 | §8.199 C4 | map L373 | only | C |
+| 66 | §8.199 C4 | change-log L506 | in direction; only | G |
+| 67 | §8.199 C4 | summary L27 | in direction; only | X5 |
+| 68 | §8.199 C4 | summary L429 | only | C |
+| 69 | §8.200 C2 | status L3 | only | S |
+| 70 | §8.200 C2 | status L5 | only | S |
+| 71 | §8.200 C2 | .1 L9 | only | B |
+| 72 | §8.200 C2 | .1 L11 | only | B |
+| 73 | §8.200 C2 | .5 L86 | only | R |
+| 74 | §8.200 C2 | .5 L87 | only | R |
+| 75 | §8.200 C2 | .5 L88 | only | R |
+| 76 | §8.200 C2 | .5 L89 | only | R |
+| 77 | §8.200 C2 | .6 L93 | only | N |
+| 78 | §8.200 C2 | .6 L96 | only | N |
+| 79 | §8.200 C2 | map L376 | only | X4 |
+| 80 | §8.200 C2 | change-log L499 | only | H |
+| 81 | §8.200 C2 | change-log L506 | only | G |
+| 82 | §8.200 C2 | summary L432 | only | X4 |
+| 83 | §8.200 C3 | .1 L9 | not adopted | B |
+| 84 | §8.200 C3 | .1 L10 | in direction; not adopted | B |
+| 85 | §8.200 C3 | .5 L86 | in direction; not adopted | R |
+| 86 | §8.200 C3 | .5 L87 | in direction; not adopted | R |
+| 87 | §8.200 C3 | .6 L95 | in direction; not adopted | N |
+| 88 | §8.200 C3 | map L376 | not adopted | X4 |
+| 89 | §8.200 C3 | map L377 | not adopted | X4 |
+| 90 | §8.200 C3 | map L378 | not adopted | X4 |
+| 91 | §8.200 C3 | change-log L497 | not adopted | H |
+| 92 | §8.200 C3 | change-log L498 | in direction | H |
+| 93 | §8.200 C3 | change-log L499 | not adopted | H |
+| 94 | §8.200 C3 | change-log L501 | not adopted | H |
+| 95 | §8.200 C3 | summary L432 | not adopted | X4 |
+| 96 | §8.200 C3 | summary L434 | not adopted | X4 |
+| 97 | §8.200 C4 | title L1 | for A_t; for an item examined; for S0761 L236 | A |
+| 98 | §8.200 C4 | .1 L9 | in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + B |
+| 99 | §8.200 C4 | .1 L10 | in direction; in part; not shown; for A_t; for an item examined; for S0761 L236 | A + B |
+| 100 | §8.200 C4 | .1 L11 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + B |
+| 101 | §8.200 C4 | .1 L12 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + B |
+| 102 | §8.200 C4 | .1 L13 | not shown; for A_t; for an item examined; for S0761 L236 | A + B |
+| 103 | §8.200 C4 | .5 L87 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + R |
+| 104 | §8.200 C4 | .5 L88 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + R |
+| 105 | §8.200 C4 | .5 L89 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + R |
+| 106 | §8.200 C4 | .6 L93 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + N |
+| 107 | §8.200 C4 | .6 L94 | in direction; in part; not shown; for A_t; for an item examined; for S0761 L236 | A + N |
+| 108 | §8.200 C4 | .6 L95 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + N |
+| 109 | §8.200 C4 | .6 L96 | in direction; in part; only; not shown; for A_t; for an item examined; for S0761 L236 | A + N |
+| 110 | §8.200 C4 | index L215 | for A_t; for an item examined; for S0761 L236 | A |
+| 111 | §8.200 C4 | map L374 | for A_t; for an item examined; for S0761 L236 | A |
+| 112 | §8.200 C4 | map L375 | in part; for A_t; for an item examined; for S0761 L236 | A + B |
+| 113 | §8.200 C4 | map L376 | in part; only; for A_t; for an item examined; for S0761 L236 | X4 |
+| 114 | §8.200 C4 | map L377 | for A_t; for an item examined; for S0761 L236 | X4 |
+| 115 | §8.200 C4 | map L378 | in part; for A_t; for an item examined; for S0761 L236 | X4 |
+| 116 | §8.200 C4 | change-log L497 | not shown; for A_t; for an item examined; for S0761 L236 | H |
+| 117 | §8.200 C4 | change-log L498 | in direction; not shown; for A_t; for an item examined; for S0761 L236 | H |
+| 118 | §8.200 C4 | change-log L499 | only; not shown; for A_t; for an item examined; for S0761 L236 | H |
+| 119 | §8.200 C4 | change-log L501 | not shown; for A_t; for an item examined; for S0761 L236 | H |
+| 120 | §8.200 C4 | change-log L503 | in part; not shown; for A_t; for an item examined; for S0761 L236 | G |
+| 121 | §8.200 C4 | summary L430 | for A_t; for an item examined; for S0761 L236 | A |
+| 122 | §8.200 C4 | summary L431 | in part; for A_t; for an item examined; for S0761 L236 | A + B |
+| 123 | §8.200 C4 | summary L432 | in part; only; for A_t; for an item examined; for S0761 L236 | X4 |
+| 124 | §8.200 C4 | summary L434 | in part; for A_t; for an item examined; for S0761 L236 | X4 |
+| 125 | §8.201 C3 | status L3 | in direction; only; not adopted | S |
+| 126 | §8.201 C3 | status L5 | in direction; only; not adopted | S |
+| 127 | §8.201 C3 | .1 L9 | in direction; only; not adopted | B |
+| 128 | §8.201 C3 | .1 L10 | only | B |
+| 129 | §8.201 C3 | .1 L11 | in direction | B |
+| 130 | §8.201 C3 | .1 L12 | in direction; only | B |
+| 131 | §8.201 C3 | .5 L94 | in direction; only; not adopted | R |
+| 132 | §8.201 C3 | .5 L96 | in direction; only; not adopted | R |
+| 133 | §8.201 C3 | .5 L97 | in direction; only; not adopted | R |
+| 134 | §8.201 C3 | .5 L98 | in direction; only; not adopted | R |
+| 135 | §8.201 C3 | .5 L99 | in direction; only; not adopted | R |
+| 136 | §8.201 C3 | .6 L105 | in direction; only; not adopted | N |
+| 137 | §8.201 C3 | .6 L106 | in direction; only; not adopted | N |
+| 138 | §8.201 C3 | .6 L107 | in direction; only | N |
+| 139 | §8.201 C3 | .6 L108 | only; not adopted | N |
+| 140 | §8.201 C3 | .6 L109 | in direction; only; not adopted | N |
+| 141 | §8.201 C3 | map L376 | only; not adopted | X4 |
+| 142 | §8.201 C3 | map L603 | in direction; only | X5 |
+| 143 | §8.201 C3 | change-log L498 | in direction | H |
+| 144 | §8.201 C3 | change-log L499 | only; not adopted | H |
+| 145 | §8.201 C3 | change-log L504 | not adopted | G |
+| 146 | §8.201 C3 | change-log L506 | in direction; only; not adopted | G |
+| 147 | §8.201 C3 | summary L432 | only; not adopted | X4 |
+
+### 12.3 Checks
+
+- `mechanical_checks.py --root . --files` on §8.200 and `08.99-change-log.md`: refs resolved 3597, unresolved 0; section numbers shared 0; subsection numbers twice 0.
+- `corpus_quote_check.py` on §8.200: 0 found, 0 not found (F1 adds a one-word quotation, "provisionally", without the "…" [S Lx] form; S0766 L95 read at that line: "We can provisionally call these:").
+- `register_home_check.py --root .`: 254 rows with a section home, 0 flags, 5 untagged homes (information).
+- `claim_copies_check.py` (12.2): 147 flags, each disposed.
+- Line counts: §8.199 127, §8.200 107, §8.201 121, index 236, map 603, summary 434, WINDOW-NOTES C205 33, C206 31, C207 35 (unchanged); change log 507 (one row added).
+- The GE's check `check_part3_verifier_fixes.py` (`97d31b260`), run with `python3 -I` without being opened: see 12.5.
+
+### 12.4 Deviations of my own in this round
+
+1. **Copies check not run at the edits.** Recorded at §10 item 5 by F7. Run in this round (12.2).
+2. **Strings taken by a script.** F1's and F7's old and new strings were read from the report's §7 and the supplement's §3 by a `python3 -I` one-off in the scratchpad, which checked each old string once in its line and each new string absent, and then wrote the two lines. One replacement within one line each; no line count changed.
+3. **Dispositions coded by a script, judged by hand.** The 147 flags were parsed from the tool's output and given codes by fixed rules (site class); the .1, title and copy-line flags (39 with a key other than "for …") were judged by reading the lines and the claim headers. The codes C and U follow the supplement and 12:27:49Z Q3; the title L1 under C is mine.
+4. **Line counts in §12.** The record had 251 lines before this round; F7 changed L247 within its line.
+
+### 12.5 State
+
+F1 and F7 applied; F2, F3, F5, F6 not applied; F4 Part 4's. For Part 5: F5, F6, the index L214 copy and the title L1 (code C), C2's "not adopted" (code U), map L603 and summary L27 (code X5), and T8-15's inputs (12:07:09Z Q3). For Part 4: F4, §8.204 L28 and L30 against D F7, and the 21 flags coded X4. The GE's check passed, W1–W6 (W1 F1 and F7 applied; W2 F2, F3, F5, F6 not applied; W3 F4 not applied; W4 no other line changed; W5 the change-log rows; W6 the record). Committed after it; the GE confirms against HEAD.
