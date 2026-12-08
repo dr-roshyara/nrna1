@@ -3785,3 +3785,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: E-06's body sentences, E2-05's candidate-proposition bullet and E-14's Lineage readings are appended to the end of the claim's last body bullet as italic-labelled groups ("*Lineage* [Int]. …"), with no new line, so no line number moves; the Part 4 gate (`9a19235f7`) keeps the sections' line counts; the verifier judges whether each group reads as a body sentence.
 - **What this does not decide:** the wording of any group; the proposal's text; the rule text.
 - **GE's misstatement, recorded:** in the question of 12:44:47Z (Q4) the GE wrote "72 residual defects, at least 11 of them high". The 11 are defects in text that the window verifiers judged faithful (`INTEGRATION-REPORT.md` L607, "Total ≥ 11"), not high findings; the high findings are 6, three in the span (D F1, E2-01, E-01) and three in the rotated chapters (A-01, A-06, B-01). The Principal's answer to Q4 was given on the misstated figure.
+
+## Addendum 2026-12-08T13:33:23Z: concepts first in stage-2 Part 4, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** after the GE's go for Part 4 (commission `4954766d5`, gate `9a19235f7`), the Professor reported that the Principal had decided "Concepts first" in the Professor's session (about 12:5xZ): only the rows that touch concepts and ideas (logic, homes, misread sources, ideas never recorded) are applied now with the full check and the verifier; the copy and form rows go to one script-checked pass at the end of the consolidation, or are carried. The GE did not receive that decision and records only what the Principal gave in the GE's channel; the detail of the row split is the Professor's relay (28 conceptual rows: #1–#9, #12, #13, #18, #19, #30, #31, #33, #34, #38, #39, #45, #46, #48, #50, #54, #56, #59, #60, #61; 35 batched).
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T13:33:23Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, is "Concepts first" the Principal's decision: "Yes, confirmed"
+  - Q2, which copies-check flags are disposed in Part 4: "Changed lines only (Recommended)"
+  - Q3, #32 and #41–#43, which change a claim's own wording: "Claim sites now (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. Part 4 applies now the 28 conceptual rows named by the Professor, plus #32 (§8.203 C1 header L29 and body L34) and #41–#43 at their claim sites in §8.204 (L38, L41, L48, L50, L60, L64, L69, L73, L94).
+  2. The other copy and form rows, and the title, index, map and summary sites of #32 and #41–#43, go to one script-checked batch pass at the end of the consolidation, or are carried.
+  3. The copies-check flags to dispose now are those on lines the Part changes.
+  4. The GE rescopes the gate; the Part commits only when it passes.
+- **What this does not decide:** the Professor's process proposal (`abde5a3c7`, P1–P4 and its Q1–Q5), which waits for its own decision; the batch pass's form; the rule text.
+- **GE's deviation, recorded:** the rescoped gate is written after the Professor's working-tree edits, not before the go. Its required strings are taken from the commission, never from the edits.
