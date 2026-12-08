@@ -239,3 +239,130 @@ The working book equals the frozen copy (`cmp`) for §8.202–§8.204 and `chapt
 - S0786: L606–609, L666–676.
 
 All are in the span and on the allowed list. They were read through a `python3 -I` reader in the scratchpad, which prints named line ranges from the paths in the sections' References tables. Nothing past S0786 was read. 100-source count: 0.
+
+## 6. Change record (concepts first)
+
+*Appended 2026-12-08, after the edits. Lines 1–241 above are unchanged. The Principal chose **concepts first** for Part 4 (2026-12-08; proposal `PROCESS-PROPOSAL-CONCEPTS-FIRST.md`, `abde5a3c7`, PROPOSED): the conceptual rows are applied now with full treatment; the copy and form rows are held for one batch pass at the end of the consolidation, or carried. Every edit replaces text within one line; the line counts of the three sections, the index, the map and the summary are unchanged. Nothing is committed until the GE's rescoped gate passes.*
+
+### 6.1 Rows applied (K-C, conceptual): 28, and four rows at their claim sites
+
+*The last four rows (#32, #41–#43) were applied at their claim sites by the Principal's decision of 2026-12-08T13:33:23Z (Q3 "Claim sites now"; record `04814748e`); their other sites are batched.*
+
+| Row | Finding | File | Lines edited | Done |
+|---|---|---|---|---|
+| #1 | E2-01 | §8.202 | L38, L41 | [Ded, from the file's own terms, with an Int step]; reading "is" (L832) as item identity named; the tuple reading (L642, L1454) under which neither inclusion holds |
+| #2 | E-04 = E2-02(b) | §8.202 | L48, L51 | "−0.5 ≤ S ≤ −0.2"; "S from −0.5 to −0.2 inclusive" |
+| #3 | E2-02(a) | §8.202 | L51 | "eight labels" |
+| #4 | E2-03 | §8.202 | L48, L52 | the evaluation's mapping to §8.136 C2 dropped; the acquisition-mode clause kept |
+| #5 | E2-04 | §8.202 | L45, L38 | "in direction with" for both readings, [Int]; header item on Zero's two readings added |
+| #6 | E-06 (C2) = E2-05 | §8.202 | L45 | *Candidate propositions* appended to C2's last body bullet; T8-17 |
+| #7 | E-06 (C4) | §8.202 | L62 | *Comparison and challenge* appended to C4's last body bullet |
+| #8 | E2-06 | §8.202 | L59, L57 | the one-current-version premise marked [Int] (S0779 L177); the overlap by V_1 ⊆ V_2 (L87) added in body and header |
+| #9 | INT-03 (S0777) | §8.202 | L25 | tension (xv) |
+| #12 | E-03 | §8.202 | L30, L32, L25, L87 | "for its Core Architecture (L562)"; the conclusion's scope (L615) |
+| #13 | E-05 = H = S F2, F2b | §8.202 | L30, L33 | "projection/reconstruction" (L800–808); §8.200 C2's [Ded] with its reading; Π not indexed by dimensions |
+| #18 | E-17 | §8.202 | L21, L38, L70 | KA_5 (L364–367) in .2, the C2 header (input to T8-16) and .4 |
+| #19 | INT-02 | §8.202 | L25 | tension (xvi) |
+| #30 | E-06 (§8.203 C3) | §8.203 | L54 | *Identity and version* appended |
+| #31 | E-06 (§8.203 C4) | §8.203 | L63 | *The claim of completeness* appended |
+| #33 | INT-04 | §8.203 | L47, L49 | S0781's version 3 (L207–227; L222–226) named as the target |
+| #34 | INT-03 (S0783) | §8.203 | L24 | tension (xiii) |
+| #38 | E-01 | §8.204 | L38, L43 | a normative conflict derived from compatible assertions (L1592, L1618), its recording with no counterpart in D (§8.203 C1, C3; §8.189 C4), conflict kept for an act; the other "contested class" item (L1361–1410) kept |
+| #39 | E-02 (as modified) | §8.204 | L69, L76 | S0778's Σ_3 (S0778 L772) the reading; S0783's (L486, L492, L495) kept at L76 as the weaker |
+| #45 | E-11 | §8.204 | L51 | [Ded, from the file's own terms, with an Int step] |
+| #46 | E-12 | §8.204 | L28 | ", for dimensions; no home for the other candidates (§8.203 C4)" |
+| #48 | E2-11(a) | §8.204 | L62 | the ⊂ reading named an Int step (S0785 L1999) |
+| #50 | G-05 | §8.204 | L69, L74 | S0775's Truth ≠ Truth Assessment within the line, and truth recorded as assessments (§8.151 C1) |
+| #54 | D F7; F4 | §8.204 | L28, L30 | Guidance ≠ Decision "in direction", Knowledge ≠ Relevance ≠ Priority a restatement |
+| #56 | E2-08 | §8.204 | L91 | the kinds of gap a question; the two home verdicts kept in the annotation |
+| #59 | E-06 = E2-05 (TODO) | `TODO.md` | new L28 | T8-17 |
+| #60 | INT-05 | `TODO.md` | new L29 | T8-18: the 29 INT-05 marks in 22 items, (a)–(v), by window and inventory row |
+| #61 | E-17 (TODO) | `TODO.md` | L27 | T8-16: Related gains §8.202 C2; "recorded in §8.202.2 (S0775) and C2" |
+| #32 | G-06 | §8.203 | L34 | at the claim site (Q3): "a restatement within the line, a design candidate, not adopted (§8.202 C4)", as L29 already carries; title, index, map and summary sites batched |
+| #41 | E-07 = G-03 | §8.204 | L69, L73, L94 | at the claim sites (Q3): "§8.203 C1's [Ded, from the file's own terms, with an Int step]"; title L1, index L219, map L378 and summary L434 batched |
+| #42 | G-02 | §8.204 | L38, L41 (two citations), L60, L64 | at the claim sites (Q3): "§8.203 C4's [Ded, from the file's own terms]"; title L1, index L219 and map L378 batched |
+| #43 | E2-01 copies | §8.204 | L48, L50 | at the claim sites (Q3): "§8.202 C2's [Ded, from the file's own terms, with an Int step]"; title L1, index L219, summary L434 and map L378 batched; .6 L108 a non-edit |
+
+Change-log rows L508–L512 (five, each naming "S0755–S0786"; L512 for #32 and #41–#43). Each of the three WINDOW-NOTES gains one note (C208 L27, C209 L28, C210 L30) saying that conceptual corrections were applied and that no administration was moved in this Part.
+
+### 6.2 Rows held for the batch pass (K-P and K-F): 35
+
+- **Copy (K-P), 21:** #10, #11, #14, #15, #16, #17, #23, #24, #25, #26, #27, #32, #36, #40, #41, #42, #43, #44, #49, #57, #62. Of these, #32 and #41–#43 are applied at their claim sites (6.1, Q3); their title, index, map and summary sites stay here.
+- **Form (K-F), 14:** #20, #21, #22, #28, #29, #35, #37, #47, #51, #52, #53, #55, #58, #63.
+
+None of these was edited. The index (L217–220), THEORY-MAP (L376–378) and the summary (L432–434) are therefore unchanged and still carry the pre-Part-4 wording of the rows above; the copies check flags them (6.4). No K-P row turns "no counterpart in D" or "a divergence" into an agreement in a way not already corrected at its section by a K-C row; none is promoted.
+
+### 6.3 Deviations of my own
+
+1. **#4, §8.202 L52.** The deleted clause leaves no site, so its "was" annotation stands at the end of the line, before the final full stop.
+2. **#8, §8.202 L59.** The commission's "…" is filled as "the versions 3.69 and 3.70 are called compatible by the file "they are different versions" (L91)". The two intended strings stand verbatim.
+3. **#1, §8.202 L41.** The body names the Int step inline ("an Int step") rather than as a label, since the bullet's label already carries [Ded; Int].
+4. **#12, §8.202 L32.** As commissioned, the list of components the tables mark (statement, value, relationship, evidence, status, time) is dropped from the sentence; it is kept in the annotation.
+5. **#39, §8.204 L76.** The commission keeps S0783's reading "as the weaker one". The sentence states both readings, the nearer (S0778's Σ_3, "Strong" and "Resolved" on the assertion itself) and the weaker (S0783's, on R_2 and Z_1), in more words than the commission gives.
+6. **#59, T8-17.** The evidence adds S0783 L154 (the line introducing the Lord candidates) and S0784 L682 (Lord "suggests; it does not establish"), since §8.204 C1 points here.
+7. **#60, T8-18.** Grouped into 22 lettered items. Where an E mark and an E2 mark name one inventory item, they are one letter with both readers named.
+8. **Sources opened beyond §5's list** (all in the span; nothing past S0786): S0778 L764–769, L774–776; S0779 L177; S0783 L481–496; S0784 L678–684, L1624. The C208 inventory (`review/C208-S0774-S0778/STEP1-INVENTORY-W1.md`, S0778 items 1–10) and REPORT-E §2, REPORT-E2 §3 and INTEGRATION-REPORT §11 were read for T8-18.
+
+### 6.4 Checks (the five tools, `python3 -I`, from the lane root)
+
+| Tool | Result |
+|---|---|
+| `mechanical_checks.py --root . --files` §8.202–§8.204 | refs 489 resolved, 0 unresolved; 0 shared section numbers; 0 repeated subsection numbers |
+| `corpus_quote_check.py` §8.202–§8.204 | 0 found, 0 not found: these sections do not use the `"…" [Snnnn Lx]` form. The new quotes were checked by hand against their lines: S0774 L562, L615, L808; S0775 L364–367, L1095, L1099, L1613; S0777 L80, L87, L399; S0779 L177; S0781 L222–226; S0783 L414, L438, L444, L486, L492, L495, L695; S0784 L1592, L1618, L1624; S0785 L1999. All match. |
+| `register_home_check.py --root .` | 254 rows with a section home; 0 flags |
+| `claim_copies_check.py --root . --section 08.202 --section 08.203 --section 08.204` | after the Q3 edits 280 flags; before them 263 flags, 237 before. The rise comes from the qualifiers added at the sections and from change-log rows L508–L510 read as copies. Flags on the index, map and summary belong to the batch pass (6.2). Per-flag dispositions are not given in this Part: requested of the GE as the rescope of G5. |
+| `inbound_citations.py --root .` on §8.202 C1–C4, §8.203 C3–C4, §8.204 C1–C5 | no claim cited from another section; the hits are the chapter's own index, map, change log and TODO |
+
+### 6.5 State
+
+- Working tree: the three sections, `TODO.md`, the change log, the three WINDOW-NOTES, this record and `SETTLEMENT-DIFF-PART-4.txt`. Index, map and summary not edited.
+- Not committed. The GE's gate `check_part4_gate.py` (`9a19235f7`) was written for all 63 rows. Its G3, G5 and G6 are asked to be rescoped to the 28 rows of 6.1, and its G1 base to account for `abde5a3c7`.
+- Next: the GE's rescoped gate; then commit; then the verifier on the K-C rows (proposal P3).
+
+### 6.6 Copies-check flags on changed lines (the Principal's Q2, "Changed lines only", 13:33:23Z)
+
+`claim_copies_check.py` after all Part 4 edits: 280 flags, of which 37 fall on section lines that differ from `4954766d5` or on change-log rows L508–L512. Each is disposed below; the first three cells repeat the tool's output as printed.
+
+| Claim | Site | File | Disposition |
+|---|---|---|---|
+| C1 | .6 L87 | 08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md | false alarm: §8.202 .6 L87 is the challenge bullet on C1's one [Int] item, S0774's "Mathematically sound and complete." said of its Core Architecture (L562), changed by row #12; it restates no claim's verdict or qualifiers |
+| C1 | change-log L508 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L511 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | .6 L87 | 08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md | false alarm: §8.202 .6 L87 is the challenge bullet on C1's one [Int] item, S0774's "Mathematically sound and complete." said of its Core Architecture (L562), changed by row #12; it restates no claim's verdict or qualifiers |
+| C2 | change-log L508 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L511 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | .6 L87 | 08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md | false alarm: §8.202 .6 L87 is the challenge bullet on C1's one [Int] item, S0774's "Mathematically sound and complete." said of its Core Architecture (L562), changed by row #12; it restates no claim's verdict or qualifiers |
+| C3 | change-log L508 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L511 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | .6 L87 | 08.202-a-knowledge-atom-an-assertion-truth-kept-from-truth-assessment-evidence-relative-to-a-proposition-and-an-epistemic-state-in-several-components.md | false alarm: §8.202 .6 L87 is the challenge bullet on C1's one [Int] item, S0774's "Mathematically sound and complete." said of its Core Architecture (L562), changed by row #12; it restates no claim's verdict or qualifiers |
+| C4 | change-log L508 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L511 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L509 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L509 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L509 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C1 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C2 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C3 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C4 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C5 | change-log L510 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+| C5 | change-log L512 | 08.99-change-log.md | false alarm: a change-log row records findings, the old wording and the new; it restates no claim as the book's (Rulebook §4, entry 52a) |
+
+### 6.7 The rescoped gate
+
+The GE rescoped `check_part4_gate.py` to concepts first (`3f1c248fc`) after my edits, and recorded that as their deviation. I ran it as before, without opening it; its output is in my report to the GE.
