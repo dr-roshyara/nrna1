@@ -57,7 +57,8 @@ Corrections after the first run on the sheet (GE, 2026-12-08, disclosed to the P
      (a) the figure-name pattern admitted lower case only, so M7.10's own names (`m7 tokens M ...`) could never be read; it now admits
      upper case. (b) M7.9 compared code spans too: the book's change logs cite the same review paths, so a path matched as "book text";
      M7.9 now drops backtick code spans (paths, commits, figure names) before comparing; the prose is compared as before. (c) --final did
-     not reach M7.6's verifier column; it now does.
+     not reach M7.6's verifier column; it now does. (d) After 20:25:35Z the controls table gained two assignment-basis columns
+     (explicit, interpretation, unassigned); --final now fails on any "pending" cell of a control row.
 --print: print every recomputed figure as `name = value`.
 --final: no verifier cell reads "pending" (allowed before the independent verifier has classified).
 Usage: python3 -I 03-methodology/checks/check_measurement_sheet_x7_m7_s0755_s0786.py [--transcripts DIR] [--print] [--final]"""
@@ -249,7 +250,7 @@ else:
             if pr != '—' or cn != '—': b5.append(f'{n}: principle/concern on a decision control')
         else: b5.append(f'{n}: origin')
         if not (sp == '—' or re.match(r'dependency: .+; .+', sp)): b5.append(f'{n}: second principle')
-        if not gi or not vi or (vi == 'pending' and FINAL): b5.append(f'{n}: readings')
+        if not gi or not vi or (FINAL and 'pending' in c): b5.append(f'{n}: readings')
 ck('M7.5', b5 or ([] if rows else ['empty']), 'controls (Rulebook §0 as written)')
 # M7.6
 hdr, frows = table('Finding'); b6 = []; fids = set()

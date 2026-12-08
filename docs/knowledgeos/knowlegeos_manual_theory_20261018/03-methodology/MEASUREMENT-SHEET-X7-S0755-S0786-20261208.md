@@ -93,24 +93,24 @@ Each extra round or correction, with its cause. Causes: context capacity, time, 
 
 ### M7.5 Controls (Rulebook §0 as written)
 
-A Rulebook control maps to the principle §0 states for it, quoted, or "not assigned [U]" where §0 names none; a second principle only by a named dependency. A control from the Principal's decisions names its record and carries no Rulebook principle or concern.
+A Rulebook control maps to the principle §0 states for it, quoted, or "not assigned [U]" where §0 names none; a second principle only by a named dependency. A control from the Principal's decisions names its record and carries no Rulebook principle or concern. **Assignment basis** keeps three cases apart (20:25:35Z): *explicit* (§0's text names the control's mechanism under a principle), *interpretation* (a reading, never entered in the Principle column) and *unassigned* (§0 names nothing). Correction (GE, 20:25:35Z): the first version entered P1 for the hand review of restatements; §0 names the defect, not the review, under P1, so the Principle cell now reads "not assigned [U]" and P1 stands as the GE's reading only.
 
-| Control | Origin | Kind | Principle (Rulebook) | Concern (Rulebook) | Second principle | GE reading [I] | Verifier [I] | First catches | Repeats |
-|---|---|---|---|---|---|---|---|---|---|
-| Settlement verifier | RB §6 | Rulebook requirement | P3 (§0: separate review sessions) | Verification | — | first caught every in-part finding of M7.6; four of its six reports were sent back for incomplete reading | pending | #11; #16; #28; #2; #8; #10; #18; #21; #22; #32; #27; #34; P6-40; P6-43; P6-45; P6-46; P6-61 | send-backs re-read items the first report had listed |
-| Change record | RB §6 | Rulebook requirement | not assigned [U] | Verification | — | the records the verifiers read; no defect attributed to it | pending | — | — |
-| Inbound citations (R3) | RB §6 | Rulebook requirement | not assigned [U] | Verification | — | run per Part; flags disposed; no defect recorded as first caught by it | pending | — | — |
-| Hand review of restatements | RB §6 | Rulebook requirement | P1 (§0: A qualifier dropped in a restatement is a defect of this kind) | Fidelity | — | performed inside the verifier's reading; not separable in the records | pending | — | — |
-| Mechanical checks | RB §2 | Rulebook requirement | not assigned [U] | — | — | run by the gates; flags disposed as false alarms in the records read | pending | — | — |
-| GE fix check | 2026-12-08T05:58:31Z | Principal-authorised procedural control | — | — | — | confirmed each fix applied; caught its own defect once | pending | W6 | — |
-| GE gate per Part | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | blocked commits until tools ran; caught its own defect once | pending | G6 | — |
-| Read everything listed | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | produced the send-backs of R2–R4 and R6 | pending | — | — |
-| Standing default | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | applied optional fixes and routing without a question | pending | — | — |
-| Triage K-C, K-P, K-F | 2026-12-08T13:36:40Z | Principal-authorised procedural control | — | — | — | narrowed the verifier to conceptual items from Part 5 on | pending | — | — |
+| Control | Origin | Kind | Principle (Rulebook) | Concern (Rulebook) | Second principle | GE reading [I] | Verifier [I] | First catches | Repeats | Assignment basis (GE [I]) | Assignment basis (verifier [I]) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Settlement verifier | RB §6 | Rulebook requirement | P3 (§0: separate review sessions) | Verification | — | first caught every in-part finding of M7.6; four of its six reports were sent back for incomplete reading | pending | #11; #16; #28; #2; #8; #10; #18; #21; #22; #21; #32; #11; #27; #34; P6-40; P6-43; P6-45; P6-46; P6-61 | send-backs re-read items the first report had listed | explicit: §0 [P3] names separate review sessions | pending |
+| Change record | RB §6 | Rulebook requirement | not assigned [U] | Verification | — | the records the verifiers read; no defect attributed to it | pending | — | — | unassigned | pending |
+| Inbound citations (R3) | RB §6 | Rulebook requirement | not assigned [U] | Verification | — | run per Part; flags disposed; no defect recorded as first caught by it | pending | — | — | unassigned | pending |
+| Hand review of restatements | RB §6 | Rulebook requirement | not assigned [U] | Fidelity | — | P1 [I]: §0 [P1] names a dropped qualifier in a restatement as its defect; performed inside the verifier's reading, not separable in the records | pending | — | — | interpretation | pending |
+| Mechanical checks | RB §2 | Rulebook requirement | not assigned [U] | — | — | run by the gates; flags disposed as false alarms in the records read | pending | — | — | unassigned | pending |
+| GE fix check | 2026-12-08T05:58:31Z | Principal-authorised procedural control | — | — | — | confirmed each fix applied; caught its own defect once | pending | W6 | — | — | not applicable |
+| GE gate per Part | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | blocked commits until tools ran; caught its own defect once | pending | G6 | — | — | not applicable |
+| Read everything listed | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | produced the send-backs of R2–R4 and R6 | pending | — | — | — | not applicable |
+| Standing default | 2026-12-08T12:44:47Z | Principal-authorised procedural control | — | — | — | applied optional fixes and routing without a question | pending | — | — | — | not applicable |
+| Triage K-C, K-P, K-F | 2026-12-08T13:36:40Z | Principal-authorised procedural control | — | — | — | narrowed the verifier to conceptual items from Part 5 on | pending | — | — | — | not applicable |
 
 ### M7.6 Findings cross-reference (existing IDs only)
 
-Documented findings only: the verifiers' in-part findings and the defects of the GE's own checks. IDs keep their record's numbering; #11 and #21 each occur in two Parts and are told apart by their record.
+Documented findings only: the verifiers' in-part findings and the defects of the GE's own checks. IDs keep their record's numbering; #11 and #21 each occur in two Parts and are told apart by their record. **Count (reconciled 20:25:35Z):** 21 rows = 19 verifier findings (Part 1: 3; Part 2: 6; Part 3: 1; Part 4: 1; Part 5: 3; Part 6: 4; Part 6 fix round: 1) + 2 defects of the GE's own checks (G6, W6). The GE's report to the Principal said "17" verifier findings: it counted the IDs listed once each in M7.5's first-catches cell, where #11 and #21 appeared once for two findings each; the cell now lists all 19. By the GE's [I] classes the 19 are 16 conceptual, 2 wording, 1 citation.
 
 | Finding | Defined in | First control | Later controls | Class | Outcome | Correction | Verifier [I] |
 |---|---|---|---|---|---|---|---|
