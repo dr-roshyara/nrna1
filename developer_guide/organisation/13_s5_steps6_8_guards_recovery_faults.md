@@ -195,23 +195,27 @@ Application layer, `App\Contexts\Organisation\Application\Import\ImportRowExecut
 ## What each test pins
 | Finding | Test | Rule |
 |---|---|---|
-| R5X-1 | `…once_only_lock_loss_on_the_final_end…_r5x_1` | the store throws `ImportLockLost` ONCE on the final `end`: exactly one `end` call, and that very instance propagates. The older test loses the lock on every protect, so a second `end` would also be refused and stay invisible; it is kept, not replaced |
-| R5X-2 | `…kept_intents_read_failure…`, `…holdings_read_failure…`, `…freeze_failure…even_when_transient…` | each own-store step fails the run `own-store-failure`, propagates the original, and sends nothing to S-4 |
-| R53-5 | `…kept_intent_governs_a_re_run_citing_another_part_and_naming_another_importer…` | the re-run sends the kept intent (the same object, `res-a`, `p-att`, `importer-1`) and builds no fresh one |
-| R5X-6 | `…table_failure_whose_end_throws_loses_the_table_reason_pinned…` | **a pinned known limitation (J-5 (a))**: the table reason is recorded nowhere when its `end` throws; the run says `own-store-failure`, the first end's exception propagates, the intent is kept for the re-run |
-| R6-4 | `…transient_exception_reaching_the_outer_catch…unexpected_exception…` | a transient `fingerprintOf` failure (called outside `external()`) fails the run `unexpected-exception`; only a lost lock skips the end |
+| R5X-1 | `…once_only_lock_loss_on_the_final_end…_r5x_1` | the store throws `ImportLockLost` ONCE on the final `end`: exactly one `end` call, and that very instance propagates. The older test loses the lock on every protect of the lifecycle, that is, on every `end` (D-523 R81-4), so a second `end` would also be refused and stay invisible; it is kept, not replaced |
+| R5X-2 | `…kept_intents_read_failure…`, `…holdings_read_failure…`, `…freeze_failure…even_when_transient…` | each own-store step fails the run `own-store-failure`, propagates the original, and sends nothing to S-4 (S-3 not checked) |
+| R53-5 | `…kept_intent_governs_a_re_run_citing_another_part_and_naming_another_importer…`, `…citing_only_another_part…`, `…naming_only_another_importer…` (8.1b, R81-3) | the re-run sends the kept intent (the same object, `res-a`, `p-att`, `importer-1`) and builds no fresh one, whether the part, the importer, or both differ |
+| R5X-6 | `…table_failure_whose_end_throws_loses_the_table_reason_pinned…` | **a pinned known limitation (J-5 (a))**: the end that threw carried the table reason (`ExecRunStore::$attempts`, 8.1b, R81-1); after it, the table reason is recorded nowhere: the run says `own-store-failure`, the first end's exception propagates, the intent is kept for the re-run |
+| R6-4 | `…transient_exception_reaching_the_outer_catch…unexpected_exception…` | a transient failure of `newIntent`'s `fingerprintOf` (no kept intent yet) fails the run `unexpected-exception`; only a lost lock skips the end |
+| R81-2 (8.1b) | `…transient_exception_at_the_pre_send_fingerprint_check…` | with a kept intent, the **pre-send** `fingerprintOf` throws first: `unexpected-exception`, never `integrity` and never a wait; nothing is sent |
 
 ## The double switches added
 - `ExecRowStore::$failKeptIntents`, `ExecRowStore::$failFreeze` (thrown inside `protect`, after the write check), `ExecHoldings::$failOf`.
 - `ExecRecorder::$sent`: every intent sent, with its row.
+- `ExecRunStore::$attempts` (8.1b): every **attempted** end, including those that throw. `$ends` keeps only the successful ones.
 
 ## Pitfalls
 - **"First writer wins" hides a fresh intent.** In the double, `freeze` returns the kept intent, so the *sent* intent is the same even if the executor wrongly builds a fresh one. The discriminating assertion is `redundantFreezes === 0`.
 - **A lock loss that repeats on every attempt cannot count attempts.** Use the run store's once-only `throwOnEnd` for R5X-1.
 - **R5X-6 pins a limitation, not a requirement.** If option (b′) is ever chosen, this test changes with that decision.
+- **One combined test cannot prove "or".** A fault that rebuilds only when exactly one of part and importer differs passes the combined R53-5 test; the two single-case tests catch it (evidence 49).
+- **An end double that records only successes cannot show what a failing end carried.** Assert `attempts`, not just `ends`.
 
 ## Testing
-`php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`. Each new test is proven by a planted fault on a scratch copy of the executor (evidence 48).
+`php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php`. Each new test is proven by a planted fault on a scratch copy of the executor (evidence 48 and 49; the mutant texts are in evidence 49 §D).
 
 ## Traceability (part 6)
-Plan Rev 2.1 §C.3 items 1 and 3; J-5 (a) (D-513); D-516 (3) (R6-4); D-522; evidence 48; PBDIGIT-433.
+Plan Rev 2.1 §C.3 items 1 and 3; J-5 (a) (D-513); D-516 (3) (R6-4); D-522; D-523 (8.1b); evidence 48, 49; PBDIGIT-433.
