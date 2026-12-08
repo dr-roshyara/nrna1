@@ -3764,3 +3764,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   3. F5 and F6 are not applied now: the three copies (index L214, map L373, summary L429) go to Part 5 together, checked against §8.199 C4 there, with C2's unconfirmed "not adopted" flag.
   4. The "application" tags of rows #8, #18, #27 and #32 are kept as the approved proposal gives them. The tension between the role criteria and the Rulebook's Known gap (§4 L167, "supporting (no sub-type fits)") is recorded as an observation for X-7 and the rule review. No rule text changes.
 - **What this does not decide:** F1 (required, answering #21) and F4 (Part 4's); the annotation form (the copies' "was …" quoting the old wording, the verifier's observation on Rulebook L155), which is not put to the Principal here; the verifier's and the Professor's deviations, reported, not ruled; the rule text.
+
+## Addendum 2026-12-08T12:44:47Z: the pace of stage 2 and the Professor's first-time correctness, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the Principal said the consolidation must not take so long and the Professor must work correctly the first time. The GE put four questions with these figures (the GE's, from commit times and the reports): the Professor's edits take 8–10 minutes per Part; the verifiers found Part 1: 3 in part, 12 fixes; Part 2: 6 in part, 17 fixes; Part 3: 1 in part, 7 fixes, and in Part 3 a named check (`claim_copies_check.py`, 147 flags) not run; about 3.5 of Part 3's about 4 hours were waits for answers (asked 08:46, answered 12:07, then asked again); the Part 3 verifier did not finish its list and was sent back.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T12:44:47Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, first-time correctness: "GE gate per Part (Recommended)"
+  - Q2, waits: "Default for placement (Recommended)"
+  - Q3, the verifier's list: "Narrow to the edits (Recommended)"
+  - Q4, the origin analysis: "At settlement, as decided (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. From Part 4, the GE writes a gate check per Part from its commission, before the go; the Professor runs it before the Part's commit, and the Part is not committed until it passes. It requires every tool the Rulebook and the proposal name to be run, with its output and a disposition per flag in the record, and every copy of an edited claim (title, index, map, summary) to carry the new wording.
+  2. A standing default: for optional fixes and for which Part an item goes to, the recommended option applies at once; the GE records each as "applied by default", reversible by the Principal at any time, and work goes on. Questions on rules, coverage, report acceptance and anything not fidelity still wait for the Principal.
+  3. The verifier's commission is narrowed to each edit's source passage, home and reader finding, plus the record, the diff and the Rulebook sections that apply (§4, §6.5, L150–211). The verifier states that it read everything listed, or the report is not accepted.
+  4. The origin analysis stays at settlement, as decided at 06:18:44Z.
+- **What this does not decide:** the Rulebook text; the X-7 outcome; window size; any finding's wording. The gate is evidence of strings, never of fidelity.
