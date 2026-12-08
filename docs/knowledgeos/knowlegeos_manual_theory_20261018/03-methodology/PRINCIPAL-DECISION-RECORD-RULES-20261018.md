@@ -3750,3 +3750,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   2. F2 and F3 are not applied: the record's §6.4 non-edit (the premise stands at §8.201 C3 and .4) is kept, and the fix record says so.
   3. The TODO T8-15 row (`06-theory/manuscript/chapter_08/TODO.md`) goes to Part 5, checked there against §8.199 and §8.200, under Part 5's verifier.
 - **What this does not decide:** F1 (required, answering #21; the Professor applies it after the supplement, unless the supplement changes it), and F4 (§8.204 L30, Part 4's); the verifier's and the Professor's deviations, reported, not ruled; the rule text.
+
+## Addendum 2026-12-08T12:27:49Z: four points of the stage-2 Part 3 verifier supplement, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** sent back by the decision of 12:07:09Z, the same Part 3 verifier delivered a supplement, saved verbatim as `06-theory/manuscript/review/CONSOLIDATION-S0755-S0786/VERIFIER-SUPPLEMENT-PART-3.md` (`1a7ef452f`, sha256 `af8617e79164b71feaa3978720a3d5b507bedf6a8cec6bb8740fca89cbecff6d`). It changes no judgement of rows #1–#33 (32 faithful, 1 in part, #21) and no fix F1–F4. It judges the record's §7/§10 account not supported in part: `claim_copies_check.py` was not run (its run gives 147 flags) and the omission is not listed as a deviation; it gives F7 (the record, L247; the supplement says L246, the GE's reading of the file is L247) and the optional F5 (summary L429) and F6 (map L373). It still did not read every listed file whole, and states its limits.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T12:27:49Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, the verifier's remaining coverage: "Accept with limits (Recommended)"
+  - Q2, the copies check not run, 147 flags: "Dispose in fix round (Recommended)"
+  - Q3, the optional F5 and F6 (§8.199 C4's "only what S0761 adds reported" at the copies): "Part 5 with index (Recommended)"
+  - Q4, the "application" tags of rows #8, #18, #27 and #32 against the Rulebook's Known gap: "Keep, note for X-7 (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. The report and the supplement are accepted with their limits on record; the fixes proceed.
+  2. The Professor applies F7, runs `claim_copies_check.py`, and gives each flag a disposition in the record's new §12 before the fix commit. Any flag on Part 3's claims that needs an edit goes to Part 5.
+  3. F5 and F6 are not applied now: the three copies (index L214, map L373, summary L429) go to Part 5 together, checked against §8.199 C4 there, with C2's unconfirmed "not adopted" flag.
+  4. The "application" tags of rows #8, #18, #27 and #32 are kept as the approved proposal gives them. The tension between the role criteria and the Rulebook's Known gap (§4 L167, "supporting (no sub-type fits)") is recorded as an observation for X-7 and the rule review. No rule text changes.
+- **What this does not decide:** F1 (required, answering #21) and F4 (Part 4's); the annotation form (the copies' "was …" quoting the old wording, the verifier's observation on Rulebook L155), which is not put to the Principal here; the verifier's and the Professor's deviations, reported, not ruled; the rule text.
