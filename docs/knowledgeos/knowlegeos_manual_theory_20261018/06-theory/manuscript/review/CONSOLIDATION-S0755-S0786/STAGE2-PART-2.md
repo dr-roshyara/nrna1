@@ -153,3 +153,140 @@ The roles of B's five concepts follow from R3 on the five concept IDs (`r3-con-b
 *Order note:* proposal §11 item 6 said "commits only after the verifier's judgements are resolved". The GE keeps the commit before the verifier, as in Part 1, and has reported the difference to the Principal as its own deviation.
 
 ---
+
+## 6. Change record (written as the edits were made, 2026-12-08)
+
+The GE confirmed the commission (`9a51e4a49`) and the ten before-copies, then opened the edits. Each edit was made with Read and Edit on one line, except the register (a `python3 -I` script on the logical cell values) and the change-log rows (a heredoc append).
+
+### 6.1 Edits, by the commission's rows (§1)
+
+Every row was applied as §1 states, with an in-place annotation naming "consolidation S0755–S0786" and the finding, except where this table says otherwise.
+
+| § 1 row | Finding | Site | As applied |
+|---|---|---|---|
+| 1 | B-01 | §1.14 L257 | as planned |
+| 2 | B-02 | §1.17 L83, L88, L97 | as planned. L88 carries no annotation: it changes only "the three" to "these" and "one of the three cases" to "one of the cases", which follow from L83 |
+| 3 | B-03 | §1.14 L488 | as planned |
+| 4 | B-04 | §1.14 L61 (index row), L500 | as planned. The index row carries no annotation, as a copy of the header |
+| 5 | B-05 | §1.17 L7 | as planned |
+| 6 | B-06 | §1.16 L110 | as planned |
+| 7, 8 | B-07, B-23 | §1.13 L48 | as planned. CON-0172 is written as a status tag, `[CON-0172 · provisional]` |
+| 9 | B-08 | §1.13 L52 | as planned; the annotation follows the heading on the same line |
+| 10 | B-09 | §1.16 L145, L152 | as planned |
+| 11 | B-10 | §1.16 L143 | as planned. The marker now opens "Scope moved into the statement at the consolidation S0755–S0786, B-10." and keeps the earlier scope note after it |
+| 12 | B-11 | §1.14 L384 | as planned, written as the tag `[CON-0033 · invalid]` |
+| 13 | B-12 | §1.14 L519; register CON-0266 | as planned (§6.2) |
+| 14 | B-13 | §1.13 L81 | as planned |
+| 15 | B-14 | §1.14 L120; §1.17 L131 | as planned |
+| 16 | B-15 | §1.15 L3, L7 | as planned |
+| 17 | B-16 | THEORY-MAP L34, L37, L141 | as planned |
+| 18 | B-17 | §1.14 L141 | §8.189 C4 cited; §8.151 C1 not cited (non-edit, §2) |
+| 19 | B-18 | §1.13 L80 | as planned |
+| 20 | B-19 | §1.17 L47 | as planned |
+| 21 | B-20 | §1.16 L11, L92, L94, L129, L162, L175, L179; §1.17 L16, L23, L57, L65, L70, L103, L115 | as planned. The removed words are in change-log row L74, verbatim; the first-person changes are in row L73. **Two slips, repaired before the checks:** removing the whole note at §1.17 L65 also removed the line, and removing the note at the end of §1.16 L162 also removed its line break, joining L162 and L163. In both cases I restored the line break, so every file keeps its line count (§7). |
+| 22 | B-21 | §1.14 L318, L322, L353, L463 | as planned, with one correction. The commission's §1 row 22 and §2 give DB-2's place as "Ch. 4 §4.1 L132". That figure was wrong: an `awk` call counted lines across three files with `NR`, not `FNR`. DB-2 stands at §4.1 L18 (and §8.06 L26). L322 cites **§4.1 L18**; `mechanical_checks.py` found "L132" beyond the file and now resolves L18. The commission keeps the wrong figure as committed. |
+| 23 | B-22 | TODO L80 | as planned |
+| 24 | B-24 | §1.16 L123 | as planned, written with the tag `[CON-0162 · provisional]` |
+| 25 | integration §15 | BOOK-OUTLINE L119 | as planned |
+| 26 | F5 | §1.15 L30 | F5's middle cell exactly; **the annotation is in the table's Note column**, which F5 left empty. A difference from F5's full string, recorded here |
+| 27 | A-03 copies | §1.14 L269, L351, L362, L399, L449 | as planned |
+| 28 | A-03 copy | §1.14 L337 | no edit (it already names A1-recognized) |
+| 29 | A-15 copy | §1.14 L103 | as planned |
+| 30 | Q1 roles | register, five rows | as planned (§6.2) |
+
+### 6.2 Register (rows 13 and 30)
+
+The cells were changed through their logical (csv) values; the file keeps its quoting. Result: 279 rows × 14 fields; exactly five rows differ from HEAD: CON-0013, CON-0014, CON-0015, CON-0023 and CON-0266.
+
+| Concept | Role cell (column 14) | Other cells |
+|---|---|---|
+| CON-0013 | supporting (notation) (a name splitting "decision" by resolution mode; the definition holds for any estate, so criterion 2 is no; the outline's mark "A", L113; criterion 3) (W8; consolidation S0755–S0786, Q1, B) | history: "role tagged" |
+| CON-0014 | supporting (notation) (a name for decisions resolved by an authority act; no settled result cites it and CE* reads acts, not this name, so criterion 1 is no; the outline's mark "K?", L113; criterion 3) (W8; …) | history |
+| CON-0015 | record of the estate (S0017's report of the estate's freezes; the INVALID judgement is the register's, not the concept's; criterion 2 with the tie rule, criterion 4) (W8; …) | history |
+| CON-0023 | supporting (notation) (a homonym: three senses under one word; criterion 3) (W8; …) | history |
+| CON-0266 | supporting (viewpoint) (a reading of S0024's genesis that produced no new result; criterion 3) (W8; …) | `book_location`: "§1.14.1, the Genesis bullet's Int sub-bullet (L163)"; `basis`: "(1.14.1, the Int sub-bullet of the Genesis bullet, L163; RC-59a)"; history: role tagged, and the pointer moved (B-12) |
+
+The history entry for each reads "2026-12-08 consolidation S0755–S0786 (Q1 of 2026-12-08T06:53:52Z; B's table 2): role tagged".
+
+### 6.3 Verify-first results
+
+See §2: every finding verified, except B-17, which holds in part, and the A-03 variant at L337, which needs no edit.
+
+### 6.4 Non-edit dispositions
+
+| Item | Disposition | Reason |
+|---|---|---|
+| B-17, §8.151 C1 | not cited | §8.151 C1 concerns measurement results and truth assessments; its "Difference, Incompatibility and Falsehood kept apart" is about claims, not conflicting decisions |
+| §1.14 L337 | not edited | already reads "given A1 (A1-recognized) none can confer recognized standing" |
+| "batch C-1; revision RC-n" tags in Ch. 0, §1.1–§1.12 and Ch. 2 §2.9 (and "Lookback B" in §2.0a L26, §2.8 L187, L268, L282) | carry list | Rulebook v1.7 L154 applies to them too; proposal §8 scopes B-20 to §1.16–§1.17 |
+| §1.17 L18 "RC-40a", L71 "(corrected RC-20a)" | not edited; carry list | revision labels in §1.16–§1.17 that B-20 did not name and the commission did not list (§8) |
+| §10.2 L30, L90; §8.145, §8.147 | carried | proposal §8, "Not applied" |
+| change log L25 "§1.13.1 C1" (unresolved reference) | not edited | a historical row (`ccfd8646d`) naming an alternative C1, not a claim; B states it so |
+| change log L9, "144 grants" (B's coverage note) | not edited | a historical row; change-log rows are not rewritten. Recorded for the carry list as a possible cross-note |
+| TODO rows decided within the kernel (T1-03, T1-12, T1-13, T1-18, T1-20, T1-21; B's coverage table) | not edited | not a finding; B lists them as state, with no correction |
+| Concept verdicts (B's table 2; integration §7) | to be recorded in SETTLEMENT.md after stage 2 | no status change |
+
+## 7. Checks run (working book; outputs in `/tmp/claude-1891886374/s/556255808839/scratchpad/part2/`)
+
+- **Line counts:** every edited section, TODO, outline and map file has its before-copy's line count (01.13 160, 01.14 554, 01.15 58, 01.16 182, 01.17 136, TODO 87, BOOK-OUTLINE 248, THEORY-MAP 603). `diff` against the before-copies shows only `Nc N` hunks. The change log grows from 71 to 75 lines.
+- **`mechanical_checks.py --files`** on 01.13–01.17, 01.99 and TODO: 681 resolved, 1 unresolved (01.99 L25 "§1.13.1 C1", historical, §6.4), 0 dups.
+- **`register_home_check.py`**: 254 rows with a section home, 0 flags, 5 untagged homes. The tool's "untagged homes" are H3 information lines: a section file that carries no **status** tag for a row's ID. They have nothing to do with role tags, and the count is the same as before Part 1. **This corrects STAGE2-PART-1.md §12.3**, which called them "B's five concepts" (§10).
+- **`corpus_quote_check.py`** on 01.13–01.17: 7, 16, 0, 0 and 4 found; 0 not found. The new S0129 L187 quotation at §1.13 L81 is among the 7.
+- **`claim_copies_check.py`** (an aid) on §1.13–§1.17: 0 flags (no qualified claims parsed).
+- **Register:** csv parse gives 279 rows × 14 fields.
+
+## 8. R3
+
+`inbound_citations.py --root <lane>` on §1.13, §1.14, §1.15, §1.16, §1.17 and on CON-0013, CON-0014, CON-0015, CON-0023, CON-0033, CON-0054 and CON-0266 (`r3.txt`):
+- 416 output lines: 48 header lines (12 targets × 4);
+- 303 section-only lines (§1.13 148, §1.14 47, §1.15 9, §1.16 74, §1.17 25);
+- 65 concept lines (6, 9, 6, 5, 14, 16, 9);
+- 0 claim lines, since Ch. 1 has no "**Cn." headers.
+
+The lines were disposed of by kind, with a fixed-string search of every corrected wording. The search covered the working manuscript, THEORY-MAP, the register, BOOK-OUTLINE and SUMMARIES, and excluded review folders, change logs and BASELINE-REVISIONS (`search.py`).
+
+| Corrected wording | Lines found outside its own site | Disposition |
+|---|---|---|
+| "well-defined" (B-01) | none (change log L54 is a record, consistent per B) | — |
+| "applied as binding" (B-03) | §1.14 L490, L497, L520 | L497 is the limit B-03 rests on. L490 ("If proposed standards are applied as binding, …") and L520 (a "what does not hold" item) use the phrase as a condition, not as a fact: **not affected** |
+| "(Src, S0017)" (B-04) | none besides the index row, edited | — |
+| "repetitions within one author family"; "strong sense of Ch. 2" (B-05, B-06) | none | — |
+| "Never a copy" (B-07) | §0.8 L18 (the restricted home) | the home: **not affected** |
+| "an independent check" (B-08) | §0.2 L66 (a self-applied validator needs one) | another use: **not affected** |
+| "Acceptance requires an attack" (B-09); RC-22 | §8.05 L7, L35 cite "§1.16.8 RC-22" | RC-22 resolves through BASELINE-REVISIONS L102, and §1.16.8 still holds RC-22's content (L179): **not affected** |
+| "HARD only where" (B-10) | map L42 (scoped, per B) | **not affected**. B's §9.11, §8.19, §9.4 and §9.6 were not checked by B; my search finds no copy of the bold sentence there |
+| "Root-acts bullet" (B-12) | §1.14 L11 (the index note), BOOK-OUTLINE L120 (the root-acts row), §9.10 L131 (grounds from root acts), register CON-0054 history | each concerns root acts, not genesis: **not affected** |
+| "OQ-24" (B-14) | §1.14 L431, §2.9 L69 | both use OQ-24 for the rule-conflict question: **not affected** |
+| "17 validated" (B-15); "Mechanisms record, never grant" (B-16) | none | — |
+| "model-integrity test the project" (B-24) | none | — |
+| "Measurement/Observation" (F5) | §1.11 L31, inside Part 1's "was" annotation | **not affected** |
+| "act × scope × time" (A-15) | §1.6 L31 (Part 1's annotation), map L484 (names the grant sense), §2.8 L33, §9.07 L122 | the last two are Part 5 (Q3) |
+| "decision-readiness: INVALID" (B-22) | `TODO-TRIAGE-S0100.md` L202 | a historical triage record: **not affected** |
+| RC-40, RC-20, RC-11, R1-10, R1-13 (B-20) | register CON-0012–0014, TODO L80, §5.01 L25 (RC-40); §1.17 L18 (RC-40a) and L71 (RC-20a); §8.19 L142, L198 (that review's own RC-1 to RC-11); §1.6 L46, §1.12 L23, §1.14 L115 (consolidation markers "B R1-10", "B R1-13" of S0101–S0130) | each label resolves through BASELINE-REVISIONS: **not affected**. **Two revision labels left inside §1.16–§1.17, not on B's list:** §1.17 L18 "RC-40a" (a pointer, beside "TODO T1-51") and §1.17 L71 "(corrected RC-20a)" (a correction note). Neither is in the commission's row 21, so neither is edited. They are recorded for the verifier and the carry list. |
+| "standing changes only by", "only by recorded acts" (A-03) | outside Ch. 0–1, without a named reading: §8.127 L39, §8.131 L70, §8.134 L54, §8.19 L66, §8.32 L116, §8.33 L117, §8.38 L135, §8.146 L1 (a title). With a named reading: §8.88 L32, §9.09 L93, §9.12 L59 | **For the GE and the Principal:** these eight lines are not among Q3's Part 5 inputs, except §8.38 (L49 is Q3's; L135 is another line). They are recorded as inputs to Part 5's check against their homes, or to the carry list, as the Principal decides. Not edited here. |
+
+The concept lines (65) cite the five concepts and CON-0033/CON-0054 at their sites, rows and records. The role tags and the CON-0266 pointer change nothing they say. CON-0054's register history already names the Genesis bullet.
+
+## 9. Sources opened in this Part
+
+Two corpus citation lines were read through `CORPUS-ALLOWED.tsv`, both on the allowed list and at most S0786:
+- S0129 L187;
+- S0015 L66.
+
+**100-source count: 0.**
+
+## 10. Deviations of my own in this Part
+
+1. **A loop and shell variables.** One shell `for` loop over 11 paths compared the working files with the copy, with a shell variable holding the copy's path (before the commission). Later commands held literal paths in shell variables (`B=`, `L=`, `S=`, `C=`, `F=`), and one defined a shell function `f()` to print line contexts.
+2. **Searches.** I used `grep -E -o` for the tag scan. One `awk` call used `NR` instead of `FNR` and gave a wrong line, §4.1 "L132" (§6.1 row 22); it is corrected in the book, and the commission keeps the wrong figure. I used `awk index()` for line contexts, and `python3 -I` scripts with literal paths for the register (`reg2.py`) and for the wording search (`search.py`).
+3. **Two edits removed a line break** (§6.1 row 21). I restored both before running any check.
+4. **F5's annotation sits in the table's Note column** (§6.1 row 26).
+5. **Change-log rows** were appended with `cat >>` and a heredoc.
+6. **I read `03-methodology/METHOD-VERSIONS.md`** (grep, and L17 in part) to resolve M-04 and A-1 v2 (B-21).
+7. **A wrong statement in Part 1's record.** STAGE2-PART-1.md §12.3 (`026074889`) says the register check's 5 untagged homes "are B's five concepts, which go to Part 2". They are H3 status-tag information lines (§7). I do not edit Part 1's record. The correction stands here, for the GE and the Part 1 verifier's successor.
+
+Nothing was read past S0786.
+
+## 11. State
+
+Edits complete; checks run. Committed with `SETTLEMENT-DIFF-PART-2.txt`, before the verifier, as the GE asked (§5).
