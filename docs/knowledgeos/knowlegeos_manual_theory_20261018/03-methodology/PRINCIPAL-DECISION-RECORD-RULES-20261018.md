@@ -3685,3 +3685,18 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   - The judgement of the missed uses, which belongs to the supplementary reader and the integration.
   - The GE's missed structure check, recorded as the GE's deviation.
   - The rule text.
+
+## Addendum 2026-12-08T05:58:31Z: the settlement proposal of the consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the Professor (session nrna1-0d, taking over at the settlement from nrna1-67, handover `a58d32721`) committed the settlement proposal `06-theory/manuscript/review/CONSOLIDATION-S0755-S0786/SETTLEMENT-PROPOSAL.md` (`eb3797250`, sha256 `05aed843…c5701`). It proposes five Parts: Ch. 0 and §1.1–§1.12; §1.13–§1.17; §8.199–§8.201; §8.202–§8.204; lines outside the span and the closing lines. It asks the Principal five questions (§12). The GE put Q1, Q2, Q3 and Q5 to the Principal in its channel. Q4 (X-7 and X-1 at the measurement sheet) was already decided at 2026-12-07T15:32:19Z, so the GE did not ask it again.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T05:58:31Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - Q1, the dispositions and the five Parts: "Approve (Recommended)"
+  - Q2, D F12, the W8 reading: "(ii) No, stays carried"
+  - Q3, the R3 copies outside the scope: "(i) Fix in Part 5 (Recommended)"
+  - Q5, E-01 without ruling on C209's F12: "Yes, apply E-01 (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. The proposal's dispositions and its five Parts are approved. Stage 2 starts with Part 1, one Part at a time. For each Part, the GE commits the failing string and settled-status checks before the verifier's fixes and commissions one verifier on Sonnet.
+  2. D F12: the W8 approval did not include "summaries mark roles". No role marks are added to the summary, and D F12 stays carried.
+  3. The R3 copies of A-01, A-03 and A-07 outside the scope are fixed in Part 5, each checked against its home first, under Part 5's verifier.
+  4. E-01 is applied; C209's F12 stays open and carried.
+  5. Q4 stands as decided at 2026-12-07T15:32:19Z: X-7 is decided at settlement, on the measurement sheet.
+- **What this does not decide:** any finding's wording (the Parts' verifiers judge fidelity; what a verifier does not accept goes to the Principal); C209's F12; the X-7 stop-rule wording; the rule text.
