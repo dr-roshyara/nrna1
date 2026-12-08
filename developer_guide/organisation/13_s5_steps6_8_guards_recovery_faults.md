@@ -95,8 +95,9 @@ None was in the code, but each would have let a later change through. Slice 6.3 
   - **keywords:** `USING` is added, and SQL is read in any case. A lower-case keyword counts only before a name with `_` or `.`, so prose in exception messages is not SQL;
   - **lists and names:** comma `FROM` lists and quoted names are read;
   - **aliases:** an alias is never an SQL keyword;
-  - **CTEs:** a CTE name never contains `_`, so it cannot shadow a table.
-- **A per-file non-vacuity test** pins the exact relations each SQL-bearing import file names.
+  - **CTEs:** a name with `_` or `.` is never a CTE, so no `org_*` or `gov_*` table can be shadowed. A CTE named like a table **without** `_` (`users`) still shadows it in the same file; this is disclosed, not closed (D-517).
+- **A per-file non-vacuity test** pins the exact relations each SQL-bearing import file names. Heredoc and interpolated reading is pinned by two samples (D-517).
+- **It is a text heuristic, not an SQL parser (D-517).** The test docblock lists everything it does not see: lower-case SQL on tables without `_`, `TRUNCATE a, b`, a comma item after `JOIN … ON`, escaped quotes, concatenation, constants, the query builder, Eloquent. None of these forms is in the import today.
 
 ## Pitfalls
 - **A wider SQL pattern can swallow the next keyword.** The first alias pattern read `Join` as the preceding table's alias and hid the joined table. Always add a sample for `FROM t JOIN x` and `FROM t, x` when you touch the pattern.
