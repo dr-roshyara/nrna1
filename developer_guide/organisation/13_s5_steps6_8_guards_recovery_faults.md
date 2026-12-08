@@ -156,3 +156,30 @@ Each fault is a **one-shot, test-only override** of a port, bound with `$this->a
 
 ## Traceability (part 4)
 Plan Rev 2.1 §C.2 items 1–9 and 13, technique notes; D-518; evidence 44; PBDIGIT-433.
+
+# Part 5 — slice 7.2: concurrency and isolation on PostgreSQL
+
+## Purpose
+Slice 7.2 proves on PostgreSQL that:
+- two runs cannot import one package at once;
+- one member number ends with exactly one person when two packages compete for it, interleaved or in sequence;
+- an import of one organisation leaves another organisation's database untouched.
+
+## Where it fits
+`tests/Feature/Contexts/Organisation/Import/ImportConcurrencyIsolationPostgresTest.php` (4 tests; the isolated harness only).
+
+## How it works
+| Test | Staging | Proves |
+|---|---|---|
+| the race | a **second backend** on A's database acquires the package's session lock (`PostgresSessionImportLock` over a second connection, as `PostgresImportRunLockTest::lockTwo`) | the handler on the first backend answers `run-in-progress` and records nothing (no run, intent or person); after the release, a run completes |
+| interleaved | `InterleaveRecorder`, a one-shot `instance()` override: on package 1's **first** S-4 call (r-001) it runs package 2's whole import, then sends package 1's intent. It disarms itself first, so package 2's own S-4 calls pass through | package 2 takes M-6000; package 1's r-002 then reaches S-3, which refuses it (`member-number-held-by-another-record`) → `changed-since-attestation`. Re-validation ran once, before. One holder of the number |
+| sequential | none: both packages attested, then run one after the other | package 2 is refused at re-validation (`number-already-held`), **before** S-3; no person is recorded for it; one holder |
+| isolation | B first gets its own organ, zone, package and a completed import, so its tables are not empty; then A imports a package with the same member number | every base table of B's database, compared by row count and a digest of its rows, is unchanged; the same number in A and B does not clash |
+
+## Pitfalls
+- **The interleaving override must be one-shot and disarm before it calls out.** It is resolved by package 2's handler too, and would otherwise recurse.
+- **Seed B before comparing.** An isolation check over empty tables proves little.
+- **The race needs a second backend.** A nested attempt in the same session is refused too: Step 3's `test_the_same_session_cannot_acquire_a_lock_it_already_holds`, and the existing same-session case in `ExecuteAttestedImportPostgresTest`. But only another backend shows the cross-process race.
+
+## Traceability (part 5)
+Plan Rev 2.1 §C.2 items 10–12; J-8 (D-513); D-519; evidence 45; PBDIGIT-433.
