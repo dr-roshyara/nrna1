@@ -24,3 +24,10 @@
 - **Homes read at settlement**, beyond those listed above: §8.188 C1 (its header), §8.197 C3 (the ideal, the Revision formula, the S0743 L282 question), §8.198 C1 (the S-36 homonym), §8.192 C2 (its [Ded] as written), §8.190 C3 (its mappings of §8.142 C1 and §8.143 C1, with their qualifiers). §8.142 C1 and §8.143 C1 are still cited through §8.190 C3's mapping and were not reopened. §9.18 is no longer cited (W1-11).
 - **Source lines re-read at settlement**, from the window's own sources: S0755 L172–181, L703–712; S0757 L586–597; S0759 L551–578; S0760 L173–176, L428–438, L530–540, L667–674, L728–732, L895–899, L991–994, L1471–1474, L1488–1494; S0761 L690–697, L775–780, L1029–1034.
 - **W1-09, narrowed:** S0760 L669–673 gives Sārathi → G_t, guidance, not a recommendation; the edit says "a role whose output is guidance".
+
+**Notes at the consolidation S0755–S0786 (2026-12-08, stage 2 Part 3; added, the notes above unchanged).** Window administration moved out of §8.199 (D F10 = D2-12; proposal §6), verbatim, with the line it stood on:
+- §8.199 L27 (.2, Across), after "S0761 is a tutorial over S0760 and S0757's second reply": " (27.0 % of its text shared with S0760, measured in the window's administration)".
+- §8.199 L45 (C2 header), after "S0758 identical to S0757 L483–781": " (by `diff`)".
+- §8.199 L47 (C2, *Copies*), after "S0758 is S0757 L483–781": " (by `diff`)".
+- §8.199 L71 (C4, *The tutorial*), the opening "S0761 shares 27.0 % of its text with S0760 and 4.8 % with S0757 (measured in the window's administration); its", now "S0761's".
+- The figures rest on the K9 run recorded above (*Copies*). Reader D2 checked the spans by hand (S0757 L482 "#", S0758 = 781 − 482 lines); the percentages are reported, not shown (REPORT-D2, D2-12).

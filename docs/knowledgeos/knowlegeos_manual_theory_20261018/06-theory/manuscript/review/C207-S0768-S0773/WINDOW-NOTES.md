@@ -26,3 +26,10 @@
 - **Times (W1's observation D).** STAGE-EVENTS rows and the stamps in START-TIMES (S0768 22:28:06Z … S0773 22:31:06Z) and READ-LOG (S0768 22:28:38Z … S0773 22:31:43Z) are the tools' own recordings at each start and close; they are measured, not estimated, and are what they are. W1's step 1 ran from dispatch 22:43:24Z to the save at 22:46:13Z, also as recorded. Neither is ruled on here; for the GE.
 - **Tool observation.** `window_checks.py` appends a "check" row to STAGE-EVENTS at each run (four rows at this draft, 22:38:33Z–22:41:49Z), as C206 recorded.
 - **Gate.** 11 of 30 before this window; 17 of 30 after it.
+
+**Notes at the consolidation S0755–S0786 (2026-12-08, stage 2 Part 3; added, the notes above unchanged).** Window administration moved out of §8.201 (D F10 = D2-12; proposal §6), verbatim, with the line it stood on:
+- §8.201 L20 (.2, S0770), after "**L876–1183** repeats L567–874 exactly": " (the two ranges compared in the window's administration)".
+- §8.201 L24 (.2, tension (v)), after "(v) ": "Withdrawn at settlement (W1-03): ".
+- §8.201 L46 (C2, *Lord and the chain of sets*), inside "(.2, (v))": ", withdrawn at settlement".
+- §8.201 L63 (C3, *Repeat*), after "repeats L567–874 exactly": " (the comparison in WINDOW-NOTES)".
+- §8.201 L90 (.4, *Challenges recorded*): "*Re-recorded at settlement (W1).* " after "against the strongest rivals). "; "The first record, that the files say nothing of core against supporting contexts, is withdrawn. " after "compatible with both branches (§8.70 C5). "; "; not challenged at the draft, checked by W1" before the line's final full stop.
