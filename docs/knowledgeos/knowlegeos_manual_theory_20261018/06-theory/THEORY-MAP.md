@@ -28,7 +28,7 @@
 
 ## 2. Authority (Ch. 1, Ch. 2 §2.8)
 
-- **A1 (§1.6), a stipulated definition of recognized standing:** only a **recorded act** by an authorized human changes recognized standing, within the grant's **scope** and **period** (scope and time Ded, not ruled, §1.6 item 4; in the kernel, lapse at a cited grant's end, §9.13 L87): authority = act × scope × time. Named readings: A1-de-jure, A1-recognized, A1-as-form, A1-as-fact; the kernel's reading is DB-1; the empirical claim (A1-as-fact) is kept apart, with the rival "standing conferred by practice".
+- **A1 (§1.6), a stipulated definition of recognized standing:** only a **recorded act** by an authorized human changes recognized standing, within the grant's **scope** and **period** (scope and time Ded, not ruled, §1.6 item 4; in the kernel, lapse at a cited grant's end, §9.13 L87): grant authority (§1.2 L86) = act ∧ scope ∧ time (conditions). Named readings: A1-de-jure, A1-recognized, A1-as-form, A1-as-fact; the kernel's reading is DB-1; the empirical claim (A1-as-fact) is kept apart, with the rival "standing conferred by practice".
 - **Provenance ≠ standing (§1.2):** provenance is an immutable fact; standing is a judgment changed only by an act (the pair CON-0016, provisional; the source's definitions CON-0017 and CON-0018 invalid as stated). Evidence grade ≠ standing (§1.3).
 - **A record is not the act (§1.12).** The residual trust assumption is stated, not hidden.
 - **authorized(x)** is defined recursively over grants, ending at root acts. It is **three-valued**: T / F / U ("cannot determine"). Not found ≠ unauthorized (§1.14.1, §1.17.3).

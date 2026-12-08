@@ -56,7 +56,7 @@ Not in Part 1:
 | 21 | A-21 | normal | §1.1 L43 | "(two were found: L26–28)" | A | on report |
 | 22 | — (integration §7) | — | §1.8 L3 and register CON-0186 | CON-0186's "one reviewer" note is stale: a second, independent VALIDATED verdict was given at this consolidation (A, confirmed). Annotate it. | I | — |
 
-**Concept verdicts** (integration §7, Ch. 0–1 part, A's concepts) are recorded in SETTLEMENT.md as reached. No status changes.
+**Concept verdicts** (integration §7, Ch. 0–1 part, A's concepts) are to be recorded in SETTLEMENT.md, which is written after stage 2 (proposal §11); SETTLEMENT.md does not exist yet *(corrected 2026-12-08 after the verifier; the earlier wording and the reason are in §12.2 item 1)*. No status changes.
 
 ## 2. Verified first, before each edit
 
@@ -194,7 +194,7 @@ Each finding the integration confirmed "on report" (A-02–A-05, A-07–A-21) wa
 | A-12, B's concepts (CON-0013, CON-0014, CON-0015, CON-0023, CON-0266) | to Part 2 | with B's tables 2 and 3 (§0) |
 | A-18's §2.10 L20 | carried to Ch. 2's rotation | outside Ch. 0–1; Q3 names only the copies of A-01, A-03 and A-07 |
 | Role marks in summaries | none | Q2 (ii); Ch. 0 and Ch. 1 have no summary |
-| Concept verdicts (integration §7) | recorded in SETTLEMENT.md; no status change | — |
+| Concept verdicts (integration §7) | to be recorded in SETTLEMENT.md after stage 2; no status change *(corrected 2026-12-08, §12)* | SETTLEMENT.md does not exist yet (proposal §11) |
 
 ## 7. Checks run (working book; outputs in `/tmp/claude-1891886374/s/556255808839/scratchpad/part1/`)
 
@@ -258,3 +258,69 @@ These were citation checks only, all on the allowed list and before S0786. None 
 ## 11. State
 
 Edits complete; checks run. Committed with `SETTLEMENT-DIFF-PART-1.txt`, before the verifier, as the GE asked (§5).
+
+## 12. Verifier fixes (after the verifier's report)
+
+**Basis.** The verifier's report `VERIFIER-REPORT-PART-1.md` (sha256 prefix 243b301f; `0bff144c9`): 29 edits, 26 faithful, 3 faithful in part (#11, #16, #28), 0 not faithful; fixes F1–F12, of which F1–F3 are required. The Principal's decision 2026-12-08T06:53:52Z (decision record addendum, `7886f85f2`): Q1 B's five concepts are tagged in Part 2; Q2 CON-0016 stays core, with F3's wording; Q3 six lines outside Ch. 0–1 go to Part 5. The GE's string check `check_part1_verifier_fixes.py` (`505b707e0`) was written before these fixes.
+
+**Method.** Each old and new string was parsed from the report, not retyped, and replaced once by a `python3 -I` script. Register cells were changed through their logical (csv) value, and the file keeps its quoting: 279 rows × 14 fields. No line was added or removed in any book file. `SETTLEMENT-DIFF-PART-1.txt` is unchanged; it records the Part as committed before the verifier.
+
+### 12.1 F1–F12
+
+| Fix | Site | Outcome | Reason |
+|---|---|---|---|
+| F1 | §0.2 L51 (#16, A-20) | applied, exactly | required. (ii) is now stated as recorded but counting against CON-0027; the earlier grade's ground includes the consistency failure that C-01 withdrew |
+| F2 | §1.9 L25 (#11, A-18) | applied, exactly | required. The label is glossed at §1.9 L25 and §2.10 L20; it has no source anchor |
+| F3 | register CON-0016, role cell (#28, A-12) | applied, exactly | required (Q2). Core kept; §9.19 L192 and L209; the reading of the provenance and standing halves is not shown there |
+| F4 | THEORY-MAP L31 (A-15) | applied, exactly (optional) | it carried the replaced "authority = act × scope × time" of §1.6 L31; my record's "names the grant sense" was only partly true |
+| F5 | §1.15 L30 | not applied | Part 2's ground. Carried to Part 2 for reader B's check, with F5 as the proposed wording |
+| F6 | §5.01 L27 | not applied | Part 5 (Q3), checked against its home first |
+| F7 | §8.142 L98 | not applied | Part 5 (Q3) |
+| F8 | §8.38 L49 | not applied | Part 5 (Q3) |
+| F9 | register CON-0025, basis cell | applied, exactly (optional) | the cell led with "invalid because" for a PROVISIONAL concept, the wording A-20 replaced at §0.2 L51 |
+| F10 | §2.8 L33 | not applied | Part 5 (Q3) |
+| F11 | §9.07 L122 | not applied | Part 5 (Q3) |
+| F12 | §2.8 L276 | not applied | Part 5 (Q3) |
+
+The change log `01.99-change-log.md` has three rows appended (L69–L71) that name the fixes and carry F1's and F2's new strings. Its first 68 lines are unchanged.
+
+### 12.2 Corrections to this record
+
+1. **§2 L59 and §6.4 L197 (the concept verdicts).** Both said the verdicts *are recorded* in SETTLEMENT.md. That file does not exist yet: proposal §11 writes it after stage 2. Both lines now say "to be recorded". This was my own error, disclosed to the GE on 2026-12-08. The verifier judged it "supported in part".
+2. **§6.3 "All confirmed. No non-edit disposition was needed."** I accept that it was supported only in part.
+   - For A-18, the defect exists only in part. There is no source anchor, but the label is glossed at §1.9 L25 and §2.10 L20, so "no definition" did not hold. F2 corrects the edit.
+   - For A-12, I did not confirm CON-0016 against §9.13 as reader A asked. §9.13 does not carry CON-0016. I grounded the tag at §9.19 L192 instead. §6.2 said so, but §6.3 stated no exception.
+   - All the other findings were confirmed as the record says.
+3. **§6.4, §8: §1.15 L30 "not affected by A-06".** This was too strong. The same label, "Measurement/Observation", is not among GKC's six natures. It is another claim, but it has the same defect. It is carried to Part 2 for reader B's check, with F5 as the proposed wording.
+4. **§8, A-03 dispositions.** My two search strings could not find the variant phrasings. Two sets of lines remain:
+   - Ch. 1: the §1.14 lines L269, L337, L351, L362, L399 and L449, which restate "standing changes only by recorded acts (§1.6)" without naming the reading. They are Part 2's ground, to be checked there with §1.14 L103 (A-15).
+   - Outside Ch. 0–1: §5.01 L27, §8.38 L49 and §8.142 L98. These, together with §2.8 L33, §9.07 L122 and §2.8 L276, are added to Part 5 by the Principal's Q3.
+   - §8.120 L53 was not judged by the verifier. I list it as an input to Part 5's check of its home, not as a finding.
+5. **§8, the R3 count (911 against the verifier's 874).** The two figures count different things on different trees. The difference is now explained.
+   - **What each figure counts.** My "911" counted output lines: 13 targets × 4 header lines (52), plus 859 section-only lines. The verifier's 874 counts section-only lines, in 926 output lines. On the same basis the figures are 859 against 874, a difference of 15, not 37.
+   - **Why the trees differ.** My run came before I appended the four Part 1 rows to `01.99-change-log.md`. The verifier ran at `469817c7c`, which includes those rows.
+   - **The rerun.** I reran R3 on today's tree (`r3-now.txt` in the scratchpad) and compared it with my run (`r3.txt`). Of the 19 added lines:
+     - 15 are those change-log rows (L65–L67);
+     - 3 are this step's rows (L69–L71);
+     - 1 is THEORY-MAP L31, which now cites §1.2 after F4.
+   - So 859 + 15 = 874, the verifier's figure. No line of the book outside the change log differs.
+   - "911 lines … all section-only" in §8 should have read "911 output lines, 859 of them section-only".
+
+### 12.3 Checks after the fixes
+
+All checks were run on the working book. The GE's check result is in §12.5.
+
+- **`mechanical_checks.py`** on 00.02, 01.09 and 01.99: 302 resolved, 1 unresolved, 0 dups. The one unresolved reference is `01.99-change-log.md` L25 "§1.13.1 C1". It is a historical row from `ccfd8646d`, present at `469817c7c` and untouched here.
+- **`register_home_check.py`**: 254 rows, 0 flags, 5 untagged homes (information only). These are B's five concepts, which go to Part 2 (Q1).
+- **`corpus_quote_check.py`** on 00.02 and 01.09: 28 and 1 found; 0 not found.
+- **Register**: csv parse gives 279 rows × 14 fields. Only the CON-0016 and CON-0025 rows differ from `469817c7c`.
+
+### 12.4 Deviations of my own in this step
+
+1. **Scripted edits.** The fixes F1–F4 and F9 and the change-log rows were written by `python3 -I` scripts, not by Read+Edit. The scripts are `fix.py` and `rows.py` in the scratchpad. I did this to keep each string exactly as the report gives it, and the register's quoting intact. Each script asserted that the old string occurs exactly once and that the line count is unchanged.
+2. **R3 rerun.** I reran R3 for the count comparison and compared the output with `diff`. I counted with `grep` and `awk` on the scratch outputs, using pipes after the command, never before `&&`.
+3. **One `git log -S` search** on the change log, to date the pre-existing unresolved reference.
+
+### 12.5 State
+
+The fixes are applied. The GE's check `check_part1_verifier_fixes.py` gives PASS W1–W6, exit 0. Its first run failed W6 on L59, because the in-place marker quoted the old wording. The marker now points to item 1 of §12.2 instead. The fixes are committed for the GE to confirm against HEAD. Nothing was read past S0786, and no corpus file was opened in this step. 100-source count: 0.
