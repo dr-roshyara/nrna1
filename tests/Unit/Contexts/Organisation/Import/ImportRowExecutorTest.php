@@ -617,6 +617,149 @@ final class ImportRowExecutorTest extends TestCase
         self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
     }
 
+    // ---- slice 8.1 (D-522): the unit gaps R5X-1, R5X-2, R53-5, R5X-6, R6-4 -----------------------------------------
+
+    /**
+     * R5X-1: a once-only lock loss at the store, on the final `end`. The test above loses the lock on EVERY protect of the
+     * lifecycle, so a second `end` attempt would be refused as well and stay invisible; here the second attempt would
+     * succeed, so it is counted.
+     */
+    public function test_a_once_only_lock_loss_on_the_final_end_makes_exactly_one_end_call_and_propagates_that_loss_r5x_1(): void
+    {
+        $lost = new ImportLockLost('lost once on the final end (test double)');
+        $this->runStore->throwOnEnd = [$lost];
+
+        try {
+            $this->exec();
+            self::fail('the lock loss must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($lost, $e, 'the very lock-loss instance, never wrapped');
+        }
+
+        self::assertSame(1, $this->runStore->endCalls, 'exactly one end call: no transition after a lost lock');
+        self::assertSame([], $this->runStore->ends);
+    }
+
+    /** R5X-2: a kept-intents read failure fails the run `own-store-failure` before any row is executed. */
+    public function test_a_kept_intents_read_failure_fails_the_run_own_store_failure_r5x_2(): void
+    {
+        $failure = new \RuntimeException('cannot read the kept intents (test double)');
+        $this->rows->failKeptIntents = $failure;
+
+        try {
+            $this->exec();
+            self::fail('the own-store failure must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($failure, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+        self::assertSame([], $this->recorder->calls, 'no row was executed');
+    }
+
+    /** R5X-2: a holdings read failure fails the run `own-store-failure` before any row is executed. */
+    public function test_a_holdings_read_failure_fails_the_run_own_store_failure_r5x_2(): void
+    {
+        $failure = new \RuntimeException('cannot read the holdings (test double)');
+        $this->holdings->failOf = $failure;
+
+        try {
+            $this->exec();
+            self::fail('the own-store failure must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($failure, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+        self::assertSame([], $this->recorder->calls, 'no row was executed');
+    }
+
+    /** R5X-2: a `freeze` failure, even a transient one, fails the run `own-store-failure`, and nothing is sent to S-4. */
+    public function test_a_freeze_failure_fails_the_run_own_store_failure_even_when_transient_r5x_2(): void
+    {
+        $failure = self::transient('40001');
+        $this->rows->failFreeze = $failure;
+
+        try {
+            $this->exec();
+            self::fail('the own-store failure must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($failure, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends);
+        self::assertSame([], $this->recorder->calls, 'no intent was frozen, so nothing was sent');
+    }
+
+    /**
+     * R53-5 (S5V-3): a re-run that cites ANOTHER agreeing part (another resolution and part) and names ANOTHER importer
+     * resends the kept intent unchanged, and builds no fresh one (a fresh one would be swallowed by "first writer wins" in
+     * the double, so the redundant-freeze counter is the discriminating assertion).
+     */
+    public function test_a_kept_intent_governs_a_re_run_citing_another_part_and_naming_another_importer_r53_5(): void
+    {
+        $this->recorder->script = ['r-001' => [self::transient('08006')]];
+        $this->exec();                                                     // r-001 waits; its intent is kept
+        $kept = $this->rows->keptIntent(self::org(), self::PKG, 'r-001') ?? self::fail('a kept intent');
+        $other = AttestedPart::of('res-b', 'p-att-2', self::PKG, self::FP_P, 'snap-001', self::FP_V, '2026-11-01',
+            RegisterValidation::VERSION, CalendarDate::of(2026, 11, 20), CalendarDate::of(2026, 11, 21));
+        $this->recorder->sent = [];
+
+        $this->executor()->execute(self::lease(), 'run-2', self::stored(), $other, ActorId::fromString('importer-2'),
+            CalendarDate::of(2026, 12, 3));
+
+        $sent = array_values(array_filter($this->recorder->sent, static fn (array $s): bool => $s[0] === 'r-001'));
+        self::assertSame([['r-001', $kept->intent]], $sent, 'exactly the kept intent was sent, once');
+        self::assertSame(['res-a', 'p-att', 'importer-1'], [$sent[0][1]->resolutionRef, $sent[0][1]->partRef, $sent[0][1]->importer]);
+        self::assertSame(0, $this->rows->redundantFreezes, 'no fresh intent was built for a row with a kept intent');
+        self::assertSame('recorded', $this->latest()['r-001'][0]);
+    }
+
+    /**
+     * R5X-6 (J-5 (a), D-513; plan §C.3 item 3): PINNED KNOWN LIMITATION. A table-driven run failure (here S-4's
+     * `idempotency_key_conflict`) ends the run through `finish`; when that `end(failed, idempotency-key-conflict)` throws,
+     * `finish` makes ONE `end(failed, own-store-failure)`, which succeeds, and the first end's exception propagates. The
+     * table reason is then recorded nowhere: not on the run, not in the exception. A re-run reproduces the table failure.
+     */
+    public function test_a_table_failure_whose_end_throws_loses_the_table_reason_pinned_r5x_6(): void
+    {
+        $this->recorder->script = ['r-001' => [RecorderAnswer::refused('idempotency_key_conflict', null)]];
+        $first = new \RuntimeException('run row unwritable (test double)');
+        $this->runStore->throwOnEnd = [$first];
+
+        try {
+            $this->exec();
+            self::fail('the first end\'s exception must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($first, $e);
+            self::assertNull($e->getPrevious());
+            self::assertStringNotContainsString('idempotency', $e->getMessage(), 'the table reason is not in the exception');
+        }
+
+        self::assertSame(2, $this->runStore->endCalls);
+        self::assertSame([[self::RUN, 'failed', 'own-store-failure']], $this->runStore->ends, 'the table reason is not on the run');
+        self::assertNotNull($this->rows->keptIntent(self::org(), self::PKG, 'r-001'), 'the intent is kept for the re-run');
+    }
+
+    /**
+     * R6-4 (D-516 (3)): a TRANSIENT exception that reaches the outer catch unwrapped (S-4's `fingerprintOf` is called
+     * outside `external()`) fails the run `unexpected-exception`; only a lost lock skips the end.
+     */
+    public function test_a_transient_exception_reaching_the_outer_catch_fails_the_run_unexpected_exception_r6_4(): void
+    {
+        $failure = self::transient('40001');
+        $this->recorder->failFingerprint = $failure;
+
+        try {
+            $this->exec();
+            self::fail('the exception must propagate');
+        } catch (\Throwable $e) {
+            self::assertSame($failure, $e);
+        }
+
+        self::assertSame([[self::RUN, 'failed', 'unexpected-exception']], $this->runStore->ends);
+    }
+
     public function test_a_lost_cas_on_the_final_end_is_reported_not_thrown(): void
     {
         $this->runStore->cas = false;
@@ -1116,6 +1259,10 @@ final class ExecRowStore implements ImportRowStore
     public int $writesOutsideProtect = 0;
     public ?\Throwable $failAppend = null;
     public ?\Throwable $failRead = null;
+    /** D-522 R5X-2: the kept-intents read throws this */
+    public ?\Throwable $failKeptIntents = null;
+    /** D-522 R5X-2: `freeze` throws this, inside `protect` */
+    public ?\Throwable $failFreeze = null;
     /** C2 (M3): false → releaseWithResult loses its compare-and-set */
     public bool $releaseCas = true;
     /** C3: freezes attempted while the row already had a kept intent (the executor must use the kept one) */
@@ -1157,6 +1304,9 @@ final class ExecRowStore implements ImportRowStore
     public function freeze(TenantId $organisation, string $package, string $row, string $run, RowIntent $intent): StoredRowIntent
     {
         $this->write();
+        if ($this->failFreeze !== null) {
+            throw $this->failFreeze;
+        }
         $kept = $this->keptIntent($organisation, $package, $row);
         if ($kept !== null) {
             $this->redundantFreezes++;
@@ -1251,6 +1401,10 @@ final class ExecRowStore implements ImportRowStore
 
     public function keptIntents(TenantId $organisation, string $package): array
     {
+        if ($this->failKeptIntents !== null) {
+            throw $this->failKeptIntents;
+        }
+
         return array_values(array_filter($this->intents, static fn (StoredRowIntent $i) => !$i->released));
     }
 
@@ -1274,6 +1428,8 @@ final class ExecRecorder implements AttestedMembershipRecorder
     public array $crashAfterAppend = [];
     /** @var list<string> */
     public array $calls = [];
+    /** @var list<array{0: string, 1: RowIntent}> D-522 R53-5: every intent sent, with its row */
+    public array $sent = [];
     /** @var array<string, int> row → appended facts */
     public array $appends = [];
     /** @var array<string, string> row → the key that appended */
@@ -1319,6 +1475,7 @@ final class ExecRecorder implements AttestedMembershipRecorder
         }
         $row = $this->rowByMember[$intent->memberIdIfNew] ?? throw new \LogicException('an intent for an unknown row (test double)');
         $this->calls[] = $row;
+        $this->sent[] = [$row, $intent];
         $this->callsByRow[$row] = ($this->callsByRow[$row] ?? 0) + 1;
         $scripted = isset($this->script[$row]) && $this->script[$row] !== [] ? array_shift($this->script[$row]) : null;
         if ($scripted instanceof \Throwable) {
@@ -1357,9 +1514,15 @@ final class ExecHoldings implements NumberHoldings
 {
     /** @var array<string, NumberHolding> */
     public array $holdings = [];
+    /** D-522 R5X-2: the holdings read throws this */
+    public ?\Throwable $failOf = null;
 
     public function of(TenantId $organisation, RegisterPackage $package): array
     {
+        if ($this->failOf !== null) {
+            throw $this->failOf;
+        }
+
         return $this->holdings;
     }
 }
