@@ -21,6 +21,8 @@ M7.2 time [V], needs --transcripts DIR (never committed; else skipped): roles ge
      ending in a new user input (a string message) is waiting; else unattributed. Names, hours to one decimal: `m7 r active h`,
      `m7 r tool h`, `m7 r waiting h`, `m7 r unattributed h` for r in ge, professor, agents; `m7 principal wait h` (ge only);
      `m7 principal questions` (AskUserQuestion calls by ge in the boundary). No gap over 300 s is called active.
+     Night split (decision 2026-12-08T20:13:18Z; added after the check's approval, nothing reclassified): the part of each wait, principal
+     wait and waiting, that falls between 22:00 and 06:00 UTC, reported beside its total: `m7 principal wait night h`, `m7 r waiting night h`.
 M7.3 decisions: `m7 decisions` = addenda in the boundary; a table "| Decision |" with one row per addendum heading time and no other;
      columns Kind (GE [I]), Kind (verifier [I]), Default rule existed (GE [I]), Default rule existed (verifier [I]); kinds: authority,
      substantive, acceptance, procedural, own-error correction; default: yes, no; verifier cells may also be "not established".
@@ -108,8 +110,16 @@ ck('M7.1b', [w for w in ('ratio of', 'productivity =') if w in sec.lower()], 'no
 # M7.2
 if '--transcripts' in sys.argv:
     root = pathlib.Path(sys.argv[sys.argv.index('--transcripts') + 1])
+    def night(s, e):
+        from datetime import timedelta
+        h, d = 0.0, s.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+        while d < e:
+            lo, hi = d + timedelta(hours=22), d + timedelta(hours=30)
+            h += max(0.0, (min(e, hi) - max(s, lo)).total_seconds()) / 3600
+            d += timedelta(days=1)
+        return h
     def kinds(files):
-        k = dict(active=0.0, tool=0.0, waiting=0.0, unattributed=0.0, pw=0.0, q=0)
+        k = dict(active=0.0, tool=0.0, waiting=0.0, unattributed=0.0, pw=0.0, q=0, pwn=0.0, wn=0.0)
         for f in files:
             ev, names = [], {}
             for l in open(f, encoding='utf-8'):
@@ -130,10 +140,10 @@ if '--transcripts' in sys.argv:
             for a, b in zip(ev, ev[1:]):
                 g = (b[0] - a[0]).total_seconds() / 3600
                 hit = [u for u in a[2] if u in b[3]]
-                if hit and names.get(hit[0]) == 'AskUserQuestion': k['pw'] += g
+                if hit and names.get(hit[0]) == 'AskUserQuestion': k['pw'] += g; k['pwn'] += night(a[0], b[0])
                 elif hit: k['tool'] += g
                 elif g * 3600 <= 300: k['active'] += g
-                elif b[1] == 'user' and b[4]: k['waiting'] += g
+                elif b[1] == 'user' and b[4]: k['waiting'] += g; k['wn'] += night(a[0], b[0])
                 else: k['unattributed'] += g
         return k
     roles = {'ge': sorted(root.glob('c865d76e*.jsonl')), 'professor': sorted(root.glob('8c6c85b1*.jsonl')),
@@ -142,7 +152,8 @@ if '--transcripts' in sys.argv:
     for r, fs in roles.items():
         k = kinds(fs)
         for x in ('active', 'tool', 'waiting', 'unattributed'): e2[f'm7 {r} {x} h'] = round(k[x], 1)
-        if r == 'ge': e2['m7 principal wait h'] = round(k['pw'], 1); qn = k['q']
+        e2[f'm7 {r} waiting night h'] = round(k['wn'], 1)
+        if r == 'ge': e2['m7 principal wait h'] = round(k['pw'], 1); e2['m7 principal wait night h'] = round(k['pwn'], 1); qn = k['q']
     bad = want(e2, 0.05) + want({'m7 principal questions': qn})
     ck('M7.2', bad if roles['ge'] and roles['professor'] else ['transcripts not found'], 'time figures')
 else:
