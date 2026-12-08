@@ -161,3 +161,29 @@ Documented findings only: the verifiers' in-part findings and the defects of the
 Weights as M1; millions of weighted tokens; from C210's settlement to the hold. Review `m7 tokens M review = 26.8`; integration `m7 tokens M integration = 3.0`; proposal `m7 tokens M proposal = 3.6`; Part 1 `m7 tokens M part 1 = 8.4`; Part 2 `m7 tokens M part 2 = 10.0`; Part 3 `m7 tokens M part 3 = 7.4`; Part 4 `m7 tokens M part 4 = 4.9`; Part 5 `m7 tokens M part 5 = 5.2`; Part 6 with its fix rounds `m7 tokens M part 6 = 18.0`; total `m7 tokens M total = 87.5`.
 
 [I] For scale: the GE's unchecked figure of 2026-12-08T06:18:44Z put the reading of windows C205–C210 at 68.4 M.
+
+### M7.11 Role by phase [V, derived] (decision 2026-12-08T21:07:01Z)
+
+Derived from event timestamps by M7.2's rule, not a time sheet: what a role did inside an interval is not recorded. Active and tool hours are disjoint (each gap has exactly one kind), two decimals. Each role's split sums exactly to its M7.2 figure (the check tests it); M7.2 rounds per role to one decimal, which is why 2.2 + 2.7 + 4.2 = 9.1 and 0.1 + 0.3 + 0.4 = 0.8 there, against the exact totals here.
+
+| Role | review | integration | proposal | part 1 | part 2 | part 3 | part 4 | part 5 | part 6 |
+|---|---|---|---|---|---|---|---|---|---|
+| reader | `m7 split reader review active h = 2.37` · `m7 split reader review tool h = 0.25` | — | — | — | — | — | — | — | — |
+| integration | — | `m7 split integration integration active h = 0.26` · `m7 split integration integration tool h = 0.02` | — | — | — | — | — | — | — |
+| verifier | — | — | — | `m7 split verifier part 1 active h = 0.25` · `m7 split verifier part 1 tool h = 0.01` | `m7 split verifier part 2 active h = 0.33` · `m7 split verifier part 2 tool h = 0.02` | `m7 split verifier part 3 active h = 0.16` · `m7 split verifier part 3 tool h = 0.02` | `m7 split verifier part 4 active h = 0.08` · `m7 split verifier part 4 tool h = 0.01` | `m7 split verifier part 5 active h = 0.11` | `m7 split verifier part 6 active h = 0.63` · `m7 split verifier part 6 tool h = 0.04` |
+| professor | `m7 split professor review active h = 0.41` · `m7 split professor review tool h = 0.02` | `m7 split professor integration active h = 0.02` | `m7 split professor proposal active h = 0.14` · `m7 split professor proposal tool h = 0.01` | `m7 split professor part 1 active h = 0.35` · `m7 split professor part 1 tool h = 0.04` | `m7 split professor part 2 active h = 0.3` · `m7 split professor part 2 tool h = 0.02` | `m7 split professor part 3 active h = 0.4` · `m7 split professor part 3 tool h = 0.02` | `m7 split professor part 4 active h = 0.4` · `m7 split professor part 4 tool h = 0.03` | `m7 split professor part 5 active h = 0.2` · `m7 split professor part 5 tool h = 0.03` | `m7 split professor part 6 active h = 0.47` · `m7 split professor part 6 tool h = 0.08` |
+| ge | `m7 split ge review active h = 0.25` · `m7 split ge review tool h = 0.02` | `m7 split ge integration active h = 0.01` | `m7 split ge proposal active h = 0.2` · `m7 split ge proposal tool h = 0.01` | `m7 split ge part 1 active h = 0.3` · `m7 split ge part 1 tool h = 0.01` | `m7 split ge part 2 active h = 0.13` · `m7 split ge part 2 tool h = 0.01` | `m7 split ge part 3 active h = 0.38` · `m7 split ge part 3 tool h = 0.01` | `m7 split ge part 4 active h = 0.15` · `m7 split ge part 4 tool h = 0.02` | `m7 split ge part 5 active h = 0.15` · `m7 split ge part 5 tool h = 0.02` | `m7 split ge part 6 active h = 0.6` · `m7 split ge part 6 tool h = 0.04` |
+
+Totals: active `m7 split active total h = 9.04`, tool `m7 split tool total h = 0.77`; together 9.81 hours.
+
+**Your seven categories, from this split [I]** (role and phase stand in for task, which is not recorded; sums of the cells above, two decimals):
+
+| Category | Hours | Roles and phases summed | What stays unknown |
+|---|---|---|---|
+| 1–2. Source reading, research and analysis | 3.50 | readers (review) 2.62; integration reviewer 0.28; Professor in review, integration and proposal 0.60 | reading apart from analysis inside a session |
+| 3, 4, 6. Editing, copy maintenance, rework | 2.34 | Professor in Parts 1–6 | the split among the three; the Professor's record-keeping inside it |
+| 5. Conceptual verification | 1.66 | verifiers in Parts 1–6 | the share of send-back rounds inside each verifier session |
+| 7. Checks, administration, decision handling | 2.31 | GE in all phases | the Professor's administrative share (counted in row 3, 4, 6) |
+| Total | 9.81 | | |
+
+[I] Parts 5 and 6, where the relabelling across 73 files outside the review lay, took 2.37 hours of the 9.81 (Professor 0.78, verifiers 0.78, GE 0.81); Part 5 also held conceptual items, and the phases overlap from Part 4 on, so this share is an upper reading, not a measure of the relabelling alone.
