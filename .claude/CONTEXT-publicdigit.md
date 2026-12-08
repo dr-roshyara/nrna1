@@ -32,7 +32,16 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 slice 8.1 CLOSED (D-524); slice 8.2 not authorised**
+## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 slice 8.2 done (D-525); under independent review**
+- **D-525:** GO for slice 8.2.
+- **Done (`c7f2b109b`, evidence 51):** `ImportRowExecutor::storableReason` maps `invalid-shape:<field>` to `invalid-shape-<kebab>` before the `changed-since-attestation` write.
+- **Test-first:** the double enforces the results CHECK (RED: 4 data sets plus the guard), and a guard covers all 11 validation reasons.
+- **Faults:** 6 killed.
+- **Regression:** 85/2829; Organisation unit 725; import guards 72; Organisation PG 248/1112.
+- **Limit:** no PostgreSQL test writes an `invalid-shape` result.
+- **Next:** the independent review of 8.2, then the Principal's decision and the GO, or not, for 8.3. Next free decision: D-526.
+
+## 📍 UPDATE (2026-12-08, Session A): **S-5 slice 8.1 CLOSED (D-524); slice 8.2 not authorised**
 - **8.1 review:** ACCEPT WITH CONDITIONS (`518ac38a4`).
 - **D-523, fix-up 8.1b** (`e106a63e8`, `c32c5a4e4`, evidence 49): attempted ends; the pre-send fingerprint pin; R53-5 split. Checked VERIFIED WITH OBSERVATIONS (`b07885f9c`).
 - **D-524, touch-up** (`210269442`, evidence 50): the R81-2 witness made sound (F81-5 now killed). Evidence 50 corrects evidence 49, and the check's own R2 misreading.
