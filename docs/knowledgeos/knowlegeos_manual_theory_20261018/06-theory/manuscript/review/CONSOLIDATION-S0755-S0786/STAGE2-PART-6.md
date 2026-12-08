@@ -230,3 +230,85 @@ The 34 files of the edited rows; `chapter_05/05.99-change-log.md`, `chapter_08/0
 - The gate `check_part6_fix_gate.py` (`4422f6561`) passed G0–G8 on the working tree before the commit. This record is committed with the edits; the commit id and the gate's output at HEAD are in my report to the GE.
 - `SETTLEMENT-DIFF-PART-6-FIXES.txt` = `git diff 7ae51926d` of the touched book files and change logs.
 - Carried (decision 17:49:32Z): the verdict-shaped remainder of bare "A1" ("with A1", "under A1" and the like) to the batch pass; §1.13 L48; §8.37 L99 with P6-90.
+
+## 8. The fix round's verifier fixes
+
+*Written after the GE's go (nrna1-ba, 2026-12-08; check `00-access/consolidations/S0755-S0786/check_part6_fixround_verifier_fixes.py`, committed RED at `441ea4811`, base `4034ed62c`). Lines 1–232 above are the record as committed at `4034ed62c`, unchanged.*
+
+**Sources:**
+- `VERIFIER-REPORT-PART-6-FIXES.md` (`7e563cfbf`, sha256 f2e59ccd): 96 rows judged; 90 edits faithful, 1 in part (P6-61), 0 not faithful; 5 non-edits supported; all dispositions supported; fixes F1 (optional, P6-61) and F2–F11 (optional, layout).
+- `VERIFIER-SUPPLEMENT-PART-6-FIXES.md` (`920a7853d`, sha256 17c50cc2): no judgement, disposition or fix changed; new bare-"A1" candidates (a) 1–11.
+- The Principal's decisions 2026-12-08T18:23:12Z (the report sent back once; P6-61 takes the verifier's F1) and 2026-12-08T18:26:35Z (the report and its supplement accepted with limits).
+
+### 8.1 The gate correction (stated here, since §7 was silent on it)
+
+§7's header and §7.6 name the gate `check_part6_fix_gate.py` as committed RED at `4422f6561`. Before my fix-round commit `4034ed62c`, the GE corrected it at **`dbf11c926`**: G6 had failed on a quotation not found at §3.9 L118, which predates this round (since `8f0422ffa`) and lies on an unchanged line; the corrected G6 fails only on a quotation not found on a changed line. The correction is documented in the gate's docstring. The corrected gate passed G0–G8 on the working tree before the commit and at HEAD after it.
+
+### 8.2 Fixes
+
+| Fix | Site | Status |
+|---|---|---|
+| F1 | §8.106 L93 | applied: P6-61 takes A1-recognized, §9.12 L59 ("within D standing reads only recorded acts"), by decision 18:23:12Z; a second in-place note records the as-form wording it replaces |
+| F2 | §8.120 L56 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F3 | §8.127 L74 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F4 | §8.128 L83 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F5 | §8.128 L102 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F6 | §8.134 L99 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F7 | §8.141 L113 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F8 | §8.145 L112 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F9 | §8.42 L51 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F10 | §8.52 L58 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+| F11 | §8.84 L21 | applied: the "was" words shortened to the replaced words, with no asterisks (layout) |
+
+The 14 other "was" annotations that carry only inner "*" pairs (the report's layout list less F2–F11) are not edited here; they join the carry list (§8.4). One row appended to `08.99-change-log.md` (L522), naming "S0755–S0786". Line counts kept.
+
+### 8.3 Checks (the five tools, `python3 -I`, from the lane root)
+
+| Tool | Result |
+|---|---|
+| `mechanical_checks.py --root . --files` (the 10 files and 08.99) | refs: 11 files; resolved 4828; unresolved 1, §8.42 L38 "§4.4", carried (§7.3 item 4); section numbers shared 0; subsection numbers occurring twice 0 |
+| `corpus_quote_check.py` (the 10 files) | 0 found, 0 not found (no quotation of the checked form in these files) |
+| `register_home_check.py --root .` | rows with a section home 254; flags 0 |
+| `claim_copies_check.py --root .` (§8.106, §8.120, §8.127, §8.128, §8.134, §8.141, §8.145, §8.42, §8.52, §8.84) | 478 flags, candidates (462 on the before-copies); 6 on changed lines, all on 08.99 L522, disposed in §8.5 |
+| `inbound_citations.py --root .` (§8.141 C3, whose header line carries F7's annotation) | claim-citing lines 5, concept-citing 0, section-only 36; the header's text is unchanged, only its annotation |
+
+### 8.4 Added to the carry list (decision 2026-12-08T17:49:32Z: the verdict-shaped remainder goes to the batch pass)
+
+**From the report, "Promotion candidates":** §8.145 L4 ("agreed in direction with A1", restating §8.141 C3); §8.146 L57 ("consistent with A1"); §8.146 L38 ("A1 needs a recorded act") and L44 ("agrees with A1:"); §8.37 L43 ("so A1 holds"); §8.49, the bullet after L36 ("then the text agrees with A1"); §8.43, C5 line ("*Agreement* with A1, §1.13 and decision C1"); §8.63 L118 ("Under A1 its standing needs an act"); §8.66 L55 ("which comes from a recorded act (A1)"); §8.134 L183 ("it is §8.40 C3 and A1", a citation, not a verdict).
+
+**From the supplement, (a) items 1–11:**
+1. §8.128 C2 header, L75: "agreed through Q1 and A1".
+2. §8.128 L67: "agrees with A1 where the ARB's adoption is a recorded act".
+3. §8.134 C1, L75 ("confers nothing (A1), a divergence") and L79 ("(A1; §8.120 C1)").
+4. §8.142 C2 header, L87: "agreed in direction with A1 for standing".
+5. §8.141 L120: "(agreement in direction with A1)" at the bullet head.
+6. §8.37 C1, L43: "so A1 holds".
+7. §8.44 C3, L62: "(A1; decision C1)".
+8. §8.45 C3, L56 and L57: "(A1; g1)", "(A1; decision C1)".
+9. §8.50 C1, L40: "reads, with A1,".
+10. §8.63 C4, L116 and L118 ("(A1)", "Under A1 its standing needs an act") and L81.
+11. §3.9 C5a, L129: "consistent with A1".
+
+**Also carried:** the 14 "was" annotations with inner "*" pairs that F2–F11 did not reach (P6-55, P6-73, P6-79, P6-80, P6-81, P6-84, P6-85, P6-94, P6-100, P6-102, P6-103, P6-106, P6-107, P6-122), same cure as F2–F11.
+
+### 8.5 Copies-check flags on changed lines
+
+| Claim | Site | File | Lacks | Disposition |
+|---|---|---|---|---|
+| C2 | change-log L522 | 08.99-change-log.md | in form; in part; for content; for content | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+| C1 | change-log L522 | 08.99-change-log.md | in form; in direction; in part; for content | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+| C2 | change-log L522 | 08.99-change-log.md | in direction; for evidence entries; for items | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+| C3 | change-log L522 | 08.99-change-log.md | in form; in direction | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+| C1 | change-log L522 | 08.99-change-log.md | in form; in part | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+| C3 | change-log L522 | 08.99-change-log.md | in form; in direction; in part | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell, checked by hand, names F1's reading and the layout fix, and restates no claim |
+
+### 8.6 Limits (the Principal, 2026-12-08T18:26:35Z: accepted with limits)
+
+- The verifier did not read every row's claim whole. In the report, rows were judged on their diff hunks with three lines of context, the homes §1.6 and §9.12 L59, and a mechanical identity check; claim bodies were opened only at §8.37 L34–54 and L94–101, §8.42 L36–53, §8.130 L86–91, §8.145 L1–12, §8.138 L54–57 and the A1 lines of §8.146. `line_ref_check.py` was not run.
+- The supplement read whole the claims listed in its (a), and states that it did not read everything listed. Rows not covered by a claim read whole: P6-51 to P6-55, P6-57, P6-59 to P6-61 (outside the decided P6-61), P6-76 to P6-91, P6-94 to P6-107, P6-114 to P6-117, P6-121, P6-122, P6-127, P6-129 to P6-131, P6-136, P6-142, and P6-144 for the index row part. Seen only as lines inside the diff: §8.130 C2 Int L80–95; §8.134 C2 and C3 L81–101; §8.40 C3 L59–66; §8.47 L55–62; §8.49 C1 and C2 L29–52; §8.84 item 3 L21; §8.6 C6 L80–88; §8.106 .3 L88–97; §8.143 C1 L58–75; §8.145 C1 and C3 L55–112; §8.146 C1 and C2 L33–45; §8.154 C1 L38–46; §8.178 C2 L30–39.
+- For those rows, faithfulness rests on the diff and the sibling lines read, not on the claim read whole. The evidence is of that strength and no stronger.
+
+### 8.7 State
+
+- The check `check_part6_fixround_verifier_fixes.py` (`441ea4811`) passed on the working tree before the commit; the commit id is in my report to the GE.
+- Next: the GE confirms against HEAD; Part 6 is then closed. The batch pass and settlement wait for the Principal's decisions.
