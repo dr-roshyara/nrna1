@@ -1,12 +1,12 @@
-# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (CANDIDATE Rev 1)
+# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (CANDIDATE Rev 2)
 
 ## Header
 | Field | Value |
 |---|---|
 | **Story** | PBDIGIT-433 |
 | **Authority** | D-512 (the Principal, 2026-12-08): **preparation only**. No slice, code or test is authorised; the plan gets an independent review and the Principal's approval first, and each slice then needs its own GO |
-| **Status** | **CANDIDATE Rev 1, not approved** |
-| **Parent plan** | `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457): §6.6 (tripwires), §7, §8 (the verification matrix, the PostgreSQL end-to-end programme, the planted faults, regression), §11, §11a, §13 steps 6–8 |
+| **Status** | **CANDIDATE Rev 2, not approved** |
+| **Parent plan** | `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457): §6.2, §6.6, §7, §8, §11, §11a, §13 steps 6–8 |
 | **Previous step** | Step 5 plan `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1.4.1, D-491); **Step 5 accepted and closed (D-511)** |
 | **Binding carry-overs** | evidence 39 §B (D-511 (1)(b)) |
 | **Branch** | `organisation/s5-thin-import-coordinator` (`../nrna1-s5`, HEAD `b9fe033bf`, clean) |
@@ -14,149 +14,206 @@
 
 Engineering briefing: ff4529f06f4544918696dab4e96e3b6b (briefing, exit 0; scope: --package docs/knowledge/portal/packages/organisation.yaml --path app/Contexts/Organisation/Application/Import/ImportRowExecutor.php --path app/Contexts/Organisation/Application/Import/ImportReport.php --path app/Contexts/Organisation/Infrastructure/Import/PostgresImportRowStore.php)
 
-**EKS:**
-- The briefing supplies 30 critical Organisation items. None is an S-5 Steps 6–8 decision; the governing records above decide every design answer here.
-- **EKS contribution record** (unedited in substance):
-  > - **Contribution:** briefing `ff4529f06f4544918696dab4e96e3b6b`
-  > - **Delivery status:** briefing (prepared and printed)
-  > - **Scope:** context `organisation`; the three paths above
-  > - **Supplied:** 30 critical item(s): D-75, D-101, D-102, D-103, D-148, D-233, D-239, D-280, D-288, D-354, D-369, D-371, D-372, D-373, D-374, D-376, D-377, D-378, D-379, D-381, D-388, D-389, D-392, D-413, D-418, D-426, D-433, D-446, D-447, D-452; 10 by reference; 11 verification reference(s)
-  > - **Limitations:** 0 conflict(s) and 4 gap(s). Absent from the extract does not mean inapplicable.
-  >
-  > This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
+The briefing supplies 30 critical Organisation items; none is an S-5 Steps 6–8 decision, and the governing records above decide every design answer. **EKS contribution record (copied unedited, P678-15):**
+
+- **Contribution:** briefing `ff4529f06f4544918696dab4e96e3b6b` at repository commit `b4e6c73de0d8a89c5d0b086482e2ed159442b2f8`
+- **Delivery status:** briefing (prepared and printed)
+- **Scope:** context `organisation`; app/Contexts/Organisation/Application/Import/ImportRowExecutor.php -> organisation (code_path app/Contexts/Organisation); app/Contexts/Organisation/Application/Import/ImportReport.php -> organisation (code_path app/Contexts/Organisation); app/Contexts/Organisation/Infrastructure/Import/PostgresImportRowStore.php -> organisation (code_path app/Contexts/Organisation)
+- **Supplied:** 30 critical item(s): D-75, D-101, D-102, D-103, D-148, D-233, D-239, D-280, D-288, D-354, D-369, D-371, D-372, D-373, D-374, D-376, D-377, D-378, D-379, D-381, D-388, D-389, D-392, D-413, D-418, D-426, D-433, D-446, D-447, D-452; 10 by reference: D-179, D-278, D-335, D-339, D-356, D-375, D-391, D-408, D-416, D-453; 11 verification reference(s)
+- **Sources and authority:** package `organisation-governing-knowledge` (PKG-ORGANISATION-GOVERNING-PILOT), status: reviewed; index, not authority; display-only ARB act R-104 in engineering/architecture/adr/ADR-AIP-LOG-Platform-Rulings.md; not approved; act not verified by EKS. Being marked critical does not make a decision authoritative; each item's authority is as its source states it.
+- **Limitations:** 0 conflict(s) and 4 gap(s) (listed above). Absent from the extract does not mean inapplicable.
+
+This records what EKS prepared and printed. It is not evidence that it was read, understood, followed, implemented or effective.
+
+## Revision history
+- **Rev 1** (`4c57542c0`): the first candidate.
+- **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-steps6-8-plan-rev1-independent-review.md` (`baed6b702`): **ACCEPT WITH CONDITIONS**; MAJOR P678-1 … P678-5; MINOR P678-6 … P678-14; observations P678-15 … P678-19.
+- **Rev 2** (this file, text only, under D-512): answers every P678 finding (§N).
+  - **Changes:** §B (the gaps), §C.1 (G-INT, G-CTX, G-SQL, G-PR), §C.2 (the clock staging; window d restated; windows a and b added; C2; the two-package interleaving; personal data in the chain and logs; the deviations named), §C.3 (the R5X-5 mapping of all four reasons; J-5 facts corrected; the full fault reconciliation table), §D, §E, §H, §J (J-5 restated; J-7 and J-8 added), and the new §N.
 
 ## A. Objective and business place
 - **The capability:** an organisation's attested member register becomes recorded memberships (S-5). This is the second step of the minimum capability:
 
   founded organisation → **attested register import** → in-force members → Newsletter R1 → root Forum.
-- **What Steps 1–5 delivered:** the import, on the branch: submission, the pre-checks, the executor, the handover and the report (D-511).
-- **What Steps 6–8 add before S-5 can be reviewed for acceptance (Step 9):** evidence that the import is **safe**. That means:
-  - **guards:** no unauthorised caller, and no cross-context coupling;
-  - **recovery and concurrency** proven on PostgreSQL, not only with doubles;
-  - **the remaining faults planted**, and the regression run across the affected contexts.
-- **No new business capability.** Two small production corrections are proposed; each needs the Principal's decision (§J).
+- **What Steps 1–5 delivered:** the import, on the branch (D-511).
+- **What Steps 6–8 prove before Step 9 can review S-5 for acceptance:**
+  - **guards:** no unauthorised caller, no cross-context coupling;
+  - **recovery and concurrency on PostgreSQL** through the real adapters;
+  - **the imported members are in force through Membership's published C2;**
+  - **every parent planted fault accounted for;**
+  - **the regression** across the affected contexts.
+- **No new business capability.** Two small Organisation production corrections are proposed (J-1, J-4).
 
-## B. Current state (verified read-only, 2026-12-08, worktree `b9fe033bf`)
-**The architecture guards present:**
-- `OrganisationImportCallerTest`: no file outside Organisation names an S-5 import type, and the recorder port has one consumer.
-- `OrganisationImportBoundaryTest`: Organisation Domain and Application import nothing of **Governance**; only the attestation adapter uses C-1/GB-4; the executor names no Identity, Membership or Governance type.
-- `MembershipAttestedRecordingCallerTest`, `OrganisationPersonRecordCallerTest`, `MembershipLedgerIsolationTest`.
+## B. Current state (verified read-only, 2026-12-08, worktree `b9fe033bf`; reviewer-checked)
+**Guards present:**
+- `OrganisationImportCallerTest`: no file in `app/`, `routes/` or `config/` outside Organisation names an S-5 import type (:55-78); the recorder has one consumer (:85-112).
+- `OrganisationImportBoundaryTest`: Organisation Domain and Application import nothing of **Governance** (:51-60); only the attestation adapter uses C-1/GB-4; the executor names no Identity, Membership or Governance type (:105-111).
+- `MembershipAttestedRecordingCallerTest`, `OrganisationPersonRecordCallerTest` (it admits only the executor, :31-32), `MembershipLedgerIsolationTest`.
 
-**Missing against the parent §6.6:**
-1. There is **no Organisation-internal caller check**. Nothing proves that no Organisation production file (a controller, command, job or route) calls `SubmitRegisterPackageHandler`, `ExecuteAttestedImportHandler` or `ImportReport` (D-455: no production entry point).
-2. "Organisation Domain and Application import no other context" is checked for **Governance only**, not for Membership, Identity, Platform or any other context. Only the executor itself is checked against all three.
-3. **"No SQL on other contexts' tables"** has no test for `Infrastructure/Import`.
+**Gaps against the parent §6.6:**
+1. **No Organisation-internal caller check** for the import commands, handlers and report (D-455).
+2. **"Organisation Domain and Application import no other context"** is checked for Governance only. Group `use` is not detected (`OrganisationImportBoundaryTest.php:19-20`).
+3. **"No SQL on other contexts' tables"** has no test.
+4. **"The executor never names `PersonReferences`"** is unpinned: it is an Organisation port, so the namespace check misses it (P678-9).
 
-**PostgreSQL tests present:**
-- the end-to-end pass, a re-run and the Identity-unavailable path (`ExecuteAttestedImportPostgresTest`);
+**PostgreSQL already proven:**
+- the happy path and a re-run (`ExecuteAttestedImportPostgresTest.php:307`);
+- Identity unavailable → waiting → completed by a re-run (:331);
+- the tampering trigger and the second package with the same id (`PostgresImportStoreTest.php:128, :253, :341`; `ExecuteAttestedImportPostgresTest.php:224`);
+- a conflicting second attestation (:149);
+- the `interrupted` marking (`PostgresImportRunLockTest.php:398`, `ExecuteAttestedImportPostgresTest.php:255-266`);
 - the report against the records (`ImportReportPostgresTest`);
-- the row store's constraints and organisation scoping (`PostgresImportRowStoreTest`);
-- the lock premise, another session refused, and a crashed run → `interrupted` (`PostgresImportRunLockTest`, Step 3);
-- the recorder against the routed S-4 and the real C-2 (`MembershipAttestedMembershipRecorderPostgresTest`).
+- the row store's constraints and organisation scoping;
+- the lock premise and another session refused (Step 3).
 
-**Missing against the parent §8 "PostgreSQL, end to end"** (evidence 39 §B, R5X-9):
-- crash windows c and d through the real adapter and S-4, with a re-run (also on a later day);
-- an S-4 refusal through the whole handler;
-- a run-failing refusal end to end;
-- a two-connection race at the handler;
-- two packages carrying one number;
-- organisation B untouched by an import of A;
-- personal data absent from logs and exceptions.
+**Gaps against the parent §8 "PostgreSQL, end to end":**
+- **Item 1:** set-up through S-6c-1 and S-6e. The harness uses `establishOrgan` and a direct zone save (P678-3).
+- **Item 2:** the attestation through Governance's commands. The harness seeds a Domain `Resolution::record` (`AttestationReadsPostgresTestCase.php:97-101`); the Step 5 plan left option (b), `RecordResolutionHandler`, "to parent step 7, if the Principal wants it" (Step 5 plan line 509).
+- **Item 2:** "C2 states them". No Import PostgreSQL test reads Membership's C2 (`CoverageKnownAt`); there is a precedent, `tests/Feature/Contexts/Membership/Organisational/AttestedMembershipStandingThroughC2Test.php`.
+- **Item 4:** the handler race on two backends; two packages carrying one number, concurrently.
+- **Item 5:** partial-write recovery (crash windows a–d on PostgreSQL); a retry on a later day.
+- **Item 6:** organisation B untouched end to end.
+- **Item 7:** personal data, including logs.
 
-**The unit-test gaps of evidence 39 §B:** R5X-1, R5X-2, R5X-6, R53-5.
-
-**The latent issues:**
-- **R53-7:** `execute()` catches `ImportLockLost` by type, while the rest classifies by the exception chain.
-- **R5X-5:** a shape reason against the results' `reason` CHECK.
-- **R5X-6:** the original reason is lost when `end(failed)` itself throws.
-- **R5X-7:** the run-end predicate against the report's.
+**Unit gaps and latent issues (evidence 39 §B):** R5X-1, R5X-2, R53-5, R5X-6 (unit); R53-7, R5X-5, R5X-6, R5X-7 (latent).
 
 ## C. Design
 ### C.1 Step 6: guards
-1. **G-INT (new, test-only):** no production file in `app/Contexts/Organisation/**` outside `Application/Import`, `Infrastructure/Import` and `OrganisationServiceProvider` names `SubmitRegisterPackageHandler`, `ExecuteAttestedImportHandler` or `ImportReport`. No file in `routes/` or `config/` names them (D-455). The same verification limits as `OrganisationImportCallerTest` apply (strings and reflection are not detected), and they are disclosed.
-2. **G-CTX (extended, test-only):** Organisation `Domain/Import` and `Application/Import` import **no** `App\Contexts\<other>` type. The single exception is `App\Contexts\Shared` (`TenantId`, `ActorId`). It generalises the Governance-only check. The executor's narrower check stays.
-3. **G-SQL (new, test-only):** SQL text in `Infrastructure/Import/**` names only tables `org_import_*`. Every other `org_…` table belongs to another owner (e.g. `org_memberships*` is Membership's, `org_person_records` is S-3's) and is reached through its port. The test extracts table names after `FROM`, `JOIN`, `INTO`, `UPDATE`, `TABLE` and `TRUNCATE`, and carries a self-test of its own pattern.
-4. **R53-7 (production, test-first):** `execute()`'s outer catch classifies by the exception chain (`FailureClassifier::classify`), exactly as `own()`, `external()` and `finish()` already do. An exception that wraps an `ImportLockLost` anywhere in its chain then propagates with **no** `end` attempt (the lock-loss rule).
-   - **Alternative:** a test-only guard that pins today's producers. **Decision J-1.**
-   - **RED:** a recorder double throwing `new \RuntimeException('wrapped', 0, new ImportLockLost(…))` → today an `end(failed)` is attempted; after the fix, none is.
+1. **G-INT (test-only; extends `OrganisationImportCallerTest`):** no production file in `app/Contexts/Organisation/**` outside `Application/Import` names:
+   - `SubmitRegisterPackage` or `SubmitRegisterPackageHandler`;
+   - `ExecuteAttestedImport` or `ExecuteAttestedImportHandler`;
+   - `ImportRunLifecycle`, `ImportReport` or `PackageImportReport`.
+
+   **No exemption**, not even for the provider: the names appear only in `Application/Import` today, and the provider is the natural place to register an entry point. The `routes/` and `config/` part already exists (:55-78) and is not duplicated. The detection limits (strings, reflection) are disclosed, as in the existing test.
+2. **G-CTX (test-only; extends `OrganisationImportBoundaryTest`):** **all** of Organisation `Domain/**` and `Application/**` imports no `App\…` type outside `App\Contexts\Organisation`. There are exactly two exceptions: `App\Contexts\Shared\Domain\ValueObjects\TenantId` and `…\ActorId`. Non-`App` vendor imports (e.g. `Ramsey\Uuid`) are allowed. Group `use` is detected. The existing Governance-only and executor checks stay. **G-CTX passes today** (reviewer grep), so it is declared GREEN-at-once with a planted fault (§C.3 item 4).
+3. **G-SQL (test-only; extends `OrganisationImportBoundaryTest`):**
+   - Table names are taken only from **string literals**, with comments stripped, after `FROM`, `JOIN`, `INTO`, `UPDATE`, `TABLE` and `TRUNCATE`. `->table(` and `DB::table(` arguments are also checked.
+   - In `Infrastructure/Import/**`, each must be:
+     - an `org_import_*` table;
+     - a system catalog on an explicit allow-list (`pg_locks`, `pg_database`);
+     - or a CTE name declared in the same literal (`WITH x AS`).
+   - It carries a self-test of the extraction.
+   - **If G-SQL fails today on any file, that is a stop-and-report**, not a fix in this plan (P678-17).
+4. **G-PR (test-only; extends `OrganisationImportBoundaryTest`):** `ImportRowExecutor.php` does not name `PersonReferences` (the parent §6.6 tripwire 3; P678-9).
+5. **R53-7 (production, test-first; J-1):** `execute()`'s outer catch classifies by the exception chain (`FailureClassifier::classify`), as `own()`, `external()` and `finish()` already do (a few lines).
+   - An exception that wraps an `ImportLockLost` then propagates with **no** `end` attempt.
+   - **RED:** a recorder double throwing `new \RuntimeException('wrapped', 0, new ImportLockLost(…))`. Today `$fail(UnexpectedException)` attempts an `end` (`ImportRowExecutor.php:199-206`, :408-411); after the fix, none is attempted. The unit test uses the real `SqlStateFailureClassifier`, so the RED reproduces.
 
 ### C.2 Step 7: PostgreSQL end to end, recovery and concurrency (test-only; isolated harness, pinned image)
-**Technique:** each fault is staged by **test-only container overrides** inside the test (a decorator bound to the port for that test), never by a production seam.
-- `AttestedMembershipRecorder`, for S-4 faults (window c);
-- `ImportRowStore`, for window d;
-- `PersonReferences`, for Identity.
+**Technique:** each fault is staged by **test-only container overrides** made with `$this->app->instance(Port::class, $decorator)` inside the test.
+- The decorators delegate to the real production adapters, resolved before the override.
+- They are removed with `forgetInstance` (it removes `instance()` bindings only; P678-16).
+- The ports are `bind`, not singletons, and the handler is resolved through `app()` on each call, so the override takes effect (`OrganisationServiceProvider.php:87-94`; precedent `ExecuteAttestedImportPostgresTest.php:336, :346`).
+- A staged transient error carries a SQLSTATE that `SqlStateFailureClassifier` classifies as transient (08xxx, 40001, 40P01).
 
-The decorators delegate to the real production adapters; the binding is removed afterwards (`forgetInstance`).
-
-1. **Window c:** the decorator lets the real S-4 append, then throws a transient exception. The run waits (`membership-unavailable`), and the intent is kept. A re-run resends the kept intent, read back from PostgreSQL, and S-4 returns the original `Appended` → `recorded`. Exactly one membership and one fact exist.
-2. **Window c on a later day:** as 1, but the re-run happens on a later organisation day (the database clock moved through the harness's existing clock fixture). The result is `recorded`, with the **original** recording date in the intent and the fact (S5P-1).
-3. **Window d:** the decorator lets the real `appendResult` commit, then throws. The run fails `own-store-failure`. A re-run finds the result final and does not re-judge it: one fact, one result.
-4. **An S-4 refusal through the handler (decision J-2):** `authority_undetermined + boundary-not-closed` → `waiting(authority-boundary)`. It is staged by a recorder decorator that holds Governance's decision-log head on a second connection during the first S-4 call (Governance's own technique, D-474 clarification 3). The run is `completed-with-waiting`, the intent is released with its result, and a re-run → `recorded`.
-   - **`authority-date`** needs Governance's state to change between the pre-check and S-4 within one call. It is **not staged**, and is disclosed as such.
-5. **A run-failing refusal end to end:** an `idempotency_key_conflict`. Before the run, the test records, through S-4 itself, a different command under the S-5 key of one row (`ImportIdentifiers::membershipIdempotencyKey`). The run fails `idempotency-key-conflict`, the intent is kept and has no result, and the report shows `outcome-unknown`.
-6. **R5X-7:** a kept-intent row whose person record was removed between runs. First establish, on PostgreSQL, whether removal is possible at all (the person-record table's triggers).
-   - If it is impossible, the evidence records "unreachable on PostgreSQL" with the trigger text.
-   - If it is possible, the test pins what happens: the run must not end `completed` while the report says `outcome-unknown`. A divergence is a stop-and-report.
-7. **The two-connection race at the handler:** a second connection holds the package's lock → `run-in-progress`, nothing recorded. After its release, a run succeeds. (The same-session case and the store-level race exist since Step 3; this is the handler on two backends.)
-8. **Two packages carrying one member number,** executed one after the other: exactly one E for the number. The second package's row ends `changed-since-attestation` (S-3 `member-number-held-by-another-record`) or `held`, as the tables say.
-9. **Two-organisation isolation end to end:** importing A's package leaves every S-5, S-3 and Membership table of organisation B unchanged (row counts and contents compared before and after).
-10. **Personal data:** a run whose rows wait and fail leaves no name or e-mail in the exception messages, the report or the evidence (synthetic only).
-11. **S5R-11** (a concurrent identical send after a lost lock): documented in guide 13. Its staging would need two processes after a lost lock; that is **not staged**, and is disclosed.
-12. **PBDIGIT-443** (a snapshot for the report): **decision J-3**. Recommended: **not in this plan**; reports are taken after runs (guide 12 part 5).
+1. **Window a** (S-3 committed the record, then an exception): a `PersonReferences` decorator makes the first `IssueReference` throw a transient error **after** S-3's record commit. The row waits. A re-run completes: one E, one R, one membership.
+2. **Window b** (Identity issued R, then an exception): the decorator lets the real `referenceFor` run, then throws a transient error. The row waits. A re-run completes with **the same** R (S-3's `already-issued`): one membership.
+3. **Window c** (S-4 appended, then an exception): an `AttestedMembershipRecorder` decorator lets the real S-4 append, then throws a transient error. The row waits (`membership-unavailable`), and the intent is kept. A re-run resends the kept intent, read back from PostgreSQL; S-4 returns the original `Appended` (`DecideAndAppend.php:59-61`) → `recorded`. Exactly one membership and one fact.
+4. **Window c on a later day (P678-1):** as 3, but before the re-run the test binds `OrganisationClock` (`OrganisationServiceProvider.php:79`) to a **fixed-instant test double** via `instance()`. The instant is one day later and inside the zone history (the zone is established 2026-01-10). The database clock is not moved; no clock fixture exists in the harness. The result is `recorded`, with the **original** recording date in the intent and the fact (S5P-1).
+5. **Window d (P678-2; the parent §6.2 definition):** the result write fails after the S-4 append. An `ImportRowStore` decorator throws on `appendResult` (inside `protect`, so nothing of that transaction commits). The run fails `own-store-failure`, and the intent is kept without a result. A re-run resends it → S-4's original `Appended` → `recorded`: one membership, one fact, one result. (The "result committed, then an exception" case would need an `ImportLock` decorator; it is a different case and is **not** in this plan.)
+6. **An S-4 refusal through the handler (J-2):** `authority_undetermined + boundary-not-closed` → `waiting(authority-boundary)`.
+   - **Staging:** a recorder decorator wraps only `record()` in Governance's boundary hold: a second connection with `SELECT 1 FROM gov_decision_log_heads FOR UPDATE`, the technique of `ExecuteAttestedImportPostgresTest.php:76-89`. C-2 inside S-4 returns `boundary-not-closed` (NOWAIT, so no deadlock; `AttestedMembershipAuthorityCheck.php:65-68`).
+   - **Expected:** the run is `completed-with-waiting`, and the intent is released with its result. A re-run → `recorded`.
+7. **A run-failing refusal end to end:** `idempotency_key_conflict`.
+   - **Staging:** before the run, the test appends through S-4 a valid, in-effect command under the S-5 key of one row (`ImportIdentifiers::for(...)->membershipIdempotencyKey()`), differing for example in the importer (precedent `MembershipAttestedMembershipRecorderPostgresTest.php:74-83`).
+   - **Expected:** the run fails `idempotency-key-conflict`; the intent is kept with no result; the report shows `outcome-unknown`.
+8. **C2 states them (P678-3; J-7):** after the end-to-end pass, Membership's published `CoverageKnownAt` (C2) answers, for the imported rows' membership ids at the returned boundary, that each is in force as of the recording day. This follows the precedent `AttestedMembershipStandingThroughC2Test`. A test may read Membership's published query; no production change.
+9. **R5X-7:** a person record **cannot** be removed on PostgreSQL (`org_person_records_no_delete` and `_no_truncate`, migration 500200 :80-83, :107-108; the FK from `org_member_numbers` :67). A kept-intent row also cannot get a final result at step a, because an existing record returns `already-recorded` first (`RecordPersonHandler.php:59-63`).
+   - **Test:** a PostgreSQL assertion that `DELETE` on `org_person_records` is refused, with the trigger text recorded in evidence.
+   - **Conclusion recorded:** R5X-7 is unreachable on PostgreSQL. A reachable divergence would be a stop-and-report.
+10. **The two-connection race at the handler:** a second connection holds the package's lock → `run-in-progress`, nothing recorded; after its release, a run succeeds.
+11. **Two packages carrying one member number (P678-11; J-8):**
+    - **(a) concurrent, interleaved:** a recorder decorator on package 1 runs package 2's handler between rows. The locks are per package, so no seam is needed. Package 2's row reaches S-3's `member-number-held-by-another-record` → `changed-since-attestation` (the parent's "concurrently").
+    - **(b) also sequential:** package 2 fails at re-validation, `changed-since-attestation` with reason `number-already-held` (`RegisterValidation.php:111`).
+    - Each case pins its **single** expected outcome: exactly one E for the number. `held` is not reachable and is not claimed.
+12. **Two-organisation isolation end to end:** importing A's package leaves every S-5, S-3 and Membership table of organisation B unchanged (row counts and contents, before and after).
+13. **Personal data (P678-12):** a run whose rows wait and fail leaves no synthetic name or e-mail in:
+    - any exception message **across the whole chain** (`getPrevious`, including `QueryException` SQL bindings);
+    - the report;
+    - the harness log output captured for the test;
+    - the evidence.
+14. **Not staged, disclosed:**
+    - **`authority-date` through the handler is unreachable by construction:** the pre-check requires today ≥ the effective and decision days (`ImportPreChecks.php:90-94`); the recording day is that same today (`ImportRowExecutor.php:348-359`); C-2 compares the same civil day (`AttestedMembershipAuthorityCheck.php:97-101`); and a kept intent passed its own pre-check.
+    - **S5R-11** (a concurrent identical send after a lost lock): it needs two processes after a lost lock. It is documented in guide 13.
+15. **PBDIGIT-443** (the report snapshot): J-3; recommended out.
 
 ### C.3 Step 8: faults, unit gaps, regression
 1. **Unit gaps (test-only):**
-   - **R5X-1:** a lost lock on the final `end` → exactly one `end` call, and the very lock-loss instance propagates. The double gets a once-only lock loss.
+   - **R5X-1:** a once-only lock loss on the final `end` → exactly one `end` call, and the very lock-loss instance propagates.
    - **R5X-2:** failure switches in the doubles for `keptIntents`, the holdings read and `freeze` → `own-store-failure` each.
    - **R53-5:** a re-run citing another agreeing part, and naming another importer, resends the kept intent unchanged.
-2. **R5X-5 (production, test-first; decision J-4):** a reason written with `changed-since-attestation` is the validation reason, and `invalid-shape:<field>` fails the results CHECK. Options:
-   - **(a)** the executor writes a CHECK-safe reason through one pure mapping: `invalid-shape:startDate` → `invalid-shape-start-date`, and the other values unchanged. A test pins every `RegisterValidation` reason to the CHECK pattern. **Recommended:** small, Organisation-only, no migration.
-   - **(b)** a new migration widens the CHECK (a schema change).
-   - **(c)** a test pins that re-validation can reach only CHECK-safe reasons. Today that is false for the shape rules, which are unreachable only because validation code is unchanged.
-3. **R5X-6 (decision J-5):** when `end(failed, <table reason>)` itself throws, the second attempt records `own-store-failure`, and the original reason is lost. Options:
-   - **(a)** keep the behaviour, and pin it by a test and a plan note. The exception chain still carries the cause.
-   - **(b)** carry the original reason in the `ImportRunEndFailed` message (production).
+2. **R5X-5 (production, test-first; J-4):**
+   - **The problem:** `RegisterValidation.php:72-82` produces four reasons (`invalid-shape:startDate`, `invalid-shape:termEnd`, `invalid-shape:name`, `invalid-shape:contactEmail`). All four fail the results CHECK `^[a-z][a-z0-9_-]{0,63}$` (migration 500600 :92).
+   - **Option (a), recommended:** the executor writes the `changed-since-attestation` reason through one pure function. The rule: `:` → `-`, and each capital → `-` + lower case:
 
-   **Recommended: (a).** The run row is not the place to record a failure that could not be recorded.
-4. **The plan faults not planted in Step 5,** each on scratch copies or a temporary worktree, never a repository edit:
-   - a plain transaction around S-4 inside the executor (the PostgreSQL end-to-end test must refuse it: S-4 refuses inside a transaction);
-   - a contact written on an existing record (S-3; the People tests);
-   - the run end without compare-and-set (the run store; `PostgresImportRunLockTest`);
-   - the executor naming an Identity type (a temporary worktree, so the architecture test reads the planted file);
-   - **plus Step 7's faults:**
-     - the recorder decorator's append not re-sent;
-     - the re-run using a new `today()` (window c on a later day must fail);
-     - the isolation check pointed at A instead of B (the test must fail).
+     | Validation reason | Written reason |
+     |---|---|
+     | `invalid-shape:startDate` | `invalid-shape-start-date` |
+     | `invalid-shape:termEnd` | `invalid-shape-term-end` |
+     | `invalid-shape:name` | `invalid-shape-name` |
+     | `invalid-shape:contactEmail` | `invalid-shape-contact-email` |
+
+     Every CHECK-safe reason passes unchanged.
+   - **Where:** the mapping is in the executor, not in `RegisterValidation`, because fp(V) includes the validation reason (`ImportFingerprints.php:21`).
+   - **RED:** the unit row store double asserts the CHECK pattern on every `appendResult` reason. A stored snapshot declares Importable a row that re-validation refuses with `invalid-shape:<field>`. Today the reason is written raw, and the double fails the test.
+   - **A guard test** pins every reason `RegisterValidation` can produce, mapped, against the CHECK pattern.
+   - **No Step 5 assertion changes:** `ImportRowExecutorTest.php:325` pins `number-already-held`, and :390 pins `member-number-held-by-another-record`; both are unchanged.
+3. **R5X-6 (J-5; facts corrected, P678-5):**
+   - **The facts:**
+     - a table-driven run failure is a **return value**: `executeRow` returns a `RunFailureReason`, then `finish(…, Failed, $stop->value)` is called (`ImportRowExecutor.php:244-246`);
+     - if that `end` throws, `finish` calls `$fail(OwnStoreFailure, $e)` (:465-468);
+     - if the second `end` succeeds, `$fail` rethrows `$e`, the first end's exception (:186-188).
+     - **So the original reason (e.g. `integrity`) is lost from both the run row and the exception.** `ImportRunEndFailed` is thrown only when the second `end` also fails (:189-192).
+   - **Options:**
+     - **(a) keep and pin:** a test pins the behaviour, and a plan note states the loss. A re-run reproduces the table failure and records it then.
+     - **(b′) carry it in the exception:** `finish` wraps the end failure in an exception whose message names the table reason (production, Organisation only).
+   - **Recommendation: (a).** The cause recurs deterministically on the re-run, and (b′) adds an exception path for a double failure that has no other consumer.
+4. **Planted-fault reconciliation (P678-4): every parent §8 planted fault**, each on scratch copies or a temporary worktree, never a repository edit, with full hashes:
+
+   | Parent §8 planted fault | Status / where |
+   |---|---|
+   | skip the fp recompute; accept a V of another P; iterate all rows; ignore a GB-4 conflict | evidence of Steps 2–4 (GB-4 conflict: evidence 21 R42-2); iterate all rows: evidence 38 B.2. **8.3 cites each id, or re-plants it** |
+   | a new `today()` per retry | evidence 34 H3, 35 M2; **plus** the C.2 item 4 test with a re-run reading a new today (planted in 8.3) |
+   | `idempotency_key_conflict` → row refusal; step b on the outcome name; `member-number-held-by-another-record` unmapped; random S-4 ids; a waiting row counted as recorded | evidence 38 B.2, 39 §A.1, 36 R3, 37 M1 |
+   | an exception releases the intent; `\RuntimeException` → waiting | evidence 38 B.2 |
+   | the run state without compare-and-set; the unlock removed; a guard never released | Step 3 evidence: **8.3 cites the ids, or re-plants** |
+   | Jcs over associative arrays; `JSON_UNESCAPED_LINE_TERMINATORS` missing | Step 1 evidence 01: 8.3 cites |
+   | a step wrapped in a transaction | **8.3:** a plain transaction opened on the **routed** organisation connection around S-4 inside the executor (P678-18); the PostgreSQL end-to-end test must fail (S-4 refuses inside a transaction) |
+   | a contact written on an existing record | **8.3:** S-3, against the People tests |
+   | an Organisation Domain import of a Membership type | **6.1:** G-CTX must fail (a temporary worktree adds the import) |
+   | a second consumer of the recorder | **6.1:** `OrganisationImportCallerTest`'s one-consumer check must fail (temporary worktree) |
+   | the executor naming Identity | **6.1:** temporary worktree, against `OrganisationImportBoundaryTest` |
+   | **plus Step 7's own faults** | **8.3:** the window c decorator's append not re-sent (the re-run must still record exactly one fact); the isolation check pointed at A (must fail); C2 asked for another organisation (must fail) |
+
 5. **Regression:**
    - Organisation, Governance, Identity, Platform and Membership, unit and PostgreSQL, with the Organisation directory run explicitly;
-   - Architecture (72 × 08006 not run, counted by name);
-   - the full isolated suite compared test by test with the 15 PBDIGIT-432 failures.
-6. **Guide 13** (`developer_guide/organisation/13_s5_steps6_8_guards_recovery_faults.md`), evidence 40 onward, and the records.
+   - Architecture (72 × 08006 not run, counted by name; the published-language ratchet unchanged);
+   - the full isolated suite compared **test by test** with the 15 PBDIGIT-432 failures.
+6. **The Step 9 readiness matrix (P678-19):** the 8.3 evidence maps every parent §6.6 and §8 item to its test and evidence id.
+7. **Guide 13** (`developer_guide/organisation/13_s5_steps6_8_guards_recovery_faults.md`), evidence 40 onward, and the records.
 
 ## D. Slices (each test-first; each stops for review; each needs its own GO)
-| Slice | Content | Production files | Test files | Review (decision J-6) |
+| Slice | Content | Production files | Test files | Review (J-6) |
 |---|---|---|---|---|
-| **6.1** | G-INT, G-CTX, G-SQL | none | edit `tests/Architecture/OrganisationImportCallerTest.php` (G-INT), `tests/Architecture/OrganisationImportBoundaryTest.php` (G-CTX, G-SQL) | with 6.2 |
-| **6.2** | R53-7 (if J-1 = fix) | edit `app/Contexts/Organisation/Application/Import/ImportRowExecutor.php` (the outer catch only) | edit `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php` | independent review of Step 6 (6.1 + 6.2) |
-| **7.1** | C.2 items 1–6, 10: recovery, refusals, R5X-7, personal data | none expected (a needed production change is a stop-and-report) | new `tests/Feature/Contexts/Organisation/Import/ImportRecoveryPostgresTest.php` | with 7.2 |
-| **7.2** | C.2 items 7–9: race, two packages, isolation | none | new `tests/Feature/Contexts/Organisation/Import/ImportConcurrencyIsolationPostgresTest.php` | independent review of Step 7 |
-| **8.1** | C.3 item 1: unit gaps; item 3 (if J-5 = a) | none | edit `ImportRowExecutorTest.php` | with 8.2 |
-| **8.2** | C.3 item 2: R5X-5 (if J-4 = a) | edit `ImportRowExecutor.php` (the reason written with `changed-since-attestation`) | edit `ImportRowExecutorTest.php` | with 8.1 |
-| **8.3** | C.3 items 4–6: the faults, regression, guide 13, evidence, the close-out | none | none new | independent review of Step 8, then of Steps 6–8 as a whole; then Step 9 |
+| **6.1** | G-INT, G-CTX, G-SQL, G-PR; the three Boundary faults planted | none | edit `tests/Architecture/OrganisationImportCallerTest.php`, `tests/Architecture/OrganisationImportBoundaryTest.php` | with 6.2 |
+| **6.2** | R53-7 (if J-1 = a) | edit `app/Contexts/Organisation/Application/Import/ImportRowExecutor.php` (the outer catch only) | edit `tests/Unit/Contexts/Organisation/Import/ImportRowExecutorTest.php` | independent review of Step 6 |
+| **7.1** | C.2 items 1–9, 13: windows a–d, the later day, refusals, C2, R5X-7, personal data | none (a needed production change is a stop-and-report) | new `tests/Feature/Contexts/Organisation/Import/ImportRecoveryPostgresTest.php` | with 7.2 |
+| **7.2** | C.2 items 10–12: the race, two packages, isolation; plus J-7 (b) if chosen | none | new `tests/Feature/Contexts/Organisation/Import/ImportConcurrencyIsolationPostgresTest.php`; if J-7 = (b), edit `tests/Feature/Contexts/Organisation/Import/AttestationReadsPostgresTestCase.php` (an alternative seeding through `RecordResolutionHandler`, existing seeding unchanged) | independent review of Step 7 |
+| **8.1** | C.3 items 1 and 3 | none (J-5 = a) | edit `ImportRowExecutorTest.php` | with 8.2 |
+| **8.2** | C.3 item 2: R5X-5 (if J-4 = a) | edit `ImportRowExecutor.php` (the `changed-since-attestation` reason) | edit `ImportRowExecutorTest.php` | with 8.1 |
+| **8.3** | C.3 items 4–7: the faults, regression, the readiness matrix, guide 13, evidence, the close-out | none | none new | independent review of Step 8, then of Steps 6–8 as a whole; then Step 9 |
 
 **Rules:**
-- **No Membership, Governance or Identity production file.** No R3 path.
-- **No migration.** J-4 (b) would add one, and is not recommended.
-- **A path outside this table is a stop condition.**
-- **Test-only container overrides** stay inside test files.
+- **No Membership, Governance or Identity production file.** No R3 path. **No migration.**
+- **A path outside this table is a stop condition.** Explicitly so for `Infrastructure/Import/PostgresImportRowStore.php` and `PostgresSessionImportLock.php`, should G-SQL fail on them (P678-17).
+- **Test-only overrides** stay inside test files.
 
 ## E. Risk tier
-`npm run engineering-path:classify` over the intended paths printed **Risk tier: R2 (plan required (EP-01))**:
-- **R2:** `ImportRowExecutor.php`, `ImportReport.php`, `tests/Architecture/OrganisationImportCallerTest.php`, `tests/Architecture/OrganisationImportBoundaryTest.php`;
-- **R1:** `Infrastructure/Import/PostgresImportRowStore.php`, assessed as a possible G-SQL fix target; not expected to change;
-- **R0:** the unit and the new PostgreSQL test files.
+`npm run engineering-path:classify` over the intended paths printed **Risk tier: R2 (plan required (EP-01))**, reproduced by the reviewer:
+- **R2:** `ImportRowExecutor.php`, `tests/Architecture/OrganisationImportCallerTest.php`, `tests/Architecture/OrganisationImportBoundaryTest.php`;
+- **R0:** the unit and PostgreSQL test files, including `AttestationReadsPostgresTestCase.php`.
 
-No R3 path. Reclassify if the paths change.
+`ImportReport.php` and `PostgresImportRowStore.php` were assessed in Rev 1; **no slice edits them** (P678-17). No R3 path. Reclassify if the paths change.
 
 ## F. Verification and evidence
 - **Per slice:**
@@ -165,64 +222,89 @@ No R3 path. Reclassify if the paths change.
   - the Organisation unit suite;
   - the PostgreSQL files concerned and the Organisation directory (isolated harness, pinned image `postgres:15@sha256:7da5d534…`);
   - Architecture (72 × 08006 not run, never "passed").
-- **Test-only slices whose new tests pass at once,** because they prove existing behaviour (most of 6.1 and 7.x), are **declared** GREEN-at-once. Their proof is a planted fault that makes each new test fail. They are never faked RED.
-- **At 8.3:** the full regression of C.3 item 5.
-- **Evidence** continues at 40 in `docs/publicdigit/organisation/evidence/2026-11-30-pbdigit433-s5/`, with `SHA256SUMS`.
-- **`bootstrap/cache/services.php`** is restored after every run, and the restore is reported.
+- **GREEN-at-once tests** prove existing behaviour (G-INT, G-CTX, G-SQL, G-PR and most of 7.x). They are **declared**, and each is proven by a planted fault that makes it fail. They are never faked RED.
+- **Evidence** continues at 40, with `SHA256SUMS`. `bootstrap/cache/services.php` is restored after every run, and the restore is reported.
 
 ## G. Stop conditions
 - A Membership, Governance or Identity production change becomes necessary.
 - A Step 7 test shows a production defect: stop and report. The fix starts with that failing test, under its own authorisation.
-- The harness cannot stage a planned fault without a production seam: report it, and do not add a seam.
-- R5X-7 shows a reachable divergence.
+- A planned staging cannot be done without a production seam: report it, and add no seam.
+- G-SQL fails on an existing file.
+- R5X-7 turns out reachable.
 - A business rule is needed that the parent §5 and §9 do not trace.
 
-## H. Carry-over map (evidence 39 §B → this plan)
-| Carry-over | Where |
-|---|---|
-| R53-7 | 6.2 (J-1) |
-| R5X-7 | 7.1 (C.2 item 6) |
-| R5X-9 | 7.1 and 7.2 (C.2 items 1–5, 7–9) |
-| PBDIGIT-443 | J-3 (recommended out of this plan) |
-| R5X-1, R5X-2, R53-5 | 8.1 |
-| R5X-5 | 8.2 (J-4) |
-| R5X-6 | 8.1 (J-5) |
-| the unplanted plan faults | 8.3 |
-| S5R-11 | guide 13 (C.2 item 11) |
+## H. Carry-over map (evidence 39 §B → this plan), with deviations named
+| Carry-over | Where | Deviation from evidence 39's wording (for the Principal's acknowledgment, J-8) |
+|---|---|---|
+| R53-7 | 6.2 (J-1) | — |
+| R5X-7 | 7.1 (C.2 item 9) | resolved as unreachable on PostgreSQL, with the trigger evidence |
+| R5X-9 | 7.1, 7.2 (C.2 items 1–8, 10–12) | **"authority-date, then a later day → recorded":** unreachable by construction (C.2 item 14); `authority-boundary` is staged instead, and the later day is staged with window c (item 4). **"The two-connection race (S5R-11)":** the handler race (item 10) is staged; S5R-11 itself is not staged (item 14) |
+| PBDIGIT-443 | J-3 | recommended out |
+| R5X-1, R5X-2, R53-5 | 8.1 | — |
+| R5X-5 | 8.2 (J-4) | — |
+| R5X-6 | 8.1 (J-5) | — |
+| the unplanted plan faults | 6.1 and 8.3 (C.3 item 4) | — |
+| S5R-11 | guide 13 | documented, not staged |
 
 ## I. Risks
 | Risk | Control |
 |---|---|
-| a test override leaks into another test | bound per test, removed in `tearDown` with `forgetInstance`; the Organisation directory run in full after each slice |
-| staging the boundary hold deadlocks the harness | Governance's own technique (D-474 clarification 3), with a statement timeout on the holder |
-| the later-day clock fixture is unavailable for the organisation clock | stop and report before inventing a seam (§G) |
+| a test override leaks into another test | `instance()` per test, removed with `forgetInstance` in `tearDown`; Laravel builds a fresh application per test; the Organisation directory run in full after each slice |
+| the boundary hold blocks | NOWAIT on Governance's side; a statement timeout on the holder |
+| the fixed-instant clock lies outside the zone history | an instant after 2026-01-10, asserted in the test |
 | the full suite's 15 pre-existing failures hide a new one | the comparison by test name, not by count |
-| scope creep into the snapshot report | J-3 |
+| scope creep | J-3; the slice table; the stop conditions |
 
 ## J. Decisions for the Principal (open; recommendations given, none decided)
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-| J-1 | R53-7 | (a) fix the outer catch to classify by chain; (b) a guard test only | **(a)**: one line, test-first, closes a latent wrong `end` |
-| J-2 | Which S-4 refusal is staged through the handler | (a) `authority-boundary` (stageable); (b) also attempt `authority-date` (needs Governance change mid-call) | **(a)**, disclosing (b) as not staged |
-| J-3 | PBDIGIT-443 in this plan | (a) out; (b) in, as a Step 7 slice (a port or adapter change) | **(a)** |
-| J-4 | R5X-5 | (a) a CHECK-safe mapping in the executor; (b) widen the CHECK by migration; (c) pin only | **(a)** |
-| J-5 | R5X-6 | (a) keep and pin; (b) carry the reason in the exception | **(a)** |
-| J-6 | Review cadence | (a) one independent review per step (6, 7, 8) plus the whole; (b) one per slice | **(a)**: the test-only slices are paired with their step's production slice |
+| J-1 | R53-7 | (a) fix the outer catch to classify by chain; (b) a guard test only | **(a)** |
+| J-2 | The S-4 refusal staged through the handler | (a) `authority-boundary`; `authority-date` disclosed as unreachable by construction | **(a)** |
+| J-3 | PBDIGIT-443 in this plan | (a) out; (b) in (a port or adapter change) | **(a)** |
+| J-4 | R5X-5 | (a) the CHECK-safe mapping of all four reasons in the executor; (b) widen the CHECK by migration; (c) pin only | **(a)** |
+| J-5 | R5X-6 (facts corrected) | (a) keep and pin, with a plan note; (b′) carry the table reason in the propagated exception | **(a)** |
+| J-6 | Review cadence | (a) one independent review per step (6, 7, 8) plus the whole; (b) one per slice | **(a)** |
+| **J-7** | The parent §8 item 2 attestation through Governance's command, and item 1's set-up | (a) **out**: the Domain seeding (S5G-4 (a′)) stays, disclosed as a fixture limit; C2 is asserted (C.2 item 8) either way; (b) **in**: 7.2 adds one end-to-end test whose attestation is recorded through `RecordResolutionHandler` (an alternative seeding in the test base) | **(a)**. S5G-4 decided (a′); Governance's command is Governance's own tested path. Recording through it would test Governance, not S-5; C2 gives the S-5 outcome proof |
+| **J-8** | Acknowledge the deviations of §H (R5X-9 wording, S5R-11) and the two-package case (both interleaved and sequential, single outcomes) | (a) acknowledge as stated; (b) require more | **(a)** |
 
 ## K. Progress
 - [x] D-512: preparation authorised.
-- [x] Plan Rev 1 drafted (this file); risk tier R2; EKS briefing `ff4529f0…`.
-- [ ] Independent review of Rev 1.
-- [ ] The Principal's decisions J-1 … J-6 and the plan's approval.
+- [x] Rev 1 (`4c57542c0`); independent review ACCEPT WITH CONDITIONS (`baed6b702`).
+- [x] Rev 2 (this file): every P678 finding answered (§N).
+- [ ] A short independent check of Rev 2 (recommended).
+- [ ] The Principal's decisions J-1 … J-8 and the plan's approval.
 - [ ] Slices 6.1 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **Session A:** commission an independent review of this plan (read-only).
-2. **The Principal:** decide J-1 … J-6 and approve, or not.
+1. **Session A:** a short independent check of Rev 2 against P678-1 … P678-19.
+2. **The Principal:** decide J-1 … J-8 and approve, or not.
 
 ## M. Traceability
-- **Decisions:** D-455, D-457, D-474 (clarification 3), D-489, D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
-- **Records:** evidence 38, 39; the whole-step review `7a70a9e1e`.
+- **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
+- **Records:** evidence 38, 39; the whole-step review `7a70a9e1e`; the plan review `baed6b702`.
 - **Backlog:** PBDIGIT-432, PBDIGIT-443.
 - **Story:** PBDIGIT-433.
-- **Plans:** the parent plan Rev 2.1 §6.6, §8, §11a, §13; the Step 5 plan Rev 1.4.1.
+- **Plans:** the parent plan Rev 2.1 §6.2, §6.6, §8, §11a, §13; the Step 5 plan Rev 1.4.1 (line 509: option (b) left to parent step 7, answered by J-7).
+
+## N. Traceability of the Rev 1 review (P678-1 … P678-19)
+| Finding | Severity | Answer in Rev 2 |
+|---|---|---|
+| P678-1 the clock | MAJOR | C.2 item 4: `OrganisationClock` fixed-instant override; "existing fixture" removed |
+| P678-2 window d | MAJOR | C.2 item 5 restated per the parent §6.2; "committed, then thrown" named as a different case, out |
+| P678-3 parent items 1–2 | MAJOR | C.2 item 8 (C2); J-7 (Governance command, set-up); §B gaps |
+| P678-4 planted faults | MAJOR | C.3 item 4 reconciliation table; both Boundary faults planted in 6.1 |
+| P678-5 J-5 facts | MAJOR | C.3 item 3 facts corrected; options (a)/(b′) restated |
+| P678-6 G-SQL | MINOR | C.1 item 3: literals only, catalog allow-list, CTEs, `->table(` |
+| P678-7 G-CTX | MINOR | C.1 item 2: all Domain and Application; two Shared value objects; group `use` |
+| P678-8 G-INT | MINOR | C.1 item 1: commands, lifecycle and answer type added; no provider exemption; routes/config not duplicated |
+| P678-9 `PersonReferences` | MINOR | §B gap 4; C.1 item 4 G-PR |
+| P678-10 the R5X-5 mapping | MINOR | C.3 item 2: all four reasons, the rule, the RED |
+| P678-11 two packages | MINOR | C.2 item 11 (interleaved and sequential; single outcomes); J-8 |
+| P678-12 personal data | MINOR | C.2 item 13: whole chain, logs |
+| P678-13 deviations | MINOR | C.2 item 14; §H column; J-8 |
+| P678-14 windows a and b | MINOR | C.2 items 1–2 |
+| P678-15 the EKS record | OBSERVATION | header: copied unedited |
+| P678-16 `forgetInstance` | OBSERVATION | C.2 technique; §I |
+| P678-17 §E vs §D | OBSERVATION | §D rules; §E; §G |
+| P678-18 the routed connection | OBSERVATION | C.3 item 4 |
+| P678-19 the Step 9 matrix | OBSERVATION | C.3 item 6 |
