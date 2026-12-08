@@ -18,6 +18,15 @@ G5 the copies check, run by this gate on §8.202-§8.204: every flag it raises (
 G6 the record: STAGE2-PART-4.md L1-L241 unchanged; the appended part names every row #1-#63 as "#n", and names inbound_citations.py,
    mechanical_checks.py, corpus_quote_check.py, register_home_check.py and claim_copies_check.py
 G7 SETTLEMENT-DIFF-PART-4.txt equals `git diff 4954766d5` of the commission's §4 files, byte for byte
+Rescope (GE, 2026-12-08, by the Principal's decision 2026-12-08T13:33:23Z, "Concepts first"; written after the Professor's working-tree
+   edits, a GE deviation recorded there; required strings still taken from the commission, never from the edits):
+   G1 also admits PROCESS-PROPOSAL-CONCEPTS-FIRST.md as committed at abde5a3c7 (not a Part 4 file), and requires the index, the map
+      and the summary to equal 4954766d5 (their sites are batched)
+   G3 holds only the conceptual rows (#1-#9, #12, #13, #18, #19, #30-#34, #38, #39, #41-#43, #45, #46, #48, #50, #54, #56) at their
+      section sites; rows without a single fixed string (#4's dropped clause, #59-#61) are left to G2 and the verifier
+   #54's L30 string ends before F4's closing full stop, since the in-place annotation stands between them (the chapters' convention)
+   G5 requires a disposition only for flags on lines the Part changes (section lines differing from 4954766d5, and appended
+      change-log rows)
 Usage: python3 -I 00-access/consolidations/S0755-S0786/check_part4_gate.py"""
 import collections, pathlib, re, subprocess, sys
 H = pathlib.Path(__file__).resolve().parent; L = H.parents[2]
@@ -35,39 +44,44 @@ SU, MP = '06-theory/manuscript/SUMMARIES/08.SUMMARY.md', '06-theory/THEORY-MAP.m
 WN = ['06-theory/manuscript/review/C208-S0774-S0778/WINDOW-NOTES.md', '06-theory/manuscript/review/C209-S0779-S0783/WINDOW-NOTES.md',
       '06-theory/manuscript/review/C210-S0784-S0786/WINDOW-NOTES.md']
 FILES = [S2, S3, S4, IX, CL, TD, SU, MP] + WN
-SITES = [  # (commission row, string, [(file, line), ...])
+SITES = [  # (commission row, string, [(file, line), ...]); conceptual rows only, section sites
     (1, "[Ded, from the file's own terms, with an Int step]", [(S2, 38)]),
     (2, "−0.5 ≤ S ≤ −0.2", [(S2, 48)]),
     (3, "a diagram of eight labels", [(S2, 51)]),
+    (5, "The second is in direction with S0774's reply's Zero and S0767's", [(S2, 45)]),
+    (6, "*Candidate propositions* (L1083–1116) [Int].", [(S2, 45)]),
+    (7, "*Comparison and challenge* (S0777 L393–399) [Int].", [(S2, 62)]),
+    (8, "only under a one-current-version premise the file does not state (S0779 L177 states it) [Int]", [(S2, 59)]),
+    (9, "S0777's values compared by ⊆ (L87), as sets", [(S2, 25)]),
     (12, '"Mathematically sound and complete." for its Core Architecture (L562)', [(S2, 30)]),
     (13, "a projection/reconstruction O = Π_{P,A,C,τ}(Ω) (L800–808)", [(S2, 30)]),
-    (14, "an observation a projection/reconstruction", [(IX, 217), (SU, 432)]),
-    (15, "logical, normative, emotional and decision conflict kept apart", [(S2, 1), (IX, 217), (SU, 432), (MP, 376)]),
-    (16, "not well-formed as written", [(MP, 376)]),
-    (17, "Zero as an indirect trigger of dimension discovery in direction", [(MP, 376)]),
-    (25, "versions created on evidence alone a divergence for standing", [(S3, 1), (MP, 377), (IX, 218)]),
-    (26, "against revocation by an act where read as standing (§8.136 C1)", [(MP, 377)]),
-    (26, "reported or stored", [(MP, 377)]),
-    (27, '"never destroys epistemic history" agreed in form', [(MP, 377)]),
-    (40, "on the reading that the earlier version is S0778's Σ_3 (§8.202 C4)", [(IX, 219), (SU, 434)]),
-    (41, "§8.203 C1's [Ded, from the file's own terms, with an Int step]", [(S4, 1), (S4, 69), (S4, 73), (S4, 94), (MP, 378)]),
-    (41, "its [Ded, from the file's own terms, with an Int step]", [(IX, 219), (SU, 434)]),
-    (42, "§8.203 C4's [Ded, from the file's own terms]", [(S4, 1), (S4, 38), (S4, 41), (S4, 60), (S4, 64), (IX, 219), (MP, 378)]),
-    (43, "§8.202 C2's [Ded, from the file's own terms, with an Int step]", [(S4, 1), (S4, 48), (S4, 50), (IX, 219), (SU, 434), (MP, 378)]),
-    (44, "further rivals within the line", [(MP, 378)]),
-    (44, "knowledge change with no counterpart in D", [(MP, 378)]),
-    (44, "only where read as a stored state not recomputed or as conferring standing", [(MP, 378), (S4, 1)]),
-    (47, "L1860", [(S4, 21), (S4, 23), (S4, 60), (S4, 65)]),
-    (54, "Knowledge ≠ Relevance ≠ Priority (L902) restates S0763 and Guidance ≠ Decision (L908) is in direction with it (§8.200 C1).", [(S4, 30)]),
+    (18, "with the status Assumed (L364–367)", [(S2, 21)]),
+    (19, "three accounts of truth listed as one criterion", [(S2, 25)]),
+    (30, "*Identity and version* (L55–70) [Int].", [(S3, 54)]),
+    (31, "*The claim of completeness* (L693–695) [Int].", [(S3, 63)]),
+    (32, "a design candidate, not adopted (§8.202 C4)", [(S3, 29), (S3, 34)]),
+    (33, "correcting S0781's Version 3 of one assertion, A_3 with Previous = A_2 (S0781 L222–226", [(S3, 49)]),
+    (34, "where S0777's table gives \"Unrelated\" for D_1 ≠ D_2 (S0777 L80)", [(S3, 24)]),
+    (38, "a normative conflict held in the state, derived from compatible assertions (L1592, L1618)", [(S4, 38)]),
+    (39, "on the reading that the earlier version is S0778's Σ_3 = (Inferred, Strong, Resolved, Current, None)", [(S4, 69)]),
+    (41, "§8.203 C1's [Ded, from the file's own terms, with an Int step]", [(S4, 69), (S4, 73), (S4, 94)]),
+    (42, "§8.203 C4's [Ded, from the file's own terms]", [(S4, 38), (S4, 41), (S4, 60), (S4, 64)]),
+    (43, "§8.202 C2's [Ded, from the file's own terms, with an Int step]", [(S4, 48), (S4, 50)]),
+    (45, "[Ded, from the file's own terms, with an Int step]", [(S4, 51)]),
+    (46, "for dimensions; no home for the other candidates (§8.203 C4)", [(S4, 28)]),
+    (48, "the table's Subtype says only", [(S4, 62)]),
+    (50, "with truth recorded as assessments (§8.151 C1)", [(S4, 69), (S4, 74)]),
+    (54, "Knowledge ≠ Relevance ≠ Priority (L902) restates S0763 and Guidance ≠ Decision (L908) is in direction with it (§8.200 C1)", [(S4, 30)]),
     (54, "Knowledge ≠ Relevance ≠ Priority (L902), and Guidance ≠ Decision (L908) in direction (§8.200 C1)", [(S4, 28)]),
-    (57, "the contested class for conflicting evidence on one item (§9.18 L67)", [(IX, 219), (SU, 434), (MP, 378)]),
-    (58, "*Forward uses in §8.199–§8.204 (consolidation S0755–S0786, D F17 = E2-13):*", [(IX, 220)]),
+    (56, "so a question, not a result", [(S4, 91)]),
 ]
 com = base(REC)
 g0 = sorted({str(r) for r, s, _ in SITES if s not in com})
 changed = [p[len(pre):] for p in git('diff', '--name-only', B, '--', '06-theory/').split() if p] + \
           [p for p in git('ls-files', '--others', '--exclude-standard', '06-theory/').split() if p]
-g1 = sorted({p for p in changed if p not in FILES + [REC, DIFF]})
+PP = R + 'PROCESS-PROPOSAL-CONCEPTS-FIRST.md'
+g1 = sorted({p for p in changed if p not in FILES + [REC, DIFF] and not (p == PP and now(PP) == git('show', f'abde5a3c7:./{PP}'))})
+g1 += [f'{p}: changed (batched)' for p in (IX, MP, SU) if now(p) != base(p)]
 for p in (S2, S3, S4, IX, SU, MP):
     if len(base(p).splitlines()) != len(now(p).splitlines()): g1.append(f'{p}: line count')
 g2 = []
@@ -95,7 +109,15 @@ nf = re.findall(r'(\d+) not found', q)
 if not nf or any(x != '0' for x in nf): g4.append('corpus_quote_check: not found ' + (','.join(nf) or 'unparsed'))
 cc = run(T + 'claim_copies_check.py', '--root', '.', '--section', '08.202', '--section', '08.203', '--section', '08.204').stdout
 def key(cells): return tuple(c.strip() for c in cells[:3])
-flags = collections.Counter(key(r.split('|')[1:4]) for r in cc.splitlines() if re.match(r'^\| [A-Z]{1,2}\d', r))
+FN = {S2: S2.split('/')[-1], S3: S3.split('/')[-1], S4: S4.split('/')[-1], CL: CL.split('/')[-1]}
+CH = {}
+for p in (S2, S3, S4):
+    CH[FN[p]] = {i for i, (x, y) in enumerate(zip(base(p).splitlines(), now(p).splitlines()), 1) if x != y}
+CH[FN[CL]] = set(range(len(base(CL).splitlines()) + 1, len(now(CL).splitlines()) + 1))
+def onchanged(c):
+    m = re.search(r'L(\d+)$', c[1].strip()); return bool(m) and int(m.group(1)) in CH.get(c[2].strip(), set())
+flags = collections.Counter(key(r.split('|')[1:4]) for r in cc.splitlines()
+                            if re.match(r'^\| [A-Z]{1,2}\d', r) and onchanged([x.strip() for x in r.split('|')[1:4]]))
 rb, rn = base(REC).splitlines(), now(REC).splitlines(); tail = rn[len(rb):]
 disp = collections.Counter()
 for r in tail:
@@ -110,7 +132,7 @@ g6 += [x for x in ('inbound_citations.py', 'mechanical_checks.py', 'corpus_quote
 g7 = [] if (L / DIFF).exists() and (L / DIFF).read_bytes() == subprocess.run(['git', 'diff', B, '--', *FILES], cwd=L,
       capture_output=True).stdout else ['diff file missing or not equal']
 RES = [('G0 strings from the commission', g0), ('G1 files and line counts', g1), ('G2 growing files', g2), ('G3 copies carry the wording', g3),
-       ('G4 mechanical and quote checks', g4), (f'G5 copies-check flags disposed ({sum(flags.values())} flags)', g5),
+       ('G4 mechanical and quote checks', g4), (f'G5 copies-check flags on changed lines disposed ({sum(flags.values())} flags)', g5),
        ('G6 the record', g6), ('G7 the diff file', g7)]
 for lab, x in RES: print(('PASS ' if not x else 'FAIL ') + lab + ('' if not x else f' ({len(x)}: {x[:6]})'))
 sys.exit(1 if any(x for _, x in RES) else 0)
