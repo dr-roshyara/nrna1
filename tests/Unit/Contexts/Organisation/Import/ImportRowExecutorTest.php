@@ -428,6 +428,12 @@ final class ImportRowExecutorTest extends TestCase
     {
         $source = (string) file_get_contents((new \ReflectionClass(RegisterValidation::class))->getFileName());
         preg_match_all('/\$(?:refuse|hold)\(\'([^\']+)\'\)/', $source, $m);
+        // D-526 R82-4: every `$refuse(`/`$hold(` call has a single-quoted literal (none escapes the extraction), and every
+        // other `RowOutcome::of(` passes `null` (the two closures pass their `$reason` parameter)
+        self::assertSame(preg_match_all('/\$(?:refuse|hold)\(/', $source), count($m[1]), 'every reason call site is a literal');
+        self::assertSame(2, preg_match_all('/RowOutcome::of\([^\n]*,\s*\$reason\)/', $source), 'the two closures');
+        self::assertSame(substr_count($source, 'RowOutcome::of('),
+            2 + preg_match_all('/RowOutcome::of\([^\n]*,\s*null\)/', $source), 'no other RowOutcome carries a reason');
         $reasons = array_values(array_unique($m[1]));
         sort($reasons);
 
@@ -448,6 +454,9 @@ final class ImportRowExecutorTest extends TestCase
         foreach (['a', 'membership_already_recorded', 'x9_y-z', 'number-already-held'] as $safe) {    // the CHECK's whole alphabet
             self::assertSame($safe, ImportRowExecutor::storableReason($safe), "the rule: a CHECK-safe reason passes unchanged ({$safe})");
         }
+        // D-526 R82-2: EACH capital, not just the first, and not a run of capitals as one
+        self::assertSame(['a-b-c', 'x-y-zw', 'invalid-shape-a-b-cd'],
+            array_map(ImportRowExecutor::storableReason(...), ['aBC', 'x:yZw', 'invalid-shape:aBCd']), 'the rule: each capital');
     }
 
     // ---- step c: S-4's answers --------------------------------------------------------------------------------------
@@ -1367,7 +1376,7 @@ final class ExecRunStore implements ImportRunStore
 final class ExecRowStore implements ImportRowStore
 {
     /** D-525 R5X-5: the results CHECK `org_import_row_results_reason` (migration 500600), enforced on every stored reason */
-    public const REASON_CHECK = '/^[a-z][a-z0-9_-]{0,63}$/';
+    public const REASON_CHECK = '/^[a-z][a-z0-9_-]{0,63}$/D';     // D-526 R82-3: `D`, so a trailing newline is refused, as by `~`
 
     /** @var list<StoredRowIntent> every frozen intent, released ones replaced in place */
     public array $intents = [];

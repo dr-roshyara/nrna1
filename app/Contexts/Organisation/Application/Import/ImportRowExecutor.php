@@ -491,10 +491,12 @@ final class ImportRowExecutor
     }
 
     /**
-     * R5X-5 (D-525; plan Rev 2.1 §C.3 item 2, J-4 (a)): a re-validation reason as the results store accepts it
+     * R5X-5 (D-525; plan Rev 2.1 §C.3 item 2, J-4 (a)): `RegisterValidation`'s reasons as the results store accepts them
      * (`^[a-z][a-z0-9_-]{0,63}$`, migration 500600). `:` becomes `-`, and each capital becomes `-` and its lower case:
-     * `invalid-shape:startDate` → `invalid-shape-start-date`. A CHECK-safe reason passes unchanged. The mapping lives
-     * here, not in `RegisterValidation`, because the validation reason is part of fp(V) (`ImportFingerprints`).
+     * `invalid-shape:startDate` → `invalid-shape-start-date`. A CHECK-safe reason passes unchanged. CHECK-safety is
+     * guaranteed for the reasons the guard test pins, NOT for arbitrary strings (D-526 R82-5: e.g. `Foo` → `-foo`). The
+     * mapping lives here, not in `RegisterValidation`, because the validation reason is part of fp(V)
+     * (`ImportFingerprints`); so a report shows the snapshot's raw reason beside the stored mapped one (D-526 R82-1).
      */
     public static function storableReason(?string $reason): ?string
     {

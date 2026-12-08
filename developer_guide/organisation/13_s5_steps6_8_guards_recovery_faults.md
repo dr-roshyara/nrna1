@@ -254,9 +254,12 @@ $this->write($lease, fn (): int => $this->rows->appendResult($o, $p, $row, $run,
   - it asserts each is CHECK-safe once mapped, the plan's table, `null`, and the unchanged rule on samples from the CHECK's whole alphabet.
 
 ## Pitfalls
-- **The guard reads source literals.** A reason built dynamically would escape it, so keep reasons literal.
-- **Test the rule, not just today's inputs.** No validation reason contains `_`, so "CHECK-safe passes unchanged" needed its own samples (fault F82-6, evidence 51).
-- **The unit proof runs on the double's copy of the CHECK.** The real constraint is exercised only when a PostgreSQL test writes such a row (evidence 51 §E).
+- **Two spellings of the same refusal (D-526 R82-1).** `ImportReport` puts the snapshot's `validationReason` (raw, part of fp(V): `invalid-shape:startDate`) beside the stored result's `reason` (mapped: `invalid-shape-start-date`). A reader or a translation of the report must handle both. A single vocabulary would touch the report or fp(V); that is not decided.
+- **The mapping is CHECK-safe only for the pinned reasons (R82-5).** For arbitrary strings it is neither total nor injective (`Foo` → `-foo`; `a:b`, `aB` and `a-b` all → `a-b`). A new validation reason must be added to the pinned set and checked.
+- **The guard reads source literals, and now counts them (R82-4).** Every `$refuse(`/`$hold(` call must carry a single-quoted literal, and every other `RowOutcome::of(` must pass `null`; otherwise the guard fails, instead of silently missing a reason.
+- **Test the rule, not just today's inputs.** No validation reason contains `_`, so "CHECK-safe passes unchanged" needed its own samples (fault F82-6, evidence 51). Likewise "each capital" needed multi-capital samples (R82-2: faults R1 and R2, evidence 52).
+- **A PHP copy of a PostgreSQL regex needs `D`** (R82-3). Without it, `$` also matches before a trailing newline, which PostgreSQL's `~` refuses.
+- **The unit proof runs on the double's copy of the CHECK.** The real constraint is exercised only when a PostgreSQL test writes such a row (evidence 51 §E). That test is part of slice 8.3 (D-526 (3)).
 
 ## Traceability (part 7)
-Plan Rev 2.1 §C.3 item 2; J-4 (a) (D-513); D-525; evidence 51; PBDIGIT-433.
+Plan Rev 2.1 §C.3 item 2; J-4 (a) (D-513); D-525; D-526 (8.2b); evidence 51, 52; PBDIGIT-433.
