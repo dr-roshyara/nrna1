@@ -148,7 +148,7 @@ Each law or concept of Ch. 0 and Ch. 1 is classed by **form** (prohibition: what
 |---|---|---|
 | §8.1–§8.5 (methods and their limits) | observation (method) | ways the corpus tests claims; not parts of KnowledgeOS |
 | §8.6 C2, C3 (differential testing; independence refutable, not establishable, on the record) | kernel candidate | a property of any record the kernel keeps (§9.8 H4) |
-| §8.6 C6 (automation produces evidence, not standing) | kernel candidate | an instance of A1 |
+| §8.6 C6 (automation produces evidence, not standing) | kernel candidate | an instance of A1-recognized *(consolidation S0755–S0786, P6-51: was "instance of A1")* |
 | §8.8 C1 (stored is not true; non-consultation, CON-0141) | kernel candidate | a premise of §9.8 |
 | §8.9 C2 (recusal; E_ρ(o)) | application | an assurance policy of the estate; F32, F35 |
 | §8.9 C7 (a shared contract changes only by an act of a third authority; consolidation S0651–S0684, A-06) | kernel candidate (Hyp) | the kernel/application boundary |

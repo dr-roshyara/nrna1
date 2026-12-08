@@ -154,3 +154,79 @@ The 34 files of the edited rows; `chapter_05/05.99-change-log.md`, `chapter_08/0
 - The gate `check_part6_gate.py` (`5e2c2709a`) passed G0–G7 on the working tree before the commit. This record is committed in the same commit as the edits; the commit id and the gate's output at HEAD are in my report to the GE, since a file cannot name the commit that contains it.
 - `SETTLEMENT-DIFF-PART-6.txt` = `git diff 006a98284` of the §4 files.
 - Next: the GE confirms against HEAD; the verifier on the K-C rows (P3), among them the two choices §3 names (the de jure verbs; P6-03 and P6-05 as non-edits).
+
+## 7. Fix round (after the verifier)
+
+*Written after the GE's go (nrna1-ba, 2026-12-08; gate `00-access/consolidations/S0755-S0786/check_part6_fix_gate.py`, committed RED at `4422f6561`, base `7ae51926d`). Lines 1–156 above are the record as committed at `e6c9253f1`, unchanged.*
+
+**Sources:**
+- `VERIFIER-REPORT-PART-6.md` (`2a6f0288e`, sha256 d56373d8) and `VERIFIER-SUPPLEMENT-PART-6.md` (`2e3567efe`, sha256 050f1df8): after the supplement, 47 edits faithful, 0 in part, 0 not faithful; the 3 non-edits supported.
+- `STAGE2-PART-6-RERUN-LIST.md` (`7ae51926d`, sha256 660485a4): the rerun search and rows P6-51 to P6-146, checked by the GE.
+- The Principal's decisions 2026-12-08T14:46:21Z ("Correct the cite"), 2026-12-08T15:04:53Z (Part 5 accepted with limits), 2026-12-08T15:09:06Z (Part 6: "breaks A1" keeps A1-recognized; P6-03 and P6-05 as-form; the rerun), 2026-12-08T17:48:30Z (Part 6's report and supplement accepted) and 2026-12-08T17:49:32Z ("List only; rest carried": the 96 rows only; a bare "A1" used as a citation stays; the verdict-shaped remainder carried to the batch pass; P6-143 to P6-146 included; §1.13 L48 carried).
+
+### 7.1 Items applied
+
+- **The list, A1-recognized (90 rows):** P6-51, P6-52, P6-53, P6-54, P6-55, P6-56, P6-57, P6-58, P6-59, P6-60, P6-62, P6-63, P6-64, P6-65, P6-66, P6-67, P6-68, P6-69, P6-70, P6-71, P6-72, P6-73, P6-74, P6-75, P6-76, P6-77, P6-78, P6-79, P6-80, P6-81, P6-83, P6-84, P6-85, P6-86, P6-87, P6-88, P6-89, P6-92, P6-93, P6-94, P6-95, P6-96, P6-97, P6-98, P6-99, P6-100, P6-101, P6-102, P6-103, P6-104, P6-105, P6-106, P6-107, P6-108, P6-109, P6-111, P6-112, P6-113, P6-114, P6-115, P6-116, P6-117, P6-118, P6-120, P6-121, P6-122, P6-123, P6-124, P6-125, P6-126, P6-127, P6-128, P6-129, P6-130, P6-131, P6-132, P6-133, P6-134, P6-135, P6-136, P6-137, P6-138, P6-139, P6-140, P6-141, P6-142, P6-143, P6-144, P6-145, P6-146.
+- **The list, A1-as-form (1 row):** P6-61 (§8.106 L93).
+- **The list, non-edits (5 rows), unchanged:** P6-82, P6-90, P6-91, P6-110, P6-119.
+- Each row's "Now" string replaced by its "Intended" string as the list's §3 gives it, the old wording kept in place after it, annotated *(consolidation S0755–S0786, P6-nn: was "…")*. 91 replacements on 82 lines.
+- **The verifier's fixes:** F5 applied (P6-05, §8.105 L43, A1-as-form); F6 applied (P6-03, index L120, A1-as-form); F7 applied at both sites (the inner asterisks removed from the "was" words of P6-07, §8.106 L96, and of P6-49, §9.09 L57). F1, F2, F3 and F4 not applied (decision 15:09:06Z): the "breaks A1" lines keep A1-recognized.
+- **The narrower de jure ground.** The commission's §2 is read, from this round on, as the decision of 15:09:06Z states it: A1-de-jure is the reading only for lines that weigh A1 as a norm against another norm, or that say what ought to be. A line that says a proposal "breaks" or "violates" A1 keeps A1-recognized. P6-01 and P6-02 meet the narrower ground and stand.
+- 95 replacements in 41 files in all; line counts kept. Rows appended to `08.99-change-log.md` (L521), `03.99-change-log.md` (L9, P6-143) and `09.99-change-log.md` (L232, F7 at §9.09), each naming "S0755–S0786".
+
+### 7.2 Correction of a cite (the Principal, 2026-12-08T14:46:21Z, "Correct the cite")
+
+§6.5 disposes of the 12 change-log flags with "(Rulebook §4, entry 52a)". That cite is wrong: entry 52a is the METHOD-VERSIONS entry on the two-step rewrite (the verifier's F8 found it not in Rulebook v1.7). The ground is **Rulebook §4 L159**, "a change log's "before" text is not a copy", for each row's "before" text, together with a hand check of its "after" cells. §6.5's lines stay as written; this correction governs them. No rule text changes.
+
+**Hand check of the "after" cells** (the Professor, not verified):
+- 05.99 L42, 08.99 L519, 09.99 L231 (Part 6): each names the reading applied (A1-de-jure; A1-recognized, A1-as-form at §8.106 L96; A1-recognized, "has checkable form only if …") and the non-edits. None restates a flagged claim's verdict; the verifier reached the same result by hand for 08.99 L519.
+- 08.99 L521, 03.99 L9, 09.99 L232 (this round): each names the readings applied, or the layout fix F7. None restates a claim's verdict.
+
+### 7.3 Deviations
+
+1. **Shared files with Part 5.** Part 6 (`e6c9253f1`) edited 12 files that Part 5 had also changed, while Part 5's verifier was reading the working tree. My commission excluded Part 5's edited lines but did not check for shared files. Reported to the GE; Part 5's verifier states that no judgement of its rests on a Part 6 line.
+2. **The rerun list's first search** used an annotation pattern that missed annotations containing asterisks (51 hits); corrected before the list was written (49 hits). Stated in my message with the list.
+3. **Rows P6-143 to P6-146** came from a pattern I added ("breaks A1" / "contradicts A1"); included by the decision of 17:49:32Z.
+4. **Two tool findings not on changed lines, carried:** `corpus_quote_check.py` reports one quote not found at §3.9 **L118** ("knows what repositories actually exist." [S1052 L836]); `mechanical_checks.py` reports one unresolved reference, "§4.4" at §8.42 **L38**. Both lines are unchanged in this round and read the same at `7ae51926d`; neither is Part 6's.
+
+### 7.4 Checks (the five tools, `python3 -I`, from the lane root)
+
+| Tool | Result |
+|---|---|
+| `mechanical_checks.py --root . --files` (the 41 files and the three change logs) | refs: 44 files; resolved 10073; unresolved 1 (§8.42 L38 "§4.4", carried, §7.3 item 4); section numbers shared 0; subsection numbers occurring twice 0 |
+| `corpus_quote_check.py` (the 41 files) | 89 found, 1 not found (§3.9 L118, carried, §7.3 item 4) |
+| `register_home_check.py --root .` | rows with a section home 254; flags 0 |
+| `claim_copies_check.py --root .` (the 38 sections of the touched files) | 1055 flags, candidates; 21 on changed lines, disposed in §7.5. On a scratch copy with the before-copies: 1041 |
+| `inbound_citations.py --root .` (the 21 claims whose header changed: §8.134 C2, §8.141 C3, §8.145 C1, §8.145 C3, §8.146 C1, §8.146 C2, §8.36 C1, §8.37 C1, §8.38 C1, §8.38 C8, §8.40 C3, §8.42 C2, §8.43 C3, §8.44 C3, §8.45 C3, §8.49 C1, §8.50 C1, §8.6 C6, §8.63 C4, §8.64 C4, §8.65 C3) | claim-citing lines 328, concept-citing 0, section-only 1302; not read line by line. Each header gains only the reading's label; a citing line that names A1 without a reading falls under the decision of 17:49:32Z (a citation stays; a verdict shape is carried) |
+
+### 7.5 Copies-check flags on changed lines
+
+| Claim | Site | File | Lacks | Disposition |
+|---|---|---|---|---|
+| C1 | .1 L41 | 08.117-retrieval-as-access-not-authority-human-authority-as-a-content-of-grants-and-one-utterance-recorded-as-two-acts.md | in part | carried: flagged already before this round (the same lacks, or more); this round changed only the reading's label on the line; for the batch pass, where P1's promotion test applies |
+| C1 | change-log L521 | 08.99-change-log.md | in part; for decisions | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | change-log L521 | 08.99-change-log.md | only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in direction; in part; only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in form; in part; only; for content; for content | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | status L48 | 08.134-knowledge-as-a-time-indexed-state-agreed-in-form-content-kept-from-authority-agreed-and-a-system-that-represents-its-own-boundary-agreed-in-direction-with-u.md | in direction | carried: flagged already before this round (the same lacks, or more); this round changed only the reading's label on the line; for the batch pass, where P1's promotion test applies |
+| C1 | change-log L521 | 08.99-change-log.md | in form; in direction; in part; only; for content | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in direction; for evidence entries; for items | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | change-log L521 | 08.99-change-log.md | in direction | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | change-log L521 | 08.99-change-log.md | in form; in direction; conditionally; for identity and | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | change-log L521 | 08.99-change-log.md | in direction; in part | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | change-log L521 | 08.99-change-log.md | in form; in direction; in part; conditionally; for the class | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in form; in direction; for standing | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | status L58 | 08.145-status-functions-against-acts-under-grants-constitutive-speech-agreed-with-c1-constitute-knowledge-as-capacity-with-no-counterpart-and-a-corpus-that-records-no-links.md | only | carried: flagged already before this round (the same lacks, or more); this round changed only the reading's label on the line; for the batch pass, where P1's promotion test applies |
+| C1 | change-log L521 | 08.99-change-log.md | in form; in part; only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C3 | change-log L521 | 08.99-change-log.md | in form; in direction; in part | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | change-log L521 | 08.99-change-log.md | in part; only | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in direction | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C1 | change-log L521 | 08.99-change-log.md | in direction; in part | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in direction; only; conditionally; for the class | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+| C2 | change-log L521 | 08.99-change-log.md | in form; in direction; in part; conditionally; not shown; for the class; for the class; for Req's core; for storage | false alarm: a change log's "before" text is not a copy (Rulebook §4 L159); its "after" cell checked by hand (§7.2) |
+
+### 7.6 State
+
+- The gate `check_part6_fix_gate.py` (`4422f6561`) passed G0–G8 on the working tree before the commit. This record is committed with the edits; the commit id and the gate's output at HEAD are in my report to the GE.
+- `SETTLEMENT-DIFF-PART-6-FIXES.txt` = `git diff 7ae51926d` of the touched book files and change logs.
+- Carried (decision 17:49:32Z): the verdict-shaped remainder of bare "A1" ("with A1", "under A1" and the like) to the batch pass; §1.13 L48; §8.37 L99 with P6-90.
