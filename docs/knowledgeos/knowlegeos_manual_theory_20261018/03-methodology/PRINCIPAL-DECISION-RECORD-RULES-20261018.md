@@ -3799,3 +3799,17 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
   4. The GE rescopes the gate; the Part commits only when it passes.
 - **What this does not decide:** the Professor's process proposal (`abde5a3c7`, P1–P4 and its Q1–Q5), which waits for its own decision; the batch pass's form; the rule text.
 - **GE's deviation, recorded:** the rescoped gate is written after the Professor's working-tree edits, not before the go. Its required strings are taken from the commission, never from the edits.
+
+## Addendum 2026-12-08T13:36:40Z: the concepts-first process proposal, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the Professor wrote `06-theory/manuscript/review/CONSOLIDATION-S0755-S0786/PROCESS-PROPOSAL-CONCEPTS-FIRST.md` (`abde5a3c7`, sha256 `f76f9865f84692e7fd0f2c8be622518ade4e2fcef01f9aff33b504b22c460d0a`), PROPOSED, with P1 (triage by kind), P2 (generated copies), P3 (the verifier on conceptual rows only), P4 (freed effort to the development agenda) and its Q5 (Rulebook amendment, freeze exception). The GE put P1, P2, P3 and Q5, with the GE's notes on each option; P4 was not put.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T13:36:40Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - P1, triage by kind: "Adopt, wider promotion (Recommended)"
+  - P2, generated copies: "Adopt (Recommended)"
+  - P3, the verifier on K-C rows only: "Adopt (Recommended)"
+  - Q5, how it takes effect: "Amend, freeze exception (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  1. **P1**, from this consolidation on: each finding is coded K-C (conceptual), K-P (copy) or K-F (form). Full treatment (commission, verify-first, change record, verifier, fix round) is for K-C only; K-P and K-F go into one script-checked batch pass per consolidation, no verifier, or are carried with a reason. **Wider promotion:** any copy that reads as a stronger agreement than its claim (for example one dropping "in direction", "in part" or "Int step") is K-C, not only the two cases the proposal names.
+  2. **P2**, from the next window: the index, map and summary lines carry per claim its ID, verdict word and label, generated from the claim headers by a script the GE writes and tests (ID, verdict word, label); existing rows are regenerated in the next consolidation's batch pass.
+  3. **P3**: the verifier judges K-C rows only; K-P and K-F rows are checked by the GE's string script, a pass being evidence of strings, never of fidelity.
+  4. **Q5**: a Principal exception to the methodology freeze. The GE drafts the amendment of Rulebook v1.7 §4 and §6.5 with its checks; it is in force when the Principal approves that text. Until then, what is adopted here applies to this consolidation by this decision.
+- **What this does not decide:** P4 (the development agenda and its order), not put; the amendment text; the generator script's design; the batch pass's checks; whether summaries keep any prose beyond ID, verdict word and label.
