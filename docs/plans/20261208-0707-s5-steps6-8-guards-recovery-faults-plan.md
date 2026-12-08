@@ -1,11 +1,11 @@
-# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (CANDIDATE Rev 2.1)
+# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (APPROVED Rev 2.1, D-513)
 
 ## Header
 | Field | Value |
 |---|---|
 | **Story** | PBDIGIT-433 |
 | **Authority** | D-512 (the Principal, 2026-12-08): **preparation only**. No slice, code or test is authorised; the plan gets an independent review and the Principal's approval first, and each slice then needs its own GO |
-| **Status** | **CANDIDATE Rev 2.1, not approved** |
+| **Status** | **APPROVED Rev 2.1 (D-513, 2026-12-08)**, with J-1 … J-8 decided as recommended. **No slice is authorised**; each slice needs its own GO |
 | **Parent plan** | `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457): §6.2, §6.6, §7, §8, §11, §11a, §13 steps 6–8 |
 | **Previous step** | Step 5 plan `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1.4.1, D-491); **Step 5 accepted and closed (D-511)** |
 | **Binding carry-overs** | evidence 39 §B (D-511 (1)(b)) |
@@ -282,7 +282,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 | the full suite's 15 pre-existing failures hide a new one | the comparison by test name, not by count |
 | scope creep | J-3; the slice table; the stop conditions |
 
-## J. Decisions for the Principal (open; recommendations given, none decided)
+## J. Decisions for the Principal (DECIDED by D-513, 2026-12-08: J-1 … J-8 all as recommended, option (a))
 | # | Question | Options | Recommendation |
 |---|---|---|---|
 | J-1 | R53-7 | (a) fix the outer catch to classify by chain; (b) a guard test only | **(a)** |
@@ -300,11 +300,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Rev 2 (this file): every P678 finding answered (§N).
 - [x] A short independent check of Rev 2: READY WITH CORRECTIONS (C678-1 … C678-8).
 - [x] Rev 2.1: C678-1 … C678-8 answered (§O).
-- [ ] The Principal's decisions J-1 … J-8 and the plan's approval.
+- [x] The Principal's decisions J-1 … J-8 (all (a)) and the plan's approval: **D-513**.
 - [ ] Slices 6.1 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **The Principal:** decide J-1 … J-8 and approve Rev 2.1, or not. Approval authorises no slice; each slice needs its own GO.
+1. **The Principal:** the GO, or not, for slice 6.1 (the guards, test-only).
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
