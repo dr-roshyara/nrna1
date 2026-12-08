@@ -766,16 +766,19 @@ final class ImportRowExecutorTest extends TestCase
 
     /**
      * D-523 R81-2: the PRE-SEND `fingerprintOf` (the stored fingerprint asserted before every send) is outside `external()`
-     * too. With a kept intent no new intent is built, so this is the first fingerprint call; a transient failure there
-     * fails the run `unexpected-exception`, never `integrity` and never a wait, and nothing is sent.
+     * too. A transient failure there fails the run `unexpected-exception`, never `integrity` and never a wait, and nothing
+     * is sent. D-524: the throwing call is identified by its input: it carried the KEPT intent's stored fingerprint, not
+     * `PROVISIONAL_FINGERPRINT` (which `newIntent`'s call would carry if the executor wrongly built a new intent).
      */
     public function test_a_transient_exception_at_the_pre_send_fingerprint_check_fails_the_run_unexpected_exception_r81_2(): void
     {
         $this->recorder->script = ['r-001' => [self::transient('08006')]];
         $this->exec();                                                     // r-001 waits; its intent is kept
+        $kept = $this->rows->keptIntent(self::org(), self::PKG, 'r-001') ?? self::fail('a kept intent');
         $failure = self::transient('40001');
         $this->recorder->failFingerprint = $failure;
         $this->recorder->sent = [];
+        $this->recorder->fingerprinted = [];
 
         try {
             $this->exec(run: 'run-2');
@@ -786,7 +789,9 @@ final class ImportRowExecutorTest extends TestCase
 
         self::assertSame([['run-2', 'failed', 'unexpected-exception']], array_slice($this->runStore->ends, 1));
         self::assertSame([], $this->recorder->sent, 'nothing was sent');
-        self::assertSame(0, $this->rows->redundantFreezes, 'no new intent was built, so the pre-send call was the one that threw');
+        self::assertSame([$kept->intent->recorderFingerprint], $this->recorder->fingerprinted,
+            'D-524: the one fingerprint call of run 2, the one that threw, was the pre-send check of the kept intent');
+        self::assertNotSame(ImportRowExecutor::PROVISIONAL_FINGERPRINT, $kept->intent->recorderFingerprint);
     }
 
     /**
@@ -1482,6 +1487,8 @@ final class ExecRecorder implements AttestedMembershipRecorder
     public array $calls = [];
     /** @var list<array{0: string, 1: RowIntent}> D-522 R53-5: every intent sent, with its row */
     public array $sent = [];
+    /** @var list<string> D-524: the `recorderFingerprint` of every intent passed to `fingerprintOf` (incl. the one that throws) */
+    public array $fingerprinted = [];
     /** @var array<string, int> row → appended facts */
     public array $appends = [];
     /** @var array<string, string> row → the key that appended */
@@ -1509,6 +1516,7 @@ final class ExecRecorder implements AttestedMembershipRecorder
 
     public function fingerprintOf(TenantId $organisation, RowIntent $intent): string
     {
+        $this->fingerprinted[] = $intent->recorderFingerprint;
         if ($this->failFingerprint !== null) {
             $e = $this->failFingerprint;
             $this->failFingerprint = null;
