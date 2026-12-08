@@ -110,7 +110,7 @@ Each law or concept of Ch. 0 and Ch. 1 is classed by **form** (prohibition: what
 | PKS concept vocabulary | §1.15 | definition | A | — |
 | atomic change; pinning; reproducibility | §1.16 | must-do | K? | record act and transitions atomically; pin references |
 | who may reject; who may read (OQ-25) | §1.17 | open | K? | a read-access rule (open) |
-| CON-0012 decision-readiness · CON-0013 engineer decision · CON-0014 governance decision | §1.17.1 | definition | A (0013) / K? (0014) / — (0012 PROVISIONAL; consolidation S0428–S0452, I-02) | — |
+| CON-0012 decision-readiness · CON-0013 engineer decision · CON-0014 governance decision | §1.17.1 | definition | A (0013; register role supporting (notation), consolidation S0755–S0786, Q1) / K? (0014; register role supporting (notation), same) / — (0012 PROVISIONAL; consolidation S0428–S0452, I-02) | — |
 | CON-0015 freeze · CON-0023 qualification | §1.14.5, §1.14.4 | definition (INVALID) | — | — |
 | CON-0016 authority pair · CON-0017 provenance · CON-0018 standing | §1.2 | definition | K? | — |
 | CON-0019 governance-act progression · CON-0020 / CON-0163 evidential progression | §1.6 | definition | K? | — |

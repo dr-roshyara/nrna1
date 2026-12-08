@@ -290,3 +290,70 @@ Nothing was read past S0786.
 ## 11. State
 
 Edits complete; checks run. Committed with `SETTLEMENT-DIFF-PART-2.txt`, before the verifier, as the GE asked (§5).
+
+## 12. Verifier fixes (after the verifier's report)
+
+**Basis.** The verifier's report `VERIFIER-REPORT-PART-2.md` (sha256 prefix e07d385f; `131e33488`) judged 30 rows: 24 faithful, 6 faithful in part (#2, #8, #10, #18, #21, #22), 0 not faithful. One disposition was not supported (D4). The fixes are F1–F10, F11a–F11d and F12–F17. The Principal decided on it in the addendum of 2026-12-08T08:16:45Z (`7acb06fda`):
+- Q1: §1.17 L18 "RC-40a" and L71 "(corrected RC-20a)": "Remove in Part 2 (Recommended)", that is, F11a–F11d;
+- Q2: the A-03 restatements beyond Q3's six lines are added to Part 5, together with §8.117 L81 (F17) and §3.5 L46 with register CON-0260.
+
+The GE's string check `check_part2_verifier_fixes.py` (`f8f6685c7`) was written before these fixes.
+
+**Method.** Each old and new string was parsed from the report's §7, not retyped, and replaced once by a `python3 -I` script (`fix2.py`). F15 was replaced in the register's raw text, keeping its quoting. No line was added or removed in any book, map, outline, TODO or register file; the register parses as 279 rows × 14 fields. `SETTLEMENT-DIFF-PART-2.txt` is unchanged. The change log gets two rows appended (L76–L77), carrying F1's and F4's new strings.
+
+### 12.1 F1–F17
+
+| Fix | Site | Outcome | Reason |
+|---|---|---|---|
+| F1 | §1.17 L83 (#2, B-02) | applied, exactly | required. The homes say "E2, not E1"; neither says "default" |
+| F2 | §1.13 L42 header (#8, B-23) | applied, exactly | required. The header kept "classification Ded" after L48 was relabelled |
+| F3 | §1.13 L15 index row (#8) | applied, exactly | required. The copy of the header |
+| F4 | §1.16 L145 heading (#10, B-09) | applied, exactly | required. The body says the test must match the kind of claim, not only an empirical one |
+| F5 | §1.14 L141 (#18, B-17) | applied, exactly | required. §8.189 C4's "within D" and its narrowing were dropped |
+| F6 | change log L73 (#21, B-20) | applied, exactly | required. The first-person before and after were not recorded |
+| F7 | §1.14 L322 (#22, B-21) | applied, exactly (optional) | the gloss dropped "ever" and "recurrence"; §8.06 L26 added |
+| F8 | §1.14 L397 header 1.14.4-12 (R2) | applied, exactly | required. The header kept "gains standing" after L399 named the reading |
+| F9 | §1.14 L47 index row (R2) | applied, exactly | required. The copy of the header |
+| F10 | §1.16 L130 (R3) | applied, exactly | required. The bullet carried CON-0009's criteria after L123 cited CON-0162 |
+| F11a | §1.17 L18 "; RC-40a" (D4) | applied, exactly | required (Q1) |
+| F11b | §1.17 L71 " (corrected RC-20a)" (D4) | applied, exactly | required (Q1) |
+| F11c | change log L74, the removed texts (D4) | applied, exactly | required (Q1) |
+| F11d | change log L74, RC-20a L216 and RC-40a L270 (D4) | applied, exactly | required (Q1) |
+| F12 | §1.17 L47 (#20, B-19) | applied, exactly (optional) | §2.10's caveat "RS is not on the allowed list" is carried with its qualification |
+| F13 | §1.15 L30 (#26) | applied, exactly (optional) | "L21" now reads as the section's own line, not GKC's |
+| F14 | BOOK-OUTLINE L113 (R5) | applied, exactly (optional) | the outline's marks now point to the register roles |
+| F15 | register CON-0014, role cell | applied, exactly (optional) | the cell now states criterion 2 |
+| F16 | §1.14 L416 (R6) | applied, exactly (optional) | an A-03-style scope sentence in Ch. 1; the reading is named |
+| F17 | §8.117 L81 (O1) | not applied | outside Ch. 1. The Principal's Q2 adds it to Part 5, with F17 as the proposed wording |
+
+### 12.2 Answers to the verifier's points
+
+1. **O4, "§8.192 L50".** My slip. §2's B-02 row cites "§8.192 L50" for "an empty search E2 (§8.194 C2)". The phrase stands at L51–L52. The book cites §8.192 C3, not a line, so no book text changes. The commission keeps the figure as committed.
+2. **D1, my reason for not citing §8.151 C1.** I accept the reservation. "About claims, not conflicting decisions" was imprecise, because §8.151 C1 L57 also speaks of "no recorded state for conflicts between items". That bullet echoes the narrowing that F5 now carries through §8.189 C4. The non-citation stands, for a different reason: §8.189 C4 is the home of conflict for acts, and §8.151 C1's bullet is an "in direction" agreement about measurement results that adds nothing at §1.14 L141.
+3. **D15, the five "untagged homes".** I identified them, using the tool's own rule:
+   - **The rule:** only rows whose `book_location` names a section file are checked. A row counts as untagged when that file contains the ID but no `[CON-nnnn · …]` tag for it.
+   - **The five:**
+     - CON-0076 (06.01);
+     - CON-0096 (03.10);
+     - CON-0142 (09.07);
+     - CON-0144 and CON-0145 (05.07).
+   - **Why B's concepts cannot be among them.** The `book_location` cells of CON-0013, CON-0014, CON-0015, CON-0023 and CON-0266 name no section file ("Ch. 1 §1.17.1", "Ch. 1 §1.14.5", …), so the tool skips them. That includes CON-0015 and CON-0023.
+   - **"Same count as before Part 1" is now shown.** The four home files are unchanged since before Part 1 (`git diff 469817c7c~1 HEAD` on them is empty), and Parts 1 and 2 changed none of those rows' location cells.
+   - This completes the correction of STAGE2-PART-1.md §12.3 made in §7 and §10.
+4. **O2 and O3.** O2 (§3.5 L46, register CON-0260) goes to Part 5 under Q2. O3 (§2.10 L26 "revision RC-35", L30 "revision RC-60", §2.11 L31 "revision RC-68") joins the carry list with the other revision tags (§6.4), as the Principal's addendum records.
+
+### 12.3 Checks after the fixes
+
+- Line counts: 01.13 160, 01.14 554, 01.15 58, 01.16 182, 01.17 136, TODO 87, BOOK-OUTLINE 248, THEORY-MAP 603, all unchanged. The register is 279 × 14. The change log grows from 75 to 77 lines.
+- The GE's check result is in §12.5.
+
+### 12.4 Deviations of my own in this step
+
+1. **Scripted edits.** The fixes and the change-log rows were written by `python3 -I` scripts (`fix2.py`, `rows2.py`), not by Read+Edit, to keep each string exactly as the report gives it. Each script asserted that the old string occurs once and that the line count is unchanged.
+2. **Reading a GE tool.** I read `tmp/tools/register_home_check.py` (L1–52, via `sed` and `grep`) and reproduced its rule in a `python3 -I` one-off to name the five untagged homes. This is a lane tool, not the GE's RED check. I did not open the RED check.
+3. **One `git diff --stat`** on four book files, to show they are unchanged since before Part 1.
+4. **A wrong line count.** I reported this record as 291 lines at `e31201323`. It has 292; the sha256 fb514a19…6280 I gave is of all 292 lines. The GE's W6 failed on that bound. No line of L1–L292 is changed; §12 starts after L292.
+
+### 12.5 State
+
+The fixes are applied and are committed for the GE to confirm against HEAD. Nothing was read past S0786, and no corpus file was opened in this step; the 100-source count is 0.
