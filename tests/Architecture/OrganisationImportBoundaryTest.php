@@ -229,10 +229,11 @@ final class OrganisationImportBoundaryTest extends TestCase
     private const SQL_NOT_TABLES = ['SET', 'NOWAIT', 'SKIP', 'OF', 'ONLY', 'LATERAL'];
 
     /**
-     * The relations a PHP source's SQL names: from string literals only (comments and code are not SQL), after the
-     * UPPER-CASE keywords FROM, JOIN, INTO, UPDATE, TABLE and TRUNCATE (prose in messages is lower case); plus the
-     * argument of `->table('…')` / `::table('…')`. CTE names declared anywhere in the file (`WITH x AS`, `, y AS (`) are
-     * returned separately.
+     * The relations a PHP source's SQL names: from string literals only (single- and double-quoted, heredoc, nowdoc;
+     * comments and code are not SQL), after FROM, JOIN, INTO, UPDATE, TABLE, TRUNCATE and USING in any case (a keyword not in
+     * upper case counts only before a name with `_` or `.`, so lower-case prose is not SQL), with comma-separated lists after
+     * FROM and USING; plus the argument of `->table('…')` / `::table('…')`. CTE names (`WITH x AS (`, `, y AS (`; only names
+     * without `_` or `.`) declared anywhere in the file are returned separately.
      *
      * @return array{relations: list<string>, ctes: list<string>}
      */
@@ -327,6 +328,9 @@ final class OrganisationImportBoundaryTest extends TestCase
             ["<?php \$db->select('SELECT 1 FROM org_import_runs WHERE state IN (?, ?) ORDER BY run_id');", []],
             ["<?php \$db->select('SELECT 1 FROM org_import_runs JOIN org_memberships ON true');", ['org_memberships']],
             ["<?php \$db->select('SELECT 1 FROM org_import_runs, org_memberships WHERE true');", ['org_memberships']],
+            // D-517: heredoc and interpolated strings are read (pins T_ENCAPSED_AND_WHITESPACE, the verification's V1)
+            ["<?php \$q = <<<SQL\n    SELECT count(*) FROM org_memberships\n    SQL;\n", ['org_memberships']],
+            ["<?php \$q = \"SELECT 1 FROM {\$t} r JOIN org_memberships m ON true\";", ['org_memberships']],
         ];
     }
 
@@ -343,10 +347,20 @@ final class OrganisationImportBoundaryTest extends TestCase
      * Membership's `org_memberships*` or S-3's `org_person_records`, is reached through its owner's port.
      *
      * Reads (slice 6.3, D-516): FROM / JOIN / INTO / UPDATE / TABLE / TRUNCATE / USING in any case (a lower-case keyword
-     * only before a name with `_` or `.`), comma-separated FROM lists, quoted names, `->table('…')`; CTE names never contain
-     * `_`, so a CTE cannot shadow a table. Does NOT verify: SQL built at run time or split across a concatenation or a
-     * constant (`'… FROM ' . self::T`), query-builder `->from()` / `->join()`, `COPY`, `FROM (…)` sub-queries' inner
-     * relations when the keyword is followed by `(`, Eloquent models of other contexts, or SQL in other directories.
+     * only before a name with `_` or `.`), comma-separated FROM/USING lists, quoted names, heredoc and interpolated
+     * strings, `->table('…')`. A CTE name with `_` or `.` is never a CTE, so no `org_*` / `gov_*` table can be shadowed.
+     *
+     * This is a text heuristic, not an SQL parser (slice 6.3 verification; D-517). Does NOT verify:
+     * - a CTE named like a table WITHOUT `_` (`WITH users AS …` shadows `FROM users` in the same file);
+     * - lower-case SQL on a table without `_` (`select * from users`);
+     * - `TRUNCATE a, b` lists, and lower-case `truncate table x`;
+     * - a comma item after `JOIN … ON …`, or after a `LATERAL (…)` item;
+     * - escaped quotes in a double-quoted PHP string (`\"t\"`), an escape just before a keyword (`"…\nFROM t"`), and
+     *   quoted schema-qualified names (`"public"."t"`);
+     * - SQL built at run time, or split across a concatenation or a constant (`'… FROM ' . self::T`);
+     * - query-builder `->from()` / `->join()`, `COPY`, the inner relations of `FROM (…)`;
+     * - Eloquent models of other contexts, or SQL in other directories.
+     * None of these forms is in the import's Infrastructure today (the per-file test pins its relations exactly).
      */
     public function test_the_import_infrastructure_names_only_its_own_tables_in_sql(): void
     {
@@ -381,8 +395,10 @@ final class OrganisationImportBoundaryTest extends TestCase
     }
 
     /**
-     * Slice 6.3 (D-516, R6-5): non-vacuity PER FILE. Each SQL-bearing import file is read, and the scanner sees exactly the
-     * relations it really names (so a file that stopped being scanned, or a token kind that stopped being read, fails).
+     * Slice 6.3 (D-516, R6-5): non-vacuity PER FILE. Each SQL-bearing import file is read here, and the scanner sees exactly
+     * the relations it really names: a single-quoted-literal reading that stopped fails here. Heredoc / interpolated
+     * reading is pinned by `sqlSamples` (these files have none). This test reads its files itself; it does not prove that
+     * the G-SQL guard's own directory walk reaches them (that walk is the guard's).
      */
     public function test_the_sql_scanner_sees_each_import_files_relations(): void
     {
