@@ -3897,3 +3897,15 @@ The brief also recommended answers to D-R2…D-R10. Several of them **expand per
 - **Principal (answer in the GE's channel, received at or before 2026-12-08T18:26:35Z, the time of the GE's first `date -u` after receipt), verbatim, as received:** "Accept with limits (Recommended)"
 - **What this decides** *(GE's reading, not the Principal's words, from the option text the GE put)*: the report and the supplement are accepted with limits: the claims and rows not read whole (the supplement's (c)) are recorded as limits. The fix round: F1 (P6-61, decided 18:23:12Z); F2–F11 applied by default; the record noting the gate correction `dbf11c926`; the new candidates join the carry list for the batch pass.
 - **What this does not decide:** the batch pass (its form, order and commission); the verifier's and the Professor's deviations, reported, not ruled; the rule text.
+
+## Addendum 2026-12-08T19:13:43Z: the batch pass, consolidation S0755–S0786 (recorded by the Governance Engineer)
+- **Context:** the K-C Parts 1–6 are closed (Part 6's last fixes `8143f0ba5`, confirmed against HEAD). The Professor's draft inventory (scratchpad, uncommitted) holds 4 K-P, 13 K-F and 33 carried qualifier flags, plus a carry list. The carry list's verdict-shaped bare "A1" remainder is K-C by the wider-promotion rule (13:36:40Z). #36 is triaged K-P in Part 4's record and K-F in Part 5's.
+- **Principal (answers in the GE's channel, received at or before 2026-12-08T19:13:43Z, the time of the GE's first `date -u` after receipt), verbatim, as received:**
+  - When and how: "Now, before settlement (Recommended)"
+  - The A1 remainder: "Open item for X-7 (Recommended)"
+  - #36: "Re-triage in commission (Recommended)"
+- **What this decides** *(GE's reading, not the Principal's words, from the option texts the GE put)*:
+  - The batch pass (K-P, K-F and the carried flags) runs now, before settlement; P2 is not awaited. The Professor writes a batch commission from the draft, re-reading each item's current text; the GE checks it and writes a string gate; the edits carry "was" notes; no verifier (P3).
+  - The verdict-shaped bare "A1" remainder is recorded in SETTLEMENT.md as an open, named item, with its list and the decided rule (a reading wherever a line states A1's content or a verdict with or against it), for X-7, and taken up as its own verified Part after this consolidation is settled, not in the batch pass.
+  - #36 is re-triaged in the batch commission, with its class and reason; the GE checks it; if it reads stronger than its claim it is promoted to K-C and goes with the A1 remainder's route.
+- **What this does not decide:** the batch items' wording; settlement (SETTLEMENT.md, the origin analysis, the measurement sheet); the rule text.
