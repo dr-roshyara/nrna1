@@ -12,6 +12,10 @@ P8 AC table has five columns (criterion, threshold, what is counted, how checked
    five distinctions; the design signals marked provisional
 P9 the correction-history fields; the access audit's four categories
 P10 every outstanding approval gate listed
+Revision (instruction 2026-12-08T21:53:45Z):
+P11 verifier Stage 1 opens only the five sources: the Stage 1 block names no frozen copy, no BOOK-FROZEN path and no trial file as
+    openable; Stage 2 receives the copy and the entries only after the inventory's commit and sha256; the integrity-check method stated
+P12 the package claims no methodological validity from a mechanical check
 Usage: python3 -I 03-methodology/checks/check_trial_8196_package.py"""
 import csv, json, pathlib, re, sys
 M = pathlib.Path(__file__).resolve().parent.parent; L = M.parent; REPO = L.parents[2]
@@ -40,6 +44,11 @@ p9 = [s for s in ("finding identifier", "verifier conclusion", "Professor's resp
       "suspected or confirmed breach") if s not in t]
 g = (re.search(r"^## 11\. .*", t, re.M | re.S) or [""])[0]
 p10 = [s for s in ("baseline", "criteria", "package", "Professor commission", "verifier commission") if s not in g]
-R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity"), ("P7", p7, "baselines"), ("P8", p8, "criteria"), ("P9", p9, "history, audit"), ("P10", p10, "gates")]
+s1 = (re.search(r"\*\*Stage 1.*?(?=\*\*Stage 2)", t, re.S) or [""])[0]
+s1open = (re.search(r"\*\*You may open only\*\*(.*?)(?=\n> - \*\*You)", s1, re.S) or ["", ""])[1]
+p11 = ([] if s1 else ["no Stage 1 block"]) + [s for s in ("BOOK-FROZEN", "frozen copy", "TRIAL-ENTRIES") if s in s1open] + [s for s in (
+       "only after the inventory", "INVENTORY.sha256", "integrity check", "without opening the copy") if s not in t]
+p12 = [s for s in ("does not prove methodological validity",) if s not in t]
+R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity"), ("P7", p7, "baselines"), ("P8", p8, "criteria"), ("P9", p9, "history, audit"), ("P10", p10, "gates"), ("P11", p11, "Stage 1 independence"), ("P12", p12, "no validity claim")]
 for c, x, l in R: print(("PASS " if not x else "FAIL ") + c + " " + l + ("" if not x else f" ({x})"))
 fl = [c for c, x, _ in R if x]; print("\nall checks pass" if not fl else f"\n{len(fl)} failing"); sys.exit(1 if fl else 0)
