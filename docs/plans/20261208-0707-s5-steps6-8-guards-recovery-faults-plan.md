@@ -1,11 +1,11 @@
-# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (CANDIDATE Rev 2)
+# S-5 Steps 6–8: guards, PostgreSQL recovery and concurrency, planted faults and regression — tactical plan (CANDIDATE Rev 2.1)
 
 ## Header
 | Field | Value |
 |---|---|
 | **Story** | PBDIGIT-433 |
 | **Authority** | D-512 (the Principal, 2026-12-08): **preparation only**. No slice, code or test is authorised; the plan gets an independent review and the Principal's approval first, and each slice then needs its own GO |
-| **Status** | **CANDIDATE Rev 2, not approved** |
+| **Status** | **CANDIDATE Rev 2.1, not approved** |
 | **Parent plan** | `docs/plans/20261130-1430-s5-thin-organisation-import-coordinator-tactical-design-plan.md` (Rev 2.1, D-457): §6.2, §6.6, §7, §8, §11, §11a, §13 steps 6–8 |
 | **Previous step** | Step 5 plan `docs/plans/20261203-1217-s5-step5-attested-import-execution-plan.md` (Rev 1.4.1, D-491); **Step 5 accepted and closed (D-511)** |
 | **Binding carry-overs** | evidence 39 §B (D-511 (1)(b)) |
@@ -30,6 +30,9 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - **Independent review of Rev 1:** `docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-steps6-8-plan-rev1-independent-review.md` (`baed6b702`): **ACCEPT WITH CONDITIONS**; MAJOR P678-1 … P678-5; MINOR P678-6 … P678-14; observations P678-15 … P678-19.
 - **Rev 2** (this file, text only, under D-512): answers every P678 finding (§N).
   - **Changes:** §B (the gaps), §C.1 (G-INT, G-CTX, G-SQL, G-PR), §C.2 (the clock staging; window d restated; windows a and b added; C2; the two-package interleaving; personal data in the chain and logs; the deviations named), §C.3 (the R5X-5 mapping of all four reasons; J-5 facts corrected; the full fault reconciliation table), §D, §E, §H, §J (J-5 restated; J-7 and J-8 added), and the new §N.
+- **Short independent check of Rev 2:** READY WITH CORRECTIONS (`docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-steps6-8-plan-rev2-check.md`): C678-1 (MAJOR) … C678-8.
+- **Rev 2.1** (this file, text only, under D-512): answers C678-1 … C678-8 and the open part of P678-4 (§O).
+  - **Changes:** §A (C2 wording); §C.1 item 3 (G-SQL CTE rule); §C.2 technique (one-shot, targeted decorators; no fresh intent on the later day; log capture), item 2 (window b → `issued`), item 8 (C2 per row, construction, keys, τ), item 11(a) (the package and the order); §C.3 item 3 (line references), item 4 (an evidence id or "planted in 8.3" for every row); §D (the stop rule's scope); §J (J-7's rationale); the new §O.
 
 ## A. Objective and business place
 - **The capability:** an organisation's attested member register becomes recorded memberships (S-5). This is the second step of the minimum capability:
@@ -39,7 +42,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - **What Steps 6–8 prove before Step 9 can review S-5 for acceptance:**
   - **guards:** no unauthorised caller, no cross-context coupling;
   - **recovery and concurrency on PostgreSQL** through the real adapters;
-  - **the imported members are in force through Membership's published C2;**
+  - **Membership's published C2 states the imported memberships as the register gives them** (in force, lapsed, or covered with no in-force interval);
   - **every parent planted fault accounted for;**
   - **the regression** across the affected contexts.
 - **No new business capability.** Two small Organisation production corrections are proposed (J-1, J-4).
@@ -91,7 +94,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
    - In `Infrastructure/Import/**`, each must be:
      - an `org_import_*` table;
      - a system catalog on an explicit allow-list (`pg_locks`, `pg_database`);
-     - or a CTE name declared in the same literal (`WITH x AS`).
+     - or a CTE name declared in **any literal of the same file** (`WITH x AS`). For example, `PostgresSessionImportLock.php` declares `WITH k AS` in its constant `KEY` (:42) and uses `FROM k` in other literals (:61, :81, :100) (C678-5).
    - It carries a self-test of the extraction.
    - **If G-SQL fails today on any file, that is a stop-and-report**, not a fix in this plan (P678-17).
 4. **G-PR (test-only; extends `OrganisationImportBoundaryTest`):** `ImportRowExecutor.php` does not name `PersonReferences` (the parent §6.6 tripwire 3; P678-9).
@@ -105,9 +108,15 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - They are removed with `forgetInstance` (it removes `instance()` bindings only; P678-16).
 - The ports are `bind`, not singletons, and the handler is resolved through `app()` on each call, so the override takes effect (`OrganisationServiceProvider.php:87-94`; precedent `ExecuteAttestedImportPostgresTest.php:336, :346`).
 - A staged transient error carries a SQLSTATE that `SqlStateFailureClassifier` classifies as transient (08xxx, 40001, 40P01).
+- **Every decorator is one-shot and targeted (C678-7):** it fires once, for a named row and call, and then delegates unchanged. The window d decorator fires only on the `recorded` `appendResult` of the chosen row; `appendResult` is also used for changed-since-attestation and waiting results (`ImportRowExecutor.php:241`, :371).
+- **For the later-day re-run (item 4),** the package has exactly one Importable row, which already has a kept intent. **No fresh intent is built on the later day.** Otherwise a valid later day would reach S-4's ledger clock, which this plan does not verify.
+- **The harness log output** is captured by the test with a log-channel override (`Log::swap` or a test handler) for the run concerned (item 13).
 
 1. **Window a** (S-3 committed the record, then an exception): a `PersonReferences` decorator makes the first `IssueReference` throw a transient error **after** S-3's record commit. The row waits. A re-run completes: one E, one R, one membership.
-2. **Window b** (Identity issued R, then an exception): the decorator lets the real `referenceFor` run, then throws a transient error. The row waits. A re-run completes with **the same** R (S-3's `already-issued`): one membership.
+2. **Window b** (Identity issued R, then an exception, before S-3 saves R): the decorator lets the real `referenceFor` run, then throws a transient error (`ReferenceCompletion.php:47` vs `:59`), so the record holds no R.
+   - The re-run: step a returns `already-recorded` with R null; step b finds no R (`IssuePersonReferenceHandler.php:35`) and asks Identity again.
+   - Identity returns **the same** R, because it is idempotent on (O, E). The outcome is S-3's **`issued`** (`:41`), not `already-issued` (C678-3).
+   - The result: one R, one membership.
 3. **Window c** (S-4 appended, then an exception): an `AttestedMembershipRecorder` decorator lets the real S-4 append, then throws a transient error. The row waits (`membership-unavailable`), and the intent is kept. A re-run resends the kept intent, read back from PostgreSQL; S-4 returns the original `Appended` (`DecideAndAppend.php:59-61`) → `recorded`. Exactly one membership and one fact.
 4. **Window c on a later day (P678-1):** as 3, but before the re-run the test binds `OrganisationClock` (`OrganisationServiceProvider.php:79`) to a **fixed-instant test double** via `instance()`. The instant is one day later and inside the zone history (the zone is established 2026-01-10). The database clock is not moved; no clock fixture exists in the harness. The result is `recorded`, with the **original** recording date in the intent and the fact (S5P-1).
 5. **Window d (P678-2; the parent §6.2 definition):** the result write fails after the S-4 append. An `ImportRowStore` decorator throws on `appendResult` (inside `protect`, so nothing of that transaction commits). The run fails `own-store-failure`, and the intent is kept without a result. A re-run resends it → S-4's original `Appended` → `recorded`: one membership, one fact, one result. (The "result committed, then an exception" case would need an `ImportLock` decorator; it is a different case and is **not** in this plan.)
@@ -117,13 +126,26 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 7. **A run-failing refusal end to end:** `idempotency_key_conflict`.
    - **Staging:** before the run, the test appends through S-4 a valid, in-effect command under the S-5 key of one row (`ImportIdentifiers::for(...)->membershipIdempotencyKey()`), differing for example in the importer (precedent `MembershipAttestedMembershipRecorderPostgresTest.php:74-83`).
    - **Expected:** the run fails `idempotency-key-conflict`; the intent is kept with no result; the report shows `outcome-unknown`.
-8. **C2 states them (P678-3; J-7):** after the end-to-end pass, Membership's published `CoverageKnownAt` (C2) answers, for the imported rows' membership ids at the returned boundary, that each is in force as of the recording day. This follows the precedent `AttestedMembershipStandingThroughC2Test`. A test may read Membership's published query; no production change.
+8. **C2 states them (P678-3; J-7; corrected by C678-1, C678-2):** after the end-to-end pass, Membership's published `CoverageKnownAt` (C2) answers **per row, as the register says**. Not "every row in force". The rows of the end-to-end package (`ExecuteAttestedImportPostgresTest.php:277-283`):
+
+   | Row | Term | Expected C2 answer |
+   |---|---|---|
+   | r-001 | ends 2027-01-14 | covered; **in force** on the recording day |
+   | r-002 | ended 2025-12-31 | covered; in force only through its term, **not** on the recording day |
+   | r-003 | no term end | covered with **no** in-force interval: "no term recorded is lapsed, never open-ended" (D-390; the precedent's T-2) |
+
+   - **Construction (disclosed):** C2 is built **in the test as the precedent builds it** (`AttestedMembershipStandingThroughC2Test.php:64-77`): Membership's member repository and closer over the organisation's routed connection `$this->db(A)`, with that precedent's test-only `isLedger` / working-organisation stubs. Through the container, C2 would answer `source-not-ledger` in this harness, because the Import harness seeds no central registry (`ResolutionService.php:31-33`; `OrganisationCalendarPostgresTestCase.php:45-64`). The stubs are test code, and no production change follows.
+   - **Keys:** `ImportIdentifiers::for(O, P, row)->memberIdIfNew()`, which S-4 uses for a new member (`RecordAttestedMembershipHandler.php:73`).
+   - **τ:** C2 takes τ as an input (`CoverageKnownAt.php:42, :76`). A first call obtains `closedThrough`, and that boundary is used.
 9. **R5X-7:** a person record **cannot** be removed on PostgreSQL (`org_person_records_no_delete` and `_no_truncate`, migration 500200 :80-83, :107-108; the FK from `org_member_numbers` :67). A kept-intent row also cannot get a final result at step a, because an existing record returns `already-recorded` first (`RecordPersonHandler.php:59-63`).
    - **Test:** a PostgreSQL assertion that `DELETE` on `org_person_records` is refused, with the trigger text recorded in evidence.
    - **Conclusion recorded:** R5X-7 is unreachable on PostgreSQL. A reachable divergence would be a stop-and-report.
 10. **The two-connection race at the handler:** a second connection holds the package's lock → `run-in-progress`, nothing recorded; after its release, a run succeeds.
 11. **Two packages carrying one member number (P678-11; J-8):**
-    - **(a) concurrent, interleaved:** a recorder decorator on package 1 runs package 2's handler between rows. The locks are per package, so no seam is needed. Package 2's row reaches S-3's `member-number-held-by-another-record` → `changed-since-attestation` (the parent's "concurrently").
+    - **(a) concurrent, interleaved (corrected by C678-4):**
+      - **Set-up:** package 1 has an earlier row r-001 and then the shared-number row r-002. Package 2's shared-number row is its only row.
+      - **Staging:** a **one-shot** recorder decorator fires on package 1's **first** S-4 call (r-001). It runs package 2's handler there, completely. The locks are per package, so no seam is needed. The decorator disarms itself before delegating, so package 2's own S-4 calls pass straight through (no recursion).
+      - **Expected:** package 2 records the number. Then **package 1's** r-002 reaches S-3, which answers `member-number-held-by-another-record` → `changed-since-attestation`. Re-validation ran once, at package 1's start (`ImportRowExecutor.php:223-226`), and could not see it. This is the parent's "concurrently".
     - **(b) also sequential:** package 2 fails at re-validation, `changed-since-attestation` with reason `number-already-held` (`RegisterValidation.php:111`).
     - Each case pins its **single** expected outcome: exactly one E for the number. `held` is not reachable and is not claimed.
 12. **Two-organisation isolation end to end:** importing A's package leaves every S-5, S-3 and Membership table of organisation B unchanged (row counts and contents, before and after).
@@ -159,11 +181,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
    - **A guard test** pins every reason `RegisterValidation` can produce, mapped, against the CHECK pattern.
    - **No Step 5 assertion changes:** `ImportRowExecutorTest.php:325` pins `number-already-held`, and :390 pins `member-number-held-by-another-record`; both are unchanged.
 3. **R5X-6 (J-5; facts corrected, P678-5):**
-   - **The facts:**
-     - a table-driven run failure is a **return value**: `executeRow` returns a `RunFailureReason`, then `finish(…, Failed, $stop->value)` is called (`ImportRowExecutor.php:244-246`);
-     - if that `end` throws, `finish` calls `$fail(OwnStoreFailure, $e)` (:465-468);
-     - if the second `end` succeeds, `$fail` rethrows `$e`, the first end's exception (:186-188).
-     - **So the original reason (e.g. `integrity`) is lost from both the run row and the exception.** `ImportRunEndFailed` is thrown only when the second `end` also fails (:189-192).
+   - **The facts** (line references at HEAD `b9fe033bf`, corrected by C678-6):
+     - a table-driven run failure is a **return value**: `executeRow` returns a `RunFailureReason`, then `finish(…, Failed, $stop->value)` is called (`ImportRowExecutor.php:250-254`);
+     - if that `end` throws, `finish` calls `$fail(OwnStoreFailure, $e)` (:452-459);
+     - if the second `end` succeeds, `$fail` rethrows `$e`, the first end's exception (:186-196).
+     - **So the original reason (e.g. `integrity`) is lost from both the run row and the exception.** `ImportRunEndFailed` is thrown only when the second `end` also fails (:190-193).
    - **Options:**
      - **(a) keep and pin:** a test pins the behaviour, and a plan note states the loss. A re-run reproduces the table failure and records it then.
      - **(b′) carry it in the exception:** `finish` wraps the end failure in an exception whose message names the table reason (production, Organisation only).
@@ -172,12 +194,17 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 
    | Parent §8 planted fault | Status / where |
    |---|---|
-   | skip the fp recompute; accept a V of another P; iterate all rows; ignore a GB-4 conflict | evidence of Steps 2–4 (GB-4 conflict: evidence 21 R42-2); iterate all rows: evidence 38 B.2. **8.3 cites each id, or re-plants it** |
+   | accept a V of another P | evidence 10 F4 ("a snapshot of another package", caught) |
+   | ignore a GB-4 conflict | evidence 21 R42-2 |
+   | iterate all rows | evidence 38 B.2 |
+   | skip the fp recompute | **no planting record found** in evidence 01–39 (evidence 10 has the test, not a fault) → **planted in 8.3** |
    | a new `today()` per retry | evidence 34 H3, 35 M2; **plus** the C.2 item 4 test with a re-run reading a new today (planted in 8.3) |
    | `idempotency_key_conflict` → row refusal; step b on the outcome name; `member-number-held-by-another-record` unmapped; random S-4 ids; a waiting row counted as recorded | evidence 38 B.2, 39 §A.1, 36 R3, 37 M1 |
    | an exception releases the intent; `\RuntimeException` → waiting | evidence 38 B.2 |
-   | the run state without compare-and-set; the unlock removed; a guard never released | Step 3 evidence: **8.3 cites the ids, or re-plants** |
-   | Jcs over associative arrays; `JSON_UNESCAPED_LINE_TERMINATORS` missing | Step 1 evidence 01: 8.3 cites |
+   | the run state without compare-and-set | evidence 11 (O11, "`end` without compare-and-set") |
+   | the unlock removed; a guard never released | **no planting record found** → **planted in 8.3** (against `PostgresImportRunLockTest`, `test_the_lock_is_released_after_a_run_that_throws`) |
+   | `JSON_UNESCAPED_LINE_TERMINATORS` missing | evidence 01 (fault J1) |
+   | Jcs over associative arrays | **no planting record found** → **planted in 8.3** (against the JCS vectors) |
    | a step wrapped in a transaction | **8.3:** a plain transaction opened on the **routed** organisation connection around S-4 inside the executor (P678-18); the PostgreSQL end-to-end test must fail (S-4 refuses inside a transaction) |
    | a contact written on an existing record | **8.3:** S-3, against the People tests |
    | an Organisation Domain import of a Membership type | **6.1:** G-CTX must fail (a temporary worktree adds the import) |
@@ -205,7 +232,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 
 **Rules:**
 - **No Membership, Governance or Identity production file.** No R3 path. **No migration.**
-- **A path outside this table is a stop condition.** Explicitly so for `Infrastructure/Import/PostgresImportRowStore.php` and `PostgresSessionImportLock.php`, should G-SQL fail on them (P678-17).
+- **A production or test path outside this table is a stop condition** (C678-8). Guide 13, the evidence files 40 onward and the records are documentation and are expected. Explicitly a stop for `Infrastructure/Import/PostgresImportRowStore.php` and `PostgresSessionImportLock.php`, should G-SQL fail on them (P678-17).
 - **Test-only overrides** stay inside test files.
 
 ## E. Risk tier
@@ -264,20 +291,20 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 | J-4 | R5X-5 | (a) the CHECK-safe mapping of all four reasons in the executor; (b) widen the CHECK by migration; (c) pin only | **(a)** |
 | J-5 | R5X-6 (facts corrected) | (a) keep and pin, with a plan note; (b′) carry the table reason in the propagated exception | **(a)** |
 | J-6 | Review cadence | (a) one independent review per step (6, 7, 8) plus the whole; (b) one per slice | **(a)** |
-| **J-7** | The parent §8 item 2 attestation through Governance's command, and item 1's set-up | (a) **out**: the Domain seeding (S5G-4 (a′)) stays, disclosed as a fixture limit; C2 is asserted (C.2 item 8) either way; (b) **in**: 7.2 adds one end-to-end test whose attestation is recorded through `RecordResolutionHandler` (an alternative seeding in the test base) | **(a)**. S5G-4 decided (a′); Governance's command is Governance's own tested path. Recording through it would test Governance, not S-5; C2 gives the S-5 outcome proof |
+| **J-7** | The parent §8 item 2 attestation through Governance's command, and item 1's set-up | (a) **out**: the Domain seeding (S5G-4 (a′)) stays, disclosed as a fixture limit; C2 is asserted (C.2 item 8) either way; (b) **in**: 7.2 adds one end-to-end test whose attestation is recorded through `RecordResolutionHandler` (an alternative seeding in the test base) | **(a)**. S5G-4 decided (a′); Governance's command is Governance's own tested path. Recording through it would test Governance, not S-5. C2, built as its precedent builds it (C.2 item 8), shows the S-5 outcome per row as the register states it |
 | **J-8** | Acknowledge the deviations of §H (R5X-9 wording, S5R-11) and the two-package case (both interleaved and sequential, single outcomes) | (a) acknowledge as stated; (b) require more | **(a)** |
 
 ## K. Progress
 - [x] D-512: preparation authorised.
 - [x] Rev 1 (`4c57542c0`); independent review ACCEPT WITH CONDITIONS (`baed6b702`).
 - [x] Rev 2 (this file): every P678 finding answered (§N).
-- [ ] A short independent check of Rev 2 (recommended).
+- [x] A short independent check of Rev 2: READY WITH CORRECTIONS (C678-1 … C678-8).
+- [x] Rev 2.1: C678-1 … C678-8 answered (§O).
 - [ ] The Principal's decisions J-1 … J-8 and the plan's approval.
 - [ ] Slices 6.1 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **Session A:** a short independent check of Rev 2 against P678-1 … P678-19.
-2. **The Principal:** decide J-1 … J-8 and approve, or not.
+1. **The Principal:** decide J-1 … J-8 and approve Rev 2.1, or not. Approval authorises no slice; each slice needs its own GO.
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
@@ -308,3 +335,16 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 | P678-17 §E vs §D | OBSERVATION | §D rules; §E; §G |
 | P678-18 the routed connection | OBSERVATION | C.3 item 4 |
 | P678-19 the Step 9 matrix | OBSERVATION | C.3 item 6 |
+
+## O. Traceability of the Rev 2 check (C678-1 … C678-8)
+| Finding | Severity | Answer in Rev 2.1 |
+|---|---|---|
+| C678-1 the C2 in-force claim | MAJOR | C.2 item 8: expected answer per row (r-001 in force; r-002 lapsed on its term; r-003 covered, never in force, D-390); §A and J-7 reworded |
+| C678-2 the C2 construction | MINOR | C.2 item 8: built as the precedent builds it, stubs disclosed; keys `memberIdIfNew`; τ from a first call |
+| C678-3 window b's outcome | MINOR | C.2 item 2: `issued`, same R by Identity's idempotence |
+| C678-4 the interleaving | MINOR | C.2 item 11(a): package 1's r-002 gets S-3's refusal; the order fixed; a one-shot decorator, no recursion |
+| C678-5 the G-SQL CTE rule | MINOR | C.1 item 3: CTEs declared in any literal of the same file |
+| C678-6 the line references | OBSERVATION | C.3 item 3 corrected |
+| C678-7 one-shot decorators; the later day | OBSERVATION | C.2 technique: one-shot and targeted; no fresh intent on the later day; log capture |
+| C678-8 the stop rule's scope | OBSERVATION | §D: production and test paths only |
+| P678-4 (open part) | — | C.3 item 4: an evidence id, or "no planting record → planted in 8.3", for every row |
