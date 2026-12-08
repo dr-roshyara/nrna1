@@ -3241,4 +3241,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-524 | **The Principal's decision on the slice 8.1b check** (`docs/publicdigit/architecture/reviews/2026-12-08-pbdigit433-s5-step8-slice8-1b-verification.md`, `b07885f9c`: VERIFIED WITH OBSERVATIONS).<br>**(1) "Touch-up, then close":** test-only. The recorder double records each `fingerprintOf` input, and the R81-2 test asserts that the throwing call carried the kept intent's stored fingerprint (not `PROVISIONAL_FINGERPRINT`); F81-5 is planted against it. The R81-2 docblock and message are corrected. Evidence 50 corrects evidence 49 §C's R2 note ("differs" is unsupported) and §A's silence about `c32c5a4e4`. No production file.<br>**(2) Slice 8.1 closes on Session A's run** (as D-521). Slices 8.2 and 8.3 need their own GO. | the Principal, 2026-12-08 (AskUserQuestion: "Touch-up, then close"); recorded by Session A |
 
-**Next free: D-525.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.322 Decision D-525 (S-5 slice 8.2 authorised)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-525 | **The Principal's GO for S-5 slice 8.2, R5X-5** (plan Rev 2.1 §C.3 item 2; J-4 = (a), D-513). **Slice 8.2 ONLY is AUTHORISED.**<br>• **Production:** `ImportRowExecutor.php` maps the `changed-since-attestation` reason through one pure function before it is written (`:` → `-`; each capital → `-` + lower case; CHECK-safe reasons unchanged).<br>• **Tests, test-first:** the unit row-store double asserts the results CHECK `^[a-z][a-z0-9_-]{0,63}$` on every stored reason; a RED test with a stored snapshot declaring a row Importable that re-validation refuses with `invalid-shape:<field>`; a guard test over every reason `RegisterValidation` can produce.<br>• **Faults:** planted to prove the tests.<br>• **Regression:** unit plus the Organisation PostgreSQL directory.<br>• **Boundaries:** no change to `RegisterValidation` or the fingerprints; the Step 5 pins (`number-already-held`, `member-number-held-by-another-record`) are unchanged.<br>Slice 8.3 needs its own GO. | the Principal, 2026-12-09 ("GO for S-5 slice 8.2"); recorded by Session A |
+
+**Next free: D-526.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
