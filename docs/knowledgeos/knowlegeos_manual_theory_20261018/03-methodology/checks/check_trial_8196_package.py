@@ -16,6 +16,10 @@ Revision (instruction 2026-12-08T21:53:45Z):
 P11 verifier Stage 1 opens only the five sources: the Stage 1 block names no frozen copy, no BOOK-FROZEN path and no trial file as
     openable; Stage 2 receives the copy and the entries only after the inventory's commit and sha256; the integrity-check method stated
 P12 the package claims no methodological validity from a mechanical check
+Revision (instruction 2026-12-08T22:00:41Z):
+P13 AC9 and §10 name the same four M7.11 categories exactly; no "split by tool target"
+P14 AC3's meaning: coverage against the frozen inventory; not an infallible ground truth; complementary controls; residual uncertainty reported
+P15 the integrity script reads bytes mechanically, distinct from a reviewer inspecting the copy's contents
 Usage: python3 -I 03-methodology/checks/check_trial_8196_package.py"""
 import csv, json, pathlib, re, sys
 M = pathlib.Path(__file__).resolve().parent.parent; L = M.parent; REPO = L.parents[2]
@@ -49,6 +53,12 @@ s1open = (re.search(r"\*\*You may open only\*\*(.*?)(?=\n> - \*\*You)", s1, re.S
 p11 = ([] if s1 else ["no Stage 1 block"]) + [s for s in ("BOOK-FROZEN", "frozen copy", "TRIAL-ENTRIES") if s in s1open] + [s for s in (
        "only after the inventory", "INVENTORY.sha256", "integrity check", "without opening the copy") if s not in t]
 p12 = [s for s in ("does not prove methodological validity",) if s not in t]
-R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity"), ("P7", p7, "baselines"), ("P8", p8, "criteria"), ("P9", p9, "history, audit"), ("P10", p10, "gates"), ("P11", p11, "Stage 1 independence"), ("P12", p12, "no validity claim")]
+CATS = ("Reading, research and analysis", "Editing, copy maintenance and rework", "Conceptual verification", "Checks and administration")
+s10 = (re.search(r"^## 10\. .*?(?=^## 11\. )", t, re.M | re.S) or [""])[0]; ac9 = (re.search(r"^\| AC9 \|.*$", crit, re.M) or [""])[0]
+p13 = [f"AC9: {c}" for c in CATS if c not in ac9] + [f"§10: {c}" for c in CATS if c not in s10] + (["tool-target split"] if "split by tool target" in t else [])
+ac3 = (re.search(r"^\*\*What AC3 shows\.\*\*.*$", crit, re.M) or [""])[0]
+p14 = [s for s in ("frozen inventory", "not an infallible ground truth", "complementary", "residual uncertainty") if s not in ac3]
+p15 = [s for s in ("reads the copy's bytes mechanically", "not a reviewer inspecting") if s not in t]
+R = [("P1", p1, "eleven items"), ("P2", p2, "five sources"), ("P3", p3, "commissions"), ("P4", p4, "acceptance criteria"), ("P5", p5, "blindness"), ("P6", p6, "integrity"), ("P7", p7, "baselines"), ("P8", p8, "criteria"), ("P9", p9, "history, audit"), ("P10", p10, "gates"), ("P11", p11, "Stage 1 independence"), ("P12", p12, "no validity claim"), ("P13", p13, "effort categories"), ("P14", p14, "AC3 meaning"), ("P15", p15, "integrity check")]
 for c, x, l in R: print(("PASS " if not x else "FAIL ") + c + " " + l + ("" if not x else f" ({x})"))
 fl = [c for c, x, _ in R if x]; print("\nall checks pass" if not fl else f"\n{len(fl)} failing"); sys.exit(1 if fl else 0)
