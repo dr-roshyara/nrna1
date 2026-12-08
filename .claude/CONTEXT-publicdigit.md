@@ -32,7 +32,19 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 Step 6 CLOSED (D-517); slice 7.1 not authorised**
+## 📍 UPDATE (2026-12-08, latest, Session A): **S-5 slice 7.1 done (D-518); slice 7.2 not authorised**
+- **Worktree `ab3809d81`, evidence 44:** `ImportRecoveryPostgresTest`, 10 tests. Through the production wiring:
+  - crash windows a–d, and window c on a later day;
+  - an authority-boundary refusal;
+  - an idempotency conflict;
+  - C2 per row;
+  - R5X-7 unreachable (the trigger and the FK);
+  - no personal data.
+- **Faults:** 8 planted faults killed (F71-7 after tightening my own R5X-7 assertion).
+- **Regression:** Organisation PG 244/1065.
+- **Next:** the Principal's GO, or not, for slice 7.2. Next free decision: D-519.
+
+## 📍 UPDATE (2026-12-08, Session A): **S-5 Step 6 CLOSED (D-517); slice 7.1 not authorised**
 - **Review:** the Step 6 review ACCEPT WITH CONDITIONS (`2eddc6049`).
 - **D-516:** slice 6.3, the guard hardening (`41ac5420c`, evidence 42); verified with observations (`e60d8bc94`).
 - **D-517:** "Correct wording, then close". `e199ffd2e` and `313b2f6fb`, evidence 43: the true limits of the SQL text heuristic are disclosed; heredoc reading is pinned. Step 6 CLOSED.

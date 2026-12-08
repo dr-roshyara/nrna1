@@ -304,10 +304,11 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Slice 6.1 (the guards): D-514; worktree `88fafd2ff`, evidence 40. G-INT, G-CTX, G-SQL and G-PR are GREEN-at-once, proven by 7 planted faults, including the parent's 3 Boundary faults. Architecture 521, 0 failures (72 × 08006 not run).
 - [x] Slice 6.2 (R53-7): D-515; worktree `8af53d6f3`, evidence 41. RED (an `end` after a wrapped lost lock), then GREEN 70/2750; unit 710/4272; Architecture 0 failures; Organisation PG 234/981.
 - [x] Step 6: independent review ACCEPT WITH CONDITIONS (`2eddc6049`); D-516: accepted with conditions; slice 6.3, the guard hardening (`41ac5420c`, evidence 42), verified with observations (`e60d8bc94`); D-517: wording corrected and heredoc reading pinned (`e199ffd2e`, `313b2f6fb`, evidence 43); **Step 6 CLOSED (D-517)**. R6-4 goes to slice 8.1.
-- [ ] Slices 7.1 … 8.3, each with its own GO.
+- [x] Slice 7.1 (PostgreSQL recovery, refusals, C2, R5X-7, personal data): D-518; worktree `ab3809d81`, evidence 44; 10/84; 8 planted faults killed (F71-7 after tightening the R5X-7 assertion: the trigger AND the FK protect the record); Organisation PG 244/1065.
+- [ ] Slices 7.2 … 8.3, each with its own GO.
 
 ## L. Next actions
-1. **The Principal:** Step 6 is CLOSED (D-517). Next: the GO, or not, for slice 7.1 (PostgreSQL recovery, refusals, C2, R5X-7, personal data).
+1. **The Principal:** the GO, or not, for slice 7.2 (the two-connection race, two packages with one number, organisation isolation). Then the independent review of Step 7.
 
 ## M. Traceability
 - **Decisions:** D-455, D-457, D-474 (clarification 3), D-489 (S5G-4), D-491, D-498, D-501, D-503, D-506, D-509, D-511, D-512.
