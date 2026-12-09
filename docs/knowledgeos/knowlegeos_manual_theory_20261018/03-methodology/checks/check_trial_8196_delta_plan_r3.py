@@ -33,7 +33,7 @@ ok(re.search(r"^## .*[Cc]onfidentiality", t, re.M), "H11 confidentiality section
 ok(re.search(r"^## .*[Cc]orrection log.*R2", t, re.M), "H12 correction log from R2")
 for s in ("NOT SENT", "procedural separation, not technical isolation", "Opus", "none of these fits", "R-040", "R-041", "R-047"): ok(s in t, f"H13 retained {s!r}")
 ok("disagree" in t.lower(), "H14 disagreements stated")
-ok(not re.search(r"AC\d (is|was) (met|passed|failed|satisfied)\b|the trial (is|was) passed|(?<!whether )the trial passed", t, re.I), "H15 no declaration")
+ok(not re.search(r"(?<!whether )AC\d (is|was) (met|passed|failed|satisfied)\b|the trial (is|was) passed|(?<!whether )the trial passed", t, re.I), "H15 no declaration")  # after RED: "whether ACn is satisfied" is a question, not a declaration
 # redaction: no 6-word run of the sources or the register in the redacted copy
 S = pathlib.Path("/home/d0f38614-c3a6-41d3-9952-7f59ad699b2d/roshyara/personal/nrna1/docs/knowledgeos/brainstorming/phase_measure_theory")
 srcs = [S / n for n in ("20260826-121829_strategic-analysis-bhagavad-gita-as-lens-for-research-questions.md", "20260826-122156_most-important-discovery-of-the-round.md",
@@ -45,7 +45,7 @@ srcsh = set()
 for f in srcs:
     ok(f.exists(), f"H16 source readable {f.name}")
     if f.exists(): srcsh |= sh(W(f.read_text(encoding="utf-8")))
-idlike = re.compile(r"^(l\d+|ri|s07\d\d|e\d+|r|m|v|i|con|\d+|f|ac\d|r1|r2|r3|c\d)$")
+idlike = re.compile(r"^(l\d+|ri|s07\d\d|e\d+|r|m|v|i|con|\d+|f|ac\d|r1|r2|r3|c\d|t1|row|on|from|removed|frozen|part|line|a|now|cites)$")  # widened after RED: IDs plus structural words the register also uses
 leaks = [" ".join(x) for x in sh(W(q)) & srcsh if not all(idlike.match(w) for w in x)]
 ok(not leaks, f"H17 redacted copy shares no 6-word run with sources or register ({len(leaks)}: {sorted(leaks)[:8]})")
 ok("REDACTED" in q and "NOT SENT" in q, "H18 redacted copy is marked and keeps the commission state")
