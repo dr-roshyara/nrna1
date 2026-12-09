@@ -37,7 +37,11 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.2 ACCEPTED for development and test (D-543), on branch `organisation/pbdigit445-k4a2`; not merged**
+## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.2 merged locally into `election-flow-updated` (D-544); in-force members M-1 + K-4a.1 + K-4a.2 all merged; no push**
+- Guarded fast-forward `7362e9470` → `02c7ae6a4`; the CEH session's session-log lines kept at the end (the Principal's choice); the AUTO-STATUS block kept.
+- **Next, the Principal:** the GO, or not, for **K-4a.3** (close-out: the five-context regression, PBDIGIT-445 closure); worktree cleanup. Next free decision: D-545.
+
+## 📍 UPDATE (2026-12-09, Session A): **K-4a.2 ACCEPTED for development and test (D-543), on branch `organisation/pbdigit445-k4a2`; not merged**
 - Review ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a2-independent-review.md`); the Principal: fix-up K-4a.2b, then close (D-543). K42R-1: person-store-unavailable moved out of the S4 contract into a K-4a test (Q6 still caught).
 - **Next, the Principal:** the merge GO for the K-4a.2 branch; then the GO, or not, for K-4a.3 (close-out). Next free decision: D-544.
 

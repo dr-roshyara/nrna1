@@ -253,10 +253,11 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] **K-4a.2: the Principal's GO (D-542)**, with two published types added to §8
 - [x] **K-4a.2 implemented test-first** on branch `organisation/pbdigit445-k4a2` (base `7362e9470`): `MembersOfScopeAsAt` and its published types, the INV-K inventory test, the S4 contract, the PostgreSQL end-to-end test; guide 14 part 2; evidence `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`
 - [x] K-4a.2 review ACCEPT WITH CONDITIONS; fix-up K-4a.2b; **K-4a.2 ACCEPTED for development and test (D-543); not merged**
-- [ ] the merge GO; then K-4a.3 (its own GO)
+- [x] K-4a.2 merged locally into `election-flow-updated` (D-544, fast-forward to `02c7ae6a4`)
+- [ ] K-4a.3 (its own GO)
 
 ## 12. Next actions
-1. ~~The Principal: the GO for M-1~~ (D-537, D-538); ~~K-4a.1~~ (D-539, D-540, D-541); ~~K-4a.2~~ (D-542, D-543). **Now, the Principal:** the merge GO for `organisation/pbdigit445-k4a2`; then the GO, or not, for **K-4a.3** (close-out). (§12 refreshed in K-4a.2b, K42R-9.)
+1. ~~The Principal: the GO for M-1~~ (D-537, D-538); ~~K-4a.1~~ (D-539, D-540, D-541); ~~K-4a.2~~ (D-542, D-543). ~~the K-4a.2 merge~~ (D-544). **Now, the Principal:** the GO, or not, for **K-4a.3** (close-out). (§12 refreshed in K-4a.2b, K42R-9.)
 
 ## 13. Traceability
 D-533, D-534, D-535; D-491; D-490; D-354; D-210, D-215 (M-TDD-01 rev 4; the blueprint); D-161, D-168; D-103; D-114, D-344; D-367 (K-7, not K-4); D-368; D-384, D-390, D-442; D-495; D-75, D-392 (10); EKS-127. The MEM-12 plan Rev 2.4. Reviews `5919b880f`, `65fb0abdc`.
