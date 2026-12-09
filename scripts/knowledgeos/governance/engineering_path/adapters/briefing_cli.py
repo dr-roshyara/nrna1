@@ -104,7 +104,9 @@ def _pinned_source(raw: str, repo_root: Path) -> tuple[str | None, str]:
 
 def _tool_files() -> tuple[Path | None, list[Path]]:
     """EKS-118 G-3 slice 2: the executed entry point (the `__main__` file, e.g. eks_path.py) and
-    every imported module of the tool's own package (test modules excluded), as real paths."""
+    every module of the tool's own top-level package that is LOADED in this run (read from
+    sys.modules; a module whose name contains ".tests" is excluded), as real paths. Repository
+    code outside that package is not covered (independent review F-E)."""
     main_file = getattr(sys.modules.get("__main__"), "__file__", None)
     entry = Path(main_file).resolve() if main_file else None
     modules = []

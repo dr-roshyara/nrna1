@@ -235,7 +235,94 @@ def test_runtime_identity(capsys, repo):
     assert rt["build"] == list(platform.python_build())
     assert rt["platform"] == platform.platform()
     assert rt["git"].startswith("git version ")
-    assert rt["complete"] is True
+
+
+# --- correction after the independent review (F-B, F-C, F-F) ----------------------------------
+# F-B: the ADR's standard-library location class has no defined vocabulary; it is reported as
+# "not recorded", and the runtime identity is therefore incomplete (never claimed complete).
+
+def test_runtime_identity_is_incomplete_without_the_standard_library_location_class(capsys, repo):
+    _, out, _ = _run(capsys, repo)
+    rt = out["execution_identity"]["runtime"]
+    assert rt["stdlib_location_class"] == "not recorded"
+    assert rt["complete"] is False
+    assert "4 runtime: standard-library location class not recorded" in out["reproducibility"]["incomplete"]
+
+
+# F-C: an unreadable dependency file is an identity gap, reported; it never aborts the briefing.
+
+def test_unreadable_dependency_file_is_reported_not_fatal(capsys, repo, monkeypatch):
+    from knowledgeos.governance.engineering_path.adapters import execution_identity as ei
+    real = ei._read_bytes
+
+    def unreadable(path):
+        if "yaml" in path.parts:
+            raise PermissionError(13, "Permission denied")
+        return real(path)
+    monkeypatch.setattr(ei, "_read_bytes", unreadable)
+    rc, out, err = _run(capsys, repo)
+    assert rc == 0, err
+    [yaml_dep] = [d for d in out["execution_identity"]["dependency"]["imported"] if d["module"] == "yaml"]
+    assert yaml_dep["content_sha256"] is None
+    assert "3 dependency: yaml content not hashable (PermissionError)" in out["reproducibility"]["incomplete"]
+    assert out["reproducibility"]["execution"] == "NOT_REPRODUCIBLE"
+
+
+# F-F (2): the predicate itself, both outcomes.
+
+def _complete(**extra):
+    return {"complete": True, "_incomplete": [], **extra}
+
+
+def test_finish_claims_reproducible_only_when_every_identity_is_complete():
+    from knowledgeos.governance.engineering_path.adapters import execution_identity as ei
+    names = ("source_snapshot", "tool", "dependency", "runtime", "configuration")
+    _, rep = ei.finish({k: _complete() for k in names})
+    assert rep == {"source_snapshot_reproducible": True, "execution": "REPRODUCIBLE", "incomplete": [],
+                   "use": "reproducible execution"}
+    for missing in names:
+        ids = {k: _complete() for k in names}
+        ids[missing] = {"complete": False, "_incomplete": ["x"]}
+        _, rep = ei.finish(ids)
+        assert rep["execution"] == "NOT_REPRODUCIBLE" and len(rep["incomplete"]) == 1
+        assert rep["use"] == "diagnostic only; never validation evidence"
+        assert rep["source_snapshot_reproducible"] is (missing != "source_snapshot")
+
+
+# F-F (3): a briefing leaves the repository unchanged (objects, refs, index, config, working tree).
+
+def _git_state(repo):
+    digest = hashlib.sha256()
+    for path in sorted((repo / ".git").rglob("*")):
+        if path.is_file():
+            digest.update(path.relative_to(repo).as_posix().encode() + b"\0" + path.read_bytes())
+    return digest.hexdigest(), _git(repo, "status", "--porcelain", "--untracked-files=all")
+
+
+def test_a_briefing_does_not_mutate_the_repository(capsys, repo):
+    before = _git_state(repo)
+    rc, _, err = _run(capsys, repo)
+    assert rc == 0, err
+    assert _git_state(repo) == before
+
+
+# F-F (1): the REAL entry point, through a subprocess of eks_path.py (no seam replaced).
+
+def test_subprocess_records_the_real_entry_point(repo):
+    launcher = __import__("pathlib").Path(__file__).resolve().parents[1] / "eks_path.py"
+    obs = repo.parent / "obs-subprocess.jsonl"
+    proc = subprocess.run(
+        [os.sys.executable, str(launcher), "briefing", "--schema", str(repo / "contexts.yaml"),
+         "--repo-root", str(repo), "--package", str(repo / "package.yaml"), "--context", "alpha",
+         "--observations", str(obs)],
+        capture_output=True, text=True, env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    assert proc.returncode == 0, proc.stderr
+    tool = json.loads(proc.stdout)["execution_identity"]["tool"]
+    # the launcher lives outside this throwaway repository: named by pseudonym, never by local path
+    expected = "outside-repository:" + hashlib.sha256(str(launcher).encode("utf-8")).hexdigest()[:16]
+    assert tool["entry_point"] == {"path": expected, "blob": "absent", "state": "outside the repository"}
+    assert str(launcher.parent) not in proc.stdout
+    assert len(tool["modules"]) >= 20 and all(m["state"] == "outside the repository" for m in tool["modules"])
 
 
 # --- identity 5: configuration ---------------------------------------------------------------

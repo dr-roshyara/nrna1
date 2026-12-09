@@ -34,3 +34,11 @@ Slice 3; C-4/N-3; attestation; plan inputs; R1/R3; any PKS or package change.
 
 ## Finding for the Principal
 Package drift as specified (blob at resolution commit vs blob at `reviewed_at_commit`) is **always `drifted` for a package that records its own review commit**, because writing that field changes the file. Implemented as written; not reinterpreted.
+
+## Correction after the independent review (2026-12-09)
+Authority: the Principal's approval of the Principal Reviewer's bounded correction commission (relayed with "If you agree follow it"). Independent review: ACCEPT WITH CONDITIONS (report in the session scratchpad, sha256 `1afce623…266d`; same model family as the author, disclosed).
+- [x] RED: 5 new tests; the 2 defect tests failed (F-B runtime location class; F-C unreadable dependency file), the 3 coverage tests (real entry point by subprocess; `finish` both outcomes; repository non-mutation) passed at once, as test gaps, not defects. The earlier `test_runtime_identity` no longer asserts `complete: true` (it encoded F-B).
+- [x] GREEN: F-B `stdlib_location_class: "not recorded"`, runtime incomplete; F-C read/hash `OSError` → `content_sha256: null` and "3 dependency: <module> content not hashable (<error>)", briefing continues.
+- [x] regression 821 passed (816 + 5); real Organisation run: NOT_REPRODUCIBLE, runtime gap listed, repository unchanged (status, HEAD, object counts identical before/after).
+- [x] documentation: guide 07 (tool and dependency discovery boundaries and limits, runtime row, drift limitation, measured timing), `execution_identity.py` and `_tool_files` docstrings.
+- **Unchanged (held):** `package_drift` algorithm and output; no drift warning (needs the Principal's separate output-contract approval). Slice 3 not started. Not pushed.

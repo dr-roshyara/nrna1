@@ -9,12 +9,22 @@ IDENTITIES (kept apart)
   1 source snapshot   resolution commit, head state, history fingerprint (METADATA, not a
                       repository identity), shallow, grafts, replacement disabled, and each
                       cited source's blob id at the resolution commit
-  2 tool              the entry point and every imported repository module: path, blob id at
-                      the resolution commit, state (clean | modified | untracked | outside the
-                      repository). The G-3 selection rules are NOT implemented: no rule id is claimed
-  3 dependency        third-party modules the tool's own files import: distribution, version,
-                      content hash; complete only against a DECLARED identity, of which none exists
-  4 runtime           interpreter implementation, version, build, compiler, platform, Git version
+  2 tool              the entry point (the `__main__` file) and every module of the tool's own
+                      top-level package (`knowledgeos`, test modules excluded) that is LOADED in
+                      this run (read from sys.modules, not from import statements): path, blob id
+                      at the resolution commit, state (clean | modified | untracked | outside the
+                      repository). Repository code outside that package is not covered.
+                      The G-3 selection rules are NOT implemented: no rule id is claimed
+  3 dependency        third-party TOP-LEVEL modules named in absolute import statements of the
+                      tool files above AND loaded in this run: distribution, version, content
+                      hash (an unreadable file is a reported gap, never fatal). Transitive imports of
+                      those dependencies, dynamic imports, and an ambiguous module-to-distribution
+                      mapping (the first distribution is taken) are NOT resolved; a missing
+                      distribution or version is shown as null but not yet listed as incomplete.
+                      Complete only against a DECLARED identity, of which none exists
+  4 runtime           interpreter implementation, version, build, compiler, platform, Git version;
+                      the standard-library location class (ADR) is "not recorded": no vocabulary
+                      is defined, so the runtime identity is never complete today
   5 configuration     the arguments (repository paths relative, outside paths pseudonymous, task
                       text only as SHA-256), the environment that can affect the run, stdout
                       encoding, and the PKS package contract version and scope-rule identity:
@@ -44,6 +54,7 @@ from .git_snapshot import Snapshot
 NOT_REPRODUCIBLE_USE = "diagnostic only; never validation evidence"
 SELECTION_RULES = "pre-G-3 contract (no G-3 rule implemented)"
 NO_PKS_FIELD = "MISSING"
+NOT_RECORDED = "not recorded"
 
 Masker = Callable[[str], str]           # an absolute path outside the repository -> pseudonym
 Relative = Callable[[Path], Optional[str]]   # a file -> its repository-relative path, or None
@@ -110,19 +121,29 @@ def _imported_top_names(files: Sequence[Path]) -> set[str]:
     return names
 
 
-def _content_sha256(module: Any) -> Optional[str]:
+def _read_bytes(path: Path) -> bytes:   # seam: an unreadable file is simulated in tests
+    return path.read_bytes()
+
+
+def _content_sha256(module: Any) -> tuple[Optional[str], Optional[str]]:
+    """(hash, None) or (None, reason). Hashes the files of the module's package directory
+    (or its single file), __pycache__ excluded. A read failure is an identity GAP, reported
+    by the caller; it never aborts the briefing (independent review F-C)."""
     origin = getattr(module, "__file__", None)
     if not origin:
-        return None
+        return None, "no file"
     path = Path(origin)
     base = path.parent if path.name == "__init__.py" else path
-    files = sorted(p for p in base.rglob("*") if p.is_file() and "__pycache__" not in p.parts) \
-        if base.is_dir() else [base]
-    digest = hashlib.sha256()
-    for p in files:
-        digest.update(p.relative_to(base.parent).as_posix().encode("utf-8") + b"\0")
-        digest.update(hashlib.sha256(p.read_bytes()).hexdigest().encode("ascii") + b"\n")
-    return digest.hexdigest()
+    try:
+        files = sorted(p for p in base.rglob("*") if p.is_file() and "__pycache__" not in p.parts) \
+            if base.is_dir() else [base]
+        digest = hashlib.sha256()
+        for p in files:
+            digest.update(p.relative_to(base.parent).as_posix().encode("utf-8") + b"\0")
+            digest.update(hashlib.sha256(_read_bytes(p)).hexdigest().encode("ascii") + b"\n")
+    except OSError as exc:
+        return None, type(exc).__name__
+    return digest.hexdigest(), None
 
 
 @functools.lru_cache(maxsize=1)
@@ -135,7 +156,7 @@ def dependency_identity(tool_files: Sequence[Path], own_package: str) -> dict[st
     stdlib = set(getattr(sys, "stdlib_module_names", ())) | {"__future__"}
     names = sorted(n for n in _imported_top_names(tool_files) if n not in stdlib and n != own_package)
     dists = _packages_distributions()
-    imported = []
+    imported, gaps = [], []
     for name in names:
         module = sys.modules.get(name)
         if module is None:   # named in source but not imported by this run
@@ -147,10 +168,12 @@ def dependency_identity(tool_files: Sequence[Path], own_package: str) -> dict[st
                 version = importlib.metadata.version(dist)
             except importlib.metadata.PackageNotFoundError:
                 version = None
-        imported.append({"module": name, "distribution": dist, "version": version,
-                         "content_sha256": _content_sha256(module)})
+        content, why = _content_sha256(module)
+        if content is None:
+            gaps.append(f"{name} content not hashable ({why})")
+        imported.append({"module": name, "distribution": dist, "version": version, "content_sha256": content})
     return {"imported": imported, "declared": NO_PKS_FIELD, "complete": False,
-            "_incomplete": ["no declared dependency identity (lock or manifest)"]}
+            "_incomplete": ["no declared dependency identity (lock or manifest)"] + gaps}
 
 
 # --- 4 runtime ------------------------------------------------------------------------------------
@@ -160,7 +183,12 @@ def runtime_identity(snapshot: Snapshot) -> dict[str, Any]:
           "build": list(platform.python_build()), "compiler": platform.python_compiler(),
           "platform": platform.platform(), "git": snapshot.git_version()}
     missing = [k for k, v in rt.items() if not v]
-    return {**rt, "complete": not missing, "_incomplete": [f"{k} not recorded" for k in missing]}
+    # independent review F-B: the ADR (§4.10 identity 4) requires a standard-library location
+    # class, but defines no vocabulary for it. None is invented and no local path is classified:
+    # it is reported "not recorded", so the runtime identity is never claimed complete.
+    return {**rt, "stdlib_location_class": NOT_RECORDED, "complete": False,
+            "_incomplete": [f"{k} not recorded" for k in missing]
+            + ["standard-library location class not recorded"]}
 
 
 # --- 5 configuration ---------------------------------------------------------------------------------

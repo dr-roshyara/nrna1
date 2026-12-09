@@ -21,9 +21,9 @@
 | # | Key | Content | Complete when |
 |---|---|---|---|
 | 1 | `source_snapshot` | resolution commit, head state, `history_fingerprint` (sorted root commits; **metadata, not a repository identity**), `shallow`, `grafts_present`, `replacement_disabled: true`, `sources: [{role, path, blob}]` | not shallow, no grafts, every source at the commit |
-| 2 | `tool` | `entry_point` and `modules`: `{path, blob, state}` with state `clean` / `modified` / `untracked` / `outside the repository` (outside paths pseudonymous); `selection_rules: "pre-G-3 contract (no G-3 rule implemented)"` | entry point identified, every file clean |
-| 3 | `dependency` | third-party modules the tool's own files import (found by reading their import statements): `{module, distribution, version, content_sha256}`; `declared: "MISSING"` | a declared identity exists and matches — **never today** |
-| 4 | `runtime` | implementation, version, build, compiler, platform, Git version | all recorded |
+| 2 | `tool` | `entry_point` (the `__main__` file) and `modules`: every module of the tool's own top-level package (`knowledgeos`, test modules excluded) **loaded in this run** (read from `sys.modules`, not from import statements); repository code outside that package is not covered. Each `{path, blob, state}` with state `clean` / `modified` / `untracked` / `outside the repository` (outside paths pseudonymous); `selection_rules: "pre-G-3 contract (no G-3 rule implemented)"` | entry point identified, every file clean |
+| 3 | `dependency` | third-party **top-level** modules named in absolute import statements of the tool files above **and loaded in this run**: `{module, distribution, version, content_sha256}` (`content_sha256` hashes the module's package directory, `__pycache__` excluded; an unreadable file gives `null` and a listed gap, never an abort); `declared: "MISSING"`. **Not resolved:** transitive imports of those dependencies, dynamic imports, an ambiguous module-to-distribution mapping (the first distribution is taken); a missing distribution or version shows as `null` but is not yet listed as incomplete. These must be reported individually before dependency identity could ever be claimed complete | a declared identity exists and matches — **never today** |
+| 4 | `runtime` | implementation, version, build, compiler, platform, Git version; `stdlib_location_class: "not recorded"` (the ADR requires it but defines no vocabulary; none is invented) | all recorded — **never today** (location class not recorded) |
 | 5 | `configuration` | arguments (paths relative or pseudonymous; task text only as SHA-256 and length), environment (`PYTHONPATH_set`, `PYTHONNOUSERSITE`, `PYTHONIOENCODING`, `isolated_mode`), stdout encoding, `package_contract_version` and `scope_rule_identity`: `"MISSING"` | no `MISSING` — **never today** |
 
 ## The two claims (`reproducibility`)
@@ -32,6 +32,7 @@
 {"source_snapshot_reproducible": true,
  "execution": "NOT_REPRODUCIBLE",
  "incomplete": ["3 dependency: no declared dependency identity (lock or manifest)",
+                "4 runtime: standard-library location class not recorded",
                 "5 configuration: package contract version MISSING (no PKS-declared field)",
                 "5 configuration: scope-rule identity MISSING (no PKS-declared field)"],
  "use": "diagnostic only; never validation evidence"}
@@ -43,7 +44,7 @@
 
 Per supplied package: its blob at the resolution commit against its blob at `reviewed_at_commit`: `none`, `drifted`, or `not comparable: <reason>` (not at the resolution commit; no `reviewed_at_commit`; it does not resolve to a commit; the package was absent there). Reported, never reconciled.
 
-**Known consequence (reported to the Principal):** a package that records its own `reviewed_at_commit` changes its file by doing so, so its blob at that commit always differs. A real package therefore shows `drifted` (Organisation: `drifted`) unless PKS records the review commit elsewhere. This is the ADR's rule as written, implemented unchanged.
+**Limitation — not a content-drift signal (independent review F-A; Principal/PKS decision pending).** The comparison is file-level, and `reviewed_at_commit` is read from the package itself. A package that records its own review commit changes its file by doing so, so `none` is effectively unreachable and **a metadata-only change and a substantive content change both give `drifted`**. For Organisation the observed `drifted` therefore cannot tell whether reviewed content changed. PKS's consumer contract also uses `reviewed_at_commit` as the commit where references resolve, not as the commit holding the reviewed package. **Do not read `drifted` as evidence that reviewed content changed.** The algorithm and output are frozen until the Principal and PKS decide what drift means.
 
 ## Testing
 
@@ -58,6 +59,8 @@ The older command tests use `WorkingTreeSnapshot` (fixed identity facts). Identi
 - Uncommitted tool code is named file by file (`2 tool implementation: <path> modified`); the briefing is still issued (FC-13), as a diagnostic run.
 - A shallow clone or a grafts file makes the source snapshot incomplete.
 - Run outside the repository that holds the tool, the tool files show as `outside the repository`.
-- About 1 s is added per run (`importlib.metadata.packages_distributions`, cached per process).
+- Measured cost: a real briefing took 1.5–2.1 s on the author's machine; `importlib.metadata.packages_distributions` alone takes about 0.4 s (cached per process).
+
+**Correction after the independent review (F-B, F-C, F-F; documentation F-D, F-E, F-I):** runtime location class reported "not recorded" (runtime incomplete); an unreadable dependency file is a listed gap, not exit 3; tests for the real entry point (subprocess), `finish` both ways, and repository non-mutation.
 
 **Traceability:** EKS-118 · G-3 slice 2 · EKS-ADR-G3-01 §4.3/§4.10 · AC-15, FC-13 · decision record §10.2(b)(d).
