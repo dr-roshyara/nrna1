@@ -3295,4 +3295,10 @@ The PD-3 option text in the discovery report did not cite D-371. **That omission
 |---|---|---|
 | D-533 | **The Principal's GO to PLAN the "in-force members" stage** of the minimum capability (after S-5, D-531/D-532; before Newsletter R1 and the root Forum): who is a member of an organisation, in force, at a stated point in time, as the audience source for Newsletter and Forum. **Planning only (EP-03 readiness, EP-01 plan) → the Principal's approval.** No code, test, migration or data change is authorised. Canonical discovery first: the stage is already modelled as A-9 = **MEM-12** (Membership's standing read; plan Rev 2.4 approved, D-491; slice M-1 gated on S-5) **+ K-4** (Organisation's `MembersOfScopeAsAt`); existing plans are consumed or extended, never duplicated. | the Principal, 2026-12-09 ("GO: plan in-force members", after a business-language explanation); recorded by Session A |
 
-**Next free: D-534.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
+### 11.331 Decision D-534 (in-force members plan: Rev 2, then a short check)
+
+| # | Decision | Provenance |
+|---|---|---|
+| D-534 | **The Principal's decision on the Rev 1 review** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-in-force-members-plan-rev1-review.md`, `5919b880f`: REVISE, text only). Session A writes **Rev 2 (text only)** answering P445-1 … P445-19:<br>• the two guard changes become explicit Principal questions (D-495 pattern);<br>• the full INV-K inventory (creation and preservation);<br>• Q-7 withdrawn; "covered" defined;<br>• `Application/Published/` placement; the refusal list; the S4 succession contract;<br>• the full path list reclassified.<br>**Then an independent short check; then the Principal decides the questions and approves.** Planning only; no implementation. | the Principal, 2026-12-09 (AskUserQuestion: "Write Rev 2, then short check"); recorded by Session A |
+
+**Next free: D-535.** (Session C's prepared PBDIGIT-400 handover entries assume no number and take the next free numbers when recorded.)
