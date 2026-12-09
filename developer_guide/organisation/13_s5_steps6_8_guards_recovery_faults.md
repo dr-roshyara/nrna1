@@ -302,3 +302,25 @@ See evidence 53 §C–§E for every command, count and hash.
 
 ## Traceability (part 8)
 Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; D-529 (8.3b); evidence 53, 54, 55, 56; PBDIGIT-433.
+
+# Part 9 — known limits recorded at Step 9 (D-530 review; evidence 57)
+
+## Purpose
+These are the limits the Step 9 independent review found or confirmed, which a developer extending S-5 must know about. None is a defect in development and test; several are gates before any production use.
+
+## The limits
+- **External calls are not lock-proven (S9-4).** `ImportLock::protect` proves the lock only around own-store writes, and before the next external call after a transient error. If the session is lost silently during an S-3 or S-4 call (a lost session is silent to Laravel, `ImportLockSessionPremiseTest`), those external writes can still happen. Only the next protected write raises `ImportLockLost`. **Safety rests on idempotency:** the S-3 recording key, the S-4 idempotency key, and first-writer-wins intents. Do not add an external call that is not idempotent.
+- **Exception chains carry personal data (S9-1, S9-2; PBDIGIT-444).**
+  - A `QueryException` interpolates its bindings into its message. Wherever S-3 or S-5 wraps one as `previous`, the chain carries names and e-mails:
+    - `PostgresPersonRecordRepository.php:120-121` (demonstrated: the e-mail);
+    - `RecordPersonHandler.php:78`;
+    - `PostgresImportStore::save`.
+  - **Attach no logger, exception reporter or HTTP entry point to S-5 until PBDIGIT-444 is resolved.**
+- **No `.test`-only guard on test data (S9-3).** Parent plan §6.5 promised one, and it does not exist. Keep every e-mail in S-5 tests on a `.test` domain by hand.
+- **A stricter People rule can block a package (S9-5, R8-9).** A row with a kept intent skips re-validation but still calls `RecordPerson`, which checks shape before its replay lookup. Tightening `PersonName`, `ContactEmail` or `MemberNumber` under an unchanged `organisation-import/v1` can make every later run fail `integrity`.
+- **No actor authorisation (S9-6).** `ExecuteAttestedImportHandler` takes the importer as an opaque `ActorId` (D-387). An entry point needs an authorisation design first.
+- **The lock premise is a deployment precondition.** It needs a direct or session-pooled connection, never transaction pooling.
+- **Synthetic data only.** Names and e-mails in a stored package cannot be erased (triggers), so real data needs the retention/erasure decision first.
+
+## Traceability (part 9)
+D-530; the Step 9 review (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit433-s5-step9-independent-review.md`); evidence 57; PBDIGIT-444; PBDIGIT-433.

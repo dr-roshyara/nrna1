@@ -1,0 +1,98 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\Contexts\Organisation\Import;
+
+use App\Contexts\Governance\Application\Organisational\PublishedLanguage\GovernanceDays;
+use App\Contexts\Organisation\Application\Calendar\Ports\OrganisationTimeZoneRepository;
+use App\Contexts\Organisation\Application\Import\ExecuteAttestedImport;
+use App\Contexts\Organisation\Application\Import\ExecuteAttestedImportHandler;
+use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
+use App\Contexts\Organisation\Application\People\Ports\PersonReferences;
+use App\Contexts\Organisation\Domain\Import\PackageRow;
+use App\Contexts\Organisation\Domain\Import\RegisterPackage;
+use App\Contexts\Organisation\Domain\Import\RegisterValidation;
+use App\Contexts\Organisation\Domain\Import\ValidationSnapshot;
+use App\Contexts\Organisation\Domain\People\IssuedPersonRef;
+use App\Contexts\Organisation\Domain\People\PersonEntry;
+use App\Contexts\Organisation\Infrastructure\Import\JcsPackageFingerprint;
+use App\Contexts\Shared\Domain\ValueObjects\ActorId;
+use App\Contexts\Shared\Domain\ValueObjects\TenantId;
+
+/**
+ * Step 9 reviewer probe (scratch only, never committed): PBDIGIT-444. Stages ONE Identity fault (an R already held by
+ * another record) through a test-only container override, then reports what the PRODUCTION exception chain carries.
+ */
+final class Step9Pbdigit444ProbePostgresTest extends AttestationReadsPostgresTestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->establishOrgan(self::A);
+        $this->route(self::A);
+        app(OrganisationTimeZoneRepository::class)->save(self::timeZone(self::A, 'Europe/Berlin', '2026-01-10T12:00:00Z'), null);
+    }
+
+    protected function tearDown(): void
+    {
+        $this->app->forgetInstance(PersonReferences::class);
+        parent::tearDown();
+    }
+
+    private function submitAndAttest(string $package, PackageRow ...$rows): void
+    {
+        $this->route(self::A);
+        $p = RegisterPackage::submit($package, '2026-11-01', ...$rows);
+        $fp = new JcsPackageFingerprint();
+        $v = ValidationSnapshot::of('snap-' . $package, $p, $fp->package($p), RegisterValidation::validate($p, []));
+        app(ImportStore::class)->save(self::org(self::A), $p, $fp->package($p), $v, $fp->snapshot($v));
+        $this->seedAttestation(self::A, 'res-' . $package, 'p-att', GovernanceDays::dayOf(2026, 11, 20), GovernanceDays::dayOf(2026, 11, 21),
+            ['package' => $package, 'packageFingerprint' => $fp->package($p), 'referenceDate' => '2026-11-01',
+                'snapshot' => $v->id, 'snapshotFingerprint' => $fp->snapshot($v), 'validationVersion' => $v->validationVersion]);
+    }
+
+    private function execute(string $package): mixed
+    {
+        $this->route(self::A);
+
+        return app(ExecuteAttestedImportHandler::class)->handle(
+            new ExecuteAttestedImport(self::org(self::A), $package, 'res-' . $package, 'p-att', ActorId::fromString('importer-1')));
+    }
+
+    public function test_probe_the_s3_integrity_chain_from_a_duplicate_reference(): void
+    {
+        $this->submitAndAttest('probe-one', new PackageRow('r-001', 'M-9001', 'Ada Probe', '2020-01-15', '2027-01-14', 'ada-probe@synthetic-pilot.test'));
+        $this->execute('probe-one');
+        $held = (string) $this->db(self::A)->selectOne("SELECT person_ref FROM org_person_records WHERE import_package = 'probe-one'")->person_ref;
+        $this->assertNotSame('', $held);
+
+        $this->submitAndAttest('probe-two', new PackageRow('r-001', 'M-9002', 'Bea Probe', '2020-01-15', '2027-01-14', 'bea-probe@synthetic-pilot.test'));
+        $this->app->instance(PersonReferences::class, new class($held) implements PersonReferences {
+            public function __construct(private string $held)
+            {
+            }
+
+            public function referenceFor(TenantId $organisation, PersonEntry $entry): IssuedPersonRef
+            {
+                return IssuedPersonRef::fromString($this->held);   // the staged Identity fault
+            }
+        });
+
+        $chain = [];
+        try {
+            $this->execute('probe-two');
+        } catch (\Throwable $e) {
+            for ($x = $e; $x !== null; $x = $x->getPrevious()) {
+                $chain[] = get_class($x) . ': ' . $x->getMessage();
+            }
+        }
+        $text = implode("\n", $chain);
+        fwrite(STDERR, "\n--- PROBE CHAIN (classes only) ---\n" . implode("\n", array_map(static fn (string $l): string => strtok($l, ':'), $chain)) . "\n");
+        fwrite(STDERR, 'contains e-mail: ' . (str_contains($text, 'bea-probe@synthetic-pilot.test') ? 'YES' : 'no') . "\n");
+        fwrite(STDERR, 'contains name: ' . (str_contains($text, 'Bea Probe') ? 'YES' : 'no') . "\n");
+        $run = $this->db(self::A)->selectOne("SELECT state, reason FROM org_import_runs WHERE package = 'probe-two' ORDER BY started_at DESC LIMIT 1");
+        fwrite(STDERR, "run: {$run->state} / {$run->reason}\n");
+        $this->assertNotSame([], $chain, 'the run threw');
+    }
+}
