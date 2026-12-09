@@ -153,3 +153,18 @@ Given in the EKS session by the Principal: "record the review position and commi
    - The Principal Reviewer's safeguards S1–S4 and the terminology rule were applied before the investigator finalised (commission §7). The review position's finding 2 was reworded so that it does not presuppose ownership.
    - Report recorded verbatim: `docs/eks/evaluation/20261209-1332-eks-128-classifier-investigation-report.md` (sha256 `dbbe2bc80bbb5ed64b635d54a9adfd59ad86177bff0cebe9f43d256f3afedcd3`). Its finding, as reported: **no demonstrated contribution of the tier values** on S-5 (every effect corroborating, chiefly of D-411 and EP-01; no R3; process did not vary with tier); **inconclusive:** path-list corrections (S4P-9, S5R-9, P678-17, S4P-11) trace to the path enumeration, not to the tier output; plan 1 inputs unverified; the `OrganisationMigrations` R1 tiers are an unexamined rule-coverage fact.
    - **Not accepted by this record.** The Principal assesses the report. Ownership (D1, D20) stays open. No rule, code or Session A change.
+
+## 14. EKS-129: ACBFA-01 Phase 0 commissioned under a narrow methodology-freeze exception (2026-12-09)
+Given in the EKS session by the Principal: "commission Phase 0 only, as you recommend"; options selected: "Phase 0 only (Recommended)", "EKS-129, G-3 record (Recommended)", "Record as input (Recommended)". The Principal Reviewer's assessment of the narrowed approach (relayed the same day; not stored verbatim) concurs. The EKS session recorded two points of disagreement with it (D2 below).
+
+1. **D1: methodology-freeze exception, Phase 0 only.** EKS-127 and EKS-128 count as a genuine deficiency: an operational and evidence concern, not a proven architecture defect. The exception covers the records-only Phase 0 baseline register and nothing else; any later phase needs a new ruling.
+2. **D2: Phase 0 commissioned** as `docs/eks/evaluation/20261209-1404-eks-129-acbfa-phase0-commission.md`.
+   - The register sorts items into approved, proposed and open, each verified against its governing record. The first row is R-101 §3.
+   - The harness is register-only (no Phase 1A work before D19). KnowledgeOS is assessed from its own records only.
+   - Status: COMMISSIONED, not started; investigator to be designated by the Principal.
+   - **Where the EKS session departs from the Reviewer, as recorded:**
+     - (a) `kos-verification-auditor` is not reused: its mandate is PROPOSED and its read and write scope do not cover this task.
+     - (b) The R-101 §3 E1/E2 inspection is specified in Phase 0 but not run. Running it is Phase 1/2 work.
+3. **D3: source proposal recorded as input** (`docs/eks/evaluation/20261209-1345-eks-129-acbfa-principal-reviewer-proposal.md`, renamed with a header; not a record).
+4. **D4: EKS-128 correction.** The EKS-128 review position finding 1 is amended: its categorical "role statement and implementation disagree" is withdrawn in favour of a test against R-101 and R-102.
+5. **Unchanged:** G-3 paused; T4 a hypothesis (reused as the EKS fitness test if later authorised); EKS-128 report awaits the Principal's assessment; Session A and MEM-12 unaffected; placement as §12 item 6 (ADR:OQ-2 PENDING).
