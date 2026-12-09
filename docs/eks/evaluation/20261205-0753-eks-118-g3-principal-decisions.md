@@ -133,3 +133,18 @@ Given in the EKS session by the Principal: "Confirm EKS-124; accept and record; 
    - **Placement:** the use of `docs/eks/evaluation/` rests on the narrow G-3 Q-7 interim ruling (§7), treating EKS-127 as a continuation of the EKS-118 G-3 value pilot. `php scripts/doc-placement.php --scope=cross-product --maturity=research` still returns PENDING (ADR:OQ-2). This record does **not** resolve ADR:OQ-2 and does not set a general cross-product research placement rule.
    - **Numbering:** §12 uses the existing structure of this decision record. EKS-127 identifies the investigation; §12 records the decisions. No new EKS decision-numbering scheme is created.
    - **Hashes:** the four records' bodies were verified byte-identical to their sources (sha256 in each header; independent review `9479fe2c54e5465714ec17fc4abb2daa3c551afd974d41262dafcdef95e12aee`). The Principal Reviewer texts record holds six texts, a superset of the three the ruling names.
+
+## 13. EKS-128: architecture review position adopted; classifier investigation commissioned (2026-12-09)
+Given in the EKS session by the Principal: "record the review position and commission the classifier investigation". After the curator reported that placement returns PENDING (ADR:OQ-2) and EKS-128 is the next free identifier, the Principal selected "Treat as G-3 record (Recommended)" and "EKS-128 (Recommended)". The Principal Reviewer (ChatGPT) recommended the same two decisions, kept separate.
+
+1. **D1: review position adopted** as `docs/eks/evaluation/20261209-1332-eks-128-architecture-review-position.md`.
+   - Current state, proposed target (harness plan rev 7.13) and approved decisions are kept separate.
+   - PKS = "product truth" (authority per item, HD-20); EKS reusable knowledge only after demonstrated product independence (HD-2); the EKS feedback path is proposed and subject to HD-9; HD-22 is a candidate; a project harness is a deployment (R-3).
+   - **Open and not decided here:** classifier ownership (D1, D20; HD-5 proposed); KnowledgeOS integration (HD-17, D20).
+   - This position changes no decision record and approves nothing in the harness plan.
+2. **D2: classifier investigation commissioned**, records-only: `docs/eks/evaluation/20261209-1332-eks-128-classifier-investigation-commission.md`.
+   - Scope: the S-5 plans that record a classifier tier. Six facts per path; calibration (74 cases, 74/74 on 2026-12-09) is coverage evidence, not proof of appropriateness; default R1 without a calibration case = weakly evidenced.
+   - Three conclusions kept separate: demonstrated contribution · no demonstrated contribution · inconclusive.
+   - No change to code, configuration, plans, product decisions or Session A. Ownership not decided. Investigator to be designated by the Principal; status COMMISSIONED, not started.
+3. **Unchanged:** G-3 paused (§11); T4 a hypothesis (§12); the EKS-85 suspension for Session A (§12); MEM-12 needs its own GO.
+4. **Placement and numbering:** as §12 item 6. The Q-7 interim location is used at the Principal's choice; ADR:OQ-2 stays PENDING. EKS-128 identifies both records; §13 records the decisions.
