@@ -24,15 +24,28 @@ Not touched: Membership code, migrations, config, `MembersOfScopeAsAt` (K-4a.2),
 | Adapter unit test | 13 tests, **13 errors**: `MembershipCoverageAdapter` not found |
 | `OrganisationAudienceAdapterTest`, `OrganisationPersonRecordBoundaryTest` | **3 failures**: the adapter file is absent (2), the pinned list lacks `referencesCarried` (1); the planted-name scanner test already passed |
 | PostgreSQL `--filter test_k4a1` (`PostgresPeopleWiringTest`) | 4 tests, **4 errors**: `referencesCarried()` undefined (3); `MembershipCoveragePort` not bound (1) |
+
+**Guard proof (not test-first RED: the adapter present, the allowlist and listing absent; K41R-3):**
+
+| Run | Result |
+|---|---|
 | **Guards before the allowlist and listing** (`guards-before-allowlist.txt`) | `MembershipLedgerIsolationTest` failed on the adapter; the A-3 ratchet reported **exactly the seven Q-3 types**, in the adapter file only (no port file) — the guards are not vacuous, and no Membership type reached Organisation Application |
 
 ## 3. GREEN — `green/`
+**Which code these runs tested (K41R-4):** `red/pg`, `green/org-pg` and `green/fullpg` record `commit: 38e7f7c41` — they ran the working tree on top of the base before the commit. To tie the evidence to the committed content, the Organisation PostgreSQL directory was re-run on the clean worktree at **`aa07431e0`** in K-4a.1b (`green/committed-org-pg/`; result in §3a).
+
 | Run | Result |
 |---|---|
 | Adapter unit test | **OK, 13 tests, 34 assertions** |
 | Guards: isolation, A-3 ratchet, adapter ban, person-record boundary | **OK, 31 tests** |
 | Organisation unit (`tests/Unit/Contexts/Organisation`) | **OK, 744 tests** (731 + 13) |
 | Organisation PostgreSQL directory (named explicitly) | **OK, 253 tests, 1 126 assertions**, exit 0 (249 + 4) |
+
+## 3a. Review and fix-up K-4a.1b
+- **Independent review:** ACCEPT WITH CONDITIONS (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); no blocker or major.
+- **The Principal (D-540):** fix-up K-4a.1b, then close. K-4a.1b changes documentation only (guide 14: K41R-1, K41R-2, limits; this README: K41R-3, K41R-4, K41R-5); no code or test change.
+- **Committed-code run:** the Organisation PostgreSQL directory on the clean worktree at `aa07431e0` (`run.txt`: `commit: aa07431e0…`): **OK, 253 tests, 1 126 assertions**, exit 0 — identical to the pre-commit run (`green/committed-org-pg/`).
+- **Named limits for K-4a.2:** K41R-5 (the adapter's two fail-closed checks are untested: unreachable through the real C2), K41R-6, K41R-7.
 
 ## 4. Regression (failing names compared with `baseline/`, the M-1 baseline = evidence 58)
 | Run | Result | Failing names |
@@ -56,6 +69,7 @@ Each fault was a scratch copy of the adapter loaded before the autoloader by a s
 - **A scripted edit in `app/`:** the adapter's import tidy-up (three exact replacements: one `use`, two inline FQCNs, one parameter type) was made by a script, not the Edit tool, against the repository's manual-editing rule. Checked with `php -l` and `grep`; all other production edits used the Edit tool.
 - **A wrong hand-written expectation, corrected:** the adapter test first pinned coverage as the term (`[2024-10-04, 2025-10-04)`). C2 states coverage open-ended (`[2024-10-04, null)`) and the term as in force: lapse lies inside coverage (M-TDD-01 :205). The "raw, exactly as C2" assertions had already passed; only the pin was corrected.
 - **A planned test dropped:** "a malformed stored R fails closed" cannot be arranged without removing the schema's `org_person_records_person_ref_shape` CHECK; the code still maps an unreadable value to `PersonStoreUnavailable`.
+- **Untested defensive code (K41R-5):** the adapter's item-count and per-position reference checks cannot be reached through the real C2 and are not exercised by a test.
 - **Not every implementer has a behavioural test:** `referencesCarried` is tested on PostgreSQL through the Routed repository; the in-memory double implements it fully but is first exercised in K-4a.2; the 4 stubs delegate or throw.
 - **The table-name ban covers table names only.** A published but unlisted Membership type (e.g. `RecordAttestedMembership`) in the adapter would pass both the ban and A-3; MEM-12 :198's full least privilege awaits PBDIGIT-398.
 

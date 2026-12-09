@@ -1,13 +1,13 @@
 # 14. K-4a: the organisation's members on a given day (interim root audience). Part 1: the read boundary to Membership (K-4a.1)
 
-**Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). **Awaiting the independent review and the Principal's decision; not merged.** Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
+**Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); this guide corrected for K41R-1 and K41R-2 in fix-up K-4a.1b; **K-4a.1 accepted for development and test (D-540); not merged.** Part 1 is written now under the standing developer-guide Definition of Done, not as K-4a.3's work (K41R-8). Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
 
 ## Purpose
 Newsletter R1 and the root Forum need one authoritative answer: **who are this organisation's members on a given day?** Organisation answers it (K-4, D-354's interim root form), but **standing belongs to Membership** (D-103). So Organisation must read Membership — and only through Membership's published C2 `CoverageKnownAt` (D-210).
 
 K-4a.1 builds that read boundary and nothing above it:
 1. **Organisation's own port** `MembershipCoveragePort`, answering in **Organisation's own types**;
-2. **one adapter** onto C2 — the only Organisation file that imports Membership types;
+2. **one adapter** onto C2 — the only Organisation file that imports C2's types (the 7 of Q-3). (The S-5 recorder `MembershipAttestedMembershipRecorder` is the other Membership adapter, on the write side; corrected in K-4a.1b, K41R-1.)
 3. **the keys**: `PersonRecordRepository::referencesCarried`, every person reference R Organisation's records carry;
 4. **the guards** that keep it that way.
 
@@ -58,7 +58,7 @@ K-4a.2 will count a person as a member of the scope when **coverage** contains t
 
 ## How to use / extend
 - **K-4a.2** calls `referencesCarried`, pages the refs in chunks of ≤ `MembershipCoveragePort::MAX_REFS` at **one** τ, and maps refusals into `MembersOfScopeRefusal`.
-- **Never** import a Membership type anywhere else in Organisation: `MembershipLedgerIsolationTest` fails. **Never** name an `org_membership*` table in the adapter: `OrganisationAudienceAdapterTest` fails.
+- **Never** import a type from Membership's `…\Organisational` namespaces (Domain, Application, Infrastructure) anywhere else in Organisation: `MembershipLedgerIsolationTest` fails. An **unpublished** Membership type fails the A-3 ratchet anywhere. **Not caught today:** a *published* Membership type outside `…\Organisational` (e.g. `Membership\Domain\Member\MemberId`) passes both; full least privilege awaits PBDIGIT-398 (corrected in K-4a.1b, K41R-2). **Never** name an `org_membership*` table in the adapter: `OrganisationAudienceAdapterTest` fails.
 - **PBDIGIT-398** will replace the whole-file allowlist with a per-file, per-symbol allowance.
 
 ## Testing
@@ -81,5 +81,6 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 - **One τ per audience.** Paging with different τ values gives an inconsistent audience; K-4a.2 must reuse one τ.
 - **`CrossOrganisation` also means "not inside a routed operation".** A caller outside routing gets a refusal, not an empty list.
 - **Known limits carried from M-1** (M1R-3 … M1R-6) are Membership-side test gaps; K-4a.1 does not resolve them.
+- **Known limits of K-4a.1 (D-540):** the adapter's two fail-closed checks (item count; per-position reference) are not exercised by a test — the real C2 always answers one item per key, in order (K41R-5); `MembershipCoverageReading::refused()` does not enforce that only BoundaryNotClosed carries `closedThrough` (K41R-6); the in-memory double's `referencesCarried` order is untested (K41R-7). K-4a.2 should pin K41R-5 and K41R-7.
 
 **Traceability:** PBDIGIT-445 · plan Rev 2.2 §5, §6 (Q-1, Q-3, Q-A (b), Q-B), §7 K-4a.1, §8 (amended by D-539) · D-536, D-539, D-210, D-103, D-75, D-392 (10), D-354 · M-TDD-01 rev 4 :49, :147, :205 · MEM-12 :198.
