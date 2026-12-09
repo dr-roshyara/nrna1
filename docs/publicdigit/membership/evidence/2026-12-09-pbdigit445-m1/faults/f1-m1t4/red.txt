@@ -1,0 +1,30 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+FFFFFF.                                                             7 / 7 (100%)
+
+Time: 00:00.033, Memory: 14.00 MB
+
+There were 6 failures:
+
+1) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "BOUNDARY_NOT_CLOSED" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (BoundaryNotClosed, 'BOUNDARY_NOT_CLOSED'), null)
+Failed asserting that exception of type "LogicException" is thrown.
+
+2) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "BOUNDARY_NOT_CLOSED with closedThrough" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (BoundaryNotClosed, 'BOUNDARY_NOT_CLOSED'), 7000)
+Failed asserting that exception of type "LogicException" is thrown.
+
+3) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "SOURCE_NOT_LEDGER" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (SourceNotLedger, 'SOURCE_NOT_LEDGER'), null)
+Failed asserting that exception of type "LogicException" is thrown.
+
+4) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "SOURCE_NOT_LEDGER with closedThrough" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (SourceNotLedger, 'SOURCE_NOT_LEDGER'), 7000)
+Failed asserting that exception of type "LogicException" is thrown.
+
+5) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "CROSS_ORGANISATION" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (CrossOrganisation, 'CROSS_ORGANISATION'), null)
+Failed asserting that exception of type "LogicException" is thrown.
+
+6) Tests\Unit\Contexts\Membership\Application\Organisational\CoverageKnownAtAnswerTest::test_m1_t4_a_refused_answer_has_no_items_and_never_reads_as_no_members with data set "CROSS_ORGANISATION with closedThrough" (App\Contexts\Membership\Application\Organisational\PublishedLanguage\CoverageKnownAtRefusal Enum (CrossOrganisation, 'CROSS_ORGANISATION'), 7000)
+Failed asserting that exception of type "LogicException" is thrown.
+
+FAILURES!
+Tests: 7, Assertions: 21, Failures: 6.

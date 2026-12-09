@@ -1,0 +1,21 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <fault-worktree:f4-b0t5>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:16.112, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_pbdigit429_t5_an_organisation_holding_attested_facts_is_refused_when_not_a_routed_ledger
+answered while the registry could not be read
+
+<fault-worktree:f4-b0t5>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:692
+<fault-worktree:f4-b0t5>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:147
+<fault-worktree:f4-b0t5>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:676
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1, Deprecations: 1.

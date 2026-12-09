@@ -1,0 +1,15 @@
+diff --git a/app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php b/app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php
+index 18c3b2c18..cc4af86b5 100644
+--- a/app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php
++++ b/app/Contexts/Membership/Application/Organisational/CoverageKnownAt.php
+@@ -66,9 +66,7 @@ final class CoverageKnownAt
+             throw new \InvalidArgumentException(sprintf('C2 accepts at most %d keys per call; page with the same τ.', self::MAX_KEYS));
+         }
+         $working = $this->working->current();
+-        if ($working === null || $working->value() !== $organisation->value()) {
+-            return CoverageKnownAtAnswer::refused(CoverageKnownAtRefusal::CrossOrganisation);
+-        }
++        // M-1 PLANTED FAULT (M1-T6): the organisation check removed; never committed
+         if (!$this->source->isLedger($organisation)) {
+             return CoverageKnownAtAnswer::refused(CoverageKnownAtRefusal::SourceNotLedger);
+         }

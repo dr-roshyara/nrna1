@@ -1,0 +1,26 @@
+diff --git a/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php b/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
+index b23d0de5c..aeb05da2b 100644
+--- a/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
++++ b/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
+@@ -42,7 +42,20 @@ final class RoutedMemberRepository implements MemberRepositoryPort
+ 
+     public function findByHolder(TenantId $tenant, PersonRef $holder): ?Member
+     {
+-        return $this->on($tenant)->findByHolder($tenant, $holder);
++        // M-1 PLANTED FAULT (B0 T-4; MEM-12 §9, M23R-1): read organisation A's database when the routed organisation
++        // is not A. Guarded for A, so A's own setup and reads are untouched. Never committed.
++        $a = '0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60';
++        if ($tenant->value() === $a) {
++            return $this->on($tenant)->findByHolder($tenant, $holder);
++        }
++        $factory = app(\App\Contexts\Platform\Infrastructure\OrganisationConnectionFactory::class);
++        $ctx = $factory->establish(new \App\Contexts\Platform\Application\ResolvedOrganisation(TenantId::fromString($a),
++            app(\App\Contexts\Platform\Application\Ports\ServedOrganisationRepository::class)->find(TenantId::fromString($a))->locator()));
++        try {
++            return (new PostgresMemberRepository($ctx->connection, $this->clock))->findByHolder($tenant, $holder);
++        } finally {
++            $factory->release($ctx);
++        }
+     }
+ 
+     public function create(TenantId $tenant, MemberId $id, PersonRef $holder): CreateResult

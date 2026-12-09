@@ -37,7 +37,13 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **In-force members: plan APPROVED (D-536), PBDIGIT-445; no slice authorised**
+## 📍 UPDATE (2026-12-09, latest, Session A): **M-1 implemented (tests only) on branch `membership/pbdigit445-m1-tests`; awaiting review and acceptance; not merged**
+- **Authority:** the Principal's "GO for M-1" (2026-12-09), after a read-only preflight and an execution-boundary clarification (both accepted by the Principal's reviewer). Not yet recorded in the register: no D-number is created for M-1 until the Principal's decision on the review.
+- **Isolation:** worktree `../nrna1-pbdigit445-m1`, base `d1726a8da`. The main tree is not touched (status byte-identical before and after).
+- **Done:** M1-T4 (unit) and M1-T8 (routed PostgreSQL), plus five planted faults (M1-T4; B0 T-4 `:653`; M1-T6 `:660`; B0 T-5 `:692`; M1-T8 `:786`), each RED at its named assertion; regression shows no new failures beyond the known pre-existing set. Evidence `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`; guide `developer_guide/membership/48_…`.
+- **Next:** the independent read-only review of the M-1 commit; then the Principal's acceptance; then a **separate** GO for the local merge. K-4a.1 needs its own GO. Next free decision: D-537.
+
+## 📍 UPDATE (2026-12-09, Session A): **In-force members: plan APPROVED (D-536), PBDIGIT-445; no slice authorised**
 - **D-533:** GO to plan.
 - **Discovery:** the stage = A-9 = MEM-12 (plan approved, D-491) + K-4 (no plan or code). D-354 asks for an interim root audience before S4.
 - **Plan** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md`:

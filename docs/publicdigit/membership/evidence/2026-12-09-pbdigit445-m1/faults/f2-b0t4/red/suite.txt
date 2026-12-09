@@ -1,0 +1,22 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <fault-worktree:f2-b0t4>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:17.904, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_pbdigit429_t4_attested_memberships_of_two_organisations_never_cross
+1c8f6b41-5d2e-4e6f-8b4a-3e6d9f2a5b71 states its own member
+Failed asserting that 0 is identical to 1.
+
+<fault-worktree:f2-b0t4>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:653
+<fault-worktree:f2-b0t4>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:147
+<fault-worktree:f2-b0t4>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:648
+
+FAILURES!
+Tests: 1, Assertions: 9, Failures: 1, Deprecations: 1.

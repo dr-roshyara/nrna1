@@ -1,0 +1,17 @@
+diff --git a/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php b/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
+index b23d0de5c..0ef2c9172 100644
+--- a/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
++++ b/app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php
+@@ -42,6 +42,12 @@ final class RoutedMemberRepository implements MemberRepositoryPort
+ 
+     public function findByHolder(TenantId $tenant, PersonRef $holder): ?Member
+     {
++        // M-1 PLANTED FAULT (M1-T8): a read that writes; one fact row's recorded_at moves by 1 µs on every call
++        // (non-idempotent, so the setup's own call cannot hide it; no answer at the test's τ changes). Never committed.
++        $this->connections->connectionFor($tenant)->update(
++            "UPDATE org_membership_facts SET recorded_at = recorded_at + interval '1 microsecond' WHERE organisation_id = ? AND seq = 1",
++            [$tenant->value()]);
++
+         return $this->on($tenant)->findByHolder($tenant, $holder);
+     }
+ 

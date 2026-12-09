@@ -1,0 +1,2 @@
+63b39086e30ae09fca77da8cf612dc7f6af86ccaac536415de5b6cffc70761f0  tests/Unit/Contexts/Membership/Application/Organisational/CoverageKnownAtAnswerTest.php
+975c146f2f4cb7f96719920c9f5383bd78a457c0589151a8db5453c8ff59bcc5  tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php

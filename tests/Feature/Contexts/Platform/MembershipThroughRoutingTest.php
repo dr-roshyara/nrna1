@@ -695,4 +695,97 @@ final class MembershipThroughRoutingTest extends MembershipPostgresTestCase
             }
         });
     }
+
+    /**
+     * MEM-12 M1-T8 (plan Rev 2.4 §9; M2R-2, M21R-1, M21R-3, M22R-3, M22R-4, M23R-2; PBDIGIT-445): Membership's
+     * per-organisation tables plus C1's outbox. The ledger clock is excluded here and asserted on its own.
+     */
+    private const M1_T8_UNCHANGED = [
+        'org_memberships', 'org_membership_facts', 'org_membership_commands',
+        'org_membership_scheduled_resignations', 'org_membership_declaration_commands',
+        'org_membership_push_receipts', 'org_membership_push_groups', 'org_membership_push_receipt_facts',
+        'org_membership_held_parts',
+        'outbox_events',
+    ];
+
+    /** @return array<string, array{int, string}> table => [row count, md5 over every column of every row, in primary-key order] */
+    private static function m1T8Digests(Connection $c): array
+    {
+        $digests = [];
+        foreach (self::M1_T8_UNCHANGED as $table) {
+            $key = array_map(static fn ($r): string => '"' . $r->attname . '"', $c->select(
+                'SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey)
+                 WHERE i.indrelid = ?::regclass AND i.indisprimary ORDER BY array_position(i.indkey::int2[], a.attnum)', [$table]));
+            if ($key === []) {
+                throw new \LogicException("M1-T8: $table has no primary key to order its digest by");
+            }
+            $row = $c->selectOne("SELECT count(*) AS n, md5(coalesce(string_agg(t::text, ',' ORDER BY " . implode(', ', array_map(static fn ($k) => "t.$k", $key)) . "), '')) AS d FROM $table t");
+            $digests[$table] = [(int) $row->n, (string) $row->d];
+        }
+
+        return $digests;
+    }
+
+    /** @return array{?int, string} [closed_through in microseconds, every other column of the clock row] */
+    private static function m1T8Clock(Connection $c, string $id): array
+    {
+        $row = $c->selectOne('SELECT ' . \App\Contexts\Membership\Infrastructure\Organisational\InstantMicros::selectExpression('closed_through')
+            . " AS closed_us, (to_jsonb(t) - 'closed_through')::text AS rest FROM org_membership_ledger_clocks t WHERE organisation_id = ?", [$id]);
+        if ($row === null) {
+            throw new \LogicException("M1-T8: no ledger clock row for $id");
+        }
+
+        return [$row->closed_us === null ? null : (int) $row->closed_us, (string) $row->rest];
+    }
+
+    /**
+     * MEM-12 M1-T8 (A-9 Membership half, criterion 4): C2 on the routed path, with all four production bindings, changes
+     * no Membership fact, membership, command or C1 event in either organisation; the only permitted change is that
+     * closed_through advances to the call's own clock reading. Positive evidence that the routed path was reached: each
+     * answer is complete with closedThroughMicros = the reading, and the items are that organisation's own facts.
+     * Validity (R-7): holds while the closer uses NoDueScheduledResignations. Synthetic data only.
+     */
+    public function test_m1_t8_a_routed_c2_read_changes_no_membership_fact_and_only_advances_closed_through(): void
+    {
+        $this->assertInstanceOf(RoutedWorkingOrganisation::class, app(WorkingOrganisationPort::class));
+        $this->assertInstanceOf(RegistryRoutedLedgerSource::class, app(MembershipSourceOfTruthPort::class));
+        $this->assertInstanceOf(RoutedLedgerBoundary::class, app(LedgerBoundaryPort::class));
+        $this->assertInstanceOf(RoutedMemberRepository::class, app(MemberRepositoryPort::class));
+
+        $this->recordAttested(self::A, 'PA', 20_365, 100);   // facts recorded at reading 100; in force to 2025-10-04
+        $this->recordAttested(self::B, 'PB', 20_100, 100);   // in force to 2025-01-12
+
+        foreach ([[self::A, 'PA', '2025-10-04'], [self::B, 'PB', '2025-01-12']] as [$id, $holder, $until]) {
+            $this->routedTo($id, function (Connection $c) use ($id, $holder, $until): void {
+                $t = TenantId::fromString($id);
+                $before = self::m1T8Digests($c);
+                $this->assertGreaterThanOrEqual(1, $before['org_membership_facts'][0], "$id: non-vacuous, at least one fact");
+                $this->assertGreaterThanOrEqual(1, $before['outbox_events'][0], "$id: non-vacuous, at least one C1 event");
+
+                // [the scripted reading R_call, τ, the holder, the expected seq; null term = the empty item]
+                foreach ([[1_000, 1_000, $holder, 1, [['2024-10-04', $until]]], [1_100, 50, $holder, 0, []], [1_200, 1_200, 'P-UNKNOWN', 0, []]] as [$reading, $tau, $who, $seq, $term]) {
+                    [$closedBefore, $restBefore] = self::m1T8Clock($c, $id);
+                    $this->assertTrue($closedBefore === null || $closedBefore < $reading, "$id: closed_through before the call is NULL or below $reading");
+
+                    $this->readings = [$reading];
+                    $answer = app(CoverageKnownAt::class)->byPersonRefs($t, [PersonRef::fromString($who)], Instant::of($tau));
+
+                    $this->assertTrue($answer->isComplete(), "$id: complete at τ = $tau");
+                    $this->assertSame($reading, $answer->closedThroughMicros(), "$id: the routed boundary closed on $id's own database at $reading");
+                    [$item] = $answer->items();
+                    $this->assertSame($seq, $item->seq, "$id: $who at τ = $tau");
+                    $this->assertSame($term, self::inForceDates($item), "$id: $who's term at τ = $tau, from $id's own facts");
+
+                    [$closedAfter, $restAfter] = self::m1T8Clock($c, $id);
+                    $this->assertSame($reading, $closedAfter, "$id: closed_through advanced to exactly $reading");
+                    $this->assertSame($restBefore, $restAfter, "$id: no other column of the ledger clock changed");
+                }
+
+                $after = self::m1T8Digests($c);
+                foreach (self::M1_T8_UNCHANGED as $table) {
+                    $this->assertSame($before[$table], $after[$table], "$id: $table unchanged (count and digest) by C2 reads");
+                }
+            });
+        }
+    }
 }

@@ -10,7 +10,7 @@ One authoritative read: the organisation's members on a given day, with their st
 ## Slices
 | Slice | Content | Tier | GO |
 |---|---|---|---|
-| M-1 | MEM-12's approved tests-only slice (its plan Rev 2.4 §9, §11) | R0 | not given |
+| M-1 | MEM-12's approved tests-only slice (its plan Rev 2.4 §9, §11) | R0 | **given 2026-12-09; implemented on branch `membership/pbdigit445-m1-tests`; awaiting review and acceptance; not merged** |
 | K-4a.1 | the port, the adapter (`Infrastructure/Audience/MembershipCoverageAdapter.php`); `referencesCarried` in the port and all 7 implementers; the guard edits Q-A (b) and Q-B; the Q-3 listing | R2 | not given |
 | K-4a.2 | `Application/Published/MembersOfScopeAsAt`: the root check, `localDateAt(τ)`, chunking at one τ, refusals, propagation; the INV-K inventory; the S4 contract; PostgreSQL end to end with a pinned τ | R2 | not given |
 | K-4a.3 | guide 14, evidence, the five-context regression, close-out | R1/R2 | not given |

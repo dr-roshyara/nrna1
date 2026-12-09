@@ -1,0 +1,167 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <m1-worktree>/phpunit.membership-pg.xml
+
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD  63 / 816 (  7%)
+DDDDDDDDDD
+[S2-6c size bound] 200 items applied in one transaction in 2.248 s (budget 2.0 s)
+FDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 126 / 816 ( 15%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 189 / 816 ( 23%)
+DDDDDDDDDDDDoutcomes: {"appended:":192,"refused:admission_term_required":119,"refused:duplicate_fact_id":14,"refused:end_not_after_period_start":72,"refused:idempotency_key_conflict":28,"refused:member_not_found":167,"refused:overlapping_membership_periods":112,"refused:period_already_ended":32,"refused:period_not_found":14}
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+D-240 free races, the competing End's refusals: {"period_not_found":8}
+DD
+D-245 free races, the correction's refusals: {"superseded_scheduled_resignation_takes_effect_first":8}
+D
+MI-2 free races, winners: {"executed":8}
+DDDDDDDDDD 252 / 816 ( 30%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..DDDDDDDDDDDDDFDDDDFDDDDDDDDD 315 / 816 ( 38%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDFFFFDFDFDFDDDDDDDDDDDDDDDDDDDDD 378 / 816 ( 46%)
+DDFDDDDDDDDDDDDDDDDDDDDDDFFFFDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 441 / 816 ( 54%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 504 / 816 ( 61%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 567 / 816 ( 69%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 630 / 816 ( 77%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 693 / 816 ( 84%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD 756 / 816 ( 92%)
+DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD    816 / 816 (100%)
+
+Time: 15:35.796, Memory: 64.00 MB
+
+There were 15 failures:
+
+1) Tests\Feature\Contexts\Membership\Organisational\PostgresGroupSizeBoundTest::test_c3_a_group_at_the_bound_applies_within_the_budget_and_one_more_is_refused
+Failed asserting that 2.2478508949279785 is less than 2.0.
+
+<m1-worktree>/tests/Feature/Contexts/Membership/Organisational/PostgresGroupSizeBoundTest.php:85
+
+2) Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_t7_c2_is_complete_for_the_routed_organisation_inside_a_real_e2_job
+nothing written centrally for A
+Failed asserting that stdClass Object #12199 (
+    'x' => 1,
+) is null.
+
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:215
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:196
+
+3) Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_t12_the_bound_slice1_behaviours_on_a_real_organisation_database
+nothing written centrally for A
+Failed asserting that stdClass Object #78254 (
+    'x' => 1,
+) is null.
+
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:215
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:316
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:147
+<m1-worktree>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:299
+
+4) Tests\Feature\Contexts\Platform\OrganisationEntryHttpTest::test_t1_each_request_sees_only_the_selected_organisation_and_switching_the_id_is_refused
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryHttpTest.php:170
+
+5) Tests\Feature\Contexts\Platform\OrganisationEntryHttpTest::test_t15_a_selection_of_an_organisation_not_bound_to_the_account_is_refused
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryHttpTest.php:196
+
+6) Tests\Feature\Contexts\Platform\OrganisationEntryHttpTest::test_t15_a_binding_revoked_after_selection_refuses_the_next_request_and_clears_the_selection
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryHttpTest.php:206
+
+7) Tests\Feature\Contexts\Platform\OrganisationEntryHttpTest::test_t15_a_forged_session_value_is_refused
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryHttpTest.php:224
+
+8) Tests\Feature\Contexts\Platform\OrganisationEntryHttpTest::test_identity_unavailable_refuses_with_service_unavailable_and_keeps_the_selection
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryHttpTest.php:271
+
+9) Tests\Feature\Contexts\Platform\OrganisationEntryRealBindingsTest::test_t1_with_real_bindings_each_request_sees_only_the_selected_organisation
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryRealBindingsTest.php:199
+
+10) Tests\Feature\Contexts\Platform\OrganisationEntryRealBindingsTest::test_t15_with_real_bindings_another_accounts_selection_and_a_forged_value_are_refused
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationEntryRealBindingsTest.php:221
+
+11) Tests\Feature\Contexts\Platform\OrganisationOutboxRelayTest::test_t6_central_and_organisation_relays_never_see_each_others_events
+the central relay never delivered A's organisation event
+Failed asserting that actual size 2 matches expected size 1.
+
+<m1-worktree>/tests/Feature/Contexts/Platform/OrganisationOutboxRelayTest.php:418
+
+12) Tests\Feature\Contexts\Platform\OutageAndRecoveryTest::test_t11_with_the_registry_down_requests_and_jobs_are_refused_then_both_resume
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:164
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:197
+
+13) Tests\Feature\Contexts\Platform\OutageAndRecoveryTest::test_t11_one_organisation_database_down_refuses_it_only_and_it_resumes
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:164
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:218
+
+14) Tests\Feature\Contexts\Platform\OutageAndRecoveryTest::test_t11_a_raw_connection_refusal_during_entry_answers_service_unavailable_and_keeps_the_selection
+Expected response status code [204] but received 403.
+Failed asserting that 403 is identical to 204.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:164
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:241
+
+15) Tests\Feature\Contexts\Platform\OutageAndRecoveryTest::test_t18_with_the_cluster_unreachable_every_organisation_is_refused_then_all_resume_freshly
+Expected response status code [503] but received 403.
+Failed asserting that 403 is identical to 503.
+
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+<m1-worktree>/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+<m1-worktree>/tests/Feature/Contexts/Platform/OutageAndRecoveryTest.php:268
+
+FAILURES!
+Tests: 816, Assertions: 20283, Failures: 15, Deprecations: 1.

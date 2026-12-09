@@ -396,7 +396,7 @@ This records what EKS prepared and printed. It is not evidence that it was read,
 - [x] Rev 2.4 (this): M23R-1, M23R-2, option A (§24)
 - [x] The Principal: G-M1T6 (A), MP:35 and approval (D-491)
 - [ ] The Principal: §14 and approval
-- [ ] M-1: **not authorised**; waits for S-5 and its own go
+- [x] M-1: S-5 completed (D-531, D-532); story PBDIGIT-445 (D-536); **the Principal's GO (2026-12-09)**; implemented test-first on branch `membership/pbdigit445-m1-tests`: M1-T4, M1-T8, and the planted faults against B0 T-4 (`:653`), M1-T6 (`:660`), B0 T-5 (`:692`) and M1-T8 (`:786`), each RED at its named assertion and restored with equal SHA-256; evidence `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`; guide 48. **Awaiting the independent review and the Principal's acceptance**
 
 ## 19. Next actions
 1. **No further review of Rev 2.4** (D-491). M-1 starts only after S-5 Steps 5–9 are completed and accepted, under a new story and its own go; its RED run verifies the planted-fault mechanics (S-6); the report is saved, not committed.

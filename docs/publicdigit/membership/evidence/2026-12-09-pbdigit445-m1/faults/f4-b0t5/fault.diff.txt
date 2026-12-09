@@ -1,0 +1,16 @@
+diff --git a/app/Contexts/Membership/Infrastructure/Organisational/RegistryRoutedLedgerSource.php b/app/Contexts/Membership/Infrastructure/Organisational/RegistryRoutedLedgerSource.php
+index e00e51329..c466f405c 100644
+--- a/app/Contexts/Membership/Infrastructure/Organisational/RegistryRoutedLedgerSource.php
++++ b/app/Contexts/Membership/Infrastructure/Organisational/RegistryRoutedLedgerSource.php
+@@ -22,6 +22,10 @@ final class RegistryRoutedLedgerSource implements MembershipSourceOfTruthPort
+ 
+     public function isLedger(TenantId $organisation): bool
+     {
+-        return $this->routed->isRegistryRouted($organisation);
++        try {   // M-1 PLANTED FAULT (B0 T-5): a registry error read as "not a ledger"; never committed
++            return $this->routed->isRegistryRouted($organisation);
++        } catch (\Throwable) {
++            return false;
++        }
+     }
+ }

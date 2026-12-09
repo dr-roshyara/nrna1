@@ -1,0 +1,12 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <fault-worktree:f2-b0t4>/phpunit.membership-pg.xml
+
+D                                                                   1 / 1 (100%)
+
+Time: 00:16.632, Memory: 24.00 MB
+
+OK, but there were issues!
+Tests: 1, Assertions: 12, Deprecations: 1.

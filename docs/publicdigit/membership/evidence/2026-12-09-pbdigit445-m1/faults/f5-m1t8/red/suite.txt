@@ -1,0 +1,30 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <fault-worktree:f5-m1t8>/phpunit.membership-pg.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:09.701, Memory: 24.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\Contexts\Platform\MembershipThroughRoutingTest::test_m1_t8_a_routed_c2_read_changes_no_membership_fact_and_only_advances_closed_through
+0b9e7a52-6c1d-4f7e-9a3b-2d5c8e1f4a60: org_membership_facts unchanged (count and digest) by C2 reads
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 1,
+-    1 => '7c5cd9d73c797fb3ad4a4306cf163eb6',
++    1 => '0dc3ee8246cad96ec07cb4625d389fc6',
+ ]
+
+<fault-worktree:f5-m1t8>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:786
+<fault-worktree:f5-m1t8>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:147
+<fault-worktree:f5-m1t8>/tests/Feature/Contexts/Platform/MembershipThroughRoutingTest.php:759
+
+FAILURES!
+Tests: 1, Assertions: 33, Failures: 1, Deprecations: 1.

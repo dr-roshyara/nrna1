@@ -243,10 +243,11 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] Rev 2.2 (this): the re-check's wording fixes
 - [x] The Principal: all §6 answers as recommended; **plan APPROVED (D-536)**
 - [x] PBDIGIT-445 created; the PBDIGIT-403 note; the status records updated
-- [ ] M-1 → K-4a.1 → K-4a.2 → K-4a.3, each with its own GO
+- [x] **M-1:** the Principal's GO (2026-12-09); implemented test-first on branch `membership/pbdigit445-m1-tests` (worktree `../nrna1-pbdigit445-m1`, base `d1726a8da`); five planted faults RED at their named assertions; evidence `docs/publicdigit/membership/evidence/2026-12-09-pbdigit445-m1/`; guide `developer_guide/membership/48_…`. **Awaiting the independent review and the Principal's acceptance; not merged** (a local merge needs its own GO)
+- [ ] K-4a.1 → K-4a.2 → K-4a.3, each with its own GO
 
 ## 12. Next actions
-1. **The Principal:** the GO, or not, for slice **M-1** (MEM-12's tests only, R0).
+1. ~~The Principal: the GO for M-1~~ (given 2026-12-09). **Now:** the independent review of M-1, then the Principal's acceptance decision, then a separate GO for the local merge. K-4a.1 needs its own GO.
 
 ## 13. Traceability
 D-533, D-534, D-535; D-491; D-490; D-354; D-210, D-215 (M-TDD-01 rev 4; the blueprint); D-161, D-168; D-103; D-114, D-344; D-367 (K-7, not K-4); D-368; D-384, D-390, D-442; D-495; D-75, D-392 (10); EKS-127. The MEM-12 plan Rev 2.4. Reviews `5919b880f`, `65fb0abdc`.

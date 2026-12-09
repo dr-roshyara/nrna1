@@ -1,0 +1,13 @@
+diff --git a/app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtAnswer.php b/app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtAnswer.php
+index 841d9d060..8ea6b848e 100644
+--- a/app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtAnswer.php
++++ b/app/Contexts/Membership/Application/Organisational/PublishedLanguage/CoverageKnownAtAnswer.php
+@@ -34,7 +34,7 @@ final readonly class CoverageKnownAtAnswer
+     public function items(): array
+     {
+         if ($this->refusal !== null) {
+-            throw new \LogicException('A refused C2 answer has no items; a refusal is never "not a member".');
++            return [];   // M-1 PLANTED FAULT (M1-T4): a refusal read as "no members"; never committed
+         }
+ 
+         return $this->items;
