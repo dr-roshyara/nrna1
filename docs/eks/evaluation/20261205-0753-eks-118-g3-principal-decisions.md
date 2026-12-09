@@ -129,3 +129,7 @@ Given in the EKS session by the Principal: "Confirm EKS-124; accept and record; 
    - briefing `--path` targets that do not exist at the pinned tree;
    - Organisation package drift (code cites D-499, which the package lacks);
    - the "D-474 clarification 3" citation does not resolve.
+6. **Addendum (same day, Principal Reviewer ruling, `docs/eks/evaluation/20261209-0754-eks-127-principal-reviewer-ruling.md`):**
+   - **Placement:** the use of `docs/eks/evaluation/` rests on the narrow G-3 Q-7 interim ruling (§7), treating EKS-127 as a continuation of the EKS-118 G-3 value pilot. `php scripts/doc-placement.php --scope=cross-product --maturity=research` still returns PENDING (ADR:OQ-2). This record does **not** resolve ADR:OQ-2 and does not set a general cross-product research placement rule.
+   - **Numbering:** §12 uses the existing structure of this decision record. EKS-127 identifies the investigation; §12 records the decisions. No new EKS decision-numbering scheme is created.
+   - **Hashes:** the four records' bodies were verified byte-identical to their sources (sha256 in each header; independent review `9479fe2c54e5465714ec17fc4abb2daa3c551afd974d41262dafcdef95e12aee`). The Principal Reviewer texts record holds six texts, a superset of the three the ruling names.
