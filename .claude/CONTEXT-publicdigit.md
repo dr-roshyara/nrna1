@@ -37,7 +37,10 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.1 merged locally into `election-flow-updated` (D-541); verified; no push**
+## 📍 UPDATE (2026-12-09, latest, Session A): **GO for K-4a.2 (D-542)**
+- D-542: GO for K-4a.2 (R2), with `Published/MemberOfScope.php` and `Published/ScopeInterval.php` added to §8. Dedicated worktree; test-first; stop on any integrity failure. Next free decision: D-543.
+
+## 📍 UPDATE (2026-12-09, Session A): **K-4a.1 merged locally into `election-flow-updated` (D-541); verified; no push**
 - Guarded fast-forward `38e7f7c41` → `e66666c76`; the 84 uncommitted main-tree entries identical; the AUTO-STATUS block preserved. Verification: no new failures beyond the known pre-existing set.
 - **Next, the Principal:** the GO, or not, for **K-4a.2** (`MembersOfScopeAsAt`, the INV-K inventory, the S4 contract, the PostgreSQL end-to-end test). Next free decision: D-542.
 
