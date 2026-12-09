@@ -453,7 +453,7 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
 
         $result = $this->execute($package);
 
-        $this->assertSame(['executed', RunState::Completed], [$result->outcome, $result->state], 'the run completes (it failed own-store-failure before R5X-5)');
+        $this->assertSame(['executed', RunState::Completed], [$result->outcome, $result->state], 'the run completes (that it failed own-store-failure before R5X-5 is inferred from the CHECK, not planted here; D-529 R8-5)');
         $stored = $this->db(self::A)->selectOne('SELECT result, reason FROM org_import_row_results WHERE package = ? AND row_id = ?', [$package, 'r-001']);
         $this->assertSame(['changed-since-attestation', 'invalid-shape-start-date'], [$stored?->result, $stored?->reason]);
         $this->assertSame(0, $this->rowsIn('org_import_row_intents WHERE package = ?', [$package]), 'the row was not executed');

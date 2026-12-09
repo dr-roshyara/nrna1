@@ -271,15 +271,17 @@ Close Step 8:
 - plant every parent §8 fault that had no planting record, and Step 7's own faults;
 - write one mapped reason through the real results CHECK on PostgreSQL (R82-6);
 - run the regression across five contexts;
-- map the parent §6.6 and §8 to their proofs (the Step 9 readiness matrix, evidence 53).
+- map the parent §6.6 and §8 to their proofs (the Step 9 readiness matrix, evidence 54).
 
 No production file changed.
+
+**Not in the full isolated suite (D-529 R8-1):** `phpunit.membership-pg.xml` lists only `Membership/Organisational`, `Platform`, `Identity`, `ReferenceGeography` and `Governance/Organisational`. Organisation's PostgreSQL tests run only when the directory is named explicitly: `bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation`.
 
 ## What was added
 | Where | What |
 |---|---|
 | `ImportRecoveryPostgresTest::test_a_shape_refusal_at_re_validation_is_stored_through_the_real_check_with_the_mapped_reason_r82_6` | A coherent snapshot declaring an invalid-shape row Importable (`ImportStore::save` checks coherence, not validation) is executed end to end. The row is stored `changed-since-attestation` / `invalid-shape-start-date` through `org_import_row_results_reason`, and the run completes |
-| `RecordPersonHandlerTest::test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged` (D-528) | A replay with another contact (same key; same import origin) answers `already-recorded`, and leaves the contact, its source and the version unchanged. It kills F83-P1, which survived every Organisation test before |
+| `RecordPersonHandlerTest::test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged` (D-528; 8.3b, D-529 R8-2) | A replay with another contact (same key; same import origin; a first record WITH and WITHOUT a contact) answers `already-recorded`, and leaves the contact, its source and the version unchanged. It kills F83-P1, which survived every Organisation test before, and R8-F4 ("write it only if none is stored") |
 
 ## How the faults were planted
 - **Unit:** scratch copies of the production class, loaded first through a scratch bootstrap (`<?php $l = require '<worktree>/vendor/autoload.php'; require '<scratch>/<Class>.php';`). The scratch file name must equal the class name.
@@ -299,4 +301,4 @@ No production file changed.
 See evidence 53 §C–§E for every command, count and hash.
 
 ## Traceability (part 8)
-Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; evidence 53; PBDIGIT-433.
+Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; D-529 (8.3b); evidence 53, 54, 55; PBDIGIT-433.

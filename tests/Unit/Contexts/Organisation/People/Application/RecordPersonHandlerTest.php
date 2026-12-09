@@ -61,11 +61,16 @@ final class RecordPersonHandlerTest extends PeopleTestCase
         self::assertSame(1, $this->repository->count());
     }
 
-    /** @return iterable<string, array{0: string}> D-528: the two ways a replay finds the existing record */
+    /**
+     * @return iterable<string, array{0: string, 1: ?string}> D-528: the two ways a replay finds the existing record; D-529
+     * R8-2: and a first record WITHOUT a contact, so "write it only if none is stored" is caught too
+     */
     public static function replays(): iterable
     {
-        yield 'the same recording key' => ['key-1'];
-        yield 'the same import origin under another key' => ['key-2'];
+        yield 'the same recording key' => ['key-1', 'ada@example.test'];
+        yield 'the same import origin under another key' => ['key-2', 'ada@example.test'];
+        yield 'the same recording key, no contact stored' => ['key-1', null];
+        yield 'the same import origin under another key, no contact stored' => ['key-2', null];
     }
 
     /**
@@ -74,9 +79,9 @@ final class RecordPersonHandlerTest extends PeopleTestCase
      * version stay as they were. Changing a contact is `SetContactEmail`'s job, never `RecordPerson`'s.
      */
     #[\PHPUnit\Framework\Attributes\DataProvider('replays')]
-    public function test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged(string $key): void
+    public function test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged(string $key, ?string $firstContact): void
     {
-        $first = $this->recordPerson('key-1', contact: 'ada@example.test');
+        $first = $this->recordPerson('key-1', contact: $firstContact);
         $entry = PersonEntry::fromString((string) $first->entry);
         $before = $this->repository->find(self::t(), $entry)?->version;
 
@@ -84,7 +89,7 @@ final class RecordPersonHandlerTest extends PeopleTestCase
 
         self::assertSame([O::AlreadyRecorded, $first->entry], [$again->outcome, $again->entry]);
         $stored = $this->repository->find(self::t(), $entry);
-        self::assertSame(['ada@example.test', 'record-person', $before],
+        self::assertSame([$firstContact, $firstContact === null ? null : 'record-person', $before],
             [$stored?->record->contactEmail()?->value(), $stored?->record->contactSource()?->value, $stored?->version]);
     }
 
