@@ -1,6 +1,6 @@
-# In-force members: Organisation's K-4 root audience, plus MEM-12 M-1 (EP-01 plan, Rev 2.1)
+# In-force members: Organisation's K-4 root audience, plus MEM-12 M-1 (EP-01 plan, Rev 2.2)
 
-- **Status:** **DRAFT Rev 2.1, awaiting the briefest independent re-check (D-535), then the Principal's decisions and approval.** No implementation is authorised.
+- **Status:** **DRAFT Rev 2.2, awaiting the Principal's decisions and approval.** The re-check of Rev 2.1 was VERIFIED WITH OBSERVATIONS (`3e2a30843`). Rev 2.2 applies its one-line wording fixes (O-1, O-2, O-3 and its observations); no direction changes. No implementation is authorised.
 - **Authority:** D-533 (GO to plan), D-534 (Rev 2), D-535 (Rev 2.1).
 - **Owner:** Session A.
 - **Story:** PBDIGIT-445 (proposed; created only on approval).
@@ -12,7 +12,8 @@ Engineering briefing: skipped — EKS-85 suspended for Session A (EKS-127 / G-3 
 |---|---|---|
 | 1 | 2026-12-09 | First draft (`07d063839`). Review: **REVISE, text only** (`5919b880f`) |
 | 2 | 2026-12-09 | Answers P445-1 … P445-19 (`a9eced7b3`). Short check: **NOT VERIFIED** (`65fb0abdc`, `docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-in-force-members-plan-rev2-short-check.md`) |
-| 2.1 | 2026-12-09 | Answers the short check (§16):<br>• **Q-C now follows the accepted M-TDD-01 rev 4: filter by coverage on the organisation-local date of τ**; Rev 2's "no filter" was wrong;<br>• every implementer found by grep;<br>• the full preservation search;<br>• C2's real refusals mapped; the propagation rules stated;<br>• the area placement convention;<br>• Q-A's shortfall against MEM-12 :198 offered as an explicit choice;<br>• fully qualified Q-3 names;<br>• the full §8 list |
+| 2.1 | 2026-12-09 | Answers the short check (§16):<br>• **Q-C now follows the accepted M-TDD-01 rev 4: filter by coverage on the organisation-local date of τ**; Rev 2's "no filter" was wrong;<br>• every implementer found by grep;<br>• the full preservation search;<br>• C2's real refusals mapped; the propagation rules stated;<br>• the area placement convention;<br>• Q-A's shortfall against MEM-12 :198 offered as an explicit choice;<br>• fully qualified Q-3 names;<br>• the full §8 list.<br>Re-check: **VERIFIED WITH OBSERVATIONS** (`3e2a30843`) |
+| 2.2 | 2026-12-09 | The re-check's wording fixes:<br>• **O-1:** INV-K detection rules stated; `RoutedMemberRepository` and `MembershipServiceProvider` pinned;<br>• **O-2:** §9 names the Q-3 listing and the two new guard tests;<br>• **O-3:** no runtime count of records without R (the tests assert it);<br>• `[from, to)` semantics stated; the tests "ended → excluded" and "suspended → included" added; "everything else propagates"; the `PersonRecordIntegrityFailure` entry dropped (write-only);<br>• Q-A (b) completed by A-3; the test placement follows the Calendar precedent |
 
 ## 1. Objective (business)
 The organisation must be able to say **who its members are at a stated moment, and in what standing**, through one authoritative read. That read is the only audience source for:
@@ -115,9 +116,9 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 **The query, `MembersOfScopeAsAt(TenantId organisation, string unitId, int τMicros)`:**
 1. `unitId` ≠ `RootUnitIdentity::rootUnitId(organisation)` → refused `unit-not-supported`.
 2. `d = OrganisationCalendarQuery::localDateAt(organisation, τ)`. A calendar refusal → refused, with that reason (`calendar-not-established`, `calendar-before-calendar`, `calendar-unavailable`).
-3. **Keys:** `PersonRecordRepository::referencesCarried(organisation)`, which lists every R. The count of records without R goes to **evidence and logs only**.
+3. **Keys:** `PersonRecordRepository::referencesCarried(organisation)`, which lists every R. **No runtime count** of records without R is kept: Application may not log (A-2), and the published answer must not expose it. The tests assert the count instead (Rev 2.2, O-3).
 4. **Standing:** `MembershipCoveragePort::byPersonRefs(organisation, refs, τ)`, in chunks of ≤ 1,000, **all at the same τ**, with **no enclosing transaction**. Any refused chunk refuses the whole answer.
-5. **Member of the scope (M-TDD-01 :49, :147, :149):** a person whose **coverage contains d**. Their coverage, in-force and suspended intervals are returned **raw, exactly as C2 states them**.
+5. **Member of the scope (M-TDD-01 :49, :147, :149):** a person whose **coverage contains d**. `CoverageInterval` is **half-open `[from, to)`** ('YYYY-MM-DD'; `to = null` = open-ended; `CoverageInterval.php`:8), so d is contained iff `from ≤ d` and (`to = null` or `d < to`). Their coverage, in-force and suspended intervals are returned **raw, exactly as C2 states them**.
    - Lapsed and suspended members **are included** (inside coverage; :205).
    - Ended members, and R without a membership, are **not**.
 6. **The answer:**
@@ -131,7 +132,7 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
      - `person-store-unavailable`.
 
    **No refusal is ever an empty list.**
-7. **Propagated, not converted** (like `OrganisationCalendarQuery`, I-6): `NotTheRoutedOrganisation`; `PersonRecordIntegrityFailure`; Membership's `LedgerCloseInsideTransactionRefused`. Application catches no Platform or Membership Infrastructure type.
+7. **Everything else propagates, not converted** (like `OrganisationCalendarQuery`, I-6). This includes `NotTheRoutedOrganisation`, Membership's `LedgerCloseInsideTransactionRefused`, `ScheduledExecutionFailed` (`LedgerClockCloser.php`:73), `StoredMemberLogInvalid` and raw database errors. Application catches no Platform or Membership Infrastructure type.
 8. **Routed only:** the legacy central `org_memberships` is never read.
 
 **The adapter:**
@@ -142,18 +143,18 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 
 **INV-K evidence (`tests/Architecture/OrganisationMembershipInventoryTest.php`; MEM-12 :183, :187). Each rule is pinned to today's exact set, and a change fails the test:**
 - **Creation:**
-  - (i) the files calling `->create(` on a `MemberRepositoryPort` = {`AdmitMemberHandler.php`, `RecordAttestedMembershipHandler.php`} (`RoutedMemberRepository.php` delegates);
-  - (ii) the callers of those two handlers = {the S-5 recorder} and {none};
+  - (i) **detection rule:** files in `app/` that name `MemberRepositoryPort` **and** contain `->create(`. Pinned set = {`AdmitMemberHandler.php`, `RecordAttestedMembershipHandler.php`, `RoutedMemberRepository.php`} (the third delegates, :50);
+  - (ii) **detection rule:** files in `app/` that name `RecordAttestedMembershipHandler` or `AdmitMemberHandler`, other than their own files. Pinned set = {`Infrastructure/Import/MembershipAttestedMembershipRecorder.php`, `MembershipServiceProvider.php` (a binding, :143; as allowlisted in `MembershipAttestedRecordingCallerTest.php`:18–24)};
   - (iii) **every file naming `org_memberships`** = the 13 listed in §2. The detection rule is "names the table", not "writes it": simpler and static.
 - **Preservation:**
   - (iv) files naming `org_person_records` = {its migration, `PostgresPersonRecordRepository.php`};
-  - (v) the methods of `PersonRecord` and `PersonRecordRepository` = today's set, with none matching `/delete|erase|forget|merge|detach|anonymi[sz]e|remove/i`;
+  - (v) the methods of `PersonRecord` and `PersonRecordRepository` = today's set, **plus `referencesCarried` after K-4a.1**, with none matching `/delete|erase|forget|merge|detach|anonymi[sz]e|remove/i`;
   - (vi) the triggers (R unique; no delete; no truncate; R set once) present in the migration;
-  - (vii) `attachPersonRef`'s "set once" asserted by the existing People tests (cited).
+  - (vii) `attachPersonRef`'s "set once" asserted by the existing `tests/Unit/Contexts/Organisation/People/Domain/PersonRecordTest.php` (cited).
 - **Order ("R first"):** not provable by inventory; it rests on S-5's tests (cited).
 - **Known limits** (stated in the guide): a handler named in a string; ops SQL; a migration that drops or bypasses the triggers; a non-routed binding.
 
-**The S4 succession contract:** `tests/Unit/Contexts/Organisation/Published/MembersOfScopeAsAtContract.php` (an abstract test case) that S4-f must also extend. On approval it is noted in PBDIGIT-403 (precedent D-280, `InterimRootUnitsAsAt`).
+**The S4 succession contract:** `tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php` (an abstract test case) that S4-f must also extend. On approval it is noted in PBDIGIT-403 (precedent D-280, `InterimRootUnitsAsAt`).
 
 ## 6. Decisions for the Principal
 | # | Question | Recommendation |
@@ -161,7 +162,7 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 | **Q-1** | Keys from Organisation person records carrying R (a), or a Change Request to C2 (b)? | **(a)**, with §5's INV-K evidence |
 | **Q-2** | **Confirm** K-4a as D-354's interim root audience now, as story PBDIGIT-445; the master-plan row "K-4a"; the S-7 dependency row and the PBDIGIT-403 note updated | **Confirm** |
 | **Q-3** | Publish exactly these for the adapter:<br>• `App\Contexts\Membership\Application\Organisational\CoverageKnownAt`;<br>• `…\Application\Organisational\PublishedLanguage\CoverageKnownAtAnswer`, `CoverageKnownAtItem`, `CoverageInterval`, `CoverageKnownAtRefusal`;<br>• `App\Contexts\Membership\Domain\Organisational\PersonRef`, `…\Domain\Organisational\Instant` | **Approve.** It goes beyond MEM-12 :198's wording ("C2's published types and the `CoverageKnownAt` service"), because C2's signature needs the two Domain types; precedent `AttestedCitation` |
-| **Q-A** | The adapter's access: an exact-file allowlist entry for `app/Contexts/Organisation/Infrastructure/Audience/MembershipCoverageAdapter.php` in `MembershipLedgerIsolationTest`. **This exempts the whole file, which falls short of your least-privilege decision (MEM-12 :198: a reference to `org_membership_*` in the adapter "must still fail").** (a) accept the shortfall explicitly until PBDIGIT-398; (b) the allowlist **plus** a narrow test that fails if the adapter names any `org_membership` string | **(b):** small, and it meets MEM-12 :198 |
+| **Q-A** | The adapter's access: an exact-file allowlist entry for `app/Contexts/Organisation/Infrastructure/Audience/MembershipCoverageAdapter.php` in `MembershipLedgerIsolationTest`. **This exempts the whole file, which falls short of your least-privilege decision (MEM-12 :198: a reference to `org_membership_*` in the adapter "must still fail").** (a) accept the shortfall explicitly until PBDIGIT-398; (b) the allowlist **plus** a narrow test that fails if the adapter names any `org_membership` string | **(b):** small. With the A-3 ratchet (`ArchitectureRatchet.php`:201), which fails on any other `Membership…Organisational` type, it fully meets both halves of MEM-12 :198 |
 | **Q-B** | Decide that a **listing of R** (`referencesCarried`) is **not a matching mechanism** under D-75 / D-392 (10); extend the pinned method list | **Approve.** It finds no one by name or contact; the regex still applies |
 | **Q-C** | Scope membership on the organisation-local date of τ | **Coverage contains `d = localDateAt(τ)`**, as decided by M-TDD-01 rev 4 (:49, :147, :149). This is a confirmation of an accepted design, not a new decision. Lapsed and suspended members stay included |
 | **Q-5** | `MembersOfScopeAsAt` only now | **Yes** |
@@ -174,7 +175,7 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 |---|---|---|
 | **M-1** | MEM-12's approved tests (its plan §9, §11) | R0 |
 | **K-4a.1** | the port and the adapter (the identity Instant, the refusal mapping, the `org_membership` string ban if Q-A (b)); `referencesCarried` in the port and **all 7 implementers**; the two guard edits (Q-A, Q-B); the C2 listing (Q-3) | R2 |
-| **K-4a.2** | `MembersOfScopeAsAt`: root check; calendar date; chunking at one τ; every refusal; no empty-on-refusal; propagation. The INV-K inventory test; the contract test. PostgreSQL end to end over the S-5 synthetic import, with a **pinned τ** and asserted intervals:<br>• Ada a member, in force;<br>• Bea a member until her coverage ends (lapsed within it);<br>• a termless row covered, not in force (D-390) | R2 |
+| **K-4a.2** | `MembersOfScopeAsAt`: root check; calendar date; chunking at one τ; every refusal; no empty-on-refusal; propagation. The INV-K inventory test; the contract test. PostgreSQL end to end over the S-5 synthetic import, with a **pinned τ** and asserted intervals:<br>• Ada a member, in force;<br>• Bea a member until her coverage ends (lapsed within it);<br>• a termless row covered, not in force (D-390);<br>• **an ended membership excluded** (d ≥ `to`; the boundary day itself excluded);<br>• **a suspended member included** | R2 |
 | **K-4a.3** | guide 14 and the index, evidence, the five-context regression (unit; Organisation PostgreSQL explicitly; the full suite; Architecture), close-out, the records | R1/R2 |
 
 ## 8. Risk tier (EKS-77; reclassified 2026-12-09 on the full list)
@@ -198,9 +199,9 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - `tests/Architecture/baselines/published-language.json`;
 - `tests/Architecture/OrganisationAudienceAdapterTest.php` (new; the `org_membership` string ban, if Q-A (b)).
 
-**Tests (R0):**
-- `tests/Unit/Contexts/Organisation/Published/MembersOfScopeAsAtTest.php`;
-- `…/Published/MembersOfScopeAsAtContract.php`;
+**Tests (R0; placed per the Calendar precedent `tests/Unit/Contexts/Organisation/Calendar/Published/`):**
+- `tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php`;
+- `…/Audience/Published/MembersOfScopeAsAtContract.php`;
 - `tests/Unit/Contexts/Organisation/Audience/MembershipCoverageAdapterTest.php`;
 - `tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php`;
 - the 5 test implementers in §2.
@@ -219,7 +220,11 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - The INV-K inventory finds anything outside the pinned sets: stop; Q-1 is re-opened.
 - A termless row tests as in force: stop (D-390).
 - Communication or Deliberation → Membership: stop (D-210).
-- Any guard edit beyond Q-A and Q-B: stop.
+- Any guard edit beyond these: stop.
+  - **Q-A:** the allowlist entry.
+  - **Q-B:** the pinned method list.
+  - **Q-3:** the `published-language.json` entries.
+  - **The two new guard tests:** `OrganisationMembershipInventoryTest` and `OrganisationAudienceAdapterTest`.
 - Any file outside §8 is needed: stop; reclassify; return to the Principal.
 
 ## 10. Risks
@@ -234,15 +239,14 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 ## 11. Task checklist and Progress
 - [x] D-533; discovery; Rev 1 (`07d063839`); review REVISE (`5919b880f`); D-534
 - [x] Rev 2 (`a9eced7b3`); short check NOT VERIFIED (`65fb0abdc`); D-535
-- [x] Rev 2.1 (this)
-- [ ] The briefest independent re-check of Rev 2.1
+- [x] Rev 2.1 (`c21e9ee83`); re-check VERIFIED WITH OBSERVATIONS (`3e2a30843`)
+- [x] Rev 2.2 (this): the re-check's wording fixes
 - [ ] The Principal: Q-1, Q-2, Q-3, Q-A, Q-B, Q-C, Q-5, Q-6, Q-8, and approval
 - [ ] PBDIGIT-445 created; the records updated
 - [ ] M-1 → K-4a.1 → K-4a.2 → K-4a.3, each with its own GO
 
 ## 12. Next actions
-1. Session A commissions the briefest re-check.
-2. The Principal decides §6, and approves or returns the plan.
+1. **The Principal** decides §6, and approves or returns the plan.
 
 ## 13. Traceability
 D-533, D-534, D-535; D-491; D-490; D-354; D-210, D-215 (M-TDD-01 rev 4; the blueprint); D-161, D-168; D-103; D-114, D-344; D-367 (K-7, not K-4); D-368; D-384, D-390, D-442; D-495; D-75, D-392 (10); EKS-127. The MEM-12 plan Rev 2.4. Reviews `5919b880f`, `65fb0abdc`.
