@@ -32,7 +32,17 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 
 **Current position:** D-491 recorded (Step 5 plan Rev 1.4.1 and MEM-12 plan Rev 2.4 approved; slice 5.1 ONLY authorised). **Slice 5.1 implemented test-first** (worktree `249dc48c1`, evidence 28); **accepted with conditions (D-492)**; the follow-up (`8f6307b8d`, evidence 29) independently verified; **the recorder-fingerprint reading ratified and slice 5.1 CLOSED (D-493)**. **Slice 5.2 (recorder adapter) implemented test-first** (D-494, D-495; worktree `f7890b8ac`, evidence 30); review ACCEPT; **slice 5.2 CLOSED (D-497)**. Slice 5.3 prepared (D-498), authorised (D-500), implemented (`fb9854db1`, evidence 31), reviewed (ACCEPT WITH CONDITIONS) and **accepted with conditions C1–C3 (D-501)**; the follow-up is done (`4464c1678`, evidence 32) and awaits its short verification.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 slice 8.2 CLOSED (D-526); slice 8.3 not authorised**
+## 📍 UPDATE (2026-12-09, latest, Session A): **S-5 slice 8.3 done (D-527, D-528); Step 8 awaiting review**
+- **D-527 GO; slice 8.3** (`1ba88c425`, evidence 53, 54):
+  - R82-6: a PostgreSQL write of a mapped reason through the real CHECK;
+  - 11 faults planted, all killed;
+  - five-context regression identical to the baselines (full PG suite 815/15 = PBDIGIT-432 test by test);
+  - the Step 9 readiness matrix: 71 covered, 15 with deviation, 1 GAP (PBDIGIT-444).
+- **D-528:** F83-P1 ("a contact written on an existing record") survived every Organisation test. Stop-and-report → a new S-3 People test now kills it.
+- **Observation:** R5X-5's shape case is unreachable through the submission handler (reachable through the store port only).
+- **Next:** the independent review of Step 8, then of Steps 6–8. Next free decision: D-529.
+
+## 📍 UPDATE (2026-12-09, Session A): **S-5 slice 8.2 CLOSED (D-526); slice 8.3 not authorised**
 - **8.2 review:** ACCEPT WITH CONDITIONS (`2c013365f`); the production fix is sound.
 - **D-526, fix-up 8.2b** (`626033fb7`, evidence 52):
   - the two spellings in the report recorded;
