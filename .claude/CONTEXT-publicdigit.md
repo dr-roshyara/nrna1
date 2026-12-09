@@ -37,7 +37,12 @@ Log new PublicDigit-specific engineering entries here going forward. -->
 - **Independent review of every plan before implementation remains mandatory**, as do every GO, test-first, slice review, acceptance, scope and production gate. Nothing else changes.
 - Sources: `.claude/CLAUDE.md` EKS-85 item 5; `docs/eks/evaluation/20261205-0753-eks-118-g3-principal-decisions.md` §12. Do not interrupt a running review or harness for this.
 
-## 📍 UPDATE (2026-12-09, latest, Session A): **GO for K-4a.2 (D-542)**
+## 📍 UPDATE (2026-12-09, latest, Session A): **K-4a.2 implemented (test-first) on branch `organisation/pbdigit445-k4a2`; awaiting review; not merged**
+- `MembersOfScopeAsAt` (root; d = local date of τ; chunks at one τ; smallest boundary; closed refusals; propagation) with `MembersOfScopeAnswer`, `MembersOfScopeRefusal`, `MemberOfScope`, `ScopeInterval`; the INV-K inventory test; the S4 contract; the PostgreSQL end-to-end test (S-5 import + real End and Suspend; pinned τ).
+- Planted faults: 6 on the query, 6 on INV-K, each caught. Regression with no new failures beyond the known pre-existing set. Guide 14 part 2.
+- **Next:** the independent review, then the Principal's decision; merging and K-4a.3 each need their own GO. Next free decision: D-543.
+
+## 📍 UPDATE (2026-12-09, Session A): **GO for K-4a.2 (D-542)**
 - D-542: GO for K-4a.2 (R2), with `Published/MemberOfScope.php` and `Published/ScopeInterval.php` added to §8. Dedicated worktree; test-first; stop on any integrity failure. Next free decision: D-543.
 
 ## 📍 UPDATE (2026-12-09, Session A): **K-4a.1 merged locally into `election-flow-updated` (D-541); verified; no push**

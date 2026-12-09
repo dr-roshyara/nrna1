@@ -1,4 +1,6 @@
-# 14. K-4a: the organisation's members on a given day (interim root audience). Part 1: the read boundary to Membership (K-4a.1)
+# 14. K-4a: the organisation's members on a given day (interim root audience)
+
+> **Part 1** (K-4a.1): the read boundary to Membership. **Part 2** (K-4a.2, below): `MembersOfScopeAsAt`, the INV-K inventory, the S4 succession contract.
 
 **Story:** PBDIGIT-445 · **Status:** Part 1 = slice **K-4a.1**, implemented test-first on branch `organisation/pbdigit445-k4a1` (worktree `../nrna1-pbdigit445-k4a1`, base `38e7f7c41`) under the Principal's GO (D-539). Independent review **ACCEPT WITH CONDITIONS** (`docs/publicdigit/architecture/reviews/2026-12-09-pbdigit445-k4a1-independent-review.md`); this guide corrected for K41R-1 and K41R-2 in fix-up K-4a.1b; **K-4a.1 accepted for development and test (D-540); not merged.** Part 1 is written now under the standing developer-guide Definition of Done, not as K-4a.3's work (K41R-8). Parts 2 (K-4a.2: `MembersOfScopeAsAt`, the INV-K inventory, the S4 contract) and 3 (K-4a.3: close-out) follow, each with its own GO. · **Plan:** `docs/plans/20261209-0832-in-force-members-k4-root-audience-plan.md` Rev 2.2 (D-536), path list amended by D-539. · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a1/`.
 
@@ -84,3 +86,79 @@ MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:
 - **Known limits of K-4a.1 (D-540):** the adapter's two fail-closed checks (item count; per-position reference) are not exercised by a test — the real C2 always answers one item per key, in order (K41R-5); `MembershipCoverageReading::refused()` does not enforce that only BoundaryNotClosed carries `closedThrough` (K41R-6); the in-memory double's `referencesCarried` order is untested (K41R-7). K-4a.2 should pin K41R-5 and K41R-7.
 
 **Traceability:** PBDIGIT-445 · plan Rev 2.2 §5, §6 (Q-1, Q-3, Q-A (b), Q-B), §7 K-4a.1, §8 (amended by D-539) · D-536, D-539, D-210, D-103, D-75, D-392 (10), D-354 · M-TDD-01 rev 4 :49, :147, :205 · MEM-12 :198.
+
+
+---
+
+# Part 2 (K-4a.2): `MembersOfScopeAsAt` — the audience itself
+
+**Status:** slice **K-4a.2**, implemented test-first on branch `organisation/pbdigit445-k4a2` (worktree `../nrna1-pbdigit445-k4a2`, base `7362e9470`) under the Principal's GO (D-542; two published types added to the path list). **Awaiting the independent review and the Principal's decision; not merged.** · **Evidence:** `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`.
+
+## Purpose
+The one authoritative audience for Newsletter R1 and the root Forum: **"who are this organisation's members on the organisation-local date of τ, and what is their standing?"** K-4a answers it for the **root** (D-354's interim form); S4 will answer it for every unit.
+
+## Where it fits
+| Layer | Element | Role |
+|---|---|---|
+| Application (published) | `Published\MembersOfScopeAsAt::membersOf(TenantId, string $unitId, int $tauMicros)` | the query |
+| Application (published) | `MembersOfScopeAnswer`, `MembersOfScopeRefusal`, `MemberOfScope`, `ScopeInterval` (D-542) | the published answer; independent of the internal port |
+| Application (ports, Part 1) | `PersonRecordRepository::referencesCarried`, `MembershipCoveragePort` | the keys; Membership's standing |
+| Application (published) | `OrganisationCalendarQuery::localDateAt` | d, the organisation-local date of τ |
+| Wiring | none added | the container autowires the query from Part 1's bindings |
+| Guards | `tests/Architecture/OrganisationMembershipInventoryTest.php` (new) | INV-K (i)–(vii) |
+| Contract | `tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php` (abstract) | what S4-f must also pass |
+
+## How it works
+```php
+if ($unitId !== RootUnitIdentity::rootUnitId($organisation)) {           // 1. root only — nothing is read otherwise
+    return MembersOfScopeAnswer::refused(MembersOfScopeRefusal::UnitNotSupported);
+}
+$date = $this->calendar->localDateAt($organisation, $tauMicros);          // 2. d; calendar refusals map 1:1
+$refs = $this->people->referencesCarried($organisation);                  // 3. keys (PersonStoreUnavailable → refusal)
+foreach ($refs === [] ? [[]] : array_chunk($refs, MembershipCoveragePort::MAX_REFS) as $chunk) {
+    $reading = $this->coverage->byPersonRefs($organisation, $chunk, $tau);  // 4. ONE τ for every chunk
+    // any refused chunk refuses the whole answer; closedThrough = the smallest of the chunks
+    // 5. a member: coverage [from, to) contains d — raw intervals returned
+}
+```
+- **Membership is always asked at least once** (an empty chunk when there are no references), so the knowledge boundary and Membership's refusals apply to an organisation without members too.
+- **Refusals** (closed list): `unit-not-supported`; `calendar-not-established`, `calendar-before-calendar`, `calendar-unavailable`; `boundary-not-closed` (carries closedThrough); `source-not-ledger`; `cross-organisation`; `person-store-unavailable`. **Everything else propagates** (routing, the ledger's closing step, the database).
+- **No runtime count** of records without R (Application may not log, A-2; the answer must not expose it); the PostgreSQL test asserts the count instead.
+
+## What a member is (pinned end to end)
+On the routed organisation's own database (S-5 import + Membership's real End and Suspend; Europe/Berlin; τ pinned by a scripted ledger clock):
+
+| Person | Membership | d = 2026-11-24 | d = 2026-11-25 |
+|---|---|---|---|
+| Ada | term to 2027-01-14; suspended 2026-11-20 … 2026-12-05 | member (in force, suspended) | member |
+| Bea | term ended 2025-12-31 (lapsed); ended effective 2026-11-25 | member (lapsed: inside coverage) | **not** (the end day is outside `[from, to)`) |
+| Cy | no term (D-390) | member (covered, not in force) | member |
+| Di | a person record with R, no membership | not | not |
+
+## INV-K (the audience is complete only while it holds)
+**INV-K:** every Membership holder of O has an Organisation person record of O carrying its R. `OrganisationMembershipInventoryTest` pins, to today's exact sets:
+- **creation** — (i) the files that create holders (`AdmitMemberHandler` — no caller; `RecordAttestedMembershipHandler` — S-5 only; `RoutedMemberRepository` — delegates); (ii) the callers of those handlers (the S-5 recorder; a binding); (iii) the 13 files naming `org_memberships`;
+- **preservation** — (iv) only the migration and the store name `org_person_records`; (v) no method of `PersonRecord` or its repository deletes, erases, merges, detaches, anonymises or removes; (vi) the migration's R-unique constraint and its no-delete, no-truncate and set-once triggers; (vii) the domain test asserting set-once.
+- **A change to any set fails the test and is a stop condition for K-4** (plan §9): re-examined, never re-pinned silently. **Known limits:** a handler named only in a string; operational SQL; a migration that drops the triggers; a non-routed binding. "R first" rests on S-5's tests.
+
+## The S4 succession contract
+`MembersOfScopeAsAtContract` (abstract) states what S4's `MembersOfScopeAsAt` must preserve for the root: membership = coverage contains d (lapsed and suspended in; ended, future and no-membership out; the end day out); raw intervals; d and closedThrough in the answer; an empty scope is a complete empty answer; **every refusal except `unit-not-supported` is never an empty list**. It fixes *who* is a member, not the order. K-4a's `MembersOfScopeAsAtTest` extends it; S4-f must extend it too (PBDIGIT-403).
+
+## Testing
+```bash
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php \
+  tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php   # 22: the contract + K-4a's own
+php -d memory_limit=-1 vendor/bin/phpunit --no-configuration --bootstrap vendor/autoload.php tests/Architecture/OrganisationMembershipInventoryTest.php
+MEMBERSHIP_PG_EVIDENCE_DIR=<dir> MEMBERSHIP_PG_IMAGE=docker.io/library/postgres:15@sha256:7da5d534f1ffcdb2f69efa6e466a7a29ff89eefd611c7b50c4d69aa77fd4a822 \
+  bash scripts/testing/membership-pg.sh tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php
+```
+- The PostgreSQL test registers the organisation as operational in Platform's central registry, so Membership's **real** source-of-truth check passes (no stub).
+- **Planted faults** (evidence): six on the query (in force instead of coverage; the end day included; τ per chunk; the largest boundary; a refused chunk skipped; a store failure read as empty) and six on INV-K (a new holder-table file, person-record file, creating path, handler caller, removing method, dropped trigger) — each caught by its named test.
+
+## Pitfalls
+- **Never filter the audience by in-force intervals**: that drops lapsed members (M-TDD-01 :205). Consumers apply K-7 to the raw intervals.
+- **One τ for the whole audience.** Do not page at different τ values.
+- **An empty member list is an answer only when `isComplete()`**; a refusal throws on `members()`.
+- **Pinned-τ tests:** Membership's ledger clock must read beyond τ when the query closes the boundary, or the answer is `boundary-not-closed`.
+
+**Traceability (Part 2):** PBDIGIT-445 · plan Rev 2.2 §5 (the query, INV-K, the S4 contract), §7 K-4a.2, §8 (amended by D-542), §9 · D-536, D-542, D-354, D-490, D-390 · M-TDD-01 rev 4 :49, :147, :149, :205 · MEM-12 §7.3 · blueprint :185.

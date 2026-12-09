@@ -251,7 +251,8 @@ This is acceptance criterion **A-9** (MEM-12 + K-4, D-491).
 - [x] K-4a.1 review ACCEPT WITH CONDITIONS; fix-up K-4a.1b; **K-4a.1 ACCEPTED for development and test (D-540); not merged**
 - [x] K-4a.1 merged locally into `election-flow-updated` (D-541, fast-forward to `e66666c76`)
 - [x] **K-4a.2: the Principal's GO (D-542)**, with two published types added to §8
-- [ ] K-4a.2 implementation → review → the Principal's decision; then K-4a.3 (its own GO)
+- [x] **K-4a.2 implemented test-first** on branch `organisation/pbdigit445-k4a2` (base `7362e9470`): `MembersOfScopeAsAt` and its published types, the INV-K inventory test, the S4 contract, the PostgreSQL end-to-end test; guide 14 part 2; evidence `docs/publicdigit/organisation/evidence/2026-12-09-pbdigit445-k4a2/`
+- [ ] K-4a.2 review → the Principal's decision; then K-4a.3 (its own GO)
 
 ## 12. Next actions
 1. ~~The Principal: the GO for M-1~~ (given 2026-12-09). M-1 accepted (D-537). Merged locally (D-538). **Now, the Principal:** the GO, or not, for **K-4a.1** (R2). The §12 edit is recorded (review M1R-9).
