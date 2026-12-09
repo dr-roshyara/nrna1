@@ -18,6 +18,10 @@ final class MembershipAttestedRecordingCallerTest extends TestCase
     private const ALLOWED = [
         'app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php',
         'app/Contexts/Membership/Infrastructure/Providers/MembershipServiceProvider.php',
+        // S-5 Step 5, slice 5.2 (D-494): the ONE authorised caller, Organisation's recorder adapter. The recording date
+        // it sends is the pre-check's `today` frozen into the intent (D-489 S5G-2 (c)), so "recording date ≤ today"
+        // holds by construction (plan Rev 1.4.1 §C.3, S5R-15); its only consumer is the executor (slice 5.3, S5G-6).
+        'app/Contexts/Organisation/Infrastructure/Import/MembershipAttestedMembershipRecorder.php',
     ];
 
     public function test_nothing_in_app_calls_s4s_handler_before_s5(): void

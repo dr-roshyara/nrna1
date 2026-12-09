@@ -20,6 +20,24 @@ use App\Contexts\Organisation\Application\People\Ports\PersonReferences;
 use App\Contexts\Organisation\Infrastructure\People\IdentityPersonReferences;
 use App\Contexts\Organisation\Infrastructure\People\RoutedPersonRecordRepository;
 use App\Contexts\Organisation\Infrastructure\People\UuidPersonEntryGenerator;
+use App\Contexts\Organisation\Application\Import\Ports\ImportStore;
+use App\Contexts\Organisation\Application\Import\Ports\PackageFingerprint;
+use App\Contexts\Organisation\Infrastructure\Import\JcsPackageFingerprint;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportStore;
+use App\Contexts\Organisation\Application\Import\Ports\FailureClassifier;
+use App\Contexts\Organisation\Application\Import\Ports\ImportLock;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRunStore;
+use App\Contexts\Organisation\Infrastructure\Import\PostgresSessionImportLock;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRunStore;
+use App\Contexts\Organisation\Infrastructure\Import\SqlStateFailureClassifier;
+use App\Contexts\Organisation\Application\Import\PersonRecordNumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\NumberHoldings;
+use App\Contexts\Organisation\Application\Import\Ports\AttestationReads;
+use App\Contexts\Organisation\Infrastructure\Import\GovernanceAttestationReads;
+use App\Contexts\Organisation\Application\Import\Ports\ImportRowStore;
+use App\Contexts\Organisation\Infrastructure\Import\RoutedImportRowStore;
+use App\Contexts\Organisation\Application\Import\Ports\AttestedMembershipRecorder;
+use App\Contexts\Organisation\Infrastructure\Import\MembershipAttestedMembershipRecorder;
 use Illuminate\Support\ServiceProvider;
 
 /**
@@ -38,6 +56,18 @@ use Illuminate\Support\ServiceProvider;
  *   Organisation's own PersonReferences port (Q-S3-5), and the opaque `person:<uuid>` entry generator (S3P-13). The
  *   published `PersonContactQuery` autowires from these. The S-3 handlers have NO actor-facing caller until S-5
  *   (Q-S3-9; guarded by OrganisationPersonRecordCallerTest).
+ * - **S-5 Step 3.2 (PBDIGIT-433; D-459):** the fingerprint port → `JcsPackageFingerprint`; the import store → the ROUTED
+ *   PostgreSQL store. Bindings only: the S-5 handlers still have NO production caller (D-455: in-process, test-proven).
+ * - **S-5 Step 3.3 (D-460):** the run lock → `PostgresSessionImportLock` (session advisory lock on the routed connection),
+ *   the run history → the ROUTED store, the failure classifier → `SqlStateFailureClassifier`. Bindings only.
+ * - **S-5 Step 3.4 (D-465):** the number holdings → `PersonRecordNumberHoldings` (Organisation's own person records
+ *   through the routed S-3 port). A binding only; no production caller (D-455).
+ * - **S-5 Step 4, slice 4.1 (D-473):** the attestation reads → `GovernanceAttestationReads`, over Governance's
+ *   PUBLISHED C-1 and GB-4 (which autowire from Governance's own bindings). A binding only; no production caller (D-455).
+ * - **S-5 Step 5, slice 5.1 (D-491):** the import rows (write-ahead intents and row results) → the ROUTED PostgreSQL
+ *   store. A binding only; no production caller (D-455).
+ * - **S-5 Step 5, slice 5.2 (D-494):** the recorder → `MembershipAttestedMembershipRecorder`, over Membership's
+ *   PUBLISHED S-4 (whose handler autowires from Membership's own bindings). A binding only; no production caller (D-455).
  */
 final class OrganisationServiceProvider extends ServiceProvider
 {
@@ -52,5 +82,15 @@ final class OrganisationServiceProvider extends ServiceProvider
         $this->app->bind(PersonRecordRepository::class, RoutedPersonRecordRepository::class);
         $this->app->bind(PersonReferences::class, IdentityPersonReferences::class);
         $this->app->bind(PersonEntryGenerator::class, UuidPersonEntryGenerator::class);
+
+        $this->app->bind(PackageFingerprint::class, JcsPackageFingerprint::class);
+        $this->app->bind(ImportStore::class, RoutedImportStore::class);
+        $this->app->bind(ImportLock::class, PostgresSessionImportLock::class);
+        $this->app->bind(ImportRunStore::class, RoutedImportRunStore::class);
+        $this->app->bind(FailureClassifier::class, SqlStateFailureClassifier::class);
+        $this->app->bind(NumberHoldings::class, PersonRecordNumberHoldings::class);
+        $this->app->bind(AttestationReads::class, GovernanceAttestationReads::class);
+        $this->app->bind(ImportRowStore::class, RoutedImportRowStore::class);
+        $this->app->bind(AttestedMembershipRecorder::class, MembershipAttestedMembershipRecorder::class);
     }
 }

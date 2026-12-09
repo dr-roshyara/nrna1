@@ -24,6 +24,13 @@ final class OrganisationPersonRecordCallerTest extends TestCase
         'app/Contexts/Organisation/Application/People/AdoptFoundingRegistrarEntryHandler.php',
     ];
 
+    /**
+     * S-5 Step 5, slice 5.3 (D-500; plan Rev 1.4.1 §H): S-5's executor is the ONE caller, and only of the two commands it
+     * needs (step a `RecordPerson`, step b `IssuePersonReference`). Naming any other S-3 command still fails.
+     */
+    private const S5_EXECUTOR = 'app/Contexts/Organisation/Application/Import/ImportRowExecutor.php';
+    private const S5_EXECUTOR_MAY_NAME = ['RecordPersonHandler', 'IssuePersonReferenceHandler'];
+
     public function test_nothing_in_app_or_routes_calls_s3s_commands_before_s5(): void
     {
         $root = dirname(__DIR__, 2);
@@ -43,6 +50,9 @@ final class OrganisationPersonRecordCallerTest extends TestCase
                     $code .= is_array($t) ? (in_array($t[0], [T_COMMENT, T_DOC_COMMENT], true) ? '' : $t[1]) : $t;
                 }
                 foreach (self::HANDLERS as $handler) {
+                    if ($path === self::S5_EXECUTOR && in_array($handler, self::S5_EXECUTOR_MAY_NAME, true)) {
+                        continue;
+                    }
                     if (preg_match('/\b' . $handler . '\b/', $code) === 1) {
                         $callers[] = "$path → $handler";
                     }
