@@ -263,3 +263,40 @@ $this->write($lease, fn (): int => $this->rows->appendResult($o, $p, $row, $run,
 
 ## Traceability (part 7)
 Plan Rev 2.1 §C.3 item 2; J-4 (a) (D-513); D-525; D-526 (8.2b); evidence 51, 52; PBDIGIT-433.
+
+# Part 8 — slice 8.3: the Step 8 close-out (D-527, D-528)
+
+## Purpose
+Close Step 8:
+- plant every parent §8 fault that had no planting record, and Step 7's own faults;
+- write one mapped reason through the real results CHECK on PostgreSQL (R82-6);
+- run the regression across five contexts;
+- map the parent §6.6 and §8 to their proofs (the Step 9 readiness matrix, evidence 53).
+
+No production file changed.
+
+## What was added
+| Where | What |
+|---|---|
+| `ImportRecoveryPostgresTest::test_a_shape_refusal_at_re_validation_is_stored_through_the_real_check_with_the_mapped_reason_r82_6` | A coherent snapshot declaring an invalid-shape row Importable (`ImportStore::save` checks coherence, not validation) is executed end to end. The row is stored `changed-since-attestation` / `invalid-shape-start-date` through `org_import_row_results_reason`, and the run completes |
+| `RecordPersonHandlerTest::test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged` (D-528) | A replay with another contact (same key; same import origin) answers `already-recorded`, and leaves the contact, its source and the version unchanged. It kills F83-P1, which survived every Organisation test before |
+
+## How the faults were planted
+- **Unit:** scratch copies of the production class, loaded first through a scratch bootstrap (`<?php $l = require '<worktree>/vendor/autoload.php'; require '<scratch>/<Class>.php';`). The scratch file name must equal the class name.
+- **PostgreSQL:** ONE temporary worktree (`git worktree add --detach`, `cp -a --reflink=auto vendor`). The faults are applied one at a time and restored by hash, and the worktree is removed afterwards.
+- **Never run two harness invocations at once;** they share the throwaway cluster's resources.
+- **Every run reports a test count above zero.** A filter that matches nothing is not evidence (the X7 slip, evidence 46).
+
+## Pitfalls
+- **A shape refusal cannot newly appear at re-validation through the submission handler.** It validates with the same pure rules (only holdings change between submission and execution). R5X-5 is reachable through the store port, or through a validation change under the same version; the R82-6 staging uses the store port.
+- **Most validation reasons are holdings-independent.** Of the 11, only `number-already-held` can change between snapshot and execution through holdings.
+- **Regression baselines must be comparable.**
+  - The `main` merge-base is too old for Governance: its unit directory had 323 tests there, against 809 now.
+  - Compare against the S-5 branch point from `election-flow-updated` instead.
+  - Its 13 Governance unit errors are the PBDIGIT-283 environment guard under `--no-configuration`, identical at the branch point.
+
+## Testing
+See evidence 53 §C–§E for every command, count and hash.
+
+## Traceability (part 8)
+Plan Rev 2.1 §C.3 items 4–7; D-526 (3) (R82-6); D-527; D-528; evidence 53; PBDIGIT-433.

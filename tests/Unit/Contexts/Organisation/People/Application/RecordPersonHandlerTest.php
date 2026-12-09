@@ -61,6 +61,33 @@ final class RecordPersonHandlerTest extends PeopleTestCase
         self::assertSame(1, $this->repository->count());
     }
 
+    /** @return iterable<string, array{0: string}> D-528: the two ways a replay finds the existing record */
+    public static function replays(): iterable
+    {
+        yield 'the same recording key' => ['key-1'];
+        yield 'the same import origin under another key' => ['key-2'];
+    }
+
+    /**
+     * D-528 (S-5 slice 8.3, fault F83-P1; parent plan §6.5 "contacts only at creation", Q-S3-7a): a replay that carries
+     * ANOTHER contact answers `already-recorded` and changes nothing: the stored contact, its source and the record's
+     * version stay as they were. Changing a contact is `SetContactEmail`'s job, never `RecordPerson`'s.
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('replays')]
+    public function test_a_replay_with_another_contact_leaves_the_stored_contact_unchanged(string $key): void
+    {
+        $first = $this->recordPerson('key-1', contact: 'ada@example.test');
+        $entry = PersonEntry::fromString((string) $first->entry);
+        $before = $this->repository->find(self::t(), $entry)?->version;
+
+        $again = $this->recordPerson($key, number: $key === 'key-1' ? '007' : null, contact: 'someone-else@example.test');
+
+        self::assertSame([O::AlreadyRecorded, $first->entry], [$again->outcome, $again->entry]);
+        $stored = $this->repository->find(self::t(), $entry);
+        self::assertSame(['ada@example.test', 'record-person', $before],
+            [$stored?->record->contactEmail()?->value(), $stored?->record->contactSource()?->value, $stored?->version]);
+    }
+
     /** D-413: a member number belongs to at most one record, for all time. */
     public function test_a_number_held_by_another_record_is_refused_and_nothing_is_written_d413(): void
     {

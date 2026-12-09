@@ -30,10 +30,12 @@ use App\Contexts\Organisation\Application\Import\ReportRowState;
 use App\Contexts\Organisation\Application\People\Ports\PersonReferences;
 use App\Contexts\Organisation\Domain\Calendar\CalendarDate;
 use App\Contexts\Organisation\Domain\Calendar\Instant;
+use App\Contexts\Organisation\Domain\Import\OutcomeKind;
 use App\Contexts\Organisation\Domain\Import\PackageRow;
 use App\Contexts\Organisation\Domain\Import\RegisterPackage;
 use App\Contexts\Organisation\Domain\Import\RegisterValidation;
 use App\Contexts\Organisation\Domain\Import\RowIntent;
+use App\Contexts\Organisation\Domain\Import\RowOutcome;
 use App\Contexts\Organisation\Domain\Import\RowResult;
 use App\Contexts\Organisation\Domain\Import\RowWaitingReason;
 use App\Contexts\Organisation\Domain\Import\RunState;
@@ -425,6 +427,38 @@ final class ImportRecoveryPostgresTest extends AttestationReadsPostgresTestCase
             $this->assertStringNotContainsString($personal, $report, 'report');
             $this->assertStringNotContainsString($personal, implode("\n", $logged), 'logs');
         }
+    }
+
+    // ---- slice 8.3 (D-527), R82-6 (D-526 (3)): a mapped reason through the REAL results CHECK --------------------------
+
+    /**
+     * R5X-5 on PostgreSQL. The staging: a COHERENT snapshot (its fingerprints agree, so `ImportStore::save` accepts it) that
+     * declares r-001 Importable, although `RegisterValidation` refuses r-001 with `invalid-shape:startDate`. The submission
+     * handler would never build such a V (it validates with the same pure rules), so this is reachable only through the
+     * store port or a validation change under the same version (evidence 53). The run must store the row
+     * `changed-since-attestation` with the MAPPED reason through `org_import_row_results_reason`, and complete.
+     */
+    public function test_a_shape_refusal_at_re_validation_is_stored_through_the_real_check_with_the_mapped_reason_r82_6(): void
+    {
+        $package = 'synthetic-shape-2026-11';
+        $this->route(self::A);
+        $p = RegisterPackage::submit($package, '2026-11-01', new PackageRow('r-001', 'M-3001', 'Ada Example', '15.01.2020', '2027-01-14', null));
+        $this->assertSame('invalid-shape:startDate', RegisterValidation::validate($p, [])[0]->reason, 'the staging: re-validation refuses r-001');
+        $fp = new JcsPackageFingerprint();
+        $v = ValidationSnapshot::of('snap-shape', $p, $fp->package($p), [RowOutcome::of('r-001', OutcomeKind::Importable, null)]);
+        app(ImportStore::class)->save(self::org(self::A), $p, $fp->package($p), $v, $fp->snapshot($v));
+        $this->seedAttestation(self::A, 'res-' . $package, 'p-att', GovernanceDays::dayOf(2026, 11, 20), GovernanceDays::dayOf(2026, 11, 21),
+            ['package' => $package, 'packageFingerprint' => $fp->package($p), 'referenceDate' => '2026-11-01', 'snapshot' => $v->id,
+                'snapshotFingerprint' => $fp->snapshot($v), 'validationVersion' => $v->validationVersion]);
+
+        $result = $this->execute($package);
+
+        $this->assertSame(['executed', RunState::Completed], [$result->outcome, $result->state], 'the run completes (it failed own-store-failure before R5X-5)');
+        $stored = $this->db(self::A)->selectOne('SELECT result, reason FROM org_import_row_results WHERE package = ? AND row_id = ?', [$package, 'r-001']);
+        $this->assertSame(['changed-since-attestation', 'invalid-shape-start-date'], [$stored?->result, $stored?->reason]);
+        $this->assertSame(0, $this->rowsIn('org_import_row_intents WHERE package = ?', [$package]), 'the row was not executed');
+        $check = $this->db(self::A)->selectOne("SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname = 'org_import_row_results_reason'")?->d;
+        $this->assertStringContainsString('^[a-z][a-z0-9_-]{0,63}$', (string) $check, 'the CHECK this test passes through');
     }
 }
 
