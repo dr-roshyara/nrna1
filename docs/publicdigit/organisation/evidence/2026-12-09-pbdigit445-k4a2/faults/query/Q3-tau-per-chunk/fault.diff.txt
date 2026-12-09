@@ -1,0 +1,4 @@
+70c70
+<             $reading = $this->coverage->byPersonRefs($organisation, $chunk, $tau);
+---
+>             $reading = $this->coverage->byPersonRefs($organisation, $chunk, Instant::fromEpochMicros($tauMicros + count($members)));

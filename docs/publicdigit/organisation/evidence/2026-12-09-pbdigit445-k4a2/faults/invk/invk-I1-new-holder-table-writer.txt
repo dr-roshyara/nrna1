@@ -1,0 +1,35 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..F....                                                             7 / 7 (100%)
+
+Time: 00:00.426, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\OrganisationMembershipInventoryTest::test_inv_k_iii_every_file_naming_the_holder_table
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     5 => 'app/Contexts/Membership/Infrastructure/Database/OrganisationMigrations/2026_11_17_301100_add_grouped_renewal_receipts.php',
+     6 => 'app/Contexts/Membership/Infrastructure/Organisational/PostgresMemberRepository.php',
+     7 => 'app/Contexts/Membership/Infrastructure/Organisational/PostgresScheduledResignationStore.php',
+-    8 => 'database/migrations/2026_10_09_100000_create_org_membership_tables.php',
+-    9 => 'database/migrations/2026_11_15_360000_create_org_membership_scheduled_resignations.php',
+-    10 => 'database/migrations/2026_11_16_390000_create_org_membership_push_receipts.php',
+-    11 => 'database/migrations/2026_11_16_410000_hold_future_governance_parts.php',
+-    12 => 'database/migrations/2026_11_17_420000_add_grouped_renewal_receipts.php',
++    8 => 'app/Contexts/Organisation/Infrastructure/Planted/WritesHolders.php',
++    9 => 'database/migrations/2026_10_09_100000_create_org_membership_tables.php',
++    10 => 'database/migrations/2026_11_15_360000_create_org_membership_scheduled_resignations.php',
++    11 => 'database/migrations/2026_11_16_390000_create_org_membership_push_receipts.php',
++    12 => 'database/migrations/2026_11_16_410000_hold_future_governance_parts.php',
++    13 => 'database/migrations/2026_11_17_420000_add_grouped_renewal_receipts.php',
+ ]
+
+<invk-fault-worktree>/tests/Architecture/OrganisationMembershipInventoryTest.php:82
+
+FAILURES!
+Tests: 7, Assertions: 35, Failures: 1.

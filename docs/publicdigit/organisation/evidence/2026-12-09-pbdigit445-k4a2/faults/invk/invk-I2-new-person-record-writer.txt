@@ -1,0 +1,25 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+...F...                                                             7 / 7 (100%)
+
+Time: 00:00.317, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\OrganisationMembershipInventoryTest::test_inv_k_iv_only_the_migration_and_the_store_name_the_person_record_table
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 'app/Contexts/Organisation/Infrastructure/Database/OrganisationMigrations/2026_11_28_500200_create_organisation_person_records.php',
+     1 => 'app/Contexts/Organisation/Infrastructure/People/PostgresPersonRecordRepository.php',
++    2 => 'app/Contexts/Organisation/Infrastructure/Planted/Eraser.php',
+ ]
+
+<invk-fault-worktree>/tests/Architecture/OrganisationMembershipInventoryTest.php:102
+
+FAILURES!
+Tests: 7, Assertions: 35, Failures: 1.

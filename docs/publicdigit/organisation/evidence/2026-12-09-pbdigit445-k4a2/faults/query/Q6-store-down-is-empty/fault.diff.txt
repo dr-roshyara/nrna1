@@ -1,0 +1,4 @@
+63c63
+<             return MembersOfScopeAnswer::refused(MembersOfScopeRefusal::PersonStoreUnavailable);
+---
+>             $refs = [];

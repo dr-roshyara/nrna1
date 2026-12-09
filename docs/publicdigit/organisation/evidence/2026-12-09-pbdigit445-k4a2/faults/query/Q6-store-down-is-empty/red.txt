@@ -1,0 +1,17 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+..........F...........                                            22 / 22 (100%)
+
+Time: 00:01.856, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list with data set "person-store-unavailable" (App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum (PersonStoreUnavailable, 'person-store-unavailable'))
+Failed asserting that true is false.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:140
+
+FAILURES!
+Tests: 22, Assertions: 50, Failures: 1.

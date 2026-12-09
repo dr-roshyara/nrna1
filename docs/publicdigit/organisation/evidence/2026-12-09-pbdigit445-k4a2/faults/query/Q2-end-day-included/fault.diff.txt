@@ -1,0 +1,4 @@
+93c93
+<             if ($span->from <= $d && ($span->to === null || $d < $span->to)) {
+---
+>             if ($span->from <= $d && ($span->to === null || $d <= $span->to)) {

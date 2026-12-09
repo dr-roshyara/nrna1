@@ -1,0 +1,129 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+EEEEEEEEEEEEEFE                                                   15 / 15 (100%)
+
+Time: 00:01.975, Memory: 16.00 MB
+
+There was 1 PHPUnit error:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list
+The data provider specified for Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list is invalid
+Class "App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:134
+
+--
+
+There were 14 errors:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_member_is_a_person_whose_coverage_contains_the_local_date
+App\Contexts\Organisation\Domain\People\InvalidPersonValue: An issued person reference is 32 lower-case hexadecimal characters.
+
+<k4a2-worktree>/app/Contexts/Organisation/Domain/People/IssuedPersonRef.php:17
+<k4a2-worktree>/app/Contexts/Organisation/Domain/People/IssuedPersonRef.php:23
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:69
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:82
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:77
+
+2) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_members_intervals_are_returned_raw
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:88
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:97
+
+3) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_the_answer_carries_the_local_date_and_the_knowledge_boundary
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:88
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:107
+
+4) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_scope_without_members_is_a_complete_empty_answer
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:88
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:116
+
+5) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_unit_other_than_the_root_is_refused_without_reading_anything
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:117
+
+6) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_the_refusals_have_the_plans_closed_vocabulary
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:127
+
+7) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_calendar_refusal_never_asks_membership
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:135
+
+8) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_the_local_date_is_the_organisations_not_utcs
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:145
+
+9) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_keys_are_every_r_carried_ascending_and_asked_at_one_tau
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:158
+
+10) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_more_than_one_chunk_pages_at_the_same_tau_and_keeps_the_smallest_boundary
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:173
+
+11) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_refused_later_chunk_refuses_the_whole_answer
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:188
+
+12) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_an_organisation_without_references_still_asks_membership_once
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:196
+
+13) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_membership_refusals_map_one_to_one_and_only_the_boundary_carries_closed_through
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:204
+
+14) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_failure_inside_membership_propagates_unconverted
+Error: Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:226
+
+--
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_routing_failure_propagates_and_is_never_a_refusal
+Failed asserting that exception of type "Error" matches expected exception "App\Contexts\Platform\Infrastructure\Published\NotTheRoutedOrganisation". Message was: "Class "App\Contexts\Organisation\Application\Published\MembersOfScopeAsAt" not found" at
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:58
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:74
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:217
+.
+
+ERRORS!
+Tests: 15, Assertions: 1, Errors: 15, Failures: 1.

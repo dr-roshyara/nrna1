@@ -1,0 +1,31 @@
+PBDIGIT-324 Membership PostgreSQL guard: cluster system_identifier and current_database() = 'membership_pg_isolated' confirmed.
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+Configuration: <k4a2-worktree>/phpunit.membership-pg.xml
+
+FDF                                                                 3 / 3 (100%)
+
+Time: 00:23.621, Memory: 26.00 MB
+
+There were 2 failures:
+
+1) Tests\Feature\Contexts\Organisation\Published\MembersOfScopeAsAtPostgresTest::test_k4a2_the_audience_end_to_end_on_the_organisations_own_database
+Bea ended, effective 2026-11-25
+Failed asserting that false is true.
+
+<k4a2-worktree>/tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php:112
+<k4a2-worktree>/tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php:145
+
+2) Tests\Feature\Contexts\Organisation\Published\MembersOfScopeAsAtPostgresTest::test_k4a2_tau_beyond_the_ledgers_boundary_is_refused_never_empty
+Failed asserting that two variables reference the same object.
+--- Expected
++++ Actual
+@@ @@
+-App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum #2127 (BoundaryNotClosed, 'boundary-not-closed')
++App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum #1767 (SourceNotLedger, 'source-not-ledger')
+
+<k4a2-worktree>/tests/Feature/Contexts/Organisation/Published/MembersOfScopeAsAtPostgresTest.php:199
+
+FAILURES!
+Tests: 3, Assertions: 13, Failures: 2, Deprecations: 1.

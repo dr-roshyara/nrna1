@@ -1,0 +1,4 @@
+80c80
+<                 if (self::contains($item->coverage, $d)) {
+---
+>                 if (self::contains($item->inForce, $d)) {

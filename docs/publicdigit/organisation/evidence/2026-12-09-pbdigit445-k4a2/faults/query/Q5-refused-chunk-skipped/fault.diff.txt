@@ -1,0 +1,4 @@
+71c71
+<             if (!$reading->isComplete()) {
+---
+>             if (!$reading->isComplete()) { continue;

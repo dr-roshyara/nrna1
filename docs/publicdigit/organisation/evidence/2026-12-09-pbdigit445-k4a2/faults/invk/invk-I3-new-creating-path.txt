@@ -1,0 +1,25 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F......                                                             7 / 7 (100%)
+
+Time: 00:00.336, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\OrganisationMembershipInventoryTest::test_inv_k_i_the_only_paths_that_create_a_holder
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     0 => 'app/Contexts/Membership/Application/Organisational/AdmitMemberHandler.php',
+     1 => 'app/Contexts/Membership/Application/Organisational/RecordAttestedMembershipHandler.php',
+     2 => 'app/Contexts/Membership/Infrastructure/Organisational/RoutedMemberRepository.php',
++    3 => 'app/Contexts/Organisation/Infrastructure/Planted/Creates.php',
+ ]
+
+<invk-fault-worktree>/tests/Architecture/OrganisationMembershipInventoryTest.php:62
+
+FAILURES!
+Tests: 7, Assertions: 35, Failures: 1.

@@ -1,0 +1,39 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+F.............F.F.....                                            22 / 22 (100%)
+
+Time: 00:02.134, Memory: 18.00 MB
+
+There were 3 failures:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_member_is_a_person_whose_coverage_contains_the_local_date
+coverage contains d: in force, lapsed and suspended included; ended (also on d), future and no membership excluded
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => '00000000000000000000000000000000',
+-    1 => 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+-    2 => 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+-    3 => 'cccccccccccccccccccccccccccccccc',
++    0 => 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
++    1 => 'cccccccccccccccccccccccccccccccc',
+ ]
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:91
+
+2) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_the_local_date_is_the_organisations_not_utcs
+Failed asserting that actual size 0 matches expected size 1.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:148
+
+3) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_more_than_one_chunk_pages_at_the_same_tau_and_keeps_the_smallest_boundary
+Failed asserting that actual size 0 matches expected size 2500.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:177
+
+FAILURES!
+Tests: 22, Assertions: 51, Failures: 3.

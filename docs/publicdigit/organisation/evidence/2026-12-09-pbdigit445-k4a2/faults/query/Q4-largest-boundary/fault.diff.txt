@@ -1,0 +1,4 @@
+78c78
+<             $closedThrough = min($closedThrough ?? PHP_INT_MAX, (int) $reading->closedThroughMicros());
+---
+>             $closedThrough = max($closedThrough ?? 0, (int) $reading->closedThroughMicros());

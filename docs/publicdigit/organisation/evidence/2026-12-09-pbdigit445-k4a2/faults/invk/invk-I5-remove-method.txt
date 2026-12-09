@@ -1,0 +1,27 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+....F..                                                             7 / 7 (100%)
+
+Time: 00:00.305, Memory: 26.00 MB
+
+There was 1 failure:
+
+1) Tests\Architecture\OrganisationMembershipInventoryTest::test_inv_k_v_no_method_can_remove_a_record_or_its_reference
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+     12 => 'reconstitute',
+     13 => 'record',
+     14 => 'recordingKey',
+-    15 => 'setContactEmail',
++    15 => 'removePersonRef',
++    16 => 'setContactEmail',
+ ]
+
+<invk-fault-worktree>/tests/Architecture/OrganisationMembershipInventoryTest.php:118
+
+FAILURES!
+Tests: 7, Assertions: 11, Failures: 1.

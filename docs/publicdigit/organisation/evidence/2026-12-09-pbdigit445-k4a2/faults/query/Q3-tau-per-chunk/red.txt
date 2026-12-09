@@ -1,0 +1,28 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+................F.....                                            22 / 22 (100%)
+
+Time: 00:02.061, Memory: 18.00 MB
+
+There was 1 failure:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_more_than_one_chunk_pages_at_the_same_tau_and_keeps_the_smallest_boundary
+one τ for every chunk
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+     0 => 1764590400000000,
+-    1 => 1764590400000000,
+-    2 => 1764590400000000,
++    1 => 1764590400001000,
++    2 => 1764590400002000,
+ ]
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:176
+
+FAILURES!
+Tests: 22, Assertions: 50, Failures: 1.

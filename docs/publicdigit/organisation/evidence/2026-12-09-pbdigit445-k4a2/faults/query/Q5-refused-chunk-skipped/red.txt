@@ -1,0 +1,47 @@
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.11
+
+.......FFF.......F.F..                                            22 / 22 (100%)
+
+Time: 00:01.879, Memory: 18.00 MB
+
+There were 5 failures:
+
+1) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list with data set "boundary-not-closed" (App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum (BoundaryNotClosed, 'boundary-not-closed'))
+Failed asserting that true is false.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:140
+
+2) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list with data set "source-not-ledger" (App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum (SourceNotLedger, 'source-not-ledger'))
+Failed asserting that true is false.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:140
+
+3) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_contract_a_refusal_is_never_an_empty_list with data set "cross-organisation" (App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum (CrossOrganisation, 'cross-organisation'))
+Failed asserting that true is false.
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtContract.php:140
+
+4) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_a_refused_later_chunk_refuses_the_whole_answer
+never a partial audience
+Failed asserting that null is identical to an object of class "App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal".
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:190
+
+5) Tests\Unit\Contexts\Organisation\Audience\Published\MembersOfScopeAsAtTest::test_k4a2_membership_refusals_map_one_to_one_and_only_the_boundary_carries_closed_through
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+ Array &0 [
+-    0 => App\Contexts\Organisation\Application\Published\MembersOfScopeRefusal Enum #87 (SourceNotLedger, 'source-not-ledger'),
+-    1 => null,
++    0 => null,
++    1 => 0,
+ ]
+
+<k4a2-worktree>/tests/Unit/Contexts/Organisation/Audience/Published/MembersOfScopeAsAtTest.php:209
+
+FAILURES!
+Tests: 22, Assertions: 44, Failures: 5.
